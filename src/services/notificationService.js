@@ -1,10 +1,20 @@
 import { notificationsApi } from '@/lib/api';
+import { getVisibleTabNamesSync, checkPermissionInSet } from '@/lib/useTabPermission';
+
+function isNotificationFeatureEnabled() {
+    const tabs = getVisibleTabNamesSync();
+    if (!tabs) return true;
+    return checkPermissionInSet(tabs, 'notifications');
+}
 
 /**
  * 1. Fetch Website Updates Only (Announcements & Feature Releases)
  * Calls Backend API: GET /api/v1/notifications?category=website_updates
  */
 export async function fetchWebsiteUpdates(page = 1, limit = 20) {
+    if (!isNotificationFeatureEnabled()) {
+        return { data: [], total: 0 };
+    }
     try {
         const res = await notificationsApi.getWebsiteUpdates({ page, limit });
         const rawList = res?.data?.notifications || res?.data?.items || res?.data || res?.notifications || [];
@@ -21,6 +31,9 @@ export async function fetchWebsiteUpdates(page = 1, limit = 20) {
  * Calls Backend API: GET /api/v1/notifications
  */
 export async function fetchUserNotifications(userId, { page = 1, limit = 20, category = null, readStatus = null } = {}) {
+    if (!isNotificationFeatureEnabled()) {
+        return { data: [], total: 0 };
+    }
     try {
         const res = await notificationsApi.getNotifications({ page, limit, category, readStatus });
         const rawList = res?.data?.notifications || res?.data?.items || res?.data || res?.notifications || [];
@@ -63,6 +76,9 @@ export async function fetchUserNotifications(userId, { page = 1, limit = 20, cat
  * Calls Backend API: GET /api/v1/notifications/unread-count
  */
 export async function getUnreadCount(userId) {
+    if (!isNotificationFeatureEnabled()) {
+        return 0;
+    }
     try {
         const res = await notificationsApi.getUnreadCount();
         const count = res?.data?.unread_count ?? res?.data?.count ?? res?.unread_count ?? res?.count;

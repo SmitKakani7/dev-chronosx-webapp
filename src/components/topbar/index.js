@@ -97,6 +97,7 @@ const Topbar = ({ onMenuClick }) => {
   };
 
   const refreshUnreadCount = async (uid) => {
+    if (visibleTabNames && !checkPermissionInSet(visibleTabNames, 'notifications')) return;
     const targetUid = uid || userId;
     if (!targetUid) return;
     try {
@@ -109,6 +110,11 @@ const Topbar = ({ onMenuClick }) => {
     fetchVisibleTabNames().then((set) => {
       if (set) setVisibleTabNames(set);
     });
+    const onTabPerms = (e) => {
+      if (e?.detail) setVisibleTabNames(e.detail);
+    };
+    window.addEventListener('tab_permissions:updated', onTabPerms);
+    return () => window.removeEventListener('tab_permissions:updated', onTabPerms);
   }, []);
 
   useEffect(() => {
@@ -123,7 +129,9 @@ const Topbar = ({ onMenuClick }) => {
         setUserId(uid);
         await hydrateUserFromProfile(uid, parsed || { id: uid, user_id: uid });
         await fetchCredits(uid);
-        await refreshUnreadCount(uid);
+        if (!visibleTabNames || checkPermissionInSet(visibleTabNames, 'notifications')) {
+          await refreshUnreadCount(uid);
+        }
       } catch { /* ignore */ } finally {
         setLoading(false);
       }
@@ -139,7 +147,7 @@ const Topbar = ({ onMenuClick }) => {
       window.removeEventListener('user:updated', init);
       window.removeEventListener('notification:updated', onNotifSync);
     };
-  }, [router]);
+  }, [router, visibleTabNames]);
 
   useEffect(() => {
     const onCreditsUpdated = (e) => {
@@ -153,6 +161,7 @@ const Topbar = ({ onMenuClick }) => {
   }, []);
 
   const hasPlansPermission = checkPermissionInSet(visibleTabNames, 'subscription plans');
+  const hasNotificationsPermission = !visibleTabNames || checkPermissionInSet(visibleTabNames, 'notifications');
 
   if (loading) {
     return (
@@ -190,23 +199,25 @@ const Topbar = ({ onMenuClick }) => {
 
         <div className={styles.right}>
           {/* Notification Bell */}
-          <button
-            type="button"
-            className={styles.bellBtn}
-            onClick={() => setIsNotificationsOpen(true)}
-            title={t('topbar.notifications', 'Notifications')}
-            aria-label="Notifications"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            {unreadCount > 0 && (
-              <span className={styles.bellBadge}>
-                {unreadCount > 99 ? '99+' : unreadCount}
-              </span>
-            )}
-          </button>
+          {hasNotificationsPermission && (
+            <button
+              type="button"
+              className={styles.bellBtn}
+              onClick={() => setIsNotificationsOpen(true)}
+              title={t('topbar.notifications', 'Notifications')}
+              aria-label="Notifications"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              {unreadCount > 0 && (
+                <span className={styles.bellBadge}>
+                  {unreadCount > 99 ? '99+' : unreadCount}
+                </span>
+              )}
+            </button>
+          )}
 
           {/* Language Selector */}
           <LanguageToggle />
@@ -233,12 +244,14 @@ const Topbar = ({ onMenuClick }) => {
       </div>
 
       {/* Notifications Modal */}
-      <NotificationsModal
-        isOpen={isNotificationsOpen}
-        onClose={() => setIsNotificationsOpen(false)}
-        userId={userId}
-        onUnreadCountChanged={() => refreshUnreadCount(userId)}
-      />
+      {hasNotificationsPermission && (
+        <NotificationsModal
+          isOpen={isNotificationsOpen}
+          onClose={() => setIsNotificationsOpen(false)}
+          userId={userId}
+          onUnreadCountChanged={() => refreshUnreadCount(userId)}
+        />
+      )}
     </>
   );
 };
