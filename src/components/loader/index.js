@@ -25,22 +25,6 @@ export default function Loader({ size = 'md', centered = false, className = '', 
         >
             <div className={styles.outerRing} />
             <div className={styles.innerRing} />
-            {showLogo && (
-                <div className={styles.centerLogo}>
-                    <img
-                        src="/assets/logo/cx-mark-dark.png"
-                        alt="ChronosX"
-                        className={`${styles.logoImg} ${styles.darkLogo}`}
-                        draggable={false}
-                    />
-                    <img
-                        src="/assets/logo/cx-mark.png"
-                        alt="ChronosX"
-                        className={`${styles.logoImg} ${styles.lightLogo}`}
-                        draggable={false}
-                    />
-                </div>
-            )}
         </div>
     );
 

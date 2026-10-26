@@ -75,7 +75,7 @@ export default function Profile() {
     const [isPhoneVerified, setIsPhoneVerified] = useState(false);
 
     const refreshUnreadNotifs = async (uid) => {
-        if (!uid) return;
+        if (!uid || (visibleTabNames && !checkPermissionInSet(visibleTabNames, 'notifications'))) return;
         try {
             const count = await getUnreadCount(uid);
             setUnreadNotifCount(count || 0);
@@ -107,16 +107,31 @@ export default function Profile() {
     const [errors, setErrors] = useState({});
 
     useEffect(() => {
-        if (tabParam && ['profile', 'security', 'activity_log', 'credit_history', 'payment_history', 'preferences', 'notifications'].includes(tabParam)) {
-            setActiveTab(tabParam);
-        }
-    }, [tabParam]);
-
-    useEffect(() => {
         fetchVisibleTabNames().then(set => {
             if (set) setVisibleTabNames(set);
         });
+        const onTabPerms = (e) => {
+            if (e?.detail) setVisibleTabNames(e.detail);
+        };
+        window.addEventListener('tab_permissions:updated', onTabPerms);
+        return () => window.removeEventListener('tab_permissions:updated', onTabPerms);
     }, []);
+
+    useEffect(() => {
+        if (tabParam && ['profile', 'security', 'activity_log', 'credit_history', 'payment_history', 'preferences', 'notifications'].includes(tabParam)) {
+            if (tabParam === 'notifications' && visibleTabNames && !checkPermissionInSet(visibleTabNames, 'notifications')) {
+                setActiveTab('profile');
+            } else {
+                setActiveTab(tabParam);
+            }
+        }
+    }, [tabParam, visibleTabNames]);
+
+    useEffect(() => {
+        if (visibleTabNames && !checkPermissionInSet(visibleTabNames, 'notifications') && activeTab === 'notifications') {
+            setActiveTab('profile');
+        }
+    }, [visibleTabNames, activeTab]);
 
     const canViewPlans = () => {
         if (!visibleTabNames) return true;
@@ -438,6 +453,8 @@ export default function Profile() {
         .map((n) => n.charAt(0).toUpperCase())
         .join('') || (form.email ? form.email.charAt(0).toUpperCase() : 'U');
 
+    const hasNotificationsPermission = !visibleTabNames || checkPermissionInSet(visibleTabNames, 'notifications');
+
     const subMenuItems = [
         {
             id: 'profile',
@@ -505,7 +522,7 @@ export default function Profile() {
                 </svg>
             )
         },
-        {
+        ...(hasNotificationsPermission ? [{
             id: 'notifications',
             title: t('notifications.title', 'Notifications'),
             count: unreadNotifCount,
@@ -515,7 +532,7 @@ export default function Profile() {
                     <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                 </svg>
             )
-        }
+        }] : [])
     ];
 
     return (
@@ -597,7 +614,7 @@ export default function Profile() {
                         </div>
                     )}
 
-                    {activeTab === 'notifications' && (
+                    {activeTab === 'notifications' && hasNotificationsPermission && (
                         <ProfileNotificationsTab
                             userId={userId}
                             t={t}
