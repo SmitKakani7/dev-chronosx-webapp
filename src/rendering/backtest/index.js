@@ -17,6 +17,11 @@ import {
 import { toast } from '@/components/toast';
 import { strategyStudioApi } from '../strategyStudio/utils/strategyApi';
 import { parseRoundTrips } from '../strategyStudio/utils/backtestEngine';
+import {
+    saveBacktestResponse,
+    loadBacktestResponse,
+    LATEST_BACKTEST_KEY
+} from './utils/backtestPersistence';
 
 const normalizeInterval = (tf) => {
     if (!tf) return '15min';
@@ -93,84 +98,109 @@ export default function BacktestPage() {
     }, []);
 
     /**
-     * Execute Run Backtest by Strategy ID (POST /backtest/v1/run-by-id)
+     * Rehydrate state from cached backtest payload
+     */
+    const applyCachedData = useCallback((cached) => {
+        if (!cached || !cached.results) return;
+        setResults(cached.results);
+        setRoundTrips(Array.isArray(cached.roundTrips) ? cached.roundTrips : []);
+        setExecutedParams(cached.executedParams || {
+            symbol: cached.symbol || symbol,
+            interval: cached.interval || interval,
+            capital: cached.capital || capital,
+            quantity: cached.quantity || quantity,
+            fromDate: cached.fromDate || fromDate,
+            toDate: cached.toDate || toDate
+        });
+        if (cached.strategyName) setStrategyName(cached.strategyName);
+        if (cached.source || cached.strategyOrigin) {
+            const src = cached.source || cached.strategyOrigin;
+            if (src === 'user_strategies' || src === 'my-bots' || src === 'my_bots') {
+                setStrategyOrigin('my-bots');
+            } else if (src === 'trading_strategies' || src === 'predefined_strategies' || src === 'predefined') {
+                setStrategyOrigin('predefined');
+            } else {
+                setStrategyOrigin(src);
+            }
+        }
+        if (cached.activeStrategyInfo) setActiveStrategyInfo(cached.activeStrategyInfo);
+        if (cached.symbol) setSymbol(cached.symbol);
+        if (cached.interval) setInterval(cached.interval);
+        if (cached.capital) setCapital(cached.capital);
+        if (cached.quantity) setQuantity(cached.quantity);
+        if (cached.fromDate) setFromDate(cached.fromDate);
+        if (cached.toDate) setToDate(cached.toDate);
+        setSimulationLoading(false);
+    }, [symbol, interval, capital, quantity, fromDate, toDate]);
+
+    /**
+     * Execute Run Backtest by Strategy ID (POST /backtest/v1/interactive-run)
      */
     const executeRunById = useCallback(async (stratMeta) => {
         if (!stratMeta?.strategy_id) return;
         setSimulationLoading(true);
 
+        const cap = parseFloat(stratMeta.capital || capital) || 10000;
+        const qty = parseFloat(stratMeta.quantity || quantity) || 0.01;
+        const sym = stratMeta.symbol || symbol;
+        const intv = stratMeta.interval || interval;
+        const fromD = stratMeta.fromDate || fromDate;
+        const toD = stratMeta.toDate || toDate;
+
         try {
             const res = await strategyStudioApi.runBacktestById({
-                strategy_id: stratMeta.strategy_id
+                strategy_id: stratMeta.strategy_id,
+                symbol: sym,
+                stock_name: [sym],
+                interval: intv,
+                from_date: fromD,
+                to_date: toD,
+                inital_capital: cap,
+                capital: cap,
+                quantity: qty,
             });
 
             if (res && res.success && res.data) {
                 const stockRes = Array.isArray(res.data) ? res.data[0] : res.data;
-                const cap = parseFloat(stratMeta.capital || capital) || 10000;
-                const qty = parseFloat(stratMeta.quantity || quantity) || 0.01;
                 const trips = parseRoundTrips(stockRes, cap, qty);
 
                 setResults(stockRes);
                 setRoundTrips(trips);
                 const execParams = {
-                    symbol: stratMeta.symbol || symbol,
-                    interval: stratMeta.interval || interval,
+                    symbol: sym,
+                    interval: intv,
                     capital: cap,
                     quantity: qty,
-                    fromDate: stratMeta.fromDate || fromDate,
-                    toDate: stratMeta.toDate || toDate
+                    fromDate: fromD,
+                    toDate: toD
                 };
                 setExecutedParams(execParams);
 
                 // Sync header toolbar values if returned in strategy response
                 if (res.strategy) {
                     const s = res.strategy;
-                    const syncedSym = s.symbol || s.stock_name ? normalizeSymbol(s.symbol || s.stock_name) : (stratMeta.symbol || symbol);
-                    const syncedIntv = s.interval || s.timeframe ? normalizeInterval(s.interval || s.timeframe) : (stratMeta.interval || interval);
-                    const syncedCap = s.inital_capital || s.initial_capital || s.capital ? Number(s.inital_capital || s.initial_capital || s.capital) : cap;
-                    const syncedQty = s.quantity || s.lots ? parseFloat(s.quantity || s.lots) : qty;
-                    const syncedFrom = s.from_date || stratMeta.fromDate || fromDate;
-                    const syncedTo = s.to_date || stratMeta.toDate || toDate;
-
-                    if (s.name || s.strategy_name || s.title) setStrategyName(s.name || s.strategy_name || s.title);
-                    if (s.symbol || s.stock_name) setSymbol(syncedSym);
-                    if (s.interval || s.timeframe) setInterval(syncedIntv);
-                    if (s.inital_capital || s.initial_capital || s.capital) setCapital(syncedCap);
-                    if (s.quantity || s.lots) setQuantity(syncedQty);
-                    if (s.from_date) setFromDate(syncedFrom);
-                    if (s.to_date) setToDate(syncedTo);
-
-                    execParams.symbol = syncedSym;
-                    execParams.interval = syncedIntv;
-                    execParams.capital = syncedCap;
-                    execParams.quantity = syncedQty;
-                    execParams.fromDate = syncedFrom;
-                    execParams.toDate = syncedTo;
-                    setExecutedParams({ ...execParams });
+                    if (s.name || s.strategy_name || s.title) {
+                        setStrategyName(s.name || s.strategy_name || s.title);
+                    }
                 }
 
-                // Cache successful response to sessionStorage so refresh reuses previous data
-                try {
-                    if (typeof window !== 'undefined' && stratMeta.strategy_id) {
-                        const cacheData = {
-                            strategy_id: stratMeta.strategy_id,
-                            source: stratMeta.source,
-                            strategyName: stratMeta.name || strategyName || res.strategy?.name || res.strategy?.strategy_name || '',
-                            results: stockRes,
-                            roundTrips: trips,
-                            executedParams: execParams,
-                            strategy: res.strategy || null,
-                            symbol: execParams.symbol,
-                            interval: execParams.interval,
-                            capital: execParams.capital,
-                            quantity: execParams.quantity,
-                            fromDate: execParams.fromDate,
-                            toDate: execParams.toDate,
-                            timestamp: Date.now()
-                        };
-                        sessionStorage.setItem(`backtest_result_${stratMeta.strategy_id}`, JSON.stringify(cacheData));
-                    }
-                } catch (_) {}
+                // Cache successful response to storage so refresh and tab switch reuse previous data
+                saveBacktestResponse({
+                    strategy_id: stratMeta.strategy_id,
+                    source: stratMeta.source || strategyOrigin,
+                    strategyName: stratMeta.name || strategyName || res.strategy?.name || res.strategy?.strategy_name || '',
+                    activeStrategyInfo: stratMeta,
+                    results: stockRes,
+                    roundTrips: trips,
+                    executedParams: execParams,
+                    strategy: res.strategy || null,
+                    symbol: sym,
+                    interval: intv,
+                    capital: cap,
+                    quantity: qty,
+                    fromDate: fromD,
+                    toDate: toD
+                });
 
                 handleToast('Backtest simulation complete!');
             } else {
@@ -186,7 +216,7 @@ export default function BacktestPage() {
         } finally {
             setSimulationLoading(false);
         }
-    }, [symbol, interval, capital, quantity, fromDate, toDate, strategyName, handleToast, handleErrorToast]);
+    }, [symbol, interval, capital, quantity, fromDate, toDate, strategyName, strategyOrigin, handleToast, handleErrorToast]);
 
     /**
      * Check incoming strategy payload from sessionStorage or query params on load
@@ -225,12 +255,12 @@ export default function BacktestPage() {
 
         if (stratId) {
             hasInitiatedRun.current = true;
-            const sym = normalizeSymbol(pendingData?.symbol || searchParams?.get('symbol') || 'XAUUSD');
-            const tf = normalizeInterval(pendingData?.interval || pendingData?.timeframe || searchParams?.get('interval') || '15min');
-            const cap = Number(pendingData?.capital || searchParams?.get('capital')) || 10000;
-            const qty = parseFloat(pendingData?.quantity || pendingData?.lots || searchParams?.get('quantity')) || 0.01;
-            const fromD = pendingData?.from_date || pendingData?.fromDate || searchParams?.get('from_date');
-            const toD = pendingData?.to_date || pendingData?.toDate || searchParams?.get('to_date');
+            const sym = normalizeSymbol(pendingData?.symbol || searchParams?.get('symbol') || symbol);
+            const tf = normalizeInterval(pendingData?.interval || pendingData?.timeframe || searchParams?.get('interval') || interval);
+            const cap = Number(pendingData?.capital || searchParams?.get('capital')) || capital;
+            const qty = parseFloat(pendingData?.quantity || pendingData?.lots || searchParams?.get('quantity')) || quantity;
+            const fromD = pendingData?.from_date || pendingData?.fromDate || searchParams?.get('from_date') || fromDate;
+            const toD = pendingData?.to_date || pendingData?.toDate || searchParams?.get('to_date') || toDate;
 
             setSymbol(sym);
             setInterval(tf);
@@ -253,43 +283,58 @@ export default function BacktestPage() {
             };
             setActiveStrategyInfo(stratMeta);
 
-            // Check if we already have cached one-time data from a previous run for this strategy
-            let cachedResult = null;
-            try {
-                if (typeof window !== 'undefined') {
-                    const cachedRaw = sessionStorage.getItem(`backtest_result_${stratId}`);
-                    if (cachedRaw) {
-                        cachedResult = JSON.parse(cachedRaw);
-                    }
-                }
-            } catch (_) {}
+            // Check if we already have cached data from a previous run for this strategy
+            const cachedResult = loadBacktestResponse(stratId);
 
             if (cachedResult && cachedResult.results) {
                 // If previous response exists, load it immediately without re-running backtest API
-                setResults(cachedResult.results);
-                setRoundTrips(cachedResult.roundTrips || []);
-                setExecutedParams(cachedResult.executedParams || {
-                    symbol: cachedResult.symbol || sym,
-                    interval: cachedResult.interval || tf,
-                    capital: cachedResult.capital || cap,
-                    quantity: cachedResult.quantity || qty,
-                    fromDate: cachedResult.fromDate || fromD,
-                    toDate: cachedResult.toDate || toD
-                });
-                if (cachedResult.strategyName) setStrategyName(cachedResult.strategyName);
-                if (cachedResult.symbol) setSymbol(cachedResult.symbol);
-                if (cachedResult.interval) setInterval(cachedResult.interval);
-                if (cachedResult.capital) setCapital(cachedResult.capital);
-                if (cachedResult.quantity) setQuantity(cachedResult.quantity);
-                if (cachedResult.fromDate) setFromDate(cachedResult.fromDate);
-                if (cachedResult.toDate) setToDate(cachedResult.toDate);
-                setSimulationLoading(false);
+                applyCachedData(cachedResult);
             } else {
-                // First time run: execute POST /backtest/v1/run-by-id
+                // First time run: execute POST /backtest/v1/interactive-run
                 executeRunById(stratMeta);
             }
+        } else {
+            // No strategy ID in URL/pending data: restore latest backtest session if available
+            const cachedLatest = loadBacktestResponse();
+            if (cachedLatest && cachedLatest.results) {
+                applyCachedData(cachedLatest);
+            }
         }
-    }, [searchParams, executeRunById]);
+    }, [searchParams, executeRunById, applyCachedData, symbol, interval, capital, quantity, fromDate, toDate]);
+
+    // Preserve and sync backtest response on browser tab change and cross-tab storage events
+    useEffect(() => {
+        const handleVisibilityChange = () => {
+            if (document.visibilityState === 'visible') {
+                const stratId = searchParams?.get('strategy_id') || searchParams?.get('id') || activeStrategyInfo?.strategy_id;
+                const cached = loadBacktestResponse(stratId);
+                if (cached && cached.results && !results) {
+                    applyCachedData(cached);
+                }
+            }
+        };
+
+        const handleStorageChange = (e) => {
+            if (e.key === LATEST_BACKTEST_KEY && e.newValue) {
+                try {
+                    const updated = JSON.parse(e.newValue);
+                    if (updated && updated.results) {
+                        const stratId = searchParams?.get('strategy_id') || searchParams?.get('id') || activeStrategyInfo?.strategy_id;
+                        if (!stratId || updated.strategy_id === stratId) {
+                            applyCachedData(updated);
+                        }
+                    }
+                } catch (_) {}
+            }
+        };
+
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        window.addEventListener('storage', handleStorageChange);
+        return () => {
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+            window.removeEventListener('storage', handleStorageChange);
+        };
+    }, [searchParams, activeStrategyInfo, results, applyCachedData]);
 
     const handleBackNavigation = () => {
         if (strategyOrigin === 'my-bots' || searchParams?.get('source') === 'user_strategies') {
@@ -376,17 +421,35 @@ export default function BacktestPage() {
 
             if (res.success && res.data && (Array.isArray(res.data) ? res.data.length > 0 : !!res.data)) {
                 const stockRes = Array.isArray(res.data) ? res.data[0] : res.data;
-                setResults(stockRes);
                 const trips = parseRoundTrips(stockRes, parseFloat(capital) || 10000, parseFloat(quantity) || 0.01);
-                setRoundTrips(trips);
-                setExecutedParams({
+                const execParams = {
                     symbol: symbol || 'XAUUSD',
                     interval: interval || '15min',
                     capital: parseFloat(capital) || 10000,
                     quantity: parseFloat(quantity) || 0.01,
                     fromDate: fromDate || '2024-01-01',
                     toDate: toDate || '2024-03-01'
+                };
+                setResults(stockRes);
+                setRoundTrips(trips);
+                setExecutedParams(execParams);
+
+                saveBacktestResponse({
+                    strategy_id: null,
+                    source: strategyOrigin || 'custom',
+                    strategyName: strategyName || 'Algorithmic Strategy Backtest',
+                    activeStrategyInfo: null,
+                    results: stockRes,
+                    roundTrips: trips,
+                    executedParams: execParams,
+                    symbol: execParams.symbol,
+                    interval: execParams.interval,
+                    capital: execParams.capital,
+                    quantity: execParams.quantity,
+                    fromDate: execParams.fromDate,
+                    toDate: execParams.toDate
                 });
+
                 handleToast('Backtest simulation complete!');
             } else {
                 setResults(null);

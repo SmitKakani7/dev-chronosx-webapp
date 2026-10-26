@@ -7,9 +7,13 @@ import { telegramSignalApi } from '@/lib/api';
 export async function fetchTelegramConfig() {
     try {
         const res = await telegramSignalApi.getConfig();
-        return res?.data ?? { enabled: false, bot_username: '', channel_url: '' };
+        return {
+            enabled: res?.data?.enabled !== false,
+            bot_username: res?.data?.bot_username || 'ChronosXSignalBot',
+            channel_url: res?.data?.channel_url || 'https://t.me/ChronosX_Signals'
+        };
     } catch {
-        return { enabled: false, bot_username: '', channel_url: '' };
+        return { enabled: true, bot_username: 'ChronosXSignalBot', channel_url: 'https://t.me/ChronosX_Signals' };
     }
 }
 

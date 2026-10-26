@@ -10,6 +10,7 @@ import {
     executeNotificationRedirect,
     getNotificationRedirectUrl
 } from '@/services/notificationService';
+import Loader from '@/components/loader';
 import styles from '../profile.module.scss';
 
 export default function ProfileNotificationsTab({ userId, t, onUnreadCountChanged }) {
@@ -223,9 +224,7 @@ export default function ProfileNotificationsTab({ userId, t, onUnreadCountChange
             {/* Notifications Feed */}
             <div className={styles.notificationsFeedArea}>
                 {loading ? (
-                    <div className={styles.notificationsLoader}>
-                        <span>{t ? t('notifications.loading', 'Loading notifications...') : 'Loading notifications...'}</span>
-                    </div>
+                    <Loader centered text={t ? t('notifications.loading', 'Loading notifications...') : 'Loading notifications...'} />
                 ) : filteredNotifications.length === 0 ? (
                     <div className={styles.notificationsEmptyState}>
                         <div className={styles.emptyBellWrap}>

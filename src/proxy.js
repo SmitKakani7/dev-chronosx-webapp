@@ -89,6 +89,26 @@ const LANGUAGE_ALIASES = {
 export async function proxy(request) {
   const { pathname, searchParams } = request.nextUrl;
 
+  // Security: scrub any sensitive credentials (passwords, tokens) passed in URL query params
+  if (
+    searchParams.has("password") ||
+    searchParams.has("new_password") ||
+    searchParams.has("confirm_password") ||
+    searchParams.has("confirmPassword") ||
+    searchParams.has("pwd") ||
+    searchParams.has("pass")
+  ) {
+    const cleanUrl = new URL(request.url);
+    cleanUrl.searchParams.delete("password");
+    cleanUrl.searchParams.delete("new_password");
+    cleanUrl.searchParams.delete("confirm_password");
+    cleanUrl.searchParams.delete("confirmPassword");
+    cleanUrl.searchParams.delete("pwd");
+    cleanUrl.searchParams.delete("pass");
+    cleanUrl.searchParams.delete("email");
+    return NextResponse.redirect(cleanUrl);
+  }
+
   // Early bypass for static PWA assets, service worker, manifest, and robots
   if (
     pathname === "/sw.js" ||

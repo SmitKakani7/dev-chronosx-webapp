@@ -276,7 +276,15 @@ export default function BrokerPage({ isPublic = false }) {
                             </button>
                         </div>
 
-                        <form onSubmit={handleModalSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                        <form
+                            method="post"
+                            action="javascript:void(0);"
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                handleModalSubmit(e);
+                            }}
+                            style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}
+                        >
                             <div className={styles.connectFormGroup}>
                                 <label>{t('broker.serverLabel', 'Broker Server')}</label>
                                 <input

@@ -3,9 +3,26 @@
 import React from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 
-function formatVal(val, decimals = 2) {
-    if (val == null || isNaN(Number(val))) return '—';
-    return Number(val).toFixed(decimals);
+function formatStatValue(it) {
+    if (it.val == null || isNaN(Number(it.val))) return '—';
+    const num = Number(it.val);
+    const d = it.d ?? 2;
+    if (it.isCurrency) {
+        if (it.forcePos) return `+$${Math.abs(num).toFixed(d)}`;
+        if (it.forceNeg) return `-$${Math.abs(num).toFixed(d)}`;
+        if (num > 0) return `+$${num.toFixed(d)}`;
+        if (num < 0) return `-$${Math.abs(num).toFixed(d)}`;
+        return `$${num.toFixed(d)}`;
+    }
+    if (it.isPercent) {
+        if (it.isPnl) {
+            if (num > 0) return `+${num.toFixed(d)}%`;
+            if (num < 0) return `-${Math.abs(num).toFixed(d)}%`;
+            return `${num.toFixed(d)}%`;
+        }
+        return `${num.toFixed(d)}%`;
+    }
+    return num.toFixed(d);
 }
 
 export default function StrategyBacktestCard({ result }) {
@@ -36,16 +53,16 @@ export default function StrategyBacktestCard({ result }) {
     const st = result.stats || {};
     const items = [
         { label: 'Trades', val: result.total_trades, d: 0 },
-        { label: 'Win rate %', val: result.win_rate, d: 2 },
-        { label: 'Net PnL $', val: result.pnl, d: 2, isPnl: true },
-        { label: 'Return %', val: result.pnl_percentage, d: 2, isPnl: true },
-        { label: 'Profit factor', val: result.profit_factor, d: 2 },
-        { label: 'Max DD %', val: result.max_drawdown_percentage, d: 2 },
+        { label: 'Win Rate', val: result.win_rate, d: 2, isPercent: true },
+        { label: 'Net PnL', val: result.pnl, d: 2, isCurrency: true, isPnl: true },
+        { label: 'Return', val: result.pnl_percentage, d: 2, isPercent: true, isPnl: true },
+        { label: 'Profit Factor', val: result.profit_factor, d: 2 },
+        { label: 'Max DD', val: result.max_drawdown_percentage, d: 2, isPercent: true },
         { label: 'Wins', val: result.wins, d: 0 },
         { label: 'Losses', val: result.losses, d: 0 },
-        { label: 'Expectancy $', val: st.expectancy, d: 2 },
-        { label: 'Avg win $', val: st.avg_win, d: 2 },
-        { label: 'Avg loss $', val: st.avg_loss, d: 2 },
+        { label: 'Expectancy', val: st.expectancy, d: 2, isCurrency: true, isPnl: true },
+        { label: 'Avg Win', val: st.avg_win, d: 2, isCurrency: true, forcePos: true },
+        { label: 'Avg Loss', val: st.avg_loss, d: 2, isCurrency: true, forceNeg: true },
         { label: 'Sharpe', val: st.sharpe_ratio, d: 2 },
     ];
 
@@ -69,10 +86,10 @@ export default function StrategyBacktestCard({ result }) {
             <div className={styles.statsGrid}>
                 {items.map((it, idx) => {
                     const num = Number(it.val);
-                    const pnlClass = it.isPnl ? getPnlClass(num) : '';
+                    const pnlClass = it.isPnl ? getPnlClass(num) : (it.forcePos ? styles.pos : (it.forceNeg ? styles.neg : ''));
                     return (
                         <div key={idx} className={styles.statItem}>
-                            <b className={pnlClass}>{formatVal(it.val, it.d)}</b>
+                            <b className={pnlClass}>{formatStatValue(it)}</b>
                             <span>{it.label}</span>
                         </div>
                     );
@@ -91,7 +108,7 @@ export default function StrategyBacktestCard({ result }) {
                             <th>Exit</th>
                             <th>Exit Px</th>
                             <th>Reason</th>
-                            <th>PnL $</th>
+                            <th>PnL</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -108,7 +125,7 @@ export default function StrategyBacktestCard({ result }) {
                                         <td>{p.exit_price ?? '—'}</td>
                                         <td>{p.exit_trigger || p.status || '—'}</td>
                                         <td className={getPnlClass(pnlNum)}>
-                                            {formatVal(p.pnl, 2)}
+                                            {pnlNum > 0 ? `+$${pnlNum.toFixed(2)}` : (pnlNum < 0 ? `-$${Math.abs(pnlNum).toFixed(2)}` : `$${pnlNum.toFixed(2)}`)}
                                         </td>
                                     </tr>
                                 );

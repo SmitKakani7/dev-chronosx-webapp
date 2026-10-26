@@ -201,10 +201,15 @@
 }
 
 .tpPillCard {
-    background: #e2ebf3;
-    border: 1px solid var(--tp-card-border);
-    padding: 10px;
+    background: var(--tp-card-bg, rgba(0, 0, 0, 0.35));
+    border: 1px solid var(--tp-card-border, rgba(24, 201, 139, 0.18));
+    padding: 10px 14px;
     border-radius: 8px;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: rgba(24, 201, 139, 0.35);
+    }
 
     .tpPillTop {
         display: flex;

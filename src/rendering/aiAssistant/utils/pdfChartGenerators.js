@@ -36,7 +36,7 @@ export function renderRadarSvgHtml(symbol, visualData, sourceDomElement = null, 
     const pOver = `${cx - (sOver / 100) * maxR},${cy}`;
 
     return `
-    <div class="pdfBlock pdfSectionCard" style="background: #FFFFFF !important; border: 1.5px solid #E2E8F0 !important; border-radius: 8px; padding: 12px 16px; margin: 12px 0; text-align: center; page-break-inside: avoid !important; break-inside: avoid !important; color: #0F172A !important; box-sizing: border-box; width: 100%;">
+    <div class="pdfBlock pdfSectionCard" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; margin: 12px 0; text-align: center; page-break-inside: avoid; break-inside: avoid; color: #0F172A; box-sizing: border-box; width: 100%;">
         <div style="font-size: 11px; font-weight: 800; color: #0F172A; text-transform: uppercase; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px;">
             <span>Market Sentiment: <strong style="color: #059669;">${cleanSym}</strong></span>
             <span style="background: #ECFDF5; border: 1px solid #10B981; color: #065F46; font-size: 8.5px; font-weight: 800; padding: 2px 7px; border-radius: 4px;">QUANT AUDIT</span>
@@ -215,7 +215,7 @@ export function renderCandlestickSvgHtml(symbol, visualData, sourceDomElement = 
     }
 
     return `
-    <div class="pdfBlock pdfSectionCard" style="background: #FFFFFF !important; border: 1.5px solid #E2E8F0 !important; border-radius: 8px; padding: 12px 16px; margin: 12px 0; page-break-inside: avoid !important; break-inside: avoid !important; color: #0F172A !important; box-sizing: border-box; width: 100%;">
+    <div class="pdfBlock pdfSectionCard" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; margin: 12px 0; page-break-inside: avoid; break-inside: avoid; color: #0F172A; box-sizing: border-box; width: 100%;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px;">
             <div>
                 <span style="font-size: 13px; font-weight: 800; color: #0F172A; letter-spacing: 0.3px;">${cleanSym}</span>

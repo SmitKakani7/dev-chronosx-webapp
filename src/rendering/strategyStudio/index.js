@@ -13,6 +13,7 @@ import { EditPencilIcon, CloseXIcon } from './components/StudioIcons';
 import useStrategyCopilot from './hooks/useStrategyCopilot';
 import { strategyStudioApi } from './utils/strategyApi';
 import { parseRoundTrips, generateSimulatedBacktest } from './utils/backtestEngine';
+import { saveStudioSession, loadStudioSession, clearStudioSession } from './utils/sessionPersistence';
 
 export default function StrategyStudio() {
     const {
@@ -67,6 +68,48 @@ export default function StrategyStudio() {
     const [backtestRoundTrips, setBacktestRoundTrips] = useState([]);
     const [executedParams, setExecutedParams] = useState(null);
 
+    // Rehydrate persisted backtest response and parameters on mount
+    useEffect(() => {
+        const cached = loadStudioSession();
+        if (cached) {
+            if (cached.results) {
+                setBacktestResults(cached.results);
+                if (Array.isArray(cached.roundTrips)) setBacktestRoundTrips(cached.roundTrips);
+                if (cached.executedParams) setExecutedParams(cached.executedParams);
+                if (cached.isBacktestPanelOpen !== undefined) {
+                    setIsBacktestPanelOpen(Boolean(cached.isBacktestPanelOpen));
+                } else {
+                    setIsBacktestPanelOpen(true);
+                }
+            }
+            if (cached.symbol) setSymbol(cached.symbol);
+            if (cached.interval) setInterval(cached.interval);
+            if (cached.capital) setCapital(cached.capital);
+            if (cached.quantity) setQuantity(cached.quantity);
+            if (cached.fromDate) setFromDate(cached.fromDate);
+            if (cached.toDate) setToDate(cached.toDate);
+        }
+    }, []);
+
+    // Rehydrate on browser tab change / visibility change if discarded
+    useEffect(() => {
+        const handleVisibilityChange = () => {
+            if (document.visibilityState === 'visible' && !backtestResults) {
+                const cached = loadStudioSession();
+                if (cached?.results) {
+                    setBacktestResults(cached.results);
+                    if (Array.isArray(cached.roundTrips)) setBacktestRoundTrips(cached.roundTrips);
+                    if (cached.executedParams) setExecutedParams(cached.executedParams);
+                    if (cached.isBacktestPanelOpen !== undefined) {
+                        setIsBacktestPanelOpen(Boolean(cached.isBacktestPanelOpen));
+                    }
+                }
+            }
+        };
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+    }, [backtestResults]);
+
     // Sync parameters from configured strategy if present
     useEffect(() => {
         if (resp?.strategy) {
@@ -100,6 +143,7 @@ export default function StrategyStudio() {
     }, []);
 
     const handleNewChatAction = useCallback(() => {
+        clearStudioSession();
         setIsBacktestPanelOpen(false);
         setIsEditingForm(false);
         setBacktestResults(null);
@@ -270,9 +314,23 @@ export default function StrategyStudio() {
             }
 
             const trips = parseRoundTrips(resData, cap, qty);
+            const execParams = {
+                symbol: sym,
+                interval: intv,
+                capital: cap,
+                quantity: qty,
+                fromDate: from,
+                toDate: to
+            };
             setBacktestResults(resData);
             setBacktestRoundTrips(trips);
-            setExecutedParams({
+            setExecutedParams(execParams);
+            saveStudioSession({
+                sessionId,
+                results: resData,
+                roundTrips: trips,
+                executedParams: execParams,
+                isBacktestPanelOpen: true,
                 symbol: sym,
                 interval: intv,
                 capital: cap,
@@ -289,8 +347,30 @@ export default function StrategyStudio() {
                 quantity: qty,
             });
             const trips = parseRoundTrips(fallbackSim, cap, qty);
+            const execParams = {
+                symbol: sym,
+                interval: intv,
+                capital: cap,
+                quantity: qty,
+                fromDate: from,
+                toDate: to
+            };
             setBacktestResults(fallbackSim);
             setBacktestRoundTrips(trips);
+            setExecutedParams(execParams);
+            saveStudioSession({
+                sessionId,
+                results: fallbackSim,
+                roundTrips: trips,
+                executedParams: execParams,
+                isBacktestPanelOpen: true,
+                symbol: sym,
+                interval: intv,
+                capital: cap,
+                quantity: qty,
+                fromDate: from,
+                toDate: to
+            });
         } finally {
             setSimulationLoading(false);
         }
@@ -357,7 +437,22 @@ export default function StrategyStudio() {
                             setQuantity={setQuantity}
                             onRunBacktest={() => handleExecuteBacktest()}
                             loading={simulationLoading}
-                            onClose={() => setIsBacktestPanelOpen(false)}
+                            onClose={() => {
+                                setIsBacktestPanelOpen(false);
+                                saveStudioSession({
+                                    sessionId,
+                                    results: backtestResults,
+                                    roundTrips: backtestRoundTrips,
+                                    executedParams,
+                                    isBacktestPanelOpen: false,
+                                    symbol,
+                                    interval,
+                                    capital,
+                                    quantity,
+                                    fromDate,
+                                    toDate
+                                });
+                            }}
                         />
 
                         {/* Right Panel Main Content Area */}
@@ -401,7 +496,7 @@ export default function StrategyStudio() {
                                     <EditPencilIcon size={16} color="#18c98b" />
                                 </div>
                                 <div>
-                                    <div className={styles.title}>Modify Strategy Form</div>
+                                    <div className={styles.title}>Modify Strategy</div>
                                     <div className={styles.statusPillSmall}>
                                         <span className={styles.statusDot} />
                                         <span>{resp?.strategy?.strategy_name || 'Dynamic Strategy Configuration'}</span>

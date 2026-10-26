@@ -44,10 +44,10 @@
             box-shadow: 0 0 10px rgba(2, 132, 199, 0.18);
         }
         .darkLogo {
-            display: block !important;
+            display: block;
         }
         .lightLogo {
-            display: none !important;
+            display: none;
         }
     }
 }
@@ -57,23 +57,23 @@
     inset: 0;
     border-radius: 50%;
     border-style: solid;
-    border-color: rgba(24, 201, 139, 0.16);
+    border-color: rgba(24, 201, 139, 0.15);
     border-top-color: #18C98B;
     border-right-color: #18C98B;
-    animation: spinClockwise 0.85s linear infinite;
+    animation: spinClockwise 0.88s linear infinite;
     box-shadow: 0 0 16px rgba(24, 201, 139, 0.35);
     box-sizing: border-box;
 }
 
 .innerRing {
     position: absolute;
-    inset: 22%;
+    inset: 19%;
     border-radius: 50%;
     border-style: solid;
     border-color: rgba(0, 242, 254, 0.12);
     border-bottom-color: #00F2FE;
     border-left-color: #00F2FE;
-    animation: spinCounterClockwise 0.7s linear infinite;
+    animation: spinCounterClockwise 0.72s linear infinite;
     box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
     box-sizing: border-box;
 }
@@ -89,9 +89,9 @@
 }
 
 .logoImg {
-    width: 50%;
+    width: 32%;
     height: auto;
-    max-height: 50%;
+    max-height: 32%;
     object-fit: contain;
     display: block;
     user-select: none;
@@ -108,35 +108,43 @@
 }
 
 .sm {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     .outerRing { border-width: 2px; }
     .innerRing { border-width: 1.5px; }
-    .logoImg { width: 52%; max-height: 52%; }
+    .logoImg { width: 32%; max-height: 32%; }
 }
 
 .md {
-    width: 32px;
-    height: 32px;
+    width: 38px;
+    height: 38px;
     .outerRing { border-width: 2.5px; }
     .innerRing { border-width: 2px; }
-    .logoImg { width: 50%; max-height: 50%; }
+    .logoImg { width: 32%; max-height: 32%; }
 }
 
 .lg {
-    width: 48px;
-    height: 48px;
-    .outerRing { border-width: 3.5px; }
-    .innerRing { border-width: 2.5px; }
-    .logoImg { width: 50%; max-height: 50%; }
+    width: 52px;
+    height: 52px;
+    .outerRing { border-width: 3px; }
+    .innerRing { border-width: 2.4px; }
+    .logoImg { width: 32%; max-height: 32%; }
 }
 
 .xl {
-    width: 64px;
-    height: 64px;
+    width: 68px;
+    height: 68px;
+    .outerRing { border-width: 3.5px; }
+    .innerRing { border-width: 2.8px; }
+    .logoImg { width: 32%; max-height: 32%; }
+}
+
+.size2xl {
+    width: 88px;
+    height: 88px;
     .outerRing { border-width: 4px; }
-    .innerRing { border-width: 3px; }
-    .logoImg { width: 50%; max-height: 50%; }
+    .innerRing { border-width: 3.2px; }
+    .logoImg { width: 32%; max-height: 32%; }
 }
 
 .centered {
@@ -144,6 +152,27 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 200px;
-    padding: 40px 0;
+    min-height: 180px;
+    padding: 32px 0;
+}
+
+.loaderWithText {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.loaderText {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.2px;
+
+    :global(html.light) &,
+    :global(body.light) &,
+    :global([data-theme='light']) & {
+        color: #475569;
+    }
 }

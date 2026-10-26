@@ -7,11 +7,11 @@
   :global(*) ,
   :global(*::before) ,
   :global(*::after) {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    transition-delay: 0.01ms;
+    scroll-behavior: auto;
   }
 
   /* Disable specific heavy animations */
@@ -27,37 +27,37 @@
   :global(.floatingCurve2),
   :global(.pointerSpotlight),
   :global(.cyberGridBackground) {
-    animation: none !important;
-    transition: none !important;
+    animation: none;
+    transition: none;
   }
 
   /* Disable Lenis smooth scroll */
   :global(html.lenis),
   :global(html.lenis body) {
     height: auto;
-    scroll-behavior: auto !important;
+    scroll-behavior: auto;
   }
 
   :global(.lenis.lenis-smooth) {
-    scroll-behavior: auto !important;
+    scroll-behavior: auto;
   }
 
   /* Disable pointer glow animations */
   :global(.pointerGlow) {
-    transition: none !important;
+    transition: none;
   }
 
   /* Reduce blur filters for performance */
   :global([style*="filter: blur"]),
   :global([style*="filter:blur"]) {
-    filter: none !important;
+    filter: none;
   }
 
   /* Disable SVG SMIL animations */
   :global(svg *|animate),
   :global(svg *|animateTransform),
   :global(svg *|animateMotion) {
-    display: none !important;
+    display: none;
   }
 }
 
@@ -106,8 +106,8 @@
 :global(.no-animations *) ,
 :global(.no-animations *::before) ,
 :global(.no-animations *::after) {
-  animation: none !important;
-  transition: none !important;
+  animation: none;
+  transition: none;
 }
 
 /* ============================================================
@@ -146,6 +146,6 @@
 
 /* This class is toggled by the useReducedMotion hook */
 :global(.reduce-motion *) {
-  animation-duration: 0.01ms !important;
-  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms;
+  transition-duration: 0.01ms;
 }

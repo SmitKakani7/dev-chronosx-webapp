@@ -250,7 +250,6 @@ export default function BacktestCandlestickChart({
     const { theme } = useTheme();
     const isDark = theme !== 'light';
     const [mounted, setMounted] = useState(false);
-    const [candleWindow, setCandleWindow] = useState('300');
 
     useEffect(() => {
         setMounted(true);
@@ -264,10 +263,9 @@ export default function BacktestCandlestickChart({
     // Slice to continuous sequential window for optimal rendering & candle width
     const visibleCandles = useMemo(() => {
         if (!candleData || candleData.length === 0) return [];
-        if (candleWindow === 'all' || candleData.length <= 200) return candleData;
-        const count = parseInt(candleWindow, 10) || 300;
-        return candleData.slice(-count);
-    }, [candleData, candleWindow]);
+        if (candleData.length <= 300) return candleData;
+        return candleData.slice(-300);
+    }, [candleData]);
 
     // Pre-index trades with parsed timestamps for lookup
     const parsedTrips = useMemo(() => {
@@ -384,21 +382,23 @@ export default function BacktestCandlestickChart({
                 autoScaleYaxis: true
             },
             toolbar: {
-                show: true,
+                show: false,
                 tools: {
-                    download: true,
-                    selection: true,
-                    zoom: true,
-                    zoomin: true,
-                    zoomout: true,
-                    pan: true,
-                    reset: true
-                },
-                autoSelected: 'zoom'
+                    download: false,
+                    selection: false,
+                    zoom: false,
+                    zoomin: false,
+                    zoomout: false,
+                    pan: false,
+                    reset: false
+                }
             },
             animations: {
                 enabled: false
             }
+        },
+        legend: {
+            show: false
         },
         theme: {
             mode: isDark ? 'dark' : 'light'
@@ -607,47 +607,6 @@ export default function BacktestCandlestickChart({
                     <h3>Market Data & Executions</h3>
                     <span className={styles.chartSubBadge}>Candlestick Chart with Entry/Exit Markers</span>
                 </div>
-
-                <div className={styles.chartLegendFilterRow}>
-                    {candleData.length > 200 && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)', borderRadius: '6px', padding: '2px 4px', marginRight: '8px' }}>
-                            {['150', '300', '500', 'all'].map((opt) => (
-                                <button
-                                    key={opt}
-                                    type="button"
-                                    onClick={() => setCandleWindow(opt)}
-                                    style={{
-                                        background: candleWindow === opt ? '#10B981' : 'transparent',
-                                        color: candleWindow === opt ? '#000000' : (isDark ? '#94A3B8' : '#64748B'),
-                                        border: 'none',
-                                        borderRadius: '4px',
-                                        padding: '2px 8px',
-                                        fontSize: '11px',
-                                        fontWeight: 600,
-                                        cursor: 'pointer',
-                                        transition: 'all 0.15s ease'
-                                    }}
-                                >
-                                    {opt === 'all' ? `All (${candleData.length})` : `${opt} bars`}
-                                </button>
-                            ))}
-                        </div>
-                    )}
-                    <div className={styles.legendItem}>
-                        <svg width="11" height="15" viewBox="0 0 24 32" fill="none" stroke="#10B981" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="12" y1="28" x2="12" y2="5" />
-                            <polyline points="4 13 12 5 20 13" />
-                        </svg>
-                        <span>Buy ({roundTrips.filter(t => (t.side || 'BUY').toUpperCase() === 'BUY').length})</span>
-                    </div>
-                    <div className={styles.legendItem}>
-                        <svg width="11" height="15" viewBox="0 0 24 32" fill="none" stroke="#EF4444" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="12" y1="4" x2="12" y2="27" />
-                            <polyline points="4 19 12 27 20 19" />
-                        </svg>
-                        <span>Sell / Exit ({roundTrips.filter(t => t.exitPrice || t.exitDate).length})</span>
-                    </div>
-                </div>
             </div>
 
             {/* ApexCharts Candlestick Stage */}
@@ -660,7 +619,7 @@ export default function BacktestCandlestickChart({
                     />
                 ) : (
                     <ReactApexChart
-                        key={`${symbol}_${interval}_${theme}_${visibleCandles.length}_${candleWindow}`}
+                        key={`${symbol}_${interval}_${theme}_${visibleCandles.length}`}
                         options={chartOptions}
                         series={series}
                         type="candlestick"

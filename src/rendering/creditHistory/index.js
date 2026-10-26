@@ -3,6 +3,7 @@ import CommonSectionHeader from '@/components/CommonSectionHeader';
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from './creditHistory.module.scss';
+import Loader from '@/components/loader';
 import { supabase } from '@/lib/supabaseClient';
 import { toast } from '@/components/toast';
 import { useLanguage } from '@/context/LanguageContext';
@@ -168,9 +169,7 @@ export default function CreditHistory({ embedMode = false }) {
                 </div>
 
                 {loading ? (
-                    <div className={styles.centered}>
-                        <div className={styles.spinner} />
-                    </div>
+                    <Loader centered size="lg" />
                 ) : creditHistory.length === 0 ? (
                     <div className={styles.emptyState}>
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(24, 201, 139, 0.4)" strokeWidth="1.5">

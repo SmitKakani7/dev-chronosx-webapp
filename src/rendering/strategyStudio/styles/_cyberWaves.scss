@@ -29,8 +29,8 @@
 
   /* Respect reduced motion */
   @media (prefers-reduced-motion: reduce) {
-    animation: none !important;
-    transition: none !important;
+    animation: none;
+    transition: none;
   }
 }
 
@@ -109,8 +109,8 @@
   /* Filter blur is kept minimal for the glow effect */
 
   @media (prefers-reduced-motion: reduce) {
-    animation: none !important;
-    opacity: 0.3 !important;
+    animation: none;
+    opacity: 0.3;
   }
 }
 
@@ -261,7 +261,7 @@
   animation-direction: alternate;
 
   @media (prefers-reduced-motion: reduce) {
-    animation: none !important;
+    animation: none;
     opacity: 0.4;
   }
 }
@@ -290,7 +290,7 @@
   animation-direction: alternate;
 
   @media (prefers-reduced-motion: reduce) {
-    animation: none !important;
+    animation: none;
     opacity: 0.2;
   }
 }
@@ -440,8 +440,8 @@
   .waveGroupBottom,
   .floatingCurve1,
   .floatingCurve2 {
-    animation: none !important;
-    opacity: 0.3 !important;
-    transition: none !important;
+    animation: none;
+    opacity: 0.3;
+    transition: none;
   }
 }

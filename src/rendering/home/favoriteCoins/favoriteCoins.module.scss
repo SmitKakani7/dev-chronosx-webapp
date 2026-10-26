@@ -40,6 +40,14 @@
 
       .priceText {
         color: #0F172A;
+
+        &.flashUp {
+          color: #34D399;
+        }
+
+        &.flashDown {
+          color: #F87171;
+        }
       }
 
       .signalPill {
@@ -373,12 +381,12 @@
             transition: color 0.25s ease, text-shadow 0.25s ease;
 
             &.flashUp {
-              color: #34D399 !important;
+              color: #34D399;
               text-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
             }
 
             &.flashDown {
-              color: #F87171 !important;
+              color: #F87171;
               text-shadow: 0 0 10px rgba(248, 113, 113, 0.7);
             }
           }

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import styles from './neweraCreditsModal.module.scss';
+import Loader from '@/components/loader';
 import Input from '@/components/input';
 import { neweraApi } from '@/lib/api';
 import { toast } from '@/components/toast';
@@ -390,7 +391,7 @@ export default function NeweraCreditsModal({ userId, onClose, onSuccess }) {
                     {/* While checking database status, render Loading view */}
                     {loading ? (
                         <div className={styles.loadingContainer}>
-                            <div className={styles.spinnerLarge}></div>
+                            <Loader size="xl" />
                             <p {...getBidiProps(t('neweraModal.loadingDetails', 'Loading account details...'))}>
                                 {t('neweraModal.loadingDetails', 'Loading account details...')}
                             </p>

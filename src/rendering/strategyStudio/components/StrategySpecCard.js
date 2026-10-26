@@ -112,10 +112,10 @@ export default function StrategySpecCard({
                         className={styles.btnGhostAction}
                         style={{ padding: '7px 14px', fontSize: '12.5px' }}
                         onClick={() => onOpenModifyForm?.()}
-                        title="Open strategy modification form side-by-side with chat"
+                        title="Open strategy modification side-by-side with chat"
                     >
                         <EditPencilIcon size={14} color="currentColor" />
-                        <span>{isFormOpen ? 'Modify Form (Active)' : 'Modify Strategy Form'}</span>
+                        <span>{isFormOpen ? 'Modify Strategy (Active)' : 'Modify Strategy'}</span>
                     </button>
 
                     <button

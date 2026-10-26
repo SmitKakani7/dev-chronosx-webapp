@@ -29,8 +29,8 @@
                     radial-gradient(ellipse 35% 85% at 100% 50%, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.06) 50%, transparent 75%),
                     #121514;
     --neutral-hero-bg: #121514;
-    --tp-card-bg: rgba(24, 201, 139, 0.06);
-    --tp-card-border: transparent;
+    --tp-card-bg: rgba(0, 0, 0, 0.35);
+    --tp-card-border: rgba(24, 201, 139, 0.18);
 
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
@@ -59,8 +59,8 @@
         --bull-hero-bg: #FFFFFF;
         --bear-hero-bg: #FFFFFF;
         --neutral-hero-bg: #FFFFFF;
-        --tp-card-bg: #F1F5F9;
-        --tp-card-border: transparent;
+        --tp-card-bg: #FFFFFF;
+        --tp-card-border: rgba(16, 185, 129, 0.25);
     }
 
     :global(.pdfExportLight) &,
