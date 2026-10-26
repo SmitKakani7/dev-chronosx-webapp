@@ -14,6 +14,7 @@ import { WarningIcon, ChatIcon, AnalyticsIcon, DownloadIcon } from '@/icons/visi
 import { formatTechnicalProse, isTechnicalJsonPayload } from '@/utils/formatTechnicalProse';
 import { exportAssistantMessageToPdf } from '../utils/exportAssistantPdf';
 import { InteractiveErrorBubble, InteractiveErrorModal, categorizeChatError } from '@/components/interactiveError';
+import { TranslateResponseButton, TRANSLATE_OPTIONS } from '@/components/translateButton';
 import styles from '../aiAssistant.module.scss';
 
 const getAnalyzingPhrases = (t) => [
@@ -40,8 +41,16 @@ const ChatMessageList = React.memo(function ChatMessageList({
     handleRetryMessage
 }) {
     const [selectedModalError, setSelectedModalError] = React.useState(null);
+    const [messageTranslations, setMessageTranslations] = React.useState({});
     const [phraseIndex, setPhraseIndex] = React.useState(0);
     const analyzingPhrases = React.useMemo(() => getAnalyzingPhrases(t), [t]);
+
+    const handleMessageTranslated = React.useCallback((key, text, lang, isTranslated) => {
+        setMessageTranslations((prev) => ({
+            ...prev,
+            [key]: { text, lang, isTranslated }
+        }));
+    }, []);
 
     React.useEffect(() => {
         if (!pendingRequest) {
@@ -182,18 +191,29 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                     );
 
                                     if (sections && isVisionAnalysis) {
+                                        const originalVisionText = contentText || sections.overall_summary || '';
+                                        const visionTranslation = messageTranslations[msg.id || `msg_${index}`];
+                                        const displayVisionText = visionTranslation?.isTranslated && visionTranslation.text
+                                            ? visionTranslation.text
+                                            : (contentText || sections.overall_summary);
+
                                         return (
                                             <>
+                                                {visionTranslation?.isTranslated && (
+                                                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '11px', color: '#18c98b', marginBottom: 8, background: 'rgba(24, 201, 139, 0.1)', padding: '2px 8px', borderRadius: 4, border: '1px solid rgba(24, 201, 139, 0.25)' }}>
+                                                        <span>🌐 Translated to {TRANSLATE_OPTIONS.find((o) => o.code === visionTranslation.lang)?.native || visionTranslation.lang}</span>
+                                                    </div>
+                                                )}
                                                 <VisionAnalysisAccordions
                                                     data={sections}
                                                     chartSections={sections}
-                                                    textSummary={contentText || sections.overall_summary}
+                                                    textSummary={displayVisionText}
                                                     imageWarning={msg.image_warning}
                                                     disclaimerHeader={disclaimerHeader}
                                                     disclaimerFooter={disclaimerFooter}
                                                 />
-                                                {/* DOWNLOAD OPTION FOR VISION ANALYSIS */}
-                                                <div className={styles.downloadReportRow} style={{ marginTop: 10 }}>
+                                                {/* DOWNLOAD & TRANSLATE OPTION FOR VISION ANALYSIS */}
+                                                <div className={styles.downloadReportRow} style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                                                     <button
                                                         type="button"
                                                         onClick={(e) => exportAssistantMessageToPdf(enrichedMsg, selectedPair, e.currentTarget.closest('.' + styles.chatMessageBubble) || e.currentTarget.closest('.' + styles.analysisCenterCard))}
@@ -203,15 +223,42 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                         <DownloadIcon size={14} />
                                                         <span style={{ color: '#FFFFFF' }}>Download Full Report (PDF)</span>
                                                     </button>
+                                                    <TranslateResponseButton
+                                                        originalText={originalVisionText}
+                                                        isTranslated={visionTranslation?.isTranslated}
+                                                        activeLang={visionTranslation?.lang}
+                                                        onTranslated={(translatedText, langCode, isTranslated) => {
+                                                            handleMessageTranslated(msg.id || `msg_${index}`, translatedText, langCode, isTranslated);
+                                                        }}
+                                                    />
                                                 </div>
                                             </>
                                         );
                                     }
 
-                                    const displayContent = contentText || (typeof msg.content === 'string' && msg.content.trim().startsWith('{') ? formatTechnicalProse(msg.content, msg.detected_pair || selectedPair) : (msg.content || ''));
+                                    const baseDisplayContent = contentText || (typeof msg.content === 'string' && msg.content.trim().startsWith('{') ? formatTechnicalProse(msg.content, msg.detected_pair || selectedPair) : (msg.content || ''));
+                                    const currentMsgKey = msg.id || `msg_${index}`;
+                                    const currentTranslation = messageTranslations[currentMsgKey];
+
+                                    const displayContent = currentTranslation?.isTranslated && currentTranslation.text
+                                        ? currentTranslation.text
+                                        : baseDisplayContent;
+
+                                    const deepAnalysisReport = currentTranslation?.isTranslated && currentTranslation.text
+                                        ? currentTranslation.text
+                                        : msg.fullReport;
+
+                                    const isCurrentRTL = currentTranslation?.isTranslated && (currentTranslation.lang === 'ar' || currentTranslation.lang === 'ary');
 
                                     return (
-                                        <>
+                                        <div dir={isCurrentRTL ? 'rtl' : undefined} style={isCurrentRTL ? { textAlign: 'right' } : undefined}>
+                                            {/* Translated Badge Indicator */}
+                                            {currentTranslation?.isTranslated && (
+                                                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '11px', color: '#18c98b', marginBottom: 8, background: 'rgba(24, 201, 139, 0.1)', padding: '2px 8px', borderRadius: 4, border: '1px solid rgba(24, 201, 139, 0.25)' }}>
+                                                    <span>🌐 Translated to {TRANSLATE_OPTIONS.find((o) => o.code === currentTranslation.lang)?.native || currentTranslation.lang}</span>
+                                                </div>
+                                            )}
+
                                             {/* 1. Disclaimer Banner if present on plain message */}
                                             {disclaimerHeader && (
                                                 <div className={styles.visionWarningCard} style={{ marginBottom: 12 }}>
@@ -239,15 +286,15 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                         </div>
 
                                                         <RenderMarkdownWithWidgets
-                                                            content={msg.fullReport}
+                                                            content={deepAnalysisReport}
                                                             visualData={msg.visualData}
                                                             defaultSymbol={msg.detected_pair || selectedPair}
                                                             isStreaming={Boolean(msg.isNewlyGenerated)}
                                                             onComplete={() => { msg.isNewlyGenerated = false; }}
                                                         />
 
-                                                        {/* DOWNLOAD REPORT BUTTON */}
-                                                        <div className={styles.downloadReportRow}>
+                                                        {/* DOWNLOAD & TRANSLATE REPORT BUTTONS */}
+                                                        <div className={styles.downloadReportRow} style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                                                             <button
                                                                 type="button"
                                                                 onClick={(e) => exportAssistantMessageToPdf(enrichedMsg, selectedPair, e.currentTarget.closest('.' + styles.chatMessageBubble) || e.currentTarget.closest('.' + styles.analysisCenterCard))}
@@ -257,6 +304,14 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                 <DownloadIcon size={15} />
                                                                 <span style={{ color: '#FFFFFF' }}>{t ? t('aiAssistant.downloadFullReportPdf', 'Download Full Report (PDF)') : 'Download Full Report (PDF)'}</span>
                                                             </button>
+                                                            <TranslateResponseButton
+                                                                originalText={msg.fullReport}
+                                                                isTranslated={currentTranslation?.isTranslated}
+                                                                activeLang={currentTranslation?.lang}
+                                                                onTranslated={(translatedText, langCode, isTranslated) => {
+                                                                    handleMessageTranslated(currentMsgKey, translatedText, langCode, isTranslated);
+                                                                }}
+                                                            />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -269,9 +324,9 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                         isStreaming={Boolean(msg.isNewlyGenerated)}
                                                         onComplete={() => { msg.isNewlyGenerated = false; }}
                                                     />
-                                                    {/* DOWNLOAD OPTION FOR STANDARD CHAT RESPONSES */}
+                                                    {/* DOWNLOAD & TRANSLATE OPTIONS FOR STANDARD CHAT RESPONSES */}
                                                     {displayContent && (
-                                                        <div className={styles.downloadReportRow} style={{ marginTop: 8 }}>
+                                                        <div className={styles.downloadReportRow} style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                                                             <button
                                                                 type="button"
                                                                 onClick={(e) => exportAssistantMessageToPdf(enrichedMsg, selectedPair, e.currentTarget.closest('.' + styles.chatMessageBubble) || e.currentTarget.closest('.' + styles.analysisCenterCard))}
@@ -281,6 +336,14 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                 <DownloadIcon size={13} />
                                                                 <span style={{ color: '#FFFFFF' }}>{t ? t('aiAssistant.downloadReportPdf', 'Download Report (PDF)') : 'Download Report (PDF)'}</span>
                                                             </button>
+                                                            <TranslateResponseButton
+                                                                originalText={baseDisplayContent}
+                                                                isTranslated={currentTranslation?.isTranslated}
+                                                                activeLang={currentTranslation?.lang}
+                                                                onTranslated={(translatedText, langCode, isTranslated) => {
+                                                                    handleMessageTranslated(currentMsgKey, translatedText, langCode, isTranslated);
+                                                                }}
+                                                            />
                                                         </div>
                                                     )}
                                                 </>
@@ -300,7 +363,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                             {msg.response_format === "interactive_clarification" && (
                                                 <ClarificationOptionButtons onSelect={handleOptionClick} />
                                             )}
-                                        </>
+                                        </div>
                                     );
                                 })()}
 

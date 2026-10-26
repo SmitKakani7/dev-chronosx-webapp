@@ -26,6 +26,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 import { StreamingAiBubble, CircuitStrategyDivider, DynamicThinkingLoader, InteractiveErrorBubble } from './StudioChatBubbles';
 import { categorizeChatError } from '../utils/strategyApi';
+import { TranslateResponseButton } from '@/components/translateButton';
 
 const EXPLORE_TAGLINES = [
     'Start with a message, ChronosX takes it from there',
@@ -63,8 +64,16 @@ export default function StrategyCopilotChat({
     const [isWhatToIncludeOpen, setIsWhatToIncludeOpen] = useState(false);
     const [isOptionBoxDismissed, setIsOptionBoxDismissed] = useState(false);
     const [user, setUser] = useState(null);
+    const [messageTranslations, setMessageTranslations] = useState({});
     const [dynamicOptions, setDynamicOptions] = useState(() => getStrategyExploreSuggestions());
     const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(0);
+
+    const handleMessageTranslated = useCallback((key, text, lang, isTranslated) => {
+        setMessageTranslations((prev) => ({
+            ...prev,
+            [key]: { text, lang, isTranslated }
+        }));
+    }, []);
 
     const strategyMenuRef = useRef(null);
 
@@ -532,20 +541,38 @@ export default function StrategyCopilotChat({
                                                     )
                                                 )}
                                             </div>
-                                        ) : (
-                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxWidth: '86%' }}>
-                                                <StreamingAiBubble
-                                                    text={msg.text}
-                                                    shouldStream={shouldStream}
-                                                    onStreamProgress={handleStreamProgress}
-                                                    onStreamComplete={() => {
-                                                        completedStreamsRef.current.add(msgKey);
-                                                        forceUpdate((n) => n + 1);
-                                                        setTimeout(() => scrollToBottom(true), 60);
-                                                    }}
-                                                />
-                                            </div>
-                                        )}
+                                        ) : (() => {
+                                            const translation = messageTranslations[msg.id || index];
+                                            const displayText = translation?.isTranslated && translation.text ? translation.text : msg.text;
+                                            const isRTL = translation?.isTranslated && (translation.lang === 'ar' || translation.lang === 'ary');
+
+                                            return (
+                                                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxWidth: '86%' }} dir={isRTL ? 'rtl' : undefined}>
+                                                    <StreamingAiBubble
+                                                        text={displayText}
+                                                        shouldStream={shouldStream}
+                                                        onStreamProgress={handleStreamProgress}
+                                                        onStreamComplete={() => {
+                                                            completedStreamsRef.current.add(msgKey);
+                                                            forceUpdate((n) => n + 1);
+                                                            setTimeout(() => scrollToBottom(true), 60);
+                                                        }}
+                                                    />
+                                                    {!shouldStream && (
+                                                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                                            <TranslateResponseButton
+                                                                originalText={msg.text}
+                                                                isTranslated={translation?.isTranslated}
+                                                                activeLang={translation?.lang}
+                                                                onTranslated={(translatedText, langCode, isTranslated) => {
+                                                                    handleMessageTranslated(msg.id || index, translatedText, langCode, isTranslated);
+                                                                }}
+                                                            />
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            );
+                                        })()}
                                     </div>
                                 </React.Fragment>
                             );

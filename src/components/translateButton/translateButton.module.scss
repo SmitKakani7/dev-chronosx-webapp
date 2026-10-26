@@ -1,0 +1,243 @@
+/* ══════════════════════════════════════════════════════════════
+   TRANSLATE RESPONSE BUTTON & LANGUAGE MENU
+   ══════════════════════════════════════════════════════════════ */
+
+.translateButtonGroup {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.translateBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-decoration: none;
+    line-height: 1;
+
+    svg {
+        flex-shrink: 0;
+        display: block;
+    }
+
+    &:hover:not(:disabled) {
+        background: rgba(24, 201, 139, 0.12);
+        border-color: rgba(24, 201, 139, 0.4);
+        color: #18c98b;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(24, 201, 139, 0.15);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    &.isActive {
+        background: rgba(24, 201, 139, 0.16);
+        border-color: rgba(24, 201, 139, 0.5);
+        color: #18c98b;
+
+        &:hover {
+            background: rgba(24, 201, 139, 0.22);
+            color: #ffffff;
+        }
+    }
+}
+
+.langSelectorToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 6px;
+    font-size: 11.5px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+    }
+}
+
+.languageMenu {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    z-index: 999;
+    min-width: 170px;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 16px rgba(24, 201, 139, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    animation: menuFadeIn 0.18s ease-out;
+}
+
+.langMenuItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #cbd5e1;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+
+    &:hover {
+        background: rgba(24, 201, 139, 0.12);
+        color: #ffffff;
+    }
+
+    &.isSelected {
+        background: rgba(24, 201, 139, 0.18);
+        color: #18c98b;
+        font-weight: 700;
+    }
+}
+
+.langNativeLabel {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-left: 6px;
+}
+
+.translatedNoticeBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #18c98b;
+    background: rgba(24, 201, 139, 0.1);
+    border: 1px solid rgba(24, 201, 139, 0.25);
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    width: fit-content;
+
+    .revertLink {
+        color: #94a3b8;
+        cursor: pointer;
+        text-decoration: underline;
+        margin-left: 4px;
+
+        &:hover {
+            color: #ffffff;
+        }
+    }
+}
+
+.spinAnimation {
+    animation: rotateSpin 1s linear infinite;
+}
+
+@keyframes rotateSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes menuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LIGHT MODE OVERRIDES
+   ══════════════════════════════════════════════════════════════ */
+
+:global([data-theme='light']),
+:global(html[data-theme='light']),
+:global(html.light) {
+    .translateBtn {
+        background: #f8fafc;
+        border-color: #e2e8f0;
+        color: #475569;
+
+        &:hover:not(:disabled) {
+            background: #ecfdf5;
+            border-color: #10b981;
+            color: #059669;
+        }
+
+        &.isActive {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #047857;
+        }
+    }
+
+    .langSelectorToggle {
+        background: #f8fafc;
+        border-color: #e2e8f0;
+        color: #64748b;
+
+        &:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+    }
+
+    .languageMenu {
+        background: #ffffff;
+        border-color: #e2e8f0;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    }
+
+    .langMenuItem {
+        color: #334155;
+
+        &:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        &.isSelected {
+            background: #ecfdf5;
+            color: #059669;
+        }
+    }
+
+    .translatedNoticeBadge {
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+        color: #065f46;
+
+        .revertLink {
+            color: #047857;
+        }
+    }
+}
+
