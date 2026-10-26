@@ -7,6 +7,9 @@ import styles from '../aiStrategy.module.scss';
 import MiniCandlestickChart from './MiniCandlestickChart';
 import StrategyGridSkeleton from './StrategyGridSkeleton';
 import { useStrategyStream, formatDisplayValue } from '../hooks/useStrategyStream';
+import { useTelegramSignal } from '../hooks/useTelegramSignal';
+import NotifyMeButton from './NotifyMeButton';
+import TelegramConnectModal from './TelegramConnectModal';
 
 // Helper to guarantee a dollar symbol prefix on all price levels
 const ensureDollarPrice = (val, shortPair = '') => {
@@ -25,6 +28,16 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
     const { t } = useLanguage();
     const { setupsList, wsStatus, loading, initialLoaded } = useStrategyStream();
 
+    // Telegram Notify Me
+    const {
+        config: tgConfig,
+        status: tgStatus,
+        modalOpen, modalData, modalLoading, modalError,
+        openConnectModal, closeConnectModal,
+        handleToggle, handleDisconnect,
+        isSymbolActive, isToggling,
+    } = useTelegramSignal();
+
     const selectedStrategy = Array.isArray(strategies) ? strategies.find(s => (s.id || s.strategy_id) === selectedStrategyId) : null;
     const finalSetups = setupsList;
 
@@ -40,6 +53,17 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
 
     return (
         <div className={styles.strategyAccordion}>
+            {/* Telegram connect modal — rendered once, portal to <body> */}
+            <TelegramConnectModal
+                open={modalOpen}
+                onClose={closeConnectModal}
+                modalData={modalData}
+                modalLoading={modalLoading}
+                modalError={modalError}
+                isConnected={tgStatus.is_connected}
+                channelUrl={tgConfig.channel_url}
+                onDisconnect={handleDisconnect}
+            />
             {/* Top Control Bar with Live WS Indicator */}
             <div className={styles.strategyControlBar}>
                 <div className={styles.controlTitleGroup}>
@@ -205,7 +229,7 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
                                 </div>
                             </div>
 
-                            {/* 3. Footer: Tags on Left + "View Trade Detail" Action Button on Right (Both in One Line) */}
+                            {/* 3. Footer: Tags on Left + Actions on Right */}
                             <div className={styles.pairCardFooter}>
                                 <div className={styles.tagsContainerRow}>
                                     <span className={styles.tagsHeadingLabel}>{t('aiStrategy.tags', 'Tags:')}</span>
@@ -217,14 +241,38 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
                                         ))}
                                     </div>
                                 </div>
-                                <button
-                                    type="button"
-                                    className={styles.viewDetailBtn}
-                                    onClick={() => handleViewDetail(item)}
-                                    title={`View detailed chart and execution for ${meta.short}`}
-                                >
-                                    <span>{t('aiStrategy.viewTradeDetail', 'View Trade Detail')}</span>
-                                </button>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+                                    {tgConfig.enabled && (
+                                        <NotifyMeButton
+                                            symbol={meta.short?.replace('/', '') ?? ''}
+                                            strategyId={item.strategy_id ?? selectedStrategyId ?? ''}
+                                            isActive={isSymbolActive(
+                                                meta.short?.replace('/', '') ?? '',
+                                                item.strategy_id ?? selectedStrategyId ?? ''
+                                            )}
+                                            isLoading={isToggling(
+                                                meta.short?.replace('/', '') ?? '',
+                                                item.strategy_id ?? selectedStrategyId ?? ''
+                                            )}
+                                            onClick={() => handleToggle(
+                                                meta.short?.replace('/', '') ?? '',
+                                                item.strategy_id ?? selectedStrategyId ?? '',
+                                                isSymbolActive(
+                                                    meta.short?.replace('/', '') ?? '',
+                                                    item.strategy_id ?? selectedStrategyId ?? ''
+                                                )
+                                            )}
+                                        />
+                                    )}
+                                    <button
+                                        type="button"
+                                        className={styles.viewDetailBtn}
+                                        onClick={() => handleViewDetail(item)}
+                                        title={`View detailed chart and execution for ${meta.short}`}
+                                    >
+                                        <span>{t('aiStrategy.viewTradeDetail', 'View Trade Detail')}</span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                           );

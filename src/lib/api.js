@@ -689,3 +689,49 @@ export const notificationsApi = {
     markAllAsRead: () => request('/notifications/read-all', { method: 'POST', body: JSON.stringify({}) }),
 };
 
+// ─── Telegram Signal API ─────────────────────────────────────────────────────
+
+export const telegramSignalApi = {
+    /** GET /telegram/signals/config — Public, no auth required */
+    getConfig: () =>
+        request('/telegram/signals/config'),
+
+    /** GET /telegram/signals/status — Requires JWT */
+    getStatus: () =>
+        request('/telegram/signals/status', {
+            headers: getAuthHeaders(),
+        }),
+
+    /** POST /telegram/signals/toggle — Requires JWT */
+    toggle: ({ symbol, strategy_id, is_active }) =>
+        request('/telegram/signals/toggle', {
+            method: 'POST',
+            headers: getAuthHeaders(),
+            body: JSON.stringify({ symbol, strategy_id, is_active }),
+        }),
+
+    /** POST /telegram/signals/connect-token — Requires JWT */
+    connectToken: ({ symbol, strategy_id }) =>
+        request('/telegram/signals/connect-token', {
+            method: 'POST',
+            headers: getAuthHeaders(),
+            body: JSON.stringify({ symbol, strategy_id }),
+        }),
+
+    /** POST /telegram/signals/manual-verify — Requires JWT */
+    manualVerify: ({ otp_code, chat_id, telegram_username }) =>
+        request('/telegram/signals/manual-verify', {
+            method: 'POST',
+            headers: getAuthHeaders(),
+            body: JSON.stringify({ otp_code, chat_id, telegram_username }),
+        }),
+
+    /** POST /telegram/signals/disconnect — Requires JWT */
+    disconnect: () =>
+        request('/telegram/signals/disconnect', {
+            method: 'POST',
+            headers: getAuthHeaders(),
+            body: JSON.stringify({}),
+        }),
+};
+
