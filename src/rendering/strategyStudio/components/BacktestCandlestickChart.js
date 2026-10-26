@@ -10,7 +10,8 @@ import {
     formatCategoryDate,
     buildCandlestickData,
     BUY_ARROW_SVG,
-    SELL_ARROW_SVG
+    SELL_ARROW_SVG,
+    renderCandleTooltip
 } from '../utils/candlestickUtils';
 
 const ReactApexChart = dynamic(() => import('react-apexcharts'), {
@@ -29,6 +30,7 @@ export default function BacktestCandlestickChart({
     const { theme } = useTheme();
     const isDark = theme !== 'light';
     const [mounted, setMounted] = useState(false);
+    const [focusedTradeIndex, setFocusedTradeIndex] = useState(null);
 
     // Range state for zoom & pan (start and end indices into candleData)
     const [range, setRange] = useState({ start: 0, end: 60 });
@@ -64,8 +66,21 @@ export default function BacktestCandlestickChart({
             };
             setRange(initial);
             rangeRef.current = initial;
+            setFocusedTradeIndex(null);
         }
     }, [candleData]);
+
+    // Pre-index trades with parsed timestamps for lookup
+    const parsedTrips = useMemo(() => {
+        const safeTrips = Array.isArray(roundTrips) ? roundTrips : [];
+        return safeTrips.map((t, idx) => ({
+            ...t,
+            index: idx + 1,
+            entryTs: t.entryDate ? parseTimestamp(t.entryDate) : null,
+            exitTs: t.exitDate ? parseTimestamp(t.exitDate) : null,
+            pnlNum: Number(t.pnl) || 0
+        }));
+    }, [roundTrips]);
 
     // Active visible window of candles
     const visibleCandles = useMemo(() => {
@@ -74,6 +89,35 @@ export default function BacktestCandlestickChart({
         const e = Math.max(s + 5, Math.min(candleData.length, range.end));
         return candleData.slice(s, e);
     }, [candleData, range]);
+
+    // Focus on specific trade index
+    const focusTrade = useCallback((tradeIdx) => {
+        if (tradeIdx === null || !parsedTrips[tradeIdx] || !candleData || candleData.length === 0) {
+            setFocusedTradeIndex(null);
+            return;
+        }
+        const tr = parsedTrips[tradeIdx];
+        const targetTs = tr.entryTs || tr.exitTs;
+        if (!targetTs) return;
+
+        let closestIdx = 0;
+        let minDiff = Infinity;
+        for (let i = 0; i < candleData.length; i++) {
+            const diff = Math.abs(candleData[i].ts - targetTs);
+            if (diff < minDiff) {
+                minDiff = diff;
+                closestIdx = i;
+            }
+        }
+        const half = 30;
+        const total = candleData.length;
+        const newStart = Math.max(0, closestIdx - half);
+        const newEnd = Math.min(total, closestIdx + half);
+        const next = { start: newStart, end: newEnd };
+        rangeRef.current = next;
+        setRange(next);
+        setFocusedTradeIndex(tradeIdx);
+    }, [parsedTrips, candleData]);
 
     // Wheel zoom handler: cursor-centered zoom in / out
     useEffect(() => {
@@ -173,7 +217,7 @@ export default function BacktestCandlestickChart({
     }, []);
 
     const handleMouseDown = (e) => {
-        if (e.button !== 0) return; // Only primary mouse button
+        if (e.button !== 0) return;
         if (!candleData || candleData.length === 0) return;
         isDraggingRef.current = true;
         startXRef.current = e.clientX;
@@ -181,7 +225,6 @@ export default function BacktestCandlestickChart({
         setIsPanning(true);
     };
 
-    // Touch support for drag move
     const handleTouchStart = (e) => {
         if (!candleData || candleData.length === 0 || e.touches.length !== 1) return;
         isDraggingRef.current = true;
@@ -272,18 +315,22 @@ export default function BacktestCandlestickChart({
         };
         rangeRef.current = next;
         setRange(next);
+        setFocusedTradeIndex(null);
     }, []);
 
-    // Pre-index trades with parsed timestamps for lookup
-    const parsedTrips = useMemo(() => {
-        const safeTrips = Array.isArray(roundTrips) ? roundTrips : [];
-        return safeTrips.map(t => ({
-            ...t,
-            entryTs: t.entryDate ? parseTimestamp(t.entryDate) : null,
-            exitTs: t.exitDate ? parseTimestamp(t.exitDate) : null,
-            pnlNum: Number(t.pnl) || 0
-        }));
-    }, [roundTrips]);
+    const setBarWindow = useCallback((count) => {
+        const data = candleDataRef.current;
+        if (!data || data.length === 0) return;
+        const total = data.length;
+        const len = count === 'all' ? total : Math.min(total, parseInt(count, 10) || 60);
+        const next = {
+            start: Math.max(0, total - len),
+            end: total
+        };
+        rangeRef.current = next;
+        setRange(next);
+        setFocusedTradeIndex(null);
+    }, []);
 
     const intervalMs = useMemo(() => {
         const intvClean = (interval || '').toLowerCase().trim();
@@ -316,10 +363,11 @@ export default function BacktestCandlestickChart({
         return Math.abs(c1.ts - targetTs) <= Math.abs(c2.ts - targetTs) ? c1 : c2;
     }, [visibleCandles]);
 
-    // Build Annotations (Clean entry/exit markers positioned cleanly without clutter)
+    // Build Annotations (Clean entry/exit markers & Weekend market breaks)
     const annotations = useMemo(() => {
         const points = [];
-        if (!visibleCandles || visibleCandles.length === 0) return { points };
+        const xaxis = [];
+        if (!visibleCandles || visibleCandles.length === 0) return { points, xaxis };
 
         const seenEntryCategories = new Set();
         const seenExitCategories = new Set();
@@ -374,7 +422,30 @@ export default function BacktestCandlestickChart({
             }
         }
 
-        return { points };
+        // Weekend break markers
+        for (let i = 1; i < visibleCandles.length; i++) {
+            const gapHours = (visibleCandles[i].ts - visibleCandles[i - 1].ts) / (3600 * 1000);
+            if (gapHours > 20) {
+                xaxis.push({
+                    x: visibleCandles[i].x,
+                    strokeDashArray: 4,
+                    borderColor: '#f59e0b',
+                    label: {
+                        borderColor: '#f59e0b',
+                        orientation: 'horizontal',
+                        style: {
+                            color: '#000000',
+                            background: '#f59e0b',
+                            fontSize: '9px',
+                            fontWeight: 700
+                        },
+                        text: `Weekend Break (${gapHours.toFixed(0)}h market closure)`
+                    }
+                });
+            }
+        }
+
+        return { points, xaxis };
     }, [parsedTrips, visibleCandles, intervalMs, findClosestInVisible]);
 
     const chartOptions = useMemo(() => ({
@@ -487,51 +558,15 @@ export default function BacktestCandlestickChart({
         tooltip: {
             theme: isDark ? 'dark' : 'light',
             custom: function ({ seriesIndex, dataPointIndex, w }) {
-                const o = w.globals.seriesCandleO[seriesIndex][dataPointIndex];
-                const h = w.globals.seriesCandleH[seriesIndex][dataPointIndex];
-                const l = w.globals.seriesCandleL[seriesIndex][dataPointIndex];
-                const c = w.globals.seriesCandleC[seriesIndex][dataPointIndex];
-                const item = visibleCandles[dataPointIndex];
-                const candleTs = item?.ts || w.globals.seriesX?.[seriesIndex]?.[dataPointIndex] || item?.x;
-                const dateLabel = item?.dateLabel || formatCategoryDate(candleTs);
-                const isGreen = c >= o;
-                const changePct = o > 0 ? (((c - o) / o) * 100).toFixed(2) : '0.00';
-                const fmt = (v) => typeof v === 'number' ? (v >= 100 ? v.toFixed(2) : v.toFixed(5)) : (v ?? '');
-
-                // Proximity trade lookup (exact interval window)
-                const windowMs = intervalMs * 1.5;
-                const matchingEntry = parsedTrips.find(t => t.entryTs && Math.abs(t.entryTs - candleTs) <= windowMs);
-                const matchingExit = parsedTrips.find(t => t.exitTs && Math.abs(t.exitTs - candleTs) <= windowMs);
-
-                let tradeBadgeHtml = '';
-                if (matchingEntry) {
-                    tradeBadgeHtml += `
-                        <div style="margin-top: 6px; padding: 4px 8px; background: rgba(16, 185, 129, 0.2); border-radius: 4px; color: #10b981; font-weight: 700; font-size: 10px;">
-                            [BUY] Entry #${matchingEntry.index || ''} @ ${fmt(matchingEntry.entryPrice)}
-                        </div>
-                    `;
-                }
-                if (matchingExit) {
-                    const win = matchingExit.pnlNum > 0;
-                    tradeBadgeHtml += `
-                        <div style="margin-top: 4px; padding: 4px 8px; background: ${win ? 'rgba(245, 158, 11, 0.2)' : 'rgba(239, 68, 68, 0.2)'}; border-radius: 4px; color: ${win ? '#f59e0b' : '#ef4444'}; font-weight: 700; font-size: 10px;">
-                            ${win ? '[TP]' : '[SL]'} ${matchingExit.trigger || (win ? 'TARGET' : 'STOPLOSS')} Exit @ ${fmt(matchingExit.exitPrice)} (${win ? '+' : ''}$${matchingExit.pnlNum.toFixed(2)})
-                        </div>
-                    `;
-                }
-
-                return `
-                    <div style="padding: 10px 14px; background: ${isDark ? '#0b130f' : '#ffffff'}; border: 1px solid ${isDark ? 'rgba(24, 201, 139, 0.25)' : 'rgba(0, 0, 0, 0.12)'}; border-radius: 8px; font-family: inherit; font-size: 11px; box-shadow: 0 8px 24px rgba(0,0,0,0.35);">
-                        <div style="color: #94a3b8; font-weight: 600; margin-bottom: 6px;">${dateLabel}</div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-bottom: 4px;">
-                            <div><span style="color: #64748b;">Open:</span> <strong style="color: ${isDark ? '#fff' : '#0f172a'}">${fmt(o)}</strong></div>
-                            <div><span style="color: #64748b;">High:</span> <strong style="color: #10b981">${fmt(h)}</strong></div>
-                            <div><span style="color: #64748b;">Low:</span> <strong style="color: #ef4444">${fmt(l)}</strong></div>
-                            <div><span style="color: #64748b;">Close:</span> <strong style="color: ${isGreen ? '#10b981' : '#ef4444'}">${fmt(c)} (${isGreen ? '+' : ''}${changePct}%)</strong></div>
-                        </div>
-                        ${tradeBadgeHtml}
-                    </div>
-                `;
+                return renderCandleTooltip({
+                    seriesIndex,
+                    dataPointIndex,
+                    w,
+                    isDark,
+                    visibleCandles,
+                    parsedTrips,
+                    intervalMs
+                });
             }
         }
     }), [isDark, visibleCandles, annotations, parsedTrips, intervalMs]);
@@ -551,12 +586,10 @@ export default function BacktestCandlestickChart({
     const baseCurr = symUpper.slice(0, 3) || (isGold ? 'XAU' : 'EUR');
     const quoteCurr = symUpper.length >= 6 ? symUpper.slice(3, 6) : 'USD';
 
-    // Contract size: Gold standard 100 oz, FX 100,000 units
     const lotUnits = Number(assumptions.contract_size || (isGold ? 100 : 100000));
     const positionUnits = Number(quantity) * lotUnits;
     const unitLabel = isGold ? 'oz' : baseCurr;
 
-    // Dynamic TP & SL points & pips
     const tpPts = Number(
         results?.stats?.target_points ??
         results?.exit_conditions?.target ??
@@ -575,7 +608,6 @@ export default function BacktestCandlestickChart({
     const tpPips = (tpPts / pipFactor).toFixed(isGold ? 0 : 1).replace('.0', '');
     const slPips = (slPts / pipFactor).toFixed(isGold ? 0 : 1).replace('.0', '');
 
-    // Approximate leverage based on nominal value
     const lastPrice = candleData && candleData.length > 0 ? candleData[candleData.length - 1].y[3] : (isGold ? 2300 : 1.08);
     const nominalValue = positionUnits * (isGold ? lastPrice : 1);
     const leverage = ((nominalValue) / (Number(capital) || 10000)).toFixed(2);
@@ -624,38 +656,136 @@ export default function BacktestCandlestickChart({
                     <span className={styles.chartSubBadge}>Candlestick Chart with Entry/Exit Markers</span>
                 </div>
 
-                {/* Interactive Zoom & Pan Controls */}
-                <div className={styles.chartZoomControls}>
-                    <span className={styles.zoomLevelBadge} title="Visible Candlesticks">
-                        {visibleCandles.length} bars
-                    </span>
-                    <button
-                        type="button"
-                        className={styles.chartZoomBtn}
-                        onClick={handleZoomIn}
-                        title="Zoom In (Scroll Up)"
-                        aria-label="Zoom in"
-                    >
-                        +
-                    </button>
-                    <button
-                        type="button"
-                        className={styles.chartZoomBtn}
-                        onClick={handleZoomOut}
-                        title="Zoom Out (Scroll Down)"
-                        aria-label="Zoom out"
-                    >
-                        &minus;
-                    </button>
-                    <button
-                        type="button"
-                        className={styles.chartZoomBtn}
-                        onClick={handleResetZoom}
-                        title="Reset Zoom View"
-                        aria-label="Reset zoom"
-                    >
-                        &#x21BA;
-                    </button>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginLeft: 'auto' }}>
+                    {/* Trade Jump Navigator */}
+                    {parsedTrips.length > 0 && (
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', background: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)', borderRadius: '6px', padding: '2px 6px' }}>
+                            <button
+                                type="button"
+                                disabled={focusedTradeIndex === 0}
+                                onClick={() => {
+                                    const nextIdx = focusedTradeIndex === null ? Math.max(0, parsedTrips.length - 2) : Math.max(0, focusedTradeIndex - 1);
+                                    focusTrade(nextIdx);
+                                }}
+                                style={{
+                                    background: 'transparent',
+                                    color: isDark ? '#94A3B8' : '#64748B',
+                                    border: 'none',
+                                    borderRadius: '3px',
+                                    padding: '2px 5px',
+                                    fontSize: '11px',
+                                    fontWeight: 600,
+                                    cursor: 'pointer'
+                                }}
+                                title="Previous Trade"
+                            >
+                                ◀ Trade
+                            </button>
+                            <span style={{ fontSize: '11px', fontWeight: 600, color: focusedTradeIndex !== null ? '#10B981' : (isDark ? '#CBD5E1' : '#475569'), padding: '0 3px' }}>
+                                {focusedTradeIndex !== null ? `#${focusedTradeIndex + 1}/${parsedTrips.length}` : `${parsedTrips.length} Trades`}
+                            </span>
+                            <button
+                                type="button"
+                                disabled={focusedTradeIndex === parsedTrips.length - 1}
+                                onClick={() => {
+                                    const nextIdx = focusedTradeIndex === null ? parsedTrips.length - 1 : Math.min(parsedTrips.length - 1, focusedTradeIndex + 1);
+                                    focusTrade(nextIdx);
+                                }}
+                                style={{
+                                    background: 'transparent',
+                                    color: isDark ? '#94A3B8' : '#64748B',
+                                    border: 'none',
+                                    borderRadius: '3px',
+                                    padding: '2px 5px',
+                                    fontSize: '11px',
+                                    fontWeight: 600,
+                                    cursor: 'pointer'
+                                }}
+                                title="Next Trade"
+                            >
+                                Trade ▶
+                            </button>
+                            {focusedTradeIndex !== null && (
+                                <button
+                                    type="button"
+                                    onClick={() => focusTrade(null)}
+                                    style={{
+                                        background: '#EF4444',
+                                        color: '#ffffff',
+                                        border: 'none',
+                                        borderRadius: '3px',
+                                        padding: '1px 6px',
+                                        fontSize: '10px',
+                                        fontWeight: 600,
+                                        cursor: 'pointer',
+                                        marginLeft: '2px'
+                                    }}
+                                    title="Reset trade focus"
+                                >
+                                    ✕
+                                </button>
+                            )}
+                        </div>
+                    )}
+
+                    {/* Window presets */}
+                    {candleData && candleData.length > 100 && (
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', background: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)', borderRadius: '6px', padding: '2px 4px' }}>
+                            {['60', '150', 'all'].map((opt) => (
+                                <button
+                                    key={opt}
+                                    type="button"
+                                    onClick={() => setBarWindow(opt)}
+                                    style={{
+                                        background: 'transparent',
+                                        color: isDark ? '#94A3B8' : '#64748B',
+                                        border: 'none',
+                                        borderRadius: '4px',
+                                        padding: '2px 6px',
+                                        fontSize: '10.5px',
+                                        fontWeight: 600,
+                                        cursor: 'pointer'
+                                    }}
+                                >
+                                    {opt === 'all' ? 'All' : `${opt}b`}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+
+                    {/* Interactive Zoom & Pan Controls */}
+                    <div className={styles.chartZoomControls}>
+                        <span className={styles.zoomLevelBadge} title="Visible Candlesticks">
+                            {visibleCandles.length} bars
+                        </span>
+                        <button
+                            type="button"
+                            className={styles.chartZoomBtn}
+                            onClick={handleZoomIn}
+                            title="Zoom In (Scroll Up)"
+                            aria-label="Zoom in"
+                        >
+                            +
+                        </button>
+                        <button
+                            type="button"
+                            className={styles.chartZoomBtn}
+                            onClick={handleZoomOut}
+                            title="Zoom Out (Scroll Down)"
+                            aria-label="Zoom out"
+                        >
+                            &minus;
+                        </button>
+                        <button
+                            type="button"
+                            className={styles.chartZoomBtn}
+                            onClick={handleResetZoom}
+                            title="Reset Zoom View"
+                            aria-label="Reset zoom"
+                        >
+                            &#x21BA;
+                        </button>
+                    </div>
                 </div>
             </div>
 

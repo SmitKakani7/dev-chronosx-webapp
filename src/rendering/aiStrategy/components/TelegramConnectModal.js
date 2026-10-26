@@ -207,21 +207,30 @@ export default function TelegramConnectModal({
         }
 
         let isCancelled = false;
-        QRCode.toDataURL(deepLink, {
-            errorCorrectionLevel: 'H', // 30% error correction allows central logo overlay
-            margin: 1,
-            width: 340,
-            color: {
-                dark: '#0F172A',
-                light: '#FFFFFF',
-            },
-        })
-            .then((url) => {
-                if (!isCancelled) setQrDataUrl(url);
+        try {
+            QRCode.toDataURL(deepLink, {
+                errorCorrectionLevel: 'H', // 30% error correction allows central logo overlay
+                margin: 1,
+                width: 340,
+                color: {
+                    dark: '#0F172A',
+                    light: '#FFFFFF',
+                },
             })
-            .catch((err) => {
-                console.error('Failed to generate Telegram QR code:', err);
-            });
+                .then((url) => {
+                    if (!isCancelled) setQrDataUrl(url);
+                })
+                .catch((err) => {
+                    console.error('Failed to generate Telegram QR code:', err);
+                    if (!isCancelled) {
+                        setQrDataUrl(`https://api.qrserver.com/v1/create-qr-code/?size=340x340&data=${encodeURIComponent(deepLink)}`);
+                    }
+                });
+        } catch (_) {
+            if (!isCancelled) {
+                setQrDataUrl(`https://api.qrserver.com/v1/create-qr-code/?size=340x340&data=${encodeURIComponent(deepLink)}`);
+            }
+        }
 
         return () => { isCancelled = true; };
     }, [deepLink]);

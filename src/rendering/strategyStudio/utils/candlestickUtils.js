@@ -227,3 +227,50 @@ export const BUY_ARROW_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
 export const SELL_ARROW_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="26" viewBox="0 0 24 32" fill="none" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="27"/><polyline points="4 19 12 27 20 19"/></svg>'
 )}`;
+
+export function renderCandleTooltip({ seriesIndex, dataPointIndex, w, isDark, visibleCandles, parsedTrips, intervalMs }) {
+    const o = w.globals.seriesCandleO[seriesIndex][dataPointIndex];
+    const h = w.globals.seriesCandleH[seriesIndex][dataPointIndex];
+    const l = w.globals.seriesCandleL[seriesIndex][dataPointIndex];
+    const c = w.globals.seriesCandleC[seriesIndex][dataPointIndex];
+    const item = visibleCandles[dataPointIndex];
+    const candleTs = item?.ts || w.globals.seriesX?.[seriesIndex]?.[dataPointIndex] || item?.x;
+    const dateLabel = item?.dateLabel || formatCategoryDate(candleTs);
+    const isGreen = c >= o;
+    const changePct = o > 0 ? (((c - o) / o) * 100).toFixed(2) : '0.00';
+    const fmt = (v) => typeof v === 'number' ? (v >= 100 ? v.toFixed(2) : v.toFixed(5)) : (v ?? '');
+
+    const windowMs = intervalMs * 1.5;
+    const matchingEntry = parsedTrips.find(t => t.entryTs && Math.abs(t.entryTs - candleTs) <= windowMs);
+    const matchingExit = parsedTrips.find(t => t.exitTs && Math.abs(t.exitTs - candleTs) <= windowMs);
+
+    let tradeBadgeHtml = '';
+    if (matchingEntry) {
+        tradeBadgeHtml += `
+            <div style="margin-top: 6px; padding: 4px 8px; background: rgba(16, 185, 129, 0.2); border-radius: 4px; color: #10b981; font-weight: 700; font-size: 10px;">
+                [BUY] Entry #${matchingEntry.index || ''} @ ${fmt(matchingEntry.entryPrice)}
+            </div>
+        `;
+    }
+    if (matchingExit) {
+        const win = matchingExit.pnlNum > 0;
+        tradeBadgeHtml += `
+            <div style="margin-top: 4px; padding: 4px 8px; background: ${win ? 'rgba(245, 158, 11, 0.2)' : 'rgba(239, 68, 68, 0.2)'}; border-radius: 4px; color: ${win ? '#f59e0b' : '#ef4444'}; font-weight: 700; font-size: 10px;">
+                ${win ? '[TP]' : '[SL]'} ${matchingExit.trigger || (win ? 'TARGET' : 'STOPLOSS')} Exit @ ${fmt(matchingExit.exitPrice)} (${win ? '+' : ''}$${matchingExit.pnlNum.toFixed(2)})
+            </div>
+        `;
+    }
+
+    return `
+        <div style="padding: 10px 14px; background: ${isDark ? '#0b130f' : '#ffffff'}; border: 1px solid ${isDark ? 'rgba(24, 201, 139, 0.25)' : 'rgba(0, 0, 0, 0.12)'}; border-radius: 8px; font-family: inherit; font-size: 11px; box-shadow: 0 8px 24px rgba(0,0,0,0.35);">
+            <div style="color: #94a3b8; font-weight: 600; margin-bottom: 6px;">${dateLabel}</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-bottom: 4px;">
+                <div><span style="color: #64748b;">Open:</span> <strong style="color: ${isDark ? '#fff' : '#0f172a'}">${fmt(o)}</strong></div>
+                <div><span style="color: #64748b;">High:</span> <strong style="color: #10b981">${fmt(h)}</strong></div>
+                <div><span style="color: #64748b;">Low:</span> <strong style="color: #ef4444">${fmt(l)}</strong></div>
+                <div><span style="color: #64748b;">Close:</span> <strong style="color: ${isGreen ? '#10b981' : '#ef4444'}">${fmt(c)} (${isGreen ? '+' : ''}${changePct}%)</strong></div>
+            </div>
+            ${tradeBadgeHtml}
+        </div>
+    `;
+}
