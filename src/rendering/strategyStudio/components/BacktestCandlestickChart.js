@@ -1,243 +1,22 @@
 'use client';
 
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect, useRef, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import styles from '../styles/strategyStudio.module.scss';
 import { useTheme } from '@/context/ThemeContext';
 import ChartSkeletonLoader from './ChartSkeletonLoader';
+import {
+    parseTimestamp,
+    formatCategoryDate,
+    buildCandlestickData,
+    BUY_ARROW_SVG,
+    SELL_ARROW_SVG
+} from '../utils/candlestickUtils';
 
 const ReactApexChart = dynamic(() => import('react-apexcharts'), {
     ssr: false,
     loading: () => <ChartSkeletonLoader type="candlestick" />
 });
-
-/**
- * Safe timestamp parsing helper
- */
-function parseTimestamp(dateVal) {
-    if (!dateVal) return Date.now();
-    if (typeof dateVal === 'number') return dateVal;
-    if (dateVal instanceof Date) return dateVal.getTime();
-    try {
-        const str = String(dateVal).trim().replace(' IST', '').replace(' UTC', '');
-        let d = new Date(str);
-        if (!isNaN(d.getTime())) return d.getTime();
-
-        d = new Date(str.replace(' ', 'T'));
-        if (!isNaN(d.getTime())) return d.getTime();
-
-        const parts = str.split(/[- :T]/);
-        if (parts.length >= 3) {
-            const year = parseInt(parts[0], 10);
-            const month = parseInt(parts[1], 10) - 1;
-            const day = parseInt(parts[2], 10);
-            const hour = parseInt(parts[3] || '0', 10);
-            const min = parseInt(parts[4] || '0', 10);
-            const sec = parseInt(parts[5] || '0', 10);
-            d = new Date(year, month, day, hour, min, sec);
-            if (!isNaN(d.getTime())) return d.getTime();
-        }
-    } catch {
-        return Date.now();
-    }
-    return Date.now();
-}
-
-function formatCategoryDate(dateVal, includeYear = false) {
-    if (!dateVal) return '';
-    const ts = parseTimestamp(dateVal);
-    const d = new Date(ts);
-    const month = d.toLocaleString('en-US', { month: 'short' });
-    const day = String(d.getDate()).padStart(2, '0');
-    const hours = String(d.getHours()).padStart(2, '0');
-    const mins = String(d.getMinutes()).padStart(2, '0');
-    if (includeYear) {
-        const yr = String(d.getFullYear()).slice(-2);
-        return `${day} ${month} '${yr} ${hours}:${mins}`;
-    }
-    return `${day} ${month} ${hours}:${mins}`;
-}
-
-/**
- * Generate or normalize OHLC Candlestick data from backtest results / roundTrips
- */
-function buildCandlestickData(results, roundTrips, symbol = 'EURUSD', interval = '30min') {
-    // 1. Check if backend returned explicit candles / ohlc in any nested property
-    const rawCandles = (Array.isArray(results?.candles) && results.candles.length > 0 ? results.candles : null)
-        || (Array.isArray(results?.data) ? (results.data[0]?.candles || results.data[0]?.market_data || null) : null)
-        || results?.market_data
-        || results?.plot
-        || results?.stats?.candles
-        || results?.data?.candles
-        || results?.stock_data
-        || results?.ohlc
-        || results?.bars;
-
-    if (Array.isArray(rawCandles) && rawCandles.length > 0) {
-        const tempParsed = rawCandles.map(c => {
-            const timeVal = c.time || c.Date || c.date || c.timestamp || c.datetime || c.Time;
-            const ts = parseTimestamp(timeVal);
-            const open = Number(c.open ?? c.Open ?? 0);
-            const high = Number(c.high ?? c.High ?? open);
-            const low = Number(c.low ?? c.Low ?? open);
-            const close = Number(c.close ?? c.Close ?? open);
-            return {
-                ts,
-                rawTime: timeVal,
-                y: [open, high, low, close]
-            };
-        }).filter(item => item.ts && item.y.every(val => !isNaN(val) && val > 0));
-
-        if (tempParsed.length > 0) {
-            tempParsed.sort((a, b) => a.ts - b.ts);
-
-            const spansMultipleYears =
-                new Date(tempParsed[0].ts).getFullYear() !==
-                new Date(tempParsed[tempParsed.length - 1].ts).getFullYear();
-
-            const seenCounts = new Map();
-            const parsed = tempParsed.map(item => {
-                const baseLabel = formatCategoryDate(item.rawTime || item.ts, spansMultipleYears);
-                const count = seenCounts.get(baseLabel) || 0;
-                seenCounts.set(baseLabel, count + 1);
-                const uniqueLabel = count === 0 ? baseLabel : `${baseLabel} (${count})`;
-                return {
-                    x: uniqueLabel,
-                    ts: item.ts,
-                    dateLabel: uniqueLabel,
-                    y: item.y
-                };
-            });
-
-            return parsed;
-        }
-    }
-
-    // 2. Synthesize authentic OHLC candles matching all trade entries and exits
-    const isForex = ['EURUSD', 'GBPUSD', 'AUDUSD', 'USDCAD', 'EURJPY', 'GBPJPY'].includes(symbol.toUpperCase());
-    const isGold = symbol.toUpperCase().includes('XAU');
-    const isCrypto = symbol.toUpperCase().includes('BTC') || symbol.toUpperCase().includes('ETH');
-
-    const basePrices = {
-        EURUSD: 1.0845,
-        GBPUSD: 1.2680,
-        EURJPY: 162.40,
-        GBPJPY: 190.50,
-        USDCAD: 1.3540,
-        XAUUSD: 2345.50,
-        BTCUSD: 64200.00,
-        ETHUSD: 3450.00
-    };
-
-    let startPrice = basePrices[symbol.toUpperCase()] || 1.1500;
-    if (roundTrips.length > 0 && roundTrips[0].entryPrice) {
-        startPrice = Number(roundTrips[0].entryPrice) || startPrice;
-    }
-
-    const volatility = isForex ? 0.0012 : (isGold ? 2.5 : (isCrypto ? 120 : 0.4));
-    const candles = [];
-
-    // Collect trade milestones
-    const tradePoints = [];
-    roundTrips.forEach(t => {
-        if (t.entryDate && t.entryPrice) {
-            tradePoints.push({
-                time: parseTimestamp(t.entryDate),
-                price: Number(t.entryPrice),
-                type: 'ENTRY',
-                side: t.side || 'BUY'
-            });
-        }
-        if (t.exitDate && t.exitPrice) {
-            tradePoints.push({
-                time: parseTimestamp(t.exitDate),
-                price: Number(t.exitPrice),
-                type: 'EXIT',
-                trigger: t.trigger,
-                pnl: t.pnl
-            });
-        }
-    });
-
-    tradePoints.sort((a, b) => a.time - b.time);
-
-    const intvClean = (interval || '').toLowerCase().trim();
-    const intervalMs = intvClean === '1min' || intvClean === '1m' ? 60 * 1000
-        : intvClean === '5min' || intvClean === '5m' ? 5 * 60 * 1000
-            : intvClean === '15min' || intvClean === '15m' ? 15 * 60 * 1000
-                : intvClean === '30min' || intvClean === '30m' ? 30 * 60 * 1000
-                    : intvClean === '60min' || intvClean === '1h' || intvClean === '1hour' ? 60 * 60 * 1000
-                        : intvClean === '4h' || intvClean === '4hour' ? 4 * 3600 * 1000
-                            : 24 * 3600 * 1000;
-
-    const endTime = tradePoints.length > 0
-        ? tradePoints[tradePoints.length - 1].time + (6 * 3600 * 1000)
-        : Date.now();
-    const startTime = tradePoints.length > 0
-        ? tradePoints[0].time - (6 * 3600 * 1000)
-        : endTime - (30 * 24 * 3600 * 1000);
-
-    const totalSteps = Math.min(300, Math.max(40, Math.floor((endTime - startTime) / intervalMs)));
-    const stepTime = intervalMs;
-    const effectiveStart = endTime - (totalSteps * stepTime);
-
-    let currentPrice = startPrice;
-    const seenSynthCounts = new Map();
-
-    for (let i = 0; i <= totalSteps; i++) {
-        const currentTime = Math.floor(effectiveStart + i * stepTime);
-        const dayOfWeek = new Date(currentTime).getDay();
-        // Skip weekend bars (Saturday = 6, Sunday = 0) to connect Friday and Monday seamlessly
-        if (dayOfWeek === 6 || dayOfWeek === 0) {
-            continue;
-        }
-
-        // Check if there's a trade milestone near this candle
-        const nearTrade = tradePoints.find(tp => Math.abs(tp.time - currentTime) < stepTime * 0.9);
-        if (nearTrade) {
-            currentPrice = nearTrade.price;
-        } else {
-            const randomChange = (Math.random() - 0.5) * volatility;
-            currentPrice += randomChange;
-        }
-
-        const open = currentPrice;
-        const delta = (Math.random() - 0.5) * volatility * 0.8;
-        const close = open + delta;
-        const high = Math.max(open, close) + Math.random() * volatility * 0.4;
-        const low = Math.min(open, close) - Math.random() * volatility * 0.4;
-
-        const baseLabel = formatCategoryDate(currentTime);
-        const count = seenSynthCounts.get(baseLabel) || 0;
-        seenSynthCounts.set(baseLabel, count + 1);
-        const uniqueLabel = count === 0 ? baseLabel : `${baseLabel} (${count})`;
-
-        candles.push({
-            x: uniqueLabel,
-            ts: currentTime,
-            dateLabel: uniqueLabel,
-            y: [
-                parseFloat(open.toFixed(isForex ? 5 : 2)),
-                parseFloat(high.toFixed(isForex ? 5 : 2)),
-                parseFloat(low.toFixed(isForex ? 5 : 2)),
-                parseFloat(close.toFixed(isForex ? 5 : 2))
-            ]
-        });
-
-        currentPrice = close;
-    }
-
-    return candles;
-}
-
-// SVG Arrow Data URIs matching modern rounded stem & chevron design
-const BUY_ARROW_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="26" viewBox="0 0 24 32" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="28" x2="12" y2="5"/><polyline points="4 13 12 5 20 13"/></svg>'
-)}`;
-
-const SELL_ARROW_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="26" viewBox="0 0 24 32" fill="none" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="27"/><polyline points="4 19 12 27 20 19"/></svg>'
-)}`;
 
 export default function BacktestCandlestickChart({
     results,
@@ -251,6 +30,17 @@ export default function BacktestCandlestickChart({
     const isDark = theme !== 'light';
     const [mounted, setMounted] = useState(false);
 
+    // Range state for zoom & pan (start and end indices into candleData)
+    const [range, setRange] = useState({ start: 0, end: 60 });
+    const rangeRef = useRef(range);
+    rangeRef.current = range;
+
+    const canvasWrapRef = useRef(null);
+    const isDraggingRef = useRef(false);
+    const startXRef = useRef(0);
+    const startRangeRef = useRef({ start: 0, end: 60 });
+    const [isPanning, setIsPanning] = useState(false);
+
     useEffect(() => {
         setMounted(true);
     }, []);
@@ -260,12 +50,229 @@ export default function BacktestCandlestickChart({
         return buildCandlestickData(results, roundTrips, symbol, interval);
     }, [results, roundTrips, symbol, interval]);
 
-    // Slice to continuous sequential window for optimal rendering & candle width
+    const candleDataRef = useRef(candleData);
+    candleDataRef.current = candleData;
+
+    // Reset range whenever candleData changes (default to latest 60 bars)
+    useEffect(() => {
+        if (candleData && candleData.length > 0) {
+            const total = candleData.length;
+            const defaultWindow = Math.min(total, 60);
+            const initial = {
+                start: Math.max(0, total - defaultWindow),
+                end: total
+            };
+            setRange(initial);
+            rangeRef.current = initial;
+        }
+    }, [candleData]);
+
+    // Active visible window of candles
     const visibleCandles = useMemo(() => {
         if (!candleData || candleData.length === 0) return [];
-        if (candleData.length <= 300) return candleData;
-        return candleData.slice(-300);
-    }, [candleData]);
+        const s = Math.max(0, Math.min(candleData.length - 1, range.start));
+        const e = Math.max(s + 5, Math.min(candleData.length, range.end));
+        return candleData.slice(s, e);
+    }, [candleData, range]);
+
+    // Wheel zoom handler: cursor-centered zoom in / out
+    useEffect(() => {
+        const el = canvasWrapRef.current;
+        if (!el) return;
+
+        const handleWheel = (e) => {
+            const data = candleDataRef.current;
+            if (!data || data.length <= 10) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            const total = data.length;
+            const cur = rangeRef.current;
+            const curLen = cur.end - cur.start;
+
+            // Anchor ratio from mouse X coordinate relative to chart element
+            const rect = el.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const ratio = Math.max(0, Math.min(1, mouseX / rect.width));
+
+            // Zoom in: deltaY < 0 (fewer bars), Zoom out: deltaY > 0 (more bars)
+            const zoomFactor = e.deltaY < 0 ? 0.8 : 1.25;
+            const MIN_CANDLES = 12;
+            const MAX_CANDLES = total;
+
+            let newLen = Math.round(curLen * zoomFactor);
+            if (newLen < MIN_CANDLES) newLen = MIN_CANDLES;
+            if (newLen > MAX_CANDLES) newLen = MAX_CANDLES;
+
+            if (newLen === curLen && (curLen === MIN_CANDLES || curLen === MAX_CANDLES)) {
+                return;
+            }
+
+            // Keep anchor index stationary under cursor
+            const anchorIdx = cur.start + ratio * curLen;
+            let newStart = Math.round(anchorIdx - ratio * newLen);
+            let newEnd = newStart + newLen;
+
+            if (newStart < 0) {
+                newStart = 0;
+                newEnd = Math.min(total, newStart + newLen);
+            }
+            if (newEnd > total) {
+                newEnd = total;
+                newStart = Math.max(0, newEnd - newLen);
+            }
+
+            const next = { start: newStart, end: newEnd };
+            rangeRef.current = next;
+            setRange(next);
+        };
+
+        el.addEventListener('wheel', handleWheel, { passive: false });
+        return () => {
+            el.removeEventListener('wheel', handleWheel);
+        };
+    }, []);
+
+    // Global mouseup / mousemove listener for smooth panning
+    useEffect(() => {
+        const onGlobalMouseMove = (e) => {
+            if (!isDraggingRef.current || !canvasWrapRef.current) return;
+            const data = candleDataRef.current;
+            if (!data || data.length <= 0) return;
+
+            const dx = e.clientX - startXRef.current;
+            const total = data.length;
+            const curLen = startRangeRef.current.end - startRangeRef.current.start;
+            const rect = canvasWrapRef.current.getBoundingClientRect();
+            const candlePxWidth = Math.max(1, rect.width / curLen);
+            const candleShift = Math.round(-dx / candlePxWidth);
+
+            let newStart = startRangeRef.current.start + candleShift;
+            if (newStart < 0) newStart = 0;
+            if (newStart + curLen > total) newStart = total - curLen;
+
+            const next = { start: newStart, end: newStart + curLen };
+            rangeRef.current = next;
+            setRange(next);
+        };
+
+        const onGlobalMouseUp = () => {
+            if (isDraggingRef.current) {
+                isDraggingRef.current = false;
+                setIsPanning(false);
+            }
+        };
+
+        window.addEventListener('mousemove', onGlobalMouseMove);
+        window.addEventListener('mouseup', onGlobalMouseUp);
+        return () => {
+            window.removeEventListener('mousemove', onGlobalMouseMove);
+            window.removeEventListener('mouseup', onGlobalMouseUp);
+        };
+    }, []);
+
+    const handleMouseDown = (e) => {
+        if (e.button !== 0) return; // Only primary mouse button
+        if (!candleData || candleData.length === 0) return;
+        isDraggingRef.current = true;
+        startXRef.current = e.clientX;
+        startRangeRef.current = { ...rangeRef.current };
+        setIsPanning(true);
+    };
+
+    // Touch support for drag move
+    const handleTouchStart = (e) => {
+        if (!candleData || candleData.length === 0 || e.touches.length !== 1) return;
+        isDraggingRef.current = true;
+        startXRef.current = e.touches[0].clientX;
+        startRangeRef.current = { ...rangeRef.current };
+        setIsPanning(true);
+    };
+
+    const handleTouchMove = (e) => {
+        if (!isDraggingRef.current || !canvasWrapRef.current || e.touches.length !== 1) return;
+        const data = candleDataRef.current;
+        if (!data || data.length <= 0) return;
+
+        const dx = e.touches[0].clientX - startXRef.current;
+        const total = data.length;
+        const curLen = startRangeRef.current.end - startRangeRef.current.start;
+        const rect = canvasWrapRef.current.getBoundingClientRect();
+        const candlePxWidth = Math.max(1, rect.width / curLen);
+        const candleShift = Math.round(-dx / candlePxWidth);
+
+        let newStart = startRangeRef.current.start + candleShift;
+        if (newStart < 0) newStart = 0;
+        if (newStart + curLen > total) newStart = total - curLen;
+
+        const next = { start: newStart, end: newStart + curLen };
+        rangeRef.current = next;
+        setRange(next);
+    };
+
+    const handleTouchEnd = () => {
+        if (isDraggingRef.current) {
+            isDraggingRef.current = false;
+            setIsPanning(false);
+        }
+    };
+
+    // Zoom button controls
+    const handleZoomIn = useCallback(() => {
+        const data = candleDataRef.current;
+        if (!data || data.length === 0) return;
+        const total = data.length;
+        const cur = rangeRef.current;
+        const curLen = cur.end - cur.start;
+        const newLen = Math.max(12, Math.round(curLen * 0.75));
+        const mid = (cur.start + cur.end) / 2;
+        let newStart = Math.max(0, Math.round(mid - newLen / 2));
+        let newEnd = newStart + newLen;
+        if (newEnd > total) {
+            newEnd = total;
+            newStart = Math.max(0, newEnd - newLen);
+        }
+        const next = { start: newStart, end: newEnd };
+        rangeRef.current = next;
+        setRange(next);
+    }, []);
+
+    const handleZoomOut = useCallback(() => {
+        const data = candleDataRef.current;
+        if (!data || data.length === 0) return;
+        const total = data.length;
+        const cur = rangeRef.current;
+        const curLen = cur.end - cur.start;
+        const newLen = Math.min(total, Math.round(curLen * 1.35));
+        const mid = (cur.start + cur.end) / 2;
+        let newStart = Math.max(0, Math.round(mid - newLen / 2));
+        let newEnd = newStart + newLen;
+        if (newStart < 0) {
+            newStart = 0;
+            newEnd = Math.min(total, newStart + newLen);
+        }
+        if (newEnd > total) {
+            newEnd = total;
+            newStart = Math.max(0, newEnd - newLen);
+        }
+        const next = { start: newStart, end: newEnd };
+        rangeRef.current = next;
+        setRange(next);
+    }, []);
+
+    const handleResetZoom = useCallback(() => {
+        const data = candleDataRef.current;
+        if (!data || data.length === 0) return;
+        const total = data.length;
+        const defaultWindow = Math.min(total, 60);
+        const next = {
+            start: Math.max(0, total - defaultWindow),
+            end: total
+        };
+        rangeRef.current = next;
+        setRange(next);
+    }, []);
 
     // Pre-index trades with parsed timestamps for lookup
     const parsedTrips = useMemo(() => {
@@ -291,7 +298,7 @@ export default function BacktestCandlestickChart({
     }, [interval]);
 
     // Fast binary search to find closest candle within visible range
-    const findClosestInVisible = (targetTs) => {
+    const findClosestInVisible = useCallback((targetTs) => {
         if (!visibleCandles || visibleCandles.length === 0) return null;
         let low = 0;
         let high = visibleCandles.length - 1;
@@ -307,9 +314,9 @@ export default function BacktestCandlestickChart({
         if (!c1) return c2;
         if (!c2) return c1;
         return Math.abs(c1.ts - targetTs) <= Math.abs(c2.ts - targetTs) ? c1 : c2;
-    };
+    }, [visibleCandles]);
 
-    // Build Annotations (Clean entry/exit markers positioned cleanly without stacking or clutter)
+    // Build Annotations (Clean entry/exit markers positioned cleanly without clutter)
     const annotations = useMemo(() => {
         const points = [];
         if (!visibleCandles || visibleCandles.length === 0) return { points };
@@ -368,30 +375,19 @@ export default function BacktestCandlestickChart({
         }
 
         return { points };
-    }, [parsedTrips, visibleCandles, intervalMs]);
+    }, [parsedTrips, visibleCandles, intervalMs, findClosestInVisible]);
 
-    const chartOptions = {
+    const chartOptions = useMemo(() => ({
         chart: {
             type: 'candlestick',
             height: 380,
             background: 'transparent',
             autoScaleYaxis: true,
             zoom: {
-                enabled: true,
-                type: 'x',
-                autoScaleYaxis: true
+                enabled: false // Managed custom range for high responsiveness & precision
             },
             toolbar: {
-                show: false,
-                tools: {
-                    download: false,
-                    selection: false,
-                    zoom: false,
-                    zoomin: false,
-                    zoomout: false,
-                    pan: false,
-                    reset: false
-                }
+                show: false
             },
             animations: {
                 enabled: false
@@ -418,14 +414,25 @@ export default function BacktestCandlestickChart({
             type: 'category',
             tickPlacement: 'on',
             tickAmount: 8,
+            crosshairs: {
+                show: true,
+                width: 1,
+                position: 'back',
+                opacity: 0.85,
+                stroke: {
+                    color: isDark ? 'rgba(24, 201, 139, 0.45)' : 'rgba(0, 0, 0, 0.3)',
+                    width: 1,
+                    dashArray: 3
+                }
+            },
             labels: {
                 rotate: 0,
                 hideOverlappingLabels: true,
                 showDuplicates: false,
                 style: {
-                    colors: isDark ? '#94A3B8' : '#64748B',
+                    colors: isDark ? '#94A3B8' : '#334155',
                     fontSize: '10px',
-                    fontWeight: 500
+                    fontWeight: 600
                 },
                 formatter: (val, timestamp, opts) => {
                     if (!val) return '';
@@ -451,11 +458,20 @@ export default function BacktestCandlestickChart({
             tooltip: {
                 enabled: true
             },
+            crosshairs: {
+                show: true,
+                position: 'back',
+                stroke: {
+                    color: isDark ? 'rgba(24, 201, 139, 0.45)' : 'rgba(0, 0, 0, 0.3)',
+                    width: 1,
+                    dashArray: 3
+                }
+            },
             labels: {
                 style: {
-                    colors: isDark ? '#94A3B8' : '#64748B',
+                    colors: isDark ? '#94A3B8' : '#334155',
                     fontSize: '10px',
-                    fontWeight: 500
+                    fontWeight: 600
                 },
                 formatter: (val) => {
                     if (typeof val !== 'number' || isNaN(val)) return '';
@@ -518,14 +534,14 @@ export default function BacktestCandlestickChart({
                 `;
             }
         }
-    };
+    }), [isDark, visibleCandles, annotations, parsedTrips, intervalMs]);
 
-    const series = [
+    const series = useMemo(() => [
         {
             name: `${symbol} Price`,
             data: visibleCandles
         }
-    ];
+    ], [symbol, visibleCandles]);
 
     // Compute Position Sizing Metrics dynamically
     const assumptions = results?.stats?.backtest_assumptions || {};
@@ -607,10 +623,51 @@ export default function BacktestCandlestickChart({
                     <h3>Market Data & Executions</h3>
                     <span className={styles.chartSubBadge}>Candlestick Chart with Entry/Exit Markers</span>
                 </div>
+
+                {/* Interactive Zoom & Pan Controls */}
+                <div className={styles.chartZoomControls}>
+                    <span className={styles.zoomLevelBadge} title="Visible Candlesticks">
+                        {visibleCandles.length} bars
+                    </span>
+                    <button
+                        type="button"
+                        className={styles.chartZoomBtn}
+                        onClick={handleZoomIn}
+                        title="Zoom In (Scroll Up)"
+                        aria-label="Zoom in"
+                    >
+                        +
+                    </button>
+                    <button
+                        type="button"
+                        className={styles.chartZoomBtn}
+                        onClick={handleZoomOut}
+                        title="Zoom Out (Scroll Down)"
+                        aria-label="Zoom out"
+                    >
+                        &minus;
+                    </button>
+                    <button
+                        type="button"
+                        className={styles.chartZoomBtn}
+                        onClick={handleResetZoom}
+                        title="Reset Zoom View"
+                        aria-label="Reset zoom"
+                    >
+                        &#x21BA;
+                    </button>
+                </div>
             </div>
 
-            {/* ApexCharts Candlestick Stage */}
-            <div className={styles.candlestickCanvasWrap}>
+            {/* ApexCharts Candlestick Stage with Crosshair & Drag-to-Pan */}
+            <div 
+                ref={canvasWrapRef}
+                className={`${styles.candlestickCanvasWrap} ${isPanning ? styles.isPanning : ''}`}
+                onMouseDown={handleMouseDown}
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+            >
                 {!mounted || !candleData || candleData.length === 0 ? (
                     <ChartSkeletonLoader
                         type="candlestick"
@@ -619,7 +676,7 @@ export default function BacktestCandlestickChart({
                     />
                 ) : (
                     <ReactApexChart
-                        key={`${symbol}_${interval}_${theme}_${visibleCandles.length}`}
+                        key={`${symbol}_${interval}_${theme}`}
                         options={chartOptions}
                         series={series}
                         type="candlestick"

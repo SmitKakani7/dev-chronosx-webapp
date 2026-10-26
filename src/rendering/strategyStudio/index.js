@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import styles from './styles/strategyStudio.module.scss';
 import BackgroundCyberWaves from './components/BackgroundCyberWaves';
 import StrategyCopilotChat from './components/StrategyCopilotChat';
@@ -67,6 +67,99 @@ export default function StrategyStudio() {
     const [backtestResults, setBacktestResults] = useState(null);
     const [backtestRoundTrips, setBacktestRoundTrips] = useState([]);
     const [executedParams, setExecutedParams] = useState(null);
+
+    // Resizable Splitter State
+    const gridRef = useRef(null);
+    const [chatWidthPercent, setChatWidthPercent] = useState(() => {
+        if (typeof window !== 'undefined') {
+            try {
+                const saved = localStorage.getItem('chronosx_ai_bot_studio_chat_width');
+                if (saved) {
+                    const parsed = parseFloat(saved);
+                    if (!isNaN(parsed) && parsed >= 22 && parsed <= 58) return parsed;
+                }
+            } catch (_) {}
+        }
+        return 35;
+    });
+    const [isDragging, setIsDragging] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth <= 980);
+        };
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
+
+    const handleSplitterMouseDown = useCallback((e) => {
+        e.preventDefault();
+        setIsDragging(true);
+    }, []);
+
+    const handleSplitterTouchStart = useCallback(() => {
+        setIsDragging(true);
+    }, []);
+
+    useEffect(() => {
+        if (!isDragging) return;
+
+        let animationFrameId = null;
+
+        const handlePointerMove = (clientX) => {
+            if (!gridRef.current) return;
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
+            animationFrameId = requestAnimationFrame(() => {
+                if (!gridRef.current) return;
+                const rect = gridRef.current.getBoundingClientRect();
+                const offsetX = clientX - rect.left;
+                const totalWidth = rect.width;
+                if (totalWidth <= 0) return;
+                const newPercent = (offsetX / totalWidth) * 100;
+                const clamped = Math.max(22, Math.min(58, newPercent));
+                setChatWidthPercent(clamped);
+            });
+        };
+
+        const onMouseMove = (e) => handlePointerMove(e.clientX);
+        const onTouchMove = (e) => {
+            if (e.touches && e.touches[0]) {
+                handlePointerMove(e.touches[0].clientX);
+            }
+        };
+
+        const onEnd = () => {
+            setIsDragging(false);
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            window.dispatchEvent(new Event('resize'));
+        };
+
+        window.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('mouseup', onEnd);
+        window.addEventListener('touchmove', onTouchMove, { passive: true });
+        window.addEventListener('touchend', onEnd);
+        window.addEventListener('touchcancel', onEnd);
+
+        return () => {
+            window.removeEventListener('mousemove', onMouseMove);
+            window.removeEventListener('mouseup', onEnd);
+            window.removeEventListener('touchmove', onTouchMove);
+            window.removeEventListener('touchend', onEnd);
+            window.removeEventListener('touchcancel', onEnd);
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        };
+    }, [isDragging]);
+
+    useEffect(() => {
+        if (typeof window !== 'undefined' && chatWidthPercent) {
+            try {
+                localStorage.setItem('chronosx_ai_bot_studio_chat_width', String(chatWidthPercent));
+            } catch (_) {}
+        }
+    }, [chatWidthPercent]);
 
     // Rehydrate persisted backtest response and parameters on mount
     useEffect(() => {
@@ -380,7 +473,6 @@ export default function StrategyStudio() {
         <div
             className={styles.studio}
             data-lenis-prevent="true"
-            onMouseMove={handleMouseMove}
         >
             {/* Global Interactive Pointer Spotlight */}
             <div className={styles.pointerSpotlight} />
@@ -392,7 +484,18 @@ export default function StrategyStudio() {
             <BackgroundCyberWaves />
 
             {/* Main Workspace Layout (Centered single-column chat OR 2-panel with Backtest Studio) */}
-            <div className={`${styles.activeBodyGrid} ${!isBacktestPanelOpen ? styles.singleMode : ''}`}>
+            <div
+                ref={gridRef}
+                className={`${styles.activeBodyGrid} ${!isBacktestPanelOpen ? styles.singleMode : ''} ${isDragging ? styles.isDraggingGrid : ''}`}
+                style={
+                    !isMobile && isBacktestPanelOpen
+                        ? {
+                              gridTemplateColumns: `minmax(340px, ${chatWidthPercent}%) 12px minmax(420px, 1fr)`,
+                              transition: isDragging ? 'none' : 'grid-template-columns 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
+                          }
+                        : undefined
+                }
+            >
                 <div className={styles.activeChat}>
                     <StrategyCopilotChat
                         messages={messages}
@@ -414,9 +517,39 @@ export default function StrategyStudio() {
                             setIsEditingForm(true);
                             setIsBacktestPanelOpen(false);
                         }}
+                        onOpenBacktest={() => {
+                            setIsBacktestPanelOpen(true);
+                            saveStudioSession({
+                                sessionId,
+                                results: backtestResults,
+                                roundTrips: backtestRoundTrips,
+                                executedParams,
+                                isBacktestPanelOpen: true,
+                                symbol,
+                                interval,
+                                capital,
+                                quantity,
+                                fromDate,
+                                toDate
+                            });
+                        }}
                         isEditingForm={isEditingForm}
                     />
                 </div>
+
+                {/* Resizable Splitter Line Handle */}
+                {isBacktestPanelOpen && (
+                    <div
+                        className={`${styles.resizerSplitter} ${isDragging ? styles.resizerActive : ''}`}
+                        onMouseDown={handleSplitterMouseDown}
+                        onTouchStart={handleSplitterTouchStart}
+                        title="Drag to resize panels"
+                        role="separator"
+                        aria-orientation="vertical"
+                    >
+                        <div className={styles.resizerLine} />
+                    </div>
+                )}
 
                 {/* ── RIGHT PANEL: Backtest Studio & Results (Interactive Candlestick, Performance Curves, Trades) ── */}
                 {isBacktestPanelOpen && (
@@ -456,7 +589,7 @@ export default function StrategyStudio() {
                         />
 
                         {/* Right Panel Main Content Area */}
-                        <div className={styles.rightPanelContentArea} style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
+                        <div className={styles.rightPanelContentArea} data-lenis-prevent="true">
                             {simulationLoading ? (
                                 <div className={styles.loadingOverlay}>
                                     <SimulationProgressLoader symbol={symbol} interval={interval} />

@@ -12,6 +12,8 @@
     min-height: 280px;
     flex-shrink: 0;
     margin-bottom: 24px;
+    transform: translateZ(0);
+    will-change: transform;
 
     [data-theme='light'] & {
         background: rgba(255, 255, 255, 0.95);
@@ -72,11 +74,13 @@
 
     [data-theme='light'] & {
         background: #F1F5F9;
-        color: #64748B;
+        color: #334155;
+        font-weight: 600;
 
         &.active {
             background: #ECFDF5;
             color: #059669;
+            font-weight: 700;
         }
     }
 }
@@ -85,6 +89,9 @@
     max-height: 480px;
     min-height: 220px;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
     scrollbar-color: rgba(24, 201, 139, 0.35) transparent;
 
@@ -133,7 +140,8 @@
 
             [data-theme='light'] & {
                 background: #F8FAFC;
-                color: #64748B;
+                color: #334155;
+                font-weight: 700;
             }
         }
 
@@ -143,7 +151,8 @@
 
             [data-theme='light'] & {
                 border-bottom-color: #F1F5F9;
-                color: #334155;
+                color: #0F172A;
+                font-weight: 500;
             }
         }
 

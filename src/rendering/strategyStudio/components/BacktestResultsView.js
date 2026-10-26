@@ -338,13 +338,13 @@ export default function BacktestResultsView({
                     </div>
                 </div>
 
-                {/* 13. Max Gain / Loss (Kept as it is) */}
+                {/* 13. Max Gain / Loss */}
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>Max Gain / Loss</span>
                         <SlidersTuneIcon size={14} color="#18C98B" />
                     </div>
-                    <div className={styles.kpiValue} style={{ fontSize: '17px', color: '#10B981' }}>
+                    <div className={`${styles.kpiValue} ${styles.positive}`}>
                         +${maxGain.toFixed(2)}
                     </div>
                     <div className={styles.kpiSub} style={{ color: '#F43F5E' }}>
@@ -352,13 +352,13 @@ export default function BacktestResultsView({
                     </div>
                 </div>
 
-                {/* 14. Execution Streaks (Kept as it is) */}
+                {/* 14. Execution Streaks */}
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>Execution Streaks</span>
                         <LightningIcon size={14} color="#18C98B" />
                     </div>
-                    <div className={styles.kpiValue} style={{ fontSize: '17px', color: '#18C98B' }}>
+                    <div className={`${styles.kpiValue} ${styles.positive}`}>
                         {winStreak} Wins
                     </div>
                     <div className={styles.kpiSub}>

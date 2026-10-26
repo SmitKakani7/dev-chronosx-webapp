@@ -2,6 +2,7 @@
 
 import React from 'react';
 import styles from '../styles/strategyStudio.module.scss';
+import { ChartTrendIcon, ChevronRightMiniIcon } from './StudioIcons';
 
 function formatStatValue(it) {
     if (it.val == null || isNaN(Number(it.val))) return '—';
@@ -25,7 +26,7 @@ function formatStatValue(it) {
     return num.toFixed(d);
 }
 
-export default function StrategyBacktestCard({ result }) {
+export default function StrategyBacktestCard({ result, onViewDetails }) {
     if (!result) return null;
 
     if (!result.success) {
@@ -79,7 +80,20 @@ export default function StrategyBacktestCard({ result }) {
         <div className={styles.copilotCard}>
             <div className={styles.cardHeaderRow}>
                 <h2 className={styles.cardTitle}>Backtest Results</h2>
-                <span className={`${styles.stageChip} ${styles.chipReady}`}>Complete</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span className={`${styles.stageChip} ${styles.chipReady}`}>Complete</span>
+                    {onViewDetails && (
+                        <button
+                            type="button"
+                            className={styles.btnViewDetails}
+                            onClick={onViewDetails}
+                            title="Open Detailed Backtest Panel"
+                        >
+                            <ChartTrendIcon size={12} color="currentColor" />
+                            <span>View Details</span>
+                        </button>
+                    )}
+                </div>
             </div>
 
             {/* 12 Key Performance Metrics Grid */}
@@ -140,6 +154,22 @@ export default function StrategyBacktestCard({ result }) {
                     </tbody>
                 </table>
             </div>
+
+            {/* Bottom Action: View Detailed Backtest & Charts */}
+            {onViewDetails && (
+                <div className={styles.cardFooterActionRow}>
+                    <button
+                        type="button"
+                        className={styles.btnOpenFullAnalysis}
+                        onClick={onViewDetails}
+                        title="Open Detailed Backtest Panel"
+                    >
+                        <ChartTrendIcon size={14} color="currentColor" />
+                        <span>View Details & Charts</span>
+                        <ChevronRightMiniIcon size={12} color="currentColor" />
+                    </button>
+                </div>
+            )}
         </div>
     );
 }

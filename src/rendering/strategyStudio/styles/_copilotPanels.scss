@@ -681,3 +681,92 @@
         }
     }
 }
+
+.btnViewDetails {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(24, 201, 139, 0.15);
+    border: 1px solid rgba(24, 201, 139, 0.35);
+    color: #18c98b;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+
+    &:hover {
+        background: #18c98b;
+        color: #040605;
+        box-shadow: 0 0 10px rgba(24, 201, 139, 0.5);
+        transform: translateY(-1px);
+    }
+
+    [data-theme='light'] &,
+    :global(html.light) &,
+    :global([data-theme='light']) & {
+        background: #ecfdf5;
+        border-color: rgba(5, 150, 105, 0.3);
+        color: #059669;
+
+        &:hover {
+            background: #059669;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
+        }
+    }
+}
+
+.cardFooterActionRow {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(24, 201, 139, 0.12);
+
+    [data-theme='light'] &,
+    :global(html.light) &,
+    :global([data-theme='light']) & {
+        border-top-color: rgba(0, 0, 0, 0.06);
+    }
+}
+
+.btnOpenFullAnalysis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: linear-gradient(135deg, rgba(24, 201, 139, 0.2) 0%, rgba(16, 185, 129, 0.1) 100%);
+    border: 1px solid rgba(24, 201, 139, 0.35);
+    color: #18c98b;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover {
+        background: linear-gradient(135deg, #18c98b 0%, #10b981 100%);
+        color: #040605;
+        box-shadow: 0 4px 16px rgba(24, 201, 139, 0.4);
+        transform: translateY(-1px);
+    }
+
+    [data-theme='light'] &,
+    :global(html.light) &,
+    :global([data-theme='light']) & {
+        background: #ecfdf5;
+        border-color: rgba(5, 150, 105, 0.35);
+        color: #059669;
+
+        &:hover {
+            background: #059669;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+    }
+}
