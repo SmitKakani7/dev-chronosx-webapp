@@ -8,6 +8,7 @@ import { syncCreditsAfterAction, notifyCreditsUpdated } from '@/lib/credits';
 import { historyDeletes } from '@/lib/historyDeletes';
 import { ALL_PAIRS, normalizeSymbol } from '@/rendering/aiAssistant/TradingViewChartPane';
 import { parseAssistantResponse, buildAssistantMessage } from '@/rendering/aiAssistant/utils/chatResponseParser';
+import { categorizeChatError } from '@/components/interactiveError';
 
 function extractChatId(raw) {
     if (!raw) return null;
@@ -355,9 +356,25 @@ export function useCreateAiAssistantStore() {
             }
         } catch (err) {
             console.error('AI Assistant request error:', err);
-            const errorMessage = err?.message || 'I apologize, but the AI Assistant is temporarily unavailable. Please try again.';
-            setChatMessages(prev => [...prev, { role: 'assistant', content: errorMessage }]);
-            toast.error(errorMessage);
+            const errorDetail = categorizeChatError(err, err?.status || 0);
+            setChatMessages(prev => [
+                ...prev,
+                {
+                    id: 'err_' + Date.now(),
+                    role: 'error',
+                    isError: true,
+                    ...errorDetail,
+                    rawError: err?.message || 'Failed to fetch',
+                    user_prompt: nextItem.userMsgText,
+                    retryPayload: {
+                        userMsgText: nextItem.userMsgText,
+                        cleanPair: nextItem.cleanPair,
+                        activeAttachment: nextItem.activeAttachment,
+                        customMode: nextItem.customMode
+                    }
+                }
+            ]);
+            toast.error(errorDetail?.message || 'AI request failed');
         } finally {
             isProcessingQueueRef.current = false;
             if (messageQueueRef.current && messageQueueRef.current.length > 0) {
@@ -459,6 +476,22 @@ export function useCreateAiAssistantStore() {
         }
     }, [pendingDeleteItem, userId, currentConversationId, handleCreateNew]);
 
+    const handleRetryMessage = useCallback((retryPayload) => {
+        if (!retryPayload) return;
+        setChatMessages(prev => {
+            const last = prev[prev.length - 1];
+            if (last && (last.role === 'error' || last.isError)) {
+                return prev.slice(0, -1);
+            }
+            return prev;
+        });
+        handleSendChatMessage(
+            retryPayload.userMsgText,
+            retryPayload.activeAttachment,
+            retryPayload.customMode
+        );
+    }, [handleSendChatMessage]);
+
     return {
         userId,
         setUserId,
@@ -505,6 +538,7 @@ export function useCreateAiAssistantStore() {
         handleCreateNew,
         handleSelectChat,
         handleSendChatMessage,
+        handleRetryMessage,
         handleConfirmDelete
     };
 }

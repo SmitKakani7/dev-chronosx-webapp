@@ -59,6 +59,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         handleCreateNew,
         handleSelectChat,
         handleSendChatMessage,
+        handleRetryMessage,
         handleConfirmDelete
     } = useAiAssistantStore();
 
@@ -545,6 +546,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
                             setPreviewAttachment={setPreviewAttachment}
                             handleDownloadFullReport={handleDownloadFullReport}
                             handleOptionClick={handleOptionClick}
+                            handleRetryMessage={handleRetryMessage}
                         />
                     </div>
 

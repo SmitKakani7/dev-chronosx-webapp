@@ -13,6 +13,7 @@ import VisionAnalysisAccordions from './VisionAnalysisAccordions';
 import { WarningIcon, ChatIcon, AnalyticsIcon, DownloadIcon } from '@/icons/visionIcons';
 import { formatTechnicalProse, isTechnicalJsonPayload } from '@/utils/formatTechnicalProse';
 import { exportAssistantMessageToPdf } from '../utils/exportAssistantPdf';
+import { InteractiveErrorBubble, InteractiveErrorModal, categorizeChatError } from '@/components/interactiveError';
 import styles from '../aiAssistant.module.scss';
 
 const getAnalyzingPhrases = (t) => [
@@ -35,8 +36,10 @@ const ChatMessageList = React.memo(function ChatMessageList({
     handleMacroNewsClick,
     setPreviewAttachment,
     handleDownloadFullReport,
-    handleOptionClick
+    handleOptionClick,
+    handleRetryMessage
 }) {
+    const [selectedModalError, setSelectedModalError] = React.useState(null);
     const [phraseIndex, setPhraseIndex] = React.useState(0);
     const analyzingPhrases = React.useMemo(() => getAnalyzingPhrases(t), [t]);
 
@@ -117,6 +120,31 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                     const userMsg = index > 0 ? chatMessages[index - 1] : null;
                                     const userPrompt = userMsg?.role === 'user' ? (userMsg.content || userMsg.text) : '';
                                     const enrichedMsg = { ...msg, user_prompt: msg.user_prompt || userPrompt };
+
+                                    const isError =
+                                        msg.role === 'error' ||
+                                        msg.isError ||
+                                        Boolean(msg.errorType) ||
+                                        (typeof msg.content === 'string' && /^(failed to fetch|network error|load failed|error:)/i.test(msg.content.trim()));
+
+                                    if (isError) {
+                                        const errorData = msg.errorType ? msg : {
+                                            ...msg,
+                                            ...categorizeChatError(msg.content || msg.rawError || 'Failed to fetch', msg.status || 0),
+                                            retryPayload: msg.retryPayload || {
+                                                userMsgText: userPrompt || msg.user_prompt || ''
+                                            }
+                                        };
+
+                                        return (
+                                            <InteractiveErrorBubble
+                                                error={errorData}
+                                                onRetry={handleRetryMessage}
+                                                isRetrying={pendingRequest}
+                                                onOpenModal={(err) => setSelectedModalError(err)}
+                                            />
+                                        );
+                                    }
 
                                     const parsed = parseChatMessage(msg.content, msg.fullReport);
                                     const sections = msg.chart_sections || (parsed.jsonData ? (parsed.jsonData.chart_sections || parsed.jsonData) : null);
@@ -275,6 +303,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                         </>
                                     );
                                 })()}
+
                             </div>
                         </div>
                     );
@@ -314,6 +343,13 @@ const ChatMessageList = React.memo(function ChatMessageList({
                     </div>
                 </div>
             )}
+            <InteractiveErrorModal
+                isOpen={Boolean(selectedModalError)}
+                onClose={() => setSelectedModalError(null)}
+                error={selectedModalError}
+                onRetry={handleRetryMessage}
+                isRetrying={pendingRequest}
+            />
             <div ref={chatEndRef} />
         </div>
     );
