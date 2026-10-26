@@ -250,6 +250,8 @@ export default function BacktestCandlestickChart({
     const { theme } = useTheme();
     const isDark = theme !== 'light';
     const [mounted, setMounted] = useState(false);
+    const [candleWindow, setCandleWindow] = useState('300');
+    const [focusedTradeIndex, setFocusedTradeIndex] = useState(null);
 
     useEffect(() => {
         setMounted(true);
@@ -259,24 +261,44 @@ export default function BacktestCandlestickChart({
     const candleData = useMemo(() => {
         return buildCandlestickData(results, roundTrips, symbol, interval);
     }, [results, roundTrips, symbol, interval]);
-
-    // Slice to continuous sequential window for optimal rendering & candle width
-    const visibleCandles = useMemo(() => {
-        if (!candleData || candleData.length === 0) return [];
-        if (candleData.length <= 300) return candleData;
-        return candleData.slice(-300);
-    }, [candleData]);
-
     // Pre-index trades with parsed timestamps for lookup
     const parsedTrips = useMemo(() => {
         const safeTrips = Array.isArray(roundTrips) ? roundTrips : [];
-        return safeTrips.map(t => ({
+        return safeTrips.map((t, idx) => ({
             ...t,
+            index: idx + 1,
             entryTs: t.entryDate ? parseTimestamp(t.entryDate) : null,
             exitTs: t.exitDate ? parseTimestamp(t.exitDate) : null,
             pnlNum: Number(t.pnl) || 0
         }));
     }, [roundTrips]);
+
+    // Slice to continuous sequential window for optimal rendering & candle width
+    const visibleCandles = useMemo(() => {
+        if (!candleData || candleData.length === 0) return [];
+        if (focusedTradeIndex !== null && parsedTrips[focusedTradeIndex]) {
+            const tr = parsedTrips[focusedTradeIndex];
+            const targetTs = tr.entryTs || tr.exitTs;
+            if (targetTs) {
+                let closestIdx = 0;
+                let minDiff = Infinity;
+                for (let i = 0; i < candleData.length; i++) {
+                    const diff = Math.abs(candleData[i].ts - targetTs);
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        closestIdx = i;
+                    }
+                }
+                const half = 40;
+                const start = Math.max(0, closestIdx - half);
+                const end = Math.min(candleData.length, closestIdx + half);
+                return candleData.slice(start, end);
+            }
+        }
+        if (candleWindow === 'all' || candleData.length <= 200) return candleData;
+        const count = parseInt(candleWindow, 10) || 300;
+        return candleData.slice(-count);
+    }, [candleData, candleWindow, focusedTradeIndex, parsedTrips]);
 
     const intervalMs = useMemo(() => {
         const intvClean = (interval || '').toLowerCase().trim();
@@ -367,7 +389,30 @@ export default function BacktestCandlestickChart({
             }
         }
 
-        return { points };
+        const xaxis = [];
+        for (let i = 1; i < visibleCandles.length; i++) {
+            const gapHours = (visibleCandles[i].ts - visibleCandles[i - 1].ts) / (3600 * 1000);
+            if (gapHours > 20) {
+                xaxis.push({
+                    x: visibleCandles[i].x,
+                    strokeDashArray: 4,
+                    borderColor: '#f59e0b',
+                    label: {
+                        borderColor: '#f59e0b',
+                        orientation: 'horizontal',
+                        style: {
+                            color: '#000000',
+                            background: '#f59e0b',
+                            fontSize: '9px',
+                            fontWeight: 700
+                        },
+                        text: `Weekend Break (${gapHours.toFixed(0)}h market closure)`
+                    }
+                });
+            }
+        }
+
+        return { points, xaxis };
     }, [parsedTrips, visibleCandles, intervalMs]);
 
     const chartOptions = {
@@ -607,6 +652,119 @@ export default function BacktestCandlestickChart({
                     <h3>Market Data & Executions</h3>
                     <span className={styles.chartSubBadge}>Candlestick Chart with Entry/Exit Markers</span>
                 </div>
+
+                <div className={styles.chartLegendFilterRow}>
+                    {/* Trade Jump Navigator */}
+                    {parsedTrips.length > 0 && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '3px', background: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)', borderRadius: '6px', padding: '2px 6px', marginRight: '8px' }}>
+                            <button
+                                type="button"
+                                disabled={focusedTradeIndex === 0}
+                                onClick={() => {
+                                    setFocusedTradeIndex(prev => prev === null ? Math.max(0, parsedTrips.length - 2) : Math.max(0, prev - 1));
+                                }}
+                                style={{
+                                    background: 'transparent',
+                                    color: isDark ? '#94A3B8' : '#64748B',
+                                    border: 'none',
+                                    borderRadius: '3px',
+                                    padding: '2px 5px',
+                                    fontSize: '11px',
+                                    fontWeight: 600,
+                                    cursor: 'pointer'
+                                }}
+                                title="Previous Trade"
+                            >
+                                ◀ Trade
+                            </button>
+                            <span style={{ fontSize: '11px', fontWeight: 600, color: focusedTradeIndex !== null ? '#10B981' : (isDark ? '#CBD5E1' : '#475569'), padding: '0 3px' }}>
+                                {focusedTradeIndex !== null ? `Trade #${focusedTradeIndex + 1}/${parsedTrips.length}` : `${parsedTrips.length} Trades`}
+                            </span>
+                            <button
+                                type="button"
+                                disabled={focusedTradeIndex === parsedTrips.length - 1}
+                                onClick={() => {
+                                    setFocusedTradeIndex(prev => prev === null ? parsedTrips.length - 1 : Math.min(parsedTrips.length - 1, prev + 1));
+                                }}
+                                style={{
+                                    background: 'transparent',
+                                    color: isDark ? '#94A3B8' : '#64748B',
+                                    border: 'none',
+                                    borderRadius: '3px',
+                                    padding: '2px 5px',
+                                    fontSize: '11px',
+                                    fontWeight: 600,
+                                    cursor: 'pointer'
+                                }}
+                                title="Next Trade"
+                            >
+                                Trade ▶
+                            </button>
+                            {focusedTradeIndex !== null && (
+                                <button
+                                    type="button"
+                                    onClick={() => setFocusedTradeIndex(null)}
+                                    style={{
+                                        background: '#EF4444',
+                                        color: '#ffffff',
+                                        border: 'none',
+                                        borderRadius: '3px',
+                                        padding: '1px 6px',
+                                        fontSize: '10px',
+                                        fontWeight: 600,
+                                        cursor: 'pointer',
+                                        marginLeft: '2px'
+                                    }}
+                                    title="Reset view to latest window"
+                                >
+                                    ✕ Reset
+                                </button>
+                            )}
+                        </div>
+                    )}
+
+                    {candleData.length > 200 && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)', borderRadius: '6px', padding: '2px 4px', marginRight: '8px' }}>
+                            {['150', '300', '500', 'all'].map((opt) => (
+                                <button
+                                    key={opt}
+                                    type="button"
+                                    onClick={() => {
+                                        setFocusedTradeIndex(null);
+                                        setCandleWindow(opt);
+                                    }}
+                                    style={{
+                                        background: (candleWindow === opt && focusedTradeIndex === null) ? '#10B981' : 'transparent',
+                                        color: (candleWindow === opt && focusedTradeIndex === null) ? '#000000' : (isDark ? '#94A3B8' : '#64748B'),
+                                        border: 'none',
+                                        borderRadius: '4px',
+                                        padding: '2px 8px',
+                                        fontSize: '11px',
+                                        fontWeight: 600,
+                                        cursor: 'pointer',
+                                        transition: 'all 0.15s ease'
+                                    }}
+                                >
+                                    {opt === 'all' ? `All (${candleData.length})` : `${opt} bars`}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                    <div className={styles.legendItem}>
+                        <svg width="11" height="15" viewBox="0 0 24 32" fill="none" stroke="#10B981" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                            <line x1="12" y1="28" x2="12" y2="5" />
+                            <polyline points="4 13 12 5 20 13" />
+                        </svg>
+                        <span>Buy ({roundTrips.filter(t => (t.side || 'BUY').toUpperCase() === 'BUY').length})</span>
+                    </div>
+                    <div className={styles.legendItem}>
+                        <svg width="11" height="15" viewBox="0 0 24 32" fill="none" stroke="#EF4444" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                            <line x1="12" y1="4" x2="12" y2="27" />
+                            <polyline points="4 19 12 27 20 19" />
+                        </svg>
+                        <span>Sell / Exit ({roundTrips.filter(t => t.exitPrice || t.exitDate).length})</span>
+                    </div>
+                </div>
             </div>
 
             {/* ApexCharts Candlestick Stage */}
@@ -619,7 +777,7 @@ export default function BacktestCandlestickChart({
                     />
                 ) : (
                     <ReactApexChart
-                        key={`${symbol}_${interval}_${theme}_${visibleCandles.length}`}
+                        key={`${symbol}_${interval}_${theme}_${visibleCandles.length}_${candleWindow}`}
                         options={chartOptions}
                         series={series}
                         type="candlestick"
