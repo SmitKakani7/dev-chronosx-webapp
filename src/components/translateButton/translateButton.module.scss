@@ -97,7 +97,7 @@
     bottom: calc(100% + 8px);
     left: 0;
     z-index: 9999;
-    min-width: 220px;
+    min-width: 250px;
     background: #0C100E;
     border: 1px solid rgba(24, 201, 139, 0.32);
     border-radius: 14px;
@@ -144,8 +144,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     width: 100%;
-    padding: 8px 12px;
+    padding: 7px 12px;
     border-radius: 8px;
     background: transparent;
     border: 1px solid transparent;
@@ -188,18 +189,50 @@
 .langLeftPart {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    flex-shrink: 0;
 }
 
-.langFlag {
-    font-size: 13px;
-    line-height: 1;
+.flagWrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+    line-height: 0;
+
+    .flagSvg {
+        display: block;
+        width: 18px;
+        height: 13px;
+        object-fit: cover;
+    }
+}
+
+.btnFlagWrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2.5px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+    line-height: 0;
+
+    .flagSvg {
+        display: block;
+        width: 15px;
+        height: 11px;
+        object-fit: cover;
+    }
 }
 
 .langNativeWrap {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
 }
 
 .langNativeLabel {

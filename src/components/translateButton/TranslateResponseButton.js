@@ -6,16 +6,28 @@ import { translateResponseText } from '@/lib/translateService';
 import { toast } from '@/components/toast';
 import styles from './translateButton.module.scss';
 
+import {
+    USFlag,
+    UAEFlag,
+    MoroccoFlag,
+    SpainFlag,
+    RussiaFlag,
+    ChinaFlag,
+    VietnamFlag,
+    IndonesiaFlag,
+    PHFlag
+} from '@/icons/countryFlags';
+
 export const TRANSLATE_OPTIONS = [
-    { code: 'ru', label: 'Russian', native: 'Русский', flag: '🇷🇺' },
-    { code: 'ar', label: 'Arabic', native: 'العربية', flag: '🇸🇦' },
-    { code: 'ary', label: 'Moroccan Darija', native: 'الدارجة', flag: '🇲🇦' },
-    { code: 'es', label: 'Spanish', native: 'Español', flag: '🇪🇸' },
-    { code: 'zh', label: 'Chinese', native: '中文', flag: '🇨🇳' },
-    { code: 'vi', label: 'Vietnamese', native: 'Tiếng Việt', flag: '🇻🇳' },
-    { code: 'id', label: 'Indonesian', native: 'Bahasa Indonesia', flag: '🇮🇩' },
-    { code: 'fil', label: 'Filipino', native: 'Filipino', flag: '🇵🇭' },
-    { code: 'en', label: 'English', native: 'English', flag: '🇬🇧' },
+    { code: 'ru', label: 'Russian', native: 'Русский', Flag: RussiaFlag },
+    { code: 'ar', label: 'Arabic', native: 'العربية', Flag: UAEFlag },
+    { code: 'ary', label: 'Moroccan Darija', native: 'الدارجة المغربية', Flag: MoroccoFlag },
+    { code: 'es', label: 'Spanish', native: 'Español', Flag: SpainFlag },
+    { code: 'zh', label: 'Chinese', native: '中文（普通话）', Flag: ChinaFlag },
+    { code: 'vi', label: 'Vietnamese', native: 'Tiếng Việt', Flag: VietnamFlag },
+    { code: 'id', label: 'Indonesian', native: 'Bahasa Indonesia', Flag: IndonesiaFlag },
+    { code: 'fil', label: 'Filipino', native: 'Filipino', Flag: PHFlag },
+    { code: 'en', label: 'English', native: 'English', Flag: USFlag },
 ];
 
 const TranslateGlobeIcon = ({ size = 14, color = 'currentColor', className = '' }) => (
@@ -47,6 +59,8 @@ const SpinnerIcon = ({ size = 13, color = 'currentColor' }) => (
 export function TranslateResponseButton({
     originalText,
     onTranslated,
+    onTranslationStart,
+    onTranslationError,
     isTranslated = false,
     activeLang = null,
     className = '',
@@ -84,18 +98,21 @@ export function TranslateResponseButton({
 
         if (targetCode === 'en') {
             setIsMenuOpen(false);
+            onTranslationStart?.('en');
             onTranslated?.(originalText, 'en', false, true);
             return;
         }
 
         setIsLoading(true);
         setIsMenuOpen(false);
+        onTranslationStart?.(targetCode);
 
         try {
             const translated = await translateResponseText(originalText, targetCode);
             onTranslated?.(translated, targetCode, true, false);
         } catch (err) {
             console.error('Translation failed:', err);
+            onTranslationError?.(err);
             toast.error(err?.message || 'Could not translate message.');
         } finally {
             setIsLoading(false);
@@ -105,7 +122,7 @@ export function TranslateResponseButton({
     const buttonLabel = useMemo(() => {
         if (isLoading) return 'Translating…';
         if (isTranslated && activeLang && activeLang !== 'en') {
-            return `${activeOption.flag || ''} ${activeOption.native || activeOption.label}`.trim();
+            return activeOption.native || activeOption.label;
         }
         if (appLanguage && appLanguage !== 'en') {
             const siteOpt = TRANSLATE_OPTIONS.find((o) => o.code === appLanguage);
@@ -128,6 +145,10 @@ export function TranslateResponseButton({
             >
                 {isLoading ? (
                     <SpinnerIcon size={14} />
+                ) : isTranslated && activeLang && activeLang !== 'en' && activeOption?.Flag ? (
+                    <span className={styles.btnFlagWrap}>
+                        <activeOption.Flag width={15} height={11} className={styles.flagSvg} />
+                    </span>
                 ) : (
                     <TranslateGlobeIcon size={14} />
                 )}
@@ -149,7 +170,9 @@ export function TranslateResponseButton({
                         role="menuitem"
                     >
                         <span className={styles.langLeftPart}>
-                            <span className={styles.langFlag}>🇬🇧</span>
+                            <span className={styles.flagWrap}>
+                                <USFlag width={18} height={13} className={styles.flagSvg} />
+                            </span>
                             <span>Original (English)</span>
                         </span>
                         {!isTranslated && <CheckIcon size={13} />}
@@ -161,6 +184,7 @@ export function TranslateResponseButton({
                     {/* Language List */}
                     {TRANSLATE_OPTIONS.filter((opt) => opt.code !== 'en').map((opt) => {
                         const isCurrent = isTranslated && activeLang === opt.code;
+                        const FlagComponent = opt.Flag;
                         return (
                             <button
                                 key={opt.code}
@@ -170,7 +194,9 @@ export function TranslateResponseButton({
                                 role="menuitem"
                             >
                                 <span className={styles.langLeftPart}>
-                                    <span className={styles.langFlag}>{opt.flag}</span>
+                                    <span className={styles.flagWrap}>
+                                        <FlagComponent width={18} height={13} className={styles.flagSvg} />
+                                    </span>
                                     <span>{opt.label}</span>
                                 </span>
                                 <span className={styles.langNativeWrap}>

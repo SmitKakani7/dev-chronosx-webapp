@@ -52,7 +52,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
     const handleMessageTranslated = React.useCallback((key, text, lang, isTranslated, userReverted = false) => {
         setMessageTranslations((prev) => ({
             ...prev,
-            [key]: { text, lang, isTranslated, userReverted, targetLang: lang }
+            [key]: { text, lang, isTranslated, userReverted, targetLang: lang, isTranslating: false }
         }));
     }, []);
 
@@ -272,8 +272,22 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                         originalText={originalVisionText}
                                                         isTranslated={visionTranslation?.isTranslated}
                                                         activeLang={visionTranslation?.lang}
+                                                        onTranslationStart={(targetCode) => {
+                                                            const key = msg.id || `msg_${index}`;
+                                                            setMessageTranslations((prev) => ({
+                                                                ...prev,
+                                                                [key]: { ...(prev[key] || {}), isTranslating: true, targetLang: targetCode }
+                                                            }));
+                                                        }}
                                                         onTranslated={(translatedText, langCode, isTranslated, userReverted) => {
                                                             handleMessageTranslated(msg.id || `msg_${index}`, translatedText, langCode, isTranslated, userReverted);
+                                                        }}
+                                                        onTranslationError={() => {
+                                                            const key = msg.id || `msg_${index}`;
+                                                            setMessageTranslations((prev) => ({
+                                                                ...prev,
+                                                                [key]: { ...(prev[key] || {}), isTranslating: false }
+                                                            }));
                                                         }}
                                                     />
                                                 </div>
@@ -346,8 +360,20 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                 originalText={msg.fullReport}
                                                                 isTranslated={currentTranslation?.isTranslated}
                                                                 activeLang={currentTranslation?.lang}
+                                                                onTranslationStart={(targetCode) => {
+                                                                    setMessageTranslations((prev) => ({
+                                                                        ...prev,
+                                                                        [currentMsgKey]: { ...(prev[currentMsgKey] || {}), isTranslating: true, targetLang: targetCode }
+                                                                    }));
+                                                                }}
                                                                 onTranslated={(translatedText, langCode, isTranslated, userReverted) => {
                                                                     handleMessageTranslated(currentMsgKey, translatedText, langCode, isTranslated, userReverted);
+                                                                }}
+                                                                onTranslationError={() => {
+                                                                    setMessageTranslations((prev) => ({
+                                                                        ...prev,
+                                                                        [currentMsgKey]: { ...(prev[currentMsgKey] || {}), isTranslating: false }
+                                                                    }));
                                                                 }}
                                                             />
                                                         </div>
@@ -378,8 +404,20 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                 originalText={baseDisplayContent}
                                                                 isTranslated={currentTranslation?.isTranslated}
                                                                 activeLang={currentTranslation?.lang}
+                                                                onTranslationStart={(targetCode) => {
+                                                                    setMessageTranslations((prev) => ({
+                                                                        ...prev,
+                                                                        [currentMsgKey]: { ...(prev[currentMsgKey] || {}), isTranslating: true, targetLang: targetCode }
+                                                                    }));
+                                                                }}
                                                                 onTranslated={(translatedText, langCode, isTranslated, userReverted) => {
                                                                     handleMessageTranslated(currentMsgKey, translatedText, langCode, isTranslated, userReverted);
+                                                                }}
+                                                                onTranslationError={() => {
+                                                                    setMessageTranslations((prev) => ({
+                                                                        ...prev,
+                                                                        [currentMsgKey]: { ...(prev[currentMsgKey] || {}), isTranslating: false }
+                                                                    }));
                                                                 }}
                                                             />
                                                         </div>

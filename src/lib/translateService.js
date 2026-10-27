@@ -45,7 +45,7 @@ export async function translateResponseText(text, targetLang = 'es') {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ text: trimmed, targetLang: lang }),
-            signal: AbortSignal.timeout(6000),
+            signal: AbortSignal.timeout(15000),
         });
 
         if (res.ok) {
@@ -62,15 +62,44 @@ export async function translateResponseText(text, targetLang = 'es') {
     // 2. Client-side direct fallback to Google Translate GTX
     try {
         const tl = GOOGLE_LANG_MAP[lang] || lang || 'es';
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(trimmed.slice(0, 1500))}`;
-        const res = await fetch(url);
-        if (res.ok) {
-            const data = await res.json();
-            if (data && Array.isArray(data[0])) {
-                const translated = data[0].map((s) => s?.[0] || '').join('');
-                if (translated) {
-                    clientTranslationCache.set(cacheKey, translated);
-                    return translated;
+
+        if (trimmed.length > 1400) {
+            const paragraphs = trimmed.split(/\n\n+/);
+            const chunks = [];
+            for (const p of paragraphs) {
+                if (!p.trim()) {
+                    chunks.push('');
+                    continue;
+                }
+                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(p.trim().slice(0, 1500))}`;
+                const res = await fetch(url);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && Array.isArray(data[0])) {
+                        chunks.push(data[0].map((s) => s?.[0] || '').join(''));
+                    } else {
+                        chunks.push(p);
+                    }
+                } else {
+                    chunks.push(p);
+                }
+            }
+            const translated = chunks.join('\n\n');
+            if (translated && translated.trim()) {
+                clientTranslationCache.set(cacheKey, translated);
+                return translated;
+            }
+        } else {
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(trimmed)}`;
+            const res = await fetch(url);
+            if (res.ok) {
+                const data = await res.json();
+                if (data && Array.isArray(data[0])) {
+                    const translated = data[0].map((s) => s?.[0] || '').join('');
+                    if (translated) {
+                        clientTranslationCache.set(cacheKey, translated);
+                        return translated;
+                    }
                 }
             }
         }

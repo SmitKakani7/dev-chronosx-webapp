@@ -12,6 +12,15 @@ export const DYNAMIC_LOADING_STAGES = [
     'Compiling algorithmic strategy rules...'
 ];
 
+export const EXPLORE_TAGLINES = [
+    'Start with a message, ChronosX takes it from there',
+    'Trade with data. Execute with discipline.',
+    'Build smarter strategies. Trade with confidence.',
+    'Every great trade starts with a clear plan.',
+    'Turn your strategy into an intelligent trading bot.',
+    'Analyze. Automate. Adapt. Repeat.'
+];
+
 export function getDynamicStepInfo(msg, allMessages) {
     return null;
 }

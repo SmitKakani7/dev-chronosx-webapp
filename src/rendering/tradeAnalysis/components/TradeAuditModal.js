@@ -26,6 +26,7 @@ export default function TradeAuditModal({
     onClose
 }) {
     const [translation, setTranslation] = useState({ text: '', lang: null, isTranslated: false });
+    const [isTranslating, setIsTranslating] = useState(false);
     if (!singleTradeModalData) return null;
 
     const res = singleTradeModalData.result || {};
@@ -332,9 +333,12 @@ export default function TradeAuditModal({
                                         originalText={markdownReport}
                                         isTranslated={translation.isTranslated}
                                         activeLang={translation.lang}
+                                        onTranslationStart={() => setIsTranslating(true)}
                                         onTranslated={(translatedText, langCode, isTranslated) => {
+                                            setIsTranslating(false);
                                             setTranslation({ text: translatedText, lang: langCode, isTranslated });
                                         }}
+                                        onTranslationError={() => setIsTranslating(false)}
                                     />
                                     <button
                                         type="button"
@@ -350,26 +354,26 @@ export default function TradeAuditModal({
                                 </div>
                                 <div className={styles.markdownReportWrapper} dir={isRTL ? 'rtl' : undefined} style={isRTL ? { textAlign: 'right' } : undefined}>
                                     <ReactMarkdown
-                                        remarkPlugins={[remarkGfm]}
-                                        components={{
-                                            h1: ({ node, ...props }) => <h3 className={styles.reportH3} {...props} />,
-                                            h2: ({ node, ...props }) => <h4 className={styles.reportH4} {...props} />,
-                                            h3: ({ node, ...props }) => <h5 className={styles.reportH4} {...props} />,
-                                            p: ({ node, ...props }) => <p className={styles.reportP} {...props} />,
-                                            strong: ({ node, ...props }) => <strong className={styles.reportStrong} {...props} />,
-                                            table: ({ node, ...props }) => (
-                                                <div className={styles.tableWrapper}>
-                                                    <table className={styles.reportTable} {...props} />
-                                                </div>
-                                            ),
-                                            th: ({ node, ...props }) => <th className={styles.reportTh} {...props} />,
-                                            td: ({ node, ...props }) => <td className={styles.reportTd} {...props} />,
-                                            ul: ({ node, ...props }) => <ul className={styles.reportUl} {...props} />,
-                                            li: ({ node, ...props }) => <li className={styles.reportLi} {...props} />,
-                                        }}
-                                    >
-                                        {activeReport || 'Detailed report generated.'}
-                                    </ReactMarkdown>
+                                            remarkPlugins={[remarkGfm]}
+                                            components={{
+                                                h1: ({ node, ...props }) => <h3 className={styles.reportH3} {...props} />,
+                                                h2: ({ node, ...props }) => <h4 className={styles.reportH4} {...props} />,
+                                                h3: ({ node, ...props }) => <h5 className={styles.reportH4} {...props} />,
+                                                p: ({ node, ...props }) => <p className={styles.reportP} {...props} />,
+                                                strong: ({ node, ...props }) => <strong className={styles.reportStrong} {...props} />,
+                                                table: ({ node, ...props }) => (
+                                                    <div className={styles.tableWrapper}>
+                                                        <table className={styles.reportTable} {...props} />
+                                                    </div>
+                                                ),
+                                                th: ({ node, ...props }) => <th className={styles.reportTh} {...props} />,
+                                                td: ({ node, ...props }) => <td className={styles.reportTd} {...props} />,
+                                                ul: ({ node, ...props }) => <ul className={styles.reportUl} {...props} />,
+                                                li: ({ node, ...props }) => <li className={styles.reportLi} {...props} />,
+                                            }}
+                                        >
+                                            {activeReport || 'Detailed report generated.'}
+                                        </ReactMarkdown>
                                 </div>
                             </div>
                         );

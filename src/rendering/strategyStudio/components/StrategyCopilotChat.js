@@ -13,7 +13,7 @@ import {
     InfoCircleIcon,
 } from './StudioIcons';
 import InteractiveQuestionWizard from './InteractiveQuestionWizard';
-import { getDynamicStepInfo } from '../utils/chatUiHelpers';
+import { getDynamicStepInfo, EXPLORE_TAGLINES } from '../utils/chatUiHelpers';
 import { getStoredUser, getStoredUserId, hydrateUserFromProfile } from '@/lib/authSession';
 import { useLanguage } from '@/context/LanguageContext';
 import { fetchIndicatorsFromSupabase, getStrategyExploreSuggestions } from '@/lib/indicatorsData';
@@ -28,15 +28,6 @@ import { StreamingAiBubble, CircuitStrategyDivider, DynamicThinkingLoader, Inter
 import { categorizeChatError } from '../utils/strategyApi';
 import { TranslateResponseButton } from '@/components/translateButton';
 import { translateResponseText } from '@/lib/translateService';
-
-const EXPLORE_TAGLINES = [
-    'Start with a message, ChronosX takes it from there',
-    'Trade with data. Execute with discipline.',
-    'Build smarter strategies. Trade with confidence.',
-    'Every great trade starts with a clear plan.',
-    'Turn your strategy into an intelligent trading bot.',
-    'Analyze. Automate. Adapt. Repeat.'
-];
 
 export default function StrategyCopilotChat({
     messages = [],
@@ -74,7 +65,7 @@ export default function StrategyCopilotChat({
     const handleMessageTranslated = useCallback((key, text, lang, isTranslated, userReverted = false) => {
         setMessageTranslations((prev) => ({
             ...prev,
-            [key]: { text, lang, isTranslated, userReverted, targetLang: lang }
+            [key]: { text, lang, isTranslated, userReverted, targetLang: lang, isTranslating: false }
         }));
     }, []);
 
@@ -606,9 +597,9 @@ export default function StrategyCopilotChat({
                                                                 originalText={msg.text}
                                                                 isTranslated={translation?.isTranslated}
                                                                 activeLang={translation?.lang}
-                                                                onTranslated={(translatedText, langCode, isTranslated, userReverted) => {
-                                                                    handleMessageTranslated(msg.id || index, translatedText, langCode, isTranslated, userReverted);
-                                                                }}
+                                                                onTranslationStart={(code) => setMessageTranslations((p) => ({ ...p, [msg.id || index]: { ...(p[msg.id || index] || {}), isTranslating: true, targetLang: code } }))}
+                                                                onTranslated={(tText, lCode, isT, uRev) => handleMessageTranslated(msg.id || index, tText, lCode, isT, uRev)}
+                                                                onTranslationError={() => setMessageTranslations((p) => ({ ...p, [msg.id || index]: { ...(p[msg.id || index] || {}), isTranslating: false } }))}
                                                             />
                                                         </div>
                                                     )}

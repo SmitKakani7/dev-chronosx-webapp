@@ -125,6 +125,13 @@ export async function POST(request) {
             translatedText = await translateChunk(trimmed, targetLocale, sourceLang);
         }
 
+        if (translatedText) {
+            // Restore any widget tokens that might have had spaces or casing altered by Google Translate
+            translatedText = translatedText.replace(/\[\s*widget\s*:\s*([a-z_]+)(?::([a-z0-9/_-]+))?\s*\]/gi, (match, type, sym) => {
+                return `[WIDGET:${type.toUpperCase()}${sym ? `:${sym.toUpperCase()}` : ''}]`;
+            });
+        }
+
         if (serverTranslationCache.size >= MAX_CACHE_SIZE) {
             const firstKey = serverTranslationCache.keys().next().value;
             serverTranslationCache.delete(firstKey);
