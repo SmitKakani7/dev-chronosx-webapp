@@ -1,7 +1,7 @@
 import { tryRefreshToken, clearAuthAndRedirect } from '@/lib/api';
 
 function getBackendUrl() {
-    const raw = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:8000';
+    const raw = process.env.NEXT_PUBLIC_BACKEND_URL;
     return raw.replace(/\/+$/, '');
 }
 

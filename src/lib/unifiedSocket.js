@@ -14,134 +14,25 @@
  *  { action: "subscribe", symbol: "...", timeframe: "..." }
  */
 
-const BASE_FALLBACK_PRICES = {
-    XAUUSD: 4015.00,
-    EURUSD: 1.12110,
-    GBPUSD: 1.33480,
-    USDJPY: 154.200,
-    GBPJPY: 209.940,
-    EURJPY: 176.320,
-    AUDUSD: 0.65400,
-    USDCAD: 1.40110,
-    USDCHF: 0.88400,
-    NZDUSD: 0.59800,
-    BTCUSD: 88500.00,
-    ETHUSD: 2650.00
+import {
+    BASE_FALLBACK_PRICES,
+    cleanPairSymbol,
+    normalizeTimeframe,
+    normalizeWsBase,
+    getWsCandidateUrls,
+    getWsEndpointUrl,
+    safeCloseSocket
+} from './socketHelpers';
+
+export {
+    BASE_FALLBACK_PRICES,
+    cleanPairSymbol,
+    normalizeTimeframe,
+    normalizeWsBase,
+    getWsCandidateUrls,
+    getWsEndpointUrl,
+    safeCloseSocket
 };
-
-export function cleanPairSymbol(symbol) {
-    if (!symbol) return 'XAUUSD';
-    return String(symbol).replace(/[^A-Z0-9]/gi, '').toUpperCase();
-}
-
-export function normalizeTimeframe(tf) {
-    if (!tf) return 'H1';
-    const s = String(tf).trim();
-    const upper = s.toUpperCase();
-    if (upper === '1' || upper === '1M' || upper === 'M1') return '1m';
-    if (upper === '5' || upper === '5M' || upper === 'M5') return '5m';
-    if (upper === '15' || upper === '15M' || upper === 'M15') return '15m';
-    if (upper === '30' || upper === '30M' || upper === 'M30') return '30m';
-    if (upper === '60' || upper === '1H' || upper === 'H1') return 'H1';
-    if (upper === '240' || upper === '4H' || upper === 'H4') return 'H4';
-    if (upper === 'D' || upper === '1D' || upper === 'D1') return 'D1';
-    return s;
-}
-
-export function normalizeWsBase(url = '') {
-    if (!url) return '';
-    let u = url.split('?')[0].replace(/\/+$/, '');
-    u = u.replace(/\/live$/, '').replace(/\/strategy$/, '');
-    return u;
-}
-
-export function getWsCandidateUrls(symbol = 'XAUUSD', timeframe = 'H1', strategyId = 'default', endpoint = 'live') {
-    const cleanSym = cleanPairSymbol(symbol);
-    const normTf = normalizeTimeframe(timeframe);
-    const stratId = strategyId || 'default';
-    const qs = `?symbol=${cleanSym}&timeframe=${normTf}&strategy_id=${stratId}`;
-    const ep = endpoint === 'strategy' ? 'strategy' : 'live';
-
-    const isHttps = typeof window !== 'undefined' && window.location?.protocol === 'https:';
-    const candidates = [];
-    const envWs = process.env.NEXT_PUBLIC_WS_URL || process.env.NEXT_PUBLIC_WS_LIVE_URL;
-
-    const isPublicHost = (url = '') => {
-        const u = url.toLowerCase();
-        return u.includes('chronosx.com') || u.includes('thetradermaster.com') ||
-               (!u.includes('localhost') && !u.includes('127.0.0.1') && !u.includes('192.168.') && !u.includes('10.'));
-    };
-
-    if (envWs) {
-        let cleanBase = normalizeWsBase(envWs);
-        if (isPublicHost(cleanBase) || isHttps) {
-            cleanBase = cleanBase.replace(/^ws:\/\//, 'wss://');
-            candidates.push(`${cleanBase}/${ep}${qs}`);
-        } else {
-            candidates.push(`${cleanBase}/${ep}${qs}`);
-            if (cleanBase.startsWith('ws://')) {
-                candidates.push(`${cleanBase.replace(/^ws:\/\//, 'wss://')}/${ep}${qs}`);
-            }
-        }
-    }
-
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
-    if (backendUrl) {
-        const isHttp = backendUrl.startsWith('http://');
-        const host = backendUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '');
-        if (isPublicHost(host) || isHttps || !isHttp) {
-            candidates.push(`wss://${host}/api/v1/ws/${ep}${qs}`);
-        } else {
-            candidates.push(`ws://${host}/api/v1/ws/${ep}${qs}`);
-            candidates.push(`wss://${host}/api/v1/ws/${ep}${qs}`);
-        }
-    }
-
-    if (!isHttps) {
-        if (typeof window !== 'undefined' && window.location) {
-            const host = window.location.hostname || '127.0.0.1';
-            if (host.includes('localhost') || host.includes('127.0.0.1')) {
-                candidates.push(`ws://${host}:8000/api/v1/ws/${ep}${qs}`);
-                candidates.push(`wss://${host}:8000/api/v1/ws/${ep}${qs}`);
-            }
-        }
-
-        candidates.push(`ws://127.0.0.1:8000/api/v1/ws/${ep}${qs}`);
-    } else if (typeof window !== 'undefined' && window.location) {
-        const host = window.location.host;
-        candidates.push(`wss://${host}/api/v1/ws/${ep}${qs}`);
-    }
-
-    // Remove duplicates while preserving order
-    const unique = Array.from(new Set(candidates));
-    if (isHttps) {
-        // Strict HTTPS protection: filter out any insecure ws:// to avoid mixed content errors
-        return unique.filter((u) => u.startsWith('wss://'));
-    }
-    return unique;
-}
-
-export function getWsEndpointUrl(symbol = 'XAUUSD', timeframe = 'H1', strategyId = 'default', endpoint = 'live') {
-    const ep = endpoint === 'strategy' ? 'strategy' : 'live';
-    const list = getWsCandidateUrls(symbol, timeframe, strategyId, ep);
-    const defaultProto = typeof window !== 'undefined' && window.location?.protocol === 'https:' ? 'wss' : 'ws';
-    return list[0] || `${defaultProto}://127.0.0.1:8000/api/v1/ws/${ep}?symbol=${cleanPairSymbol(symbol)}&timeframe=${normalizeTimeframe(timeframe)}&strategy_id=${strategyId || 'default'}`;
-}
-
-function safeCloseSocket(ws) {
-    if (!ws) return;
-    try {
-        if (ws.readyState === WebSocket.OPEN) {
-            ws.close();
-        } else if (ws.readyState === WebSocket.CONNECTING) {
-            ws.onopen = () => {
-                try { ws.close(); } catch (_) {}
-            };
-            ws.onmessage = null;
-            ws.onerror = null;
-        }
-    } catch (_) {}
-}
 
 class UnifiedSocketManager {
     constructor() {
@@ -173,6 +64,9 @@ class UnifiedSocketManager {
         this.lastPacketTime = 0;
         this.lastPriceUpdate = null;
         this.retryCount = 0;
+        this._isFetchingDbQuotes = false;
+        this._lastDbQuotesFetch = 0;
+        this._reconnectTimer = null;
     }
 
     setEndpoint(ep) {
@@ -342,26 +236,32 @@ class UnifiedSocketManager {
         }
     }
 
+    _scheduleReconnect() {
+        if (this._reconnectTimer) return;
+        if (this.status === 'connected') return;
+
+        // Exponential backoff: 5s, 7.5s, 11s, up to 30s max
+        const delay = Math.min(30000, 5000 * Math.pow(1.5, Math.min(this.retryCount, 4)));
+        this._reconnectTimer = setTimeout(() => {
+            this._reconnectTimer = null;
+            if (this.status !== 'connected' || this.isDbFallback) {
+                this.candidateIndex++;
+                this.connect();
+            }
+        }, delay);
+    }
+
     _handleWatchdogTimeout() {
         if (this.status === 'connected' && !this.isDbFallback) return;
 
-        console.warn('[UnifiedWS] 3s connection window expired without live ticks. Activating Database candle fallback.');
-        this.isDbFallback = true;
-        this.setStatus('fallback_db');
-
-        // Fetch real candle close from Supabase fx_candles_5m directly
-        this.fetchDbCandleQuotes();
-
-        // Start active 3-second reconnection loop
-        if (!this.dbRetryInterval) {
-            this.dbRetryInterval = setInterval(() => {
-                if (this.status !== 'connected' || this.isDbFallback) {
-                    console.log('[UnifiedWS] 3s Retry -> Re-attempting live WebSocket connection...');
-                    this.candidateIndex++;
-                    this.connect();
-                }
-            }, 3000);
+        if (!this.isDbFallback) {
+            console.warn('[UnifiedWS] Connection window expired without live ticks. Activating DB fallback.');
+            this.isDbFallback = true;
+            this.setStatus('fallback_db');
+            this.fetchDbCandleQuotes();
         }
+
+        this._scheduleReconnect();
     }
 
     _clearWatchdogAndRetryTimers() {
@@ -373,6 +273,11 @@ class UnifiedSocketManager {
             clearInterval(this.dbRetryInterval);
             this.dbRetryInterval = null;
         }
+        if (this._reconnectTimer) {
+            clearTimeout(this._reconnectTimer);
+            this._reconnectTimer = null;
+        }
+        this.retryCount = 0;
         if (this.isDbFallback) {
             this.isDbFallback = false;
             this.setStatus('connected');
@@ -381,10 +286,26 @@ class UnifiedSocketManager {
     }
 
     async fetchDbCandleQuotes(symbols = ['XAUUSD', 'EURUSD', 'GBPUSD', 'GBPJPY', 'EURJPY', 'USDCAD']) {
+        const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL;
+        if (!apiBase) return;
+
+        const now = Date.now();
+        // Cooldown throttle: do not fetch latest-db-quotes more often than once every 30 seconds
+        if (this._isFetchingDbQuotes || (this._lastDbQuotesFetch && (now - this._lastDbQuotesFetch < 30000))) {
+            return;
+        }
+
+        this._isFetchingDbQuotes = true;
+        this._lastDbQuotesFetch = now;
+
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 6000) : null;
+
         try {
-            const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:8000';
             const symStr = symbols.join(',');
-            const res = await fetch(`${apiBase}/api/v1/chart/latest-db-quotes?symbols=${symStr}`);
+            const res = await fetch(`${apiBase}/api/v1/chart/latest-db-quotes?symbols=${symStr}`, {
+                signal: controller ? controller.signal : undefined
+            });
             if (res.ok) {
                 const data = await res.json();
                 if (data && data.quotes) {
@@ -423,7 +344,10 @@ class UnifiedSocketManager {
                 }
             }
         } catch (err) {
-            console.warn('[UnifiedWS] DB candle quote fetch error:', err);
+            // Silently ignore network or timeout aborts
+        } finally {
+            if (timeoutId) clearTimeout(timeoutId);
+            this._isFetchingDbQuotes = false;
         }
     }
 
@@ -434,12 +358,17 @@ class UnifiedSocketManager {
         }
         this.socket = null;
 
-        // Immediately trigger DB fallback and 3-second retry loop
-        this._handleWatchdogTimeout();
+        if (!this.isDbFallback) {
+            this.isDbFallback = true;
+            this.setStatus('fallback_db');
+            this.fetchDbCandleQuotes();
+        }
 
         // Rotate to next candidate endpoint
         this.candidateIndex = (this.candidateIndex + 1);
         this.retryCount++;
+
+        this._scheduleReconnect();
     }
 
     _startContinuousStream() {

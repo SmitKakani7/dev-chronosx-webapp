@@ -27,6 +27,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { StreamingAiBubble, CircuitStrategyDivider, DynamicThinkingLoader, InteractiveErrorBubble } from './StudioChatBubbles';
 import { categorizeChatError } from '../utils/strategyApi';
 import { TranslateResponseButton } from '@/components/translateButton';
+import { translateResponseText } from '@/lib/translateService';
 
 const EXPLORE_TAGLINES = [
     'Start with a message, ChronosX takes it from there',
@@ -68,13 +69,53 @@ export default function StrategyCopilotChat({
     const [messageTranslations, setMessageTranslations] = useState({});
     const [dynamicOptions, setDynamicOptions] = useState(() => getStrategyExploreSuggestions());
     const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(0);
+    const pendingCopilotTranslationsRef = useRef(new Set());
 
-    const handleMessageTranslated = useCallback((key, text, lang, isTranslated) => {
+    const handleMessageTranslated = useCallback((key, text, lang, isTranslated, userReverted = false) => {
         setMessageTranslations((prev) => ({
             ...prev,
-            [key]: { text, lang, isTranslated }
+            [key]: { text, lang, isTranslated, userReverted, targetLang: lang }
         }));
     }, []);
+
+    // Auto-translate AI copilot messages to active site language
+    useEffect(() => {
+        if (!language || language === 'en') return;
+
+        messages.forEach((msg, idx) => {
+            if (msg.role !== 'ai' || msg.isThinking) return;
+
+            const key = msg.id || idx;
+            const existing = messageTranslations[key];
+
+            if (existing?.userReverted && existing?.targetLang === language) {
+                return;
+            }
+
+            if (existing?.isTranslated && existing?.lang === language) {
+                return;
+            }
+
+            if (pendingCopilotTranslationsRef.current.has(key)) {
+                return;
+            }
+
+            if (!msg.text || typeof msg.text !== 'string' || !msg.text.trim()) return;
+
+            pendingCopilotTranslationsRef.current.add(key);
+
+            translateResponseText(msg.text, language)
+                .then((translated) => {
+                    handleMessageTranslated(key, translated, language, true, false);
+                })
+                .catch((err) => {
+                    console.warn(`[AutoTranslate] Copilot translation error for ${key}:`, err);
+                })
+                .finally(() => {
+                    pendingCopilotTranslationsRef.current.delete(key);
+                });
+        });
+    }, [messages, language, messageTranslations, handleMessageTranslated]);
 
     const strategyMenuRef = useRef(null);
 
@@ -565,8 +606,8 @@ export default function StrategyCopilotChat({
                                                                 originalText={msg.text}
                                                                 isTranslated={translation?.isTranslated}
                                                                 activeLang={translation?.lang}
-                                                                onTranslated={(translatedText, langCode, isTranslated) => {
-                                                                    handleMessageTranslated(msg.id || index, translatedText, langCode, isTranslated);
+                                                                onTranslated={(translatedText, langCode, isTranslated, userReverted) => {
+                                                                    handleMessageTranslated(msg.id || index, translatedText, langCode, isTranslated, userReverted);
                                                                 }}
                                                             />
                                                         </div>

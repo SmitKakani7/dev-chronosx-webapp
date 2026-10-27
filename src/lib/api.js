@@ -1,6 +1,6 @@
 import { extractAvailableCredits, notifyCreditsUpdated } from '@/lib/credits';
 
-const BASE_URL = `${(process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '')}/api/v1`;
+const BASE_URL = `${(process.env.NEXT_PUBLIC_BACKEND_URL).replace(/\/+$/, '')}/api/v1`;
 
 const DEFAULT_ROLE_ID = '44b71348-74d5-42ef-831a-be7c2da4882e';
 

@@ -257,7 +257,7 @@ export default function AiStrategy({ initialTab = 'live' }) {
             setScannerLoading(true);
             let displayTf = targetTf.toUpperCase();
             
-            const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:8000';
+            const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
             const url = `${backendUrl}/api/v1/scanner/run-all?symbol=${targetSymbol}&timeframe=${displayTf}`;
             
             const res = await fetch(url);
@@ -279,7 +279,7 @@ export default function AiStrategy({ initialTab = 'live' }) {
         const cleanSym = targetSymbol.replace("/", "").toUpperCase();
         try {
             setAnalysisLoading(true);
-            const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:8000';
+            const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
             const url = `${backendUrl}/api/v1/chart/analysis?symbol=${cleanSym}`;
             
             const res = await fetch(url, {

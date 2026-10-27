@@ -15,6 +15,8 @@ import { formatTechnicalProse, isTechnicalJsonPayload } from '@/utils/formatTech
 import { exportAssistantMessageToPdf } from '../utils/exportAssistantPdf';
 import { InteractiveErrorBubble, InteractiveErrorModal, categorizeChatError } from '@/components/interactiveError';
 import { TranslateResponseButton, TRANSLATE_OPTIONS } from '@/components/translateButton';
+import { useLanguage } from '@/context/LanguageContext';
+import { translateResponseText } from '@/lib/translateService';
 import styles from '../aiAssistant.module.scss';
 
 const getAnalyzingPhrases = (t) => [
@@ -44,13 +46,61 @@ const ChatMessageList = React.memo(function ChatMessageList({
     const [messageTranslations, setMessageTranslations] = React.useState({});
     const [phraseIndex, setPhraseIndex] = React.useState(0);
     const analyzingPhrases = React.useMemo(() => getAnalyzingPhrases(t), [t]);
+    const { language: appLanguage } = useLanguage();
+    const pendingAutoTranslationsRef = React.useRef(new Set());
 
-    const handleMessageTranslated = React.useCallback((key, text, lang, isTranslated) => {
+    const handleMessageTranslated = React.useCallback((key, text, lang, isTranslated, userReverted = false) => {
         setMessageTranslations((prev) => ({
             ...prev,
-            [key]: { text, lang, isTranslated }
+            [key]: { text, lang, isTranslated, userReverted, targetLang: lang }
         }));
     }, []);
+
+    // Auto-translate assistant messages to active site language (e.g. Russian, Arabic, Spanish)
+    React.useEffect(() => {
+        if (!appLanguage || appLanguage === 'en') return;
+
+        chatMessages.forEach((msg, idx) => {
+            if (msg.role === 'user' || msg.role === 'error' || msg.isError) return;
+            if (msg.isNewlyGenerated || msg.isStreaming) return;
+
+            const key = msg.id || `msg_${idx}`;
+            const existing = messageTranslations[key];
+
+            // If user explicitly chose to revert/view English for this language, respect their choice
+            if (existing?.userReverted && existing?.targetLang === appLanguage) {
+                return;
+            }
+
+            // Already translated to this language
+            if (existing?.isTranslated && existing?.lang === appLanguage) {
+                return;
+            }
+
+            if (pendingAutoTranslationsRef.current.has(key)) {
+                return;
+            }
+
+            const parsed = parseChatMessage(msg.content, msg.fullReport);
+            const contentText = msg.display_text || msg.technical_prose || parsed.contentText || (typeof msg.content === 'string' ? msg.content : '');
+            const textToTranslate = msg.fullReport || contentText;
+
+            if (!textToTranslate || typeof textToTranslate !== 'string' || !textToTranslate.trim()) return;
+
+            pendingAutoTranslationsRef.current.add(key);
+
+            translateResponseText(textToTranslate, appLanguage)
+                .then((translated) => {
+                    handleMessageTranslated(key, translated, appLanguage, true, false);
+                })
+                .catch((err) => {
+                    console.warn(`[AutoTranslate] Error for message ${key}:`, err);
+                })
+                .finally(() => {
+                    pendingAutoTranslationsRef.current.delete(key);
+                });
+        });
+    }, [chatMessages, appLanguage, messageTranslations, handleMessageTranslated]);
 
     React.useEffect(() => {
         if (!pendingRequest) {
@@ -199,11 +249,6 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
                                         return (
                                             <>
-                                                {visionTranslation?.isTranslated && (
-                                                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '11px', color: '#18c98b', marginBottom: 8, background: 'rgba(24, 201, 139, 0.1)', padding: '2px 8px', borderRadius: 4, border: '1px solid rgba(24, 201, 139, 0.25)' }}>
-                                                        <span>🌐 Translated to {TRANSLATE_OPTIONS.find((o) => o.code === visionTranslation.lang)?.native || visionTranslation.lang}</span>
-                                                    </div>
-                                                )}
                                                 <VisionAnalysisAccordions
                                                     data={sections}
                                                     chartSections={sections}
@@ -227,8 +272,8 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                         originalText={originalVisionText}
                                                         isTranslated={visionTranslation?.isTranslated}
                                                         activeLang={visionTranslation?.lang}
-                                                        onTranslated={(translatedText, langCode, isTranslated) => {
-                                                            handleMessageTranslated(msg.id || `msg_${index}`, translatedText, langCode, isTranslated);
+                                                        onTranslated={(translatedText, langCode, isTranslated, userReverted) => {
+                                                            handleMessageTranslated(msg.id || `msg_${index}`, translatedText, langCode, isTranslated, userReverted);
                                                         }}
                                                     />
                                                 </div>
@@ -252,13 +297,6 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
                                     return (
                                         <div dir={isCurrentRTL ? 'rtl' : undefined} style={isCurrentRTL ? { textAlign: 'right' } : undefined}>
-                                            {/* Translated Badge Indicator */}
-                                            {currentTranslation?.isTranslated && (
-                                                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '11px', color: '#18c98b', marginBottom: 8, background: 'rgba(24, 201, 139, 0.1)', padding: '2px 8px', borderRadius: 4, border: '1px solid rgba(24, 201, 139, 0.25)' }}>
-                                                    <span>🌐 Translated to {TRANSLATE_OPTIONS.find((o) => o.code === currentTranslation.lang)?.native || currentTranslation.lang}</span>
-                                                </div>
-                                            )}
-
                                             {/* 1. Disclaimer Banner if present on plain message */}
                                             {disclaimerHeader && (
                                                 <div className={styles.visionWarningCard} style={{ marginBottom: 12 }}>
@@ -308,8 +346,8 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                 originalText={msg.fullReport}
                                                                 isTranslated={currentTranslation?.isTranslated}
                                                                 activeLang={currentTranslation?.lang}
-                                                                onTranslated={(translatedText, langCode, isTranslated) => {
-                                                                    handleMessageTranslated(currentMsgKey, translatedText, langCode, isTranslated);
+                                                                onTranslated={(translatedText, langCode, isTranslated, userReverted) => {
+                                                                    handleMessageTranslated(currentMsgKey, translatedText, langCode, isTranslated, userReverted);
                                                                 }}
                                                             />
                                                         </div>
@@ -331,7 +369,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                 type="button"
                                                                 onClick={(e) => exportAssistantMessageToPdf(enrichedMsg, selectedPair, e.currentTarget.closest('.' + styles.chatMessageBubble) || e.currentTarget.closest('.' + styles.analysisCenterCard))}
                                                                 className={styles.downloadFullReportBtn}
-                                                                style={{ padding: '6px 12px', fontSize: '11.5px', color: '#FFFFFF' }}
+                                                                style={{ color: '#FFFFFF' }}
                                                             >
                                                                 <DownloadIcon size={13} />
                                                                 <span style={{ color: '#FFFFFF' }}>{t ? t('aiAssistant.downloadReportPdf', 'Download Report (PDF)') : 'Download Report (PDF)'}</span>
@@ -340,8 +378,8 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                 originalText={baseDisplayContent}
                                                                 isTranslated={currentTranslation?.isTranslated}
                                                                 activeLang={currentTranslation?.lang}
-                                                                onTranslated={(translatedText, langCode, isTranslated) => {
-                                                                    handleMessageTranslated(currentMsgKey, translatedText, langCode, isTranslated);
+                                                                onTranslated={(translatedText, langCode, isTranslated, userReverted) => {
+                                                                    handleMessageTranslated(currentMsgKey, translatedText, langCode, isTranslated, userReverted);
                                                                 }}
                                                             />
                                                         </div>

@@ -7,15 +7,15 @@ import { toast } from '@/components/toast';
 import styles from './translateButton.module.scss';
 
 export const TRANSLATE_OPTIONS = [
-    { code: 'ar', label: 'Arabic', native: 'العربية' },
-    { code: 'ary', label: 'Moroccan Darija', native: 'الدارجة' },
-    { code: 'es', label: 'Spanish', native: 'Español' },
-    { code: 'ru', label: 'Russian', native: 'Русский' },
-    { code: 'zh', label: 'Chinese', native: '中文' },
-    { code: 'vi', label: 'Vietnamese', native: 'Tiếng Việt' },
-    { code: 'id', label: 'Indonesian', native: 'Bahasa Indonesia' },
-    { code: 'fil', label: 'Filipino', native: 'Filipino' },
-    { code: 'en', label: 'English', native: 'English' },
+    { code: 'ru', label: 'Russian', native: 'Русский', flag: '🇷🇺' },
+    { code: 'ar', label: 'Arabic', native: 'العربية', flag: '🇸🇦' },
+    { code: 'ary', label: 'Moroccan Darija', native: 'الدارجة', flag: '🇲🇦' },
+    { code: 'es', label: 'Spanish', native: 'Español', flag: '🇪🇸' },
+    { code: 'zh', label: 'Chinese', native: '中文', flag: '🇨🇳' },
+    { code: 'vi', label: 'Vietnamese', native: 'Tiếng Việt', flag: '🇻🇳' },
+    { code: 'id', label: 'Indonesian', native: 'Bahasa Indonesia', flag: '🇮🇩' },
+    { code: 'fil', label: 'Filipino', native: 'Filipino', flag: '🇵🇭' },
+    { code: 'en', label: 'English', native: 'English', flag: '🇬🇧' },
 ];
 
 const TranslateGlobeIcon = ({ size = 14, color = 'currentColor', className = '' }) => (
@@ -26,16 +26,15 @@ const TranslateGlobeIcon = ({ size = 14, color = 'currentColor', className = '' 
     </svg>
 );
 
-const ChevronDownMiniIcon = ({ size = 10, color = 'currentColor' }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+const ChevronDownMiniIcon = ({ size = 11, color = 'currentColor', className = '' }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
         <polyline points="6 9 12 15 18 9" />
     </svg>
 );
 
-const UndoResetIcon = ({ size = 13, color = 'currentColor' }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 7v6h6" />
-        <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+const CheckIcon = ({ size = 13, color = '#18C98B' }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="20 6 9 17 4 12" />
     </svg>
 );
 
@@ -57,21 +56,16 @@ export function TranslateResponseButton({
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const menuRef = useRef(null);
 
-    // Resolve default target language: if app is set to non-English, use it; otherwise default to Spanish
-    const defaultTargetCode = useMemo(() => {
-        if (appLanguage && appLanguage !== 'en') {
-            return appLanguage;
-        }
-        return 'es';
-    }, [appLanguage]);
+    // Resolve default target code based on site language
+    const currentTargetCode = useMemo(() => {
+        if (activeLang && activeLang !== 'en') return activeLang;
+        if (appLanguage && appLanguage !== 'en') return appLanguage;
+        return 'ru';
+    }, [activeLang, appLanguage]);
 
-    const [selectedTargetLang, setSelectedTargetLang] = useState(defaultTargetCode);
-
-    useEffect(() => {
-        if (appLanguage && appLanguage !== 'en') {
-            setSelectedTargetLang(appLanguage);
-        }
-    }, [appLanguage]);
+    const activeOption = useMemo(() => {
+        return TRANSLATE_OPTIONS.find((opt) => opt.code === currentTargetCode) || TRANSLATE_OPTIONS[0];
+    }, [currentTargetCode]);
 
     // Close menu on click outside
     useEffect(() => {
@@ -85,16 +79,12 @@ export function TranslateResponseButton({
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [isMenuOpen]);
 
-    const activeOption = useMemo(() => {
-        return TRANSLATE_OPTIONS.find((opt) => opt.code === (activeLang || selectedTargetLang)) || TRANSLATE_OPTIONS[2];
-    }, [activeLang, selectedTargetLang]);
-
-    const handleExecuteTranslation = async (targetCode = selectedTargetLang) => {
+    const handleExecuteTranslation = async (targetCode) => {
         if (!originalText || !originalText.trim()) return;
 
-        // If already translated and user clicked the button again without changing lang -> revert to original
-        if (isTranslated && targetCode === activeLang) {
-            onTranslated?.(originalText, 'en', false);
+        if (targetCode === 'en') {
+            setIsMenuOpen(false);
+            onTranslated?.(originalText, 'en', false, true);
             return;
         }
 
@@ -103,8 +93,7 @@ export function TranslateResponseButton({
 
         try {
             const translated = await translateResponseText(originalText, targetCode);
-            setSelectedTargetLang(targetCode);
-            onTranslated?.(translated, targetCode, true);
+            onTranslated?.(translated, targetCode, true, false);
         } catch (err) {
             console.error('Translation failed:', err);
             toast.error(err?.message || 'Could not translate message.');
@@ -113,67 +102,81 @@ export function TranslateResponseButton({
         }
     };
 
-    const handleSelectLanguageFromMenu = (langCode) => {
-        setIsMenuOpen(false);
-        setSelectedTargetLang(langCode);
-        handleExecuteTranslation(langCode);
-    };
+    const buttonLabel = useMemo(() => {
+        if (isLoading) return 'Translating…';
+        if (isTranslated && activeLang && activeLang !== 'en') {
+            return `${activeOption.flag || ''} ${activeOption.native || activeOption.label}`.trim();
+        }
+        if (appLanguage && appLanguage !== 'en') {
+            const siteOpt = TRANSLATE_OPTIONS.find((o) => o.code === appLanguage);
+            return `Translate (${siteOpt?.native || siteOpt?.label || 'Auto'})`;
+        }
+        return 'Translate';
+    }, [isLoading, isTranslated, activeLang, activeOption, appLanguage]);
 
     return (
         <div className={`${styles.translateButtonGroup} ${className}`} ref={menuRef}>
+            {/* Single Unified Pill Button (Matching Height & Radius of Full Report PDF) */}
             <button
                 type="button"
-                onClick={() => handleExecuteTranslation(selectedTargetLang)}
+                onClick={() => setIsMenuOpen((prev) => !prev)}
                 disabled={isLoading}
                 className={`${styles.translateBtn} ${isTranslated ? styles.isActive : ''}`}
-                title={isTranslated ? 'Show original English text' : `Translate to ${activeOption.native || activeOption.label}`}
-                aria-label={isTranslated ? 'Show original response' : `Translate response to ${activeOption.label}`}
-            >
-                {isLoading ? (
-                    <>
-                        <SpinnerIcon size={13} />
-                        <span>Translating…</span>
-                    </>
-                ) : isTranslated ? (
-                    <>
-                        <UndoResetIcon size={12} />
-                        <span>Show Original</span>
-                    </>
-                ) : (
-                    <>
-                        <TranslateGlobeIcon size={13} />
-                        <span>Translate ({activeOption.native || activeOption.label})</span>
-                    </>
-                )}
-            </button>
-
-            {/* Quick Language Selector Chevron */}
-            <button
-                type="button"
-                className={styles.langSelectorToggle}
-                onClick={() => setIsMenuOpen((prev) => !prev)}
-                title="Select translation language"
+                title="Select language / Show original"
                 aria-haspopup="true"
                 aria-expanded={isMenuOpen}
             >
-                <ChevronDownMiniIcon size={10} />
+                {isLoading ? (
+                    <SpinnerIcon size={14} />
+                ) : (
+                    <TranslateGlobeIcon size={14} />
+                )}
+                <span>{buttonLabel}</span>
+                <ChevronDownMiniIcon
+                    size={11}
+                    className={`${styles.chevron} ${isMenuOpen ? styles.chevronOpen : ''}`}
+                />
             </button>
 
-            {/* Floating Language Picker Dropdown */}
+            {/* Floating Themed Language Dropdown */}
             {isMenuOpen && (
                 <div className={styles.languageMenu} role="menu">
+                    {/* Show Original Option */}
+                    <button
+                        type="button"
+                        className={`${styles.langMenuItem} ${!isTranslated ? styles.isSelected : ''}`}
+                        onClick={() => handleExecuteTranslation('en')}
+                        role="menuitem"
+                    >
+                        <span className={styles.langLeftPart}>
+                            <span className={styles.langFlag}>🇬🇧</span>
+                            <span>Original (English)</span>
+                        </span>
+                        {!isTranslated && <CheckIcon size={13} />}
+                    </button>
+
+                    <div className={styles.menuDivider} />
+                    <div className={styles.menuSectionTitle}>Available Languages</div>
+
+                    {/* Language List */}
                     {TRANSLATE_OPTIONS.filter((opt) => opt.code !== 'en').map((opt) => {
-                        const isCurrent = (activeLang || selectedTargetLang) === opt.code;
+                        const isCurrent = isTranslated && activeLang === opt.code;
                         return (
                             <button
                                 key={opt.code}
                                 type="button"
                                 className={`${styles.langMenuItem} ${isCurrent ? styles.isSelected : ''}`}
-                                onClick={() => handleSelectLanguageFromMenu(opt.code)}
+                                onClick={() => handleExecuteTranslation(opt.code)}
                                 role="menuitem"
                             >
-                                <span>{opt.label}</span>
-                                <span className={styles.langNativeLabel}>{opt.native}</span>
+                                <span className={styles.langLeftPart}>
+                                    <span className={styles.langFlag}>{opt.flag}</span>
+                                    <span>{opt.label}</span>
+                                </span>
+                                <span className={styles.langNativeWrap}>
+                                    <span className={styles.langNativeLabel}>{opt.native}</span>
+                                    {isCurrent && <CheckIcon size={13} />}
+                                </span>
                             </button>
                         );
                     })}
