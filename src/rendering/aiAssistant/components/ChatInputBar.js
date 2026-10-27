@@ -53,8 +53,20 @@ export default function ChatInputBar({
             if (typeof spokenText !== 'string') return;
             const combined = `${baseInputRef.current}${spokenText}`.slice(0, 500);
             setChatInput(combined);
+            if (textareaRef?.current) {
+                textareaRef.current.value = combined;
+                textareaRef.current.style.height = 'auto';
+                const scrollH = textareaRef.current.scrollHeight;
+                const newHeight = Math.min(Math.max(scrollH, 44), 115);
+                textareaRef.current.style.height = `${newHeight}px`;
+            }
         }
     });
+
+    const handleVoiceClick = () => {
+        baseInputRef.current = chatInput ? `${chatInput.trim()} ` : '';
+        toggleListening();
+    };
 
     // Auto-grow input up to 4-5 lines (~115px), then scroll
     useEffect(() => {
@@ -280,7 +292,7 @@ export default function ChatInputBar({
                     <button
                         type="button"
                         className={`${styles.voiceBtn} ${isListening ? styles.voiceBtnActive : ''}`}
-                        onClick={toggleListening}
+                        onClick={handleVoiceClick}
                         title={
                             isListening
                                 ? t('aiAssistant.stopListening', 'Listening... Click to stop')

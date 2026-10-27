@@ -41,11 +41,19 @@ export default function StudioComposerCard({
             if (typeof spokenText !== 'string') return;
             const nextText = `${baseInputRef.current}${spokenText}`.slice(0, 500);
             setInput(nextText);
+            if (textareaRef?.current) {
+                textareaRef.current.value = nextText;
+                textareaRef.current.style.height = 'auto';
+                const scrollH = textareaRef.current.scrollHeight;
+                const newHeight = Math.min(Math.max(scrollH, 44), 115);
+                textareaRef.current.style.height = `${newHeight}px`;
+            }
         }
     });
 
     const handleVoiceClick = (e) => {
         if (e && e.stopPropagation) e.stopPropagation();
+        baseInputRef.current = input ? `${input.trim()} ` : '';
         if (!isExpanded) {
             handleExpand();
         }

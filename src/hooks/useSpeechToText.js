@@ -54,7 +54,7 @@ export function useSpeechToText({ onResult, onStart, onEnd, onError, lang = 'en-
         }
     }, [cleanupRecognitionInstance]);
 
-    const createAndStartRecognition = useCallback(async () => {
+    const createAndStartRecognition = useCallback(() => {
         if (typeof window === 'undefined') return;
 
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -68,33 +68,18 @@ export function useSpeechToText({ onResult, onStart, onEnd, onError, lang = 'en-
         // Clean up any stale recognition instance first
         cleanupRecognitionInstance();
 
-        // Prompt for microphone permissions if not yet requested/granted
-        if (navigator?.mediaDevices?.getUserMedia) {
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                // Immediately release stream tracks so SpeechRecognition has full microphone access
-                stream.getTracks().forEach((track) => track.stop());
-            } catch (permErr) {
-                if (permErr?.name === 'NotAllowedError' || permErr?.name === 'PermissionDeniedError') {
-                    console.warn('Microphone permission denied:', permErr);
-                    toast.error('Microphone access denied. Please allow microphone permissions in your browser settings.');
-                    isManualStopRef.current = true;
-                    isListeningRef.current = false;
-                    setIsListening(false);
-                    return;
-                }
-                console.warn('Microphone check notice:', permErr);
-            }
-        }
-
         if (isManualStopRef.current) return;
 
         try {
             const recognition = new SpeechRecognition();
             recognition.continuous = true;
             recognition.interimResults = true;
-            recognition.lang = lang;
             recognition.maxAlternatives = 1;
+
+            const browserLang = (typeof navigator !== 'undefined' && (navigator.language || navigator.userLanguage))
+                ? (navigator.language || navigator.userLanguage)
+                : 'en-US';
+            recognition.lang = lang || browserLang || 'en-US';
 
             recognition.onstart = () => {
                 isListeningRef.current = true;
@@ -111,10 +96,11 @@ export function useSpeechToText({ onResult, onStart, onEnd, onError, lang = 'en-
                 for (let i = 0; i < event.results.length; i++) {
                     const result = event.results[i];
                     if (result && result[0]) {
+                        const transcript = result[0].transcript || '';
                         if (result.isFinal) {
-                            accumulatedFinal += (accumulatedFinal ? ' ' : '') + result[0].transcript.trim();
+                            accumulatedFinal += (accumulatedFinal ? ' ' : '') + transcript.trim();
                         } else {
-                            currentInterim += (currentInterim ? ' ' : '') + result[0].transcript.trim();
+                            currentInterim += (currentInterim ? ' ' : '') + transcript.trim();
                         }
                     }
                 }
@@ -132,7 +118,7 @@ export function useSpeechToText({ onResult, onStart, onEnd, onError, lang = 'en-
                     .replace(/\s+/g, ' ')
                     .trim();
 
-                if (callbacksRef.current.onResult) {
+                if (fullSessionText && callbacksRef.current.onResult) {
                     callbacksRef.current.onResult(fullSessionText, {
                         final: [sessionTranscriptRef.current, accumulatedFinal].filter(Boolean).join(' ').trim(),
                         interim: currentInterim.trim(),
@@ -144,7 +130,7 @@ export function useSpeechToText({ onResult, onStart, onEnd, onError, lang = 'en-
             recognition.onerror = (event) => {
                 console.warn('Speech recognition event:', event.error);
                 if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-                    toast.error('Microphone access denied. Please allow microphone permissions in your browser.');
+                    toast.error('Microphone access denied. Please click the lock/settings icon in the browser address bar to allow microphone access.');
                     isManualStopRef.current = true;
                     isListeningRef.current = false;
                     setIsListening(false);
@@ -153,10 +139,8 @@ export function useSpeechToText({ onResult, onStart, onEnd, onError, lang = 'en-
                     isManualStopRef.current = true;
                     isListeningRef.current = false;
                     setIsListening(false);
-                } else if (event.error === 'no-speech') {
-                    // Silence timeout - do not force-stop; onend will seamlessly restart if user hasn't clicked stop
                 } else if (event.error === 'network') {
-                    // Temporary network glitch from speech service; onend will attempt auto-restart
+                    console.warn('Speech recognition network notice');
                 }
 
                 if (callbacksRef.current.onError) {
@@ -175,18 +159,13 @@ export function useSpeechToText({ onResult, onStart, onEnd, onError, lang = 'en-
                     currentFinalRef.current = '';
                 }
 
-                // If user didn't manually stop listening, keep listening active by restarting
+                // If user didn't manually stop listening, keep listening active by creating a fresh instance
                 if (!isManualStopRef.current && isListeningRef.current) {
                     restartTimeoutRef.current = setTimeout(() => {
                         if (!isManualStopRef.current && isListeningRef.current) {
-                            try {
-                                recognition.start();
-                            } catch (_) {
-                                // If restarted instance throws, spin up a fresh recognition instance
-                                createAndStartRecognition();
-                            }
+                            createAndStartRecognition();
                         }
-                    }, 120);
+                    }, 100);
                     return;
                 }
 
