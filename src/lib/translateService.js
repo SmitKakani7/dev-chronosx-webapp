@@ -1,5 +1,12 @@
 'use client';
 
+import {
+    maskWidgets,
+    restoreWidgets,
+    normalizeFiguresAndTables,
+    ensureWidgetsRetained,
+} from '@/utils/translateHelpers';
+
 const clientTranslationCache = new Map();
 
 const GOOGLE_LANG_MAP = {
@@ -62,9 +69,11 @@ export async function translateResponseText(text, targetLang = 'es') {
     // 2. Client-side direct fallback to Google Translate GTX
     try {
         const tl = GOOGLE_LANG_MAP[lang] || lang || 'es';
+        const { maskedText, widgetTokens } = maskWidgets(trimmed);
+        let rawTranslated = '';
 
-        if (trimmed.length > 1400) {
-            const paragraphs = trimmed.split(/\n\n+/);
+        if (maskedText.length > 1400) {
+            const paragraphs = maskedText.split(/\n\n+/);
             const chunks = [];
             for (const p of paragraphs) {
                 if (!p.trim()) {
@@ -84,24 +93,24 @@ export async function translateResponseText(text, targetLang = 'es') {
                     chunks.push(p);
                 }
             }
-            const translated = chunks.join('\n\n');
-            if (translated && translated.trim()) {
-                clientTranslationCache.set(cacheKey, translated);
-                return translated;
-            }
+            rawTranslated = chunks.join('\n\n');
         } else {
-            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(trimmed)}`;
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(maskedText)}`;
             const res = await fetch(url);
             if (res.ok) {
                 const data = await res.json();
                 if (data && Array.isArray(data[0])) {
-                    const translated = data[0].map((s) => s?.[0] || '').join('');
-                    if (translated) {
-                        clientTranslationCache.set(cacheKey, translated);
-                        return translated;
-                    }
+                    rawTranslated = data[0].map((s) => s?.[0] || '').join('');
                 }
             }
+        }
+
+        if (rawTranslated && rawTranslated.trim()) {
+            const restored = restoreWidgets(rawTranslated, widgetTokens);
+            const normalized = normalizeFiguresAndTables(restored);
+            const translated = ensureWidgetsRetained(trimmed, normalized);
+            clientTranslationCache.set(cacheKey, translated);
+            return translated;
         }
     } catch (err) {
         console.warn('Client translation fallback notice:', err);

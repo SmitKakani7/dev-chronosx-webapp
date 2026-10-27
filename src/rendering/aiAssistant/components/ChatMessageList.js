@@ -17,6 +17,7 @@ import { InteractiveErrorBubble, InteractiveErrorModal, categorizeChatError } fr
 import { TranslateResponseButton, TRANSLATE_OPTIONS } from '@/components/translateButton';
 import { useLanguage } from '@/context/LanguageContext';
 import { translateResponseText } from '@/lib/translateService';
+import { ensureWidgetsRetained } from '@/utils/translateHelpers';
 import styles from '../aiAssistant.module.scss';
 
 const getAnalyzingPhrases = (t) => [
@@ -82,7 +83,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
             }
 
             const parsed = parseChatMessage(msg.content, msg.fullReport);
-            const contentText = msg.display_text || msg.technical_prose || parsed.contentText || (typeof msg.content === 'string' ? msg.content : '');
+            const contentText = msg.display_text || msg.technical_prose || parsed.fallbackText || (typeof msg.content === 'string' ? msg.content : '');
             const textToTranslate = msg.fullReport || contentText;
 
             if (!textToTranslate || typeof textToTranslate !== 'string' || !textToTranslate.trim()) return;
@@ -300,11 +301,11 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                     const currentTranslation = messageTranslations[currentMsgKey];
 
                                     const displayContent = currentTranslation?.isTranslated && currentTranslation.text
-                                        ? currentTranslation.text
+                                        ? ensureWidgetsRetained(baseDisplayContent, currentTranslation.text)
                                         : baseDisplayContent;
 
                                     const deepAnalysisReport = currentTranslation?.isTranslated && currentTranslation.text
-                                        ? currentTranslation.text
+                                        ? ensureWidgetsRetained(msg.fullReport, currentTranslation.text)
                                         : msg.fullReport;
 
                                     const isCurrentRTL = currentTranslation?.isTranslated && (currentTranslation.lang === 'ar' || currentTranslation.lang === 'ary');
