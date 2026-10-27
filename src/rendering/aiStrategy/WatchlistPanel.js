@@ -72,12 +72,12 @@ function getBidAskPrices(candle, symbol) {
 }
 
 const WATCHLIST_BASE_PRICES = {
-    XAUUSD: { price: 4022.50, changePct: 0.15 },
-    EURUSD: { price: 1.08450, changePct: 0.12 },
-    GBPUSD: { price: 1.29250, changePct: -0.08 },
-    GBPJPY: { price: 198.420, changePct: 0.24 },
-    EURJPY: { price: 165.350, changePct: 0.15 },
-    USDCAD: { price: 1.38520, changePct: -0.18 },
+    XAUUSD: { price: 4015.09, changePct: 0.37 },
+    EURUSD: { price: 1.12111, changePct: 0.02 },
+    GBPUSD: { price: 1.33483, changePct: -0.18 },
+    GBPJPY: { price: 209.939, changePct: 0.06 },
+    EURJPY: { price: 176.323, changePct: 0.27 },
+    USDCAD: { price: 1.40110, changePct: -0.03 },
 };
 
 function getInitialPairCandles(pair) {
@@ -123,7 +123,7 @@ const WatchlistItem = memo(({ pair, isActive, globalTimeframe, addLog, onClick, 
             setWsStatus(status);
         });
 
-        const unsubPrice = unifiedSocket.subscribePrice((priceObj) => {
+        const handlePriceObj = (priceObj) => {
             if (!priceObj) return;
             const newPrice = parseFloat(priceObj.price ?? priceObj.close ?? priceObj.last);
             if (isNaN(newPrice) || newPrice <= 0) return;
@@ -170,11 +170,26 @@ const WatchlistItem = memo(({ pair, isActive, globalTimeframe, addLog, onClick, 
                 });
                 return next;
             });
-        }, pairClean);
+        };
+
+        const unsubPrice = unifiedSocket.subscribePrice(handlePriceObj, pairClean);
+
+        const onLivePriceCustom = (evt) => {
+            if (evt?.detail && cleanPairSymbol(evt.detail.symbol) === pairClean) {
+                handlePriceObj(evt.detail);
+            }
+        };
+
+        if (typeof window !== 'undefined') {
+            window.addEventListener('livePriceUpdate', onLivePriceCustom);
+        }
 
         return () => {
             unsubPrice();
             unsubStatus();
+            if (typeof window !== 'undefined') {
+                window.removeEventListener('livePriceUpdate', onLivePriceCustom);
+            }
         };
     }, [pair, isActive, globalTimeframe]);
 
@@ -325,6 +340,15 @@ WatchlistItem.displayName = 'WatchlistItem';
 export default function WatchlistPanel({ selectedSymbol, onSelectSymbol, globalTimeframe, addLog, activeAnalysis, onActivePriceUpdate }) {
     const { t } = useLanguage();
     const [searchQuery, setSearchQuery] = useState('');
+    const [wsStatus, setWsStatus] = useState(unifiedSocket.getStatus());
+
+    // Listen to real-time socket connection & fallback status
+    useEffect(() => {
+        unifiedSocket.ensureConnected();
+        return unifiedSocket.subscribeStatus((status) => {
+            setWsStatus(status);
+        });
+    }, []);
 
     const filteredPairs = PAIRS.filter(pair =>
         pair.toLowerCase().includes(searchQuery.toLowerCase())
@@ -334,7 +358,30 @@ export default function WatchlistPanel({ selectedSymbol, onSelectSymbol, globalT
         <div className={styles.watchlistPanel}>
             {/* Watchlist Header */}
             <div className={styles.watchlistHeader}>
-                <h3>{t('aiStrategy.watchlistTitle', 'Watchlist')}</h3>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                    <h3>{t('aiStrategy.watchlistTitle', 'Watchlist')}</h3>
+                    <span style={{
+                        fontSize: '0.68rem',
+                        fontWeight: 600,
+                        padding: '2px 8px',
+                        borderRadius: '12px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '5px',
+                        backgroundColor: wsStatus === 'connected' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(245, 158, 11, 0.12)',
+                        color: wsStatus === 'connected' ? '#10b981' : '#f59e0b',
+                        border: `1px solid ${wsStatus === 'connected' ? 'rgba(16, 185, 129, 0.25)' : 'rgba(245, 158, 11, 0.25)'}`
+                    }}>
+                        <span style={{
+                            width: '6px',
+                            height: '6px',
+                            borderRadius: '50%',
+                            backgroundColor: wsStatus === 'connected' ? '#10b981' : '#f59e0b',
+                            boxShadow: wsStatus === 'connected' ? '0 0 6px #10b981' : '0 0 6px #f59e0b'
+                        }} />
+                        {wsStatus === 'connected' ? 'Live Stream' : 'DB Feed (3s Retry)'}
+                    </span>
+                </div>
             </div>
 
             {/* Search Box */}

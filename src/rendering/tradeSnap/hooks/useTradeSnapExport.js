@@ -140,59 +140,59 @@ export function useTradeSnapExport() {
                         styleEl.innerHTML = `
                             @media all {
                                 tr {
-                                    page-break-inside: avoid !important;
-                                    break-inside: avoid !important;
-                                    break-inside: avoid-page !important;
-                                    display: table-row !important;
+                                    page-break-inside: avoid;
+                                    break-inside: avoid;
+                                    break-inside: avoid-page;
+                                    display: table-row;
                                 }
                                 td, th {
-                                    page-break-inside: avoid !important;
-                                    break-inside: avoid !important;
-                                    break-inside: avoid-page !important;
+                                    page-break-inside: avoid;
+                                    break-inside: avoid;
+                                    break-inside: avoid-page;
                                 }
                                 table, .breakdownTable, [class*="breakdownTable"], .tabContentCard, [class*="tabContentCard"], .tableWrapper, [class*="tableWrapper"] {
-                                    page-break-inside: avoid !important;
-                                    break-inside: avoid !important;
-                                    break-inside: avoid-page !important;
-                                    border-collapse: collapse !important;
+                                    page-break-inside: avoid;
+                                    break-inside: avoid;
+                                    break-inside: avoid-page;
+                                    border-collapse: collapse;
                                 }
                                 thead {
-                                    page-break-inside: avoid !important;
-                                    break-inside: avoid !important;
-                                    page-break-after: avoid !important;
-                                    break-after: avoid !important;
-                                    break-after: avoid-page !important;
-                                    display: table-header-group !important;
+                                    page-break-inside: avoid;
+                                    break-inside: avoid;
+                                    page-break-after: avoid;
+                                    break-after: avoid;
+                                    break-after: avoid-page;
+                                    display: table-header-group;
                                 }
                                 tbody {
-                                    display: table-row-group !important;
+                                    display: table-row-group;
                                 }
                                 .pdfBreakdownBlock, [class*="pdfBreakdownBlock"] {
-                                    page-break-inside: avoid !important;
-                                    break-inside: avoid !important;
-                                    break-inside: avoid-page !important;
-                                    display: block !important;
-                                    width: 100% !important;
-                                    margin-bottom: 20px !important;
+                                    page-break-inside: avoid;
+                                    break-inside: avoid;
+                                    break-inside: avoid-page;
+                                    display: block;
+                                    width: 100%;
+                                    margin-bottom: 20px;
                                 }
                                 .pdfSubHeading, [class*="pdfSubHeading"] {
-                                    page-break-after: avoid !important;
-                                    break-after: avoid !important;
-                                    break-after: avoid-page !important;
-                                    page-break-inside: avoid !important;
-                                    break-inside: avoid !important;
-                                    break-inside: avoid-page !important;
-                                    margin-top: 4px !important;
-                                    margin-bottom: 10px !important;
+                                    page-break-after: avoid;
+                                    break-after: avoid;
+                                    break-after: avoid-page;
+                                    page-break-inside: avoid;
+                                    break-inside: avoid;
+                                    break-inside: avoid-page;
+                                    margin-top: 4px;
+                                    margin-bottom: 10px;
                                 }
                                 h1, h2, h3, h4, .sectionHeaderRow, [class*="sectionHeaderRow"] {
-                                    page-break-after: avoid !important;
-                                    break-after: avoid !important;
-                                    break-after: avoid-page !important;
-                                    page-break-inside: avoid !important;
-                                    break-inside: avoid !important;
-                                    break-inside: avoid-page !important;
-                                    margin-bottom: 16px !important;
+                                    page-break-after: avoid;
+                                    break-after: avoid;
+                                    break-after: avoid-page;
+                                    page-break-inside: avoid;
+                                    break-inside: avoid;
+                                    break-inside: avoid-page;
+                                    margin-bottom: 16px;
                                 }
                                 .technicalGaugeCard, [class*="technicalGaugeCard"],
                                 .bullBearHero, [class*="bullBearHero"],
@@ -201,28 +201,28 @@ export function useTradeSnapExport() {
                                 .patternsCard, [class*="patternsCard"],
                                 .riskFlagsCard, [class*="riskFlagsCard"],
                                 .summaryHeaderGrid, [class*="summaryHeaderGrid"] {
-                                    page-break-inside: avoid !important;
-                                    break-inside: avoid !important;
-                                    break-inside: avoid-page !important;
+                                    page-break-inside: avoid;
+                                    break-inside: avoid;
+                                    break-inside: avoid-page;
                                 }
                                 .indicatorPivotSection, [class*="indicatorPivotSection"] {
-                                    page-break-before: always !important;
-                                    break-before: page !important;
-                                    break-before: always !important;
-                                    page-break-inside: auto !important;
-                                    break-inside: auto !important;
-                                    overflow: visible !important;
-                                    max-height: none !important;
-                                    height: auto !important;
+                                    page-break-before: always;
+                                    break-before: page;
+                                    break-before: always;
+                                    page-break-inside: auto;
+                                    break-inside: auto;
+                                    overflow: visible;
+                                    max-height: none;
+                                    height: auto;
                                 }
                                 .pdfFullBreakdown, [class*="pdfFullBreakdown"] {
-                                    display: block !important;
-                                    width: 100% !important;
-                                    page-break-inside: auto !important;
-                                    break-inside: auto !important;
-                                    overflow: visible !important;
-                                    max-height: none !important;
-                                    height: auto !important;
+                                    display: block;
+                                    width: 100%;
+                                    page-break-inside: auto;
+                                    break-inside: auto;
+                                    overflow: visible;
+                                    max-height: none;
+                                    height: auto;
                                 }
                             }
                         `;
@@ -230,25 +230,25 @@ export function useTradeSnapExport() {
 
                         // 8. Explicitly apply inline avoid & break-before rules
                         clonedDoc.querySelectorAll('.indicatorPivotSection, [class*="indicatorPivotSection"]').forEach((el) => {
-                            el.style.setProperty('page-break-before', 'always', 'important');
-                            el.style.setProperty('break-before', 'page', 'important');
+                            el.style.setProperty('page-break-before', 'always');
+                            el.style.setProperty('break-before', 'page');
                         });
                         clonedDoc.querySelectorAll('tr, th, td, table, thead, [class*="breakdownTable"], [class*="tabContentCard"], [class*="tableWrapper"]').forEach((row) => {
-                            row.style.setProperty('page-break-inside', 'avoid', 'important');
-                            row.style.setProperty('break-inside', 'avoid', 'important');
-                            row.style.setProperty('break-inside', 'avoid-page', 'important');
+                            row.style.setProperty('page-break-inside', 'avoid');
+                            row.style.setProperty('break-inside', 'avoid');
+                            row.style.setProperty('break-inside', 'avoid-page');
                         });
                         clonedDoc.querySelectorAll('.pdfBreakdownBlock, [class*="pdfBreakdownBlock"]').forEach((block) => {
-                            block.style.setProperty('page-break-inside', 'avoid', 'important');
-                            block.style.setProperty('break-inside', 'avoid', 'important');
-                            block.style.setProperty('break-inside', 'avoid-page', 'important');
-                            block.style.setProperty('display', 'block', 'important');
-                            block.style.setProperty('width', '100%', 'important');
+                            block.style.setProperty('page-break-inside', 'avoid');
+                            block.style.setProperty('break-inside', 'avoid');
+                            block.style.setProperty('break-inside', 'avoid-page');
+                            block.style.setProperty('display', 'block');
+                            block.style.setProperty('width', '100%');
                         });
                         clonedDoc.querySelectorAll('.pdfSubHeading, [class*="pdfSubHeading"], .sectionHeaderRow, [class*="sectionHeaderRow"]').forEach((hdr) => {
-                            hdr.style.setProperty('page-break-after', 'avoid', 'important');
-                            hdr.style.setProperty('break-after', 'avoid', 'important');
-                            hdr.style.setProperty('break-after', 'avoid-page', 'important');
+                            hdr.style.setProperty('page-break-after', 'avoid');
+                            hdr.style.setProperty('break-after', 'avoid');
+                            hdr.style.setProperty('break-after', 'avoid-page');
                         });
                     }
                 },

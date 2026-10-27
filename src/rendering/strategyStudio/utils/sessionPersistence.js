@@ -22,7 +22,8 @@ export function saveStudioSession(sessionState) {
             toDate = '',
             capital = 10000,
             quantity = 0.01,
-            marketMode = 'Forex'
+            marketMode = 'Forex',
+            isBacktestPanelOpen = false
         } = sessionState;
 
         // Only persist if there is meaningful data to save
@@ -45,6 +46,7 @@ export function saveStudioSession(sessionState) {
             capital,
             quantity,
             marketMode,
+            isBacktestPanelOpen,
             timestamp: Date.now()
         };
 

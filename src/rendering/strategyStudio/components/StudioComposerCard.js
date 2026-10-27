@@ -8,6 +8,7 @@ import {
     ArrowUpIcon,
     ChevronDownIcon
 } from './StudioIcons';
+import { useSpeechToText } from '@/hooks/useSpeechToText';
 
 export default function StudioComposerCard({
     isExploreMode = false,
@@ -25,7 +26,30 @@ export default function StudioComposerCard({
     t
 }) {
     const textareaRef = useRef(null);
+    const baseInputRef = useRef('');
     const [isExpanded, setIsExpanded] = useState(() => Boolean(input && input.trim()));
+
+    const { isListening, toggleListening } = useSpeechToText({
+        onStart: () => {
+            setIsExpanded(true);
+            baseInputRef.current = input ? `${input.trim()} ` : '';
+            if (textareaRef?.current) {
+                textareaRef.current.focus();
+            }
+        },
+        onResult: (transcript) => {
+            const nextText = `${baseInputRef.current}${transcript}`.slice(0, 500);
+            setInput(nextText);
+        }
+    });
+
+    const handleVoiceClick = (e) => {
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (!isExpanded) {
+            handleExpand();
+        }
+        toggleListening();
+    };
 
     // Keep expanded if user has written text, collapse when reset
     useEffect(() => {
@@ -64,11 +88,13 @@ export default function StudioComposerCard({
 
     const handleCollapse = (e) => {
         if (e) e.stopPropagation();
+        if (isListening) toggleListening();
         setIsExpanded(false);
     };
 
     const handleSendAction = () => {
         if (loading || !input.trim()) return;
+        if (isListening) toggleListening();
         onSend(input);
         setIsExpanded(false);
         if (textareaRef.current) {
@@ -129,6 +155,34 @@ export default function StudioComposerCard({
                                 <span>{t ? t('strategyStudio.newChat', 'New Chat') : 'New Chat'}</span>
                             </button>
                         )}
+                        <button
+                            type="button"
+                            className={`${styles.voiceBtn} ${isListening ? styles.voiceBtnActive : ''}`}
+                            onClick={handleVoiceClick}
+                            title={
+                                isListening
+                                    ? (t ? t('aiAssistant.stopListening', 'Listening... Click to stop') : 'Listening... Click to stop')
+                                    : (t ? t('aiAssistant.voiceInput', 'Voice Input (Click to speak)') : 'Voice Input (Click to speak)')
+                            }
+                            aria-label={isListening ? 'Stop Voice Input' : 'Start Voice Input'}
+                        >
+                            {isListening ? (
+                                <div className={styles.voiceListeningWaves}>
+                                    <span className={styles.waveBar} />
+                                    <span className={styles.waveBar} />
+                                    <span className={styles.waveBar} />
+                                    <span className={styles.waveBar} />
+                                </div>
+                            ) : (
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                    <line x1="12" y1="19" x2="12" y2="23" />
+                                    <line x1="8" y1="23" x2="16" y2="23" />
+                                </svg>
+                            )}
+                            {isListening && <span className={styles.voicePulseRing} />}
+                        </button>
                     </div>
                 </>
             ) : (
@@ -205,6 +259,34 @@ export default function StudioComposerCard({
                                     {input.length}/500
                                 </span>
                             )}
+                            <button
+                                type="button"
+                                className={`${styles.voiceBtn} ${isListening ? styles.voiceBtnActive : ''}`}
+                                onClick={handleVoiceClick}
+                                title={
+                                    isListening
+                                        ? (t ? t('aiAssistant.stopListening', 'Listening... Click to stop') : 'Listening... Click to stop')
+                                        : (t ? t('aiAssistant.voiceInput', 'Voice Input (Click to speak)') : 'Voice Input (Click to speak)')
+                                }
+                                aria-label={isListening ? 'Stop Voice Input' : 'Start Voice Input'}
+                            >
+                                {isListening ? (
+                                    <div className={styles.voiceListeningWaves}>
+                                        <span className={styles.waveBar} />
+                                        <span className={styles.waveBar} />
+                                        <span className={styles.waveBar} />
+                                        <span className={styles.waveBar} />
+                                    </div>
+                                ) : (
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                        <line x1="12" y1="19" x2="12" y2="23" />
+                                        <line x1="8" y1="23" x2="16" y2="23" />
+                                    </svg>
+                                )}
+                                {isListening && <span className={styles.voicePulseRing} />}
+                            </button>
                             <button
                                 type="button"
                                 className={`${styles.circularSubmitBtn} ${input.trim() ? styles.activeBtn : ''}`}

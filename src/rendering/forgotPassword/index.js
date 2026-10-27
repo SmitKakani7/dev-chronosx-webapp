@@ -83,7 +83,15 @@ const ForgotPassword = () => {
                         </div>
                     ) : (
                         <>
-                            <form onSubmit={handleSubmit} noValidate>
+                            <form
+                                method="post"
+                                action="javascript:void(0);"
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    handleSubmit(e);
+                                }}
+                                noValidate
+                            >
                                 <div className={styles.spacingGrid}>
                                     <Input
                                         label={t('auth.emailLabel', 'EMAIL')}

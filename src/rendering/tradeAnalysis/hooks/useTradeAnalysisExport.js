@@ -250,8 +250,8 @@ export function useTradeAnalysisExport() {
             exportContainer.style.cssText = `
                 width: 700px;
                 max-width: 700px;
-                background-color: #FFFFFF !important;
-                color: #0F172A !important;
+                background-color: #FFFFFF;
+                color: #0F172A;
                 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
                 padding: 16px 20px;
                 box-sizing: border-box;
@@ -368,8 +368,8 @@ export function useTradeAnalysisExport() {
                         font-weight: 800;
                         color: #0F172A;
                     }
-                    .pdfPositive { color: #059669 !important; }
-                    .pdfNegative { color: #DC2626 !important; }
+                    .pdfPositive { color: #059669; }
+                    .pdfNegative { color: #DC2626; }
                     .pdfPillarCard {
                         background: #F8FAFC;
                         border: 1px solid #E2E8F0;
@@ -427,8 +427,8 @@ export function useTradeAnalysisExport() {
                     .tradeAnalysisPdfReport .pdfBlock,
                     .tradeAnalysisPdfReport .pdfPillarCard,
                     .tradeAnalysisPdfReport .pdfStatBox {
-                        page-break-inside: avoid !important;
-                        break-inside: avoid !important;
+                        page-break-inside: avoid;
+                        break-inside: avoid;
                     }
                 </style>
 

@@ -1,10 +1,11 @@
-'use client';
-
 import React from 'react';
 import styles from '../customBotBuilder.module.scss';
 import { INDICATOR_DEFINITIONS, RISK_LEVELS } from '../constants';
 
-export default function StepReview({ data, onEditStep, onRunBacktest, onDeployBot, isDeploying = false }) {
+export default function StepReview({
+    data,
+    onEditStep
+}) {
     const {
         botName,
         description,
@@ -56,8 +57,8 @@ export default function StepReview({ data, onEditStep, onRunBacktest, onDeployBo
                             </div>
                         )}
                         <div className={styles.reviewBadgesRow}>
-                            <span className={styles.badgePair}>{tradingPair}</span>
-                            <span className={styles.badgeTimeframe}>{timeframe.toUpperCase()}</span>
+                            <span className={styles.badgePair}>{tradingPair || 'EUR/USD'}</span>
+                            <span className={styles.badgeTimeframe}>{(timeframe || '15m').toUpperCase()}</span>
                         </div>
                     </div>
                 </div>
@@ -83,7 +84,7 @@ export default function StepReview({ data, onEditStep, onRunBacktest, onDeployBo
                                 entryConditions.map((cond, idx) => {
                                     const def = INDICATOR_DEFINITIONS[cond.indicatorKey] || INDICATOR_DEFINITIONS.ema_crossover;
                                     const paramEntries = Object.entries(cond.params || {});
-                                    const paramSummary = paramEntries.length > 0 
+                                    const paramSummary = paramEntries.length > 0
                                         ? `(${paramEntries.map(([k, v]) => `${def?.paramLabels?.[k] || k}: ${v}`).join(', ')})`
                                         : '';
                                     return (
@@ -165,19 +166,19 @@ export default function StepReview({ data, onEditStep, onRunBacktest, onDeployBo
                         <div className={styles.riskSummaryGrid}>
                             <div className={styles.riskSumItem}>
                                 <span className={styles.riskSumLabel}>Lot Size</span>
-                                <span className={styles.riskSumVal}>{lotSize} Lots</span>
+                                <span className={styles.riskSumVal}>{lotSize || 0.1} Lots</span>
                             </div>
                             <div className={styles.riskSumItem}>
                                 <span className={styles.riskSumLabel}>Risk / Trade</span>
-                                <span className={styles.riskSumVal}>{riskPerTrade}%</span>
+                                <span className={styles.riskSumVal}>{riskPerTrade || 2}%</span>
                             </div>
                             <div className={styles.riskSumItem}>
                                 <span className={styles.riskSumLabel}>Max Open</span>
-                                <span className={styles.riskSumVal}>{maxOpenPositions} Trades</span>
+                                <span className={styles.riskSumVal}>{maxOpenPositions || 3} Trades</span>
                             </div>
                             <div className={styles.riskSumItem}>
                                 <span className={styles.riskSumLabel}>Daily Loss Limit</span>
-                                <span className={styles.riskSumVal}>{maxDailyLoss}%</span>
+                                <span className={styles.riskSumVal}>{maxDailyLoss || 5}%</span>
                             </div>
                         </div>
                     </div>

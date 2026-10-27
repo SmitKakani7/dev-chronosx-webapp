@@ -7,6 +7,7 @@ import WhatsappButton from '@/components/whatsappButton';
 import MaintenanceGuard from '@/components/maintenanceGuard';
 import NotificationPopup from '@/components/notificationPopup';
 import PwaInstaller from '@/components/pwa/PwaInstaller';
+import { useTabPermission } from '@/lib/useTabPermission';
 
 import styles from './ClientOnlyWidgets.module.scss';
 
@@ -89,6 +90,8 @@ export default function ClientOnlyWidgets() {
         )
     );
 
+    const hasNotificationsPermission = useTabPermission('notifications');
+
     return (
         <>
             <MaintenanceGuard />
@@ -98,9 +101,11 @@ export default function ClientOnlyWidgets() {
             {!isAuthRoute && (
                 <>
                     <PwaInstaller />
-                    <div className={`${styles.bottomWidgetsStack} ${isPublicPage ? styles.aboveWhatsapp : styles.standalone}`}>
-                        <NotificationPopup />
-                    </div>
+                    {hasNotificationsPermission && (
+                        <div className={`${styles.bottomWidgetsStack} ${isPublicPage ? styles.aboveWhatsapp : styles.standalone}`}>
+                            <NotificationPopup />
+                        </div>
+                    )}
                 </>
             )}
         </>

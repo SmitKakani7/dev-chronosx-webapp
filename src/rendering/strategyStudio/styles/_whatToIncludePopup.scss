@@ -134,9 +134,9 @@
     gap: 6px;
     padding: 7px 4px;
     border-radius: 8px;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+    background: transparent;
+    border: none;
+    box-shadow: none;
     color: #94a3b8;
     font-size: 12px;
     font-weight: 500;
@@ -156,9 +156,9 @@
     }
 
     &.wtiStepTabActive {
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
+        background: transparent;
+        border: none;
+        box-shadow: none;
         color: #18c98b;
         font-weight: 700;
     }
@@ -175,9 +175,9 @@
         }
 
         &.wtiStepTabActive {
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
+            background: transparent;
+            border: none;
+            box-shadow: none;
             color: #059669;
             font-weight: 700;
         }

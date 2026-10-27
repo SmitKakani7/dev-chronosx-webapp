@@ -3,6 +3,7 @@
 import CommonSectionHeader from '@/components/CommonSectionHeader';
 import React, { useState, useEffect, useCallback } from 'react';
 import styles from './news.module.scss';
+import Loader from '@/components/loader';
 import { useLanguage } from '@/context/LanguageContext';
 
 const DEFAULT_API_URL = 'https://fxnews-b.aistocksagent.com/api/news';
@@ -224,7 +225,7 @@ export default function MarketNews() {
             {/* News Grid */}
             {loading ? (
                 <div className={styles.loadingState}>
-                    <div className={styles.spinner} />
+                    <Loader size="lg" />
                     <p>{t('news.loadingFeed', 'Loading real-time institutional intelligence stream...')}</p>
                 </div>
             ) : filteredNews.length === 0 ? (
@@ -334,7 +335,7 @@ export default function MarketNews() {
                             >
                                 {loadingMore ? (
                                     <>
-                                        <div className={styles.spinner} style={{ width: 16, height: 16, borderWidth: 2 }} />
+                                        <Loader size="sm" showLogo={false} />
                                         <span>{t('news.loadingMore', 'Loading More Catalysts...')}</span>
                                     </>
                                 ) : (

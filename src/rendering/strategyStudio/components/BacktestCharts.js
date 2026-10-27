@@ -162,7 +162,7 @@ export default function BacktestCharts({
             categories: equityData.labels,
             tickAmount: 6,
             labels: {
-                style: { colors: isDark ? '#94A3B8' : '#64748B', fontSize: '10px', fontWeight: 500 },
+                style: { colors: isDark ? '#94A3B8' : '#334155', fontSize: '10px', fontWeight: 600 },
                 rotate: 0,
                 hideOverlappingLabels: true,
                 maxHeight: 32
@@ -175,7 +175,7 @@ export default function BacktestCharts({
             max: yAxisMax,
             tickAmount: 5,
             labels: {
-                style: { colors: isDark ? '#94A3B8' : '#64748B', fontSize: '10px', fontWeight: 500 },
+                style: { colors: isDark ? '#94A3B8' : '#334155', fontSize: '10px', fontWeight: 600 },
                 formatter: (val) => `$${Number(val).toLocaleString(undefined, { maximumFractionDigits: 0 })}`
             }
         },
@@ -253,7 +253,7 @@ export default function BacktestCharts({
                         total: {
                             show: true,
                             label: 'TOTAL TRADES',
-                            color: isDark ? '#94A3B8' : '#64748B',
+                            color: isDark ? '#94A3B8' : '#334155',
                             fontSize: '10px',
                             fontWeight: 700,
                             formatter: () => `${displayTotalTrades}`
@@ -308,7 +308,7 @@ export default function BacktestCharts({
             <div className={styles.chartCard}>
                 <div className={styles.chartHeader}>
                     <h3><AreaChartIcon size={15} color="#18C98B" /> Cumulative Equity Curve ($)</h3>
-                    <span style={{ fontSize: '11px', color: '#94A3B8' }}>Portfolio Progression</span>
+                    <span className={styles.chartSubBadge}>Portfolio Progression</span>
                 </div>
                 <div style={{ minHeight: '240px' }}>
                     {!mounted || !equityData || equityData.balances.length === 0 ? (
@@ -328,7 +328,7 @@ export default function BacktestCharts({
             <div className={styles.chartCard}>
                 <div className={styles.chartHeader}>
                     <h3><PieChartIcon size={15} color="#18C98B" /> Trade Outcome Distribution</h3>
-                    <span style={{ fontSize: '11px', color: '#94A3B8' }}>Win Rate: {winPercent}%</span>
+                    <span className={styles.chartSubBadge}>Win Rate: {winPercent}%</span>
                 </div>
                 <div style={{ minHeight: '250px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     {!mounted || totalTrades === 0 ? (

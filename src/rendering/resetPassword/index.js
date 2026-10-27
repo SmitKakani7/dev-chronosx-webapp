@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import styles from './resetPassword.module.scss';
@@ -28,6 +28,30 @@ const ResetPassword = () => {
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
     const [done, setDone] = useState(false);
+
+    // Security: sanitize any sensitive credentials from URL query/header
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        try {
+            const url = new URL(window.location.href);
+            if (
+                url.searchParams.has('password') ||
+                url.searchParams.has('new_password') ||
+                url.searchParams.has('confirm_password') ||
+                url.searchParams.has('pwd')
+            ) {
+                url.searchParams.delete('password');
+                url.searchParams.delete('new_password');
+                url.searchParams.delete('confirm_password');
+                url.searchParams.delete('pwd');
+                const newSearch = url.searchParams.toString();
+                const cleanHref = url.pathname + (newSearch ? `?${newSearch}` : '') + url.hash;
+                window.history.replaceState(null, '', cleanHref);
+            }
+        } catch {
+            // Safe fallback
+        }
+    }, []);
 
     const set = (field) => (e) => {
         setForm((f) => ({ ...f, [field]: e.target.value }));
@@ -89,7 +113,15 @@ const ResetPassword = () => {
                         </div>
                     ) : (
                         <>
-                            <form onSubmit={handleSubmit} noValidate>
+                            <form
+                                method="post"
+                                action="javascript:void(0);"
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    handleSubmit(e);
+                                }}
+                                noValidate
+                            >
                                 <div className={styles.spacingGrid}>
                                     <Input
                                         label={t('auth.newPasswordLabel', 'NEW PASSWORD')}

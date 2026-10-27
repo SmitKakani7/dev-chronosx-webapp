@@ -157,7 +157,7 @@ html.lenis body {
 }
 
 .lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+  scroll-behavior: auto;
 }
 
 .lenis.lenis-smooth [data-lenis-prevent] {
@@ -343,7 +343,7 @@ html.light .children-wrapper {
 }
 
 .nsm7Bb-HzV7m-LgbsSe {
-  border: none !important;
+  border: none;
 }
 
 .nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-BPrWId {
@@ -371,7 +371,7 @@ html.light .children-wrapper {
   flex-wrap: nowrap;
   height: 100%;
   position: relative;
-  width: 100% !important;
+  width: 100%;
 }
 
 /* Dark Mode Core Theme */
@@ -611,6 +611,6 @@ html.theme-transitioning,
 html.theme-transitioning *,
 html.theme-transitioning *::before,
 html.theme-transitioning *::after {
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease !important;
-  transition-delay: 0s !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+  transition-delay: 0s;
 }

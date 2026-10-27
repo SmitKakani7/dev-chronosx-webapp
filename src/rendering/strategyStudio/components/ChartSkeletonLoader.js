@@ -2,6 +2,7 @@
 
 import React from 'react';
 import styles from '../styles/strategyStudio.module.scss';
+import Loader from '@/components/loader';
 import { ChartTrendIcon, AreaChartIcon, PieChartIcon, LightningIcon } from './StudioIcons';
 
 /**
@@ -30,9 +31,7 @@ export default function ChartSkeletonLoader({
 
                 {/* Overlay with high-tech spinning orbital loader */}
                 <div className={styles.chartLoaderOverlay}>
-                    <div className={styles.spinnerOrbitalSmall}>
-                        <div className={styles.spinnerRing} />
-                    </div>
+                    <Loader size="md" />
                     <div className={styles.chartLoaderLabel}>
                         <ChartTrendIcon size={14} color="#18C98B" />
                         <span>{label || `Rendering ${symbol} (${interval}) Candlesticks...`}</span>
@@ -67,9 +66,7 @@ export default function ChartSkeletonLoader({
 
                 {/* Centered micro spinner */}
                 <div className={styles.chartLoaderOverlay}>
-                    <div className={styles.spinnerOrbitalSmall}>
-                        <div className={styles.spinnerRing} />
-                    </div>
+                    <Loader size="md" />
                     <div className={styles.chartLoaderLabel}>
                         <AreaChartIcon size={14} color="#18C98B" />
                         <span>{label || 'Compiling Equity Progression Curve...'}</span>
@@ -112,9 +109,7 @@ export default function ChartSkeletonLoader({
 
     return (
         <div className={styles.chartLoaderContainer}>
-            <div className={styles.spinnerOrbitalSmall}>
-                <div className={styles.spinnerRing} />
-            </div>
+            <Loader size="md" />
             <div className={`${styles.chartLoaderLabel} ${styles.chartLoaderMarginTop12}`}>
                 <span>Loading Chart Data...</span>
             </div>

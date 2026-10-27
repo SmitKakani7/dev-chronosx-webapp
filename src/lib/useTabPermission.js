@@ -132,6 +132,10 @@ export function checkPermissionInSet(set, tabName) {
     return set.has('backtest') || set.has('backtesting') || set.has('ai bot builder');
   }
 
+  if (target === 'notifications' || target === 'notification') {
+    return set.has('notifications') || set.has('notification');
+  }
+
   return set.has(target);
 }
 

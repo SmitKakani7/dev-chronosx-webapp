@@ -20,7 +20,11 @@ import {
  */
 export function useTelegramSignal() {
     // ── Config ────────────────────────────────────────────────────────────────
-    const [config, setConfig] = useState({ enabled: false, bot_username: '', channel_url: '' });
+    const [config, setConfig] = useState({
+        enabled: true,
+        bot_username: 'ChronosXSignalBot',
+        channel_url: 'https://t.me/ChronosX_Signals'
+    });
 
     // ── User Status ───────────────────────────────────────────────────────────
     const [status, setStatus] = useState({

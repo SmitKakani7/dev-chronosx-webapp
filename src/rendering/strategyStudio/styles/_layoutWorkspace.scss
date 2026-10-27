@@ -172,15 +172,31 @@
 
 .activeBodyGrid {
   display: grid;
-  grid-template-columns: 440px 1fr;
-  gap: 12px;
+  grid-template-columns: minmax(340px, 35%) 12px minmax(380px, 1fr);
+  gap: 0;
   flex: 1;
   min-height: 0;
   padding: 12px;
   overflow: hidden;
   position: relative;
   z-index: 5;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: grid-template-columns 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.isDraggingGrid {
+    user-select: none;
+    cursor: col-resize;
+    transition: none !important;
+
+    * {
+      user-select: none !important;
+      pointer-events: none !important;
+      transition: none !important;
+    }
+
+    .resizerSplitter {
+      pointer-events: auto !important;
+    }
+  }
 
   &.singleMode {
     grid-template-columns: 1fr;
@@ -219,9 +235,9 @@
     }
   }
 
-
   @media (max-width: 980px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+    gap: 12px;
     overflow-y: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -230,6 +246,58 @@
       display: none;
       width: 0;
       height: 0;
+    }
+  }
+}
+
+.resizerSplitter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 100%;
+  cursor: col-resize;
+  user-select: none;
+  z-index: 20;
+  position: relative;
+  margin: 0;
+  touch-action: none;
+
+  .resizerLine {
+    width: 3px;
+    height: 48px;
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 4px;
+    transition: height 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  &:hover,
+  &.resizerActive {
+    .resizerLine {
+      width: 3px;
+      height: 80%;
+      background: #18c98b;
+      box-shadow: 0 0 12px rgba(24, 201, 139, 0.6);
+    }
+  }
+
+  @media (max-width: 980px) {
+    display: none !important;
+  }
+
+  [data-theme="light"] &,
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    .resizerLine {
+      background: #cbd5e1;
+    }
+
+    &:hover,
+    &.resizerActive {
+      .resizerLine {
+        background: #10b981;
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+      }
     }
   }
 }
@@ -247,6 +315,8 @@
   overflow: hidden;
   height: 100%;
   min-height: 0;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
@@ -397,9 +467,42 @@
 .rightPanelContentArea {
   flex: 1;
   min-height: 0;
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(24, 201, 139, 0.35) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(24, 201, 139, 0.35);
+    border-radius: 9999px;
+    &:hover {
+      background: rgba(24, 201, 139, 0.6);
+    }
+  }
+
+  [data-theme='light'] & {
+    scrollbar-color: rgba(5, 150, 105, 0.35) transparent;
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(5, 150, 105, 0.35);
+      &:hover {
+        background: rgba(5, 150, 105, 0.6);
+      }
+    }
+  }
 }
 
 /* ── Side-by-side Strategy Modification Panel ── */
@@ -538,10 +641,10 @@
   box-sizing: border-box;
 
   form {
-    border: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-    padding: 0 !important;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    padding: 0;
   }
 }
 

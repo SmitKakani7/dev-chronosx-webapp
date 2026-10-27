@@ -242,28 +242,26 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
                                     </div>
                                 </div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-                                    {tgConfig.enabled && (
-                                        <NotifyMeButton
-                                            symbol={meta.short?.replace('/', '') ?? ''}
-                                            strategyId={item.strategy_id ?? selectedStrategyId ?? ''}
-                                            isActive={isSymbolActive(
-                                                meta.short?.replace('/', '') ?? '',
-                                                item.strategy_id ?? selectedStrategyId ?? ''
-                                            )}
-                                            isLoading={isToggling(
-                                                meta.short?.replace('/', '') ?? '',
-                                                item.strategy_id ?? selectedStrategyId ?? ''
-                                            )}
-                                            onClick={() => handleToggle(
-                                                meta.short?.replace('/', '') ?? '',
-                                                item.strategy_id ?? selectedStrategyId ?? '',
-                                                isSymbolActive(
-                                                    meta.short?.replace('/', '') ?? '',
-                                                    item.strategy_id ?? selectedStrategyId ?? ''
-                                                )
-                                            )}
-                                        />
-                                    )}
+                                    <NotifyMeButton
+                                        symbol={(item.symbol || meta.short || '').replace('/', '').toUpperCase()}
+                                        strategyId={item.strategy_id || selectedStrategyId || 'ema_pullback'}
+                                        isActive={isSymbolActive(
+                                            (item.symbol || meta.short || '').replace('/', '').toUpperCase(),
+                                            item.strategy_id || selectedStrategyId || 'ema_pullback'
+                                        )}
+                                        isLoading={isToggling(
+                                            (item.symbol || meta.short || '').replace('/', '').toUpperCase(),
+                                            item.strategy_id || selectedStrategyId || 'ema_pullback'
+                                        )}
+                                        onClick={() => handleToggle(
+                                            (item.symbol || meta.short || '').replace('/', '').toUpperCase(),
+                                            item.strategy_id || selectedStrategyId || 'ema_pullback',
+                                            isSymbolActive(
+                                                (item.symbol || meta.short || '').replace('/', '').toUpperCase(),
+                                                item.strategy_id || selectedStrategyId || 'ema_pullback'
+                                            )
+                                        )}
+                                    />
                                     <button
                                         type="button"
                                         className={styles.viewDetailBtn}

@@ -105,8 +105,8 @@
                 transition: opacity 0.22s ease, filter 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 
                 &:hover {
-                    opacity: 1 !important;
-                    filter: none !important;
+                    opacity: 1;
+                    filter: none;
                     background: #059669;
                     border-color: #059669;
                     box-shadow: 0 8px 24px rgba(5, 150, 105, 0.28);
@@ -229,11 +229,11 @@
         }
 
         .mobileChevron {
-            color: #64748B !important;
+            color: #64748B;
             stroke: #64748B;
 
             &.mobileChevronOpen {
-                color: #047857 !important;
+                color: #047857;
                 stroke: #047857;
             }
         }
@@ -248,7 +248,7 @@
             }
 
             .mobileChevron {
-                color: #047857 !important;
+                color: #047857;
                 stroke: #047857;
             }
         }
@@ -265,10 +265,10 @@
 
         .mobileDropdownTrigger {
             .mobileChevron {
-                color: #64748B !important;
+                color: #64748B;
 
                 &.mobileChevronOpen {
-                    color: #047857 !important;
+                    color: #047857;
                 }
             }
         }

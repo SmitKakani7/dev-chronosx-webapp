@@ -54,6 +54,7 @@ export default function StrategyCopilotChat({
     onOpenHistory,
     onNewChat,
     onOpenModifyForm,
+    onOpenBacktest,
     isEditingForm = false,
 }) {
     const { t } = useLanguage();
@@ -603,7 +604,10 @@ export default function StrategyCopilotChat({
                         {result && (
                             <div className={styles.messageRow} style={{ marginTop: '10px' }}>
                                 <div style={{ width: '100%' }}>
-                                    <StrategyBacktestCard result={result} />
+                                    <StrategyBacktestCard
+                                        result={result}
+                                        onViewDetails={onOpenBacktest}
+                                    />
                                 </div>
                             </div>
                         )}

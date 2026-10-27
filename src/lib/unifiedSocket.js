@@ -15,14 +15,14 @@
  */
 
 const BASE_FALLBACK_PRICES = {
-    XAUUSD: 4022.50,
-    EURUSD: 1.08450,
-    GBPUSD: 1.29250,
+    XAUUSD: 4015.00,
+    EURUSD: 1.12110,
+    GBPUSD: 1.33480,
     USDJPY: 154.200,
-    GBPJPY: 198.420,
-    EURJPY: 165.350,
+    GBPJPY: 209.940,
+    EURJPY: 176.320,
     AUDUSD: 0.65400,
-    USDCAD: 1.38520,
+    USDCAD: 1.40110,
     USDCHF: 0.88400,
     NZDUSD: 0.59800,
     BTCUSD: 88500.00,
@@ -157,11 +157,17 @@ class UnifiedSocketManager {
         this.strategyListeners = new Set();
         this.statusListeners = new Set();
         this.knownPrices = new Map();
+        Object.entries(BASE_FALLBACK_PRICES).forEach(([k, v]) => {
+            this.knownPrices.set(k, v);
+        });
 
         this.candidateIndex = 0;
         this.reconnectTimer = null;
         this.disconnectTimer = null;
         this.connectionTimeoutTimer = null;
+        this.watchdogTimer = null;
+        this.dbRetryInterval = null;
+        this.isDbFallback = false;
         this.fallbackTimer = null;
         this.pulseTimer = null;
         this.lastPacketTime = 0;
@@ -261,9 +267,20 @@ class UnifiedSocketManager {
             this.connectionTimeoutTimer = null;
         }
 
+        // 3-Second Connection Watchdog: If live ticks do not arrive within 3 seconds, activate DB fallback
+        if (this.watchdogTimer) {
+            clearTimeout(this.watchdogTimer);
+            this.watchdogTimer = null;
+        }
+        this.watchdogTimer = setTimeout(() => {
+            this._handleWatchdogTimeout();
+        }, 3000);
+
         const candidates = getWsCandidateUrls(this.currentSymbol, this.currentTimeframe, this.currentStrategyId, this.currentEndpoint);
         const wsUrl = candidates[this.candidateIndex % candidates.length];
-        this.setStatus('connecting');
+        if (!this.isDbFallback) {
+            this.setStatus('connecting');
+        }
 
         try {
             const ws = new WebSocket(wsUrl);
@@ -275,7 +292,7 @@ class UnifiedSocketManager {
                     safeCloseSocket(ws);
                     this._handleSocketFailure();
                 }
-            }, 4000);
+            }, 3000);
 
             ws.onopen = () => {
                 if (this.socket !== ws) {
@@ -286,10 +303,9 @@ class UnifiedSocketManager {
                     clearTimeout(this.connectionTimeoutTimer);
                     this.connectionTimeoutTimer = null;
                 }
-                this.setStatus('connected');
                 this.retryCount = 0;
                 this._stopFallbackStream();
-                console.log(`[UnifiedWS] Connected: ${wsUrl}`);
+                console.log(`[UnifiedWS] WebSocket connected: ${wsUrl}`);
 
                 // Send active subscription immediately on connect
                 try {
@@ -298,6 +314,7 @@ class UnifiedSocketManager {
                         symbol: this.currentSymbol,
                         timeframe: this.currentTimeframe
                     }));
+                    ws.send(JSON.stringify({ action: 'get_market_overview' }));
                 } catch (_) {}
             };
 
@@ -325,30 +342,104 @@ class UnifiedSocketManager {
         }
     }
 
+    _handleWatchdogTimeout() {
+        if (this.status === 'connected' && !this.isDbFallback) return;
+
+        console.warn('[UnifiedWS] 3s connection window expired without live ticks. Activating Database candle fallback.');
+        this.isDbFallback = true;
+        this.setStatus('fallback_db');
+
+        // Fetch real candle close from Supabase fx_candles_5m directly
+        this.fetchDbCandleQuotes();
+
+        // Start active 3-second reconnection loop
+        if (!this.dbRetryInterval) {
+            this.dbRetryInterval = setInterval(() => {
+                if (this.status !== 'connected' || this.isDbFallback) {
+                    console.log('[UnifiedWS] 3s Retry -> Re-attempting live WebSocket connection...');
+                    this.candidateIndex++;
+                    this.connect();
+                }
+            }, 3000);
+        }
+    }
+
+    _clearWatchdogAndRetryTimers() {
+        if (this.watchdogTimer) {
+            clearTimeout(this.watchdogTimer);
+            this.watchdogTimer = null;
+        }
+        if (this.dbRetryInterval) {
+            clearInterval(this.dbRetryInterval);
+            this.dbRetryInterval = null;
+        }
+        if (this.isDbFallback) {
+            this.isDbFallback = false;
+            this.setStatus('connected');
+            console.log('[UnifiedWS] Live WebSocket restored! Seamlessly switched from DB fallback to live stream.');
+        }
+    }
+
+    async fetchDbCandleQuotes(symbols = ['XAUUSD', 'EURUSD', 'GBPUSD', 'GBPJPY', 'EURJPY', 'USDCAD']) {
+        try {
+            const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:8000';
+            const symStr = symbols.join(',');
+            const res = await fetch(`${apiBase}/api/v1/chart/latest-db-quotes?symbols=${symStr}`);
+            if (res.ok) {
+                const data = await res.json();
+                if (data && data.quotes) {
+                    Object.values(data.quotes).forEach((q) => {
+                        const sym = cleanPairSymbol(q.symbol);
+                        const price = parseFloat(q.price ?? q.close);
+                        if (!isNaN(price) && price > 0) {
+                            this.setKnownPrice(sym, price);
+                            const formatted = {
+                                symbol: sym,
+                                price: price,
+                                bid: price,
+                                ask: price,
+                                last: price,
+                                volume: 0,
+                                change_percent: q.change_percent ?? 0,
+                                timestamp: q.time ? Math.floor(new Date(q.time).getTime() / 1000) : Math.floor(Date.now() / 1000),
+                                is_db_fallback: true
+                            };
+
+                            if (sym === this.currentSymbol) {
+                                this.lastPriceUpdate = formatted;
+                            }
+
+                            this.priceListeners.forEach(({ callback, symbolFilter }) => {
+                                if (!symbolFilter || cleanPairSymbol(symbolFilter) === sym) {
+                                    try { callback(formatted); } catch (_) {}
+                                }
+                            });
+
+                            if (typeof window !== 'undefined') {
+                                window.dispatchEvent(new CustomEvent('livePriceUpdate', { detail: formatted }));
+                            }
+                        }
+                    });
+                }
+            }
+        } catch (err) {
+            console.warn('[UnifiedWS] DB candle quote fetch error:', err);
+        }
+    }
+
     _handleSocketFailure() {
         if (this.connectionTimeoutTimer) {
             clearTimeout(this.connectionTimeoutTimer);
             this.connectionTimeoutTimer = null;
         }
         this.socket = null;
-        this.setStatus('disconnected');
+
+        // Immediately trigger DB fallback and 3-second retry loop
+        this._handleWatchdogTimeout();
 
         // Rotate to next candidate endpoint
         this.candidateIndex = (this.candidateIndex + 1);
         this.retryCount++;
-
-        // Start fallback stream so UI never stalls
-        this._startFallbackStream();
-
-        // Auto-reconnect with gentle backoff if there are active subscribers
-        if (this._totalSubscriberCount() > 0) {
-            if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
-            const delay = Math.min(8000, 2000 + this.retryCount * 1000);
-            this.reconnectTimer = setTimeout(() => {
-                this.reconnectTimer = null;
-                this.connect();
-            }, delay);
-        }
     }
 
     _startContinuousStream() {
@@ -480,6 +571,52 @@ class UnifiedSocketManager {
     _handleMessage(payload) {
         if (!payload) return;
         this.lastPacketTime = Date.now();
+        this._clearWatchdogAndRetryTimers();
+
+        // 0. Market Overview Update (Bulk updates for all instruments)
+        if (payload.type === 'market_overview_update') {
+            const items = payload.data?.all || payload.data;
+            if (Array.isArray(items)) {
+                items.forEach((item) => {
+                    const sym = cleanPairSymbol(item.symbol);
+                    const rawPrice = item.price ?? item.last ?? item.close;
+                    const parsedPrice = parseFloat(rawPrice);
+                    if (!isNaN(parsedPrice) && parsedPrice > 0) {
+                        this.setKnownPrice(sym, parsedPrice);
+                        const changePct = item.change_24h !== undefined
+                            ? parseFloat(item.change_24h)
+                            : (item.change_percent !== undefined ? parseFloat(item.change_percent) : 0);
+                        const formatted = {
+                            symbol: sym,
+                            price: parsedPrice,
+                            bid: item.bid !== undefined && item.bid !== null ? parseFloat(item.bid) : parsedPrice,
+                            ask: item.ask !== undefined && item.ask !== null ? parseFloat(item.ask) : parsedPrice,
+                            last: parsedPrice,
+                            volume: item.volume !== undefined ? parseFloat(item.volume) : 0,
+                            change_percent: changePct,
+                            timestamp: payload.timestamp || Math.floor(Date.now() / 1000)
+                        };
+
+                        if (sym === this.currentSymbol) {
+                            this.lastPriceUpdate = formatted;
+                        }
+
+                        this.priceListeners.forEach(({ callback, symbolFilter }) => {
+                            if (!symbolFilter || cleanPairSymbol(symbolFilter) === sym) {
+                                try {
+                                    callback(formatted);
+                                } catch (_) {}
+                            }
+                        });
+
+                        if (typeof window !== 'undefined') {
+                            window.dispatchEvent(new CustomEvent('livePriceUpdate', { detail: formatted }));
+                        }
+                    }
+                });
+            }
+            return;
+        }
 
         // 1. Price Update (Tick)
         if (payload.type === 'price_update' || (payload.type === 'tick' && payload.price !== undefined)) {
@@ -627,10 +764,6 @@ class UnifiedSocketManager {
 
         const sub = { callback, symbolFilter };
         this.priceListeners.add(sub);
-
-        if (symbolFilter) {
-            this.switchSubscription({ symbol: symbolFilter });
-        }
 
         this.ensureConnected();
 

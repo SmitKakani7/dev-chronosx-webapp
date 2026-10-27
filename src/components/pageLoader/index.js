@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
+import Loader from '@/components/loader';
 import styles from './pageLoader.module.scss';
 
 export default function PageLoader() {
@@ -118,19 +119,8 @@ export default function PageLoader() {
                         exit={{ opacity: 0, scale: 0.94 }}
                         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        {/* High-Tech Gyroscope Orbital Core */}
-                        <div className={styles.emblemOrbitalWrap}>
-                            <div className={styles.outerGlowRing} />
-                            <div className={styles.innerGlowRing} />
-                        </div>
-
-                        {/* Text Information */}
-                        {/* <h4 className={styles.loaderTitle}>Loading...</h4> */}
-
-                        {/* Scanning Progress Laser Track */}
-                        {/* <div className={styles.progressTrack}>
-                            <div className={styles.progressLaser} />
-                        </div> */}
+                        {/* High-Tech Orbital Core with Center CX Logo */}
+                        <Loader size="xl" />
                     </motion.div>
                 </motion.div>
             )}

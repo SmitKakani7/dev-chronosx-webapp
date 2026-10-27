@@ -369,8 +369,8 @@
                                         white-space: normal;
 
                                         &:hover {
-                                            opacity: 1 !important;
-                                            filter: none !important;
+                                            opacity: 1;
+                                            filter: none;
                                             background: rgba(24, 201, 139, 0.12);
                                             transform: translateX(3px);
                                         }

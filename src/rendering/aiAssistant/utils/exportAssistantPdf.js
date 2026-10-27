@@ -455,7 +455,7 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
             }
 
             return `
-                <div class="pdfSectionCard" style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; page-break-inside: avoid !important; break-inside: avoid !important;">
+                <div class="pdfSectionCard" style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; page-break-inside: avoid; break-inside: avoid;">
                     <div style="font-size: 10.5px; font-weight: 800; color: #0F172A; text-transform: uppercase; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px;">
                         <span style="color: #10B981; font-size: 11px;">◆</span>
                         <span>${title}</span>
@@ -521,8 +521,8 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
         exportContainer.style.cssText = `
             width: 720px;
             max-width: 720px;
-            background-color: #FFFFFF !important;
-            color: #0F172A !important;
+            background-color: #FFFFFF;
+            color: #0F172A;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             padding: 10px 12px;
             box-sizing: border-box;
@@ -534,16 +534,16 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
             <style>
                 .aiAssistantPdfReport,
                 .aiAssistantPdfReport * {
-                    box-sizing: border-box !important;
-                    word-break: break-word !important;
-                    overflow-wrap: break-word !important;
+                    box-sizing: border-box;
+                    word-break: break-word;
+                    overflow-wrap: break-word;
                     color: #0F172A;
                 }
                 .aiAssistantPdfReport .pdfSectionCard,
                 .aiAssistantPdfReport .pdfVisionRow,
                 .aiAssistantPdfReport .pdfBlock {
-                    page-break-inside: avoid !important;
-                    break-inside: avoid !important;
+                    page-break-inside: avoid;
+                    break-inside: avoid;
                 }
             </style>
 

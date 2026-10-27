@@ -2,6 +2,9 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import QRCode from 'qrcode';
+import { useTheme } from '@/context/ThemeContext';
+import Loader from '@/components/loader';
 import styles from '../aiStrategy.module.scss';
 
 /* ── Inline SVG Icons ────────────────────────────────────────────────────── */
@@ -12,6 +15,23 @@ function TelegramIcon({ size = 22 }) {
                 d="M22.26 2.27a1.6 1.6 0 0 0-1.63-.22L2.1 9.55a1.6 1.6 0 0 0 .1 3.01l4.08 1.35 1.56 4.9a1 1 0 0 0 1.7.4l2.46-2.46 4.35 3.25a1.6 1.6 0 0 0 2.49-1.02l2.9-15.2a1.6 1.6 0 0 0-.58-1.51ZM10.2 15.2l-.9 2.66-.97-3.02 8.44-7.3-6.57 7.66Z"
                 fill="white"
             />
+        </svg>
+    );
+}
+
+function QrCodeIcon({ size = 14 }) {
+    return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <path d="M10 7h1" />
+            <path d="M7 10h1" />
+            <path d="M14 10h1" />
+            <path d="M10 14h1" />
+            <path d="M10 17h1" />
+            <path d="M7 17h1" />
         </svg>
     );
 }
@@ -78,7 +98,7 @@ function OtpCopyButton({ code }) {
 }
 
 /* ── Countdown from expires_in_seconds ───────────────────────────────────── */
-function ExpiresCountdown({ expiresInSeconds }) {
+function ExpiresCountdown({ expiresInSeconds, isLight = false }) {
     const [remaining, setRemaining] = useState(expiresInSeconds ?? 600);
 
     useEffect(() => {
@@ -99,9 +119,11 @@ function ExpiresCountdown({ expiresInSeconds }) {
     const m = String(Math.floor(remaining / 60)).padStart(2, '0');
     const s = String(remaining % 60).padStart(2, '0');
 
+    const defaultColor = isLight ? '#475569' : 'rgba(255,255,255,0.5)';
+
     return (
         <p className={styles.expiresRow}>
-            This link expires in <strong style={{ color: remaining < 60 ? '#F87171' : 'rgba(255,255,255,0.5)' }}>{m}:{s}</strong>
+            This link expires in <strong style={{ color: remaining < 60 ? '#F87171' : defaultColor }}>{m}:{s}</strong>
         </p>
     );
 }
@@ -120,8 +142,41 @@ export default function TelegramConnectModal({
     onDisconnect,
 }) {
     const [mounted, setMounted] = useState(false);
+    const [connectMethod, setConnectMethod] = useState('qr'); // 'qr' | 'link'
+    const [qrDataUrl, setQrDataUrl] = useState('');
+    const [isLightMode, setIsLightMode] = useState(false);
+
+    let themeFromCtx = 'dark';
+    try {
+        const themeCtx = useTheme();
+        themeFromCtx = themeCtx?.theme || 'dark';
+    } catch {}
+
+    // Check DOM class/attribute to reliably match light theme
+    useEffect(() => {
+        const checkTheme = () => {
+            if (typeof document === 'undefined') return;
+            const root = document.documentElement;
+            const isLight = root.classList.contains('light') ||
+                root.getAttribute('data-theme') === 'light' ||
+                themeFromCtx === 'light';
+            setIsLightMode(isLight);
+        };
+        checkTheme();
+
+        const observer = new MutationObserver(checkTheme);
+        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+        return () => observer.disconnect();
+    }, [themeFromCtx]);
 
     useEffect(() => { setMounted(true); }, []);
+
+    // Ensure scanner is active by default whenever modal opens
+    useEffect(() => {
+        if (open) {
+            setConnectMethod('qr');
+        }
+    }, [open]);
 
     /* Close on Escape */
     useEffect(() => {
@@ -139,17 +194,56 @@ export default function TelegramConnectModal({
         return () => { document.body.style.overflow = prev; };
     }, [open]);
 
-    if (!mounted || !open) return null;
-
     const symbol = modalData?.pending_symbol ?? '';
     const strategyId = modalData?.pending_strategy_id ?? '';
     const deepLink = modalData?.deep_link ?? '';
     const otpCode = modalData?.otp_code ?? '';
 
+    // Generate crisp QR code whenever deepLink changes
+    useEffect(() => {
+        if (!deepLink) {
+            setQrDataUrl('');
+            return;
+        }
+
+        let isCancelled = false;
+        try {
+            QRCode.toDataURL(deepLink, {
+                errorCorrectionLevel: 'H', // 30% error correction allows central logo overlay
+                margin: 1,
+                width: 340,
+                color: {
+                    dark: '#0F172A',
+                    light: '#FFFFFF',
+                },
+            })
+                .then((url) => {
+                    if (!isCancelled) setQrDataUrl(url);
+                })
+                .catch((err) => {
+                    console.error('Failed to generate Telegram QR code:', err);
+                    if (!isCancelled) {
+                        setQrDataUrl(`https://api.qrserver.com/v1/create-qr-code/?size=340x340&data=${encodeURIComponent(deepLink)}`);
+                    }
+                });
+        } catch (_) {
+            if (!isCancelled) {
+                setQrDataUrl(`https://api.qrserver.com/v1/create-qr-code/?size=340x340&data=${encodeURIComponent(deepLink)}`);
+            }
+        }
+
+        return () => { isCancelled = true; };
+    }, [deepLink]);
+
+    if (!mounted || !open) return null;
+
     const content = (
-        <div className={styles.telegramModalOverlay} onClick={onClose}>
+        <div
+            className={`${styles.telegramModalOverlay} ${isLightMode ? styles.themeLight : ''}`}
+            onClick={onClose}
+        >
             <div
-                className={styles.telegramModal}
+                className={`${styles.telegramModal} ${isLightMode ? styles.themeLight : ''}`}
                 onClick={e => e.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
@@ -199,7 +293,7 @@ export default function TelegramConnectModal({
                 ) : modalLoading ? (
                     /* ── Loading ── */
                     <div className={styles.modalLoadingWrap}>
-                        <div className={styles.modalSpinner} />
+                        <Loader size="md" />
                         <p>Generating your personal connection link…</p>
                     </div>
                 ) : modalError ? (
@@ -210,41 +304,92 @@ export default function TelegramConnectModal({
                     <>
                         {/* Symbol badge */}
                         {symbol && (
-                            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                            <div className={styles.symbolBadgeRow}>
                                 <div className={styles.pendingSymbolBadge}>
                                     <BellIcon size={13} />
                                     <span className={styles.symbolLabel}>Alerts for:</span>
                                     <strong>{symbol}</strong>
-                                    {strategyId && (
-                                        <span style={{ color: 'rgba(255,255,255,0.35)', fontWeight: 400 }}>
-                                            &nbsp;· {strategyId}
-                                        </span>
-                                    )}
                                 </div>
                             </div>
                         )}
 
-                        {/* Step-by-step instructions */}
-                        <div className={styles.connectionSteps}>
-                            <div className={styles.stepRow}>
-                                <span className={styles.stepNum}>1</span>
-                                <p className={styles.stepText}>
-                                    Tap <strong>Open in Telegram</strong> below. Your browser will launch the ChronosX bot.
+                        {/* Scanner / Direct Link Switch */}
+                        {deepLink && (
+                            <div className={styles.methodToggle}>
+                                <button
+                                    type="button"
+                                    className={`${styles.methodBtn} ${connectMethod === 'qr' ? styles.activeMethod : ''}`}
+                                    onClick={() => setConnectMethod('qr')}
+                                >
+                                    <QrCodeIcon size={14} />
+                                    Scan QR Code
+                                </button>
+                                <button
+                                    type="button"
+                                    className={`${styles.methodBtn} ${connectMethod === 'link' ? styles.activeMethod : ''}`}
+                                    onClick={() => setConnectMethod('link')}
+                                >
+                                    <TelegramIcon size={14} />
+                                    Direct Link
+                                </button>
+                            </div>
+                        )}
+
+                        {/* QR Code Scanner (Default, easiest for users) */}
+                        {deepLink && connectMethod === 'qr' ? (
+                            <div className={styles.qrCodeWrapper}>
+                                <div className={styles.qrContainer}>
+                                    {qrDataUrl ? (
+                                        <img
+                                            src={qrDataUrl}
+                                            alt="Scan QR code to connect Telegram"
+                                            className={styles.qrImage}
+                                        />
+                                    ) : (
+                                        <div className={styles.qrPlaceholder}>
+                                            <Loader size="md" />
+                                        </div>
+                                    )}
+                                    <div className={styles.qrCenterLogoWrap}>
+                                        <img
+                                            src="/assets/logo/cx-mark.png"
+                                            alt="ChronosX"
+                                            className={styles.qrCenterLogo}
+                                            onError={(e) => {
+                                                e.currentTarget.src = '/assets/logo/smallLogo.png';
+                                            }}
+                                        />
+                                    </div>
+                                </div>
+                                <p className={styles.qrHintText}>
+                                    Point your phone camera or Telegram scanner at this QR code to connect <strong>instantly</strong>.
                                 </p>
                             </div>
-                            <div className={styles.stepRow}>
-                                <span className={styles.stepNum}>2</span>
-                                <p className={styles.stepText}>
-                                    Press <strong>START</strong> inside Telegram to instantly link your account.
-                                </p>
+                        ) : null}
+
+                        {/* Step-by-step instructions for Direct Link */}
+                        {deepLink && connectMethod === 'link' ? (
+                            <div className={styles.connectionSteps}>
+                                <div className={styles.stepRow}>
+                                    <span className={styles.stepNum}>1</span>
+                                    <p className={styles.stepText}>
+                                        Tap <strong>Open in Telegram</strong> below. Your browser will launch the ChronosX bot.
+                                    </p>
+                                </div>
+                                <div className={styles.stepRow}>
+                                    <span className={styles.stepNum}>2</span>
+                                    <p className={styles.stepText}>
+                                        Press <strong>START</strong> inside Telegram to instantly link your account.
+                                    </p>
+                                </div>
+                                <div className={styles.stepRow}>
+                                    <span className={styles.stepNum}>3</span>
+                                    <p className={styles.stepText}>
+                                        This page will automatically update once the bot confirms your connection.
+                                    </p>
+                                </div>
                             </div>
-                            <div className={styles.stepRow}>
-                                <span className={styles.stepNum}>3</span>
-                                <p className={styles.stepText}>
-                                    This page will automatically update once the bot confirms your connection.
-                                </p>
-                            </div>
-                        </div>
+                        ) : null}
 
                         {/* Deep-link CTA */}
                         {deepLink ? (
@@ -278,7 +423,7 @@ export default function TelegramConnectModal({
 
                         {/* Expires countdown */}
                         {modalData?.expires_in_seconds ? (
-                            <ExpiresCountdown expiresInSeconds={modalData.expires_in_seconds} />
+                            <ExpiresCountdown expiresInSeconds={modalData.expires_in_seconds} isLight={isLightMode} />
                         ) : null}
 
                         {/* Polling indicator */}

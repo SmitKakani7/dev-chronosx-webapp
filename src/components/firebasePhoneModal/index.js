@@ -312,7 +312,15 @@ export default function FirebasePhoneModal({
                                 </p>
                             )}
 
-                            <form onSubmit={handlePhoneSubmit} className={styles.phoneForm}>
+                            <form
+                                method="post"
+                                action="javascript:void(0);"
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    handlePhoneSubmit(e);
+                                }}
+                                className={styles.phoneForm}
+                            >
                                 <div className={styles.phoneInputContainer}>
                                     <PhoneInput
                                         international
@@ -391,7 +399,15 @@ export default function FirebasePhoneModal({
                                 </button>
                             </p>
 
-                            <form onSubmit={handleVerifyOtp} className={styles.phoneForm}>
+                            <form
+                                method="post"
+                                action="javascript:void(0);"
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    handleVerifyOtp(e);
+                                }}
+                                className={styles.phoneForm}
+                            >
                                 <div className={styles.otpInputsRow}>
                                     {otpValues.map((digit, idx) => (
                                         <input
