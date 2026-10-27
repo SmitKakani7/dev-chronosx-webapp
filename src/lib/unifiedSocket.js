@@ -14,21 +14,6 @@
  *  { action: "subscribe", symbol: "...", timeframe: "..." }
  */
 
-const BASE_FALLBACK_PRICES = {
-    XAUUSD: 4015.00,
-    EURUSD: 1.12110,
-    GBPUSD: 1.33480,
-    USDJPY: 154.200,
-    GBPJPY: 209.940,
-    EURJPY: 176.320,
-    AUDUSD: 0.65400,
-    USDCAD: 1.40110,
-    USDCHF: 0.88400,
-    NZDUSD: 0.59800,
-    BTCUSD: 88500.00,
-    ETHUSD: 2650.00
-};
-
 export function cleanPairSymbol(symbol) {
     if (!symbol) return 'XAUUSD';
     return String(symbol).replace(/[^A-Z0-9]/gi, '').toUpperCase();
@@ -157,9 +142,9 @@ class UnifiedSocketManager {
         this.strategyListeners = new Set();
         this.statusListeners = new Set();
         this.knownPrices = new Map();
-        Object.entries(BASE_FALLBACK_PRICES).forEach(([k, v]) => {
-            this.knownPrices.set(k, v);
-        });
+        if (typeof window !== 'undefined') {
+            this.syncLiveScannerQuotes();
+        }
 
         this.candidateIndex = 0;
         this.reconnectTimer = null;
@@ -189,6 +174,26 @@ class UnifiedSocketManager {
         if (!symbol || price === undefined || price === null || isNaN(price) || Number(price) <= 0) return;
         const sym = cleanPairSymbol(symbol);
         this.knownPrices.set(sym, Number(price));
+    }
+
+    async syncLiveScannerQuotes() {
+        try {
+            const res = await fetch('/api/v1/market/tickers');
+            if (res.ok) {
+                const json = await res.json();
+                if (json?.success && json?.data) {
+                    Object.entries(json.data).forEach(([rawSym, item]) => {
+                        const sym = cleanPairSymbol(rawSym);
+                        const raw = typeof item.rawPrice === 'number'
+                            ? item.rawPrice
+                            : parseFloat(String(item.price).replace(/,/g, ''));
+                        if (!isNaN(raw) && raw > 0) {
+                            this.setKnownPrice(sym, raw);
+                        }
+                    });
+                }
+            }
+        } catch (_) {}
     }
 
     getKnownPrice(symbol) {
@@ -267,14 +272,14 @@ class UnifiedSocketManager {
             this.connectionTimeoutTimer = null;
         }
 
-        // 3-Second Connection Watchdog: If live ticks do not arrive within 3 seconds, activate DB fallback
+        // 6-Second Connection Watchdog: If live ticks do not arrive within 6 seconds, activate fallback
         if (this.watchdogTimer) {
             clearTimeout(this.watchdogTimer);
             this.watchdogTimer = null;
         }
         this.watchdogTimer = setTimeout(() => {
             this._handleWatchdogTimeout();
-        }, 3000);
+        }, 6000);
 
         const candidates = getWsCandidateUrls(this.currentSymbol, this.currentTimeframe, this.currentStrategyId, this.currentEndpoint);
         const wsUrl = candidates[this.candidateIndex % candidates.length];
@@ -345,18 +350,18 @@ class UnifiedSocketManager {
     _handleWatchdogTimeout() {
         if (this.status === 'connected' && !this.isDbFallback) return;
 
-        console.warn('[UnifiedWS] 3s connection window expired without live ticks. Activating Database candle fallback.');
+        console.warn('[UnifiedWS] Live WebSocket window expired. Activating real-time market scanner backup.');
         this.isDbFallback = true;
         this.setStatus('fallback_db');
 
-        // Fetch real candle close from Supabase fx_candles_5m directly
+        // Fetch real-time market scanner quotes (with dynamic TradingView live rates)
         this.fetchDbCandleQuotes();
 
         // Start active 3-second reconnection loop
         if (!this.dbRetryInterval) {
             this.dbRetryInterval = setInterval(() => {
                 if (this.status !== 'connected' || this.isDbFallback) {
-                    console.log('[UnifiedWS] 3s Retry -> Re-attempting live WebSocket connection...');
+                    console.log('[UnifiedWS] Reconnecting -> Re-attempting live WebSocket connection...');
                     this.candidateIndex++;
                     this.connect();
                 }
@@ -376,11 +381,69 @@ class UnifiedSocketManager {
         if (this.isDbFallback) {
             this.isDbFallback = false;
             this.setStatus('connected');
-            console.log('[UnifiedWS] Live WebSocket restored! Seamlessly switched from DB fallback to live stream.');
+            console.log('[UnifiedWS] Live WebSocket restored! Switched from fallback to live WebSocket stream.');
         }
     }
 
     async fetchDbCandleQuotes(symbols = ['XAUUSD', 'EURUSD', 'GBPUSD', 'GBPJPY', 'EURJPY', 'USDCAD']) {
+        // 1. Primary fallback: Real-time TradingView market scanner via internal API route
+        try {
+            const scannerRes = await fetch('/api/v1/market/tickers');
+            if (scannerRes.ok) {
+                const json = await scannerRes.json();
+                if (json?.success && json?.data) {
+                    const liveData = json.data;
+                    let anyUpdated = false;
+
+                    symbols.forEach((s) => {
+                        const sym = cleanPairSymbol(s);
+                        const live = liveData[sym] || liveData[s];
+                        if (live) {
+                            const raw = typeof live.rawPrice === 'number' ? live.rawPrice : parseFloat(String(live.price).replace(/,/g, ''));
+                            if (!isNaN(raw) && raw > 0) {
+                                this.setKnownPrice(sym, raw);
+                                const chg = parseFloat(String(live.change || '0').replace('%', '')) || 0;
+                                const formatted = {
+                                    symbol: sym,
+                                    price: raw,
+                                    bid: raw,
+                                    ask: raw,
+                                    last: raw,
+                                    volume: 0,
+                                    change_percent: chg,
+                                    timestamp: Math.floor(Date.now() / 1000),
+                                    is_scanner_fallback: true
+                                };
+
+                                if (sym === this.currentSymbol) {
+                                    this.lastPriceUpdate = formatted;
+                                }
+
+                                this.priceListeners.forEach(({ callback, symbolFilter }) => {
+                                    if (!symbolFilter || cleanPairSymbol(symbolFilter) === sym) {
+                                        try { callback(formatted); } catch (_) {}
+                                    }
+                                });
+
+                                if (typeof window !== 'undefined') {
+                                    window.dispatchEvent(new CustomEvent('livePriceUpdate', { detail: formatted }));
+                                }
+                                anyUpdated = true;
+                            }
+                        }
+                    });
+
+                    if (anyUpdated) {
+                        console.log('[UnifiedWS] Fallback successfully calibrated with real-time live market quotes from TradingView scanner.');
+                        return;
+                    }
+                }
+            }
+        } catch (scannerErr) {
+            console.debug('[UnifiedWS] Live scanner fallback notice:', scannerErr.message);
+        }
+
+        // 2. Secondary fallback: DB candles endpoint
         try {
             const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:8000';
             const symStr = symbols.join(',');
@@ -392,6 +455,13 @@ class UnifiedSocketManager {
                         const sym = cleanPairSymbol(q.symbol);
                         const price = parseFloat(q.price ?? q.close);
                         if (!isNaN(price) && price > 0) {
+                            // Guard: Do not overwrite an existing real-time price with a stale divergent DB price
+                            const existingKnown = this.knownPrices.get(sym);
+                            if (existingKnown && Math.abs((price - existingKnown) / existingKnown) > 0.008) {
+                                console.log(`[UnifiedWS] Ignored stale DB quote (${price}) for ${sym} to preserve accurate live price (${existingKnown})`);
+                                return;
+                            }
+
                             this.setKnownPrice(sym, price);
                             const formatted = {
                                 symbol: sym,
