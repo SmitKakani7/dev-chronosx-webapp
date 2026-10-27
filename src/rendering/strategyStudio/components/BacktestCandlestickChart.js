@@ -30,7 +30,6 @@ export default function BacktestCandlestickChart({
     const { theme } = useTheme();
     const isDark = theme !== 'light';
     const [mounted, setMounted] = useState(false);
-    const [focusedTradeIndex, setFocusedTradeIndex] = useState(null);
 
     // Range state for zoom & pan (start and end indices into candleData)
     const [range, setRange] = useState({ start: 0, end: 60 });
@@ -66,7 +65,6 @@ export default function BacktestCandlestickChart({
             };
             setRange(initial);
             rangeRef.current = initial;
-            setFocusedTradeIndex(null);
         }
     }, [candleData]);
 
@@ -90,34 +88,6 @@ export default function BacktestCandlestickChart({
         return candleData.slice(s, e);
     }, [candleData, range]);
 
-    // Focus on specific trade index
-    const focusTrade = useCallback((tradeIdx) => {
-        if (tradeIdx === null || !parsedTrips[tradeIdx] || !candleData || candleData.length === 0) {
-            setFocusedTradeIndex(null);
-            return;
-        }
-        const tr = parsedTrips[tradeIdx];
-        const targetTs = tr.entryTs || tr.exitTs;
-        if (!targetTs) return;
-
-        let closestIdx = 0;
-        let minDiff = Infinity;
-        for (let i = 0; i < candleData.length; i++) {
-            const diff = Math.abs(candleData[i].ts - targetTs);
-            if (diff < minDiff) {
-                minDiff = diff;
-                closestIdx = i;
-            }
-        }
-        const half = 30;
-        const total = candleData.length;
-        const newStart = Math.max(0, closestIdx - half);
-        const newEnd = Math.min(total, closestIdx + half);
-        const next = { start: newStart, end: newEnd };
-        rangeRef.current = next;
-        setRange(next);
-        setFocusedTradeIndex(tradeIdx);
-    }, [parsedTrips, candleData]);
 
     // Wheel zoom handler: cursor-centered zoom in / out
     useEffect(() => {
@@ -315,7 +285,6 @@ export default function BacktestCandlestickChart({
         };
         rangeRef.current = next;
         setRange(next);
-        setFocusedTradeIndex(null);
     }, []);
 
     const setBarWindow = useCallback((count) => {
@@ -329,7 +298,6 @@ export default function BacktestCandlestickChart({
         };
         rangeRef.current = next;
         setRange(next);
-        setFocusedTradeIndex(null);
     }, []);
 
     const intervalMs = useMemo(() => {
@@ -363,7 +331,7 @@ export default function BacktestCandlestickChart({
         return Math.abs(c1.ts - targetTs) <= Math.abs(c2.ts - targetTs) ? c1 : c2;
     }, [visibleCandles]);
 
-    // Build Annotations (Clean entry/exit markers & Weekend market breaks)
+    // Build Annotations (Clean entry/exit markers)
     const annotations = useMemo(() => {
         const points = [];
         const xaxis = [];
@@ -419,29 +387,6 @@ export default function BacktestCandlestickChart({
                         }
                     });
                 }
-            }
-        }
-
-        // Weekend break markers
-        for (let i = 1; i < visibleCandles.length; i++) {
-            const gapHours = (visibleCandles[i].ts - visibleCandles[i - 1].ts) / (3600 * 1000);
-            if (gapHours > 20) {
-                xaxis.push({
-                    x: visibleCandles[i].x,
-                    strokeDashArray: 4,
-                    borderColor: '#f59e0b',
-                    label: {
-                        borderColor: '#f59e0b',
-                        orientation: 'horizontal',
-                        style: {
-                            color: '#000000',
-                            background: '#f59e0b',
-                            fontSize: '9px',
-                            fontWeight: 700
-                        },
-                        text: `Weekend Break (${gapHours.toFixed(0)}h market closure)`
-                    }
-                });
             }
         }
 
@@ -657,76 +602,6 @@ export default function BacktestCandlestickChart({
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginLeft: 'auto' }}>
-                    {/* Trade Jump Navigator */}
-                    {parsedTrips.length > 0 && (
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', background: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)', borderRadius: '6px', padding: '2px 6px' }}>
-                            <button
-                                type="button"
-                                disabled={focusedTradeIndex === 0}
-                                onClick={() => {
-                                    const nextIdx = focusedTradeIndex === null ? Math.max(0, parsedTrips.length - 2) : Math.max(0, focusedTradeIndex - 1);
-                                    focusTrade(nextIdx);
-                                }}
-                                style={{
-                                    background: 'transparent',
-                                    color: isDark ? '#94A3B8' : '#64748B',
-                                    border: 'none',
-                                    borderRadius: '3px',
-                                    padding: '2px 5px',
-                                    fontSize: '11px',
-                                    fontWeight: 600,
-                                    cursor: 'pointer'
-                                }}
-                                title="Previous Trade"
-                            >
-                                ◀ Trade
-                            </button>
-                            <span style={{ fontSize: '11px', fontWeight: 600, color: focusedTradeIndex !== null ? '#10B981' : (isDark ? '#CBD5E1' : '#475569'), padding: '0 3px' }}>
-                                {focusedTradeIndex !== null ? `#${focusedTradeIndex + 1}/${parsedTrips.length}` : `${parsedTrips.length} Trades`}
-                            </span>
-                            <button
-                                type="button"
-                                disabled={focusedTradeIndex === parsedTrips.length - 1}
-                                onClick={() => {
-                                    const nextIdx = focusedTradeIndex === null ? parsedTrips.length - 1 : Math.min(parsedTrips.length - 1, focusedTradeIndex + 1);
-                                    focusTrade(nextIdx);
-                                }}
-                                style={{
-                                    background: 'transparent',
-                                    color: isDark ? '#94A3B8' : '#64748B',
-                                    border: 'none',
-                                    borderRadius: '3px',
-                                    padding: '2px 5px',
-                                    fontSize: '11px',
-                                    fontWeight: 600,
-                                    cursor: 'pointer'
-                                }}
-                                title="Next Trade"
-                            >
-                                Trade ▶
-                            </button>
-                            {focusedTradeIndex !== null && (
-                                <button
-                                    type="button"
-                                    onClick={() => focusTrade(null)}
-                                    style={{
-                                        background: '#EF4444',
-                                        color: '#ffffff',
-                                        border: 'none',
-                                        borderRadius: '3px',
-                                        padding: '1px 6px',
-                                        fontSize: '10px',
-                                        fontWeight: 600,
-                                        cursor: 'pointer',
-                                        marginLeft: '2px'
-                                    }}
-                                    title="Reset trade focus"
-                                >
-                                    ✕
-                                </button>
-                            )}
-                        </div>
-                    )}
 
                     {/* Window presets */}
                     {candleData && candleData.length > 100 && (
