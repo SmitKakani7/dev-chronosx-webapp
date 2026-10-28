@@ -203,7 +203,7 @@ export default function useChartDataLoader({
                     lastValueVisible: true,
                 });
 
-                // Anchor initial latest candle close only if a live prop is explicitly provided
+                // Anchor initial latest candle close only if it is within a tight micro-pip range (never distort historical bars)
                 const initialLive = (livePrice && !isNaN(livePrice) && Number(livePrice) > 0)
                     ? Number(livePrice)
                     : null;
@@ -212,8 +212,9 @@ export default function useChartDataLoader({
                     const lastIdx = formattedCandles.length - 1;
                     const c = formattedCandles[lastIdx];
                     const numLive = Number(Number(initialLive).toFixed(precision));
-                    const ratio = numLive / c.close;
-                    if (ratio <= 1.012 && ratio >= 0.988) {
+                    const isGold = activeSymbolClean.includes('XAU') || activeSymbolClean.includes('GOLD');
+                    const maxSyncDiff = isGold ? 0.60 : c.close * 0.001;
+                    if (Math.abs(numLive - c.close) <= maxSyncDiff) {
                         formattedCandles[lastIdx] = {
                             ...c,
                             high: Math.max(c.high, numLive),
@@ -416,14 +417,23 @@ export default function useChartDataLoader({
         const lastCandle = candles[lastIdx];
         if (!lastCandle) return;
 
-        const ratio = price / (lastCandle.close || price);
+        const isGold = activeSymbolClean.includes('XAU') || activeSymbolClean.includes('GOLD');
+        const priceDiff = Math.abs(price - (lastCandle.close || price));
+        const maxNormalBarMove = isGold ? 3.50 : (lastCandle.close * 0.003);
+
+        // If the live price differs significantly from the last candle close (e.g. > $3.50 on Gold),
+        // intermediate historical candles are missing! Trigger immediate fresh chart reload.
+        if (priceDiff > maxNormalBarMove) {
+            triggerReloadChart();
+            return;
+        }
+
         const interval = (typeof getTimeframeInterval === 'function' ? getTimeframeInterval(currentTimeframe) : 900) || 900;
         const nowSec = Math.floor(nowMs / 1000);
         const bucketTime = Math.floor(nowSec / interval) * interval;
         const timeGap = bucketTime - lastCandle.time;
 
-        // If historical data has too long of a gap (> 2 intervals) or price diverged, reload chart to catch up cleanly
-        if (ratio > 1.05 || ratio < 0.95 || timeGap > interval * 2) {
+        if (timeGap > interval * 2) {
             triggerReloadChart();
             return;
         }
