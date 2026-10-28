@@ -351,6 +351,31 @@ export default function DashboardMarketOverview({ initialItems = [], userId = ''
     // WebSocket Live Updates + Multi-Pair Dynamic Stream
     useEffect(() => {
         let isMounted = true;
+
+        fetch('/api/v1/market/tickers')
+            .then(res => res.json())
+            .then(json => {
+                if (json?.success && json?.data && isMounted) {
+                    const live = json.data;
+                    setItems(prev => prev.map(item => {
+                        const sym = cleanPairSymbol(item.symbol);
+                        const match = live[sym];
+                        if (match) {
+                            const raw = typeof match.rawPrice === 'number' ? match.rawPrice : parseFloat(String(match.price).replace(/,/g, ''));
+                            if (!isNaN(raw) && raw > 0) {
+                                return {
+                                    ...item,
+                                    price: raw,
+                                    change_24h_display: match.change || item.change_24h_display
+                                };
+                            }
+                        }
+                        return item;
+                    }));
+                }
+            })
+            .catch(() => {});
+
         const candidates = getWsCandidateUrls('XAUUSD', 'H1', 'default');
         let currentCandidateIdx = 0;
 
