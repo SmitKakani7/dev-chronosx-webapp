@@ -105,12 +105,13 @@ export function generateMockCandles(count = 600, basePrice = null, tf = '15m', s
     const candles = [];
     const now = Math.floor(Date.now() / 1000);
     const interval = getTimeframeInterval(tf);
+    const bucketedNow = Math.floor(now / interval) * interval;
     const { precision } = getSymbolPrecision(symbolStr);
 
     let currentPrice = finalBasePrice;
     // Walk backwards from current time so latest candle's close is EXACTLY finalBasePrice
     for (let i = 0; i <= count; i++) {
-        const time = now - i * interval;
+        const time = bucketedNow - i * interval;
         const volatility = finalBasePrice * 0.0006;
         const change = (Math.random() - 0.5) * volatility;
         const close = currentPrice;

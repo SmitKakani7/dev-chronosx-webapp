@@ -118,9 +118,9 @@ export function calculateLiveCandleUpdate(candles, newPrice, timeframe, meta = {
     const candleAge = nowSec - (lastCandle.time || 0);
 
     // Sanity check: prevent artificial plunge/spike artifacts.
-    // Only flag deviation for an active candle within the same interval if deviation is extreme (> 8%)
+    // If historical data is stale (too long time: candleAge > 2 intervals) or price deviation > 5%, resync genuine chart data!
     const deviation = Math.abs(newPrice - lastCandle.close) / (lastCandle.close || 1);
-    if (candleAge < tfSec && deviation > 0.08) {
+    if (candleAge > tfSec * 2 || deviation > 0.05) {
         return {
             updatedBar: null,
             needsResync: true,
@@ -133,15 +133,20 @@ export function calculateLiveCandleUpdate(candles, newPrice, timeframe, meta = {
     const isSameCandle = nowSec < (lastCandle.time + tfSec);
     let updatedBar;
 
-    const highVal = meta.high !== undefined && !isNaN(meta.high) ? Math.max(newPrice, parseFloat(meta.high)) : newPrice;
-    const lowVal = meta.low !== undefined && !isNaN(meta.low) ? Math.min(newPrice, parseFloat(meta.low)) : newPrice;
+    const rawHigh = meta.high !== undefined ? parseFloat(meta.high) : newPrice;
+    const highVal = (!isNaN(rawHigh) && rawHigh > 0) ? Math.max(newPrice, rawHigh) : newPrice;
+
+    const rawLow = meta.low !== undefined ? parseFloat(meta.low) : newPrice;
+    const lowVal = (!isNaN(rawLow) && rawLow > 0) ? Math.min(newPrice, rawLow) : newPrice;
 
     if (isSameCandle) {
+        const rawCandleLow = Math.min(lastCandle.low || lastCandle.open, lowVal);
+        const safeLow = rawCandleLow > 0 ? rawCandleLow : Math.min(lastCandle.open, newPrice);
         updatedBar = {
             time: lastCandle.time,
             open: lastCandle.open,
             high: Math.max(lastCandle.high, highVal),
-            low: Math.min(lastCandle.low, lowVal),
+            low: safeLow,
             close: newPrice,
             tick_volume: (lastCandle.tick_volume || 1500) + 1,
         };
@@ -149,11 +154,17 @@ export function calculateLiveCandleUpdate(candles, newPrice, timeframe, meta = {
     } else {
         const bucketTime = nowSec - (nowSec % tfSec);
         const newTime = bucketTime > lastCandle.time ? bucketTime : lastCandle.time + tfSec;
+        // Start the new candle cleanly from newPrice. Never stretch artificially back to lastCandle.close if it diverges!
+        const isNear = Math.abs(newPrice - lastCandle.close) / (lastCandle.close || 1) < 0.002;
+        const candleOpen = isNear ? lastCandle.close : newPrice;
+        const validHigh = Math.max(candleOpen, newPrice, highVal);
+        const rawCandleLow = Math.min(candleOpen, newPrice, lowVal);
+        const validLow = rawCandleLow > 0 ? rawCandleLow : Math.min(candleOpen, newPrice);
         updatedBar = {
             time: newTime,
-            open: lastCandle.close,
-            high: Math.max(lastCandle.close, highVal),
-            low: Math.min(lastCandle.close, lowVal),
+            open: candleOpen,
+            high: validHigh,
+            low: validLow,
             close: newPrice,
             tick_volume: 15,
         };

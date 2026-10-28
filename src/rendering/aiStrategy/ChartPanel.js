@@ -186,9 +186,14 @@ export default function ChartPanel({ symbol, strategyId, timeframe = '1H', neare
 
             if (activeLivePrice && candleData.length > 0) {
                 const last = candleData[candleData.length - 1];
-                last.close = activeLivePrice;
-                last.high = Math.max(last.high, activeLivePrice);
-                last.low = Math.min(last.low, activeLivePrice);
+                const ratio = activeLivePrice / (last.close || activeLivePrice);
+                // Only synchronize forming candle if price is within safe 3% threshold of genuine historical close
+                if (ratio >= 0.97 && ratio <= 1.03) {
+                    last.close = activeLivePrice;
+                    last.high = Math.max(last.high, activeLivePrice);
+                    const safeLow = Math.min(last.low || last.open, activeLivePrice);
+                    last.low = safeLow > 0 ? safeLow : Math.min(last.open, activeLivePrice);
+                }
             }
 
             // Set data into series
