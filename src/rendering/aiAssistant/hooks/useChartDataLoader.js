@@ -28,6 +28,7 @@ export default function useChartDataLoader({
     const [reloadNonce, setReloadNonce] = useState(0);
     const lastResyncRef = useRef(0);
     const lastWsCandleTimeRef = useRef(0);
+    const serverTimeOffsetRef = useRef(0);
 
     const triggerReloadChart = () => {
         const now = Date.now();
@@ -78,6 +79,10 @@ export default function useChartDataLoader({
 
     useEffect(() => {
         let isMounted = true;
+        let unsubscribeWS = null;
+        let mockCleanup = null;
+        let syncInterval = null;
+        let secondTimer = null;
 
         async function loadChartData() {
             setLoading(true);
@@ -254,6 +259,9 @@ export default function useChartDataLoader({
                 }
                 const last = formattedCandles[formattedCandles.length - 1];
                 if (last) {
+                    const interval = (typeof getTimeframeInterval === 'function' ? getTimeframeInterval(currentTimeframe) : 60) || 60;
+                    const nowSec = Math.floor(Date.now() / 1000);
+                    serverTimeOffsetRef.current = last.time - Math.floor(nowSec / interval) * interval;
                     setLatestCandle(last);
                     unifiedSocket.setKnownPrice(activeSymbolClean, last.close);
                 }
@@ -273,8 +281,6 @@ export default function useChartDataLoader({
                 }
             }
 
-            let unsubscribeWS = null;
-            let mockCleanup = null;
             try {
                 unsubscribeWS = subscribeLiveCandles(activeSymbolClean, currentTimeframe, (bar) => {
                     if (!isMounted || !bar) return;
@@ -288,7 +294,7 @@ export default function useChartDataLoader({
                     const timeVal = parseCandleTimestamp(bar.time || bar.timestamp);
                     if (isNaN(timeVal) || timeVal <= 0) return;
 
-                    const interval = (typeof getTimeframeInterval === 'function' ? getTimeframeInterval(currentTimeframe) : 60) || 60;
+                    const interval = (typeof getTimeframeInterval === 'function' ? getTimeframeInterval(currentTimeframe) : 900) || 900;
                     const bucketTime = Math.floor(timeVal / interval) * interval;
 
                     const rawOpen = parseFloat(bar.open);
@@ -302,14 +308,7 @@ export default function useChartDataLoader({
 
                     const volumeVal = parseFloat(bar.volume || bar.tick_volume || bar.vol || 0);
 
-                    let updatedBar = {
-                        time: bucketTime,
-                        open: openPrice,
-                        high: highPrice,
-                        low: lowPrice,
-                        close: closePrice,
-                        value: closePrice,
-                    };
+                    let updatedBar;
 
                     if (candlesDataRef.current && candlesDataRef.current.length > 0) {
                         const lastIndex = candlesDataRef.current.length - 1;
@@ -325,8 +324,11 @@ export default function useChartDataLoader({
                             return;
                         }
 
-                        if (bucketTime <= lastCandle.time) {
-                            // Updating current forming candle
+                        // A new candle period is ONLY started if timeVal has truly elapsed past the current candle interval
+                        const isNewPeriod = timeVal >= (lastCandle.time + interval);
+
+                        if (!isNewPeriod) {
+                            // Updating current forming candle in place
                             const validHigh = Math.max(lastCandle.high || 0, highPrice, closePrice);
                             const rawValidLow = Math.min(lastCandle.low || openPrice, lowPrice, closePrice);
                             const validLow = rawValidLow > 0 ? rawValidLow : Math.min(lastCandle.open, closePrice);
@@ -340,13 +342,14 @@ export default function useChartDataLoader({
                             };
                             candlesDataRef.current[lastIndex] = updatedBar;
                         } else {
-                            // Immediate next candle period: use valid openPrice from tick/backend, never stretch back to distant close
+                            // Timeframe elapsed: start immediate next candle period strictly aligned to timeframe
+                            const newCandleTime = lastCandle.time + interval;
                             const validOpen = openPrice > 0 ? openPrice : closePrice;
                             const validHigh = Math.max(validOpen, closePrice, highPrice);
                             const rawValidLow = Math.min(validOpen, closePrice, lowPrice);
                             const validLow = rawValidLow > 0 ? rawValidLow : Math.min(validOpen, closePrice);
                             updatedBar = {
-                                time: bucketTime,
+                                time: newCandleTime,
                                 open: validOpen,
                                 high: validHigh,
                                 low: validLow,
@@ -356,6 +359,14 @@ export default function useChartDataLoader({
                             candlesDataRef.current.push(updatedBar);
                         }
                     } else {
+                        updatedBar = {
+                            time: bucketTime,
+                            open: openPrice,
+                            high: highPrice,
+                            low: lowPrice,
+                            close: closePrice,
+                            value: closePrice,
+                        };
                         candlesDataRef.current = [updatedBar];
                     }
 
@@ -386,16 +397,160 @@ export default function useChartDataLoader({
                 mockCleanup = startMockTickSimulator(isMounted);
             }
 
-            return () => {
-                if (unsubscribeWS) unsubscribeWS();
-                if (mockCleanup) mockCleanup();
-            };
+            // TradingView Continuous Background Candle Sync:
+            // Syncs newest authoritative MT5 bars every 3 seconds so the chart never deviates from reload state
+            let isSyncing = false;
+            syncInterval = setInterval(async () => {
+                if (!isMounted || isSyncing || !chartRef.current || !seriesRef.current) return;
+                if (typeof document !== 'undefined' && document.hidden) return;
+
+                isSyncing = true;
+                try {
+                    const json = await fetchChartCandlesOnce(activeSymbolClean, currentTimeframe);
+                    const serverCandles = json?.candles || json?.data || json || [];
+                    if (!Array.isArray(serverCandles) || serverCandles.length === 0 || !isMounted) {
+                        return;
+                    }
+
+                    const currentCandles = candlesDataRef.current;
+                    if (!currentCandles || currentCandles.length === 0) return;
+
+                    const formattedServer = serverCandles
+                        .map((c) => {
+                            const timeVal = parseCandleTimestamp(c.time || c.timestamp);
+                            const openPrice = parseFloat(c.open);
+                            const highPrice = parseFloat(c.high);
+                            const lowPrice = parseFloat(c.low);
+                            const closePrice = parseFloat(c.close);
+                            const volumeVal = parseFloat(c.volume || c.tick_volume || c.vol || 0);
+
+                            return {
+                                time: timeVal,
+                                open: openPrice,
+                                high: highPrice,
+                                low: lowPrice,
+                                close: closePrice,
+                                value: closePrice,
+                                volume: volumeVal,
+                                volumeColor: closePrice >= openPrice ? 'rgba(38, 166, 154, 0.7)' : 'rgba(239, 83, 80, 0.7)',
+                            };
+                        })
+                        .filter((c) => !isNaN(c.time) && !isNaN(c.close) && c.close > 0)
+                        .sort((a, b) => a.time - b.time);
+
+                    if (formattedServer.length === 0) return;
+
+                    const lastLocal = currentCandles[currentCandles.length - 1];
+                    const lastServer = formattedServer[formattedServer.length - 1];
+                    const interval = (typeof getTimeframeInterval === 'function' ? getTimeframeInterval(currentTimeframe) : 60) || 60;
+
+                    // If gap between server and local is large (> 3 intervals), reload entire dataset cleanly
+                    if (Math.abs(lastServer.time - lastLocal.time) > interval * 3) {
+                        candlesDataRef.current = formattedServer;
+                        seriesRef.current.setData(formattedServer);
+                        if (volumeSeriesRef.current) {
+                            try {
+                                volumeSeriesRef.current.setData(
+                                    formattedServer.map((c) => ({
+                                        time: c.time,
+                                        value: c.volume || 1000,
+                                        color: c.volumeColor,
+                                    }))
+                                );
+                            } catch (_) {}
+                        }
+                        if (updateIndicatorsRef.current) {
+                            try { updateIndicatorsRef.current(formattedServer); } catch (_) {}
+                        }
+                        setLatestCandle(lastServer);
+                        return;
+                    }
+
+                    // Incrementally update or append the latest 5 bars
+                    let candlesChanged = false;
+                    for (const serverBar of formattedServer.slice(-5)) {
+                        const existingIdx = currentCandles.findIndex((c) => c.time === serverBar.time);
+                        if (existingIdx !== -1) {
+                            const existing = currentCandles[existingIdx];
+                            const safeHigh = Math.max(existing.high || 0, serverBar.high || 0);
+                            const safeLow = (existing.low > 0 && serverBar.low > 0) ? Math.min(existing.low, serverBar.low) : (serverBar.low || existing.low || serverBar.open);
+                            const updated = {
+                                ...serverBar,
+                                high: safeHigh,
+                                low: safeLow,
+                            };
+                            currentCandles[existingIdx] = updated;
+                            seriesRef.current.update(updated);
+                            candlesChanged = true;
+                        } else if (serverBar.time > currentCandles[currentCandles.length - 1].time) {
+                            currentCandles.push(serverBar);
+                            seriesRef.current.update(serverBar);
+                            candlesChanged = true;
+                        }
+                    }
+
+                    if (candlesChanged) {
+                        const updatedLast = currentCandles[currentCandles.length - 1];
+                        setLatestCandle(updatedLast);
+                        if (updateIndicatorsRef.current) {
+                            try { updateIndicatorsRef.current(currentCandles); } catch (_) {}
+                        }
+                    }
+                } catch (e) {
+                    console.warn('[ChartDataLoader] Sync notice:', e);
+                } finally {
+                    isSyncing = false;
+                }
+            }, 3000);
+
+            // Second-level rollover check: If time crosses :00 boundary even before the next tick arrives,
+            // immediately open the new candle bar with the last known price
+            secondTimer = setInterval(() => {
+                if (!isMounted || !seriesRef.current || !candlesDataRef.current || candlesDataRef.current.length === 0) return;
+                const candles = candlesDataRef.current;
+                const lastCandle = candles[candles.length - 1];
+                if (!lastCandle) return;
+
+                const interval = (typeof getTimeframeInterval === 'function' ? getTimeframeInterval(currentTimeframe) : 60) || 60;
+                const nowSec = Math.floor(Date.now() / 1000);
+                const expectedBucket = Math.floor((nowSec + serverTimeOffsetRef.current) / interval) * interval;
+
+                if (expectedBucket > lastCandle.time) {
+                    const price = lastCandle.close;
+                    const newBar = {
+                        time: expectedBucket,
+                        open: price,
+                        high: price,
+                        low: price,
+                        close: price,
+                        value: price,
+                        volume: 10,
+                        volumeColor: 'rgba(38, 166, 154, 0.7)',
+                    };
+                    candles.push(newBar);
+                    try {
+                        seriesRef.current.update(newBar);
+                        if (volumeSeriesRef.current) {
+                            volumeSeriesRef.current.update({
+                                time: newBar.time,
+                                value: 10,
+                                color: newBar.volumeColor,
+                            });
+                        }
+                    } catch (_) {}
+                    setLatestCandle(newBar);
+                }
+            }, 1000);
         }
 
         loadChartData();
 
         return () => {
             isMounted = false;
+            if (syncInterval) clearInterval(syncInterval);
+            if (secondTimer) clearInterval(secondTimer);
+            if (unsubscribeWS) unsubscribeWS();
+            if (mockCleanup) mockCleanup();
         };
     }, [activeSymbolClean, currentTimeframe, chartType, reloadNonce]);
 
@@ -419,40 +574,34 @@ export default function useChartDataLoader({
 
         const isGold = activeSymbolClean.includes('XAU') || activeSymbolClean.includes('GOLD');
         const priceDiff = Math.abs(price - (lastCandle.close || price));
-        const maxNormalBarMove = isGold ? 3.50 : (lastCandle.close * 0.003);
+        const maxNormalBarMove = isGold ? 4.50 : (lastCandle.close * 0.004);
 
-        // If the live price differs significantly from the last candle close (e.g. > $3.50 on Gold),
+        // If the live price differs significantly from the last candle close (e.g. > $4.50 on Gold),
         // intermediate historical candles are missing! Trigger immediate fresh chart reload.
         if (priceDiff > maxNormalBarMove) {
             triggerReloadChart();
             return;
         }
 
-        const interval = (typeof getTimeframeInterval === 'function' ? getTimeframeInterval(currentTimeframe) : 900) || 900;
-        const nowSec = Math.floor(nowMs / 1000);
-        const bucketTime = Math.floor(nowSec / interval) * interval;
-        const timeGap = bucketTime - lastCandle.time;
-
-        if (timeGap > interval * 2) {
-            triggerReloadChart();
-            return;
-        }
+        const interval = (typeof getTimeframeInterval === 'function' ? getTimeframeInterval(currentTimeframe) : 60) || 60;
+        const nowSec = Math.floor(Date.now() / 1000);
+        const expectedBucket = Math.floor((nowSec + serverTimeOffsetRef.current) / interval) * interval;
 
         let updatedBar;
-        if (bucketTime > lastCandle.time && (bucketTime - lastCandle.time) <= interval * 2) {
-            const isNear = Math.abs(price - lastCandle.close) / (lastCandle.close || 1) < 0.002;
-            const open = isNear ? lastCandle.close : price;
+        if (expectedBucket > lastCandle.time) {
+            // Real-time rollover at :00: Start new candle cleanly aligned to MT5 timeframe bucket!
+            const open = lastCandle.close || price;
             const high = Math.max(open, price);
             const rawLow = Math.min(open, price);
             const low = rawLow > 0 ? rawLow : Math.min(open, price);
             updatedBar = {
-                time: bucketTime,
-                open: open,
-                high: high,
-                low: low,
+                time: expectedBucket,
+                open,
+                high,
+                low,
                 close: price,
                 value: price,
-                volume: 500,
+                volume: 50,
                 volumeColor: price >= open ? 'rgba(38, 166, 154, 0.7)' : 'rgba(239, 83, 80, 0.7)',
             };
             candles.push(updatedBar);
@@ -464,8 +613,6 @@ export default function useChartDataLoader({
             const low = rawLow > 0 ? rawLow : Math.min(open, price);
             updatedBar = {
                 ...lastCandle,
-                time: lastCandle.time,
-                open,
                 high,
                 low,
                 close: price,

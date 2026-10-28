@@ -114,13 +114,10 @@ export function calculateLiveCandleUpdate(candles, newPrice, timeframe, meta = {
     const lastCandle = candles[candles.length - 1];
 
     const tfSec = getTimeframeSeconds(timeframe);
-    const nowSec = Math.floor(Date.now() / 1000);
-    const candleAge = nowSec - (lastCandle.time || 0);
 
-    // Sanity check: prevent artificial plunge/spike artifacts.
-    // If historical data is stale (too long time: candleAge > 2 intervals) or price deviation > 5%, resync genuine chart data!
+    // Sanity check: prevent artificial plunge/spike artifacts if price deviation > 5%
     const deviation = Math.abs(newPrice - lastCandle.close) / (lastCandle.close || 1);
-    if (candleAge > tfSec * 2 || deviation > 0.05) {
+    if (deviation > 0.05) {
         return {
             updatedBar: null,
             needsResync: true,
@@ -130,7 +127,8 @@ export function calculateLiveCandleUpdate(candles, newPrice, timeframe, meta = {
         };
     }
 
-    const isSameCandle = nowSec < (lastCandle.time + tfSec);
+    const eventTime = meta.time ? (typeof meta.time === 'number' ? meta.time : Math.floor(new Date(meta.time).getTime() / 1000)) : null;
+    const isSameCandle = eventTime ? eventTime < (lastCandle.time + tfSec) : true;
     let updatedBar;
 
     const rawHigh = meta.high !== undefined ? parseFloat(meta.high) : newPrice;
@@ -152,8 +150,7 @@ export function calculateLiveCandleUpdate(candles, newPrice, timeframe, meta = {
         };
         candles[candles.length - 1] = updatedBar;
     } else {
-        const bucketTime = nowSec - (nowSec % tfSec);
-        const newTime = bucketTime > lastCandle.time ? bucketTime : lastCandle.time + tfSec;
+        const newTime = lastCandle.time + tfSec;
         // Start the new candle cleanly from newPrice. Never stretch artificially back to lastCandle.close if it diverges!
         const isNear = Math.abs(newPrice - lastCandle.close) / (lastCandle.close || 1) < 0.002;
         const candleOpen = isNear ? lastCandle.close : newPrice;

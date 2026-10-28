@@ -74,7 +74,7 @@ export async function fetchChartCandlesOnce(symbol, timeframe = '15m', strategyI
         for (const url of candidateEndpoints) {
             try {
                 const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                const timeoutId = controller ? setTimeout(() => controller.abort(), 3500) : null;
+                const timeoutId = controller ? setTimeout(() => controller.abort(), 7000) : null;
 
                 const res = await fetch(url, {
                     cache: 'no-store',
