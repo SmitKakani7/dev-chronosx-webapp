@@ -1,25 +1,54 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { toast } from '@/components/toast';
 import { useLanguage } from '@/context/LanguageContext';
-import { TranslateResponseButton } from '@/components/translateButton';
+import { translateResponseText } from '@/lib/translateService';
 import styles from '../tradeAnalysis.module.scss';
 import { SparklesIcon, CopyIcon } from '@/icons/tradeAnalysisIcons';
 
-export default function NarrativeReportTab({
-    dynamicReportMarkdown
-}) {
-    const { t } = useLanguage();
-    const [translation, setTranslation] = useState({ text: '', lang: null, isTranslated: false });
+export default function NarrativeReportTab({ dynamicReportMarkdown }) {
+    const { t, language = 'en' } = useLanguage();
+    const [translatedMarkdown, setTranslatedMarkdown] = useState('');
     const [isTranslating, setIsTranslating] = useState(false);
 
-    const activeMarkdown = translation.isTranslated && translation.text
-        ? translation.text
+    useEffect(() => {
+        if (!language || language === 'en') {
+            setTranslatedMarkdown('');
+            return;
+        }
+
+        if (!dynamicReportMarkdown || !dynamicReportMarkdown.trim()) {
+            setTranslatedMarkdown('');
+            return;
+        }
+
+        let isSubscribed = true;
+        setIsTranslating(true);
+        translateResponseText(dynamicReportMarkdown, language)
+            .then((res) => {
+                if (isSubscribed && res) {
+                    setTranslatedMarkdown(res);
+                }
+            })
+            .catch((err) => {
+                console.warn('Auto translation error in NarrativeReportTab:', err);
+            })
+            .finally(() => {
+                if (isSubscribed) setIsTranslating(false);
+            });
+
+        return () => {
+            isSubscribed = false;
+        };
+    }, [language, dynamicReportMarkdown]);
+
+    const activeMarkdown = language !== 'en' && translatedMarkdown
+        ? translatedMarkdown
         : dynamicReportMarkdown;
-    const isRTL = translation.isTranslated && (translation.lang === 'ar' || translation.lang === 'ary');
+    const isRTL = language === 'ar' || language === 'ary';
 
     return (
         <div className={styles.dataTableCard}>
@@ -29,17 +58,6 @@ export default function NarrativeReportTab({
                     <span>{t('tradeAnalysis.narrativeReportTitle', 'AI Narrative Analysis Report')}</span>
                 </h3>
                 <div className={styles.actionButtons}>
-                    <TranslateResponseButton
-                        originalText={dynamicReportMarkdown}
-                        isTranslated={translation.isTranslated}
-                        activeLang={translation.lang}
-                        onTranslationStart={() => setIsTranslating(true)}
-                        onTranslated={(translatedText, langCode, isTranslated) => {
-                            setIsTranslating(false);
-                            setTranslation({ text: translatedText, lang: langCode, isTranslated });
-                        }}
-                        onTranslationError={() => setIsTranslating(false)}
-                    />
                     <button
                         type="button"
                         className={styles.copyBtn}

@@ -98,6 +98,9 @@
     left: 0;
     z-index: 9999;
     min-width: 250px;
+    max-width: 290px;
+    max-height: 285px;
+    overflow: hidden;
     background: #0C100E;
     border: 1px solid rgba(24, 201, 139, 0.32);
     border-radius: 14px;
@@ -110,10 +113,47 @@
     gap: 2px;
     animation: menuFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 
+    &.placementBottom {
+        top: calc(100% + 8px);
+        bottom: auto;
+    }
+
+    &.placementRight {
+        left: auto;
+        right: 0;
+    }
+
     :global(html.light) & {
         background: #FFFFFF;
         border-color: rgba(24, 201, 139, 0.45);
         box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12), 0 0 16px rgba(24, 201, 139, 0.15);
+    }
+}
+
+/* Scrollable container for available languages list */
+.langListScroll {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 185px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 3px;
+
+    /* Custom sleek ChronosX emerald scrollbar */
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+        background: rgba(24, 201, 139, 0.3);
+        border-radius: 4px;
+
+        &:hover {
+            background: rgba(24, 201, 139, 0.6);
+        }
     }
 }
 

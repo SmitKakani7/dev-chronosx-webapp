@@ -1,7 +1,7 @@
 'use client';
 
 import CommonSectionHeader from '@/components/CommonSectionHeader';
-import React, { useRef, useMemo, useEffect } from 'react';
+import React, { useRef, useMemo, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './tradeAnalysis.module.scss';
 import TraderScorecard from './TraderScorecard';

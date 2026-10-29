@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useLanguage } from '@/context/LanguageContext';
 import { translateResponseText } from '@/lib/translateService';
 import { toast } from '@/components/toast';
@@ -61,31 +62,106 @@ export function TranslateResponseButton({
     onTranslated,
     onTranslationStart,
     onTranslationError,
+    onLanguageChange,
+    onSelectLanguage,
+    onTranslate,
     isTranslated = false,
     activeLang = null,
+    placement = 'top',
+    align = 'left',
     className = '',
 }) {
-    const { language: appLanguage } = useLanguage();
+    const { language: appLanguage, setLanguage } = useLanguage();
     const [isLoading, setIsLoading] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const menuRef = useRef(null);
+    const [mounted, setMounted] = useState(false);
+    const [menuCoords, setMenuCoords] = useState(null);
+    const buttonRef = useRef(null);
+    const dropdownRef = useRef(null);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    // Resolve effective language code
+    const effectiveLang = activeLang || appLanguage || 'en';
 
     // Resolve default target code based on site language
     const currentTargetCode = useMemo(() => {
-        if (activeLang && activeLang !== 'en') return activeLang;
-        if (appLanguage && appLanguage !== 'en') return appLanguage;
-        return 'ru';
-    }, [activeLang, appLanguage]);
+        if (effectiveLang && effectiveLang !== 'en') return effectiveLang;
+        return 'zh';
+    }, [effectiveLang]);
 
     const activeOption = useMemo(() => {
-        return TRANSLATE_OPTIONS.find((opt) => opt.code === currentTargetCode) || TRANSLATE_OPTIONS[0];
-    }, [currentTargetCode]);
+        if (effectiveLang === 'en') {
+            return { code: 'en', label: 'Original (English)', native: 'English', Flag: USFlag };
+        }
+        return TRANSLATE_OPTIONS.find((opt) => opt.code === effectiveLang) || TRANSLATE_OPTIONS[0];
+    }, [effectiveLang]);
+
+    const updateMenuCoords = useCallback(() => {
+        if (!buttonRef.current) return;
+        const rect = buttonRef.current.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - rect.bottom;
+        const spaceAbove = rect.top;
+        const menuHeight = 290;
+
+        let effectivePlacement = placement;
+        if (placement === 'bottom' && spaceBelow < menuHeight && spaceAbove > spaceBelow) {
+            effectivePlacement = 'top';
+        } else if (placement === 'top' && spaceAbove < menuHeight && spaceBelow > spaceAbove) {
+            effectivePlacement = 'bottom';
+        }
+
+        const coords = {
+            position: 'fixed',
+            zIndex: 99999,
+        };
+
+        if (effectivePlacement === 'bottom') {
+            coords.top = `${rect.bottom + 6}px`;
+            coords.bottom = 'auto';
+        } else {
+            coords.bottom = `${window.innerHeight - rect.top + 6}px`;
+            coords.top = 'auto';
+        }
+
+        if (align === 'right') {
+            const rightVal = Math.max(8, window.innerWidth - rect.right);
+            coords.right = `${rightVal}px`;
+            coords.left = 'auto';
+        } else {
+            const leftVal = Math.max(8, Math.min(window.innerWidth - 300, rect.left));
+            coords.left = `${leftVal}px`;
+            coords.right = 'auto';
+        }
+
+        setMenuCoords(coords);
+    }, [placement, align]);
+
+    useEffect(() => {
+        if (!isMenuOpen) return;
+        updateMenuCoords();
+
+        const handleScrollOrResize = () => {
+            updateMenuCoords();
+        };
+
+        window.addEventListener('scroll', handleScrollOrResize, true);
+        window.addEventListener('resize', handleScrollOrResize);
+        return () => {
+            window.removeEventListener('scroll', handleScrollOrResize, true);
+            window.removeEventListener('resize', handleScrollOrResize);
+        };
+    }, [isMenuOpen, updateMenuCoords]);
 
     // Close menu on click outside
     useEffect(() => {
         if (!isMenuOpen) return;
         const handleClickOutside = (e) => {
-            if (menuRef.current && !menuRef.current.contains(e.target)) {
+            const inButton = buttonRef.current && buttonRef.current.contains(e.target);
+            const inDropdown = dropdownRef.current && dropdownRef.current.contains(e.target);
+            if (!inButton && !inDropdown) {
                 setIsMenuOpen(false);
             }
         };
@@ -93,19 +169,78 @@ export function TranslateResponseButton({
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [isMenuOpen]);
 
-    const handleExecuteTranslation = async (targetCode) => {
-        if (!originalText || !originalText.trim()) return;
+    const toggleMenu = () => {
+        setIsMenuOpen((prev) => {
+            const next = !prev;
+            if (next) {
+                updateMenuCoords();
+            }
+            return next;
+        });
+    };
 
+    const handleExecuteTranslation = async (targetCode) => {
+        setIsMenuOpen(false);
+
+        // 1. Immediately synchronize global site language across all visible text
+        if (setLanguage && typeof setLanguage === 'function') {
+            try {
+                setLanguage(targetCode, false);
+            } catch (err) {
+                console.warn('setLanguage error:', err);
+            }
+        }
+
+        onLanguageChange?.(targetCode);
+        onTranslationStart?.(targetCode);
+
+        // 2. Handle switching back to Original (English)
         if (targetCode === 'en') {
-            setIsMenuOpen(false);
-            onTranslationStart?.('en');
+            if (onSelectLanguage) {
+                onSelectLanguage('en');
+                return;
+            }
+            if (onTranslate) {
+                setIsLoading(true);
+                try {
+                    await onTranslate('en');
+                } finally {
+                    setIsLoading(false);
+                }
+                return;
+            }
             onTranslated?.(originalText, 'en', false, true);
             return;
         }
 
+        // 3. Custom select handler
+        if (onSelectLanguage) {
+            onSelectLanguage(targetCode);
+            return;
+        }
+
+        // 4. Custom async translate handler
+        if (onTranslate) {
+            setIsLoading(true);
+            try {
+                await onTranslate(targetCode);
+            } catch (err) {
+                console.error('Translation failed:', err);
+                onTranslationError?.(err);
+                toast.error(err?.message || 'Could not translate content.');
+            } finally {
+                setIsLoading(false);
+            }
+            return;
+        }
+
+        // 5. Default text translation via Google Translate service
+        // Immediately notify with selected language so all surrounding UI updates without waiting
+        onTranslated?.('', targetCode, true, false);
+
+        if (!originalText || !originalText.trim()) return;
+
         setIsLoading(true);
-        setIsMenuOpen(false);
-        onTranslationStart?.(targetCode);
 
         try {
             const translated = await translateResponseText(originalText, targetCode);
@@ -113,7 +248,6 @@ export function TranslateResponseButton({
         } catch (err) {
             console.error('Translation failed:', err);
             onTranslationError?.(err);
-            toast.error(err?.message || 'Could not translate message.');
         } finally {
             setIsLoading(false);
         }
@@ -121,31 +255,94 @@ export function TranslateResponseButton({
 
     const buttonLabel = useMemo(() => {
         if (isLoading) return 'Translating…';
-        if (isTranslated && activeLang && activeLang !== 'en') {
-            return activeOption.native || activeOption.label;
+        if (effectiveLang === 'en') {
+            return 'Original (English)';
         }
-        if (appLanguage && appLanguage !== 'en') {
-            const siteOpt = TRANSLATE_OPTIONS.find((o) => o.code === appLanguage);
-            return `Translate (${siteOpt?.native || siteOpt?.label || 'Auto'})`;
+        const matched = TRANSLATE_OPTIONS.find((o) => o.code === effectiveLang);
+        if (matched) {
+            return matched.native || matched.label;
         }
         return 'Translate';
-    }, [isLoading, isTranslated, activeLang, activeOption, appLanguage]);
+    }, [isLoading, effectiveLang]);
 
-    return (
-        <div className={`${styles.translateButtonGroup} ${className}`} ref={menuRef}>
-            {/* Single Unified Pill Button (Matching Height & Radius of Full Report PDF) */}
+    const isEnglishSelected = effectiveLang === 'en';
+
+    const menuContent = isMenuOpen && (
+        <div
+            ref={dropdownRef}
+            className={`${styles.languageMenu} ${placement === 'bottom' ? styles.placementBottom : ''} ${align === 'right' ? styles.placementRight : ''}`}
+            style={menuCoords || undefined}
+            role="menu"
+        >
+            {/* Show Original Option */}
             <button
                 type="button"
-                onClick={() => setIsMenuOpen((prev) => !prev)}
+                className={`${styles.langMenuItem} ${isEnglishSelected ? styles.isSelected : ''}`}
+                onClick={() => handleExecuteTranslation('en')}
+                role="menuitem"
+            >
+                <span className={styles.langLeftPart}>
+                    <span className={styles.flagWrap}>
+                        <USFlag width={18} height={13} className={styles.flagSvg} />
+                    </span>
+                    <span>Original (English)</span>
+                </span>
+                {isEnglishSelected && <CheckIcon size={13} />}
+            </button>
+
+            <div className={styles.menuDivider} />
+            <div className={styles.menuSectionTitle}>Available Languages</div>
+
+            {/* Scrollable Language List */}
+            <div className={styles.langListScroll}>
+                {TRANSLATE_OPTIONS.filter((opt) => opt.code !== 'en').map((opt) => {
+                    const isCurrent = effectiveLang === opt.code;
+                    const FlagComponent = opt.Flag;
+                    return (
+                        <button
+                            key={opt.code}
+                            type="button"
+                            className={`${styles.langMenuItem} ${isCurrent ? styles.isSelected : ''}`}
+                            onClick={() => handleExecuteTranslation(opt.code)}
+                            role="menuitem"
+                        >
+                            <span className={styles.langLeftPart}>
+                                <span className={styles.flagWrap}>
+                                    <FlagComponent width={18} height={13} className={styles.flagSvg} />
+                                </span>
+                                <span>{opt.label}</span>
+                            </span>
+                            <span className={styles.langNativeWrap}>
+                                <span className={styles.langNativeLabel}>{opt.native}</span>
+                                {isCurrent && <CheckIcon size={13} />}
+                            </span>
+                        </button>
+                    );
+                })}
+            </div>
+        </div>
+    );
+
+    return (
+        <div className={`${styles.translateButtonGroup} ${className}`}>
+            {/* Single Unified Pill Button (Matching Height & Radius of Full Report PDF) */}
+            <button
+                ref={buttonRef}
+                type="button"
+                onClick={toggleMenu}
                 disabled={isLoading}
-                className={`${styles.translateBtn} ${isTranslated ? styles.isActive : ''}`}
+                className={`${styles.translateBtn} ${effectiveLang !== 'en' ? styles.isActive : ''}`}
                 title="Select language / Show original"
                 aria-haspopup="true"
                 aria-expanded={isMenuOpen}
             >
                 {isLoading ? (
                     <SpinnerIcon size={14} />
-                ) : isTranslated && activeLang && activeLang !== 'en' && activeOption?.Flag ? (
+                ) : effectiveLang === 'en' ? (
+                    <span className={styles.btnFlagWrap}>
+                        <USFlag width={15} height={11} className={styles.flagSvg} />
+                    </span>
+                ) : activeOption?.Flag ? (
                     <span className={styles.btnFlagWrap}>
                         <activeOption.Flag width={15} height={11} className={styles.flagSvg} />
                     </span>
@@ -159,55 +356,10 @@ export function TranslateResponseButton({
                 />
             </button>
 
-            {/* Floating Themed Language Dropdown */}
-            {isMenuOpen && (
-                <div className={styles.languageMenu} role="menu">
-                    {/* Show Original Option */}
-                    <button
-                        type="button"
-                        className={`${styles.langMenuItem} ${!isTranslated ? styles.isSelected : ''}`}
-                        onClick={() => handleExecuteTranslation('en')}
-                        role="menuitem"
-                    >
-                        <span className={styles.langLeftPart}>
-                            <span className={styles.flagWrap}>
-                                <USFlag width={18} height={13} className={styles.flagSvg} />
-                            </span>
-                            <span>Original (English)</span>
-                        </span>
-                        {!isTranslated && <CheckIcon size={13} />}
-                    </button>
-
-                    <div className={styles.menuDivider} />
-                    <div className={styles.menuSectionTitle}>Available Languages</div>
-
-                    {/* Language List */}
-                    {TRANSLATE_OPTIONS.filter((opt) => opt.code !== 'en').map((opt) => {
-                        const isCurrent = isTranslated && activeLang === opt.code;
-                        const FlagComponent = opt.Flag;
-                        return (
-                            <button
-                                key={opt.code}
-                                type="button"
-                                className={`${styles.langMenuItem} ${isCurrent ? styles.isSelected : ''}`}
-                                onClick={() => handleExecuteTranslation(opt.code)}
-                                role="menuitem"
-                            >
-                                <span className={styles.langLeftPart}>
-                                    <span className={styles.flagWrap}>
-                                        <FlagComponent width={18} height={13} className={styles.flagSvg} />
-                                    </span>
-                                    <span>{opt.label}</span>
-                                </span>
-                                <span className={styles.langNativeWrap}>
-                                    <span className={styles.langNativeLabel}>{opt.native}</span>
-                                    {isCurrent && <CheckIcon size={13} />}
-                                </span>
-                            </button>
-                        );
-                    })}
-                </div>
-            )}
+            {/* Floating Themed Language Dropdown rendered via Portal directly to body */}
+            {mounted && isMenuOpen && typeof document !== 'undefined'
+                ? createPortal(menuContent, document.body)
+                : null}
         </div>
     );
 }
