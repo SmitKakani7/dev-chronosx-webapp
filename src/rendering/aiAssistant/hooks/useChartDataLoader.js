@@ -25,19 +25,8 @@ export default function useChartDataLoader({
     const wsRef = useRef(null);
     const updateIndicatorsRef = useRef(updateIndicators);
     const lastIndicatorUpdateRef = useRef(0);
-    const [reloadNonce, setReloadNonce] = useState(0);
-    const lastResyncRef = useRef(0);
     const lastWsCandleTimeRef = useRef(0);
     const serverTimeOffsetRef = useRef(0);
-
-    const triggerReloadChart = () => {
-        const now = Date.now();
-        if (now - lastResyncRef.current > 4000) {
-            lastResyncRef.current = now;
-            console.warn('[ChartDataLoader] Time gap (> 2 intervals) or price divergence detected, reloading chart data to sync with live socket...');
-            setReloadNonce((n) => n + 1);
-        }
-    };
 
     useEffect(() => {
         updateIndicatorsRef.current = updateIndicators;
@@ -314,16 +303,6 @@ export default function useChartDataLoader({
                         const lastIndex = candlesDataRef.current.length - 1;
                         const lastCandle = candlesDataRef.current[lastIndex];
 
-                        // If historical data is stale (> 2 intervals gap) or price diverged (> 5% single gap), reload fresh graph!
-                        const lastClose = lastCandle.close || closePrice;
-                        const ratio = closePrice / lastClose;
-                        const timeGap = bucketTime - lastCandle.time;
-
-                        if (ratio > 1.05 || ratio < 0.95 || timeGap > interval * 2) {
-                            triggerReloadChart();
-                            return;
-                        }
-
                         // A new candle period is ONLY started if timeVal has truly elapsed past the current candle interval
                         const isNewPeriod = timeVal >= (lastCandle.time + interval);
 
@@ -444,28 +423,6 @@ export default function useChartDataLoader({
                     const lastServer = formattedServer[formattedServer.length - 1];
                     const interval = (typeof getTimeframeInterval === 'function' ? getTimeframeInterval(currentTimeframe) : 60) || 60;
 
-                    // If gap between server and local is large (> 3 intervals), reload entire dataset cleanly
-                    if (Math.abs(lastServer.time - lastLocal.time) > interval * 3) {
-                        candlesDataRef.current = formattedServer;
-                        seriesRef.current.setData(formattedServer);
-                        if (volumeSeriesRef.current) {
-                            try {
-                                volumeSeriesRef.current.setData(
-                                    formattedServer.map((c) => ({
-                                        time: c.time,
-                                        value: c.volume || 1000,
-                                        color: c.volumeColor,
-                                    }))
-                                );
-                            } catch (_) {}
-                        }
-                        if (updateIndicatorsRef.current) {
-                            try { updateIndicatorsRef.current(formattedServer); } catch (_) {}
-                        }
-                        setLatestCandle(lastServer);
-                        return;
-                    }
-
                     // Incrementally update or append the latest 5 bars
                     let candlesChanged = false;
                     for (const serverBar of formattedServer.slice(-5)) {
@@ -552,7 +509,7 @@ export default function useChartDataLoader({
             if (unsubscribeWS) unsubscribeWS();
             if (mockCleanup) mockCleanup();
         };
-    }, [activeSymbolClean, currentTimeframe, chartType, reloadNonce]);
+    }, [activeSymbolClean, currentTimeframe, chartType]);
 
     // Update forming candle and chart series in real-time on live price ticks
     useEffect(() => {
@@ -571,17 +528,6 @@ export default function useChartDataLoader({
         const lastIdx = candles.length - 1;
         const lastCandle = candles[lastIdx];
         if (!lastCandle) return;
-
-        const isGold = activeSymbolClean.includes('XAU') || activeSymbolClean.includes('GOLD');
-        const priceDiff = Math.abs(price - (lastCandle.close || price));
-        const maxNormalBarMove = isGold ? 4.50 : (lastCandle.close * 0.004);
-
-        // If the live price differs significantly from the last candle close (e.g. > $4.50 on Gold),
-        // intermediate historical candles are missing! Trigger immediate fresh chart reload.
-        if (priceDiff > maxNormalBarMove) {
-            triggerReloadChart();
-            return;
-        }
 
         const interval = (typeof getTimeframeInterval === 'function' ? getTimeframeInterval(currentTimeframe) : 60) || 60;
         const nowSec = Math.floor(Date.now() / 1000);
