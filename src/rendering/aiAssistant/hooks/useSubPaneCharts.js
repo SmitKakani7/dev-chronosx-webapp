@@ -16,7 +16,8 @@ export default function useSubPaneCharts({
     theme,
     rsiContainerRef,
     macdContainerRef,
-    stochContainerRef
+    stochContainerRef,
+    latestCandle
 }) {
     const rsiChartObjRef = useRef(null);
     const macdChartObjRef = useRef(null);
@@ -181,7 +182,7 @@ export default function useSubPaneCharts({
             try { stochChartObjRef.current.chart.remove(); } catch {}
             stochChartObjRef.current = null;
         }
-    }, [activeIndicators, indicatorConfigs, indicatorVisibility, currentTimeframe, activeSymbolClean, isDark, theme]);
+    }, [activeIndicators, indicatorConfigs, indicatorVisibility, currentTimeframe, activeSymbolClean, isDark, theme, latestCandle]);
 
     useEffect(() => {
         const subBg = isDark ? '#08090c' : '#FFFFFF';

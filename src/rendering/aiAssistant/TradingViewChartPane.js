@@ -128,6 +128,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
     const rsiContainerRef = useRef(null);
     const macdContainerRef = useRef(null);
     const stochContainerRef = useRef(null);
+    const maSeriesRefs = useRef(new Map());
 
     // DOM UI Dropdown Refs
     const symbolDropdownRef = useRef(null);
@@ -170,17 +171,18 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
         movingAverages,
         setMovingAverages,
         chartRef,
-        maSeriesRefs: { current: null } // will be hooked
+        maSeriesRefs
     });
 
     // Main Chart Overlay Indicators Hook
-    const { maSeriesRefs, updateIndicators } = useOverlayIndicators({
+    const { updateIndicators } = useOverlayIndicators({
         chartRef,
         candlesDataRef,
         activeIndicators,
         indicatorConfigs,
         indicatorVisibility,
-        movingAverages
+        movingAverages,
+        maSeriesRefs
     });
 
     // Sub-panes (RSI, MACD, Stochastic) Hook
@@ -196,7 +198,8 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
         theme,
         rsiContainerRef,
         macdContainerRef,
-        stochContainerRef
+        stochContainerRef,
+        latestCandle
     });
 
     // Chart Data Loader & WebSocket Hook

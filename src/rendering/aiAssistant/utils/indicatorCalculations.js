@@ -90,7 +90,18 @@ export function getDefaultSymbolBasePrice(symbolStr = 'XAUUSD', fallbackPrice = 
             return Number(known);
         }
     } catch (_) {}
-    return null;
+    const s = (symbolStr || '').replace('/', '').toUpperCase();
+    if (s.includes('XAU') || s.includes('GOLD')) return 2700.00;
+    if (s.includes('BTC')) return 68000.00;
+    if (s.includes('ETH')) return 2500.00;
+    if (s.includes('JPY')) return 152.500;
+    if (s.includes('GBP')) return 1.29500;
+    if (s.includes('EUR')) return 1.08500;
+    if (s.includes('AUD')) return 0.65500;
+    if (s.includes('CAD')) return 1.38500;
+    if (s.includes('CHF')) return 0.88500;
+    if (s.includes('NZD')) return 0.58500;
+    return 100.00;
 }
 
 // Generate realistic fallback candles anchored precisely to the live price at the latest candle
@@ -104,19 +115,19 @@ export function generateMockCandles(count = 600, basePrice = null, tf = '15m', s
     }
     const candles = [];
     const now = Math.floor(Date.now() / 1000);
-    const interval = getTimeframeInterval(tf);
+    const interval = (typeof getTimeframeInterval === 'function' ? getTimeframeInterval(tf) : 900) || 900;
     const bucketedNow = Math.floor(now / interval) * interval;
     const { precision } = getSymbolPrecision(symbolStr);
 
     let currentPrice = finalBasePrice;
-    // Walk backwards from current time so latest candle's close is EXACTLY finalBasePrice
+    // Walk backwards from bucketed time so latest candle's close is EXACTLY finalBasePrice and on-bucket
     for (let i = 0; i <= count; i++) {
         const time = bucketedNow - i * interval;
-        const volatility = finalBasePrice * 0.0006;
+        const volatility = finalBasePrice * 0.0003;
         const change = (Math.random() - 0.5) * volatility;
         const close = currentPrice;
         const open = close - change;
-        const wick = Math.random() * volatility * 0.4;
+        const wick = Math.random() * volatility * 0.35;
         const high = Math.max(open, close) + wick;
         const low = Math.min(open, close) - wick;
         currentPrice = open;

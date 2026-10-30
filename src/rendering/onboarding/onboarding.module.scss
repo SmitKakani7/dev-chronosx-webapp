@@ -299,55 +299,100 @@
 }
 
 /* Specific Light Mode Rules for Onboarding */
-:global(html.light) .onboardingPage {
+:global(html.light) .onboardingPage,
+:global(html[data-theme='light']) .onboardingPage,
+:global([data-theme='light']) .onboardingPage,
+:global(.light) .onboardingPage {
     background-color: #F8FAFC;
     color: #0F172A;
 
-    .stepText,
-    .optionTitle,
-    .sectionHeading {
-        color: #0F172A;
-    }
+    .topHeader {
+        .skipBtn {
+            color: #059669;
 
-    .accentText {
-        color: #059669;
-        background: #059669;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-
-    .stepSubtext,
-    .optionDesc {
-        color: #475569;
-    }
-
-    .choiceCard,
-    .stepCard,
-    .onboardingCard,
-    .optionBox {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.09);
-        box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-
-        &:hover {
-            border-color: rgba(24, 201, 139, 0.4);
+            &:hover {
+                color: #047857;
+            }
         }
 
-        &.selected {
-            border-color: #18C98B;
-            background: rgba(24, 201, 139, 0.06);
+        .stepperContainer {
+            .stepCircle {
+                border-color: rgba(16, 185, 129, 0.4);
+
+                &.completed {
+                    border-color: #10B981;
+                    background: #10B981;
+                    box-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
+                }
+
+                &.active {
+                    border-color: #10B981;
+                    box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+
+                    .activeCore {
+                        background: #FFFFFF;
+                        box-shadow: 0 0 6px #FFFFFF;
+                    }
+                }
+            }
+
+            .stepLine {
+                background: rgba(16, 185, 129, 0.25);
+
+                &.activeLine {
+                    background: #10B981;
+                }
+            }
         }
-    }
 
-    .backBtn {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.15);
-        color: #0F172A;
-
-        &:hover {
-            background: #F1F5F9;
+        .stepCount span {
             color: #059669;
         }
     }
+
+    .bottomFooter {
+        .footerLeft {
+            .securityNotice {
+                color: #059669;
+            }
+
+            .backBtn {
+                background: #FFFFFF;
+                border: 1px solid rgba(15, 23, 42, 0.15);
+                color: #0F172A;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+                &:hover {
+                    border-color: #10B981;
+                    background: #F1F5F9;
+                    color: #059669;
+
+                    svg path {
+                        stroke: #059669;
+                    }
+                }
+            }
+        }
+
+        .nextBtn {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: #FFFFFF;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+
+            &:hover:not(:disabled) {
+                box-shadow: 0 6px 24px rgba(16, 185, 129, 0.5);
+            }
+
+            &:disabled,
+            &.disabledBtn {
+                background: #E2E8F0;
+                color: #94A3B8;
+                opacity: 1;
+                box-shadow: none;
+                filter: none;
+            }
+        }
+    }
 }
+
 

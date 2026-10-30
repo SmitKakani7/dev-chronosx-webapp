@@ -14,9 +14,11 @@ export default function useOverlayIndicators({
     activeIndicators,
     indicatorConfigs,
     indicatorVisibility,
-    movingAverages
+    movingAverages,
+    maSeriesRefs: externalMaSeriesRefs
 }) {
-    const maSeriesRefs = useRef(new Map());
+    const internalMaSeriesRefs = useRef(new Map());
+    const maSeriesRefs = externalMaSeriesRefs || internalMaSeriesRefs;
     const bbUpperSeriesRef = useRef(null);
     const bbMiddleSeriesRef = useRef(null);
     const bbLowerSeriesRef = useRef(null);

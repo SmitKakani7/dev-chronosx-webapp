@@ -47,6 +47,15 @@
             background: #18C98B;
             box-shadow: 0 0 6px #18C98B;
         }
+
+        :global(html.light) &,
+        :global(html[data-theme='light']) &,
+        :global([data-theme='light']) &,
+        :global(.light) & {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.3);
+            color: #059669;
+        }
     }
 
     .mainTitle {
@@ -57,6 +66,13 @@
         margin: 0 0 10px 0;
         font-family: "Euclid-Bold", sans-serif;
         letter-spacing: -0.5px;
+
+        :global(html.light) &,
+        :global(html[data-theme='light']) &,
+        :global([data-theme='light']) &,
+        :global(.light) & {
+            color: #0F172A;
+        }
 
         @include respond-to('lg') {
             font-size: 30px;
@@ -72,6 +88,16 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: inline;
+
+            :global(html.light) &,
+            :global(html[data-theme='light']) &,
+            :global([data-theme='light']) &,
+            :global(.light) & {
+                color: #059669;
+                background: #059669;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
         }
     }
 
@@ -81,6 +107,13 @@
         line-height: 1.5;
         margin: 0;
         font-family: "Euclid-Regular", sans-serif;
+
+        :global(html.light) &,
+        :global(html[data-theme='light']) &,
+        :global([data-theme='light']) &,
+        :global(.light) & {
+            color: #475569;
+        }
 
         @include respond-to('sm') {
             font-size: 13px;
@@ -121,6 +154,70 @@
         transition: all 0.2s ease;
         user-select: none;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+
+        :global(html.light) &,
+        :global(html[data-theme='light']) &,
+        :global([data-theme='light']) &,
+        :global(.light) & {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+
+            &:hover {
+                border-color: rgba(24, 201, 139, 0.5);
+                background: #FFFFFF;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 12px rgba(24, 201, 139, 0.1);
+            }
+
+            &.selected {
+                border-color: #10B981;
+                background: rgba(24, 201, 139, 0.06);
+                box-shadow: 0 0 20px rgba(24, 201, 139, 0.18), inset 0 0 12px rgba(24, 201, 139, 0.03);
+            }
+
+            .cardHeaderRow {
+                .iconBox {
+                    .flagPairContainer .flagDisc {
+                        border-color: rgba(15, 23, 42, 0.15);
+                        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+                    }
+                }
+
+                .badgeAndCheckbox {
+                    .categoryBadge {
+                        color: #475569;
+                        background: #F1F5F9;
+                        border-color: rgba(15, 23, 42, 0.08);
+                    }
+
+                    .checkbox {
+                        border-color: rgba(15, 23, 42, 0.25);
+
+                        &.checked {
+                            border-color: #10B981;
+                            background: #10B981;
+                        }
+                    }
+                }
+            }
+
+            .cardBody {
+                .marketTitle {
+                    color: #0F172A;
+                }
+
+                .marketDesc {
+                    color: #475569;
+                }
+            }
+
+            &.selected .cardHeaderRow .badgeAndCheckbox .categoryBadge {
+                color: #059669;
+                border-color: rgba(16, 185, 129, 0.35);
+                background: rgba(16, 185, 129, 0.1);
+            }
+        }
+
 
         &:hover {
             border-color: rgba(24, 201, 139, 0.45);
