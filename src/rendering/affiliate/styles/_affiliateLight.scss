@@ -60,14 +60,15 @@ $danger: #F87171;
 
             &.tabActive {
                 background: #FFFFFF;
-                color: #10B981;
+                color: #047857;
+                font-weight: 700;
                 border-color: rgba(24, 201, 139, 0.4);
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 
                 .countBadge {
-                    background: #18C98B;
-                    color: #040300;
-                    border-color: #18C98B;
+                    background: #10B981;
+                    color: #FFFFFF;
+                    border-color: #10B981;
                 }
             }
         }
@@ -75,7 +76,6 @@ $danger: #F87171;
 
     .overviewGrid .tierBoxCard,
     .overviewGrid .shareBoxCard,
-    .tableWrapperCard,
     .marketingKitGrid .marketingPitchCard {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
@@ -103,11 +103,23 @@ $danger: #F87171;
         .tierProgressBlock {
             .progressLabels {
                 color: #475569;
+
+                strong {
+                    color: #047857;
+                }
             }
 
             .progressBarTrack {
                 background: #E2E8F0;
                 border: none;
+            }
+
+            .progressHint {
+                color: #475569;
+
+                strong {
+                    color: #0F172A;
+                }
             }
         }
 
@@ -261,28 +273,171 @@ $danger: #F87171;
     }
 
     /* Tables in Light Mode */
-    .tableWrapperCard .customTable {
-        th {
-            background: #F8FAFC;
-            color: #475569;
-            border-bottom-color: rgba(24, 201, 139, 0.2);
+    .tableWrapperCard {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+
+        .tableToolbar {
+            .tableTitleGroup {
+                h3 {
+                    color: #0F172A;
+                }
+
+                p {
+                    color: #475569;
+                }
+            }
+
+            .searchBar {
+                input {
+                    background: #F8FAFC;
+                    border: 1px solid #CBD5E1;
+                    color: #0F172A;
+                    box-shadow: none;
+
+                    &::placeholder {
+                        color: #94A3B8;
+                    }
+
+                    &:focus {
+                        background: #FFFFFF;
+                        border-color: #10B981;
+                        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+                    }
+                }
+            }
+
+            .secondaryWithdrawBtn {
+                background: rgba(24, 201, 139, 0.12);
+                border: 1px solid rgba(24, 201, 139, 0.3);
+                color: #047857;
+
+                &:hover {
+                    background: #10B981;
+                    color: #FFFFFF;
+                }
+            }
         }
 
-        td {
-            color: #1E293B;
-            border-bottom-color: #F1F5F9;
-
-            .monoId {
-                color: #64748B;
+        .customTable {
+            th {
+                background: #F8FAFC;
+                color: #334155;
+                font-weight: 700;
+                border-bottom: 1px solid #E2E8F0;
             }
 
-            .withdrawAmountVal {
-                color: #0F172A;
+            td {
+                color: #1E293B;
+                border-bottom: 1px solid #F1F5F9;
+
+                .dateCol {
+                    color: #334155;
+                }
+
+                .timeSub {
+                    color: #64748B;
+                }
+
+                .traderCol {
+                    color: #0F172A;
+
+                    strong {
+                        color: #0F172A;
+                    }
+                }
+
+                .tierPill {
+                    background: rgba(24, 201, 139, 0.12);
+                    border: 1px solid rgba(24, 201, 139, 0.25);
+                    color: #047857;
+                }
+
+                .commissionVal {
+                    color: #047857;
+                }
+
+                .withdrawAmountVal {
+                    color: #0F172A;
+                    font-weight: 700;
+                }
+
+                .monoId {
+                    color: #475569;
+                }
+
+                .assetBadge {
+                    background: #F1F5F9;
+                    border: 1px solid #CBD5E1;
+                    color: #0F172A;
+                }
+
+                .networkSub {
+                    color: #64748B;
+                }
+
+                .addressBox {
+                    color: #334155;
+
+                    .miniCopyIconBtn {
+                        color: #64748B;
+
+                        &:hover {
+                            color: #10B981;
+                        }
+                    }
+                }
+
+                .txLink {
+                    color: #047857;
+
+                    &:hover {
+                        color: #065F46;
+                    }
+                }
+
+                .pendingTxText {
+                    color: #D97706;
+                }
+
+                .statusBadge {
+                    &.statusCredited,
+                    &.statusApproved {
+                        background: rgba(24, 201, 139, 0.12);
+                        border: 1px solid rgba(24, 201, 139, 0.35);
+                        color: #047857;
+                    }
+
+                    &.statusPending {
+                        background: rgba(245, 158, 11, 0.12);
+                        border: 1px solid rgba(245, 158, 11, 0.35);
+                        color: #B45309;
+                    }
+
+                    &.statusRejected {
+                        background: rgba(248, 113, 113, 0.12);
+                        border: 1px solid rgba(248, 113, 113, 0.35);
+                        color: #DC2626;
+                    }
+                }
+
+                &.emptyTableRow {
+                    color: #475569;
+                    font-size: 13.5px;
+                    font-weight: 500;
+                    font-style: italic;
+                    background: transparent;
+                }
             }
 
-            .assetBadge {
-                background: #E2E8F0;
-                color: #0F172A;
+            .emptyTableRow,
+            td.emptyTableRow {
+                color: #475569;
+                font-size: 13.5px;
+                font-weight: 500;
+                font-style: italic;
+                background: transparent;
             }
         }
     }

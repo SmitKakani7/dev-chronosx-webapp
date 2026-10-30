@@ -168,11 +168,9 @@ export default async function RootLayout({ children }) {
   return (
     <html lang={lang} dir={dir} className={`${antonSans.variable} ${robotoSans.variable} ${plusSans.variable}`} suppressHydrationWarning>
       <head>
-        <Script
-          id="organization-jsonld"
+        <script
           type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
         <Script
           id="theme-initializer"
@@ -211,19 +209,6 @@ export default async function RootLayout({ children }) {
           }}
         />
         <Script
-          id="pwa-sw-registration"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-                window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js').catch(function(e) {});
-                });
-              }
-            `,
-          }}
-        />
-        <Script
           id="reduced-motion-detector"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
@@ -246,6 +231,19 @@ export default async function RootLayout({ children }) {
         />
       </head>
       <body suppressHydrationWarning>
+        <Script
+          id="pwa-sw-registration"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                  navigator.serviceWorker.register('/sw.js').catch(function(e) {});
+                });
+              }
+            `,
+          }}
+        />
         <Script
           id="microsoft-clarity"
           strategy="afterInteractive"

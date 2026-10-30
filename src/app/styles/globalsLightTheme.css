@@ -93,3 +93,28 @@ html.light .auth-layout {
     radial-gradient(circle at 50% 15%, rgba(24, 201, 139, 0.1) 0%, transparent 55%),
     radial-gradient(circle at 50% 85%, rgba(24, 201, 139, 0.05) 0%, transparent 60%);
 }
+
+/* High-Contrast Branded Text Selection for Light Mode */
+html.light ::selection,
+html.light *::selection,
+html[data-theme="light"] ::selection,
+html[data-theme="light"] *::selection,
+[data-theme="light"] ::selection,
+[data-theme="light"] *::selection,
+.light ::selection,
+.light *::selection {
+  background-color: #10B981;
+  color: #FFFFFF;
+}
+
+html.light ::-moz-selection,
+html.light *::-moz-selection,
+html[data-theme="light"] ::-moz-selection,
+html[data-theme="light"] *::-moz-selection,
+[data-theme="light"] ::-moz-selection,
+[data-theme="light"] *::-moz-selection,
+.light ::-moz-selection,
+.light *::-moz-selection {
+  background-color: #10B981;
+  color: #FFFFFF;
+}

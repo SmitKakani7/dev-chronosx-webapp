@@ -1,18 +1,23 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import CommonSectionHeader from '@/components/CommonSectionHeader';
+import Loader from '@/components/loader';
 import styles from "./economicCalendar.module.scss";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 
 export default function EconomicCalendar() {
   const widgetContainerRef = useRef(null);
+  const [isLoading, setIsLoading] = useState(true);
   const { t, language } = useLanguage();
   const { theme } = useTheme();
 
   useEffect(() => {
     if (!widgetContainerRef.current) return;
+
+    let isMounted = true;
+    setIsLoading(true);
 
     // Determine current theme from context or document attribute
     const currentTheme = theme === 'light' || (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'light')
@@ -40,7 +45,33 @@ export default function EconomicCalendar() {
 
     widgetContainerRef.current.appendChild(script);
 
+    // Watch for TradingView iframe injection and listen for its load completion
+    let observer = null;
+    try {
+      observer = new MutationObserver(() => {
+        const iframe = widgetContainerRef.current?.querySelector('iframe');
+        if (iframe) {
+          iframe.addEventListener('load', () => {
+            // Give a short buffer for TradingView events bundle to paint
+            setTimeout(() => {
+              if (isMounted) setIsLoading(false);
+            }, 600);
+          }, { once: true });
+          observer.disconnect();
+        }
+      });
+      observer.observe(widgetContainerRef.current, { childList: true, subtree: true });
+    } catch (_) {}
+
+    // Fallback timer: ensure overlay always dismisses cleanly
+    const safetyTimer = setTimeout(() => {
+      if (isMounted) setIsLoading(false);
+    }, 2200);
+
     return () => {
+      isMounted = false;
+      clearTimeout(safetyTimer);
+      if (observer) observer.disconnect();
       if (widgetContainerRef.current) {
         widgetContainerRef.current.innerHTML = "";
       }
@@ -66,6 +97,42 @@ export default function EconomicCalendar() {
       />
 
       <div className={styles.widgetCard}>
+        {/* Branded ChronosX Calendar Loader Overlay */}
+        <div className={`${styles.loaderOverlay} ${!isLoading ? styles.loaderHidden : ''}`} aria-hidden={!isLoading}>
+          <div className={styles.loaderCenterContent}>
+            <Loader size="xl" />
+            <div className={styles.loaderStatusText}>
+              <span className={styles.loaderMainTitle}>
+                {t('economicCalendar.syncingEvents', 'Synchronizing Macroeconomic Events')}
+              </span>
+              <span className={styles.loaderSubtitle}>
+                {t('economicCalendar.syncingSubtitle', 'Connecting to global central bank feeds and real-time market releases...')}
+              </span>
+            </div>
+            {/* High-tech pulsing macro event indicator skeleton */}
+            <div className={styles.calendarSkeletonPreview}>
+              <div className={styles.skeletonRow}>
+                <div className={styles.skeletonPill} style={{ width: '64px' }} />
+                <div className={styles.skeletonBar} style={{ width: '45%' }} />
+                <div className={styles.skeletonBadge} style={{ width: '70px' }} />
+                <div className={styles.skeletonValue} style={{ width: '50px' }} />
+              </div>
+              <div className={styles.skeletonRow}>
+                <div className={styles.skeletonPill} style={{ width: '64px' }} />
+                <div className={styles.skeletonBar} style={{ width: '60%' }} />
+                <div className={styles.skeletonBadge} style={{ width: '70px' }} />
+                <div className={styles.skeletonValue} style={{ width: '50px' }} />
+              </div>
+              <div className={styles.skeletonRow}>
+                <div className={styles.skeletonPill} style={{ width: '64px' }} />
+                <div className={styles.skeletonBar} style={{ width: '38%' }} />
+                <div className={styles.skeletonBadge} style={{ width: '70px' }} />
+                <div className={styles.skeletonValue} style={{ width: '50px' }} />
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div className="tradingview-widget-container" ref={widgetContainerRef}>
           <div className="tradingview-widget-container__widget" />
           <div className="tradingview-widget-copyright">

@@ -26,7 +26,6 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 import { StreamingAiBubble, CircuitStrategyDivider, DynamicThinkingLoader, InteractiveErrorBubble } from './StudioChatBubbles';
 import { categorizeChatError } from '../utils/strategyApi';
-import { TranslateResponseButton } from '@/components/translateButton';
 import { translateResponseText } from '@/lib/translateService';
 
 export default function StrategyCopilotChat({
@@ -49,7 +48,7 @@ export default function StrategyCopilotChat({
     onOpenBacktest,
     isEditingForm = false,
 }) {
-    const { t } = useLanguage();
+    const { t, language = 'en' } = useLanguage();
     const prefersReducedMotion = useReducedMotion();
 
     const [inputValue, setInputValue] = useState('');
@@ -591,18 +590,6 @@ export default function StrategyCopilotChat({
                                                             setTimeout(() => scrollToBottom(true), 60);
                                                         }}
                                                     />
-                                                    {!shouldStream && (
-                                                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                                            <TranslateResponseButton
-                                                                originalText={msg.text}
-                                                                isTranslated={translation?.isTranslated}
-                                                                activeLang={translation?.lang}
-                                                                onTranslationStart={(code) => setMessageTranslations((p) => ({ ...p, [msg.id || index]: { ...(p[msg.id || index] || {}), isTranslating: true, targetLang: code } }))}
-                                                                onTranslated={(tText, lCode, isT, uRev) => handleMessageTranslated(msg.id || index, tText, lCode, isT, uRev)}
-                                                                onTranslationError={() => setMessageTranslations((p) => ({ ...p, [msg.id || index]: { ...(p[msg.id || index] || {}), isTranslating: false } }))}
-                                                            />
-                                                        </div>
-                                                    )}
                                                 </div>
                                             );
                                         })()}

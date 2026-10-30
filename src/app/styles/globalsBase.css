@@ -477,6 +477,17 @@ table th .bidi-rtl {
   scrollbar-color: #18c98b transparent;
 }
 
+/* Branded Text Selection */
+::selection {
+  background-color: rgba(24, 201, 139, 0.45);
+  color: #FFFFFF;
+}
+
+::-moz-selection {
+  background-color: rgba(24, 201, 139, 0.45);
+  color: #FFFFFF;
+}
+
 /* Light Theme Scrollbars Across Everything in Light Mode */
 html.light,
 html.light *,

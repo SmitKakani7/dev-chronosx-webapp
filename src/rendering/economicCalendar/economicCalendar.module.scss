@@ -59,6 +59,95 @@
       border-radius: 12px;
     }
 
+    /* Branded ChronosX Calendar Loader Overlay */
+    .loaderOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0D0E13;
+      border-radius: 14px;
+      padding: 32px 24px;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+
+      &.loaderHidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .loaderCenterContent {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        max-width: 520px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .loaderStatusText {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        .loaderMainTitle {
+          color: #FFFFFF;
+          font-size: 17px;
+          font-weight: 700;
+          font-family: "Euclid-Bold", sans-serif;
+          letter-spacing: -0.2px;
+        }
+
+        .loaderSubtitle {
+          color: rgba(255, 255, 255, 0.6);
+          font-size: 13px;
+          font-family: "Euclid-Regular", sans-serif;
+          line-height: 1.45;
+        }
+      }
+
+      .calendarSkeletonPreview {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        margin-top: 10px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+
+        .skeletonRow {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          width: 100%;
+
+          .skeletonPill,
+          .skeletonBar,
+          .skeletonBadge,
+          .skeletonValue {
+            height: 14px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(24, 201, 139, 0.12) 50%, rgba(255, 255, 255, 0.04) 75%);
+            background-size: 200% 100%;
+            animation: shimmerPulse 1.6s infinite ease-in-out;
+          }
+
+          .skeletonPill {
+            border-radius: 99px;
+            height: 16px;
+          }
+        }
+      }
+    }
+
     :global(.tradingview-widget-container) {
       width: 100%;
       min-height: 720px;
@@ -88,12 +177,55 @@
       box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
       color-scheme: light;
 
+      .loaderOverlay {
+        background: #FFFFFF;
+
+        .loaderStatusText {
+          .loaderMainTitle {
+            color: #0F172A;
+          }
+
+          .loaderSubtitle {
+            color: #64748B;
+          }
+        }
+
+        .calendarSkeletonPreview {
+          background: #F8FAFC;
+          border-color: #E2E8F0;
+
+          .skeletonRow {
+            .skeletonPill,
+            .skeletonBar,
+            .skeletonBadge,
+            .skeletonValue {
+              background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+              background-size: 200% 100%;
+            }
+
+            .skeletonPill {
+              background: rgba(24, 201, 139, 0.15);
+              border: 1px solid rgba(24, 201, 139, 0.25);
+            }
+          }
+        }
+      }
+
       :global(.tradingview-widget-container) {
         :global(iframe) {
           color-scheme: light;
         }
       }
     }
+  }
+}
+
+@keyframes shimmerPulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
   }
 }
 

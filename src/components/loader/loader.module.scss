@@ -1,12 +1,61 @@
-@keyframes spinClockwise {
-    to {
-        transform: rotate(360deg);
+// ============================================================================
+// Chronos X - Premium Candlestick Market Loader
+// GPU-accelerated financial market candlestick animation
+// ============================================================================
+
+@keyframes candleOscillate {
+    0% {
+        transform: scaleY(0.72) translateY(2px) translateZ(0);
+        opacity: 0.78;
+        filter: brightness(0.92);
+    }
+    28% {
+        transform: scaleY(1.12) translateY(-2px) translateZ(0);
+        opacity: 0.96;
+        filter: brightness(1.15);
+    }
+    54% {
+        transform: scaleY(1.26) translateY(-4px) translateZ(0);
+        opacity: 1;
+        filter: brightness(1.24);
+    }
+    78% {
+        transform: scaleY(0.88) translateY(0.5px) translateZ(0);
+        opacity: 0.88;
+        filter: brightness(1.02);
+    }
+    100% {
+        transform: scaleY(0.72) translateY(2px) translateZ(0);
+        opacity: 0.78;
+        filter: brightness(0.92);
     }
 }
 
-@keyframes spinCounterClockwise {
-    to {
-        transform: rotate(-360deg);
+@keyframes centerCandleOscillate {
+    0% {
+        transform: scaleY(0.78) translateY(2px) translateZ(0);
+        opacity: 0.82;
+        filter: brightness(0.95);
+    }
+    26% {
+        transform: scaleY(1.18) translateY(-2.5px) translateZ(0);
+        opacity: 0.98;
+        filter: brightness(1.18);
+    }
+    52% {
+        transform: scaleY(1.36) translateY(-5px) translateZ(0);
+        opacity: 1;
+        filter: brightness(1.32);
+    }
+    76% {
+        transform: scaleY(0.92) translateY(0.5px) translateZ(0);
+        opacity: 0.9;
+        filter: brightness(1.05);
+    }
+    100% {
+        transform: scaleY(0.78) translateY(2px) translateZ(0);
+        opacity: 0.82;
+        filter: brightness(0.95);
     }
 }
 
@@ -15,138 +64,207 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: var(--candle-gap, 5px);
+    background: transparent;
+    user-select: none;
+    pointer-events: none;
     flex-shrink: 0;
-
-    .darkLogo {
-        display: none;
-    }
-    .lightLogo {
-        display: block;
-    }
-
-    &.themeLight,
-    :global(html.light) &,
-    :global(body.light) &,
-    :global(.light) &,
-    :global(html[data-theme='light']) &,
-    :global([data-theme='light']) &,
-    [data-theme='light'] & {
-        .outerRing {
-            border-color: rgba(5, 150, 105, 0.18);
-            border-top-color: #059669;
-            border-right-color: #059669;
-            box-shadow: 0 0 12px rgba(5, 150, 105, 0.2);
-        }
-        .innerRing {
-            border-color: rgba(2, 132, 199, 0.15);
-            border-bottom-color: #0284C7;
-            border-left-color: #0284C7;
-            box-shadow: 0 0 10px rgba(2, 132, 199, 0.18);
-        }
-        .darkLogo {
-            display: block;
-        }
-        .lightLogo {
-            display: none;
-        }
-    }
-}
-
-.outerRing {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border-style: solid;
-    border-color: rgba(24, 201, 139, 0.15);
-    border-top-color: #18C98B;
-    border-right-color: #18C98B;
-    animation: spinClockwise 0.88s linear infinite;
-    box-shadow: 0 0 16px rgba(24, 201, 139, 0.35);
     box-sizing: border-box;
+
+    // Default sizing variables (md)
+    --scale-mult: 0.95;
+    --candle-w: 6px;
+    --wick-w: 1.5px;
+    --candle-gap: 5.5px;
+    --body-radius: 2px;
 }
 
-.innerRing {
-    position: absolute;
-    inset: 19%;
-    border-radius: 50%;
-    border-style: solid;
-    border-color: rgba(0, 242, 254, 0.12);
-    border-bottom-color: #00F2FE;
-    border-left-color: #00F2FE;
-    animation: spinCounterClockwise 0.72s linear infinite;
-    box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
-    box-sizing: border-box;
-}
-
-.centerLogo {
-    position: absolute;
-    inset: 0;
-    display: flex;
+// Candlestick Item
+.candle {
+    display: inline-flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    pointer-events: none;
-    z-index: 2;
+    width: var(--candle-w);
+    transform-origin: center center;
+    will-change: transform, filter, opacity;
+    animation: candleOscillate 1.8s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+
+    &.centerCandle {
+        animation-name: centerCandleOscillate;
+    }
 }
 
-.logoImg {
-    width: 32%;
-    height: auto;
-    max-height: 32%;
-    object-fit: contain;
+// Upper & Lower Wicks
+.wickUpper,
+.wickLower {
     display: block;
-    user-select: none;
-    -webkit-user-drag: none;
-    transition: opacity 0.2s ease;
+    width: var(--wick-w);
+    border-radius: 1px;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
 }
 
-.lightLogo {
-    filter: drop-shadow(0 0 4px rgba(0, 242, 254, 0.45));
+// Candle Body
+.candleBody {
+    display: block;
+    width: var(--candle-w);
+    border-radius: var(--body-radius);
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+    flex-shrink: 0;
 }
 
-.darkLogo {
-    filter: drop-shadow(0 1px 2px rgba(5, 150, 105, 0.25));
+// ----------------------------------------------------------------------------
+// Candle Heights & Wick Proportions (Each unique, center tallest)
+// ----------------------------------------------------------------------------
+.candle1 {
+    animation-delay: 0s;
+    .wickUpper   { height: calc(6.5px * var(--scale-mult)); }
+    .candleBody  { height: calc(20px * var(--scale-mult)); }
+    .wickLower   { height: calc(5.5px * var(--scale-mult)); }
 }
 
+.candle2 {
+    animation-delay: 0.24s;
+    .wickUpper   { height: calc(5px * var(--scale-mult)); }
+    .candleBody  { height: calc(14.5px * var(--scale-mult)); }
+    .wickLower   { height: calc(8px * var(--scale-mult)); }
+}
+
+.candle3 {
+    animation-delay: 0.48s;
+    .wickUpper   { height: calc(9.5px * var(--scale-mult)); }
+    .candleBody  { height: calc(29px * var(--scale-mult)); } // Tallest center candle
+    .wickLower   { height: calc(7.5px * var(--scale-mult)); }
+}
+
+.candle4 {
+    animation-delay: 0.72s;
+    .wickUpper   { height: calc(6.5px * var(--scale-mult)); }
+    .candleBody  { height: calc(16.5px * var(--scale-mult)); }
+    .wickLower   { height: calc(4.5px * var(--scale-mult)); }
+}
+
+.candle5 {
+    animation-delay: 0.96s;
+    .wickUpper   { height: calc(6px * var(--scale-mult)); }
+    .candleBody  { height: calc(22px * var(--scale-mult)); }
+    .wickLower   { height: calc(8.5px * var(--scale-mult)); }
+}
+
+// ----------------------------------------------------------------------------
+// Dark Mode Styling (Default): Emerald Green / Teal + Crimson Red
+// ----------------------------------------------------------------------------
+.bullish {
+    .candleBody {
+        background: linear-gradient(180deg, #2DD4BF 0%, #10B981 50%, #059669 100%);
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.55), 0 0 18px rgba(16, 185, 129, 0.22);
+    }
+    .wickUpper,
+    .wickLower {
+        background-color: #10B981;
+        box-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+    }
+}
+
+.bearish {
+    .candleBody {
+        background: linear-gradient(180deg, #F87171 0%, #EF4444 50%, #DC2626 100%);
+        box-shadow: 0 0 10px rgba(239, 68, 68, 0.55), 0 0 18px rgba(239, 68, 68, 0.22);
+    }
+    .wickUpper,
+    .wickLower {
+        background-color: #EF4444;
+        box-shadow: 0 0 5px rgba(239, 68, 68, 0.5);
+    }
+}
+
+// ----------------------------------------------------------------------------
+// Light Mode Overrides: Calibrated Contrast & Crisp Shadows
+// ----------------------------------------------------------------------------
+.loaderWrapper.themeLight,
+:global(html.light) .loaderWrapper,
+:global(body.light) .loaderWrapper,
+:global(.light) .loaderWrapper,
+:global(html[data-theme='light']) .loaderWrapper,
+:global([data-theme='light']) .loaderWrapper,
+[data-theme='light'] .loaderWrapper {
+    .bullish {
+        .candleBody {
+            background: linear-gradient(180deg, #10B981 0%, #059669 60%, #047857 100%);
+            box-shadow: 0 1px 4px rgba(5, 150, 105, 0.45), 0 0 8px rgba(16, 185, 129, 0.25);
+        }
+        .wickUpper,
+        .wickLower {
+            background-color: #059669;
+            box-shadow: none;
+        }
+    }
+
+    .bearish {
+        .candleBody {
+            background: linear-gradient(180deg, #EF4444 0%, #DC2626 60%, #B91C1C 100%);
+            box-shadow: 0 1px 4px rgba(220, 38, 38, 0.45), 0 0 8px rgba(239, 68, 68, 0.25);
+        }
+        .wickUpper,
+        .wickLower {
+            background-color: #DC2626;
+            box-shadow: none;
+        }
+    }
+}
+
+// ----------------------------------------------------------------------------
+// Size Variants
+// ----------------------------------------------------------------------------
 .sm {
-    width: 22px;
-    height: 22px;
-    .outerRing { border-width: 2px; }
-    .innerRing { border-width: 1.5px; }
-    .logoImg { width: 32%; max-height: 32%; }
+    --scale-mult: 0.55;
+    --candle-w: 3.5px;
+    --wick-w: 1px;
+    --candle-gap: 3.5px;
+    --body-radius: 1.5px;
+    min-height: 26px;
 }
 
 .md {
-    width: 38px;
-    height: 38px;
-    .outerRing { border-width: 2.5px; }
-    .innerRing { border-width: 2px; }
-    .logoImg { width: 32%; max-height: 32%; }
+    --scale-mult: 0.95;
+    --candle-w: 6px;
+    --wick-w: 1.5px;
+    --candle-gap: 5.5px;
+    --body-radius: 2px;
+    min-height: 44px;
 }
 
 .lg {
-    width: 52px;
-    height: 52px;
-    .outerRing { border-width: 3px; }
-    .innerRing { border-width: 2.4px; }
-    .logoImg { width: 32%; max-height: 32%; }
+    --scale-mult: 1.35;
+    --candle-w: 8px;
+    --wick-w: 1.8px;
+    --candle-gap: 7.5px;
+    --body-radius: 2.5px;
+    min-height: 62px;
 }
 
 .xl {
-    width: 68px;
-    height: 68px;
-    .outerRing { border-width: 3.5px; }
-    .innerRing { border-width: 2.8px; }
-    .logoImg { width: 32%; max-height: 32%; }
+    --scale-mult: 1.75;
+    --candle-w: 10px;
+    --wick-w: 2.2px;
+    --candle-gap: 9.5px;
+    --body-radius: 3px;
+    min-height: 80px;
 }
 
 .size2xl {
-    width: 88px;
-    height: 88px;
-    .outerRing { border-width: 4px; }
-    .innerRing { border-width: 3.2px; }
-    .logoImg { width: 32%; max-height: 32%; }
+    --scale-mult: 2.25;
+    --candle-w: 13px;
+    --wick-w: 2.6px;
+    --candle-gap: 12px;
+    --body-radius: 4px;
+    min-height: 104px;
 }
 
+// ----------------------------------------------------------------------------
+// Layout Helpers
+// ----------------------------------------------------------------------------
 .centered {
     display: flex;
     align-items: center;
@@ -161,14 +279,14 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 14px;
 }
 
 .loaderText {
     font-size: 13px;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.7);
-    letter-spacing: 0.2px;
+    color: rgba(255, 255, 255, 0.72);
+    letter-spacing: 0.25px;
 
     :global(html.light) &,
     :global(body.light) &,
