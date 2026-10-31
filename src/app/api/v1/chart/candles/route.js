@@ -180,6 +180,8 @@ export async function GET(request) {
             'http://192.168.0.26:8000',
             'https://api.chronosx.com'
         ])).filter(Boolean);
+
+        for (const base of candidateBases) {
             let liveRes = null;
             try {
                 const liveBackendUrl = `${base}/api/v1/chart/candles?symbol=${strippedSymbol}&timeframe=${rawTimeframe}&strategy_id=${strategyId}`;
