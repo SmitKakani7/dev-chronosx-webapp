@@ -53,7 +53,11 @@ export function useLivePrice(symbol = 'XAUUSD') {
 
             // When market is closed on weekends, reject external scanner quotes or micro-ticks to preserve MT5 closing price
             if (typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(cleanSymbol)) {
-                if (payload.is_scanner_live || payload.is_micro_tick) {
+                if (payload.is_scanner_live || payload.is_micro_tick || payload.source === 'scanner') {
+                    return;
+                }
+                const knownClose = typeof unifiedSocket?.getKnownPrice === 'function' ? unifiedSocket.getKnownPrice(cleanSymbol) : null;
+                if (knownClose && Math.abs(parseFloat(payload.price) - knownClose) > 0.1) {
                     return;
                 }
             }
@@ -76,7 +80,11 @@ export function useLivePrice(symbol = 'XAUUSD') {
             if (!isMounted) return;
             // Reject scanner/micro-ticks when market is closed
             if (typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(cleanSymbol)) {
-                if (data?.is_scanner_live || data?.is_micro_tick) {
+                if (data?.is_scanner_live || data?.is_micro_tick || data?.source === 'scanner') {
+                    return;
+                }
+                const knownClose = typeof unifiedSocket?.getKnownPrice === 'function' ? unifiedSocket.getKnownPrice(cleanSymbol) : null;
+                if (knownClose && Math.abs(parseFloat(data?.price) - knownClose) > 0.1) {
                     return;
                 }
             }

@@ -172,13 +172,14 @@ export async function GET(request) {
         const strippedSymbol = rawSymbol.replace(/[^A-Z0-9]/gi, '').toUpperCase();
 
         // 1. Primary: Fetch real live MT5 candles directly from configured Backend API or Production Fallback
-        const backendBase = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL || '').replace(/\/+$/, '');
-        const candidateBases = [
-            backendBase,
+        const candidateBases = Array.from(new Set([
+            (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, ''),
+            (process.env.BACKEND_URL || '').replace(/\/+$/, ''),
+            'http://localhost:8000',
+            'http://127.0.0.1:8000',
+            'http://192.168.0.26:8000',
             'https://api.chronosx.com'
-        ].filter(Boolean);
-
-        for (const base of Array.from(new Set(candidateBases))) {
+        ])).filter(Boolean);
             let liveRes = null;
             try {
                 const liveBackendUrl = `${base}/api/v1/chart/candles?symbol=${strippedSymbol}&timeframe=${rawTimeframe}&strategy_id=${strategyId}`;

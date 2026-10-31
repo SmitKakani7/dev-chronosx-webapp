@@ -229,8 +229,9 @@ export default function useChartDataLoader({
                     lastValueVisible: true,
                 });
 
-                // Anchor initial latest candle close only if it is within a tight micro-pip range (never distort historical bars)
-                const initialLive = (livePrice && !isNaN(livePrice) && Number(livePrice) > 0)
+                // Anchor initial latest candle close only if market is open and it is within a tight micro-pip range (never distort frozen closing bars)
+                const isMarketClosedNow = typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(activeSymbolClean);
+                const initialLive = (!isMarketClosedNow && livePrice && !isNaN(livePrice) && Number(livePrice) > 0)
                     ? Number(livePrice)
                     : null;
 
@@ -518,6 +519,11 @@ export default function useChartDataLoader({
     useEffect(() => {
         if (!livePrice || isNaN(livePrice) || Number(livePrice) <= 0) return;
         if (!seriesRef.current || !candlesDataRef.current || candlesDataRef.current.length === 0) return;
+
+        // When market is closed on weekends, NEVER mutate the last candle with external livePrice!
+        if (typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(activeSymbolClean)) {
+            return;
+        }
 
         // If WebSocket candle_update was received recently (< 1500ms), let the direct stream manage forming bars
         const nowMs = Date.now();

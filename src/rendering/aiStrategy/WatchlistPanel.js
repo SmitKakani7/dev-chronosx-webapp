@@ -354,6 +354,11 @@ export default function WatchlistPanel({ selectedSymbol, onSelectSymbol, globalT
                                     return;
                                 }
 
+                                // Only broadcast if explicitly from MT5 backend or market is open
+                                if (sym.includes('XAU') || sym.includes('GOLD')) {
+                                    if (item.source !== 'mt5') return;
+                                }
+
                                 unifiedSocket.setKnownPrice(sym, raw);
                                 const chg = parseFloat(String(item.change || '0').replace('%', '')) || 0;
                                 if (typeof window !== 'undefined') {
@@ -365,7 +370,9 @@ export default function WatchlistPanel({ selectedSymbol, onSelectSymbol, globalT
                                             ask: raw,
                                             last: raw,
                                             change_percent: chg,
-                                            timestamp: Math.floor(Date.now() / 1000)
+                                            timestamp: Math.floor(Date.now() / 1000),
+                                            is_scanner_live: item.source !== 'mt5',
+                                            is_mt5_live: item.source === 'mt5'
                                         }
                                     }));
                                 }

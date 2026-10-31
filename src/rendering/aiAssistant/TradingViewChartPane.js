@@ -541,7 +541,10 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
         setDraftBackgroundColor(defaultBg);
     };
 
-    const currentPrice = priceData?.price ?? latestCandle?.close ?? 0;
+    const isMarketClosed = typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(activeSymbolClean);
+    const currentPrice = (isMarketClosed && latestCandle?.close)
+        ? latestCandle.close
+        : (priceData?.price ?? latestCandle?.close ?? 0);
     const openPrice = latestCandle?.open || currentPrice;
     const priceDiff = currentPrice - openPrice;
     const candleChangePct = (openPrice && openPrice > 0)

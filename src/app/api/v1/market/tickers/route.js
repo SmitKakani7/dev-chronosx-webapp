@@ -60,8 +60,6 @@ export async function GET(request) {
         ];
 
         const cfdSymbols = [
-            'OANDA:XAUUSD',
-            'TVC:GOLD',
             'TVC:SILVER',
             'TVC:USOIL'
         ];
@@ -79,14 +77,15 @@ export async function GET(request) {
                 if (!item || !item.s || !Array.isArray(item.d)) return;
                 const rawSymbol = item.s;
                 const cleanKey = rawSymbol.split(':').pop().toUpperCase();
+                // Never allow 3rd party scanner to overwrite MT5 Gold quotes
+                if (cleanKey === 'XAUUSD' || cleanKey === 'GOLD') return;
+
                 const [close, changePct, score] = item.d;
 
                 if (close === undefined || close === null) return;
 
                 let signal = 'BULLISH';
-                if (cleanKey === 'XAUUSD' || cleanKey === 'GOLD') {
-                    signal = (changePct ?? 0) >= 0 ? 'STRONG BUY' : 'PULLBACK';
-                } else if (score > 0.5) {
+                if (score > 0.5) {
                     signal = 'STRONG BUY';
                 } else if (score > 0.1) {
                     signal = 'BULLISH';
@@ -103,9 +102,7 @@ export async function GET(request) {
 
                 // Format price appropriately
                 let formattedPrice = '';
-                if (cleanKey === 'XAUUSD' || cleanKey === 'GOLD') {
-                    formattedPrice = Number(close).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                } else if (cleanKey.includes('JPY')) {
+                if (cleanKey.includes('JPY')) {
                     formattedPrice = Number(close).toFixed(3);
                 } else if (cleanKey === 'SILVER' || cleanKey === 'XAGUSD') {
                     formattedPrice = Number(close).toFixed(2);
@@ -124,9 +121,6 @@ export async function GET(request) {
                     signal
                 };
 
-                if (cleanKey === 'GOLD' && !resultMap['XAUUSD']) {
-                    resultMap['XAUUSD'] = resultMap['GOLD'];
-                }
                 if (cleanKey === 'SILVER' && !resultMap['XAGUSD']) {
                     resultMap['XAGUSD'] = resultMap['SILVER'];
                 }
@@ -137,49 +131,61 @@ export async function GET(request) {
         processItems(cfdRes?.data);
 
         // Overlay authoritative MT5 quotes from backend (strictly enforces MT5 terminal pricing)
-        try {
-            const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL || 'http://localhost:8000').replace(/\/+$/, '');
-            const mt5Res = await serverFetch(`${backendUrl}/api/v1/chart/latest-db-quotes?symbols=XAUUSD,EURUSD,GBPUSD,USDJPY,USDCHF,USDCAD,AUDUSD,NZDUSD,GBPJPY,EURJPY,EURGBP,AUDJPY,EURAUD,CADJPY,GBPAUD,EURCAD,XAGUSD,USOIL`, {
-                timeoutMs: 2500,
-                closeConnection: true,
-                cache: 'no-store'
-            });
-            if (mt5Res && mt5Res.ok) {
-                const mt5Data = await mt5Res.json();
-                if (mt5Data && mt5Data.quotes) {
-                    Object.entries(mt5Data.quotes).forEach(([sym, q]) => {
-                        const rawPrice = parseFloat(q.price ?? q.close);
-                        if (!isNaN(rawPrice) && rawPrice > 0) {
-                            const changePct = parseFloat(q.change_percent || 0);
-                            const isUp = changePct >= 0;
-                            const formattedChange = `${isUp ? '+' : ''}${changePct.toFixed(2)}%`;
-                            let formattedPrice = '';
-                            if (sym === 'XAUUSD' || sym === 'GOLD') {
-                                formattedPrice = Number(rawPrice).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                            } else if (sym.includes('JPY')) {
-                                formattedPrice = Number(rawPrice).toFixed(3);
-                            } else if (sym === 'SILVER' || sym === 'XAGUSD' || sym === 'USOIL') {
-                                formattedPrice = Number(rawPrice).toFixed(2);
-                            } else {
-                                formattedPrice = Number(rawPrice).toFixed(rawPrice < 10 ? 5 : 2);
+        const candidateBases = Array.from(new Set([
+            (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, ''),
+            (process.env.BACKEND_URL || '').replace(/\/+$/, ''),
+            'http://localhost:8000',
+            'http://127.0.0.1:8000',
+            'http://192.168.0.26:8000',
+            'https://api.chronosx.com'
+        ])).filter(Boolean);
+
+        for (const base of candidateBases) {
+            try {
+                const mt5Res = await serverFetch(`${base}/api/v1/chart/latest-db-quotes?symbols=XAUUSD,EURUSD,GBPUSD,USDJPY,USDCHF,USDCAD,AUDUSD,NZDUSD,GBPJPY,EURJPY,EURGBP,AUDJPY,EURAUD,CADJPY,GBPAUD,EURCAD,XAGUSD,USOIL`, {
+                    timeoutMs: 2500,
+                    closeConnection: true,
+                    cache: 'no-store'
+                });
+                if (mt5Res && mt5Res.ok) {
+                    const mt5Data = await mt5Res.json();
+                    if (mt5Data && mt5Data.quotes) {
+                        Object.entries(mt5Data.quotes).forEach(([sym, q]) => {
+                            const rawPrice = parseFloat(q.price ?? q.close);
+                            if (!isNaN(rawPrice) && rawPrice > 0) {
+                                const changePct = parseFloat(q.change_percent || 0);
+                                const isUp = changePct >= 0;
+                                const formattedChange = `${isUp ? '+' : ''}${changePct.toFixed(2)}%`;
+                                let formattedPrice = '';
+                                if (sym === 'XAUUSD' || sym === 'GOLD') {
+                                    formattedPrice = Number(rawPrice).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                                } else if (sym.includes('JPY')) {
+                                    formattedPrice = Number(rawPrice).toFixed(3);
+                                } else if (sym === 'SILVER' || sym === 'XAGUSD' || sym === 'USOIL') {
+                                    formattedPrice = Number(rawPrice).toFixed(2);
+                                } else {
+                                    formattedPrice = Number(rawPrice).toFixed(rawPrice < 10 ? 5 : 2);
+                                }
+                                resultMap[sym] = {
+                                    ...(resultMap[sym] || {}),
+                                    price: formattedPrice,
+                                    rawPrice: rawPrice,
+                                    change: formattedChange,
+                                    rawChange: changePct,
+                                    isUp,
+                                    signal: (resultMap[sym]?.signal) || (isUp ? 'BULLISH' : 'BEARISH'),
+                                    source: 'mt5'
+                                };
+                                if (sym === 'XAUUSD') {
+                                    resultMap['GOLD'] = resultMap['XAUUSD'];
+                                }
                             }
-                            resultMap[sym] = {
-                                ...(resultMap[sym] || {}),
-                                price: formattedPrice,
-                                rawPrice: rawPrice,
-                                change: formattedChange,
-                                rawChange: changePct,
-                                isUp,
-                                source: 'mt5'
-                            };
-                            if (sym === 'XAUUSD') {
-                                resultMap['GOLD'] = resultMap['XAUUSD'];
-                            }
-                        }
-                    });
+                        });
+                        break; // Successfully loaded MT5 quotes
+                    }
                 }
-            }
-        } catch (_) {}
+            } catch (_) {}
+        }
 
         cacheData = resultMap;
         lastFetchTime = now;
