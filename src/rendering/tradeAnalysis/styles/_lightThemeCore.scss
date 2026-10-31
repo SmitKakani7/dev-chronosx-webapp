@@ -406,6 +406,27 @@
             }
         }
 
+        .tableScrollWrapper {
+            &::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.02);
+            }
+            &::-webkit-scrollbar-thumb {
+                background: rgba(0, 0, 0, 0.15);
+
+                &:hover {
+                    background: rgba(0, 0, 0, 0.25);
+                }
+            }
+
+            table thead {
+                background: #FFFFFF;
+
+                tr th {
+                    background: #FFFFFF;
+                }
+            }
+        }
+
         table {
             thead tr {
                 border-bottom: 1px solid rgba(15, 23, 42, 0.08);
@@ -663,6 +684,17 @@
                     }
                 }
             }
+        }
+    }
+
+    .reportTranslatingSkeleton {
+        .translatingLoaderHeader {
+            color: #047857;
+        }
+
+        .skeletonLine {
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.04) 25%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.04) 75%);
+            background-size: 200% 100%;
         }
     }
 }

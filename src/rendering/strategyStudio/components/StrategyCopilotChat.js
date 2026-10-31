@@ -27,6 +27,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { StreamingAiBubble, CircuitStrategyDivider, DynamicThinkingLoader, InteractiveErrorBubble } from './StudioChatBubbles';
 import { categorizeChatError } from '../utils/strategyApi';
 import { translateResponseText } from '@/lib/translateService';
+import Loader from '@/components/loader';
 
 export default function StrategyCopilotChat({
     messages = [],
@@ -93,6 +94,10 @@ export default function StrategyCopilotChat({
             if (!msg.text || typeof msg.text !== 'string' || !msg.text.trim()) return;
 
             pendingCopilotTranslationsRef.current.add(key);
+            setMessageTranslations((prev) => ({
+                ...prev,
+                [key]: { ...(prev[key] || {}), isTranslating: true, targetLang: language }
+            }));
 
             translateResponseText(msg.text, language)
                 .then((translated) => {
@@ -100,6 +105,10 @@ export default function StrategyCopilotChat({
                 })
                 .catch((err) => {
                     console.warn(`[AutoTranslate] Copilot translation error for ${key}:`, err);
+                    setMessageTranslations((prev) => ({
+                        ...prev,
+                        [key]: { ...(prev[key] || {}), isTranslating: false }
+                    }));
                 })
                 .finally(() => {
                     pendingCopilotTranslationsRef.current.delete(key);
@@ -575,8 +584,28 @@ export default function StrategyCopilotChat({
                                             </div>
                                         ) : (() => {
                                             const translation = messageTranslations[msg.id || index];
+                                            const isTranslating = Boolean(
+                                                translation?.isTranslating ||
+                                                (language && language !== 'en' && !translation?.isTranslated && pendingCopilotTranslationsRef.current.has(msgKey))
+                                            );
                                             const displayText = translation?.isTranslated && translation.text ? translation.text : msg.text;
                                             const isRTL = translation?.isTranslated && (translation.lang === 'ar' || translation.lang === 'ary');
+
+                                            if (isTranslating) {
+                                                return (
+                                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxWidth: '86%', padding: '8px 4px' }}>
+                                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#18C98B', fontSize: '13px', fontWeight: 600 }}>
+                                                            <Loader size="sm" />
+                                                            <span>Translating response...</span>
+                                                        </div>
+                                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                                                            <div style={{ width: '85%', height: '11px', borderRadius: '4px', background: 'rgba(255,255,255,0.08)' }} />
+                                                            <div style={{ width: '92%', height: '11px', borderRadius: '4px', background: 'rgba(255,255,255,0.08)' }} />
+                                                            <div style={{ width: '65%', height: '11px', borderRadius: '4px', background: 'rgba(255,255,255,0.08)' }} />
+                                                        </div>
+                                                    </div>
+                                                );
+                                            }
 
                                             return (
                                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxWidth: '86%' }} dir={isRTL ? 'rtl' : undefined}>

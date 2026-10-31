@@ -13,57 +13,26 @@ export const DEFAULT_INDICATOR_CONFIGS = {
 
 export const SYMBOL_DATABASE = [
     { symbol: 'No Pair', name: 'No Specific Currency Pair', category: 'all' },
-    // Forex
+    { symbol: 'XAU/USD', name: 'Gold / US Dollar', category: 'commodities' },
     { symbol: 'EUR/USD', name: 'Euro / US Dollar', category: 'forex' },
     { symbol: 'GBP/USD', name: 'British Pound / US Dollar', category: 'forex' },
-    { symbol: 'USD/JPY', name: 'US Dollar / Japanese Yen', category: 'forex' },
-    { symbol: 'USD/CHF', name: 'US Dollar / Swiss Franc', category: 'forex' },
-    { symbol: 'AUD/USD', name: 'Australian Dollar / US Dollar', category: 'forex' },
-    { symbol: 'USD/CAD', name: 'US Dollar / Canadian Dollar', category: 'forex' },
-    { symbol: 'NZD/USD', name: 'New Zealand Dollar / US Dollar', category: 'forex' },
-    { symbol: 'EUR/GBP', name: 'Euro / British Pound', category: 'forex' },
-    { symbol: 'EUR/JPY', name: 'Euro / Japanese Yen', category: 'forex' },
     { symbol: 'GBP/JPY', name: 'British Pound / Japanese Yen', category: 'forex' },
-    { symbol: 'EUR/AUD', name: 'Euro / Australian Dollar', category: 'forex' },
-    { symbol: 'EUR/CAD', name: 'Euro / Canadian Dollar', category: 'forex' },
-    { symbol: 'GBP/AUD', name: 'British Pound / Australian Dollar', category: 'forex' },
-    { symbol: 'AUD/JPY', name: 'Australian Dollar / Japanese Yen', category: 'forex' },
-    { symbol: 'CAD/JPY', name: 'Canadian Dollar / Japanese Yen', category: 'forex' },
-    // Digital Assets
-    { symbol: 'BTC/USD', name: 'Bitcoin / US Dollar', category: 'crypto' },
-    { symbol: 'ETH/USD', name: 'Ethereum / US Dollar', category: 'crypto' },
-    { symbol: 'SOL/USD', name: 'Solana / US Dollar', category: 'crypto' },
-    { symbol: 'XRP/USD', name: 'Ripple / US Dollar', category: 'crypto' },
-    // Commodities
-    { symbol: 'XAU/USD', name: 'Gold / US Dollar', category: 'commodities' },
-    { symbol: 'XAG/USD', name: 'Silver / US Dollar', category: 'commodities' },
-    { symbol: 'WTI/USD', name: 'Crude Oil WTI', category: 'commodities' },
+    { symbol: 'EUR/JPY', name: 'Euro / Japanese Yen', category: 'forex' },
+    { symbol: 'USD/CAD', name: 'US Dollar / Canadian Dollar', category: 'forex' },
 ];
 
 export const PAIR_GROUPS = [
     {
-        label: 'MAJOR PAIRS',
-        pairs: ['EUR/USD', 'USD/JPY', 'GBP/USD', 'USD/CHF', 'AUD/USD', 'USD/CAD', 'NZD/USD', 'XAU/USD'],
+        label: 'COMMODITIES',
+        pairs: ['XAU/USD'],
     },
     {
-        label: 'EURO CROSSES',
-        pairs: ['EUR/GBP', 'EUR/CHF', 'EUR/JPY', 'EUR/AUD', 'EUR/CAD', 'EUR/NZD'],
-    },
-    {
-        label: 'POUND CROSSES',
-        pairs: ['GBP/JPY', 'GBP/AUD', 'GBP/CAD', 'GBP/CHF', 'GBP/NZD'],
-    },
-    {
-        label: 'YEN CROSSES',
-        pairs: ['CHF/JPY', 'CAD/JPY', 'AUD/JPY', 'NZD/JPY'],
-    },
-    {
-        label: 'COMMODITIES & DIGITAL ASSETS',
-        pairs: ['BTC/USD', 'ETH/USD', 'SOL/USD', 'XRP/USD', 'XAU/USD', 'XAG/USD', 'WTI/USD'],
+        label: 'FOREX MAJORS & CROSSES',
+        pairs: ['EUR/USD', 'GBP/USD', 'GBP/JPY', 'EUR/JPY', 'USD/CAD'],
     },
 ];
 
-export const ALL_PAIRS = ['No Pair', ...PAIR_GROUPS.flatMap((g) => g.pairs)];
+export const ALL_PAIRS = ['No Pair', 'XAU/USD', 'EUR/USD', 'GBP/USD', 'GBP/JPY', 'EUR/JPY', 'USD/CAD'];
 
 export const TIMEFRAMES = [
     { label: '1m', value: '1m' },

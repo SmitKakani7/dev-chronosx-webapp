@@ -157,17 +157,12 @@ export const FLAG_ICONS = {
 
 // TradingView Overlapping Double Badge Pair Map
 export const PAIR_CONFIG = {
+    'XAU/USD': { base: 'XAU', quote: 'USD', name: 'Gold / US Dollar', tag: 'Commodity' },
     'EUR/USD': { base: 'EUR', quote: 'USD', name: 'Euro / US Dollar', tag: 'FX Major' },
     'GBP/USD': { base: 'GBP', quote: 'USD', name: 'British Pound / US Dollar', tag: 'FX Major' },
-    'USD/JPY': { base: 'USD', quote: 'JPY', name: 'US Dollar / Japanese Yen', tag: 'FX Major' },
-    'AUD/USD': { base: 'AUD', quote: 'USD', name: 'Australian Dollar / US Dollar', tag: 'FX Major' },
+    'GBP/JPY': { base: 'GBP', quote: 'JPY', name: 'British Pound / Japanese Yen', tag: 'FX Cross' },
+    'EUR/JPY': { base: 'EUR', quote: 'JPY', name: 'Euro / Japanese Yen', tag: 'FX Cross' },
     'USD/CAD': { base: 'USD', quote: 'CAD', name: 'US Dollar / Canadian Dollar', tag: 'FX Major' },
-    'USD/CHF': { base: 'USD', quote: 'CHF', name: 'US Dollar / Swiss Franc', tag: 'FX Major' },
-    'XAU/USD': { base: 'XAU', quote: 'USD', name: 'Gold / US Dollar', tag: 'Commodity' },
-    'BTC/USD': { base: 'BTC', quote: 'USD', name: 'Bitcoin / US Dollar', tag: 'Crypto' },
-    'ETH/USD': { base: 'ETH', quote: 'USD', name: 'Ethereum / US Dollar', tag: 'Crypto' },
-    'US30': { base: 'US30', quote: 'USD', name: 'Dow Jones Industrial 30', tag: 'Indices' },
-    'NAS100': { base: 'NAS100', quote: 'USD', name: 'Nasdaq 100 Index', tag: 'Indices' }
 };
 
 // Session Flags Map

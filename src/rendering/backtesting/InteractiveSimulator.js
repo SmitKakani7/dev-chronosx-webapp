@@ -11,12 +11,12 @@ const STRATEGIES = [
   { id: 'custom-mean', name: 'Custom Mean Reversion Quant', winRate: '62.8%', returnVal: '+16.70%', factor: '1.92', drawdown: '-6.4%', trades: '295' }
 ];
 
-const SYMBOLS = ['EUR/USD', 'BTC/USD', 'XAU/USD (Gold)', 'AAPL', 'ETH/USD', 'GBP/USD'];
+const SYMBOLS = ['XAU/USD', 'EUR/USD', 'GBP/USD', 'GBP/JPY', 'EUR/JPY', 'USD/CAD'];
 const TIMEFRAMES = ['5m', '15m', '1H', '4H', '1D'];
 const DATES = ['Last 6 Months', 'Last 1 Year', 'Last 3 Years', 'Custom Range'];
 
 export default function InteractiveSimulator({ refProp }) {
-  const [selectedSymbol, setSelectedSymbol] = useState('EUR/USD');
+  const [selectedSymbol, setSelectedSymbol] = useState('XAU/USD');
   const [selectedTimeframe, setSelectedTimeframe] = useState('1H');
   const [selectedStrategy, setSelectedStrategy] = useState(STRATEGIES[0].id);
   const [selectedDate, setSelectedDate] = useState('Last 1 Year');

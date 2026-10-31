@@ -638,3 +638,45 @@
                     }
                 }
 }}}}
+
+.responseTranslationLoading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 4px;
+    min-width: 260px;
+
+    .translatingRow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #18C98B;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+    }
+
+    .messageSkeleton {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .skeletonLine {
+            height: 12px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.05) 75%);
+            background-size: 200% 100%;
+            animation: translationSkeletonShimmer 1.6s infinite ease-in-out;
+        }
+    }
+}
+
+:global([data-theme='light']) .responseTranslationLoading {
+    .translatingRow {
+        color: #047857;
+    }
+    .messageSkeleton .skeletonLine {
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.04) 25%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.04) 75%);
+        background-size: 200% 100%;
+    }
+}

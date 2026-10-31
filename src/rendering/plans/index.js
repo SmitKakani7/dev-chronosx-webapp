@@ -90,7 +90,7 @@ const faqs = [
     },
     {
         q: "Which financial markets and instruments can I analyze?",
-        a: "ChronosX supports multi-asset analysis across major & minor Forex pairs (EUR/USD, GBP/USD, USD/JPY), Global Indices (US30, NAS100, SPX500), and Commodities (Gold/XAUUSD, Crude Oil)."
+        a: "ChronosX supports real-time MT5 algorithmic analysis across 6 major pairs and commodities: XAU/USD, EUR/USD, GBP/USD, GBP/JPY, EUR/JPY, and USD/CAD."
     },
     {
         q: "What payment methods are supported for checkout?",

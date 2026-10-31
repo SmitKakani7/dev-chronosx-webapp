@@ -1,14 +1,10 @@
 export const PAIRS_CONFIG = {
-    'XAU/USD': { contractSize: 100, pipSize: 0.01, defaultPrice: 4308.18, base: 'XAU', quote: 'USD', type: 'metal' },
-    'EUR/USD': { contractSize: 100000, pipSize: 0.0001, defaultPrice: 1.08450, base: 'EUR', quote: 'USD', type: 'forex' },
-    'GBP/USD': { contractSize: 100000, pipSize: 0.0001, defaultPrice: 1.29200, base: 'GBP', quote: 'USD', type: 'forex' },
-    'USD/JPY': { contractSize: 100000, pipSize: 0.01, defaultPrice: 154.200, base: 'USD', quote: 'JPY', type: 'jpy' },
-    'AUD/USD': { contractSize: 100000, pipSize: 0.0001, defaultPrice: 0.65400, base: 'AUD', quote: 'USD', type: 'forex' },
-    'USD/CAD': { contractSize: 100000, pipSize: 0.0001, defaultPrice: 1.38500, base: 'USD', quote: 'CAD', type: 'forex' },
-    'USD/CHF': { contractSize: 100000, pipSize: 0.0001, defaultPrice: 0.88400, base: 'USD', quote: 'CHF', type: 'forex' },
-    'NZD/USD': { contractSize: 100000, pipSize: 0.0001, defaultPrice: 0.59800, base: 'NZD', quote: 'USD', type: 'forex' },
-    'BTC/USD': { contractSize: 1, pipSize: 1, defaultPrice: 94250.00, base: 'BTC', quote: 'USD', type: 'crypto' },
-    'ETH/USD': { contractSize: 1, pipSize: 0.1, defaultPrice: 2780.00, base: 'ETH', quote: 'USD', type: 'crypto' },
+    'XAU/USD': { contractSize: 100, pipSize: 0.01, defaultPrice: 4015.00, base: 'XAU', quote: 'USD', type: 'metal' },
+    'EUR/USD': { contractSize: 100000, pipSize: 0.0001, defaultPrice: 1.12110, base: 'EUR', quote: 'USD', type: 'forex' },
+    'GBP/USD': { contractSize: 100000, pipSize: 0.0001, defaultPrice: 1.33480, base: 'GBP', quote: 'USD', type: 'forex' },
+    'GBP/JPY': { contractSize: 100000, pipSize: 0.01, defaultPrice: 201.450, base: 'GBP', quote: 'JPY', type: 'jpy' },
+    'EUR/JPY': { contractSize: 100000, pipSize: 0.01, defaultPrice: 168.250, base: 'EUR', quote: 'JPY', type: 'jpy' },
+    'USD/CAD': { contractSize: 100000, pipSize: 0.0001, defaultPrice: 1.38120, base: 'USD', quote: 'CAD', type: 'forex' },
 };
 
 export const CURRENCIES = ['USD', 'EUR', 'GBP', 'AED', 'JPY', 'CAD', 'AUD', 'CHF', 'NZD'];

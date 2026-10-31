@@ -122,9 +122,9 @@ export const STRATEGY_PAIRS = [
     'XAU/USD',
     'EUR/USD',
     'GBP/USD',
-    'USD/CAD',
     'GBP/JPY',
-    'EUR/JPY'
+    'EUR/JPY',
+    'USD/CAD'
 ];
 
 export const DEFAULT_SETUPS_LIST = [];

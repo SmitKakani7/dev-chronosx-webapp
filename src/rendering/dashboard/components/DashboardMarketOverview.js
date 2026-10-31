@@ -8,7 +8,18 @@ import InstrumentIcon from './InstrumentIcon';
 import styles from '../dashboard.module.scss';
 
 export const DEFAULT_MARKET_OVERVIEW_ITEMS = [
-    // Popular
+    {
+        symbol: 'XAUUSD',
+        pair_name: 'XAU/USD',
+        display_name: 'Gold / U.S. Dollar',
+        price: 4015.00,
+        change_24h: 0.35,
+        change_24h_display: '+0.35%',
+        trend: [3995.0, 4002.5, 4008.0, 4012.4, 4010.2, 4014.9, 4015.00],
+        category: 'Commodities',
+        is_popular: true,
+        icon: 'GOLD'
+    },
     {
         symbol: 'EURUSD',
         pair_name: 'EUR/USD',
@@ -34,78 +45,28 @@ export const DEFAULT_MARKET_OVERVIEW_ITEMS = [
         icon: 'GBP/USD'
     },
     {
-        symbol: 'XAUUSD',
-        pair_name: 'XAU/USD',
-        display_name: 'Gold / U.S. Dollar',
-        price: 4015.00,
-        change_24h: 0.35,
-        change_24h_display: '+0.35%',
-        trend: [3995.0, 4002.5, 4008.0, 4012.4, 4010.2, 4014.9, 4015.00],
-        category: 'Commodities',
-        is_popular: true,
-        icon: 'GOLD'
-    },
-    {
-        symbol: 'USDJPY',
-        pair_name: 'USD/JPY',
-        display_name: 'U.S. Dollar / Japanese Yen',
-        price: 155.673,
-        change_24h: 0.12,
-        change_24h_display: '+0.12%',
-        trend: [155.20, 155.35, 155.48, 155.40, 155.55, 155.62, 155.673],
+        symbol: 'GBPJPY',
+        pair_name: 'GBP/JPY',
+        display_name: 'British Pound / Japanese Yen',
+        price: 201.450,
+        change_24h: -0.32,
+        change_24h_display: '-0.32%',
+        trend: [202.10, 201.85, 201.70, 201.60, 201.450],
         category: 'Forex',
         is_popular: true,
-        icon: 'USD/JPY'
+        icon: 'GBP/JPY'
     },
     {
-        symbol: 'BTCUSD',
-        pair_name: 'BTC/USD',
-        display_name: 'Bitcoin / U.S. Dollar',
-        price: 66542.21,
-        change_24h: -1.34,
-        change_24h_display: '-1.34%',
-        trend: [67400.0, 67250.0, 67000.0, 66850.0, 66720.0, 66600.0, 66542.21],
-        category: 'Crypto',
-        is_popular: true,
-        icon: 'BTC'
-    },
-    {
-        symbol: 'ETHUSD',
-        pair_name: 'ETH/USD',
-        display_name: 'Ethereum / U.S. Dollar',
-        price: 3485.50,
-        change_24h: 2.15,
-        change_24h_display: '+2.15%',
-        trend: [3410.0, 3425.0, 3445.0, 3460.0, 3452.0, 3470.0, 3485.50],
-        category: 'Crypto',
-        is_popular: true,
-        icon: 'ETH'
-    },
-    {
-        symbol: 'SOLUSD',
-        pair_name: 'SOL/USD',
-        display_name: 'Solana / U.S. Dollar',
-        price: 158.40,
-        change_24h: 4.82,
-        change_24h_display: '+4.82%',
-        trend: [150.2, 152.0, 154.5, 153.8, 156.2, 157.5, 158.40],
-        category: 'Crypto',
-        is_popular: true,
-        icon: 'SOL'
-    },
-
-    // Forex Extended
-    {
-        symbol: 'AUDUSD',
-        pair_name: 'AUD/USD',
-        display_name: 'Australian Dollar / U.S. Dollar',
-        price: 0.65420,
-        change_24h: 0.31,
-        change_24h_display: '+0.31%',
-        trend: [0.6510, 0.6520, 0.6532, 0.6528, 0.6536, 0.6540, 0.65420],
+        symbol: 'EURJPY',
+        pair_name: 'EUR/JPY',
+        display_name: 'Euro / Japanese Yen',
+        price: 168.250,
+        change_24h: 0.15,
+        change_24h_display: '+0.15%',
+        trend: [167.90, 168.05, 168.15, 168.10, 168.250],
         category: 'Forex',
-        is_popular: false,
-        icon: 'AUD/USD'
+        is_popular: true,
+        icon: 'EUR/JPY'
     },
     {
         symbol: 'USDCAD',
@@ -116,84 +77,8 @@ export const DEFAULT_MARKET_OVERVIEW_ITEMS = [
         change_24h_display: '-0.18%',
         trend: [1.3850, 1.3842, 1.3835, 1.3828, 1.3822, 1.3815, 1.38120],
         category: 'Forex',
-        is_popular: false,
+        is_popular: true,
         icon: 'USD/CAD'
-    },
-    {
-        symbol: 'USDCHF',
-        pair_name: 'USD/CHF',
-        display_name: 'U.S. Dollar / Swiss Franc',
-        price: 0.88450,
-        change_24h: 0.05,
-        change_24h_display: '+0.05%',
-        trend: [0.8835, 0.8838, 0.8841, 0.8839, 0.8843, 0.8844, 0.88450],
-        category: 'Forex',
-        is_popular: false,
-        icon: 'USD/CHF'
-    },
-    {
-        symbol: 'EURGBP',
-        pair_name: 'EUR/GBP',
-        display_name: 'Euro / British Pound',
-        price: 0.85230,
-        change_24h: 0.18,
-        change_24h_display: '+0.18%',
-        trend: [0.8505, 0.8512, 0.8518, 0.8515, 0.8520, 0.85230],
-        category: 'Forex',
-        is_popular: false,
-        icon: 'EUR/GBP'
-    },
-    {
-        symbol: 'GBPJPY',
-        pair_name: 'GBP/JPY',
-        display_name: 'British Pound / Japanese Yen',
-        price: 201.450,
-        change_24h: -0.32,
-        change_24h_display: '-0.32%',
-        trend: [202.10, 201.85, 201.70, 201.60, 201.450],
-        category: 'Forex',
-        is_popular: false,
-        icon: 'GBP/JPY'
-    },
-
-    // Crypto Extended
-    {
-        symbol: 'BNBUSD',
-        pair_name: 'BNB/USD',
-        display_name: 'BNB / U.S. Dollar',
-        price: 584.20,
-        change_24h: 0.76,
-        change_24h_display: '+0.76%',
-        trend: [578.0, 579.5, 581.0, 582.5, 581.8, 583.4, 584.20],
-        category: 'Crypto',
-        is_popular: false,
-        icon: 'BNB'
-    },
-
-    // Commodities Extended
-    {
-        symbol: 'XAGUSD',
-        pair_name: 'XAG/USD',
-        display_name: 'Silver / U.S. Dollar',
-        price: 29.85,
-        change_24h: 1.42,
-        change_24h_display: '+1.42%',
-        trend: [29.20, 29.35, 29.50, 29.62, 29.55, 29.74, 29.85],
-        category: 'Commodities',
-        is_popular: false,
-        icon: 'SILVER'
-    },
-    {
-        symbol: 'USOIL',
-        pair_name: 'US Oil',
-        display_name: 'WTI Crude Oil / USD',
-        price: 78.42,
-        change_24h: -0.65,
-        change_24h_display: '-0.65%',
-        trend: [79.20, 78.90, 78.75, 78.60, 78.50, 78.42],
-        category: 'Commodities',
-        is_popular: false,
-        icon: 'OIL'
     }
 ];
 
@@ -244,11 +129,14 @@ function formatPrice(val) {
 
 export default function DashboardMarketOverview({ initialItems = [], userId = '' }) {
     const { t } = useLanguage();
-    const [activeTab, setActiveTab] = useState('Forex');
+    const [activeTab, setActiveTab] = useState('Popular');
     const [items, setItems] = useState(() => {
         if (Array.isArray(initialItems) && initialItems.length > 0) {
-            const disallowed = ['USOIL', 'UKOIL', 'US30', 'US500', 'SPX500', 'USTEC', 'NAS100', 'GER40'];
-            return initialItems.filter(i => !disallowed.includes(cleanPairSymbol(i.symbol)) && (i.category || '').toLowerCase() !== 'indices');
+            const allowed = ['XAUUSD', 'EURUSD', 'GBPUSD', 'GBPJPY', 'EURJPY', 'USDCAD'];
+            const filtered = initialItems.filter(i => allowed.includes(cleanPairSymbol(i.symbol)));
+            if (filtered.length > 0) {
+                return allowed.map(sym => filtered.find(i => cleanPairSymbol(i.symbol) === sym)).filter(Boolean);
+            }
         }
         return DEFAULT_MARKET_OVERVIEW_ITEMS;
     });
@@ -402,7 +290,6 @@ export default function DashboardMarketOverview({ initialItems = [], userId = ''
     const categories = [
         { id: 'Popular', label: t('dashboard.popular', 'Popular') },
         { id: 'Forex', label: t('dashboard.forex', 'Forex') },
-        { id: 'Crypto', label: t('dashboard.crypto', 'Crypto') },
         { id: 'Commodities', label: t('dashboard.commodities', 'Commodities') }
     ];
 

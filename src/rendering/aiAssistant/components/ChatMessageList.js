@@ -18,6 +18,7 @@ import { TranslateResponseButton, TRANSLATE_OPTIONS } from '@/components/transla
 import { useLanguage } from '@/context/LanguageContext';
 import { translateResponseText } from '@/lib/translateService';
 import { ensureWidgetsRetained } from '@/utils/translateHelpers';
+import Loader from '@/components/loader';
 import styles from '../aiAssistant.module.scss';
 
 const getAnalyzingPhrases = (t) => [
@@ -89,6 +90,10 @@ const ChatMessageList = React.memo(function ChatMessageList({
             if (!textToTranslate || typeof textToTranslate !== 'string' || !textToTranslate.trim()) return;
 
             pendingAutoTranslationsRef.current.add(key);
+            setMessageTranslations((prev) => ({
+                ...prev,
+                [key]: { ...(prev[key] || {}), isTranslating: true, targetLang: appLanguage }
+            }));
 
             translateResponseText(textToTranslate, appLanguage)
                 .then((translated) => {
@@ -96,6 +101,10 @@ const ChatMessageList = React.memo(function ChatMessageList({
                 })
                 .catch((err) => {
                     console.warn(`[AutoTranslate] Error for message ${key}:`, err);
+                    setMessageTranslations((prev) => ({
+                        ...prev,
+                        [key]: { ...(prev[key] || {}), isTranslating: false }
+                    }));
                 })
                 .finally(() => {
                     pendingAutoTranslationsRef.current.delete(key);
@@ -244,20 +253,35 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                     if (sections && isVisionAnalysis) {
                                         const originalVisionText = contentText || sections.overall_summary || '';
                                         const visionTranslation = messageTranslations[msg.id || `msg_${index}`];
+                                        const isVisionTranslating = Boolean(visionTranslation?.isTranslating);
                                         const displayVisionText = visionTranslation?.isTranslated && visionTranslation.text
                                             ? visionTranslation.text
                                             : (contentText || sections.overall_summary);
 
                                         return (
                                             <>
-                                                <VisionAnalysisAccordions
-                                                    data={sections}
-                                                    chartSections={sections}
-                                                    textSummary={displayVisionText}
-                                                    imageWarning={msg.image_warning}
-                                                    disclaimerHeader={disclaimerHeader}
-                                                    disclaimerFooter={disclaimerFooter}
-                                                />
+                                                {isVisionTranslating ? (
+                                                    <div className={styles.responseTranslationLoading}>
+                                                        <div className={styles.translatingRow}>
+                                                            <Loader size="sm" />
+                                                            <span>{t ? t('aiAssistant.translatingResponse', 'Translating response...') : 'Translating response...'}</span>
+                                                        </div>
+                                                        <div className={styles.messageSkeleton}>
+                                                            <div className={styles.skeletonLine} style={{ width: '85%' }} />
+                                                            <div className={styles.skeletonLine} style={{ width: '95%' }} />
+                                                            <div className={styles.skeletonLine} style={{ width: '60%' }} />
+                                                        </div>
+                                                    </div>
+                                                ) : (
+                                                    <VisionAnalysisAccordions
+                                                        data={sections}
+                                                        chartSections={sections}
+                                                        textSummary={displayVisionText}
+                                                        imageWarning={msg.image_warning}
+                                                        disclaimerHeader={disclaimerHeader}
+                                                        disclaimerFooter={disclaimerFooter}
+                                                    />
+                                                )}
                                                 {/* DOWNLOAD & TRANSLATE OPTION FOR VISION ANALYSIS */}
                                                 <div className={styles.downloadReportRow} style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                                                     <button
@@ -299,6 +323,10 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                     const baseDisplayContent = contentText || (typeof msg.content === 'string' && msg.content.trim().startsWith('{') ? formatTechnicalProse(msg.content, msg.detected_pair || selectedPair) : (msg.content || ''));
                                     const currentMsgKey = msg.id || `msg_${index}`;
                                     const currentTranslation = messageTranslations[currentMsgKey];
+                                    const isTranslating = Boolean(
+                                        currentTranslation?.isTranslating ||
+                                        (appLanguage && appLanguage !== 'en' && !currentTranslation?.isTranslated && pendingAutoTranslationsRef.current.has(currentMsgKey))
+                                    );
 
                                     const displayContent = currentTranslation?.isTranslated && currentTranslation.text
                                         ? ensureWidgetsRetained(baseDisplayContent, currentTranslation.text)
@@ -338,13 +366,27 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                             <span className={styles.analysisCenterTitle}>Analysis Center</span>
                                                         </div>
 
-                                                        <RenderMarkdownWithWidgets
-                                                            content={deepAnalysisReport}
-                                                            visualData={msg.visualData}
-                                                            defaultSymbol={msg.detected_pair || selectedPair}
-                                                            isStreaming={Boolean(msg.isNewlyGenerated)}
-                                                            onComplete={() => { msg.isNewlyGenerated = false; }}
-                                                        />
+                                                        {isTranslating ? (
+                                                            <div className={styles.responseTranslationLoading}>
+                                                                <div className={styles.translatingRow}>
+                                                                    <Loader size="sm" />
+                                                                    <span>{t ? t('aiAssistant.translatingResponse', 'Translating response...') : 'Translating response...'}</span>
+                                                                </div>
+                                                                <div className={styles.messageSkeleton}>
+                                                                    <div className={styles.skeletonLine} style={{ width: '85%' }} />
+                                                                    <div className={styles.skeletonLine} style={{ width: '95%' }} />
+                                                                    <div className={styles.skeletonLine} style={{ width: '60%' }} />
+                                                                </div>
+                                                            </div>
+                                                        ) : (
+                                                            <RenderMarkdownWithWidgets
+                                                                content={deepAnalysisReport}
+                                                                visualData={msg.visualData}
+                                                                defaultSymbol={msg.detected_pair || selectedPair}
+                                                                isStreaming={Boolean(msg.isNewlyGenerated)}
+                                                                onComplete={() => { msg.isNewlyGenerated = false; }}
+                                                            />
+                                                        )}
 
                                                         {/* DOWNLOAD & TRANSLATE REPORT BUTTONS */}
                                                         <div className={styles.downloadReportRow} style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -382,13 +424,27 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </div>
                                             ) : (
                                                 <>
-                                                    <RenderMarkdownWithWidgets
-                                                        content={displayContent}
-                                                        visualData={msg.visualData}
-                                                        defaultSymbol={msg.detected_pair || selectedPair}
-                                                        isStreaming={Boolean(msg.isNewlyGenerated)}
-                                                        onComplete={() => { msg.isNewlyGenerated = false; }}
-                                                    />
+                                                    {isTranslating ? (
+                                                        <div className={styles.responseTranslationLoading}>
+                                                            <div className={styles.translatingRow}>
+                                                                <Loader size="sm" />
+                                                                <span>{t ? t('aiAssistant.translatingResponse', 'Translating response...') : 'Translating response...'}</span>
+                                                            </div>
+                                                            <div className={styles.messageSkeleton}>
+                                                                <div className={styles.skeletonLine} style={{ width: '85%' }} />
+                                                                <div className={styles.skeletonLine} style={{ width: '95%' }} />
+                                                                <div className={styles.skeletonLine} style={{ width: '60%' }} />
+                                                            </div>
+                                                        </div>
+                                                    ) : (
+                                                        <RenderMarkdownWithWidgets
+                                                            content={displayContent}
+                                                            visualData={msg.visualData}
+                                                            defaultSymbol={msg.detected_pair || selectedPair}
+                                                            isStreaming={Boolean(msg.isNewlyGenerated)}
+                                                            onComplete={() => { msg.isNewlyGenerated = false; }}
+                                                        />
+                                                    )}
                                                     {/* DOWNLOAD & TRANSLATE OPTIONS FOR STANDARD CHAT RESPONSES */}
                                                     {displayContent && (
                                                         <div className={styles.downloadReportRow} style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>

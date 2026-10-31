@@ -17,7 +17,8 @@ export default function TradeLedgerTab({
             <div className={styles.tableSectionHeader}>
                 <h3>{t('tradeAnalysis.ledgerTitle', 'Normalized Trades Ledger')} ({filteredTrades.length})</h3>
             </div>
-            <table>
+            <div className={styles.tableScrollWrapper}>
+                <table>
                 <thead>
                     <tr>
                         <th>{t('tradeAnalysis.dateTime', 'Date & Time')}</th>
@@ -73,5 +74,6 @@ export default function TradeLedgerTab({
                 </tbody>
             </table>
         </div>
-    );
+    </div>
+);
 }

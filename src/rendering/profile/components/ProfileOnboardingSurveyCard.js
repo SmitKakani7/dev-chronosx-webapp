@@ -56,25 +56,19 @@ const GOAL_MAP = {
 
 // Mapping for Preferred Markets
 const MARKET_MAP = {
+    xau_usd: { label: 'XAU/USD', category: 'Commodity' },
+    xauusd: { label: 'XAU/USD', category: 'Commodity' },
+    gold: { label: 'XAU/USD', category: 'Commodity' },
     eur_usd: { label: 'EUR/USD', category: 'Forex Major' },
     eurusd: { label: 'EUR/USD', category: 'Forex Major' },
     gbp_usd: { label: 'GBP/USD', category: 'Forex Major' },
     gbpusd: { label: 'GBP/USD', category: 'Forex Major' },
-    usd_jpy: { label: 'USD/JPY', category: 'Forex Major' },
-    usdjpy: { label: 'USD/JPY', category: 'Forex Major' },
-    aud_usd: { label: 'AUD/USD', category: 'Forex Major' },
-    audusd: { label: 'AUD/USD', category: 'Forex Major' },
+    gbp_jpy: { label: 'GBP/JPY', category: 'Forex Cross' },
+    gbpjpy: { label: 'GBP/JPY', category: 'Forex Cross' },
+    eur_jpy: { label: 'EUR/JPY', category: 'Forex Cross' },
+    eurjpy: { label: 'EUR/JPY', category: 'Forex Cross' },
     usd_cad: { label: 'USD/CAD', category: 'Forex Major' },
     usdcad: { label: 'USD/CAD', category: 'Forex Major' },
-    usd_chf: { label: 'USD/CHF', category: 'Forex Major' },
-    usdchf: { label: 'USD/CHF', category: 'Forex Major' },
-    xau_usd: { label: 'XAU/USD', category: 'Commodity' },
-    gold: { label: 'XAU/USD', category: 'Commodity' },
-    btc_usd: { label: 'BTC/USD', category: 'Crypto' },
-    crypto: { label: 'BTC/USD', category: 'Crypto' },
-    us30: { label: 'US30', category: 'Indices' },
-    indices: { label: 'US30', category: 'Indices' },
-    oil: { label: 'Crude Oil (WTI)', category: 'Energy' }
 };
 
 export default function ProfileOnboardingSurveyCard({ onboardingData, t }) {

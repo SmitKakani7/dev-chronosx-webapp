@@ -1,10 +1,11 @@
-// 28 FX currency pairs list
+// 6 MT5 currency pairs list
 export const pairs = [
-    "EUR/USD", "USD/JPY", "GBP/USD", "USD/CHF", "AUD/USD", "USD/CAD", "NZD/USD", "XAU/USD",
-    "EUR/GBP", "EUR/CHF", "EUR/JPY", "EUR/AUD", "EUR/CAD", "EUR/NZD",
-    "GBP/JPY", "GBP/AUD", "GBP/CAD", "GBP/CHF", "GBP/NZD",
-    "CHF/JPY", "CAD/JPY", "AUD/JPY", "NZD/JPY",
-    "AUD/CHF", "AUD/CAD", "AUD/NZD", "CAD/CHF", "NZD/CHF"
+    "XAU/USD",
+    "EUR/USD",
+    "GBP/USD",
+    "GBP/JPY",
+    "EUR/JPY",
+    "USD/CAD"
 ];
 
 // Formatting Helper for Forex pip values

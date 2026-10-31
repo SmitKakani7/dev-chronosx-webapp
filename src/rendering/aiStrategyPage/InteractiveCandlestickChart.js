@@ -287,7 +287,7 @@ export default function InteractiveCandlestickChart() {
             <div className={styles.chartHeaderBar}>
                 <div className={styles.symbolInfoGroup}>
                     <div className={styles.symbolSelector}>
-                        {['XAU/USD', 'EUR/USD', 'GBP/USD', 'USD/JPY'].map((s) => (
+                        {['XAU/USD', 'EUR/USD', 'GBP/USD', 'GBP/JPY', 'EUR/JPY', 'USD/CAD'].map((s) => (
                             <button
                                 key={s}
                                 type="button"

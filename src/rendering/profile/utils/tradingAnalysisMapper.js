@@ -33,14 +33,12 @@ export const PRIMARY_GOALS = [
 ];
 
 export const AVAILABLE_PAIRS = [
+    { id: 'XAU/USD', symbol: 'XAU/USD', icon: 'GOLD', tag: 'Gold' },
     { id: 'EUR/USD', symbol: 'EUR/USD', icon: 'EUR', tag: 'FX Major' },
     { id: 'GBP/USD', symbol: 'GBP/USD', icon: 'GBP', tag: 'FX Major' },
-    { id: 'USD/JPY', symbol: 'USD/JPY', icon: 'JPY', tag: 'FX Major' },
-    { id: 'XAU/USD', symbol: 'XAU/USD', icon: 'GOLD', tag: 'Gold' },
     { id: 'GBP/JPY', symbol: 'GBP/JPY', icon: 'GBP/JPY', tag: 'FX Cross' },
-    { id: 'AUD/USD', symbol: 'AUD/USD', icon: 'AUD', tag: 'FX Major' },
+    { id: 'EUR/JPY', symbol: 'EUR/JPY', icon: 'EUR/JPY', tag: 'FX Cross' },
     { id: 'USD/CAD', symbol: 'USD/CAD', icon: 'CAD', tag: 'FX Major' },
-    { id: 'USD/CHF', symbol: 'USD/CHF', icon: 'CHF', tag: 'FX Major' },
 ];
 
 export const AVAILABLE_SESSIONS = [
@@ -51,24 +49,20 @@ export const AVAILABLE_SESSIONS = [
     { id: 'Overlap (London + NY)', label: 'Overlap (London + NY)', icon: 'LN' }
 ];
 
-
 const MARKET_TO_PAIR_MAP = {
+    xauusd: 'XAU/USD',
+    xau_usd: 'XAU/USD',
+    gold: 'XAU/USD',
     eurusd: 'EUR/USD',
     eur_usd: 'EUR/USD',
     gbpusd: 'GBP/USD',
     gbp_usd: 'GBP/USD',
-    usdjpy: 'USD/JPY',
-    usd_jpy: 'USD/JPY',
-    gold: 'XAU/USD',
-    xau_usd: 'XAU/USD',
     gbpjpy: 'GBP/JPY',
     gbp_jpy: 'GBP/JPY',
-    audusd: 'AUD/USD',
-    aud_usd: 'AUD/USD',
+    eurjpy: 'EUR/JPY',
+    eur_jpy: 'EUR/JPY',
     usdcad: 'USD/CAD',
     usd_cad: 'USD/CAD',
-    usdchf: 'USD/CHF',
-    usd_chf: 'USD/CHF',
 };
 
 const STYLE_TO_LABEL_MAP = {

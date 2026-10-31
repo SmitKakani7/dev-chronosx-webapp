@@ -7,6 +7,7 @@ import remarkGfm from 'remark-gfm';
 import { toast } from '@/components/toast';
 import { useLanguage } from '@/context/LanguageContext';
 import { translateResponseText } from '@/lib/translateService';
+import Loader from '@/components/loader';
 import styles from '../tradeAnalysis.module.scss';
 import {
     SparklesIcon,
@@ -28,6 +29,7 @@ export default function TradeAuditModal({
 }) {
     const { language = 'en' } = useLanguage();
     const [translatedReport, setTranslatedReport] = useState('');
+    const [isTranslatingReport, setIsTranslatingReport] = useState(false);
     if (!singleTradeModalData) return null;
 
     const res = singleTradeModalData.result || {};
@@ -50,15 +52,20 @@ export default function TradeAuditModal({
     useEffect(() => {
         if (!language || language === 'en' || !markdownReport || !markdownReport.trim()) {
             setTranslatedReport('');
+            setIsTranslatingReport(false);
             return;
         }
 
         let isSubscribed = true;
+        setIsTranslatingReport(true);
         translateResponseText(markdownReport, language)
             .then((res) => {
                 if (isSubscribed && res) setTranslatedReport(res);
             })
-            .catch(() => {});
+            .catch(() => {})
+            .finally(() => {
+                if (isSubscribed) setIsTranslatingReport(false);
+            });
 
         return () => {
             isSubscribed = false;
@@ -361,7 +368,22 @@ export default function TradeAuditModal({
                                     </button>
                                 </div>
                                 <div className={styles.markdownReportWrapper} dir={isRTL ? 'rtl' : undefined} style={isRTL ? { textAlign: 'right' } : undefined}>
-                                    <ReactMarkdown
+                                    {language !== 'en' && isTranslatingReport ? (
+                                        <div className={styles.reportTranslatingSkeleton}>
+                                            <div className={styles.translatingLoaderHeader}>
+                                                <Loader size="sm" />
+                                                <span>Translating trade audit report...</span>
+                                            </div>
+                                            <div className={styles.skeletonShimmerLines}>
+                                                <div className={styles.skeletonLine} style={{ width: '45%', height: 18, marginBottom: 14 }} />
+                                                <div className={styles.skeletonLine} style={{ width: '92%' }} />
+                                                <div className={styles.skeletonLine} style={{ width: '96%' }} />
+                                                <div className={styles.skeletonLine} style={{ width: '80%' }} />
+                                                <div className={styles.skeletonLine} style={{ width: '88%' }} />
+                                            </div>
+                                        </div>
+                                    ) : (
+                                        <ReactMarkdown
                                             remarkPlugins={[remarkGfm]}
                                             components={{
                                                 h1: ({ node, ...props }) => <h3 className={styles.reportH3} {...props} />,
@@ -382,6 +404,7 @@ export default function TradeAuditModal({
                                         >
                                             {activeReport || 'Detailed report generated.'}
                                         </ReactMarkdown>
+                                    )}
                                 </div>
                             </div>
                         );

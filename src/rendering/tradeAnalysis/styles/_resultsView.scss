@@ -209,6 +209,42 @@
         }
     }
 
+    .tableScrollWrapper {
+        max-height: 540px;
+        overflow-y: auto;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 8px;
+
+        &::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        &::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 4px;
+        }
+        &::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 4px;
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.28);
+            }
+        }
+
+        table thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: $cardObsidian;
+
+            tr th {
+                background: $cardObsidian;
+            }
+        }
+    }
+
     table {
         width: 100%;
         min-width: 680px;
@@ -573,4 +609,40 @@
             }
         }
     }
+}
+
+.reportTranslatingSkeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px 6px;
+
+    .translatingLoaderHeader {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #18C98B;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
+
+    .skeletonShimmerLines {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .skeletonLine {
+        height: 12px;
+        border-radius: 6px;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.04) 75%);
+        background-size: 200% 100%;
+        animation: translationSkeletonShimmer 1.6s infinite ease-in-out;
+    }
+}
+
+@keyframes translationSkeletonShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
 }

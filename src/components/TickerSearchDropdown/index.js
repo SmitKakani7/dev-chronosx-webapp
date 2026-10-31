@@ -66,7 +66,7 @@ export default function TickerSearchDropdown({
           { id: 'forex', label: t('aiAssistant.forex', 'Forex') },
           { id: 'crypto', label: t('aiAssistant.digitalAssets', 'Digital Assets') },
           { id: 'commodities', label: t('aiAssistant.commodities', 'Commodities') },
-        ].map((tab) => (
+        ].filter(tab => tab.id === 'all' || SYMBOL_DATABASE.some(item => item.category === tab.id)).map((tab) => (
           <button
             key={tab.id}
             type="button"

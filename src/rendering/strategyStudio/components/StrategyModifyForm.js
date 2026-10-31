@@ -108,12 +108,12 @@ export default function StrategyModifyForm({
     // Resolve metadata - handle different API response shapes with complete fallbacks
     const rawMeta = metadata || {};
     const defaultPairs = [
+        { symbol: 'XAUUSD', label: 'XAU/USD (Gold)' },
         { symbol: 'EURUSD', label: 'EUR/USD' },
         { symbol: 'GBPUSD', label: 'GBP/USD' },
-        { symbol: 'EURJPY', label: 'EUR/JPY' },
         { symbol: 'GBPJPY', label: 'GBP/JPY' },
+        { symbol: 'EURJPY', label: 'EUR/JPY' },
         { symbol: 'USDCAD', label: 'USD/CAD' },
-        { symbol: 'XAUUSD', label: 'XAU/USD (Gold)' },
     ];
     const defaultTfs = ['1min', '5min', '15min', '30min', '60min', '1day'];
     const defaultDirs = [
