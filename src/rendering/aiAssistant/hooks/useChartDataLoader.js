@@ -34,6 +34,10 @@ export default function useChartDataLoader({
 
     // Fallback real-time tick simulator if WS endpoint offline
     const startMockTickSimulator = (isMounted) => {
+        // If market is closed on weekend for Forex/Metals, do not simulate fake ticks
+        if (typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(activeSymbolClean)) {
+            return () => {};
+        }
         const { precision } = getSymbolPrecision(activeSymbolClean);
         const tfInterval = (typeof getTimeframeInterval === 'function' ? getTimeframeInterval(currentTimeframe) : 900) || 900;
         const tickScale = activeSymbolClean.includes('XAU') ? 0.08 : (activeSymbolClean.includes('JPY') ? 0.015 : 0.00008);
@@ -426,8 +430,10 @@ export default function useChartDataLoader({
             }
 
             // Continuous Background Candle Sync:
-            // Syncs authoritative MT5 server bars every 3 seconds to guarantee genuine market chart
+            // Syncs authoritative MT5 server bars every 3 seconds (relaxed to 30s when market is closed on weekends)
             let isSyncing = false;
+            const isClosed = typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(activeSymbolClean);
+            const syncIntervalMs = isClosed ? 30000 : 3000;
             syncInterval = setInterval(async () => {
                 if (!isMounted || isSyncing || !chartRef.current || !seriesRef.current) return;
                 if (typeof document !== 'undefined' && document.hidden) return;
@@ -495,7 +501,7 @@ export default function useChartDataLoader({
                 } finally {
                     isSyncing = false;
                 }
-            }, 3000);
+            }, syncIntervalMs);
         }
 
         loadChartData();

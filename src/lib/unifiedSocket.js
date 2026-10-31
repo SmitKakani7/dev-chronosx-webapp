@@ -38,6 +38,7 @@ class UnifiedSocketManager {
         this.strategyListeners = new Set();
         this.statusListeners = new Set();
         this.knownPrices = new Map();
+        this.marketOpenStatus = new Map();
 
         this.candidateIndex = 0;
         this.reconnectTimer = null;
@@ -71,6 +72,29 @@ class UnifiedSocketManager {
         if (!symbol || price === undefined || price === null || isNaN(price) || Number(price) <= 0) return;
         const sym = cleanPairSymbol(symbol);
         this.knownPrices.set(sym, Number(price));
+    }
+
+    isMarketOpen(symbol) {
+        const sym = cleanPairSymbol(symbol || this.currentSymbol);
+        if (!sym) return true;
+        // Crypto pairs trade 24/7
+        if (sym.includes('BTC') || sym.includes('ETH') || sym.includes('SOL') || sym.includes('XRP') || sym.includes('DOGE') || sym.includes('BNB')) {
+            return true;
+        }
+
+        // 1. Explicit status pushed by backend WebSocket
+        if (this.marketOpenStatus.has(sym)) {
+            return Boolean(this.marketOpenStatus.get(sym));
+        }
+
+        // 2. Standard Forex/Metals schedule: Closes Friday 22:00 UTC, Reopens Sunday 22:00 UTC
+        const now = new Date();
+        const utcDay = now.getUTCDay(); // 0 = Sun, 5 = Fri, 6 = Sat
+        const utcHour = now.getUTCHours();
+        if (utcDay === 5 && utcHour >= 22) return false;
+        if (utcDay === 6) return false;
+        if (utcDay === 0 && utcHour < 22) return false;
+        return true;
     }
 
     async syncLiveScannerQuotes() {
@@ -427,6 +451,10 @@ class UnifiedSocketManager {
 
         this.pulseTimer = setInterval(() => {
             if (this._totalSubscriberCount() === 0) return;
+            const sym = this.currentSymbol;
+            // When market is closed on weekends, do not spam scanner sync
+            if (!this.isMarketOpen(sym)) return;
+
             const now = Date.now();
             if (now - this.lastPacketTime > 1200) {
                 this.syncLiveScannerQuotes();
@@ -441,6 +469,10 @@ class UnifiedSocketManager {
         if (this.microTickTimer || typeof window === 'undefined') return;
 
         this.microTickTimer = setInterval(() => {
+            const sym = this.currentSymbol;
+            // 🛑 If market is closed on weekends, NEVER generate synthetic price ticks!
+            if (!this.isMarketOpen(sym)) return;
+
             if (this._totalSubscriberCount() === 0) return;
             if (Date.now() - this.lastPacketTime < 400) return;
 
@@ -496,6 +528,12 @@ class UnifiedSocketManager {
         this.lastPacketTime = Date.now();
         if (payload.type === 'pong' || payload.action === 'pong') return;
         this._clearWatchdogAndRetryTimers();
+
+        // Track backend market_open status
+        if (payload.market_open !== undefined) {
+            const sym = cleanPairSymbol(payload.symbol || this.currentSymbol);
+            this.marketOpenStatus.set(sym, Boolean(payload.market_open));
+        }
 
         // 0. Market Overview Update (Bulk updates for all instruments)
         if (payload.type === 'market_overview_update') {
