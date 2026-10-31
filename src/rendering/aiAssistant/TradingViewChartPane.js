@@ -7,6 +7,7 @@ import { toast } from '@/components/toast';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useLivePrice } from '@/lib/useLivePrice';
+import { unifiedSocket } from '@/lib/unifiedSocket';
 import ChartLoaderOverlay from './components/ChartLoaderOverlay';
 import ChartSettingsModal from './components/ChartSettingsModal';
 import IndicatorSettingsModal from './IndicatorSettingsModal';
