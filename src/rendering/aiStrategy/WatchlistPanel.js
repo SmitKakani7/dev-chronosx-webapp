@@ -349,6 +349,11 @@ export default function WatchlistPanel({ selectedSymbol, onSelectSymbol, globalT
                         if (item) {
                             const raw = typeof item.rawPrice === 'number' ? item.rawPrice : parseFloat(String(item.price).replace(/,/g, ''));
                             if (!isNaN(raw) && raw > 0) {
+                                // If market is closed on weekends, do not dispatch scanner events
+                                if (typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(sym)) {
+                                    return;
+                                }
+
                                 unifiedSocket.setKnownPrice(sym, raw);
                                 const chg = parseFloat(String(item.change || '0').replace('%', '')) || 0;
                                 if (typeof window !== 'undefined') {

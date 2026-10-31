@@ -50,6 +50,14 @@ export function useLivePrice(symbol = 'XAUUSD') {
             if (!payload || !payload.symbol || payload.price === undefined || payload.price === null) return;
             const eventSym = cleanPairSymbol(payload.symbol);
             if (eventSym !== cleanSymbol) return;
+
+            // When market is closed on weekends, reject external scanner quotes or micro-ticks to preserve MT5 closing price
+            if (typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(cleanSymbol)) {
+                if (payload.is_scanner_live || payload.is_micro_tick) {
+                    return;
+                }
+            }
+
             updatePrice(
                 payload.price,
                 payload.change_percent ?? payload.changePercent,
@@ -66,6 +74,12 @@ export function useLivePrice(symbol = 'XAUUSD') {
         // 2. Subscribe to unified socket singleton
         const unsubscribe = unifiedSocket.subscribePrice((data) => {
             if (!isMounted) return;
+            // Reject scanner/micro-ticks when market is closed
+            if (typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(cleanSymbol)) {
+                if (data?.is_scanner_live || data?.is_micro_tick) {
+                    return;
+                }
+            }
             updatePrice(
                 data.price,
                 data.change_percent ?? data.changePercent,

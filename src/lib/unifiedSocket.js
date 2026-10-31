@@ -109,6 +109,11 @@ class UnifiedSocketManager {
                             ? item.rawPrice
                             : parseFloat(String(item.price).replace(/,/g, ''));
                         if (!isNaN(raw) && raw > 0) {
+                            // If market is closed on weekends, NEVER overwrite frozen MT5 closing price with scanner
+                            if (!this.isMarketOpen(sym)) {
+                                return;
+                            }
+
                             const oldPrice = this.knownPrices.get(sym);
                             this.setKnownPrice(sym, raw);
 
