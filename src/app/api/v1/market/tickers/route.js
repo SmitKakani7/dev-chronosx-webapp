@@ -136,6 +136,51 @@ export async function GET(request) {
         processItems(forexRes?.data);
         processItems(cfdRes?.data);
 
+        // Overlay authoritative MT5 quotes from backend (strictly enforces MT5 terminal pricing)
+        try {
+            const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL || 'http://localhost:8000').replace(/\/+$/, '');
+            const mt5Res = await serverFetch(`${backendUrl}/api/v1/chart/latest-db-quotes?symbols=XAUUSD,EURUSD,GBPUSD,USDJPY,USDCHF,USDCAD,AUDUSD,NZDUSD,GBPJPY,EURJPY,EURGBP,AUDJPY,EURAUD,CADJPY,GBPAUD,EURCAD,XAGUSD,USOIL`, {
+                timeoutMs: 2500,
+                closeConnection: true,
+                cache: 'no-store'
+            });
+            if (mt5Res && mt5Res.ok) {
+                const mt5Data = await mt5Res.json();
+                if (mt5Data && mt5Data.quotes) {
+                    Object.entries(mt5Data.quotes).forEach(([sym, q]) => {
+                        const rawPrice = parseFloat(q.price ?? q.close);
+                        if (!isNaN(rawPrice) && rawPrice > 0) {
+                            const changePct = parseFloat(q.change_percent || 0);
+                            const isUp = changePct >= 0;
+                            const formattedChange = `${isUp ? '+' : ''}${changePct.toFixed(2)}%`;
+                            let formattedPrice = '';
+                            if (sym === 'XAUUSD' || sym === 'GOLD') {
+                                formattedPrice = Number(rawPrice).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                            } else if (sym.includes('JPY')) {
+                                formattedPrice = Number(rawPrice).toFixed(3);
+                            } else if (sym === 'SILVER' || sym === 'XAGUSD' || sym === 'USOIL') {
+                                formattedPrice = Number(rawPrice).toFixed(2);
+                            } else {
+                                formattedPrice = Number(rawPrice).toFixed(rawPrice < 10 ? 5 : 2);
+                            }
+                            resultMap[sym] = {
+                                ...(resultMap[sym] || {}),
+                                price: formattedPrice,
+                                rawPrice: rawPrice,
+                                change: formattedChange,
+                                rawChange: changePct,
+                                isUp,
+                                source: 'mt5'
+                            };
+                            if (sym === 'XAUUSD') {
+                                resultMap['GOLD'] = resultMap['XAUUSD'];
+                            }
+                        }
+                    });
+                }
+            }
+        } catch (_) {}
+
         cacheData = resultMap;
         lastFetchTime = now;
 
