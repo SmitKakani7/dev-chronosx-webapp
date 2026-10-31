@@ -11,7 +11,10 @@ import {
     cleanPairSymbol,
     normalizeTimeframe,
     getWsCandidateUrls,
-    safeCloseSocket
+    safeCloseSocket,
+    checkMarketOpenStatus,
+    generateMicroTick,
+    fetchDbQuotesList
 } from './socketHelpers';
 
 export {
@@ -20,7 +23,10 @@ export {
     normalizeWsBase,
     getWsCandidateUrls,
     getWsEndpointUrl,
-    safeCloseSocket
+    safeCloseSocket,
+    isWeekendMarketClosed,
+    checkMarketOpenStatus,
+    generateMicroTick
 } from './socketHelpers';
 
 class UnifiedSocketManager {
@@ -75,26 +81,7 @@ class UnifiedSocketManager {
     }
 
     isMarketOpen(symbol) {
-        const sym = cleanPairSymbol(symbol || this.currentSymbol);
-        if (!sym) return true;
-        // Crypto pairs trade 24/7
-        if (sym.includes('BTC') || sym.includes('ETH') || sym.includes('SOL') || sym.includes('XRP') || sym.includes('DOGE') || sym.includes('BNB')) {
-            return true;
-        }
-
-        // 1. Explicit status pushed by backend WebSocket
-        if (this.marketOpenStatus.has(sym)) {
-            return Boolean(this.marketOpenStatus.get(sym));
-        }
-
-        // 2. Standard Forex/Metals schedule: Closes Friday 22:00 UTC, Reopens Sunday 22:00 UTC
-        const now = new Date();
-        const utcDay = now.getUTCDay(); // 0 = Sun, 5 = Fri, 6 = Sat
-        const utcHour = now.getUTCHours();
-        if (utcDay === 5 && utcHour >= 22) return false;
-        if (utcDay === 6) return false;
-        if (utcDay === 0 && utcHour < 22) return false;
-        return true;
+        return checkMarketOpenStatus(symbol || this.currentSymbol, this.marketOpenStatus);
     }
 
     async syncLiveScannerQuotes() {
@@ -393,50 +380,32 @@ class UnifiedSocketManager {
     }
 
     async fetchDbCandleQuotes(symbols = ['XAUUSD', 'EURUSD', 'GBPUSD', 'GBPJPY', 'EURJPY', 'USDCAD']) {
-        const symStr = symbols.join(',');
-        const candidateUrls = [];
-        if (typeof window !== 'undefined') {
-            candidateUrls.push(`/api/v1/chart/latest-db-quotes?symbols=${symStr}`);
-        }
-        const apiBase = (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '');
-        if (apiBase) {
-            candidateUrls.push(`${apiBase}/api/v1/chart/latest-db-quotes?symbols=${symStr}`);
-        }
+        const quotes = await fetchDbQuotesList(symbols);
+        if (!quotes) return;
 
-        for (const url of candidateUrls) {
-            try {
-                const res = await fetch(url, { cache: 'no-store' });
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data && data.quotes) {
-                        Object.values(data.quotes).forEach((q) => {
-                            const sym = cleanPairSymbol(q.symbol);
-                            const price = parseFloat(q.price ?? q.close);
-                            if (!isNaN(price) && price > 0) {
-                                this.setKnownPrice(sym, price);
-                                if (sym === this.currentSymbol) {
-                                    this.anchorPrice = price;
-                                }
-                                const formatted = {
-                                    symbol: sym,
-                                    price,
-                                    bid: price,
-                                    ask: price,
-                                    last: price,
-                                    volume: 0,
-                                    change_percent: q.change_percent ?? 0,
-                                    timestamp: q.time ? Math.floor(new Date(q.time).getTime() / 1000) : Math.floor(Date.now() / 1000),
-                                    is_db_fallback: true,
-                                    is_mt5_live: true
-                                };
-                                this._broadcastPrice(formatted);
-                            }
-                        });
-                        break;
-                    }
+        Object.values(quotes).forEach((q) => {
+            const sym = cleanPairSymbol(q.symbol);
+            const price = parseFloat(q.price ?? q.close);
+            if (!isNaN(price) && price > 0) {
+                this.setKnownPrice(sym, price);
+                if (sym === this.currentSymbol) {
+                    this.anchorPrice = price;
                 }
-            } catch (_) {}
-        }
+                const formatted = {
+                    symbol: sym,
+                    price,
+                    bid: price,
+                    ask: price,
+                    last: price,
+                    volume: 0,
+                    change_percent: q.change_percent ?? 0,
+                    timestamp: q.time ? Math.floor(new Date(q.time).getTime() / 1000) : Math.floor(Date.now() / 1000),
+                    is_db_fallback: true,
+                    is_mt5_live: true
+                };
+                this._broadcastPrice(formatted);
+            }
+        });
     }
 
     _startHeartbeat() {
@@ -493,36 +462,14 @@ class UnifiedSocketManager {
             const sym = this.currentSymbol;
             // 🛑 If market is closed on weekends, NEVER generate synthetic price ticks!
             if (!this.isMarketOpen(sym)) return;
-
             if (this._totalSubscriberCount() === 0) return;
             if (Date.now() - this.lastPacketTime < 400) return;
 
-            const sym = this.currentSymbol;
             const anchor = this.anchorPrice || this.getKnownPrice(sym);
-            if (!anchor || anchor <= 0) return;
-
-            const isGold = sym.includes('XAU') || sym.includes('GOLD');
-            const isJpy = sym.includes('JPY');
-            const maxDelta = isGold ? 0.08 : (isJpy ? 0.012 : 0.00012);
-            const decimals = isGold ? 2 : (isJpy ? 3 : 5);
-
-            // Subtle sub-pip jitter strictly oscillating around real anchor price (never drifts away)
-            const jitter = (Math.sin(Date.now() / 450) * 0.6 + (Math.random() - 0.5) * 0.4) * maxDelta;
-            const price = Number((anchor + jitter).toFixed(decimals));
-
-            const formatted = {
-                symbol: sym,
-                price,
-                bid: Number((price - maxDelta / 2).toFixed(decimals)),
-                ask: Number((price + maxDelta / 2).toFixed(decimals)),
-                last: price,
-                volume: Math.floor(Math.random() * 80) + 120,
-                change_percent: this.lastPriceUpdate?.change_percent ?? 0,
-                timestamp: Math.floor(Date.now() / 1000),
-                is_micro_tick: true
-            };
-
-            this._broadcastPrice(formatted);
+            const formatted = generateMicroTick(anchor, sym, this.lastPriceUpdate?.change_percent ?? 0);
+            if (formatted) {
+                this._broadcastPrice(formatted);
+            }
         }, 320);
     }
 

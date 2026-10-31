@@ -86,3 +86,80 @@ export function safeCloseSocket(ws) {
         }
     } catch (_) {}
 }
+
+export function isWeekendMarketClosed(symbol) {
+    const sym = cleanPairSymbol(symbol);
+    if (!sym) return false;
+    // Crypto pairs trade 24/7
+    if (sym.includes('BTC') || sym.includes('ETH') || sym.includes('SOL') || sym.includes('XRP') || sym.includes('DOGE') || sym.includes('BNB')) {
+        return false;
+    }
+    const now = new Date();
+    const utcDay = now.getUTCDay(); // 0 = Sun, 5 = Fri, 6 = Sat
+    const utcHour = now.getUTCHours();
+    if (utcDay === 5 && utcHour >= 22) return true;
+    if (utcDay === 6) return true;
+    if (utcDay === 0 && utcHour < 22) return true;
+    return false;
+}
+
+export function checkMarketOpenStatus(symbol, statusMap) {
+    const sym = cleanPairSymbol(symbol);
+    if (!sym) return true;
+    if (sym.includes('BTC') || sym.includes('ETH') || sym.includes('SOL') || sym.includes('XRP') || sym.includes('DOGE') || sym.includes('BNB')) {
+        return true;
+    }
+    if (statusMap && statusMap.has(sym)) {
+        return Boolean(statusMap.get(sym));
+    }
+    return !isWeekendMarketClosed(sym);
+}
+
+export function generateMicroTick(anchor, symbol, changePercent = 0) {
+    if (!anchor || anchor <= 0) return null;
+    const sym = cleanPairSymbol(symbol);
+    const isGold = sym.includes('XAU') || sym.includes('GOLD');
+    const isJpy = sym.includes('JPY');
+    const maxDelta = isGold ? 0.08 : (isJpy ? 0.012 : 0.00012);
+    const decimals = isGold ? 2 : (isJpy ? 3 : 5);
+
+    const jitter = (Math.sin(Date.now() / 450) * 0.6 + (Math.random() - 0.5) * 0.4) * maxDelta;
+    const price = Number((anchor + jitter).toFixed(decimals));
+
+    return {
+        symbol: sym,
+        price,
+        bid: Number((price - maxDelta / 2).toFixed(decimals)),
+        ask: Number((price + maxDelta / 2).toFixed(decimals)),
+        last: price,
+        volume: Math.floor(Math.random() * 80) + 120,
+        change_percent: changePercent,
+        timestamp: Math.floor(Date.now() / 1000),
+        is_micro_tick: true
+    };
+}
+
+export async function fetchDbQuotesList(symbols = ['XAUUSD', 'EURUSD', 'GBPUSD', 'GBPJPY', 'EURJPY', 'USDCAD']) {
+    const symStr = symbols.join(',');
+    const candidateUrls = [];
+    if (typeof window !== 'undefined') {
+        candidateUrls.push(`/api/v1/chart/latest-db-quotes?symbols=${symStr}`);
+    }
+    const apiBase = (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '');
+    if (apiBase) {
+        candidateUrls.push(`${apiBase}/api/v1/chart/latest-db-quotes?symbols=${symStr}`);
+    }
+
+    for (const url of candidateUrls) {
+        try {
+            const res = await fetch(url, { cache: 'no-store' });
+            if (res.ok) {
+                const data = await res.json();
+                if (data?.quotes) return data.quotes;
+            }
+        } catch (_) {}
+    }
+    return null;
+}
+
+
