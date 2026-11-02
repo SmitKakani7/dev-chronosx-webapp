@@ -123,7 +123,7 @@ export default function Herobanner() {
               <span className={styles.candleIconBox}>
                 <CandlesticksIcon className={styles.titleCandleIcon} width={38} height={38} />
               </span>
-              <span className={styles.gradientText}>{t('homeSections.hero.titleLine3', 'NEVER SLEEP')}</span>
+              <span className={styles.gradientText}>{t('homeSections.hero.titleLine3', 'NEVER SLEEPS')}</span>
             </span>
           </h1>
 
