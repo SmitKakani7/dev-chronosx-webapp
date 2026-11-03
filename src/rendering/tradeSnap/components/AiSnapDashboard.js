@@ -43,7 +43,7 @@ export default function AiSnapDashboard({ analysisData, rawData, translation, ac
 
     const symbol = analysis.symbol || analysis.Symbol || rawPayload.symbol || analysis.data?.pair || 'XAUUSD';
     const timeframe = selectedTimeframe || rawPayload.timeframe || 'M15';
-    const currentPrice = analysis.current_price ?? analysis.Current_price ?? analysis.analysis_results?.price ?? rawPayload.current_price ?? rawPayload.Current_price ?? '—';
+    const currentPrice = rawPayload?.current_price ?? analysis?.current_price ?? rawPayload?.Current_price ?? analysis?.Current_price ?? analysis?.analysis_results?.price ?? '—';
     const volume = analysis.analysis_results?.volume || rawPayload.volume || '—';
     const change = analysis.analysis_results?.change || rawPayload.change || '0.00%';
     const isChartValid = analysis.data?.is_valid_chart ?? rawPayload.is_valid_chart ?? true;

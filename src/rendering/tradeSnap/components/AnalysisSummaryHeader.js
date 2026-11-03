@@ -5,6 +5,34 @@ import { ClockIcon, TrendingUpIcon, TrendingDownIcon, ActivityIcon, CheckCircle2
 import { useLanguage } from '@/context/LanguageContext';
 import { getTradeSnapText } from '../utils/tradeSnapTranslations';
 
+function formatCurrentAssetPrice(price, symbol) {
+    if (price === null || price === undefined || price === '—' || price === '-') return '—';
+    const raw = String(price).trim();
+    if (!raw) return '—';
+
+    const cleanNumStr = raw.replace(/[$,\s]/g, '');
+    const num = parseFloat(cleanNumStr);
+    if (isNaN(num)) return raw.startsWith('$') ? raw : `$${raw}`;
+
+    const s = String(symbol || '').toUpperCase();
+    const isGold = s.includes('XAU') || s.includes('GOLD');
+    const isJpy = s.endsWith('JPY');
+    const isForex = !isGold && !isJpy && s.length === 6;
+
+    if (cleanNumStr.includes('.')) {
+        const decPart = cleanNumStr.split('.')[1];
+        if (/^0+$/.test(decPart)) {
+            const dec = isGold ? 2 : (isJpy ? 3 : (isForex ? 5 : 2));
+            return `$${num.toFixed(dec)}`;
+        }
+        const dec = Math.min(Math.max(decPart.length, 2), 5);
+        return `$${num.toFixed(dec)}`;
+    }
+
+    const dec = isGold ? 2 : (isJpy ? 3 : (isForex ? 5 : 2));
+    return `$${num.toFixed(dec)}`;
+}
+
 export default function AnalysisSummaryHeader({
     symbol,
     timeframe,
@@ -19,7 +47,7 @@ export default function AnalysisSummaryHeader({
 }) {
     const { t } = useLanguage();
     const isChangePositive = typeof change === 'string' ? !change.startsWith('-') : change >= 0;
-    const formattedPrice = currentPrice ? (typeof currentPrice === 'number' ? `$${currentPrice.toFixed(4)}` : currentPrice) : '$0.8010';
+    const formattedPrice = formatCurrentAssetPrice(currentPrice, symbol);
 
     return (
         <div className={styles.summaryHeaderGrid}>

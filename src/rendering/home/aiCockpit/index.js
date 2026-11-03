@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
-import { useLivePrice } from '@/lib/useLivePrice';
+import { useTradingViewLivePrice } from '@/components/tradingView';
 import AiCockpitIntelDeck from './components/AiCockpitIntelDeck';
 import AiCockpitLiveChart from './components/AiCockpitLiveChart';
 import GoldIcon from '@/icons/goldIcon';
@@ -29,8 +29,8 @@ const LiveETClock = React.memo(function LiveETClock({ className }) {
 export default function AiCockpit({ isHero = false, showHeader = true }) {
   const { t } = useLanguage();
   const [activeTimeframe, setActiveTimeframe] = useState('1H');
-  const [livePrice, setLivePrice] = useState(4308.18);
-  const [priceChangeText, setPriceChangeText] = useState('+$1.72 (+0.04%)');
+  const [livePrice, setLivePrice] = useState(3911.49);
+  const [priceChangeText, setPriceChangeText] = useState('+$35.68 (+0.92%)');
   const [isPositiveChange, setIsPositiveChange] = useState(true);
   const [priceFlash, setPriceFlash] = useState(null);
   const [volume24h, setVolume24h] = useState('$24.85B');
@@ -53,29 +53,27 @@ export default function AiCockpit({ isHero = false, showHeader = true }) {
   const translateY = useTransform(scrollYProgress, [0, 1], [75, 0]);
   const opacity = useTransform(scrollYProgress, [0, 0.4, 1], [0.6, 0.88, 1]);
 
-  // Connect directly to our backend MT5 WebSocket stream for XAUUSD
-  const { priceData, tickDirection } = useLivePrice('XAUUSD');
+  // Synchronize live price directly with the active TradingView chart quote (100% direct TradingView price)
+  const tvPrice = useTradingViewLivePrice('XAUUSD', { pollInterval: 600 });
 
-  // React to live WebSocket prices from our socket
   useEffect(() => {
-    if (!priceData || !priceData.price) return;
-    const current = parseFloat(priceData.price);
-    if (isNaN(current) || current <= 0) return;
-
-    setLivePrice(current);
-
-    const changePct = parseFloat(priceData.changePercent ?? 0);
-    const isUp = changePct >= 0;
-    setIsPositiveChange(isUp);
-    const changeVal = (current * (changePct / 100)).toFixed(2);
-    setPriceChangeText(`${isUp ? '+' : ''}$${Math.abs(changeVal)} (${isUp ? '+' : ''}${changePct.toFixed(2)}%)`);
-
-    if (tickDirection) {
-      setPriceFlash(tickDirection);
-      const timer = setTimeout(() => setPriceFlash(null), 500);
-      return () => clearTimeout(timer);
+    if (tvPrice.price && !isNaN(tvPrice.price) && tvPrice.price > 0) {
+      setLivePrice(tvPrice.price);
+      setIsPositiveChange(tvPrice.isPositiveChange);
+      if (tvPrice.priceChangeText) {
+        setPriceChangeText(tvPrice.priceChangeText);
+      }
+      if (tvPrice.tickDirection) {
+        setPriceFlash(tvPrice.tickDirection);
+        const timer = setTimeout(() => setPriceFlash(null), 500);
+        return () => clearTimeout(timer);
+      }
     }
-  }, [priceData, tickDirection]);
+  }, [tvPrice.price, tvPrice.isPositiveChange, tvPrice.priceChangeText, tvPrice.tickDirection]);
+
+  const activeDisplayPrice = (tvPrice.price && !isNaN(tvPrice.price) && tvPrice.price > 0) ? tvPrice.price : livePrice;
+  const activeIsPositive = tvPrice.price ? tvPrice.isPositiveChange : isPositiveChange;
+  const activePriceChangeText = tvPrice.priceChangeText || priceChangeText;
 
   return (
     <section ref={cockpitSectionRef} className={`${styles.cockpitSection} ${isHero ? styles.heroMode : ''}`} aria-label="XAUUSD AI Trading Intelligence Terminal">
@@ -192,17 +190,16 @@ export default function AiCockpit({ isHero = false, showHeader = true }) {
               </div>
 
 
-              {/* Massive Live Price Row */}
+              {/* Massive Live Price Row (Direct TradingView Real-Time Quote) */}
               <div className={styles.hugePriceRow}>
-                <span className={`${styles.mainPriceNumber} ${isPositiveChange ? styles.priceGreen : styles.priceRed} ${priceFlash === 'up' ? styles.flashUp : priceFlash === 'down' ? styles.flashDown : ''}`}>
-                  ${livePrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                <span className={`${styles.mainPriceNumber} ${activeIsPositive ? styles.priceGreen : styles.priceRed} ${priceFlash === 'up' ? styles.flashUp : priceFlash === 'down' ? styles.flashDown : ''}`}>
+                  ${activeDisplayPrice.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
                 </span>
 
-
                 <div className={styles.priceChangeAndClock}>
-                  <span className={`${styles.changePercentTag} ${!isPositiveChange ? styles.changeNegative : ''}`}>
-                    <span className={styles.upArrow}>{isPositiveChange ? '↑' : '↓'}</span>
-                    {priceChangeText}
+                  <span className={`${styles.changePercentTag} ${!activeIsPositive ? styles.changeNegative : ''}`}>
+                    <span className={styles.upArrow}>{activeIsPositive ? '↑' : '↓'}</span>
+                    {activePriceChangeText}
                   </span>
                   <LiveETClock className={styles.liveClockET} />
                 </div>

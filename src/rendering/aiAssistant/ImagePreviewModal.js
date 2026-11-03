@@ -21,10 +21,15 @@ export default function ImagePreviewModal({ attachment, onClose }) {
 
     if (!attachment || !mounted) return null;
 
+    const imageUrl = typeof attachment === 'string' ? attachment : (attachment.url || attachment.dataUrl || '');
+    const imageName = typeof attachment === 'string' ? 'Chart Screenshot Preview' : (attachment.name || 'Chart Screenshot Preview');
+
+    if (!imageUrl) return null;
+
     const handleDownload = () => {
         const link = document.createElement('a');
-        link.download = attachment.name || 'chart_screenshot.png';
-        link.href = attachment.url;
+        link.download = imageName;
+        link.href = imageUrl;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -40,7 +45,7 @@ export default function ImagePreviewModal({ attachment, onClose }) {
                             <circle cx="8.5" cy="8.5" r="1.5" />
                             <polyline points="21 15 16 10 5 21" />
                         </svg>
-                        <span className={styles.imagePreviewTitle}>{attachment.name || 'Chart Screenshot Preview'}</span>
+                        <span className={styles.imagePreviewTitle}>{imageName}</span>
                     </div>
                     <div className={styles.imagePreviewHeaderActions}>
                         <button
@@ -67,7 +72,7 @@ export default function ImagePreviewModal({ attachment, onClose }) {
                     </div>
                 </div>
                 <div className={styles.imagePreviewBody}>
-                    <img src={attachment.url} alt={attachment.name || 'Full chart preview'} className={styles.fullPreviewImg} />
+                    <img src={imageUrl} alt={imageName} className={styles.fullPreviewImg} />
                 </div>
             </div>
         </div>

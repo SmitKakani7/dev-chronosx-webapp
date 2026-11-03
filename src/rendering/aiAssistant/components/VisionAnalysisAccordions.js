@@ -9,7 +9,8 @@ import styles from '../aiAssistant.module.scss';
 import { bidiMarkdownComponents } from '@/lib/bidi';
 import {
     WarningIcon,
-    ChevronDownIcon
+    ChevronDownIcon,
+    ZonesIcon
 } from '@/icons/visionIcons';
 import {
     parseAnalysisReport,

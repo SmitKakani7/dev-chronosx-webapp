@@ -7,7 +7,6 @@ import AnalysisResultItem from '../AnalysisResultItem';
 import AiSnapDashboard from './AiSnapDashboard';
 import { DownloadIcon } from '@/icons/aiSnapIcons';
 import { useLanguage } from '@/context/LanguageContext';
-import { TranslateResponseButton } from '@/components/translateButton';
 import { useTradeSnapExport } from '../hooks/useTradeSnapExport';
 import styles from '../tradeSnap.module.scss';
 
@@ -31,7 +30,7 @@ export default function TradeSnapModals({
     const { language: appLanguage, t: ctxT } = useLanguage();
     const translateFn = t || ctxT;
     const activeLang = appLanguage || 'en';
-    const [translation, setTranslation] = useState(null);
+    const [translation, setTranslation] = useState({ text: '', lang: null, isTranslated: false });
 
     const tradeTextToTranslate = useMemo(() => {
         if (!selectedAnalysis) return '';
@@ -57,24 +56,16 @@ export default function TradeSnapModals({
                 title={translateFn('tradeSnap.aiSnapDashboard', 'AI Snap Technical Analysis Dashboard')}
                 description={translateFn('tradeSnap.aiSnapSub', 'State-of-the-art AI market diagnosis and trade signal setup')}
                 headerActions={
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <TranslateResponseButton
-                            text={tradeTextToTranslate}
-                            onTranslate={(translatedText, targetLang, isTranslated) => {
-                                setTranslation({ text: translatedText, lang: targetLang, isTranslated });
-                            }}
-                        />
-                        <button
-                            type="button"
-                            className={styles.modalDownloadBtn}
-                            onClick={handleDownloadModalPdf}
-                            disabled={isExporting}
-                            title="Download Complete AI Analysis Report (PDF)"
-                        >
-                            <DownloadIcon size={14} />
-                            <span>{isExporting ? translateFn('tradeSnap.exporting', 'Exporting...') : translateFn('tradeSnap.downloadPdf', 'Download PDF')}</span>
-                        </button>
-                    </div>
+                    <button
+                        type="button"
+                        className={styles.modalDownloadBtn}
+                        onClick={handleDownloadModalPdf}
+                        disabled={isExporting}
+                        title="Download Complete AI Analysis Report (PDF)"
+                    >
+                        <DownloadIcon size={14} />
+                        <span>{isExporting ? translateFn('tradeSnap.exporting', 'Exporting...') : translateFn('tradeSnap.downloadPdf', 'Download PDF')}</span>
+                    </button>
                 }
             >
                 {selectedAnalysis && (

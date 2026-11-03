@@ -6,16 +6,21 @@ import styles from './aiAssistant.module.scss';
 export default function AttachmentDraft({ attachment, onRemove, onPreview }) {
     if (!attachment) return null;
 
+    const imageUrl = typeof attachment === 'string' ? attachment : (attachment.url || attachment.dataUrl || '');
+    const imageName = typeof attachment === 'string' ? 'Attached screenshot' : (attachment.name || 'Attached screenshot');
+
+    if (!imageUrl) return null;
+
     return (
         <div className={styles.compactAttachmentWrapper}>
             <div
                 className={styles.compactAttachmentCard}
-                onClick={() => onPreview && onPreview(attachment)}
+                onClick={() => onPreview && onPreview({ url: imageUrl, name: imageName })}
                 title="Click to preview image"
             >
                 <img
-                    src={attachment.url}
-                    alt={attachment.name || 'Attached screenshot'}
+                    src={imageUrl}
+                    alt={imageName}
                     className={styles.compactAttachmentImg}
                 />
                 <div className={styles.previewHoverOverlay}>

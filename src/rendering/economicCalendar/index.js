@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import CommonSectionHeader from '@/components/CommonSectionHeader';
-import Loader from '@/components/loader';
 import styles from "./economicCalendar.module.scss";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
@@ -13,21 +12,57 @@ export default function EconomicCalendar() {
   const { t, language } = useLanguage();
   const { theme } = useTheme();
 
+  const isLight = theme === 'light' || (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'light');
+  const currentTheme = isLight ? 'light' : 'dark';
+
   useEffect(() => {
     if (!widgetContainerRef.current) return;
 
-    let isMounted = true;
     setIsLoading(true);
-
-    // Determine current theme from context or document attribute
-    const currentTheme = theme === 'light' || (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'light')
-      ? 'light'
-      : 'dark';
 
     // Clear and restore TradingView widget DOM structure
     widgetContainerRef.current.innerHTML = `
       <div class="tradingview-widget-container__widget" style="width: 100%; height: 720px;"></div>
     `;
+
+    const loadStartTime = Date.now();
+    let isMounted = true;
+    let loadTimer = null;
+    let safetyTimer = null;
+
+    const handleDoneLoading = (minDisplayMs = 2800) => {
+      if (!isMounted) return;
+      const elapsed = Date.now() - loadStartTime;
+      const remaining = Math.max(0, minDisplayMs - elapsed);
+      if (loadTimer) clearTimeout(loadTimer);
+      loadTimer = setTimeout(() => {
+        if (isMounted) setIsLoading(false);
+      }, remaining);
+    };
+
+    const handleTvMessage = (event) => {
+      try {
+        let data = event.data;
+        if (typeof data === 'string') {
+          try { data = JSON.parse(data); } catch (_) {}
+        }
+        if (data && (
+          data.name === 'tv-widget-load' ||
+          data.name === 'tv-widget-ready' ||
+          data.event === 'tv-widget-load' ||
+          data.event === 'ready' ||
+          (data.source === 'tradingview' && data.event === 'load')
+        )) {
+          handleDoneLoading(2800);
+        }
+      } catch (_) {}
+    };
+
+    window.addEventListener('message', handleTvMessage);
+
+    safetyTimer = setTimeout(() => {
+      if (isMounted) setIsLoading(false);
+    }, 3800);
 
     const script = document.createElement("script");
     script.src = "https://s3.tradingview.com/external-embedding/embed-widget-events.js";
@@ -45,38 +80,16 @@ export default function EconomicCalendar() {
 
     widgetContainerRef.current.appendChild(script);
 
-    // Watch for TradingView iframe injection and listen for its load completion
-    let observer = null;
-    try {
-      observer = new MutationObserver(() => {
-        const iframe = widgetContainerRef.current?.querySelector('iframe');
-        if (iframe) {
-          iframe.addEventListener('load', () => {
-            // Give a short buffer for TradingView events bundle to paint
-            setTimeout(() => {
-              if (isMounted) setIsLoading(false);
-            }, 600);
-          }, { once: true });
-          observer.disconnect();
-        }
-      });
-      observer.observe(widgetContainerRef.current, { childList: true, subtree: true });
-    } catch (_) {}
-
-    // Fallback timer: ensure overlay always dismisses cleanly
-    const safetyTimer = setTimeout(() => {
-      if (isMounted) setIsLoading(false);
-    }, 2200);
-
     return () => {
       isMounted = false;
-      clearTimeout(safetyTimer);
-      if (observer) observer.disconnect();
+      window.removeEventListener('message', handleTvMessage);
+      if (loadTimer) clearTimeout(loadTimer);
+      if (safetyTimer) clearTimeout(safetyTimer);
       if (widgetContainerRef.current) {
         widgetContainerRef.current.innerHTML = "";
       }
     };
-  }, [language, theme]);
+  }, [language, theme, currentTheme]);
 
   return (
     <section className={styles.economicCalendar}>
@@ -97,45 +110,36 @@ export default function EconomicCalendar() {
       />
 
       <div className={styles.widgetCard}>
-        {/* Branded ChronosX Calendar Loader Overlay */}
-        <div className={`${styles.loaderOverlay} ${!isLoading ? styles.loaderHidden : ''}`} aria-hidden={!isLoading}>
-          <div className={styles.loaderCenterContent}>
-            <Loader size="xl" />
-            <div className={styles.loaderStatusText}>
-              <span className={styles.loaderMainTitle}>
-                {t('economicCalendar.syncingEvents', 'Synchronizing Macroeconomic Events')}
+        {/* TraderMaster Branded Macro Event Calendar Loader */}
+        <div
+          className={`${styles.calendarLoaderOverlay} ${isLight ? styles.loaderLight : ''} ${!isLoading ? styles.loaderHidden : ''}`}
+          aria-hidden={!isLoading}
+        >
+          <div className={styles.loaderPulseAura} />
+          <div className={styles.loaderSpinnerWrap}>
+            <div className={styles.loaderRingOuter} />
+            <div className={styles.loaderRing} />
+            <div className={styles.loaderRingInner} />
+            <div className={styles.loaderCenterDot} />
+          </div>
+          <div className={styles.loaderMeta}>
+            <span className={styles.loaderText}>
+              Loading Economic Calendar
+              <span className={styles.loaderDots}>
+                <span />
+                <span />
+                <span />
               </span>
-              <span className={styles.loaderSubtitle}>
-                {t('economicCalendar.syncingSubtitle', 'Connecting to global central bank feeds and real-time market releases...')}
-              </span>
-            </div>
-            {/* High-tech pulsing macro event indicator skeleton */}
-            <div className={styles.calendarSkeletonPreview}>
-              <div className={styles.skeletonRow}>
-                <div className={styles.skeletonPill} style={{ width: '64px' }} />
-                <div className={styles.skeletonBar} style={{ width: '45%' }} />
-                <div className={styles.skeletonBadge} style={{ width: '70px' }} />
-                <div className={styles.skeletonValue} style={{ width: '50px' }} />
-              </div>
-              <div className={styles.skeletonRow}>
-                <div className={styles.skeletonPill} style={{ width: '64px' }} />
-                <div className={styles.skeletonBar} style={{ width: '60%' }} />
-                <div className={styles.skeletonBadge} style={{ width: '70px' }} />
-                <div className={styles.skeletonValue} style={{ width: '50px' }} />
-              </div>
-              <div className={styles.skeletonRow}>
-                <div className={styles.skeletonPill} style={{ width: '64px' }} />
-                <div className={styles.skeletonBar} style={{ width: '38%' }} />
-                <div className={styles.skeletonBadge} style={{ width: '70px' }} />
-                <div className={styles.skeletonValue} style={{ width: '50px' }} />
-              </div>
-            </div>
+            </span>
+            <span className={styles.loaderSubtext}>
+              Synchronizing global macroeconomic releases
+            </span>
           </div>
         </div>
 
         <div className="tradingview-widget-container" ref={widgetContainerRef}>
           <div className="tradingview-widget-container__widget" />
-          <div className="tradingview-widget-copyright">
+          <div className="tradingview-widget-copyright" style={{ display: 'none' }}>
             <a href="https://www.tradingview.com/economic-calendar/" rel="noopener nofollow" target="_blank">
               Economic Calendar by TradingView
             </a>

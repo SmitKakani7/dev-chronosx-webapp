@@ -14,7 +14,6 @@ import { WarningIcon, ChatIcon, AnalyticsIcon, DownloadIcon } from '@/icons/visi
 import { formatTechnicalProse, isTechnicalJsonPayload } from '@/utils/formatTechnicalProse';
 import { exportAssistantMessageToPdf } from '../utils/exportAssistantPdf';
 import { InteractiveErrorBubble, InteractiveErrorModal, categorizeChatError } from '@/components/interactiveError';
-import { TranslateResponseButton, TRANSLATE_OPTIONS } from '@/components/translateButton';
 import { useLanguage } from '@/context/LanguageContext';
 import { translateResponseText } from '@/lib/translateService';
 import { ensureWidgetsRetained } from '@/utils/translateHelpers';
@@ -293,28 +292,6 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                         <DownloadIcon size={14} />
                                                         <span style={{ color: '#FFFFFF' }}>Download Full Report (PDF)</span>
                                                     </button>
-                                                    <TranslateResponseButton
-                                                        originalText={originalVisionText}
-                                                        isTranslated={visionTranslation?.isTranslated}
-                                                        activeLang={visionTranslation?.lang}
-                                                        onTranslationStart={(targetCode) => {
-                                                            const key = msg.id || `msg_${index}`;
-                                                            setMessageTranslations((prev) => ({
-                                                                ...prev,
-                                                                [key]: { ...(prev[key] || {}), isTranslating: true, targetLang: targetCode }
-                                                            }));
-                                                        }}
-                                                        onTranslated={(translatedText, langCode, isTranslated, userReverted) => {
-                                                            handleMessageTranslated(msg.id || `msg_${index}`, translatedText, langCode, isTranslated, userReverted);
-                                                        }}
-                                                        onTranslationError={() => {
-                                                            const key = msg.id || `msg_${index}`;
-                                                            setMessageTranslations((prev) => ({
-                                                                ...prev,
-                                                                [key]: { ...(prev[key] || {}), isTranslating: false }
-                                                            }));
-                                                        }}
-                                                    />
                                                 </div>
                                             </>
                                         );
@@ -399,26 +376,6 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                 <DownloadIcon size={15} />
                                                                 <span style={{ color: '#FFFFFF' }}>{t ? t('aiAssistant.downloadFullReportPdf', 'Download Full Report (PDF)') : 'Download Full Report (PDF)'}</span>
                                                             </button>
-                                                            <TranslateResponseButton
-                                                                originalText={msg.fullReport}
-                                                                isTranslated={currentTranslation?.isTranslated}
-                                                                activeLang={currentTranslation?.lang}
-                                                                onTranslationStart={(targetCode) => {
-                                                                    setMessageTranslations((prev) => ({
-                                                                        ...prev,
-                                                                        [currentMsgKey]: { ...(prev[currentMsgKey] || {}), isTranslating: true, targetLang: targetCode }
-                                                                    }));
-                                                                }}
-                                                                onTranslated={(translatedText, langCode, isTranslated, userReverted) => {
-                                                                    handleMessageTranslated(currentMsgKey, translatedText, langCode, isTranslated, userReverted);
-                                                                }}
-                                                                onTranslationError={() => {
-                                                                    setMessageTranslations((prev) => ({
-                                                                        ...prev,
-                                                                        [currentMsgKey]: { ...(prev[currentMsgKey] || {}), isTranslating: false }
-                                                                    }));
-                                                                }}
-                                                            />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -457,26 +414,6 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                 <DownloadIcon size={13} />
                                                                 <span style={{ color: '#FFFFFF' }}>{t ? t('aiAssistant.downloadReportPdf', 'Download Report (PDF)') : 'Download Report (PDF)'}</span>
                                                             </button>
-                                                            <TranslateResponseButton
-                                                                originalText={baseDisplayContent}
-                                                                isTranslated={currentTranslation?.isTranslated}
-                                                                activeLang={currentTranslation?.lang}
-                                                                onTranslationStart={(targetCode) => {
-                                                                    setMessageTranslations((prev) => ({
-                                                                        ...prev,
-                                                                        [currentMsgKey]: { ...(prev[currentMsgKey] || {}), isTranslating: true, targetLang: targetCode }
-                                                                    }));
-                                                                }}
-                                                                onTranslated={(translatedText, langCode, isTranslated, userReverted) => {
-                                                                    handleMessageTranslated(currentMsgKey, translatedText, langCode, isTranslated, userReverted);
-                                                                }}
-                                                                onTranslationError={() => {
-                                                                    setMessageTranslations((prev) => ({
-                                                                        ...prev,
-                                                                        [currentMsgKey]: { ...(prev[currentMsgKey] || {}), isTranslating: false }
-                                                                    }));
-                                                                }}
-                                                            />
                                                         </div>
                                                     )}
                                                 </>

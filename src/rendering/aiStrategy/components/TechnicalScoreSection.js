@@ -6,7 +6,6 @@ import { useTheme } from '@/context/ThemeContext';
 import styles from '../aiStrategy.module.scss';
 import SpeedometerGauge from './SpeedometerGauge';
 import { IndicatorIcon, getScoreColor } from '@/icons/analysisIcons';
-import { TranslateResponseButton } from '@/components/translateButton';
 
 export default function TechnicalScoreSection({
     technicalScore = {},
@@ -43,21 +42,9 @@ export default function TechnicalScoreSection({
                     <div className={styles.titleIconPulse} style={{ backgroundColor: scoreColor }} />
                     <span className={styles.headerMainTitle} style={{ color: isLight ? '#0F172A' : '#FFFFFF' }}>{t('aiStrategy.technicalScore', 'TECHNICAL SCORE')}</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <TranslateResponseButton
-                        placement="bottom"
-                        align="right"
-                        originalText={summaryText}
-                        isTranslated={translation.isTranslated}
-                        activeLang={translation.lang}
-                        onTranslated={(translatedText, langCode, isTranslated) => {
-                            setTranslation({ text: translatedText, lang: langCode, isTranslated });
-                        }}
-                    />
-                    <div className={styles.headerConfidencePill}>
-                        <span className={styles.confLabel} style={{ color: isLight ? '#64748B' : 'rgba(255, 255, 255, 0.5)' }}>{t('aiStrategy.confidence', 'CONFIDENCE')}</span>
-                        <span className={styles.confValText} style={{ color: isLight ? '#047857' : '#10B981' }}>{technicalScore.confidence || '56%'}</span>
-                    </div>
+                <div className={styles.headerConfidencePill}>
+                    <span className={styles.confLabel} style={{ color: isLight ? '#64748B' : 'rgba(255, 255, 255, 0.5)' }}>{t('aiStrategy.confidence', 'CONFIDENCE')}</span>
+                    <span className={styles.confValText} style={{ color: isLight ? '#047857' : '#10B981' }}>{technicalScore.confidence || '56%'}</span>
                 </div>
             </div>
 

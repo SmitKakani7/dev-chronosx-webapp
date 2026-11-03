@@ -602,11 +602,21 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
                                 setSelectedPair('XAU/USD');
                                 return;
                             }
-                            const match = ALL_PAIRS.find(p => p.replace(/[^A-Z0-9]/g, '') === newSymbol.toUpperCase());
+                            const cleanNew = String(newSymbol).replace(/[^A-Z0-9]/g, '').toUpperCase();
+                            const match = ALL_PAIRS.find(p => p.replace(/[^A-Z0-9]/g, '').toUpperCase() === cleanNew);
                             setSelectedPair(match || newSymbol);
                         }}
                         onAttachScreenshot={(attachment) => {
-                            setAttachmentDraft(attachment);
+                            if (!attachment) return;
+                            if (typeof attachment === 'string') {
+                                setAttachmentDraft({
+                                    name: `${normalizeSymbol(selectedPair)}_chart.png`,
+                                    url: attachment,
+                                    type: 'image/png'
+                                });
+                            } else {
+                                setAttachmentDraft(attachment);
+                            }
                         }}
                     />
                 </div>

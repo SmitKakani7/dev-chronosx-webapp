@@ -15,9 +15,24 @@
     height: 100%;
     min-height: 0;
 
+    [data-theme='light'] &,
+    :global(html.light) &,
+    :global([data-theme='light']) & {
+        background: #FFFFFF;
+        border-color: #E2E8F0;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
     .chartPanelHeader {
         background: rgba(13, 14, 19, 0.95);
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+        [data-theme='light'] &,
+        :global(html.light) &,
+        :global([data-theme='light']) & {
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+        }
         padding: 12px 18px;
         display: flex;
         align-items: center;

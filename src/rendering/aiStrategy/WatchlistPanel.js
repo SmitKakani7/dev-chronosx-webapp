@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, memo } from 'react';
 import styles from './aiStrategy.module.scss';
 import { SearchIcon } from '@/icons/aiStrategyIcons';
 import { useLanguage } from '@/context/LanguageContext';
-import { unifiedSocket, cleanPairSymbol } from '@/lib/unifiedSocket';
+import { useTradingViewWatchlistQuotes } from '@/components/tradingView';
 
 const PAIRS = [
     "XAU/USD",
@@ -15,256 +15,41 @@ const PAIRS = [
     "USD/CAD"
 ];
 
-function getBidAskPrices(candle, symbol) {
-    if (!candle || candle.close === undefined || candle.close === null) {
-        return { bid: '-', ask: '-' };
+function formatPairPrice(price, symbol) {
+    if (price === undefined || price === null || isNaN(price)) return '-';
+    const num = Number(price);
+    const symUpper = (symbol || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (symUpper.includes('XAU') || symUpper.includes('GOLD')) {
+        return num.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
     }
-    const close = Number(candle.close);
-    if (isNaN(close)) return { bid: '-', ask: '-' };
-
-    if (candle.bid !== undefined && candle.bid !== null && !isNaN(candle.bid)) {
-        const bidNum = Number(candle.bid);
-        const askNum = candle.ask !== undefined && candle.ask !== null && !isNaN(candle.ask) ? Number(candle.ask) : bidNum;
-        const decimals = bidNum < 10 ? 5 : (bidNum < 1000 ? 3 : 2);
-        return {
-            bid: bidNum.toFixed(decimals),
-            ask: askNum.toFixed(decimals)
-        };
+    if (symUpper.endsWith('JPY')) {
+        return num.toFixed(3);
     }
-
-    const symUpper = (symbol || '').toUpperCase().replace('/', '').replace(' ', '');
-    let spread = 0.00001;
-    let decimals = 5;
-
-    if (symUpper === 'EURUSD') {
-        spread = 0.00001;
-        decimals = 5;
-    } else if (symUpper === 'GBPUSD') {
-        spread = 0.00004;
-        decimals = 5;
-    } else if (symUpper.endsWith('JPY')) {
-        spread = 0.003;
-        decimals = 3;
-    } else if (symUpper.includes('XAU') || symUpper.includes('GOLD')) {
-        spread = 0.25;
-        decimals = 2;
-    } else if (symUpper.includes('BTC')) {
-        spread = 5.00;
-        decimals = 2;
-    } else if (symUpper.includes('NIFTY')) {
-        spread = 0.05;
-        decimals = 2;
-    } else if (symUpper.length === 6) {
-        spread = 0.00002;
-        decimals = 5;
-    } else {
-        spread = 0.01;
-        decimals = 2;
+    if (symUpper === 'EURUSD' || symUpper === 'GBPUSD' || symUpper === 'USDCAD') {
+        return num.toFixed(5);
     }
-
-    const bid = close;
-    const ask = close + spread;
-
-    return {
-        bid: bid.toFixed(decimals),
-        ask: ask.toFixed(decimals)
-    };
+    return num < 10 ? num.toFixed(5) : num.toFixed(2);
 }
 
-function getInitialPairCandles(pair) {
-    const sym = cleanPairSymbol(pair);
-    const known = unifiedSocket.getKnownPrice(sym);
-    if (!known || isNaN(known) || Number(known) <= 0) return null;
-
-    const price = Number(known);
-    const nowSec = Math.floor(Date.now() / 1000);
-    const durations = ["5m", "15m", "1h", "1d"];
-    const map = {};
-    durations.forEach(tf => {
-        map[tf] = {
-            time: nowSec,
-            open: price,
-            high: price,
-            low: price,
-            close: price,
-            tick_volume: 100,
-            changePct: 0
-        };
-    });
-    return map;
-}
-
-// Separate component for watchlist list item
-const WatchlistItem = memo(({ pair, isActive, globalTimeframe, addLog, onClick, onPriceUpdate }) => {
-    const [liveData, setLiveData] = useState(() => getInitialPairCandles(pair));
-    const [wsStatus, setWsStatus] = useState('disconnected');
+// Watchlist item with real-time direct TradingView price quote
+const WatchlistItem = memo(({ pair, quote, isActive, onClick }) => {
     const [tickClass, setTickClass] = useState('normal');
-
-    const lastWsTickTime = useRef(0);
     const prevPriceRef = useRef(0);
 
-    // Unified WebSocket Subscription - real-time live ticks only
-    useEffect(() => {
-        const pairClean = cleanPairSymbol(pair);
-
-        if (isActive) {
-            unifiedSocket.switchSubscription({ symbol: pairClean, timeframe: globalTimeframe });
-        }
-
-        const unsubStatus = unifiedSocket.subscribeStatus((status) => {
-            setWsStatus(status);
-        });
-
-        const handlePriceObj = (priceObj) => {
-            if (!priceObj) return;
-            const newPrice = parseFloat(priceObj.price ?? priceObj.close ?? priceObj.last);
-            if (isNaN(newPrice) || newPrice <= 0) return;
-
-            lastWsTickTime.current = Date.now();
-
-            setLiveData((prev) => {
-                const durations = ["5m", "15m", "1h", "1d"];
-                const next = { ...(prev || {}) };
-                const nowSec = Math.floor(Date.now() / 1000);
-                const openVal = (priceObj.open !== undefined && !isNaN(priceObj.open)) ? parseFloat(priceObj.open) : newPrice;
-                const highVal = (priceObj.high !== undefined && !isNaN(priceObj.high)) ? parseFloat(priceObj.high) : newPrice;
-                const lowVal = (priceObj.low !== undefined && !isNaN(priceObj.low)) ? parseFloat(priceObj.low) : newPrice;
-                const bidVal = (priceObj.bid !== undefined && !isNaN(priceObj.bid)) ? parseFloat(priceObj.bid) : newPrice;
-                const askVal = (priceObj.ask !== undefined && !isNaN(priceObj.ask)) ? parseFloat(priceObj.ask) : newPrice;
-                const changePct = (priceObj.change_percent !== undefined && !isNaN(priceObj.change_percent))
-                    ? parseFloat(priceObj.change_percent)
-                    : (priceObj.changePercent !== undefined && !isNaN(priceObj.changePercent))
-                    ? parseFloat(priceObj.changePercent)
-                    : null;
-
-                durations.forEach((tf) => {
-                    const oldC = next[tf] || {
-                        time: nowSec,
-                        open: openVal,
-                        high: Math.max(openVal, highVal),
-                        low: Math.min(openVal, lowVal),
-                        close: newPrice,
-                        tick_volume: 0,
-                        bid: bidVal,
-                        ask: askVal,
-                        changePct: changePct
-                    };
-                    next[tf] = {
-                        ...oldC,
-                        close: newPrice,
-                        high: Math.max(oldC.high || newPrice, newPrice),
-                        low: Math.min(oldC.low || newPrice, newPrice),
-                        tick_volume: (oldC.tick_volume || 0) + 1,
-                        bid: bidVal !== undefined ? bidVal : oldC.bid,
-                        ask: askVal !== undefined ? askVal : oldC.ask,
-                        changePct: changePct !== null ? changePct : oldC.changePct
-                    };
-                });
-                return next;
-            });
-        };
-
-        const unsubPrice = unifiedSocket.subscribePrice(handlePriceObj, pairClean);
-
-        const onLivePriceCustom = (evt) => {
-            if (evt?.detail && cleanPairSymbol(evt.detail.symbol) === pairClean) {
-                handlePriceObj(evt.detail);
-            }
-        };
-
-        if (typeof window !== 'undefined') {
-            window.addEventListener('livePriceUpdate', onLivePriceCustom);
-        }
-
-        return () => {
-            unsubPrice();
-            unsubStatus();
-            if (typeof window !== 'undefined') {
-                window.removeEventListener('livePriceUpdate', onLivePriceCustom);
-            }
-        };
-    }, [pair, isActive, globalTimeframe]);
-
-    // Rollover active candle interval when timeframe advances
-    useEffect(() => {
-        const rolloverCheck = () => {
-            const now = Date.now();
-            setLiveData(prevData => {
-                if (!prevData) return prevData;
-
-                const nowSec = Math.floor(now / 1000);
-                const durations = { "5m": 300, "15m": 900, "1h": 3600, "1d": 86400 };
-                let hasChanges = false;
-                const nextData = { ...prevData };
-
-                for (const tf in durations) {
-                    const dur = durations[tf];
-                    const candle = nextData[tf];
-                    if (!candle) continue;
-
-                    const currentCandleStart = nowSec - (nowSec % dur);
-                    if (candle.time < currentCandleStart) {
-                        hasChanges = true;
-                        const lastClose = candle.close;
-                        nextData[tf] = {
-                            ...candle,
-                            time: currentCandleStart,
-                            open: lastClose,
-                            high: lastClose,
-                            low: lastClose,
-                            close: lastClose,
-                            tick_volume: 0
-                        };
-                    }
-                }
-                return hasChanges ? nextData : prevData;
-            });
-        };
-
-        const timer = setInterval(rolloverCheck, 1000);
-        return () => clearInterval(timer);
-    }, []);
-
-    // Flash animation on ticks
-    const candle = liveData ? liveData[globalTimeframe] : null;
-    const currentPrice = candle?.close || 0;
+    const price = quote?.price;
 
     useEffect(() => {
-        if (!currentPrice) return;
-        const prevPrice = prevPriceRef.current;
-        if (prevPrice > 0 && currentPrice !== prevPrice) {
-            setTickClass(currentPrice > prevPrice ? 'upTick' : 'downTick');
+        if (!price) return;
+        const prev = prevPriceRef.current;
+        if (prev > 0 && price !== prev) {
+            setTickClass(price > prev ? 'upTick' : 'downTick');
             const timer = setTimeout(() => setTickClass('normal'), 600);
             return () => clearTimeout(timer);
         }
-        prevPriceRef.current = currentPrice;
-    }, [currentPrice]);
+        prevPriceRef.current = price;
+    }, [price]);
 
-    useEffect(() => {
-        if (isActive && onPriceUpdate && candle) {
-            const parsedClose = Number(candle.close);
-            const parsedOpen = Number(candle.open);
-            const parsedHigh = Number(candle.high);
-            const parsedLow = Number(candle.low);
-            const parsedChangePct = candle.changePct !== undefined && candle.changePct !== null
-                ? Number(candle.changePct)
-                : (parsedOpen > 0 ? ((parsedClose - parsedOpen) / parsedOpen) * 100 : 0);
-
-            onPriceUpdate({
-                symbol: pair,
-                price: parsedClose,
-                open: parsedOpen,
-                high: parsedHigh,
-                low: parsedLow,
-                close: parsedClose,
-                change: parsedClose - parsedOpen,
-                changePct: parsedChangePct
-            });
-        }
-    }, [isActive, onPriceUpdate, candle, pair]);
-
-    // Render skeleton until real WebSocket data arrives for this pair
-    if (!candle) {
+    if (!quote || quote.price === undefined || quote.price === null) {
         return (
             <div
                 onClick={onClick}
@@ -281,32 +66,15 @@ const WatchlistItem = memo(({ pair, isActive, globalTimeframe, addLog, onClick, 
         );
     }
 
-    const changePct = candle.changePct !== undefined && candle.changePct !== null
-        ? Number(candle.changePct)
-        : (candle.open > 0 ? ((candle.close - candle.open) / candle.open) * 100 : 0);
-    const isPositive = changePct >= 0;
+    const changePct = Number(quote.changePercent || 0);
     const isNegative = changePct < 0;
+    const isPositive = changePct >= 0;
 
-    const { bid, ask } = getBidAskPrices(candle, pair);
-    const isNifty = pair.includes('NIFTY');
+    const formattedPrice = formatPairPrice(quote.price, pair);
 
-    const pctClass = isNifty 
-        ? styles.pctRef 
-        : isNegative 
-        ? styles.pctDown 
-        : styles.pctUp;
-
-    const priceClass = isNifty
-        ? styles.priceRef
-        : isNegative
-        ? styles.priceDown
-        : styles.priceUp;
-
-    const rowToneClass = isNifty
-        ? styles.rowNeutral
-        : isNegative
-        ? styles.rowBearish
-        : styles.rowBullish;
+    const pctClass = isNegative ? styles.pctDown : styles.pctUp;
+    const priceClass = isNegative ? styles.priceDown : styles.priceUp;
+    const rowToneClass = isNegative ? styles.rowBearish : styles.rowBullish;
 
     return (
         <div
@@ -318,9 +86,9 @@ const WatchlistItem = memo(({ pair, isActive, globalTimeframe, addLog, onClick, 
             </div>
 
             <div className={styles.quoteItemRight}>
-                <span className={`${styles.quotePrice} ${priceClass}`}>{bid}</span>
+                <span className={`${styles.quotePrice} ${priceClass}`}>{formattedPrice}</span>
                 <span className={`${styles.quoteChangePct} ${pctClass}`}>
-                    {isNifty ? 'REF' : `${isPositive ? '+' : ''}${changePct.toFixed(2)}%`}
+                    {`${isPositive ? '+' : ''}${changePct.toFixed(2)}%`}
                 </span>
             </div>
         </div>
@@ -332,61 +100,25 @@ WatchlistItem.displayName = 'WatchlistItem';
 export default function WatchlistPanel({ selectedSymbol, onSelectSymbol, globalTimeframe, addLog, activeAnalysis, onActivePriceUpdate }) {
     const { t } = useLanguage();
     const [searchQuery, setSearchQuery] = useState('');
-    const [wsStatus, setWsStatus] = useState(unifiedSocket.getStatus());
+    const { quotes } = useTradingViewWatchlistQuotes({ pollInterval: 800 });
 
-    // Listen to real-time socket connection & fallback status, and calibrate with live scanner
+    // Sync selected symbol's direct TradingView price to the strategy chart header and OHLC analysis
     useEffect(() => {
-        unifiedSocket.ensureConnected();
-
-        fetch('/api/v1/market/tickers')
-            .then(res => res.json())
-            .then(json => {
-                if (json?.success && json?.data) {
-                    const live = json.data;
-                    PAIRS.forEach(p => {
-                        const sym = cleanPairSymbol(p);
-                        const item = live[sym];
-                        if (item) {
-                            const raw = typeof item.rawPrice === 'number' ? item.rawPrice : parseFloat(String(item.price).replace(/,/g, ''));
-                            if (!isNaN(raw) && raw > 0) {
-                                // If market is closed on weekends, do not dispatch scanner events
-                                if (typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(sym)) {
-                                    return;
-                                }
-
-                                // Only broadcast if explicitly from MT5 backend or market is open
-                                if (sym.includes('XAU') || sym.includes('GOLD')) {
-                                    if (item.source !== 'mt5') return;
-                                }
-
-                                unifiedSocket.setKnownPrice(sym, raw);
-                                const chg = parseFloat(String(item.change || '0').replace('%', '')) || 0;
-                                if (typeof window !== 'undefined') {
-                                    window.dispatchEvent(new CustomEvent('livePriceUpdate', {
-                                        detail: {
-                                            symbol: sym,
-                                            price: raw,
-                                            bid: raw,
-                                            ask: raw,
-                                            last: raw,
-                                            change_percent: chg,
-                                            timestamp: Math.floor(Date.now() / 1000),
-                                            is_scanner_live: item.source !== 'mt5',
-                                            is_mt5_live: item.source === 'mt5'
-                                        }
-                                    }));
-                                }
-                            }
-                        }
-                    });
-                }
-            })
-            .catch(() => {});
-
-        return unifiedSocket.subscribeStatus((status) => {
-            setWsStatus(status);
-        });
-    }, []);
+        if (!selectedSymbol || !onActivePriceUpdate) return;
+        const q = quotes[selectedSymbol];
+        if (q && q.price) {
+            onActivePriceUpdate({
+                symbol: selectedSymbol,
+                price: q.price,
+                open: q.open,
+                high: q.high,
+                low: q.low,
+                close: q.price,
+                change: q.changeAbs,
+                changePct: q.changePercent
+            });
+        }
+    }, [selectedSymbol, quotes, onActivePriceUpdate]);
 
     const filteredPairs = PAIRS.filter(pair =>
         pair.toLowerCase().includes(searchQuery.toLowerCase())
@@ -406,18 +138,18 @@ export default function WatchlistPanel({ selectedSymbol, onSelectSymbol, globalT
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '5px',
-                        backgroundColor: wsStatus === 'connected' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(245, 158, 11, 0.12)',
-                        color: wsStatus === 'connected' ? '#10b981' : '#f59e0b',
-                        border: `1px solid ${wsStatus === 'connected' ? 'rgba(16, 185, 129, 0.25)' : 'rgba(245, 158, 11, 0.25)'}`
+                        backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                        color: '#10b981',
+                        border: '1px solid rgba(16, 185, 129, 0.25)'
                     }}>
                         <span style={{
                             width: '6px',
                             height: '6px',
                             borderRadius: '50%',
-                            backgroundColor: wsStatus === 'connected' ? '#10b981' : '#f59e0b',
-                            boxShadow: wsStatus === 'connected' ? '0 0 6px #10b981' : '0 0 6px #f59e0b'
+                            backgroundColor: '#10b981',
+                            boxShadow: '0 0 6px #10b981'
                         }} />
-                        {wsStatus === 'connected' ? 'Live Stream' : 'Live Backup (Reconnecting...)'}
+                        TradingView Live Feed
                     </span>
                 </div>
             </div>
@@ -459,11 +191,9 @@ export default function WatchlistPanel({ selectedSymbol, onSelectSymbol, globalT
                             <WatchlistItem
                                 key={pair}
                                 pair={pair}
+                                quote={quotes[pair]}
                                 isActive={isSelected}
-                                globalTimeframe={globalTimeframe}
-                                addLog={addLog}
                                 onClick={() => onSelectSymbol(pair)}
-                                onPriceUpdate={isSelected ? onActivePriceUpdate : null}
                             />
                         );
                     })
