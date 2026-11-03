@@ -2,7 +2,6 @@
 
 import React, { useMemo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-import { CopyIcon } from './AffiliateIcons';
 
 export function ReferralsTab({
     styles,
@@ -11,8 +10,7 @@ export function ReferralsTab({
     referralsLoading = false,
     referralsSearch = '',
     setReferralsSearch,
-    onPageChange,
-    handleCopyText
+    onPageChange
 }) {
     const referrals = referralsData?.referrals || [];
     const totalReferrals = referralsData?.total_referrals ?? referrals.length;
@@ -28,9 +26,9 @@ export function ReferralsTab({
         return referrals.filter((item) => {
             const fullName = `${item.first_name || ''} ${item.last_name || ''}`.toLowerCase();
             const email = (item.email || '').toLowerCase();
-            const userId = (item.user_id || '').toLowerCase();
             const plan = (item.plan_name || '').toLowerCase();
-            return fullName.includes(q) || email.includes(q) || userId.includes(q) || plan.includes(q);
+            const status = (item.plan_status || '').toLowerCase();
+            return fullName.includes(q) || email.includes(q) || plan.includes(q) || status.includes(q);
         });
     }, [referrals, referralsSearch]);
 
@@ -66,7 +64,7 @@ export function ReferralsTab({
                     <div className={styles.searchBar}>
                         <input
                             type="text"
-                            placeholder={t('affiliate.searchReferralsPlaceholder', 'Search by name, email, plan, or ID...')}
+                            placeholder={t('affiliate.searchReferralsPlaceholder', 'Search by name, email, or plan...')}
                             value={referralsSearch}
                             onChange={(e) => setReferralsSearch(e.target.value)}
                         />
@@ -79,7 +77,6 @@ export function ReferralsTab({
                     <thead>
                         <tr>
                             <th>{t('affiliate.thTraderUser', 'Trader / User')}</th>
-                            <th>{t('affiliate.thUserId', 'User ID')}</th>
                             <th>{t('affiliate.thJoinedDate', 'Joined Date')}</th>
                             <th>{t('affiliate.thSubscriptionPlan', 'Subscription Plan')}</th>
                             <th>{t('affiliate.thBrokerCredit', 'Broker Credit & Deposit')}</th>
@@ -98,7 +95,6 @@ export function ReferralsTab({
                                             </div>
                                         </div>
                                     </td>
-                                    <td><div className={styles.skeletonPulse} style={{ width: '100px', height: '18px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '90px', height: '18px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '85px', height: '22px', borderRadius: '99px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '80px', height: '18px' }} /></td>
@@ -110,6 +106,17 @@ export function ReferralsTab({
                                 const initial = (ref.first_name?.[0] || ref.email?.[0] || 'T').toUpperCase();
                                 const joinedDate = ref.joined_at ? new Date(ref.joined_at) : null;
 
+                                // Determine subscription plan status badge (Green if ACTIVE, Red if EXPIRED)
+                                const planStatusUpper = String(ref.plan_status || '').toUpperCase().trim();
+                                const isExpired = ['EXPIRE', 'EXPIRED', 'INACTIVE', 'CANCELLED', 'CANCELED', 'TERMINATED'].includes(planStatusUpper);
+                                const isActive = planStatusUpper === 'ACTIVE' || (!isExpired && ref.purchased_plan);
+
+                                const planBadgeClass = isExpired
+                                    ? `${styles.planBadge} ${styles.planExpired}`
+                                    : isActive
+                                    ? `${styles.planBadge} ${styles.planActive}`
+                                    : `${styles.planBadge} ${styles.planNone}`;
+
                                 return (
                                     <tr key={ref.user_id}>
                                         <td>
@@ -119,23 +126,6 @@ export function ReferralsTab({
                                                     <span className={styles.userName}>{fullName}</span>
                                                     <span className={styles.userEmail}>{ref.email || '—'}</span>
                                                 </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div className={styles.addressBox}>
-                                                <span className={styles.monoId}>
-                                                    {ref.user_id ? `${ref.user_id.slice(0, 8)}...${ref.user_id.slice(-6)}` : '—'}
-                                                </span>
-                                                {ref.user_id && (
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => handleCopyText(ref.user_id, 'User ID copied to clipboard!')}
-                                                        className={styles.miniCopyIconBtn}
-                                                        title="Copy User ID"
-                                                    >
-                                                        <CopyIcon />
-                                                    </button>
-                                                )}
                                             </div>
                                         </td>
                                         <td className={styles.dateCol}>
@@ -153,8 +143,8 @@ export function ReferralsTab({
                                         <td>
                                             {ref.purchased_plan ? (
                                                 <div style={{ display: 'inline-flex', flexDirection: 'column', gap: '3px' }}>
-                                                    <span className={`${styles.planBadge} ${styles.planActive}`}>
-                                                        {ref.plan_name || 'Active Plan'} {ref.plan_status ? `• ${ref.plan_status}` : ''}
+                                                    <span className={planBadgeClass}>
+                                                        {ref.plan_name || 'Plan'} {ref.plan_status ? `• ${ref.plan_status}` : ''}
                                                     </span>
                                                     {ref.plan_purchased_at && (
                                                         <span className={styles.timeSub} style={{ fontSize: '11px', margin: 0 }}>
@@ -189,7 +179,7 @@ export function ReferralsTab({
                             })
                         ) : (
                             <tr>
-                                <td colSpan={5} className={styles.emptyTableRow}>
+                                <td colSpan={4} className={styles.emptyTableRow}>
                                     {referralsSearch
                                         ? t('affiliate.noMatchingReferrals', 'No referrals matching your search.')
                                         : t('affiliate.noReferralsYet', 'No registered referrals yet. Share your referral link above to start earning!')}
@@ -235,4 +225,3 @@ export function ReferralsTab({
         </div>
     );
 }
-

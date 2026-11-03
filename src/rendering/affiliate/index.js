@@ -386,7 +386,20 @@ export default function AffiliatePage() {
                         </span>
                     </div>
 
-                    <div className={styles.kpiCard}>
+                    <div
+                        className={`${styles.kpiCard} ${styles.clickableKpiCard}`}
+                        onClick={() => {
+                            setActiveTab('referrals');
+                            loadReferrals(1);
+                            if (typeof document !== 'undefined') {
+                                const tabSec = document.getElementById('affiliateTabsSection');
+                                if (tabSec) tabSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }
+                        }}
+                        role="button"
+                        tabIndex={0}
+                        title="View Referrals"
+                    >
                         <div className={styles.kpiTop}>
                             <span className={styles.kpiLabel}>{t('affiliate.networkReferrals', 'Network Referrals')}</span>
                             <UsersGroupIcon />
@@ -433,7 +446,7 @@ export default function AffiliatePage() {
             </CommonSectionHeader>
 
             {/* 3. Navigation Tabs Bar */}
-            <div className={styles.tabNavContainer}>
+            <div id="affiliateTabsSection" className={styles.tabNavContainer}>
                 <div className={styles.tabNavRow}>
                     <button
                         type="button"
@@ -515,7 +528,6 @@ export default function AffiliatePage() {
                     t={t}
                     withdrawalsList={withdrawalsList}
                     setShowWithdrawModal={setShowWithdrawModal}
-                    handleCopyText={handleCopyText}
                     loading={loading}
                 />
             )}
@@ -530,7 +542,6 @@ export default function AffiliatePage() {
                     referralsSearch={referralsSearch}
                     setReferralsSearch={setReferralsSearch}
                     onPageChange={loadReferrals}
-                    handleCopyText={handleCopyText}
                 />
             )}
 
