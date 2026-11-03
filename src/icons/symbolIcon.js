@@ -351,8 +351,6 @@ export default function SymbolIcon({ symbol, size = 22, className = '' }) {
       {/* 1. Base Currency Flag Circle (e.g. European Flag at bottom-left) */}
       {renderBadgeContent(base, 14, 17.5, 11)}
 
-      {/* 2. Cutout separator ring */}
-      <circle cx="29.5" cy="13.5" r="12" fill="none" stroke="rgba(18, 20, 26, 0.95)" strokeWidth="2.2" />
 
       {/* 3. Quote Currency Flag Circle (e.g. USA Flag at top-right) */}
       {renderBadgeContent(quote, 29.5, 13.5, 11)}

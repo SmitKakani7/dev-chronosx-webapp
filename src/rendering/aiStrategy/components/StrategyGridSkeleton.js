@@ -11,9 +11,10 @@ export default function StrategyGridSkeleton({ count = 4 }) {
                     key={idx}
                     className={`${styles.pairCard} ${styles.strategySkeletonCard}`}
                 >
-                    {/* Header: Pair Full Name & Market (Left) + Price (Right) */}
+                    {/* Header: Asset + Pair Title (Left) + Price (Right) */}
                     <div className={styles.pairCardHead}>
                         <div className={styles.cardHeaderLeft}>
+                            <div className={`${styles.skeletonPulse} ${styles.stratSkelIcon}`} />
                             <div className={`${styles.skeletonPulse} ${styles.stratSkelTitle}`} />
                         </div>
                         <div className={styles.cardHeaderRight}>
@@ -21,31 +22,53 @@ export default function StrategyGridSkeleton({ count = 4 }) {
                         </div>
                     </div>
 
-                    {/* Body: Left Levels & Right Chart */}
+                    {/* Body: Left Metadata & Right Details */}
                     <div className={styles.cardBodyRow}>
-                        {/* Left Column: Quantitative Parameter Rows */}
-                        <div className={styles.leftLevelsColumn}>
-                            {Array.from({ length: 8 }).map((__, rIdx) => (
+                        {/* Left Column: 4 Parameter Rows + Risk Reward */}
+                        <div className={styles.leftMetaColumn}>
+                            {Array.from({ length: 4 }).map((__, rIdx) => (
                                 <div key={rIdx} className={styles.stratSkelParamRow}>
                                     <div className={`${styles.skeletonPulse} ${styles.stratSkelParamLabel}`} />
                                     <div className={`${styles.skeletonPulse} ${styles.stratSkelParamValue}`} />
                                 </div>
                             ))}
+                            <div className={styles.stratSkelSection} style={{ marginTop: '8px' }}>
+                                <div className={`${styles.skeletonPulse} ${styles.stratSkelSecHeader}`} />
+                                <div className={`${styles.skeletonPulse} ${styles.stratSkelBar}`} />
+                            </div>
                         </div>
 
                         {/* Vertical Separator Divider */}
                         <div className={styles.verticalSeparator} />
 
-                        {/* Right Column: Chart Shimmer Canvas */}
-                        <div className={styles.rightGraphColumn}>
-                            <div className={`${styles.skeletonPulse} ${styles.stratSkelChart}`} />
+                        {/* Right Column: Trade Levels & Market Context */}
+                        <div className={styles.rightDetailsColumn}>
+                            <div className={styles.stratSkelSection}>
+                                <div className={`${styles.skeletonPulse} ${styles.stratSkelSecHeader}`} />
+                                <div className={styles.stratSkelLevelsRow}>
+                                    <div className={`${styles.skeletonPulse} ${styles.stratSkelLevelCol}`} />
+                                    <div className={`${styles.skeletonPulse} ${styles.stratSkelLevelCol}`} />
+                                    <div className={`${styles.skeletonPulse} ${styles.stratSkelLevelCol}`} />
+                                </div>
+                            </div>
+                            <div className={styles.sectionDivider} />
+                            <div className={styles.stratSkelSection}>
+                                <div className={`${styles.skeletonPulse} ${styles.stratSkelSecHeader}`} />
+                                <div className={styles.stratSkelBadgesRow}>
+                                    <div className={`${styles.skeletonPulse} ${styles.stratSkelBadge}`} />
+                                    <div className={`${styles.skeletonPulse} ${styles.stratSkelBadge}`} />
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    {/* Footer: Tags (Left) + Button (Right) */}
-                    <div className={styles.pairCardFoot}>
+                    {/* Footer: Tags (Left) + Buttons (Right) */}
+                    <div className={styles.pairCardFooter}>
                         <div className={`${styles.skeletonPulse} ${styles.stratSkelTag}`} />
-                        <div className={`${styles.skeletonPulse} ${styles.stratSkelBtn}`} />
+                        <div className={styles.cardFooterActions}>
+                            <div className={`${styles.skeletonPulse} ${styles.stratSkelBtnSmall}`} />
+                            <div className={`${styles.skeletonPulse} ${styles.stratSkelBtn}`} />
+                        </div>
                     </div>
                 </div>
             ))}

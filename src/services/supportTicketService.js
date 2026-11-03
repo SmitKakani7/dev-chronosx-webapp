@@ -5,7 +5,7 @@
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'];
 
-const TICKETS_URL = `${(process.env.NEXT_PUBLIC_BACKEND_URL).replace(/\/+$/, '')}/api/v1/support/tickets`;
+const TICKETS_URL = `${(process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '')}/api/v1/support/tickets`;
 
 function parseApiError(data, fallback) {
     if (!data) return fallback;
