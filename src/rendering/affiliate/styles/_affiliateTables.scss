@@ -77,6 +77,56 @@ $danger: #F87171;
                 }
             }
 
+            .referralToolbarRight {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+
+            .referralStatsGroup {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+
+                .referralChip {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    background: rgba(255, 255, 255, 0.04);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    padding: 5px 12px;
+                    border-radius: 9999px;
+                    font-size: 12px;
+                    color: rgba(255, 255, 255, 0.65);
+
+                    strong {
+                        color: #FFFFFF;
+                        font-weight: 700;
+                    }
+
+                    &.chipSuccess {
+                        background: rgba(24, 201, 139, 0.1);
+                        border-color: rgba(24, 201, 139, 0.28);
+                        color: #18C98B;
+
+                        strong {
+                            color: #18C98B;
+                        }
+                    }
+
+                    &.chipActive {
+                        background: rgba(59, 130, 246, 0.1);
+                        border-color: rgba(59, 130, 246, 0.28);
+                        color: #60A5FA;
+
+                        strong {
+                            color: #93C5FD;
+                        }
+                    }
+                }
+            }
             .secondaryWithdrawBtn {
                 display: inline-flex;
                 align-items: center;
@@ -186,6 +236,87 @@ $danger: #F87171;
                         }
                     }
 
+                    .userCell {
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+
+                        .userAvatar {
+                            width: 34px;
+                            height: 34px;
+                            border-radius: 50%;
+                            background: linear-gradient(135deg, rgba(24, 201, 139, 0.25) 0%, rgba(16, 185, 129, 0.08) 100%);
+                            border: 1px solid rgba(24, 201, 139, 0.35);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            color: #18C98B;
+                            font-weight: 700;
+                            font-size: 13px;
+                            flex-shrink: 0;
+                        }
+
+                        .userInfo {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 2px;
+
+                            .userName {
+                                color: #FFFFFF;
+                                font-weight: 600;
+                                font-size: 13px;
+                            }
+
+                            .userEmail {
+                                color: rgba(255, 255, 255, 0.5);
+                                font-size: 11.5px;
+                            }
+                        }
+                    }
+
+                    .planBadge {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        padding: 3px 10px;
+                        border-radius: 9999px;
+                        font-size: 11px;
+                        font-weight: 700;
+
+                        &.planActive {
+                            background: rgba(24, 201, 139, 0.15);
+                            border: 1px solid rgba(24, 201, 139, 0.4);
+                            color: #18C98B;
+                        }
+
+                        &.planNone {
+                            background: rgba(255, 255, 255, 0.05);
+                            border: 1px solid rgba(255, 255, 255, 0.1);
+                            color: rgba(255, 255, 255, 0.45);
+                        }
+                    }
+
+                    .creditCol {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 2px;
+
+                        .creditAmount {
+                            font-weight: 700;
+                            color: #18C98B;
+                            font-size: 13px;
+                        }
+
+                        .creditAmountZero {
+                            color: rgba(255, 255, 255, 0.45);
+                            font-size: 13px;
+                        }
+
+                        .creditSub {
+                            font-size: 11px;
+                            color: rgba(255, 255, 255, 0.5);
+                        }
+                    }
                     .txLink {
                         display: inline-flex;
                         align-items: center;
@@ -239,6 +370,56 @@ $danger: #F87171;
                     padding: 36px 16px;
                     color: rgba(255, 255, 255, 0.45);
                     font-style: italic;
+                }
+            }
+        }
+
+        .tablePagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+            .paginationInfo {
+                font-size: 12.5px;
+                color: rgba(255, 255, 255, 0.55);
+            }
+
+            .paginationActions {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                .pageBtn {
+                    background: rgba(255, 255, 255, 0.05);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    color: #FFFFFF;
+                    border-radius: 8px;
+                    padding: 6px 14px;
+                    font-size: 12px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+
+                    &:hover:not(:disabled) {
+                        background: rgba(24, 201, 139, 0.15);
+                        border-color: rgba(24, 201, 139, 0.4);
+                        color: #18C98B;
+                    }
+
+                    &:disabled {
+                        opacity: 0.35;
+                        cursor: not-allowed;
+                    }
+                }
+
+                .pageIndicator {
+                    font-size: 12px;
+                    color: rgba(255, 255, 255, 0.7);
+                    padding: 0 6px;
                 }
             }
         }
@@ -397,6 +578,110 @@ $danger: #F87171;
                     strong {
                         color: #FFFFFF;
                     }
+                }
+            }
+        }
+    }
+
+    /* Referrals Light Mode Additions */
+    :global(html.light) &,
+    :global([data-theme='light']) & {
+        .referralStatsGroup .referralChip {
+            background: #F1F5F9;
+            border-color: #CBD5E1;
+            color: #475569;
+
+            strong {
+                color: #0F172A;
+            }
+
+            &.chipSuccess {
+                background: rgba(16, 185, 129, 0.1);
+                border-color: rgba(16, 185, 129, 0.3);
+                color: #047857;
+                strong {
+                    color: #047857;
+                }
+            }
+
+            &.chipActive {
+                background: rgba(59, 130, 246, 0.1);
+                border-color: rgba(59, 130, 246, 0.3);
+                color: #2563EB;
+                strong {
+                    color: #1D4ED8;
+                }
+            }
+        }
+
+        .userCell {
+            .userAvatar {
+                background: rgba(24, 201, 139, 0.15);
+                border-color: rgba(24, 201, 139, 0.4);
+                color: #047857;
+            }
+
+            .userInfo {
+                .userName {
+                    color: #0F172A;
+                }
+
+                .userEmail {
+                    color: #64748B;
+                }
+            }
+        }
+
+        .planBadge {
+            &.planActive {
+                background: rgba(24, 201, 139, 0.12);
+                border-color: rgba(24, 201, 139, 0.4);
+                color: #047857;
+            }
+
+            &.planNone {
+                background: #F1F5F9;
+                border-color: #CBD5E1;
+                color: #64748B;
+            }
+        }
+
+        .creditCol {
+            .creditAmount {
+                color: #047857;
+            }
+
+            .creditAmountZero {
+                color: #94A3B8;
+            }
+
+            .creditSub {
+                color: #64748B;
+            }
+        }
+
+        .tablePagination {
+            border-top-color: #E2E8F0;
+
+            .paginationInfo {
+                color: #64748B;
+            }
+
+            .paginationActions {
+                .pageBtn {
+                    background: #F8FAFC;
+                    border-color: #CBD5E1;
+                    color: #1E293B;
+
+                    &:hover:not(:disabled) {
+                        background: rgba(24, 201, 139, 0.1);
+                        border-color: #10B981;
+                        color: #047857;
+                    }
+                }
+
+                .pageIndicator {
+                    color: #475569;
                 }
             }
         }

@@ -4,8 +4,9 @@
  */
 
 const getApiBaseUrl = () => {
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_API_URL;
-    return `${backendUrl.replace(/\/+$/, '')}/api/v1`;
+    const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_API_URL).replace(/\/+$/, '');
+    if (!backendUrl) return '/api/v1';
+    return backendUrl.endsWith('/api/v1') ? backendUrl : `${backendUrl}/api/v1`;
 };
 
 const getAuthHeaders = () => {
@@ -47,6 +48,61 @@ const toNum = (val, def = 0) => {
 };
 
 export const affiliateService = {
+    /**
+     * Fetch paginated referrals list
+     * GET /api/v1/affiliate/referrals?page=1&limit=20
+     */
+    getReferralsList: async ({ page = 1, limit = 20 } = {}) => {
+        try {
+            const url = `${getApiBaseUrl()}/affiliate/referrals?page=${page}&limit=${limit}`;
+            const res = await fetch(url, {
+                method: 'GET',
+                headers: getAuthHeaders(),
+            });
+            const result = await handleResponse(res);
+            const dataObj = result?.data || result || {};
+            const referrals = Array.isArray(dataObj.referrals)
+                ? dataObj.referrals
+                : (Array.isArray(dataObj) ? dataObj : []);
+
+            return {
+                status: 'success',
+                page: toNum(dataObj.page, page),
+                limit: toNum(dataObj.limit, limit),
+                total_pages: toNum(dataObj.total_pages, Math.max(1, Math.ceil((dataObj.total_referrals || referrals.length || 1) / limit))),
+                total_referrals: toNum(dataObj.total_referrals, referrals.length),
+                total_purchased_plan: toNum(dataObj.total_purchased_plan, referrals.filter(r => r.purchased_plan).length),
+                total_added_broker_credit: toNum(dataObj.total_added_broker_credit, referrals.filter(r => r.added_broker_credit).length),
+                referrals: referrals.map((ref, idx) => ({
+                    user_id: ref.user_id || ref.id || `ref_${idx + 1}`,
+                    email: ref.email || '',
+                    first_name: ref.first_name || '',
+                    last_name: ref.last_name || '',
+                    joined_at: ref.joined_at || ref.created_at || '',
+                    purchased_plan: Boolean(ref.purchased_plan),
+                    plan_name: ref.plan_name || null,
+                    plan_status: ref.plan_status || null,
+                    plan_purchased_at: ref.plan_purchased_at || null,
+                    added_broker_credit: Boolean(ref.added_broker_credit),
+                    broker_deposit_amount: toNum(ref.broker_deposit_amount, 0)
+                }))
+            };
+        } catch (err) {
+            console.warn('[affiliateService] getReferralsList error:', err?.message);
+            return {
+                status: 'error',
+                message: err?.message || 'Failed to load referrals list',
+                page,
+                limit,
+                total_pages: 1,
+                total_referrals: 0,
+                total_purchased_plan: 0,
+                total_added_broker_credit: 0,
+                referrals: []
+            };
+        }
+    },
+
     /**
      * Fetch aggregate dashboard metrics, tier status, and referral links
      * GET /api/v1/affiliate/dashboard
