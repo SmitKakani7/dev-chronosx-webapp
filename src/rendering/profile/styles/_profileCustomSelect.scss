@@ -1,9 +1,20 @@
 /* ── Profile Custom Select Dropdown Styles ── */
 
+.customSelectWrapper,
 .customSelectContainer {
     position: relative;
     width: 100%;
     user-select: none;
+
+    &.open {
+        z-index: 1050;
+    }
+
+    &.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
 }
 
 .customSelectTrigger {

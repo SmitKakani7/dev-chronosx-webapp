@@ -154,6 +154,8 @@
     svg {
         width: 12px;
         height: 12px;
+        color: #064E3B;
+        stroke: #064E3B;
     }
 }
 
@@ -429,12 +431,13 @@
     }
 
     .arrowBtn {
-        background: #FFFFFF;
-        color: #064E3B;
+        background: #FFFFFF !important;
+        color: #064E3B !important;
 
-        svg {
-            color: #064E3B;
-            stroke: #064E3B;
+        svg,
+        path {
+            color: #064E3B !important;
+            stroke: #064E3B !important;
         }
     }
 
@@ -508,8 +511,14 @@
     }
 
     .arrowBtn {
-        background: #FFFFFF;
-        color: #064E3B;
+        background: #FFFFFF !important;
+        color: #064E3B !important;
+
+        svg,
+        path {
+            color: #064E3B !important;
+            stroke: #064E3B !important;
+        }
     }
 }
 

@@ -40,7 +40,7 @@ export default function ProfileCustomSelect({
 
         if (isOpen) {
             document.addEventListener('mousedown', handleClickOutside);
-            dropdownRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+            // Keep dropdown in place without page jump
         }
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
@@ -62,13 +62,13 @@ export default function ProfileCustomSelect({
 
     return (
         <div
-            className={`${styles.customSelectWrapper} ${className} ${disabled ? styles.disabled : ''}`}
+            className={`${styles.customSelectWrapper} ${styles.customSelectContainer} ${className} ${disabled ? styles.disabled : ''} ${isOpen ? styles.open : ''}`}
             ref={dropdownRef}
         >
             <button
                 type="button"
                 className={`${styles.customSelectTrigger} ${isOpen ? styles.open : ''}`}
-                onClick={() => !disabled && setIsOpen((prev) => !prev)}
+                onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (!disabled) setIsOpen((prev) => !prev); }}
                 aria-haspopup="listbox"
                 aria-expanded={isOpen}
                 disabled={disabled}
