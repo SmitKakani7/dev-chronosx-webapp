@@ -307,6 +307,7 @@ export const fxApi = {
                 timeframe: arg1.timeframe || '15m',
                 image_base64: arg1.image_base64 || null,
                 stream: arg1.stream ?? false,
+                ...(arg1.response_format ? { response_format: arg1.response_format } : {}),
                 ...(arg1.user_id ? { user_id: arg1.user_id } : {}),
                 ...(resolvedId ? { id: resolvedId } : {})
             };

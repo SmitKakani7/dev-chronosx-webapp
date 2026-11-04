@@ -8,6 +8,7 @@ import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
 import { parseChatMessage } from '@/utils/chatParser';
 import WelcomeActionView from './WelcomeActionView';
 import ClarificationOptionButtons from './ClarificationOptionButtons';
+import TradeSignalSetupCard from '@/rendering/tradeSnap/components/TradeSignalSetupCard';
 import RenderMarkdownWithWidgets from './MarkdownWidgetRenderer';
 import VisionAnalysisAccordions from './VisionAnalysisAccordions';
 import { WarningIcon, ChatIcon, AnalyticsIcon, DownloadIcon } from '@/icons/visionIcons';
@@ -430,9 +431,35 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </div>
                                             )}
 
-                                            {msg.response_format === "interactive_clarification" && (
-                                                <ClarificationOptionButtons onSelect={handleOptionClick} />
+                                            {msg.trade_decision && (
+                                                <div style={{ marginTop: 14 }}>
+                                                    <TradeSignalSetupCard tradeDecision={msg.trade_decision} />
+                                                </div>
                                             )}
+                                            {Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0 ? (
+                                                <div className={styles.ctaButtonsCluster}>
+                                                    {msg.cta_buttons.map((btn, bIdx) => {
+                                                        const isLabelTruncated = typeof btn.label === 'string' && (btn.label.endsWith('...') || btn.label.endsWith('…'));
+                                                        const isValueFull = typeof btn.value === 'string' && !btn.value.endsWith('...') && !btn.value.endsWith('…');
+                                                        const displayBtnText = (isLabelTruncated && isValueFull) ? btn.value : (btn.label || btn.value);
+                                                        return (
+                                                            <button
+                                                                key={bIdx}
+                                                                type="button"
+                                                                className={styles.ctaButtonPill}
+                                                                onClick={() => handleOptionClick(btn.value || btn.label)}
+                                                            >
+                                                                <span>{displayBtnText}</span>
+                                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                                                    <polyline points="9 18 15 12 9 6" />
+                                                                </svg>
+                                                            </button>
+                                                        );
+                                                    })}
+                                                </div>
+                                            ) : msg.response_format === "interactive_clarification" ? (
+                                                <ClarificationOptionButtons onSelect={handleOptionClick} />
+                                            ) : null}
                                         </div>
                                     );
                                 })()}

@@ -41,6 +41,11 @@ export const parseAssistantResponse = (raw) => {
     let response_format = (payload && typeof payload === 'object') ? (payload.response_format || payload.responseFormat || envelope?.response_format || null) : null;
     let disclaimer_header = parsed.disclaimerHeader || null;
     let disclaimer_footer = parsed.disclaimerFooter || null;
+    const cta_buttons = Array.isArray(payload?.cta_buttons) ? payload.cta_buttons : (Array.isArray(envelope?.cta_buttons) ? envelope.cta_buttons : []);
+    const short_response = payload?.short_response || payload?.shortResponse || envelope?.short_response || null;
+    const trade_decision = payload?.trade_decision || payload?.tradeDecision || envelope?.trade_decision || null;
+    const technical_analysis = payload?.technical_analysis || payload?.technicalAnalysis || envelope?.technical_analysis || null;
+    const query_type = payload?.query_type || payload?.queryType || envelope?.query_type || null;
 
     if (parsed.jsonData) {
         const isVision = Boolean(
@@ -120,6 +125,11 @@ export const parseAssistantResponse = (raw) => {
 
     return {
         shortContent: cleanShortContent,
+        short_response,
+        cta_buttons,
+        trade_decision,
+        technical_analysis,
+        query_type,
         fullReport: cleanFullReport,
         visualData,
         detected_pair,
@@ -136,6 +146,11 @@ export const parseAssistantResponse = (raw) => {
 };
 
 export const buildAssistantMessage = (parsed) => ({
+    cta_buttons: parsed.cta_buttons || [],
+    short_response: parsed.short_response || null,
+    trade_decision: parsed.trade_decision || null,
+    technical_analysis: parsed.technical_analysis || null,
+    query_type: parsed.query_type || null,
     role: 'assistant',
     content: parsed.shortContent,
     fullReport: parsed.fullReport,

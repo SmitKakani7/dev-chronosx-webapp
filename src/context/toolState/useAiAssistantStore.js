@@ -307,6 +307,7 @@ export function useCreateAiAssistantStore() {
                 ...(nextItem.cleanPair ? { pair: nextItem.cleanPair, timeframe: '15m' } : {}),
                 image_base64: nextItem.activeAttachment?.url || null,
                 stream: false,
+                ...(nextItem.responseFormat ? { response_format: nextItem.responseFormat } : {}),
                 ...(activeUid ? { user_id: activeUid } : {}),
                 ...(activeConvId ? { id: activeConvId } : {})
             };
@@ -435,12 +436,18 @@ export function useCreateAiAssistantStore() {
         setAttachmentDraft(null);
         setActiveAnalysisMode(null);
 
+        let responseFormat = undefined;
+        if (currentMode === 'deep') responseFormat = 'deep_analysis';
+        else if (currentMode === 'short') responseFormat = 'short';
+        else if (activeAttachment) responseFormat = 'deep_analysis';
+
         const queueItem = {
             msgId,
             userMsgText,
             cleanPair,
             activeAttachment: activeAttachment ? { ...activeAttachment } : null,
-            currentMode
+            currentMode,
+            responseFormat
         };
 
         messageQueueRef.current.push(queueItem);
