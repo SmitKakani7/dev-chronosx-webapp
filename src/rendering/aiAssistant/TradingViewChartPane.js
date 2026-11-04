@@ -330,7 +330,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
     const isChartLight = !isDark;
 
     return (
-        <div className={`${styles.chartPaneContainer} ${isChartLight ? styles.lightThemePane : ''}`} ref={containerRef} style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: '560px' }}>
+        <div className={`${styles.chartPaneContainer} ${isChartLight ? styles.lightThemePane : ''}`} ref={containerRef} style={{ display: 'flex', flexDirection: 'column', height: '100%', width: '100%', flex: 1, minHeight: 0 }}>
             {/* Clean Chart Header Controls Bar (Above Chart Canvas - No Overlap) */}
             <ChartHeaderControls
                 chartSymbol={chartSymbol}
@@ -352,7 +352,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
             />
 
             {/* 100% Unobstructed TradingView Real-Time Chart Area */}
-            <div className={styles.chartCanvasArea} style={{ position: 'relative', flex: 1, minHeight: '500px', height: '100%', width: '100%' }}>
+            <div className={styles.chartCanvasArea} style={{ position: 'relative', flex: 1, height: '100%', width: '100%', minHeight: 0, display: 'flex', flexDirection: 'column' }}>
                 <TradingViewChart
                     symbol={chartSymbol}
                     interval={currentTimeframe}
@@ -362,6 +362,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
                     hideLegend={false}
                     allowSymbolChange={false}
                     studies={activeStudies}
+                    style={{ flex: 1, height: '100%', width: '100%' }}
                 />
             </div>
         </div>

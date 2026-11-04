@@ -6,6 +6,7 @@ import styles from './signup.module.scss';
 import Input from '@/components/input';
 import PhoneInput from '@/components/phoneInput';
 import FirebasePhoneModal from '@/components/firebasePhoneModal';
+import EmailOtpVerification from '@/components/emailOtpVerification';
 import PointerGlow from '@/components/pointerGlow';
 import ContinueWithGoogle from '@/components/continueWithGoogle';
 import {
@@ -16,7 +17,8 @@ import {
     fetchUserOnboardingStatus,
     setOnboardingCompletedInSession,
     clearOnboardingInSession,
-    isUserOnboardingCompleted
+    isUserOnboardingCompleted,
+    persistAuthSession
 } from '@/lib/authSession';
 import { authApi, profileApi } from '@/lib/api';
 import { trackUserSignup } from '@/lib/gtag';
@@ -137,7 +139,6 @@ const Signup = () => {
     const [phoneNumber, setPhoneNumber] = useState('');
     const [phoneError, setPhoneError] = useState('');
     const [savingPhone, setSavingPhone] = useState(false);
-    const [showOtpModal, setShowOtpModal] = useState(false);
     const onboardingCompletedRef = React.useRef(null);
 
     const resolvePostAuthTarget = (preferredTarget = redirectTo) => {
@@ -185,7 +186,6 @@ const Signup = () => {
                     if (status.user && !isPhoneVerified) {
                         setPendingPhoneUserId(status.user.id || uid);
                         setPhoneNumber(status.user.phone_number || '');
-                        setShowOtpModal(true);
                         return;
                     }
 
@@ -222,8 +222,9 @@ const Signup = () => {
         try {
             const utm = getUtmParameters();
             const signupPayload = { ...form, ...utm };
-            await authApi.signup(signupPayload);
+            const res = await authApi.signup(signupPayload);
             trackUserSignup('email', { email: form.email, name: form.name });
+            toast.success(res?.message || 'Signup successful. Please check your email for a verification code.');
             setSuccess(true);
         } catch (err) {
             toast.dismiss();
@@ -233,39 +234,40 @@ const Signup = () => {
         }
     };
 
-    const handleSavePhoneNumber = async (e) => {
-        if (e) e.preventDefault();
+    const handleEmailOtpSuccess = async () => {
+        let uid = '';
+        const cleanEmail = (form.email || '').trim().toLowerCase();
+        const cleanPassword = form.password || '';
 
-        if (!phoneNumber) {
-            setPhoneError('Phone number is required.');
-            return;
+        if (cleanEmail && cleanPassword) {
+            try {
+                const loginRes = await authApi.login(cleanEmail, cleanPassword);
+                const sessionUser = persistAuthSession(loginRes);
+                uid = sessionUser?.id || getStoredUserId();
+            } catch (loginErr) {
+                console.warn('Auto-login after email OTP verification:', loginErr);
+            }
         }
 
-        if (!isValidPhoneNumber(phoneNumber)) {
-            setPhoneError('Please enter a valid phone number with country code.');
-            return;
-        }
+        const currentUid = uid || getStoredUserId();
+        const targetPhone = form.phone_number || phoneNumber;
 
-        const activeUid = pendingPhoneUserId || getStoredUserId();
-        if (!activeUid) {
-            toast.error('Session expired. Please log in again.');
-            clearAuthSession();
-            setPendingPhoneUserId('');
-            return;
-        }
+        // Exit email OTP screen
+        setSuccess(false);
 
-        setPhoneError('');
-        setShowOtpModal(true);
+        // Transition to inline mobile number verification in the side panel
+        setPendingPhoneUserId(currentUid || 'pending_user');
+        setPhoneNumber(targetPhone || '');
     };
 
-    const handleOtpSuccess = async () => {
-        setSavingPhone(true);
+    const handleOtpSuccess = async (verifiedPhoneNumber) => {
         const activeUid = pendingPhoneUserId || getStoredUserId();
+        const finalPhone = verifiedPhoneNumber || phoneNumber;
         try {
             let apiRes = null;
             try {
                 apiRes = await profileApi.updateProfile({
-                    phone_number: phoneNumber,
+                    phone_number: finalPhone,
                     is_phone_verified: true
                 });
             } catch (apiErr) {
@@ -277,7 +279,7 @@ const Signup = () => {
                     await supabase
                         .from('users')
                         .update({
-                            phone_number: phoneNumber,
+                            phone_number: finalPhone,
                             is_phone_verified: true
                         })
                         .eq('id', activeUid);
@@ -289,7 +291,7 @@ const Signup = () => {
             let isOnboardingDone = localStorage.getItem('has_completed_onboarding') === 'true';
             if (typeof window !== 'undefined') {
                 const parsed = JSON.parse(localStorage.getItem('user') || '{}');
-                parsed.phone_number = phoneNumber;
+                parsed.phone_number = finalPhone;
                 parsed.is_phone_verified = true;
                 if (parsed.onboarding_completed) isOnboardingDone = true;
                 localStorage.setItem('user', JSON.stringify(parsed));
@@ -309,50 +311,10 @@ const Signup = () => {
             }
         } catch (err) {
             console.error('Failed to save phone number after verification:', err);
-            const msg = String(err.message || '');
-            let userFriendlyMsg = 'Failed to save phone number.';
-            if (msg.includes('unique constraint') || msg.includes('duplicate key') || msg.includes('already exists') || msg.includes('already in use')) {
-                userFriendlyMsg = 'This phone number is already in use.';
-            } else if (msg) {
-                userFriendlyMsg = msg;
-            }
-            setPhoneError(userFriendlyMsg);
-            toast.error(userFriendlyMsg);
-        } finally {
-            setSavingPhone(false);
-            setShowOtpModal(false);
         }
     };
 
-    if (success) {
-        return (
-            <div className={styles.signuppage}>
-                <div className={styles.ambientGlowTop} aria-hidden="true" />
-                <div className={styles.ambientGlowBottom} aria-hidden="true" />
-                <div className={styles.gridOverlay} aria-hidden="true" />
-
-                <div className={styles.authContainer}>
-                    <div className={styles.authCardSingle}>
-                        <div className={styles.logoWrapper}>
-                            <Link href="/" className={styles.logoLink} title="ChronosX Home">
-                                <img src={Logo} alt="ChronosX Logo" className={styles.logoImg} />
-                            </Link>
-                        </div>
-                        <div className={styles.text}>
-                            <h2>{t('auth.checkEmail', 'Check your email')}</h2>
-                            <p>{t('auth.verificationSent', `We sent a verification link to ${form.email}. Click the link to activate your account.`)}</p>
-                            <p className={styles.note}>
-                                {t('auth.spamNote', "Note: If you don't find the email in your inbox, please check your spam folder.")}
-                            </p>
-                        </div>
-                        <div className={styles.accountText}>
-                            <p><Link href="/login">{t('auth.backToLogin', 'Back to Log in')}</Link></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        );
-    }
+    
 
     return (
         <div className={styles.signuppage}>
@@ -436,65 +398,34 @@ const Signup = () => {
                                 </Link>
                             </div>
 
-                            {pendingPhoneUserId ? (
-                                <>
-                                    <div className={styles.formHeader}>
-                                        <h1 className={styles.formTitle}>{t('auth.completeProfile', 'Complete Your Profile')}</h1>
-                                        <p className={styles.formSubtitle}>{t('auth.enterPhoneDesc', 'Please enter your phone number to continue.')}</p>
-                                    </div>
-                                    <form
-                                        method="post"
-                                        action="javascript:void(0);"
-                                        onSubmit={(e) => {
-                                            e.preventDefault();
-                                            handleSavePhoneNumber(e);
-                                        }}
-                                        noValidate
-                                    >
-                                        <div className={styles.spacingGrid}>
-                                            <PhoneInput
-                                                label={t('profile.phoneLabel', 'Phone Number')}
-                                                value={phoneNumber}
-                                                onChange={(val) => {
-                                                    setPhoneNumber(val || '');
-                                                    setPhoneError('');
-                                                }}
-                                                placeholder={t('profile.phoneLabel', 'Phone number')}
-                                                error={phoneError}
-                                                defaultCountry="AE"
-                                            />
-                                            <button
-                                                type="submit"
-                                                className={styles.submitBtn}
-                                                disabled={savingPhone}
-                                            >
-                                                {savingPhone ? t('auth.saving', 'Saving...') : t('auth.continue', 'Continue')}
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => {
-                                                    if (typeof window !== 'undefined') {
-                                                        sessionStorage.setItem('skipPhoneVerification', 'true');
-                                                        window.location.assign(resolvePostAuthTarget());
-                                                    }
-                                                }}
-                                                className={styles.skipBtn}
-                                            >
-                                                {t('auth.skipForNow', 'Skip for now')}
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => {
-                                                    clearAuthSession();
-                                                    window.location.assign('/');
-                                                }}
-                                                className={styles.backBtn}
-                                            >
-                                                {t('auth.backToHome', 'Back to Home')}
-                                            </button>
-                                        </div>
-                                    </form>
-                                </>
+                            {success ? (
+                                <EmailOtpVerification
+                                    email={form.email}
+                                    variant="inline"
+                                    onSuccess={handleEmailOtpSuccess}
+                                    onBack={() => setSuccess(false)}
+                                    backText={t('auth.backToSignUp', 'Back to Sign Up')}
+                                />
+                            ) : pendingPhoneUserId ? (
+                                <FirebasePhoneModal
+                                    isOpen={true}
+                                    variant="inline"
+                                    phoneNumber={phoneNumber || form.phone_number}
+                                    autoTriggerSend={false}
+                                    onClose={() => {
+                                        if (typeof window !== 'undefined') {
+                                            sessionStorage.setItem('skipPhoneVerification', 'true');
+                                            window.location.assign(resolvePostAuthTarget());
+                                        }
+                                    }}
+                                    onSkip={() => {
+                                        if (typeof window !== 'undefined') {
+                                            sessionStorage.setItem('skipPhoneVerification', 'true');
+                                            window.location.assign(resolvePostAuthTarget());
+                                        }
+                                    }}
+                                    onSuccess={handleOtpSuccess}
+                                />
                             ) : (
                                 <>
                                     <div className={styles.formHeader}>
@@ -636,26 +567,6 @@ const Signup = () => {
 
                 </div>
             </div>
-
-            <FirebasePhoneModal
-                isOpen={showOtpModal}
-                phoneNumber={phoneNumber}
-                onClose={() => {
-                    setShowOtpModal(false);
-                    if (typeof window !== 'undefined') {
-                        sessionStorage.setItem('skipPhoneVerification', 'true');
-                        window.location.assign(resolvePostAuthTarget());
-                    }
-                }}
-                onSkip={() => {
-                    setShowOtpModal(false);
-                    if (typeof window !== 'undefined') {
-                        sessionStorage.setItem('skipPhoneVerification', 'true');
-                        window.location.assign(resolvePostAuthTarget());
-                    }
-                }}
-                onSuccess={handleOtpSuccess}
-            />
         </div>
     );
 };

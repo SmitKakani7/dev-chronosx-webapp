@@ -10,6 +10,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { supabase } from '@/lib/supabaseClient';
 import { useLanguage } from '@/context/LanguageContext';
 import { getBidiProps } from '@/lib/bidi';
+import { getStoredUserId } from '@/lib/authSession';
 import { extractAvailableCredits, notifyCreditsUpdated, refreshCreditsFromServer } from '@/lib/credits';
 
 function parseCreditAmount(res) {
@@ -278,10 +279,7 @@ export default function NeweraCreditsModal({ userId, onClose, onSuccess }) {
     const logoSrc = theme === 'dark' ? '/assets/icons/Img1.svg' : '/assets/images/LightNewera.png';
 
     const handleLoginChange = (e) => {
-        const val = e.target.value.replace(/\D/g, '');
-        if (val.length <= 20) {
-            setLogin(val);
-        }
+        /* no-op */
     };
 
     // Phase 1 - Submit account connection

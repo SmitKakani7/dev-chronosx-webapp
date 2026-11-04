@@ -90,22 +90,14 @@ export async function exportDashboardPdf({ name, stats }) {
         doc.rect(0, 0, 210, 297, 'F');
 
         // Header: Embed Site Logo instead of plain text name
-        const { getPdfLogoDataUrl } = await import('@/lib/pdfLogoHelper');
-        const logoData = await getPdfLogoDataUrl(true);
+        const { getPdfLogoDataUrl, loadPdfLogoDataUrl } = await import('@/lib/pdfLogoHelper');
+        const logoData = (await loadPdfLogoDataUrl(true)) || getPdfLogoDataUrl(true);
         if (logoData) {
             try {
                 doc.addImage(logoData, 'PNG', 15, 12, 44, 11);
-            } catch (_) {
-                doc.setTextColor(24, 201, 139);
-                doc.setFontSize(22);
-                doc.setFont('helvetica', 'bold');
-                doc.text('CHRONOSX', 15, 20);
+            } catch (err) {
+                console.warn('[dashboardHelpers] Failed to render logo image:', err);
             }
-        } else {
-            doc.setTextColor(24, 201, 139);
-            doc.setFontSize(22);
-            doc.setFont('helvetica', 'bold');
-            doc.text('CHRONOSX', 15, 20);
         }
 
         doc.setTextColor(255, 255, 255);

@@ -597,13 +597,13 @@ export default function AdvisorChatView({
                                 latestAiMessage?.is_complete === true ||
                                 latestAiMessage?.ready_for_backtest === true ||
                                 latestAiMessage?.asking_for === 'none' ||
-                                resp?.complete === true ||
-                                resp?.json_fulfilled === true ||
-                                resp?.ready_for_backtest === true ||
-                                resp?.asking_for === 'none' ||
-                                (resp?.strategy && (
-                                    (Array.isArray(resp.strategy?.stock_name) && resp.strategy.stock_name.length > 0) ||
-                                    (Array.isArray(resp.strategy?.symbols) && resp.strategy.symbols.length > 0)
+                                latestAiMessage?.complete === true ||
+                                latestAiMessage?.json_fulfilled === true ||
+                                latestAiMessage?.ready_for_backtest === true ||
+                                latestAiMessage?.asking_for === 'none' ||
+                                (latestAiMessage?.strategy && (
+                                    (Array.isArray(latestAiMessage.strategy?.stock_name) && latestAiMessage.strategy.stock_name.length > 0) ||
+                                    (Array.isArray(latestAiMessage.strategy?.symbols) && latestAiMessage.strategy.symbols.length > 0)
                                 ))
                             );
                             if (isReadyStage || isOptionBoxDismissed || loading || !isLatestAiMessage || !isLatestAiStreamCompleted || latestAiMessage?.isError) {

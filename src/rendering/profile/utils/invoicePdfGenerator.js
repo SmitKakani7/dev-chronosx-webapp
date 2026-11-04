@@ -18,7 +18,7 @@ export function formatTransactionId(rawId, index = 1) {
     return `TXN-${String(index).padStart(7, '0')}`;
 }
 
-import { getPdfLogoDataUrl } from '@/lib/pdfLogoHelper';
+import { getPdfLogoDataUrl, loadPdfLogoDataUrl } from '@/lib/pdfLogoHelper';
 
 /**
  * Generates an executive, institutional PDF invoice for a transaction
@@ -67,23 +67,15 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFillColor(24, 201, 139);
         doc.rect(0, 0, 210, 5, 'F');
 
-        // Embed Logo if available
-        const logoData = await getPdfLogoDataUrl(false);
+        // Embed ChronosX Brand Logo (Guaranteed graphical logo without plain text font fallback)
+        const logoData = (await loadPdfLogoDataUrl(false)) || getPdfLogoDataUrl(false);
         if (logoData) {
             try {
-                // width: 44mm, height: 12mm
-                doc.addImage(logoData, 'PNG', 16, 14, 44, 12);
-            } catch (_) {
-                doc.setTextColor(24, 201, 139);
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(20);
-                doc.text('CHRONOSX', 16, 24);
+                // ChronosX aspect ratio ~ 3.97:1 (147x37) -> 44mm x 11.1mm
+                doc.addImage(logoData, 'PNG', 16, 13, 44, 11.1);
+            } catch (err) {
+                console.warn('[invoicePdfGenerator] ChronosX logo render warning:', err);
             }
-        } else {
-            doc.setTextColor(24, 201, 139);
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(22);
-            doc.text('CHRONOSX', 16, 24);
         }
 
         // Right Header: INVOICE title & Transaction ID

@@ -21,17 +21,45 @@
     border-radius: 0;
 }
 
-.tvContainer {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    flex: 1;
-    overflow: hidden;
+.chartWrapper {
+    flex: 1 1 100%;
 }
 
-.tvWidget {
-    width: 100%;
-    height: 100%;
+.marketOverviewWrapper {
+    flex: initial;
+}
+
+.tvContainer {
+    position: relative;
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 1 100% !important;
+    overflow: hidden;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+}
+
+.tvWidget,
+.tvContainer :global(.tradingview-widget-container__widget),
+.chartWrapper :global(.tradingview-widget-container__widget) {
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 1 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+}
+
+.tvContainer :global(iframe),
+.chartWrapper :global(iframe),
+.chartWrapper :global(iframe[id*="tradingview"]) {
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 1 100% !important;
+    min-height: 100% !important;
+    border: none !important;
+    display: block !important;
 }
 
 /* Hide TradingView copyright elements with high specificity without using !important */

@@ -75,6 +75,18 @@ export function normalizeLocale(str) {
  * @param {string} lang - Locale code
  * @returns {Promise<Object>}
  */
+const localeLoaders = {
+  en: () => import('./en.json'),
+  ar: () => import('./ar.json'),
+  ary: () => import('./ary.json'),
+  es: () => import('./es.json'),
+  ru: () => import('./ru.json'),
+  zh: () => import('./zh.json'),
+  vi: () => import('./vi.json'),
+  id: () => import('./id.json'),
+  fil: () => import('./fil.json'),
+};
+
 export async function loadLocaleData(lang) {
   if (!lang || lang === 'en' || translations[lang]) {
     return translations[lang] || translations.en;

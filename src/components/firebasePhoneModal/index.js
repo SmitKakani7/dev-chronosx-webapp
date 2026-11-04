@@ -27,7 +27,8 @@ export default function FirebasePhoneModal({
     onClose,
     onSkip,
     onSuccess,
-    autoTriggerSend = true,
+    autoTriggerSend = false,
+    variant = 'modal',
 }) {
     const { t } = useLanguage();
     const { theme } = useTheme();
@@ -273,34 +274,28 @@ export default function FirebasePhoneModal({
         }
     };
 
-    if (!isOpen) return null;
+        if (!isOpen) return null;
 
-    return (
-        <AnimatePresence>
-            <div className={styles.modalOverlay} data-theme={theme} onClick={handleClose}>
-                <div id="firebase-recaptcha-container"></div>
-                <motion.div
-                    className={styles.modalCard}
-                    data-theme={theme}
-                    initial={{ opacity: 0, scale: 0.92, y: 20 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.92, y: 20 }}
-                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    onClick={(e) => e.stopPropagation()}
-                >
+    const isInline = variant === 'inline';
+
+    const modalContent = (
+        <>
+            <div id="firebase-recaptcha-container"></div>
+            {!isInline && (
+                <>
                     <div className={styles.topGlowLayer} />
-
                     {(onClose || onSkip) && step !== 'success' && (
                         <button className={styles.closeBtn} onClick={handleClose} aria-label={t('common.close', 'Close')}>
                             ✕
                         </button>
                     )}
-
                     <div className={styles.brandLogoHeader}>
                         <img src={logoSrc} alt="ChronosX" className={styles.brandLogoImg} />
                     </div>
+                </>
+            )}
 
-                    {step === 'phone' && (
+            {step === 'phone' && (
                         <div className={styles.modalBody}>
                             <h3 className={styles.title}>{title || t('auth.completeProfile', 'Complete Your Profile')}</h3>
                             {subtitle ? (
@@ -483,6 +478,30 @@ export default function FirebasePhoneModal({
                             </p>
                         </div>
                     )}
+        </>
+    );
+
+    if (isInline) {
+        return (
+            <div className={styles.inlinePhoneWrapper} data-theme={theme}>
+                {modalContent}
+            </div>
+        );
+    }
+
+    return (
+        <AnimatePresence>
+            <div className={styles.modalOverlay} data-theme={theme} onClick={handleClose}>
+                <motion.div
+                    className={styles.modalCard}
+                    data-theme={theme}
+                    initial={{ opacity: 0, scale: 0.92, y: 20 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.92, y: 20 }}
+                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    onClick={(e) => e.stopPropagation()}
+                >
+                    {modalContent}
                 </motion.div>
             </div>
         </AnimatePresence>

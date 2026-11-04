@@ -222,6 +222,23 @@ export const authApi = {
     verifyEmail: (token) =>
         request(`/auth/verify-email?token=${encodeURIComponent(token)}`),
 
+    verifyOtp: (email, otp) =>
+        request('/auth/verify-otp', {
+            method: 'POST',
+            body: JSON.stringify({
+                email: (email || '').trim().toLowerCase(),
+                otp: String(otp || '').trim()
+            }),
+        }),
+
+    resendOtp: (email) =>
+        request('/auth/resend-otp', {
+            method: 'POST',
+            body: JSON.stringify({
+                email: (email || '').trim().toLowerCase()
+            }),
+        }),
+
     login: (email, password) =>
         request('/auth/login', {
             method: 'POST',
@@ -240,11 +257,18 @@ export const authApi = {
             body: JSON.stringify({ email }),
         }),
 
-    resetPassword: (token, new_password) =>
-        request('/auth/reset-password', {
+    resetPassword: (arg1, arg2) => {
+        let payload = {};
+        if (typeof arg1 === 'object' && arg1 !== null) {
+            payload = arg1;
+        } else {
+            payload = { token: arg1, new_password: arg2 };
+        }
+        return request('/auth/reset-password', {
             method: 'POST',
-            body: JSON.stringify({ token, new_password }),
-        }),
+            body: JSON.stringify(payload),
+        });
+    },
 
     googleLogin: (credential) => {
         const deviceId = getOrCreateDeviceId();

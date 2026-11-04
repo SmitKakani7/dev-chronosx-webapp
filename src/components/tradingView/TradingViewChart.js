@@ -115,6 +115,15 @@ function TradingViewChartComponent({
             hideCopyright();
             const iframe = container.querySelector('iframe');
             if (iframe) {
+                try {
+                    iframe.style.setProperty('height', '100%', 'important');
+                    iframe.style.setProperty('width', '100%', 'important');
+                    const widgetEl = container.querySelector('.tradingview-widget-container__widget');
+                    if (widgetEl) {
+                        widgetEl.style.setProperty('height', '100%', 'important');
+                        widgetEl.style.setProperty('width', '100%', 'important');
+                    }
+                } catch (_) {}
                 const handleIframeLoaded = () => {
                     // Keep branded loader on until TradingView completes WebGL candle painting
                     handleDoneLoading(3600);
@@ -240,6 +249,7 @@ function TradingViewChartComponent({
 
             <div className={`tradingview-widget-container ${styles.tvContainer}`} ref={containerRef} />
             <div className={`${styles.cornerMask} ${isLight ? styles.cornerMaskLight : ''}`} aria-hidden="true" />
+            <div className={`${styles.cornerMaskRight} ${isLight ? styles.cornerMaskRightLight : ''}`} aria-hidden="true" />
         </div>
     );
 }
