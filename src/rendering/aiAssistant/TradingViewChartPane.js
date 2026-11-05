@@ -5,6 +5,7 @@ import styles from './aiAssistant.module.scss';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { TradingViewChart } from '@/components/tradingView/TradingViewChart';
+import { toast } from '@/components/toast';
 import { fetchChartCandlesOnce, parseCandleTimestamp } from '@/lib/chartStore';
 import { getDefaultSymbolBasePrice } from './utils/indicatorCalculations';
 import ChartHeaderControls from './components/ChartHeaderControls';
@@ -127,8 +128,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
         setCameraDropdownOpen((prev) => !prev);
     };
 
-    // Screenshot & Export Handlers (Real Market Candles)
-    // Screenshot & Export Handlers: Authentic High-Definition TradingView Chart Capture
+    // Direct High-Definition TradingView Snapshot (100% instant, no browser permission prompt)
     const captureSvgSnapshot = async () => {
         try {
             // 1. Fetch real candles if not already in cache
@@ -150,11 +150,11 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
             const ctx = canvas.getContext('2d');
             if (!ctx) return null;
 
-            // TradingView Theme Colors (100% authentic TradingView palette)
-            const tvDarkBg = '#131722';
+            // Theme Colors: Black in Dark Mode, White in Light Mode
+            const tvDarkBg = '#000000';
             const tvLightBg = '#FFFFFF';
             const bg = isDark ? tvDarkBg : tvLightBg;
-            const textPrimary = isDark ? '#D1D4DC' : '#131722';
+            const textPrimary = isDark ? '#F1F5F9' : '#0F172A';
             const textSecondary = isDark ? '#787B86' : '#787B86';
             const gridColor = isDark ? 'rgba(42, 46, 57, 0.45)' : 'rgba(240, 243, 250, 0.8)';
             const borderCol = isDark ? '#2A2E39' : '#E0E3EB';
@@ -175,9 +175,9 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
 
             const { precision } = getSymbolPrecision(chartSymbol);
 
-            // Prepare candles: take up to 75 candles to look natural, dense and authentic
+            // Prepare candles: take up to 95 candles to look natural, dense and authentic
             let visibleCandles = (rawCandles && rawCandles.length > 0)
-                ? rawCandles.slice(-Math.min(75, rawCandles.length))
+                ? rawCandles.slice(-Math.min(95, rawCandles.length))
                 : [];
 
             if (!visibleCandles || visibleCandles.length === 0) {
@@ -185,7 +185,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
                 visibleCandles = [];
                 let curr = base;
                 const nowSec = Math.floor(Date.now() / 1000);
-                for (let i = 70; i >= 0; i--) {
+                for (let i = 90; i >= 0; i--) {
                     const ch = (Math.sin(i * 0.4) + (Math.random() - 0.49)) * (base * 0.002);
                     const o = curr;
                     const c = o + ch;
@@ -214,15 +214,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
 
             const yFromPrice = (p) => chartBottom - ((p - minPrice) / priceSpan) * (chartHeight - 80);
 
-            // 1. Subtle Background Symbol Watermark (identical to TradingView's faint watermark)
-            const cleanSym = (chartSymbol || 'XAUUSD').replace('/', '').toUpperCase();
-            ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.025)' : 'rgba(0, 0, 0, 0.02)';
-            ctx.font = 'bold 84px -apple-system, BlinkMacSystemFont, "Trebuchet MS", sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(`${cleanSym}, ${currentTimeframe.toUpperCase()}`, (chartLeft + chartRight) / 2, (chartTop + chartBottom) / 2);
-            ctx.textAlign = 'left';
-
-            // 2. Horizontal Dotted Grid Lines
+            // 1. Horizontal Dotted Grid Lines
             ctx.lineWidth = 1;
             const priceSteps = 8;
             for (let i = 0; i <= priceSteps; i++) {
@@ -431,6 +423,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
                 symbol: chartSymbol,
                 timeframe: currentTimeframe
             });
+            toast.success('Chart snapshot attached to chat!');
         }
         setCameraDropdownOpen(false);
     };
@@ -443,6 +436,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
             link.download = `${brand}_${activeSymbolClean}_${currentTimeframe}.png`;
             link.href = snap;
             link.click();
+            toast.success('Chart downloaded successfully!');
         }
         setCameraDropdownOpen(false);
     };
@@ -454,6 +448,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
                 const res = await fetch(snap);
                 const blob = await res.blob();
                 await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                toast.success('Chart screenshot copied to clipboard!');
             } catch (_) {}
         }
         setCameraDropdownOpen(false);

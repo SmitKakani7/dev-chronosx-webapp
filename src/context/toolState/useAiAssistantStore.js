@@ -343,8 +343,11 @@ export function useCreateAiAssistantStore() {
             }
 
             if (activeUid) {
-                syncCreditsAfterAction(activeUid);
-                notifyCreditsUpdated();
+                toast.success('10 credits have been deducted from your account.');
+                syncCreditsAfterAction(rawResp);
+                refreshCreditsFromServer(true);
+                setTimeout(() => refreshCreditsFromServer(true), 600);
+                setTimeout(() => refreshCreditsFromServer(true), 1500);
                 fetchChatHistory(activeUid).then((updatedList) => {
                     if (!currentConversationIdRef.current && Array.isArray(updatedList) && updatedList.length > 0) {
                         const topId = extractChatId(updatedList[0]);

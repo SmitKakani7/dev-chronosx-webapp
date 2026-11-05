@@ -167,7 +167,7 @@ function TradingViewChartComponent({
             style: '1',
             locale: 'en',
             enable_publishing: false,
-            backgroundColor: isLight ? '#FFFFFF' : '#08090C',
+            backgroundColor: isLight ? '#FFFFFF' : '#000000',
             gridColor: isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.04)',
             hide_top_toolbar: hideTopToolbar,
             hide_legend: hideLegend,
@@ -249,7 +249,6 @@ function TradingViewChartComponent({
 
             <div className={`tradingview-widget-container ${styles.tvContainer}`} ref={containerRef} />
             <div className={`${styles.cornerMask} ${isLight ? styles.cornerMaskLight : ''}`} aria-hidden="true" />
-            <div className={`${styles.cornerMaskRight} ${isLight ? styles.cornerMaskRightLight : ''}`} aria-hidden="true" />
         </div>
     );
 }
