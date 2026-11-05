@@ -86,11 +86,13 @@ const Topbar = ({ onMenuClick }) => {
     return t(tKey, defaultVal);
   })();
 
-  const fetchCredits = async (uid) => {
+  const fetchCredits = async (uid, force = false) => {
     if (!uid) return;
     try {
-      const res = await dashboardApi.getStats(uid);
-      setCredits(res?.data?.available_credits ?? 0);
+      const res = await dashboardApi.getStats(uid, '7D', force);
+      if (res?.data?.available_credits !== undefined && res?.data?.available_credits !== null) {
+        setCredits(res.data.available_credits);
+      }
     } catch (err) {
       if (!err?.message?.includes('Session expired')) { /* skip */ }
     }
@@ -154,11 +156,47 @@ const Topbar = ({ onMenuClick }) => {
       const next = e?.detail?.available_credits;
       if (next !== undefined && next !== null) {
         setCredits(next);
+      } else {
+        const uid = getStoredUserId();
+        if (uid) fetchCredits(uid, true);
       }
     };
     window.addEventListener(CREDITS_UPDATED_EVENT, onCreditsUpdated);
     return () => window.removeEventListener(CREDITS_UPDATED_EVENT, onCreditsUpdated);
   }, []);
+
+  // Realtime Supabase channel for instant database credit changes
+  useEffect(() => {
+    if (!userId) return;
+    let channel = null;
+    try {
+      const { supabase } = require('@/lib/supabaseClient');
+      if (supabase && typeof supabase.channel === 'function') {
+        channel = supabase
+          .channel(`user_credits_topbar_${userId}`)
+          .on(
+            'postgres_changes',
+            { event: 'UPDATE', schema: 'public', table: 'users', filter: `id=eq.${userId}` },
+            (payload) => {
+              const updatedCredits = payload?.new?.available_credits;
+              if (updatedCredits !== undefined && updatedCredits !== null) {
+                setCredits(updatedCredits);
+              }
+            }
+          )
+          .subscribe();
+      }
+    } catch (_) {}
+
+    return () => {
+      if (channel) {
+        try {
+          const { supabase } = require('@/lib/supabaseClient');
+          supabase?.removeChannel(channel);
+        } catch (_) {}
+      }
+    };
+  }, [userId]);
 
   const hasPlansPermission = checkPermissionInSet(visibleTabNames, 'subscription plans');
   const hasNotificationsPermission = !visibleTabNames || checkPermissionInSet(visibleTabNames, 'notifications');

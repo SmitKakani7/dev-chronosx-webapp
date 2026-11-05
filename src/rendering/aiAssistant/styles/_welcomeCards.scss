@@ -1,7 +1,7 @@
 .aiAssistant {
     :global(.dark) & {
         .chartPaneContainer {
-            background: #131722;
+            background: #000000;
             border-color: rgba(255, 255, 255, 0.1);
             box-shadow: none;
         }
@@ -43,7 +43,7 @@
         }
 
         .timeframeBar {
-            background: #131722;
+            background: #000000;
         }
 
         .tfBtn {

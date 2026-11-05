@@ -297,6 +297,7 @@ export default function TradeSnap() {
                     t('tradeSnap.analysisReadyNotification', 'AI Chart analysis complete! Trade setup generated.')
                 );
                 toast.success(t('tradeSnap.analysisSuccessToast', 'AI Chart analysis complete! Trade setup generated.'));
+                toast.success('15 credits have been deducted from your account.');
                 if (typeof window !== 'undefined') {
                     try { sessionStorage.removeItem('chronosx_tradesnap_active_job'); } catch (_) {}
                 }

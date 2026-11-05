@@ -5,6 +5,7 @@ import { isValidPhoneNumber } from 'libphonenumber-js/min';
 import 'react-phone-number-input/style.css';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from './phoneInput.module.scss';
+import { cleanPhoneValue, shouldBlockSpaceKey } from '@/utils/phoneUtils';
 
 /**
  * Custom Country Select Component with modern ChronosX dropdown UI
@@ -207,7 +208,8 @@ export default function PhoneInput({
 
     function handleChange(val) {
         if (internalError) setInternalError('');
-        onChange(val);
+        const cleaned = cleanPhoneValue(val, country);
+        onChange(cleaned);
     }
 
     function handleBlur() {
@@ -244,6 +246,12 @@ export default function PhoneInput({
                     countrySelectComponent={CustomCountrySelect}
                     numberInputProps={{
                         maxLength,
+                        onKeyDown: (e) => {
+                            if (shouldBlockSpaceKey(e, value, country)) return;
+                            if (numberInputProps?.onKeyDown) {
+                                numberInputProps.onKeyDown(e);
+                            }
+                        },
                         ...numberInputProps,
                     }}
                     {...rest}

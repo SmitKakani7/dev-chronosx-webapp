@@ -379,13 +379,13 @@
         background: rgba(10, 12, 18, 0.88);
 
         .imagePreviewCard {
-            background: #131722;
+            background: #000000;
             border-color: rgba(255, 255, 255, 0.15);
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
         }
 
         .imagePreviewHeader {
-            background: #1e222d;
+            background: #000000;
             border-bottom-color: rgba(255, 255, 255, 0.08);
 
             .titleGroup {
@@ -422,7 +422,7 @@
         }
 
         .imagePreviewBody {
-            background: #0D0E13;
+            background: #000000;
 
             .fullPreviewImg {
                 box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
@@ -432,7 +432,7 @@
     }
 
     .compactAttachmentCard {
-        background: #0f172a;
+        background: #000000;
         border: 1.5px solid rgba(148, 163, 184, 0.3);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 

@@ -19,10 +19,18 @@ export function extractAvailableCredits(payload) {
         payload?.data?.availableCredits,
         payload?.available_credits,
         payload?.availableCredits,
+        payload?.data?.credits_left,
+        payload?.credits_left,
+        payload?.data?.remaining_credits,
+        payload?.remaining_credits,
         payload?.data?.credits?.available,
         payload?.credits?.available,
         payload?.data?.user?.available_credits,
         payload?.user?.available_credits,
+        payload?.data?.user?.credits,
+        payload?.user?.credits,
+        typeof payload?.credits === 'number' ? payload.credits : null,
+        typeof payload?.data?.credits === 'number' ? payload.data.credits : null,
     ];
 
     for (const val of candidates) {
@@ -36,24 +44,43 @@ export function extractAvailableCredits(payload) {
 
 export function notifyCreditsUpdated(availableCredits) {
     if (typeof window === 'undefined') return;
-    if (availableCredits === undefined || availableCredits === null) return;
 
     window.dispatchEvent(
         new CustomEvent(CREDITS_UPDATED_EVENT, {
-            detail: { available_credits: availableCredits },
+            detail: {
+                available_credits: (availableCredits !== undefined && availableCredits !== null) ? availableCredits : null
+            },
         })
     );
 }
 
 /** Sync credits from dashboard stats (when response body has no credit field). */
-export async function refreshCreditsFromServer() {
+export async function refreshCreditsFromServer(forceRefresh = true) {
     const userId = getStoredUserId();
     if (!userId) return null;
 
     try {
         const { dashboardApi } = await import('@/lib/api');
-        const res = await dashboardApi.getStats(userId);
-        const credits = extractAvailableCredits(res) ?? res?.data?.available_credits ?? null;
+        const res = await dashboardApi.getStats(userId, '7D', forceRefresh);
+        let credits = extractAvailableCredits(res) ?? res?.data?.available_credits ?? null;
+
+        // Fallback: directly query Supabase users row for latest updated available_credits
+        if ((credits === null || credits === undefined) && typeof window !== 'undefined') {
+            try {
+                const { supabase } = await import('@/lib/supabaseClient');
+                if (supabase) {
+                    const { data } = await supabase
+                        .from('users')
+                        .select('available_credits')
+                        .eq('id', userId)
+                        .maybeSingle();
+                    if (data?.available_credits !== undefined && data?.available_credits !== null) {
+                        credits = Number(data.available_credits);
+                    }
+                }
+            } catch (_) {}
+        }
+
         if (credits !== null && credits !== undefined) {
             notifyCreditsUpdated(credits);
         }
@@ -70,5 +97,5 @@ export async function syncCreditsAfterAction(payload) {
         notifyCreditsUpdated(fromResponse);
         return fromResponse;
     }
-    return refreshCreditsFromServer();
+    return refreshCreditsFromServer(true);
 }

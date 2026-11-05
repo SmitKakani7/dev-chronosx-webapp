@@ -86,10 +86,10 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
     const textareaRef = useRef(null);
 
     // Quick Action Chip & Mode Tab Handlers
-    const handleGenerateFromImageClick = useCallback(() => {
+    const handleGenerateFromImageClick = useCallback(async () => {
         let draft = null;
         if (chartPaneRef.current) {
-            const dataUrl = chartPaneRef.current.getScreenshotDataUrl();
+            const dataUrl = await chartPaneRef.current.getScreenshotDataUrl();
             if (dataUrl) {
                 draft = {
                     name: `${normalizeSymbol(selectedPair)}_chart.png`,
