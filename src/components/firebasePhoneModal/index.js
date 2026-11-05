@@ -27,7 +27,7 @@ export default function FirebasePhoneModal({
     onClose,
     onSkip,
     onSuccess,
-    autoTriggerSend = false,
+    autoTriggerSend = true,
     variant = 'modal',
 }) {
     const { t } = useLanguage();

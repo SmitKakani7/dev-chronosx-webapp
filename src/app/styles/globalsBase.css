@@ -264,7 +264,11 @@ html.light .children-wrapper {
 
 .sidebar-wrapper {
   width: 250px;
-  position: relative;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  left: 0;
+  flex-shrink: 0;
   z-index: 1005;
   overflow: visible;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
