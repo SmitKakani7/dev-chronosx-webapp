@@ -593,6 +593,7 @@ export default function AffiliatePage() {
                     ledgerSearch={ledgerSearch}
                     setLedgerSearch={setLedgerSearch}
                     filteredLedger={filteredLedger}
+                    minTarget={Number(stats?.min_referrals_for_commission ?? 11)}
                     loading={loading}
                 />
             )}

@@ -91,61 +91,101 @@ $danger: #F87171;
         }
 
         .tierHeader {
-            .tierBadgeGroup .tierRate {
-                color: #0F172A;
+            .rateInfoLeft {
+                .rateLabel {
+                    color: #64748B;
+                }
+
+                .rateBigValue {
+                    color: #047857;
+                }
             }
 
-            .tierStatus {
-                color: #64748B;
+            .nextSlabNotice {
+                background: rgba(16, 185, 129, 0.1);
+                border: 1px solid rgba(16, 185, 129, 0.3);
+                color: #047857;
             }
         }
 
-        .tierProgressBlock {
-            .progressLabels {
-                color: #475569;
+        .eligibilityBanner {
+            background: #FFFBEB;
+            border: 1px solid rgba(245, 158, 11, 0.35);
 
-                strong {
-                    color: #047857;
+            .eligibilityTop {
+                color: #0F172A;
+
+                .eligibilityHeldBadge {
+                    background: rgba(245, 158, 11, 0.2);
+                    color: #B45309;
                 }
             }
 
             .progressBarTrack {
                 background: #E2E8F0;
-                border: none;
             }
 
-            .progressHint {
+            .eligibilityNote {
                 color: #475569;
-
-                strong {
-                    color: #0F172A;
-                }
             }
         }
 
-        .tierPerksGrid .perkCard {
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
-
-            .perkTitle {
-                color: #0F172A;
+        .slabSection {
+            .slabSectionHeader {
+                span {
+                    color: #0F172A;
+                }
             }
 
-            ul li {
-                color: #334155;
+            .slabTableWrap {
+                background: #F8FAFC;
+                border: 1px solid #E2E8F0;
+
+                .slabTable {
+                    th {
+                        color: #64748B;
+                        border-bottom: 1px solid #E2E8F0;
+                    }
+
+                    td {
+                        color: #0F172A;
+                        border-bottom: 1px solid #F1F5F9;
+                    }
+
+                    .activeSlabRow {
+                        background: rgba(24, 201, 139, 0.08);
+                    }
+
+                    .currentSlabBadge {
+                        background: #10B981;
+                        color: #FFFFFF;
+                    }
+
+                    .inactiveSlabText {
+                        color: #64748B;
+                    }
+                }
             }
+        }
+    }
 
-            &.currentPerk {
-                border: 1px solid rgba(24, 201, 139, 0.25);
-                background: rgba(24, 201, 139, 0.05);
-            }
+    .overviewGrid .faqCard {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
 
-            &.vipPerk {
-                border: 1px solid rgba(245, 158, 11, 0.25);
-                background: rgba(245, 158, 11, 0.05);
+        h4 {
+            color: #0F172A;
+        }
 
-                .perkTitle {
-                    color: #D97706;
+        .faqGrid {
+            .faqItem {
+                strong {
+                    color: #0F172A;
+                }
+
+                p {
+                    color: #475569;
                 }
             }
         }

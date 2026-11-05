@@ -9,7 +9,8 @@ export function CommissionLedgerTab({
     ledgerSearch,
     setLedgerSearch,
     filteredLedger = [],
-    loading = false
+    loading = false,
+    minTarget = 11
 }) {
     // Status filter: ALL, PAID, PENDING
     const [statusFilter, setStatusFilter] = useState('ALL');
@@ -41,7 +42,7 @@ export function CommissionLedgerTab({
             <div className={styles.tableToolbar}>
                 <div className={styles.tableTitleGroup}>
                     <h3>{t('affiliate.commissionLedgerTitle', 'Commission History Ledger')}</h3>
-                    <p>{t('affiliate.commissionLedgerDesc', 'Real-time audit of commissions credited from referred traders. Held commissions are paid automatically once you reach 11 paying referrals.')}</p>
+                    <p>{t('affiliate.commissionLedgerDesc', 'Real-time audit of commissions credited from referred traders. Held commissions are paid automatically once you reach {min} paying referrals.').replace(/\{min\}/g, String(minTarget))}</p>
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
@@ -207,7 +208,7 @@ export function CommissionLedgerTab({
                                 <td colSpan={7} className={styles.emptyTableRow}>
                                     {ledgerSearch || statusFilter !== 'ALL'
                                         ? t('affiliate.noMatchingRecords', 'No commission records matching your filter.')
-                                        : t('affiliate.emptyLedgerNotice', 'Nothing earned yet. You need 11 paying referrals.')}
+                                        : t('affiliate.emptyLedgerNotice', 'Nothing earned yet. You need {min} paying referrals.').replace(/\{min\}/g, String(minTarget))}
                                 </td>
                             </tr>
                         )}

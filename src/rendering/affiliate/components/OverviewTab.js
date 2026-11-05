@@ -69,7 +69,18 @@ export function OverviewTab({
                 </div>
 
                 {/* 2. Eligibility Progress Banner (shown while commission_eligible is false) */}
-                {!isEligible && (
+                {loading ? (
+                    <div className={styles.eligibilityBanner} style={{ pointerEvents: 'none' }}>
+                        <div className={styles.eligibilityTop}>
+                            <div className={styles.skeletonPulse} style={{ width: '130px', height: '16px', borderRadius: '4px' }} />
+                            <div className={styles.skeletonPulse} style={{ width: '110px', height: '20px', borderRadius: '9999px' }} />
+                        </div>
+                        <div className={styles.progressBarTrack} style={{ background: 'transparent' }}>
+                            <div className={styles.skeletonPulse} style={{ width: '100%', height: '8px', borderRadius: '9999px' }} />
+                        </div>
+                        <div className={styles.skeletonPulse} style={{ width: '85%', height: '12px', borderRadius: '4px', marginTop: '2px' }} />
+                    </div>
+                ) : !isEligible ? (
                     <div className={styles.eligibilityBanner}>
                         <div className={styles.eligibilityTop}>
                             <span>
@@ -90,12 +101,16 @@ export function OverviewTab({
                                 .replace('{min}', minTarget)}
                         </p>
                     </div>
-                )}
+                ) : null}
 
                 {/* 3. Slab Table from backend slabs, current slab highlighted */}
                 <div className={styles.slabSection}>
                     <div className={styles.slabSectionHeader}>
-                        <span>{t('affiliate.commissionSlabs', 'Commission Slabs')}</span>
+                        {loading ? (
+                            <div className={styles.skeletonPulse} style={{ width: '130px', height: '18px', borderRadius: '4px' }} />
+                        ) : (
+                            <span>{t('affiliate.commissionSlabs', 'Commission Slabs')}</span>
+                        )}
                     </div>
                     <div className={styles.slabTableWrap}>
                         <table className={styles.slabTable}>
@@ -107,7 +122,22 @@ export function OverviewTab({
                                 </tr>
                             </thead>
                             <tbody>
-                                {slabs.map((slab, idx) => {
+                                {loading ? (
+                                    Array.from({ length: 2 }).map((_, idx) => (
+                                        <tr key={`skel-slab-${idx}`}>
+                                            <td>
+                                                <div className={styles.skeletonPulse} style={{ width: '100px', height: '16px', borderRadius: '4px' }} />
+                                            </td>
+                                            <td>
+                                                <div className={styles.skeletonPulse} style={{ width: '40px', height: '16px', borderRadius: '4px' }} />
+                                            </td>
+                                            <td style={{ textAlign: 'right' }}>
+                                                <div className={styles.skeletonPulse} style={{ width: '60px', height: '16px', borderRadius: '4px', marginLeft: 'auto' }} />
+                                            </td>
+                                        </tr>
+                                    ))
+                                ) : (
+                                    slabs.map((slab, idx) => {
                                     const min = Number(slab.min_referrals ?? 0);
                                     const max = slab.max_referrals !== null && slab.max_referrals !== undefined && slab.max_referrals !== ''
                                         ? Number(slab.max_referrals)
@@ -133,7 +163,8 @@ export function OverviewTab({
                                             </td>
                                         </tr>
                                     );
-                                })}
+                                    })
+                                )}
                             </tbody>
                         </table>
                     </div>
@@ -241,7 +272,7 @@ export function OverviewTab({
                     </div>
                     <div className={styles.faqItem}>
                         <strong>{t('affiliate.faqQ2', 'Why are commissions held?')}</strong>
-                        <p>{t('affiliate.faqA2', 'Commissions are placed on HOLD until you reach 11 paying referrals. Once you reach 11, all held commissions are automatically paid out to your withdrawable balance.')}</p>
+                        <p>{t('affiliate.faqA2', 'Commissions are placed on HOLD until you reach {min} paying referrals. Once you reach {min}, all held commissions are automatically paid out to your withdrawable balance.').replace(/\{min\}/g, String(minTarget))}</p>
                     </div>
                     <div className={styles.faqItem}>
                         <strong>{t('affiliate.faqQ3', 'How do commission slabs work?')}</strong>

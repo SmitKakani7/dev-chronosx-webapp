@@ -23,7 +23,7 @@ export function WithdrawModal({
     // Real-time client-side address validation
     const addressValidation = useMemo(() => {
         if (!withdrawForm.wallet_address) return null;
-        return validateWalletAddress(withdrawForm.network, withdrawForm.wallet_address);
+        return validateWalletAddress(withdrawForm.wallet_address, withdrawForm.network);
     }, [withdrawForm.network, withdrawForm.wallet_address]);
 
     return (
