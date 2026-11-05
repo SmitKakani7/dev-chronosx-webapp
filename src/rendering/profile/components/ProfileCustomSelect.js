@@ -12,6 +12,7 @@ export default function ProfileCustomSelect({
     disabled = false
 }) {
     const [isOpen, setIsOpen] = useState(false);
+    const [openUpward, setOpenUpward] = useState(false);
     const dropdownRef = useRef(null);
     const menuRef = useRef(null);
 
@@ -60,6 +61,28 @@ export default function ProfileCustomSelect({
         setIsOpen(false);
     };
 
+    const handleToggle = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (disabled) return;
+        if (!isOpen && dropdownRef.current) {
+            const rect = dropdownRef.current.getBoundingClientRect();
+            const spaceBelow = window.innerHeight - rect.bottom;
+            const modalEl = dropdownRef.current.closest('[class*="modalScrollBody"]') || dropdownRef.current.closest('[class*="ModalCard"]');
+            let modalSpaceBelow = spaceBelow;
+            if (modalEl) {
+                const modalRect = modalEl.getBoundingClientRect();
+                modalSpaceBelow = modalRect.bottom - rect.bottom;
+            }
+            if ((modalSpaceBelow < 230 || spaceBelow < 230) && rect.top > 180) {
+                setOpenUpward(true);
+            } else {
+                setOpenUpward(false);
+            }
+        }
+        setIsOpen((prev) => !prev);
+    };
+
     return (
         <div
             className={`${styles.customSelectWrapper} ${styles.customSelectContainer} ${className} ${disabled ? styles.disabled : ''} ${isOpen ? styles.open : ''}`}
@@ -68,7 +91,7 @@ export default function ProfileCustomSelect({
             <button
                 type="button"
                 className={`${styles.customSelectTrigger} ${isOpen ? styles.open : ''}`}
-                onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (!disabled) setIsOpen((prev) => !prev); }}
+                onClick={handleToggle}
                 aria-haspopup="listbox"
                 aria-expanded={isOpen}
                 disabled={disabled}
@@ -86,7 +109,7 @@ export default function ProfileCustomSelect({
             {isOpen && (
                 <div
                     ref={menuRef}
-                    className={styles.customSelectMenu}
+                    className={`${styles.customSelectMenu} ${openUpward ? styles.openUpward : ''}`}
                     onWheel={handleMenuWheel}
                     role="listbox"
                     tabIndex={-1}

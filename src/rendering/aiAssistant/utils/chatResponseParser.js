@@ -23,13 +23,16 @@ export const parseAssistantResponse = (raw) => {
     if (typeof payload === 'string') {
         rawText = payload;
     } else if (payload && typeof payload === 'object') {
-        rawText = payload.response || payload.message || payload.answer || payload.output || payload.text || payload.full_report || payload.short_response || payload.shortResponse || '';
-        rawFullReport = payload.full_report || payload.fullReport || rawFullReport;
+        const shortResp = payload.short_response || payload.shortResponse || envelope?.short_response || envelope?.shortResponse || null;
+        const fullRep = payload.full_report || payload.fullReport || envelope?.full_report || envelope?.fullReport || null;
+        rawFullReport = fullRep || rawFullReport;
+        rawText = shortResp || payload.response || payload.message || payload.answer || payload.output || payload.text || (!rawFullReport ? payload.full_report : '') || '';
     }
 
     const parsed = parseChatMessage(rawText, rawFullReport);
 
-    let shortContent = parsed.fallbackText || rawText || (typeof payload === 'string' ? payload : (payload?.response || payload?.text || payload?.short_response || ''));
+    const short_response = payload?.short_response || payload?.shortResponse || envelope?.short_response || envelope?.shortResponse || (parsed.fallbackText !== rawFullReport ? parsed.fallbackText : null);
+    let shortContent = short_response || parsed.fallbackText || rawText || (typeof payload === 'string' ? payload : (payload?.response || payload?.text || ''));
     let fullReport = rawFullReport;
 
     const visualData = (payload && typeof payload === 'object') ? (payload.visual_data || payload.visualData || envelope?.visual_data || null) : null;
@@ -42,7 +45,6 @@ export const parseAssistantResponse = (raw) => {
     let disclaimer_header = parsed.disclaimerHeader || null;
     let disclaimer_footer = parsed.disclaimerFooter || null;
     const cta_buttons = Array.isArray(payload?.cta_buttons) ? payload.cta_buttons : (Array.isArray(envelope?.cta_buttons) ? envelope.cta_buttons : []);
-    const short_response = payload?.short_response || payload?.shortResponse || envelope?.short_response || null;
     const trade_decision = payload?.trade_decision || payload?.tradeDecision || envelope?.trade_decision || null;
     const technical_analysis = payload?.technical_analysis || payload?.technicalAnalysis || envelope?.technical_analysis || null;
     const query_type = payload?.query_type || payload?.queryType || envelope?.query_type || null;
@@ -94,7 +96,7 @@ export const parseAssistantResponse = (raw) => {
         image_warning = 'Image not clear or valid chart header missing. Please upload a clear chart screenshot.';
     }
 
-    if (fullReport && shortContent && fullReport.trim() === shortContent.trim()) {
+    if (fullReport && shortContent && fullReport.trim() === shortContent.trim() && !short_response) {
         shortContent = "";
     }
 
@@ -125,7 +127,7 @@ export const parseAssistantResponse = (raw) => {
 
     return {
         shortContent: cleanShortContent,
-        short_response,
+        short_response: short_response ? normalizeMarkdownParagraphs(short_response) : (cleanShortContent || null),
         cta_buttons,
         trade_decision,
         technical_analysis,

@@ -296,12 +296,14 @@ export default function TradingProfileModal({
 
                 {/* Content Body: Result View or 5-Step Form */}
                 {viewMode === 'result' ? (
-                    <div className={styles.modalScrollBody}>
-                        <AiAssessmentCard
-                            analysis={resultData?.analysis || resultData?.latest_analysis || resultData}
-                            preferences={form}
-                            user={user}
-                        />
+                    <>
+                        <div className={styles.modalScrollBody}>
+                            <AiAssessmentCard
+                                analysis={resultData?.analysis || resultData?.latest_analysis || resultData}
+                                preferences={form}
+                                user={user}
+                            />
+                        </div>
                         <div className={`${styles.modalFooterRow} ${styles.resultFooterRow}`}>
                             <button
                                 type="button"
@@ -318,9 +320,10 @@ export default function TradingProfileModal({
                                 <span>Done & View on Profile</span>
                             </button>
                         </div>
-                    </div>
+                    </>
                 ) : (
-                    <div className={styles.modalScrollBody}>
+                    <>
+                        <div className={styles.modalScrollBody}>
                         {/* Step 1: Trader Identity & Experience */}
                         {currentStep === 1 && (
                             <div className={styles.stepFormWrap}>
@@ -542,7 +545,9 @@ export default function TradingProfileModal({
                         )}
 
 
-                        {/* Footer Stepper Controls */}
+                    </div>
+
+                    {/* Footer Stepper Controls */}
                         <div className={styles.modalFooterRow}>
                             <div className={styles.footerLeftGroup}>
                                 <button
@@ -594,7 +599,7 @@ export default function TradingProfileModal({
                                 </button>
                             )}
                         </div>
-                    </div>
+                    </>
                 )}
             </div>
         </div>

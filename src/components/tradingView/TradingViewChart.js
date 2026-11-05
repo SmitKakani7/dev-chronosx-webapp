@@ -173,7 +173,7 @@ function TradingViewChartComponent({
             hide_legend: hideLegend,
             hide_side_toolbar: hideSideToolbar,
             allow_symbol_change: allowSymbolChange,
-            save_image: false,
+            save_image: true,
             calendar: false,
             hide_volume: false,
             support_host: 'https://www.tradingview.com'

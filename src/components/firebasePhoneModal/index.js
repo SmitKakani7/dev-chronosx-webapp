@@ -8,6 +8,7 @@ import { initRecaptcha, sendFirebaseSmsOtp, verifyFirebaseSmsOtp } from '@/lib/f
 import { authApi } from '@/lib/api';
 import { toast } from '@/components/toast';
 import { getStoredUserId, setPhoneVerifiedInSession } from '@/lib/authSession';
+import { cleanPhoneValue, shouldBlockSpaceKey } from '@/utils/phoneUtils';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import Button from '@/components/button';
@@ -35,6 +36,7 @@ export default function FirebasePhoneModal({
     const logoSrc = theme === 'light' ? LightLogo : DarkLogo;
     const [step, setStep] = useState('phone'); // 'phone' | 'otp' | 'success'
     const [phone, setPhone] = useState(initialPhoneNumber);
+    const [country, setCountry] = useState('AE');
     const [hasTyped, setHasTyped] = useState(false);
     const [otpValues, setOtpValues] = useState(['', '', '', '', '', '']);
     const [loading, setLoading] = useState(false);
@@ -319,10 +321,15 @@ export default function FirebasePhoneModal({
                                         international
                                         limitMaxLength
                                         defaultCountry="AE"
+                                        country={country}
+                                        onCountryChange={(c) => setCountry(c || 'AE')}
                                         value={phone}
                                         onChange={(val) => {
-                                            setPhone(val || '');
-                                            setHasTyped(true);
+                                            const cleaned = cleanPhoneValue(val, country);
+                                            setPhone(cleaned);
+                                            if (cleaned) {
+                                                setHasTyped(true);
+                                            }
                                             if (error) setError('');
                                         }}
                                         onKeyDown={(e) => {
@@ -333,7 +340,10 @@ export default function FirebasePhoneModal({
                                         }}
                                         placeholder={t('profile.phoneLabel', 'Enter phone number')}
                                         numberInputProps={{
-                                            maxLength: 20
+                                            maxLength: 20,
+                                            onKeyDown: (e) => {
+                                                if (shouldBlockSpaceKey(e, phone, country)) return;
+                                            }
                                         }}
                                         className={`${styles.customPhoneInput} ${hasTyped && phone ? (isPhoneValid ? styles.isValid : styles.isInvalid) : ''}`}
                                     />

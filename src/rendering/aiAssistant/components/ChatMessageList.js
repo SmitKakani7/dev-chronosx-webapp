@@ -335,6 +335,18 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                             {/* 2. Structured Deep Analysis or Markdown Content */}
                                             {(msg.response_format === "deep_analysis" || isDeepAnalysis) && msg.fullReport ? (
                                                 <div className={styles.deepAnalysisCardWrapper}>
+                                                    {/* Short Summary Response above Analysis Center Card */}
+                                                    {(msg.short_response || (displayContent && displayContent.trim() !== (msg.fullReport || '').trim())) && (
+                                                        <div className={styles.chatMarkdown} style={{ marginBottom: 4 }}>
+                                                            <RenderMarkdownWithWidgets
+                                                                content={msg.short_response || displayContent}
+                                                                visualData={msg.visualData}
+                                                                defaultSymbol={msg.detected_pair || selectedPair}
+                                                                isStreaming={false}
+                                                            />
+                                                        </div>
+                                                    )}
+
                                                     {/* ANALYSIS CENTER */}
                                                     <div className={styles.analysisCenterCard}>
                                                         <div className={styles.analysisCenterHeader}>

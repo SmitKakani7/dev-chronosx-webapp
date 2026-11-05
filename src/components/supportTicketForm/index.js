@@ -8,6 +8,7 @@ import { toast } from '@/components/toast';
 import { useLanguage } from '@/context/LanguageContext';
 import { getStoredUser } from '@/lib/authSession';
 import { createSupportTicket, supportTicketLimits } from '@/services/supportTicketService';
+import { cleanPhoneValue, shouldBlockSpaceKey } from '@/utils/phoneUtils';
 import styles from './supportTicketForm.module.scss';
 
 const INITIAL_FORM = {
@@ -35,6 +36,7 @@ export default function SupportTicketForm() {
     const [previewUrl, setPreviewUrl] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [ticketCountry, setTicketCountry] = useState('AE');
 
     useEffect(() => {
         const user = getStoredUser();
@@ -227,14 +229,22 @@ export default function SupportTicketForm() {
                                 international
                                 limitMaxLength
                                 defaultCountry="AE"
+                                country={ticketCountry}
+                                onCountryChange={(c) => setTicketCountry(c || 'AE')}
                                 value={formData.contact_no}
-                                onChange={handlePhoneChange}
+                                onChange={(val) => {
+                                    const cleaned = cleanPhoneValue(val, ticketCountry);
+                                    handlePhoneChange(cleaned);
+                                }}
                                 placeholder={t('technicalSupport.phPhone', 'Phone / mobile number')}
                                 numberInputProps={{
                                     id: 'support-phone',
                                     required: true,
                                     autoComplete: 'tel',
                                     maxLength: 20,
+                                    onKeyDown: (e) => {
+                                        if (shouldBlockSpaceKey(e, formData.contact_no, ticketCountry)) return;
+                                    }
                                 }}
                             />
                         </div>

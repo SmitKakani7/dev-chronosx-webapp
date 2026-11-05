@@ -95,6 +95,15 @@
     gap: 4px;
     scrollbar-width: thin;
     scrollbar-color: rgba(24, 201, 139, 0.3) transparent;
+
+    &.openUpward {
+        top: auto;
+        bottom: calc(100% + 6px);
+        box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.95), 0 0 20px rgba(24, 201, 139, 0.2);
+        [data-theme='light'] & {
+            box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.12);
+        }
+    }
     [data-theme='light'] & {
         background: #FFFFFF;
         border-color: rgba(0, 0, 0, 0.12);
