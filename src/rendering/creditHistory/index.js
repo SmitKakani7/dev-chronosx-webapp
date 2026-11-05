@@ -78,14 +78,76 @@ export default function CreditHistory({ embedMode = false }) {
         return `${day}/${month}/${year} ${hours}:${minutes} ${ampm}`;
     };
 
+    const isCreditTransaction = (item) => {
+        if (!item) return false;
+        const type = String(item.transaction_type || item.type || '').trim().toLowerCase();
+        const desc = String(item.description || '').toLowerCase();
+
+        // 1. Explicit deduction types
+        if (
+            type === 'deduct' ||
+            type === 'debit' ||
+            type === 'deduction' ||
+            type === 'used' ||
+            type === 'usage' ||
+            type === 'spend'
+        ) {
+            return false;
+        }
+
+        // 2. Explicit credit / addition types
+        if (
+            type === 'add' ||
+            type === 'credit' ||
+            type === 'deposit' ||
+            type === 'topup' ||
+            type === 'subscription_purchase' ||
+            type === 'subscription' ||
+            type === 'plan_purchase' ||
+            type === 'referral' ||
+            type === 'welcome' ||
+            type === 'bonus' ||
+            type === 'reward' ||
+            type === 'refund'
+        ) {
+            return true;
+        }
+
+        // 3. Fallback by description heuristics
+        if (
+            desc.includes('subscription plan') ||
+            desc.includes('welcome credit') ||
+            desc.includes('deposit credit') ||
+            desc.includes('referral credit') ||
+            desc.includes('bonus credit') ||
+            desc.includes('credits added') ||
+            desc.includes('credits awarded') ||
+            desc.includes('credited')
+        ) {
+            return true;
+        }
+
+        if (
+            desc.includes('deduction') ||
+            desc.includes('deducted') ||
+            desc.includes('used') ||
+            desc.includes('chat generation') ||
+            desc.includes('backtest execution')
+        ) {
+            return false;
+        }
+
+        return false;
+    };
+
     // Calculate totals
     const totalCreditsAdded = creditHistory
-        .filter(item => item.transaction_type === 'add')
-        .reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+        .filter(item => isCreditTransaction(item))
+        .reduce((sum, item) => sum + Math.abs(Number(item.amount) || 0), 0);
 
     const totalCreditsUsed = creditHistory
-        .filter(item => item.transaction_type !== 'add')
-        .reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+        .filter(item => !isCreditTransaction(item))
+        .reduce((sum, item) => sum + Math.abs(Number(item.amount) || 0), 0);
 
     // Pagination calculations
     const totalPages = Math.ceil(creditHistory.length / itemsPerPage);
@@ -197,12 +259,12 @@ export default function CreditHistory({ embedMode = false }) {
                                                 {formatDateTime(item.created_at)}
                                             </td>
                                             <td>
-                                                <span className={`${styles.badge} ${item.transaction_type === 'add' ? styles.badgeAdd : styles.badgeDeduct}`}>
-                                                    {item.transaction_type === 'add' ? t('creditHistory.credit', 'Credit') : t('creditHistory.debit', 'Debit')}
+                                                <span className={`${styles.badge} ${isCreditTransaction(item) ? styles.badgeAdd : styles.badgeDeduct}`}>
+                                                    {isCreditTransaction(item) ? t('creditHistory.credit', 'Credit') : t('creditHistory.debit', 'Debit')}
                                                 </span>
                                             </td>
-                                            <td className={`${styles.amountCell} ${item.transaction_type === 'add' ? styles.amountAdd : styles.amountDeduct}`}>
-                                                {item.transaction_type === 'add' ? `+${item.amount}` : `-${item.amount}`}
+                                            <td className={`${styles.amountCell} ${isCreditTransaction(item) ? styles.amountAdd : styles.amountDeduct}`}>
+                                                {isCreditTransaction(item) ? `+${Math.abs(Number(item.amount) || 0).toLocaleString()}` : `-${Math.abs(Number(item.amount) || 0).toLocaleString()}`}
                                             </td>
                                             <td className={styles.descCell}>
                                                 {item.description || '—'}
