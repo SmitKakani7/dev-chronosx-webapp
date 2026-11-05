@@ -4,7 +4,6 @@ import React from 'react';
 import {
     SparkleIcon,
     CheckIcon,
-    StarIcon,
     CopyIcon,
     QrCodeIcon
 } from './AffiliateIcons';
@@ -26,98 +25,122 @@ export function OverviewTab({
     shareToWhatsApp,
     shareToLinkedIn
 }) {
-    const progressCount = stats.current_tier?.progress_count || 0;
-    const progressThreshold = stats.current_tier?.next_tier_threshold || 30;
-    const progressPercent = Math.min(100, (progressCount / progressThreshold) * 100);
-    const neededTraders = Math.max(0, progressThreshold - progressCount);
+    const isEligible = Boolean(stats?.commission_eligible);
+    const qualified = Number(stats?.qualified_referrals ?? stats?.active_traders ?? 0);
+    const minTarget = Number(stats?.min_referrals_for_commission ?? 11);
+    const progressPercent = Math.min(100, Math.max(0, (qualified / minTarget) * 100));
+
+    // Commission rate is 0 until user is eligible
+    const activeRate = isEligible ? Number(stats?.active_commission_rate ?? 10) : 0;
+    const nextSlab = stats?.next_slab;
+    const slabs = Array.isArray(stats?.slabs) && stats.slabs.length > 0 ? stats.slabs : [
+        { min_referrals: 0, max_referrals: 29, rate: 10 },
+        { min_referrals: 30, max_referrals: null, rate: 20 }
+    ];
 
     return (
         <div className={styles.overviewGrid}>
-            {/* Left Column: Dynamic Tier Card & Progress */}
+            {/* Left Column: Dynamic Rate Card, Eligibility Banner & Slab Table */}
             <div className={styles.tierBoxCard}>
+                {/* 1. Header with Commission Rate & Next Slab hint */}
                 <div className={styles.tierHeader}>
                     {loading ? (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', justifyContent: 'space-between' }}>
-                            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                                <span className={styles.skeletonPulse} style={{ width: '120px', height: '24px', borderRadius: '99px' }} />
-                                <span className={styles.skeletonPulse} style={{ width: '90px', height: '20px' }} />
-                            </div>
-                            <span className={styles.skeletonPulse} style={{ width: '80px', height: '18px' }} />
+                            <span className={styles.skeletonPulse} style={{ width: '140px', height: '36px', borderRadius: '8px' }} />
+                            <span className={styles.skeletonPulse} style={{ width: '120px', height: '24px', borderRadius: '99px' }} />
                         </div>
                     ) : (
                         <>
-                            <div className={styles.tierBadgeGroup}>
-                                <div className={styles.tierTag}>
+                            <div className={styles.rateInfoLeft}>
+                                <span className={styles.rateLabel}>{t('affiliate.activeRateLabel', 'Active Commission Rate')}</span>
+                                <span className={styles.rateBigValue}>{activeRate}%</span>
+                            </div>
+
+                            {nextSlab && (
+                                <div className={styles.nextSlabNotice}>
                                     <SparkleIcon />
-                                    <span>{t('affiliate.tierPartner', 'TIER {level} PARTNER').replace('{level}', stats.current_tier?.level || 1)}</span>
+                                    <span>
+                                        {nextSlab.referrals_needed} {t('affiliate.moreToReach', 'more to reach')} {nextSlab.rate}%
+                                    </span>
                                 </div>
-                                <span className={styles.tierRate}>
-                                    {stats.current_tier?.rate_percentage || 10}{t('affiliate.commissionSuffix', '% Commission')}
-                                </span>
-                            </div>
-                            <div className={styles.tierStatus}>{t('affiliate.activeStandard', 'Active Standard')}</div>
+                            )}
                         </>
                     )}
                 </div>
 
-                <div className={styles.tierProgressBlock}>
-                    {loading ? (
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', margin: '4px 0' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                <span className={styles.skeletonPulse} style={{ width: '140px', height: '16px' }} />
-                                <span className={styles.skeletonPulse} style={{ width: '100px', height: '16px' }} />
-                            </div>
-                            <div className={styles.skeletonPulse} style={{ width: '100%', height: '8px', borderRadius: '99px' }} />
-                            <span className={styles.skeletonPulse} style={{ width: '80%', height: '14px' }} />
+                {/* 2. Eligibility Progress Banner (shown while commission_eligible is false) */}
+                {!isEligible && (
+                    <div className={styles.eligibilityBanner}>
+                        <div className={styles.eligibilityTop}>
+                            <span>
+                                {qualified} / {minTarget} {t('affiliate.payingReferrals', 'paying referrals')}
+                            </span>
+                            <span className={styles.eligibilityHeldBadge}>
+                                {t('affiliate.heldNoticeBadge', 'Commission is held')}
+                            </span>
                         </div>
-                    ) : (
-                        <>
-                            <div className={styles.progressLabels}>
-                                <span>{t('affiliate.milestoneTo', 'Milestone to')} {stats.current_tier?.next_tier_name || 'Tier 2 (20%)'}</span>
-                                <strong>{progressCount} / {progressThreshold} {t('affiliate.activeTraders', 'Active Traders')}</strong>
-                            </div>
-                            <div className={styles.progressBarTrack}>
-                                <div
-                                    className={styles.progressBarFill}
-                                    style={{ width: `${progressPercent}%` }}
-                                />
-                            </div>
-                            <p className={styles.progressHint}>
-                                {t('affiliate.referMorePrefix', 'Refer')}{' '}
-                                <strong>
-                                    {neededTraders} {t('affiliate.referMoreMiddle', 'more active traders to unlock')}
-                                </strong>{' '}
-                                <strong>{t('affiliate.referMoreHighlight', '20% Lifetime Commissions')}</strong>{' '}
-                                {t('affiliate.referMoreSuffix', 'and same-day priority crypto settlements.')}
-                            </p>
-                        </>
-                    )}
-                </div>
-
-                {/* Tier Benefits Comparison */}
-                <div className={styles.tierPerksGrid}>
-                    <div className={`${styles.perkCard} ${styles.currentPerk}`}>
-                        <div className={styles.perkTitle}>{t('affiliate.tier1Current', 'Tier 1 (Current)')}</div>
-                        <ul>
-                            <li><span className={styles.bulletIcon}><CheckIcon /></span> {t('affiliate.perk1_1', '10% Recurring Commission on all deposits')}</li>
-                            <li><span className={styles.bulletIcon}><CheckIcon /></span> {t('affiliate.perk1_2', 'Weekly automated USDT/USDC payouts')}</li>
-                            <li><span className={styles.bulletIcon}><CheckIcon /></span> {t('affiliate.perk1_3', 'Min withdrawal: $50.00')}</li>
-                            <li><span className={styles.bulletIcon}><CheckIcon /></span> {t('affiliate.perk1_4', 'Standard dashboard analytics')}</li>
-                        </ul>
+                        <div className={styles.progressBarTrack}>
+                            <div
+                                className={styles.progressBarFill}
+                                style={{ width: `${progressPercent}%` }}
+                            />
+                        </div>
+                        <p className={styles.eligibilityNote}>
+                            {t('affiliate.heldUntilTarget', 'Commission is held until you reach {min} paying referrals. Dead signups do not count.')
+                                .replace('{min}', minTarget)}
+                        </p>
                     </div>
-                    <div className={`${styles.perkCard} ${styles.vipPerk}`}>
-                        <div className={styles.perkTitle}>{t('affiliate.tier2Pro', 'Tier 2 (Pro Partner)')}</div>
-                        <ul>
-                            <li><span className={styles.starBullet}><StarIcon /></span> <strong>{t('affiliate.perk2_1', '20% Recurring Commission')}</strong></li>
-                            <li><span className={styles.starBullet}><StarIcon /></span> {t('affiliate.perk2_2', 'Priority Same-Day crypto settlements')}</li>
-                            <li><span className={styles.starBullet}><StarIcon /></span> {t('affiliate.perk2_3', 'Min withdrawal: $25.00')}</li>
-                            <li><span className={styles.starBullet}><StarIcon /></span> {t('affiliate.perk2_4', 'Dedicated VIP Partner Manager on Telegram')}</li>
-                        </ul>
+                )}
+
+                {/* 3. Slab Table from backend slabs, current slab highlighted */}
+                <div className={styles.slabSection}>
+                    <div className={styles.slabSectionHeader}>
+                        <span>{t('affiliate.commissionSlabs', 'Commission Slabs')}</span>
+                    </div>
+                    <div className={styles.slabTableWrap}>
+                        <table className={styles.slabTable}>
+                            <thead>
+                                <tr>
+                                    <th>{t('affiliate.referralRange', 'Referral Milestone')}</th>
+                                    <th>{t('affiliate.slabRate', 'Commission Rate')}</th>
+                                    <th style={{ textAlign: 'right' }}>{t('affiliate.slabStatus', 'Status')}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {slabs.map((slab, idx) => {
+                                    const min = Number(slab.min_referrals ?? 0);
+                                    const max = slab.max_referrals !== null && slab.max_referrals !== undefined && slab.max_referrals !== ''
+                                        ? Number(slab.max_referrals)
+                                        : null;
+                                    const isCurrent = isEligible && (
+                                        (Number(stats?.active_commission_rate) === Number(slab.rate)) ||
+                                        (qualified >= min && (max === null || qualified <= max))
+                                    );
+                                    const rangeText = max !== null ? `${min} – ${max} referrals` : `${min}+ referrals`;
+
+                                    return (
+                                        <tr key={`slab-${idx}`} className={isCurrent ? styles.activeSlabRow : ''}>
+                                            <td>{rangeText}</td>
+                                            <td><strong>{slab.rate}%</strong></td>
+                                            <td style={{ textAlign: 'right' }}>
+                                                {isCurrent ? (
+                                                    <span className={styles.currentSlabBadge}>{t('affiliate.currentSlab', 'Current')}</span>
+                                                ) : (
+                                                    <span className={styles.inactiveSlabText}>
+                                                        {qualified < min ? `${min - qualified} needed` : '—'}
+                                                    </span>
+                                                )}
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
 
-            {/* Right Column: Referral Link & 1-Click Social Sharing */}
+            {/* Right Column: Referral Link & 1-Click Social Sharing (Original Untouched Design) */}
             <div className={styles.shareBoxCard}>
                 <div className={styles.shareCardHeader}>
                     <h3>{t('affiliate.uniqueReferralLink', 'Your Unique Referral Link')}</h3>
@@ -207,7 +230,25 @@ export function OverviewTab({
                     </div>
                 </div>
             </div>
+
+            {/* 4. Affiliate Help & FAQ Block */}
+            <div className={styles.faqCard}>
+                <h4>{t('affiliate.faqTitle', 'Affiliate Program Rules & FAQ')}</h4>
+                <div className={styles.faqGrid}>
+                    <div className={styles.faqItem}>
+                        <strong>{t('affiliate.faqQ1', 'What counts as a qualified referral?')}</strong>
+                        <p>{t('affiliate.faqA1', 'Only referrals who purchase a paid subscription plan or make their first deposit count toward your qualified referrals and commission eligibility. Unfunded signups do not count.')}</p>
+                    </div>
+                    <div className={styles.faqItem}>
+                        <strong>{t('affiliate.faqQ2', 'Why are commissions held?')}</strong>
+                        <p>{t('affiliate.faqA2', 'Commissions are placed on HOLD until you reach 11 paying referrals. Once you reach 11, all held commissions are automatically paid out to your withdrawable balance.')}</p>
+                    </div>
+                    <div className={styles.faqItem}>
+                        <strong>{t('affiliate.faqQ3', 'How do commission slabs work?')}</strong>
+                        <p>{t('affiliate.faqA3', 'Your commission rate automatically scales as you bring in more paying referrals, upgrading seamlessly across the slabs.')}</p>
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }
-

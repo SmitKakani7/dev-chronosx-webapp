@@ -42,7 +42,7 @@ export function ReferralsTab({
             <div className={styles.tableToolbar}>
                 <div className={styles.tableTitleGroup}>
                     <h3>{t('affiliate.referralsTitle', 'Referral Network Directory')}</h3>
-                    <p>{t('affiliate.referralsDesc', 'Real-time directory of users registered via your referral link, their subscription plans, and broker credits.')}</p>
+                    <p>{t('affiliate.referralsDesc', 'Real-time directory of users registered via your referral link. Only referrals who buy a plan or deposit count toward your commission.')}</p>
                 </div>
 
                 <div className={styles.referralToolbarRight}>
@@ -77,6 +77,7 @@ export function ReferralsTab({
                     <thead>
                         <tr>
                             <th>{t('affiliate.thTraderUser', 'Trader / User')}</th>
+                            <th>{t('affiliate.thQualification', 'Qualification')}</th>
                             <th>{t('affiliate.thJoinedDate', 'Joined Date')}</th>
                             <th>{t('affiliate.thSubscriptionPlan', 'Subscription Plan')}</th>
                             <th>{t('affiliate.thBrokerCredit', 'Broker Credit & Deposit')}</th>
@@ -95,6 +96,7 @@ export function ReferralsTab({
                                             </div>
                                         </div>
                                     </td>
+                                    <td><div className={styles.skeletonPulse} style={{ width: '75px', height: '22px', borderRadius: '99px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '90px', height: '18px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '85px', height: '22px', borderRadius: '99px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '80px', height: '18px' }} /></td>
@@ -105,6 +107,13 @@ export function ReferralsTab({
                                 const fullName = [ref.first_name, ref.last_name].filter(Boolean).join(' ') || t('affiliate.anonymousTrader', 'Trader');
                                 const initial = (ref.first_name?.[0] || ref.email?.[0] || 'T').toUpperCase();
                                 const joinedDate = ref.joined_at ? new Date(ref.joined_at) : null;
+
+                                // Qualification: purchased_plan or broker deposit > 0 / added_broker_credit
+                                const isQualified = Boolean(
+                                    ref.purchased_plan ||
+                                    ref.added_broker_credit ||
+                                    (ref.broker_deposit_amount && Number(ref.broker_deposit_amount) > 0)
+                                );
 
                                 // Determine subscription plan status badge (Green if ACTIVE, Red if EXPIRED)
                                 const planStatusUpper = String(ref.plan_status || '').toUpperCase().trim();
@@ -127,6 +136,17 @@ export function ReferralsTab({
                                                     <span className={styles.userEmail}>{ref.email || '—'}</span>
                                                 </div>
                                             </div>
+                                        </td>
+                                        <td>
+                                            {isQualified ? (
+                                                <span className={`${styles.statusBadge} ${styles.statusApproved}`}>
+                                                    {t('affiliate.qualified', 'Qualified')}
+                                                </span>
+                                            ) : (
+                                                <span className={`${styles.statusBadge} ${styles.planNone}`} style={{ color: 'rgba(255,255,255,0.45)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                                                    {t('affiliate.notQualified', 'Not Qualified')}
+                                                </span>
+                                            )}
                                         </td>
                                         <td className={styles.dateCol}>
                                             {joinedDate ? (
@@ -179,10 +199,10 @@ export function ReferralsTab({
                             })
                         ) : (
                             <tr>
-                                <td colSpan={4} className={styles.emptyTableRow}>
+                                <td colSpan={5} className={styles.emptyTableRow}>
                                     {referralsSearch
                                         ? t('affiliate.noMatchingReferrals', 'No referrals matching your search.')
-                                        : t('affiliate.noReferralsYet', 'No registered referrals yet. Share your referral link above to start earning!')}
+                                        : t('affiliate.noReferralsYet', 'No referrals yet')}
                                 </td>
                             </tr>
                         )}

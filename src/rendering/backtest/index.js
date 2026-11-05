@@ -1,5 +1,5 @@
-import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 'use client';
+import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';

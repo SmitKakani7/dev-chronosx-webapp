@@ -4,7 +4,7 @@
  */
 
 const getApiBaseUrl = () => {
-    const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_API_URL).replace(/\/+$/, '');
+    const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || '').replace(/\/+$/, '');
     if (!backendUrl) return '/api/v1';
     return backendUrl.endsWith('/api/v1') ? backendUrl : `${backendUrl}/api/v1`;
 };
@@ -17,7 +17,7 @@ const getAuthHeaders = () => {
     };
 
     if (typeof window !== 'undefined') {
-        let token = localStorage.getItem('access_token');
+        let token = localStorage.getItem('access_token') || localStorage.getItem('token');
         if (!token && typeof document !== 'undefined') {
             const match = document.cookie.match(/(?:^|;\s*)(?:auth_token|access_token)=([^;]*)/);
             if (match) token = decodeURIComponent(match[1]);
@@ -35,8 +35,14 @@ const handleResponse = async (res) => {
     const data = isJson ? await res.json() : await res.text();
 
     if (!res.ok) {
-        const message = data?.detail || data?.message || data?.error || `HTTP error ${res.status}`;
-        throw new Error(message);
+        const detailMsg = (typeof data?.detail === 'string')
+            ? data.detail
+            : (Array.isArray(data?.detail) ? data.detail.map((d) => d.msg || JSON.stringify(d)).join(', ') : null);
+        const message = detailMsg || data?.message || data?.error || (typeof data === 'string' ? data : `HTTP error ${res.status}`);
+        const err = new Error(message);
+        err.status = res.status;
+        err.detail = detailMsg || message;
+        throw err;
     }
     return data;
 };
@@ -45,6 +51,52 @@ const toNum = (val, def = 0) => {
     if (val === undefined || val === null || val === '') return def;
     const n = Number(val);
     return isNaN(n) ? def : n;
+};
+
+/**
+ * Client-side crypto wallet address validator per network
+ */
+export const validateWalletAddress = (address, network = 'TRC20') => {
+    if (!address || typeof address !== 'string' || !address.trim()) {
+        return { valid: false, error: 'Wallet address is required.' };
+    }
+    const clean = address.trim();
+    const net = String(network || 'TRC20').toUpperCase();
+
+    if (net === 'TRC20') {
+        // Tron addresses start with T and are 34 base58 characters
+        const trcRegex = /^T[1-9A-HJ-NP-za-km-z]{33}$/;
+        if (!trcRegex.test(clean)) {
+            return {
+                valid: false,
+                error: 'Invalid TRC20 address. Tron addresses must start with "T" and be exactly 34 characters long.'
+            };
+        }
+    } else if (net === 'ERC20' || net === 'BEP20') {
+        // EVM hex address format: 0x followed by 40 hex characters
+        const evmRegex = /^0x[a-fA-F0-9]{40}$/;
+        if (!evmRegex.test(clean)) {
+            return {
+                valid: false,
+                error: `Invalid ${net} address. Must be a valid 42-character hex address starting with "0x".`
+            };
+        }
+    } else if (net === 'SOLANA' || net === 'SOL') {
+        // Solana public key: Base58 string of 32 to 44 characters
+        const solRegex = /^[1-9A-HJ-NP-za-km-z]{32,44}$/;
+        if (!solRegex.test(clean)) {
+            return {
+                valid: false,
+                error: 'Invalid Solana address. Must be a valid base58 string between 32 and 44 characters.'
+            };
+        }
+    } else {
+        if (clean.length < 26 || clean.length > 64) {
+            return { valid: false, error: 'Invalid wallet address length.' };
+        }
+    }
+
+    return { valid: true, error: null };
 };
 
 export const affiliateService = {
@@ -104,7 +156,7 @@ export const affiliateService = {
     },
 
     /**
-     * Fetch aggregate dashboard metrics, tier status, and referral links
+     * Fetch aggregate dashboard metrics, slabs, qualification status, and balance
      * GET /api/v1/affiliate/dashboard
      */
     getDashboard: async () => {
@@ -117,83 +169,112 @@ export const affiliateService = {
             const result = await handleResponse(res);
             const raw = result?.data || result || {};
 
-            // Normalize nested balance / wallet balances if present
+            // 1. Balance breakdown
             const bal = (typeof raw.balance === 'object' && raw.balance !== null) ? raw.balance : {};
-            const wb = (typeof raw.wallet_balances === 'object' && raw.wallet_balances !== null)
-                ? raw.wallet_balances
-                : ((typeof raw.wallets === 'object' && raw.wallets !== null)
-                    ? raw.wallets
-                    : ((typeof raw.balances === 'object' && raw.balances !== null)
-                        ? raw.balances
-                        : bal));
+            const totalEarned = toNum(raw.total_earned ?? bal.total_earned, 0);
+            const withdrawableBalance = toNum(raw.withdrawable_balance ?? bal.withdrawable_balance, 0);
+            const pendingWithdrawal = toNum(
+                raw.pending_withdrawal ?? raw.pending_lock_balance ?? bal.pending_withdrawal ?? bal.pending_lock_balance ?? bal.pending,
+                0
+            );
+            const totalWithdrawn = toNum(raw.total_withdrawn ?? bal.total_withdrawn, 0);
 
-            const totalEarned = toNum(
-                raw.total_earned ?? raw.total_earnings ?? raw.earnings ?? bal.total_earned ?? bal.total_earnings ?? bal.earned ?? bal.earnings ?? wb.total_earned ?? wb.total_earnings ?? wb.earned ?? wb.earnings,
-                0
+            // 2. Referral qualification metrics
+            const totalReferrals = toNum(raw.total_referrals ?? raw.referral_count, 0);
+            const qualifiedReferrals = toNum(raw.qualified_referrals ?? raw.active_traders ?? raw.active_referrals, 0);
+            const minReferralsForCommission = toNum(
+                raw.min_referrals_for_commission ?? raw.min_referrals ?? 11,
+                11
             );
-            const withdrawableBalance = toNum(
-                raw.withdrawable_balance ?? raw.withdrawable ?? bal.withdrawable_balance ?? bal.withdrawable ?? bal.balance ?? wb.withdrawable_balance ?? wb.withdrawable ?? wb.available_balance ?? wb.available ?? wb.balance,
-                0
-            );
-            const pendingLockBalance = toNum(
-                raw.pending_lock_balance ?? raw.pending_withdrawal ?? raw.pending_balance ?? raw.pending ?? bal.pending_lock_balance ?? bal.pending_withdrawal ?? bal.pending_balance ?? bal.pending ?? bal.locked ?? wb.pending_lock_balance ?? wb.pending_withdrawal ?? wb.pending_balance ?? wb.pending ?? wb.locked,
-                0
-            );
-            const totalWithdrawn = toNum(
-                raw.total_withdrawn ?? raw.withdrawn ?? bal.total_withdrawn ?? bal.withdrawn ?? wb.total_withdrawn ?? wb.withdrawn,
-                0
-            );
-            const referralCount = toNum(
-                raw.total_referrals ?? raw.total_referrals_count ?? raw.referral_count ?? raw.referrals ?? raw.referrals_count,
-                0
-            );
-            const activeTraders = toNum(
-                raw.active_traders ?? raw.active_referrals ?? raw.active_users,
-                referralCount
-            );
-            const referralCode = raw.referral_code || raw.code || '';
-            const referralLink = raw.referral_link || raw.referral_url || raw.link || raw.url || '';
-            const activeRate = toNum(raw.active_commission_rate ?? raw.commission_rate ?? raw.rate, 10);
+            const referralsNeeded = raw.referrals_needed !== undefined && raw.referrals_needed !== null
+                ? toNum(raw.referrals_needed, Math.max(0, minReferralsForCommission - qualifiedReferrals))
+                : Math.max(0, minReferralsForCommission - qualifiedReferrals);
 
-            // Normalize current tier
+            const commissionEligible = raw.commission_eligible !== undefined
+                ? Boolean(raw.commission_eligible)
+                : qualifiedReferrals >= minReferralsForCommission;
+
+            const activeCommissionRate = toNum(raw.active_commission_rate ?? raw.commission_rate ?? raw.rate, 10);
+
+            // 3. Slabs array & Next Slab
+            const rawSlabs = Array.isArray(raw.slabs) ? raw.slabs : [];
+            const slabs = rawSlabs.map(s => ({
+                min_referrals: toNum(s.min_referrals, 0),
+                max_referrals: (s.max_referrals !== null && s.max_referrals !== undefined) ? toNum(s.max_referrals) : null,
+                rate: toNum(s.rate ?? s.commission_rate, 10)
+            }));
+
+            let nextSlab = null;
+            if (raw.next_slab && typeof raw.next_slab === 'object') {
+                nextSlab = {
+                    min_referrals: toNum(raw.next_slab.min_referrals, 0),
+                    rate: toNum(raw.next_slab.rate, 0),
+                    referrals_needed: toNum(raw.next_slab.referrals_needed, 0)
+                };
+            }
+
+            // Minimum withdrawal threshold
+            const minWithdrawalAmount = toNum(
+                raw.min_withdrawal_amount ?? raw.affiliate_min_withdrawal_amount ?? 50,
+                50
+            );
+
+                        // Normalize current_tier for UI
             const tierRaw = raw.current_tier || raw.tier;
             let currentTier;
             if (typeof tierRaw === 'object' && tierRaw !== null) {
                 currentTier = {
                     level: toNum(tierRaw.level, 1),
                     name: tierRaw.name || (tierRaw.level === 2 ? 'Tier 2 - Pro Partner' : 'Tier 1 - Standard Partner'),
-                    rate_percentage: toNum(tierRaw.rate_percentage ?? tierRaw.rate ?? activeRate, activeRate || 10),
+                    rate_percentage: toNum(tierRaw.rate_percentage ?? tierRaw.rate ?? activeCommissionRate, activeCommissionRate || 10),
                     next_tier_name: tierRaw.next_tier_name || 'Tier 2 - Pro Partner (20%)',
                     next_tier_threshold: toNum(tierRaw.next_tier_threshold, 30),
-                    progress_count: toNum(tierRaw.progress_count ?? activeTraders, activeTraders),
-                    min_withdrawal: toNum(tierRaw.min_withdrawal, 50)
+                    progress_count: toNum(tierRaw.progress_count ?? qualifiedReferrals, qualifiedReferrals),
+                    min_withdrawal: toNum(tierRaw.min_withdrawal ?? minWithdrawalAmount, minWithdrawalAmount)
                 };
             } else {
-                const tierStr = String(tierRaw || '').toLowerCase();
-                const isPro = tierStr.includes('pro') || tierStr.includes('premium') || tierStr === '2';
+                const isPro = activeCommissionRate >= 20;
                 currentTier = {
                     level: isPro ? 2 : 1,
                     name: isPro ? 'Tier 2 - Pro Partner' : 'Tier 1 - Standard Partner',
-                    rate_percentage: activeRate || (isPro ? 20 : 10),
+                    rate_percentage: activeCommissionRate || 10,
                     next_tier_name: 'Tier 2 - Pro Partner (20%)',
                     next_tier_threshold: 30,
-                    progress_count: activeTraders,
-                    min_withdrawal: 50
+                    progress_count: qualifiedReferrals,
+                    min_withdrawal: minWithdrawalAmount
                 };
             }
+
+            const referralCode = raw.referral_code || raw.code || '';
+            const referralLink = raw.referral_link || raw.referral_url || raw.link || '';
 
             return {
                 status: 'success',
                 data: {
-                    total_earned: totalEarned,
-                    withdrawable_balance: withdrawableBalance,
-                    pending_lock_balance: pendingLockBalance,
-                    total_withdrawn: totalWithdrawn,
-                    referral_count: referralCount,
-                    active_traders: activeTraders,
                     referral_code: referralCode,
                     referral_link: referralLink,
-                    active_commission_rate: activeRate,
+                    total_referrals: totalReferrals,
+                    qualified_referrals: qualifiedReferrals,
+                    min_referrals_for_commission: minReferralsForCommission,
+                    referrals_needed: referralsNeeded,
+                    commission_eligible: commissionEligible,
+                    active_commission_rate: activeCommissionRate,
+                    next_slab: nextSlab,
+                    slabs: slabs,
+                    min_withdrawal_amount: minWithdrawalAmount,
+                    balance: {
+                        total_earned: totalEarned,
+                        withdrawable_balance: withdrawableBalance,
+                        pending_withdrawal: pendingWithdrawal,
+                        total_withdrawn: totalWithdrawn
+                    },
+                    // Backward-compatible fields
+                    total_earned: totalEarned,
+                    withdrawable_balance: withdrawableBalance,
+                    pending_lock_balance: pendingWithdrawal,
+                    total_withdrawn: totalWithdrawn,
+                    referral_count: totalReferrals,
+                    active_traders: qualifiedReferrals,
                     current_tier: currentTier
                 }
             };
@@ -203,15 +284,29 @@ export const affiliateService = {
                 status: 'error',
                 message: err?.message || 'Failed to load affiliate dashboard',
                 data: {
+                    referral_code: '',
+                    referral_link: '',
+                    total_referrals: 0,
+                    qualified_referrals: 0,
+                    min_referrals_for_commission: 11,
+                    referrals_needed: 11,
+                    commission_eligible: false,
+                    active_commission_rate: 10,
+                    next_slab: null,
+                    slabs: [],
+                    min_withdrawal_amount: 50,
+                    balance: {
+                        total_earned: 0,
+                        withdrawable_balance: 0,
+                        pending_withdrawal: 0,
+                        total_withdrawn: 0
+                    },
                     total_earned: 0,
                     withdrawable_balance: 0,
                     pending_lock_balance: 0,
                     total_withdrawn: 0,
                     referral_count: 0,
                     active_traders: 0,
-                    referral_code: '',
-                    referral_link: '',
-                    active_commission_rate: 10,
                     current_tier: {
                         level: 1,
                         name: 'Tier 1 - Standard Partner',
@@ -239,24 +334,35 @@ export const affiliateService = {
             });
             const result = await handleResponse(res);
             const rawData = result?.data || result?.items || result?.commissions || result?.history || result;
-            const items = Array.isArray(rawData) ? rawData : [];
+            const items = Array.isArray(rawData) ? rawData : (Array.isArray(rawData?.commissions) ? rawData.commissions : []);
 
-            const normalizedItems = items.map((item, idx) => ({
-                id: item.id || item._id || item.commission_id || item.reference || `comm_${idx + 1}`,
-                date: item.date || item.created_at || item.created_time || item.timestamp || item.time || new Date().toISOString(),
-                trader: item.trader || item.referred_user_email || item.masked_referee_email || item.referred_user_name || item.referred_user_id || item.user_email || item.user_id || 'Referred Trader',
-                deposit_volume: toNum(item.deposit_volume ?? item.order_amount ?? item.base_amount ?? item.amount ?? item.volume, 0),
-                tier_rate: item.tier_rate || (item.commission_rate ? `${item.commission_rate}%` : (item.rate_percent ? `${item.rate_percent}%` : '10%')),
-                commission_amount: toNum(item.commission_amount ?? item.commission ?? item.amount ?? item.earned_amount, 0),
-                status: String(item.status || 'CREDITED').toUpperCase()
-            }));
+            const normalizedItems = items.map((item, idx) => {
+                const status = String(item.status || 'COMPLETED').toUpperCase();
+                const isHold = status === 'HOLD' || status === 'PENDING_RELEASE';
+                const rateNum = toNum(item.commission_rate ?? item.rate, 0);
+                const amtNum = toNum(item.commission_amount ?? item.commission ?? item.earned_amount, 0);
+
+                return {
+                    id: item.id || item._id || item.commission_id || `comm_${idx + 1}`,
+                    date: item.date || item.created_at || item.timestamp || new Date().toISOString(),
+                    masked_referee_email: item.masked_referee_email || item.trader || item.referred_user_email || 'User',
+                    trader: item.masked_referee_email || item.trader || item.referred_user_email || 'User',
+                    plan_name: item.plan_name || 'Subscription',
+                    order_amount: toNum(item.order_amount ?? item.deposit_volume ?? item.base_amount ?? item.amount, 0),
+                    commission_rate: isHold && rateNum === 0 ? null : rateNum,
+                    commission_amount: isHold && amtNum === 0 ? null : amtNum,
+                    status: isHold ? 'HOLD' : status,
+                    is_hold: isHold
+                };
+            });
 
             return {
                 status: 'success',
                 page,
                 limit,
                 total: toNum(result?.total ?? result?.count, normalizedItems.length),
-                data: normalizedItems
+                data: normalizedItems,
+                commissions: normalizedItems
             };
         } catch (err) {
             console.warn('[affiliateService] getCommissionHistory error:', err?.message);
@@ -266,7 +372,8 @@ export const affiliateService = {
                 page,
                 limit,
                 total: 0,
-                data: []
+                data: [],
+                commissions: []
             };
         }
     },
@@ -284,20 +391,21 @@ export const affiliateService = {
             });
             const result = await handleResponse(res);
             const rawData = result?.data || result?.items || result?.withdrawals || result?.history || result;
-            const items = Array.isArray(rawData) ? rawData : [];
+            const items = Array.isArray(rawData) ? rawData : (Array.isArray(rawData?.withdrawals) ? rawData.withdrawals : []);
 
             const normalizedItems = items.map((item, idx) => {
-                const coin = (item.crypto_currency || item.currency || item.asset || item.coin || 'USDT').toUpperCase();
+                const coin = (item.crypto_currency || item.currency || item.asset || 'USDT').toUpperCase();
                 return {
-                    id: item.id || item._id || item.withdrawal_id || item.reference || `WTH-${9000 + idx}`,
-                    created_at: item.created_at || item.date || item.created_time || item.timestamp || new Date().toISOString(),
+                    id: item.id || item.withdrawal_id || `WTH-${9000 + idx}`,
+                    created_at: item.created_at || item.date || new Date().toISOString(),
                     asset: coin,
                     crypto_currency: coin,
-                    network: String(item.network || item.chain || 'TRC20').toUpperCase(),
-                    amount: toNum(item.amount ?? item.usd_amount ?? item.crypto_amount, 0),
-                    wallet_address: item.wallet_address || item.destination_address || item.to_address || item.address || '',
+                    network: String(item.network || 'TRC20').toUpperCase(),
+                    amount: toNum(item.amount ?? item.usd_amount, 0),
+                    wallet_address: item.wallet_address || item.destination_address || '',
                     status: String(item.status || 'PENDING').toUpperCase(),
-                    tx_hash: item.tx_hash || item.transaction_hash || item.hash || null
+                    tx_hash: item.tx_hash || item.transaction_hash || null,
+                    rejection_reason: item.rejection_reason || item.reason || null
                 };
             });
 
@@ -306,7 +414,8 @@ export const affiliateService = {
                 page,
                 limit,
                 total: toNum(result?.total ?? result?.count, normalizedItems.length),
-                data: normalizedItems
+                data: normalizedItems,
+                withdrawals: normalizedItems
             };
         } catch (err) {
             console.warn('[affiliateService] getWithdrawalHistory error:', err?.message);
@@ -316,7 +425,8 @@ export const affiliateService = {
                 page,
                 limit,
                 total: 0,
-                data: []
+                data: [],
+                withdrawals: []
             };
         }
     },
@@ -324,10 +434,19 @@ export const affiliateService = {
     /**
      * Submit new crypto withdrawal request
      * POST /api/v1/affiliate/withdraw
-     * Body: { amount, crypto_currency, network, wallet_address }
+     * Body: { amount, crypto_currency: 'USDT' | 'USDC', network: 'TRC20' | 'ERC20' | 'BEP20' | 'SOLANA', wallet_address }
      */
     requestWithdrawal: async ({ amount, crypto_currency, asset, network, wallet_address }) => {
         const coin = (crypto_currency || asset || 'USDT').toUpperCase();
+        const net = String(network || 'TRC20').toUpperCase();
+        const address = String(wallet_address || '').trim();
+
+        // 1. Client-side network validation
+        const validation = validateWalletAddress(address, net);
+        if (!validation.valid) {
+            throw new Error(validation.error);
+        }
+
         const url = `${getApiBaseUrl()}/affiliate/withdraw`;
         const res = await fetch(url, {
             method: 'POST',
@@ -335,8 +454,8 @@ export const affiliateService = {
             body: JSON.stringify({
                 amount: Number(amount),
                 crypto_currency: coin,
-                network: String(network || 'TRC20').toUpperCase(),
-                wallet_address: String(wallet_address || '').trim()
+                network: net,
+                wallet_address: address
             }),
         });
         const result = await handleResponse(res);
@@ -346,7 +465,6 @@ export const affiliateService = {
     /**
      * Simulate Purchase Commission Webhook (Testing & Webhook trigger)
      * POST /api/v1/affiliate/purchase-webhook
-     * Body: { referred_user_id, plan_name, order_reference, order_amount }
      */
     simulatePurchaseWebhook: async ({ referred_user_id, plan_name, order_reference, order_amount }) => {
         const url = `${getApiBaseUrl()}/affiliate/purchase-webhook`;

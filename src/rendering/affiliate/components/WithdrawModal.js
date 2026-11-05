@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeContext';
 import { WalletCryptoIcon, CloseIcon } from './AffiliateIcons';
+import { validateWalletAddress } from '@/services/affiliateService';
 
 export function WithdrawModal({
     showWithdrawModal,
@@ -10,11 +11,21 @@ export function WithdrawModal({
     styles,
     t,
     handleWithdrawSubmit,
-    stats,
+    stats = {},
     withdrawForm,
     setWithdrawForm,
     withdrawing
 }) {
+    const withdrawableBal = Number(stats?.withdrawable_balance || 0);
+    const minAmount = Number(stats?.min_withdrawal_amount ?? stats?.current_tier?.min_withdrawal ?? 50);
+    const isBelowMin = withdrawableBal < minAmount;
+
+    // Real-time client-side address validation
+    const addressValidation = useMemo(() => {
+        if (!withdrawForm.wallet_address) return null;
+        return validateWalletAddress(withdrawForm.network, withdrawForm.wallet_address);
+    }, [withdrawForm.network, withdrawForm.wallet_address]);
+
     return (
         <AnimatePresence>
             {showWithdrawModal && (
@@ -46,18 +57,22 @@ export function WithdrawModal({
                             {/* Balance Notice */}
                             <div className={styles.modalBalanceBox}>
                                 <span className={styles.balanceLabel}>{t('affiliate.withdrawableBalance', 'Withdrawable Balance')}</span>
-                                <span className={styles.balanceAmount}>${stats.withdrawable_balance.toFixed(2)} USDT</span>
+                                <span className={styles.balanceAmount}>${withdrawableBal.toFixed(2)} USDT</span>
                             </div>
 
-                            {/* Zero Balance Alert Notice */}
-                            {stats.withdrawable_balance <= 0 && (
+                            {/* Minimum Balance / Insufficient Alert Notice */}
+                            {isBelowMin && (
                                 <div className={styles.zeroBalanceAlert}>
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <circle cx="12" cy="12" r="10" />
                                         <line x1="12" y1="8" x2="12" y2="12" />
                                         <line x1="12" y1="16" x2="12.01" y2="16" />
                                     </svg>
-                                    <span>{t('affiliate.zeroBalanceNotice', 'Withdrawal amount must be greater than $0.00. Only balances above $0.00 can be withdrawn.')}</span>
+                                    <span>
+                                        {t('affiliate.belowMinNotice', 'Minimum withdrawal amount is ${min}.00. Your withdrawable balance (${bal}) is below the threshold.')
+                                            .replace('{min}', minAmount)
+                                            .replace('{bal}', `$${withdrawableBal.toFixed(2)}`)}
+                                    </span>
                                 </div>
                             )}
 
@@ -126,20 +141,27 @@ export function WithdrawModal({
                                         {t('affiliate.pasteBtn', 'Paste')}
                                     </button>
                                 </div>
+                                {addressValidation && !addressValidation.valid && (
+                                    <span style={{ color: '#F87171', fontSize: '11.5px', marginTop: '4px', display: 'block' }}>
+                                        {addressValidation.message}
+                                    </span>
+                                )}
                             </div>
 
                             {/* Amount Input */}
                             <div className={styles.formGroup}>
                                 <div className={styles.amountLabelRow}>
                                     <label>{t('affiliate.withdrawalAmount', 'Withdrawal Amount (${asset})').replace('{asset}', withdrawForm.asset)}</label>
-                                    <span className={styles.minLimitText}>{t('affiliate.minLimit', 'Min: ${min}.00').replace('{min}', stats.current_tier?.min_withdrawal || 50)}</span>
+                                    <span className={styles.minLimitText}>
+                                        {t('affiliate.minLimit', 'Min: ${min}.00').replace('{min}', minAmount)}
+                                    </span>
                                 </div>
                                 <div className={styles.inputWithAction}>
                                     <input
                                         type="number"
                                         step="0.01"
-                                        min={stats.current_tier?.min_withdrawal || 50}
-                                        max={stats.withdrawable_balance}
+                                        min={minAmount}
+                                        max={withdrawableBal}
                                         placeholder="0.00"
                                         value={withdrawForm.amount}
                                         onChange={(e) => setWithdrawForm(f => ({ ...f, amount: e.target.value }))}
@@ -148,7 +170,8 @@ export function WithdrawModal({
                                     <button
                                         type="button"
                                         className={styles.inlineMaxBtn}
-                                        onClick={() => setWithdrawForm(f => ({ ...f, amount: String(stats.withdrawable_balance) }))}
+                                        onClick={() => setWithdrawForm(f => ({ ...f, amount: String(withdrawableBal) }))}
+                                        disabled={isBelowMin}
                                     >
                                         {t('affiliate.maxBtn', 'MAX')}
                                     </button>
@@ -174,12 +197,12 @@ export function WithdrawModal({
                             <button
                                 type="submit"
                                 className={styles.modalSubmitBtn}
-                                disabled={withdrawing || stats.withdrawable_balance <= 0}
+                                disabled={withdrawing || isBelowMin || (addressValidation && !addressValidation.valid)}
                             >
                                 {withdrawing
                                     ? t('affiliate.submittingRequest', 'Submitting Request...')
-                                    : stats.withdrawable_balance <= 0
-                                        ? t('affiliate.insufficientBalanceBtn', 'Amount must be greater than $0.00 to withdraw')
+                                    : isBelowMin
+                                        ? t('affiliate.insufficientBalanceBtn', 'Balance below minimum ($50.00)')
                                         : t('affiliate.confirmWithdrawal', 'Confirm Crypto Withdrawal')}
                             </button>
                         </form>

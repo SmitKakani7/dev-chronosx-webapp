@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import CommonSectionHeader from '@/components/CommonSectionHeader';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import { getStoredUser, getStoredUserId } from '@/lib/authSession';
-import { affiliateService } from '@/services/affiliateService';
+import { affiliateService, validateWalletAddress } from '@/services/affiliateService';
 import { toast } from '@/components/toast';
 import styles from './affiliate.module.scss';
 import {
@@ -22,6 +22,7 @@ import { CommissionLedgerTab } from './components/CommissionLedgerTab';
 import { WithdrawalsTab } from './components/WithdrawalsTab';
 import { ReferralsTab } from './components/ReferralsTab';
 import { OverviewTab } from './components/OverviewTab';
+import { useAffiliateWebSocket } from './hooks/useAffiliateWebSocket';
 
 export default function AffiliatePage() {
     const { t } = useLanguage();
@@ -29,7 +30,7 @@ export default function AffiliatePage() {
     const user = getStoredUser();
     const userId = getStoredUserId();
 
-    const [activeTab, setActiveTab] = useState('overview'); // overview, ledger, withdrawals
+    const [activeTab, setActiveTab] = useState('overview'); // overview, ledger, withdrawals, referrals
     const [copiedCode, setCopiedCode] = useState(false);
     const [copiedLink, setCopiedLink] = useState(false);
     const [showWithdrawModal, setShowWithdrawModal] = useState(false);
@@ -41,20 +42,21 @@ export default function AffiliatePage() {
         total_earned: 0,
         withdrawable_balance: 0,
         pending_lock_balance: 0,
+        pending_withdrawal: 0,
         total_withdrawn: 0,
         referral_count: 0,
+        total_referrals: 0,
+        qualified_referrals: 0,
         active_traders: 0,
+        commission_eligible: false,
+        active_commission_rate: 0,
+        min_referrals_for_commission: 11,
+        referrals_needed: 11,
+        min_withdrawal_amount: 50.00,
         referral_code: '',
         referral_link: '',
-        current_tier: {
-            level: 1,
-            name: 'Tier 1 - Standard Partner',
-            rate_percentage: 10,
-            next_tier_name: 'Tier 2 - Pro Partner (20%)',
-            next_tier_threshold: 30,
-            progress_count: 0,
-            min_withdrawal: 50.00
-        }
+        next_slab: null,
+        slabs: []
     });
 
     const [commissionHistory, setCommissionHistory] = useState([]);
@@ -98,7 +100,7 @@ export default function AffiliatePage() {
         return `https://chronosx.com/signup?ref=${referralCode}`;
     }, [stats.referral_link, referralCode]);
 
-    const loadReferrals = async (page = 1) => {
+    const loadReferrals = useCallback(async (page = 1) => {
         try {
             setReferralsLoading(true);
             const res = await affiliateService.getReferralsList({ page, limit: 20 });
@@ -110,9 +112,83 @@ export default function AffiliatePage() {
         } finally {
             setReferralsLoading(false);
         }
-    };
+    }, []);
 
-    // Fetch dynamic affiliate data from backend
+    const refreshDashboard = useCallback(async () => {
+        try {
+            const res = await affiliateService.getDashboard();
+            if (res?.data) {
+                setStats(prev => ({ ...prev, ...res.data }));
+            }
+        } catch (e) {
+            console.warn('Error refreshing dashboard:', e);
+        }
+    }, []);
+
+    const refreshLedger = useCallback(async () => {
+        try {
+            const res = await affiliateService.getCommissionHistory({ page: 1, limit: 20 });
+            if (res?.data) {
+                setCommissionHistory(res.data);
+            }
+        } catch (e) {
+            console.warn('Error refreshing ledger:', e);
+        }
+    }, []);
+
+    const refreshWithdrawals = useCallback(async () => {
+        try {
+            const res = await affiliateService.getWithdrawalHistory({ page: 1, limit: 20 });
+            if (res?.data) {
+                setWithdrawalsList(res.data);
+            }
+        } catch (e) {
+            console.warn('Error refreshing withdrawals:', e);
+        }
+    }, []);
+
+    const refreshAll = useCallback(() => {
+        refreshDashboard();
+        refreshLedger();
+        refreshWithdrawals();
+        loadReferrals(1);
+    }, [refreshDashboard, refreshLedger, refreshWithdrawals, loadReferrals]);
+
+    // Connect Real-Time WebSocket for Affiliate Notifications
+    useAffiliateWebSocket({
+        onReferralJoined: () => {
+            loadReferrals(1);
+            refreshDashboard();
+        },
+        onPlanPurchased: () => {
+            refreshDashboard();
+            refreshLedger();
+            loadReferrals(1);
+        },
+        onFirstDeposit: () => {
+            refreshDashboard();
+            refreshLedger();
+            loadReferrals(1);
+        },
+        onCommissionReceived: () => {
+            refreshDashboard();
+            refreshLedger();
+        },
+        onCommissionReleased: () => {
+            refreshAll();
+        },
+        onWithdrawalApproved: () => {
+            refreshWithdrawals();
+            refreshDashboard();
+        },
+        onWithdrawalRejected: () => {
+            refreshWithdrawals();
+            refreshDashboard();
+        },
+        onRefreshAll: refreshAll
+    });
+
+    // Initial data fetch
     useEffect(() => {
         let isMounted = true;
         async function loadAffiliateData() {
@@ -168,13 +244,6 @@ export default function AffiliatePage() {
         }
     };
 
-    const handleCopyText = (text, message = 'Copied to clipboard!') => {
-        if (typeof navigator !== 'undefined') {
-            navigator.clipboard.writeText(text);
-            toast.success(message);
-        }
-    };
-
     // Social Sharing Triggers
     const shareToTwitter = () => {
         const text = encodeURIComponent('Join me on ChronosX — the AI trading cockpit for multi-timeframe chart detection & quantitative algorithmic execution. Sign up with my link for exclusive perks:');
@@ -195,34 +264,31 @@ export default function AffiliatePage() {
         window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(referralUrl)}`, '_blank');
     };
 
-    // Withdrawal submission with Phase-1 Balance Locking
+    // Withdrawal submission with client validation & 400 detail handling
     const handleWithdrawSubmit = async (e) => {
         e.preventDefault();
         const numAmount = Number(withdrawForm.amount);
-        const minAmount = stats.current_tier?.min_withdrawal || 50;
+        const minAmount = Number(stats?.min_withdrawal_amount ?? stats?.current_tier?.min_withdrawal ?? 50);
 
-        if (stats.withdrawable_balance <= 0) {
-            toast.error('Withdrawal amount must be greater than $0.00. You currently have no withdrawable balance.');
-            return;
-        }
-
-        if (isNaN(numAmount) || numAmount <= 0) {
-            toast.error('Withdrawal amount must be greater than $0.00.');
-            return;
-        }
-
-        if (!withdrawForm.wallet_address.trim()) {
-            toast.error('Please enter a valid destination wallet address.');
-            return;
-        }
-
-        if (numAmount < minAmount) {
+        if (Number(stats.withdrawable_balance || 0) < minAmount) {
             toast.error(`Minimum withdrawal amount is $${minAmount}.00 USDT/USDC.`);
             return;
         }
 
-        if (numAmount > stats.withdrawable_balance) {
-            toast.error(`Requested amount ($${numAmount.toFixed(2)}) exceeds withdrawable balance ($${stats.withdrawable_balance.toFixed(2)}).`);
+        if (isNaN(numAmount) || numAmount < minAmount) {
+            toast.error(`Minimum withdrawal amount is $${minAmount}.00 USDT/USDC.`);
+            return;
+        }
+
+        if (numAmount > Number(stats.withdrawable_balance || 0)) {
+            toast.error(`Requested amount ($${numAmount.toFixed(2)}) exceeds withdrawable balance ($${Number(stats.withdrawable_balance).toFixed(2)}).`);
+            return;
+        }
+
+        // Client-side address validation
+        const valRes = validateWalletAddress(withdrawForm.network, withdrawForm.wallet_address);
+        if (!valRes.valid) {
+            toast.error(valRes.message);
             return;
         }
 
@@ -236,11 +302,11 @@ export default function AffiliatePage() {
                 wallet_address: withdrawForm.wallet_address.trim()
             });
 
-            // Instant UI balance update (Phase 1 Lock: Withdrawable -> Pending)
+            // Instant UI balance update
             setStats(prev => ({
                 ...prev,
-                withdrawable_balance: Math.max(0, prev.withdrawable_balance - numAmount),
-                pending_lock_balance: prev.pending_lock_balance + numAmount
+                withdrawable_balance: Math.max(0, Number(prev.withdrawable_balance || 0) - numAmount),
+                pending_withdrawal: Number(prev.pending_withdrawal || 0) + numAmount
             }));
 
             // Append to withdrawal history table
@@ -261,8 +327,10 @@ export default function AffiliatePage() {
             toast.success(res?.message || 'Withdrawal request submitted! Your balance has been locked for settlement.');
             setShowWithdrawModal(false);
             setWithdrawForm(prev => ({ ...prev, amount: '', wallet_address: '' }));
+            refreshWithdrawals();
         } catch (err) {
-            toast.error(err?.message || 'Failed to submit withdrawal request.');
+            const errorMsg = err?.detail || err?.message || 'Failed to submit withdrawal request.';
+            toast.error(errorMsg);
         } finally {
             setWithdrawing(false);
         }
@@ -274,6 +342,7 @@ export default function AffiliatePage() {
         const q = ledgerSearch.toLowerCase();
         return commissionHistory.filter(item =>
             (item.trader || '').toLowerCase().includes(q) ||
+            (item.masked_referee_email || '').toLowerCase().includes(q) ||
             (item.id || '').toLowerCase().includes(q) ||
             (item.status || '').toLowerCase().includes(q)
         );
@@ -289,6 +358,11 @@ export default function AffiliatePage() {
         return isNaN(num) ? '0' : num.toLocaleString('en-US');
     };
 
+    const activeRate = stats?.commission_eligible ? Number(stats?.active_commission_rate || 10) : 0;
+    const totalSignups = Number(stats?.total_referrals ?? stats?.referral_count ?? 0);
+    const qualifiedPaying = Number(stats?.qualified_referrals ?? stats?.active_traders ?? 0);
+    const pendingWithdrawalVal = Number(stats?.pending_withdrawal ?? stats?.pending_lock_balance ?? 0);
+
     return (
         <div className={styles.affiliatePage}>
             {/* 1. Header Section */}
@@ -296,7 +370,7 @@ export default function AffiliatePage() {
                 badge={t('affiliate.badge', 'CHRONOSX PARTNER & AFFILIATE PORTAL')}
                 badgeIcon={<SparkleIcon />}
                 title={t('affiliate.title', 'Affiliate & Partner Program')}
-                subtitle={t('affiliate.subtitle', "Earn up to 20% recurring crypto commissions across your network's trade volume and deposits with instant on-chain USDT/USDC settlements.")}
+                subtitle={t('affiliate.subtitle', "Earn recurring crypto commissions across your network's trade volume and deposits with instant on-chain USDT/USDC settlements.")}
                 isCard={true}
                 rightAction={
                     <button
@@ -317,7 +391,9 @@ export default function AffiliatePage() {
                             {loading ? (
                                 <span className={styles.skeletonPulse} style={{ width: '60px', height: '18px', borderRadius: '99px' }} />
                             ) : (
-                                <span className={styles.kpiBadge}>{stats.current_tier?.rate_percentage || 10}% {t('affiliate.rateBadge', 'Rate')}</span>
+                                <span className={styles.kpiBadge}>
+                                    {stats?.commission_eligible ? `${activeRate}% Rate` : '0% (Pending)'}
+                                </span>
                             )}
                         </div>
                         <div className={styles.kpiValue}>
@@ -363,25 +439,25 @@ export default function AffiliatePage() {
 
                     <div className={styles.kpiCard}>
                         <div className={styles.kpiTop}>
-                            <span className={styles.kpiLabel}>{t('affiliate.pendingLock', 'Pending Lock')}</span>
+                            <span className={styles.kpiLabel}>{t('affiliate.pendingLock', 'Pending Withdrawal')}</span>
                             {loading ? (
                                 <span className={styles.skeletonPulse} style={{ width: '55px', height: '18px', borderRadius: '99px' }} />
                             ) : (
-                                <span className={styles.pendingBadge}>{t('affiliate.rolling48h', 'Rolling 48h')}</span>
+                                <span className={styles.pendingBadge}>{t('affiliate.rolling48h', 'Locked')}</span>
                             )}
                         </div>
                         <div className={styles.kpiValueAmber}>
                             {loading ? (
                                 <div className={styles.skeletonPulse} style={{ width: '90px', height: '26px' }} />
                             ) : (
-                                `$${safeCurrency(stats.pending_lock_balance)}`
+                                `$${safeCurrency(pendingWithdrawalVal)}`
                             )}
                         </div>
                         <span className={styles.kpiSub}>
                             {loading ? (
                                 <span className={styles.skeletonPulse} style={{ width: '135px', height: '12px', marginTop: '2px' }} />
                             ) : (
-                                t('affiliate.securityWindow', 'In security settlement window')
+                                t('affiliate.securityWindow', 'Open withdrawal requests')
                             )}
                         </span>
                     </div>
@@ -401,7 +477,7 @@ export default function AffiliatePage() {
                         title="View Referrals"
                     >
                         <div className={styles.kpiTop}>
-                            <span className={styles.kpiLabel}>{t('affiliate.networkReferrals', 'Network Referrals')}</span>
+                            <span className={styles.kpiLabel}>{t('affiliate.networkReferrals', 'Total Referrals')}</span>
                             <UsersGroupIcon />
                         </div>
                         <div className={styles.kpiValue}>
@@ -409,7 +485,7 @@ export default function AffiliatePage() {
                                 <div className={styles.skeletonPulse} style={{ width: '95px', height: '26px' }} />
                             ) : (
                                 <>
-                                    {safeNumber(stats.referral_count)} <span className={styles.unitText}>{t('affiliate.tradersUnit', 'Traders')}</span>
+                                    {safeNumber(totalSignups)} <span className={styles.unitText}>{t('affiliate.signupsUnit', 'Signups')}</span>
                                 </>
                             )}
                         </div>
@@ -417,7 +493,7 @@ export default function AffiliatePage() {
                             {loading ? (
                                 <span className={styles.skeletonPulse} style={{ width: '125px', height: '12px', marginTop: '2px' }} />
                             ) : (
-                                `${safeNumber(stats.active_traders)} ${t('affiliate.activeTradingAccounts', 'active trading accounts')}`
+                                `${safeNumber(qualifiedPaying)} ${t('affiliate.payingQualified', 'paying (qualified)')}`
                             )}
                         </span>
                     </div>
