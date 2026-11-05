@@ -1,8 +1,6 @@
 'use client';
 import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 
-import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
-
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import styles from './backtest.module.scss';
