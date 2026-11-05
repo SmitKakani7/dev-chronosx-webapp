@@ -529,13 +529,22 @@ export const profileApi = {
         }),
 
     changePassword: async ({ userId = '', email = '', currentPassword = '', newPassword = '' } = {}) => {
+        let finalUserId = userId;
+        let finalEmail = email;
+        if ((!finalUserId || !finalEmail) && typeof window !== 'undefined') {
+            try {
+                const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+                finalUserId = finalUserId || storedUser.id || storedUser.user_id || '';
+                finalEmail = finalEmail || storedUser.email || '';
+            } catch (_) {}
+        }
         const res = await fetch('/api/v1/user/change-password', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 ...getAuthHeaders(),
             },
-            body: JSON.stringify({ userId, email, currentPassword, newPassword }),
+            body: JSON.stringify({ userId: finalUserId, email: finalEmail, currentPassword, newPassword }),
         });
         const data = await res.json().catch(() => null);
         if (!res.ok) {

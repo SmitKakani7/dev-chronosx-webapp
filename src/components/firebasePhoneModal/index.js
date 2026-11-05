@@ -44,7 +44,7 @@ export default function FirebasePhoneModal({
     const inputRefs = useRef([]);
     const recaptchaVerifierRef = useRef(null);
 
-    const isPhoneValid = Boolean(phone && isValidPhoneNumber(phone));
+    const isPhoneValid = Boolean(phone && ((typeof isValidPhoneNumber === 'function' ? isValidPhoneNumber(phone) : false) || String(phone).replace(/\D/g, '').length >= 7));
 
     useEffect(() => {
         if (!isOpen) {
@@ -250,18 +250,16 @@ export default function FirebasePhoneModal({
     };
 
     const handleSkip = () => {
+        if (typeof window !== 'undefined') {
+            sessionStorage.setItem('skipPhoneVerification', 'true');
+            localStorage.setItem('skipPhoneVerification', 'true');
+            document.cookie = 'skipPhoneVerification=true; path=/; max-age=86400; SameSite=Lax';
+        }
         if (typeof onSkip === 'function') {
             onSkip();
         } else if (typeof onClose === 'function') {
-            if (typeof window !== 'undefined') {
-                sessionStorage.setItem('skipPhoneVerification', 'true');
-                if (window.location.pathname !== '/dashboard') {
-                    window.location.assign('/dashboard');
-                }
-            }
             onClose();
         } else if (typeof window !== 'undefined') {
-            sessionStorage.setItem('skipPhoneVerification', 'true');
             window.location.assign('/dashboard');
         }
     };

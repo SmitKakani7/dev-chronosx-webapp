@@ -1,3 +1,5 @@
+import { toast } from '@/components/toast';
+import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 'use client';
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';

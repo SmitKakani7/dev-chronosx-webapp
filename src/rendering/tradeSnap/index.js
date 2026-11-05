@@ -178,19 +178,52 @@ export default function TradeSnap() {
         }
     }, [stream]);
 
-    const captureFromVideo = useCallback((videoEl) => {
+    const captureFromVideo = useCallback(async (videoEl) => {
+        // 1. Try ImageCapture API for native pixel-perfect screen frame
+        if (stream) {
+            try {
+                const track = stream.getVideoTracks?.()[0];
+                if (track && track.readyState === 'live' && typeof window !== 'undefined' && 'ImageCapture' in window) {
+                    const imageCapture = new window.ImageCapture(track);
+                    const bitmap = await imageCapture.grabFrame();
+                    if (bitmap && bitmap.width > 0 && bitmap.height > 0) {
+                        const canvas = canvasRef.current || document.createElement('canvas');
+                        canvas.width = bitmap.width;
+                        canvas.height = bitmap.height;
+                        const ctx = canvas.getContext('2d');
+                        if (ctx) {
+                            ctx.imageSmoothingEnabled = true;
+                            ctx.imageSmoothingQuality = 'high';
+                            ctx.drawImage(bitmap, 0, 0);
+                            return canvas.toDataURL('image/png', 1.0);
+                        }
+                    }
+                }
+            } catch (icErr) {
+                console.warn('Native ImageCapture fallback to video element:', icErr);
+            }
+        }
+
+        // 2. High-fidelity canvas drawing from video element
         const canvas = canvasRef.current;
         if (!videoEl || !canvas) return null;
         const ctx = canvas.getContext('2d');
         if (!ctx) return null;
-        canvas.width = videoEl.videoWidth || videoEl.clientWidth;
-        canvas.height = videoEl.videoHeight || videoEl.clientHeight;
-        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-        return canvas.toDataURL('image/png', 1.0);
-    }, []);
 
-    const captureScreenshot = useCallback(() => {
-        const image = captureFromVideo(videoRef.current);
+        const w = videoEl.videoWidth || videoEl.clientWidth || 1920;
+        const h = videoEl.videoHeight || videoEl.clientHeight || 1080;
+        if (w <= 0 || h <= 0) return null;
+
+        canvas.width = w;
+        canvas.height = h;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(videoEl, 0, 0, w, h);
+        return canvas.toDataURL('image/png', 1.0);
+    }, [stream]);
+
+    const captureScreenshot = useCallback(async () => {
+        const image = await captureFromVideo(videoRef.current);
         if (!image) {
             setError('Unable to capture screenshot');
             return;
@@ -303,8 +336,8 @@ export default function TradeSnap() {
         }
     }, [capturedImage, applyAnalyzeResult, setShowSnapshot, setIsAnalyzing, setShowAnalysis, t]);
 
-    const handleScreenshot = () => {
-        captureScreenshot();
+    const handleScreenshot = async () => {
+        await captureScreenshot();
         if (autoCaptureInterval) {
             setNextScreenshotEndTime(Date.now() + autoCaptureInterval * 60 * 1000);
         }

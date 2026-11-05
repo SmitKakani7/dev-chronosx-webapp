@@ -160,6 +160,8 @@ export const PAIR_CONFIG = {
     'XAU/USD': { base: 'XAU', quote: 'USD', name: 'Gold / US Dollar', tag: 'Commodity' },
     'EUR/USD': { base: 'EUR', quote: 'USD', name: 'Euro / US Dollar', tag: 'FX Major' },
     'GBP/USD': { base: 'GBP', quote: 'USD', name: 'British Pound / US Dollar', tag: 'FX Major' },
+    'USD/JPY': { base: 'USD', quote: 'JPY', name: 'US Dollar / Japanese Yen', tag: 'FX Major' },
+    'AUD/USD': { base: 'AUD', quote: 'USD', name: 'Australian Dollar / US Dollar', tag: 'FX Major' },
     'GBP/JPY': { base: 'GBP', quote: 'JPY', name: 'British Pound / Japanese Yen', tag: 'FX Cross' },
     'EUR/JPY': { base: 'EUR', quote: 'JPY', name: 'Euro / Japanese Yen', tag: 'FX Cross' },
     'USD/CAD': { base: 'USD', quote: 'CAD', name: 'US Dollar / Canadian Dollar', tag: 'FX Major' },
@@ -178,7 +180,8 @@ export const SESSION_CONFIG = {
  * TradingView-Style Overlapping Pair Icon Component with proper right spacing
  */
 export function TradingViewPairIcon({ pair, size = 18 }) {
-    const config = PAIR_CONFIG[pair];
+    const normalizedKey = pair ? String(pair).replace('_', '/').toUpperCase() : '';
+    const config = PAIR_CONFIG[pair] || PAIR_CONFIG[normalizedKey];
     if (!config) {
         return (
             <span

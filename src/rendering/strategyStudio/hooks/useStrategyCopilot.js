@@ -346,15 +346,37 @@ export default function useStrategyCopilot() {
     const [historyList, setHistoryList] = useState([]);
     const [historyLoading, setHistoryLoading] = useState(false);
 
-    // Load user chat sessions from /interactive-sessions
+    // Load user chat sessions from /interactive-sessions and local history fallback
     const loadHistoryList = useCallback(async () => {
         setHistoryLoading(true);
         try {
-            const { ok, body } = await interactiveCopilotApi.getSessions();
-            if (ok && body) {
-                const sessions = Array.isArray(body.data) ? body.data : (Array.isArray(body) ? body : []);
-                setHistoryList(sessions);
-            }
+            let remoteSessions = [];
+            try {
+                const { ok, body } = await interactiveCopilotApi.getSessions();
+                if (ok && body) {
+                    remoteSessions = Array.isArray(body.data) ? body.data : (Array.isArray(body.sessions) ? body.sessions : (Array.isArray(body) ? body : []));
+                }
+            } catch (_) {}
+
+            let localSessions = [];
+            try {
+                if (typeof window !== 'undefined') {
+                    const raw = localStorage.getItem('chronosx_ai_bot_studio_history');
+                    if (raw) localSessions = JSON.parse(raw);
+                }
+            } catch (_) {}
+
+            const mergedMap = new Map();
+            remoteSessions.forEach((s) => {
+                const id = s.session_id || s.id;
+                if (id) mergedMap.set(String(id), s);
+            });
+            localSessions.forEach((s) => {
+                const id = s.session_id || s.id;
+                if (id && !mergedMap.has(String(id))) mergedMap.set(String(id), s);
+            });
+
+            setHistoryList(Array.from(mergedMap.values()));
         } catch (err) {
             console.warn('[useStrategyCopilot] loadHistoryList error:', err);
         } finally {
