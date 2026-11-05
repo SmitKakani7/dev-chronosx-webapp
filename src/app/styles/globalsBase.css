@@ -254,9 +254,7 @@ html.lenis body {
 .user-layout {
   display: flex;
   background-color: #040605;
-  height: 100dvh;
-  max-height: 100dvh;
-  overflow: hidden;
+  min-height: 100vh;
 }
 
 html.light .user-layout,
@@ -266,14 +264,9 @@ html.light .children-wrapper {
 
 .sidebar-wrapper {
   width: 250px;
-  height: 100dvh;
-  max-height: 100dvh;
-  position: sticky;
-  top: 0;
-  left: 0;
-  flex-shrink: 0;
+  position: relative;
   z-index: 1005;
-  overflow: hidden;
+  overflow: visible;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   background-color: #040605;
 }
@@ -283,17 +276,12 @@ html.light .children-wrapper {
 }
 
 .children-wrapper {
-  flex: 1 1 auto;
   width: calc(100% - 250px);
-  height: 100dvh;
-  max-height: 100dvh;
-  overflow-y: auto;
-  overflow-x: hidden;
   position: relative;
   z-index: auto;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   background-color: #040605;
-  -webkit-overflow-scrolling: touch;
+  min-height: 100vh;
 }
 
 .sidebar-wrapper.collapsed~.children-wrapper,
@@ -302,17 +290,6 @@ html.light .children-wrapper {
 }
 
 @media (max-width: 1200px) {
-  .user-layout {
-    height: auto;
-    min-height: 100dvh;
-    max-height: none;
-    overflow: visible;
-  }
-
-  .sidebar-wrapper {
-    height: 100dvh;
-  }
-
   .children-wrapper,
   .sidebar-wrapper.collapsed~.children-wrapper,
   .user-layout.collapsed .children-wrapper {
@@ -320,45 +297,21 @@ html.light .children-wrapper {
     max-width: 100%;
     margin-left: 0;
     overflow: visible;
-    min-height: 100dvh;
+    min-height: 100vh;
     height: auto;
-    max-height: none;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
   }
 }
 
-/* PWA Standalone Mode Fix: Keep window viewport fixed and only scroll main content, never sidebar */
+/* PWA Standalone Mode Native Scrolling */
 @media all and (display-mode: standalone) {
   html,
   body {
-    height: 100dvh;
-    max-height: 100dvh;
-    overflow: hidden;
-    touch-action: pan-y;
-  }
-
-  .user-layout {
-    height: 100dvh;
-    max-height: 100dvh;
-    overflow: hidden;
-  }
-
-  .sidebar-wrapper {
-    position: sticky;
-    top: 0;
-    height: 100dvh;
-    max-height: 100dvh;
-    flex-shrink: 0;
-    overflow: hidden;
-  }
-
-  .children-wrapper {
-    height: 100dvh;
-    max-height: 100dvh;
+    height: auto;
+    min-height: 100%;
     overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
   }
 }
 
