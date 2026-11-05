@@ -1,3 +1,4 @@
+import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 'use client';
 
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
@@ -203,6 +204,8 @@ export default function BacktestPage() {
                 });
 
                 handleToast('Backtest simulation complete!');
+                toast.success('10 credits have been deducted from your account.');
+                refreshCreditsFromServer();
             } else {
                 setResults(null);
                 setRoundTrips([]);

@@ -82,17 +82,7 @@ export default function StrategyBacktestCard({ result, onViewDetails }) {
                 <h2 className={styles.cardTitle}>Backtest Results</h2>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span className={`${styles.stageChip} ${styles.chipReady}`}>Complete</span>
-                    {onViewDetails && (
-                        <button
-                            type="button"
-                            className={styles.btnViewDetails}
-                            onClick={onViewDetails}
-                            title="Open Detailed Backtest Panel"
-                        >
-                            <ChartTrendIcon size={12} color="currentColor" />
-                            <span>View Details</span>
-                        </button>
-                    )}
+                    {/* Removed duplicate View Details */}
                 </div>
             </div>
 

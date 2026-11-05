@@ -328,7 +328,7 @@ export default function TradeAnalysis() {
                     </svg>
                 }
                 title={t('tradeAnalysis.title', 'AI Past Trade Analyzer')}
-                subtitle={t('tradeAnalysis.subtitle', 'Upload your broker statement (MT4, MT5, cTrader, CSV) to reveal execution leaks, win-rate edge, and psychological biases.')}
+                subtitle={t('tradeAnalysis.subtitle', 'Upload your broker statement (MT5, CSV) to reveal execution leaks, win-rate edge, and psychological biases.')}
                 isCard={true}
             />
 

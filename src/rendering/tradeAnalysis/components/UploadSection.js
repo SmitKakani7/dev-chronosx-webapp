@@ -114,7 +114,7 @@ export default function UploadSection({
                     </div>
 
                     <div className={styles.uploadHeadingGroup}>
-                        <h2>{t('tradeAnalysis.dropzoneTitle', 'Upload MT4 / MT5 / cTrader Trading Statement')}</h2>
+                        <h2>{t('tradeAnalysis.dropzoneTitle', 'Upload MT5 Trading Statement')}</h2>
                         <p>{t('tradeAnalysis.dropzoneSubtitle', 'Drag & drop your trading statement (CSV or XLSX) or click to browse files')}</p>
                     </div>
 
@@ -131,7 +131,7 @@ export default function UploadSection({
                         </button>
                     </div>
 
-                    <span className={styles.dragDropText}>{t('tradeAnalysis.supportedFormats', 'Supported: MetaTrader 4, MetaTrader 5, cTrader, TradingView CSV, Binance, Bybit')}</span>
+                    <span className={styles.dragDropText}>{t('tradeAnalysis.supportedFormats', 'Supported: MetaTrader 5, TradingView CSV, Binance, Bybit')}</span>
 
                     <div className={styles.securityNotice}>
                         <LockIcon />

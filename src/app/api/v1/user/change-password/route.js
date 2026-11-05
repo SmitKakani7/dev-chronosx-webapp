@@ -51,15 +51,22 @@ export async function POST(request) {
         }
 
         // Fetch user from Supabase database
-        let query = supabaseAdmin.from('users').select('id, email, hashed_password');
-        if (userId) {
-            query = query.eq('id', userId);
-        } else if (email) {
-            query = query.eq('email', email.trim().toLowerCase());
+        let users = [];
+        if (userId && typeof userId === 'string' && userId.trim() && userId !== 'undefined' && userId !== 'null') {
+            const { data } = await supabaseAdmin
+                .from('users')
+                .select('id, email, hashed_password')
+                .eq('id', userId.trim());
+            if (data && data.length > 0) users = data;
         }
-
-        const { data: users, error: fetchErr } = await query;
-        if (fetchErr || !users || users.length === 0) {
+        if (users.length === 0 && email && typeof email === 'string' && email.trim()) {
+            const { data } = await supabaseAdmin
+                .from('users')
+                .select('id, email, hashed_password')
+                .eq('email', email.trim().toLowerCase());
+            if (data && data.length > 0) users = data;
+        }
+        if (!users || users.length === 0) {
             return NextResponse.json(
                 { error: 'User account not found.' },
                 { status: 404, headers: corsHeaders }
@@ -95,6 +102,12 @@ export async function POST(request) {
         if (updateErr) {
             throw updateErr;
         }
+
+        try {
+            if (supabaseAdmin?.auth?.admin && user.id) {
+                await supabaseAdmin.auth.admin.updateUserById(user.id, { password: newPassword });
+            }
+        } catch (_) {}
 
         return NextResponse.json(
             { success: true, message: 'Password updated successfully.' },

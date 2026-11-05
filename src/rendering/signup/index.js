@@ -183,7 +183,8 @@ const Signup = () => {
                     }
 
                     const isPhoneVerified = status.is_phone_verified === true || status.user?.is_phone_verified === true;
-                    if (status.user && !isPhoneVerified) {
+                    const hasSkippedPhone = typeof window !== 'undefined' && (sessionStorage.getItem('skipPhoneVerification') === 'true' || localStorage.getItem('skipPhoneVerification') === 'true');
+                    if (status.user && !isPhoneVerified && !hasSkippedPhone) {
                         setPendingPhoneUserId(status.user.id || uid);
                         setPhoneNumber(status.user.phone_number || '');
                         return;

@@ -51,6 +51,32 @@ export function saveStudioSession(sessionState) {
         };
 
         localStorage.setItem(BOT_SESSION_STORAGE_KEY, JSON.stringify(payload));
+
+        if (sessionId && messages && messages.length > 0) {
+            try {
+                const historyRaw = localStorage.getItem('chronosx_ai_bot_studio_history');
+                let historyList = historyRaw ? JSON.parse(historyRaw) : [];
+                if (!Array.isArray(historyList)) historyList = [];
+                const firstUserMsg = messages.find(m => m.role === 'user' || m.sender === 'user')?.text || 'Strategy Studio Chat';
+                const summary = currentStrategy?.strategy_name || firstUserMsg.slice(0, 45);
+                const existingIdx = historyList.findIndex(h => (h.session_id || h.id) === sessionId);
+                const entry = {
+                    session_id: sessionId,
+                    id: sessionId,
+                    title: summary,
+                    summary,
+                    created_at: new Date().toISOString(),
+                    messages_count: messages.length,
+                    strategy_name: currentStrategy?.strategy_name || ''
+                };
+                if (existingIdx >= 0) {
+                    historyList[existingIdx] = { ...historyList[existingIdx], ...entry };
+                } else {
+                    historyList.unshift(entry);
+                }
+                localStorage.setItem('chronosx_ai_bot_studio_history', JSON.stringify(historyList.slice(0, 50)));
+            } catch (_) {}
+        }
     } catch (err) {
         console.warn('Could not save Bot Studio session to localStorage:', err);
     }

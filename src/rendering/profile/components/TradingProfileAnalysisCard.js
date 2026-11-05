@@ -4,6 +4,7 @@ import React from 'react';
 import styles from '../profile.module.scss';
 import AiAssessmentCard from './AiAssessmentCard';
 import { TradingViewPairIcon, SessionIcon } from './TradingViewPairIcon';
+import { normalizePairSymbol } from '../utils/tradingAnalysisMapper';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -41,7 +42,8 @@ export default function TradingProfileAnalysisCard({
     const initialCap = Number(investment.total_investment || investment.total_investment_capital || 5000);
     const profitGoal = Number(goals.profit_goal || 25000);
     const targetMonths = Number(goals.timeframe || 12);
-    const pairs = pref.preferred_currency_pairs || ['EUR/USD', 'GBP/USD', 'XAU/USD'];
+    const rawPairs = pref.preferred_currency_pairs || ['EUR/USD', 'GBP/USD', 'XAU/USD'];
+    const pairs = (Array.isArray(rawPairs) ? rawPairs : [rawPairs]).map(normalizePairSymbol).filter(Boolean);
     const sessions = pref.preferred_trading_sessions || pref.preferred_sessions || ['London Session', 'New York Session'];
 
     return (

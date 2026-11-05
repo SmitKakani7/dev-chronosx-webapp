@@ -36,6 +36,8 @@ export const AVAILABLE_PAIRS = [
     { id: 'XAU/USD', symbol: 'XAU/USD', icon: 'GOLD', tag: 'Gold' },
     { id: 'EUR/USD', symbol: 'EUR/USD', icon: 'EUR', tag: 'FX Major' },
     { id: 'GBP/USD', symbol: 'GBP/USD', icon: 'GBP', tag: 'FX Major' },
+    { id: 'USD/JPY', symbol: 'USD/JPY', icon: 'JPY', tag: 'FX Major' },
+    { id: 'AUD/USD', symbol: 'AUD/USD', icon: 'AUD', tag: 'FX Major' },
     { id: 'GBP/JPY', symbol: 'GBP/JPY', icon: 'GBP/JPY', tag: 'FX Cross' },
     { id: 'EUR/JPY', symbol: 'EUR/JPY', icon: 'EUR/JPY', tag: 'FX Cross' },
     { id: 'USD/CAD', symbol: 'USD/CAD', icon: 'CAD', tag: 'FX Major' },
@@ -49,7 +51,7 @@ export const AVAILABLE_SESSIONS = [
     { id: 'Overlap (London + NY)', label: 'Overlap (London + NY)', icon: 'LN' }
 ];
 
-const MARKET_TO_PAIR_MAP = {
+export const MARKET_TO_PAIR_MAP = {
     xauusd: 'XAU/USD',
     xau_usd: 'XAU/USD',
     gold: 'XAU/USD',
@@ -57,6 +59,14 @@ const MARKET_TO_PAIR_MAP = {
     eur_usd: 'EUR/USD',
     gbpusd: 'GBP/USD',
     gbp_usd: 'GBP/USD',
+    usdjpy: 'USD/JPY',
+    usd_jpy: 'USD/JPY',
+    audusd: 'AUD/USD',
+    aud_usd: 'AUD/USD',
+    btcusd: 'BTC/USD',
+    btc_usd: 'BTC/USD',
+    ethusd: 'ETH/USD',
+    eth_usd: 'ETH/USD',
     gbpjpy: 'GBP/JPY',
     gbp_jpy: 'GBP/JPY',
     eurjpy: 'EUR/JPY',
@@ -64,6 +74,22 @@ const MARKET_TO_PAIR_MAP = {
     usdcad: 'USD/CAD',
     usd_cad: 'USD/CAD',
 };
+
+export function normalizePairSymbol(pair) {
+    if (!pair || typeof pair !== 'string') return '';
+    const clean = pair.trim().toLowerCase();
+    if (MARKET_TO_PAIR_MAP[clean]) return MARKET_TO_PAIR_MAP[clean];
+    if (clean.includes('_')) {
+        return clean.split('_').map((s) => s.toUpperCase()).join('/');
+    }
+    if (clean.includes('/')) {
+        return clean.toUpperCase();
+    }
+    if (clean.length === 6) {
+        return `${clean.slice(0, 3).toUpperCase()}/${clean.slice(3).toUpperCase()}`;
+    }
+    return pair.toUpperCase();
+}
 
 const STYLE_TO_LABEL_MAP = {
     scalping: 'Scalping',
@@ -164,9 +190,12 @@ export function buildInitialTradingProfileForm({ apiPreferences, onboardingData,
 
     // 4. Resolve Preferred Pairs
     let resolvedPairs = pref.preferred_currency_pairs || pref.preferred_pairs;
+    if (Array.isArray(resolvedPairs) && resolvedPairs.length > 0) {
+        resolvedPairs = resolvedPairs.map((p) => normalizePairSymbol(p)).filter(Boolean);
+    }
     if (!resolvedPairs || !Array.isArray(resolvedPairs) || resolvedPairs.length === 0) {
         if (Array.isArray(onboardingData?.markets) && onboardingData.markets.length > 0) {
-            resolvedPairs = onboardingData.markets.map(m => MARKET_TO_PAIR_MAP[String(m).toLowerCase()] || m).filter(Boolean);
+            resolvedPairs = onboardingData.markets.map(m => normalizePairSymbol(m)).filter(Boolean);
         }
     }
     if (!resolvedPairs || resolvedPairs.length === 0) {
