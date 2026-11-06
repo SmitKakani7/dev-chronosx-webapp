@@ -1,140 +1,333 @@
 /* ==========================================================================
-   AI Assistant / Copilot - Markdown & Embedded HTML Light Theme Overrides
+   AI Assistant / Copilot - Markdown & Backend Response Widgets Light Theme
    Ensures AI-generated indicator cards, structure breakdown, metric boxes,
-   and confluence pills display with crisp, legible contrast in light theme.
+   confluence pills, news feeds, and economic calendars display with crisp,
+   institutional contrast across all light theme selectors.
    ========================================================================== */
 
-:global(html.light) .chatMarkdown,
-:global(html[data-theme="light"]) .chatMarkdown,
-:global([data-theme="light"]) .chatMarkdown,
-:global(.isLight) .chatMarkdown,
-.aiAssistant.isLight .chatMarkdown,
-.assistantMessage .chatMarkdown {
-    color: #0f172a;
+:global(html.light) .aiAssistant,
+:global(html[data-theme="light"]) .aiAssistant,
+.aiAssistant.isLight {
+    /* ── 1. Backend Response Widgets Light Theme ──────────────────────────── */
+    .executiveSummaryCard {
+        background: #F0FDF4;
+        border-color: rgba(16, 185, 129, 0.35);
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.08);
 
-    /* 1. All AI-rendered card containers */
-    :global(div),
-    :global(section),
-    :global(article) {
-        // Outer card containers (when styled with background or border by LLM)
-        &[style*="background"],
-        &[style*="Background"],
-        &[style*="border"],
-        &[style*="Border"] {
-            background: #f8fafc !important;
-            background-color: #f8fafc !important;
-            border-color: #e2e8f0 !important;
-            color: #0f172a !important;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+        .summaryHeader {
+            border-color: rgba(16, 185, 129, 0.2);
 
-            // Headers, labels, and titles inside cards
-            h1, h2, h3, h4, h5, h6,
-            strong, b, [style*="font-weight"], [style*="bold"], [style*="uppercase"] {
-                color: #0f172a !important;
+            .summaryTitle {
+                color: #065F46;
             }
 
-            // Nested metric subcards (e.g. RSI, MACD, ATR, EMA boxes)
-            :global(div)[style*="background"],
-            :global(div)[style*="Background"],
-            :global(div)[style*="border"],
-            :global(div)[style*="Border"] {
-                background: #ffffff !important;
-                background-color: #ffffff !important;
-                border: 1px solid #e2e8f0 !important;
-                color: #0f172a !important;
-                box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+            .summaryIcon {
+                background: rgba(16, 185, 129, 0.15);
+                color: #059669;
+                border-color: rgba(16, 185, 129, 0.3);
+            }
 
-                span, p, div, label {
-                    color: #475569 !important;
+            .summaryPill {
+                background: rgba(16, 185, 129, 0.15);
+                color: #059669;
+            }
+
+            .copySummaryBtn {
+                color: #065F46;
+                background: #FFFFFF;
+                border-color: #D1FAE5;
+
+                &:hover {
+                    background: #ECFDF5;
                 }
+            }
+        }
 
-                // Bold metric numbers/values (e.g. 58.07, 3.9668, etc.)
-                strong, b, [style*="font-size: 1"], [style*="font-size: 2"], [style*="font-size:1"], [style*="font-size:2"], [style*="bold"] {
-                    color: #0f172a !important;
+        .summaryBody {
+            color: #1F2937;
+
+            p {
+                color: #1F2937;
+            }
+
+            ul li {
+                color: #1F2937;
+
+                strong {
+                    color: #065F46;
                 }
             }
         }
     }
 
-    /* 2. Pills and badges (Support, Resistance, Patterns, Pivot Points) */
-    :global(span),
-    :global(div) {
-        // Green / Support / Bullish badges
-        &[style*="#10b981"],
-        &[style*="#059669"],
-        &[style*="#18C98B"],
-        &[style*="#22c55e"],
-        &[style*="#16a34a"],
-        &[style*="rgb(16, 185"],
-        &[style*="rgba(16, 185"],
-        &[style*="rgb(24, 201"],
-        &[style*="rgba(24, 201"] {
-            background: #ecfdf5 !important;
-            background-color: #ecfdf5 !important;
-            border-color: #a7f3d0 !important;
-            color: #047857 !important;
+    .analysisHeaderStrip {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
 
-            * {
+        .statItem {
+            .statLabel {
+                color: #64748B;
+            }
+
+            .statValue {
+                color: #0F172A;
+            }
+        }
+    }
+
+    .liveIndicatorsGrid {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
+
+        .sectionTitleRow {
+            color: #475569;
+            border-color: #E2E8F0;
+        }
+
+        .indicatorCard {
+            background: #FFFFFF;
+            border-color: #E2E8F0;
+
+            .indicatorName {
+                color: #64748B;
+            }
+
+            .indicatorValue {
+                color: #0F172A;
+            }
+        }
+    }
+
+    .patternsStrip {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
+
+        .patternsTitle {
+            color: #475569;
+        }
+
+        .levelPill {
+            &.supportPill {
+                background: #ECFDF5;
+                color: #047857;
+                border-color: #A7F3D0;
+            }
+
+            &.resistancePill {
+                background: #FEF2F2;
+                color: #B91C1C;
+                border-color: #FECACA;
+            }
+
+            &.patternPill {
+                background: #F5F3FF;
+                color: #6D28D9;
+                border-color: #DDD6FE;
+            }
+        }
+    }
+
+    .riskFlagsCard {
+        background: rgba(245, 158, 11, 0.08);
+        border-color: rgba(245, 158, 11, 0.4);
+
+        .riskHeader {
+            color: #B45309;
+        }
+
+        .riskList li {
+            color: #78350F;
+        }
+    }
+
+    .macroNewsCard {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
+
+        .newsHeader {
+            color: #475569;
+            border-color: #E2E8F0;
+        }
+
+        .newsItem {
+            background: #FFFFFF;
+            border-color: #E2E8F0;
+
+            .newsTitleLink {
+                color: #0F172A;
+            }
+
+            .newsSource {
+                color: #64748B;
+            }
+
+            .newsSummary {
+                color: #334155;
+            }
+        }
+    }
+
+    .calendarEventsCard {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
+
+        .calendarHeader {
+            color: #475569;
+            border-color: #E2E8F0;
+        }
+
+        .eventsTable {
+            th {
+                color: #64748B;
+                border-color: #E2E8F0;
+                background: #F1F5F9;
+            }
+
+            td {
+                color: #0F172A;
+                border-color: #E2E8F0;
+            }
+        }
+    }
+
+    .llmUsageBadge {
+        color: #94A3B8;
+    }
+
+    .detailedAnalysisSectionHeader {
+        &::after {
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, transparent 100%);
+        }
+
+        .detailedSectionPill {
+            background: #F1F5F9;
+            color: #475569;
+            border-color: #E2E8F0;
+
+            svg {
+                color: #0284C7;
+            }
+        }
+    }
+
+    /* ── 2. Markdown Embedded Cards & Badges Light Theme ────────────────── */
+    .chatMarkdown,
+    .assistantMessage .chatMarkdown {
+        color: #0f172a;
+
+        :global(div),
+        :global(section),
+        :global(article) {
+            &[style*="background"],
+            &[style*="Background"],
+            &[style*="border"],
+            &[style*="Border"] {
+                background: #f8fafc !important;
+                background-color: #f8fafc !important;
+                border-color: #e2e8f0 !important;
+                color: #0f172a !important;
+                box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+
+                h1, h2, h3, h4, h5, h6,
+                strong, b, [style*="font-weight"], [style*="bold"], [style*="uppercase"] {
+                    color: #0f172a !important;
+                }
+
+                :global(div)[style*="background"],
+                :global(div)[style*="Background"],
+                :global(div)[style*="border"],
+                :global(div)[style*="Border"] {
+                    background: #ffffff !important;
+                    background-color: #ffffff !important;
+                    border: 1px solid #e2e8f0 !important;
+                    color: #0f172a !important;
+                    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+
+                    span, p, div, label {
+                        color: #475569 !important;
+                    }
+
+                    strong, b, [style*="font-size: 1"], [style*="font-size: 2"], [style*="font-size:1"], [style*="font-size:2"], [style*="bold"] {
+                        color: #0f172a !important;
+                    }
+                }
+            }
+        }
+
+        :global(span),
+        :global(div) {
+            &[style*="#10b981"],
+            &[style*="#059669"],
+            &[style*="#18C98B"],
+            &[style*="#22c55e"],
+            &[style*="#16a34a"],
+            &[style*="rgb(16, 185"],
+            &[style*="rgba(16, 185"],
+            &[style*="rgb(24, 201"],
+            &[style*="rgba(24, 201"] {
+                background: #ecfdf5 !important;
+                background-color: #ecfdf5 !important;
+                border-color: #a7f3d0 !important;
                 color: #047857 !important;
+
+                * {
+                    color: #047857 !important;
+                }
             }
-        }
 
-        // Red / Resistance / Bearish badges
-        &[style*="#ef4444"],
-        &[style*="#dc2626"],
-        &[style*="#b91c1c"],
-        &[style*="#f87171"],
-        &[style*="rgb(239, 68"],
-        &[style*="rgba(239, 68"],
-        &[style*="rgb(220, 38"],
-        &[style*="rgba(220, 38"] {
-            background: #fef2f2 !important;
-            background-color: #fef2f2 !important;
-            border-color: #fecaca !important;
-            color: #b91c1c !important;
-
-            * {
+            &[style*="#ef4444"],
+            &[style*="#dc2626"],
+            &[style*="#b91c1c"],
+            &[style*="#f87171"],
+            &[style*="rgb(239, 68"],
+            &[style*="rgba(239, 68"],
+            &[style*="rgb(220, 38"],
+            &[style*="rgba(220, 38"] {
+                background: #fef2f2 !important;
+                background-color: #fef2f2 !important;
+                border-color: #fecaca !important;
                 color: #b91c1c !important;
+
+                * {
+                    color: #b91c1c !important;
+                }
             }
-        }
 
-        // Purple / Structure / Pattern badges
-        &[style*="#a855f7"],
-        &[style*="#9333ea"],
-        &[style*="#7c3aed"],
-        &[style*="#c084fc"],
-        &[style*="rgb(168, 85"],
-        &[style*="rgba(168, 85"],
-        &[style*="rgb(147, 51"],
-        &[style*="rgba(147, 51"] {
-            background: #f5f3ff !important;
-            background-color: #f5f3ff !important;
-            border-color: #ddd6fe !important;
-            color: #6d28d9 !important;
-
-            * {
+            &[style*="#a855f7"],
+            &[style*="#9333ea"],
+            &[style*="#7c3aed"],
+            &[style*="#c084fc"],
+            &[style*="rgb(168, 85"],
+            &[style*="rgba(168, 85"],
+            &[style*="rgb(147, 51"],
+            &[style*="rgba(147, 51"] {
+                background: #f5f3ff !important;
+                background-color: #f5f3ff !important;
+                border-color: #ddd6fe !important;
                 color: #6d28d9 !important;
+
+                * {
+                    color: #6d28d9 !important;
+                }
             }
-        }
 
-        // Amber / Yellow / Pivot Point badges
-        &[style*="#f59e0b"],
-        &[style*="#d97706"],
-        &[style*="#b45309"],
-        &[style*="#fbbf24"],
-        &[style*="rgb(245, 158"],
-        &[style*="rgba(245, 158"],
-        &[style*="rgb(217, 119"],
-        &[style*="rgba(217, 119"] {
-            background: #fffbeb !important;
-            background-color: #fffbeb !important;
-            border-color: #fde68a !important;
-            color: #b45309 !important;
-
-            * {
+            &[style*="#f59e0b"],
+            &[style*="#d97706"],
+            &[style*="#b45309"],
+            &[style*="#fbbf24"],
+            &[style*="rgb(245, 158"],
+            &[style*="rgba(245, 158"],
+            &[style*="rgb(217, 119"],
+            &[style*="rgba(217, 119"] {
+                background: #fffbeb !important;
+                background-color: #fffbeb !important;
+                border-color: #fde68a !important;
                 color: #b45309 !important;
+
+                * {
+                    color: #b45309 !important;
+                }
             }
         }
     }
 }
-
