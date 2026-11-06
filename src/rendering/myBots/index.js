@@ -18,7 +18,7 @@ import CreateBotModal from './components/CreateBotModal';
 import MyBotsEmptyState from './components/MyBotsEmptyState';
 import { fetchVisibleTabNames, getVisibleTabNamesSync, checkPermissionInSet } from '@/lib/useTabPermission';
 import { mapStrategyToBot } from './utils/botHelpers';
-import { resolveCanonicalEntryConditions } from '@/lib/botBuilderApi';
+import { resolveCanonicalEntryConditions, sanitizeAndSyncUserStrategy } from '@/lib/botBuilderApi';
 
 const resolveBacktestApiBase = () => {
     const raw = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_BACKTEST_API_URL || '').replace(/\/+$/, '');
@@ -249,6 +249,10 @@ export default function MyBots() {
         const stratToDate = bot?.rawStrategy?.to_date || '';
         const rawStrat = bot?.rawStrategy || bot;
         const resolvedConds = resolveCanonicalEntryConditions(rawStrat);
+
+        if (stratId && stratId !== 'user_bot') {
+            sanitizeAndSyncUserStrategy(stratId, rawStrat).catch(() => null);
+        }
 
         try {
             if (typeof window !== 'undefined') {

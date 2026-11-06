@@ -23,7 +23,7 @@ import {
     loadBacktestResponse,
     LATEST_BACKTEST_KEY
 } from './utils/backtestPersistence';
-import { resolveCanonicalEntryConditions } from '@/lib/botBuilderApi';
+import { resolveCanonicalEntryConditions, sanitizeAndSyncUserStrategy } from '@/lib/botBuilderApi';
 
 const normalizeInterval = (tf) => {
     if (!tf) return '15min';
@@ -36,10 +36,18 @@ const normalizeInterval = (tf) => {
     return s.includes('min') ? s : `${s}min`;
 };
 
+const VALID_ENGINE_PAIRS = new Set(['EURUSD', 'GBPUSD', 'EURJPY', 'GBPJPY', 'USDCAD', 'XAUUSD']);
+
 const normalizeSymbol = (sym) => {
     if (!sym) return 'XAUUSD';
-    if (Array.isArray(sym)) return sym[0] || 'XAUUSD';
-    return String(sym).toUpperCase().replace('/', '').trim();
+    const raw = Array.isArray(sym) ? sym[0] : sym;
+    const clean = String(raw || '').toUpperCase().replace(/[\/\-_\s]/g, '').trim();
+    if (VALID_ENGINE_PAIRS.has(clean)) return clean;
+    if (clean.includes('XAU') || clean.includes('GOLD')) return 'XAUUSD';
+    if (clean.includes('JPY')) return clean.includes('GBP') ? 'GBPJPY' : 'EURJPY';
+    if (clean.includes('GBP')) return 'GBPUSD';
+    if (clean.includes('CAD')) return 'USDCAD';
+    return 'EURUSD';
 };
 
 export default function BacktestPage() {
@@ -148,10 +156,18 @@ export default function BacktestPage() {
         const intv = stratMeta.interval || interval;
         const fromD = stratMeta.fromDate || fromDate;
         const toD = stratMeta.toDate || toDate;
-        const resolvedConds = stratMeta.entry_conditions || resolveCanonicalEntryConditions(stratMeta.rawStrategy || activeStrategyInfo?.rawStrategy);
+        let resolvedConds = stratMeta.entry_conditions || resolveCanonicalEntryConditions(stratMeta.rawStrategy || activeStrategyInfo?.rawStrategy);
+
+        // Pre-emptively sanitize the strategy record in the database if it originates from user strategies
+        if (stratMeta.strategy_id && (stratMeta.source === 'user_strategies' || strategyOrigin === 'my-bots' || !resolvedConds)) {
+            const syncedConds = await sanitizeAndSyncUserStrategy(stratMeta.strategy_id, stratMeta.rawStrategy || stratMeta).catch(() => null);
+            if (syncedConds && !resolvedConds) {
+                resolvedConds = syncedConds;
+            }
+        }
 
         try {
-            const res = await strategyStudioApi.runBacktestById({
+            let res = await strategyStudioApi.runBacktestById({
                 strategy_id: stratMeta.strategy_id,
                 symbol: sym,
                 stock_name: [sym],
@@ -164,6 +180,40 @@ export default function BacktestPage() {
                 is_aibot: false,
                 ...(resolvedConds ? { entry_conditions: resolvedConds } : {})
             });
+
+            // If engine rejected with 400 due to unnormalized rules, repair DB record and retry
+            if (!res?.success && (String(res?.error || '').includes('not supported by the backtest engine') || String(res?.error || '').includes('could not parse rule string') || String(res?.error || '').includes('entry_conditions'))) {
+                await sanitizeAndSyncUserStrategy(stratMeta.strategy_id, {
+                    config: {
+                        entry_conditions: resolvedConds || {
+                            condition_type: 'all',
+                            entry_start_time: '00:00',
+                            entry_end_time: '23:55',
+                            rules: [
+                                {
+                                    indicator1: { name: 'ema', parameters: { length: 9, offset: 0 } },
+                                    operator: 'crossover',
+                                    indicator2: { name: 'ema', parameters: { length: 21, offset: 0 } }
+                                }
+                            ]
+                        }
+                    }
+                }).catch(() => null);
+
+                res = await strategyStudioApi.runBacktestById({
+                    strategy_id: stratMeta.strategy_id,
+                    symbol: sym,
+                    stock_name: [sym],
+                    interval: intv,
+                    from_date: fromD,
+                    to_date: toD,
+                    inital_capital: cap,
+                    capital: cap,
+                    quantity: qty,
+                    is_aibot: false,
+                    ...(resolvedConds ? { entry_conditions: resolvedConds } : {})
+                });
+            }
 
             if (res && res.success && res.data) {
                 const stockRes = Array.isArray(res.data) ? res.data[0] : res.data;

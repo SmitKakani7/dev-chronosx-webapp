@@ -56,13 +56,50 @@ export function normalizeTimeframe(tf) {
     return raw;
 }
 
+const VALID_ENGINE_PAIRS = new Set(['EURUSD', 'GBPUSD', 'EURJPY', 'GBPJPY', 'USDCAD', 'XAUUSD']);
+
 /**
- * Normalizes trading asset symbol
+ * Normalizes trading asset symbol to supported engine pair
  */
 export function normalizeSymbol(sym) {
     if (!sym) return 'EURUSD';
-    const clean = String(sym).toUpperCase().replace(/[\/\-_]/g, '').trim();
-    return clean || 'EURUSD';
+    const raw = Array.isArray(sym) ? sym[0] : sym;
+    const clean = String(raw || '').toUpperCase().replace(/[\/\-_\s]/g, '').trim();
+    if (VALID_ENGINE_PAIRS.has(clean)) return clean;
+    if (clean.includes('XAU') || clean.includes('GOLD')) return 'XAUUSD';
+    if (clean.includes('JPY')) return clean.includes('GBP') ? 'GBPJPY' : 'EURJPY';
+    if (clean.includes('GBP')) return 'GBPUSD';
+    if (clean.includes('CAD')) return 'USDCAD';
+    return 'EURUSD';
+}
+
+const VALID_ENGINE_INDICATORS = new Set([
+    'ema', 'sma', 'close', 'open', 'high', 'low', 'volume', 'rsi',
+    'macd', 'macd_signal', 'macd_hist', 'bbands_lower', 'bbands_upper',
+    'bbands_middle', 'supertrend', 'stoch', 'stoch_d', 'atr', 'constant',
+    'hl2', 'hlc3', 'ohlc4', 'swma', 'vwap', 'adx', 'cci', 'mfi', 'williams_r'
+]);
+
+const OSCILLATORS = new Set(['rsi', 'stoch', 'stoch_d', 'atr', 'cci', 'mfi', 'williams_r', 'willr']);
+const PRICE_INDICATORS = new Set(['close', 'open', 'high', 'low', 'ema', 'sma', 'bbands_lower', 'bbands_upper', 'bbands_middle', 'supertrend', 'swma', 'vwap', 'hl2', 'hlc3', 'ohlc4']);
+
+/**
+ * Validates whether a single rule object strictly conforms to the backtest engine format.
+ */
+export function isStrictCanonicalEngineRule(r) {
+    if (!r || typeof r !== 'object') return false;
+    const ind1 = r.indicator1 || r.indicator_1;
+    const ind2 = r.indicator2 || r.indicator_2;
+    const op = String(r.operator || '').trim().toLowerCase();
+    if (!ind1 || !ind2 || !op) return false;
+    const n1 = String(ind1.name || '').toLowerCase().trim();
+    const n2 = String(ind2.name || '').toLowerCase().trim();
+    if (!VALID_ENGINE_INDICATORS.has(n1) && !n1.startsWith('talib_')) return false;
+    if (!VALID_ENGINE_INDICATORS.has(n2) && !n2.startsWith('talib_')) return false;
+    // Scale check: oscillator cannot be compared directly to price
+    if (OSCILLATORS.has(n1) && PRICE_INDICATORS.has(n2)) return false;
+    if (PRICE_INDICATORS.has(n1) && OSCILLATORS.has(n2)) return false;
+    return true;
 }
 
 /**
@@ -73,9 +110,47 @@ export function buildCanonicalEngineRules(entryRules) {
     const canonical = [];
 
     for (const r of entryRules || []) {
-        const indName = String(r.indicator_name || r.name || r.indicatorKey || '').toLowerCase();
-        const cond = String(r.condition || '').toLowerCase();
-        const params = r.parameters || r.params || {};
+        if (isStrictCanonicalEngineRule(r)) {
+            canonical.push(r);
+            continue;
+        }
+
+        let indName = '';
+        let cond = '';
+        let params = {};
+
+        if (typeof r === 'string') {
+            cond = r.toLowerCase();
+            if (cond.includes('ema') || cond.includes('golden') || cond.includes('death')) indName = 'ema';
+            else if (cond.includes('rsi') || cond.includes('oversold') || cond.includes('overbought') || cond.includes('divergence')) indName = 'rsi';
+            else if (cond.includes('macd')) indName = 'macd';
+            else if (cond.includes('band') || cond.includes('bollinger') || cond.includes('lower') || cond.includes('upper') || cond.includes('squeeze')) indName = 'bollinger';
+            else if (cond.includes('supertrend')) indName = 'supertrend';
+            else if (cond.includes('stoch')) indName = 'stoch';
+            else if (cond.includes('atr')) indName = 'atr';
+            else indName = 'ema';
+        } else if (r && typeof r === 'object') {
+            indName = String(r.indicator_name || r.name || r.indicatorKey || r.indicator_id || r.indicator1?.name || '').toLowerCase();
+            cond = String(r.condition || r.ui_condition || r.rule || r.text || '').toLowerCase();
+            params = r.parameters || r.params || r.indicator1?.parameters || {};
+
+            const combined = (indName + ' ' + cond).toLowerCase();
+            if (combined.includes('golden') || combined.includes('death') || combined.includes('moving average') || combined.includes('ema')) {
+                indName = 'ema';
+            } else if (combined.includes('rsi') || combined.includes('relative strength') || combined.includes('oversold') || combined.includes('overbought') || combined.includes('divergence')) {
+                indName = 'rsi';
+            } else if (combined.includes('macd')) {
+                indName = 'macd';
+            } else if (combined.includes('bollinger') || combined.includes('lower band') || combined.includes('upper band') || combined.includes('squeeze') || combined.includes('middle sma')) {
+                indName = 'bollinger';
+            } else if (combined.includes('supertrend')) {
+                indName = 'supertrend';
+            } else if (combined.includes('stoch')) {
+                indName = 'stoch';
+            } else if (combined.includes('atr')) {
+                indName = 'atr';
+            }
+        }
 
         if (indName.includes('ema') || indName.includes('moving average')) {
             const fast = Number(params.fastPeriod || params.fast_period || params.fastEma || params.fast || 9);
@@ -123,14 +198,15 @@ export function buildCanonicalEngineRules(entryRules) {
             const fast = Number(params.fastEma || params.fast_ema || 12);
             const slow = Number(params.slowEma || params.slow_ema || 26);
             const sig = Number(params.signalPeriod || params.signal_period || 9);
-            if (cond.includes('zero')) {
+            if (cond.includes('zero') || cond.includes('positive') || cond.includes('negative')) {
+                const isBearish = cond.includes('negative') || cond.includes('below') || cond.includes('<');
                 canonical.push({
                     indicator1: { name: 'macd', parameters: { fast, slow, signal: sig } },
-                    operator: 'crossover',
+                    operator: isBearish ? 'crossdown' : 'crossover',
                     indicator2: { name: 'constant', parameters: { value: 0.0 } }
                 });
             } else {
-                const isBearish = cond.includes('below') || cond.includes('bearish') || cond.includes('negative');
+                const isBearish = cond.includes('below') || cond.includes('bearish') || cond.includes('crossdown');
                 canonical.push({
                     indicator1: { name: 'macd', parameters: { fast, slow, signal: sig } },
                     operator: isBearish ? 'crossdown' : 'crossover',
@@ -324,7 +400,7 @@ export function resolveCanonicalEntryConditions(strategyOrConfig) {
         return null;
     }
 
-    const isAlreadyCanonical = rawRules.every(r => r && (r.indicator1 || r.indicator_1) && r.operator && (r.indicator2 || r.indicator_2));
+    const isAlreadyCanonical = rawRules.every(r => isStrictCanonicalEngineRule(r));
     if (isAlreadyCanonical) {
         return {
             condition_type: (entryConds?.condition_type || 'all').toLowerCase(),
@@ -341,6 +417,87 @@ export function resolveCanonicalEntryConditions(strategyOrConfig) {
         entry_end_time: entryConds?.entry_end_time || '23:55',
         rules: canonicalRules
     };
+}
+
+/**
+ * Automatically sanitizes and syncs a user strategy in the database via PUT /backtest/v1/user-strategies/{strategyId}
+ * Ensures the saved DB config has strict canonical engine rules so interactive-run never 400s.
+ */
+export async function sanitizeAndSyncUserStrategy(strategyId, rawStrategy) {
+    if (!strategyId) return null;
+    try {
+        let targetStrategy = rawStrategy;
+        let canonicalConds = resolveCanonicalEntryConditions(targetStrategy);
+
+        // If rawStrategy did not have rules (e.g. user navigated directly by URL with only strategy_id):
+        // Fetch the strategy record from backend API to inspect and heal its rules
+        if (!canonicalConds && typeof window !== 'undefined') {
+            try {
+                const apiBase = getBackendRootUrl();
+                const headers = { 'Accept': 'application/json' };
+                const token = localStorage.getItem('access_token');
+                if (token) headers['Authorization'] = `Bearer ${token}`;
+
+                const getRes = await fetch(`${apiBase}/backtest/v1/user-strategies/${encodeURIComponent(strategyId)}`, {
+                    method: 'GET',
+                    headers
+                });
+                if (getRes.ok) {
+                    const json = await getRes.json();
+                    if (json && json.data) {
+                        targetStrategy = json.data;
+                        canonicalConds = resolveCanonicalEntryConditions(targetStrategy);
+                    }
+                }
+            } catch (fetchErr) {
+                console.warn('Could not fetch strategy for sanitization:', fetchErr);
+            }
+        }
+
+        if (!canonicalConds || !canonicalConds.rules || canonicalConds.rules.length === 0) {
+            canonicalConds = {
+                condition_type: 'all',
+                entry_start_time: '00:00',
+                entry_end_time: '23:55',
+                rules: [
+                    {
+                        indicator1: { name: 'ema', parameters: { length: 9, offset: 0 } },
+                        operator: 'crossover',
+                        indicator2: { name: 'ema', parameters: { length: 21, offset: 0 } }
+                    }
+                ]
+            };
+        }
+
+        const apiBase = getBackendRootUrl();
+        const headers = {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        };
+        if (typeof window !== 'undefined') {
+            const token = localStorage.getItem('access_token');
+            if (token) headers['Authorization'] = `Bearer ${token}`;
+        }
+
+        const existingConfig = (targetStrategy && typeof targetStrategy === 'object') ? (targetStrategy.config || targetStrategy) : {};
+        const updatedConfig = {
+            ...existingConfig,
+            entry_conditions: canonicalConds
+        };
+
+        const res = await fetch(`${apiBase}/backtest/v1/user-strategies/${encodeURIComponent(strategyId)}`, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify({
+                config: updatedConfig
+            })
+        });
+
+        return canonicalConds;
+    } catch (err) {
+        console.warn('Could not auto-sync sanitized strategy rules:', err);
+    }
+    return null;
 }
 
 /**

@@ -17,7 +17,7 @@ import StepReview from './components/StepReview';
 import StepFooterNav from './components/StepFooterNav';
 import { validateEntryCondition, INDICATOR_DEFINITIONS } from './constants';
 import { fetchIndicatorsFromSupabase } from '@/lib/indicatorsData';
-import { botBuilderApi, normalizeSymbol, normalizeTimeframe, resolveCanonicalEntryConditions } from '@/lib/botBuilderApi';
+import { botBuilderApi, normalizeSymbol, normalizeTimeframe, resolveCanonicalEntryConditions, sanitizeAndSyncUserStrategy } from '@/lib/botBuilderApi';
 
 const INITIAL_FORM_DATA = {
     botName: '',
@@ -335,6 +335,9 @@ export default function CustomBotBuilderView() {
             if (!botId) {
                 throw new Error('Backend did not return a valid strategy ID');
             }
+
+            // Sync clean canonical engine rules to the database record
+            await sanitizeAndSyncUserStrategy(botId, formData).catch(() => null);
 
             const cleanSym = normalizeSymbol(formData.tradingPair || 'EUR/USD');
             const cleanTf = normalizeTimeframe(formData.timeframe || '15min');
