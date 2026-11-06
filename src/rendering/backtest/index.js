@@ -36,10 +36,18 @@ const normalizeInterval = (tf) => {
     return s.includes('min') ? s : `${s}min`;
 };
 
+const VALID_ENGINE_PAIRS = new Set(['EURUSD', 'GBPUSD', 'EURJPY', 'GBPJPY', 'USDCAD', 'XAUUSD']);
+
 const normalizeSymbol = (sym) => {
     if (!sym) return 'XAUUSD';
-    if (Array.isArray(sym)) return sym[0] || 'XAUUSD';
-    return String(sym).toUpperCase().replace('/', '').trim();
+    const raw = Array.isArray(sym) ? sym[0] : sym;
+    const clean = String(raw || '').toUpperCase().replace(/[\/\-_\s]/g, '').trim();
+    if (VALID_ENGINE_PAIRS.has(clean)) return clean;
+    if (clean.includes('XAU') || clean.includes('GOLD')) return 'XAUUSD';
+    if (clean.includes('JPY')) return clean.includes('GBP') ? 'GBPJPY' : 'EURJPY';
+    if (clean.includes('GBP')) return 'GBPUSD';
+    if (clean.includes('CAD')) return 'USDCAD';
+    return 'EURUSD';
 };
 
 export default function BacktestPage() {
@@ -148,11 +156,14 @@ export default function BacktestPage() {
         const intv = stratMeta.interval || interval;
         const fromD = stratMeta.fromDate || fromDate;
         const toD = stratMeta.toDate || toDate;
-        const resolvedConds = stratMeta.entry_conditions || resolveCanonicalEntryConditions(stratMeta.rawStrategy || activeStrategyInfo?.rawStrategy);
+        let resolvedConds = stratMeta.entry_conditions || resolveCanonicalEntryConditions(stratMeta.rawStrategy || activeStrategyInfo?.rawStrategy);
 
         // Pre-emptively sanitize the strategy record in the database if it originates from user strategies
-        if (stratMeta.strategy_id && (stratMeta.source === 'user_strategies' || strategyOrigin === 'my-bots' || resolvedConds)) {
-            await sanitizeAndSyncUserStrategy(stratMeta.strategy_id, stratMeta.rawStrategy || stratMeta).catch(() => null);
+        if (stratMeta.strategy_id && (stratMeta.source === 'user_strategies' || strategyOrigin === 'my-bots' || !resolvedConds)) {
+            const syncedConds = await sanitizeAndSyncUserStrategy(stratMeta.strategy_id, stratMeta.rawStrategy || stratMeta).catch(() => null);
+            if (syncedConds && !resolvedConds) {
+                resolvedConds = syncedConds;
+            }
         }
 
         try {

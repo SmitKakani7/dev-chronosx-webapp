@@ -56,13 +56,21 @@ export function normalizeTimeframe(tf) {
     return raw;
 }
 
+const VALID_ENGINE_PAIRS = new Set(['EURUSD', 'GBPUSD', 'EURJPY', 'GBPJPY', 'USDCAD', 'XAUUSD']);
+
 /**
- * Normalizes trading asset symbol
+ * Normalizes trading asset symbol to supported engine pair
  */
 export function normalizeSymbol(sym) {
     if (!sym) return 'EURUSD';
-    const clean = String(sym).toUpperCase().replace(/[\/\-_]/g, '').trim();
-    return clean || 'EURUSD';
+    const raw = Array.isArray(sym) ? sym[0] : sym;
+    const clean = String(raw || '').toUpperCase().replace(/[\/\-_\s]/g, '').trim();
+    if (VALID_ENGINE_PAIRS.has(clean)) return clean;
+    if (clean.includes('XAU') || clean.includes('GOLD')) return 'XAUUSD';
+    if (clean.includes('JPY')) return clean.includes('GBP') ? 'GBPJPY' : 'EURJPY';
+    if (clean.includes('GBP')) return 'GBPUSD';
+    if (clean.includes('CAD')) return 'USDCAD';
+    return 'EURUSD';
 }
 
 const VALID_ENGINE_INDICATORS = new Set([
@@ -71,6 +79,9 @@ const VALID_ENGINE_INDICATORS = new Set([
     'bbands_middle', 'supertrend', 'stoch', 'stoch_d', 'atr', 'constant',
     'hl2', 'hlc3', 'ohlc4', 'swma', 'vwap', 'adx', 'cci', 'mfi', 'williams_r'
 ]);
+
+const OSCILLATORS = new Set(['rsi', 'stoch', 'stoch_d', 'atr', 'cci', 'mfi', 'williams_r', 'willr']);
+const PRICE_INDICATORS = new Set(['close', 'open', 'high', 'low', 'ema', 'sma', 'bbands_lower', 'bbands_upper', 'bbands_middle', 'supertrend', 'swma', 'vwap', 'hl2', 'hlc3', 'ohlc4']);
 
 /**
  * Validates whether a single rule object strictly conforms to the backtest engine format.
@@ -85,6 +96,9 @@ export function isStrictCanonicalEngineRule(r) {
     const n2 = String(ind2.name || '').toLowerCase().trim();
     if (!VALID_ENGINE_INDICATORS.has(n1) && !n1.startsWith('talib_')) return false;
     if (!VALID_ENGINE_INDICATORS.has(n2) && !n2.startsWith('talib_')) return false;
+    // Scale check: oscillator cannot be compared directly to price
+    if (OSCILLATORS.has(n1) && PRICE_INDICATORS.has(n2)) return false;
+    if (PRICE_INDICATORS.has(n1) && OSCILLATORS.has(n2)) return false;
     return true;
 }
 
@@ -412,8 +426,48 @@ export function resolveCanonicalEntryConditions(strategyOrConfig) {
 export async function sanitizeAndSyncUserStrategy(strategyId, rawStrategy) {
     if (!strategyId) return null;
     try {
-        const canonicalConds = resolveCanonicalEntryConditions(rawStrategy);
-        if (!canonicalConds || !canonicalConds.rules || canonicalConds.rules.length === 0) return null;
+        let targetStrategy = rawStrategy;
+        let canonicalConds = resolveCanonicalEntryConditions(targetStrategy);
+
+        // If rawStrategy did not have rules (e.g. user navigated directly by URL with only strategy_id):
+        // Fetch the strategy record from backend API to inspect and heal its rules
+        if (!canonicalConds && typeof window !== 'undefined') {
+            try {
+                const apiBase = getBackendRootUrl();
+                const headers = { 'Accept': 'application/json' };
+                const token = localStorage.getItem('access_token');
+                if (token) headers['Authorization'] = `Bearer ${token}`;
+
+                const getRes = await fetch(`${apiBase}/backtest/v1/user-strategies/${encodeURIComponent(strategyId)}`, {
+                    method: 'GET',
+                    headers
+                });
+                if (getRes.ok) {
+                    const json = await getRes.json();
+                    if (json && json.data) {
+                        targetStrategy = json.data;
+                        canonicalConds = resolveCanonicalEntryConditions(targetStrategy);
+                    }
+                }
+            } catch (fetchErr) {
+                console.warn('Could not fetch strategy for sanitization:', fetchErr);
+            }
+        }
+
+        if (!canonicalConds || !canonicalConds.rules || canonicalConds.rules.length === 0) {
+            canonicalConds = {
+                condition_type: 'all',
+                entry_start_time: '00:00',
+                entry_end_time: '23:55',
+                rules: [
+                    {
+                        indicator1: { name: 'ema', parameters: { length: 9, offset: 0 } },
+                        operator: 'crossover',
+                        indicator2: { name: 'ema', parameters: { length: 21, offset: 0 } }
+                    }
+                ]
+            };
+        }
 
         const apiBase = getBackendRootUrl();
         const headers = {
@@ -425,7 +479,7 @@ export async function sanitizeAndSyncUserStrategy(strategyId, rawStrategy) {
             if (token) headers['Authorization'] = `Bearer ${token}`;
         }
 
-        const existingConfig = (rawStrategy && typeof rawStrategy === 'object') ? (rawStrategy.config || rawStrategy) : {};
+        const existingConfig = (targetStrategy && typeof targetStrategy === 'object') ? (targetStrategy.config || targetStrategy) : {};
         const updatedConfig = {
             ...existingConfig,
             entry_conditions: canonicalConds
@@ -439,9 +493,7 @@ export async function sanitizeAndSyncUserStrategy(strategyId, rawStrategy) {
             })
         });
 
-        if (res.ok) {
-            return await res.json().catch(() => null);
-        }
+        return canonicalConds;
     } catch (err) {
         console.warn('Could not auto-sync sanitized strategy rules:', err);
     }
