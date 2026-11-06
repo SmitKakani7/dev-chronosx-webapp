@@ -11,6 +11,7 @@ export function validateSignup(form) {
     const lastName = form.last_name.trimStart();
     const email = form.email.trimStart();
     const phone = form.phone_number.trimStart();
+    const region = (form.region || '').trim();
     const password = form.password;
     const confirm = form.confirmPassword;
 
@@ -44,6 +45,10 @@ export function validateSignup(form) {
         errors.phone_number = 'Phone number is required.';
     } else if (!PHONE_RE.test(phone)) {
         errors.phone_number = 'Enter a valid phone number.';
+    }
+
+    if (!region) {
+        errors.region = 'Region is required.';
     }
 
     if (!password) {

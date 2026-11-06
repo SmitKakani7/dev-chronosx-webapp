@@ -80,7 +80,7 @@ export function ReferralsTab({
                             <th>{t('affiliate.thQualification', 'Qualification')}</th>
                             <th>{t('affiliate.thJoinedDate', 'Joined Date')}</th>
                             <th>{t('affiliate.thSubscriptionPlan', 'Subscription Plan')}</th>
-                            <th>{t('affiliate.thBrokerCredit', 'Broker Credit & Deposit')}</th>
+                            <th>{t('affiliate.thBrokerDeposits', 'Broker Deposits')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -185,11 +185,11 @@ export function ReferralsTab({
                                                         <span className={styles.creditAmount}>
                                                             +${formatCurrency(ref.broker_deposit_amount)}
                                                         </span>
-                                                        <span className={styles.creditSub}>{t('affiliate.creditAdded', 'Credit Added')}</span>
+                                                        <span className={styles.creditSub}>{t('affiliate.depositAdded', 'Deposit Added')}</span>
                                                     </>
                                                 ) : (
                                                     <span className={styles.creditAmountZero}>
-                                                        $0.00 <span className={styles.creditSub}>({t('affiliate.noCredit', 'No credit')})</span>
+                                                        $0.00 <span className={styles.creditSub}>({t('affiliate.noDeposit', 'No deposit')})</span>
                                                     </span>
                                                 )}
                                             </div>
