@@ -12,7 +12,10 @@ import { categorizeChatError } from '@/components/interactiveError';
 
 function extractChatId(raw) {
     if (!raw) return null;
-    const envelope = raw?.data || raw;
+    let envelope = raw?.data || raw;
+    if (Array.isArray(envelope) && envelope.length > 0) {
+        envelope = envelope[envelope.length - 1];
+    }
 
     const findId = (obj) => {
         if (!obj || typeof obj !== 'object') return null;

@@ -4,6 +4,9 @@ import { normalizeMarkdownParagraphs } from '../components/MarkdownWidgetRendere
 
 export const parseAssistantResponse = (raw) => {
     let envelope = raw?.data || raw;
+    if (Array.isArray(envelope) && envelope.length > 0) {
+        envelope = envelope[envelope.length - 1];
+    }
 
     // Check if envelope has chats array (With_Image / structured response format)
     let chatItem = null;
@@ -13,12 +16,12 @@ export const parseAssistantResponse = (raw) => {
         chatItem = raw.chats[raw.chats.length - 1];
     }
 
-    let payload = chatItem ? chatItem.response : (envelope?.response ?? envelope?.message ?? envelope?.answer ?? envelope);
+    let payload = chatItem ? (chatItem.response || chatItem) : (envelope?.response ?? envelope?.message ?? envelope?.answer ?? envelope);
     const imageUrl = chatItem?.image_url || envelope?.image_url || null;
     const chatType = chatItem?.chat_type || envelope?.chat_type || null;
 
     let rawText = '';
-    let rawFullReport = chatItem?.full_report || envelope?.full_report || null;
+    let rawFullReport = chatItem?.full_report || chatItem?.response?.full_report || envelope?.full_report || null;
 
     if (typeof payload === 'string') {
         rawText = payload;
