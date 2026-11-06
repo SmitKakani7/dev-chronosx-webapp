@@ -305,7 +305,8 @@ const ContinueWithGoogle = ({ redirectTo = '/dashboard', onPendingPhone }) => {
             });
 
             container.innerHTML = '';
-            const width = Math.min(400, Math.max(240, container.offsetWidth || 320));
+            const containerWidth = container.offsetWidth || (container.parentElement ? container.parentElement.offsetWidth : 440) || 440;
+            const width = Math.max(240, Math.min(440, containerWidth));
 
             window.google.accounts.id.renderButton(container, {
                 type: 'standard',

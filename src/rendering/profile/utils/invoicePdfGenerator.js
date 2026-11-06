@@ -297,7 +297,8 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.text('Questions or custom enterprise requirements? Email support@chronosx.com or visit https://chronosx.com', 105, 279, { align: 'center' });
 
         // ================= 7. TRIGGER DOWNLOAD =================
-        const fileName = `ChronosX_Invoice_${txnId}.pdf`;
+        const cleanInvNum = (item?.invoice_number || item?.id || txnId).toString().replace(/[\\/:*?"<>|]/g, '-');
+        const fileName = `Invoice-${cleanInvNum}.pdf`;
         doc.save(fileName);
         return true;
     } catch (error) {
