@@ -9,6 +9,7 @@ export default function CountrySelect({
     label,
     value = '',
     onChange,
+    onCountryCodeChange,
     name = 'region',
     placeholder = 'Select country / region...',
     error = '',
@@ -74,6 +75,9 @@ export default function CountrySelect({
         if (disabled) return;
         if (onChange) {
             onChange({ target: { name, value: countryItem.name } });
+        }
+        if (onCountryCodeChange) {
+            onCountryCodeChange(countryItem.code);
         }
         setIsOpen(false);
     };

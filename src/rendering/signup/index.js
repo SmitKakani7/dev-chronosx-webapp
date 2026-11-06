@@ -26,6 +26,7 @@ import { trackUserSignup } from '@/lib/gtag';
 import { validateSignup } from '@/lib/validation';
 import { toast } from '@/components/toast';
 import { supabase } from '@/lib/supabaseClient';
+import { STANDARD_COUNTRIES } from '@/lib/countries';
 import { isValidPhoneNumber } from 'react-phone-number-input';
 import { getUtmParameters } from '@/lib/utm';
 import { useLanguage } from '@/context/LanguageContext';
@@ -101,6 +102,8 @@ const Signup = () => {
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
+    // Tracks the ISO country code shown in the PhoneInput flag picker
+    const [phoneCountry, setPhoneCountry] = useState('AE');
 
     // Security: purge credentials from URL searchParams/address bar immediately on mount
     useEffect(() => {
@@ -211,6 +214,28 @@ const Signup = () => {
     const setPhone = (val) => {
         setForm((f) => ({ ...f, phone_number: val || '' }));
         if (errors.phone_number) setErrors((prev) => ({ ...prev, phone_number: '' }));
+    };
+
+    // When Region dropdown selects a country → sync Phone flag
+    const handleRegionChange = (e) => {
+        const countryName = e.target.value.trimStart();
+        setForm((f) => ({ ...f, region: countryName }));
+        if (errors.region) setErrors((prev) => ({ ...prev, region: '' }));
+        // Find ISO code for the selected country name and sync phone country flag
+        const match = STANDARD_COUNTRIES.find(
+            (c) => c.name.toLowerCase() === countryName.trim().toLowerCase()
+        );
+        if (match) setPhoneCountry(match.code);
+    };
+
+    // When Phone flag changes → sync Region dropdown
+    const handlePhoneCountryChange = (isoCode) => {
+        setPhoneCountry(isoCode);
+        const match = STANDARD_COUNTRIES.find((c) => c.code === isoCode);
+        if (match) {
+            setForm((f) => ({ ...f, region: match.name }));
+            if (errors.region) setErrors((prev) => ({ ...prev, region: '' }));
+        }
     };
 
     const handleSubmit = async (e) => {
@@ -492,7 +517,8 @@ const Signup = () => {
                                                     placeholder={t('auth.signup.regionPlaceholder', 'eg. United Arab Emirates')}
                                                     name="region"
                                                     value={form.region}
-                                                    onChange={set('region')}
+                                                    onChange={handleRegionChange}
+                                                    onCountryCodeChange={(code) => setPhoneCountry(code)}
                                                     error={errors.region}
                                                 />
                                                 <PhoneInput
@@ -502,6 +528,8 @@ const Signup = () => {
                                                     onChange={setPhone}
                                                     error={errors.phone_number}
                                                     defaultCountry="AE"
+                                                    country={phoneCountry}
+                                                    onCountryChange={handlePhoneCountryChange}
                                                 />
                                             </div>
 

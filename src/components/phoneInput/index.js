@@ -188,6 +188,8 @@ const CustomCountrySelect = ({ value, onChange, options, disabled, iconComponent
 
 /**
  * PhoneInput — webapp version
+ * Accepts optional controlled `country` + `onCountryChange` props
+ * so the parent (e.g. signup form) can keep Region and Phone in sync.
  */
 export default function PhoneInput({
 
@@ -198,13 +200,24 @@ export default function PhoneInput({
     placeholder = 'Phone number',
     disabled = false,
     defaultCountry = 'AE',
+    // Controlled country from parent (Region dropdown sync)
+    country: controlledCountry,
+    onCountryChange: onControlledCountryChange,
     maxLength = 20,
     limitMaxLength = true,
     numberInputProps,
     ...rest
 }) {
-    const [country, setCountry] = useState(defaultCountry || 'AE');
+    const [country, setCountry] = useState(controlledCountry || defaultCountry || 'AE');
     const [internalError, setInternalError] = useState('');
+
+    // Sync when parent drives the country (Region dropdown changed)
+    useEffect(() => {
+        if (controlledCountry && controlledCountry !== country) {
+            setCountry(controlledCountry);
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [controlledCountry]);
 
     function handleChange(val) {
         if (internalError) setInternalError('');
@@ -234,8 +247,13 @@ export default function PhoneInput({
                     defaultCountry={defaultCountry}
                     country={country}
                     onCountryChange={(c) => {
-                        setCountry(c || 'AE');
+                        const newCountry = c || 'AE';
+                        setCountry(newCountry);
                         if (value && internalError) setInternalError('');
+                        // Notify parent so Region dropdown can sync
+                        if (onControlledCountryChange) {
+                            onControlledCountryChange(newCountry);
+                        }
                     }}
                     value={value || ''}
                     onChange={handleChange}
