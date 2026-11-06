@@ -23,6 +23,7 @@ import {
     loadBacktestResponse,
     LATEST_BACKTEST_KEY
 } from './utils/backtestPersistence';
+import { resolveCanonicalEntryConditions } from '@/lib/botBuilderApi';
 
 const normalizeInterval = (tf) => {
     if (!tf) return '15min';
@@ -147,6 +148,7 @@ export default function BacktestPage() {
         const intv = stratMeta.interval || interval;
         const fromD = stratMeta.fromDate || fromDate;
         const toD = stratMeta.toDate || toDate;
+        const resolvedConds = stratMeta.entry_conditions || resolveCanonicalEntryConditions(stratMeta.rawStrategy || activeStrategyInfo?.rawStrategy);
 
         try {
             const res = await strategyStudioApi.runBacktestById({
@@ -159,6 +161,8 @@ export default function BacktestPage() {
                 inital_capital: cap,
                 capital: cap,
                 quantity: qty,
+                is_aibot: false,
+                ...(resolvedConds ? { entry_conditions: resolvedConds } : {})
             });
 
             if (res && res.success && res.data) {
@@ -272,6 +276,7 @@ export default function BacktestPage() {
             if (fromD) setFromDate(fromD);
             if (toD) setToDate(toD);
 
+            const resolvedConds = pendingData?.entry_conditions || resolveCanonicalEntryConditions(pendingData?.raw_strategy);
             const stratMeta = {
                 strategy_id: stratId,
                 source: stratSource === 'user_strategies' ? 'user_strategies' : 'trading_strategies',
@@ -282,7 +287,8 @@ export default function BacktestPage() {
                 fromDate: fromD,
                 toDate: toD,
                 name: rawName,
-                rawStrategy: pendingData?.raw_strategy || null
+                rawStrategy: pendingData?.raw_strategy || null,
+                entry_conditions: resolvedConds
             };
             setActiveStrategyInfo(stratMeta);
 
@@ -420,7 +426,10 @@ export default function BacktestPage() {
                 exit_conditions: exitConditions
             };
 
-            const res = await strategyStudioApi.runBacktest(payload);
+            const res = await strategyStudioApi.runBacktest({
+                ...payload,
+                is_aibot: false,
+            });
 
             if (res.success && res.data && (Array.isArray(res.data) ? res.data.length > 0 : !!res.data)) {
                 const stockRes = Array.isArray(res.data) ? res.data[0] : res.data;

@@ -282,12 +282,14 @@ export const strategyStudioApi = {
             const stratId = payload?.strategy_id || payload?.strategyId;
             const currentUserId = payload?.user_id || getStoredUserId() || undefined;
             const strat = payload?.strategy_json || payload?.strategy || payload;
+            const isAi = Boolean(payload?.is_aibot ?? payload?.isAiBot ?? false);
             const interactivePayload = {
                 session_id: payload?.session_id || payload?.sessionId || '',
                 ...(stratId ? { strategy_id: stratId } : {}),
                 strategy: strat,
                 strategy_json: strat,
                 include_plot: payload?.include_plot ?? true,
+                is_aibot: isAi,
                 ...(currentUserId ? { user_id: currentUserId } : {}),
                 ...payload,
             };
@@ -346,16 +348,18 @@ export const strategyStudioApi = {
      * Run Backtest Execution by Strategy ID
      * POST /backtest/v1/interactive-run with { strategy_id }
      */
-    runBacktestById: async ({ strategy_id, strategyId, userId, ...extra } = {}) => {
+    runBacktestById: async ({ strategy_id, strategyId, userId, is_aibot = false, isAiBot = false, ...extra } = {}) => {
         try {
             const apiBase = getApiBase();
             const effectiveStratId = strategy_id || strategyId;
+            const isAi = Boolean(is_aibot || isAiBot || extra?.is_aibot || false);
             const res = await fetch(`${apiBase}/interactive-run`, {
                 method: "POST",
                 headers: getAuthHeaders(),
                 body: JSON.stringify({
                     strategy_id: effectiveStratId,
                     include_plot: true,
+                    is_aibot: isAi,
                     ...(userId ? { user_id: userId } : {}),
                     ...extra
                 })
@@ -459,17 +463,19 @@ export const interactiveCopilotApi = {
         return { ok: res.ok, status: res.status, body };
     },
 
-    run: async ({ sessionId, includePlot = true, strategy, strategy_json, strategyJson, strategy_id, strategyId, userId, ...extra } = {}) => {
+    run: async ({ sessionId, includePlot = true, strategy, strategy_json, strategyJson, strategy_id, strategyId, userId, is_aibot = false, isAiBot = false, ...extra } = {}) => {
         const base = getInteractiveApiBase();
         const currentUserId = userId || getStoredUserId() || '';
         const strat = strategy_json || strategyJson || strategy || {};
         const effectiveStratId = strategy_id || strategyId || strat?.strategy_id || strat?.id || extra?.strategy_id;
+        const isAi = Boolean(is_aibot || isAiBot || extra?.is_aibot || false);
         const payload = {
             session_id: sessionId || '',
             ...(effectiveStratId ? { strategy_id: effectiveStratId } : {}),
             strategy: strategy || strat,
             strategy_json: strat,
             include_plot: includePlot ?? true,
+            is_aibot: isAi,
             user_id: currentUserId,
             ...extra,
         };

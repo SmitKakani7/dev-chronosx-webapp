@@ -144,7 +144,7 @@ export function buildCanonicalEngineRules(entryRules) {
                 canonical.push({
                     indicator1: { name: 'close', parameters: {} },
                     operator: 'greater_than',
-                    indicator2: { name: 'bb_upper', parameters: { length, std } }
+                    indicator2: { name: 'bbands_upper', parameters: { length, std } }
                 });
             } else if (cond.includes('middle') || cond.includes('sma')) {
                 canonical.push({
@@ -156,9 +156,50 @@ export function buildCanonicalEngineRules(entryRules) {
                 canonical.push({
                     indicator1: { name: 'close', parameters: {} },
                     operator: 'less_than',
-                    indicator2: { name: 'bb_lower', parameters: { length, std } }
+                    indicator2: { name: 'bbands_lower', parameters: { length, std } }
                 });
             }
+        } else if (indName.includes('supertrend')) {
+            const length = Number(params.atrPeriod || params.atr_period || params.length || params.period || 10);
+            const multiplier = Number(params.multiplier || 3.0);
+            const isBearish = cond.includes('red') || cond.includes('bearish') || cond.includes('below');
+            canonical.push({
+                indicator1: { name: 'close', parameters: {} },
+                operator: isBearish ? 'less_than' : 'greater_than',
+                indicator2: { name: 'supertrend', parameters: { length, multiplier } }
+            });
+        } else if (indName.includes('stoch')) {
+            const k = Number(params.kPeriod || params.k_period || params.k || 14);
+            const d = Number(params.dPeriod || params.d_period || params.d || 3);
+            const smooth = Number(params.slowing || params.smooth_k || params.smooth || 3);
+            if (cond.includes('80') || cond.includes('overbought')) {
+                canonical.push({
+                    indicator1: { name: 'stoch', parameters: { k, d, smooth_k: smooth } },
+                    operator: 'greater_than',
+                    indicator2: { name: 'constant', parameters: { value: 80.0 } }
+                });
+            } else if (cond.includes('20') || cond.includes('oversold')) {
+                canonical.push({
+                    indicator1: { name: 'stoch', parameters: { k, d, smooth_k: smooth } },
+                    operator: 'less_than',
+                    indicator2: { name: 'constant', parameters: { value: 20.0 } }
+                });
+            } else {
+                const isBearish = cond.includes('below') || cond.includes('bearish');
+                canonical.push({
+                    indicator1: { name: 'stoch', parameters: { k, d, smooth_k: smooth } },
+                    operator: isBearish ? 'crossdown' : 'crossover',
+                    indicator2: { name: 'stoch_d', parameters: { k, d, smooth_k: smooth } }
+                });
+            }
+        } else if (indName.includes('atr')) {
+            const length = Number(params.period || params.length || 14);
+            const multiplier = Number(params.multiplier || 1.5);
+            canonical.push({
+                indicator1: { name: 'atr', parameters: { length } },
+                operator: 'greater_than',
+                indicator2: { name: 'constant', parameters: { value: multiplier } }
+            });
         } else {
             canonical.push({
                 indicator1: { name: 'ema', parameters: { length: 9, offset: 0 } },
@@ -177,6 +218,129 @@ export function buildCanonicalEngineRules(entryRules) {
     }
 
     return canonical;
+}
+
+/**
+ * Formats high-level UI indicator condition labels into backend engine parseable rule strings.
+ * E.g. "Golden Cross (Fast > Slow)" -> "EMA(9) crosses above EMA(21)"
+ * E.g. "Crosses Above Oversold (Bullish)" -> "RSI(14) crosses above 30"
+ */
+export function formatEngineRuleString(indicatorKey, conditionLabel, params = {}) {
+    const ind = String(indicatorKey || '').toLowerCase();
+    const cond = String(conditionLabel || '').toLowerCase();
+
+    if (ind.includes('ema') || ind.includes('moving average')) {
+        const fast = Number(params.fastPeriod || params.fast_period || params.fastEma || params.fast || 9);
+        const slow = Number(params.slowPeriod || params.slow_period || params.slowEma || params.slow || 21);
+        if (cond.includes('price above') || cond.includes('price >')) {
+            return `close > EMA(${fast})`;
+        }
+        if (cond.includes('price below') || cond.includes('price <')) {
+            return `close < EMA(${fast})`;
+        }
+        if (cond.includes('death') || cond.includes('bearish') || cond.includes('below') || cond.includes('<') || cond.includes('crossdown')) {
+            return `EMA(${fast}) crosses below EMA(${slow})`;
+        }
+        return `EMA(${fast}) crosses above EMA(${slow})`;
+    }
+
+    if (ind.includes('rsi') || ind.includes('relative strength')) {
+        const period = Number(params.period || params.length || 14);
+        const oversold = Number(params.oversold || 30);
+        const overbought = Number(params.overbought || 70);
+        if (cond.includes('overbought') || cond.includes('bearish')) {
+            return `RSI(${period}) crosses below ${overbought}`;
+        }
+        if (cond.includes('50')) {
+            return (cond.includes('greater') || cond.includes('above') || cond.includes('uptrend') || cond.includes('>'))
+                ? `RSI(${period}) > 50`
+                : `RSI(${period}) < 50`;
+        }
+        return `RSI(${period}) crosses above ${oversold}`;
+    }
+
+    if (ind.includes('macd')) {
+        if (cond.includes('zero') || cond.includes('positive') || cond.includes('negative')) {
+            return (cond.includes('negative') || cond.includes('below') || cond.includes('<'))
+                ? `macd crossdown 0`
+                : `macd crossover 0`;
+        }
+        return (cond.includes('below') || cond.includes('bearish') || cond.includes('crossdown'))
+            ? `macd crossdown macd_signal`
+            : `macd crossover macd_signal`;
+    }
+
+    if (ind.includes('bollinger') || ind.includes('bb')) {
+        const period = Number(params.period || params.length || 20);
+        if (cond.includes('middle') || cond.includes('sma')) {
+            return `close crossover SMA(${period})`;
+        }
+        if (cond.includes('upper') || cond.includes('overbought')) {
+            return `close > bbands_upper`;
+        }
+        return `close < bbands_lower`;
+    }
+
+    if (ind.includes('supertrend')) {
+        return (cond.includes('red') || cond.includes('bearish') || cond.includes('below'))
+            ? `close < supertrend`
+            : `close > supertrend`;
+    }
+
+    if (ind.includes('stoch')) {
+        if (cond.includes('80') || cond.includes('overbought')) {
+            return `stoch > 80`;
+        }
+        if (cond.includes('20') || cond.includes('oversold')) {
+            return `stoch < 20`;
+        }
+        return (cond.includes('below') || cond.includes('bearish') || cond.includes('crossdown'))
+            ? `stoch crossdown stoch_d`
+            : `stoch crossover stoch_d`;
+    }
+
+    if (ind.includes('atr')) {
+        const period = Number(params.period || params.length || 14);
+        const multiplier = Number(params.multiplier || 1.5);
+        return `ATR(${period}) > ${multiplier}`;
+    }
+
+    return `EMA(9) crosses above EMA(21)`;
+}
+
+/**
+ * Normalizes entry conditions from any strategy object, converting UI-level rules into canonical backtest engine rules
+ */
+export function resolveCanonicalEntryConditions(strategyOrConfig) {
+    if (!strategyOrConfig) return null;
+
+    const raw = typeof strategyOrConfig === 'object' ? strategyOrConfig : null;
+    if (!raw) return null;
+
+    const entryConds = raw.entry_conditions || raw.config?.entry_conditions || raw.strategy_json?.entry_conditions;
+    const rawRules = entryConds?.rules || raw.entry_rules || raw.config?.entry_rules || raw.ui_entry_rules || raw.config?.ui_entry_rules || raw.entryConditions || raw.rules;
+
+    if (!Array.isArray(rawRules) || rawRules.length === 0) {
+        return null;
+    }
+
+    const isAlreadyCanonical = rawRules.every(r => r && (r.indicator1 || r.indicator_1) && r.operator && (r.indicator2 || r.indicator_2));
+    if (isAlreadyCanonical) {
+        return {
+            condition_type: (entryConds?.condition_type || 'all').toLowerCase(),
+            entry_start_time: entryConds?.entry_start_time || '00:00',
+            entry_end_time: entryConds?.entry_end_time || '23:55',
+            rules: rawRules
+        };
+    }
+
+    const canonicalRules = buildCanonicalEngineRules(rawRules);
+    return {
+        condition_type: (entryConds?.condition_type || 'all').toLowerCase(),
+        entry_start_time: entryConds?.entry_start_time || '00:00',
+        entry_end_time: entryConds?.entry_end_time || '23:55',
+        rules: canonicalRules
+    };
 }
 
 /**
@@ -200,7 +364,7 @@ export function formatBotStrategyPayload(formData, userId) {
         ? `Enabled (${Number(formData.trailingDistance) || 15} pips)`
         : 'Disabled';
 
-    // 1. Format entry_rules array matching RuleIndicatorItem schema
+    // 1. Format entry_rules array matching RuleIndicatorItem schema with backend parseable condition string
     const entryRules = (formData.entryConditions || []).map((cond, idx) => {
         const def = INDICATOR_DEFINITIONS[cond.indicatorKey] || {};
         const indName = def.name || cond.indicatorKey || 'EMA Crossover';
@@ -213,10 +377,13 @@ export function formatBotStrategyPayload(formData, userId) {
             }
         }
 
+        const engineConditionString = formatEngineRuleString(cond.indicatorKey, cond.condition, sanitizedParams);
+
         return {
             indicator_id: cond.id || def.id || cond.indicatorKey || `ind_${idx + 1}`,
             indicator_name: indName,
-            condition: cond.condition || 'Signal Trigger',
+            condition: engineConditionString,
+            ui_condition: cond.condition || 'Signal Trigger',
             parameters: sanitizedParams
         };
     });
@@ -234,7 +401,10 @@ export function formatBotStrategyPayload(formData, userId) {
         max_daily_loss: maxDailyLoss
     };
 
-    // 3. Compile clean config object
+    // 3. Convert UI conditions to canonical backtest engine rules
+    const canonicalRules = buildCanonicalEngineRules(entryRules);
+
+    // 4. Compile clean config object
     const config = {
         symbol: cleanSymbol,
         timeframe: normTimeframe,
@@ -253,8 +423,10 @@ export function formatBotStrategyPayload(formData, userId) {
         risk_reward: `1:${(tpPips / Math.max(slPips, 1.0)).toFixed(1)}`,
         trailing_sl: trailingSlSetting,
         trigger_mode: (formData.triggerMode || 'ALL').toLowerCase(),
+        entry_rules: entryRules,
+        ui_entry_rules: entryRules,
         entry_conditions: {
-            rules: entryRules,
+            rules: canonicalRules,
             condition_type: (formData.triggerMode || 'ALL').toLowerCase(),
             entry_start_time: '00:00',
             entry_end_time: '23:55'
@@ -280,14 +452,12 @@ export function formatBotStrategyPayload(formData, userId) {
         }
     });
 
-    // 4. Construct direct backtest engine payload (strategy_json)
+    // 5. Construct direct backtest engine payload (strategy_json)
     const now = new Date();
     const toDate = now.toISOString().slice(0, 10);
     const fromDateObj = new Date();
     fromDateObj.setDate(now.getDate() - 90);
     const fromDate = fromDateObj.toISOString().slice(0, 10);
-
-    const canonicalRules = buildCanonicalEngineRules(entryRules);
 
     const strategyJson = {
         stock_name: [cleanSymbol],
@@ -516,20 +686,25 @@ export const botBuilderApi = {
      * Executes direct backtest simulation on the saved strategy
      * Endpoint: POST /api/v1/backtest/run-by-id (or /api/v1/backtest/interactive-run)
      */
-    runBacktest: async (strategyIdOrPayload) => {
+    runBacktest: async (strategyIdOrPayload, { isAiBot = false } = {}) => {
         const backendRoot = getBackendRootUrl();
         const headers = getAuthHeaders();
+
+        const isAi = Boolean(
+            (typeof strategyIdOrPayload === 'object' && (strategyIdOrPayload?.is_aibot ?? strategyIdOrPayload?.isAiBot)) ??
+            isAiBot
+        );
 
         let requestBody = {};
         let endpoint = `${backendRoot}/api/v1/backtest/run-by-id`;
 
         if (typeof strategyIdOrPayload === 'string') {
-            requestBody = { strategy_id: strategyIdOrPayload };
+            requestBody = { strategy_id: strategyIdOrPayload, is_aibot: isAi };
         } else if (strategyIdOrPayload && strategyIdOrPayload.strategy_id) {
-            requestBody = { ...strategyIdOrPayload };
+            requestBody = { ...strategyIdOrPayload, is_aibot: isAi };
         } else if (strategyIdOrPayload && typeof strategyIdOrPayload === 'object') {
             endpoint = `${backendRoot}/api/v1/backtest/interactive-run`;
-            requestBody = { strategy_json: strategyIdOrPayload };
+            requestBody = { strategy_json: strategyIdOrPayload, is_aibot: isAi };
         }
 
         try {

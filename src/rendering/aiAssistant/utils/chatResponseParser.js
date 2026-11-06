@@ -5,7 +5,7 @@ import { normalizeMarkdownParagraphs } from '../components/MarkdownWidgetRendere
 export const parseAssistantResponse = (raw) => {
     let envelope = raw?.data || raw;
 
-    // Check if envelope has chats array (new With_Image / structured response format)
+    // Check if envelope has chats array (With_Image / structured response format)
     let chatItem = null;
     if (envelope && Array.isArray(envelope.chats) && envelope.chats.length > 0) {
         chatItem = envelope.chats[envelope.chats.length - 1]; // latest chat item
@@ -45,11 +45,24 @@ export const parseAssistantResponse = (raw) => {
     let disclaimer_header = parsed.disclaimerHeader || null;
     let disclaimer_footer = parsed.disclaimerFooter || null;
     const cta_buttons = Array.isArray(payload?.cta_buttons) ? payload.cta_buttons : (Array.isArray(envelope?.cta_buttons) ? envelope.cta_buttons : []);
-    const trade_decision = payload?.trade_decision || payload?.tradeDecision || envelope?.trade_decision || null;
+    const trade_decision = payload?.trade_decision || payload?.tradeDecision || payload?.mt5_analysis?.trade_decision || envelope?.trade_decision || chatItem?.trade_decision || null;
     const technical_analysis = payload?.technical_analysis || payload?.technicalAnalysis || envelope?.technical_analysis || null;
     const query_type = payload?.query_type || payload?.queryType || envelope?.query_type || null;
 
-    if (parsed.jsonData) {
+    let analysis_results = payload?.analysis_results || payload?.analysisResults || payload?.mt5_analysis?.analysis_results || chatItem?.analysis_results || envelope?.analysis_results || null;
+    let market_assessment = payload?.market_assessment || payload?.marketAssessment || payload?.mt5_analysis?.market_assessment || chatItem?.market_assessment || envelope?.market_assessment || null;
+    let live_indicators = payload?.live_indicators || payload?.liveIndicators || payload?.mt5_analysis?.live_indicators || chatItem?.live_indicators || envelope?.live_indicators || null;
+    let patterns_detected = payload?.patterns_detected || payload?.patternsDetected || payload?.mt5_analysis?.patterns_detected || chatItem?.patterns_detected || envelope?.patterns_detected || null;
+    let risk_flags = payload?.risk_flags || payload?.riskFlags || payload?.mt5_analysis?.risk_flags || chatItem?.risk_flags || envelope?.risk_flags || [];
+    let widgets = payload?.widgets || chatItem?.widgets || envelope?.widgets || null;
+    let news = payload?.news || payload?.macro_news || chatItem?.news || envelope?.news || null;
+    let economic_calendar = payload?.economic_calendar || payload?.economicCalendar || chatItem?.economic_calendar || envelope?.economic_calendar || null;
+    let mt5_analysis = payload?.mt5_analysis || chatItem?.mt5_analysis || envelope?.mt5_analysis || null;
+    let candles = payload?.candles || payload?.candle_data || envelope?.candles || envelope?.candle_data || null;
+    let symbols = payload?.symbols || envelope?.symbols || [];
+    let llm_usage = payload?.llm_usage || payload?.llmUsage || chatItem?.llm_usage || envelope?.llm_usage || null;
+
+    if (parsed.jsonData && typeof parsed.jsonData === 'object') {
         const isVision = Boolean(
             parsed.jsonData.overall_trend ||
             parsed.jsonData.market_structure ||
@@ -76,12 +89,60 @@ export const parseAssistantResponse = (raw) => {
                 response_format = 'deep_analysis';
             }
         }
+
+        // Recover all structured fields if stored in jsonData string
+        if (!short_response) short_response = parsed.jsonData.short_response || parsed.jsonData.shortResponse;
+        if (!trade_decision) trade_decision = parsed.jsonData.trade_decision || parsed.jsonData.tradeDecision || parsed.jsonData.mt5_analysis?.trade_decision;
+        if (!technical_analysis) technical_analysis = parsed.jsonData.technical_analysis || parsed.jsonData.technicalAnalysis;
+        if (!analysis_results) analysis_results = parsed.jsonData.analysis_results || parsed.jsonData.analysisResults || parsed.jsonData.mt5_analysis?.analysis_results;
+        if (!market_assessment) market_assessment = parsed.jsonData.market_assessment || parsed.jsonData.marketAssessment || parsed.jsonData.mt5_analysis?.market_assessment;
+        if (!live_indicators) live_indicators = parsed.jsonData.live_indicators || parsed.jsonData.liveIndicators || parsed.jsonData.mt5_analysis?.live_indicators;
+        if (!patterns_detected) patterns_detected = parsed.jsonData.patterns_detected || parsed.jsonData.patternsDetected || parsed.jsonData.mt5_analysis?.patterns_detected;
+        if (!risk_flags || (Array.isArray(risk_flags) && risk_flags.length === 0)) risk_flags = parsed.jsonData.risk_flags || parsed.jsonData.riskFlags || parsed.jsonData.mt5_analysis?.risk_flags || [];
+        if (!widgets) widgets = parsed.jsonData.widgets;
+        if (!news) news = parsed.jsonData.news || parsed.jsonData.macro_news;
+        if (!economic_calendar) economic_calendar = parsed.jsonData.economic_calendar || parsed.jsonData.economicCalendar;
+        if (!mt5_analysis) mt5_analysis = parsed.jsonData.mt5_analysis;
+        if (!candles) candles = parsed.jsonData.candles || parsed.jsonData.candle_data;
+        if (!llm_usage) llm_usage = parsed.jsonData.llm_usage || parsed.jsonData.llmUsage;
+        if (!query_type) query_type = parsed.jsonData.query_type || parsed.jsonData.queryType;
     }
 
     // Check if payload itself is the chart report object
     if (payload && typeof payload === 'object' && !chart_sections && (payload.overall_trend || payload.market_structure || payload.support_and_resistance || payload.supply_and_demand_zones || payload.trader_actionable_zones)) {
         chart_sections = payload;
         response_format = 'vision_analysis';
+    }
+
+    // Recover child fields from chart_sections if present
+    if (chart_sections && typeof chart_sections === 'object') {
+        if (!trade_decision && chart_sections.trade_decision) trade_decision = chart_sections.trade_decision;
+        if (!analysis_results && chart_sections.analysis_results) analysis_results = chart_sections.analysis_results;
+        if (!market_assessment && chart_sections.market_assessment) market_assessment = chart_sections.market_assessment;
+        if (!live_indicators && chart_sections.live_indicators) live_indicators = chart_sections.live_indicators;
+        if (!patterns_detected && chart_sections.patterns_detected) patterns_detected = chart_sections.patterns_detected;
+        if (!risk_flags || (Array.isArray(risk_flags) && risk_flags.length === 0)) risk_flags = chart_sections.risk_flags || [];
+        if (!short_response && chart_sections.short_response) short_response = chart_sections.short_response;
+    }
+
+    // Build synthetic trade decision from vision signals if not explicitly provided
+    if (!trade_decision && chart_sections && typeof chart_sections === 'object' && (chart_sections.trade_call || chart_sections.entry || chart_sections.stop_loss)) {
+        trade_decision = {
+            action: chart_sections.trade_call || "BUY",
+            signal_type: chart_sections.trade_call || "BUY",
+            conviction: chart_sections.confidence || "85%",
+            entry_zone: {
+                entry_price: chart_sections.entry || "Market Price",
+                execution_type: "Vision Confluence Analysis"
+            },
+            stop_loss: {
+                price: chart_sections.stop_loss || "—",
+                invalidation_reason: "Key pivot / invalidation structure"
+            },
+            take_profit_targets: chart_sections.targets || [],
+            risk_reward_ratio: chart_sections.risk_reward || "1:2.0",
+            rationale: chart_sections.rationale || chart_sections.overall_summary || ""
+        };
     }
 
     if (chatType === 'With_Image' && !response_format) {
@@ -94,10 +155,6 @@ export const parseAssistantResponse = (raw) => {
 
     if (!image_warning && is_valid_chart === false) {
         image_warning = 'Image not clear or valid chart header missing. Please upload a clear chart screenshot.';
-    }
-
-    if (fullReport && shortContent && fullReport.trim() === shortContent.trim() && !short_response) {
-        shortContent = "";
     }
 
     // Ensure shortContent is never a raw JSON dump
@@ -122,15 +179,36 @@ export const parseAssistantResponse = (raw) => {
     }
 
     const finalShortContent = shortContent || (typeof payload === 'string' && !payload.trim().startsWith('{') ? payload : '');
-    const cleanShortContent = finalShortContent ? normalizeMarkdownParagraphs(finalShortContent) : '';
+    let cleanShortContent = finalShortContent ? normalizeMarkdownParagraphs(finalShortContent) : '';
     const cleanFullReport = fullReport ? normalizeMarkdownParagraphs(fullReport) : null;
+    const cleanShortResponse = short_response ? normalizeMarkdownParagraphs(short_response) : null;
+
+    // Guarantee that detailed content does not duplicate short_response at the beginning
+    if (cleanShortResponse && cleanShortContent) {
+        const trimmedShort = cleanShortResponse.trim();
+        if (cleanShortContent.trim().startsWith(trimmedShort)) {
+            cleanShortContent = cleanShortContent.trim().slice(trimmedShort.length).trim();
+        }
+    }
 
     return {
         shortContent: cleanShortContent,
-        short_response: short_response ? normalizeMarkdownParagraphs(short_response) : (cleanShortContent || null),
+        short_response: cleanShortResponse,
         cta_buttons,
         trade_decision,
         technical_analysis,
+        analysis_results,
+        market_assessment,
+        live_indicators,
+        patterns_detected,
+        risk_flags: Array.isArray(risk_flags) ? risk_flags : [],
+        widgets,
+        news,
+        economic_calendar,
+        mt5_analysis,
+        candles,
+        symbols,
+        llm_usage,
         query_type,
         fullReport: cleanFullReport,
         visualData,
@@ -147,21 +225,49 @@ export const parseAssistantResponse = (raw) => {
     };
 };
 
-export const buildAssistantMessage = (parsed) => ({
-    cta_buttons: parsed.cta_buttons || [],
-    short_response: parsed.short_response || null,
-    trade_decision: parsed.trade_decision || null,
-    technical_analysis: parsed.technical_analysis || null,
-    query_type: parsed.query_type || null,
-    role: 'assistant',
-    content: parsed.shortContent,
-    fullReport: parsed.fullReport,
-    visualData: parsed.visualData,
-    response_format: parsed.response_format,
-    detected_pair: parsed.detected_pair,
-    detected_timeframe: parsed.detected_timeframe,
-    chart_sections: parsed.chart_sections,
-    image_warning: parsed.image_warning,
-    image_url: parsed.image_url,
-    chat_type: parsed.chat_type
-});
+export const buildAssistantMessage = (parsed) => {
+    let rawContent = (parsed.fullReport && (!parsed.shortContent || parsed.shortContent.trim().length === 0))
+        ? parsed.fullReport
+        : (parsed.shortContent || parsed.fullReport || '');
+
+    // Strip unwanted leading "Welcome!" greetings for buy/sell or clarification queries
+    if (parsed.query_type === 'trade_decision_clarification' || parsed.response_format === 'interactive_clarification') {
+        rawContent = rawContent.replace(/^(Welcome[!,\.]?\s*(?:to\s+Chronos[xX][!,\.]?\s*)?(?:I\s+am\s+here\s+to\s+help\s+you\s+navigate\s+your\s+[A-Za-z0-9\/]+\s+trade\s+today[!\.]?\s*)?)/i, '').trim();
+        if (rawContent) {
+            rawContent = rawContent.charAt(0).toUpperCase() + rawContent.slice(1);
+        }
+    }
+
+    return {
+        role: 'assistant',
+        content: rawContent,
+        short_response: parsed.short_response || null,
+        fullReport: parsed.fullReport,
+        visualData: parsed.visualData,
+        response_format: parsed.response_format,
+        query_type: parsed.query_type || null,
+        detected_pair: parsed.detected_pair,
+        detected_timeframe: parsed.detected_timeframe,
+        chart_sections: parsed.chart_sections,
+        image_warning: parsed.image_warning,
+        image_url: parsed.image_url,
+        chat_type: parsed.chat_type,
+        cta_buttons: parsed.cta_buttons || [],
+        trade_decision: parsed.trade_decision || null,
+        technical_analysis: parsed.technical_analysis || null,
+        analysis_results: parsed.analysis_results || null,
+        market_assessment: parsed.market_assessment || null,
+        live_indicators: parsed.live_indicators || null,
+        patterns_detected: parsed.patterns_detected || null,
+        risk_flags: parsed.risk_flags || [],
+        widgets: parsed.widgets || null,
+        news: parsed.news || null,
+        economic_calendar: parsed.economic_calendar || null,
+        mt5_analysis: parsed.mt5_analysis || null,
+        candles: parsed.candles || null,
+        symbols: parsed.symbols || [],
+        llm_usage: parsed.llm_usage || null,
+        disclaimer_header: parsed.disclaimer_header || null,
+        disclaimer_footer: parsed.disclaimer_footer || null
+    };
+};

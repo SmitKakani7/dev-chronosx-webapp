@@ -496,6 +496,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         <div className={`${styles.aiAssistant} ${isDark ? styles.isDark : styles.isLight}`}>
             <div
                 ref={gridRef}
+                suppressHydrationWarning
                 className={`${styles.splitLayoutGrid} ${isDragging ? styles.isDraggingGrid : ''}`}
                 style={!isMobile && (typeof window === 'undefined' || window.innerWidth > 1200) ? {
                     gridTemplateColumns: `minmax(380px, ${chatWidthPercent}%) 10px minmax(360px, 1fr)`,

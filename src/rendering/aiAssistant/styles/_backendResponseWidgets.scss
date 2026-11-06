@@ -1,0 +1,776 @@
+/* Institutional Styling for Backend Response Widgets */
+
+.executiveSummaryCard {
+    background: rgba(13, 20, 16, 0.95);
+    border: 1px solid rgba(24, 201, 139, 0.35);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(24, 201, 139, 0.12);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 100%;
+        background: linear-gradient(180deg, #18C98B 0%, rgba(24, 201, 139, 0.2) 100%);
+    }
+
+    .summaryHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(24, 201, 139, 0.15);
+        margin-bottom: 10px;
+
+        .summaryTitleGroup {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summaryIcon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: rgba(24, 201, 139, 0.15);
+            color: #18C98B;
+            border: 1px solid rgba(24, 201, 139, 0.3);
+        }
+
+        .summaryTitle {
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: #FFFFFF;
+        }
+
+        .summaryPill {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            background: rgba(24, 201, 139, 0.18);
+            color: #18C98B;
+            border: 1px solid rgba(24, 201, 139, 0.3);
+        }
+
+        .copySummaryBtn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 6px;
+            padding: 3px 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+                color: #FFFFFF;
+                background: rgba(24, 201, 139, 0.15);
+                border-color: rgba(24, 201, 139, 0.4);
+            }
+        }
+    }
+
+    .summaryBody {
+        color: #E2E8F0;
+        font-size: 13.5px;
+        line-height: 1.6;
+
+        p {
+            margin: 0 0 6px 0;
+            color: #E2E8F0;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+
+            li {
+                color: #E2E8F0;
+                list-style-type: disc;
+
+                strong {
+                    color: #FFFFFF;
+                }
+            }
+        }
+    }
+}
+
+/* 2. Analysis Quick Stats Header Strip */
+.analysisHeaderStrip {
+    background: #0E121A;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    .statGroup {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .pairBadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #18C98B;
+        background: rgba(24, 201, 139, 0.12);
+        padding: 3px 9px;
+        border-radius: 6px;
+        border: 1px solid rgba(24, 201, 139, 0.25);
+    }
+
+    .statItem {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+
+        .statLabel {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+        }
+
+        .statValue {
+            font-size: 13px;
+            font-weight: 700;
+            color: #FFFFFF;
+
+            &.positive {
+                color: #18C98B;
+            }
+
+            &.negative {
+                color: #EF4444;
+            }
+        }
+    }
+
+    .verdictBadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+
+        &.verdictBullish {
+            background: rgba(24, 201, 139, 0.16);
+            color: #18C98B;
+            border: 1px solid rgba(24, 201, 139, 0.4);
+        }
+
+        &.verdictBearish {
+            background: rgba(239, 68, 68, 0.16);
+            color: #EF4444;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+
+        &.verdictNeutral {
+            background: rgba(59, 130, 246, 0.16);
+            color: #60A5FA;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+        }
+    }
+}
+
+/* 3. Live Indicators Confluence Grid */
+.liveIndicatorsGrid {
+    background: #0E121A;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+
+    .sectionTitleRow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .indicatorsGrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+
+        @media (max-width: 768px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (max-width: 420px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .indicatorCard {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 8px;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        transition: border-color 0.2s ease;
+
+        &:hover {
+            border-color: rgba(24, 201, 139, 0.3);
+        }
+
+        .indicatorName {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+        }
+
+        .indicatorValue {
+            font-size: 15px;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .indicatorSignal {
+            font-size: 11px;
+            font-weight: 600;
+            color: #18C98B;
+
+            &.signalBullish {
+                color: #18C98B;
+            }
+
+            &.signalBearish {
+                color: #EF4444;
+            }
+
+            &.signalNeutral {
+                color: #94A3B8;
+            }
+        }
+    }
+}
+
+/* 4. Patterns & Levels Strip */
+.patternsStrip {
+    background: #0E121A;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+
+    .patternsTitle {
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 8px;
+    }
+
+    .pillsCluster {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .levelPill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 6px;
+
+        &.supportPill {
+            background: rgba(24, 201, 139, 0.12);
+            color: #18C98B;
+            border: 1px solid rgba(24, 201, 139, 0.25);
+        }
+
+        &.resistancePill {
+            background: rgba(239, 68, 68, 0.12);
+            color: #EF4444;
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        &.patternPill {
+            background: rgba(168, 85, 247, 0.12);
+            color: #C084FC;
+            border: 1px solid rgba(168, 85, 247, 0.25);
+        }
+    }
+}
+
+/* 5. Risk & Volatility Flags Alert Box */
+.riskFlagsCard {
+    background: rgba(245, 158, 11, 0.07);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+
+    .riskHeader {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #FBBF24;
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .riskList {
+        margin: 0;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        li {
+            color: #FDE68A;
+            font-size: 12.5px;
+            line-height: 1.5;
+        }
+    }
+}
+
+/* 6. Macro News Feed Section */
+.macroNewsCard {
+    background: #0E121A;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+
+    .newsHeader {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .newsList {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .newsItem {
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .newsMetaRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .newsSource {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .newsSentiment {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+
+            &.sentimentBullish {
+                background: rgba(24, 201, 139, 0.15);
+                color: #18C98B;
+            }
+
+            &.sentimentBearish {
+                background: rgba(239, 68, 68, 0.15);
+                color: #EF4444;
+            }
+
+            &.sentimentNeutral {
+                background: rgba(59, 130, 246, 0.15);
+                color: #60A5FA;
+            }
+        }
+
+        .newsTitleLink {
+            font-size: 13px;
+            font-weight: 600;
+            color: #FFFFFF;
+            text-decoration: none;
+            line-height: 1.4;
+
+            &:hover {
+                color: #18C98B;
+                text-decoration: underline;
+            }
+        }
+
+        .newsSummary {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.45;
+        }
+    }
+}
+
+/* 7. Economic Calendar Card */
+.calendarEventsCard {
+    background: #0E121A;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+
+    .calendarHeader {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .eventsTable {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+
+        th {
+            text-align: left;
+            padding: 6px 8px;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+            font-size: 10.5px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #E2E8F0;
+        }
+    }
+
+    .impactPill {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 4px;
+        text-transform: uppercase;
+
+        &.impactHigh {
+            background: rgba(239, 68, 68, 0.18);
+            color: #EF4444;
+        }
+
+        &.impactMedium {
+            background: rgba(245, 158, 11, 0.18);
+            color: #F59E0B;
+        }
+
+        &.impactLow {
+            background: rgba(59, 130, 246, 0.18);
+            color: #60A5FA;
+        }
+    }
+}
+
+/* 8. LLM Usage / Token Metadata Badge */
+.llmUsageBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 8px;
+
+    .usagePulseDot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #18C98B;
+        opacity: 0.6;
+    }
+}
+
+
+.detailedAnalysisSectionHeader {
+    display: flex;
+    align-items: center;
+    margin: 16px 0 10px 0;
+    position: relative;
+
+    &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0%, transparent 100%);
+        margin-left: 12px;
+    }
+
+    .detailedSectionPill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #94A3B8;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+
+        svg {
+            color: #38BDF8;
+        }
+    }
+}
+
+/* Light Theme Overrides */
+:global(.isLight) {
+    .executiveSummaryCard {
+        background: #F0FDF4;
+        border-color: rgba(16, 185, 129, 0.35);
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.08);
+
+        .summaryHeader {
+            border-color: rgba(16, 185, 129, 0.2);
+
+            .summaryTitle {
+                color: #065F46;
+            }
+
+            .summaryIcon {
+                background: rgba(16, 185, 129, 0.15);
+                color: #059669;
+                border-color: rgba(16, 185, 129, 0.3);
+            }
+
+            .summaryPill {
+                background: rgba(16, 185, 129, 0.15);
+                color: #059669;
+            }
+
+            .copySummaryBtn {
+                color: #065F46;
+                background: #FFFFFF;
+                border-color: #D1FAE5;
+
+                &:hover {
+                    background: #ECFDF5;
+                }
+            }
+        }
+
+        .summaryBody {
+            color: #1F2937;
+
+            p {
+                color: #1F2937;
+            }
+
+            ul li {
+                color: #1F2937;
+
+                strong {
+                    color: #065F46;
+                }
+            }
+        }
+    }
+
+    .analysisHeaderStrip {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
+
+        .statItem {
+            .statLabel {
+                color: #64748B;
+            }
+
+            .statValue {
+                color: #0F172A;
+            }
+        }
+    }
+
+    .liveIndicatorsGrid {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
+
+        .sectionTitleRow {
+            color: #475569;
+            border-color: #E2E8F0;
+        }
+
+        .indicatorCard {
+            background: #FFFFFF;
+            border-color: #E2E8F0;
+
+            .indicatorName {
+                color: #64748B;
+            }
+
+            .indicatorValue {
+                color: #0F172A;
+            }
+        }
+    }
+
+    .patternsStrip {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
+
+        .patternsTitle {
+            color: #475569;
+        }
+    }
+
+    .macroNewsCard {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
+
+        .newsHeader {
+            color: #475569;
+            border-color: #E2E8F0;
+        }
+
+        .newsItem {
+            background: #FFFFFF;
+            border-color: #E2E8F0;
+
+            .newsTitleLink {
+                color: #0F172A;
+            }
+
+            .newsSource {
+                color: #64748B;
+            }
+
+            .newsSummary {
+                color: #334155;
+            }
+        }
+    }
+
+    .calendarEventsCard {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
+
+        .calendarHeader {
+            color: #475569;
+            border-color: #E2E8F0;
+        }
+
+        .eventsTable {
+            th {
+                color: #64748B;
+                border-color: #E2E8F0;
+            }
+
+            td {
+                color: #0F172A;
+                border-color: #E2E8F0;
+            }
+        }
+    }
+
+    .llmUsageBadge {
+        color: #94A3B8;
+    }
+
+    .detailedAnalysisSectionHeader {
+        &::after {
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, transparent 100%);
+        }
+
+        .detailedSectionPill {
+            background: #F1F5F9;
+            color: #475569;
+            border-color: #E2E8F0;
+
+            svg {
+                color: #0284C7;
+            }
+        }
+    }
+}

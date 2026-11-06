@@ -1,6 +1,7 @@
 'use client';
 import { toast } from '@/components/toast';
 import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
+import { usePathname } from 'next/navigation';
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import styles from './styles/strategyStudio.module.scss';
@@ -17,7 +18,12 @@ import { strategyStudioApi } from './utils/strategyApi';
 import { parseRoundTrips, generateSimulatedBacktest } from './utils/backtestEngine';
 import { saveStudioSession, loadStudioSession, clearStudioSession } from './utils/sessionPersistence';
 
-export default function StrategyStudio() {
+export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
+    const pathname = usePathname();
+    const isAiBot = Boolean(
+        propIsAiBot ??
+        (pathname && (pathname.includes('/ai-bot-builder') || pathname.includes('/bot-builder') || pathname.includes('/strategy-studio')))
+    );
     const {
         sessionId,
         metadata,
@@ -291,6 +297,7 @@ export default function StrategyStudio() {
                     inital_capital: cap,
                     capital: cap,
                     quantity: qty,
+                    is_aibot: isAiBot,
                 }).catch(() => null);
                 if (byIdRes && (byIdRes.status === 'success' || byIdRes.success) && byIdRes.data) {
                     const dataObj = byIdRes.data || {};
@@ -311,6 +318,7 @@ export default function StrategyStudio() {
                 const runRes = await runBacktest({
                     strategy_id: stratId,
                     includePlot: true,
+                    is_aibot: isAiBot,
                     strategy: {
                         ...activeStrat,
                         stock_name: [sym],
@@ -391,7 +399,10 @@ export default function StrategyStudio() {
                     }
                 };
 
-                const res = await strategyStudioApi.runBacktest(payload).catch(() => null);
+                const res = await strategyStudioApi.runBacktest({
+                    ...payload,
+                    is_aibot: isAiBot,
+                }).catch(() => null);
                 if (res && (res.status === 'success' || res.success) && res.data) {
                     const dataObj = Array.isArray(res.data) ? res.data[0] : res.data;
                     const rawObj = res.raw || {};

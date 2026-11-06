@@ -389,9 +389,13 @@ export const fxApi = {
     },
 
     getConversationHistory: (conversation_id) => {
-        return request(`/users/conversation-history/${conversation_id}`, {
+        return request(`/conversation-history/${conversation_id}`, {
             headers: getAuthHeaders(),
-        });
+        }).catch(() =>
+            request(`/users/conversation-history/${conversation_id}`, {
+                headers: getAuthHeaders(),
+            })
+        );
     },
 
     deleteQuestionHistory: (history_id, user_id) =>

@@ -274,11 +274,12 @@ export default function useStrategyCopilot() {
 
     // Run Backtest
     const runBacktest = useCallback(
-        async ({ includePlot = true, strategy: customStrat, strategy_json: customJson, strategy_id: customStratId, strategyId, userId } = {}) => {
+        async ({ includePlot = true, strategy: customStrat, strategy_json: customJson, strategy_id: customStratId, strategyId, userId, is_aibot = false, isAiBot = false } = {}) => {
             setBusy(true);
             try {
                 const stratToRun = customJson || customStrat || resp?.strategy || {};
                 const effectiveStratId = customStratId || strategyId || stratToRun?.strategy_id || stratToRun?.id || resp?.strategy_id || resp?.id;
+                const isAi = Boolean(is_aibot || isAiBot);
                 const { ok, body } = await interactiveCopilotApi.run({
                     sessionId,
                     strategy_id: effectiveStratId,
@@ -286,6 +287,7 @@ export default function useStrategyCopilot() {
                     strategy: stratToRun,
                     strategy_json: stratToRun,
                     userId,
+                    is_aibot: isAi,
                 });
                 setBusy(false);
                 setResult(body);

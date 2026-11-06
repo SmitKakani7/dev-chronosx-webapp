@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseClient';
-import bcrypt from 'bcryptjs';
+import { verifyPassword, hashPassword } from '@/lib/passwordSecurity';
 
 export const dynamic = 'force-dynamic';
 
@@ -75,20 +75,34 @@ export async function POST(request) {
 
         const user = users[0];
 
-        // Verify current password with bcrypt
+        // Verify current password with SHA-256 pre-hashed bcrypt (matching backend app.core.security)
+        let isMatch = false;
         if (user.hashed_password) {
-            const isMatch = await bcrypt.compare(currentPassword, user.hashed_password);
-            if (!isMatch) {
-                return NextResponse.json(
-                    { error: 'Incorrect current password. Please try again.' },
-                    { status: 400, headers: corsHeaders }
-                );
-            }
+            isMatch = verifyPassword(currentPassword, user.hashed_password);
         }
 
-        // Hash the new password with salt factor 10 (matching backend bcrypt standard)
-        const salt = await bcrypt.genSalt(10);
-        const newHashedPassword = await bcrypt.hash(newPassword, salt);
+        // Additional fallback: if user account is configured in Supabase Auth, verify via Supabase Auth
+        if (!isMatch && supabaseAdmin?.auth && user.email) {
+            try {
+                const { data: authData, error: authErr } = await supabaseAdmin.auth.signInWithPassword({
+                    email: user.email,
+                    password: currentPassword,
+                });
+                if (authData?.user && !authErr) {
+                    isMatch = true;
+                }
+            } catch (_) {}
+        }
+
+        if (!isMatch) {
+            return NextResponse.json(
+                { error: 'Incorrect current password. Please try again.' },
+                { status: 400, headers: corsHeaders }
+            );
+        }
+
+        // Hash the new password with SHA-256 pre-hash + bcrypt (matching backend app.core.security standard)
+        const newHashedPassword = hashPassword(newPassword);
 
         // Update hashed_password in database
         const { error: updateErr } = await supabaseAdmin

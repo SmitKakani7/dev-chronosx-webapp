@@ -18,6 +18,7 @@ import CreateBotModal from './components/CreateBotModal';
 import MyBotsEmptyState from './components/MyBotsEmptyState';
 import { fetchVisibleTabNames, getVisibleTabNamesSync, checkPermissionInSet } from '@/lib/useTabPermission';
 import { mapStrategyToBot } from './utils/botHelpers';
+import { resolveCanonicalEntryConditions } from '@/lib/botBuilderApi';
 
 const resolveBacktestApiBase = () => {
     const raw = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_BACKTEST_API_URL || '').replace(/\/+$/, '');
@@ -246,6 +247,8 @@ export default function MyBots() {
         const stratQuantity = bot?.lots || bot?.quantity || bot?.rawStrategy?.quantity || 0.01;
         const stratFromDate = bot?.rawStrategy?.from_date || '';
         const stratToDate = bot?.rawStrategy?.to_date || '';
+        const rawStrat = bot?.rawStrategy || bot;
+        const resolvedConds = resolveCanonicalEntryConditions(rawStrat);
 
         try {
             if (typeof window !== 'undefined') {
@@ -259,7 +262,8 @@ export default function MyBots() {
                     quantity: stratQuantity,
                     from_date: stratFromDate,
                     to_date: stratToDate,
-                    raw_strategy: bot?.rawStrategy || bot
+                    raw_strategy: rawStrat,
+                    entry_conditions: resolvedConds
                 }));
                 window.dispatchEvent(new CustomEvent('page:loading:start'));
             }

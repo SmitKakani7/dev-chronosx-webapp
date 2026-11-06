@@ -11,6 +11,17 @@ import ClarificationOptionButtons from './ClarificationOptionButtons';
 import TradeSignalSetupCard from '@/rendering/tradeSnap/components/TradeSignalSetupCard';
 import RenderMarkdownWithWidgets from './MarkdownWidgetRenderer';
 import VisionAnalysisAccordions from './VisionAnalysisAccordions';
+import {
+    ExecutiveSummaryCard,
+    InstrumentOverviewStrip,
+    LiveIndicatorsConfluenceCard,
+    PatternsAndLevelsStrip,
+    RiskFlagsAlertCard,
+    ForexWidgetsDisplay,
+    MacroNewsFeedCard,
+    EconomicCalendarCard,
+    LlmUsageBadge
+} from './BackendResponseWidgets';
 import { WarningIcon, ChatIcon, AnalyticsIcon, DownloadIcon } from '@/icons/visionIcons';
 import { formatTechnicalProse, isTechnicalJsonPayload } from '@/utils/formatTechnicalProse';
 import { exportAssistantMessageToPdf } from '../utils/exportAssistantPdf';
@@ -250,55 +261,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                         ))
                                     );
 
-                                    if (sections && isVisionAnalysis) {
-                                        const originalVisionText = contentText || sections.overall_summary || '';
-                                        const visionTranslation = messageTranslations[msg.id || `msg_${index}`];
-                                        const isVisionTranslating = Boolean(visionTranslation?.isTranslating);
-                                        const displayVisionText = visionTranslation?.isTranslated && visionTranslation.text
-                                            ? visionTranslation.text
-                                            : (contentText || sections.overall_summary);
-
-                                        return (
-                                            <>
-                                                {isVisionTranslating ? (
-                                                    <div className={styles.responseTranslationLoading}>
-                                                        <div className={styles.translatingRow}>
-                                                            <Loader size="sm" />
-                                                            <span>{t ? t('aiAssistant.translatingResponse', 'Translating response...') : 'Translating response...'}</span>
-                                                        </div>
-                                                        <div className={styles.messageSkeleton}>
-                                                            <div className={styles.skeletonLine} style={{ width: '85%' }} />
-                                                            <div className={styles.skeletonLine} style={{ width: '95%' }} />
-                                                            <div className={styles.skeletonLine} style={{ width: '60%' }} />
-                                                        </div>
-                                                    </div>
-                                                ) : (
-                                                    <VisionAnalysisAccordions
-                                                        data={sections}
-                                                        chartSections={sections}
-                                                        textSummary={displayVisionText}
-                                                        imageWarning={msg.image_warning}
-                                                        disclaimerHeader={disclaimerHeader}
-                                                        disclaimerFooter={disclaimerFooter}
-                                                    />
-                                                )}
-                                                {/* DOWNLOAD & TRANSLATE OPTION FOR VISION ANALYSIS */}
-                                                <div className={styles.downloadReportRow} style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                                                    <button
-                                                        type="button"
-                                                        onClick={(e) => exportAssistantMessageToPdf(enrichedMsg, selectedPair, e.currentTarget.closest('.' + styles.chatMessageBubble) || e.currentTarget.closest('.' + styles.analysisCenterCard))}
-                                                        className={styles.downloadFullReportBtn}
-                                                        style={{ color: '#FFFFFF' }}
-                                                    >
-                                                        <DownloadIcon size={14} />
-                                                        <span style={{ color: '#FFFFFF' }}>Download Full Report (PDF)</span>
-                                                    </button>
-                                                </div>
-                                            </>
-                                        );
-                                    }
-
-                                    const baseDisplayContent = contentText || (typeof msg.content === 'string' && msg.content.trim().startsWith('{') ? formatTechnicalProse(msg.content, msg.detected_pair || selectedPair) : (msg.content || ''));
+                                    const baseDisplayContent = contentText || (typeof msg.content === 'string' && msg.content.trim().startsWith('{') ? formatTechnicalProse(msg.content, msg.detected_pair || selectedPair) : (msg.content || msg.fullReport || ''));
                                     const currentMsgKey = msg.id || `msg_${index}`;
                                     const currentTranslation = messageTranslations[currentMsgKey];
                                     const isTranslating = Boolean(
@@ -308,17 +271,81 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
                                     const displayContent = currentTranslation?.isTranslated && currentTranslation.text
                                         ? ensureWidgetsRetained(baseDisplayContent, currentTranslation.text)
-                                        : baseDisplayContent;
+                                        : (baseDisplayContent || msg.fullReport || '');
 
                                     const deepAnalysisReport = currentTranslation?.isTranslated && currentTranslation.text
                                         ? ensureWidgetsRetained(msg.fullReport, currentTranslation.text)
                                         : msg.fullReport;
 
+                                    const displayVisionText = currentTranslation?.isTranslated && currentTranslation.text
+                                        ? currentTranslation.text
+                                        : (contentText || sections?.overall_summary);
+
                                     const isCurrentRTL = currentTranslation?.isTranslated && (currentTranslation.lang === 'ar' || currentTranslation.lang === 'ary');
+
+                                    // Determine if message is conversational / clarification / greeting
+                                    const isConversational = Boolean(
+                                        msg.response_format === 'interactive_clarification' ||
+                                        msg.response_format === 'greeting' ||
+                                        msg.response_format === 'conversational' ||
+                                        msg.response_format === 'clarification' ||
+                                        msg.query_type === 'greeting' ||
+                                        msg.query_type === 'conversational' ||
+                                        msg.query_type === 'clarification' ||
+                                        msg.query_type === 'interactive_clarification' ||
+                                        msg.query_type === 'trade_decision_clarification'
+                                    );
+
+                                    // Deep Analysis is the ONLY mode that features the Executive Summary Card and PDF Report download
+                                    const isDeepAnalysisMode = Boolean(
+                                        msg.response_format === 'deep_analysis' ||
+                                        msg.response_format === 'deep_decision' ||
+                                        msg.query_type === 'deep_analysis' ||
+                                        msg.query_type === 'deep_decision'
+                                    );
+
+                                    // Executive Summary card is STRICTLY for deep analysis reports only (never for news, technical, calendar, greetings)
+                                    const hasShortResponse = Boolean(
+                                        isDeepAnalysisMode &&
+                                        msg.short_response &&
+                                        typeof msg.short_response === 'string' &&
+                                        msg.short_response.trim()
+                                    );
+
+                                    // Clean duplicate short_response prefix from displayContent if present
+                                    let cleanedDisplayContent = displayContent || '';
+                                    if (hasShortResponse && cleanedDisplayContent) {
+                                        const trimmedShort = msg.short_response.trim();
+                                        if (cleanedDisplayContent.trim().startsWith(trimmedShort)) {
+                                            cleanedDisplayContent = cleanedDisplayContent.trim().slice(trimmedShort.length).trim();
+                                        }
+                                    }
+
+                                    // Avoid duplicate display if content is identical or empty after cleaning
+                                    const isContentDuplicateOfShort = Boolean(
+                                        hasShortResponse &&
+                                        (!cleanedDisplayContent || cleanedDisplayContent.trim() === msg.short_response.trim())
+                                    );
+
+                                    const rawCandidateContent = (cleanedDisplayContent && cleanedDisplayContent.trim().length > 0)
+                                        ? cleanedDisplayContent
+                                        : (displayContent && displayContent.trim() !== (msg.short_response || '').trim() ? displayContent : (msg.fullReport || displayContent || ''));
+
+                                    const finalRenderableContent = (msg.query_type === 'trade_decision_clarification' || msg.response_format === 'interactive_clarification')
+                                        ? rawCandidateContent.replace(/^(Welcome[!,\.]?\s*(?:to\s+Chronos[xX][!,\.]?\s*)?(?:I\s+am\s+here\s+to\s+help\s+you\s+navigate\s+your\s+[A-Za-z0-9\/]+\s+trade\s+today[!\.]?\s*)?)/i, '').trim()
+                                        : rawCandidateContent;
+
+                                    // Content should ALWAYS render when text is available
+                                    const shouldRenderContent = Boolean(
+                                        finalRenderableContent && finalRenderableContent.trim().length > 0
+                                    );
+
+                                    // PDF Report download is removed from chat as requested
+                                    const hasPdfReport = false;
 
                                     return (
                                         <div dir={isCurrentRTL ? 'rtl' : undefined} style={isCurrentRTL ? { textAlign: 'right' } : undefined}>
-                                            {/* 1. Disclaimer Banner if present on plain message */}
+                                            {/* 1. Disclaimer Banner if present on message */}
                                             {disclaimerHeader && (
                                                 <div className={styles.visionWarningCard} style={{ marginBottom: 12 }}>
                                                     <span className={styles.visionWarningIcon}>
@@ -332,8 +359,50 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </div>
                                             )}
 
-                                            {/* 2. Structured Deep Analysis or Markdown Content */}
-                                            {(msg.response_format === "deep_analysis" || isDeepAnalysis) && msg.fullReport ? (
+                                            {/* 2. Analysis Quick Stats Header Strip (from analysis_results & market_assessment) */}
+                                            <InstrumentOverviewStrip
+                                                analysisResults={msg.analysis_results}
+                                                marketAssessment={msg.market_assessment}
+                                                detectedPair={msg.detected_pair || selectedPair}
+                                                detectedTimeframe={msg.detected_timeframe}
+                                                t={t}
+                                            />
+
+                                            {/* 3. Executive Summary / Short Response Card (renders msg.short_response) */}
+                                            {hasShortResponse && (
+                                                <ExecutiveSummaryCard
+                                                    shortResponse={msg.short_response}
+                                                    t={t}
+                                                />
+                                            )}
+
+                                            {/* 4. Main Body: Vision Accordions, Deep Analysis Center, or Standard Markdown */}
+                                            {sections && isVisionAnalysis ? (
+                                                <>
+                                                    {isTranslating ? (
+                                                        <div className={styles.responseTranslationLoading}>
+                                                            <div className={styles.translatingRow}>
+                                                                <Loader size="sm" />
+                                                                <span>{t ? t('aiAssistant.translatingResponse', 'Translating response...') : 'Translating response...'}</span>
+                                                            </div>
+                                                            <div className={styles.messageSkeleton}>
+                                                                <div className={styles.skeletonLine} style={{ width: '85%' }} />
+                                                                <div className={styles.skeletonLine} style={{ width: '95%' }} />
+                                                                <div className={styles.skeletonLine} style={{ width: '60%' }} />
+                                                            </div>
+                                                        </div>
+                                                    ) : (
+                                                        <VisionAnalysisAccordions
+                                                            data={sections}
+                                                            chartSections={sections}
+                                                            textSummary={displayVisionText}
+                                                            imageWarning={msg.image_warning}
+                                                            disclaimerHeader={null}
+                                                            disclaimerFooter={null}
+                                                        />
+                                                    )}
+                                                </>
+                                            ) : (msg.response_format === "deep_analysis" || isDeepAnalysis) && msg.fullReport ? (
                                                 <div className={styles.deepAnalysisCardWrapper}>
                                                     {/* Short Summary Response above Analysis Center Card */}
                                                     {(msg.short_response || (displayContent && displayContent.trim() !== (msg.fullReport || '').trim())) && (
@@ -377,22 +446,9 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                 onComplete={() => { msg.isNewlyGenerated = false; }}
                                                             />
                                                         )}
-
-                                                        {/* DOWNLOAD & TRANSLATE REPORT BUTTONS */}
-                                                        <div className={styles.downloadReportRow} style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                                                            <button
-                                                                type="button"
-                                                                onClick={(e) => exportAssistantMessageToPdf(enrichedMsg, selectedPair, e.currentTarget.closest('.' + styles.chatMessageBubble) || e.currentTarget.closest('.' + styles.analysisCenterCard))}
-                                                                className={styles.downloadFullReportBtn}
-                                                                style={{ color: '#FFFFFF' }}
-                                                            >
-                                                                <DownloadIcon size={15} />
-                                                                <span style={{ color: '#FFFFFF' }}>{t ? t('aiAssistant.downloadFullReportPdf', 'Download Full Report (PDF)') : 'Download Full Report (PDF)'}</span>
-                                                            </button>
-                                                        </div>
                                                     </div>
                                                 </div>
-                                            ) : (
+                                            ) : shouldRenderContent ? (
                                                 <>
                                                     {isTranslating ? (
                                                         <div className={styles.responseTranslationLoading}>
@@ -407,32 +463,79 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                             </div>
                                                         </div>
                                                     ) : (
-                                                        <RenderMarkdownWithWidgets
-                                                            content={displayContent}
-                                                            visualData={msg.visualData}
-                                                            defaultSymbol={msg.detected_pair || selectedPair}
-                                                            isStreaming={Boolean(msg.isNewlyGenerated)}
-                                                            onComplete={() => { msg.isNewlyGenerated = false; }}
-                                                        />
-                                                    )}
-                                                    {/* DOWNLOAD & TRANSLATE OPTIONS FOR STANDARD CHAT RESPONSES */}
-                                                    {displayContent && (
-                                                        <div className={styles.downloadReportRow} style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                                                            <button
-                                                                type="button"
-                                                                onClick={(e) => exportAssistantMessageToPdf(enrichedMsg, selectedPair, e.currentTarget.closest('.' + styles.chatMessageBubble) || e.currentTarget.closest('.' + styles.analysisCenterCard))}
-                                                                className={styles.downloadFullReportBtn}
-                                                                style={{ color: '#FFFFFF' }}
-                                                            >
-                                                                <DownloadIcon size={13} />
-                                                                <span style={{ color: '#FFFFFF' }}>{t ? t('aiAssistant.downloadReportPdf', 'Download Report (PDF)') : 'Download Report (PDF)'}</span>
-                                                            </button>
-                                                        </div>
+                                                        <>
+                                                            {hasShortResponse && (
+                                                                <div className={styles.detailedAnalysisSectionHeader}>
+                                                                    <div className={styles.detailedSectionPill}>
+                                                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                                                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                                                                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                                                                            <polyline points="10 9 9 9 8 9"></polyline>
+                                                                        </svg>
+                                                                        <span>{t ? t('aiAssistant.detailedAnalysis', 'Detailed In-Depth Analysis') : 'Detailed In-Depth Analysis'}</span>
+                                                                    </div>
+                                                                </div>
+                                                            )}
+                                                            <RenderMarkdownWithWidgets
+                                                                content={finalRenderableContent || cleanedDisplayContent || displayContent}
+                                                                visualData={msg.visualData}
+                                                                defaultSymbol={msg.detected_pair || selectedPair}
+                                                                isStreaming={Boolean(msg.isNewlyGenerated)}
+                                                                onComplete={() => { msg.isNewlyGenerated = false; }}
+                                                            />
+                                                        </>
                                                     )}
                                                 </>
+                                            ) : null}
+
+                                            {/* 5. Live MT5 Indicators Confluence (RSI, MACD, ATR, EMA) */}
+                                            <LiveIndicatorsConfluenceCard
+                                                liveIndicators={msg.live_indicators}
+                                                t={t}
+                                            />
+
+                                            {/* 6. Key Support/Resistance Levels & Chart Patterns */}
+                                            <PatternsAndLevelsStrip
+                                                patternsDetected={msg.patterns_detected}
+                                                t={t}
+                                            />
+
+                                            {/* 7. Forex Backend Widgets (Pair Overview, Key Levels, Technical Signals) */}
+                                            <ForexWidgetsDisplay
+                                                widgets={msg.widgets}
+                                                t={t}
+                                            />
+
+                                            {/* 8. Macro News Feed (when news/macro format requested) */}
+                                            <MacroNewsFeedCard
+                                                news={msg.news}
+                                                t={t}
+                                            />
+
+                                            {/* 9. Economic Calendar Events (when calendar format requested) */}
+                                            <EconomicCalendarCard
+                                                economicCalendar={msg.economic_calendar}
+                                                t={t}
+                                            />
+
+                                            {/* 10. Trade Signal Setup Card (Action, Entry, SL, TP1/2/3, RRR, Rationale) */}
+                                            {msg.trade_decision && (
+                                                <div style={{ marginTop: 14 }}>
+                                                    <TradeSignalSetupCard tradeDecision={msg.trade_decision} />
+                                                </div>
                                             )}
 
-                                            {/* 3. Disclaimer Footer if present on plain message */}
+                                            {/* 11. Risk & Volatility Flags Alert */}
+                                            <RiskFlagsAlertCard
+                                                riskFlags={msg.risk_flags}
+                                                t={t}
+                                            />
+
+
+
+                                            {/* 13. Disclaimer Footer */}
                                             {disclaimerFooter && (
                                                 <div className={styles.visionOverviewCard} style={{ marginTop: 12, fontSize: '11.5px', fontStyle: 'italic' }}>
                                                     <div className={styles.chatMarkdown}>
@@ -443,11 +546,10 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </div>
                                             )}
 
-                                            {msg.trade_decision && (
-                                                <div style={{ marginTop: 14 }}>
-                                                    <TradeSignalSetupCard tradeDecision={msg.trade_decision} />
-                                                </div>
-                                            )}
+                                            {/* 14. LLM Token Usage Metadata */}
+                                            <LlmUsageBadge llmUsage={msg.llm_usage} />
+
+                                            {/* 15. Dynamic CTA Buttons or Clarification Prompts */}
                                             {Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0 ? (
                                                 <div className={styles.ctaButtonsCluster}>
                                                     {msg.cta_buttons.map((btn, bIdx) => {
