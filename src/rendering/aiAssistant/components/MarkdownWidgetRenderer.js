@@ -473,6 +473,66 @@ export function normalizeMarkdownParagraphs(text = '') {
         .replace(/\n{3,}/g, '\n\n');
 }
 
+// ─── Helper: Adapt Embedded HTML & Inline Styles for Light Theme ──────────────
+export function adaptHtmlTheme(rawText = '', isDark = true) {
+    if (!rawText || isDark) return rawText;
+    if (!rawText.includes('style=')) return rawText;
+
+    return rawText.replace(/style=["']([^"']+)["']/gi, (match, styleContent) => {
+        let style = styleContent;
+
+        // 1. Support / Bullish tags (green)
+        if (/#10b981|#059669|#18C98B|#22c55e|rgb\(\s*16\s*,\s*185|rgba\(\s*16\s*,\s*185/i.test(style) && /border|background/i.test(style)) {
+            style = style
+                .replace(/background(-color)?:\s*[^;]+;?/gi, 'background: #ECFDF5;')
+                .replace(/border(-color)?:\s*[^;]+;?/gi, 'border: 1px solid #A7F3D0;')
+                .replace(/color:\s*[^;]+;?/gi, 'color: #047857;');
+            return `style="${style}"`;
+        }
+
+        // 2. Resistance / Bearish tags (red)
+        if (/#ef4444|#dc2626|#b91c1c|#f87171|rgb\(\s*239\s*,\s*68|rgba\(\s*239\s*,\s*68/i.test(style) && /border|background/i.test(style)) {
+            style = style
+                .replace(/background(-color)?:\s*[^;]+;?/gi, 'background: #FEF2F2;')
+                .replace(/border(-color)?:\s*[^;]+;?/gi, 'border: 1px solid #FECACA;')
+                .replace(/color:\s*[^;]+;?/gi, 'color: #B91C1C;');
+            return `style="${style}"`;
+        }
+
+        // 3. Pattern / Structure tags (purple)
+        if (/#a855f7|#9333ea|#7c3aed|#c084fc|rgb\(\s*168\s*,\s*85|rgba\(\s*168\s*,\s*85/i.test(style) && /border|background/i.test(style)) {
+            style = style
+                .replace(/background(-color)?:\s*[^;]+;?/gi, 'background: #F5F3FF;')
+                .replace(/border(-color)?:\s*[^;]+;?/gi, 'border: 1px solid #DDD6FE;')
+                .replace(/color:\s*[^;]+;?/gi, 'color: #6D28D9;');
+            return `style="${style}"`;
+        }
+
+        // 4. Pivot / Neutral tags (amber/yellow)
+        if (/#f59e0b|#d97706|#b45309|#fbbf24|rgb\(\s*245\s*,\s*158|rgba\(\s*245\s*,\s*158/i.test(style) && /border|background/i.test(style)) {
+            style = style
+                .replace(/background(-color)?:\s*[^;]+;?/gi, 'background: #FFFBEB;')
+                .replace(/border(-color)?:\s*[^;]+;?/gi, 'border: 1px solid #FDE68A;')
+                .replace(/color:\s*[^;]+;?/gi, 'color: #B45309;');
+            return `style="${style}"`;
+        }
+
+        // 5. Replace dark container backgrounds with clean light cards
+        style = style.replace(/background(-color)?:\s*(?:#(?:0[0-9a-f]{2,5}|1[0-9a-f]{2,5}|2[0-9a-f]{2,5})|rgba?\(\s*(?:[0-2]?[0-9]|3[0-5])\s*,\s*(?:[0-2]?[0-9]|3[0-5])\s*,\s*(?:[0-2]?[0-9]|3[0-5])(?:[^)]*)\))[^;]*/gi, 'background: #F8FAFC');
+
+        // 6. Replace dark borders with light borders (#E2E8F0)
+        style = style.replace(/border(-color)?:\s*(?:1px\s+solid\s+)?(?:#(?:0[0-9a-f]{2,5}|1[0-9a-f]{2,5}|2[0-9a-f]{2,5}|3[0-3][0-9a-f]{4})|rgba?\(\s*(?:[0-5]?[0-9])\s*,\s*(?:[0-5]?[0-9])\s*,\s*(?:[0-5]?[0-9])(?:[^)]*)\))[^;]*/gi, 'border: 1px solid #E2E8F0');
+
+        // 7. Replace white/light text with readable dark text (#0F172A)
+        style = style.replace(/color:\s*(?:#fff(?:fff)?|#f8fafc|#f1f5f9|#e2e8f0|rgb\(\s*255\s*,\s*255\s*,\s*255\s*\))[^;]*/gi, 'color: #0F172A');
+
+        // 8. Replace muted dark-mode text (#787b86, #94a3b8, #64748b) with readable slate text (#475569)
+        style = style.replace(/color:\s*(?:#787b86|#94a3b8|#64748b)[^;]*/gi, 'color: #475569');
+
+        return `style="${style}"`;
+    });
+}
+
 // ─── 3. Main Widget-Aware Markdown Renderer ───────────────────────────────────
 const RenderMarkdownWithWidgets = React.memo(function RenderMarkdownWithWidgets({ 
     content = '', 
@@ -485,7 +545,10 @@ const RenderMarkdownWithWidgets = React.memo(function RenderMarkdownWithWidgets(
     const { theme } = useTheme();
     const isDark = forceLight ? false : (theme !== 'light');
 
-    const normalizedContent = useMemo(() => normalizeMarkdownParagraphs(content), [content]);
+    const normalizedContent = useMemo(() => {
+        const normalized = normalizeMarkdownParagraphs(content);
+        return isDark ? normalized : adaptHtmlTheme(normalized, false);
+    }, [content, isDark]);
 
     const words = React.useMemo(() => {
         if (!normalizedContent) return [];

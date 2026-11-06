@@ -1183,6 +1183,8 @@
     "emailVerifiedDesc": "Your account is active. You can now log in.",
     "goToLogin": "Go to Log In",
     "verificationFailedHeader": "Verification failed",
+    "tokenExpiredOrUsedHeader": "Link Already Used or Expired",
+    "tokenExpiredOrUsedDesc": "This verification link has already been used or has expired. If you've already verified your account, you can log in directly.",
     "backToSignUp": "Back to Sign Up",
     "noAccount": "Don't have an account?",
     "alreadyHaveAccount": "Already have an account?",

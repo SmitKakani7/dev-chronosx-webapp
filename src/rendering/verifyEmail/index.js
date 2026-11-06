@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { authApi } from '@/lib/api';
@@ -27,6 +27,7 @@ export default function VerifyEmail() {
     const [status, setStatus] = useState(() => (token ? STATUS.LOADING : STATUS.OTP));
     const [errorMsg, setErrorMsg] = useState('');
     const [email, setEmail] = useState(emailParam);
+    const attemptedTokenRef = useRef(null);
 
     useEffect(() => {
         if (!token) {
@@ -34,13 +35,37 @@ export default function VerifyEmail() {
             return;
         }
 
+        // If this token was already verified in this session (e.g. page refresh), preserve success
+        try {
+            if (typeof window !== 'undefined' && sessionStorage.getItem(`cx_verified_${token}`)) {
+                setStatus(STATUS.SUCCESS);
+                return;
+            }
+        } catch (_) {}
+
+        // Prevent StrictMode or duplicate re-renders from double-calling and burning the token
+        if (attemptedTokenRef.current === token) {
+            return;
+        }
+        attemptedTokenRef.current = token;
+
         authApi.verifyEmail(token)
-            .then(() => setStatus(STATUS.SUCCESS))
+            .then(() => {
+                try {
+                    if (typeof window !== 'undefined') {
+                        sessionStorage.setItem(`cx_verified_${token}`, 'true');
+                    }
+                } catch (_) {}
+                setStatus(STATUS.SUCCESS);
+            })
             .catch((err) => {
-                setErrorMsg(typeof err.message === 'string' ? err.message : 'Verification failed.');
+                const message = typeof err.message === 'string' ? err.message : 'Verification failed.';
+                setErrorMsg(message);
                 setStatus(STATUS.ERROR);
             });
     }, [token]);
+
+    const isAlreadyUsedOrExpired = Boolean(errorMsg) && /invalid|expired|already/i.test(errorMsg);
 
     if (status === STATUS.OTP) {
         return (
@@ -98,22 +123,52 @@ export default function VerifyEmail() {
 
                     {status === STATUS.ERROR && (
                         <div className={styles.text}>
-                            <div className={styles.errorIcon} aria-hidden="true">✕</div>
-                            <h2>{t('auth.verificationFailedHeader', 'Verification failed')}</h2>
-                            <p>{errorMsg}</p>
-                            <button
-                                type="button"
-                                className={styles.cta}
-                                onClick={() => setStatus(STATUS.OTP)}
-                                style={{ border: 'none', cursor: 'pointer' }}
-                            >
-                                {t('auth.enterOtpCode', 'Enter 6-digit Code')}
-                            </button>
-                            <div style={{ marginTop: '16px' }}>
-                                <Link href="/signup" style={{ color: '#18C98B', fontSize: '14px', textDecoration: 'none' }}>
-                                    ← {t('auth.backToSignUp', 'Back to Sign Up')}
-                                </Link>
-                            </div>
+                            {isAlreadyUsedOrExpired ? (
+                                <>
+                                    <div className={styles.errorIcon} style={{ background: 'rgba(245, 158, 11, 0.15)', borderColor: 'rgba(245, 158, 11, 0.4)', color: '#F59E0B' }} aria-hidden="true">!</div>
+                                    <h2>{t('auth.tokenExpiredOrUsedHeader', 'Link Already Used or Expired')}</h2>
+                                    <p>
+                                        {t(
+                                            'auth.tokenExpiredOrUsedDesc',
+                                            "This verification link has already been used or has expired. If you've already verified your account, you can log in directly."
+                                        )}
+                                    </p>
+                                    <Link href="/login" className={styles.cta}>
+                                        {t('auth.goToLogin', 'Go to Log In')}
+                                    </Link>
+                                    <div style={{ marginTop: '16px', display: 'flex', gap: '16px', justifyContent: 'center' }}>
+                                        <button
+                                            type="button"
+                                            onClick={() => setStatus(STATUS.OTP)}
+                                            style={{ background: 'transparent', border: 'none', color: '#18C98B', cursor: 'pointer', fontSize: '14px' }}
+                                        >
+                                            {t('auth.enterOtpCode', 'Enter 6-digit Code')}
+                                        </button>
+                                        <Link href="/signup" style={{ color: '#64748B', fontSize: '14px', textDecoration: 'none' }}>
+                                            {t('auth.backToSignUp', 'Back to Sign Up')}
+                                        </Link>
+                                    </div>
+                                </>
+                            ) : (
+                                <>
+                                    <div className={styles.errorIcon} aria-hidden="true">✕</div>
+                                    <h2>{t('auth.verificationFailedHeader', 'Verification failed')}</h2>
+                                    <p>{errorMsg}</p>
+                                    <button
+                                        type="button"
+                                        className={styles.cta}
+                                        onClick={() => setStatus(STATUS.OTP)}
+                                        style={{ border: 'none', cursor: 'pointer' }}
+                                    >
+                                        {t('auth.enterOtpCode', 'Enter 6-digit Code')}
+                                    </button>
+                                    <div style={{ marginTop: '16px' }}>
+                                        <Link href="/signup" style={{ color: '#18C98B', fontSize: '14px', textDecoration: 'none' }}>
+                                            ← {t('auth.backToSignUp', 'Back to Sign Up')}
+                                        </Link>
+                                    </div>
+                                </>
+                            )}
                         </div>
                     )}
                 </div>
