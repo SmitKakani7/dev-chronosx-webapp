@@ -413,8 +413,72 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
         }
     };
 
+    /**
+     * Captures a real screenshot of only the TradingView chart area using browser displayMedia
+     * with user permission, cleanly cropping to the chart canvas element.
+     * Gracefully falls back to SVG/Canvas snapshot if user denies permission or browser lacks support.
+     */
+    const captureRealChartSnapshot = async () => {
+        if (typeof window !== 'undefined' && navigator?.mediaDevices?.getDisplayMedia) {
+            try {
+                const stream = await navigator.mediaDevices.getDisplayMedia({
+                    video: {
+                        displaySurface: 'browser',
+                    },
+                    audio: false,
+                    preferCurrentTab: true,
+                });
+
+                const video = document.createElement('video');
+                video.srcObject = stream;
+                video.playsInline = true;
+                video.muted = true;
+
+                await new Promise((resolve) => {
+                    video.onloadedmetadata = () => {
+                        video.play().then(resolve).catch(resolve);
+                    };
+                });
+
+                await new Promise((r) => setTimeout(r, 120));
+
+                const videoWidth = video.videoWidth;
+                const videoHeight = video.videoHeight;
+
+                const chartEl = containerRef.current?.querySelector?.(`.${styles.chartCanvasArea}`) || containerRef.current;
+                const rect = chartEl ? chartEl.getBoundingClientRect() : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+
+                const scaleX = videoWidth / (window.innerWidth || 1);
+                const scaleY = videoHeight / (window.innerHeight || 1);
+
+                const cropX = Math.max(0, rect.left * scaleX);
+                const cropY = Math.max(0, rect.top * scaleY);
+                const cropW = Math.min(videoWidth - cropX, rect.width * scaleX);
+                const cropH = Math.min(videoHeight - cropY, rect.height * scaleY);
+
+                const cropCanvas = document.createElement('canvas');
+                cropCanvas.width = Math.max(100, cropW);
+                cropCanvas.height = Math.max(100, cropH);
+                const cropCtx = cropCanvas.getContext('2d');
+                if (cropCtx) {
+                    cropCtx.drawImage(video, cropX, cropY, cropW, cropH, 0, 0, cropCanvas.width, cropCanvas.height);
+                }
+
+                stream.getTracks().forEach((track) => track.stop());
+
+                const dataUrl = cropCanvas.toDataURL('image/png');
+                if (dataUrl && dataUrl.length > 500) {
+                    return dataUrl;
+                }
+            } catch (mediaErr) {
+                console.info('[TradingViewChartPane] Screen capture dismissed or unsupported, using canvas fallback');
+            }
+        }
+        return await captureSvgSnapshot();
+    };
+
     const attachChartToChat = async () => {
-        const snap = await captureSvgSnapshot();
+        const snap = await captureRealChartSnapshot();
         if (snap && onAttachScreenshot) {
             onAttachScreenshot({
                 name: `${activeSymbolClean}_${currentTimeframe}_chart.png`,
@@ -429,7 +493,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
     };
 
     const downloadChartImage = async () => {
-        const snap = await captureSvgSnapshot();
+        const snap = await captureRealChartSnapshot();
         if (snap) {
             const brand = (typeof document !== 'undefined' && document.title.includes('TraderMaster')) ? 'tradermaster' : 'chronosx';
             const link = document.createElement('a');
@@ -442,7 +506,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
     };
 
     const copyChartImageToClipboard = async () => {
-        const snap = await captureSvgSnapshot();
+        const snap = await captureRealChartSnapshot();
         if (snap && typeof navigator !== 'undefined' && navigator.clipboard) {
             try {
                 const res = await fetch(snap);
@@ -456,10 +520,10 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
 
     // Expose ref methods for parent
     useImperativeHandle(ref, () => ({
-        exportChartImage: captureSvgSnapshot,
-        exportChartBase64: captureSvgSnapshot,
-        takeSnapshot: captureSvgSnapshot,
-        getScreenshotDataUrl: captureSvgSnapshot,
+        exportChartImage: captureRealChartSnapshot,
+        exportChartBase64: captureRealChartSnapshot,
+        takeSnapshot: captureRealChartSnapshot,
+        getScreenshotDataUrl: captureRealChartSnapshot,
         getChartData: () => ({ symbol: chartSymbol, timeframe: currentTimeframe }),
     }));
 

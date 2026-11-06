@@ -165,7 +165,7 @@ export default function HowitWorks() {
                         <div className={styles.reward}>
                           <span className={styles.star}>✦</span>
                           <div>
-                            <strong>{t('homeSections.howItWorks.creditsUnlocked', '+50 AI CREDITS UNLOCKED')}</strong>
+                            <strong>{t('homeSections.howItWorks.creditsUnlocked', '+50 CX Credits UNLOCKED')}</strong>
                             <p>{t('homeSections.howItWorks.autoRefill', 'Direct MT5 Bridge Sync · Auto-Refill on Completed Trades')}</p>
                           </div>
                         </div>

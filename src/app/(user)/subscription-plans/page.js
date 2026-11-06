@@ -1,8 +1,8 @@
 import SubscriptionPlansView from '@/rendering/plans';
 
 export const metadata = {
-    title: 'Subscription Plans & AI Credits | ChronosX Dashboard',
-    description: 'Manage your active subscription plan and AI credits directly inside your user dashboard.',
+    title: 'Subscription Plans & CX Credits | ChronosX Dashboard',
+    description: 'Manage your active subscription plan and CX Credits directly inside your user dashboard.',
 };
 
 export default function UserSubscriptionPlansPage() {

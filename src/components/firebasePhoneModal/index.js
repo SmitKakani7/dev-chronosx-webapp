@@ -8,11 +8,11 @@ import { initRecaptcha, sendFirebaseSmsOtp, verifyFirebaseSmsOtp } from '@/lib/f
 import { authApi } from '@/lib/api';
 import { toast } from '@/components/toast';
 import { getStoredUserId, setPhoneVerifiedInSession } from '@/lib/authSession';
-import { cleanPhoneValue, shouldBlockSpaceKey } from '@/utils/phoneUtils';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import Button from '@/components/button';
 import { supabase } from '@/lib/supabaseClient';
+import { getPdfLogoDataUrl } from '@/lib/pdfLogoHelper';
 
 const LineImage = '/assets/images/line.png';
 const DarkLogo = '/assets/logo/logo.png';
@@ -28,7 +28,7 @@ export default function FirebasePhoneModal({
     onClose,
     onSkip,
     onSuccess,
-    autoTriggerSend = true,
+    autoTriggerSend = false,
     variant = 'modal',
 }) {
     const { t } = useLanguage();
@@ -36,7 +36,6 @@ export default function FirebasePhoneModal({
     const logoSrc = theme === 'light' ? LightLogo : DarkLogo;
     const [step, setStep] = useState('phone'); // 'phone' | 'otp' | 'success'
     const [phone, setPhone] = useState(initialPhoneNumber);
-    const [country, setCountry] = useState('AE');
     const [hasTyped, setHasTyped] = useState(false);
     const [otpValues, setOtpValues] = useState(['', '', '', '', '', '']);
     const [loading, setLoading] = useState(false);
@@ -46,7 +45,7 @@ export default function FirebasePhoneModal({
     const inputRefs = useRef([]);
     const recaptchaVerifierRef = useRef(null);
 
-    const isPhoneValid = Boolean(phone && ((typeof isValidPhoneNumber === 'function' ? isValidPhoneNumber(phone) : false) || String(phone).replace(/\D/g, '').length >= 7));
+    const isPhoneValid = Boolean(phone && isValidPhoneNumber(phone));
 
     useEffect(() => {
         if (!isOpen) {
@@ -252,16 +251,18 @@ export default function FirebasePhoneModal({
     };
 
     const handleSkip = () => {
-        if (typeof window !== 'undefined') {
-            sessionStorage.setItem('skipPhoneVerification', 'true');
-            localStorage.setItem('skipPhoneVerification', 'true');
-            document.cookie = 'skipPhoneVerification=true; path=/; max-age=86400; SameSite=Lax';
-        }
         if (typeof onSkip === 'function') {
             onSkip();
         } else if (typeof onClose === 'function') {
+            if (typeof window !== 'undefined') {
+                sessionStorage.setItem('skipPhoneVerification', 'true');
+                if (window.location.pathname !== '/dashboard') {
+                    window.location.assign('/dashboard');
+                }
+            }
             onClose();
         } else if (typeof window !== 'undefined') {
+            sessionStorage.setItem('skipPhoneVerification', 'true');
             window.location.assign('/dashboard');
         }
     };
@@ -274,7 +275,7 @@ export default function FirebasePhoneModal({
         }
     };
 
-        if (!isOpen) return null;
+    if (!isOpen) return null;
 
     const isInline = variant === 'inline';
 
@@ -290,202 +291,204 @@ export default function FirebasePhoneModal({
                         </button>
                     )}
                     <div className={styles.brandLogoHeader}>
-                        <img src={logoSrc} alt="ChronosX" className={styles.brandLogoImg} />
+                        <img
+                            src={logoSrc}
+                            alt="ChronosX"
+                            className={styles.brandLogoImg}
+                            onError={(e) => {
+                                const fallback = getPdfLogoDataUrl(theme !== 'light') || '/assets/logo/logo.png';
+                                if (e.currentTarget.src !== fallback) {
+                                    e.currentTarget.src = fallback;
+                                }
+                            }}
+                        />
                     </div>
                 </>
             )}
 
             {step === 'phone' && (
-                        <div className={styles.modalBody}>
-                            <h3 className={styles.title}>{title || t('auth.completeProfile', 'Complete Your Profile')}</h3>
-                            {subtitle ? (
-                                <p className={styles.subtitle}>{subtitle}</p>
-                            ) : (
-                                <p className={styles.subtitle}>
-                                    <span className={styles.verifyFirstNotice}>{t('auth.verifyNumberFirst', 'Verify your number first.')}</span>
-                                    <span className={styles.enterPhoneLine}>{t('auth.enterPhoneDesc', 'Please enter your phone number to continue.')}</span>
-                                </p>
-                            )}
-
-                            <form
-                                method="post"
-                                action="javascript:void(0);"
-                                onSubmit={(e) => {
-                                    e.preventDefault();
-                                    handlePhoneSubmit(e);
-                                }}
-                                className={styles.phoneForm}
-                            >
-                                <div className={styles.phoneInputContainer}>
-                                    <PhoneInput
-                                        international
-                                        limitMaxLength
-                                        defaultCountry="AE"
-                                        country={country}
-                                        onCountryChange={(c) => setCountry(c || 'AE')}
-                                        value={phone}
-                                        onChange={(val) => {
-                                            const cleaned = cleanPhoneValue(val, country);
-                                            setPhone(cleaned);
-                                            if (cleaned) {
-                                                setHasTyped(true);
-                                            }
-                                            if (error) setError('');
-                                        }}
-                                        onKeyDown={(e) => {
-                                            if (e.key === 'Enter') {
-                                                e.preventDefault();
-                                                handlePhoneSubmit(e);
-                                            }
-                                        }}
-                                        placeholder={t('profile.phoneLabel', 'Enter phone number')}
-                                        numberInputProps={{
-                                            maxLength: 20,
-                                            onKeyDown: (e) => {
-                                                if (shouldBlockSpaceKey(e, phone, country)) return;
-                                            }
-                                        }}
-                                        className={`${styles.customPhoneInput} ${hasTyped && phone ? (isPhoneValid ? styles.isValid : styles.isInvalid) : ''}`}
-                                    />
-                                </div>
-
-                                {hasTyped && phone && !isPhoneValid && (
-                                    <div className={styles.phoneHintError}>
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                            <circle cx="12" cy="12" r="10" />
-                                            <line x1="12" y1="8" x2="12" y2="12" />
-                                            <line x1="12" y1="16" x2="12.01" y2="16" />
-                                        </svg>
-                                        <span>{t('auth.invalidPhoneCountryFormat', 'Please enter a valid phone number for the selected country.')}</span>
-                                    </div>
-                                )}
-
-                                {error && <div className={styles.errorBanner}>{error}</div>}
-
-                                <div className={styles.actionBtnWrapper}>
-                                    <Button
-                                        type="submit"
-                                        text={loading ? t('auth.sendingCode', 'Sending Code...') : t('auth.sendSmsCode', 'Send SMS Verification Code')}
-                                        disabled={loading || !isPhoneValid}
-                                        fullWidth
-                                        icon={ArrowIcon}
-                                    />
-                                    {(onClose || onSkip) && (
-                                        <button
-                                            type="button"
-                                            className={styles.skipBtn}
-                                            onClick={handleSkip}
-                                            disabled={loading}
-                                        >
-                                            {t('auth.skipForNow', 'Skip for now')}
-                                        </button>
-                                    )}
-                                </div>
-                            </form>
-                        </div>
+                <div className={styles.modalBody}>
+                    <h3 className={styles.title}>{title || t('auth.completeProfile', 'Complete Your Profile')}</h3>
+                    {subtitle ? (
+                        <p className={styles.subtitle}>{subtitle}</p>
+                    ) : (
+                        <p className={styles.subtitle}>
+                            <span className={styles.verifyFirstNotice}>{t('auth.verifyNumberFirst', 'Verify your number first.')}</span>
+                            <span className={styles.enterPhoneLine}>{t('auth.enterPhoneDesc', 'Please enter your phone number to continue.')}</span>
+                        </p>
                     )}
 
-                    {step === 'otp' && (
-                        <div className={styles.modalBody}>
-                            <h3 className={styles.title}>{t('auth.verifyPhoneTitle', 'Verify Phone Number')}</h3>
-                            <p className={styles.subtitle}>
-                                {t('auth.sentSmsCodeTo', 'We sent a 6-digit SMS verification code to')} <strong>{phone}</strong>{' '}
+                    <form
+                        method="post"
+                        action="javascript:void(0);"
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            handlePhoneSubmit(e);
+                        }}
+                        className={styles.phoneForm}
+                    >
+                        <div className={styles.phoneInputContainer}>
+                            <PhoneInput
+                                international
+                                limitMaxLength
+                                defaultCountry="AE"
+                                value={phone}
+                                onChange={(val) => {
+                                    setPhone(val || '');
+                                    setHasTyped(true);
+                                    if (error) setError('');
+                                }}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                        e.preventDefault();
+                                        handlePhoneSubmit(e);
+                                    }
+                                }}
+                                placeholder={t('profile.phoneLabel', 'Enter phone number')}
+                                numberInputProps={{
+                                    maxLength: 20
+                                }}
+                                className={`${styles.customPhoneInput} ${hasTyped && phone ? (isPhoneValid ? styles.isValid : styles.isInvalid) : ''}`}
+                            />
+                        </div>
+
+                        {hasTyped && phone && !isPhoneValid && (
+                            <div className={styles.phoneHintError}>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="12" y1="8" x2="12" y2="12" />
+                                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                                </svg>
+                                <span>{t('auth.invalidPhoneCountryFormat', 'Please enter a valid phone number for the selected country.')}</span>
+                            </div>
+                        )}
+
+                        {error && <div className={styles.errorBanner}>{error}</div>}
+
+                        <div className={styles.actionBtnWrapper}>
+                            <Button
+                                type="submit"
+                                text={loading ? t('auth.sendingCode', 'Sending Code...') : t('auth.sendSmsCode', 'Send SMS Verification Code')}
+                                disabled={loading || !isPhoneValid}
+                                fullWidth
+                                icon={ArrowIcon}
+                            />
+                            {(onClose || onSkip) && (
                                 <button
                                     type="button"
-                                    className={styles.changePhoneLink}
-                                    onClick={() => {
-                                        setStep('phone');
-                                        setError('');
-                                    }}
+                                    className={styles.skipBtn}
+                                    onClick={handleSkip}
+                                    disabled={loading}
                                 >
-                                    ({t('auth.editNumber', 'Edit')})
+                                    {t('auth.skipForNow', 'Skip for now')}
                                 </button>
-                            </p>
-
-                            <form
-                                method="post"
-                                action="javascript:void(0);"
-                                onSubmit={(e) => {
-                                    e.preventDefault();
-                                    handleVerifyOtp(e);
-                                }}
-                                className={styles.phoneForm}
-                            >
-                                <div className={styles.otpInputsRow}>
-                                    {otpValues.map((digit, idx) => (
-                                        <input
-                                            key={idx}
-                                            ref={(el) => (inputRefs.current[idx] = el)}
-                                            type="text"
-                                            inputMode="numeric"
-                                            maxLength={6}
-                                            value={digit}
-                                            onChange={(e) => handleOtpChange(idx, e.target.value)}
-                                            onKeyDown={(e) => handleKeyDown(idx, e)}
-                                            className={`${styles.otpBox} ${digit ? styles.filled : ''}`}
-                                            disabled={loading}
-                                        />
-                                    ))}
-                                </div>
-
-                                {error && <div className={styles.errorBanner}>{error}</div>}
-
-                                <div className={styles.actionBtnWrapper}>
-                                    <Button
-                                        type="submit"
-                                        text={loading ? t('auth.verifying', 'Verifying...') : t('auth.verifyCodeContinue', 'Verify Code & Continue')}
-                                        disabled={loading || otpValues.join('').length < 6}
-                                        fullWidth
-                                        icon={ArrowIcon}
-                                    />
-                                    {(onClose || onSkip) && (
-                                        <button
-                                            type="button"
-                                            className={styles.skipBtn}
-                                            onClick={handleSkip}
-                                            disabled={loading}
-                                        >
-                                            {t('auth.skipForNow', 'Skip for now')}
-                                        </button>
-                                    )}
-                                </div>
-                            </form>
-
-                            <div className={styles.resendRow}>
-                                {resendCooldown > 0 ? (
-                                    <span>{t('auth.resendCooldownPrefix', 'Resend SMS code in')} <strong>{resendCooldown}s</strong></span>
-                                ) : (
-                                    <button
-                                        type="button"
-                                        className={styles.resendBtn}
-                                        onClick={() => handleSendSms()}
-                                        disabled={loading}
-                                    >
-                                        {t('auth.resendSmsOtp', 'Resend SMS OTP')}
-                                    </button>
-                                )}
-                            </div>
+                            )}
                         </div>
-                    )}
+                    </form>
+                </div>
+            )}
 
-                    {step === 'success' && (
-                        <div className={styles.modalBody}>
-                            <motion.div
-                                className={styles.successIconWrapper}
-                                initial={{ scale: 0 }}
-                                animate={{ scale: 1, rotate: [0, 10, 0] }}
-                                transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                            >
-                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                    <polyline points="20 6 9 17 4 12" />
-                                </svg>
-                            </motion.div>
-                            <h3 className={styles.title}>{t('auth.phoneVerifiedTitle', 'Phone Verified!')}</h3>
-                            <p className={styles.subtitle}>
-                                {t('auth.phoneVerifiedDesc', 'Your mobile number has been authenticately verified with Firebase and saved to your profile.')}
-                            </p>
+            {step === 'otp' && (
+                <div className={styles.modalBody}>
+                    <h3 className={styles.title}>{t('auth.verifyPhoneTitle', 'Verify Phone Number')}</h3>
+                    <p className={styles.subtitle}>
+                        {t('auth.sentSmsCodeTo', 'We sent a 6-digit SMS verification code to')} <strong>{phone}</strong>{' '}
+                        <button
+                            type="button"
+                            className={styles.changePhoneLink}
+                            onClick={() => {
+                                setStep('phone');
+                                setError('');
+                            }}
+                        >
+                            ({t('auth.editNumber', 'Edit')})
+                        </button>
+                    </p>
+
+                    <form
+                        method="post"
+                        action="javascript:void(0);"
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            handleVerifyOtp(e);
+                        }}
+                        className={styles.phoneForm}
+                    >
+                        <div className={styles.otpInputsRow}>
+                            {otpValues.map((digit, idx) => (
+                                <input
+                                    key={idx}
+                                    ref={(el) => (inputRefs.current[idx] = el)}
+                                    type="text"
+                                    inputMode="numeric"
+                                    maxLength={6}
+                                    value={digit}
+                                    onChange={(e) => handleOtpChange(idx, e.target.value)}
+                                    onKeyDown={(e) => handleKeyDown(idx, e)}
+                                    className={`${styles.otpBox} ${digit ? styles.filled : ''}`}
+                                    disabled={loading}
+                                />
+                            ))}
                         </div>
-                    )}
+
+                        {error && <div className={styles.errorBanner}>{error}</div>}
+
+                        <div className={styles.actionBtnWrapper}>
+                            <Button
+                                type="submit"
+                                text={loading ? t('auth.verifying', 'Verifying...') : t('auth.verifyCodeContinue', 'Verify Code & Continue')}
+                                disabled={loading || otpValues.join('').length < 6}
+                                fullWidth
+                                icon={ArrowIcon}
+                            />
+                            {(onClose || onSkip) && (
+                                <button
+                                    type="button"
+                                    className={styles.skipBtn}
+                                    onClick={handleSkip}
+                                    disabled={loading}
+                                >
+                                    {t('auth.skipForNow', 'Skip for now')}
+                                </button>
+                            )}
+                        </div>
+                    </form>
+
+                    <div className={styles.resendRow}>
+                        {resendCooldown > 0 ? (
+                            <span>{t('auth.resendCooldownPrefix', 'Resend SMS code in')} <strong>{resendCooldown}s</strong></span>
+                        ) : (
+                            <button
+                                type="button"
+                                className={styles.resendBtn}
+                                onClick={() => handleSendSms()}
+                                disabled={loading}
+                            >
+                                {t('auth.resendSmsOtp', 'Resend SMS OTP')}
+                            </button>
+                        )}
+                    </div>
+                </div>
+            )}
+
+            {step === 'success' && (
+                <div className={styles.modalBody}>
+                    <motion.div
+                        className={styles.successIconWrapper}
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1, rotate: [0, 10, 0] }}
+                        transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+                    >
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </motion.div>
+                    <h3 className={styles.title}>{t('auth.phoneVerifiedTitle', 'Phone Verified!')}</h3>
+                    <p className={styles.subtitle}>
+                        {t('auth.phoneVerifiedDesc', 'Your mobile number has been authenticately verified with Firebase and saved to your profile.')}
+                    </p>
+                </div>
+            )}
         </>
     );
 

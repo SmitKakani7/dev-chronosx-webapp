@@ -65,8 +65,8 @@ export function InteractiveErrorBubble({
     const variantClass = isCredits
         ? styles.errorCredits
         : isApiOffline
-        ? styles.errorApi
-        : styles.errorGeneral;
+            ? styles.errorApi
+            : styles.errorGeneral;
 
     return (
         <div className={`${styles.errorBubble} ${variantClass}`} role="alert">
@@ -80,7 +80,7 @@ export function InteractiveErrorBubble({
                         )}
                     </div>
                     <span className={styles.errorTitle}>
-                        {error?.title || (isCredits ? 'Insufficient AI Credits' : 'AI Service Temporarily Unavailable')}
+                        {error?.title || (isCredits ? 'Insufficient CX Credits' : 'AI Service Temporarily Unavailable')}
                     </span>
                 </div>
                 <span className={styles.errorTag}>
@@ -108,7 +108,7 @@ export function InteractiveErrorBubble({
                             onClick={handlePrimaryClick}
                         >
                             <SparklesMagicIcon size={14} color="#000000" />
-                            <span>Upgrade Plan &amp; AI Credits</span>
+                            <span>Upgrade Plan &amp; CX Credits</span>
                         </button>
                         <button
                             type="button"

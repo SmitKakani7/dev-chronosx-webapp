@@ -98,10 +98,10 @@ export default function PaymentSummaryModal({
     const modalTitle = actionType === 'RENEW'
         ? t('plans.renewSubscription', 'Renew & Extend Subscription')
         : actionType === 'UPGRADE'
-        ? t('plans.upgradeTierTitle', 'Upgrade AI Processing Tier')
-        : actionType === 'DOWNGRADE'
-        ? t('plans.downgradePlanTitle', 'Select Plan Tier')
-        : t('plans.checkoutSummary', 'Payment Order Summary');
+            ? t('plans.upgradeTierTitle', 'Upgrade AI Processing Tier')
+            : actionType === 'DOWNGRADE'
+                ? t('plans.downgradePlanTitle', 'Select Plan Tier')
+                : t('plans.checkoutSummary', 'Payment Order Summary');
 
     return (
         <AnimatePresence>
@@ -139,7 +139,7 @@ export default function PaymentSummaryModal({
                         <div className={styles.planOverviewCard}>
                             <div className={styles.planDetails}>
                                 <h4>{plan.name} Tier</h4>
-                                <p>{plan.validity} Duration • {plan.credits?.toLocaleString() || 'Unlimited'} AI Credits</p>
+                                <p>{plan.validity} Duration • {plan.credits?.toLocaleString() || 'Unlimited'} CX Credits</p>
                             </div>
                             <div className={styles.planPriceCol}>
                                 <div className={styles.priceMain}>${plan.price}</div>

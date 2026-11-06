@@ -81,7 +81,7 @@ const ChevronDownIcon = () => (
 
 const faqs = [
     {
-        q: "How do ChronosX AI Credits work?",
+        q: "How do ChronosX CX Credits work?",
         a: "Credits power high-compute neural model inferences on the ChronosX platform. For example, an automated Chart Pattern Vision Scan consumes 10 credits, a deep Conversational Market Query consumes 15 credits, and an in-depth AI Past Trade Audit consumes 50 credits. Credits refresh automatically with your active subscription."
     },
     {
@@ -324,7 +324,7 @@ export default function SubscriptionPlansView() {
                             </svg>
                         }
                         title={t('nav.plans', 'Subscription Plans')}
-                        highlightText={t('plans.highlightText', '& AI Credits')}
+                        highlightText={t('plans.highlightText', '& CX Credits')}
                         subtitle={t('plans.subtitle', 'Unlock sub-second AI pattern recognition, live multi-timeframe scans, and automated quant strategy backtesting.')}
                         isCard={true}
                     />
@@ -456,7 +456,7 @@ export default function SubscriptionPlansView() {
                                             </div>
                                             {(plan.credits || plan.credits_label) && (
                                                 <span className={styles.creditsTag}>
-                                                    {plan.credits ? `${plan.credits.toLocaleString()} AI Credits` : plan.credits_label}
+                                                    {plan.credits ? `${plan.credits.toLocaleString()} CX Credits` : plan.credits_label}
                                                 </span>
                                             )}
                                         </div>

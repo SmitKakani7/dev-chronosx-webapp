@@ -1,0 +1,140 @@
+/* ==========================================================================
+   AI Assistant / Copilot - Markdown & Embedded HTML Light Theme Overrides
+   Ensures AI-generated indicator cards, structure breakdown, metric boxes,
+   and confluence pills display with crisp, legible contrast in light theme.
+   ========================================================================== */
+
+:global(html.light) .chatMarkdown,
+:global(html[data-theme="light"]) .chatMarkdown,
+:global([data-theme="light"]) .chatMarkdown,
+:global(.isLight) .chatMarkdown,
+.aiAssistant.isLight .chatMarkdown,
+.assistantMessage .chatMarkdown {
+    color: #0f172a;
+
+    /* 1. All AI-rendered card containers */
+    :global(div),
+    :global(section),
+    :global(article) {
+        // Outer card containers (when styled with background or border by LLM)
+        &[style*="background"],
+        &[style*="Background"],
+        &[style*="border"],
+        &[style*="Border"] {
+            background: #f8fafc !important;
+            background-color: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+            color: #0f172a !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+
+            // Headers, labels, and titles inside cards
+            h1, h2, h3, h4, h5, h6,
+            strong, b, [style*="font-weight"], [style*="bold"], [style*="uppercase"] {
+                color: #0f172a !important;
+            }
+
+            // Nested metric subcards (e.g. RSI, MACD, ATR, EMA boxes)
+            :global(div)[style*="background"],
+            :global(div)[style*="Background"],
+            :global(div)[style*="border"],
+            :global(div)[style*="Border"] {
+                background: #ffffff !important;
+                background-color: #ffffff !important;
+                border: 1px solid #e2e8f0 !important;
+                color: #0f172a !important;
+                box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+
+                span, p, div, label {
+                    color: #475569 !important;
+                }
+
+                // Bold metric numbers/values (e.g. 58.07, 3.9668, etc.)
+                strong, b, [style*="font-size: 1"], [style*="font-size: 2"], [style*="font-size:1"], [style*="font-size:2"], [style*="bold"] {
+                    color: #0f172a !important;
+                }
+            }
+        }
+    }
+
+    /* 2. Pills and badges (Support, Resistance, Patterns, Pivot Points) */
+    :global(span),
+    :global(div) {
+        // Green / Support / Bullish badges
+        &[style*="#10b981"],
+        &[style*="#059669"],
+        &[style*="#18C98B"],
+        &[style*="#22c55e"],
+        &[style*="#16a34a"],
+        &[style*="rgb(16, 185"],
+        &[style*="rgba(16, 185"],
+        &[style*="rgb(24, 201"],
+        &[style*="rgba(24, 201"] {
+            background: #ecfdf5 !important;
+            background-color: #ecfdf5 !important;
+            border-color: #a7f3d0 !important;
+            color: #047857 !important;
+
+            * {
+                color: #047857 !important;
+            }
+        }
+
+        // Red / Resistance / Bearish badges
+        &[style*="#ef4444"],
+        &[style*="#dc2626"],
+        &[style*="#b91c1c"],
+        &[style*="#f87171"],
+        &[style*="rgb(239, 68"],
+        &[style*="rgba(239, 68"],
+        &[style*="rgb(220, 38"],
+        &[style*="rgba(220, 38"] {
+            background: #fef2f2 !important;
+            background-color: #fef2f2 !important;
+            border-color: #fecaca !important;
+            color: #b91c1c !important;
+
+            * {
+                color: #b91c1c !important;
+            }
+        }
+
+        // Purple / Structure / Pattern badges
+        &[style*="#a855f7"],
+        &[style*="#9333ea"],
+        &[style*="#7c3aed"],
+        &[style*="#c084fc"],
+        &[style*="rgb(168, 85"],
+        &[style*="rgba(168, 85"],
+        &[style*="rgb(147, 51"],
+        &[style*="rgba(147, 51"] {
+            background: #f5f3ff !important;
+            background-color: #f5f3ff !important;
+            border-color: #ddd6fe !important;
+            color: #6d28d9 !important;
+
+            * {
+                color: #6d28d9 !important;
+            }
+        }
+
+        // Amber / Yellow / Pivot Point badges
+        &[style*="#f59e0b"],
+        &[style*="#d97706"],
+        &[style*="#b45309"],
+        &[style*="#fbbf24"],
+        &[style*="rgb(245, 158"],
+        &[style*="rgba(245, 158"],
+        &[style*="rgb(217, 119"],
+        &[style*="rgba(217, 119"] {
+            background: #fffbeb !important;
+            background-color: #fffbeb !important;
+            border-color: #fde68a !important;
+            color: #b45309 !important;
+
+            * {
+                color: #b45309 !important;
+            }
+        }
+    }
+}
+

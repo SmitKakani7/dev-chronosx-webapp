@@ -5,6 +5,8 @@
 .continueWithGoogle {
     padding: 0;
     width: 100%;
+    display: block;
+    box-sizing: border-box;
 
     .error {
         color: #EF5350;
@@ -34,8 +36,10 @@
     .googleBtnWrapper {
         position: relative;
         width: 100%;
-        min-height: 52px;
-        height: 52px;
+        min-width: 100%;
+        box-sizing: border-box;
+        min-height: 46px;
+        height: 46px;
         border-radius: 9999px;
         background: #08080A;
         border: 1.5px solid rgba(24, 201, 139, 0.4);
@@ -123,17 +127,22 @@
         justify-content: stretch;
         opacity: 0.011;
         cursor: pointer;
+        width: 100%;
+        height: 100%;
 
         >div {
-            width: 100%;
-            max-width: 100%;
-            height: 100%;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 100% !important;
+            display: flex !important;
+            align-items: stretch !important;
+            justify-content: stretch !important;
 
             iframe {
-                width: 100%;
-                max-width: 100%;
-                height: 52px;
-                min-height: 52px;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 100% !important;
+                min-height: 46px !important;
             }
         }
     }

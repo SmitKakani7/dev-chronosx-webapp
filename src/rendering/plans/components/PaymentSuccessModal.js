@@ -18,7 +18,7 @@ export default function PaymentSuccessModal({
     if (!isOpen) return null;
 
     const planName = plan?.name || 'Pro';
-    const credits = plan?.credits ? `${plan.credits.toLocaleString()} AI Credits` : '200 AI Credits';
+    const credits = plan?.credits ? `${plan.credits.toLocaleString()} CX Credits` : '200 CX Credits';
     const validity = plan?.validity || '1 Month';
     const displayOrder = orderId || `INV-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 

@@ -27,7 +27,7 @@ export default function NoRefundPolicy() {
                         <ul>
                             <li>{t('noRefundPolicy.sec1Item1', 'Subscription plans')}</li>
                             <li>{t('noRefundPolicy.sec1Item2', 'Digital services')}</li>
-                            <li>{t('noRefundPolicy.sec1Item3', 'AI credits or usage credits')}</li>
+                            <li>{t('noRefundPolicy.sec1Item3', 'CX Credits or usage credits')}</li>
                             <li>{t('noRefundPolicy.sec1Item4', 'Trading analysis services')}</li>
                             <li>{t('noRefundPolicy.sec1Item5', 'AI-generated reports or analyses')}</li>
                             <li>{t('noRefundPolicy.sec1Item6', 'Backtesting usage')}</li>
