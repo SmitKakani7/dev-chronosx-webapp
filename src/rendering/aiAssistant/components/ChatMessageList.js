@@ -202,10 +202,11 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                     const enrichedMsg = { ...msg, user_prompt: msg.user_prompt || userPrompt };
 
                                     const isError =
-                                        msg.role === 'error' ||
-                                        msg.isError ||
-                                        Boolean(msg.errorType) ||
-                                        (typeof msg.content === 'string' && /^(failed to fetch|network error|load failed|error:)/i.test(msg.content.trim()));
+                                        (msg.role === 'error' || msg.isError === true) ||
+                                        (msg.role !== 'assistant' && (
+                                            Boolean(msg.errorType) ||
+                                            (typeof msg.content === 'string' && /^(failed to fetch|network error|load failed|error:)/i.test(msg.content.trim()))
+                                        ));
 
                                     if (isError) {
                                         const errorData = msg.errorType ? msg : {

@@ -25,20 +25,19 @@ export function categorizeChatError(errOrBody, status) {
 
     const resolvedStatus = status || errOrBody?.status || errOrBody?.statusCode || 0;
 
-    // 1. Check for Credit / Balance issues
+    // 1. Check for Credit / Balance issues (strict checking: ONLY 402 or explicit credit exhaustion code)
     const isCredits =
-        resolvedStatus === 402 ||
-        errorCode === 'INSUFFICIENT_CREDITS' ||
-        errorCode === 'OUT_OF_CREDITS' ||
-        errorCode === 'NO_CREDITS' ||
-        text.includes('credit') ||
-        text.includes('insufficient credits') ||
-        text.includes('out of credits') ||
-        text.includes('no credit') ||
-        text.includes('payment required') ||
-        text.includes('upgrade plan') ||
-        text.includes('quota exceeded') ||
-        text.includes('limit reached');
+        (resolvedStatus === 402 ||
+         errorCode === 'INSUFFICIENT_CREDITS' ||
+         errorCode === 'OUT_OF_CREDITS' ||
+         errorCode === 'NO_CREDITS' ||
+         ((resolvedStatus === 400 || resolvedStatus === 403) && (
+             text.includes('insufficient credits') ||
+             text.includes('out of credits') ||
+             text.includes('not enough credits')
+         ))) &&
+        resolvedStatus < 500 &&
+        resolvedStatus !== 0;
 
     if (isCredits) {
         return {

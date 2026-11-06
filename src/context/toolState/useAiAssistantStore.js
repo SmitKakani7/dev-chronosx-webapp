@@ -343,23 +343,27 @@ export function useCreateAiAssistantStore() {
             }
 
             if (activeUid) {
-                const used = rawResp?.credits_used ?? rawResp?.response?.credits_used ?? 10;
-                if (used > 0) {
-                    toast.success(`${used} credits have been deducted from your account.`);
-                }
-                syncCreditsAfterAction(rawResp);
-                refreshCreditsFromServer(true);
-                setTimeout(() => refreshCreditsFromServer(true), 600);
-                setTimeout(() => refreshCreditsFromServer(true), 1500);
-                fetchChatHistory(activeUid).then((updatedList) => {
-                    if (!currentConversationIdRef.current && Array.isArray(updatedList) && updatedList.length > 0) {
-                        const topId = extractChatId(updatedList[0]);
-                        if (topId) {
-                            currentConversationIdRef.current = topId;
-                            setCurrentConversationId(topId);
-                        }
+                try {
+                    const used = rawResp?.credits_used ?? rawResp?.response?.credits_used ?? 10;
+                    if (used > 0) {
+                        toast.success(`${used} credits have been deducted from your account.`);
                     }
-                }).catch(() => {});
+                    syncCreditsAfterAction(rawResp);
+                    refreshCreditsFromServer(true);
+                    setTimeout(() => refreshCreditsFromServer(true), 600);
+                    setTimeout(() => refreshCreditsFromServer(true), 1500);
+                    fetchChatHistory(activeUid).then((updatedList) => {
+                        if (!currentConversationIdRef.current && Array.isArray(updatedList) && updatedList.length > 0) {
+                            const topId = extractChatId(updatedList[0]);
+                            if (topId) {
+                                currentConversationIdRef.current = topId;
+                                setCurrentConversationId(topId);
+                            }
+                        }
+                    }).catch(() => {});
+                } catch (postSyncErr) {
+                    console.warn('Non-fatal error in post-chat credit sync:', postSyncErr);
+                }
             }
         } catch (err) {
             console.error('AI Assistant request error:', err);
