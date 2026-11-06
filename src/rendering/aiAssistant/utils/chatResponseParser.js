@@ -26,13 +26,13 @@ export const parseAssistantResponse = (raw) => {
         const shortResp = payload.short_response || payload.shortResponse || envelope?.short_response || envelope?.shortResponse || null;
         const fullRep = payload.full_report || payload.fullReport || envelope?.full_report || envelope?.fullReport || null;
         rawFullReport = fullRep || rawFullReport;
-        rawText = shortResp || payload.response || payload.message || payload.answer || payload.output || payload.text || (!rawFullReport ? payload.full_report : '') || '';
+        rawText = payload.text || payload.response || payload.message || payload.answer || payload.output || shortResp || (!rawFullReport ? payload.full_report : '') || '';
     }
 
     const parsed = parseChatMessage(rawText, rawFullReport);
 
-    const short_response = payload?.short_response || payload?.shortResponse || envelope?.short_response || envelope?.shortResponse || (parsed.fallbackText !== rawFullReport ? parsed.fallbackText : null);
-    let shortContent = short_response || parsed.fallbackText || rawText || (typeof payload === 'string' ? payload : (payload?.response || payload?.text || ''));
+    const short_response = payload?.short_response || payload?.shortResponse || envelope?.short_response || envelope?.shortResponse || null;
+    let shortContent = parsed.fallbackText || rawText || short_response || (typeof payload === 'string' ? payload : (payload?.response || payload?.text || ''));
     let fullReport = rawFullReport;
 
     const visualData = (payload && typeof payload === 'object') ? (payload.visual_data || payload.visualData || envelope?.visual_data || null) : null;
@@ -186,7 +186,7 @@ export const parseAssistantResponse = (raw) => {
     // Guarantee that detailed content does not duplicate short_response at the beginning
     if (cleanShortResponse && cleanShortContent) {
         const trimmedShort = cleanShortResponse.trim();
-        if (cleanShortContent.trim().startsWith(trimmedShort)) {
+        if (cleanShortContent.trim() !== trimmedShort && cleanShortContent.trim().startsWith(trimmedShort)) {
             cleanShortContent = cleanShortContent.trim().slice(trimmedShort.length).trim();
         }
     }
@@ -226,9 +226,9 @@ export const parseAssistantResponse = (raw) => {
 };
 
 export const buildAssistantMessage = (parsed) => {
-    let rawContent = (parsed.fullReport && (!parsed.shortContent || parsed.shortContent.trim().length === 0))
-        ? parsed.fullReport
-        : (parsed.shortContent || parsed.fullReport || '');
+    let rawContent = (parsed.shortContent && parsed.shortContent.trim().length > 0)
+        ? parsed.shortContent
+        : (parsed.fullReport || parsed.short_response || '');
 
     // Strip unwanted leading "Welcome!" greetings for buy/sell or clarification queries
     if (parsed.query_type === 'trade_decision_clarification' || parsed.response_format === 'interactive_clarification') {

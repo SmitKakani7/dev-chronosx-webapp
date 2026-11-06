@@ -15,10 +15,12 @@ export function extractAvailableCredits(payload) {
     if (!payload || typeof payload !== 'object') return null;
 
     const candidates = [
-        payload?.data?.available_credits,
-        payload?.data?.availableCredits,
         payload?.available_credits,
         payload?.availableCredits,
+        payload?.response?.available_credits,
+        payload?.response?.availableCredits,
+        payload?.data?.available_credits,
+        payload?.data?.availableCredits,
         payload?.data?.credits_left,
         payload?.credits_left,
         payload?.data?.remaining_credits,
