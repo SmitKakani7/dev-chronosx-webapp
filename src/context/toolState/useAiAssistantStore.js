@@ -343,7 +343,10 @@ export function useCreateAiAssistantStore() {
             }
 
             if (activeUid) {
-                toast.success('10 credits have been deducted from your account.');
+                const used = rawResp?.credits_used ?? rawResp?.response?.credits_used ?? 10;
+                if (used > 0) {
+                    toast.success(`${used} credits have been deducted from your account.`);
+                }
                 syncCreditsAfterAction(rawResp);
                 refreshCreditsFromServer(true);
                 setTimeout(() => refreshCreditsFromServer(true), 600);
