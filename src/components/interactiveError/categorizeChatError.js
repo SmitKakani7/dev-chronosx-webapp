@@ -4,7 +4,7 @@
  * Common Chat Error Categorization Utility
  *
  * Categorizes errors across AI Assistant, AI Bot Builder (Strategy Studio), and other chat interfaces into:
- * - 'credits': User out of AI credits -> Upgrade Plan & Get Credits
+ * - 'credits': User out of CX Credits -> Upgrade Plan & Get Credits
  * - 'api_unavailable': Server down / Failed to fetch / 502 / 503 / Network failure -> Try Again Later
  * - 'general': Unexpected error / validation -> Try Again
  */
@@ -43,11 +43,11 @@ export function categorizeChatError(errOrBody, status) {
     if (isCredits) {
         return {
             errorType: 'credits',
-            title: 'Insufficient AI Credits',
+            title: 'Insufficient CX Credits',
             message: 'You have run out of AI compute credits to continue chatting and generating insights.',
             suggestion: 'Top up your credits or upgrade your subscription plan to unlock full AI capabilities.',
             action: 'upgrade',
-            actionLabel: 'Upgrade Plan & AI Credits',
+            actionLabel: 'Upgrade Plan & CX Credits',
             actionUrl: '/subscription-plans',
             statusTag: 'No Credits',
             statusCode: resolvedStatus || 402,

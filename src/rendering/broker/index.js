@@ -99,7 +99,7 @@ export default function BrokerPage({ isPublic = false }) {
                 const saved = JSON.parse(localStorage.getItem('connected_brokers') || '[]');
                 const updated = [...new Set([...saved, brokerId])];
                 localStorage.setItem('connected_brokers', JSON.stringify(updated));
-            } catch (_) {}
+            } catch (_) { }
             toast.success(`Successfully connected ${connectModalBroker?.name || 'MT5'} account!`, {
                 style: {
                     background: '#0D1424',
@@ -124,7 +124,7 @@ export default function BrokerPage({ isPublic = false }) {
                         </h1>
 
                         <p className={styles.heroSubtitle}>
-                            {t('broker.subtitle', 'Connect your MT5 account, view verified broker partners, and earn automated AI credits on every traded lot.')}
+                            {t('broker.subtitle', 'Connect your MT5 account, view verified broker partners, and earn automated CX Credits on every traded lot.')}
                         </p>
 
                         {/* 4 Micro Metrics Grid */}
@@ -161,7 +161,7 @@ export default function BrokerPage({ isPublic = false }) {
                                 </div>
                                 <div className={styles.metricTexts}>
                                     <span className={styles.metricVal}>{t('broker.volumeRebates', 'Volume Rebates')}</span>
-                                    <span className={styles.metricLbl}>{t('broker.autoCredits', 'Auto AI Credits / Lot')}</span>
+                                    <span className={styles.metricLbl}>{t('broker.autoCredits', 'Auto CX Credits / Lot')}</span>
                                 </div>
                             </div>
 

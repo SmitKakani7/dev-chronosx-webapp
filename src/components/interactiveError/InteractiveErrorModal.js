@@ -79,8 +79,8 @@ export function InteractiveErrorModal({
     const variantClass = isCredits
         ? styles.errorModalCredits
         : isApiOffline
-        ? styles.errorModalApi
-        : '';
+            ? styles.errorModalApi
+            : '';
 
     return (
         <div
@@ -105,7 +105,7 @@ export function InteractiveErrorModal({
                         </div>
                         <div>
                             <div id="interactive-error-modal-title" className={styles.errorModalTitle}>
-                                {error?.title || (isCredits ? 'Insufficient AI Credits' : 'AI Service Temporarily Unavailable')}
+                                {error?.title || (isCredits ? 'Insufficient CX Credits' : 'AI Service Temporarily Unavailable')}
                             </div>
                             <span className={styles.errorTag} style={{ marginTop: 4, display: 'inline-block' }}>
                                 {error?.statusTag || (isCredits ? 'No Credits' : 'Service Offline')}
@@ -180,7 +180,7 @@ export function InteractiveErrorModal({
                                 onClick={handlePrimaryClick}
                             >
                                 <SparklesMagicIcon size={14} color="#000000" />
-                                <span>Upgrade Plan &amp; AI Credits</span>
+                                <span>Upgrade Plan &amp; CX Credits</span>
                             </button>
                         </>
                     ) : (

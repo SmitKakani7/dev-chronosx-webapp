@@ -1,13 +1,13 @@
 import SubscriptionPlansView from '@/rendering/plans';
 
 export const metadata = {
-    title: 'Pricing Plans & AI Credits',
+    title: 'Pricing Plans & CX Credits',
     description: 'Choose from flexible credit packages to power your AI trading analyses, strategy backtests, and real-time market queries.',
     alternates: {
         canonical: 'https://chronosx.com/plans',
     },
     openGraph: {
-        title: 'Pricing Plans & AI Credits | ChronosX',
+        title: 'Pricing Plans & CX Credits | ChronosX',
         description: 'Choose from flexible credit packages to power your AI trading analyses, strategy backtests, and real-time market queries.',
         url: 'https://chronosx.com/plans',
         siteName: 'ChronosX',
@@ -16,7 +16,7 @@ export const metadata = {
                 url: '/assets/logo/logo.png',
                 width: 1200,
                 height: 630,
-                alt: 'ChronosX Pricing Plans and AI Credits',
+                alt: 'ChronosX Pricing Plans and CX Credits',
             },
         ],
         locale: 'en_US',
@@ -24,7 +24,7 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Pricing Plans & AI Credits | ChronosX',
+        title: 'Pricing Plans & CX Credits | ChronosX',
         description: 'Choose from flexible credit packages to power your AI trading analyses, strategy backtests, and real-time market queries.',
         images: ['/assets/logo/logo.png'],
     },

@@ -95,7 +95,7 @@ export default function DashboardStatsCards({
                     </div>
                 </div>
 
-                {/* Box 3: Available AI Credits */}
+                {/* Box 3: Available CX Credits */}
                 <div className={styles.statPillRow} onClick={() => router.push('/credit-history')}>
                     <div className={styles.rowTopHeader}>
                         <div className={styles.rowTitleWrap}>
@@ -145,14 +145,14 @@ export default function DashboardStatsCards({
                         {loading && !stats ? (
                             <span className={`${styles.skeletonPulse} ${styles.skeletonStatNum}`} />
                         ) : (
-                                <span className={styles.statBigNum}>
-                                    $
-                                    {Number(
-                                        stats?.wallet?.withdrawable_balance ??
-                                        stats?.withdrawable_balance ??
-                                        0
-                                    ).toFixed(2)}
-                                </span>
+                            <span className={styles.statBigNum}>
+                                $
+                                {Number(
+                                    stats?.wallet?.withdrawable_balance ??
+                                    stats?.withdrawable_balance ??
+                                    0
+                                ).toFixed(2)}
+                            </span>
                         )}
                     </div>
 
