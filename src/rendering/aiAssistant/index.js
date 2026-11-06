@@ -85,16 +85,48 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
     const chartPaneRef = useRef(null);
     const textareaRef = useRef(null);
 
+    // Helper: Fast client-side image compression to prevent large base64 timeouts
+    const compressImageDataUrl = (dataUrl, maxWidth = 1280, maxHeight = 1280, quality = 0.85) => {
+        return new Promise((resolve) => {
+            if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
+                return resolve(dataUrl);
+            }
+            const img = new Image();
+            img.onload = () => {
+                let width = img.width;
+                let height = img.height;
+                if (width > maxWidth || height > maxHeight) {
+                    if (width / height > maxWidth / maxHeight) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    } else {
+                        width = Math.round((width * maxHeight) / height);
+                        height = maxHeight;
+                    }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+                resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = () => resolve(dataUrl);
+            img.src = dataUrl;
+        });
+    };
+
     // Quick Action Chip & Mode Tab Handlers
     const handleGenerateFromImageClick = useCallback(async () => {
         let draft = null;
         if (chartPaneRef.current) {
             const dataUrl = await chartPaneRef.current.getScreenshotDataUrl();
             if (dataUrl) {
+                const optimizedUrl = await compressImageDataUrl(dataUrl);
                 draft = {
-                    name: `${normalizeSymbol(selectedPair)}_chart.png`,
-                    url: dataUrl,
-                    type: 'image/png'
+                    name: `${normalizeSymbol(selectedPair)}_chart.jpg`,
+                    url: optimizedUrl,
+                    type: 'image/jpeg'
                 };
                 setAttachmentDraft(draft);
             }
@@ -123,9 +155,11 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         }
 
         const reader = new FileReader();
-        reader.onload = (event) => {
+        reader.onload = async (event) => {
+            const rawUrl = event.target.result;
+            const optimizedUrl = await compressImageDataUrl(rawUrl);
             setAttachmentDraft({
-                url: event.target.result,
+                url: optimizedUrl,
                 name: file.name || 'Image Attachment'
             });
             setSelectedPair('No Pair');
@@ -143,10 +177,12 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
                 const file = items[i].getAsFile();
                 if (file) {
                     const reader = new FileReader();
-                    reader.onload = (event) => {
+                    reader.onload = async (event) => {
+                        const rawUrl = event.target.result;
+                        const optimizedUrl = await compressImageDataUrl(rawUrl);
                         setAttachmentDraft({
-                            url: event.target.result,
-                            name: file.name || 'Pasted Screenshot.png'
+                            url: optimizedUrl,
+                            name: file.name || 'Pasted Screenshot.jpg'
                         });
                         setSelectedPair('No Pair');
                     };
@@ -163,9 +199,11 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         const file = e.dataTransfer?.files?.[0];
         if (file && file.type.startsWith('image/')) {
             const reader = new FileReader();
-            reader.onload = (event) => {
+            reader.onload = async (event) => {
+                const rawUrl = event.target.result;
+                const optimizedUrl = await compressImageDataUrl(rawUrl);
                 setAttachmentDraft({
-                    url: event.target.result,
+                    url: optimizedUrl,
                     name: file.name || 'Image Attachment'
                 });
                 setSelectedPair('No Pair');

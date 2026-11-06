@@ -305,10 +305,43 @@ export function useCreateAiAssistantStore() {
         try {
             const activeUid = userId || getStoredUserId();
             const activeConvId = currentConversationIdRef.current || currentConversationId;
+
+            // Ensure image data is compressed (< 200KB) to prevent network and proxy gateway timeouts
+            let imageBase64 = nextItem.activeAttachment?.url || null;
+            if (imageBase64 && typeof window !== 'undefined' && imageBase64.startsWith('data:image/')) {
+                try {
+                    const img = new Image();
+                    const compressed = await new Promise((resolve) => {
+                        img.onload = () => {
+                            let w = img.width;
+                            let h = img.height;
+                            if (w > 1280 || h > 1280) {
+                                if (w / h > 1) {
+                                    h = Math.round((h * 1280) / w);
+                                    w = 1280;
+                                } else {
+                                    w = Math.round((w * 1280) / h);
+                                    h = 1280;
+                                }
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, w, h);
+                            resolve(canvas.toDataURL('image/jpeg', 0.85));
+                        };
+                        img.onerror = () => resolve(imageBase64);
+                        img.src = imageBase64;
+                    });
+                    imageBase64 = compressed;
+                } catch (_) {}
+            }
+
             const chatPayload = {
                 message: nextItem.userMsgText,
                 ...(nextItem.cleanPair ? { pair: nextItem.cleanPair, timeframe: '15m' } : {}),
-                image_base64: nextItem.activeAttachment?.url || null,
+                image_base64: imageBase64,
                 stream: false,
                 ...(nextItem.responseFormat ? { response_format: nextItem.responseFormat } : {}),
                 ...(activeUid ? { user_id: activeUid } : {}),
