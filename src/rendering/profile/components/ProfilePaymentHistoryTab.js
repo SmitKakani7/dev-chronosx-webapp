@@ -55,9 +55,17 @@ export default function ProfilePaymentHistoryTab({ t }) {
         try {
             let downloaded = false;
 
-            // 1. Primary: Call backend invoice download API
+            // 1. Primary: Generate branded PDF invoice with official graphical logo
             const invoiceNum = item.invoice_number || item.id;
-            if (invoiceNum) {
+            try {
+                await generateInvoicePdf(item, idx + 1);
+                downloaded = true;
+            } catch (genErr) {
+                console.warn('[ProfilePaymentHistoryTab] Client PDF generation warning:', genErr);
+            }
+
+            // 2. Secondary fallback: Call backend invoice download API
+            if (!downloaded && invoiceNum) {
                 try {
                     const res = await subscriptionApi.downloadInvoice(invoiceNum);
                     if (res?.downloaded) {
@@ -68,7 +76,7 @@ export default function ProfilePaymentHistoryTab({ t }) {
                 }
             }
 
-            // 2. Secondary: If direct pdf_url exists on item
+            // 3. Fallback: If direct pdf_url exists on item
             if (!downloaded && item.pdf_url) {
                 try {
                     const fileFetch = await fetch(item.pdf_url);
@@ -87,12 +95,6 @@ export default function ProfilePaymentHistoryTab({ t }) {
                 } catch (urlErr) {
                     console.warn('[ProfilePaymentHistoryTab] Failed to fetch pdf_url:', urlErr);
                 }
-            }
-
-            // 3. Guaranteed fallback: Generate executive PDF invoice immediately
-            if (!downloaded) {
-                await generateInvoicePdf(item, idx + 1);
-                downloaded = true;
             }
 
             toast.dismiss(toastId);
