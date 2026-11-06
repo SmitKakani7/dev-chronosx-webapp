@@ -37,4 +37,22 @@ export const historyDeletes = {
             userId,
             id,
         }),
+
+    deleteAiAssistantItem: async ({ userId, conversationId }) => {
+        if (!conversationId) return;
+        if (supabase) {
+            try {
+                await supabase
+                    .from('user_chat_conversations')
+                    .update({ is_delete: true })
+                    .eq('id', conversationId);
+            } catch (_) {}
+            try {
+                await supabase
+                    .from('user_question_history')
+                    .update({ is_delete: true })
+                    .eq('id', conversationId);
+            } catch (_) {}
+        }
+    },
 };

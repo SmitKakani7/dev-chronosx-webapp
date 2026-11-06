@@ -1,0 +1,585 @@
+'use client';
+
+import React, { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
+import { bidiMarkdownComponents } from '@/lib/bidi';
+import { toast } from '@/components/toast';
+import {
+    TrendingUpIcon,
+    TrendingDownIcon,
+    ShieldAlertIcon,
+    ActivityIcon,
+    GaugeIcon,
+    CopyIcon,
+    CheckCircle2Icon
+} from '@/icons/aiSnapIcons';
+import styles from '../aiAssistant.module.scss';
+
+// ─── 1. Executive Summary / Short Response Card ──────────────────────────────
+export const ExecutiveSummaryCard = React.memo(function ExecutiveSummaryCard({
+    shortResponse,
+    t
+}) {
+    const [copied, setCopied] = useState(false);
+
+    if (!shortResponse || typeof shortResponse !== 'string' || !shortResponse.trim()) {
+        return null;
+    }
+
+    const cleanText = shortResponse.trim();
+
+    const handleCopy = () => {
+        navigator.clipboard.writeText(cleanText);
+        setCopied(true);
+        toast.success(t ? t('aiAssistant.copiedSummary', 'Executive summary copied to clipboard!') : 'Executive summary copied to clipboard!');
+        setTimeout(() => setCopied(false), 2000);
+    };
+
+    return (
+        <div className={styles.executiveSummaryCard}>
+            <div className={styles.summaryHeader}>
+                <div className={styles.summaryTitleGroup}>
+                    <span className={styles.summaryIcon}>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                    </span>
+                    <span className={styles.summaryTitle}>
+                        {t ? t('aiAssistant.executiveSummary', 'Executive Summary') : 'Executive Summary'}
+                    </span>
+                    <span className={styles.summaryPill}>
+                        {t ? t('aiAssistant.quickTakeaways', 'Quick Takeaways') : 'Quick Takeaways'}
+                    </span>
+                </div>
+                <button
+                    type="button"
+                    onClick={handleCopy}
+                    className={styles.copySummaryBtn}
+                    title="Copy executive summary"
+                >
+                    {copied ? <CheckCircle2Icon size={13} /> : <CopyIcon size={13} />}
+                    <span>{copied ? (t ? t('common.copied', 'Copied') : 'Copied') : (t ? t('common.copy', 'Copy') : 'Copy')}</span>
+                </button>
+            </div>
+            <div className={styles.summaryBody}>
+                <ReactMarkdown
+                    remarkPlugins={[remarkGfm]}
+                    rehypePlugins={[rehypeRaw]}
+                    components={bidiMarkdownComponents}
+                >
+                    {cleanText}
+                </ReactMarkdown>
+            </div>
+        </div>
+    );
+});
+
+// ─── 2. Instrument Quick Stats & Market Assessment Strip ─────────────────────
+export const InstrumentOverviewStrip = React.memo(function InstrumentOverviewStrip({
+    analysisResults,
+    marketAssessment,
+    detectedPair,
+    detectedTimeframe,
+    t
+}) {
+    if (!analysisResults && !marketAssessment) return null;
+
+    const symbol = (analysisResults?.symbol || detectedPair || 'MARKET').toUpperCase();
+    const timeframe = (analysisResults?.timeframe || detectedTimeframe || '15M').toUpperCase();
+    const price = analysisResults?.price || null;
+    const change = analysisResults?.change || null;
+    const volume = analysisResults?.volume && analysisResults.volume !== '-' ? analysisResults.volume : null;
+
+    const verdict = marketAssessment?.verdict || null;
+    const confidence = marketAssessment?.confidence && marketAssessment.confidence !== '-' ? marketAssessment.confidence : null;
+    const momentum = marketAssessment?.momentum && marketAssessment.momentum !== '-' ? marketAssessment.momentum : null;
+    const strength = marketAssessment?.strength && marketAssessment.strength !== '-' ? marketAssessment.strength : null;
+
+    const isBullish = verdict && verdict.toLowerCase().includes('bull');
+    const isBearish = verdict && verdict.toLowerCase().includes('bear');
+    const isNeutral = verdict && !isBullish && !isBearish;
+
+    const isPositiveChange = change && !change.startsWith('-');
+
+    return (
+        <div className={styles.analysisHeaderStrip}>
+            <div className={styles.statGroup}>
+                <span className={styles.pairBadge}>
+                    <ActivityIcon size={13} />
+                    {symbol} • {timeframe}
+                </span>
+
+                {price && (
+                    <div className={styles.statItem}>
+                        <span className={styles.statLabel}>{t ? t('aiAssistant.price', 'Price') : 'Price'}</span>
+                        <span className={styles.statValue}>{price}</span>
+                    </div>
+                )}
+
+                {change && (
+                    <div className={styles.statItem}>
+                        <span className={styles.statLabel}>{t ? t('aiAssistant.change', 'Change') : 'Change'}</span>
+                        <span className={`${styles.statValue} ${isPositiveChange ? styles.positive : styles.negative}`}>
+                            {change}
+                        </span>
+                    </div>
+                )}
+
+                {volume && (
+                    <div className={styles.statItem}>
+                        <span className={styles.statLabel}>{t ? t('aiAssistant.volume', 'Volume') : 'Volume'}</span>
+                        <span className={styles.statValue}>{volume}</span>
+                    </div>
+                )}
+            </div>
+
+            <div className={styles.statGroup}>
+                {verdict && (
+                    <span className={`${styles.verdictBadge} ${isBullish ? styles.verdictBullish : isBearish ? styles.verdictBearish : styles.verdictNeutral}`}>
+                        {isBullish ? <TrendingUpIcon size={14} /> : isBearish ? <TrendingDownIcon size={14} /> : <GaugeIcon size={14} />}
+                        {verdict}
+                        {confidence ? ` (${confidence})` : ''}
+                    </span>
+                )}
+
+                {momentum && (
+                    <div className={styles.statItem}>
+                        <span className={styles.statLabel}>{t ? t('aiAssistant.momentum', 'Momentum') : 'Momentum'}</span>
+                        <span className={styles.statValue}>{momentum}</span>
+                    </div>
+                )}
+
+                {strength && (
+                    <div className={styles.statItem}>
+                        <span className={styles.statLabel}>{t ? t('aiAssistant.strength', 'Strength') : 'Strength'}</span>
+                        <span className={styles.statValue}>{strength}</span>
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+});
+
+// ─── 3. Live Indicators Confluence Grid ───────────────────────────────────────
+export const LiveIndicatorsConfluenceCard = React.memo(function LiveIndicatorsConfluenceCard({
+    liveIndicators,
+    t
+}) {
+    if (!liveIndicators || typeof liveIndicators !== 'object') return null;
+
+    const rsi = liveIndicators.rsi;
+    const macd = liveIndicators.macd;
+    const atr = liveIndicators.atr;
+    const ema = liveIndicators.ema;
+
+    if (!rsi && !macd && !atr && !ema) return null;
+
+    const getSignalClass = (label = '') => {
+        const lower = String(label).toLowerCase();
+        if (lower.includes('bull') || lower.includes('buy') || lower.includes('above') || lower.includes('oversold')) {
+            return styles.signalBullish;
+        }
+        if (lower.includes('bear') || lower.includes('sell') || lower.includes('below') || lower.includes('overbought')) {
+            return styles.signalBearish;
+        }
+        return styles.signalNeutral;
+    };
+
+    return (
+        <div className={styles.liveIndicatorsGrid}>
+            <div className={styles.sectionTitleRow}>
+                <GaugeIcon size={15} />
+                <span>{t ? t('aiAssistant.liveIndicators', 'MT5 Live Indicators Confluence') : 'MT5 Live Indicators Confluence'}</span>
+            </div>
+            <div className={styles.indicatorsGrid}>
+                {rsi && (
+                    <div className={styles.indicatorCard}>
+                        <span className={styles.indicatorName}>RSI {rsi.period ? `(${rsi.period})` : ''}</span>
+                        <span className={styles.indicatorValue}>{rsi.value ?? '—'}</span>
+                        {rsi.label && (
+                            <span className={`${styles.indicatorSignal} ${getSignalClass(rsi.label)}`}>
+                                {rsi.label}
+                            </span>
+                        )}
+                    </div>
+                )}
+
+                {macd && (
+                    <div className={styles.indicatorCard}>
+                        <span className={styles.indicatorName}>MACD</span>
+                        <span className={styles.indicatorValue}>{macd.value ?? '—'}</span>
+                        {macd.label && (
+                            <span className={`${styles.indicatorSignal} ${getSignalClass(macd.label)}`}>
+                                {macd.label}
+                            </span>
+                        )}
+                    </div>
+                )}
+
+                {atr && (
+                    <div className={styles.indicatorCard}>
+                        <span className={styles.indicatorName}>ATR {atr.period ? `(${atr.period})` : ''}</span>
+                        <span className={styles.indicatorValue}>{atr.value ?? '—'}</span>
+                        {atr.label && (
+                            <span className={`${styles.indicatorSignal} ${getSignalClass(atr.label)}`}>
+                                {atr.label}
+                            </span>
+                        )}
+                    </div>
+                )}
+
+                {ema && (
+                    <div className={styles.indicatorCard}>
+                        <span className={styles.indicatorName}>EMA {ema.period ? `(${ema.period})` : ''}</span>
+                        <span className={styles.indicatorValue}>{ema.value ?? '—'}</span>
+                        {ema.label && (
+                            <span className={`${styles.indicatorSignal} ${getSignalClass(ema.label)}`}>
+                                {ema.label}
+                            </span>
+                        )}
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+});
+
+// ─── 4. Patterns & Key Levels Strip ──────────────────────────────────────────
+export const PatternsAndLevelsStrip = React.memo(function PatternsAndLevelsStrip({
+    patternsDetected,
+    t
+}) {
+    if (!patternsDetected || typeof patternsDetected !== 'object') return null;
+
+    const supportLevels = Array.isArray(patternsDetected.support_levels) ? patternsDetected.support_levels : [];
+    const resistanceLevels = Array.isArray(patternsDetected.resistance_levels) ? patternsDetected.resistance_levels : [];
+    const chartPatterns = Array.isArray(patternsDetected.chart_patterns) ? patternsDetected.chart_patterns : [];
+
+    if (!supportLevels.length && !resistanceLevels.length && !chartPatterns.length) return null;
+
+    return (
+        <div className={styles.patternsStrip}>
+            <div className={styles.patternsTitle}>
+                {t ? t('aiAssistant.patternsAndLevels', 'Key Structure & Detected Patterns') : 'Key Structure & Detected Patterns'}
+            </div>
+            <div className={styles.pillsCluster}>
+                {supportLevels.map((lvl, idx) => (
+                    <span key={`sup-${idx}`} className={`${styles.levelPill} ${styles.supportPill}`}>
+                        ▲ Support: {typeof lvl === 'object' ? (lvl.price || lvl.level || JSON.stringify(lvl)) : String(lvl)}
+                    </span>
+                ))}
+                {resistanceLevels.map((lvl, idx) => (
+                    <span key={`res-${idx}`} className={`${styles.levelPill} ${styles.resistancePill}`}>
+                        ▼ Resistance: {typeof lvl === 'object' ? (lvl.price || lvl.level || JSON.stringify(lvl)) : String(lvl)}
+                    </span>
+                ))}
+                {chartPatterns.map((pat, idx) => (
+                    <span key={`pat-${idx}`} className={`${styles.levelPill} ${styles.patternPill}`}>
+                        ◆ {typeof pat === 'object' ? (pat.name || pat.pattern || JSON.stringify(pat)) : String(pat)}
+                    </span>
+                ))}
+            </div>
+        </div>
+    );
+});
+
+// ─── 5. Risk Flags Alert Box ─────────────────────────────────────────────────
+export const RiskFlagsAlertCard = React.memo(function RiskFlagsAlertCard({
+    riskFlags,
+    t
+}) {
+    if (!Array.isArray(riskFlags) || riskFlags.length === 0) return null;
+
+    return (
+        <div className={styles.riskFlagsCard}>
+            <div className={styles.riskHeader}>
+                <ShieldAlertIcon size={16} />
+                <span>{t ? t('aiAssistant.riskFlagsTitle', 'Risk Factors & Volatility Watch') : 'Risk Factors & Volatility Watch'}</span>
+            </div>
+            <ul className={styles.riskList}>
+                {riskFlags.map((flag, idx) => (
+                    <li key={idx}>
+                        {typeof flag === 'object' ? (flag.message || flag.flag || JSON.stringify(flag)) : String(flag)}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+});
+
+// ─── 6. Macro & Fundamental Market News Feed ─────────────────────────────────
+export const MacroNewsFeedCard = React.memo(function MacroNewsFeedCard({
+    news,
+    t
+}) {
+    if (!news) return null;
+
+    let newsItems = [];
+    let macroAnswer = '';
+
+    if (Array.isArray(news)) {
+        newsItems = news;
+    } else if (typeof news === 'object') {
+        macroAnswer = news.answer || '';
+        if (Array.isArray(news.articles)) {
+            newsItems = news.articles;
+        } else if (Array.isArray(news.results)) {
+            newsItems = news.results;
+        } else if (Array.isArray(news.results_content)) {
+            newsItems = news.results_content.map((contentStr, idx) => {
+                const text = typeof contentStr === 'string' ? contentStr : JSON.stringify(contentStr);
+                // Extract possible source like "Source: TradingView"
+                let source = 'Macro Intelligence';
+                const sourceMatch = text.match(/Source:\s*([^\n\(\)]+)/i);
+                if (sourceMatch) {
+                    source = sourceMatch[1].trim();
+                }
+                const cleanSummary = text
+                    .replace(/Source:\s*[^\n\(\)]+/gi, '')
+                    .replace(/\(click to enlarge\)/gi, '')
+                    .replace(/\\n/g, ' ')
+                    .trim();
+
+                const firstSentence = cleanSummary.split(/\.\s+/)[0];
+                const title = firstSentence.length > 95 ? firstSentence.slice(0, 92) + '...' : firstSentence;
+
+                let sentiment = 'Neutral';
+                const lower = text.toLowerCase();
+                if (lower.includes('advancing') || lower.includes('gain') || lower.includes('bullish') || lower.includes('rally') || lower.includes('higher') || lower.includes('strong')) {
+                    sentiment = 'Bullish';
+                } else if (lower.includes('decline') || lower.includes('fall') || lower.includes('bearish') || lower.includes('lower') || lower.includes('drop') || lower.includes('weak') || lower.includes('pressure')) {
+                    sentiment = 'Bearish';
+                }
+
+                return {
+                    title: title || `Market Catalyst #${idx + 1}`,
+                    source,
+                    sentiment,
+                    summary: cleanSummary,
+                    url: null
+                };
+            });
+        }
+    }
+
+    if (!newsItems.length && !macroAnswer) return null;
+
+    const getSentimentClass = (sentiment = '') => {
+        const lower = String(sentiment).toLowerCase();
+        if (lower.includes('bull') || lower.includes('pos')) return styles.sentimentBullish;
+        if (lower.includes('bear') || lower.includes('neg')) return styles.sentimentBearish;
+        return styles.sentimentNeutral;
+    };
+
+    return (
+        <div className={styles.macroNewsCard}>
+            <div className={styles.newsHeader}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                    <path d="M18 14h-8" />
+                    <path d="M15 18h-5" />
+                    <path d="M10 6h8v4h-8V6Z" />
+                </svg>
+                <span>{t ? t('aiAssistant.marketNews', 'Macro & Fundamental Market News') : 'Macro & Fundamental Market News'}</span>
+            </div>
+
+            {macroAnswer && (
+                <div style={{
+                    padding: '10px 12px',
+                    marginBottom: '12px',
+                    borderRadius: '8px',
+                    background: 'rgba(24, 201, 139, 0.08)',
+                    border: '1px solid rgba(24, 201, 139, 0.2)',
+                    fontSize: '12px',
+                    lineHeight: '1.5',
+                    color: '#E0E6ED'
+                }}>
+                    <div style={{ fontWeight: '700', color: '#18C98B', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <span> Macro Catalyst Synthesis</span>
+                    </div>
+                    <div>{macroAnswer}</div>
+                </div>
+            )}
+
+            {newsItems.length > 0 && (
+                <div className={styles.newsList}>
+                    {newsItems.map((item, idx) => {
+                        const title = item.title || item.headline || 'Market News Update';
+                        const source = item.source || item.publisher || 'Financial Feed';
+                        const sentiment = item.sentiment || 'Neutral';
+                        const summary = item.summary || item.snippet || item.description || null;
+                        const url = item.url || item.link || null;
+
+                        return (
+                            <div key={idx} className={styles.newsItem}>
+                                <div className={styles.newsMetaRow}>
+                                    <span className={styles.newsSource}>{source}</span>
+                                    <span className={`${styles.newsSentiment} ${getSentimentClass(sentiment)}`}>
+                                        {sentiment}
+                                    </span>
+                                </div>
+                                {url ? (
+                                    <a href={url} target="_blank" rel="noopener noreferrer" className={styles.newsTitleLink}>
+                                        {title} ↗
+                                    </a>
+                                ) : (
+                                    <span className={styles.newsTitleLink}>{title}</span>
+                                )}
+                                {summary && <p className={styles.newsSummary}>{summary}</p>}
+                            </div>
+                        );
+                    })}
+                </div>
+            )}
+        </div>
+    );
+});
+
+// ─── 7. Economic Calendar Card ───────────────────────────────────────────────
+export const EconomicCalendarCard = React.memo(function EconomicCalendarCard({
+    economicCalendar,
+    t
+}) {
+    const rawEvents = Array.isArray(economicCalendar)
+        ? economicCalendar
+        : (Array.isArray(economicCalendar?.data) ? economicCalendar.data : []);
+
+    if (!rawEvents.length) return null;
+
+    const getImpactClass = (impact = '') => {
+        const lower = String(impact).toLowerCase();
+        if (lower.includes('high')) return styles.impactHigh;
+        if (lower.includes('med')) return styles.impactMedium;
+        return styles.impactLow;
+    };
+
+    return (
+        <div className={styles.calendarEventsCard}>
+            <div className={styles.calendarHeader}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>{t ? t('aiAssistant.economicEvents', 'Economic Calendar Events') : 'Economic Calendar Events'}</span>
+            </div>
+            <table className={styles.eventsTable}>
+                <thead>
+                    <tr>
+                        <th>{t ? t('aiAssistant.impact', 'Impact') : 'Impact'}</th>
+                        <th>{t ? t('aiAssistant.event', 'Event') : 'Event'}</th>
+                        <th>{t ? t('aiAssistant.country', 'Country') : 'Country'}</th>
+                        <th>{t ? t('aiAssistant.actual', 'Actual') : 'Actual'}</th>
+                        <th>{t ? t('aiAssistant.forecast', 'Forecast') : 'Forecast'}</th>
+                        <th>{t ? t('aiAssistant.previous', 'Previous') : 'Previous'}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {rawEvents.slice(0, 8).map((ev, idx) => {
+                        const eventName = ev.event || ev.headline || 'Economic Release';
+                        const country = ev.country || ev.currency || 'Global';
+                        const impact = ev.impact || 'Medium';
+                        const actual = ev.actual ?? '—';
+                        const forecast = ev.forecast ?? '—';
+                        const previous = ev.previous ?? '—';
+
+                        return (
+                            <tr key={idx}>
+                                <td>
+                                    <span className={`${styles.impactPill} ${getImpactClass(impact)}`}>
+                                        {impact}
+                                    </span>
+                                </td>
+                                <td>{eventName}</td>
+                                <td>{country}</td>
+                                <td><strong>{actual}</strong></td>
+                                <td>{forecast}</td>
+                                <td>{previous}</td>
+                            </tr>
+                        );
+                    })}
+                </tbody>
+            </table>
+        </div>
+    );
+});
+
+// ─── 8. Forex Widgets Display (Backend Widget Payload) ───────────────────────
+export const ForexWidgetsDisplay = React.memo(function ForexWidgetsDisplay({
+    widgets,
+    t
+}) {
+    if (!widgets || typeof widgets !== 'object') return null;
+
+    const pairOverview = widgets.forex_pair_overview;
+    const keyLevels = widgets.key_levels?.levels;
+    const technicalSignals = widgets.technical_signals?.signals;
+    const economicEvents = widgets.economic_events?.events;
+
+    if (!pairOverview && !keyLevels && !technicalSignals && !economicEvents) {
+        return null;
+    }
+
+    return (
+        <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {keyLevels && Array.isArray(keyLevels) && keyLevels.length > 0 && (
+                <div className={styles.patternsStrip}>
+                    <div className={styles.patternsTitle}>
+                        {t ? t('aiAssistant.keyPivots', 'Technical Key Levels & Pivot Breakdown') : 'Technical Key Levels & Pivot Breakdown'}
+                    </div>
+                    <div className={styles.pillsCluster}>
+                        {keyLevels.map((lvl, idx) => (
+                            <span key={idx} className={`${styles.levelPill} ${lvl.type?.toLowerCase().includes('support') ? styles.supportPill : styles.resistancePill}`}>
+                                <strong>{lvl.type}:</strong> {lvl.price_zone} {lvl.rationale ? `(${lvl.rationale})` : ''}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {technicalSignals && Array.isArray(technicalSignals) && technicalSignals.length > 0 && (
+                <div className={styles.liveIndicatorsGrid}>
+                    <div className={styles.sectionTitleRow}>
+                        <GaugeIcon size={14} />
+                        <span>{t ? t('aiAssistant.signalsSummary', 'Technical Indicators Signals Summary') : 'Technical Indicators Signals Summary'}</span>
+                    </div>
+                    <div className={styles.indicatorsGrid}>
+                        {technicalSignals.map((sig, idx) => (
+                            <div key={idx} className={styles.indicatorCard}>
+                                <span className={styles.indicatorName}>{sig.indicator}</span>
+                                <span className={styles.indicatorValue}>{sig.value}</span>
+                                <span className={`${styles.indicatorSignal} ${sig.signal?.toLowerCase().includes('bull') || sig.signal?.toLowerCase().includes('above') ? styles.signalBullish : sig.signal?.toLowerCase().includes('bear') || sig.signal?.toLowerCase().includes('below') ? styles.signalBearish : styles.signalNeutral}`}>
+                                    {sig.signal}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+});
+
+// ─── 9. LLM Usage / Token Metadata Badge ─────────────────────────────────────
+export const LlmUsageBadge = React.memo(function LlmUsageBadge({
+    llmUsage
+}) {
+    if (!llmUsage || typeof llmUsage !== 'object') return null;
+
+    const inTokens = llmUsage.total_input_tokens || 0;
+    const outTokens = llmUsage.total_output_tokens || 0;
+    const total = inTokens + outTokens;
+
+    if (total <= 0) return null;
+
+    return (
+        <div className={styles.llmUsageBadge}>
+            <span className={styles.usagePulseDot} />
+            <span>AI Tokens: {total.toLocaleString()} (Prompt: {inTokens.toLocaleString()}, Output: {outTokens.toLocaleString()})</span>
+        </div>
+    );
+});
+

@@ -17,7 +17,7 @@ import StepReview from './components/StepReview';
 import StepFooterNav from './components/StepFooterNav';
 import { validateEntryCondition, INDICATOR_DEFINITIONS } from './constants';
 import { fetchIndicatorsFromSupabase } from '@/lib/indicatorsData';
-import { botBuilderApi, normalizeSymbol, normalizeTimeframe } from '@/lib/botBuilderApi';
+import { botBuilderApi, normalizeSymbol, normalizeTimeframe, resolveCanonicalEntryConditions } from '@/lib/botBuilderApi';
 
 const INITIAL_FORM_DATA = {
     botName: '',
@@ -248,7 +248,7 @@ export default function CustomBotBuilderView() {
 
             toast.loading(`Simulating historical trades on ${formData.tradingPair || 'asset'}...`, { id: 'sim-toast' });
 
-            const backtestRes = await botBuilderApi.runBacktest(activeStrategyId);
+            const backtestRes = await botBuilderApi.runBacktest(activeStrategyId, { isAiBot: false });
             if (!backtestRes.success) {
                 throw new Error(backtestRes.error || 'Backtest engine simulation failed');
             }
@@ -287,6 +287,7 @@ export default function CustomBotBuilderView() {
         const cleanTf = normalizeTimeframe(formData.timeframe || '15min');
 
         if (typeof window !== 'undefined' && stratId) {
+            const resolvedConds = resolveCanonicalEntryConditions(formData);
             sessionStorage.setItem('pending_backtest_run', JSON.stringify({
                 strategy_id: stratId,
                 name: formData.botName || 'Custom Bot Strategy',
@@ -294,7 +295,9 @@ export default function CustomBotBuilderView() {
                 symbol: cleanSymbol,
                 interval: cleanTf,
                 capital: formData.initialCapital || 10000,
-                quantity: formData.lotSize || 0.1
+                quantity: formData.lotSize || 0.1,
+                entry_conditions: resolvedConds,
+                raw_strategy: formData
             }));
             window.dispatchEvent(new CustomEvent('page:loading:start'));
             router.push(`/backtest?strategy_id=${encodeURIComponent(stratId)}&name=${encodeURIComponent(formData.botName || '')}&source=user_strategies`);
@@ -371,6 +374,7 @@ export default function CustomBotBuilderView() {
             // Set pending backtest session storage so the user can backtest immediately
             try {
                 if (typeof window !== 'undefined') {
+                    const resolvedConds = resolveCanonicalEntryConditions(formData);
                     sessionStorage.setItem('pending_backtest_run', JSON.stringify({
                         strategy_id: botId,
                         name: newBot.name,
@@ -378,7 +382,9 @@ export default function CustomBotBuilderView() {
                         symbol: cleanSym,
                         interval: cleanTf,
                         capital: formData.initialCapital || 10000,
-                        quantity: newBot.lotSize
+                        quantity: newBot.lotSize,
+                        entry_conditions: resolvedConds,
+                        raw_strategy: formData
                     }));
                     sessionStorage.setItem('myBots_filter', 'custom');
                 }

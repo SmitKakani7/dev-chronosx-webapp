@@ -6,5 +6,5 @@ export const metadata = {
 };
 
 export default function BotBuilderPage() {
-    return <StrategyStudio />;
+    return <StrategyStudio isAiBot={true} />;
 }

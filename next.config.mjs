@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  allowedDevOrigins: [
+    '192.168.0.153',
+    'localhost',
+    '127.0.0.1',
+    '*.ngrok-free.dev',
+    'oops-swinger-splashy.ngrok-free.dev',
+  ],
   distDir: process.env.NEXT_DIST_DIR || '.next',
   compress: true,
   httpAgentOptions: {
