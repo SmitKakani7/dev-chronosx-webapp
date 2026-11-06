@@ -1,7 +1,42 @@
 /* Light Theme overrides */
 :global(html.light) .signuppage,
-:global(html[data-theme='light']) .signuppage {
+:global(html[data-theme='light']) .signuppage,
+:global([data-theme='light']) .signuppage {
     background: #F8FAFC;
+
+    .authCardSingle {
+        background: #FFFFFF;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 24px;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+
+        .text {
+            h2 {
+                color: #0F172A;
+            }
+
+            p {
+                color: #475569;
+            }
+
+            .note {
+                background: #F0FDF4;
+                border: 1px solid rgba(16, 185, 129, 0.25);
+                color: #047857;
+            }
+        }
+
+        .accountText {
+            a {
+                color: #059669;
+
+                &:hover {
+                    color: #047857;
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
 
     .splitAuthCard {
         background: #FFFFFF;

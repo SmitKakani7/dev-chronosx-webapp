@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useRef, memo } from 'react';
-import { useRouter } from 'next/navigation';
 import { useTheme } from '@/context/ThemeContext';
 import { useTradingViewWatchlistQuotes } from './useTradingViewLivePrice';
 import InstrumentIcon from '@/rendering/dashboard/components/InstrumentIcon';
@@ -24,7 +23,7 @@ function formatDisplayPrice(price, symbol) {
     return price.toFixed(5);
 }
 
-const MarketRowItem = memo(function MarketRowItem({ item, quote, router }) {
+const MarketRowItem = memo(function MarketRowItem({ item, quote }) {
     const [tickDirection, setTickDirection] = useState(null);
     const prevPriceRef = useRef(quote?.price || 0);
     const flashTimerRef = useRef(null);
@@ -48,10 +47,7 @@ const MarketRowItem = memo(function MarketRowItem({ item, quote, router }) {
     const sign = isPositive ? '+' : '';
 
     return (
-        <div
-            className={styles.marketRow}
-            onClick={() => router.push(`/en/ai-assistant?pair=${item.symbol}`)}
-        >
+        <div className={styles.marketRow}>
             {/* 1. Instrument Column */}
             <div className={styles.rowColInstrument}>
                 <div className={styles.instrumentIconWrap}>
@@ -88,7 +84,6 @@ function TradingViewMarketOverviewComponent({
     className = '',
     style = {}
 }) {
-    const router = useRouter();
     const { theme } = useTheme();
     const isLight = theme === 'light';
     const { quotes } = useTradingViewWatchlistQuotes();
@@ -161,7 +156,6 @@ function TradingViewMarketOverviewComponent({
                             key={item.symbol}
                             item={item}
                             quote={quote}
-                            router={router}
                         />
                     );
                 })}

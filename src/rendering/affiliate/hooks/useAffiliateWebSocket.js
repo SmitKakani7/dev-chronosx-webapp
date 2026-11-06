@@ -3,6 +3,7 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { toast } from '@/components/toast';
 import { normalizeWsBase } from '@/lib/socketHelpers';
+import { useTabPermission } from '@/lib/useTabPermission';
 
 /**
  * Custom hook to handle real-time affiliate WebSocket events
@@ -18,9 +19,11 @@ export function useAffiliateWebSocket({
     onWithdrawalRejected,
     onRefreshAll
 } = {}) {
+    const hasNotificationsPermission = useTabPermission('notifications');
     const wsRef = useRef(null);
     const reconnectTimerRef = useRef(null);
     const isUnmountedRef = useRef(false);
+    const processedEventsRef = useRef(new Set());
 
     const getWsUrl = useCallback(() => {
         let token = '';
@@ -62,37 +65,65 @@ export function useAffiliateWebSocket({
         const eventType = String(eventData.event_type || eventData.type || '').toLowerCase();
         const payload = eventData.data || eventData.payload || {};
 
+        // Unique signature to avoid duplicate toasts on reconnect/replays
+        const eventId = eventData.id || eventData.notification_id || payload.id;
+        const eventSig = eventId 
+            ? `${eventType}_${eventId}` 
+            : `${eventType}_${payload.email || payload.user_id || payload.amount || ''}_${payload.created_at || payload.joined_at || ''}`;
+
+        if (processedEventsRef.current.has(eventSig)) {
+            return;
+        }
+        processedEventsRef.current.add(eventSig);
+
+        // Keep set bounded
+        if (processedEventsRef.current.size > 200) {
+            const firstKey = processedEventsRef.current.values().next().value;
+            processedEventsRef.current.delete(firstKey);
+        }
+
+        // Only show toast notifications if notifications are ENABLED in the admin panel
+        const shouldShowToast = hasNotificationsPermission !== false;
+
         switch (eventType) {
             case 'referral_joined':
-                toast.info(`🎉 New Referral: ${payload.email || 'A new trader'} joined through your link!`);
+                if (shouldShowToast) {
+                    toast.info(`🎉 New Referral: ${payload.email || 'A new trader'} joined through your link!`);
+                }
                 onReferralJoined?.(payload);
                 break;
 
             case 'plan_purchased':
-                toast.success(`✨ Plan Purchased: A referred trader bought ${payload.plan_name || 'a subscription'}!`);
+                if (shouldShowToast) {
+                    toast.success(`✨ Plan Purchased: A referred trader bought ${payload.plan_name || 'a subscription'}!`);
+                }
                 onPlanPurchased?.(payload);
                 break;
 
             case 'first_deposit':
-                toast.success(`💎 First Deposit: A referred trader funded their account!`);
+                if (shouldShowToast) {
+                    toast.success(`💎 First Deposit: A referred trader funded their account!`);
+                }
                 onFirstDeposit?.(payload);
                 break;
 
             case 'commission_received':
-                // High-priority toast - only fires when commission is actually paid/credited
                 {
                     const amt = Number(payload.commission_amount ?? payload.amount ?? 0).toFixed(2);
-                    toast.success(`💰 Commission Credited: +$${amt} has been added to your balance!`);
+                    if (shouldShowToast) {
+                        toast.success(`💰 Commission Credited: +$${amt} has been added to your balance!`);
+                    }
                     onCommissionReceived?.(payload);
                 }
                 break;
 
             case 'commission_released':
-                // Celebratory toast when previously held commissions are released
                 {
                     const totalReleased = Number(payload.total_released ?? payload.amount ?? 0).toFixed(2);
                     const count = payload.count ? `${payload.count} ` : '';
-                    toast.success(`🚀 Congratulations! ${count}held commissions totalling $${totalReleased} are now released!`);
+                    if (shouldShowToast) {
+                        toast.success(`🚀 Congratulations! ${count}held commissions totalling $${totalReleased} are now released!`);
+                    }
                     onCommissionReleased?.(payload);
                     onRefreshAll?.();
                 }
@@ -102,7 +133,9 @@ export function useAffiliateWebSocket({
                 {
                     const amt = Number(payload.amount ?? 0).toFixed(2);
                     const coin = payload.crypto_currency || payload.asset || 'USDT';
-                    toast.success(`✅ Withdrawal Approved: $${amt} ${coin} has been processed.`);
+                    if (shouldShowToast) {
+                        toast.success(`✅ Withdrawal Approved: $${amt} ${coin} has been processed.`);
+                    }
                     onWithdrawalApproved?.(payload);
                 }
                 break;
@@ -110,7 +143,9 @@ export function useAffiliateWebSocket({
             case 'withdrawal_rejected':
                 {
                     const reason = payload.rejection_reason || payload.reason || 'Withdrawal rejected';
-                    toast.error(`❌ Withdrawal Rejected: ${reason}`);
+                    if (shouldShowToast) {
+                        toast.error(`❌ Withdrawal Rejected: ${reason}`);
+                    }
                     onWithdrawalRejected?.(payload);
                 }
                 break;
@@ -119,6 +154,7 @@ export function useAffiliateWebSocket({
                 break;
         }
     }, [
+        hasNotificationsPermission,
         onReferralJoined,
         onPlanPurchased,
         onFirstDeposit,
