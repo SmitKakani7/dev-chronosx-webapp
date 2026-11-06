@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import styles from './signup.module.scss';
 import Input from '@/components/input';
 import PhoneInput from '@/components/phoneInput';
+import CountrySelect from '@/components/countrySelect';
 import FirebasePhoneModal from '@/components/firebasePhoneModal';
 import EmailOtpVerification from '@/components/emailOtpVerification';
 import PointerGlow from '@/components/pointerGlow';
@@ -92,6 +93,7 @@ const Signup = () => {
         last_name: '',
         email: '',
         phone_number: '',
+        region: '',
         password: '',
         confirmPassword: '',
         referral_code: codeFromQuery
@@ -483,14 +485,25 @@ const Signup = () => {
                                                 autoComplete="email"
                                             />
 
-                                            <PhoneInput
-                                                label={t('auth.signup.phone', 'Phone Number')}
-                                                placeholder={t('auth.signup.phonePlaceholder', 'eg. +1 234 567 890')}
-                                                value={form.phone_number}
-                                                onChange={setPhone}
-                                                error={errors.phone_number}
-                                                defaultCountry="AE"
-                                            />
+                                            {/* Country / Region & Phone in 1 row (First Country, then Phone) */}
+                                            <div className={styles.twoCol}>
+                                                <CountrySelect
+                                                    label={t('auth.signup.region', 'Region')}
+                                                    placeholder={t('auth.signup.regionPlaceholder', 'eg. United Arab Emirates')}
+                                                    name="region"
+                                                    value={form.region}
+                                                    onChange={set('region')}
+                                                    error={errors.region}
+                                                />
+                                                <PhoneInput
+                                                    label={t('auth.signup.phone', 'Phone Number')}
+                                                    placeholder={t('auth.signup.phonePlaceholder', 'eg. +1 234 567 890')}
+                                                    value={form.phone_number}
+                                                    onChange={setPhone}
+                                                    error={errors.phone_number}
+                                                    defaultCountry="AE"
+                                                />
+                                            </div>
 
                                             <div className={styles.twoCol}>
                                                 <div>

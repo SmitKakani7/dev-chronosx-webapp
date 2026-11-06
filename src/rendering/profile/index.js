@@ -102,6 +102,7 @@ export default function Profile() {
         last_name: '',
         email: '',
         phone_number: '',
+        region: '',
         referral_code: '',
     });
     const [errors, setErrors] = useState({});
@@ -166,6 +167,7 @@ export default function Profile() {
             last_name: user.last_name || '',
             email: user.email || '',
             phone_number: user.phone_number || '',
+            region: user.region || '',
             referral_code: user.referral_code || id || '',
         });
 
@@ -210,7 +212,7 @@ export default function Profile() {
                 try {
                     const { data } = await supabase
                         .from('users')
-                        .select('first_name, last_name, email, phone_number, is_phone_verified, referral_code, last_logins, created_at, experience_level, trading_styles, help_goals, preferred_markets, onboarding_completed, onboarding_completed_at')
+                        .select('first_name, last_name, email, phone_number, is_phone_verified, referral_code, last_logins, created_at, experience_level, trading_styles, help_goals, preferred_markets, onboarding_completed, onboarding_completed_at, region')
                         .eq('id', id)
                         .maybeSingle();
 
@@ -235,6 +237,7 @@ export default function Profile() {
                             last_name: data.last_name || prev.last_name || '',
                             email: data.email || prev.email || '',
                             phone_number: data.phone_number || prev.phone_number || '',
+                            region: data.region || prev.region || '',
                             referral_code: data.referral_code || prev.referral_code || id || '',
                         }));
 
@@ -289,6 +292,7 @@ export default function Profile() {
                     last_name: profileData.last_name || prev.last_name || '',
                     email: profileData.email || prev.email || '',
                     phone_number: profileData.phone_number || prev.phone_number || '',
+                    region: profileData.region || prev.region || '',
                     referral_code: profileData.referral_code || prev.referral_code || id || '',
                 }));
 
@@ -309,6 +313,7 @@ export default function Profile() {
                     last_name: profileData.last_name || stored.last_name || '',
                     email: profileData.email || stored.email || '',
                     phone_number: profileData.phone_number || stored.phone_number || '',
+                    region: profileData.region || stored.region || '',
                     last_logins: fetchedLogins.length > 0 ? fetchedLogins.slice(-5) : stored.last_logins || [],
                 };
                 localStorage.setItem('user', JSON.stringify(updated));
@@ -394,6 +399,7 @@ export default function Profile() {
                 first_name: form.first_name.trim(),
                 last_name: form.last_name.trim(),
                 phone_number: form.phone_number,
+                region: form.region.trim(),
             });
 
             const stored = getUserFromStorage() || {};
@@ -403,6 +409,7 @@ export default function Profile() {
                         .from('users')
                         .update({
                             phone_number: form.phone_number,
+                            region: form.region.trim(),
                             is_phone_verified: true
                         })
                         .eq('id', stored.id);
@@ -416,6 +423,7 @@ export default function Profile() {
                 first_name: form.first_name.trim(),
                 last_name: form.last_name.trim(),
                 phone_number: form.phone_number,
+                region: form.region.trim(),
                 is_phone_verified: true
             };
             localStorage.setItem('user', JSON.stringify(updated));

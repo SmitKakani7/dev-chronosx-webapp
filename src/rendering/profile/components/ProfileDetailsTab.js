@@ -3,6 +3,7 @@
 import React from 'react';
 import Input from '@/components/input';
 import PhoneInput from '@/components/phoneInput';
+import CountrySelect from '@/components/countrySelect';
 import Button from '@/components/button';
 import ProfileOnboardingSurveyCard from './ProfileOnboardingSurveyCard';
 import TradingProfileAnalysisCard from './TradingProfileAnalysisCard';
@@ -106,6 +107,10 @@ export default function ProfileDetailsTab({
                             <span className={styles.fieldLabel}>{t('profile.phoneNumber', 'Phone Number')}</span>
                             <span className={styles.fieldValue}>{form.phone_number || t('profile.notProvided', 'Not provided')}</span>
                         </div>
+                        <div className={styles.detailFieldItem}>
+                            <span className={styles.fieldLabel}>{t('profile.region', 'Region')}</span>
+                            <span className={styles.fieldValue}>{form.region || t('profile.notProvided', 'Not provided')}</span>
+                        </div>
                     </div>
                 ) : (
                     <form onSubmit={handleSave} className={styles.editDetailsForm}>
@@ -146,6 +151,16 @@ export default function ProfileDetailsTab({
                                     value={form.phone_number}
                                     onChange={handlePhoneChange}
                                     error={errors.phone_number}
+                                />
+                            </div>
+                            <div className={styles.inputCol}>
+                                <CountrySelect
+                                    label={t('profile.region', 'Region')}
+                                    placeholder={t('profile.enterRegion', 'eg. United Arab Emirates')}
+                                    name="region"
+                                    value={form.region || ''}
+                                    onChange={handleChange}
+                                    error={errors.region}
                                 />
                             </div>
                         </div>
