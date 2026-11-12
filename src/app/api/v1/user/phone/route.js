@@ -26,7 +26,7 @@ export async function POST(request) {
         }
 
         const body = await request.json();
-        const { userId, phone_number } = body;
+        const { userId, phone_number, is_phone_verified } = body;
 
         if (!userId || !phone_number) {
             return NextResponse.json(
@@ -35,9 +35,14 @@ export async function POST(request) {
             );
         }
 
+        const updatePayload = { phone_number };
+        if (typeof is_phone_verified === 'boolean') {
+            updatePayload.is_phone_verified = is_phone_verified;
+        }
+
         const { error } = await supabaseAdmin
             .from('users')
-            .update({ phone_number })
+            .update(updatePayload)
             .eq('id', userId);
 
         if (error) {

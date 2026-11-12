@@ -138,13 +138,20 @@ const Login = () => {
                         clearOnboardingInSession();
                     }
 
-                    const isPhoneVerified = status.is_phone_verified === true || status.user?.is_phone_verified === true;
-                    const hasSkippedPhone = typeof window !== 'undefined' && (sessionStorage.getItem('skipPhoneVerification') === 'true' || localStorage.getItem('skipPhoneVerification') === 'true');
-                    if (status.user && !isPhoneVerified && !hasSkippedPhone) {
-                        setPendingPhoneUserId(status.user.id || uid);
-                        setPhoneNumber(status.user.phone_number || '');
-                        setShowOtpModal(true);
-                        return;
+                    // TEMPORARILY COMMENTED: Phone verification on auth screen — now handled by dashboard layout popup
+                    // const isPhoneVerified = status.is_phone_verified === true || status.user?.is_phone_verified === true;
+                    // const hasSkippedPhone = typeof window !== 'undefined' && (sessionStorage.getItem('skipPhoneVerification') === 'true' || localStorage.getItem('skipPhoneVerification') === 'true');
+                    // if (status.user && !isPhoneVerified && !hasSkippedPhone) {
+                    //     setPendingPhoneUserId(status.user.id || uid);
+                    //     setPhoneNumber(status.user.phone_number || '');
+                    //     setShowOtpModal(true);
+                    //     return;
+                    // }
+
+                    // Clear skip flags so dashboard layout popup can show
+                    if (typeof window !== 'undefined') {
+                        sessionStorage.removeItem('skipPhoneVerification');
+                        localStorage.removeItem('skipPhoneVerification');
                     }
 
                     window.location.assign(resolvePostAuthTarget());
@@ -201,13 +208,20 @@ const Login = () => {
                 clearOnboardingInSession();
             }
 
-            const isPhoneVerified = status.is_phone_verified === true || status.user?.is_phone_verified === true;
-            const hasSkippedPhone = typeof window !== 'undefined' && (sessionStorage.getItem('skipPhoneVerification') === 'true' || localStorage.getItem('skipPhoneVerification') === 'true');
-                    if (status.user && !isPhoneVerified && !hasSkippedPhone) {
-                setPendingPhoneUserId(status.user.id || uid);
-                setPhoneNumber(status.user.phone_number || '');
-                setShowOtpModal(true);
-                return;
+            // TEMPORARILY COMMENTED: Phone verification on auth screen — now handled by dashboard layout popup
+            // const isPhoneVerified = status.is_phone_verified === true || status.user?.is_phone_verified === true;
+            // const hasSkippedPhone = typeof window !== 'undefined' && (sessionStorage.getItem('skipPhoneVerification') === 'true' || localStorage.getItem('skipPhoneVerification') === 'true');
+            //         if (status.user && !isPhoneVerified && !hasSkippedPhone) {
+            //     setPendingPhoneUserId(status.user.id || uid);
+            //     setPhoneNumber(status.user.phone_number || '');
+            //     setShowOtpModal(true);
+            //     return;
+            // }
+
+            // Clear skip flags so dashboard layout popup can show
+            if (typeof window !== 'undefined') {
+                sessionStorage.removeItem('skipPhoneVerification');
+                localStorage.removeItem('skipPhoneVerification');
             }
 
             window.location.assign(resolvePostAuthTarget());

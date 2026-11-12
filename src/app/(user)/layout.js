@@ -10,9 +10,10 @@ import { SubscriptionProvider } from '@/context/SubscriptionContext';
 import { extractAvailableCredits, CREDITS_UPDATED_EVENT, notifyCreditsUpdated, refreshCreditsFromServer } from '@/lib/credits';
 import { captureUtmParameters } from '@/lib/utm';
 import { getStoredUserId } from '@/lib/authSession';
-import { dashboardApi, neweraApi } from '@/lib/api';
+import { dashboardApi, neweraApi, profileApi } from '@/lib/api';
 import { supabase } from '@/lib/supabaseClient';
 import { fetchVisibleTabNames, checkPermissionInSet } from '@/lib/useTabPermission';
+import PhoneNumberModal from '@/components/phoneNumberModal';
 import './layout.scss';
 
 const safeDynamic = (importFn) =>
@@ -23,7 +24,7 @@ const safeDynamic = (importFn) =>
 
 const NeweraCreditsModal = safeDynamic(() => import('@/components/neweraCreditsModal'));
 const RiskDisclosureModal = safeDynamic(() => import('@/components/riskDisclosureModal'));
-const FirebasePhoneModal = safeDynamic(() => import('@/components/firebasePhoneModal'));
+// const FirebasePhoneModal = safeDynamic(() => import('@/components/firebasePhoneModal'));
 const AccessDeniedScreen = safeDynamic(() => import('@/components/AccessDeniedScreen'));
 
 const TOOL_ROUTES = [
@@ -247,24 +248,50 @@ const layout = ({ children }) => {
             syncUtmToDb();
 
             const checkPhoneStatus = async () => {
-                if (!supabase || !uid) return;
+                if (!uid) return;
                 try {
-                    const hasSkipped = typeof window !== 'undefined' && sessionStorage.getItem('skipPhoneVerification') === 'true';
-                    if (hasSkipped) {
-                        return;
+                    let phoneNumber = '';
+                    let isVerified = false;
+                    let found = false;
+
+                    if (supabase) {
+                        const { data: dbUser } = await supabase
+                            .from('users')
+                            .select('phone_number, is_phone_verified')
+                            .eq('id', uid)
+                            .maybeSingle();
+
+                        if (dbUser) {
+                            found = true;
+                            isVerified = dbUser.is_phone_verified === true;
+                            phoneNumber = dbUser.phone_number || '';
+                        }
                     }
 
-                    const { data: dbUser } = await supabase
-                        .from('users')
-                        .select('phone_number, is_phone_verified')
-                        .eq('id', uid)
-                        .maybeSingle();
-
-                    if (dbUser) {
-                        const isVerified = dbUser.is_phone_verified === true;
-                        setUserPhoneNumber(dbUser.phone_number || '');
-                        setShowPhoneVerifyModal(!isVerified);
+                    if (!found && typeof window !== 'undefined') {
+                        try {
+                            const cached = JSON.parse(localStorage.getItem('user') || '{}');
+                            phoneNumber = cached.phone_number || '';
+                            isVerified = Boolean(cached.is_phone_verified);
+                        } catch (_) {}
                     }
+
+                    if (!isVerified && !(phoneNumber && String(phoneNumber).trim())) {
+                        try {
+                            const profileRes = await profileApi.getProfile();
+                            const profileData = profileRes?.data || profileRes || {};
+                            if (profileData?.phone_number) {
+                                phoneNumber = profileData.phone_number;
+                            }
+                            if (profileData?.is_phone_verified === true) {
+                                isVerified = true;
+                            }
+                        } catch (_) {}
+                    }
+
+                    setUserPhoneNumber(phoneNumber);
+                    const hasPhone = Boolean(phoneNumber && String(phoneNumber).trim());
+                    setShowPhoneVerifyModal(!isVerified && !hasPhone);
                 } catch (err) {
                     console.warn("Failed to check user phone verification:", err);
                 }
@@ -431,11 +458,21 @@ const layout = ({ children }) => {
                             onAccept={() => setShowRiskModal(false)}
                         />
                     )}
-                    {showPhoneVerifyModal && (
+                    {/* TEMPORARILY COMMENTED: FirebasePhoneModal with OTP verification */}
+                    {/* {showPhoneVerifyModal && (
                         <FirebasePhoneModal
                             isOpen={showPhoneVerifyModal}
                             phoneNumber={userPhoneNumber}
                             autoTriggerSend={false}
+                            onSuccess={handlePhoneVerifySuccess}
+                            onClose={handleCloseOrSkipPhoneModal}
+                            onSkip={handleCloseOrSkipPhoneModal}
+                        />
+                    )} */}
+                    {showPhoneVerifyModal && (
+                        <PhoneNumberModal
+                            isOpen={showPhoneVerifyModal}
+                            phoneNumber={userPhoneNumber}
                             onSuccess={handlePhoneVerifySuccess}
                             onClose={handleCloseOrSkipPhoneModal}
                             onSkip={handleCloseOrSkipPhoneModal}

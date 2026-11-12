@@ -187,12 +187,18 @@ const Signup = () => {
                         clearOnboardingInSession();
                     }
 
-                    const isPhoneVerified = status.is_phone_verified === true || status.user?.is_phone_verified === true;
-                    const hasSkippedPhone = typeof window !== 'undefined' && (sessionStorage.getItem('skipPhoneVerification') === 'true' || localStorage.getItem('skipPhoneVerification') === 'true');
-                    if (status.user && !isPhoneVerified && !hasSkippedPhone) {
-                        setPendingPhoneUserId(status.user.id || uid);
-                        setPhoneNumber(status.user.phone_number || '');
-                        return;
+                    // TEMPORARILY COMMENTED: Phone verification on auth screen — now handled by dashboard layout popup
+                    // const isPhoneVerified = status.is_phone_verified === true || status.user?.is_phone_verified === true;
+                    // const hasSkippedPhone = typeof window !== 'undefined' && (sessionStorage.getItem('skipPhoneVerification') === 'true' || localStorage.getItem('skipPhoneVerification') === 'true');
+                    // if (status.user && !isPhoneVerified && !hasSkippedPhone) {
+                    //     setPendingPhoneUserId(status.user.id || uid);
+                    //     setPhoneNumber(status.user.phone_number || '');
+                    //     return;
+                    // }
+
+                    if (typeof window !== 'undefined') {
+                        sessionStorage.removeItem('skipPhoneVerification');
+                        localStorage.removeItem('skipPhoneVerification');
                     }
 
                     window.location.assign(resolvePostAuthTarget(redirectTo));
@@ -283,9 +289,14 @@ const Signup = () => {
         // Exit email OTP screen
         setSuccess(false);
 
-        // Transition to inline mobile number verification in the side panel
-        setPendingPhoneUserId(currentUid || 'pending_user');
-        setPhoneNumber(targetPhone || '');
+        // TEMPORARILY COMMENTED: Phone verification on auth screen — redirect to onboarding/dashboard directly
+        // setPendingPhoneUserId(currentUid || 'pending_user');
+        // setPhoneNumber(targetPhone || '');
+        if (typeof window !== 'undefined') {
+            sessionStorage.removeItem('skipPhoneVerification');
+            localStorage.removeItem('skipPhoneVerification');
+            window.location.assign(resolvePostAuthTarget(redirectTo));
+        }
     };
 
     const handleOtpSuccess = async (verifiedPhoneNumber) => {

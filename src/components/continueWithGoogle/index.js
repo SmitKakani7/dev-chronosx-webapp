@@ -157,11 +157,18 @@ const ContinueWithGoogle = ({ redirectTo = '/dashboard', onPendingPhone }) => {
                     clearOnboardingInSession();
                 }
 
-                const isPhoneVerified = status.is_phone_verified === true || status.user?.is_phone_verified === true;
-                if (status.user && !isPhoneVerified) {
-                    setPhoneNumber(status.user.phone_number || '');
-                    setShowPhoneModal(true);
-                    return;
+                // TEMPORARILY COMMENTED: Phone verification on auth screen — now handled by dashboard layout popup
+                // const isPhoneVerified = status.is_phone_verified === true || status.user?.is_phone_verified === true;
+                // if (status.user && !isPhoneVerified) {
+                //     setPhoneNumber(status.user.phone_number || '');
+                //     setShowPhoneModal(true);
+                //     return;
+                // }
+
+                // Clear skip flags so dashboard layout popup can show
+                if (typeof window !== 'undefined') {
+                    sessionStorage.removeItem('skipPhoneVerification');
+                    localStorage.removeItem('skipPhoneVerification');
                 }
 
                 const target = resolvePostAuthTarget();
