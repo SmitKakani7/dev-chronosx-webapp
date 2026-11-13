@@ -54,21 +54,30 @@ export function categorizeChatError(errOrBody, status) {
         };
     }
 
+    // Check if error is an internal client JavaScript runtime exception (not a network failure)
+    const isJsClientException =
+        (errOrBody instanceof TypeError || errOrBody instanceof ReferenceError || errOrBody instanceof SyntaxError) &&
+        !text.includes('failed to fetch') &&
+        !text.includes('load failed') &&
+        !text.includes('network');
+
     // 2. Check for Network / Server / API offline / Failed to fetch
     const isApiOffline =
-        resolvedStatus === 0 ||
-        !resolvedStatus ||
-        (resolvedStatus >= 500 && resolvedStatus <= 504) ||
-        text.includes('failed to fetch') ||
-        text.includes('network') ||
-        text.includes('connection') ||
-        text.includes('econnrefused') ||
-        text.includes('timeout') ||
-        text.includes('unreachable') ||
-        text.includes('unavailable') ||
-        text.includes('service unavailable') ||
-        text.includes('load failed') ||
-        text.includes('cors');
+        !isJsClientException &&
+        (
+            (resolvedStatus >= 500 && resolvedStatus <= 504) ||
+            errOrBody?.isMaintenance ||
+            text.includes('failed to fetch') ||
+            text.includes('network') ||
+            text.includes('connection') ||
+            text.includes('econnrefused') ||
+            text.includes('timeout') ||
+            text.includes('unreachable') ||
+            text.includes('unavailable') ||
+            text.includes('service unavailable') ||
+            text.includes('load failed') ||
+            text.includes('cors')
+        );
 
     if (isApiOffline) {
         return {

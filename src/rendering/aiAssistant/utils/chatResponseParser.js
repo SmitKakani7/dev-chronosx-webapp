@@ -34,11 +34,11 @@ export const parseAssistantResponse = (raw) => {
 
     const parsed = parseChatMessage(rawText, rawFullReport);
 
-    const short_response = payload?.short_response || payload?.shortResponse || envelope?.short_response || envelope?.shortResponse || null;
+    let short_response = payload?.short_response || payload?.shortResponse || envelope?.short_response || envelope?.shortResponse || null;
     let shortContent = parsed.fallbackText || rawText || short_response || (typeof payload === 'string' ? payload : (payload?.response || payload?.text || ''));
     let fullReport = rawFullReport;
 
-    const visualData = (payload && typeof payload === 'object') ? (payload.visual_data || payload.visualData || envelope?.visual_data || null) : null;
+    let visualData = (payload && typeof payload === 'object') ? (payload.visual_data || payload.visualData || envelope?.visual_data || null) : null;
     let detected_pair = (payload && typeof payload === 'object') ? (payload.detected_pair || payload.detectedPair || envelope?.detected_pair || null) : null;
     let detected_timeframe = (payload && typeof payload === 'object') ? (payload.detected_timeframe || payload.detectedTimeframe || envelope?.detected_timeframe || null) : null;
     let is_valid_chart = (payload && typeof payload === 'object') ? (payload.is_valid_chart ?? payload.isValidChart ?? envelope?.is_valid_chart ?? true) : true;
@@ -47,10 +47,10 @@ export const parseAssistantResponse = (raw) => {
     let response_format = (payload && typeof payload === 'object') ? (payload.response_format || payload.responseFormat || envelope?.response_format || null) : null;
     let disclaimer_header = parsed.disclaimerHeader || null;
     let disclaimer_footer = parsed.disclaimerFooter || null;
-    const cta_buttons = Array.isArray(payload?.cta_buttons) ? payload.cta_buttons : (Array.isArray(envelope?.cta_buttons) ? envelope.cta_buttons : []);
-    const trade_decision = payload?.trade_decision || payload?.tradeDecision || payload?.mt5_analysis?.trade_decision || envelope?.trade_decision || chatItem?.trade_decision || null;
-    const technical_analysis = payload?.technical_analysis || payload?.technicalAnalysis || envelope?.technical_analysis || null;
-    const query_type = payload?.query_type || payload?.queryType || envelope?.query_type || null;
+    let cta_buttons = Array.isArray(payload?.cta_buttons) ? payload.cta_buttons : (Array.isArray(envelope?.cta_buttons) ? envelope.cta_buttons : []);
+    let trade_decision = payload?.trade_decision || payload?.tradeDecision || payload?.mt5_analysis?.trade_decision || envelope?.trade_decision || chatItem?.trade_decision || null;
+    let technical_analysis = payload?.technical_analysis || payload?.technicalAnalysis || envelope?.technical_analysis || null;
+    let query_type = payload?.query_type || payload?.queryType || envelope?.query_type || null;
 
     let analysis_results = payload?.analysis_results || payload?.analysisResults || payload?.mt5_analysis?.analysis_results || chatItem?.analysis_results || envelope?.analysis_results || null;
     let market_assessment = payload?.market_assessment || payload?.marketAssessment || payload?.mt5_analysis?.market_assessment || chatItem?.market_assessment || envelope?.market_assessment || null;

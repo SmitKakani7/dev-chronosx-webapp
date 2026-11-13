@@ -356,8 +356,31 @@ export function useCreateAiAssistantStore() {
                 )
             );
 
-            const parsed = parseAssistantResponse(rawResp);
-            const assistantMsg = buildAssistantMessage(parsed);
+            let assistantMsg;
+            try {
+                const parsed = parseAssistantResponse(rawResp);
+                assistantMsg = buildAssistantMessage(parsed);
+            } catch (parseErr) {
+                console.warn('Error parsing assistant response, applying safe fallback:', parseErr);
+                const chatsArr = rawResp?.data?.chats || rawResp?.chats;
+                const lastChat = Array.isArray(chatsArr) && chatsArr.length > 0 ? chatsArr[chatsArr.length - 1] : null;
+                const fallbackContent =
+                    lastChat?.response?.text ||
+                    lastChat?.response?.short_response ||
+                    lastChat?.response?.full_report ||
+                    rawResp?.response?.text ||
+                    rawResp?.response ||
+                    rawResp?.message ||
+                    'Analysis completed.';
+                assistantMsg = {
+                    role: 'assistant',
+                    content: typeof fallbackContent === 'string' ? fallbackContent : JSON.stringify(fallbackContent),
+                    visualData: lastChat?.response?.visual_data || rawResp?.visual_data || null,
+                    fullReport: lastChat?.response?.full_report || null,
+                    detected_pair: nextItem.cleanPair || selectedPair
+                };
+            }
+
             setChatMessages(prev => {
                 const lastMsg = prev[prev.length - 1];
                 if (lastMsg && lastMsg.role === 'assistant' && lastMsg.content && assistantMsg.content && lastMsg.content.trim() === assistantMsg.content.trim()) {
