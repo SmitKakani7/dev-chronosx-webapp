@@ -136,7 +136,10 @@ export const affiliateService = {
                     plan_status: ref.plan_status || null,
                     plan_purchased_at: ref.plan_purchased_at || null,
                     added_broker_credit: Boolean(ref.added_broker_credit),
-                    broker_deposit_amount: toNum(ref.broker_deposit_amount, 0)
+                    broker_deposit_amount: toNum(ref.broker_deposit_amount, 0),
+                    referred_count: toNum(ref.referred_count, 0),
+                    referral_code: ref.referral_code || null,
+                    phone_number: ref.phone_number || ''
                 }))
             };
         } catch (err) {
@@ -153,6 +156,88 @@ export const affiliateService = {
                 referrals: []
             };
         }
+    },
+
+    /**
+     * Fetch nested / sub referrals for a specific referee user via Backend API
+     * @param {string} userId - User ID whose referrals are to be loaded
+     */
+    getNestedReferrals: async (userId) => {
+        if (!userId) return [];
+
+        try {
+            const url = `${getApiBaseUrl()}/affiliate/referrals?id=${encodeURIComponent(userId)}&limit=50`;
+            const res = await fetch(url, {
+                method: 'GET',
+                headers: getAuthHeaders(),
+            });
+            if (res.ok) {
+                const result = await handleResponse(res);
+                const dataObj = result?.data || result || {};
+                let list = [];
+
+                // 1. Direct referred_users at root or inside data
+                if (Array.isArray(dataObj.referred_users)) {
+                    list = dataObj.referred_users;
+                }
+                // 2. Check if referrals array has referred_users inside the target user object
+                else if (Array.isArray(dataObj.referrals)) {
+                    const targetUser = dataObj.referrals.find(r => (r.user_id || r.id) === userId);
+                    if (targetUser && Array.isArray(targetUser.referred_users)) {
+                        list = targetUser.referred_users;
+                    } else if (dataObj.referrals.length > 0 && Array.isArray(dataObj.referrals[0]?.referred_users)) {
+                        list = dataObj.referrals[0].referred_users;
+                    } else {
+                        // Check if backend returned the children directly (doesn't contain userId itself)
+                        const hasSelf = dataObj.referrals.some(r => (r.user_id || r.id) === userId);
+                        if (!hasSelf) {
+                            list = dataObj.referrals;
+                        }
+                    }
+                }
+                // 3. Check data array
+                else if (Array.isArray(dataObj)) {
+                    const targetUser = dataObj.find(r => (r.user_id || r.id) === userId);
+                    if (targetUser && Array.isArray(targetUser.referred_users)) {
+                        list = targetUser.referred_users;
+                    } else if (dataObj.length > 0 && Array.isArray(dataObj[0]?.referred_users)) {
+                        list = dataObj[0].referred_users;
+                    } else {
+                        const hasSelf = dataObj.some(r => (r.user_id || r.id) === userId);
+                        if (!hasSelf) {
+                            list = dataObj;
+                        }
+                    }
+                } else if (Array.isArray(dataObj.users)) {
+                    list = dataObj.users;
+                } else if (Array.isArray(dataObj.items)) {
+                    list = dataObj.items;
+                }
+
+                console.log('[affiliateService] getNestedReferrals for userId:', userId, 'result:', result, 'extracted list:', list);
+
+                return list.map((ref, idx) => ({
+                    user_id: ref.user_id || ref.id || `sub_${idx + 1}`,
+                    email: ref.email || '',
+                    first_name: ref.first_name || '',
+                    last_name: ref.last_name || '',
+                    joined_at: ref.joined_at || ref.created_at || '',
+                    purchased_plan: Boolean(ref.purchased_plan),
+                    plan_name: ref.plan_name || null,
+                    plan_status: ref.plan_status || null,
+                    plan_purchased_at: ref.plan_purchased_at || null,
+                    added_broker_credit: Boolean(ref.added_broker_credit),
+                    broker_deposit_amount: toNum(ref.broker_deposit_amount, 0),
+                    referred_count: toNum(ref.referred_count, 0),
+                    referral_code: ref.referral_code || null,
+                    phone_number: ref.phone_number || ''
+                }));
+            }
+        } catch (err) {
+            console.warn('[affiliateService] getNestedReferrals backend API error:', err?.message);
+        }
+
+        return [];
     },
 
     /**

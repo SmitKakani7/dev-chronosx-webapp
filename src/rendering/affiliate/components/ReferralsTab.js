@@ -1,7 +1,9 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { affiliateService } from '@/services/affiliateService';
+import { RefereeRow } from './RefereeRow';
 
 export function ReferralsTab({
     styles,
@@ -19,6 +21,34 @@ export function ReferralsTab({
     const currentPage = referralsData?.page || 1;
     const totalPages = referralsData?.total_pages || 1;
 
+    // Nested sub-referral state
+    const [expandedIds, setExpandedIds] = useState([]);
+    const [nestedData, setNestedData] = useState({});
+    const [nestedLoading, setNestedLoading] = useState({});
+
+    const toggleExpand = async (userId) => {
+        if (!userId) return;
+        const isExpanded = expandedIds.includes(userId);
+        if (isExpanded) {
+            setExpandedIds(prev => prev.filter(id => id !== userId));
+            return;
+        }
+
+        setExpandedIds(prev => [...prev, userId]);
+        if (nestedData[userId]) return;
+
+        setNestedLoading(prev => ({ ...prev, [userId]: true }));
+        try {
+            const subList = await affiliateService.getNestedReferrals(userId);
+            setNestedData(prev => ({ ...prev, [userId]: subList }));
+        } catch (err) {
+            console.warn('Failed to load nested referrals for user:', userId, err);
+            setNestedData(prev => ({ ...prev, [userId]: [] }));
+        } finally {
+            setNestedLoading(prev => ({ ...prev, [userId]: false }));
+        }
+    };
+
     // Local search filter across referral attributes
     const filteredReferrals = useMemo(() => {
         if (!referralsSearch.trim()) return referrals;
@@ -28,7 +58,8 @@ export function ReferralsTab({
             const email = (item.email || '').toLowerCase();
             const plan = (item.plan_name || '').toLowerCase();
             const status = (item.plan_status || '').toLowerCase();
-            return fullName.includes(q) || email.includes(q) || plan.includes(q) || status.includes(q);
+            const refCount = String(item.referred_count ?? '');
+            return fullName.includes(q) || email.includes(q) || plan.includes(q) || status.includes(q) || refCount.includes(q);
         });
     }, [referrals, referralsSearch]);
 
@@ -49,7 +80,7 @@ export function ReferralsTab({
                     <div className={styles.referralStatsGroup}>
                         <div className={styles.referralChip}>
                             <span>{t('affiliate.totalRef', 'Total')}:</span>
-                            <strong>{totalReferrals}</strong>
+                            <strong>{referralsSearch.trim() ? filteredReferrals.length : totalReferrals}</strong>
                         </div>
                         <div className={`${styles.referralChip} ${styles.chipSuccess}`}>
                             <span>{t('affiliate.activePlans', 'Plans')}:</span>
@@ -77,10 +108,12 @@ export function ReferralsTab({
                     <thead>
                         <tr>
                             <th>{t('affiliate.thTraderUser', 'Trader / User')}</th>
+                            <th>{t('affiliate.thEmail', 'Email')}</th>
                             <th>{t('affiliate.thQualification', 'Qualification')}</th>
                             <th>{t('affiliate.thJoinedDate', 'Joined Date')}</th>
                             <th>{t('affiliate.thSubscriptionPlan', 'Subscription Plan')}</th>
                             <th>{t('affiliate.thBrokerDeposits', 'Broker Deposits')}</th>
+                            <th>{t('affiliate.thReferrals', 'Referrals')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -90,116 +123,36 @@ export function ReferralsTab({
                                     <td>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                                             <div className={styles.skeletonPulse} style={{ width: '34px', height: '34px', borderRadius: '50%' }} />
-                                            <div>
-                                                <div className={styles.skeletonPulse} style={{ width: '110px', height: '14px', marginBottom: '6px' }} />
-                                                <div className={styles.skeletonPulse} style={{ width: '140px', height: '12px' }} />
-                                            </div>
+                                            <div className={styles.skeletonPulse} style={{ width: '110px', height: '14px' }} />
                                         </div>
                                     </td>
+                                    <td><div className={styles.skeletonPulse} style={{ width: '130px', height: '14px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '75px', height: '22px', borderRadius: '99px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '90px', height: '18px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '85px', height: '22px', borderRadius: '99px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '80px', height: '18px' }} /></td>
+                                    <td><div className={styles.skeletonPulse} style={{ width: '40px', height: '22px', borderRadius: '99px' }} /></td>
                                 </tr>
                             ))
                         ) : filteredReferrals.length > 0 ? (
-                            filteredReferrals.map((ref) => {
-                                const fullName = [ref.first_name, ref.last_name].filter(Boolean).join(' ') || t('affiliate.anonymousTrader', 'Trader');
-                                const initial = (ref.first_name?.[0] || ref.email?.[0] || 'T').toUpperCase();
-                                const joinedDate = ref.joined_at ? new Date(ref.joined_at) : null;
-
-                                // Qualification: purchased_plan or broker deposit > 0 / added_broker_credit
-                                const isQualified = Boolean(
-                                    ref.purchased_plan ||
-                                    ref.added_broker_credit ||
-                                    (ref.broker_deposit_amount && Number(ref.broker_deposit_amount) > 0)
-                                );
-
-                                // Determine subscription plan status badge (Green if ACTIVE, Red if EXPIRED)
-                                const planStatusUpper = String(ref.plan_status || '').toUpperCase().trim();
-                                const isExpired = ['EXPIRE', 'EXPIRED', 'INACTIVE', 'CANCELLED', 'CANCELED', 'TERMINATED'].includes(planStatusUpper);
-                                const isActive = planStatusUpper === 'ACTIVE' || (!isExpired && ref.purchased_plan);
-
-                                const planBadgeClass = isExpired
-                                    ? `${styles.planBadge} ${styles.planExpired}`
-                                    : isActive
-                                    ? `${styles.planBadge} ${styles.planActive}`
-                                    : `${styles.planBadge} ${styles.planNone}`;
-
-                                return (
-                                    <tr key={ref.user_id}>
-                                        <td>
-                                            <div className={styles.userCell}>
-                                                <div className={styles.userAvatar}>{initial}</div>
-                                                <div className={styles.userInfo}>
-                                                    <span className={styles.userName}>{fullName}</span>
-                                                    <span className={styles.userEmail}>{ref.email || '—'}</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            {isQualified ? (
-                                                <span className={`${styles.statusBadge} ${styles.statusApproved}`}>
-                                                    {t('affiliate.qualified', 'Qualified')}
-                                                </span>
-                                            ) : (
-                                                <span className={`${styles.statusBadge} ${styles.planNone}`} style={{ color: 'rgba(255,255,255,0.45)', border: '1px solid rgba(255,255,255,0.1)' }}>
-                                                    {t('affiliate.notQualified', 'Not Qualified')}
-                                                </span>
-                                            )}
-                                        </td>
-                                        <td className={styles.dateCol}>
-                                            {joinedDate ? (
-                                                <>
-                                                    {joinedDate.toLocaleDateString()}
-                                                    <span className={styles.timeSub}>
-                                                        {joinedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                                    </span>
-                                                </>
-                                            ) : (
-                                                '—'
-                                            )}
-                                        </td>
-                                        <td>
-                                            {ref.purchased_plan ? (
-                                                <div style={{ display: 'inline-flex', flexDirection: 'column', gap: '3px' }}>
-                                                    <span className={planBadgeClass}>
-                                                        {ref.plan_name || 'Plan'} {ref.plan_status ? `• ${ref.plan_status}` : ''}
-                                                    </span>
-                                                    {ref.plan_purchased_at && (
-                                                        <span className={styles.timeSub} style={{ fontSize: '11px', margin: 0 }}>
-                                                            {new Date(ref.plan_purchased_at).toLocaleDateString()}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            ) : (
-                                                <span className={`${styles.planBadge} ${styles.planNone}`}>
-                                                    {t('affiliate.freeTier', 'Free Tier / No Plan')}
-                                                </span>
-                                            )}
-                                        </td>
-                                        <td>
-                                            <div className={styles.creditCol}>
-                                                {ref.added_broker_credit ? (
-                                                    <>
-                                                        <span className={styles.creditAmount}>
-                                                            +${formatCurrency(ref.broker_deposit_amount)}
-                                                        </span>
-                                                        <span className={styles.creditSub}>{t('affiliate.depositAdded', 'Deposit Added')}</span>
-                                                    </>
-                                                ) : (
-                                                    <span className={styles.creditAmountZero}>
-                                                        $0.00 <span className={styles.creditSub}>({t('affiliate.noDeposit', 'No deposit')})</span>
-                                                    </span>
-                                                )}
-                                            </div>
-                                        </td>
-                                    </tr>
-                                );
-                            })
+                            filteredReferrals.map((ref, idx) => (
+                                <RefereeRow
+                                    key={ref.user_id || ref.id || `ref_${idx}`}
+                                    referee={ref}
+                                    depth={0}
+                                    isLast={idx === filteredReferrals.length - 1}
+                                    expandedIds={expandedIds}
+                                    toggleExpand={toggleExpand}
+                                    nestedData={nestedData}
+                                    nestedLoading={nestedLoading}
+                                    styles={styles}
+                                    t={t}
+                                    formatCurrency={formatCurrency}
+                                />
+                            ))
                         ) : (
                             <tr>
-                                <td colSpan={5} className={styles.emptyTableRow}>
+                                <td colSpan={7} className={styles.emptyTableRow}>
                                     {referralsSearch
                                         ? t('affiliate.noMatchingReferrals', 'No referrals matching your search.')
                                         : t('affiliate.noReferralsYet', 'No referrals yet')}
