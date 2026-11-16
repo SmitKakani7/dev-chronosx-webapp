@@ -112,28 +112,30 @@ export const InstrumentOverviewStrip = React.memo(function InstrumentOverviewStr
                     {symbol} • {timeframe}
                 </span>
 
-                {price && (
-                    <div className={styles.statItem}>
-                        <span className={styles.statLabel}>{t ? t('aiAssistant.price', 'Price') : 'Price'}</span>
-                        <span className={styles.statValue}>{price}</span>
-                    </div>
-                )}
+                <div className={styles.statMetrics}>
+                    {price && (
+                        <div className={styles.statItem}>
+                            <span className={styles.statLabel}>{t ? t('aiAssistant.price', 'Price') : 'Price'}</span>
+                            <span className={styles.statValue}>{price}</span>
+                        </div>
+                    )}
 
-                {change && (
-                    <div className={styles.statItem}>
-                        <span className={styles.statLabel}>{t ? t('aiAssistant.change', 'Change') : 'Change'}</span>
-                        <span className={`${styles.statValue} ${isPositiveChange ? styles.positive : styles.negative}`}>
-                            {change}
-                        </span>
-                    </div>
-                )}
+                    {change && (
+                        <div className={styles.statItem}>
+                            <span className={styles.statLabel}>{t ? t('aiAssistant.change', 'Change') : 'Change'}</span>
+                            <span className={`${styles.statValue} ${isPositiveChange ? styles.positive : styles.negative}`}>
+                                {change}
+                            </span>
+                        </div>
+                    )}
 
-                {volume && (
-                    <div className={styles.statItem}>
-                        <span className={styles.statLabel}>{t ? t('aiAssistant.volume', 'Volume') : 'Volume'}</span>
-                        <span className={styles.statValue}>{volume}</span>
-                    </div>
-                )}
+                    {volume && (
+                        <div className={styles.statItem}>
+                            <span className={styles.statLabel}>{t ? t('aiAssistant.volume', 'Volume') : 'Volume'}</span>
+                            <span className={styles.statValue}>{volume}</span>
+                        </div>
+                    )}
+                </div>
             </div>
 
             <div className={styles.statGroup}>
@@ -145,19 +147,21 @@ export const InstrumentOverviewStrip = React.memo(function InstrumentOverviewStr
                     </span>
                 )}
 
-                {momentum && (
-                    <div className={styles.statItem}>
-                        <span className={styles.statLabel}>{t ? t('aiAssistant.momentum', 'Momentum') : 'Momentum'}</span>
-                        <span className={styles.statValue}>{momentum}</span>
-                    </div>
-                )}
+                <div className={styles.statMetrics}>
+                    {momentum && (
+                        <div className={styles.statItem}>
+                            <span className={styles.statLabel}>{t ? t('aiAssistant.momentum', 'Momentum') : 'Momentum'}</span>
+                            <span className={styles.statValue}>{momentum}</span>
+                        </div>
+                    )}
 
-                {strength && (
-                    <div className={styles.statItem}>
-                        <span className={styles.statLabel}>{t ? t('aiAssistant.strength', 'Strength') : 'Strength'}</span>
-                        <span className={styles.statValue}>{strength}</span>
-                    </div>
-                )}
+                    {strength && (
+                        <div className={styles.statItem}>
+                            <span className={styles.statLabel}>{t ? t('aiAssistant.strength', 'Strength') : 'Strength'}</span>
+                            <span className={styles.statValue}>{strength}</span>
+                        </div>
+                    )}
+                </div>
             </div>
         </div>
     );

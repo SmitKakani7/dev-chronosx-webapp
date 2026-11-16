@@ -16,8 +16,6 @@ export function stripEmojis(str) {
   if (!str || typeof str !== 'string') return str || '';
   return str
     .replace(/[\p{Extended_Pictographic}\uFE0E\uFE0F]/gu, '')
-    .replace(/\*\*\s+/g, '**')
-    .replace(/\s+\*\*/g, '**')
     .replace(/[ \t]{2,}/g, ' ');
 }
 

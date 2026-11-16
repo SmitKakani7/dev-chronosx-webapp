@@ -280,12 +280,56 @@
 :global([data-theme='light']),
 :global(.light),
 :global(.pdfExportLight) {
+    .tradeSetupCard,
     .tradeSignalSetupCard {
         background: #FFFFFF;
         border-color: rgba(15, 23, 42, 0.12);
 
+        .tradeSetupHeader {
+            border-bottom-color: rgba(15, 23, 42, 0.08);
+        }
+
+        .rrBadge {
+            .rrLabel {
+                color: #64748B;
+            }
+            .rrValue {
+                color: #0F172A;
+            }
+        }
+
         .cardHeaderRow h3 {
             color: #0F172A;
+        }
+
+        .setupBox {
+            background: #F8FAFC;
+            border-color: rgba(15, 23, 42, 0.08);
+
+            .boxTitleRow {
+                color: #64748B;
+            }
+
+            .boxPrimaryValue {
+                color: #0F172A;
+            }
+
+            .boxSubInfo {
+                color: #64748B;
+            }
+
+            &.slBox {
+                background: rgba(239, 68, 68, 0.05);
+                border-color: rgba(239, 68, 68, 0.2);
+
+                .slPrimaryValue {
+                    color: #DC2626;
+                }
+
+                .slReasonInfo {
+                    color: #DC2626;
+                }
+            }
         }
 
         .entryBox {
@@ -321,18 +365,37 @@
         .tpSection {
             background: #F8FAFC;
             border-color: rgba(15, 23, 42, 0.1);
+
+            .tpSectionHeader {
+                color: #047857;
+
+                .tpHintBadge {
+                    color: #64748B;
+                }
+            }
         }
 
         .tpPillCard {
             background: #FFFFFF;
-            border-color: rgba(16, 185, 129, 0.25);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 
             .tpPillTop {
-                color: #64748B;
+                color: #475569;
+
+                span {
+                    color: #475569;
+                    font-weight: 600;
+                }
+
+                .tpIcon {
+                    color: #10B981;
+                }
             }
 
             .tpPillVal {
-                color: #047857;
+                color: #0F172A;
+                font-weight: 800;
             }
         }
 
