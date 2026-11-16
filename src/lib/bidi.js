@@ -69,7 +69,75 @@ export function getBidiProps(text, extraClass = '') {
 /**
  * Standard ReactMarkdown custom components to enforce dir="auto" and bidi-auto on rendered blocks.
  */
+const BULLISH_KEYWORD_REGEX = /\b(bullish|strong buy|buy|long|call)\b/i;
+const BEARISH_KEYWORD_REGEX = /\b(bearish|strong sell|sell|short|put)\b/i;
+const WARNING_KEYWORD_REGEX = /\b(do not|not recommend|avoid|warning)\b/i;
+
+function renderStyledContent(text) {
+    if (typeof text !== 'string') return text;
+    const trimmed = text.trim();
+    const words = trimmed.split(/\s+/);
+    const lower = trimmed.toLowerCase();
+
+    // 1. Invalidation / warning check (e.g. "DO NOT SELL")
+    if (WARNING_KEYWORD_REGEX.test(lower)) {
+        return React.createElement('span', { className: 'signalWarningText', style: { color: '#F59E0B', fontWeight: 700 } }, text);
+    }
+
+    // 2. Short phrase (<= 3 words) matching bullish (e.g. "Bullish", "Bullish Alignment", "Bullish Momentum", "BUY")
+    if (words.length <= 3 && BULLISH_KEYWORD_REGEX.test(lower)) {
+        return React.createElement('span', { className: 'signalBullishText', style: { color: '#10B981', fontWeight: 700 } }, text);
+    }
+
+    // 3. Short phrase (<= 3 words) matching bearish (e.g. "Bearish", "Bearish Alignment", "Bearish Momentum", "SELL")
+    if (words.length <= 3 && BEARISH_KEYWORD_REGEX.test(lower)) {
+        return React.createElement('span', { className: 'signalBearishText', style: { color: '#EF4444', fontWeight: 700 } }, text);
+    }
+
+    // 4. Longer phrase: highlight individual directional keywords inside the bold block
+    const parts = text.split(/(\b(?:bullish|bearish|strong buy|strong sell|buy|sell|long|short)\b)/gi);
+    if (parts.length > 1) {
+        return parts.map((part, i) => {
+            if (BULLISH_KEYWORD_REGEX.test(part)) {
+                return React.createElement('span', { key: i, className: 'signalBullishText', style: { color: '#10B981', fontWeight: 800 } }, part);
+            }
+            if (BEARISH_KEYWORD_REGEX.test(part)) {
+                return React.createElement('span', { key: i, className: 'signalBearishText', style: { color: '#EF4444', fontWeight: 800 } }, part);
+            }
+            return part;
+        });
+    }
+
+    return text;
+}
+
 export const bidiMarkdownComponents = {
+    strong: ({ node, children, className = '', ...props }) => {
+        let styledChildren = children;
+        if (typeof children === 'string') {
+            styledChildren = renderStyledContent(children);
+        } else if (Array.isArray(children)) {
+            styledChildren = children.map((c, idx) => (typeof c === 'string' ? renderStyledContent(c) : c));
+        }
+        return React.createElement(
+            'strong',
+            { className: `bidi-auto ${className}`.trim(), ...props },
+            styledChildren
+        );
+    },
+    b: ({ node, children, className = '', ...props }) => {
+        let styledChildren = children;
+        if (typeof children === 'string') {
+            styledChildren = renderStyledContent(children);
+        } else if (Array.isArray(children)) {
+            styledChildren = children.map((c, idx) => (typeof c === 'string' ? renderStyledContent(c) : c));
+        }
+        return React.createElement(
+            'b',
+            { className: `bidi-auto ${className}`.trim(), ...props },
+            styledChildren
+        );
+    },
     p: ({ children, ...props }) => (
         <p dir="auto" className="bidi-auto" {...props}>
             {children}

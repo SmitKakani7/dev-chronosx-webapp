@@ -231,6 +231,39 @@
                 h1, h2, h3, h4, h5, h6,
                 strong, b, [style*="font-weight"], [style*="bold"], [style*="uppercase"] {
                     color: #0f172a !important;
+
+                    &.signalBullishText,
+                    .signalBullishText {
+                        color: #059669 !important;
+                        font-weight: 700;
+                    }
+
+                    &.signalBearishText,
+                    .signalBearishText {
+                        color: #DC2626 !important;
+                        font-weight: 700;
+                    }
+
+                    &.signalWarningText,
+                    .signalWarningText {
+                        color: #D97706 !important;
+                        font-weight: 700;
+                    }
+                }
+
+                .signalBullishText {
+                    color: #059669 !important;
+                    font-weight: 700;
+                }
+
+                .signalBearishText {
+                    color: #DC2626 !important;
+                    font-weight: 700;
+                }
+
+                .signalWarningText {
+                    color: #D97706 !important;
+                    font-weight: 700;
                 }
 
                 :global(div)[style*="background"],

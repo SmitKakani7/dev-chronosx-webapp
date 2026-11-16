@@ -38,7 +38,7 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
         }
     }
 
-    const safeImageWarning = imageWarning ? stripEmojis(imageWarning.replace(/^[⚠️\s*]+/, '')) : '';
+    const safeImageWarning = imageWarning ? stripEmojis(imageWarning.replace(/^[\s*]+/, '')) : '';
 
     // If cleanSummary is identical to overall_summary, suppress duplicate box
     if (cleanSummary && sections?.overall_summary && cleanSummary.trim() === sections.overall_summary.trim()) {
@@ -545,7 +545,7 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                     </span>
                     <div className={styles.chatMarkdown}>
                         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
-                            {disclaimerHeader.replace(/^[>⚠️\s*]+/, '').replace(/^⚠️\s*/, '')}
+                            {disclaimerHeader.replace(/^[>\s*]+/, '').replace(/^\s*/, '')}
                         </ReactMarkdown>
                     </div>
                 </div>
@@ -553,7 +553,7 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
 
             {safeImageWarning && !disclaimerHeader && (
                 <div className={styles.visionWarningCard}>
-                    <span className={styles.visionWarningIcon}>
+                    <span className={styles.visionWningIcon}>
                         <WarningIcon size={16} />
                     </span>
                     <span>{safeImageWarning}</span>
@@ -608,9 +608,9 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                                     {/* STATUS BADGES FOR OVERALL TREND IN HEADER */}
                                     {key === "overall_trend" && sectionData.trend_type && (
                                         <div className={styles.visionTrendBadges}>
-                                            <Badge 
-                                                text={sectionData.trend_type} 
-                                                color={String(sectionData.trend_type).toLowerCase().includes('bull') ? 'green' : String(sectionData.trend_type).toLowerCase().includes('bear') || String(sectionData.trend_type).toLowerCase().includes('down') ? 'red' : 'amber'} 
+                                            <Badge
+                                                text={sectionData.trend_type}
+                                                color={String(sectionData.trend_type).toLowerCase().includes('bull') ? 'green' : String(sectionData.trend_type).toLowerCase().includes('bear') || String(sectionData.trend_type).toLowerCase().includes('down') ? 'red' : 'amber'}
                                             />
                                             {sectionData.trend_strength && (
                                                 <Badge text={`Strength: ${sectionData.trend_strength}`} color="slate" />
@@ -640,10 +640,10 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
 
             {/* OPTIONAL DISCLAIMER FOOTER */}
             {disclaimerFooter && (
-                <div className={styles.visionOverviewCard} style={{ opacity: 0.85, fontSize: '11.5px', fontStyle: 'italic' }}>
+                <div className={styles.visionOverviewCar style={{ opacity: 0.85, fontSize: '11.5px', fontStyle: 'italic' }}>
                     <div className={styles.chatMarkdown}>
                         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
-                            {disclaimerFooter.replace(/^⚠️\s*/, '')}
+                            {disclaimerFooter.replace(/^\s*/, '')}
                         </ReactMarkdown>
                     </div>
                 </div>

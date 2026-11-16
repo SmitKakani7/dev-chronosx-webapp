@@ -91,7 +91,7 @@ export const calculateSupportResistance = (candles) => {
 export function pseudoRandom(seed) {
     let s = seed % 2147483647;
     if (s <= 0) s += 2147483646;
-    return function() {
+    return function () {
         s = (s * 16807) % 2147483647;
         return (s - 1) / 2147483646;
     };
@@ -119,7 +119,7 @@ export const generateMockCandles = (symbol = 'XAUUSD', count = 40) => {
 
     const rand = pseudoRandom(getSymbolSeed(cleanSym));
     const base = cleanSym.includes('BTC') ? 92000 : (cleanSym.includes('XAU') || cleanSym.includes('GOLD')) ? 4165 : cleanSym.includes('JPY') ? 154.5 : 1.085;
-    
+
     // Stable reference timestamp so candle dates on X-axis do not drift or change
     const baseTime = Math.floor(Date.now() / 1000) - count * 3600;
     const candles = [];
@@ -171,8 +171,8 @@ export const InlineCandlestickWidget = React.memo(function InlineCandlestickWidg
             const timeObj = d.timestamp
                 ? new Date(d.timestamp)
                 : d.time
-                ? (typeof d.time === 'number' ? new Date(d.time > 1e11 ? d.time : d.time * 1000) : new Date(d.time))
-                : new Date();
+                    ? (typeof d.time === 'number' ? new Date(d.time > 1e11 ? d.time : d.time * 1000) : new Date(d.time))
+                    : new Date();
 
             const isValidTime = !isNaN(timeObj.getTime());
             const day = isValidTime ? String(timeObj.getDate()).padStart(2, '0') : '';
@@ -256,8 +256,8 @@ export const InlineCandlestickWidget = React.memo(function InlineCandlestickWidg
                     formatter: (val) => (typeof val === 'number' ? val.toFixed(val > 100 ? 2 : 4) : val)
                 }
             },
-            grid: { 
-                borderColor: isDark ? 'rgba(24, 201, 139, 0.15)' : 'rgba(226, 232, 240, 0.9)', 
+            grid: {
+                borderColor: isDark ? 'rgba(24, 201, 139, 0.15)' : 'rgba(226, 232, 240, 0.9)',
                 strokeDashArray: 4,
                 padding: {
                     right: 65,
@@ -385,12 +385,17 @@ export function normalizeMarkdownParagraphs(text = '') {
     let raw = normalizeWidgetTags(String(text));
     raw = normalizeFiguresAndTables(raw);
 
-    // Strip all emoji characters (e.g. ⚠️, 📈, etc.) from markdown text
-    raw = raw
-        .replace(/[\p{Extended_Pictographic}\uFE0E\uFE0F]/gu, '')
-        .replace(/\*\*\s+/g, '**')
-        .replace(/\s+\*\*/g, '**')
-        .replace(/[ \t]{2,}/g, ' ');
+    // Strip all emoji characters (e.g. , , etc.) from markdown text
+    raw = raw.replace(/[\p{Extended_Pictographic}\uFE0E\uFE0F]/gu, '');
+
+    // Normalize spacing around bold markdown delimiters without smashing words together
+    // 1. If preceded by a word character (e.g. "is**Bearish**"), insert space before bold
+    raw = raw.replace(/([a-zA-Z0-9])\*\*([^\*\n]+?)\*\*/g, '$1 **$2**');
+    // 2. If immediately followed by a word character (e.g. "**Bearish**trend"), insert space after bold
+    raw = raw.replace(/\*\*([^\*\n]+?)\*\*([a-zA-Z0-9])/g, '**$1** $2');
+    // 3. Trim internal whitespace inside bold tags (e.g. "** Bearish **" -> "**Bearish**")
+    raw = raw.replace(/\*\*\s*([^\*\n]+?)\s*\*\*/g, '**$1**');
+    raw = raw.replace(/[ \t]{2,}/g, ' ');
 
     // 1. Normalize 3+ asterisks to standard bold **
     raw = raw.replace(/\*{3,}/g, '**');
@@ -411,7 +416,15 @@ export function normalizeMarkdownParagraphs(text = '') {
     // 5. Standalone bias metrics onto clean bullets
     raw = raw.replace(/(?:^|\n|[.:!]\s*)\s*[-*•]?\s*\*+\s*(Intraday(?:\s*\([^)]+\))?|Swing(?:\s*\([^)]+\))?|Conviction|Forecast Horizon|Target Level|Stop Loss|Invalidation|Risk\/Reward):?\s*\*+/gi, '\n- **$1:** ');
 
-    // 6. Clean lone single asterisks (*) anywhere in the text (like "*Trade Thesis: XAUUSD*" or "*Final Bias:")
+    // 6. Split squished bullet items that were collapsed onto a single line (e.g. "Level 1. -Level 2. -Level 3")
+    raw = raw.replace(/([.!?])\s*[-*•]([A-Za-z0-9*])/g, '$1\n\n- $2');
+    raw = raw.replace(/([.!?])\s+([*•-]|\d+\.)\s+(\*\*[^*\n]+\*\*|[A-Za-z])/g, '$1\n\n$2 $3');
+    raw = raw.replace(/(^|\n)-([A-Za-z0-9*])/g, '$1- $2');
+
+    // 7. Remove double colons (e.g. ": :" or ":  :")
+    raw = raw.replace(/:\s*:\s*/g, ': ');
+
+    // 8. Clean lone single asterisks (*) anywhere in the text (like "*Trade Thesis: XAUUSD*" or "*Final Bias:")
     raw = raw.replace(/(?<!\*)\*(?!\*)/g, '');
 
     const rawLines = raw.split('\n');
@@ -455,15 +468,17 @@ export function normalizeMarkdownParagraphs(text = '') {
             if (boldKeyColonMatch) {
                 const prefix = boldKeyColonMatch[1].replace(/[*•]/g, '-');
                 const key = boldKeyColonMatch[2].trim();
-                const val = boldKeyColonMatch[4].trim();
+                const rawVal = boldKeyColonMatch[4] || '';
+                const val = rawVal.replace(/^[:\s-]+/, '').trim();
                 cleanedSub = `${prefix}**${key}:** ${val}`;
             } else {
-                // Case 2: Plain unbolded key with colon e.g. "- Momentum: **1H ADX**..."
-                const plainKeyMatch = cleanedSub.match(/^([ \t]*[-*•]\s*)([A-Za-z0-9\s()/-]{2,35}):\s+(.*)$/);
+                // Case 2: Plain unbolded key with colon e.g. "- Momentum: **1H ADX**..." or "- Technical Analysis: Pivots..."
+                const plainKeyMatch = cleanedSub.match(/^([ \t]*[-*•]\s*)([A-Za-z0-9\s()&/-]{2,40}):\s+(.*)$/);
                 if (plainKeyMatch) {
                     const prefix = plainKeyMatch[1].replace(/[*•]/g, '-');
                     const key = plainKeyMatch[2].trim();
-                    const val = plainKeyMatch[3].trim();
+                    const rawVal = plainKeyMatch[3] || '';
+                    const val = rawVal.replace(/^[:\s-]+/, '').trim();
                     cleanedSub = `${prefix}**${key}:** ${val}`;
                 }
             }
@@ -541,9 +556,9 @@ export function adaptHtmlTheme(rawText = '', isDark = true) {
 }
 
 // ─── 3. Main Widget-Aware Markdown Renderer ───────────────────────────────────
-const RenderMarkdownWithWidgets = React.memo(function RenderMarkdownWithWidgets({ 
-    content = '', 
-    visualData = null, 
+const RenderMarkdownWithWidgets = React.memo(function RenderMarkdownWithWidgets({
+    content = '',
+    visualData = null,
     defaultSymbol = 'XAUUSD',
     isStreaming = false,
     onComplete,

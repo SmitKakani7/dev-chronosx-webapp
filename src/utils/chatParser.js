@@ -10,7 +10,7 @@
 import { formatTechnicalProse, isTechnicalJsonPayload } from './formatTechnicalProse.js';
 
 /**
- * Strips emoji symbols (e.g. ⚠️, 📈, 🚀) and normalizes surrounding spaces and bold markers.
+ * Strips emoji symbols (e.g. , , 🚀) and normalizes surrounding spaces and bold markers.
  */
 export function stripEmojis(str) {
   if (!str || typeof str !== 'string') return str || '';
@@ -42,20 +42,20 @@ export function parseChatMessage(rawText, fullReport) {
   const sourceText = typeof rawText === 'string' ? rawText : (rawText ? JSON.stringify(rawText) : '');
   const reportText = typeof fullReport === 'string' ? fullReport : (fullReport ? JSON.stringify(fullReport) : '');
 
-  // 1. Extract Disclaimer Header if present (e.g. "> ⚠️ **Disclaimer: ...**\n\n")
-  const headerMatch = sourceText.match(/^(>\s*⚠️[\s\S]*?\n\n)/i) ||
-                      sourceText.match(/^(>\s*\[!WARNING\][\s\S]*?\n\n)/i) ||
-                      sourceText.match(/^(\*\*⚠️[^\n]*\*\*[\s\S]*?\n\n)/i) ||
-                      sourceText.match(/^(>\s*\*\*Disclaimer:[\s\S]*?\n\n)/i);
+  // 1. Extract Disclaimer Header if present (e.g">  **Disclaimer: ...**\n\n")
+  const headerMatch = sourceText.match(/^(>\s*[\s\S]*?\n\n)/i) ||
+    sourceText.match(/^(>\s*\[!WARNING\][\s\S]*?\n\n)/i) ||
+    sourceText.match(/^(\*\*[^\n]*\*\*[\s\S]*?\n\n)/i) ||
+    sourceText.match(/^(>\s*\*\*Disclaimer:[\s\S]*?\n\n)/i);
   if (headerMatch) {
     result.disclaimerHeader = stripEmojis(headerMatch[1].trim());
   }
 
   // 2. Extract Disclaimer Footer if present (e.g. "\n\n***Disclaimer: ...***")
   const footerMatch = sourceText.match(/(\n\n\*\*\*Disclaimer:[\s\S]*?\*?)$/i) ||
-                      sourceText.match(/(\n\n\*\*Disclaimer:[\s\S]*?\*?)$/i) ||
-                      sourceText.match(/(\n\n>\s*⚠️[\s\S]*?)$/i) ||
-                      sourceText.match(/(\n\n>\s*\*\*Disclaimer:[\s\S]*?)$/i);
+    sourceText.match(/(\n\n\*\*Disclaimer:[\s\S]*?\*?)$/i) ||
+    sourceText.match(/(\n\n>\s*[\s\S]*?)$/i) ||
+    sourceText.match(/(\n\n>\s*\*\*Disclaimer:[\s\S]*?)$/i);
   if (footerMatch) {
     result.disclaimerFooter = stripEmojis(footerMatch[1].trim());
   }
@@ -82,7 +82,7 @@ export function parseChatMessage(rawText, fullReport) {
     if (jsonMatchSource) {
       try {
         result.jsonData = JSON.parse(jsonMatchSource[0]);
-      } catch (_) {}
+      } catch (_) { }
     }
   }
 
@@ -116,7 +116,7 @@ export function parseChatMessage(rawText, fullReport) {
       if (isTechnicalJsonPayload(parsedObj)) {
         cleanText = stripEmojis(formatTechnicalProse(parsedObj));
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   // If cleanText was completely wiped but sourceText had content (and not raw JSON envelope)

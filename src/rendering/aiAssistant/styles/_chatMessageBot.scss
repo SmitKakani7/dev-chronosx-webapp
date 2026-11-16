@@ -460,6 +460,39 @@
                     b {
                         color: #FFFFFF;
                         font-weight: 700;
+
+                        &.signalBullishText,
+                        .signalBullishText {
+                            color: #10B981 !important;
+                            font-weight: 700;
+                        }
+
+                        &.signalBearishText,
+                        .signalBearishText {
+                            color: #EF4444 !important;
+                            font-weight: 700;
+                        }
+
+                        &.signalWarningText,
+                        .signalWarningText {
+                            color: #F59E0B !important;
+                            font-weight: 700;
+                        }
+                    }
+
+                    .signalBullishText {
+                        color: #10B981 !important;
+                        font-weight: 700;
+                    }
+
+                    .signalBearishText {
+                        color: #EF4444 !important;
+                        font-weight: 700;
+                    }
+
+                    .signalWarningText {
+                        color: #F59E0B !important;
+                        font-weight: 700;
                     }
 
                     code {
