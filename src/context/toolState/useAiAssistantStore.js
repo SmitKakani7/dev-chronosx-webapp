@@ -46,6 +46,37 @@ function extractChatId(raw) {
     return null;
 }
 
+export const detectExplicitTargetPair = (text, allPairs = ALL_PAIRS) => {
+    if (!text || typeof text !== 'string') return null;
+    const cleanText = text.trim();
+    if (!cleanText) return null;
+
+    // 1. Explicit CTA clarification buttons: e.g. "Analyze GBPUSD (Requested)", "Analyze XAUUSD (Active)"
+    const ctaMatch = cleanText.match(/([A-Za-z0-9/]+)\s*\((?:Requested|Active|Selected)\)/i);
+    if (ctaMatch) {
+        const candidate = ctaMatch[1].replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+        const matched = allPairs.find(p => p.replace(/[^A-Za-z0-9]/g, '').toUpperCase() === candidate);
+        if (matched && matched !== 'No Pair') return matched;
+    }
+
+    // 2. Explicit Analyze commands: e.g. "Analyze GBPUSD", "Analyze Gold (XAUUSD)", "Analyze EUR/USD"
+    const analyzeMatch = cleanText.match(/^Analyze\s+(?:[A-Za-z]+\s+)?\(?([A-Za-z0-9/]+)\)?/i);
+    if (analyzeMatch) {
+        const candidate = analyzeMatch[1].replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+        const matched = allPairs.find(p => p.replace(/[^A-Za-z0-9]/g, '').toUpperCase() === candidate);
+        if (matched && matched !== 'No Pair') return matched;
+    }
+
+    // 3. Standalone pair ticker command: e.g. "GBPUSD" or "GBP/USD"
+    const standaloneCandidate = cleanText.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    if (['XAUUSD', 'EURUSD', 'GBPUSD', 'GBPJPY', 'EURJPY', 'USDCAD'].includes(standaloneCandidate)) {
+        const matched = allPairs.find(p => p.replace(/[^A-Za-z0-9]/g, '').toUpperCase() === standaloneCandidate);
+        if (matched && matched !== 'No Pair') return matched;
+    }
+
+    return null;
+};
+
 export function useCreateAiAssistantStore() {
     const [userId, setUserId] = useState(null);
     const [chatHistory, setChatHistory] = useState([]);
@@ -391,7 +422,15 @@ export function useCreateAiAssistantStore() {
                     ? (nextItem.cleanPair || selectedPair)
                     : (assistantMsg.detected_pair || nextItem.cleanPair || selectedPair);
 
-                return [...prev, {
+                // If not clarification, sync previous user message badge to match analyzed pair
+                const updatedPrev = prev.map(m => {
+                    if (m.id === nextItem.msgId && !isClarificationType && (assistantMsg.detected_pair || msgPair)) {
+                        return { ...m, pair: assistantMsg.detected_pair || msgPair };
+                    }
+                    return m;
+                });
+
+                return [...updatedPrev, {
                     ...assistantMsg,
                     pair: msgPair,
                     user_prompt: nextItem.userMsgText,
@@ -400,7 +439,7 @@ export function useCreateAiAssistantStore() {
             });
 
             // If assistant analyzed a confirmed valid pair, update active selectedPair to keep UI & chart in sync
-            const detectedP = assistantMsg?.detected_pair;
+            const detectedP = assistantMsg?.detected_pair || (Array.isArray(assistantMsg?.symbols) && assistantMsg.symbols[0]) || assistantMsg?.widgets?.forex_pair_overview?.symbol;
             const isClarif = ['pair_mismatch_clarification', 'pair_clarification', 'unsupported_pair', 'trade_decision_clarification'].includes(assistantMsg?.query_type);
             if (
                 detectedP &&
@@ -485,8 +524,15 @@ export function useCreateAiAssistantStore() {
 
         if (!text && !activeAttachment && !currentMode) return;
 
-        const isNoPair = !selectedPair || selectedPair === 'No Pair' || selectedPair === 'NO_PAIR' || String(selectedPair).toLowerCase().includes('no pair') || String(selectedPair).toLowerCase() === 'none';
-        const cleanPair = isNoPair ? null : (normalizeSymbol(selectedPair) || null);
+        let activeSelectedPair = selectedPair;
+        const explicitTarget = detectExplicitTargetPair(text);
+        if (explicitTarget && explicitTarget !== selectedPair) {
+            activeSelectedPair = explicitTarget;
+            setSelectedPair(explicitTarget);
+        }
+
+        const isNoPair = !activeSelectedPair || activeSelectedPair === 'No Pair' || activeSelectedPair === 'NO_PAIR' || String(activeSelectedPair).toLowerCase().includes('no pair') || String(activeSelectedPair).toLowerCase() === 'none';
+        const cleanPair = isNoPair ? null : (normalizeSymbol(activeSelectedPair) || null);
         const sym = cleanPair || 'the market';
 
         let userMsgText = text;

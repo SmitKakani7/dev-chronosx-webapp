@@ -55,6 +55,7 @@ export function parseChatMessage(rawText, fullReport) {
   if (headerMatch) {
     const rawH = headerMatch[1] || headerMatch[0];
     let cleanH = stripEmojis(rawH).replace(/^\s*\d+\.\s*/, '').replace(/^[>\s]+/, '').trim();
+    cleanH = cleanH.replace(/^[^a-zA-Z0-9*#>]+\s*/, '');
     cleanH = cleanH.replace(/^\*(?!\*)/, '').replace(/(?<!\*)\*$/, '').trim();
     cleanH = cleanH.replace(/^(Risk Notice|Disclaimer):?\s*/i, '**$1:** ');
     result.disclaimerHeader = cleanH;

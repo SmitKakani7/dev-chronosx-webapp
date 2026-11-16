@@ -116,6 +116,16 @@ export const parseAssistantResponse = (raw) => {
         if (!query_type) query_type = parsed.jsonData.query_type || parsed.jsonData.queryType;
     }
 
+    if (!detected_pair) {
+        if (Array.isArray(symbols) && symbols.length > 0 && typeof symbols[0] === 'string') {
+            detected_pair = symbols[0];
+        } else if (widgets?.forex_pair_overview?.symbol) {
+            detected_pair = widgets.forex_pair_overview.symbol;
+        } else if (technical_analysis?.symbol) {
+            detected_pair = technical_analysis.symbol;
+        }
+    }
+
     // Check if payload itself is the chart report object
     if (payload && typeof payload === 'object' && !chart_sections && (payload.overall_trend || payload.market_structure || payload.support_and_resistance || payload.supply_and_demand_zones || payload.trader_actionable_zones)) {
         chart_sections = payload;
