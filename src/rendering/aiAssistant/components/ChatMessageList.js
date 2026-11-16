@@ -354,7 +354,14 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                     </span>
                                                     <div className={styles.chatMarkdown}>
                                                         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
-                                                            {disclaimerHeader.replace(/^[>\s*]+/, '').replace(/^\s*/, '')}
+                                                            {(() => {
+                                                                let cleanH = (disclaimerHeader || '').replace(/^[>\s]+/, '').trim();
+                                                                cleanH = cleanH.replace(/^\*(?!\*)/, '').replace(/(?<!\*)\*$/, '').trim();
+                                                                if (!cleanH.startsWith('**') && /^(Risk Notice|Disclaimer):/i.test(cleanH)) {
+                                                                    cleanH = cleanH.replace(/^(Risk Notice|Disclaimer):/i, '**$1:**');
+                                                                }
+                                                                return cleanH;
+                                                            })()}
                                                         </ReactMarkdown>
                                                     </div>
                                                 </div>

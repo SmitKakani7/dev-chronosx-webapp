@@ -47,7 +47,12 @@ export function parseChatMessage(rawText, fullReport) {
     sourceText.match(/^(?:(?:\d+\.\s*)?>\s*\*\*Disclaimer:[\s\S]*?\n\n)/i);
   if (headerMatch) {
     const rawH = headerMatch[1] || headerMatch[0];
-    result.disclaimerHeader = stripEmojis(rawH.replace(/^\s*\d+\.\s*/, '').trim());
+    let cleanH = rawH.replace(/^\s*\d+\.\s*/, '').replace(/^[>\s]+/, '').trim();
+    cleanH = cleanH.replace(/^\*(?!\*)/, '').replace(/(?<!\*)\*$/, '').trim();
+    if (!cleanH.startsWith('**') && /^(Risk Notice|Disclaimer):/i.test(cleanH)) {
+      cleanH = cleanH.replace(/^(Risk Notice|Disclaimer):/i, '**$1:**');
+    }
+    result.disclaimerHeader = stripEmojis(cleanH);
   }
 
   // 2. Extract Disclaimer Footer if present (e.g. "\n\n***Disclaimer: ...***")
