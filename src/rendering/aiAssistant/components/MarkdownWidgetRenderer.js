@@ -417,9 +417,10 @@ export function normalizeMarkdownParagraphs(text = '') {
     raw = raw.replace(/(?:^|\n|[.:!]\s*)\s*[-*•]?\s*\*+\s*(Intraday(?:\s*\([^)]+\))?|Swing(?:\s*\([^)]+\))?|Conviction|Forecast Horizon|Target Level|Stop Loss|Invalidation|Risk\/Reward):?\s*\*+/gi, '\n- **$1:** ');
 
     // 6. Split squished bullet items that were collapsed onto a single line (e.g. "Level 1. -Level 2. -Level 3")
-    raw = raw.replace(/([.!?])\s*[-*•]([A-Za-z0-9*])/g, '$1\n\n- $2');
-    raw = raw.replace(/([.!?])\s+([*•-]|\d+\.)\s+(\*\*[^*\n]+\*\*|[A-Za-z])/g, '$1\n\n$2 $3');
-    raw = raw.replace(/(^|\n)-([A-Za-z0-9*])/g, '$1- $2');
+    // Match only literal dashes or bullet symbols (NEVER bold asterisks *)
+    raw = raw.replace(/([.!?])\s*[-•]\s*([A-Za-z0-9])/g, '$1\n\n- $2');
+    raw = raw.replace(/([.!?])\s+([•-]|\d+\.)\s+(\*\*[^*\n]+\*\*|[A-Za-z])/g, '$1\n\n$2 $3');
+    raw = raw.replace(/(^|\n)-([A-Za-z0-9])/g, '$1- $2');
 
     // 7. Remove double colons (e.g. ": :" or ":  :")
     raw = raw.replace(/:\s*:\s*/g, ': ');

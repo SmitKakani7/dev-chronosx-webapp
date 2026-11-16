@@ -43,12 +43,13 @@ export function parseChatMessage(rawText, fullReport) {
   const reportText = typeof fullReport === 'string' ? fullReport : (fullReport ? JSON.stringify(fullReport) : '');
 
   // 1. Extract Disclaimer Header if present (e.g">  **Disclaimer: ...**\n\n")
-  const headerMatch = sourceText.match(/^(>\s*[\s\S]*?\n\n)/i) ||
-    sourceText.match(/^(>\s*\[!WARNING\][\s\S]*?\n\n)/i) ||
+  const headerMatch = sourceText.match(/^(?:(?:\d+\.\s*)?>\s*[\s\S]*?\n\n)/i) ||
+    sourceText.match(/^(?:(?:\d+\.\s*)?>\s*\[!WARNING\][\s\S]*?\n\n)/i) ||
     sourceText.match(/^(\*\*[^\n]*\*\*[\s\S]*?\n\n)/i) ||
-    sourceText.match(/^(>\s*\*\*Disclaimer:[\s\S]*?\n\n)/i);
+    sourceText.match(/^(?:(?:\d+\.\s*)?>\s*\*\*Disclaimer:[\s\S]*?\n\n)/i);
   if (headerMatch) {
-    result.disclaimerHeader = stripEmojis(headerMatch[1].trim());
+    const rawH = headerMatch[1] || headerMatch[0];
+    result.disclaimerHeader = stripEmojis(rawH.replace(/^\s*\d+\.\s*/, '').trim());
   }
 
   // 2. Extract Disclaimer Footer if present (e.g. "\n\n***Disclaimer: ...***")
@@ -57,7 +58,8 @@ export function parseChatMessage(rawText, fullReport) {
     sourceText.match(/(\n\n>\s*[\s\S]*?)$/i) ||
     sourceText.match(/(\n\n>\s*\*\*Disclaimer:[\s\S]*?)$/i);
   if (footerMatch) {
-    result.disclaimerFooter = stripEmojis(footerMatch[1].trim());
+    const rawF = footerMatch[1] || footerMatch[0];
+    result.disclaimerFooter = stripEmojis(rawF.trim());
   }
 
   // 3. Try to extract JSON object from fullReport or sourceText
@@ -88,11 +90,11 @@ export function parseChatMessage(rawText, fullReport) {
 
   // 4. Extract Fallback Prose Text (Only strip JSON blocks if structured JSON was detected)
   let cleanText = sourceText;
-  if (headerMatch && headerMatch[1]) {
-    cleanText = cleanText.replace(headerMatch[1], '');
+  if (headerMatch) {
+    cleanText = cleanText.replace(headerMatch[0], '');
   }
-  if (footerMatch && footerMatch[1]) {
-    cleanText = cleanText.replace(footerMatch[1], '');
+  if (footerMatch) {
+    cleanText = cleanText.replace(footerMatch[0], '');
   }
 
   if (result.jsonData) {
