@@ -22,6 +22,16 @@ $success: #10b981;
         margin-bottom: 20px;
         flex-wrap: wrap;
 
+        @media (max-width: 768px) {
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 568px) {
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
         .headerInfo {
             display: flex;
             flex-direction: column;
@@ -34,6 +44,14 @@ $success: #10b981;
                 margin: 0;
                 font-family: "Euclid-Bold", sans-serif;
                 letter-spacing: 0.2px;
+
+                @media (max-width: 768px) {
+                    font-size: 17px;
+                }
+
+                @media (max-width: 568px) {
+                    font-size: 15px;
+                }
             }
 
             .featureDesc {
@@ -45,6 +63,14 @@ $success: #10b981;
                 font-family: "Euclid-Regular", sans-serif;
                 text-align: justify;
                 text-justify: inter-word;
+
+                @media (max-width: 768px) {
+                    font-size: 12px;
+                }
+
+                @media (max-width: 568px) {
+                    font-size: 11.5px;
+                }
             }
         }
     }
@@ -135,6 +161,15 @@ $success: #10b981;
             padding: 16px 22px;
         }
 
+        @media (max-width: 768px) {
+            padding: 10px 14px;
+            gap: 8px;
+        }
+
+        @media (max-width: 568px) {
+            padding: 8px 12px;
+        }
+
         h3 {
             display: flex;
             align-items: center;
@@ -147,6 +182,10 @@ $success: #10b981;
 
             @media (min-width: 1400px) {
                 font-size: 16px;
+            }
+
+            @media (max-width: 568px) {
+                font-size: 13px;
             }
 
             svg {
@@ -271,6 +310,16 @@ $success: #10b981;
         @media (min-width: 1400px) {
             padding: 12px 20px;
             gap: 12px;
+        }
+
+        @media (max-width: 768px) {
+            padding: 8px 14px;
+            gap: 8px;
+        }
+
+        @media (max-width: 568px) {
+            padding: 8px 12px;
+            gap: 6px;
         }
     }
 

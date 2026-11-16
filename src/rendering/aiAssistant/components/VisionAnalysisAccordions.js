@@ -17,6 +17,7 @@ import {
     VisionBadge as Badge,
     ACCORDION_SECTIONS
 } from './visionAnalysisUtils';
+import { stripEmojis } from '@/utils/chatParser';
 
 export default function VisionAnalysisAccordions({ chartSections, textSummary, imageWarning, rawReportText, data, disclaimerHeader, disclaimerFooter }) {
     const { t } = useLanguage();
@@ -33,9 +34,11 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
         if (/^\s*\{|\"is_valid_chart\"|\"detected_pair\"|\"overall_trend\"/i.test(cleanSummary)) {
             cleanSummary = '';
         } else {
-            cleanSummary = cleanSummary.replace(/```(?:json)?[\s\S]*?```/gi, '').replace(/\{[\s\S]*/g, '').trim();
+            cleanSummary = stripEmojis(cleanSummary.replace(/```(?:json)?[\s\S]*?```/gi, '').replace(/\{[\s\S]*/g, '').trim());
         }
     }
+
+    const safeImageWarning = imageWarning ? stripEmojis(imageWarning.replace(/^[⚠️\s*]+/, '')) : '';
 
     // If cleanSummary is identical to overall_summary, suppress duplicate box
     if (cleanSummary && sections?.overall_summary && cleanSummary.trim() === sections.overall_summary.trim()) {
@@ -548,12 +551,12 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                 </div>
             )}
 
-            {imageWarning && !disclaimerHeader && (
+            {safeImageWarning && !disclaimerHeader && (
                 <div className={styles.visionWarningCard}>
                     <span className={styles.visionWarningIcon}>
                         <WarningIcon size={16} />
                     </span>
-                    <span>{imageWarning.replace(/^[⚠️\s*]+/, '')}</span>
+                    <span>{safeImageWarning}</span>
                 </div>
             )}
 

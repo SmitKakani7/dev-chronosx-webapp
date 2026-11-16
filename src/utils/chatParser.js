@@ -10,6 +10,18 @@
 import { formatTechnicalProse, isTechnicalJsonPayload } from './formatTechnicalProse.js';
 
 /**
+ * Strips emoji symbols (e.g. ⚠️, 📈, 🚀) and normalizes surrounding spaces and bold markers.
+ */
+export function stripEmojis(str) {
+  if (!str || typeof str !== 'string') return str || '';
+  return str
+    .replace(/[\p{Extended_Pictographic}\uFE0E\uFE0F]/gu, '')
+    .replace(/\*\*\s+/g, '**')
+    .replace(/\s+\*\*/g, '**')
+    .replace(/[ \t]{2,}/g, ' ');
+}
+
+/**
  * Parses raw chat message text and extracts disclaimer header, footer,
  * embedded JSON analysis report, and clean fallback text.
  * 
@@ -36,7 +48,7 @@ export function parseChatMessage(rawText, fullReport) {
                       sourceText.match(/^(\*\*⚠️[^\n]*\*\*[\s\S]*?\n\n)/i) ||
                       sourceText.match(/^(>\s*\*\*Disclaimer:[\s\S]*?\n\n)/i);
   if (headerMatch) {
-    result.disclaimerHeader = headerMatch[1].trim();
+    result.disclaimerHeader = stripEmojis(headerMatch[1].trim());
   }
 
   // 2. Extract Disclaimer Footer if present (e.g. "\n\n***Disclaimer: ...***")
@@ -45,7 +57,7 @@ export function parseChatMessage(rawText, fullReport) {
                       sourceText.match(/(\n\n>\s*⚠️[\s\S]*?)$/i) ||
                       sourceText.match(/(\n\n>\s*\*\*Disclaimer:[\s\S]*?)$/i);
   if (footerMatch) {
-    result.disclaimerFooter = footerMatch[1].trim();
+    result.disclaimerFooter = stripEmojis(footerMatch[1].trim());
   }
 
   // 3. Try to extract JSON object from fullReport or sourceText
@@ -95,24 +107,24 @@ export function parseChatMessage(rawText, fullReport) {
     }
   }
 
-  cleanText = cleanText.trim();
+  cleanText = stripEmojis(cleanText.trim());
 
   // If cleanText is still raw JSON (e.g. indicator dump), format it
   if (cleanText && cleanText.startsWith('{') && cleanText.endsWith('}')) {
     try {
       const parsedObj = JSON.parse(cleanText);
       if (isTechnicalJsonPayload(parsedObj)) {
-        cleanText = formatTechnicalProse(parsedObj);
+        cleanText = stripEmojis(formatTechnicalProse(parsedObj));
       }
     } catch (_) {}
   }
 
   // If cleanText was completely wiped but sourceText had content (and not raw JSON envelope)
   if (!cleanText && sourceText && !/^\s*\{[\s\S]*\}\s*$/.test(sourceText.trim())) {
-    cleanText = sourceText.trim();
+    cleanText = stripEmojis(sourceText.trim());
   }
 
-  result.fallbackText = cleanText;
+  result.fallbackText = stripEmojis(cleanText);
 
   return result;
 }

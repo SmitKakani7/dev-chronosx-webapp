@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { bidiMarkdownComponents } from '@/lib/bidi';
 import { toast } from '@/components/toast';
+import { stripEmojis } from '@/utils/chatParser';
 import {
     TrendingUpIcon,
     TrendingDownIcon,
@@ -28,7 +29,7 @@ export const ExecutiveSummaryCard = React.memo(function ExecutiveSummaryCard({
         return null;
     }
 
-    const cleanText = shortResponse.trim();
+    const cleanText = stripEmojis(shortResponse.trim());
 
     const handleCopy = () => {
         navigator.clipboard.writeText(cleanText);
@@ -466,6 +467,7 @@ export const EconomicCalendarCard = React.memo(function EconomicCalendarCard({
                 </svg>
                 <span>{t ? t('aiAssistant.economicEvents', 'Economic Calendar Events') : 'Economic Calendar Events'}</span>
             </div>
+            <div className={styles.eventsTableWrapper}>
             <table className={styles.eventsTable}>
                 <thead>
                     <tr>
@@ -503,6 +505,7 @@ export const EconomicCalendarCard = React.memo(function EconomicCalendarCard({
                     })}
                 </tbody>
             </table>
+            </div>
         </div>
     );
 });

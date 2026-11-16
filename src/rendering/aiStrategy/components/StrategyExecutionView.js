@@ -10,6 +10,7 @@ import { useStrategyStream, formatDisplayValue } from '../hooks/useStrategyStrea
 import { useTelegramSignal } from '../hooks/useTelegramSignal';
 import NotifyMeButton from './NotifyMeButton';
 import TelegramConnectModal from './TelegramConnectModal';
+import { useTabPermission } from '@/lib/useTabPermission';
 
 // Helper to guarantee a dollar symbol prefix on all price levels
 const ensureDollarPrice = (val, shortPair = '') => {
@@ -49,6 +50,7 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
     const { setupsList, wsStatus, loading, initialLoaded } = useStrategyStream();
 
     // Telegram Notify Me
+    const hasNotifyMePermission = useTabPermission('Notify Me');
     const {
         config: tgConfig,
         status: tgStatus,
@@ -57,6 +59,8 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
         handleToggle, handleDisconnect,
         isSymbolActive, isToggling,
     } = useTelegramSignal();
+
+    const isNotifyMeVisible = hasNotifyMePermission && tgConfig.enabled !== false;
 
     const selectedStrategy = Array.isArray(strategies) ? strategies.find(s => (s.id || s.strategy_id) === selectedStrategyId) : null;
     const finalSetups = setupsList;
@@ -317,26 +321,28 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
                                         </div>
                                     </div>
                                     <div className={styles.cardFooterActions}>
-                                        <NotifyMeButton
-                                            symbol={(item.symbol || meta.short || '').replace('/', '').toUpperCase()}
-                                            strategyId={item.strategy_id || selectedStrategyId || 'ema_pullback'}
-                                            isActive={isSymbolActive(
-                                                (item.symbol || meta.short || '').replace('/', '').toUpperCase(),
-                                                item.strategy_id || selectedStrategyId || 'ema_pullback'
-                                            )}
-                                            isLoading={isToggling(
-                                                (item.symbol || meta.short || '').replace('/', '').toUpperCase(),
-                                                item.strategy_id || selectedStrategyId || 'ema_pullback'
-                                            )}
-                                            onClick={() => handleToggle(
-                                                (item.symbol || meta.short || '').replace('/', '').toUpperCase(),
-                                                item.strategy_id || selectedStrategyId || 'ema_pullback',
-                                                isSymbolActive(
+                                        {isNotifyMeVisible && (
+                                            <NotifyMeButton
+                                                symbol={(item.symbol || meta.short || '').replace('/', '').toUpperCase()}
+                                                strategyId={item.strategy_id || selectedStrategyId || 'ema_pullback'}
+                                                isActive={isSymbolActive(
                                                     (item.symbol || meta.short || '').replace('/', '').toUpperCase(),
                                                     item.strategy_id || selectedStrategyId || 'ema_pullback'
-                                                )
-                                            )}
-                                        />
+                                                )}
+                                                isLoading={isToggling(
+                                                    (item.symbol || meta.short || '').replace('/', '').toUpperCase(),
+                                                    item.strategy_id || selectedStrategyId || 'ema_pullback'
+                                                )}
+                                                onClick={() => handleToggle(
+                                                    (item.symbol || meta.short || '').replace('/', '').toUpperCase(),
+                                                    item.strategy_id || selectedStrategyId || 'ema_pullback',
+                                                    isSymbolActive(
+                                                        (item.symbol || meta.short || '').replace('/', '').toUpperCase(),
+                                                        item.strategy_id || selectedStrategyId || 'ema_pullback'
+                                                    )
+                                                )}
+                                            />
+                                        )}
                                         <button
                                             type="button"
                                             className={styles.viewTradeDetailBtn}

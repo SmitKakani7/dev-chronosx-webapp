@@ -1,4 +1,4 @@
-import { parseChatMessage } from '@/utils/chatParser';
+import { parseChatMessage, stripEmojis } from '@/utils/chatParser';
 import { formatTechnicalProse, isTechnicalJsonPayload } from '@/utils/formatTechnicalProse';
 import { normalizeMarkdownParagraphs } from '../components/MarkdownWidgetRenderer';
 
@@ -24,19 +24,24 @@ export const parseAssistantResponse = (raw) => {
     let rawFullReport = chatItem?.full_report || chatItem?.response?.full_report || envelope?.full_report || null;
 
     if (typeof payload === 'string') {
-        rawText = payload;
+        rawText = stripEmojis(payload);
     } else if (payload && typeof payload === 'object') {
         const shortResp = payload.short_response || payload.shortResponse || envelope?.short_response || envelope?.shortResponse || null;
         const fullRep = payload.full_report || payload.fullReport || envelope?.full_report || envelope?.fullReport || null;
-        rawFullReport = fullRep || rawFullReport;
+        rawFullReport = fullRep ? stripEmojis(fullRep) : rawFullReport;
         rawText = payload.text || payload.response || payload.message || payload.answer || payload.output || shortResp || (!rawFullReport ? payload.full_report : '') || '';
+        rawText = stripEmojis(rawText);
     }
 
     const parsed = parseChatMessage(rawText, rawFullReport);
 
     let short_response = payload?.short_response || payload?.shortResponse || envelope?.short_response || envelope?.shortResponse || null;
+    if (short_response && typeof short_response === 'string') {
+        short_response = stripEmojis(short_response);
+    }
     let shortContent = parsed.fallbackText || rawText || short_response || (typeof payload === 'string' ? payload : (payload?.response || payload?.text || ''));
-    let fullReport = rawFullReport;
+    shortContent = stripEmojis(shortContent);
+    let fullReport = rawFullReport ? stripEmojis(rawFullReport) : null;
 
     let visualData = (payload && typeof payload === 'object') ? (payload.visual_data || payload.visualData || envelope?.visual_data || null) : null;
     let detected_pair = (payload && typeof payload === 'object') ? (payload.detected_pair || payload.detectedPair || envelope?.detected_pair || null) : null;

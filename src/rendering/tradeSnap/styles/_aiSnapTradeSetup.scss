@@ -8,6 +8,17 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+
+    @media (max-width: 768px) {
+        padding: 14px;
+        gap: 12px;
+        border-radius: 12px;
+    }
+
+    @media (max-width: 568px) {
+        padding: 12px;
+        gap: 10px;
+    }
 }
 
 .tradeSetupHeader {
@@ -16,6 +27,13 @@
     align-items: center;
     border-bottom: 1px solid var(--card-border);
     padding-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    @media (max-width: 568px) {
+        padding-bottom: 10px;
+        gap: 8px;
+    }
 }
 
 .actionBadgeWrap {

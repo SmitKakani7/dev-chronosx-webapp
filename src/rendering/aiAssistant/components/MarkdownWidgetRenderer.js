@@ -385,6 +385,13 @@ export function normalizeMarkdownParagraphs(text = '') {
     let raw = normalizeWidgetTags(String(text));
     raw = normalizeFiguresAndTables(raw);
 
+    // Strip all emoji characters (e.g. ⚠️, 📈, etc.) from markdown text
+    raw = raw
+        .replace(/[\p{Extended_Pictographic}\uFE0E\uFE0F]/gu, '')
+        .replace(/\*\*\s+/g, '**')
+        .replace(/\s+\*\*/g, '**')
+        .replace(/[ \t]{2,}/g, ' ');
+
     // 1. Normalize 3+ asterisks to standard bold **
     raw = raw.replace(/\*{3,}/g, '**');
 

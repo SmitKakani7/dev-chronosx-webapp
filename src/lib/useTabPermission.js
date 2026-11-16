@@ -136,6 +136,28 @@ export function checkPermissionInSet(set, tabName) {
     return set.has('notifications') || set.has('notification');
   }
 
+  if (
+    target === 'notify me' ||
+    target === 'notify_me' ||
+    target === 'notifyme' ||
+    target === 'strategy notification' ||
+    target === 'strategy notifications' ||
+    target === 'telegram signals' ||
+    target === 'telegram signal' ||
+    target === 'telegram'
+  ) {
+    return (
+      set.has('notify me') ||
+      set.has('notify_me') ||
+      set.has('notifyme') ||
+      set.has('strategy notification') ||
+      set.has('strategy notifications') ||
+      set.has('telegram signals') ||
+      set.has('telegram signal') ||
+      set.has('telegram')
+    );
+  }
+
   return set.has(target);
 }
 

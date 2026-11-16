@@ -91,9 +91,14 @@
             touch-action: pan-y;
         }
 
+        @include respond-to('md') {
+            height: 480px;
+            min-height: 400px;
+        }
+
         @include respond-to('sm') {
-            height: 420px;
-            min-height: 360px;
+            height: 380px;
+            min-height: 320px;
         }
     }
 

@@ -12,6 +12,11 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
+
+# scratch
+/scratch/
 
 # next.js
 /.next/
