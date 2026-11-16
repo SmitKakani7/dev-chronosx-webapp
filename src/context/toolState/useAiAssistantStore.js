@@ -46,7 +46,32 @@ function extractChatId(raw) {
     return null;
 }
 
-export const detectExplicitTargetPair = (text, allPairs = ALL_PAIRS) => {
+export const isLastMessageClarification = (messages) => {
+    if (!Array.isArray(messages) || messages.length === 0) return false;
+    for (let i = messages.length - 1; i >= 0; i--) {
+        const m = messages[i];
+        if (m.role === 'assistant') {
+            const qType = m.query_type || '';
+            if (['pair_mismatch_clarification', 'pair_clarification'].includes(qType)) {
+                return true;
+            }
+            const content = (m.content || '').toLowerCase();
+            if (
+                content.includes('which pair') ||
+                content.includes('kaunsa pair') ||
+                content.includes('kayo pair') ||
+                content.includes('kis pair') ||
+                content.includes('would you like to analyze')
+            ) {
+                return true;
+            }
+            return false;
+        }
+    }
+    return false;
+};
+
+export const detectExplicitTargetPair = (text, allPairs = ALL_PAIRS, isReplyingToClarification = false) => {
     if (!text || typeof text !== 'string') return null;
     const cleanText = text.trim();
     if (!cleanText) return null;
@@ -59,19 +84,20 @@ export const detectExplicitTargetPair = (text, allPairs = ALL_PAIRS) => {
         if (matched && matched !== 'No Pair') return matched;
     }
 
-    // 2. Explicit Analyze commands: e.g. "Analyze GBPUSD", "Analyze Gold (XAUUSD)", "Analyze EUR/USD"
-    const analyzeMatch = cleanText.match(/^Analyze\s+(?:[A-Za-z]+\s+)?\(?([A-Za-z0-9/]+)\)?/i);
-    if (analyzeMatch) {
-        const candidate = analyzeMatch[1].replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-        const matched = allPairs.find(p => p.replace(/[^A-Za-z0-9]/g, '').toUpperCase() === candidate);
-        if (matched && matched !== 'No Pair') return matched;
-    }
+    // 2. Only if the user is replying to a previous clarification question or starts with No Pair:
+    if (isReplyingToClarification) {
+        const analyzeMatch = cleanText.match(/^Analyze\s+(?:[A-Za-z]+\s+)?\(?([A-Za-z0-9/]+)\)?/i);
+        if (analyzeMatch) {
+            const candidate = analyzeMatch[1].replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+            const matched = allPairs.find(p => p.replace(/[^A-Za-z0-9]/g, '').toUpperCase() === candidate);
+            if (matched && matched !== 'No Pair') return matched;
+        }
 
-    // 3. Standalone pair ticker command: e.g. "GBPUSD" or "GBP/USD"
-    const standaloneCandidate = cleanText.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-    if (['XAUUSD', 'EURUSD', 'GBPUSD', 'GBPJPY', 'EURJPY', 'USDCAD'].includes(standaloneCandidate)) {
-        const matched = allPairs.find(p => p.replace(/[^A-Za-z0-9]/g, '').toUpperCase() === standaloneCandidate);
-        if (matched && matched !== 'No Pair') return matched;
+        const standaloneCandidate = cleanText.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+        if (['XAUUSD', 'EURUSD', 'GBPUSD', 'GBPJPY', 'EURJPY', 'USDCAD'].includes(standaloneCandidate)) {
+            const matched = allPairs.find(p => p.replace(/[^A-Za-z0-9]/g, '').toUpperCase() === standaloneCandidate);
+            if (matched && matched !== 'No Pair') return matched;
+        }
     }
 
     return null;
@@ -525,7 +551,9 @@ export function useCreateAiAssistantStore() {
         if (!text && !activeAttachment && !currentMode) return;
 
         let activeSelectedPair = selectedPair;
-        const explicitTarget = detectExplicitTargetPair(text);
+        const isCurrentNoPair = !selectedPair || selectedPair === 'No Pair' || selectedPair === 'NO_PAIR' || String(selectedPair).toLowerCase().includes('no pair') || String(selectedPair).toLowerCase() === 'none';
+        const replyingToClarification = isLastMessageClarification(chatMessages);
+        const explicitTarget = detectExplicitTargetPair(text, ALL_PAIRS, replyingToClarification || isCurrentNoPair);
         if (explicitTarget && explicitTarget !== selectedPair) {
             activeSelectedPair = explicitTarget;
             setSelectedPair(explicitTarget);
@@ -591,7 +619,7 @@ export function useCreateAiAssistantStore() {
         if (!isCurrentlyBusy) {
             processQueue();
         }
-    }, [chatInput, attachmentDraft, activeAnalysisMode, selectedPair, pendingRequest, processQueue]);
+    }, [chatInput, attachmentDraft, activeAnalysisMode, selectedPair, pendingRequest, processQueue, chatMessages]);
 
     const handleConfirmDelete = useCallback(async () => {
         if (!pendingDeleteItem) return;
