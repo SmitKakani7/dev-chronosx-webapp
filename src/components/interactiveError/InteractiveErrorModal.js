@@ -126,7 +126,7 @@ export function InteractiveErrorModal({
                 <div className={styles.errorModalBody}>
                     <div className={styles.errorModalDesc}>
                         {error?.message || error?.text || (isCredits
-                            ? 'You do not have enough AI compute credits to continue chatting and generating analyses.'
+                            ? 'You do not have enough CX credits to continue chatting and generating analyses.'
                             : 'Unable to communicate with the ChronosX Copilot backend API. The service may be offline or restarting.')}
                     </div>
 

@@ -640,10 +640,10 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
 
             {/* OPTIONAL DISCLAIMER FOOTER */}
             {disclaimerFooter && (
-                <div className={styles.visionOverviewCar style={{ opacity: 0.85, fontSize: '11.5px', fontStyle: 'italic' }}>
+                <div className={styles.visionOverviewCard} style={{ opacity: 0.85, fontSize: '11.5px', fontStyle: 'italic' }}>
                     <div className={styles.chatMarkdown}>
                         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
-                            {disclaimerFooter.replace(/^\s*/, '')}
+                            {stripEmojis(disclaimerFooter)}
                         </ReactMarkdown>
                     </div>
                 </div>

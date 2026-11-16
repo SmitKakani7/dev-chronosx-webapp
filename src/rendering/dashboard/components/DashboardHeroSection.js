@@ -31,13 +31,13 @@ export default function DashboardHeroSection({
                     </p>
                 </div>
 
-                {/* Dynamic Daily AI Credit Consumption Graph */}
+                {/* Dynamic Daily CX Credit Consumption Graph */}
                 <div className={styles.heroChartSection}>
                     <div className={styles.chartHeaderRow}>
                         <div className={styles.chartTitleGroup}>
                             <span className={styles.chartPulseDot} />
                             <div className={styles.titleTextCol}>
-                                <span className={styles.chartTitle}>{t('dashboard.creditChartTitle', 'Daily AI Credit Consumption')}</span>
+                                <span className={styles.chartTitle}>{t('dashboard.creditChartTitle', 'Daily CX Credit Consumption')}</span>
                                 <span className={styles.chartSubtitle}>{t('dashboard.creditChartSubtitle', 'Track credit usage per day across AI Chart Scanner & AI Market Assistant')}</span>
                             </div>
                         </div>

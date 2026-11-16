@@ -91,7 +91,7 @@ export function InteractiveErrorBubble({
             <div className={styles.errorBody}>
                 <div className={styles.errorDesc}>
                     {error?.message || error?.text || (isCredits
-                        ? 'You do not have enough AI compute credits to continue.'
+                        ? 'You do not have enough CX credits to continue.'
                         : 'Unable to communicate with the ChronosX Copilot API. The service may be temporarily unavailable.')}
                 </div>
                 {error?.suggestion && (
