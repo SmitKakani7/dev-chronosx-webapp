@@ -386,13 +386,33 @@ export function useCreateAiAssistantStore() {
                 if (lastMsg && lastMsg.role === 'assistant' && lastMsg.content && assistantMsg.content && lastMsg.content.trim() === assistantMsg.content.trim()) {
                     return prev;
                 }
+                const isClarificationType = ['pair_mismatch_clarification', 'pair_clarification', 'unsupported_pair', 'trade_decision_clarification'].includes(assistantMsg.query_type);
+                const msgPair = isClarificationType
+                    ? (nextItem.cleanPair || selectedPair)
+                    : (assistantMsg.detected_pair || nextItem.cleanPair || selectedPair);
+
                 return [...prev, {
                     ...assistantMsg,
-                    pair: nextItem.cleanPair || assistantMsg.detected_pair || selectedPair,
+                    pair: msgPair,
                     user_prompt: nextItem.userMsgText,
                     isNewlyGenerated: true
                 }];
             });
+
+            // If assistant analyzed a confirmed valid pair, update active selectedPair to keep UI & chart in sync
+            const detectedP = assistantMsg?.detected_pair;
+            const isClarif = ['pair_mismatch_clarification', 'pair_clarification', 'unsupported_pair', 'trade_decision_clarification'].includes(assistantMsg?.query_type);
+            if (
+                detectedP &&
+                !isClarif &&
+                !['NONE', 'UNKNOWN', 'NO PAIR', 'THE MARKET'].includes(String(detectedP).toUpperCase())
+            ) {
+                const cleanDetected = String(detectedP).replace(/[^A-Z0-9]/g, '').toUpperCase();
+                const matchedPair = ALL_PAIRS.find(p => p.replace(/[^A-Z0-9]/g, '').toUpperCase() === cleanDetected);
+                if (matchedPair && matchedPair !== selectedPair) {
+                    setSelectedPair(matchedPair);
+                }
+            }
 
             // Capture chat id from first message response to use for subsequent messages
             const newChatId = extractChatId(rawResp);
