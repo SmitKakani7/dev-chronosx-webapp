@@ -385,17 +385,8 @@ export function normalizeMarkdownParagraphs(text = '') {
     let raw = normalizeWidgetTags(String(text));
     raw = normalizeFiguresAndTables(raw);
 
-    // Strip all emoji characters (e.g. , , etc.) from markdown text
+    // Strip all emoji characters from markdown text
     raw = raw.replace(/[\p{Extended_Pictographic}\uFE0E\uFE0F]/gu, '');
-
-    // Normalize spacing around bold markdown delimiters without smashing words together
-    // 1. If preceded by a word character (e.g. "is**Bearish**"), insert space before bold
-    raw = raw.replace(/([a-zA-Z0-9])\*\*([^\*\n]+?)\*\*/g, '$1 **$2**');
-    // 2. If immediately followed by a word character (e.g. "**Bearish**trend"), insert space after bold
-    raw = raw.replace(/\*\*([^\*\n]+?)\*\*([a-zA-Z0-9])/g, '**$1** $2');
-    // 3. Trim internal whitespace inside bold tags (e.g. "** Bearish **" -> "**Bearish**")
-    raw = raw.replace(/\*\*\s*([^\*\n]+?)\s*\*\*/g, '**$1**');
-    raw = raw.replace(/[ \t]{2,}/g, ' ');
 
     // 1. Normalize 3+ asterisks to standard bold **
     raw = raw.replace(/\*{3,}/g, '**');
