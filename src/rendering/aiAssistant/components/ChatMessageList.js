@@ -5,7 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
-import { parseChatMessage } from '@/utils/chatParser';
+import { parseChatMessage, stripEmojis } from '@/utils/chatParser';
 import WelcomeActionView from './WelcomeActionView';
 import ClarificationOptionButtons from './ClarificationOptionButtons';
 import TradeSignalSetupCard from '@/rendering/tradeSnap/components/TradeSignalSetupCard';
@@ -355,11 +355,9 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                     <div className={styles.chatMarkdown}>
                                                         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
                                                             {(() => {
-                                                                let cleanH = (disclaimerHeader || '').replace(/^[>\s]+/, '').trim();
+                                                                let cleanH = stripEmojis(disclaimerHeader || '').replace(/^[>\s]+/, '').trim();
                                                                 cleanH = cleanH.replace(/^\*(?!\*)/, '').replace(/(?<!\*)\*$/, '').trim();
-                                                                if (!cleanH.startsWith('**') && /^(Risk Notice|Disclaimer):/i.test(cleanH)) {
-                                                                    cleanH = cleanH.replace(/^(Risk Notice|Disclaimer):/i, '**$1:**');
-                                                                }
+                                                                cleanH = cleanH.replace(/^(Risk Notice|Disclaimer):?\s*/i, '**$1:** ');
                                                                 return cleanH;
                                                             })()}
                                                         </ReactMarkdown>

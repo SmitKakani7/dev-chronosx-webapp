@@ -16,6 +16,13 @@ export function stripEmojis(str) {
   if (!str || typeof str !== 'string') return str || '';
   return str
     .replace(/[\p{Extended_Pictographic}\uFE0E\uFE0F]/gu, '')
+    // Strip Latin-1 / UTF-8 mojibake byte sequences like âšï¸ , âš, ï¸ , etc.
+    .replace(/âš[\s\u00A0\uFE0E\uFE0F\u00EF\u00B8\u008F\uFFFD]*/g, '')
+    .replace(/â€[¢•–—™œ]/g, '')
+    .replace(/âœ[–—]?/g, '')
+    .replace(/ï¸/g, '')
+    // Strip C1 control codes (e.g. \u0080-\u009F which render as square boxes) and replacement chars
+    .replace(/[\u0080-\u009F\uFFFD]/g, '')
     .replace(/[ \t]{2,}/g, ' ');
 }
 
@@ -47,12 +54,10 @@ export function parseChatMessage(rawText, fullReport) {
     sourceText.match(/^(?:(?:\d+\.\s*)?>\s*\*\*Disclaimer:[\s\S]*?\n\n)/i);
   if (headerMatch) {
     const rawH = headerMatch[1] || headerMatch[0];
-    let cleanH = rawH.replace(/^\s*\d+\.\s*/, '').replace(/^[>\s]+/, '').trim();
+    let cleanH = stripEmojis(rawH).replace(/^\s*\d+\.\s*/, '').replace(/^[>\s]+/, '').trim();
     cleanH = cleanH.replace(/^\*(?!\*)/, '').replace(/(?<!\*)\*$/, '').trim();
-    if (!cleanH.startsWith('**') && /^(Risk Notice|Disclaimer):/i.test(cleanH)) {
-      cleanH = cleanH.replace(/^(Risk Notice|Disclaimer):/i, '**$1:**');
-    }
-    result.disclaimerHeader = stripEmojis(cleanH);
+    cleanH = cleanH.replace(/^(Risk Notice|Disclaimer):?\s*/i, '**$1:** ');
+    result.disclaimerHeader = cleanH;
   }
 
   // 2. Extract Disclaimer Footer if present (e.g. "\n\n***Disclaimer: ...***")

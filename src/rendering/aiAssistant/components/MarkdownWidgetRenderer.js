@@ -385,8 +385,20 @@ export function normalizeMarkdownParagraphs(text = '') {
     let raw = normalizeWidgetTags(String(text));
     raw = normalizeFiguresAndTables(raw);
 
-    // Strip all emoji characters from markdown text
-    raw = raw.replace(/[\p{Extended_Pictographic}\uFE0E\uFE0F]/gu, '');
+    // Strip all emoji characters and mojibake from markdown text
+    raw = raw
+        .replace(/[\p{Extended_Pictographic}\uFE0E\uFE0F]/gu, '')
+        .replace(/âš[\s\u00A0\uFE0E\uFE0F\u00EF\u00B8\u008F\uFFFD]*/g, '')
+        .replace(/â€[¢•–—™œ]/g, '')
+        .replace(/âœ[–—]?/g, '')
+        .replace(/ï¸/g, '')
+        .replace(/[\u0080-\u009F\uFFFD]/g, '');
+
+    // Eliminate any leading list numbers before blockquotes (e.g. "1. >")
+    raw = raw.replace(/(?:^|\n)\s*\d+\.\s*(?=>)/g, '$1');
+
+    // Ensure Risk Notice and Disclaimer headers are ALWAYS strictly bold inside blockquotes or lines
+    raw = raw.replace(/(?:^|\n)(>?\s*)\*{0,2}(Risk Notice|Disclaimer):?\*{0,2}\s*/gi, '$1**$2:** ');
 
     // 1. Normalize 3+ asterisks to standard bold **
     raw = raw.replace(/\*{3,}/g, '**');

@@ -545,7 +545,12 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                     </span>
                     <div className={styles.chatMarkdown}>
                         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
-                            {disclaimerHeader.replace(/^[>\s*]+/, '').replace(/^\s*/, '')}
+                            {(() => {
+                                let cleanH = stripEmojis(disclaimerHeader || '').replace(/^[>\s]+/, '').trim();
+                                cleanH = cleanH.replace(/^\*(?!\*)/, '').replace(/(?<!\*)\*$/, '').trim();
+                                cleanH = cleanH.replace(/^(Risk Notice|Disclaimer):?\s*/i, '**$1:** ');
+                                return cleanH;
+                            })()}
                         </ReactMarkdown>
                     </div>
                 </div>
