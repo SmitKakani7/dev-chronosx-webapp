@@ -473,7 +473,7 @@ export function normalizeMarkdownParagraphs(text = '') {
                 cleanedSub = `${prefix}**${key}:** ${val}`;
             } else {
                 // Case 2: Plain unbolded key with colon e.g. "- Momentum: **1H ADX**..." or "- Technical Analysis: Pivots..."
-                const plainKeyMatch = cleanedSub.match(/^([ \t]*[-*•]\s*)([A-Za-z0-9\s()&/-]{2,40}):\s+(.*)$/);
+                const plainKeyMatch = cleanedSub.match(/^([ \t]*[-*•]\s*)([A-Za-z0-9\s()&/-]{2,60}):\s+(.*)$/);
                 if (plainKeyMatch) {
                     const prefix = plainKeyMatch[1].replace(/[*•]/g, '-');
                     const key = plainKeyMatch[2].trim();
