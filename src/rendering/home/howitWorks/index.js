@@ -65,7 +65,7 @@ export default function HowitWorks() {
               badge={t('homeSections.howItWorks.badge', 'MT5 BROKER INTEGRATION')}
               title1={t('homeSections.howItWorks.title1', 'Trade Your Edge.')}
               title2={t('homeSections.howItWorks.title2', 'Earn Credits. Never Pay for AI.')}
-              description={t('homeSections.howItWorks.description', 'Every trade you execute automatically refills your AI analysis credits—giving you unlimited access to institutional market scans, signals, and strategy playbooks for free.')}
+              description={t('homeSections.howItWorks.description', 'Every trade you execute automatically refills your CX credits—giving you unlimited access to institutional market scans, signals, and strategy playbooks for free.')}
             />
 
             <Link href="/signup" className={styles.cta}>

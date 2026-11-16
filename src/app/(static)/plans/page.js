@@ -33,7 +33,7 @@ export const metadata = {
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    'name': 'ChronosX AI Trading Credits & Subscriptions',
+    'name': 'ChronosX CX Credits & Subscriptions',
     'url': 'https://chronosx.com/plans',
     'description': 'Choose from flexible credit packages to power your AI trading analyses, strategy backtests, and real-time market queries.',
     'brand': {

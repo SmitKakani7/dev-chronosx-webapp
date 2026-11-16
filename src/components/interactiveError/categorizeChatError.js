@@ -43,7 +43,7 @@ export function categorizeChatError(errOrBody, status) {
         return {
             errorType: 'credits',
             title: 'Insufficient CX Credits',
-            message: 'You have run out of AI compute credits to continue chatting and generating insights.',
+            message: 'You have run out of CX credits to continue chatting and generating insights.',
             suggestion: 'Top up your credits or upgrade your subscription plan to unlock full AI capabilities.',
             action: 'upgrade',
             actionLabel: 'Upgrade Plan & CX Credits',
