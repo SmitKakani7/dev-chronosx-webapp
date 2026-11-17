@@ -465,9 +465,92 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
             `;
         }
 
+        // Format Macro News Items if present in the message
+        function renderMacroNewsPdf(news) {
+            if (!news) return '';
+            let items = [];
+            let answer = '';
+            if (Array.isArray(news)) items = news;
+            else if (typeof news === 'object') {
+                answer = news.answer || '';
+                if (Array.isArray(news.articles)) items = news.articles;
+                else if (Array.isArray(news.results)) items = news.results;
+                else if (Array.isArray(news.results_content)) {
+                    items = news.results_content.map((c, i) => {
+                        const txt = typeof c === 'string' ? c : JSON.stringify(c);
+                        let src = 'Macro Intelligence';
+                        const m = txt.match(/Source:\s*([^\n\(\)]+)/i);
+                        if (m) src = m[1].trim();
+                        const clean = txt.replace(/Source:\s*[^\n\(\)]+/gi, '').replace(/\(click to enlarge\)/gi, '').replace(/\\n/g, ' ').trim();
+                        const first = clean.split(/\.\s+/)[0];
+                        return { title: first.length > 95 ? first.slice(0, 92) + '...' : first, source: src, summary: clean };
+                    });
+                }
+            }
+            if (!items.length && !answer) return '';
+
+            return `
+                <div class="pdfSectionCard" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
+                    <div style="font-size: 12px; font-weight: 800; color: #0F172A; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                        <span style="color: #10B981;">📰</span>
+                        <span>Macro & Fundamental Market News</span>
+                    </div>
+                    ${answer ? `<div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; font-size: 10px; color: #065F46; line-height: 1.5;"><strong>Catalyst Synthesis:</strong> ${parseInline(answer)}</div>` : ''}
+                    ${items.map((it, idx) => `
+                        <div class="pdfBlock" style="border-bottom: 1px solid #F1F5F9; padding-bottom: 8px; margin-bottom: 8px; page-break-inside: avoid; break-inside: avoid;">
+                            <div style="display: flex; justify-content: space-between; font-size: 9px; margin-bottom: 3px;">
+                                <span style="font-weight: 700; color: #64748B; text-transform: uppercase;">${parseInline(it.source || 'Financial Feed')}</span>
+                                ${it.sentiment ? `<span style="font-weight: 700; color: ${String(it.sentiment).toLowerCase().includes('bear') ? '#DC2626' : String(it.sentiment).toLowerCase().includes('bull') ? '#059669' : '#475569'}; text-transform: uppercase;">${it.sentiment}</span>` : ''}
+                            </div>
+                            <div style="font-size: 10.5px; font-weight: 800; color: #0F172A; margin-bottom: 3px;">${parseInline(it.title || `Market Catalyst #${idx + 1}`)}</div>
+                            ${it.summary ? `<div style="font-size: 9.5px; color: #334155; line-height: 1.5;">${parseInline(it.summary)}</div>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Format Economic Calendar Events if present
+        function renderCalendarPdf(cal) {
+            if (!cal) return '';
+            const events = Array.isArray(cal) ? cal : (Array.isArray(cal?.data) ? cal.data : []);
+            if (!events.length) return '';
+
+            return `
+                <div class="pdfSectionCard" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
+                    <div style="font-size: 12px; font-weight: 800; color: #0F172A; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                        <span style="color: #2563EB;">📅</span>
+                        <span>Key Economic Calendar Events</span>
+                    </div>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 9.5px;">
+                        <thead>
+                            <tr style="background: #F8FAFC; border-bottom: 1px solid #CBD5E1;">
+                                <th style="text-align: left; padding: 5px 8px; color: #0F172A;">Event</th>
+                                <th style="text-align: left; padding: 5px 8px; color: #0F172A;">Currency</th>
+                                <th style="text-align: left; padding: 5px 8px; color: #0F172A;">Impact</th>
+                                <th style="text-align: right; padding: 5px 8px; color: #0F172A;">Actual / Forecast</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${events.slice(0, 15).map(ev => `
+                                <tr style="border-bottom: 1px solid #F1F5F9;">
+                                    <td style="padding: 5px 8px; color: #0F172A; font-weight: 600;">${parseInline(ev.event || ev.name || 'Economic Event')}</td>
+                                    <td style="padding: 5px 8px; color: #64748B;">${ev.currency || 'USD'}</td>
+                                    <td style="padding: 5px 8px; font-weight: 700; color: ${String(ev.impact).toLowerCase().includes('high') ? '#DC2626' : '#D97706'};">${ev.impact || 'Medium'}</td>
+                                    <td style="padding: 5px 8px; text-align: right; color: #334155;">${ev.actual || '—'} / ${ev.forecast || '—'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
         // Build main content
         const reportType = isVisionAnalysis ? 'Technical Vision & Price Action Audit' : 'AI Copilot Market Advisory';
         const contentText = msg.fullReport || msg.content || '';
+        const newsHtml = renderMacroNewsPdf(msg.news);
+        const calendarHtml = renderCalendarPdf(msg.economic_calendar);
 
         let mainBodyContent = '';
         if (isVisionAnalysis && sections) {
@@ -506,12 +589,18 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
                 <div class="pdfVisionRow" style="width: 100%; margin-bottom: 6px; page-break-inside: avoid; break-inside: avoid;">
                     ${renderVisionSectionCard('Chart Patterns & Structural Formations', 'chart_patterns', sections.chart_patterns)}
                 </div>
+                ${newsHtml}
+                ${calendarHtml}
             `;
         } else {
             mainBodyContent = `
+                ${contentText ? `
                 <div class="pdfSectionCard" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid; width: 100%; box-sizing: border-box;">
                     <div class="pdfNarrativeText">${formatMarkdownToHtml(contentText)}</div>
                 </div>
+                ` : ''}
+                ${newsHtml}
+                ${calendarHtml}
             `;
         }
 
