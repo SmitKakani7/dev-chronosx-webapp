@@ -556,7 +556,21 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                             {/* 14. LLM Token Usage Metadata */}
                                             <LlmUsageBadge llmUsage={msg.llm_usage} />
 
-                                            {/* 15. Dynamic CTA Buttons or Clarification Prompts */}
+                                            {/* 15. Download Report Button for Assistant Response */}
+                                            {displayContent && (
+                                                <div className={styles.downloadReportRow} style={{ marginTop: 12 }}>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => exportAssistantMessageToPdf(msg, selectedPair)}
+                                                        className={styles.downloadFullReportBtn}
+                                                    >
+                                                        <DownloadIcon size={14} />
+                                                        <span>{t ? t('aiAssistant.downloadFullReport', 'Download Full Report (PDF)') : 'Download Full Report (PDF)'}</span>
+                                                    </button>
+                                                </div>
+                                            )}
+
+                                            {/* 16. Dynamic CTA Buttons or Clarification Prompts */}
                                             {Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0 ? (
                                                 <div className={styles.ctaButtonsCluster}>
                                                     {msg.cta_buttons.map((btn, bIdx) => {
