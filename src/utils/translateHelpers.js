@@ -112,6 +112,24 @@ export function normalizeFiguresAndTables(text = '') {
     if (!text || typeof text !== 'string') return '';
     let raw = text.replace(/｜/g, '|');
 
+    // Separate bullet or label prefix from inline markdown table
+    raw = raw.replace(/(?:^|\n)([ \t]*[-*•]?\s*(?:\*\*)?[A-Za-z0-9\s()&/_-]+:?(?:\*\*)?)\s*(\|(?:\s*[^|\r\n]+\s*\|){2,})/g, (match, prefix, tablePart) => {
+        let cleanPrefix = prefix.trim();
+        if (cleanPrefix.startsWith('•') || cleanPrefix.startsWith('*') || cleanPrefix.startsWith('-')) {
+            cleanPrefix = '- ' + cleanPrefix.replace(/^[-*•]\s*/, '');
+        }
+        if (cleanPrefix && !cleanPrefix.endsWith(':')) {
+            cleanPrefix += ':';
+        }
+        return '\n\n' + cleanPrefix + '\n\n' + tablePart;
+    });
+
+    // Unpack collapsed table rows: '| |' -> '|\n| '
+    raw = raw.replace(/^([^\r\n]*\|[\s\-–—:]+(\|[\s\-–—:]+)+\|[^\r\n]*)$/gm, (tableLine) => {
+        let rows = tableLine.replace(/\|\s*\|\s*/g, '|\n| ');
+        return '\n\n' + rows.trim() + '\n\n';
+    });
+
     // 1. Repair markdown table delimiter rows: converts (| — | — | or | - | - |) into standard GFM (| --- | --- |)
     raw = raw.replace(/^\|?[\s\-–—:]+(\|[\s\-–—:]+)+\|?$/gm, (delLine) => {
         const cells = delLine.trim().split('|');

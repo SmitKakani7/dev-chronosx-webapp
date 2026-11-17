@@ -532,18 +532,16 @@ export function useCreateAiAssistantStore() {
             toast.error(errorDetail?.message || 'AI request failed');
         } finally {
             isProcessingQueueRef.current = false;
-            if (messageQueueRef.current && messageQueueRef.current.length > 0) {
-                setTimeout(() => {
-                    processQueue();
-                }, 80);
-            } else {
-                setPendingRequest(false);
-                setQueuedCount(0);
-            }
+            messageQueueRef.current = [];
+            setQueuedCount(0);
+            setPendingRequest(false);
         }
     }, [userId, currentConversationId, fetchChatHistory]);
 
     const handleSendChatMessage = useCallback(async (customText, customAttachment, customMode) => {
+        // Prevent asking another chat while a response is ongoing
+        if (pendingRequest || isProcessingQueueRef.current) return;
+
         const text = (customText !== undefined ? customText : chatInput).trim();
         const activeAttachment = customAttachment !== undefined ? customAttachment : attachmentDraft;
         const currentMode = customMode !== undefined ? customMode : activeAnalysisMode;
@@ -583,7 +581,6 @@ export function useCreateAiAssistantStore() {
         }
 
         const msgId = 'msg_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
-        const isCurrentlyBusy = pendingRequest || isProcessingQueueRef.current;
 
         const newUserMsg = {
             id: msgId,
@@ -591,7 +588,7 @@ export function useCreateAiAssistantStore() {
             content: userMsgText,
             pair: cleanPair,
             attachment: activeAttachment ? { ...activeAttachment } : null,
-            status: isCurrentlyBusy ? 'queued' : 'active'
+            status: 'active'
         };
 
         setChatMessages(prev => [...prev, newUserMsg]);
@@ -613,12 +610,9 @@ export function useCreateAiAssistantStore() {
             responseFormat
         };
 
-        messageQueueRef.current.push(queueItem);
-        setQueuedCount(messageQueueRef.current.length);
-
-        if (!isCurrentlyBusy) {
-            processQueue();
-        }
+        messageQueueRef.current = [queueItem];
+        setQueuedCount(0);
+        processQueue();
     }, [chatInput, attachmentDraft, activeAnalysisMode, selectedPair, pendingRequest, processQueue, chatMessages]);
 
     const handleConfirmDelete = useCallback(async () => {

@@ -121,6 +121,7 @@ export default function TradeSnapModals({
                     role="dialog"
                     aria-modal="true"
                     onClick={() => setConfirmDeleteOpen(false)}
+                    style={{ zIndex: 1300 }}
                 >
                     <div
                         className={styles.deleteConfirmModalBox}

@@ -79,26 +79,39 @@ export function renderExecutiveSummaryPdf(summaryText, parseInline = (s) => s) {
     `;
 }
 
+function safePdfVal(val) {
+    if (val === null || val === undefined) return '—';
+    if (typeof val === 'object') {
+        if (val.price !== undefined) return String(val.price);
+        if (val.entry_price !== undefined) return String(val.entry_price);
+        if (val.value !== undefined) return String(val.value);
+        if (val.label !== undefined) return String(val.label);
+        if (val.message !== undefined) return String(val.message);
+        return Object.values(val).map(v => (typeof v === 'object' ? safePdfVal(v) : v)).join(' ');
+    }
+    return String(val);
+}
+
 export function renderTradeDecisionPdf(decision, parseInline = (s) => s) {
     if (!decision) return '';
-    const action = String(decision.action || 'BUY').toUpperCase();
+    const action = safePdfVal(decision.action || 'BUY').toUpperCase();
     const isBuy = action.includes('BUY');
-    const entryPrice = decision.entry_zone?.entry_price || decision.entry_zone || decision.entry || 'Market Price';
-    const stopLoss = decision.stop_loss?.price || decision.stop_loss || '—';
-    const slReason = decision.stop_loss?.invalidation_reason || decision.stop_loss?.reason || '';
+    const entryPrice = safePdfVal(decision.entry_zone?.entry_price || decision.entry_zone || decision.entry || 'Market Price');
+    const stopLoss = safePdfVal(decision.stop_loss?.price || decision.stop_loss || '—');
+    const slReason = safePdfVal(decision.stop_loss?.invalidation_reason || decision.stop_loss?.reason || '');
     const rawTargets = decision.take_profit_targets || decision.targets || {};
     let tp1 = '—', tp2 = '—', tp3 = '—';
     if (Array.isArray(rawTargets)) {
-        if (rawTargets[0]) tp1 = rawTargets[0];
-        if (rawTargets[1]) tp2 = rawTargets[1];
-        if (rawTargets[2]) tp3 = rawTargets[2];
+        if (rawTargets[0]) tp1 = safePdfVal(rawTargets[0]);
+        if (rawTargets[1]) tp2 = safePdfVal(rawTargets[1]);
+        if (rawTargets[2]) tp3 = safePdfVal(rawTargets[2]);
     } else if (typeof rawTargets === 'object') {
-        tp1 = rawTargets.tp1 || rawTargets.target1 || '—';
-        tp2 = rawTargets.tp2 || rawTargets.target2 || '—';
-        tp3 = rawTargets.tp3 || rawTargets.target3 || '—';
+        tp1 = safePdfVal(rawTargets.tp1 || rawTargets.target1 || rawTargets.TP1 || Object.values(rawTargets)[0] || '—');
+        tp2 = safePdfVal(rawTargets.tp2 || rawTargets.target2 || rawTargets.TP2 || Object.values(rawTargets)[1] || '—');
+        tp3 = safePdfVal(rawTargets.tp3 || rawTargets.target3 || rawTargets.TP3 || Object.values(rawTargets)[2] || '—');
     }
-    const rrr = decision.risk_reward_ratio || decision.risk_reward || '1:2.0';
-    const rationale = decision.rationale || '';
+    const rrr = safePdfVal(decision.risk_reward_ratio || decision.risk_reward || '1:2.0');
+    const rationale = safePdfVal(decision.rationale || '');
 
     return `
         <div class="pdfBlock" style="background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
@@ -216,7 +229,7 @@ export function renderPatternsAndLevelsPdf(patternsDetected, parseInline = (s) =
                 }).join('')}
                 ${chartPatterns.map((pat) => {
                     const txt = typeof pat === 'object' ? (pat.name || pat.pattern || pat.text || '') : String(pat);
-                    return `<span style="background: #EFF6FF; border: 1px solid #BFDBFE; color: #1D4ED8; font-size: 8.5px; font-weight: 700; padding: 4px 8px; border-radius: 5px;">◆ Pattern: ${parseInline(txt)}</span>`;
+                    return `<span style="background: #ECFDF5; border: 1px solid #A7F3D0; color: #047857; font-size: 8.5px; font-weight: 700; padding: 4px 8px; border-radius: 5px;">◆ Pattern: ${parseInline(txt)}</span>`;
                 }).join('')}
             </div>
         </div>

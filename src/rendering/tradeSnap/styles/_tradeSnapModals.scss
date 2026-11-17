@@ -54,6 +54,28 @@
         max-width: min(95vw, 1100px);
         width: 100%;
     }
+
+    &.modalSmall {
+        max-width: 480px;
+    }
+
+    &.noDividers {
+        .modalHeader {
+            border-bottom: none;
+            background: transparent;
+            padding-bottom: 6px;
+        }
+
+        .modalBody {
+            padding: 4px 24px 16px;
+        }
+
+        .modalFooter {
+            border-top: none;
+            background: transparent;
+            padding-top: 8px;
+        }
+    }
 }
 
 .modalHeader {
@@ -374,6 +396,18 @@
     .modalFooter {
         background: #F8FAFC;
         border-top: 1px solid #E2E8F0;
+    }
+
+    .modalBox.noDividers {
+        .modalHeader {
+            border-bottom: none;
+            background: transparent;
+        }
+
+        .modalFooter {
+            border-top: none;
+            background: transparent;
+        }
     }
 
     .deleteConfirmModalBox {

@@ -582,7 +582,11 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                 key={bIdx}
                                                                 type="button"
                                                                 className={styles.ctaButtonPill}
-                                                                onClick={() => handleOptionClick(btn.value || btn.label)}
+                                                                disabled={pendingRequest}
+                                                                onClick={() => {
+                                                                    if (pendingRequest) return;
+                                                                    handleOptionClick(btn.value || btn.label);
+                                                                }}
                                                             >
                                                                 <span>{displayBtnText}</span>
                                                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -593,7 +597,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                     })}
                                                 </div>
                                             ) : msg.response_format === "interactive_clarification" ? (
-                                                <ClarificationOptionButtons onSelect={handleOptionClick} />
+                                                <ClarificationOptionButtons onSelect={handleOptionClick} disabled={pendingRequest} />
                                             ) : null}
                                         </div>
                                     );

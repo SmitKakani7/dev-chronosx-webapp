@@ -121,6 +121,8 @@
         color: #E2E8F0;
         font-size: 13.5px;
         line-height: 1.6;
+        text-align: justify;
+        text-justify: inter-word;
 
         @media (max-width: 568px) {
             font-size: 12.5px;
@@ -128,6 +130,8 @@
         }
 
         p {
+            text-align: justify;
+            text-justify: inter-word;
             margin: 0 0 6px 0;
             color: #E2E8F0;
 
@@ -144,6 +148,8 @@
             gap: 5px;
 
             li {
+                text-align: justify;
+                text-justify: inter-word;
                 color: #E2E8F0;
                 list-style-type: disc;
 
@@ -442,9 +448,9 @@
         }
 
         &.patternPill {
-            background: rgba(168, 85, 247, 0.12);
-            color: #C084FC;
-            border: 1px solid rgba(168, 85, 247, 0.25);
+            background: rgba(24, 201, 139, 0.12);
+            color: #18C98B;
+            border: 1px solid rgba(24, 201, 139, 0.25);
         }
     }
 }

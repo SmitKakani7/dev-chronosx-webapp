@@ -333,6 +333,12 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
                     page-break-inside: avoid;
                     break-inside: avoid;
                 }
+                .aiAssistantPdfReport p,
+                .aiAssistantPdfReport li,
+                .aiAssistantPdfReport .pdfNarrativeText {
+                    text-align: justify;
+                    text-justify: inter-word;
+                }
             </style>
 
             <!-- INSTITUTIONAL COVER HEADER -->
