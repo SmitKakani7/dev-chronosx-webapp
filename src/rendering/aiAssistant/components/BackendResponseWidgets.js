@@ -571,22 +571,7 @@ export const ForexWidgetsDisplay = React.memo(function ForexWidgetsDisplay({
 });
 
 // ─── 9. LLM Usage / Token Metadata Badge ─────────────────────────────────────
-export const LlmUsageBadge = React.memo(function LlmUsageBadge({
-    llmUsage
-}) {
-    if (!llmUsage || typeof llmUsage !== 'object') return null;
-
-    const inTokens = llmUsage.total_input_tokens || 0;
-    const outTokens = llmUsage.total_output_tokens || 0;
-    const total = inTokens + outTokens;
-
-    if (total <= 0) return null;
-
-    return (
-        <div className={styles.llmUsageBadge}>
-            <span className={styles.usagePulseDot} />
-            <span>AI Tokens: {total.toLocaleString()} (Prompt: {inTokens.toLocaleString()}, Output: {outTokens.toLocaleString()})</span>
-        </div>
-    );
+export const LlmUsageBadge = React.memo(function LlmUsageBadge() {
+    return null;
 });
 
