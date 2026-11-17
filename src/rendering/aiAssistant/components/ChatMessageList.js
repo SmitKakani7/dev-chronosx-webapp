@@ -557,7 +557,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                             <LlmUsageBadge llmUsage={msg.llm_usage} />
 
                                             {/* 15. Download Report Button for Assistant Response */}
-                                            {displayContent && (
+                                            {(displayContent || msg.chart_sections || msg.news || msg.economic_calendar || msg.trade_decision || msg.live_indicators || msg.analysis_results) && (
                                                 <div className={styles.downloadReportRow} style={{ marginTop: 12 }}>
                                                     <button
                                                         type="button"
