@@ -24,6 +24,12 @@
   gap: 22px;
   animation: simFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   box-sizing: border-box;
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+
+  &.completing {
+    opacity: 0.95;
+    transform: scale(0.995);
+  }
 
   @media (max-width: 480px) {
     gap: 16px;

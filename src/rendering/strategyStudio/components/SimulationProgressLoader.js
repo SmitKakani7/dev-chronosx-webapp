@@ -21,26 +21,38 @@ const SIMULATION_STEPS = [
     }
 ];
 
-export default function SimulationProgressLoader({ symbol = 'XAUUSD', interval = '15min' }) {
-    const [currentStepIndex, setCurrentStepIndex] = useState(0); // 0, 1, 2
+export default function SimulationProgressLoader({
+    symbol = 'XAUUSD',
+    interval = '15min',
+    isCompleting = false
+}) {
+    const [currentStepIndex, setCurrentStepIndex] = useState(0); // 0, 1, 2, 3 (3 = all complete)
     const [progress, setProgress] = useState(18);
 
+    // Dynamic progression synced with API lifecycle
     useEffect(() => {
-        // Smooth Step Progression (1 -> 2 -> 3)
+        if (isCompleting) {
+            // Instant synchronization with API response: complete all steps & hit 100%
+            setCurrentStepIndex(3);
+            setProgress(100);
+            return;
+        }
+
+        // Active In-Flight Progression
         const t1 = setTimeout(() => {
-            setCurrentStepIndex(1);
-        }, 1100);
+            setCurrentStepIndex((prev) => (prev < 1 ? 1 : prev));
+        }, 700);
 
         const t2 = setTimeout(() => {
-            setCurrentStepIndex(2);
-        }, 2300);
+            setCurrentStepIndex((prev) => (prev < 2 ? 2 : prev));
+        }, 1800);
 
-        // Smooth continuous progress bar fill
+        // Smooth continuous progress bar fill (capped at 92% until API responds)
         const pInterval = setInterval(() => {
             setProgress((prev) => {
-                if (prev >= 94) return 94;
+                if (prev >= 92) return 92;
                 const increment = Math.floor(Math.random() * 5) + 3;
-                return Math.min(94, prev + increment);
+                return Math.min(92, prev + increment);
             });
         }, 160);
 
@@ -49,19 +61,25 @@ export default function SimulationProgressLoader({ symbol = 'XAUUSD', interval =
             clearTimeout(t2);
             clearInterval(pInterval);
         };
-    }, []);
+    }, [isCompleting]);
 
     return (
-        <div className={styles.stepperLoaderContainer}>
+        <div className={`${styles.stepperLoaderContainer} ${isCompleting ? styles.completing : ''}`}>
             {/* Header Title Section */}
             <div className={styles.stepperHeader}>
                 <div className={styles.stepperBadge}>
                     <span className={styles.stepperLiveDot} />
-                    <span>SIMULATION ENGINE</span>
+                    <span>{isCompleting ? 'VERIFICATION COMPLETE' : 'SIMULATION ENGINE'}</span>
                 </div>
-                <h3 className={styles.stepperMainTitle}>Executing Strategy Backtest</h3>
+                <h3 className={styles.stepperMainTitle}>
+                    {isCompleting ? 'Backtest Simulation Verified' : 'Executing Strategy Backtest'}
+                </h3>
                 <p className={styles.stepperSubTitle}>
-                    Running multi-period quantitative simulation on <strong>{symbol}</strong> ({interval})
+                    {isCompleting ? (
+                        <>Simulation verified • Rendering performance analytics for <strong>{symbol}</strong></>
+                    ) : (
+                        <>Running multi-period quantitative simulation on <strong>{symbol}</strong> ({interval})</>
+                    )}
                 </p>
             </div>
 
@@ -69,7 +87,7 @@ export default function SimulationProgressLoader({ symbol = 'XAUUSD', interval =
             <div className={styles.stepperTrack}>
                 {SIMULATION_STEPS.map((step, idx) => {
                     const isCompleted = idx < currentStepIndex;
-                    const isActive = idx === currentStepIndex;
+                    const isActive = idx === currentStepIndex && !isCompleting;
                     const isPending = idx > currentStepIndex;
 
                     return (
@@ -97,7 +115,9 @@ export default function SimulationProgressLoader({ symbol = 'XAUUSD', interval =
                                 <div className={styles.stepInfoBlock}>
                                     <div className={styles.stepTitleRow}>
                                         <h4 className={styles.stepItemTitle}>{step.title}</h4>
-                                        <span className={styles.stepNumberPrefix}>STEP 0{step.id}</span>
+                                        <span className={styles.stepNumberPrefix}>
+                                            {isCompleted ? '✓ VERIFIED' : `STEP 0${step.id}`}
+                                        </span>
                                     </div>
                                     <p className={styles.stepItemDesc}>{step.desc}</p>
                                 </div>
@@ -123,7 +143,11 @@ export default function SimulationProgressLoader({ symbol = 'XAUUSD', interval =
                 </div>
                 <div className={styles.stepperProgressMeta}>
                     <span className={styles.metaLeft}>
-                        Step <strong>{currentStepIndex + 1} of 3</strong> ({progress}%)
+                        {isCompleting ? (
+                            <>Status: <strong>Verified (100%)</strong></>
+                        ) : (
+                            <>Step <strong>{Math.min(3, currentStepIndex + 1)} of 3</strong> ({progress}%)</>
+                        )}
                     </span>
                     <span className={styles.metaRight}>
                         Market: <strong>{symbol}</strong> • TF: <strong>{interval}</strong>

@@ -71,26 +71,7 @@ export function CircuitStrategyDivider() {
     );
 }
 
-const THINKING_STAGES = [
-    'Analyzing market conditions & volatility structure...',
-    'Synthesizing indicators & technical signals...',
-    'Formulating quantitative strategy blueprint...',
-    'Optimizing entry triggers and risk parameters (SL/TP)...',
-    'Compiling algorithmic strategy execution rules...',
-    'Calibrating statistical edge & probability...',
-    'Evaluating liquidity depth & institutional spreads...'
-];
-
-export function DynamicThinkingLoader() {
-    const [stageIdx, setStageIdx] = React.useState(0);
-
-    React.useEffect(() => {
-        const interval = setInterval(() => {
-            setStageIdx((prev) => (prev + 1) % THINKING_STAGES.length);
-        }, 1800);
-        return () => clearInterval(interval);
-    }, []);
-
+export function DynamicThinkingLoader({ text = 'Thinking...' }) {
     return (
         <div className={styles.msgThinking} role="status" aria-live="polite">
             <div className={styles.thinkingPulseWrap}>
@@ -98,8 +79,8 @@ export function DynamicThinkingLoader() {
                 <span className={styles.thinkingMiniDot} />
                 <span className={styles.thinkingMiniDot} />
             </div>
-            <span key={stageIdx} className={styles.thinkingText}>
-                {THINKING_STAGES[stageIdx]}
+            <span className={styles.thinkingText}>
+                {text}
             </span>
         </div>
     );

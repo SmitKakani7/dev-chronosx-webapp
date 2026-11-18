@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { openCreditsModal } from '@/lib/credits';
 import styles from '../styles/strategyStudio.module.scss';
 import { ChartTrendIcon, ChevronRightMiniIcon } from './StudioIcons';
 
@@ -26,12 +27,19 @@ function formatStatValue(it) {
     return num.toFixed(d);
 }
 
-export default function StrategyBacktestCard({ result, onViewDetails }) {
+export default function StrategyBacktestCard({ result, isBacktestOpen = false, onViewDetails }) {
     if (!result) return null;
 
     if (!result.success) {
-        const errorText = result.message || result.error || 'Backtest execution failed';
+        const errorText = (typeof result.detail === 'string' ? result.detail : result.detail?.message) || result.message || result.error || 'Backtest execution failed';
         const errorsList = result.errors || [];
+        const isCreditErr =
+            String(errorText).toLowerCase().includes('insufficient credit') ||
+            String(errorText).toLowerCase().includes('out of credit') ||
+            String(errorText).toLowerCase().includes('not enough credit') ||
+            result.error_code === 'INSUFFICIENT_CREDITS' ||
+            result.detail?.error_code === 'INSUFFICIENT_CREDITS';
+
         return (
             <div className={styles.copilotCard}>
                 <div className={styles.cardHeaderRow}>
@@ -39,6 +47,30 @@ export default function StrategyBacktestCard({ result, onViewDetails }) {
                 </div>
                 <div className={styles.validationErrors}>
                     <strong>{errorText}</strong>
+                    {isCreditErr && (
+                        <div style={{ marginTop: '12px' }}>
+                            <button
+                                type="button"
+                                onClick={() => openCreditsModal()}
+                                style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '6px',
+                                    background: '#18c98b',
+                                    color: '#030b08',
+                                    border: 'none',
+                                    borderRadius: '6px',
+                                    padding: '6px 14px',
+                                    fontSize: '12px',
+                                    fontWeight: '600',
+                                    cursor: 'pointer',
+                                    transition: 'opacity 0.2s ease'
+                                }}
+                            >
+                                Top Up Credits
+                            </button>
+                        </div>
+                    )}
                     {errorsList.length > 0 && (
                         <ul>
                             {errorsList.map((e, idx) => (
@@ -145,8 +177,8 @@ export default function StrategyBacktestCard({ result, onViewDetails }) {
                 </table>
             </div>
 
-            {/* Bottom Action: View Detailed Backtest & Charts */}
-            {onViewDetails && (
+            {/* Bottom Action: View Detailed Backtest & Charts (Hidden when side backtest panel is open, shown when closed) */}
+            {!isBacktestOpen && onViewDetails && (
                 <div className={styles.cardFooterActionRow}>
                     <button
                         type="button"

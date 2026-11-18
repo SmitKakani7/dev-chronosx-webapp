@@ -39,6 +39,8 @@ export default function StrategyCopilotChat({
     indIndex = {},
     formErrors = [],
     result = null,
+    hasBacktestRun = false,
+    isBacktestOpen = false,
     onSaveDraft,
     onSendMessage,
     onRetryMessage,
@@ -51,6 +53,7 @@ export default function StrategyCopilotChat({
 }) {
     const { t, language = 'en' } = useLanguage();
     const prefersReducedMotion = useReducedMotion();
+    const isBacktestExecuted = Boolean(result || hasBacktestRun);
 
     const [inputValue, setInputValue] = useState('');
     const [isStrategyMenuOpen, setIsStrategyMenuOpen] = useState(false);
@@ -208,12 +211,12 @@ export default function StrategyCopilotChat({
     const dynamicGreeting = useMemo(() => {
         const hour = new Date().getHours();
         if (hour >= 5 && hour < 12) {
-            return t('strategyStudio.greetingMorning', 'Good morning, trader');
+            return t('strategyStudio.greetingMorning', 'Good morning, Trader');
         }
         if (hour >= 12 && hour < 17) {
-            return t('strategyStudio.greetingAfternoon', 'Good afternoon, trader');
+            return t('strategyStudio.greetingAfternoon', 'Good afternoon, Trader');
         }
-        return t('strategyStudio.greetingEvening', 'Good evening, trader');
+        return t('strategyStudio.greetingEvening', 'Good evening, Trader');
     }, [t]);
 
     // Rotating Taglines at top of explore screen - Disabled for reduced motion
@@ -627,10 +630,10 @@ export default function StrategyCopilotChat({
                             );
                         })}
 
-                        {/* Transient Dynamic Thinking Loader (Transparent background & rotating quantitative stages) */}
+                        {/* Transient Dynamic Thinking Loader */}
                         {busy && (
                             <div className={styles.messageRow}>
-                                <DynamicThinkingLoader />
+                                <DynamicThinkingLoader text={t ? t('strategyStudio.thinking', 'Thinking...') : 'Thinking...'} />
                             </div>
                         )}
 
@@ -654,6 +657,7 @@ export default function StrategyCopilotChat({
                                 <div style={{ width: '100%' }}>
                                     <StrategyBacktestCard
                                         result={result}
+                                        isBacktestOpen={isBacktestOpen}
                                         onViewDetails={onOpenBacktest}
                                     />
                                 </div>
@@ -662,35 +666,37 @@ export default function StrategyCopilotChat({
 
                     </div>
 
-                    {/* ── BOTTOM DOCKED COMPOSER BAR WITH INTERACTIVE QUESTION WIZARD ── */}
-                    <div className={styles.bottomChatInputBar}>
-                        {!isOptionBoxDismissed && !busy && isLatestAiStreamCompleted && !isStrategyComplete && (
-                            <InteractiveQuestionWizard
-                                latestAiMessage={latestAiMessage}
-                                messages={messages}
-                                onComplete={(summaryText, qaList) => {
-                                    handleSend(summaryText, { qaList });
-                                }}
-                                onDismiss={() => setIsOptionBoxDismissed(true)}
+                    {/* ── BOTTOM DOCKED COMPOSER BAR (HIDDEN AFTER RUN BACKTEST) ── */}
+                    {!isBacktestExecuted && (
+                        <div className={styles.bottomChatInputBar}>
+                            {!isOptionBoxDismissed && !busy && isLatestAiStreamCompleted && !isStrategyComplete && (
+                                <InteractiveQuestionWizard
+                                    latestAiMessage={latestAiMessage}
+                                    messages={messages}
+                                    onComplete={(summaryText, qaList) => {
+                                        handleSend(summaryText, { qaList });
+                                    }}
+                                    onDismiss={() => setIsOptionBoxDismissed(true)}
+                                    loading={busy}
+                                />
+                            )}
+                            <StudioComposerCard
+                                isExploreMode={false}
+                                input={inputValue}
+                                setInput={setInputValue}
+                                placeholder={placeholderText}
+                                onSend={handleSend}
                                 loading={busy}
+                                onNewChat={onNewChat}
+                                typedSuggestions={typedSuggestions}
+                                showTypedSuggestions={showTypedSuggestions}
+                                activeSuggestionIndex={activeSuggestionIndex}
+                                setActiveSuggestionIndex={setActiveSuggestionIndex}
+                                onKeyDown={handleKeyDown}
+                                t={t}
                             />
-                        )}
-                        <StudioComposerCard
-                            isExploreMode={false}
-                            input={inputValue}
-                            setInput={setInputValue}
-                            placeholder={placeholderText}
-                            onSend={handleSend}
-                            loading={busy}
-                            onNewChat={onNewChat}
-                            typedSuggestions={typedSuggestions}
-                            showTypedSuggestions={showTypedSuggestions}
-                            activeSuggestionIndex={activeSuggestionIndex}
-                            setActiveSuggestionIndex={setActiveSuggestionIndex}
-                            onKeyDown={handleKeyDown}
-                            t={t}
-                        />
-                    </div>
+                        </div>
+                    )}
                 </div>
             )}
         </div>

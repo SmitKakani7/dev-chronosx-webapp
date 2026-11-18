@@ -60,21 +60,22 @@
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-sizing: border-box;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        height 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        border-radius 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    overflow: hidden;
 
     &.inputCardCollapsed {
+        height: 52px;
         min-height: 52px;
         max-height: 52px;
-        padding: 6px 8px 6px 18px;
+        padding: 0;
         border-radius: 9999px;
         cursor: pointer;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        overflow: hidden;
 
         &:hover {
             border-color: rgba(24, 201, 139, 0.45);
@@ -84,11 +85,9 @@
 
     &.inputCardExpanded {
         border-radius: 20px;
-        padding: 18px 22px;
+        padding: 16px 20px 14px 20px;
         min-height: 120px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+        cursor: default;
     }
 
     &:focus-within {
@@ -115,6 +114,55 @@
             border-color: #059669;
             box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
         }
+    }
+}
+
+.collapsedOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px 0 18px;
+    gap: 12px;
+    z-index: 2;
+    transition:
+        opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.collapsedOverlayVisible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    &.collapsedOverlayHidden {
+        opacity: 0;
+        transform: translateY(-6px);
+        pointer-events: none;
+    }
+}
+
+.expandedBody {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 3;
+    transition:
+        opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.expandedBodyVisible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    &.expandedBodyHidden {
+        opacity: 0;
+        transform: translateY(8px);
+        pointer-events: none;
     }
 }
 

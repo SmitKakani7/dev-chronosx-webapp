@@ -69,11 +69,34 @@ export default function BacktestPage() {
 
     // Backtest Simulation Results
     const [simulationLoading, setSimulationLoading] = useState(false);
+    const [simulationFinishing, setSimulationFinishing] = useState(false);
     const [results, setResults] = useState(null);
     const [roundTrips, setRoundTrips] = useState([]);
     const [executedParams, setExecutedParams] = useState(null);
 
     const hasInitiatedRun = useRef(false);
+    const resultsRef = useRef(null);
+
+    // Smooth scroll down to results when response arrives
+    useEffect(() => {
+        if (!resultsRef.current) return;
+        const scrollToResults = () => {
+            if (resultsRef.current) {
+                resultsRef.current.scrollTo
+                    ? resultsRef.current.scrollTo({ top: 0, behavior: 'smooth' })
+                    : resultsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+        if (results && !simulationLoading) {
+            scrollToResults();
+            const raf = requestAnimationFrame(scrollToResults);
+            const t1 = setTimeout(scrollToResults, 100);
+            return () => {
+                cancelAnimationFrame(raf);
+                clearTimeout(t1);
+            };
+        }
+    }, [results, simulationLoading]);
 
     // Initialize default date ranges
     useEffect(() => {
@@ -219,8 +242,6 @@ export default function BacktestPage() {
                 const stockRes = Array.isArray(res.data) ? res.data[0] : res.data;
                 const trips = parseRoundTrips(stockRes, cap, qty);
 
-                setResults(stockRes);
-                setRoundTrips(trips);
                 const execParams = {
                     symbol: sym,
                     interval: intv,
@@ -229,7 +250,6 @@ export default function BacktestPage() {
                     fromDate: fromD,
                     toDate: toD
                 };
-                setExecutedParams(execParams);
 
                 // Sync header toolbar values if returned in strategy response
                 if (res.strategy) {
@@ -260,18 +280,35 @@ export default function BacktestPage() {
                 handleToast('Backtest simulation complete!');
                 toast.success('10 credits have been deducted from your account.');
                 refreshCreditsFromServer();
+
+                // Smoothly synchronize completion with API response arrival
+                setSimulationFinishing(true);
+                setTimeout(() => {
+                    setResults(stockRes);
+                    setRoundTrips(trips);
+                    setExecutedParams(execParams);
+                    setSimulationLoading(false);
+                    setSimulationFinishing(false);
+                }, 260);
             } else {
                 setResults(null);
                 setRoundTrips([]);
-                handleErrorToast(res?.error || 'No backtest output returned from engine.');
+                setSimulationLoading(false);
+                setSimulationFinishing(false);
+                const errMsg = res?.error || res?.detail || 'No backtest output returned from engine.';
+                if (String(errMsg).toLowerCase().includes('insufficient credit') || String(errMsg).toLowerCase().includes('out of credit') || res?.error_code === 'INSUFFICIENT_CREDITS') {
+                    openCreditsModal();
+                    refreshCreditsFromServer();
+                }
+                handleErrorToast(errMsg);
             }
         } catch (err) {
             console.error('Error in executeRunById:', err);
             setResults(null);
             setRoundTrips([]);
-            handleErrorToast('Simulation execution error.');
-        } finally {
             setSimulationLoading(false);
+            setSimulationFinishing(false);
+            handleErrorToast('Simulation execution error.');
         }
     }, [symbol, interval, capital, quantity, fromDate, toDate, strategyName, strategyOrigin, handleToast, handleErrorToast]);
 
@@ -492,9 +529,6 @@ export default function BacktestPage() {
                     fromDate: fromDate || '2024-01-01',
                     toDate: toDate || '2024-03-01'
                 };
-                setResults(stockRes);
-                setRoundTrips(trips);
-                setExecutedParams(execParams);
 
                 saveBacktestResponse({
                     strategy_id: null,
@@ -513,15 +547,32 @@ export default function BacktestPage() {
                 });
 
                 handleToast('Backtest simulation complete!');
+
+                // Smoothly synchronize completion with API response arrival
+                setSimulationFinishing(true);
+                setTimeout(() => {
+                    setResults(stockRes);
+                    setRoundTrips(trips);
+                    setExecutedParams(execParams);
+                    setSimulationLoading(false);
+                    setSimulationFinishing(false);
+                }, 260);
             } else {
                 setResults(null);
                 setRoundTrips([]);
-                handleToast(res.error || 'No trade signals found for the chosen parameters.');
+                setSimulationLoading(false);
+                setSimulationFinishing(false);
+                const errMsg = res?.error || res?.detail || 'No trade signals found for the chosen parameters.';
+                if (String(errMsg).toLowerCase().includes('insufficient credit') || String(errMsg).toLowerCase().includes('out of credit') || res?.error_code === 'INSUFFICIENT_CREDITS') {
+                    openCreditsModal();
+                    refreshCreditsFromServer();
+                }
+                handleToast(errMsg);
             }
         } catch (err) {
-            handleToast('Simulation execution error.');
-        } finally {
             setSimulationLoading(false);
+            setSimulationFinishing(false);
+            handleToast('Simulation execution error.');
         }
     };
 
@@ -603,10 +654,14 @@ export default function BacktestPage() {
                     />
 
                     {/* Main Content Area */}
-                    <div className={styles.contentArea}>
+                    <div ref={resultsRef} className={styles.contentArea}>
                         {simulationLoading ? (
                             <div className={studioStyles.loadingOverlay}>
-                                <SimulationProgressLoader symbol={symbol} interval={interval} />
+                                <SimulationProgressLoader
+                                    symbol={symbol}
+                                    interval={interval}
+                                    isCompleting={simulationFinishing}
+                                />
                             </div>
                         ) : results ? (
                             <BacktestResultsView

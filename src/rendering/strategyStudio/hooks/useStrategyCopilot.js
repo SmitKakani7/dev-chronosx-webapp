@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 import { interactiveCopilotApi, getInteractiveApiBase, categorizeChatError } from '../utils/strategyApi';
 
 const generateSessionId = () =>
@@ -291,6 +292,16 @@ export default function useStrategyCopilot() {
                 });
                 setBusy(false);
                 setResult(body);
+
+                const isCreditErr =
+                    body?.error_code === 'INSUFFICIENT_CREDITS' ||
+                    body?.detail?.error_code === 'INSUFFICIENT_CREDITS' ||
+                    /insufficient credit|out of credit|not enough credit/i.test(String(body?.detail || body?.message || body?.error || ''));
+
+                if (isCreditErr) {
+                    openCreditsModal();
+                    refreshCreditsFromServer();
+                }
 
                 if (ok && body?.success) {
                     const total = body.total_trades ?? 0;

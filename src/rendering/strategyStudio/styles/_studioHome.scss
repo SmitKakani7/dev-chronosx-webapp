@@ -180,22 +180,23 @@
     box-shadow:
         0 24px 60px rgba(0, 0, 0, 0.65),
         inset 0 1px 1px rgba(255, 255, 255, 0.08);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        height 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        border-radius 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
     text-align: left;
     position: relative;
+    overflow: hidden;
 
     &.inputCardCollapsed {
+        height: 52px;
         min-height: 52px;
         max-height: 52px;
-        padding: 6px 8px 6px 18px;
+        padding: 0;
         border-radius: 9999px;
         cursor: pointer;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        overflow: hidden;
 
         &:hover {
             border-color: rgba(24, 201, 139, 0.45);
@@ -205,11 +206,9 @@
 
     &.inputCardExpanded {
         border-radius: 20px;
-        padding: 20px 24px;
+        padding: 16px 20px 14px 20px;
         min-height: 120px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+        cursor: default;
     }
 
     &:focus-within {
