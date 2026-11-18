@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { BrainIcon } from '@/icons/visionIcons';
 import styles from '../aiAssistant.module.scss';
 
@@ -8,18 +8,27 @@ export default function WelcomeActionView({
     t,
     handleDeepAnalysisClick,
     handleGenerateFromImageClick,
+    handleUploadDeviceClick,
     handleMacroNewsClick
 }) {
+    const [showImageChoice, setShowImageChoice] = useState(false);
+
     return (
         <div className={styles.welcomeContainer}>
             <h2 className={styles.welcomeTitle}>
-                {t('aiAssistant.welcomeTitlePre', 'What do you want')} <br />{t('aiAssistant.welcomeTitleMid', 'to')}{' '}
-                <span className={styles.titleGradient}>{t('aiAssistant.welcomeTitleHighlight', 'analyze?')}</span>
+                {t('aiAssistant.welcomeTitlePre', 'Understand the Market.')}{' '}
+                <span className={styles.titleGradient}>
+                    {t('aiAssistant.welcomeTitleHighlight', 'Trade Smarter.')}
+                </span>
             </h2>
             <p className={styles.welcomeSubtitle}>
-                {t('aiAssistant.welcomeSubtitle', 'Select an analysis mode or ask any market question to start')}
+                {t(
+                    'aiAssistant.welcomeSubtitle',
+                    'AI-powered market insights, chart analysis, and trading signals to help you make informed decisions.'
+                )}
             </p>
             <div className={styles.welcomeActionCards}>
+                {/* 1. Deep Technical Analysis */}
                 <button
                     type="button"
                     className={`${styles.welcomeActionCard} ${styles.deepCard}`}
@@ -29,9 +38,11 @@ export default function WelcomeActionView({
                         <BrainIcon size={22} />
                     </div>
                     <div className={styles.cardTextContent}>
-                        <span className={styles.cardMainTitle}>{t('aiAssistant.deepMarketAnalysis', 'Deep Market Analysis')}</span>
+                        <span className={styles.cardMainTitle}>
+                            {t('aiAssistant.deepMarketAnalysis', 'Deep Technical Analysis')}
+                        </span>
                         <span className={styles.cardSubTitle}>
-                            {t('aiAssistant.deepAnalysisSub', 'Technical signals, key levels & trend breakdown')}
+                            {t('aiAssistant.deepAnalysisSub', 'Trends, indicators & key levels')}
                         </span>
                     </div>
                     <div className={styles.cardArrow}>
@@ -40,10 +51,12 @@ export default function WelcomeActionView({
                         </svg>
                     </div>
                 </button>
+
+                {/* 2. Analyze Chart or upload Image */}
                 <button
                     type="button"
                     className={`${styles.welcomeActionCard} ${styles.imageCard}`}
-                    onClick={handleGenerateFromImageClick}
+                    onClick={() => setShowImageChoice(true)}
                 >
                     <div className={styles.cardIconWrapper}>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -52,9 +65,11 @@ export default function WelcomeActionView({
                         </svg>
                     </div>
                     <div className={styles.cardTextContent}>
-                        <span className={styles.cardMainTitle}>{t('aiAssistant.generateFromImage', 'Generate From Image')}</span>
+                        <span className={styles.cardMainTitle}>
+                            {t('aiAssistant.generateFromImage', 'Analyze Chart or upload Image')}
+                        </span>
                         <span className={styles.cardSubTitle}>
-                            {t('aiAssistant.generateFromImageSub', 'Upload chart photo or snapshot for AI diagnosis')}
+                            {t('aiAssistant.generateFromImageSub', 'Upload a chart for AI insights')}
                         </span>
                     </div>
                     <div className={styles.cardArrow}>
@@ -63,6 +78,8 @@ export default function WelcomeActionView({
                         </svg>
                     </div>
                 </button>
+
+                {/* 3. Macro & News Analysis */}
                 <button
                     type="button"
                     className={`${styles.welcomeActionCard} ${styles.newsCard}`}
@@ -77,9 +94,11 @@ export default function WelcomeActionView({
                         </svg>
                     </div>
                     <div className={styles.cardTextContent}>
-                        <span className={styles.cardMainTitle}>{t('aiAssistant.macroNews', 'Macro News & Economic Events')}</span>
+                        <span className={styles.cardMainTitle}>
+                            {t('aiAssistant.macroNews', 'Macro & News Analysis')}
+                        </span>
                         <span className={styles.cardSubTitle}>
-                            {t('aiAssistant.macroNewsSub', 'High-impact calendar catalysts & market sentiment')}
+                            {t('aiAssistant.macroNewsSub', 'Economic events & market sentiment')}
                         </span>
                     </div>
                     <div className={styles.cardArrow}>
@@ -89,6 +108,89 @@ export default function WelcomeActionView({
                     </div>
                 </button>
             </div>
+
+            {/* Modal for 2 options: Take Snapshot OR Upload from device */}
+            {showImageChoice && (
+                <div
+                    className={styles.imageChoiceOverlay}
+                    onClick={() => setShowImageChoice(false)}
+                >
+                    <div
+                        className={styles.imageChoiceModal}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className={styles.imageChoiceHeader}>
+                            <h4>{t('aiAssistant.analyzeChartOrUpload', 'Analyze Chart or Upload Image')}</h4>
+                            <button
+                                type="button"
+                                className={styles.imageChoiceCloseBtn}
+                                onClick={() => setShowImageChoice(false)}
+                                aria-label="Close"
+                            >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18" />
+                                    <line x1="6" y1="6" x2="18" y2="18" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div className={styles.imageChoiceList}>
+                            <button
+                                type="button"
+                                className={styles.imageChoiceOption}
+                                onClick={() => {
+                                    setShowImageChoice(false);
+                                    if (handleGenerateFromImageClick) handleGenerateFromImageClick();
+                                }}
+                            >
+                                <div className={styles.imageChoiceOptionIcon}>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                        <circle cx="12" cy="13" r="4" />
+                                    </svg>
+                                </div>
+                                <div className={styles.imageChoiceOptionContent}>
+                                    <span className={styles.imageChoiceOptionTitle}>
+                                        {t('aiAssistant.takeSnapshot', 'Take snapshot')}
+                                    </span>
+                                    <span className={styles.imageChoiceOptionDesc}>
+                                        {t('aiAssistant.takeSnapshotDesc', 'Capture live TradingView chart for analysis')}
+                                    </span>
+                                </div>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                className={styles.imageChoiceOption}
+                                onClick={() => {
+                                    setShowImageChoice(false);
+                                    if (handleUploadDeviceClick) handleUploadDeviceClick();
+                                }}
+                            >
+                                <div className={styles.imageChoiceOptionIcon}>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="17 8 12 3 7 8" />
+                                        <line x1="12" y1="3" x2="12" y2="15" />
+                                    </svg>
+                                </div>
+                                <div className={styles.imageChoiceOptionContent}>
+                                    <span className={styles.imageChoiceOptionTitle}>
+                                        {t('aiAssistant.uploadFromDevice', 'Upload from device')}
+                                    </span>
+                                    <span className={styles.imageChoiceOptionDesc}>
+                                        {t('aiAssistant.uploadFromDeviceDesc', 'Strictly image files (PNG, JPG, WebP — max 10MB)')}
+                                    </span>
+                                </div>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

@@ -203,9 +203,11 @@ export function useCreateAiAssistantStore() {
     }, []);
 
     const handleSelectChat = useCallback(async (item) => {
+        activeRequestIdRef.current = null;
         messageQueueRef.current = [];
         isProcessingQueueRef.current = false;
         setQueuedCount(0);
+        setPendingRequest(false);
         const convId = extractChatId(item);
         setHistoryModalOpen(false);
         setSelectedChat(item);
@@ -407,6 +409,37 @@ export function useCreateAiAssistantStore() {
 
             const rawResp = await fxApi.chat(chatPayload);
 
+            // Helper to sync credits and refresh history in background
+            const syncPostChatState = (resp, uid, isStale = false) => {
+                if (!uid) return;
+                try {
+                    const used = resp?.credits_used ?? resp?.response?.credits_used ?? 10;
+                    if (used > 0) toast.success(`${used} credits have been deducted from your account.`);
+                    syncCreditsAfterAction(resp);
+                    refreshCreditsFromServer(true);
+                    setTimeout(() => refreshCreditsFromServer(true), 800);
+                    fetchChatHistory(uid).then((updatedList) => {
+                        if (!isStale && !currentConversationIdRef.current && Array.isArray(updatedList) && updatedList.length > 0) {
+                            const topId = extractChatId(updatedList[0]);
+                            if (topId) {
+                                currentConversationIdRef.current = topId;
+                                setCurrentConversationId(topId);
+                            }
+                        }
+                    }).catch(() => {});
+                } catch (postSyncErr) {
+                    console.warn('Non-fatal error in post-chat credit sync:', postSyncErr);
+                }
+            };
+
+            // If user clicked "New Chat" or switched conversations while response was pending,
+            // DO NOT display response in current view. Save to history only for manual review.
+            const isRequestStale = !activeRequestIdRef.current || activeRequestIdRef.current !== requestId;
+            if (isRequestStale) {
+                syncPostChatState(rawResp, activeUid, true);
+                return;
+            }
+
             setChatMessages(prev =>
                 prev.map(msg =>
                     msg.id === nextItem.msgId ? { ...msg, status: 'delivered' } : msg
@@ -486,30 +519,13 @@ export function useCreateAiAssistantStore() {
                 setCurrentConversationId(newChatId);
             }
 
-            if (activeUid) {
-                try {
-                    const used = rawResp?.credits_used ?? rawResp?.response?.credits_used ?? 10;
-                    if (used > 0) {
-                        toast.success(`${used} credits have been deducted from your account.`);
-                    }
-                    syncCreditsAfterAction(rawResp);
-                    refreshCreditsFromServer(true);
-                    setTimeout(() => refreshCreditsFromServer(true), 600);
-                    setTimeout(() => refreshCreditsFromServer(true), 1500);
-                    fetchChatHistory(activeUid).then((updatedList) => {
-                        if (!currentConversationIdRef.current && Array.isArray(updatedList) && updatedList.length > 0) {
-                            const topId = extractChatId(updatedList[0]);
-                            if (topId) {
-                                currentConversationIdRef.current = topId;
-                                setCurrentConversationId(topId);
-                            }
-                        }
-                    }).catch(() => {});
-                } catch (postSyncErr) {
-                    console.warn('Non-fatal error in post-chat credit sync:', postSyncErr);
-                }
-            }
+            syncPostChatState(rawResp, activeUid, false);
         } catch (err) {
+            const isRequestStale = !activeRequestIdRef.current || activeRequestIdRef.current !== requestId;
+            if (isRequestStale) {
+                console.warn('Background request error for inactive chat:', err);
+                return;
+            }
             console.error('AI Assistant request error:', err);
             const errorDetail = categorizeChatError(err, err?.status || 0);
             setChatMessages(prev => [
@@ -531,10 +547,15 @@ export function useCreateAiAssistantStore() {
             ]);
             toast.error(errorDetail?.message || 'AI request failed');
         } finally {
-            isProcessingQueueRef.current = false;
-            messageQueueRef.current = [];
-            setQueuedCount(0);
-            setPendingRequest(false);
+            if (activeRequestIdRef.current === requestId) {
+                activeRequestIdRef.current = null;
+                isProcessingQueueRef.current = false;
+                messageQueueRef.current = [];
+                setQueuedCount(0);
+                setPendingRequest(false);
+            } else if (!activeRequestIdRef.current) {
+                isProcessingQueueRef.current = false;
+            }
         }
     }, [userId, currentConversationId, fetchChatHistory]);
 
@@ -617,26 +638,53 @@ export function useCreateAiAssistantStore() {
 
     const handleConfirmDelete = useCallback(async () => {
         if (!pendingDeleteItem) return;
-        const convId = pendingDeleteItem.id || pendingDeleteItem.conversation_id || pendingDeleteItem.history_id || pendingDeleteItem._id || pendingDeleteItem.question_id || pendingDeleteItem.uuid;
-        const activeUid = userId || getStoredUserId();
+
+        const rawItem = pendingDeleteItem.item || pendingDeleteItem;
+        const convId =
+            extractChatId(rawItem) ||
+            rawItem.id ||
+            rawItem._id ||
+            rawItem.conversation_id ||
+            rawItem.history_id ||
+            rawItem.question_id ||
+            rawItem.session_id ||
+            rawItem.sessionId ||
+            rawItem.uuid ||
+            null;
+
+        const targetIndex = pendingDeleteItem.index;
+        const activeUid = userId || getStoredUserId() || (typeof window !== 'undefined' ? (localStorage.getItem('user_id') || localStorage.getItem('userId')) : null);
+
+        // Optimistically remove from state immediately so UI updates instantly
+        setChatHistory(prev => prev.filter((c, idx) => {
+            if (targetIndex !== undefined && idx === targetIndex) return false;
+            if (convId) {
+                const cId = extractChatId(c) || c.id || c._id || c.conversation_id || c.history_id || c.question_id || c.session_id || c.sessionId || c.uuid;
+                if (cId && String(cId) === String(convId)) return false;
+            }
+            return true;
+        }));
+
+        if (currentConversationId && convId && String(currentConversationId) === String(convId)) {
+            handleCreateNew();
+        }
+
+        setConfirmDeleteOpen(false);
+        setPendingDeleteItem(null);
 
         if (convId && activeUid) {
             try {
-                await historyDeletes.deleteAiAssistantItem({ userId: activeUid, conversationId: convId });
-                setChatHistory(prev => prev.filter(c => {
-                    const cId = c.id || c.conversation_id || c.history_id || c._id || c.question_id || c.uuid;
-                    return cId !== convId;
-                }));
-                if (currentConversationId === convId) {
-                    handleCreateNew();
-                }
-                setConfirmDeleteOpen(false);
-                setPendingDeleteItem(null);
+                await Promise.allSettled([
+                    historyDeletes.deleteAiAssistantItem({ userId: activeUid, conversationId: convId }),
+                    fxApi.deleteQuestionHistoryItem(activeUid, convId)
+                ]);
                 toast.success('History item deleted');
             } catch (err) {
-                console.error('Failed to delete history item:', err);
-                toast.error('Failed to delete history item');
+                console.warn('Backend delete history warning:', err);
+                toast.success('History item deleted');
             }
+        } else {
+            toast.success('History item deleted');
         }
     }, [pendingDeleteItem, userId, currentConversationId, handleCreateNew]);
 

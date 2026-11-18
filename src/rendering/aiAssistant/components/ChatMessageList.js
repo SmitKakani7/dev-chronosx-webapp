@@ -33,10 +33,10 @@ import Loader from '@/components/loader';
 import styles from '../aiAssistant.module.scss';
 
 const getAnalyzingPhrases = (t) => [
-    t ? t('aiAssistant.analyzingPhrase1', 'Analyzing market structure & price action...') : 'Analyzing market structure & price action...',
-    t ? t('aiAssistant.analyzingPhrase2', 'Evaluating technical indicators & key levels...') : 'Evaluating technical indicators & key levels...',
-    t ? t('aiAssistant.analyzingPhrase3', 'Scanning liquidity pools & order imbalances...') : 'Scanning liquidity pools & order imbalances...',
-    t ? t('aiAssistant.analyzingPhrase4', 'Synthesizing multi-timeframe trade outlook...') : 'Synthesizing multi-timeframe trade outlook...',
+    t ? t('aiAssistant.analyzingPhrase1', 'Analyzing market data...') : 'Analyzing market data...',
+    t ? t('aiAssistant.analyzingPhrase2', 'Evaluating price action & key levels...') : 'Evaluating price action & key levels...',
+    t ? t('aiAssistant.analyzingPhrase3', 'Generating market insights...') : 'Generating market insights...',
+    t ? t('aiAssistant.analyzingPhrase4', 'Finalizing trade analysis...') : 'Finalizing trade analysis...',
 ];
 
 const ChatMessageList = React.memo(function ChatMessageList({
@@ -49,6 +49,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
     t,
     handleDeepAnalysisClick,
     handleGenerateFromImageClick,
+    handleUploadDeviceClick,
     handleMacroNewsClick,
     setPreviewAttachment,
     handleDownloadFullReport,
@@ -131,7 +132,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
         const interval = setInterval(() => {
             setPhraseIndex((prev) => (prev + 1) % analyzingPhrases.length);
-        }, 1600);
+        }, 2000);
 
         return () => clearInterval(interval);
     }, [pendingRequest, analyzingPhrases.length]);
@@ -147,6 +148,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                     t={t}
                     handleDeepAnalysisClick={handleDeepAnalysisClick}
                     handleGenerateFromImageClick={handleGenerateFromImageClick}
+                    handleUploadDeviceClick={handleUploadDeviceClick}
                     handleMacroNewsClick={handleMacroNewsClick}
                 />
             ) : (

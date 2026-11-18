@@ -10,6 +10,20 @@
         position: relative;
         transition: grid-template-columns 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
+        &.chartClosed {
+            grid-template-columns: 1fr !important;
+
+            .resizerSplitter,
+            .chartSingleBody {
+                display: none !important;
+            }
+
+            .chatSingleBody {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+        }
+
         @include respond-to('lg') {
             display: flex;
             flex-direction: column;

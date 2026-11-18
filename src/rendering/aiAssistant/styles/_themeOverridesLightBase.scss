@@ -63,6 +63,38 @@
                     }
                 }
 
+                .chartHeaderBtn {
+                    background: #f1f5f9;
+                    color: #0f172a;
+                    border: 1px solid #cbd5e1;
+
+                    &:hover {
+                        background: #e2e8f0;
+                        color: #0f172a;
+                        border-color: #94a3b8;
+                    }
+
+                    svg {
+                        color: #10b981;
+                    }
+
+                    &.chartHeaderBtnActive {
+                        background: #10b981;
+                        color: #ffffff;
+                        border-color: #10b981;
+
+                        svg {
+                            stroke: #ffffff;
+                            color: #ffffff;
+                        }
+
+                        &:hover {
+                            background: #059669;
+                            color: #ffffff;
+                        }
+                    }
+                }
+
                 .historyHeaderBtn {
                     background: #f1f5f9;
                     color: #0f172a;
