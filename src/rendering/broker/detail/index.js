@@ -7,6 +7,7 @@ import styles from './brokerDetail.module.scss';
 import { useLogoLuminance } from '@/lib/useLogoLuminance';
 import { fetchBrokerById, getBrokerById } from '@/lib/brokersData';
 import { BrokerDetailSkeleton } from '@/components/brokerSkeleton';
+import BrokerCreditsCard from '@/components/brokerCredits/BrokerCreditsCard';
 import { useLanguage } from '@/context/LanguageContext';
 
 const BackArrowIcon = () => (
@@ -153,6 +154,14 @@ export default function BrokerDetailPage({ brokerId, isPublicLanding = false }) 
             <div className={styles.contentGrid}>
                 {/* Left Column: Details */}
                 <div className={styles.mainContent}>
+                    {!isPublicLanding && (
+                        <BrokerCreditsCard
+                            broker={broker}
+                            variant="page"
+                            showHistory={true}
+                        />
+                    )}
+
                     {description && (
                         <div className={styles.cardSection}>
                             <h3>{language === 'ar' ? `عن ${name}` : `About ${name}`}</h3>

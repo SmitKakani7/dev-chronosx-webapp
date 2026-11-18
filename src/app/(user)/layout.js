@@ -3,14 +3,15 @@ import Sidebar from '@/components/sidebar';
 import Topbar from '@/components/topbar';
 import AuthGuard from '@/components/authGuard';
 import dynamic from 'next/dynamic';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { ToolStateProvider } from '@/context/toolState';
 import { SubscriptionProvider } from '@/context/SubscriptionContext';
-import { extractAvailableCredits, CREDITS_UPDATED_EVENT, notifyCreditsUpdated, refreshCreditsFromServer } from '@/lib/credits';
+import { extractAvailableCredits, CREDITS_UPDATED_EVENT, OPEN_CREDITS_MODAL_EVENT, LOW_CREDITS_THRESHOLD, notifyCreditsUpdated, refreshCreditsFromServer } from '@/lib/credits';
 import { captureUtmParameters } from '@/lib/utm';
 import { getStoredUserId } from '@/lib/authSession';
-import { dashboardApi, neweraApi, profileApi } from '@/lib/api';
+import { dashboardApi, profileApi } from '@/lib/api';
+import { useBrokerNotifications } from '@/hooks/useBrokerNotifications';
 import { supabase } from '@/lib/supabaseClient';
 import { fetchVisibleTabNames, checkPermissionInSet } from '@/lib/useTabPermission';
 import PhoneNumberModal from '@/components/phoneNumberModal';
@@ -120,6 +121,10 @@ const layout = ({ children }) => {
     const [isTabAllowed, setIsTabAllowed] = useState(true);
     const [showPhoneVerifyModal, setShowPhoneVerifyModal] = useState(false);
     const [userPhoneNumber, setUserPhoneNumber] = useState('');
+    const latestCreditsRef = useRef(null);
+
+    // Real-time WebSocket notifications for broker verification & credit updates
+    useBrokerNotifications(userId);
 
     // Check Risk Disclosure acceptance when user navigates to any Tool route
     useEffect(() => {
@@ -203,15 +208,32 @@ const layout = ({ children }) => {
         }
     };
 
-    const checkAndShowModalIfZero = (currentCredits) => {
-        if (currentCredits !== undefined && currentCredits !== null) {
-            if (Number(currentCredits) <= 0) {
+    const isOnBrokerRoute = (pathVal) => {
+        const clean = String(pathVal || '').split('?')[0].toLowerCase();
+        return /(^|\/)brokers?(\/|$)/.test(clean);
+    };
+
+    const checkAndShowModalIfZero = (currentCredits, explicitPath = null) => {
+        if (currentCredits !== undefined && currentCredits !== null && currentCredits !== '') {
+            const numericCredits = Number(currentCredits);
+            if (Number.isNaN(numericCredits)) return;
+            latestCreditsRef.current = numericCredits;
+            const activePath = explicitPath || (typeof window !== 'undefined' ? window.location.pathname : pathname);
+            if (numericCredits < LOW_CREDITS_THRESHOLD && !isOnBrokerRoute(activePath)) {
                 setShowCreditsModal(true);
             } else {
                 setShowCreditsModal(false);
             }
         }
     };
+
+    useEffect(() => {
+        if (isOnBrokerRoute(pathname)) {
+            setShowCreditsModal(false);
+        } else if (latestCreditsRef.current !== null && latestCreditsRef.current < LOW_CREDITS_THRESHOLD) {
+            setShowCreditsModal(true);
+        }
+    }, [pathname]);
 
     useEffect(() => {
         captureUtmParameters();
@@ -298,14 +320,29 @@ const layout = ({ children }) => {
             };
             checkPhoneStatus();
 
-            dashboardApi.getStats(uid)
-                .then((res) => {
-                    const currentCredits = res?.data?.available_credits;
-                    checkAndShowModalIfZero(currentCredits);
-                })
-                .catch((err) => {
+            const checkInitialCredits = async () => {
+                let currentCredits = null;
+                try {
+                    const res = await dashboardApi.getStats(uid);
+                    currentCredits = extractAvailableCredits(res) ?? res?.data?.available_credits ?? null;
+                } catch (err) {
                     console.warn("Failed to check initial credits on layout mount:", err);
-                });
+                }
+                if ((currentCredits === null || currentCredits === undefined) && supabase) {
+                    try {
+                        const { data: userRow } = await supabase
+                            .from('users')
+                            .select('available_credits')
+                            .eq('id', uid)
+                            .maybeSingle();
+                        if (userRow?.available_credits !== undefined && userRow?.available_credits !== null) {
+                            currentCredits = userRow.available_credits;
+                        }
+                    } catch (_) {}
+                }
+                checkAndShowModalIfZero(currentCredits);
+            };
+            checkInitialCredits();
         }
 
         let lastVisibilityCheckTime = Date.now();
@@ -332,10 +369,19 @@ const layout = ({ children }) => {
             checkAndShowModalIfZero(currentCredits);
         };
 
+        const onOpenCreditsModal = () => {
+            const activePath = typeof window !== 'undefined' ? window.location.pathname : pathname;
+            if (!isOnBrokerRoute(activePath)) {
+                setShowCreditsModal(true);
+            }
+        };
+
         window.addEventListener(CREDITS_UPDATED_EVENT, onCreditsUpdated);
+        window.addEventListener(OPEN_CREDITS_MODAL_EVENT, onOpenCreditsModal);
         document.addEventListener('visibilitychange', handleTabVisibilityChange);
         return () => {
             window.removeEventListener(CREDITS_UPDATED_EVENT, onCreditsUpdated);
+            window.removeEventListener(OPEN_CREDITS_MODAL_EVENT, onOpenCreditsModal);
             document.removeEventListener('visibilitychange', handleTabVisibilityChange);
         };
     }, []);
@@ -437,20 +483,18 @@ const layout = ({ children }) => {
                         </div>
                     </div>
 
-                    {/* {showCreditsModal && (
+                    {showCreditsModal && (
                         <NeweraCreditsModal
-                            userId={userId}
                             onClose={() => setShowCreditsModal(false)}
                             onSuccess={(creditsVal) => {
                                 setShowCreditsModal(false);
                                 if (creditsVal !== undefined && creditsVal !== null) {
                                     notifyCreditsUpdated(creditsVal);
-                                } else {
-                                    refreshCreditsFromServer();
                                 }
+                                refreshCreditsFromServer(true);
                             }}
                         />
-                    )} */}
+                    )}
                     {showRiskModal && (
                         <RiskDisclosureModal
                             isOpen={showRiskModal}
