@@ -119,10 +119,32 @@
                                     }
                                 }
 
+                                .visionLevelsGrid {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                                    gap: 10px;
+                                    width: 100%;
+                                }
+
+                                .visionActionsGrid {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                                    gap: 10px;
+                                    width: 100%;
+                                }
+
+                                .visionCardsGrid {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                                    gap: 8px;
+                                    width: 100%;
+                                }
+
                                 .visionLevelsGroup {
                                     display: flex;
                                     flex-direction: column;
                                     gap: 6px;
+                                    height: 100%;
 
                                     .visionGroupTitleGreen,
                                     .visionGroupTitleRed {
@@ -136,6 +158,7 @@
                                     display: flex;
                                     flex-direction: column;
                                     gap: 6px;
+                                    height: 100%;
                                 }
 
                                 .visionLevelCardGreen,

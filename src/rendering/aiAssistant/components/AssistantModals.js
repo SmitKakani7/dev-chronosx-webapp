@@ -28,27 +28,6 @@ export default function AssistantModals({
     return (
         <>
             <Modal
-                open={confirmDeleteOpen}
-                onClose={closeDeleteConfirm}
-                title={t('aiAssistant.deleteConfirmTitle', 'Delete history item?')}
-                description={t('aiAssistant.deleteConfirmDesc', 'This action cannot be undone.')}
-                footer={
-                    <>
-                        <button type="button" className={styles.modalCancelBtn} onClick={closeDeleteConfirm}>
-                            {t('aiAssistant.cancel', 'Cancel')}
-                        </button>
-                        <button type="button" className={styles.modalDeleteBtn} onClick={handleConfirmDelete}>
-                            {t('aiAssistant.delete', 'Delete')}
-                        </button>
-                    </>
-                }
-            >
-                <p className={styles.modalText}>
-                    {t('aiAssistant.deleteConfirmBody', 'Are you sure you want to delete this history item?')}
-                </p>
-            </Modal>
-
-            <Modal
                 open={historyModalOpen}
                 onClose={() => setHistoryModalOpen(false)}
                 title={t('aiChat.history', 'Chat History')}
@@ -85,6 +64,30 @@ export default function AssistantModals({
                         )}
                     </div>
                 </div>
+            </Modal>
+
+            <Modal
+                open={confirmDeleteOpen}
+                onClose={closeDeleteConfirm}
+                title={t('aiAssistant.deleteConfirmTitle', 'Delete history item?')}
+                description={t('aiAssistant.deleteConfirmDesc', 'This action cannot be undone.')}
+                zIndex={1300}
+                size="small"
+                noDividers={true}
+                footer={
+                    <>
+                        <button type="button" className={styles.modalCancelBtn} onClick={closeDeleteConfirm}>
+                            {t('aiAssistant.cancel', 'Cancel')}
+                        </button>
+                        <button type="button" className={styles.modalDeleteBtn} onClick={handleConfirmDelete}>
+                            {t('aiAssistant.delete', 'Delete')}
+                        </button>
+                    </>
+                }
+            >
+                <p className={styles.modalText}>
+                    {t('aiAssistant.deleteConfirmBody', 'Are you sure you want to delete this history item?')}
+                </p>
             </Modal>
         </>
     );

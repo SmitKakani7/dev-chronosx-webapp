@@ -1,11 +1,11 @@
 .streamingTextWrapper {
     display: inline;
     position: relative;
+    text-align: inherit;
 }
 
 .wordSpan {
-    display: inline-block;
-    white-space: pre-wrap;
+    display: inline;
     animation: fadeInWord 0.12s ease-out forwards;
 }
 

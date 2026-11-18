@@ -118,6 +118,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
 
     // Quick Action Chip & Mode Tab Handlers
     const handleGenerateFromImageClick = useCallback(async () => {
+        if (pendingRequest) return;
         let draft = null;
         if (chartPaneRef.current) {
             const dataUrl = await chartPaneRef.current.getScreenshotDataUrl();
@@ -133,19 +134,22 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         }
         setActiveAnalysisMode('image');
         setTimeout(() => textareaRef.current?.focus(), 60);
-    }, [selectedPair, setAttachmentDraft, setActiveAnalysisMode]);
+    }, [pendingRequest, selectedPair, setAttachmentDraft, setActiveAnalysisMode]);
 
     const handleDeepAnalysisClick = useCallback(() => {
+        if (pendingRequest) return;
         setActiveAnalysisMode(prev => prev === 'deep' ? null : 'deep');
         setTimeout(() => textareaRef.current?.focus(), 60);
-    }, [setActiveAnalysisMode]);
+    }, [pendingRequest, setActiveAnalysisMode]);
 
     const handleMacroNewsClick = useCallback(() => {
+        if (pendingRequest) return;
         setActiveAnalysisMode(prev => prev === 'news' ? null : 'news');
         setTimeout(() => textareaRef.current?.focus(), 60);
-    }, [setActiveAnalysisMode]);
+    }, [pendingRequest, setActiveAnalysisMode]);
 
     const handleFileSelect = (e) => {
+        if (pendingRequest) return;
         const file = e.target.files?.[0];
         if (!file) return;
 
@@ -170,6 +174,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
     };
 
     const handlePaste = (e) => {
+        if (pendingRequest) return;
         const items = e.clipboardData?.items;
         if (!items) return;
         for (let i = 0; i < items.length; i++) {
@@ -196,6 +201,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
 
     const handleDrop = (e) => {
         e.preventDefault();
+        if (pendingRequest) return;
         const file = e.dataTransfer?.files?.[0];
         if (file && file.type.startsWith('image/')) {
             const reader = new FileReader();
@@ -317,9 +323,10 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
     }, [initialPrompt, setChatInput, handleSendChatMessage]);
 
     const handleOptionClick = useCallback((optionLabel) => {
+        if (pendingRequest) return;
         setChatInput(optionLabel);
         setTimeout(() => handleSendChatMessage(optionLabel), 50);
-    }, [setChatInput, handleSendChatMessage]);
+    }, [pendingRequest, setChatInput, handleSendChatMessage]);
 
     const openDeleteConfirm = (e, type, index, item) => {
         e.stopPropagation();

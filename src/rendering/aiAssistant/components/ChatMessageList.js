@@ -556,7 +556,21 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                             {/* 14. LLM Token Usage Metadata */}
                                             <LlmUsageBadge llmUsage={msg.llm_usage} />
 
-                                            {/* 15. Dynamic CTA Buttons or Clarification Prompts */}
+                                            {/* 15. Download Report Button for Assistant Response */}
+                                            {(displayContent || msg.chart_sections || msg.news || msg.economic_calendar || msg.trade_decision || msg.live_indicators || msg.analysis_results) && (
+                                                <div className={styles.downloadReportRow} style={{ marginTop: 12 }}>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => exportAssistantMessageToPdf(msg, selectedPair)}
+                                                        className={styles.downloadFullReportBtn}
+                                                    >
+                                                        <DownloadIcon size={14} />
+                                                        <span>{t ? t('aiAssistant.downloadFullReport', 'Download Full Report (PDF)') : 'Download Full Report (PDF)'}</span>
+                                                    </button>
+                                                </div>
+                                            )}
+
+                                            {/* 16. Dynamic CTA Buttons or Clarification Prompts */}
                                             {Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0 ? (
                                                 <div className={styles.ctaButtonsCluster}>
                                                     {msg.cta_buttons.map((btn, bIdx) => {
@@ -568,7 +582,11 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                 key={bIdx}
                                                                 type="button"
                                                                 className={styles.ctaButtonPill}
-                                                                onClick={() => handleOptionClick(btn.value || btn.label)}
+                                                                disabled={pendingRequest}
+                                                                onClick={() => {
+                                                                    if (pendingRequest) return;
+                                                                    handleOptionClick(btn.value || btn.label);
+                                                                }}
                                                             >
                                                                 <span>{displayBtnText}</span>
                                                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -579,7 +597,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                     })}
                                                 </div>
                                             ) : msg.response_format === "interactive_clarification" ? (
-                                                <ClarificationOptionButtons onSelect={handleOptionClick} />
+                                                <ClarificationOptionButtons onSelect={handleOptionClick} disabled={pendingRequest} />
                                             ) : null}
                                         </div>
                                     );

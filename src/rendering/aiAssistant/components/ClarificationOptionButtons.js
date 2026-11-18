@@ -20,7 +20,7 @@ export const CLARIFICATION_BUTTONS = [
     { label: 'Complete Pro Setup',     icon: CompleteProIcon, sub: 'Full Tech + Macro + SL/TP' },
 ];
 
-export default function ClarificationOptionButtons({ onSelect }) {
+export default function ClarificationOptionButtons({ onSelect, disabled = false }) {
     return (
         <div className={styles.clarificationOptionsGrid}>
             {CLARIFICATION_BUTTONS.map((btn) => {
@@ -29,7 +29,11 @@ export default function ClarificationOptionButtons({ onSelect }) {
                     <button
                         key={btn.label}
                         type="button"
-                        onClick={() => onSelect(btn.label)}
+                        disabled={disabled}
+                        onClick={() => {
+                            if (disabled) return;
+                            onSelect(btn.label);
+                        }}
                         className={styles.clarificationOptionBtn}
                     >
                         <span className={styles.clarificationOptionIcon}>

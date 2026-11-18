@@ -3,7 +3,18 @@ import React, { useEffect } from 'react';
 import styles from './tradeSnap.module.scss';
 import { getBidiProps } from '@/lib/bidi';
 
-export default function Modal({ open, onClose, title, description, children, footer, headerActions, size = 'default' }) {
+export default function Modal({
+    open,
+    onClose,
+    title,
+    description,
+    children,
+    footer,
+    headerActions,
+    size = 'default',
+    zIndex,
+    noDividers = false
+}) {
     useEffect(() => {
         if (!open) return;
         const originalOverflow = document.body.style.overflow;
@@ -17,9 +28,12 @@ export default function Modal({ open, onClose, title, description, children, foo
         };
         document.addEventListener('keydown', onKey);
         return () => {
-            document.body.style.overflow = originalOverflow;
-            if (typeof window !== 'undefined' && window.lenis) {
-                window.lenis.start();
+            const remainingModals = document.querySelectorAll('[role="dialog"][aria-modal="true"]');
+            if (remainingModals.length <= 1) {
+                document.body.style.overflow = originalOverflow;
+                if (typeof window !== 'undefined' && window.lenis) {
+                    window.lenis.start();
+                }
             }
             document.removeEventListener('keydown', onKey);
         };
@@ -28,9 +42,16 @@ export default function Modal({ open, onClose, title, description, children, foo
     if (!open) return null;
 
     return (
-        <div className={styles.modalOverlay} role="dialog" aria-modal="true" onClick={onClose} data-lenis-prevent="true">
+        <div
+            className={styles.modalOverlay}
+            role="dialog"
+            aria-modal="true"
+            onClick={onClose}
+            data-lenis-prevent="true"
+            style={zIndex ? { zIndex } : undefined}
+        >
             <div
-                className={`${styles.modalBox} ${size === 'large' ? styles.modalLarge : ''}`}
+                className={`${styles.modalBox} ${size === 'large' ? styles.modalLarge : ''} ${size === 'small' ? styles.modalSmall : ''} ${noDividers ? styles.noDividers : ''}`}
                 onClick={(e) => e.stopPropagation()}
                 onWheel={(e) => e.stopPropagation()}
                 data-lenis-prevent="true"

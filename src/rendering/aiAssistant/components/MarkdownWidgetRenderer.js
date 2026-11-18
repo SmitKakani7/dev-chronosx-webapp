@@ -406,12 +406,9 @@ export function normalizeMarkdownParagraphs(text = '') {
     // 2. Convert bullet points starting with * or • to standard markdown -
     raw = raw.replace(/^[ \t]*[*•][ \t]+/gm, '- ');
 
-    // 3. Put Trade Thesis & Final Bias strictly on new paragraphs
-    raw = raw.replace(/([^\n])\s*\*{0,2}Trade Thesis:?\*{0,2}\s*/gi, '$1\n\n**Trade Thesis:** ');
-    raw = raw.replace(/(?:^|\n)\s*\*{0,2}Trade Thesis:?\*{0,2}\s*/gi, '\n\n**Trade Thesis:** ');
-
-    raw = raw.replace(/([^\n])\s*\*{0,2}Final Bias:?\*{0,2}\s*/gi, '$1\n\n**Final Bias:**\n');
-    raw = raw.replace(/(?:^|\n)\s*\*{0,2}Final Bias:?\*{0,2}\s*/gi, '\n\n**Final Bias:**\n');
+    // 3. Put standalone Trade Thesis & Final Bias on clean paragraphs (never inside headings or parentheses like "(Trade Thesis & BIAS)")
+    raw = raw.replace(/(?:^|\n|[.!?]\s+)\s*[-*•]?\s*\*{0,2}Trade Thesis:(?!\s*&)\*{0,2}\s*/gi, '\n\n- **Trade Thesis:** ');
+    raw = raw.replace(/(?:^|\n|[.!?]\s+)\s*[-*•]?\s*\*{0,2}Final Bias:(?!\s*&)\*{0,2}\s*/gi, '\n\n- **Final Bias:**\n');
 
     // 4. Pipe-separated bias tokens onto bullet lines
     raw = raw.replace(/\s*\|\s*(\*{0,2}(?:Intraday Bias|Intraday|Swing Bias|Swing|Conviction|Forecast Horizon|Trade Thesis):\s*)/gi, '\n- $1');
@@ -449,11 +446,14 @@ export function normalizeMarkdownParagraphs(text = '') {
             continue;
         }
 
-        // Clean section headers if they were rendered as plain text
-        if (/^Trade Thesis:/i.test(trimmed)) {
-            line = line.replace(/^Trade Thesis:/i, '**Trade Thesis:**');
-        } else if (/^Final Bias:?/i.test(trimmed)) {
-            line = line.replace(/^Final Bias:?/i, '**Final Bias:**');
+        // Clean section headers (like "**EXECUTIVE SUMMARY (Trade Thesis & BIAS)**:" or "TECHNICAL STRUCTURE & PATTERN RECOGNITION:")
+        const headerMatch = trimmed.match(/^(?:###\s*)?(?:\*\*)?([A-Za-z0-9\s()&/_-]{3,80}:?)(?:\*\*)?:?$/);
+        if (headerMatch && !trimmed.startsWith('- ') && !trimmed.startsWith('* ')) {
+            const hText = headerMatch[1].replace(/[:*]/g, '').trim();
+            if (hText.length >= 6 && (/^(?:EXECUTIVE SUMMARY|TRADE THESIS|FORECAST|TECHNICAL STRUCTURE|KEY LEVELS|TRADE PLAN|MARKET ASSESSMENT|ORDER FLOW|SENTIMENT|RISK MANAGEMENT)/i.test(hText) || (hText === hText.toUpperCase() && !hText.includes('HTTP')))) {
+                processedLines.push(`### ${hText}:`);
+                continue;
+            }
         }
 
         const subLines = line.split('\n');
@@ -474,16 +474,16 @@ export function normalizeMarkdownParagraphs(text = '') {
                 const key = boldKeyColonMatch[2].trim();
                 const rawVal = boldKeyColonMatch[4] || '';
                 const val = rawVal.replace(/^[:\s-]+/, '').trim();
-                cleanedSub = `${prefix}**${key}:** ${val}`;
+                cleanedSub = `${prefix}**${key}:**${val ? ` ${val}` : ''}`;
             } else {
-                // Case 2: Plain unbolded key with colon e.g. "- Momentum: **1H ADX**..." or "- Technical Analysis: Pivots..."
-                const plainKeyMatch = cleanedSub.match(/^([ \t]*[-*•]\s*)([A-Za-z0-9\s()&/-]{2,60}):\s+(.*)$/);
+                // Case 2: Plain unbolded key with colon e.g. "- Momentum: **1H ADX**..." or "- Technical Analysis: Pivots..." or "- Pattern Table:"
+                const plainKeyMatch = cleanedSub.match(/^([ \t]*[-*•]\s*)([A-Za-z0-9\s()&/-]{2,60}):(?:\s+(.*)|\s*)$/);
                 if (plainKeyMatch) {
                     const prefix = plainKeyMatch[1].replace(/[*•]/g, '-');
                     const key = plainKeyMatch[2].trim();
                     const rawVal = plainKeyMatch[3] || '';
                     const val = rawVal.replace(/^[:\s-]+/, '').trim();
-                    cleanedSub = `${prefix}**${key}:** ${val}`;
+                    cleanedSub = `${prefix}**${key}:**${val ? ` ${val}` : ''}`;
                 }
             }
 

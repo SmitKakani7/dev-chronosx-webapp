@@ -186,55 +186,60 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
             case 'support_and_resistance': {
                 const supports = sectionData.support_levels || [];
                 const resistances = sectionData.resistance_levels || [];
+                const hasLevels = supports.length > 0 || resistances.length > 0;
                 return (
                     <div className={styles.visionSectionDetails}>
-                        {/* Support Levels (Green) */}
-                        {supports.length > 0 && (
-                            <div className={styles.visionLevelsGroup}>
-                                <h5 className={styles.visionGroupTitleGreen}>Support Levels</h5>
-                                <div className={styles.visionCardsCol}>
-                                    {supports.map((sup, idx) => (
-                                        <div key={idx} className={styles.visionLevelCardGreen}>
-                                            <div className={styles.visionBadgesRow}>
-                                                <Badge text={sup.level_description || sup.price || sup.level} color="green" />
-                                                {sup.behavior_type && <Badge text={sup.behavior_type} color="green" />}
-                                            </div>
-                                            {sup.interaction_history && (
-                                                <p className={styles.visionLevelInfo}><strong>Interaction History:</strong> {sup.interaction_history}</p>
-                                            )}
-                                            {sup.observations && (
-                                                <p className={styles.visionLevelInfo}><strong>Observations:</strong> {sup.observations}</p>
-                                            )}
+                        {hasLevels && (
+                            <div className={styles.visionLevelsGrid}>
+                                {/* Support Levels (Green) */}
+                                {supports.length > 0 && (
+                                    <div className={styles.visionLevelsGroup}>
+                                        <h5 className={styles.visionGroupTitleGreen}>Support Levels</h5>
+                                        <div className={styles.visionCardsCol}>
+                                            {supports.map((sup, idx) => (
+                                                <div key={idx} className={styles.visionLevelCardGreen}>
+                                                    <div className={styles.visionBadgesRow}>
+                                                        <Badge text={sup.level_description || sup.price || sup.level} color="green" />
+                                                        {sup.behavior_type && <Badge text={sup.behavior_type} color="green" />}
+                                                    </div>
+                                                    {sup.interaction_history && (
+                                                        <p className={styles.visionLevelInfo}><strong>Interaction History:</strong> {sup.interaction_history}</p>
+                                                    )}
+                                                    {sup.observations && (
+                                                        <p className={styles.visionLevelInfo}><strong>Observations:</strong> {sup.observations}</p>
+                                                    )}
+                                                </div>
+                                            ))}
                                         </div>
-                                    ))}
-                                </div>
+                                    </div>
+                                )}
+
+                                {/* Resistance Levels (Red) */}
+                                {resistances.length > 0 && (
+                                    <div className={styles.visionLevelsGroup}>
+                                        <h5 className={styles.visionGroupTitleRed}>Resistance Levels</h5>
+                                        <div className={styles.visionCardsCol}>
+                                            {resistances.map((res, idx) => (
+                                                <div key={idx} className={styles.visionLevelCardRed}>
+                                                    <div className={styles.visionBadgesRow}>
+                                                        <Badge text={res.level_description || res.price || res.level} color="red" />
+                                                        {res.behavior_type && <Badge text={res.behavior_type} color="red" />}
+                                                    </div>
+                                                    {res.interaction_history && (
+                                                        <p className={styles.visionLevelInfo}><strong>Interaction History:</strong> {res.interaction_history}</p>
+                                                    )}
+                                                    {res.observations && (
+                                                        <p className={styles.visionLevelInfo}><strong>Observations:</strong> {res.observations}</p>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
                             </div>
                         )}
 
-                        {/* Resistance Levels (Red) */}
-                        {resistances.length > 0 && (
-                            <div className={styles.visionLevelsGroup}>
-                                <h5 className={styles.visionGroupTitleRed}>Resistance Levels</h5>
-                                <div className={styles.visionCardsCol}>
-                                    {resistances.map((res, idx) => (
-                                        <div key={idx} className={styles.visionLevelCardRed}>
-                                            <div className={styles.visionBadgesRow}>
-                                                <Badge text={res.level_description || res.price || res.level} color="red" />
-                                                {res.behavior_type && <Badge text={res.behavior_type} color="red" />}
-                                            </div>
-                                            {res.interaction_history && (
-                                                <p className={styles.visionLevelInfo}><strong>Interaction History:</strong> {res.interaction_history}</p>
-                                            )}
-                                            {res.observations && (
-                                                <p className={styles.visionLevelInfo}><strong>Observations:</strong> {res.observations}</p>
-                                            )}
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-
-                        {supports.length === 0 && resistances.length === 0 && (
+                        {!hasLevels && (
                             <div className={styles.visionDescText}>{renderFormattedValue(sectionData)}</div>
                         )}
                     </div>
@@ -246,51 +251,56 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                 const demands = sectionData.demand_zones || [];
                 const supplies = sectionData.supply_zones || [];
                 const fvgs = sectionData.fair_value_gaps || [];
+                const hasZones = demands.length > 0 || supplies.length > 0;
                 return (
                     <div className={styles.visionSectionDetails}>
-                        {/* Demand Zones (Green) */}
-                        {demands.length > 0 && (
-                            <div className={styles.visionLevelsGroup}>
-                                <h5 className={styles.visionGroupTitleGreen}>Demand Zones</h5>
-                                <div className={styles.visionCardsCol}>
-                                    {demands.map((dz, idx) => (
-                                        <div key={idx} className={styles.visionZoneCardGreen}>
-                                            <p className={styles.visionZoneText}><strong>Zone Location:</strong> {dz.zone_location || dz.price_range}</p>
-                                            {dz.acceptance_evidence && (
-                                                <p className={styles.visionZoneText}><strong>Acceptance Evidence:</strong> {dz.acceptance_evidence}</p>
-                                            )}
-                                            <div className={styles.visionBadgesRow}>
-                                                <Badge text={`Status: ${dz.current_status || 'Active'}`} color="green" />
-                                                {dz.interaction_count && (
-                                                    <span className={styles.visionCountBadge}>{dz.interaction_count} Interactions</span>
-                                                )}
-                                            </div>
+                        {hasZones && (
+                            <div className={styles.visionLevelsGrid}>
+                                {/* Demand Zones (Green) */}
+                                {demands.length > 0 && (
+                                    <div className={styles.visionLevelsGroup}>
+                                        <h5 className={styles.visionGroupTitleGreen}>Demand Zones</h5>
+                                        <div className={styles.visionCardsCol}>
+                                            {demands.map((dz, idx) => (
+                                                <div key={idx} className={styles.visionZoneCardGreen}>
+                                                    <p className={styles.visionZoneText}><strong>Zone Location:</strong> {dz.zone_location || dz.price_range}</p>
+                                                    {dz.acceptance_evidence && (
+                                                        <p className={styles.visionZoneText}><strong>Acceptance Evidence:</strong> {dz.acceptance_evidence}</p>
+                                                    )}
+                                                    <div className={styles.visionBadgesRow}>
+                                                        <Badge text={`Status: ${dz.current_status || 'Active'}`} color="green" />
+                                                        {dz.interaction_count && (
+                                                            <span className={styles.visionCountBadge}>{dz.interaction_count} Interactions</span>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            ))}
                                         </div>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
+                                    </div>
+                                )}
 
-                        {/* Supply Zones (Red) */}
-                        {supplies.length > 0 && (
-                            <div className={styles.visionLevelsGroup}>
-                                <h5 className={styles.visionGroupTitleRed}>Supply Zones</h5>
-                                <div className={styles.visionCardsCol}>
-                                    {supplies.map((sz, idx) => (
-                                        <div key={idx} className={styles.visionZoneCardRed}>
-                                            <p className={styles.visionZoneText}><strong>Zone Location:</strong> {sz.zone_location || sz.price_range}</p>
-                                            {sz.rejection_evidence && (
-                                                <p className={styles.visionZoneText}><strong>Rejection Evidence:</strong> {sz.rejection_evidence}</p>
-                                            )}
-                                            <div className={styles.visionBadgesRow}>
-                                                <Badge text={`Status: ${sz.current_status || 'Active'}`} color="red" />
-                                                {sz.interaction_count && (
-                                                    <span className={styles.visionCountBadge}>{sz.interaction_count} Interactions</span>
-                                                )}
-                                            </div>
+                                {/* Supply Zones (Red) */}
+                                {supplies.length > 0 && (
+                                    <div className={styles.visionLevelsGroup}>
+                                        <h5 className={styles.visionGroupTitleRed}>Supply Zones</h5>
+                                        <div className={styles.visionCardsCol}>
+                                            {supplies.map((sz, idx) => (
+                                                <div key={idx} className={styles.visionZoneCardRed}>
+                                                    <p className={styles.visionZoneText}><strong>Zone Location:</strong> {sz.zone_location || sz.price_range}</p>
+                                                    {sz.rejection_evidence && (
+                                                        <p className={styles.visionZoneText}><strong>Rejection Evidence:</strong> {sz.rejection_evidence}</p>
+                                                    )}
+                                                    <div className={styles.visionBadgesRow}>
+                                                        <Badge text={`Status: ${sz.current_status || 'Active'}`} color="red" />
+                                                        {sz.interaction_count && (
+                                                            <span className={styles.visionCountBadge}>{sz.interaction_count} Interactions</span>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            ))}
                                         </div>
-                                    ))}
-                                </div>
+                                    </div>
+                                )}
                             </div>
                         )}
 
@@ -300,7 +310,7 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                                 <h5 className={styles.visionGroupTitleGreen} style={{ color: '#18C98B', display: 'flex', alignItems: 'center', gap: 6 }}>
                                     <ZonesIcon size={14} /> Fair Value Gaps (FVG)
                                 </h5>
-                                <div className={styles.visionCardsCol}>
+                                <div className={styles.visionCardsGrid}>
                                     {fvgs.map((fvg, idx) => (
                                         <div key={idx} className={styles.visionLevelCardGreen}>
                                             <p className={styles.visionZoneText}><strong>Location:</strong> {fvg.location}</p>
@@ -314,7 +324,7 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                             </div>
                         )}
 
-                        {demands.length === 0 && supplies.length === 0 && fvgs.length === 0 && (
+                        {!hasZones && fvgs.length === 0 && (
                             <div className={styles.visionDescText}>{renderFormattedValue(sectionData)}</div>
                         )}
                     </div>
@@ -326,36 +336,41 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                 const entry = sectionData.entry_zone || {};
                 const stopLoss = sectionData.stop_loss_zone || {};
                 const target = sectionData.target_imbalance_zone || sectionData.target_zone || {};
+                const hasActionCards = entry.level_range || stopLoss.level || target.level_range;
                 return (
                     <div className={styles.visionSectionDetails}>
-                        {entry.level_range && (
-                            <div className={styles.visionActionCardGreen}>
-                                <h5 className={styles.visionActionTitleGreen}>Entry Zone: {entry.level_range}</h5>
-                                {entry.trigger_condition && (
-                                    <p className={styles.visionActionText}><strong>Trigger Condition:</strong> {entry.trigger_condition}</p>
+                        {hasActionCards && (
+                            <div className={styles.visionActionsGrid}>
+                                {entry.level_range && (
+                                    <div className={styles.visionActionCardGreen}>
+                                        <h5 className={styles.visionActionTitleGreen}>Entry Zone: {entry.level_range}</h5>
+                                        {entry.trigger_condition && (
+                                            <p className={styles.visionActionText}><strong>Trigger Condition:</strong> {entry.trigger_condition}</p>
+                                        )}
+                                        {entry.confluence_factors && (
+                                            <p className={styles.visionActionSub}><strong>Confluence Factors:</strong> {entry.confluence_factors}</p>
+                                        )}
+                                    </div>
                                 )}
-                                {entry.confluence_factors && (
-                                    <p className={styles.visionActionSub}><strong>Confluence Factors:</strong> {entry.confluence_factors}</p>
+                                {stopLoss.level && (
+                                    <div className={styles.visionActionCardRed}>
+                                        <h5 className={styles.visionActionTitleRed}>Stop Loss: {stopLoss.level}</h5>
+                                        {stopLoss.invalidation_reason && (
+                                            <p className={styles.visionActionText}><strong>Invalidation Reason:</strong> {stopLoss.invalidation_reason}</p>
+                                        )}
+                                    </div>
+                                )}
+                                {target.level_range && (
+                                    <div className={styles.visionActionCardGreen} style={{ borderColor: 'rgba(24, 201, 139, 0.4)', background: 'rgba(24, 201, 139, 0.08)' }}>
+                                        <h5 className={styles.visionActionTitleGreen} style={{ color: '#18C98B' }}>Target Zone: {target.level_range}</h5>
+                                        {target.target_type && (
+                                            <p className={styles.visionActionText}><strong>Target Type:</strong> {target.target_type}</p>
+                                        )}
+                                    </div>
                                 )}
                             </div>
                         )}
-                        {stopLoss.level && (
-                            <div className={styles.visionActionCardRed}>
-                                <h5 className={styles.visionActionTitleRed}>Stop Loss: {stopLoss.level}</h5>
-                                {stopLoss.invalidation_reason && (
-                                    <p className={styles.visionActionText}><strong>Invalidation Reason:</strong> {stopLoss.invalidation_reason}</p>
-                                )}
-                            </div>
-                        )}
-                        {target.level_range && (
-                            <div className={styles.visionActionCardGreen} style={{ borderColor: 'rgba(24, 201, 139, 0.4)', background: 'rgba(24, 201, 139, 0.08)' }}>
-                                <h5 className={styles.visionActionTitleGreen} style={{ color: '#18C98B' }}>Target Zone: {target.level_range}</h5>
-                                {target.target_type && (
-                                    <p className={styles.visionActionText}><strong>Target Type:</strong> {target.target_type}</p>
-                                )}
-                            </div>
-                        )}
-                        {!entry.level_range && !stopLoss.level && !target.level_range && (
+                        {!hasActionCards && (
                             <div className={styles.visionDescText}>{renderFormattedValue(sectionData)}</div>
                         )}
                     </div>
@@ -386,21 +401,26 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
 
             // 7. Session Behavior
             case 'session_behavior': {
+                const hasSessionPhases = sectionData.opening_phase || sectionData.mid_session || sectionData.late_session;
                 return (
                     <div className={styles.visionSectionDetails}>
-                        {sectionData.opening_phase && (
-                            <div className={styles.visionLevelCardGreen}>
-                                <p className={styles.visionLevelInfo}><strong>Opening Phase:</strong> {sectionData.opening_phase}</p>
-                            </div>
-                        )}
-                        {sectionData.mid_session && (
-                            <div className={styles.visionLevelCardGreen}>
-                                <p className={styles.visionLevelInfo}><strong>Mid Session:</strong> {sectionData.mid_session}</p>
-                            </div>
-                        )}
-                        {sectionData.late_session && (
-                            <div className={styles.visionLevelCardGreen}>
-                                <p className={styles.visionLevelInfo}><strong>Late Session:</strong> {sectionData.late_session}</p>
+                        {hasSessionPhases && (
+                            <div className={styles.visionCardsGrid}>
+                                {sectionData.opening_phase && (
+                                    <div className={styles.visionLevelCardGreen}>
+                                        <p className={styles.visionLevelInfo}><strong>Opening Phase:</strong> {sectionData.opening_phase}</p>
+                                    </div>
+                                )}
+                                {sectionData.mid_session && (
+                                    <div className={styles.visionLevelCardGreen}>
+                                        <p className={styles.visionLevelInfo}><strong>Mid Session:</strong> {sectionData.mid_session}</p>
+                                    </div>
+                                )}
+                                {sectionData.late_session && (
+                                    <div className={styles.visionLevelCardGreen}>
+                                        <p className={styles.visionLevelInfo}><strong>Late Session:</strong> {sectionData.late_session}</p>
+                                    </div>
+                                )}
                             </div>
                         )}
                         {sectionData.description && (

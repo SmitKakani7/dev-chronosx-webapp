@@ -78,7 +78,10 @@ export default function ChatInputBar({
         }
     }, [chatInput, textareaRef]);
     const getPlaceholderText = () => {
-        if (pendingRequest) return t('aiAssistant.queuePlaceholder', 'Type a follow-up to queue (will send after response)...');
+        if (pendingRequest) {
+            const rawWait = t('aiAssistant.waitingResponse', 'Please wait for response to complete...');
+            return (!rawWait || rawWait === 'aiAssistant.waitingResponse') ? 'Please wait for response to complete...' : rawWait;
+        }
         if (activeAnalysisMode === 'deep') {
             const raw = t('aiAssistant.deepPlaceholder', `Ask for deep technical structure, key levels, trade setup for ${selectedPair || 'market'}...`);
             if (!raw || raw === 'aiAssistant.deepPlaceholder') {
@@ -114,14 +117,16 @@ export default function ChatInputBar({
             <textarea
                 ref={textareaRef}
                 placeholder={getPlaceholderText()}
-                className={styles.textarea}
+                className={`${styles.textarea} ${pendingRequest ? styles.textareaDisabled : ''}`}
                 value={chatInput}
                 maxLength={500}
+                disabled={pendingRequest}
                 onChange={(e) => setChatInput(e.target.value.trimStart().slice(0, 500))}
                 onPaste={handlePaste}
                 onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey) {
                         e.preventDefault();
+                        if (pendingRequest) return;
                         if (isListening) stopListening();
                         handleSendChatMessage();
                     }
@@ -134,8 +139,12 @@ export default function ChatInputBar({
                         <button
                             type="button"
                             className={`${styles.attachPlusBtn} ${attachDropdownOpen ? styles.attachPlusActive : ''}`}
-                            onClick={() => setAttachDropdownOpen(!attachDropdownOpen)}
-                            title={attachDropdownOpen ? t('aiAssistant.closeAttachmentMenu', 'Close attachment menu') : t('aiAssistant.addAttachment', 'Add attachment')}
+                            onClick={() => {
+                                if (pendingRequest) return;
+                                setAttachDropdownOpen(!attachDropdownOpen);
+                            }}
+                            disabled={pendingRequest}
+                            title={pendingRequest ? t('aiAssistant.waitingResponse', 'Please wait for response to complete...') : (attachDropdownOpen ? t('aiAssistant.closeAttachmentMenu', 'Close attachment menu') : t('aiAssistant.addAttachment', 'Add attachment'))}
                         >
                             <div className={styles.plusIconWrapper}>
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
@@ -269,8 +278,10 @@ export default function ChatInputBar({
                                 className={styles.activeModeCloseBtn}
                                 onClick={(e) => {
                                     e.stopPropagation();
+                                    if (pendingRequest) return;
                                     setActiveAnalysisMode(null);
                                 }}
+                                disabled={pendingRequest}
                                 title={t('aiAssistant.clearMode', 'Clear mode')}
                             >
                                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -292,11 +303,17 @@ export default function ChatInputBar({
                     <button
                         type="button"
                         className={`${styles.voiceBtn} ${isListening ? styles.voiceBtnActive : ''}`}
-                        onClick={handleVoiceClick}
+                        onClick={() => {
+                            if (pendingRequest) return;
+                            handleVoiceClick();
+                        }}
+                        disabled={pendingRequest}
                         title={
-                            isListening
-                                ? t('aiAssistant.stopListening', 'Listening... Click to stop')
-                                : t('aiAssistant.voiceInput', 'Voice Input (Click to speak)')
+                            pendingRequest
+                                ? t('aiAssistant.waitingResponse', 'Please wait for response to complete...')
+                                : (isListening
+                                    ? t('aiAssistant.stopListening', 'Listening... Click to stop')
+                                    : t('aiAssistant.voiceInput', 'Voice Input (Click to speak)'))
                         }
                         aria-label={isListening ? 'Stop Voice Input' : 'Start Voice Input'}
                     >
@@ -309,7 +326,7 @@ export default function ChatInputBar({
                             </div>
                         ) : (
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3-3z" />
                                 <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
                                 <line x1="12" y1="19" x2="12" y2="23" />
                                 <line x1="8" y1="23" x2="16" y2="23" />
@@ -318,15 +335,16 @@ export default function ChatInputBar({
                         {isListening && <span className={styles.voicePulseRing} />}
                     </button>
 
-                    {/* Send / Queue trigger */}
+                    {/* Send trigger */}
                     <button
-                        className={`${styles.sendBtn} ${pendingRequest ? styles.sendBtnQueue : ''}`}
+                        className={styles.sendBtn}
                         onClick={() => {
+                            if (pendingRequest) return;
                             if (isListening) stopListening();
                             handleSendChatMessage();
                         }}
-                        disabled={!chatInput.trim() && !attachmentDraft && !activeAnalysisMode}
-                        title={pendingRequest ? t('aiAssistant.addToQueue', 'Queue message (will send after response)') : t('aiAssistant.send', 'Send message')}
+                        disabled={pendingRequest || (!chatInput.trim() && !attachmentDraft && !activeAnalysisMode)}
+                        title={pendingRequest ? t('aiAssistant.waitingResponse', 'Please wait for response to complete...') : t('aiAssistant.send', 'Send message')}
                     >
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                             <line x1="12" y1="19" x2="12" y2="5"></line>
