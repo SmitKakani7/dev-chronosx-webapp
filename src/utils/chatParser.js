@@ -64,8 +64,9 @@ export function parseChatMessage(rawText, fullReport) {
   // 2. Extract Disclaimer Footer if present (e.g. "\n\n***Disclaimer: ...***")
   const footerMatch = sourceText.match(/(\n\n\*\*\*Disclaimer:[\s\S]*?\*?)$/i) ||
     sourceText.match(/(\n\n\*\*Disclaimer:[\s\S]*?\*?)$/i) ||
-    sourceText.match(/(\n\n>\s*[\s\S]*?)$/i) ||
-    sourceText.match(/(\n\n>\s*\*\*Disclaimer:[\s\S]*?)$/i);
+    sourceText.match(/(\n\n>\s*(?:\*\*)?(?:Disclaimer|Risk Notice|Educational)[\s\S]*?)$/i) ||
+    sourceText.match(/(\n\n\*(?:Educational research only|Disclaimer)[\s\S]*?\*?)$/i) ||
+    sourceText.match(/(\n\n(?:Educational research only|Disclaimer)[\s\S]*?)$/i);
   if (footerMatch) {
     const rawF = footerMatch[1] || footerMatch[0];
     result.disclaimerFooter = stripEmojis(rawF.trim());
