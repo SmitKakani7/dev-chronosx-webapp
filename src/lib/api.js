@@ -1,4 +1,4 @@
-import { extractAvailableCredits, notifyCreditsUpdated } from '@/lib/credits';
+import { extractAvailableCredits, notifyCreditsUpdated, openCreditsModal } from '@/lib/credits';
 
 const BASE_URL = `${(process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '')}/api/v1`;
 
@@ -184,6 +184,21 @@ async function executeRequest(path, options = {}, _isRetry = false) {
             ) {
                 errorMessage = 'Account is not active. Please contact admin.';
             }
+        }
+
+        const isCreditError =
+            res.status === 402 ||
+            data?.detail?.error_code === 'INSUFFICIENT_CREDITS' ||
+            data?.error_code === 'INSUFFICIENT_CREDITS' ||
+            (typeof errorMessage === 'string' && (
+                errorMessage.toLowerCase().includes('insufficient credits') ||
+                errorMessage.toLowerCase().includes('out of credits') ||
+                errorMessage.toLowerCase().includes('no credit')
+            ));
+
+        if (isCreditError) {
+            notifyCreditsUpdated(0);
+            setTimeout(() => openCreditsModal(), 500);
         }
 
         const err = new Error(errorMessage);
@@ -498,21 +513,29 @@ export const tradeSnapApi = {
 };
 
 export const neweraApi = {
-    linkAccount: async (user_id, email) => {
+    linkAccount: async (user_id, email, brokerName = 'Newera') => {
         const cleanEmail = String(email || '').trim().toLowerCase();
+        const payload = { email: cleanEmail };
+        if (brokerName && String(brokerName).trim()) {
+            payload.broker_name = String(brokerName).trim();
+        }
         const res = await request('/newera/credit', {
             method: 'POST',
             headers: getAuthHeaders(),
-            body: JSON.stringify({ email: cleanEmail }),
+            body: JSON.stringify(payload),
         });
 
+        const unwrapped = res && typeof res === 'object' ? res : {};
         return {
-            success: true,
-            message: res?.message || 'Newera account linked successfully!',
-            data: res?.data || res || {}
+            ...unwrapped,
+            success: unwrapped.success !== undefined ? Boolean(unwrapped.success) : true,
+            message: unwrapped.message || '',
+            data: unwrapped.data || unwrapped,
         };
     }
 };
+
+export { request as apiRequest, getAuthHeaders };
 
 export const profileApi = {
     getProfile: () =>
