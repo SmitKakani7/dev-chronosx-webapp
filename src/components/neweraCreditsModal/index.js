@@ -1,468 +1,396 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import styles from './neweraCreditsModal.module.scss';
-import Loader from '@/components/loader';
 import Input from '@/components/input';
-import { neweraApi } from '@/lib/api';
-import { toast } from '@/components/toast';
 import { useTheme } from '@/context/ThemeContext';
-import { supabase } from '@/lib/supabaseClient';
 import { useLanguage } from '@/context/LanguageContext';
 import { getBidiProps } from '@/lib/bidi';
-import { getStoredUserId } from '@/lib/authSession';
-import { extractAvailableCredits, notifyCreditsUpdated, refreshCreditsFromServer } from '@/lib/credits';
+import { fetchBrokers } from '@/lib/brokersData';
+import { useLogoLuminance } from '@/lib/useLogoLuminance';
+import { useBrokerCredits } from '@/hooks/useBrokerCredits';
+import BrokerRequestsHistory from '@/components/brokerCredits/BrokerRequestsHistory';
+import {
+    fetchBrokerCreditSettings,
+    isApiBroker,
+    resolveBrokerName,
+} from '@/services/brokerCreditsService';
+import {
+    renderWithBoldPlaceholders,
+    getBrokerDisplayName,
+} from './modalHelpers';
 
-function parseCreditAmount(res) {
-    if (!res) return null;
-    const candidates = [
-        extractAvailableCredits(res),
-        extractAvailableCredits(res?.data),
-        res?.data?.credits_given,
-        res?.data?.credits,
-        res?.credits_given,
-        res?.credits,
-        res?.data?.data?.credits_given,
-        res?.data?.data?.credits,
-        res?.data?.available_credits,
-        res?.data?.availableCredits,
-    ];
-    for (const val of candidates) {
-        if (val !== undefined && val !== null && val !== '') {
-            const num = Number(val);
-            if (!isNaN(num)) return num;
-        }
-    }
-    return null;
+function formatThreshold(val) {
+    if (!val) return null;
+    const str = String(val).trim();
+    return str.startsWith('$') ? str : `$${str}`;
 }
 
-function renderWithBoldPlaceholders(templateText, replacements) {
-    let parts = [templateText];
-
-    Object.entries(replacements).forEach(([placeholder, value]) => {
-        const nextParts = [];
-        parts.forEach((part) => {
-            if (typeof part === 'string' && part.includes(placeholder)) {
-                const subParts = part.split(placeholder);
-                subParts.forEach((sub, idx) => {
-                    nextParts.push(sub);
-                    if (idx < subParts.length - 1) {
-                        nextParts.push(<strong key={`${placeholder}-${idx}`}>{value}</strong>);
-                    }
-                });
-            } else {
-                nextParts.push(part);
-            }
-        });
-        parts = nextParts;
-    });
-
-    return parts;
-}
-
-export default function NeweraCreditsModal({ userId, onClose, onSuccess }) {
-    const activeUserId = userId || getStoredUserId();
-    const [email, setEmail] = useState('');
-    const [loading, setLoading] = useState(true);
-    const [submitting, setSubmitting] = useState(false);
-    const [error, setError] = useState('');
-    const [welcomeAwarded, setWelcomeAwarded] = useState(false);
-    const [depositAwarded, setDepositAwarded] = useState(false);
-    const [hasExistingLink, setHasExistingLink] = useState(false);
-    const [autoSyncing, setAutoSyncing] = useState(false);
-    const [syncChecked, setSyncChecked] = useState(false);
-    const [syncStatusMessage, setSyncStatusMessage] = useState('');
-    const [welcomeCredits, setWelcomeCredits] = useState('100');
-    const [depositThreshold, setDepositThreshold] = useState('150');
-    const [depositCredits, setDepositCredits] = useState('100');
-    const [tradeCreditsPerLot, setTradeCreditsPerLot] = useState('200');
-    const isSyncingRef = useRef(false);
+export default function NeweraCreditsModal({
+    broker: initialBroker = null,
+    onClose,
+    onSuccess,
+    isInline = false,
+    welcomeMessage,
+    registerMessage,
+    linkMessage,
+    message,
+    welcomeCredits: propWelcomeCredits,
+}) {
     const { theme } = useTheme();
     const { t } = useLanguage();
+    const [brokers, setBrokers] = useState(initialBroker ? [initialBroker] : []);
+    const [activeBrokerName, setActiveBrokerName] = useState(null);
+    const [selectedBroker, setSelectedBroker] = useState(initialBroker);
+    const [resolvingBroker, setResolvingBroker] = useState(!initialBroker);
+    const [showHistory, setShowHistory] = useState(false);
 
+    // Fetch active brokers + system_settings.active_broker
     useEffect(() => {
-        try {
-            const stored = localStorage.getItem('user');
-            if (stored) {
-                const parsed = JSON.parse(stored);
-                if (parsed?.email) {
-                    setEmail(parsed.email);
-                }
-            }
-        } catch (e) {
-            console.error('Error reading user email for Newera link:', e);
-        }
-    }, []);
-
-    // Fetch dynamic system settings from system_settings table
-    useEffect(() => {
-        const fetchSystemSettings = async () => {
-            if (!supabase) return;
-            try {
-                const { data } = await supabase
-                    .from('system_settings')
-                    .select('key, value')
-                    .in('key', [
-                        'newera_welcome_credits',
-                        'newera_deposit_threshold',
-                        'newera_deposit_credits',
-                        'newera_trade_credits_per_lot'
-                    ]);
-
-                if (data && Array.isArray(data)) {
-                    data.forEach((item) => {
-                        if (item.key === 'newera_welcome_credits' && item.value) {
-                            setWelcomeCredits(String(item.value));
-                        }
-                        if (item.key === 'newera_deposit_threshold' && item.value) {
-                            setDepositThreshold(String(item.value));
-                        }
-                        if (item.key === 'newera_deposit_credits' && item.value) {
-                            setDepositCredits(String(item.value));
-                        }
-                        if (item.key === 'newera_trade_credits_per_lot' && item.value) {
-                            setTradeCreditsPerLot(String(item.value));
-                        }
-                    });
-                }
-            } catch (err) {
-                console.error('Error fetching Newera system_settings:', err);
-            }
-        };
-
-        fetchSystemSettings();
-    }, []);
-
-    // 1. Fetch account link and flags from Supabase newera_credits_sync or mt5_accounts
-    useEffect(() => {
-        const fetchLinkedAccount = async () => {
-            const uid = userId || getStoredUserId();
-            if (!uid || !supabase) {
-                setLoading(false);
-                return;
-            }
-            try {
-                setLoading(true);
-                // 1. Try newera_credits_sync first
-                const { data: syncData } = await supabase
-                    .from('newera_credits_sync')
-                    .select('email, welcome_credits_awarded, deposit_credits_awarded')
-                    .eq('user_id', uid)
-                    .order('created_at', { ascending: false })
-                    .limit(1)
-                    .maybeSingle();
-
-                if (syncData) {
-                    if (syncData.email) setEmail(syncData.email);
-                    setWelcomeAwarded(Boolean(syncData.welcome_credits_awarded));
-                    setDepositAwarded(Boolean(syncData.deposit_credits_awarded));
-                    setHasExistingLink(true);
-                    setLoading(false);
-                    return;
-                }
-
-                // 2. Try mt5_accounts fallback
-                const { data: mt5Data } = await supabase
-                    .from('mt5_accounts')
-                    .select('email')
-                    .eq('user_id', uid)
-                    .order('created_at', { ascending: false })
-                    .limit(1)
-                    .maybeSingle();
-
-                if (mt5Data && mt5Data.email) {
-                    setEmail(mt5Data.email);
-                    setWelcomeAwarded(true);
-                    setDepositAwarded(false);
-                    setHasExistingLink(true);
-                } else {
-                    setWelcomeAwarded(false);
-                    setDepositAwarded(false);
-                }
-            } catch (err) {
-                console.error('Error fetching linked account:', err);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchLinkedAccount();
-    }, [userId]);
-
-    // Helper for syncing Phase 2 or Phase 3
-    const syncCredits = useCallback(async () => {
-        const uid = activeUserId;
-        if (!uid || !email || isSyncingRef.current) return;
-        isSyncingRef.current = true;
-        setAutoSyncing(true);
-
-        try {
-            const res = await neweraApi.linkAccount(uid, email);
-
-            // Synchronize flags returned by API response if available
-            const apiRes = res?.data || res;
-            if (apiRes) {
-                if (apiRes.welcome_credits_awarded !== undefined && apiRes.welcome_credits_awarded !== null) {
-                    setWelcomeAwarded(Boolean(apiRes.welcome_credits_awarded));
-                }
-                if (apiRes.deposit_credits_awarded !== undefined && apiRes.deposit_credits_awarded !== null) {
-                    setDepositAwarded(Boolean(apiRes.deposit_credits_awarded));
-                }
-            }
-
-            let earnedAmount = parseCreditAmount(res);
-
-            // Fallback check from server stats
-            if (earnedAmount === null || earnedAmount === undefined || earnedAmount <= 0) {
-                const freshCredits = await refreshCreditsFromServer();
-                if (freshCredits !== null && freshCredits !== undefined) {
-                    const freshNum = Number(freshCredits);
-                    if (freshNum > 0) {
-                        earnedAmount = freshNum;
-                    }
-                }
-            }
-
-            if (earnedAmount !== null && earnedAmount !== undefined && earnedAmount > 0) {
-                // If in Phase 2 (welcomeAwarded = true, depositAwarded = false), update deposit_credits_awarded in DB
-                if (welcomeAwarded && !depositAwarded && supabase) {
-                    try {
-                        await supabase
-                            .from('newera_credits_sync')
-                            .update({ deposit_credits_awarded: true })
-                            .eq('user_id', uid);
-                        setDepositAwarded(true);
-                    } catch (dbErr) {
-                        console.error("Error updating deposit_credits_awarded:", dbErr);
-                    }
-                    toast.success(`Congratulations! You have received ${earnedAmount} deposit credits!`);
-                } else if (welcomeAwarded && depositAwarded) {
-                    toast.success(`Congratulations! You have received ${earnedAmount} trading credits!`);
-                } else {
-                    toast.success(`Congratulations! You have received ${earnedAmount} credits!`);
-                }
-
-                notifyCreditsUpdated(earnedAmount);
-                if (onSuccess) onSuccess(earnedAmount);
-                onClose?.();
-                return;
-            } else {
-                setSyncChecked(true);
-                setSyncStatusMessage('Checked just now. No new credits available yet.');
-            }
-        } catch (err) {
-            console.warn("Credit sync failed:", err);
-            setSyncChecked(true);
-            setSyncStatusMessage('Failed to check credits. Retry below.');
-        } finally {
-            isSyncingRef.current = false;
-            setAutoSyncing(false);
-        }
-    }, [activeUserId, email, welcomeAwarded, depositAwarded, onSuccess, onClose]);
-
-    // Hit syncCredits when tab visibility changes to visible (e.g. after depositing in another tab)
-    useEffect(() => {
-        if (!activeUserId || !hasExistingLink || !welcomeAwarded || loading) return;
-
-        const handleVisibilityChange = () => {
-            if (document.visibilityState === 'visible') {
-                syncCredits();
-            }
-        };
-
-        document.addEventListener('visibilitychange', handleVisibilityChange);
-        return () => {
-            document.removeEventListener('visibilitychange', handleVisibilityChange);
-        };
-    }, [activeUserId, hasExistingLink, welcomeAwarded, loading, syncCredits]);
-
-    const logoSrc = theme === 'dark' ? '/assets/icons/Img1.svg' : '/assets/images/LightNewera.png';
-
-    const handleLoginChange = (e) => {
-        /* no-op */
-    };
-
-    // Phase 1 - Submit account connection
-    const handleLinkAccount = async (e) => {
-        e.preventDefault();
-        const uid = activeUserId;
-        const normalizedEmail = email.trim().toLowerCase();
-        if (!normalizedEmail || !normalizedEmail.includes('@')) {
-            setError('Please enter a valid email address.');
+        if (initialBroker) {
+            setSelectedBroker(initialBroker);
+            setResolvingBroker(false);
             return;
         }
 
-        setSubmitting(true);
-        setError('');
+        let isMounted = true;
+        async function loadBrokers() {
+            try {
+                const [settingsData, list] = await Promise.all([
+                    fetchBrokerCreditSettings(),
+                    fetchBrokers(),
+                ]);
+                if (!isMounted) return;
 
-        try {
-            const res = await neweraApi.linkAccount(uid, normalizedEmail);
-            if (res.success) {
-                // Store in mt5_accounts
-                try {
-                    if (supabase) {
-                        await supabase
-                            .from('mt5_accounts')
-                            .upsert({
-                                user_id: uid,
-                                email: normalizedEmail,
-                            }, { onConflict: 'user_id' });
-                    }
-                } catch (dbErr) {
-                    console.error("Database insert error for mt5_accounts:", dbErr);
-                }
+                const validBrokers = Array.isArray(list) ? list.filter((b) => b && b.is_active !== false) : [];
+                const liveName = settingsData?.activeBroker || null;
+                setActiveBrokerName(liveName);
 
-                // Store in newera_credits_sync setting welcome_credits_awarded = true
-                try {
-                    if (supabase) {
-                        await supabase
-                            .from('newera_credits_sync')
-                            .upsert({
-                                user_id: uid,
-                                email: normalizedEmail,
-                                welcome_credits_awarded: true,
-                                deposit_credits_awarded: false
-                            });
-                    }
-                } catch (dbErr) {
-                    console.error("Database insert error for newera_credits_sync:", dbErr);
-                }
+                let chosen = null;
+                let merged = [...validBrokers];
 
-                setHasExistingLink(true);
-                setWelcomeAwarded(true);
-
-                let earnedAmount = parseCreditAmount(res);
-                if (earnedAmount === null || earnedAmount <= 0) {
-                    const freshCredits = await refreshCreditsFromServer();
-                    if (freshCredits !== null && freshCredits !== undefined) {
-                        earnedAmount = Number(freshCredits);
+                if (liveName) {
+                    const lowerLive = liveName.toLowerCase();
+                    chosen = validBrokers.find(
+                        (b) =>
+                            String(b.name || '').trim().toLowerCase() === lowerLive ||
+                            String(b.id || '').trim().toLowerCase() === lowerLive
+                    );
+                    if (!chosen) {
+                        chosen = {
+                            id: lowerLive.replace(/\s+/g, '-'),
+                            name: liveName,
+                            websiteUrl: '',
+                        };
+                        merged = [chosen, ...merged];
                     }
                 }
 
-                if (earnedAmount !== null && earnedAmount > 0) {
-                    notifyCreditsUpdated(earnedAmount);
-                    toast.success(`Congratulations! You have received ${earnedAmount} welcome credits for linking your Newera account.`);
-                    if (onSuccess) onSuccess(earnedAmount);
-                    onClose?.();
-                    return;
+                if (!chosen) {
+                    chosen = validBrokers[0] || null;
                 }
 
-                toast.success('Account linked successfully! Welcome credits will update shortly.');
-            } else {
-                const apiMsg = res.message || res.detail || 'Failed to link account.';
-                setError(apiMsg);
-                toast.error(apiMsg);
+                setBrokers(merged.length > 0 ? merged : (chosen ? [chosen] : []));
+                setSelectedBroker(chosen);
+            } catch (err) {
+                console.warn('Error loading brokers for credits modal:', err);
+                if (isMounted) {
+                    setBrokers([]);
+                    setSelectedBroker(null);
+                }
+            } finally {
+                if (isMounted) setResolvingBroker(false);
             }
-        } catch (err) {
-            const apiMsg = err?.detail || err?.message || 'An error occurred. Please try again.';
-            setError(apiMsg);
-            toast.error(apiMsg);
-        } finally {
-            setSubmitting(false);
+        }
+
+        loadBrokers();
+        return () => { isMounted = false; };
+    }, [initialBroker]);
+
+    const {
+        brokerName: resolvedApiBrokerName,
+        isApiBroker: isApi,
+        status,
+        settings,
+        email,
+        setEmail,
+        accountNumber,
+        setAccountNumber,
+        loading: statusLoading,
+        requestsLoading,
+        submitting,
+        error,
+        lastNotice,
+        apiSyncResult,
+        brokerRequests,
+        allRequests,
+        latestRejectedForStage,
+        submitManualRequest,
+        syncApiBroker,
+    } = useBrokerCredits({
+        broker: selectedBroker,
+        enabled: Boolean(selectedBroker),
+        autoSyncApiOnFocus: true,
+        onCreditsEarned: (earned) => onSuccess?.(earned),
+    });
+
+    const brokerName = getBrokerDisplayName(selectedBroker) || resolvedApiBrokerName;
+    const isNewera = isApiBroker(brokerName);
+    const brokerLogo = isNewera
+        ? (theme === 'dark' ? '/assets/icons/Img1.svg' : '/assets/images/LightNewera.png')
+        : (selectedBroker?.logo || '');
+
+    const activeBrokerForDetection = useMemo(() => (
+        selectedBroker ? { ...selectedBroker, logo: brokerLogo } : null
+    ), [selectedBroker, brokerLogo]);
+    const isDarkLogo = useLogoLuminance(activeBrokerForDetection);
+    const isLightLogo = !isDarkLogo;
+
+    const stage = status?.stage || 'account_not_linked';
+    const welcomeReceived = Boolean(status?.welcome_received ?? apiSyncResult?.welcome_credits_awarded);
+    const depositReceived = Boolean(status?.deposit_received ?? apiSyncResult?.deposit_credits_awarded);
+    const availableCredits = status?.available_credits;
+    const linkedAccount = status?.account_number || (apiSyncResult?.mt5_id ? String(apiSyncResult.mt5_id) : '');
+
+    // Map backend stage to TraderMaster 3-phase UX
+    const isPhase1 = isApi
+        ? (!status?.account_linked && !welcomeReceived)
+        : (stage === 'account_not_linked' || stage === 'account_pending');
+    const isPhase2 = isApi
+        ? (!isPhase1 && !depositReceived)
+        : (stage === 'deposit' || stage === 'deposit_pending');
+    const isPhase3 = !isPhase1 && !isPhase2;
+
+    const welcomeCreditsVal = propWelcomeCredits ? String(propWelcomeCredits) : settings.welcomeCredits;
+    const thresholdText = formatThreshold(settings.depositThreshold);
+    const depositCreditsVal = settings.depositCredits;
+    const tradeCreditsVal = settings.tradeCreditsPerLot;
+
+    const placeholderReplacements = {
+        '{broker}': brokerName,
+        '{brand}': 'ChronosX',
+        ...(welcomeCreditsVal ? { '{credits}': welcomeCreditsVal } : {}),
+        ...(thresholdText ? { '{threshold}': thresholdText, '{deposit_threshold}': thresholdText } : {}),
+        ...(depositCreditsVal ? { '{deposit_credits}': depositCreditsVal } : {}),
+        ...(tradeCreditsVal ? { '{trade_credits}': tradeCreditsVal } : {}),
+    };
+
+    const resolvedWelcomeMsg = welcomeReceived
+        ? `Link your ${brokerName} trading account to verify your account and earn lot credits.`
+        : (welcomeMessage || message || (welcomeCreditsVal
+            ? `Connect your {broker} trading account and receive {credits} welcome credits.`
+            : `Connect your {broker} trading account and claim your welcome credits.`));
+
+    const resolvedRegisterMsg = registerMessage || (welcomeReceived
+        ? `Don't have a {broker} account? Register one in a new tab to start trading.`
+        : (welcomeCreditsVal
+            ? `Don't have a {broker} account? Register one in a new tab to start trading and get {credits} free credits.`
+            : `Don't have a {broker} account? Register one in a new tab to start trading and claim welcome credits.`));
+
+    const resolvedLinkMsg = linkMessage || (isApi
+        ? `Enter your {broker} account email address below to sync your account.`
+        : welcomeReceived
+            ? `Enter your {broker} account number and email below to link your account.`
+            : `Enter your {broker} account number and email below to submit for verification.`);
+
+    const registerUrl = selectedBroker?.website_url || selectedBroker?.websiteUrl || '';
+
+    const handleRegisterRedirect = () => {
+        if (registerUrl) {
+            window.open(registerUrl, '_blank', 'noopener,noreferrer');
         }
     };
 
-    const handleRegisterRedirect = () => {
-        window.open('https://trade.newera365.com/client/register/6a68798de0aaa', '_blank', 'noopener,noreferrer');
-        toast('Newera registration opened. Enter your email address here when done!');
+    const handlePhase1Submit = (e) => {
+        e.preventDefault();
+        if (isApi) {
+            syncApiBroker();
+        } else {
+            submitManualRequest();
+        }
     };
 
-    // Determine current phase (Only rendered when loading is false)
-    const isPhase1 = !welcomeAwarded;
-    const isPhase2 = welcomeAwarded && !depositAwarded;
-    const isPhase3 = welcomeAwarded && depositAwarded;
+    const handlePhase2Or3Action = () => {
+        if (isApi) {
+            syncApiBroker();
+        } else {
+            submitManualRequest();
+        }
+    };
 
-    return (
-        <div className={styles.overlay} role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <div className={styles.box}>
-                {/* Visual Brand Border accent */}
-                <div className={styles.accentLayer}></div>
-                
-                {/* Newera Logo Header */}
-                <div className={styles.brandHeader}>
+    const loading = resolvingBroker || statusLoading;
+
+    const boxContent = (
+        <div
+            className={`${styles.box} ${isInline ? styles.inlineBox : ''}`}
+            onClick={(e) => e.stopPropagation()}
+            data-lenis-prevent="true"
+        >
+            <div className={styles.accentLayer} />
+
+            {/* Adaptive Broker Brand Header (TraderMaster style) */}
+            {selectedBroker && (
+                <div className={`${styles.brandHeader} ${isLightLogo ? styles.hasDarkHeader : styles.hasLightHeader}`}>
                     <div className={styles.logoWrapper}>
-                        <img src={logoSrc} alt="Newera Logo" className={styles.logoImg} />
+                        {brokerLogo ? (
+                            <img src={brokerLogo} alt={`${brokerName} Logo`} className={styles.logoImg} />
+                        ) : (
+                            <span className={styles.brokerFallbackTitle}>{brokerName}</span>
+                        )}
                     </div>
+                    {isLightLogo && (
+                        <svg className={styles.chartGraphic} viewBox="0 0 400 120" fill="none" preserveAspectRatio="none">
+                            <line x1="0" y1="30" x2="400" y2="30" stroke="rgba(24,201,139,0.12)" strokeDasharray="3 3" />
+                            <line x1="0" y1="60" x2="400" y2="60" stroke="rgba(24,201,139,0.12)" strokeDasharray="3 3" />
+                            <line x1="0" y1="90" x2="400" y2="90" stroke="rgba(24,201,139,0.12)" strokeDasharray="3 3" />
+                            <rect x="220" y="50" width="4" height="25" fill="#10B981" opacity="0.6" />
+                            <line x1="222" y1="40" x2="222" y2="85" stroke="#10B981" strokeWidth="1.5" opacity="0.6" />
+                            <rect x="240" y="40" width="4" height="30" fill="#18C98B" opacity="0.7" />
+                            <rect x="280" y="30" width="4" height="40" fill="#18C98B" opacity="0.8" />
+                        </svg>
+                    )}
                 </div>
+            )}
 
-                <div className={styles.content}>
-                    {/* While checking database status, render Loading view */}
-                    {loading ? (
-                        <div className={styles.loadingContainer}>
-                            <Loader size="xl" />
-                            <p {...getBidiProps(t('neweraModal.loadingDetails', 'Loading account details...'))}>
-                                {t('neweraModal.loadingDetails', 'Loading account details...')}
-                            </p>
-                        </div>
-                    ) : (
-                        <>
-                            {/* Phase 1 Header & Content */}
-                            {isPhase1 && (
-                                <>
-                                    <h2 id="modal-title" className={styles.title}>
-                                        <div className={styles.titleIconBadge}>
-                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="rgba(24, 201, 139, 0.25)" />
-                                            </svg>
+            {/* Broker Switcher Pills */}
+            {!initialBroker && brokers.length > 1 && (
+                <div className={styles.brokerSwitcher} role="tablist" aria-label="Select broker">
+                    {brokers.map((item) => {
+                        const itemName = resolveBrokerName(item);
+                        const isSelected = itemName.toLowerCase() === resolveBrokerName(selectedBroker).toLowerCase();
+                        const isLive = activeBrokerName && itemName.toLowerCase() === activeBrokerName.toLowerCase();
+                        return (
+                            <button
+                                key={item.id || itemName}
+                                type="button"
+                                role="tab"
+                                aria-selected={isSelected}
+                                className={`${styles.brokerPill} ${isSelected ? styles.activePill : ''}`}
+                                onClick={() => setSelectedBroker(item)}
+                            >
+                                {isLive && <span className={styles.liveDot} title="Active broker for lot credits" />}
+                                <span>{itemName}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
+
+            <div className={styles.content}>
+                {loading ? (
+                    <div className={styles.loadingContainer}>
+                        <div className={styles.spinnerLarge} />
+                        <p {...getBidiProps(t('neweraModal.loadingDetails', 'Loading account details...'))}>
+                            {t('neweraModal.loadingDetails', 'Loading account details...')}
+                        </p>
+                    </div>
+                ) : !selectedBroker ? (
+                    <div className={styles.loadingContainer}>
+                        <p>No active broker is currently available. Please check back later.</p>
+                    </div>
+                ) : (
+                    <>
+                        {/* PHASE 1: Link Account / Welcome Bonus */}
+                        {isPhase1 && (
+                            <>
+                                <h2 id="modal-title" className={styles.title}>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M20 12v10H4V12" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                        <path d="M22 7H2v5h20V7z" fill="rgba(16, 185, 129, 0.2)" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                        <path d="M12 22V7" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                    <span>{welcomeReceived ? `Link ${brokerName} Account` : t('neweraModal.welcomeBonus', 'Welcome Bonus')}</span>
+                                </h2>
+
+                                <div className={styles.welcomeText}>
+                                    <p>{renderWithBoldPlaceholders(resolvedWelcomeMsg, placeholderReplacements)}</p>
+                                </div>
+
+                                {latestRejectedForStage && (
+                                    <div className={styles.rejectedBanner} role="alert">
+                                        <strong>Previous request rejected:</strong>{' '}
+                                        {latestRejectedForStage.rejected_reason || 'Please check your details and submit again.'}
+                                    </div>
+                                )}
+
+                                <div className={styles.optionsContainer}>
+                                    {/* Step 1: Register */}
+                                    <div className={styles.optionCard}>
+                                        <div className={styles.optionHeader}>
+                                            <span className={styles.badgeStep}>1</span>
+                                            <h3>{t('neweraModal.createNewAccount', 'Create New Account')}</h3>
                                         </div>
-                                        <span>{t('neweraModal.welcomeBonus', 'Welcome Bonus')}</span>
-                                    </h2>
-                                    <div className={styles.welcomeText}>
-                                        <p>
-                                            {renderWithBoldPlaceholders(
-                                                t('neweraModal.welcomeBonusSub', 'Connect your Newera trading account and receive your {credits} welcome credits instantly.'),
-                                                { '{credits}': welcomeCredits }
-                                            )}
+                                        <p className={styles.optionDesc}>
+                                            {renderWithBoldPlaceholders(resolvedRegisterMsg, placeholderReplacements)}
                                         </p>
+                                        <button
+                                            type="button"
+                                            className={styles.registerBtn}
+                                            onClick={handleRegisterRedirect}
+                                            disabled={!registerUrl}
+                                        >
+                                            <span>{t('neweraModal.registerAccountBtn', 'Register Account')}</span>
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                                <polyline points="15 3 21 3 21 9" />
+                                                <line x1="10" y1="14" x2="21" y2="3" />
+                                            </svg>
+                                        </button>
                                     </div>
 
-                                    <div className={styles.optionsContainer}>
-                                        {/* Step 1: Register card */}
-                                        <div className={styles.optionCard}>
-                                            <div className={styles.optionHeader}>
-                                                <span className={styles.badgeStep}>1</span>
-                                                <h3 {...getBidiProps(t('neweraModal.createNewAccount', 'Create New Account'))}>
-                                                    {t('neweraModal.createNewAccount', 'Create New Account')}
-                                                </h3>
-                                            </div>
-                                            <p className={styles.optionDesc}>
-                                                {renderWithBoldPlaceholders(
-                                                    t('neweraModal.createNewAccountDesc', "Don't have a Newera account? Register one in a new tab to start trading and get {credits} free credits."),
-                                                    { '{credits}': welcomeCredits }
-                                                )}
-                                            </p>
-                                            <button 
-                                                type="button" 
-                                                className={styles.registerBtn} 
-                                                onClick={handleRegisterRedirect}
-                                            >
-                                                <span {...getBidiProps(t('neweraModal.registerAccountBtn', 'Register Account'))}>
-                                                    {t('neweraModal.registerAccountBtn', 'Register Account')}
-                                                </span>
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                                                </svg>
-                                            </button>
+                                    {/* Step 2: Link Account */}
+                                    <div className={styles.optionCard}>
+                                        <div className={styles.optionHeader}>
+                                            <span className={styles.badgeStep}>2</span>
+                                            <h3>{t('neweraModal.linkExistingAccount', 'Link Existing Account')}</h3>
                                         </div>
+                                        <p className={styles.optionDesc}>
+                                            {renderWithBoldPlaceholders(resolvedLinkMsg, placeholderReplacements)}
+                                        </p>
 
-                                        {/* Step 2: Link account card */}
-                                        <div className={styles.optionCard}>
-                                            <div className={styles.optionHeader}>
-                                                <span className={styles.badgeStep}>2</span>
-                                                <h3 {...getBidiProps(t('neweraModal.linkExistingAccount', 'Link Existing Account'))}>
-                                                    {t('neweraModal.linkExistingAccount', 'Link Existing Account')}
-                                                </h3>
+                                        {!isApi && stage === 'account_pending' ? (
+                                            <div className={styles.linkForm}>
+                                                <span className={styles.pendingBadge}>
+                                                    <span className={`${styles.pulseDot} ${styles.amberDot}`} />
+                                                    Verification in progress
+                                                </span>
+                                                <div className={styles.inputWrapper}>
+                                                    <Input
+                                                        type="text"
+                                                        name="account_number"
+                                                        value={linkedAccount || accountNumber || 'Submitted'}
+                                                        onChange={() => {}}
+                                                        disabled
+                                                    />
+                                                </div>
                                             </div>
-                                            <p className={styles.optionDesc}>
-                                                {renderWithBoldPlaceholders(
-                                                    t('neweraModal.linkExistingAccountDesc', 'Enter your Newera account email address below to claim your {credits} free credits.'),
-                                                    { '{credits}': welcomeCredits }
+                                        ) : (
+                                            <form onSubmit={handlePhase1Submit} className={styles.linkForm}>
+                                                {!isApi && (
+                                                    <div className={styles.inputWrapper}>
+                                                        <Input
+                                                            type="text"
+                                                            inputMode="numeric"
+                                                            pattern="[0-9]+"
+                                                            placeholder="Account Number (e.g. 778899)"
+                                                            name="account_number"
+                                                            value={accountNumber}
+                                                            onKeyDown={(e) => {
+                                                                if (['-', '+', 'e', 'E', '.'].includes(e.key)) {
+                                                                    e.preventDefault();
+                                                                }
+                                                            }}
+                                                            onChange={(e) => {
+                                                                const digitsOnly = e.target.value.replace(/[^0-9]/g, '');
+                                                                setAccountNumber(digitsOnly);
+                                                            }}
+                                                            required
+                                                            disabled={submitting}
+                                                        />
+                                                    </div>
                                                 )}
-                                            </p>
-
-                                            <form onSubmit={handleLinkAccount} className={styles.linkForm}>
                                                 <div className={styles.inputWrapper}>
                                                     <Input
                                                         type="email"
@@ -470,171 +398,238 @@ export default function NeweraCreditsModal({ userId, onClose, onSuccess }) {
                                                         name="email"
                                                         value={email}
                                                         onChange={(e) => setEmail(e.target.value)}
-                                                            required
-                                                            disabled
+                                                        required
+                                                        disabled={submitting}
                                                     />
                                                 </div>
                                                 {error && <p className={styles.error} role="alert">{error}</p>}
-                                                <button 
-                                                    type="submit" 
-                                                    className={styles.submitBtn} 
-                                                    disabled={submitting || !email.trim() || !email.includes('@')}
+                                                <button
+                                                    type="submit"
+                                                    className={styles.submitBtn}
+                                                    disabled={
+                                                        submitting ||
+                                                        !email.trim() ||
+                                                        !email.includes('@') ||
+                                                        (!isApi && !accountNumber.trim())
+                                                    }
                                                 >
                                                     {submitting ? (
                                                         <>
-                                                            <span className={styles.spinner}></span>
-                                                            <span {...getBidiProps(t('neweraModal.linkingBtn', 'Linking...'))}>
-                                                                {t('neweraModal.linkingBtn', 'Linking...')}
-                                                            </span>
+                                                            <span className={styles.spinner} />
+                                                            <span>{t('neweraModal.linkingBtn', 'Linking...')}</span>
                                                         </>
                                                     ) : (
-                                                        <span {...getBidiProps(t('neweraModal.linkAccountBtn', 'Link Account'))}>
-                                                            {t('neweraModal.linkAccountBtn', 'Link Account')}
-                                                        </span>
+                                                        <span>{t('neweraModal.linkAccountBtn', 'Link Account')}</span>
                                                     )}
                                                 </button>
                                             </form>
-                                        </div>
-                                    </div>
-                                </>
-                            )}
-
-                            {/* Phase 2 Header & Content: Deposit Bonus */}
-                            {isPhase2 && (
-                                <div className={styles.phaseContainer}>
-                                    <h2 id="modal-title" className={styles.title} {...getBidiProps(t('neweraModal.depositBonusTitle', 'Deposit & Earn More Credits'))}>
-                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                        {t('neweraModal.depositBonusTitle', 'Deposit & Earn More Credits')}
-                                    </h2>
-
-                                    <div className={styles.autoStatusCard}>
-                                        {email && (
-                                            <div className={styles.accountInfoBadge}>
-                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                                    <polyline points="22,6 12,13 2,6"></polyline>
-                                                </svg>
-                                                <span {...getBidiProps(`${t('neweraModal.linkedEmail', 'Linked Email:')} ${email}`)}>
-                                                    {t('neweraModal.linkedEmail', 'Linked Email:')} {email}
-                                                </span>
-                                            </div>
                                         )}
+                                    </div>
+                                </div>
+                            </>
+                        )}
 
-                                        <p className={styles.statusMessage}>
-                                            {renderWithBoldPlaceholders(
-                                                t('neweraModal.depositBonusDesc', 'Deposit {threshold} into your Newera trading account to receive {credits} additional credits.'),
-                                                {
-                                                    '{threshold}': String(depositThreshold).startsWith('$') ? depositThreshold : `$${depositThreshold}`,
-                                                    '{credits}': depositCredits
-                                                }
-                                            )}
-                                        </p>
+                        {/* PHASE 2: Deposit Bonus */}
+                        {isPhase2 && (
+                            <div className={styles.phaseContainer}>
+                                <h2 id="modal-title" className={styles.title}>
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                    <span>{t('neweraModal.depositBonusTitle', 'Deposit & Earn More Credits')}</span>
+                                </h2>
 
+                                <div className={styles.autoStatusCard}>
+                                    {(linkedAccount || email) && (
+                                        <div className={styles.accountInfoBadge}>
+                                            {linkedAccount && <span>Account: #{linkedAccount}</span>}
+                                            {linkedAccount && email && <span>•</span>}
+                                            {email && <span>{email}</span>}
+                                        </div>
+                                    )}
+
+                                    <p className={styles.statusMessage}>
+                                        {thresholdText && depositCreditsVal ? (
+                                            <>Deposit at least <strong>{thresholdText}</strong> into your <strong>{brokerName}</strong> account to receive <strong>{depositCreditsVal}</strong> deposit credits.</>
+                                        ) : thresholdText ? (
+                                            <>Deposit at least <strong>{thresholdText}</strong> into your <strong>{brokerName}</strong> account first, then claim your deposit credit.</>
+                                        ) : (
+                                            <>Make a qualifying deposit into your <strong>{brokerName}</strong> account first, then claim your deposit credit.</>
+                                        )}
+                                    </p>
+
+                                    {latestRejectedForStage && (
+                                        <div className={styles.rejectedBanner} role="alert">
+                                            <strong>Previous deposit request rejected:</strong>{' '}
+                                            {latestRejectedForStage.rejected_reason || 'Please verify your deposit and try again.'}
+                                        </div>
+                                    )}
+
+                                    {error && <p className={styles.error} role="alert">{error}</p>}
+
+                                    <div className={styles.statusIndicator}>
+                                        {!isApi && stage === 'deposit_pending' ? (
+                                            <>
+                                                <div className={`${styles.pulseDot} ${styles.amberDot}`} />
+                                                <span>Deposit verification in progress</span>
+                                            </>
+                                        ) : submitting ? (
+                                            <>
+                                                <div className={styles.pulseDot} />
+                                                <span>{isApi ? `Syncing credits from ${brokerName}...` : 'Submitting deposit request...'}</span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <span>{lastNotice || 'Ready to verify your deposit.'}</span>
+                                                <button
+                                                    type="button"
+                                                    className={styles.recheckBtn}
+                                                    onClick={handlePhase2Or3Action}
+                                                    disabled={submitting}
+                                                >
+                                                    {isApi ? 'Sync Credits' : 'Claim deposit credit'}
+                                                </button>
+                                            </>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* PHASE 3: Lot Volume Credits */}
+                        {isPhase3 && (
+                            <div className={styles.phaseContainer}>
+                                <h2 id="modal-title" className={styles.title}>
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                    <span>{t('neweraModal.earnByTradingTitle', 'Earn Credits by Trading')}</span>
+                                </h2>
+
+                                <div className={styles.autoStatusCard}>
+                                    {(linkedAccount || email) && (
+                                        <div className={styles.accountInfoBadge}>
+                                            {linkedAccount && <span>Account: #{linkedAccount}</span>}
+                                            {linkedAccount && email && <span>•</span>}
+                                            {email && <span>{email}</span>}
+                                        </div>
+                                    )}
+
+                                    <p className={styles.statusMessage}>
+                                        {stage === 'lot_broker_inactive' ? (
+                                            <>Lot credits are only available on the active broker.</>
+                                        ) : stage === 'waiting' ? (
+                                            <>Use your remaining <strong>{availableCredits ?? 0}</strong> credits to unlock lot credits.</>
+                                        ) : tradeCreditsVal ? (
+                                            <>Continue trading with your <strong>{brokerName}</strong> account and earn <strong>{tradeCreditsVal}</strong> credits for every closed lot.</>
+                                        ) : (
+                                            <>Continue trading with your <strong>{brokerName}</strong> account to earn credits for your closed lots.</>
+                                        )}
+                                    </p>
+
+                                    {latestRejectedForStage && (
+                                        <div className={styles.rejectedBanner} role="alert">
+                                            <strong>Previous lot request rejected:</strong>{' '}
+                                            {latestRejectedForStage.rejected_reason || 'Please check your closed lots and submit again.'}
+                                        </div>
+                                    )}
+
+                                    {error && <p className={styles.error} role="alert">{error}</p>}
+
+                                    {stage !== 'lot_broker_inactive' && (
                                         <div className={styles.statusIndicator}>
-                                            {autoSyncing ? (
+                                            {stage === 'lot_pending' ? (
                                                 <>
-                                                    <div className={styles.pulseDot}></div>
-                                                    <span {...getBidiProps(t('neweraModal.syncingCredits', 'Syncing credits from Newera...'))}>
-                                                        {t('neweraModal.syncingCredits', 'Syncing credits from Newera...')}
-                                                    </span>
+                                                    <div className={`${styles.pulseDot} ${styles.amberDot}`} />
+                                                    <span>Lot verification in progress</span>
+                                                    <button type="button" className={styles.recheckBtn} disabled>
+                                                        Claim lot credits
+                                                    </button>
+                                                </>
+                                            ) : stage === 'waiting' ? (
+                                                <>
+                                                    <span>Remaining credits: {availableCredits ?? 0}</span>
+                                                    <button type="button" className={styles.recheckBtn} disabled>
+                                                        Claim lot credits
+                                                    </button>
+                                                </>
+                                            ) : submitting ? (
+                                                <>
+                                                    <div className={styles.pulseDot} />
+                                                    <span>{isApi ? 'Syncing trading volume...' : 'Submitting lot request...'}</span>
                                                 </>
                                             ) : (
                                                 <>
-                                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                                                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                                                    </svg>
-                                                    <span {...getBidiProps(syncStatusMessage || t('neweraModal.checkedJustNow', 'Checked just now.'))}>
-                                                        {syncStatusMessage || t('neweraModal.checkedJustNow', 'Checked just now.')}
-                                                    </span>
-                                                    <button 
-                                                        type="button" 
-                                                        className={styles.recheckBtn} 
-                                                        onClick={syncCredits}
-                                                        disabled={autoSyncing}
+                                                    <span>{lastNotice || 'Ready to claim closed lot credits.'}</span>
+                                                    <button
+                                                        type="button"
+                                                        className={styles.recheckBtn}
+                                                        onClick={handlePhase2Or3Action}
+                                                        disabled={submitting}
                                                     >
-                                                        <span {...getBidiProps(t('neweraModal.checkAgainBtn', 'Check Again'))}>
-                                                            {t('neweraModal.checkAgainBtn', 'Check Again')}
-                                                        </span>
+                                                        {isApi ? 'Sync Credits' : 'Claim lot credits'}
                                                     </button>
                                                 </>
                                             )}
                                         </div>
-                                    </div>
+                                    )}
                                 </div>
-                            )}
+                            </div>
+                        )}
 
-                            {/* Phase 3 Header & Content: Per Lot Credits */}
-                            {isPhase3 && (
-                                <div className={styles.phaseContainer}>
-                                    <h2 id="modal-title" className={styles.title} {...getBidiProps(t('neweraModal.earnByTradingTitle', 'Earn Credits by Trading'))}>
-                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                        {t('neweraModal.earnByTradingTitle', 'Earn Credits by Trading')}
-                                    </h2>
-
-                                    <div className={styles.autoStatusCard}>
-                                        {email && (
-                                            <div className={styles.accountInfoBadge}>
-                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                                    <polyline points="22,6 12,13 2,6"></polyline>
-                                                </svg>
-                                                <span {...getBidiProps(`${t('neweraModal.linkedEmail', 'Linked Email:')} ${email}`)}>
-                                                    {t('neweraModal.linkedEmail', 'Linked Email:')} {email}
-                                                </span>
-                                            </div>
-                                        )}
-
-                                        <p className={styles.statusMessage}>
-                                            {renderWithBoldPlaceholders(
-                                                t('neweraModal.earnByTradingDesc', "You've used all your available credits. Continue trading with your Newera account and earn {credits} credits for every lot traded."),
-                                                { '{credits}': tradeCreditsPerLot }
-                                            )}
-                                        </p>
-
-                                        <div className={styles.statusIndicator}>
-                                            {autoSyncing ? (
-                                                <>
-                                                    <div className={styles.pulseDot}></div>
-                                                    <span {...getBidiProps(t('neweraModal.syncingVolume', 'Syncing trading volume...'))}>
-                                                        {t('neweraModal.syncingVolume', 'Syncing trading volume...')}
-                                                    </span>
-                                                </>
-                                            ) : (
-                                                <>
-                                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                                                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                                                    </svg>
-                                                    <span {...getBidiProps(syncStatusMessage || t('neweraModal.checkedJustNow', 'Checked just now.'))}>
-                                                        {syncStatusMessage || t('neweraModal.checkedJustNow', 'Checked just now.')}
-                                                    </span>
-                                                    <button 
-                                                        type="button" 
-                                                        className={styles.recheckBtn} 
-                                                        onClick={syncCredits}
-                                                        disabled={autoSyncing}
-                                                    >
-                                                        <span {...getBidiProps(t('neweraModal.checkAgainBtn', 'Check Again'))}>
-                                                            {t('neweraModal.checkAgainBtn', 'Check Again')}
-                                                        </span>
-                                                    </button>
-                                                </>
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-                        </>
-                    )}
-                </div>
-
-                <button className={styles.closeBtn} onClick={onClose} aria-label="Close modal">✕</button>
+                        {/* Optional Compact Request History Drawer */}
+                        {allRequests.length > 0 && (
+                            <div className={styles.historyFooter}>
+                                <button
+                                    type="button"
+                                    className={styles.historyToggleLink}
+                                    onClick={() => setShowHistory((prev) => !prev)}
+                                >
+                                    {showHistory
+                                        ? 'Hide request history'
+                                        : `View my credit requests (${allRequests.length})`}
+                                </button>
+                                {showHistory && (
+                                    <BrokerRequestsHistory
+                                        brokerName={brokerName}
+                                        brokerRequests={brokerRequests}
+                                        allRequests={allRequests}
+                                        loading={requestsLoading}
+                                    />
+                                )}
+                            </div>
+                        )}
+                    </>
+                )}
             </div>
+
+            {!isInline && (
+                <button
+                    type="button"
+                    className={`${styles.closeBtn} ${isLightLogo ? styles.closeBtnOnDark : ''}`}
+                    onClick={onClose}
+                    aria-label="Close modal"
+                >
+                    ✕
+                </button>
+            )}
+        </div>
+    );
+
+    if (isInline) {
+        return <div className={styles.inlineWrapper}>{boxContent}</div>;
+    }
+
+    return (
+        <div
+            className={styles.overlay}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+            onClick={onClose}
+            data-lenis-prevent="true"
+        >
+            {boxContent}
         </div>
     );
 }

@@ -2,9 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import styles from './broker.module.scss';
-import { getStoredUserId } from '@/lib/authSession';
 import { fetchBrokers, brokerList } from '@/lib/brokersData';
-import { toast } from '@/components/toast';
 
 import BrokerCard from '@/components/brokerCard';
 import { BrokerCardSkeleton } from '@/components/brokerSkeleton';
@@ -23,12 +21,6 @@ export default function BrokerPage({ isPublic = false }) {
     const [isLoading, setIsLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState('All');
     const [searchQuery, setSearchQuery] = useState('');
-    const [connectModalBroker, setConnectModalBroker] = useState(null);
-    const [server, setServer] = useState('');
-    const [loginId, setLoginId] = useState('');
-    const [password, setPassword] = useState('');
-    const [isConnecting, setIsConnecting] = useState(false);
-    const userId = getStoredUserId();
 
     useEffect(() => {
         let isMounted = true;
@@ -77,39 +69,6 @@ export default function BrokerPage({ isPublic = false }) {
             return matchesTab && matchesSearch;
         });
     }, [activeBrokers, selectedTab, searchQuery]);
-
-    const handleConnectClick = (broker) => {
-        setConnectModalBroker(broker);
-        setServer(broker?.defaultServer || `${broker?.name || 'Live'}-Server`);
-        setLoginId('');
-        setPassword('');
-    };
-
-    const handleModalSubmit = (e) => {
-        e.preventDefault();
-        if (!loginId.trim()) {
-            toast.error('Please enter your MT5 Account ID');
-            return;
-        }
-        setIsConnecting(true);
-        setTimeout(() => {
-            setIsConnecting(false);
-            const brokerId = connectModalBroker?.id || 'mt5';
-            try {
-                const saved = JSON.parse(localStorage.getItem('connected_brokers') || '[]');
-                const updated = [...new Set([...saved, brokerId])];
-                localStorage.setItem('connected_brokers', JSON.stringify(updated));
-            } catch (_) { }
-            toast.success(`Successfully connected ${connectModalBroker?.name || 'MT5'} account!`, {
-                style: {
-                    background: '#0D1424',
-                    color: '#18C98B',
-                    border: '1px solid rgba(24, 201, 139, 0.3)'
-                }
-            });
-            setConnectModalBroker(null);
-        }, 700);
-    };
 
     return (
         <div className={`${styles.brokerPage} ${isPublic ? styles.publicContainer : ''}`}>
@@ -235,7 +194,6 @@ export default function BrokerPage({ isPublic = false }) {
                             broker={broker}
                             detailHref={isPublic ? `/supported-brokers/${broker.id}` : `/brokers/${broker.id}`}
                             isPublic={isPublic}
-                            onConnect={handleConnectClick}
                         />
                     ))}
                 </div>
@@ -252,94 +210,6 @@ export default function BrokerPage({ isPublic = false }) {
                     <button type="button" onClick={() => { setSearchQuery(''); setSelectedTab('All'); }} className={styles.resetFiltersBtn}>
                         Reset Filters
                     </button>
-                </div>
-            )}
-
-            {/* Connect Account Modal */}
-            {connectModalBroker && (
-                <div className={styles.connectModalOverlay} onClick={() => setConnectModalBroker(null)}>
-                    <div className={styles.connectModalCard} onClick={(e) => e.stopPropagation()}>
-                        <div className={styles.connectModalHeader}>
-                            <div>
-                                <h3>Connect {connectModalBroker.name}</h3>
-                                <p>{t('broker.linkCredentialsDesc', 'Link your MT5 credentials to enable automated trade telemetry and AI audit sync.')}</p>
-                            </div>
-                            <button
-                                type="button"
-                                className={styles.connectModalCloseBtn}
-                                onClick={() => setConnectModalBroker(null)}
-                            >
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                    <line x1="18" y1="6" x2="6" y2="18" />
-                                    <line x1="6" y1="6" x2="18" y2="18" />
-                                </svg>
-                            </button>
-                        </div>
-
-                        <form
-                            method="post"
-                            action="javascript:void(0);"
-                            onSubmit={(e) => {
-                                e.preventDefault();
-                                handleModalSubmit(e);
-                            }}
-                            style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}
-                        >
-                            <div className={styles.connectFormGroup}>
-                                <label>{t('broker.serverLabel', 'Broker Server')}</label>
-                                <input
-                                    type="text"
-                                    value={server}
-                                    onChange={(e) => setServer(e.target.value)}
-                                    placeholder={t('broker.serverPlaceholder', 'e.g. Server-Live01')}
-                                    required
-                                />
-                            </div>
-
-                            <div className={styles.connectFormGroup}>
-                                <label>{t('broker.loginIdLabel', 'MT5 Login ID (Account Number)')}</label>
-                                <input
-                                    type="text"
-                                    value={loginId}
-                                    onChange={(e) => setLoginId(e.target.value)}
-                                    placeholder="e.g. 5182930"
-                                    required
-                                />
-                            </div>
-
-                            <div className={styles.connectFormGroup}>
-                                <label>{t('broker.investorPasswordLabel', 'Investor / Read Password')}</label>
-                                <input
-                                    type="password"
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    placeholder="••••••••••••"
-                                    required
-                                />
-                            </div>
-
-                            <p style={{ fontSize: '11px', color: '#64748B', margin: 0, lineHeight: 1.4 }}>
-                                Security notice: We recommend entering your MT5 <strong>{t('broker.readOnlyDesc', 'read-only / investor password')}</strong>. Your credentials are encrypted in-transit.
-                            </p>
-
-                            <div className={styles.modalActionsRow}>
-                                <button
-                                    type="button"
-                                    onClick={() => setConnectModalBroker(null)}
-                                    className={styles.btnCancel}
-                                >
-                                    Cancel
-                                </button>
-                                <button
-                                    type="submit"
-                                    className={styles.btnConfirm}
-                                    disabled={isConnecting}
-                                >
-                                    {isConnecting ? 'Validating Connection...' : 'Confirm Connection →'}
-                                </button>
-                            </div>
-                        </form>
-                    </div>
                 </div>
             )}
         </div>

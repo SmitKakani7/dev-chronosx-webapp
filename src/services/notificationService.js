@@ -293,7 +293,8 @@ export function getNotificationRedirectUrl(notification) {
     if (cat === 'live_scanner') return '/live-scanner';
     if (cat === 'trade_advisor' || cat === 'trade_audit') return '/trade-advisor';
     if (cat === 'market_assistant') return '/market-assistant';
-    if (cat === 'brokers' || cat === 'associated_brokers') return '/brokers';
+    if (cat === 'broker' || cat === 'brokers' || cat === 'associated_brokers' || cat === 'broker_account_linked' || cat === 'broker_request_rejected') return '/brokers';
+    if (cat === 'account_system' || cat === 'credit_added') return '/credit-history';
     if (cat === 'plans' || cat === 'subscription_plans') return '/subscription-plans';
     if (cat === 'affiliate' || cat === 'affiliate_program') return '/affiliate';
     if (cat === 'profile' || cat === 'settings') return '/profile';
