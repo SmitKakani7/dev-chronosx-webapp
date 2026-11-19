@@ -5,136 +5,7 @@ import styles from '../styles/strategyStudio.module.scss';
 import { RightArrowSelectedIcon, SendPaperAirplaneIcon } from './StudioIcons';
 import { getTradingOptionDescription } from '../utils/chatUiHelpers';
 
-// ─── Static 7-question onboarding wizard (MT5 strategy builder) ───────────────
-const STATIC_STRATEGY_QUESTIONS = [
-    {
-        question_id: 'asset_symbol',
-        question_number: 1,
-        total_questions: 7,
-        question_title: 'Asset / Symbol',
-        question: 'Which MT5 pair or metal do you trade?',
-        description: 'Select from verified MT5 pairs or Gold (XAUUSD):',
-        options: [
-            { label: 'Gold (XAUUSD)', value: 'XAUUSD', description: 'Safe-haven metal — high volatility, tight MT5 spreads', mapping: { stock_name: ['XAUUSD'] } },
-            { label: 'EURUSD', value: 'EURUSD', description: 'Most liquid Forex pair — ideal for scalping & intraday', mapping: { stock_name: ['EURUSD'] } },
-            { label: 'GBPUSD', value: 'GBPUSD', description: 'Cable — strong trending pair with clean breakout swings', mapping: { stock_name: ['GBPUSD'] } },
-            { label: 'GBPJPY', value: 'GBPJPY', description: 'High-volatility cross — great for momentum & breakouts', mapping: { stock_name: ['GBPJPY'] } },
-            { label: 'EURJPY', value: 'EURJPY', description: 'Euro-Yen cross — smooth trend flow with institutional liquidity', mapping: { stock_name: ['EURJPY'] } },
-            { label: 'USDCAD', value: 'USDCAD', description: 'Commodity-linked pair — oil-correlated price action', mapping: { stock_name: ['USDCAD'] } },
-        ]
-    },
-    {
-        question_id: 'timeframe',
-        question_number: 2,
-        total_questions: 7,
-        question_title: 'Timeframe',
-        question: 'What chart timeframe should the bot analyze?',
-        description: 'Timeframe strictly divisible by 5m matching your execution style:',
-        options: [
-            { label: '5min (Scalping)', value: '5min', description: 'High-frequency entries — requires tight risk management', mapping: { interval: '5min' } },
-            { label: '15min (Intraday)', value: '15min', description: 'Balanced signals — most popular for day traders', mapping: { interval: '15min' } },
-            { label: '30min (Short Swing)', value: '30min', description: 'Less noise — high probability intraday setups', mapping: { interval: '30min' } },
-            { label: '1hour (Trend Swing)', value: '1hour', description: 'Strong trend confirmation — fewer but higher quality setups', mapping: { interval: '1hour' } },
-            { label: '4hour (Positional)', value: '4hour', description: 'Multi-day trend positions — institutional-grade clarity', mapping: { interval: '4hour' } },
-        ]
-    },
-    {
-        question_id: 'trade_direction',
-        question_number: 3,
-        total_questions: 7,
-        question_title: 'Trade Direction',
-        question: 'What is your trade direction / bias?',
-        description: 'Select directional bias or allow algorithmic trading in both directions:',
-        options: [
-            { label: 'Buy / Long Only', value: 'Buy Only', description: 'Only enter bullish setups (entry_type: 0)', mapping: { entry_type: 0 } },
-            { label: 'Sell / Short Only', value: 'Sell Only', description: 'Only enter bearish setups (entry_type: 1)', mapping: { entry_type: 1 } },
-            { label: 'Both (Long & Short)', value: 'Both (Long & Short)', description: 'Capture bullish and bearish trend opportunities', mapping: { entry_type: null } },
-        ]
-    },
-    {
-        question_id: 'entry_strategy',
-        question_number: 4,
-        total_questions: 7,
-        question_title: 'Entry Strategy',
-        question: 'Which indicator signal triggers market entry?',
-        description: 'Technical rule that calculates automated market entries:',
-        options: [
-            {
-                label: 'EMA 9 / 21 Crossover',
-                value: 'EMA 9/21 Crossover',
-                description: 'Fast EMA crosses slow EMA — classic trend momentum entry',
-                mapping: { entry_conditions: { rules: [{ indicator1: 'ema-9', operator: 'crossover', indicator2: 'ema-21' }] } }
-            },
-            {
-                label: 'EMA 20 / 50 Trend Cross',
-                value: 'EMA 20/50 Trend Cross',
-                description: 'Medium-term crossover — filters out lower timeframe chop',
-                mapping: { entry_conditions: { rules: [{ indicator1: 'ema-20', operator: 'crossover', indicator2: 'ema-50' }] } }
-            },
-            {
-                label: 'RSI Oversold Bounce (< 30)',
-                value: 'RSI Oversold Bounce',
-                description: 'Enter long when RSI recovers from oversold extremes',
-                mapping: { entry_conditions: { rules: [{ indicator1: 'rsi-14', operator: '<', value: 30 }] } }
-            },
-            {
-                label: 'Supertrend Flip (10, 3)',
-                value: 'Supertrend Flip',
-                description: 'Supertrend direction reversal — reliable trend-following filter',
-                mapping: { entry_conditions: { rules: [{ indicator1: 'supertrend-10-3', operator: 'flip', value: 'bullish' }] } }
-            },
-            {
-                label: 'MACD Signal Cross (12, 26, 9)',
-                value: 'MACD Signal Cross',
-                description: 'MACD line crosses signal line — momentum confirmation',
-                mapping: { entry_conditions: { rules: [{ indicator1: 'macd-12-26', operator: 'crossover', indicator2: 'macd-signal-9' }] } }
-            },
-        ]
-    },
-    {
-        question_id: 'stop_loss',
-        question_number: 5,
-        total_questions: 7,
-        question_title: 'Stop Loss',
-        question: 'How do you want to protect downside risk?',
-        description: 'Select stop loss methodology to cap drawdown on every position:',
-        options: [
-            { label: '25 Pips (250 Points)', value: '25 Pips (250 Points) SL', description: 'Standard protection — ideal for 15min and 30min charts', mapping: { exit_conditions: { stoploss: 250, stoploss_type: 'points' } } },
-            { label: '50 Pips (500 Points)', value: '50 Pips (500 Points) SL', description: 'Wider risk buffer — gives trades room to breathe', mapping: { exit_conditions: { stoploss: 500, stoploss_type: 'points' } } },
-            { label: '1.5x ATR Dynamic SL', value: '1.5x ATR Dynamic SL', description: 'Volatility-adaptive — adjusts SL dynamically per bar ATR', mapping: { exit_conditions: { stoploss: 1.5, stoploss_type: 'atr', atr_length: 14 } } },
-            { label: '15 Pips Tight SL (150 Points)', value: '15 Pips Tight SL (150 Points)', description: 'Scalper-grade — minimum risk with tight invalidation', mapping: { exit_conditions: { stoploss: 150, stoploss_type: 'points' } } },
-        ]
-    },
-    {
-        question_id: 'take_profit',
-        question_number: 6,
-        total_questions: 7,
-        question_title: 'Take Profit',
-        question: 'Where do you want to exit with profit?',
-        description: 'Select target profit goal or follow price with trailing stoploss:',
-        options: [
-            { label: '1:2 RR (50 Pips / 500 Points)', value: '1:2 RR (500 Points) TP', description: 'Risk-to-reward 1:2 — statistically sound positive expectancy', mapping: { exit_conditions: { target: 500, target_type: 'points', trailing_stoploss: false } } },
-            { label: '1:3 RR (75 Pips / 750 Points)', value: '1:3 RR (750 Points) TP', description: 'Risk-to-reward 1:3 — high reward, fewer winning trades needed', mapping: { exit_conditions: { target: 750, target_type: 'points', trailing_stoploss: false } } },
-            { label: '100 Pips Runner (1000 Points)', value: '100 Pips Runner (1000 Points) TP', description: 'Full trend expansion — captures multi-hundred point moves', mapping: { exit_conditions: { target: 1000, target_type: 'points', trailing_stoploss: false } } },
-            { label: 'Trailing Stop (Follow Trend)', value: 'Trailing Stop', description: 'Lock in gains as price advances — never give back profit', mapping: { exit_conditions: { trailing_stoploss: true } } },
-        ]
-    },
-    {
-        question_id: 'lot_sizing',
-        question_number: 7,
-        total_questions: 7,
-        question_title: 'Lot Sizing',
-        question: 'What MT5 volume / lot size per trade?',
-        description: 'Configure initial capital & position volume size for backtests & MT5 execution:',
-        options: [
-            { label: '0.01 Lots (Micro - Recommended)', value: '0.01 Lots', description: '$10k capital, 0.01 micro lots — optimal risk management', mapping: { quantity: 0.01, sizing_mode: 'lots', inital_capital: 10000.0 } },
-            { label: '0.05 Lots (Balanced)', value: '0.05 Lots', description: '$10k capital, 0.05 lots — balanced volume for growing accounts', mapping: { quantity: 0.05, sizing_mode: 'lots', inital_capital: 10000.0 } },
-            { label: '0.10 Lots (Mini Lot)', value: '0.10 Lots', description: '$10k capital, 0.10 mini lots — active day trading sizing', mapping: { quantity: 0.10, sizing_mode: 'lots', inital_capital: 10000.0 } },
-            { label: '1.00 Standard Lot', value: '1.00 Standard Lot', description: '$10k capital, 1.00 standard lot — maximum execution volume', mapping: { quantity: 1.00, sizing_mode: 'lots', inital_capital: 10000.0 } },
-        ]
-    },
-];
-
+// ─── Verified 5-step Strategy Studio Wizard Definitions ───────────────────────
 const KNOWN_WIZARD_STEPS = {
     instrument: {
         title: 'Which trading pair would you like to use for this strategy?',
@@ -150,37 +21,128 @@ const KNOWN_WIZARD_STEPS = {
         totalSteps: 5,
         hasCustom: false,
     },
+    symbol: {
+        title: 'Which trading pair would you like to use for this strategy?',
+        description: 'Select from our 6 verified institutional Forex pairs or Gold (XAUUSD):',
+        stepNumber: 1,
+        totalSteps: 5,
+        hasCustom: false,
+    },
+    asset_symbol: {
+        title: 'Which trading pair would you like to use for this strategy?',
+        description: 'Select from our 6 verified institutional Forex pairs or Gold (XAUUSD):',
+        stepNumber: 1,
+        totalSteps: 5,
+        hasCustom: false,
+    },
     timeframe: {
         title: 'Which chart timeframe would you like to trade on?',
-        description: 'Chart candle interval for crossover calculation and backtesting.',
+        description: 'Chart candle interval for strategy calculation and backtesting.',
         stepNumber: 2,
         totalSteps: 5,
         hasCustom: false,
     },
+    interval: {
+        title: 'Which chart timeframe would you like to trade on?',
+        description: 'Chart candle interval for strategy calculation and backtesting.',
+        stepNumber: 2,
+        totalSteps: 5,
+        hasCustom: false,
+    },
+    period: {
+        title: 'How much historical market data would you like to backtest across?',
+        description: 'Select backtest historical duration calibrated for this timeframe:',
+        stepNumber: 3,
+        totalSteps: 5,
+        hasCustom: false,
+    },
+    duration: {
+        title: 'How much historical market data would you like to backtest across?',
+        description: 'Select backtest historical duration calibrated for this timeframe:',
+        stepNumber: 3,
+        totalSteps: 5,
+        hasCustom: false,
+    },
+    strategy: {
+        title: 'Which entry signal or technical indicator rule should trigger trades?',
+        description: 'Select an algorithmic entry rule or indicator trigger:',
+        stepNumber: 4,
+        totalSteps: 5,
+        hasCustom: true,
+    },
+    entry_rules: {
+        title: 'Which entry signal or technical indicator rule should trigger trades?',
+        description: 'Select an algorithmic entry rule or indicator trigger:',
+        stepNumber: 4,
+        totalSteps: 5,
+        hasCustom: true,
+    },
+    rules: {
+        title: 'Which entry signal or technical indicator rule should trigger trades?',
+        description: 'Select an algorithmic entry rule or indicator trigger:',
+        stepNumber: 4,
+        totalSteps: 5,
+        hasCustom: true,
+    },
+    entry_strategy: {
+        title: 'Which entry signal or technical indicator rule should trigger trades?',
+        description: 'Select an algorithmic entry rule or indicator trigger:',
+        stepNumber: 4,
+        totalSteps: 5,
+        hasCustom: true,
+    },
     condition: {
         title: 'Which crossover condition would you like to execute?',
         description: 'Select the signal trigger condition for trade entry.',
-        stepNumber: 3,
+        stepNumber: 4,
         totalSteps: 5,
         hasCustom: true,
     },
     direction: {
         title: 'Which crossover condition would you like to execute?',
         description: 'Select the signal trigger condition for trade entry.',
-        stepNumber: 3,
-        totalSteps: 5,
-        hasCustom: true,
-    },
-    fast_period: {
-        title: 'What period do you want for your Fast EMA?',
-        description: 'Fast EMA period (e.g. 5 for scalping or 9 for standard momentum).',
         stepNumber: 4,
         totalSteps: 5,
         hasCustom: true,
     },
-    slow_period: {
-        title: 'What period do you want for your Slow EMA?',
-        description: 'Slow EMA period (e.g. 20/21 for momentum or 200 for institutional trend).',
+    exit: {
+        title: 'How would you like to exit trades and protect downside risk?',
+        description: 'Configure profit target (TP), stop loss (SL), or trailing stoploss:',
+        stepNumber: 5,
+        totalSteps: 5,
+        hasCustom: true,
+    },
+    exits: {
+        title: 'How would you like to exit trades and protect downside risk?',
+        description: 'Configure profit target (TP), stop loss (SL), or trailing stoploss:',
+        stepNumber: 5,
+        totalSteps: 5,
+        hasCustom: true,
+    },
+    tp: {
+        title: 'How would you like to exit trades and protect downside risk?',
+        description: 'Configure profit target (TP), stop loss (SL), or trailing stoploss:',
+        stepNumber: 5,
+        totalSteps: 5,
+        hasCustom: true,
+    },
+    sl: {
+        title: 'How would you like to exit trades and protect downside risk?',
+        description: 'Configure profit target (TP), stop loss (SL), or trailing stoploss:',
+        stepNumber: 5,
+        totalSteps: 5,
+        hasCustom: true,
+    },
+    stop_loss: {
+        title: 'How would you like to protect downside risk?',
+        description: 'Select stop loss methodology to cap drawdown on every position:',
+        stepNumber: 5,
+        totalSteps: 5,
+        hasCustom: true,
+    },
+    take_profit: {
+        title: 'Where do you want to exit with profit?',
+        description: 'Select target profit goal or follow price with trailing stoploss:',
         stepNumber: 5,
         totalSteps: 5,
         hasCustom: true,
@@ -417,8 +379,50 @@ export default function InteractiveQuestionWizard({
             return [];
         }
 
-        // When AI explicitly provides options or questions for the active turn, always present them
-        return raw;
+        // 3. Strict Deduplication Filter: Filter out any questions whose parameters are already decided in the strategy draft or previously answered
+        const isQuestionAlreadyAnswered = (q) => {
+            const qKey = (q.step || q.question_id || q.asking_for || '').toLowerCase().trim();
+            const qTitle = (q.question || q.question_title || '').toLowerCase().trim();
+
+            // Check against strategy state parameters
+            if (['pair', 'instrument', 'symbol', 'asset_symbol'].includes(qKey)) {
+                if ((Array.isArray(strat?.stock_name) && strat.stock_name.length > 0 && strat.stock_name[0]) || strat?.symbol) return true;
+            }
+            if (['timeframe', 'interval'].includes(qKey)) {
+                if (strat?.interval) return true;
+            }
+            if (['period', 'duration'].includes(qKey)) {
+                if (strat?.from_date && strat?.to_date) return true;
+            }
+            if (['strategy', 'entry_rules', 'rules', 'condition', 'direction', 'entry_strategy'].includes(qKey)) {
+                if (strat?.entry_conditions?.rules?.length > 0) return true;
+            }
+            if (['exit', 'exits', 'tp', 'sl', 'stop_loss', 'take_profit'].includes(qKey)) {
+                if (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0) return true;
+            }
+
+            // Check against session previously answered set
+            if (previouslyAnsweredSet.has(qKey)) return true;
+            if (q.question_id && previouslyAnsweredSet.has(q.question_id.toLowerCase().trim())) return true;
+            if (qTitle && previouslyAnsweredSet.has(qTitle)) return true;
+
+            return false;
+        };
+
+        const filteredRaw = raw.filter((q) => !isQuestionAlreadyAnswered(q));
+
+        // 4. Ensure no duplicate question IDs within the questions list
+        const seenIds = new Set();
+        const deduplicated = [];
+        for (const q of filteredRaw) {
+            const idKey = (q.question_id || q.question || '').toLowerCase().trim();
+            if (!idKey || !seenIds.has(idKey)) {
+                if (idKey) seenIds.add(idKey);
+                deduplicated.push(q);
+            }
+        }
+
+        return deduplicated;
     }, [latestAiMessage, previouslyAnsweredSet]);
 
     // Reset when a brand new AI message arrives with questions
@@ -460,12 +464,12 @@ export default function InteractiveQuestionWizard({
     const totalQuestions = Math.max(
         1,
         parsePositiveNum(latestAiMessage?.total_questions)
-            || parsePositiveNum(latestAiMessage?.total_steps)
-            || (textStepMatch && textStepMatch[2] ? parseInt(textStepMatch[2], 10) : null)
-            || parsePositiveNum(activeQuestion?.total_questions)
-            || (knownStep ? knownStep.totalSteps : null)
-            || (questionsList.length > 1 ? questionsList.length : null)
-            || 5
+        || parsePositiveNum(latestAiMessage?.total_steps)
+        || (textStepMatch && textStepMatch[2] ? parseInt(textStepMatch[2], 10) : null)
+        || parsePositiveNum(activeQuestion?.total_questions)
+        || (knownStep ? knownStep.totalSteps : null)
+        || (questionsList.length > 1 ? questionsList.length : null)
+        || 5
     );
 
     const rawStep = activeQuestion?.question_number
@@ -575,11 +579,17 @@ export default function InteractiveQuestionWizard({
         )
     );
 
-    const activeStepKey = (activeQuestion?.step || activeQuestion?.asking_for || latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
+    const activeStepKey = (activeQuestion?.step || activeQuestion?.asking_for || activeQuestion?.question_id || latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
+    const activeQTitle = (activeQuestion?.question || activeQuestion?.question_title || '').toLowerCase().trim();
     const isRedundantQuestion = Boolean(
-        ((activeStepKey === 'pair' || activeStepKey === 'instrument') && strat?.stock_name?.[0]) ||
-        ((activeStepKey === 'timeframe' || activeStepKey === 'interval') && strat?.interval) ||
-        ((activeStepKey === 'period' || activeStepKey === 'duration') && strat?.from_date && strat?.to_date)
+        ((['pair', 'instrument', 'symbol', 'asset_symbol'].includes(activeStepKey)) && ((Array.isArray(strat?.stock_name) && strat.stock_name.length > 0 && strat.stock_name[0]) || strat?.symbol)) ||
+        ((['timeframe', 'interval'].includes(activeStepKey)) && strat?.interval) ||
+        ((['period', 'duration'].includes(activeStepKey)) && strat?.from_date && strat?.to_date) ||
+        ((['strategy', 'entry_rules', 'rules', 'condition', 'direction', 'entry_strategy'].includes(activeStepKey)) && (strat?.entry_conditions?.rules?.length > 0)) ||
+        ((['exit', 'exits', 'tp', 'sl', 'stop_loss', 'take_profit'].includes(activeStepKey)) && (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0)) ||
+        previouslyAnsweredSet.has(activeStepKey) ||
+        (activeQuestion?.question_id && previouslyAnsweredSet.has(activeQuestion.question_id.toLowerCase().trim())) ||
+        (activeQTitle && previouslyAnsweredSet.has(activeQTitle))
     );
 
     if (isStrategyCompletedOrFulfilled || isRedundantQuestion || !activeQuestion || activeOptions.length === 0 || loading || latestAiMessage?.isError) {
