@@ -38,9 +38,6 @@ export default function StrategyGridSkeleton({ count = 4 }) {
                             </div>
                         </div>
 
-                        {/* Vertical Separator Divider */}
-                        <div className={styles.verticalSeparator} />
-
                         {/* Right Column: Trade Levels & Market Context */}
                         <div className={styles.rightDetailsColumn}>
                             <div className={styles.stratSkelSection}>

@@ -45,9 +45,7 @@ export default function ClientOnlyWidgets() {
     );
 
     useEffect(() => {
-        if (typeof window !== 'undefined') {
-            captureUtmParameters();
-        }
+        captureUtmParameters();
         if (typeof window !== 'undefined' && pathname && !pathname.includes('/maintenance') && !pathname.startsWith('/api/')) {
             try {
                 const full = window.location.pathname + window.location.search;
