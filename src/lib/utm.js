@@ -2,10 +2,17 @@
  * Utility to capture, persist, and build UTM links.
  */
 
-const UTM_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign'];
+const UTM_PARAMS = [
+    'utm_source',
+    'utm_medium',
+    'utm_campaign',
+    'utm_id',
+    'utm_term',
+    'utm_content'
+];
 
 /**
- * Capture UTM parameters from the current URL query string and store them in sessionStorage.
+ * Capture UTM parameters from the current URL query string and store them in sessionStorage & localStorage.
  */
 export function captureUtmParameters() {
     if (typeof window === 'undefined') return;
@@ -13,17 +20,27 @@ export function captureUtmParameters() {
     try {
         const urlParams = new URLSearchParams(window.location.search);
         let hasUtm = false;
-        const utmData = {};
+        let utmData = {};
+
+        // Merge with already saved parameters in case user navigated across pages or opened in a new tab
+        try {
+            const existing = sessionStorage.getItem('tg_utm_parameters') || localStorage.getItem('tg_utm_parameters');
+            if (existing) {
+                utmData = JSON.parse(existing) || {};
+            }
+        } catch (_) {}
 
         UTM_PARAMS.forEach(param => {
-            if (urlParams.has(param)) {
-                utmData[param] = urlParams.get(param);
+            const val = urlParams.get(param);
+            if (val) {
+                utmData[param] = val;
                 hasUtm = true;
             }
         });
 
         if (hasUtm) {
             sessionStorage.setItem('tg_utm_parameters', JSON.stringify(utmData));
+            localStorage.setItem('tg_utm_parameters', JSON.stringify(utmData));
         }
     } catch (e) {
         console.error('Error capturing UTM parameters:', e);
@@ -31,7 +48,7 @@ export function captureUtmParameters() {
 }
 
 /**
- * Retrieve saved UTM parameters from sessionStorage and current URL, merging them with defaults.
+ * Retrieve saved UTM parameters from sessionStorage/localStorage and current URL, merging them with defaults.
  */
 export function getUtmParameters(defaults = {}) {
     if (typeof window === 'undefined') return defaults;
@@ -39,8 +56,8 @@ export function getUtmParameters(defaults = {}) {
     const merged = { ...defaults };
 
     try {
-        // 1. Get from sessionStorage
-        const saved = sessionStorage.getItem('tg_utm_parameters');
+        // 1. Get from sessionStorage or localStorage fallback
+        const saved = sessionStorage.getItem('tg_utm_parameters') || localStorage.getItem('tg_utm_parameters');
         if (saved) {
             const parsed = JSON.parse(saved);
             Object.assign(merged, parsed);
