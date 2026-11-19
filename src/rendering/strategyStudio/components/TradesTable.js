@@ -28,6 +28,7 @@ export default function TradesTable({
     losses = 0
 }) {
     const [filter, setFilter] = useState('all');
+    const [visibleCount, setVisibleCount] = useState(100);
 
     const safeRoundTrips = Array.isArray(roundTrips) ? roundTrips : [];
 
@@ -36,6 +37,10 @@ export default function TradesTable({
         if (filter === 'loss') return safeRoundTrips.filter(t => (Number(t?.pnl) || 0) < 0);
         return safeRoundTrips;
     }, [safeRoundTrips, filter]);
+
+    const displayedTrades = useMemo(() => {
+        return filteredTrades.slice(0, visibleCount);
+    }, [filteredTrades, visibleCount]);
 
     const displayTotal = safeRoundTrips.length > 0 ? safeRoundTrips.length : totalTrades;
     const displayWins = safeRoundTrips.length > 0 ? safeRoundTrips.filter(t => (Number(t?.pnl) || 0) > 0).length : wins;
@@ -101,7 +106,7 @@ export default function TradesTable({
                                 </td>
                             </tr>
                         ) : (
-                            filteredTrades.map((t, idx) => {
+                            displayedTrades.map((t, idx) => {
                                 const pnlNum = Number(t?.pnl) || 0;
                                 const isWin = pnlNum > 0;
                                 const side = String(t?.side || 'BUY').toUpperCase();
@@ -143,6 +148,17 @@ export default function TradesTable({
                     </tbody>
                 </table>
             </div>
+            {filteredTrades.length > visibleCount && (
+                <div style={{ textAlign: 'center', padding: '12px 0' }}>
+                    <button
+                        type="button"
+                        className={styles.filterBtn}
+                        onClick={() => setVisibleCount(prev => prev + 100)}
+                    >
+                        Load More Trades ({visibleCount} of {filteredTrades.length})
+                    </button>
+                </div>
+            )}
         </div>
     );
 }

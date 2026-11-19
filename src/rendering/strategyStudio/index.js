@@ -493,6 +493,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                     return;
                 }
             }
+            }
 
             if (!resData) {
                 handleFail('No backtest results returned from engine.');

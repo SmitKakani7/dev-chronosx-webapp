@@ -63,7 +63,9 @@ export function buildCandlestickData(results, roundTrips, symbol = 'EURUSD', int
         || results?.bars;
 
     if (Array.isArray(rawCandles) && rawCandles.length > 0) {
-        const tempParsed = rawCandles.map(c => {
+        // Limit processing to recent 1,500 candles to avoid locking the UI thread
+        const candleSlice = rawCandles.length > 1500 ? rawCandles.slice(-1500) : rawCandles;
+        const tempParsed = candleSlice.map(c => {
             const timeVal = c.time || c.Date || c.date || c.timestamp || c.datetime || c.Time;
             const ts = parseTimestamp(timeVal);
             const open = Number(c.open ?? c.Open ?? 0);
