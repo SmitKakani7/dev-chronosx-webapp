@@ -9,6 +9,7 @@ import NotificationPopup from '@/components/notificationPopup';
 import PwaInstaller from '@/components/pwa/PwaInstaller';
 import AutoDeployRefresher from '@/components/AutoDeployRefresher';
 import { useTabPermission } from '@/lib/useTabPermission';
+import { captureUtmParameters } from '@/lib/utm';
 
 import styles from './ClientOnlyWidgets.module.scss';
 
@@ -44,6 +45,9 @@ export default function ClientOnlyWidgets() {
     );
 
     useEffect(() => {
+        if (typeof window !== 'undefined') {
+            captureUtmParameters();
+        }
         if (typeof window !== 'undefined' && pathname && !pathname.includes('/maintenance') && !pathname.startsWith('/api/')) {
             try {
                 const full = window.location.pathname + window.location.search;

@@ -245,20 +245,27 @@ const layout = ({ children }) => {
                 try {
                     const { getUtmParameters } = await import('@/lib/utm');
                     const utmParams = getUtmParameters();
-                    if ((utmParams.utm_source || utmParams.utm_medium || utmParams.utm_campaign) && supabase) {
+                    const hasAnyUtm = Boolean(
+                        utmParams.utm_source || utmParams.utm_medium || utmParams.utm_campaign ||
+                        utmParams.utm_id || utmParams.utm_term || utmParams.utm_content
+                    );
+                    if (hasAnyUtm && supabase) {
                         const { data: dbUser } = await supabase
                             .from('users')
-                            .select('utm_source, utm_medium, utm_campaign')
+                            .select('utm_source, utm_medium, utm_campaign, utm_id, utm_term, utm_content')
                             .eq('id', uid)
                             .maybeSingle();
 
-                        if (dbUser && !dbUser.utm_source && !dbUser.utm_medium && !dbUser.utm_campaign) {
+                        if (dbUser && !dbUser.utm_source && !dbUser.utm_medium && !dbUser.utm_campaign && !dbUser.utm_id && !dbUser.utm_term && !dbUser.utm_content) {
                             await supabase
                                 .from('users')
                                 .update({
                                     utm_source: utmParams.utm_source || null,
                                     utm_medium: utmParams.utm_medium || null,
-                                    utm_campaign: utmParams.utm_campaign || null
+                                    utm_campaign: utmParams.utm_campaign || null,
+                                    utm_id: utmParams.utm_id || null,
+                                    utm_term: utmParams.utm_term || null,
+                                    utm_content: utmParams.utm_content || null
                                 })
                                 .eq('id', uid);
                         }
