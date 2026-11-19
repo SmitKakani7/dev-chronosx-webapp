@@ -24,10 +24,12 @@
     &::-webkit-scrollbar {
         width: 5px;
     }
+
     &::-webkit-scrollbar-thumb {
         background: rgba(24, 201, 139, 0.2);
         border-radius: 4px;
     }
+
     &::-webkit-scrollbar-thumb:hover {
         background: rgba(24, 201, 139, 0.4);
     }
@@ -170,75 +172,7 @@
     }
 }
 
-/* Explore Input Box */
-.exploreInputCard {
-    width: 100%;
-    background: #0e1611;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-sizing: border-box;
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    isolation: isolate;
-    box-shadow:
-        0 16px 45px rgba(0, 0, 0, 0.55),
-        inset 0 1px 1px rgba(255, 255, 255, 0.08);
-    transition:
-        height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-        border-radius 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.2s ease,
-        border-color 0.2s ease;
-    text-align: left;
-    position: relative;
-    overflow: hidden;
-
-    &.inputCardCollapsed {
-        height: 52px;
-        min-height: 52px;
-        padding: 0;
-        border-radius: 9999px;
-        cursor: pointer;
-
-        &:hover {
-            border-color: rgba(24, 201, 139, 0.45);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 16px rgba(24, 201, 139, 0.15);
-        }
-    }
-
-    &.inputCardExpanded {
-        border-radius: 20px;
-        padding: 0;
-        min-height: 120px;
-        cursor: default;
-    }
-
-    &:focus-within {
-        border-color: rgba(24, 201, 139, 0.55);
-        box-shadow:
-            0 0 28px rgba(24, 201, 139, 0.25),
-            0 24px 60px rgba(0, 0, 0, 0.75);
-    }
-
-    [data-theme="light"] & {
-        background: #ffffff;
-        border-color: rgba(0, 0, 0, 0.1);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-
-        &.inputCardCollapsed {
-            border-color: rgba(0, 0, 0, 0.12);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-
-            &:hover {
-                border-color: #059669;
-                box-shadow: 0 4px 16px rgba(5, 150, 105, 0.12);
-            }
-        }
-
-        &:focus-within {
-            border-color: #059669;
-            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
-        }
-    }
-}
+/* Explore Input Box - delegated to _studioComposer.scss */
 
 .explorePromptTextarea,
 .inputPromptTextarea {
@@ -294,6 +228,7 @@
         outline: none;
         box-shadow: none;
         color: #0f172a;
+
         &:focus,
         &:focus-visible,
         &:active {
@@ -301,6 +236,7 @@
             border: none;
             box-shadow: none;
         }
+
         &::placeholder {
             color: #94a3b8;
         }
@@ -406,6 +342,7 @@
         box-shadow: 0 0 16px rgba(24, 201, 139, 0.5);
         transform: scale(1.05);
     }
+
     &:disabled {
         opacity: 0.4;
         cursor: not-allowed;
@@ -416,6 +353,7 @@
         background: #f1f5f9;
         border-color: rgba(0, 0, 0, 0.1);
         color: #64748b;
+
         &.activeBtn,
         &:hover:not(:disabled) {
             background: #059669;
@@ -457,6 +395,7 @@
         color: #ffffff;
         transform: translateY(-1px);
     }
+
     &.activeChip {
         background: rgba(24, 201, 139, 0.22);
         border-color: transparent;
@@ -469,6 +408,7 @@
             color: #ffffff;
         }
     }
+
     &:disabled {
         opacity: 0.5;
         cursor: not-allowed;
@@ -527,6 +467,7 @@
         opacity: 0;
         transform: translateY(-6px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -553,6 +494,7 @@
     font-size: 12.5px;
     font-weight: 700;
     color: #ffffff;
+
     [data-theme="light"] & {
         color: #0f172a;
     }
@@ -569,6 +511,7 @@
     padding: 4px;
     border-radius: 6px;
     transition: all 0.15s ease;
+
     &:hover {
         color: #ffffff;
         background: rgba(255, 255, 255, 0.1);
@@ -586,6 +529,7 @@
     &::-webkit-scrollbar {
         width: 4px;
     }
+
     &::-webkit-scrollbar-thumb {
         background: rgba(24, 201, 139, 0.25);
         border-radius: 4px;
@@ -612,6 +556,7 @@
     &:last-child {
         border-bottom: none;
     }
+
     &:hover {
         background: rgba(24, 201, 139, 0.08);
         color: #18c98b;
@@ -621,6 +566,7 @@
     [data-theme="light"] & {
         border-bottom-color: rgba(0, 0, 0, 0.04);
         color: #1e293b;
+
         &:hover {
             background: #f0fdf4;
             color: #059669;
@@ -699,12 +645,10 @@
 .sectionDividerLine {
     flex: 1;
     height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(234, 179, 8, 0.35),
-        transparent
-    );
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(234, 179, 8, 0.35),
+            transparent);
 }
 
 .sectionDividerBadge {
@@ -718,4 +662,3 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
-

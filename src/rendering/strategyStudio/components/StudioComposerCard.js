@@ -30,6 +30,8 @@ export default function StudioComposerCard({
     const [isExpanded, setIsExpanded] = useState(() => Boolean(input && input.trim()));
     const [textareaHeight, setTextareaHeight] = useState(44);
 
+    const hasText = Boolean(input && input.trim());
+
     const { isListening, toggleListening, stopListening } = useSpeechToText({
         onStart: () => {
             setIsExpanded(true);
@@ -53,6 +55,15 @@ export default function StudioComposerCard({
         }
     });
 
+    const handleExpand = () => {
+        setIsExpanded(true);
+        setTimeout(() => {
+            if (textareaRef.current) {
+                textareaRef.current.focus({ preventScroll: true });
+            }
+        }, 70);
+    };
+
     const handleVoiceClick = (e) => {
         if (e && e.stopPropagation) e.stopPropagation();
         baseInputRef.current = input ? `${input.trim()} ` : '';
@@ -62,26 +73,47 @@ export default function StudioComposerCard({
         toggleListening();
     };
 
-    // Auto-expand if user types or sets text
+    const handleSendAction = (e) => {
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (loading || !hasText) return;
+        if (isListening) stopListening();
+        onSend(input);
+        setIsExpanded(false);
+        setTextareaHeight(44);
+        if (textareaRef.current) {
+            textareaRef.current.style.height = '44px';
+        }
+    };
+
+    const handleMainActionClick = (e) => {
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (isListening) {
+            stopListening();
+        } else if (hasText) {
+            handleSendAction(e);
+        } else {
+            handleVoiceClick(e);
+        }
+    };
+
+    // Auto-expand if user types or sets text externally
     useEffect(() => {
         if (input && input.trim()) {
             if (!isExpanded) setIsExpanded(true);
         }
     }, [input]);
 
-    // Handle outside click: collapse if empty and not listening
+    // Outside click & escape handling
     useEffect(() => {
         const handlePointerDownOutside = (e) => {
             if (!containerRef.current) return;
-            // Ignore if clicked inside container
             if (containerRef.current.contains(e.target)) return;
 
-            // Ignore if user is interacting with category chips or strategy popups
+            // Ignore category chips or popups
             if (e.target.closest && (e.target.closest('[data-composer-ignore="true"]') || e.target.closest('.categoryChipsRow'))) {
                 return;
             }
 
-            // Collapse if input has no text and not actively voice listening
             if ((!input || !input.trim()) && !isListening) {
                 setIsExpanded(false);
                 if (textareaRef.current) {
@@ -110,7 +142,7 @@ export default function StudioComposerCard({
         };
     }, [input, isListening]);
 
-    // Auto-grow input up to 4-5 lines (~115px), then scroll
+    // Auto-grow textarea up to 115px
     useEffect(() => {
         if (textareaRef?.current) {
             textareaRef.current.style.height = 'auto';
@@ -121,26 +153,6 @@ export default function StudioComposerCard({
         }
     }, [input]);
 
-    const handleExpand = () => {
-        setIsExpanded(true);
-        setTimeout(() => {
-            if (textareaRef.current) {
-                textareaRef.current.focus({ preventScroll: true });
-            }
-        }, 70);
-    };
-
-    const handleSendAction = () => {
-        if (loading || !input.trim()) return;
-        if (isListening) stopListening();
-        onSend(input);
-        setIsExpanded(false);
-        setTextareaHeight(44);
-        if (textareaRef.current) {
-            textareaRef.current.style.height = '44px';
-        }
-    };
-
     const handleInternalKeyDown = (e) => {
         if (onKeyDown) {
             onKeyDown(e);
@@ -149,113 +161,82 @@ export default function StudioComposerCard({
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
             e.stopPropagation();
-            handleSendAction();
+            handleSendAction(e);
         }
     };
 
-    const containerHeight = isExpanded ? Math.max(122, textareaHeight + 66) : 52;
+    // Height calculations: Collapsed is 58px (exact Tradezee spec), Expanded is 142px (or auto-scales)
+    const cardHeight = isExpanded ? Math.max(142, textareaHeight + 66) : 58;
 
-    const containerClass = isExploreMode
-        ? `${styles.exploreInputCard} ${isExpanded ? styles.inputCardExpanded : styles.inputCardCollapsed}`
-        : `${styles.chatInputWrapper} ${isExpanded ? styles.inputCardExpanded : styles.inputCardCollapsed}`;
+    const composerClass = [
+        styles.composerCard,
+        isExploreMode ? styles.exploreComposer : styles.chatComposer,
+        isExpanded ? styles.composerExpanded : styles.composerCollapsed
+    ].join(' ');
 
-    const textareaClass = isExploreMode ? styles.explorePromptTextarea : styles.chatTextarea;
-    const bottomRowClass = isExploreMode ? styles.exploreCardBottom : styles.chatCardBottom;
     const dropdownClass = isExploreMode
         ? styles.typedSuggestionDropdown
         : `${styles.typedSuggestionDropdown} ${styles.typedSuggestionDropdownAbove}`;
 
     return (
-        <div
-            ref={containerRef}
-            className={containerClass}
-            style={{
-                height: `${containerHeight}px`
-            }}
-            onClick={() => {
-                if (!isExpanded) handleExpand();
-            }}
-        >
-            {/* ── 1. COLLAPSED VIEW (Overlay in pill, fades out when expanded) ── */}
+        <div className={styles.tzHeroComposerWrap}>
             <div
-                className={`${styles.collapsedOverlay} ${isExpanded ? styles.collapsedOverlayHidden : styles.collapsedOverlayVisible}`}
-                aria-hidden={isExpanded}
+                ref={containerRef}
+                className={composerClass}
+                style={{ height: `${cardHeight}px` }}
+                onClick={() => {
+                    if (!isExpanded) handleExpand();
+                }}
             >
-                <div className={styles.collapsedPlaceholderWrap}>
-                    <SparklesMiniIcon size={15} color="#18C98B" />
-                    <span className={styles.collapsedPlaceholderText}>
-                        {placeholder}
-                    </span>
-                </div>
-                <div className={styles.composerCollapsedActions}>
-                    {onNewChat && !isExploreMode && (
-                        <button
-                            type="button"
-                            className={styles.btnNewChatMini}
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                onNewChat();
-                            }}
-                            title={t ? t('strategyStudio.newChat', 'New Chat') : 'New Chat'}
-                            aria-label="New Chat"
-                        >
-                            <PlusIcon size={13} />
-                            <span>{t ? t('strategyStudio.newChat', 'New Chat') : 'New Chat'}</span>
-                        </button>
-                    )}
-                    <button
-                        type="button"
-                        className={`${styles.voiceBtn} ${isListening ? styles.voiceBtnActive : ''}`}
-                        onClick={handleVoiceClick}
-                        title={
-                            isListening
-                                ? (t ? t('aiAssistant.stopListening', 'Listening... Click to stop') : 'Listening... Click to stop')
-                                : (t ? t('aiAssistant.voiceInput', 'Voice Input (Click to speak)') : 'Voice Input (Click to speak)')
-                        }
-                        aria-label={isListening ? 'Stop Voice Input' : 'Start Voice Input'}
-                    >
-                        {isListening ? (
-                            <div className={styles.voiceListeningWaves}>
-                                <span className={styles.waveBar} />
-                                <span className={styles.waveBar} />
-                                <span className={styles.waveBar} />
-                                <span className={styles.waveBar} />
-                            </div>
-                        ) : (
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-                                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                                <line x1="12" y1="19" x2="12" y2="23" />
-                                <line x1="8" y1="23" x2="16" y2="23" />
-                            </svg>
-                        )}
-                        {isListening && <span className={styles.voicePulseRing} />}
-                    </button>
-                </div>
-            </div>
+                {/* ── Top & Bottom Scroll Fade Gradients ── */}
+                <div
+                    className={styles.scrollFadeTop}
+                    style={{ opacity: isExpanded ? 1 : 0 }}
+                    aria-hidden="true"
+                />
+                <div
+                    className={styles.scrollFadeBottom}
+                    style={{ opacity: isExpanded ? 1 : 0 }}
+                    aria-hidden="true"
+                />
 
-            {/* ── 2. EXPANDED VIEW (Textarea + Bottom row, smoothly fades in) ── */}
-            <div
-                className={`${styles.expandedBody} ${isExpanded ? styles.expandedBodyVisible : styles.expandedBodyHidden}`}
-                aria-hidden={!isExpanded}
-            >
+                {/* ── 1. COLLAPSED TRIGGER BUTTON (Tradezee spring morph) ── */}
+                <button
+                    type="button"
+                    className={`${styles.collapsedTriggerBtn} ${isExpanded ? styles.triggerHidden : styles.triggerVisible}`}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        handleExpand();
+                    }}
+                    aria-label="Open prompt input"
+                    tabIndex={isExpanded ? -1 : 0}
+                >
+                    <div className={styles.collapsedContent}>
+                        <SparklesMiniIcon size={15} color="#18C98B" />
+                        <span className={styles.collapsedPromptCursor}>|</span>
+                        <span className={styles.collapsedText}>{placeholder}</span>
+                    </div>
+                </button>
+
+                {/* ── 2. PROMPT TEXTAREA (Tradezee spring entrance) ── */}
                 <textarea
                     ref={textareaRef}
-                    className={textareaClass}
+                    className={`${styles.promptTextarea} ${isExpanded ? styles.textareaVisible : styles.textareaHidden}`}
                     placeholder={placeholder}
                     value={input}
                     maxLength={500}
                     tabIndex={isExpanded ? 0 : -1}
+                    aria-label="Prompt"
+                    rows={1}
                     onChange={(e) => {
                         const val = e.target.value.slice(0, 500);
                         setInput(val);
                         if (setActiveSuggestionIndex) setActiveSuggestionIndex(0);
                     }}
                     onKeyDown={handleInternalKeyDown}
-                    rows={1}
                 />
 
-                {/* As-you-type suggestion dropdown */}
+                {/* ── As-you-type Suggestions Dropdown ── */}
                 {showTypedSuggestions && isExpanded && (
                     <div className={dropdownClass}>
                         {typedSuggestions.map((sug, i) => (
@@ -280,71 +261,119 @@ export default function StudioComposerCard({
                     </div>
                 )}
 
-                <div className={bottomRowClass}>
-                    <div className={styles.cardBottomActionsLeft}>
-                        {onNewChat && !isExploreMode && (
+                {/* ── 3. BOTTOM CONTROLS ROW (Tradezee blur-sm translate-y-2 entrance) ── */}
+                <div
+                    className={`${styles.bottomControlsRow} ${isExpanded ? styles.controlsVisible : styles.controlsHidden}`}
+                    aria-hidden={!isExpanded}
+                >
+                    <div className={styles.controlsLeft}>
+                        {/* Tradezee Model Pill Badge */}
+                        <div className={styles.tzModelBadge}>
+                            <SparklesMiniIcon size={12} color="currentColor" />
+                            <span>ChronosX AI</span>
+                        </div>
+
+                        {onNewChat && (
                             <button
                                 type="button"
-                                className={styles.btnNewChat}
+                                className={styles.btnNewChatMini}
                                 onClick={(e) => {
                                     if (e && e.stopPropagation) e.stopPropagation();
                                     setIsExpanded(false);
                                     onNewChat();
                                 }}
-                                title="Start a new chat session"
+                                title={t ? t('strategyStudio.newChat', 'New Chat') : 'New Chat'}
+                                tabIndex={isExpanded ? 0 : -1}
                             >
-                                <PlusIcon size={14} />
+                                <PlusIcon size={12} />
                                 <span>{t ? t('strategyStudio.newChat', 'New Chat') : 'New Chat'}</span>
                             </button>
                         )}
                     </div>
-                    <div className={styles.cardBottomActionsRight}>
+
+                    <div className={styles.controlsRight}>
                         {input && input.length > 0 && (
-                            <span className={`${styles.charCounter} ${input.length >= 500 ? styles.atLimit : input.length >= 450 ? styles.nearLimit : ''}`}>
+                            <span className={`${styles.tzCharCounter} ${input.length >= 500 ? styles.atLimit : input.length >= 450 ? styles.nearLimit : ''}`}>
                                 {input.length}/500
                             </span>
                         )}
-                        <button
-                            type="button"
-                            className={`${styles.voiceBtn} ${isListening ? styles.voiceBtnActive : ''}`}
-                            onClick={handleVoiceClick}
-                            tabIndex={isExpanded ? 0 : -1}
-                            title={
-                                isListening
-                                    ? (t ? t('aiAssistant.stopListening', 'Listening... Click to stop') : 'Listening... Click to stop')
-                                    : (t ? t('aiAssistant.voiceInput', 'Voice Input (Click to speak)') : 'Voice Input (Click to speak)')
-                            }
-                            aria-label={isListening ? 'Stop Voice Input' : 'Start Voice Input'}
-                        >
-                            {isListening ? (
-                                <div className={styles.voiceListeningWaves}>
-                                    <span className={styles.waveBar} />
-                                    <span className={styles.waveBar} />
-                                    <span className={styles.waveBar} />
-                                    <span className={styles.waveBar} />
-                                </div>
-                            ) : (
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                                    <line x1="12" y1="19" x2="12" y2="23" />
-                                    <line x1="8" y1="23" x2="16" y2="23" />
-                                </svg>
-                            )}
-                            {isListening && <span className={styles.voicePulseRing} />}
-                        </button>
-                        <button
-                            type="button"
-                            className={`${styles.circularSubmitBtn} ${input.trim() ? styles.activeBtn : ''}`}
-                            onClick={handleSendAction}
-                            disabled={loading || !input.trim()}
-                            tabIndex={isExpanded ? 0 : -1}
-                            title="Send Message"
-                        >
-                            <ArrowUpIcon size={20} />
-                        </button>
                     </div>
                 </div>
+
+                {/* ── 4. VOICE LISTENING WAVEFORM VISUALIZER ── */}
+                <div
+                    className={`${styles.waveformContainer} ${isListening ? styles.waveformActive : styles.waveformInactive}`}
+                    aria-hidden={!isListening}
+                >
+                    <div className={styles.waveBar} />
+                    <div className={styles.waveBar} />
+                    <div className={styles.waveBar} />
+                    <div className={styles.waveBar} />
+                    <div className={styles.waveBar} />
+                </div>
+
+                {/* ── 5. MORPHING CIRCULAR ACTION BUTTON (Tradezee 3-icon stack) ── */}
+                <button
+                    type="button"
+                    className={`
+                        ${styles.tzActionButton}
+                        ${hasText ? styles.btnActiveSend : ''}
+                        ${isListening ? styles.btnListening : ''}
+                    `}
+                    style={{
+                        bottom: isExpanded ? '10px' : '12px'
+                    }}
+                    onClick={handleMainActionClick}
+                    disabled={loading}
+                    tabIndex={0}
+                    aria-label={
+                        isListening
+                            ? (t ? t('aiAssistant.stopListening', 'Stop Voice Input') : 'Stop Voice Input')
+                            : hasText
+                                ? 'Send prompt'
+                                : (t ? t('aiAssistant.voiceInput', 'Voice Input') : 'Voice Input')
+                    }
+                    title={
+                        isListening
+                            ? 'Listening... Click to stop'
+                            : hasText
+                                ? 'Send Message'
+                                : 'Click to speak'
+                    }
+                >
+                    <span className={styles.iconStack}>
+                        {/* Send Up Arrow Icon */}
+                        <span
+                            className={`${styles.iconLayer} ${hasText ? styles.layerVisible : styles.layerHiddenSend}`}
+                            aria-hidden={!hasText}
+                        >
+                            <ArrowUpIcon size={18} color="currentColor" />
+                        </span>
+
+                        {/* Microphone Icon */}
+                        <span
+                            className={`${styles.iconLayer} ${(!hasText && !isListening) ? styles.layerVisible : styles.layerHiddenMic}`}
+                            aria-hidden={hasText || isListening}
+                        >
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                <line x1="12" y1="19" x2="12" y2="23" />
+                                <line x1="8" y1="23" x2="16" y2="23" />
+                            </svg>
+                        </span>
+
+                        {/* Stop Listening Square Icon */}
+                        <span
+                            className={`${styles.iconLayer} ${isListening ? styles.layerVisible : styles.layerHiddenStop}`}
+                            aria-hidden={!isListening}
+                        >
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="4" y="4" width="16" height="16" rx="2.5" />
+                            </svg>
+                        </span>
+                    </span>
+                </button>
             </div>
         </div>
     );
