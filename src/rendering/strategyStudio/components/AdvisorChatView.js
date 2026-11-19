@@ -597,14 +597,18 @@ export default function AdvisorChatView({
                                 latestAiMessage?.is_complete === true ||
                                 latestAiMessage?.ready_for_backtest === true ||
                                 latestAiMessage?.asking_for === 'none' ||
-                                latestAiMessage?.complete === true ||
-                                latestAiMessage?.json_fulfilled === true ||
-                                latestAiMessage?.ready_for_backtest === true ||
-                                latestAiMessage?.asking_for === 'none' ||
-                                (latestAiMessage?.strategy && (
-                                    (Array.isArray(latestAiMessage.strategy?.stock_name) && latestAiMessage.strategy.stock_name.length > 0) ||
-                                    (Array.isArray(latestAiMessage.strategy?.symbols) && latestAiMessage.strategy.symbols.length > 0)
-                                ))
+                                (
+                                    latestAiMessage?.strategy &&
+                                    Boolean((Array.isArray(latestAiMessage.strategy.stock_name) ? latestAiMessage.strategy.stock_name[0] : latestAiMessage.strategy.stock_name)) &&
+                                    Boolean(latestAiMessage.strategy.interval) &&
+                                    Boolean(latestAiMessage.strategy.from_date && latestAiMessage.strategy.to_date) &&
+                                    ((latestAiMessage.strategy.entry_conditions?.rules?.length || 0) > 0) &&
+                                    (
+                                        (latestAiMessage.strategy.exit_conditions?.target != null) ||
+                                        (latestAiMessage.strategy.exit_conditions?.stoploss != null) ||
+                                        ((latestAiMessage.strategy.exit_conditions?.rules?.length || 0) > 0)
+                                    )
+                                )
                             );
                             if (isReadyStage || isOptionBoxDismissed || loading || !isLatestAiMessage || !isLatestAiStreamCompleted || latestAiMessage?.isError) {
                                 return null;
