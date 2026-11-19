@@ -24,7 +24,10 @@ export function captureUtmParameters() {
 
         // Merge with already saved parameters in case user navigated across pages or opened in a new tab
         try {
-            const existing = sessionStorage.getItem('tg_utm_parameters') || localStorage.getItem('tg_utm_parameters');
+            const existing = sessionStorage.getItem('tg_utm_parameters') ||
+                sessionStorage.getItem('tg_utm_parameter') ||
+                localStorage.getItem('tg_utm_parameters') ||
+                localStorage.getItem('tg_utm_parameter');
             if (existing) {
                 utmData = JSON.parse(existing) || {};
             }
@@ -39,8 +42,11 @@ export function captureUtmParameters() {
         });
 
         if (hasUtm) {
-            sessionStorage.setItem('tg_utm_parameters', JSON.stringify(utmData));
-            localStorage.setItem('tg_utm_parameters', JSON.stringify(utmData));
+            const json = JSON.stringify(utmData);
+            sessionStorage.setItem('tg_utm_parameters', json);
+            sessionStorage.setItem('tg_utm_parameter', json);
+            localStorage.setItem('tg_utm_parameters', json);
+            localStorage.setItem('tg_utm_parameter', json);
         }
     } catch (e) {
         console.error('Error capturing UTM parameters:', e);
@@ -56,8 +62,11 @@ export function getUtmParameters(defaults = {}) {
     const merged = { ...defaults };
 
     try {
-        // 1. Get from sessionStorage or localStorage fallback
-        const saved = sessionStorage.getItem('tg_utm_parameters') || localStorage.getItem('tg_utm_parameters');
+        // 1. Get from sessionStorage or localStorage fallback (support singular and plural keys)
+        const saved = sessionStorage.getItem('tg_utm_parameters') ||
+            sessionStorage.getItem('tg_utm_parameter') ||
+            localStorage.getItem('tg_utm_parameters') ||
+            localStorage.getItem('tg_utm_parameter');
         if (saved) {
             const parsed = JSON.parse(saved);
             Object.assign(merged, parsed);
