@@ -55,24 +55,23 @@
 .chatInputWrapper {
     width: 100%;
     position: relative;
-    background: rgba(14, 22, 17, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: #0e1611;
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-sizing: border-box;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    isolation: isolate;
     transition:
-        height 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-        border-radius 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-        padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+        height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        border-radius 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.08);
     overflow: hidden;
 
     &.inputCardCollapsed {
         height: 52px;
         min-height: 52px;
-        max-height: 52px;
         padding: 0;
         border-radius: 9999px;
         cursor: pointer;
@@ -85,7 +84,7 @@
 
     &.inputCardExpanded {
         border-radius: 20px;
-        padding: 16px 20px 14px 20px;
+        padding: 0;
         min-height: 120px;
         cursor: default;
     }
@@ -127,19 +126,21 @@
     gap: 12px;
     z-index: 2;
     transition:
-        opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 0.15s ease-out,
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 
     &.collapsedOverlayVisible {
         opacity: 1;
         transform: translateY(0);
         pointer-events: auto;
+        transition-delay: 0.06s;
     }
 
     &.collapsedOverlayHidden {
         opacity: 0;
-        transform: translateY(-6px);
+        transform: translateY(-4px);
         pointer-events: none;
+        transition-delay: 0s;
     }
 }
 
@@ -147,22 +148,26 @@
     width: 100%;
     display: flex;
     flex-direction: column;
+    padding: 16px 20px 14px 20px;
+    box-sizing: border-box;
     gap: 10px;
     z-index: 3;
     transition:
-        opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 
     &.expandedBodyVisible {
         opacity: 1;
         transform: translateY(0);
         pointer-events: auto;
+        transition-delay: 0.05s;
     }
 
     &.expandedBodyHidden {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(4px);
         pointer-events: none;
+        transition-delay: 0s;
     }
 }
 
@@ -314,6 +319,7 @@
         outline: none;
         box-shadow: none;
         color: #0F172A;
+
         &:focus,
         &:focus-visible,
         &:active {
@@ -321,7 +327,10 @@
             border: none;
             box-shadow: none;
         }
-        &::placeholder { color: #94A3B8; }
+
+        &::placeholder {
+            color: #94A3B8;
+        }
 
         &::-webkit-scrollbar-thumb {
             background: rgba(5, 150, 105, 0.35);
@@ -385,10 +394,12 @@
             color: #059669;
             box-shadow: 0 2px 8px rgba(5, 150, 105, 0.1);
         }
+
         .circuitNodeDot {
             background: #059669;
             box-shadow: 0 0 6px #059669;
         }
+
         .circuitSvg path {
             stroke: #059669;
             opacity: 0.8;
@@ -406,47 +417,100 @@
     position: relative;
 }
 
-.circuitSvg { width: 100%; height: 18px; overflow: visible; display: block; }
+.circuitSvg {
+    width: 100%;
+    height: 18px;
+    overflow: visible;
+    display: block;
+}
+
 .circuitNodeDot {
-    width: 5px; height: 5px; border-radius: 50%;
-    background: #18C98B; box-shadow: 0 0 8px #18C98B, 0 0 14px rgba(24, 201, 139, 0.5);
-    flex-shrink: 0; animation: nodePulse 2s infinite ease-in-out;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #18C98B;
+    box-shadow: 0 0 8px #18C98B, 0 0 14px rgba(24, 201, 139, 0.5);
+    flex-shrink: 0;
+    animation: nodePulse 2s infinite ease-in-out;
 }
 
 .circuitBadge {
-    display: inline-flex; align-items: center; justify-content: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: 5px 16px;
     background: radial-gradient(circle, rgba(24, 201, 139, 0.16) 0%, rgba(8, 20, 14, 0.8) 100%);
     border: 1px solid rgba(24, 201, 139, 0.45);
     border-radius: 9999px;
     box-shadow: 0 0 16px rgba(24, 201, 139, 0.2), inset 0 0 8px rgba(24, 201, 139, 0.1);
-    font-size: 11.5px; font-weight: 700; color: #18C98B; letter-spacing: 0.5px;
-    text-transform: capitalize; backdrop-filter: blur(8px); transition: all 0.25s ease;
-    &:hover { border-color: rgba(24, 201, 139, 0.7); box-shadow: 0 0 20px rgba(24, 201, 139, 0.35); }
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #18C98B;
+    letter-spacing: 0.5px;
+    text-transform: capitalize;
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+
+    &:hover {
+        border-color: rgba(24, 201, 139, 0.7);
+        box-shadow: 0 0 20px rgba(24, 201, 139, 0.35);
+    }
 }
 
 @keyframes nodePulse {
-    0%, 100% { transform: scale(1); opacity: 0.8; }
-    50% { transform: scale(1.35); opacity: 1; box-shadow: 0 0 12px #18C98B, 0 0 20px rgba(24, 201, 139, 0.8); }
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.35);
+        opacity: 1;
+        box-shadow: 0 0 12px #18C98B, 0 0 20px rgba(24, 201, 139, 0.8);
+    }
 }
 
 /* ── DYNAMIC 3-DOT CHAT LOADER & MULTI-STAGE PROCESSING ── */
 .dynamicChatLoader {
-    display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px;
-    background: rgba(14, 24, 18, 0.85); border: 1px solid rgba(24, 201, 139, 0.25);
-    border-radius: 14px; backdrop-filter: blur(10px);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: rgba(14, 24, 18, 0.85);
+    border: 1px solid rgba(24, 201, 139, 0.25);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 12px rgba(24, 201, 139, 0.08);
     animation: fadeInLoader 0.3s ease;
 }
 
-.loaderPulseWrap { display: flex; align-items: center; gap: 5px; }
+.loaderPulseWrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
 .loaderDot {
-    width: 6.5px; height: 6.5px; border-radius: 50%;
-    background: #18C98B; box-shadow: 0 0 8px rgba(24, 201, 139, 0.6);
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: #18C98B;
+    box-shadow: 0 0 8px rgba(24, 201, 139, 0.6);
     animation: dotPulse 1.4s infinite ease-in-out both;
-    &:nth-child(1) { animation-delay: -0.32s; }
-    &:nth-child(2) { animation-delay: -0.16s; }
-    &:nth-child(3) { animation-delay: 0s; }
+
+    &:nth-child(1) {
+        animation-delay: -0.32s;
+    }
+
+    &:nth-child(2) {
+        animation-delay: -0.16s;
+    }
+
+    &:nth-child(3) {
+        animation-delay: 0s;
+    }
 }
 
 .loaderText {
@@ -458,18 +522,42 @@
 }
 
 @keyframes dotPulse {
-    0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
-    40% { transform: scale(1.15); opacity: 1; }
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0.65);
+        opacity: 0.4;
+    }
+
+    40% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
 }
 
 @keyframes fadeInLoader {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes textFadeSlide {
-    from { opacity: 0; transform: translateX(-4px); }
-    to { opacity: 1; transform: translateX(0); }
+    from {
+        opacity: 0;
+        transform: translateX(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .toolbarActionsRow {
@@ -559,8 +647,10 @@
             background: #059669;
             box-shadow: 0 0 6px #059669;
         }
+
         .stepMiniBar {
             background: rgba(0, 0, 0, 0.08);
+
             span {
                 background: #059669;
             }
@@ -642,14 +732,17 @@
                 height: 6px;
                 animation-delay: 0s;
             }
+
             &:nth-child(2) {
                 height: 14px;
                 animation-delay: 0.15s;
             }
+
             &:nth-child(3) {
                 height: 10px;
                 animation-delay: 0.3s;
             }
+
             &:nth-child(4) {
                 height: 7px;
                 animation-delay: 0.45s;
@@ -701,10 +794,12 @@
         transform: scale(0.95);
         opacity: 0.8;
     }
+
     50% {
         transform: scale(1.15);
         opacity: 0.2;
     }
+
     100% {
         transform: scale(1.3);
         opacity: 0;
@@ -715,9 +810,8 @@
     0% {
         transform: scaleY(0.4);
     }
+
     100% {
         transform: scaleY(1);
     }
 }
-
-

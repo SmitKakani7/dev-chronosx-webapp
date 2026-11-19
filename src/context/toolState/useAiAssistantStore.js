@@ -10,7 +10,7 @@ import { ALL_PAIRS, normalizeSymbol } from '@/rendering/aiAssistant/TradingViewC
 import { parseAssistantResponse, buildAssistantMessage } from '@/rendering/aiAssistant/utils/chatResponseParser';
 import { categorizeChatError } from '@/components/interactiveError';
 
-function extractChatId(raw) {
+export function extractChatId(raw) {
     if (!raw) return null;
     let envelope = raw?.data || raw;
     if (Array.isArray(envelope) && envelope.length > 0) {
@@ -277,6 +277,7 @@ export function useCreateAiAssistantStore() {
         };
 
         if (convId) {
+            fallbackFromItem();
             setIsLoadingChat(true);
             try {
                 const res = await fxApi.getConversationHistory(convId);
@@ -606,7 +607,7 @@ export function useCreateAiAssistantStore() {
         const newUserMsg = {
             id: msgId,
             role: 'user',
-            content: userMsgText,
+            content: text && text.trim() ? text.trim() : userMsgText,
             pair: cleanPair,
             attachment: activeAttachment ? { ...activeAttachment } : null,
             status: 'active'

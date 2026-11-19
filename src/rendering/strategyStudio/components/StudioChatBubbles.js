@@ -71,7 +71,7 @@ export function CircuitStrategyDivider() {
     );
 }
 
-export function DynamicThinkingLoader({ text = 'Thinking...' }) {
+export function DynamicThinkingLoader() {
     return (
         <div className={styles.msgThinking} role="status" aria-live="polite">
             <div className={styles.thinkingPulseWrap}>
@@ -79,9 +79,6 @@ export function DynamicThinkingLoader({ text = 'Thinking...' }) {
                 <span className={styles.thinkingMiniDot} />
                 <span className={styles.thinkingMiniDot} />
             </div>
-            <span className={styles.thinkingText}>
-                {text}
-            </span>
         </div>
     );
 }

@@ -204,6 +204,8 @@
     "readyDeskSubtitle": "Claim credits, and start asking ChronosX in under five minutes."
   },
   "tradeSnap": {
+    "newScan": "New Scan",
+    "newScanTitle": "Start a new scan and reset to initial state",
     "confidence": "Confidence",
     "entryPrice": "Entry Price",
     "stopLoss": "STOP LOSS (SL)",
@@ -2029,7 +2031,7 @@
     "uploadFiles": "Upload files",
     "chartSnapshot": "Chart Snapshot",
     "deepMarketAnalysis": "Deep Technical Analysis",
-    "macroNews": "Macro & News Analysis",
+    "macroNews": "Fundamental & Macro Analysis",
     "deepAnalysis": "Deep Analysis",
     "macroNewsTab": "Macro News",
     "chartVision": "Chart Vision",

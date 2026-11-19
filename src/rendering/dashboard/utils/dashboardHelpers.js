@@ -162,7 +162,9 @@ export function formatRecentActivityItem(item) {
     if (!item) return { title: 'Recent Item', description: '', signal: null };
 
     let rawTitle = item.title || item.pair || item.symbol || 'Recent Item';
-    let cleanTitle = extractCleanText(rawTitle);
+    let cleanTitle = extractCleanText(rawTitle)
+        .replace(/^\[(?:Deep Market Analysis|Macro News & Events)[^\]]*\]\s*/i, '')
+        .trim();
 
     // If item has timeframe and not already present in cleanTitle
     if (item.timeframe && !cleanTitle.toUpperCase().includes(item.timeframe.toUpperCase())) {
@@ -177,7 +179,9 @@ export function formatRecentActivityItem(item) {
     }
 
     let rawSummary = String(item.description || item.desc || item.summary || item.response || '').trim();
-    let cleanSummary = extractCleanText(rawSummary);
+    let cleanSummary = extractCleanText(rawSummary)
+        .replace(/^\[(?:Deep Market Analysis|Macro News & Events)[^\]]*\]\s*/i, '')
+        .trim();
 
     // Check if summary itself is a signal like "SELL"
     const summaryUpper = cleanSummary.trim().toUpperCase();

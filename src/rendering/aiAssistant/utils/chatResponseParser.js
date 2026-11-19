@@ -52,6 +52,7 @@ export const parseAssistantResponse = (raw) => {
     let response_format = (payload && typeof payload === 'object') ? (payload.response_format || payload.responseFormat || envelope?.response_format || null) : null;
     let disclaimer_header = parsed.disclaimerHeader || null;
     let disclaimer_footer = parsed.disclaimerFooter || null;
+    let tap_prompt = parsed.tapPrompt || payload?.tap_prompt || envelope?.tap_prompt || null;
     let cta_buttons = Array.isArray(payload?.cta_buttons) ? payload.cta_buttons : (Array.isArray(envelope?.cta_buttons) ? envelope.cta_buttons : []);
     let trade_decision = payload?.trade_decision || payload?.tradeDecision || payload?.mt5_analysis?.trade_decision || envelope?.trade_decision || chatItem?.trade_decision || null;
     let technical_analysis = payload?.technical_analysis || payload?.technicalAnalysis || envelope?.technical_analysis || null;
@@ -239,7 +240,8 @@ export const parseAssistantResponse = (raw) => {
         image_url: imageUrl,
         chat_type: chatType,
         disclaimer_header,
-        disclaimer_footer
+        disclaimer_footer,
+        tap_prompt
     };
 };
 
@@ -286,6 +288,7 @@ export const buildAssistantMessage = (parsed) => {
         symbols: parsed.symbols || [],
         llm_usage: parsed.llm_usage || null,
         disclaimer_header: parsed.disclaimer_header || null,
-        disclaimer_footer: parsed.disclaimer_footer || null
+        disclaimer_footer: parsed.disclaimer_footer || null,
+        tap_prompt: parsed.tap_prompt || null
     };
 };

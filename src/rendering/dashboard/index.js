@@ -115,25 +115,46 @@ export default function Dashboard() {
         const rawList = stats?.recent_activity || [];
         if (!Array.isArray(rawList)) return [];
 
+        let chatCounter = 0;
         const normalized = rawList.map((item, index) => {
             const rawType = String(item?.type || item?.activity_type || 'analysis').toLowerCase();
             const normalizedType = (rawType.includes('chat') || rawType.includes('assistant')) ? 'chat' : 'analysis';
+            const chatIndex = normalizedType === 'chat' ? chatCounter++ : null;
 
             const rawSummary = item?.summary || item?.description || item?.response || '';
             const summary = extractCleanText(rawSummary);
             const rawTitle = item?.title || item?.pair || item?.symbol || 'Recent Item';
             const title = extractCleanText(rawTitle);
 
+            const resolvedId = item?.session_id ||
+                item?.conversation_id ||
+                item?.chat_id ||
+                item?.question_id ||
+                item?.history_id ||
+                item?.metadata?.conversation_id ||
+                item?.metadata?.session_id ||
+                item?.metadata?.chat_id ||
+                item?.metadata?.question_id ||
+                item?.ref_id ||
+                item?.reference_id ||
+                item?._id ||
+                item?.id ||
+                item?.activity_id ||
+                index;
+
             return {
                 type: normalizedType,
-                id: item?.id || item?.activity_id || index,
+                id: resolvedId,
+                conversation_id: item?.conversation_id || item?.session_id || item?.chat_id || item?.question_id || item?.metadata?.conversation_id || item?.metadata?.session_id || item?.ref_id || resolvedId,
                 title: typeof title === 'string' && title.length > 0 ? title : 'Recent Item',
                 summary,
                 description: item?.description || summary,
                 signal: item?.signal || item?.action || null,
                 timeframe: item?.timeframe || '',
                 pair: item?.pair || item?.symbol || '',
-                created_at: item?.created_at || item?.createdAt || '',
+                created_at: item?.created_at || item?.createdAt || item?.timestamp || '',
+                chatIndex,
+                rawItem: item,
             };
         });
 
@@ -152,8 +173,34 @@ export default function Dashboard() {
         } else {
             const params = new URLSearchParams();
             params.set('tab', 'chat');
-            if (item.id) params.set('open', String(item.id));
+            const targetId = item.conversation_id ||
+                item.session_id ||
+                item.chat_id ||
+                item.question_id ||
+                item.rawItem?.conversation_id ||
+                item.rawItem?.session_id ||
+                item.rawItem?.chat_id ||
+                item.rawItem?.question_id ||
+                item.rawItem?.history_id ||
+                item.rawItem?.metadata?.conversation_id ||
+                item.rawItem?.metadata?.session_id ||
+                item.rawItem?.metadata?.chat_id ||
+                item.rawItem?.metadata?.question_id ||
+                item.rawItem?.ref_id ||
+                item.rawItem?.reference_id ||
+                item.id ||
+                item.rawItem?._id ||
+                item.rawItem?.id;
+            if (targetId !== undefined && targetId !== null) params.set('open', String(targetId));
             if (item.pair) params.set('pair', String(item.pair));
+            if (item.timeframe) params.set('timeframe', String(item.timeframe));
+            if (item.created_at) params.set('createdAt', String(item.created_at));
+            if (typeof item.chatIndex === 'number') params.set('chatIndex', String(item.chatIndex));
+
+            const prompt = item.rawItem?.question || item.rawItem?.first_question || item.rawItem?.prompt || item.rawItem?.input_data || item.title;
+            if (prompt && prompt !== 'Recent Item' && !String(prompt).toLowerCase().includes('deduction')) {
+                params.set('historyPrompt', String(prompt));
+            }
             router.push(`/market-assistant?${params.toString()}`);
         }
     };

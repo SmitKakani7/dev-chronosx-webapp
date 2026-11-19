@@ -10,7 +10,7 @@
         box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.08);
     }
 
-    @include respond-to("md") {
+    @media (max-width: 1220px) {
         background: #FFFFFF;
         border-bottom-color: rgba(15, 23, 42, 0.1);
 

@@ -62,7 +62,8 @@ export default function TradeSnap() {
         selectedAnalysis,
         setSelectedAnalysis,
         isDetailModalOpen,
-        setIsDetailModalOpen
+        setIsDetailModalOpen,
+        resetToInitial
     } = useTradeSnapStore();
 
     const [isDesktop, setIsDesktop] = useState(true);
@@ -124,6 +125,11 @@ export default function TradeSnap() {
         setNextScreenshotEndTime(null);
         setAnalysisError(null);
     }, [stream, setStream, setIsSharing, setAutoCaptureInterval, setNextScreenshotEndTime]);
+
+    const handleResetToInitial = useCallback(() => {
+        stopScreenShare();
+        resetToInitial();
+    }, [stopScreenShare, resetToInitial]);
 
     const startScreenShare = useCallback(async () => {
         try {
@@ -468,6 +474,7 @@ export default function TradeSnap() {
                         allAnalyses={allAnalyses}
                         error={analysisError}
                         retryAnalysis={analyzeImage}
+                        onNewScan={handleResetToInitial}
                     />
                 )}
             </div>

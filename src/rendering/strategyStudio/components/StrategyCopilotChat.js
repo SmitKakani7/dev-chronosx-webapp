@@ -633,7 +633,7 @@ export default function StrategyCopilotChat({
                         {/* Transient Dynamic Thinking Loader */}
                         {busy && (
                             <div className={styles.messageRow}>
-                                <DynamicThinkingLoader text={t ? t('strategyStudio.thinking', 'Thinking...') : 'Thinking...'} />
+                                <DynamicThinkingLoader />
                             </div>
                         )}
 

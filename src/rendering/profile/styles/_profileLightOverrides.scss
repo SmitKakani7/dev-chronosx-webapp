@@ -416,7 +416,14 @@
                 .verifLeft { color: #0F172A; }
                 .verifActionBtn {
                     background: rgba(24, 201, 139, 0.12);
+                    border-color: rgba(24, 201, 139, 0.35);
                     color: #047857;
+
+                    &:hover {
+                        background: #18C98B;
+                        color: #FFFFFF;
+                        border-color: #18C98B;
+                    }
                 }
             }
 

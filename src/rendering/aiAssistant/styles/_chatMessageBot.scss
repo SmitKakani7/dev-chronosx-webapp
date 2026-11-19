@@ -91,6 +91,19 @@
                         flex-shrink: 0;
                         margin-top: 2px;
                     }
+
+                    .tapPromptCallout {
+                        border-top: 1px solid rgba(239, 68, 68, 0.2);
+                        color: #FCA5A5;
+                        font-size: 13.5px;
+                        font-weight: 500;
+                        line-height: 1.55;
+
+                        p {
+                            margin: 0;
+                            color: inherit;
+                        }
+                    }
                 }
 
                 .visionOverviewCard {

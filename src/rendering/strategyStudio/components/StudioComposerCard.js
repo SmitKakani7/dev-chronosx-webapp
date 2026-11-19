@@ -119,20 +119,15 @@ export default function StudioComposerCard({
             textareaRef.current.style.height = `${newHeight}px`;
             setTextareaHeight(newHeight);
         }
-    }, [input, isExpanded]);
+    }, [input]);
 
     const handleExpand = () => {
         setIsExpanded(true);
         setTimeout(() => {
             if (textareaRef.current) {
-                textareaRef.current.focus();
-                textareaRef.current.style.height = 'auto';
-                const scrollH = textareaRef.current.scrollHeight;
-                const newHeight = Math.min(Math.max(scrollH, 44), 115);
-                textareaRef.current.style.height = `${newHeight}px`;
-                setTextareaHeight(newHeight);
+                textareaRef.current.focus({ preventScroll: true });
             }
-        }, 50);
+        }, 70);
     };
 
     const handleSendAction = () => {
@@ -140,8 +135,9 @@ export default function StudioComposerCard({
         if (isListening) stopListening();
         onSend(input);
         setIsExpanded(false);
+        setTextareaHeight(44);
         if (textareaRef.current) {
-            textareaRef.current.style.height = 'auto';
+            textareaRef.current.style.height = '44px';
         }
     };
 

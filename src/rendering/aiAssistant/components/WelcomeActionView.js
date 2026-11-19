@@ -95,7 +95,7 @@ export default function WelcomeActionView({
                     </div>
                     <div className={styles.cardTextContent}>
                         <span className={styles.cardMainTitle}>
-                            {t('aiAssistant.macroNews', 'Macro & News Analysis')}
+                            {t('aiAssistant.macroNews', 'Fundamental & Macro Analysis')}
                         </span>
                         <span className={styles.cardSubTitle}>
                             {t('aiAssistant.macroNewsSub', 'Economic events & market sentiment')}

@@ -38,6 +38,7 @@ export function parseChatMessage(rawText, fullReport) {
   const result = {
     disclaimerHeader: '',
     disclaimerFooter: '',
+    tapPrompt: '',
     jsonData: null,
     fallbackText: ''
   };
@@ -134,6 +135,14 @@ export function parseChatMessage(rawText, fullReport) {
   // If cleanText was completely wiped but sourceText had content (and not raw JSON envelope)
   if (!cleanText && sourceText && !/^\s*\{[\s\S]*\}\s*$/.test(sourceText.trim())) {
     cleanText = stripEmojis(sourceText.trim());
+  }
+
+  // Extract "Please tap one of the options..." prompt line if present
+  const tapPromptMatch = cleanText.match(/(?:^|\n)\s*(Please\s+(?:tap|select)\s+(?:one\s+of\s+the\s+options|one|any|your)[^\n]*)/i) ||
+    cleanText.match(/(?:^|\n)\s*(Please\s+tap\s+[^\n]+)/i);
+  if (tapPromptMatch) {
+    result.tapPrompt = stripEmojis(tapPromptMatch[1].trim());
+    cleanText = cleanText.replace(tapPromptMatch[0], '').trim();
   }
 
   result.fallbackText = stripEmojis(cleanText);

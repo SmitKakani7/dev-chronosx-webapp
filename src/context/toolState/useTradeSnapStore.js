@@ -140,6 +140,26 @@ export function useCreateTradeSnapStore() {
         }
     }, []);
 
+    const resetToInitial = useCallback(() => {
+        setCapturedImageState(null);
+        setShowSnapshotState(false);
+        setAllAnalysesState([]);
+        setSelectedAnalysisState(null);
+        setShowAnalysisState(false);
+        setIsAnalyzing(false);
+        setActiveJob(null);
+        if (typeof window !== 'undefined') {
+            try {
+                localStorage.removeItem(SNAP_KEYS.ANALYSES);
+                localStorage.removeItem(SNAP_KEYS.SELECTED);
+                localStorage.removeItem(SNAP_KEYS.SHOW);
+                localStorage.removeItem(SNAP_KEYS.CAPTURED);
+                sessionStorage.removeItem(SNAP_KEYS.CAPTURED);
+                sessionStorage.removeItem(SNAP_KEYS.ACTIVE_JOB);
+            } catch (_) {}
+        }
+    }, []);
+
     return {
         isSharing,
         setIsSharing,
@@ -167,6 +187,7 @@ export function useCreateTradeSnapStore() {
         isDetailModalOpen,
         setIsDetailModalOpen,
         activeJob,
-        setActiveJob
+        setActiveJob,
+        resetToInitial
     };
 }

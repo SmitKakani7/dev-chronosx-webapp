@@ -11,6 +11,7 @@ import ChatMessageList from './components/ChatMessageList';
 import ChatInputBar from './components/ChatInputBar';
 import AssistantModals from './components/AssistantModals';
 import { useAiAssistantStore } from '@/context/toolState';
+import { extractChatId } from '@/context/toolState/useAiAssistantStore';
 
 const Logo = '/assets/logo/smallLogo.png';
 
@@ -19,7 +20,7 @@ export { PAIR_GROUPS, ALL_PAIRS, SYMBOL_DATABASE, normalizeSymbol };
 const MAX_IMAGE_SIZE_MB = 10;
 const MAX_IMAGE_SIZE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024;
 
-const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
+const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } = {}) => {
     const { t } = useLanguage();
     const { theme } = useTheme();
     const isDark = theme !== 'light';
@@ -310,13 +311,122 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
     }, [chatMessages, pendingRequest]);
 
     // Deep-link support
+    const initialOpenHandledRef = useRef(null);
+
+    // Sync initialPair if provided
     useEffect(() => {
-        if (!initialOpenId || chatHistory.length === 0) return;
-        const matchId = (item, index) =>
-            String(item?.id || item?.created_at || item?.createdAt || index) === String(initialOpenId);
-        const found = chatHistory.find((it, idx) => matchId(it, idx));
-        if (found) handleSelectChat(found);
-    }, [initialOpenId, chatHistory, handleSelectChat]);
+        if (!initialPair) return;
+        const clean = String(initialPair).replace(/[^A-Z0-9]/g, '').toUpperCase();
+        const match = ALL_PAIRS.find(p => p.replace(/[^A-Z0-9]/g, '').toUpperCase() === clean);
+        if (match) setSelectedPair(match);
+    }, [initialPair, setSelectedPair]);
+
+    useEffect(() => {
+        if (!initialOpenId) return;
+
+        const targetId = String(initialOpenId).trim();
+        if (initialOpenHandledRef.current === targetId) return;
+
+        // If history is currently loading from server, wait for it to arrive
+        if (loadingHistory) return;
+
+        // If history hasn't been loaded yet, trigger fetch and wait
+        if (!chatHistory || chatHistory.length === 0) {
+            if (typeof fetchChatHistory === 'function') {
+                fetchChatHistory();
+            }
+            return;
+        }
+
+        const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+        const targetCreatedAt = urlParams?.get('createdAt');
+        const targetChatIndex = urlParams?.get('chatIndex');
+        const hPrompt = urlParams?.get('historyPrompt');
+
+        // 1. Direct ID match
+        let found = chatHistory.find((it) => {
+            if (!it) return false;
+            const itemConvId = extractChatId(it);
+            const possibleIds = [
+                itemConvId,
+                it.session_id,
+                it.sessionId,
+                it.conversation_id,
+                it.chat_id,
+                it.chatId,
+                it.question_id,
+                it.history_id,
+                it.ref_id,
+                it.reference_id,
+                it._id,
+                it.id,
+            ].filter(Boolean).map(String);
+            return possibleIds.includes(targetId);
+        });
+
+        // 2. Prompt match if available and not a credit billing note
+        if (!found && hPrompt && !hPrompt.toLowerCase().includes('deduction')) {
+            const cleanH = hPrompt.replace(/^\[(?:Deep Market Analysis|Macro News & Events)[^\]]*\]\s*/i, '').trim().toLowerCase();
+            found = chatHistory.find((it) => {
+                const qText = (it.title || it.first_question || it.question || it.message || '').replace(/^\[(?:Deep Market Analysis|Macro News & Events)[^\]]*\]\s*/i, '').trim().toLowerCase();
+                return qText && cleanH && (qText === cleanH || qText.includes(cleanH) || cleanH.includes(qText));
+            });
+        }
+
+        // 3. Timestamp proximity match (within 5 minutes of activity creation)
+        if (!found && targetCreatedAt) {
+            const t1 = new Date(targetCreatedAt).getTime();
+            if (!isNaN(t1)) {
+                let minDiff = 300000;
+                let closest = null;
+                chatHistory.forEach((it) => {
+                    const itTime = new Date(it.created_at || it.createdAt || it.timestamp || it.date).getTime();
+                    if (!isNaN(itTime)) {
+                        const diff = Math.abs(t1 - itTime);
+                        if (diff < minDiff) {
+                            minDiff = diff;
+                            closest = it;
+                        }
+                    }
+                });
+                if (closest) found = closest;
+            }
+        }
+
+        // 4. Chat index match
+        if (!found && targetChatIndex !== null && targetChatIndex !== undefined) {
+            const idxNum = Number(targetChatIndex);
+            if (!isNaN(idxNum) && idxNum >= 0 && idxNum < chatHistory.length) {
+                found = chatHistory[idxNum];
+            }
+        }
+
+        // 5. Numeric targetId as index
+        if (!found && /^\d+$/.test(targetId)) {
+            const num = Number(targetId);
+            if (num >= 0 && num < chatHistory.length) {
+                found = chatHistory[num];
+            }
+        }
+
+        if (found) {
+            initialOpenHandledRef.current = targetId;
+            handleSelectChat(found);
+            return;
+        }
+
+        // 6. Direct server fetch fallback for valid non-index IDs
+        const isPureIndex = /^\d+$/.test(targetId) && Number(targetId) < 100;
+        if (!isPureIndex) {
+            initialOpenHandledRef.current = targetId;
+            handleSelectChat({
+                id: targetId,
+                conversation_id: targetId,
+                session_id: targetId,
+                _id: targetId,
+            });
+        }
+    }, [initialOpenId, chatHistory, loadingHistory, fetchChatHistory, handleSelectChat]);
 
     const initialPromptExecutedRef = useRef(false);
 
