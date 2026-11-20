@@ -1,8 +1,14 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrainIcon } from '@/icons/visionIcons';
 import styles from '../aiAssistant.module.scss';
+
+const ROTATING_WORDS_KEYS = [
+    { key: 'aiAssistant.welcomeHighlight1', fallback: 'Trade Smarter.' },
+    { key: 'aiAssistant.welcomeHighlight2', fallback: 'Trade Faster.' },
+    { key: 'aiAssistant.welcomeHighlight3', fallback: 'Trade Confidently.' }
+];
 
 export default function WelcomeActionView({
     t,
@@ -13,14 +19,30 @@ export default function WelcomeActionView({
     showChart = false
 }) {
     const [showImageChoice, setShowImageChoice] = useState(false);
+    const [wordIndex, setWordIndex] = useState(0);
+    const [isFading, setIsFading] = useState(false);
     const isHorizontal = !showChart;
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setIsFading(true);
+            setTimeout(() => {
+                setWordIndex((prev) => (prev + 1) % ROTATING_WORDS_KEYS.length);
+                setIsFading(false);
+            }, 300);
+        }, 2800);
+        return () => clearInterval(interval);
+    }, []);
+
+    const currentWordItem = ROTATING_WORDS_KEYS[wordIndex] || ROTATING_WORDS_KEYS[0];
+    const currentWord = t(currentWordItem.key, currentWordItem.fallback);
 
     return (
         <div className={`${styles.welcomeContainer} ${isHorizontal ? styles.welcomeContainerWide : ''}`}>
             <h2 className={styles.welcomeTitle}>
                 {t('aiAssistant.welcomeTitlePre', 'Understand the Market.')}{' '}
-                <span className={styles.titleGradient}>
-                    {t('aiAssistant.welcomeTitleHighlight', 'Trade Smarter.')}
+                <span className={`${styles.titleGradient} ${styles.rotatingWord} ${isFading ? styles.wordFadingOut : styles.wordFadingIn}`}>
+                    {currentWord}
                 </span>
             </h2>
             <p className={styles.welcomeSubtitle}>

@@ -400,6 +400,45 @@
     }
 }
 
+.rotatingWord {
+    display: inline-block !important;
+    position: relative !important;
+    vertical-align: baseline !important;
+    color: #18C98B !important;
+    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    will-change: opacity, transform !important;
+
+    [data-theme='light'] &,
+    :global(html.light) &,
+    :global([data-theme='light']) &,
+    :global(.isLight) &,
+    :global(.light) & {
+        color: #059669 !important;
+    }
+}
+
+.wordFadingOut {
+    opacity: 0 !important;
+    transform: translateY(-8px) scale(0.97) !important;
+}
+
+.wordFadingIn {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+    animation: wordPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes wordPopIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 .cardsHorizontalGrid {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
