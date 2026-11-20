@@ -460,7 +460,8 @@ export function notifyBrowserTradeSnapReady(title = 'AI Chart Scanner', body = '
         if ('Notification' in window && Notification.permission === 'granted') {
             new Notification(title, {
                 body,
-                icon: '/favicon.ico',
+                icon: '/assets/logo/smallLogo.png',
+                badge: '/icons/icon-192x192.png',
             });
         }
     } catch (_) {}
