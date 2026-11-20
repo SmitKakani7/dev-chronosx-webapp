@@ -65,24 +65,27 @@ export default function AiSnapDashboard({ analysisData, rawData, translation, ac
     const currentLang = activeLang || translation?.lang || appLanguage || 'en';
 
     const rawDecision = analysis.trade_decision || {};
+    const rawAct = String(rawDecision.action || analysis.trade_call || rawPayload.trade_call || 'NO_TRADE').toUpperCase();
+    const isNoTradeDecision = !rawAct.includes('BUY') && !rawAct.includes('SELL');
+
     const tradeDecision = {
-        action: rawDecision.action || analysis.trade_call || rawPayload.trade_call || 'NO_TRADE',
+        action: rawAct,
         signal_type: rawDecision.signal_type || analysis.trade_call || rawPayload.trade_call || 'NO_TRADE',
         conviction: rawDecision.conviction || analysis.confidence || rawPayload.confidence || '75%',
         entry_zone: {
-            entry_price: getTradeSnapText(rawDecision.entry_zone?.entry_price || rawDecision.entry_zone || analysis.entry || rawPayload.entry || '—', currentLang),
-            execution_type: getTradeSnapText(rawDecision.entry_zone?.execution_type || 'Vision AI & Technical Confluence', currentLang)
+            entry_price: isNoTradeDecision ? '—' : getTradeSnapText(rawDecision.entry_zone?.entry_price || rawDecision.entry_zone || analysis.entry || rawPayload.entry || '—', currentLang),
+            execution_type: getTradeSnapText(rawDecision.entry_zone?.execution_type || (isNoTradeDecision ? 'WAIT / HOLD ⏸️ — Awaiting Directional Confirmation' : 'Vision AI & Technical Confluence'), currentLang)
         },
         stop_loss: {
-            price: rawDecision.stop_loss?.price || rawDecision.stop_loss || analysis.stop_loss || rawPayload.stop_loss || '—',
-            invalidation_reason: getTradeSnapText(rawDecision.stop_loss?.invalidation_reason || rawDecision.stop_loss?.reason || 'Structure protection level', currentLang)
+            price: isNoTradeDecision ? '—' : (rawDecision.stop_loss?.price || rawDecision.stop_loss || analysis.stop_loss || rawPayload.stop_loss || '—'),
+            invalidation_reason: getTradeSnapText(rawDecision.stop_loss?.invalidation_reason || rawDecision.stop_loss?.reason || (isNoTradeDecision ? 'No active stop loss — market is consolidating / awaiting breakout confirmation' : 'Structure protection level'), currentLang)
         },
-        take_profit_targets: rawDecision.take_profit_targets || analysis.targets || rawPayload.targets || {
+        take_profit_targets: isNoTradeDecision ? { tp1: '—', tp2: '—', tp3: '—' } : (rawDecision.take_profit_targets || analysis.targets || rawPayload.targets || {
             tp1: '—',
             tp2: '—',
             tp3: '—'
-        },
-        risk_reward_ratio: rawDecision.risk_reward_ratio || analysis.risk_reward || rawPayload.risk_reward || '1:2',
+        }),
+        risk_reward_ratio: isNoTradeDecision ? '—' : (rawDecision.risk_reward_ratio || analysis.risk_reward || rawPayload.risk_reward || '—'),
         rationale: (translation?.isTranslated && translation?.text) ? translation.text : getTradeSnapText(rawDecision.rationale || analysis.rationale || rawPayload.rationale || '', currentLang)
     };
 
