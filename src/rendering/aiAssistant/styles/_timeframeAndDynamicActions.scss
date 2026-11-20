@@ -446,7 +446,7 @@
         pointer-events: none !important;
         z-index: 0 !important;
         color: #18C98B !important;
-        opacity: 0.038 !important;
+        opacity: 0.09 !important;
         line-height: 1 !important;
         transform: rotate(-10deg) !important;
         transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -463,7 +463,7 @@
         transform: translateY(-3px) !important;
 
         .cardBgIcon {
-            opacity: 0.075 !important;
+            opacity: 0.16 !important;
             transform: scale(1.08) rotate(-4deg) translateY(-4px) !important;
         }
 
@@ -553,7 +553,7 @@
 
         .cardBgIcon {
             color: #10B981 !important;
-            opacity: 0.035 !important;
+            opacity: 0.08 !important;
         }
 
         .cardIconWrapper {
@@ -584,7 +584,7 @@
             box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12) !important;
 
             .cardBgIcon {
-                opacity: 0.07 !important;
+                opacity: 0.14 !important;
             }
 
             .cardArrow {
