@@ -41,15 +41,7 @@ export default function LiveIndicatorsGrid({ liveIndicators, marketAssessment, a
                         </span>
                     </div>
                     <div className={styles.indicatorValue}>{rsi.value}</div>
-                    <div className={styles.indicatorBarTrack}>
-                        <div
-                            className={styles.indicatorBarFill}
-                            style={{
-                                width: `${Math.min(Math.max(rsi.value, 0), 100)}%`,
-                                backgroundColor: rsi.value >= 70 ? '#EF4444' : rsi.value <= 30 ? '#10B981' : '#18C98B'
-                            }}
-                        />
-                    </div>
+                    <div className={styles.indicatorSubLabel}>{getTradeSnapText('Relative Strength Index', activeLang)}</div>
                 </div>
 
                 {/* MACD Card */}
