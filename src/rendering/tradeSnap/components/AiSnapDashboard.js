@@ -74,11 +74,11 @@ export default function AiSnapDashboard({ analysisData, rawData, translation, ac
         signal_type: rawDecision.signal_type || analysis.trade_call || rawPayload.trade_call || 'NO_TRADE',
         conviction: rawDecision.conviction || analysis.confidence || rawPayload.confidence || '75%',
         entry_zone: {
-            entry_price: isNoTradeDecision ? noTradeText : getTradeSnapText(rawDecision.entry_zone?.entry_price || rawDecision.entry_zone || analysis.entry || rawPayload.entry || '—', currentLang),
+            entry_price: isNoTradeDecision ? noTradeText : getTradeSnapText(rawDecision.entry_zone?.entry_price ?? (typeof rawDecision.entry_zone !== 'object' ? rawDecision.entry_zone : null) ?? analysis.entry ?? rawPayload.entry ?? '—', currentLang),
             execution_type: getTradeSnapText(rawDecision.entry_zone?.execution_type || (isNoTradeDecision ? 'WAIT / HOLD ⏸️ — Awaiting Directional Confirmation' : 'Vision AI & Technical Confluence'), currentLang)
         },
         stop_loss: {
-            price: isNoTradeDecision ? noTradeText : (rawDecision.stop_loss?.price || rawDecision.stop_loss || analysis.stop_loss || rawPayload.stop_loss || '—'),
+            price: isNoTradeDecision ? noTradeText : (rawDecision.stop_loss?.price ?? (typeof rawDecision.stop_loss !== 'object' ? rawDecision.stop_loss : null) ?? analysis.stop_loss ?? rawPayload.stop_loss ?? '—'),
             invalidation_reason: getTradeSnapText(rawDecision.stop_loss?.invalidation_reason || rawDecision.stop_loss?.reason || (isNoTradeDecision ? 'No active stop loss — market is consolidating / awaiting breakout confirmation' : 'Structure protection level'), currentLang)
         },
         take_profit_targets: isNoTradeDecision ? { tp1: noTradeText, tp2: noTradeText, tp3: noTradeText } : (rawDecision.take_profit_targets || analysis.targets || rawPayload.targets || {
@@ -109,13 +109,20 @@ export default function AiSnapDashboard({ analysisData, rawData, translation, ac
             }
         ];
 
+    const defaultSup = currentPrice && !isNaN(parseFloat(currentPrice))
+        ? (parseFloat(currentPrice) * 0.995).toFixed(parseFloat(currentPrice) > 50 ? 2 : 4)
+        : '—';
+    const defaultRes = currentPrice && !isNaN(parseFloat(currentPrice))
+        ? (parseFloat(currentPrice) * 1.005).toFixed(parseFloat(currentPrice) > 50 ? 2 : 4)
+        : '—';
+
     const patternsDetected = {
         support_levels: (analysis.patterns_detected?.support_levels && analysis.patterns_detected.support_levels.length > 0)
             ? analysis.patterns_detected.support_levels
-            : [(analysis.Support_price || rawPayload.Support_price || '4276.00')],
+            : [(analysis.Support_price || rawPayload.Support_price || defaultSup)],
         resistance_levels: (analysis.patterns_detected?.resistance_levels && analysis.patterns_detected.resistance_levels.length > 0)
             ? analysis.patterns_detected.resistance_levels
-            : [(analysis.Resistance_price || rawPayload.Resistance_price || '4286.00')],
+            : [(analysis.Resistance_price || rawPayload.Resistance_price || defaultRes)],
         chart_patterns: defaultPatterns
     };
 

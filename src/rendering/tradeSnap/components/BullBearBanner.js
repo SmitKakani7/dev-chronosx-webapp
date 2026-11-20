@@ -59,8 +59,9 @@ export default function BullBearBanner({ tradeDecision, technicalScore, marketAs
     const score = parseInt(technicalScore?.total ?? 50, 10);
     const conviction = tradeDecision?.conviction || '80%';
 
-    const isBullish = action.includes('BUY') || score >= 58;
-    const isBearish = action.includes('SELL') || score <= 42;
+    const isNoTrade = action.includes('NO_TRADE') || action.includes('WAIT') || action.includes('HOLD') || action.includes('NEUTRAL');
+    const isBullish = !isNoTrade && (action.includes('BUY') || (!action.includes('SELL') && score >= 58));
+    const isBearish = !isNoTrade && (action.includes('SELL') || (!action.includes('BUY') && score <= 42));
 
     if (isBullish) {
         return (
