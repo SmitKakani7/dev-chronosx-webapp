@@ -373,22 +373,22 @@
 // Welcome Action Cards: Responsive Layout (Horizontal 3-col when chart is closed)
 // =============================================================================
 .welcomeContainerWide {
-    max-width: 920px !important;
+    max-width: 960px !important;
 
     .welcomeTitle {
-        font-size: 36px !important;
+        font-size: 46px !important;
         font-weight: 800 !important;
-        line-height: 1.2 !important;
-        letter-spacing: -0.6px !important;
-        margin: 0 0 10px !important;
+        line-height: 1.15 !important;
+        letter-spacing: -1px !important;
+        margin: 0 0 14px !important;
     }
 
     .welcomeSubtitle {
-        font-size: 15px !important;
+        font-size: 16px !important;
         color: rgba(255, 255, 255, 0.7) !important;
-        line-height: 1.5 !important;
-        max-width: 640px !important;
-        margin: 0 auto 30px !important;
+        line-height: 1.55 !important;
+        max-width: 680px !important;
+        margin: 0 auto 36px !important;
 
         [data-theme='light'] &,
         :global(html.light) &,
