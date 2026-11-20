@@ -6,57 +6,70 @@ import { toast } from '@/components/toast';
 import StreamingText from '@/components/streamingText';
 import { getTradeSnapText } from '../utils/tradeSnapTranslations';
 
-function safeVal(val) {
-    if (val === null || val === undefined) return '—';
+function safeVal(val, defaultFallback = '—') {
+    if (val === null || val === undefined) return defaultFallback;
     if (typeof val === 'object') {
-        if (val.price !== undefined) return String(val.price);
-        if (val.value !== undefined) return String(val.value);
-        if (val.label !== undefined) return String(val.label);
-        if (val.message !== undefined) return String(val.message);
-        return Object.values(val).map(v => (typeof v === 'object' ? safeVal(v) : v)).join(' ');
+        if (val.price !== undefined && val.price !== null) {
+            const p = String(val.price).trim();
+            if (p === '' || p.toLowerCase() === 'null' || p.toLowerCase() === 'undefined' || p === 'None' || p === '—') return defaultFallback;
+            return p;
+        }
+        if (val.value !== undefined && val.value !== null) {
+            const v = String(val.value).trim();
+            if (v === '' || v.toLowerCase() === 'null' || v.toLowerCase() === 'undefined' || v === 'None' || v === '—') return defaultFallback;
+            return v;
+        }
+        if (val.label !== undefined && val.label !== null) return String(val.label);
+        if (val.message !== undefined && val.message !== null) return String(val.message);
+        const validValues = Object.values(val).filter(v => v !== null && v !== undefined && String(v).toLowerCase() !== 'null' && String(v).toLowerCase() !== 'undefined' && String(v) !== 'None' && String(v) !== '—');
+        if (validValues.length === 0) return defaultFallback;
+        return validValues.map(v => (typeof v === 'object' ? safeVal(v, defaultFallback) : v)).join(' ');
     }
-    return String(val);
+    const str = String(val).trim();
+    if (str === '' || str.toLowerCase() === 'null' || str.toLowerCase() === 'undefined' || str === 'None' || str === '—') return defaultFallback;
+    return str;
 }
 
 export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' }) {
     const [copiedKey, setCopiedKey] = useState(null);
 
-    const action = safeVal(tradeDecision?.action || 'NO_TRADE').toUpperCase();
+    const action = safeVal(tradeDecision?.action || 'NO_TRADE', 'NO_TRADE').toUpperCase();
     const isBuy = action.includes('BUY');
     const isSell = action.includes('SELL');
     const isNoTrade = !isBuy && !isSell;
+    const noTradeLabel = getTradeSnapText('No Trade', activeLang);
 
     const rawEntry = tradeDecision?.entry_zone?.entry_price ?? tradeDecision?.entry ?? null;
-    const entryPrice = (isNoTrade || rawEntry === null || rawEntry === undefined) ? '—' : safeVal(rawEntry);
-    const executionType = safeVal(tradeDecision?.entry_zone?.execution_type || (isNoTrade ? 'WAIT / HOLD ⏸️ — Awaiting Directional Confirmation' : 'Market Order / Retracement'));
+    const entryPrice = isNoTrade ? noTradeLabel : safeVal(rawEntry, noTradeLabel);
+    const executionType = safeVal(tradeDecision?.entry_zone?.execution_type || (isNoTrade ? 'WAIT / HOLD ⏸️ — Awaiting Directional Confirmation' : 'Market Order / Retracement'), 'WAIT / HOLD ⏸️ — Awaiting Directional Confirmation');
 
-    const stopLossPrice = isNoTrade ? '—' : safeVal(tradeDecision?.stop_loss?.price ?? tradeDecision?.stop_loss ?? '—');
+    const stopLossPrice = isNoTrade ? noTradeLabel : safeVal(tradeDecision?.stop_loss?.price ?? tradeDecision?.stop_loss, noTradeLabel);
     const invalidationReason = isNoTrade
         ? 'No active stop loss — market is consolidating / awaiting breakout confirmation'
-        : safeVal(tradeDecision?.stop_loss?.invalidation_reason || tradeDecision?.stop_loss?.reason || 'Invalidation below key pivot level');
+        : safeVal(tradeDecision?.stop_loss?.invalidation_reason || tradeDecision?.stop_loss?.reason || 'Invalidation below key pivot level', 'Invalidation below key pivot level');
 
     const rawTargets = (!isNoTrade && (tradeDecision?.take_profit_targets || tradeDecision?.targets)) || {};
-    let tp1 = '—';
-    let tp2 = '—';
-    let tp3 = '—';
+    let tp1 = noTradeLabel;
+    let tp2 = noTradeLabel;
+    let tp3 = noTradeLabel;
 
     if (!isNoTrade) {
         if (Array.isArray(rawTargets)) {
-            if (rawTargets[0]) tp1 = safeVal(rawTargets[0]);
-            if (rawTargets[1]) tp2 = safeVal(rawTargets[1]);
-            if (rawTargets[2]) tp3 = safeVal(rawTargets[2]);
+            if (rawTargets[0]) tp1 = safeVal(rawTargets[0], '—');
+            if (rawTargets[1]) tp2 = safeVal(rawTargets[1], '—');
+            if (rawTargets[2]) tp3 = safeVal(rawTargets[2], '—');
         } else if (typeof rawTargets === 'object') {
-            tp1 = safeVal(rawTargets.tp1 || rawTargets.target1 || rawTargets.TP1 || Object.values(rawTargets)[0]);
-            tp2 = safeVal(rawTargets.tp2 || rawTargets.target2 || rawTargets.TP2 || Object.values(rawTargets)[1]);
-            tp3 = safeVal(rawTargets.tp3 || rawTargets.target3 || rawTargets.TP3 || Object.values(rawTargets)[2]);
+            tp1 = safeVal(rawTargets.tp1 || rawTargets.target1 || rawTargets.TP1 || Object.values(rawTargets)[0], '—');
+            tp2 = safeVal(rawTargets.tp2 || rawTargets.target2 || rawTargets.TP2 || Object.values(rawTargets)[1], '—');
+            tp3 = safeVal(rawTargets.tp3 || rawTargets.target3 || rawTargets.TP3 || Object.values(rawTargets)[2], '—');
         }
     }
 
-    const rrRatio = isNoTrade ? '—' : safeVal(tradeDecision?.risk_reward_ratio || tradeDecision?.risk_reward || '—');
-    const rationale = safeVal(tradeDecision?.rationale || (isNoTrade ? 'Market is in consolidation / neutral zone. Awaiting directional breakout confirmation before setting trade levels.' : 'High probability setup aligned with higher timeframe structural momentum.'));
+    const rrRatio = isNoTrade ? noTradeLabel : safeVal(tradeDecision?.risk_reward_ratio || tradeDecision?.risk_reward, '—');
+    const rationale = safeVal(tradeDecision?.rationale || (isNoTrade ? 'Market is in consolidation / neutral zone. Awaiting directional breakout confirmation before setting trade levels.' : 'High probability setup aligned with higher timeframe structural momentum.'), 'High probability setup aligned with higher timeframe structural momentum.');
 
     const handleCopy = (text, key) => {
-        if (!text || text === '—') return;
+        if (!text || text === '—' || text.toLowerCase() === 'no trade' || text.toLowerCase() === 'null') return;
         navigator.clipboard.writeText(text);
         setCopiedKey(key);
         toast.success(`Copied ${key}: ${text}`);
