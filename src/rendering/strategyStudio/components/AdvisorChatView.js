@@ -610,7 +610,7 @@ export default function AdvisorChatView({
                                     )
                                 )
                             );
-                            if (isReadyStage || isOptionBoxDismissed || loading || !isLatestAiMessage || !isLatestAiStreamCompleted || latestAiMessage?.isError) {
+                            if (isReadyStage || isOptionBoxDismissed || loading || !isLatestAiMessage || latestAiMessage?.isError) {
                                 return null;
                             }
                             return (

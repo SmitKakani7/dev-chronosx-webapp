@@ -138,28 +138,6 @@ export default function InteractiveQuestionWizard({
     // Parse questions list from AI message — never show questions if strategy is complete or fulfilled
     const questionsList = useMemo(() => {
         const strat = latestAiMessage?.strategy || {};
-        const isReadyToProceed = Boolean(
-            !latestAiMessage ||
-            latestAiMessage?.complete === true ||
-            String(latestAiMessage?.complete) === 'true' ||
-            latestAiMessage?.json_fulfilled === true ||
-            String(latestAiMessage?.json_fulfilled) === 'true' ||
-            latestAiMessage?.is_complete === true ||
-            latestAiMessage?.ready_for_backtest === true ||
-            latestAiMessage?.ready_to_proceed === true ||
-            latestAiMessage?.asking_for === 'none' ||
-            latestAiMessage?.step === 'none' ||
-            (
-                Boolean(strat?.stock_name?.[0]) &&
-                Boolean(strat?.interval) &&
-                Boolean(strat?.from_date && strat?.to_date) &&
-                (strat?.entry_conditions?.rules?.length || 0) > 0 &&
-                (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0)
-            )
-        );
-        if (isReadyToProceed) return [];
-        if (latestAiMessage?.isError) return [];
-
         const stepKey = (latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
         const hasDirectAiOptions = Boolean(
             (Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0) ||
@@ -167,6 +145,33 @@ export default function InteractiveQuestionWizard({
             (Array.isArray(latestAiMessage?.ctaButtons) && latestAiMessage.ctaButtons.length > 0) ||
             (Array.isArray(latestAiMessage?.buttons) && latestAiMessage.buttons.length > 0)
         );
+
+        const isReadyToProceed = Boolean(
+            !latestAiMessage ||
+            (
+                !hasDirectAiOptions && (
+                    latestAiMessage?.complete === true ||
+                    String(latestAiMessage?.complete) === 'true' ||
+                    latestAiMessage?.json_fulfilled === true ||
+                    String(latestAiMessage?.json_fulfilled) === 'true' ||
+                    latestAiMessage?.is_complete === true ||
+                    latestAiMessage?.ready_for_backtest === true ||
+                    latestAiMessage?.ready_to_proceed === true ||
+                    latestAiMessage?.asking_for === 'none' ||
+                    latestAiMessage?.step === 'none'
+                )
+            ) ||
+            (
+                Boolean(strat?.stock_name?.[0]) &&
+                Boolean(strat?.interval) &&
+                Boolean(strat?.from_date && strat?.to_date) &&
+                (strat?.entry_conditions?.rules?.length || 0) > 0 &&
+                (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0) &&
+                (!latestAiMessage?.asking_for || latestAiMessage?.asking_for === 'none')
+            )
+        );
+        if (isReadyToProceed) return [];
+        if (latestAiMessage?.isError) return [];
 
         // Do not ask duplicate questions for parameters already locked in the strategy (unless AI explicitly provided options for this step)
         if (!hasDirectAiOptions) {
@@ -457,23 +462,35 @@ export default function InteractiveQuestionWizard({
     }, [isCustomSelected, currentIndex, selectedOptionIndex]);
 
     const strat = latestAiMessage?.strategy || {};
+    const hasDirectOptions = Boolean(
+        (Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0) ||
+        (Array.isArray(latestAiMessage?.cta_buttons) && latestAiMessage.cta_buttons.length > 0) ||
+        (Array.isArray(latestAiMessage?.ctaButtons) && latestAiMessage.ctaButtons.length > 0) ||
+        (Array.isArray(latestAiMessage?.buttons) && latestAiMessage.buttons.length > 0)
+    );
+
     const isStrategyCompletedOrFulfilled = Boolean(
         !latestAiMessage ||
-        latestAiMessage?.complete === true ||
-        String(latestAiMessage?.complete) === 'true' ||
-        latestAiMessage?.json_fulfilled === true ||
-        String(latestAiMessage?.json_fulfilled) === 'true' ||
-        latestAiMessage?.is_complete === true ||
-        latestAiMessage?.ready_for_backtest === true ||
-        latestAiMessage?.ready_to_proceed === true ||
-        latestAiMessage?.asking_for === 'none' ||
-        latestAiMessage?.step === 'none' ||
+        (
+            !hasDirectOptions && (
+                latestAiMessage?.complete === true ||
+                String(latestAiMessage?.complete) === 'true' ||
+                latestAiMessage?.json_fulfilled === true ||
+                String(latestAiMessage?.json_fulfilled) === 'true' ||
+                latestAiMessage?.is_complete === true ||
+                latestAiMessage?.ready_for_backtest === true ||
+                latestAiMessage?.ready_to_proceed === true ||
+                latestAiMessage?.asking_for === 'none' ||
+                latestAiMessage?.step === 'none'
+            )
+        ) ||
         (
             Boolean(strat?.stock_name?.[0]) &&
             Boolean(strat?.interval) &&
             Boolean(strat?.from_date && strat?.to_date) &&
             (strat?.entry_conditions?.rules?.length || 0) > 0 &&
-            (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0)
+            (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0) &&
+            (!latestAiMessage?.asking_for || latestAiMessage?.asking_for === 'none')
         )
     );
 
@@ -481,11 +498,12 @@ export default function InteractiveQuestionWizard({
     const activeQTitle = (activeQuestion?.question || activeQuestion?.question_title || '').toLowerCase().trim();
     const currentAskingKey = (latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
     const isCurrentActiveStep = Boolean(
+        hasDirectOptions ||
         (currentAskingKey && (currentAskingKey === activeStepKey)) ||
         (latestAiMessage?.saved_in_json?.[activeStepKey]?.saved === false)
     );
 
-    const isRedundantQuestion = !isCurrentActiveStep && Boolean(
+    const isRedundantQuestion = !hasDirectOptions && !isCurrentActiveStep && Boolean(
         ((['pair', 'instrument', 'symbol', 'asset_symbol'].includes(activeStepKey)) && ((Array.isArray(strat?.stock_name) && strat.stock_name.length > 0 && strat.stock_name[0]) || strat?.symbol)) ||
         ((['timeframe', 'interval'].includes(activeStepKey)) && strat?.interval) ||
         ((['period', 'duration'].includes(activeStepKey)) && strat?.from_date && strat?.to_date) ||

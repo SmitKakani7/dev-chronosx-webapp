@@ -121,7 +121,7 @@ export default function StrategyCopilotChat({
 
     const strategyMenuRef = useRef(null);
 
-    // Reset wizard dismissal when a new AI message arrives
+    // Reset wizard dismissal when a new AI message arrives or active options are present
     useEffect(() => {
         if (messages.length === 0) {
             completedStreamsRef.current.clear();
@@ -133,6 +133,17 @@ export default function StrategyCopilotChat({
             }
         }
     }, [messages]);
+
+    useEffect(() => {
+        if (
+            (Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0) ||
+            (Array.isArray(latestAiMessage?.cta_buttons) && latestAiMessage.cta_buttons.length > 0) ||
+            (Array.isArray(resp?.cta_buttons) && resp.cta_buttons.length > 0) ||
+            (Array.isArray(resp?.options) && resp.options.length > 0)
+        ) {
+            setIsOptionBoxDismissed(false);
+        }
+    }, [latestAiMessage?.options, latestAiMessage?.cta_buttons, resp?.cta_buttons, resp?.options]);
 
     // Close Strategy dropdown when clicking outside
     useEffect(() => {
@@ -313,7 +324,16 @@ export default function StrategyCopilotChat({
         };
     }, [rawLatestAiMsg, resp, ctaButtons]);
 
-    const isStrategyComplete = Boolean(
+    const hasActiveAsking = Boolean(
+        (latestAiMessage?.asking_for && latestAiMessage.asking_for !== 'none') ||
+        (resp?.asking_for && resp.asking_for !== 'none') ||
+        (Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0) ||
+        (Array.isArray(latestAiMessage?.cta_buttons) && latestAiMessage.cta_buttons.length > 0) ||
+        (Array.isArray(resp?.cta_buttons) && resp.cta_buttons.length > 0) ||
+        (Array.isArray(resp?.options) && resp.options.length > 0)
+    );
+
+    const isStrategyComplete = !hasActiveAsking && Boolean(
         resp?.json_fulfilled === true ||
         String(resp?.json_fulfilled) === 'true' ||
         resp?.complete === true ||
@@ -683,7 +703,7 @@ export default function StrategyCopilotChat({
                     {/* ── BOTTOM DOCKED COMPOSER BAR (HIDDEN AFTER RUN BACKTEST) ── */}
                     {!isBacktestExecuted && (
                         <div className={styles.bottomChatInputBar}>
-                            {!isOptionBoxDismissed && !busy && isLatestAiStreamCompleted && !isStrategyComplete && (
+                            {!isOptionBoxDismissed && !busy && !isStrategyComplete && (
                                 <InteractiveQuestionWizard
                                     latestAiMessage={latestAiMessage}
                                     messages={messages}

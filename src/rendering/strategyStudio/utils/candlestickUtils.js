@@ -63,8 +63,9 @@ export function buildCandlestickData(results, roundTrips, symbol = 'EURUSD', int
         || results?.bars;
 
     if (Array.isArray(rawCandles) && rawCandles.length > 0) {
-        // Limit processing to recent 1,500 candles to avoid locking the UI thread
-        const candleSlice = rawCandles.length > 1500 ? rawCandles.slice(-1500) : rawCandles;
+        // Downsample evenly across the full dataset if massive, rather than dropping earlier dates
+        const stepSampling = rawCandles.length > 2500 ? Math.ceil(rawCandles.length / 1800) : 1;
+        const candleSlice = stepSampling > 1 ? rawCandles.filter((_, idx) => idx % stepSampling === 0) : rawCandles;
         const tempParsed = candleSlice.map(c => {
             const timeVal = c.time || c.Date || c.date || c.timestamp || c.datetime || c.Time;
             const ts = parseTimestamp(timeVal);
@@ -168,35 +169,53 @@ export function buildCandlestickData(results, roundTrips, symbol = 'EURUSD', int
         ? tradePoints[0].time - (6 * 3600 * 1000)
         : endTime - (30 * 24 * 3600 * 1000);
 
-    const totalSteps = Math.min(300, Math.max(40, Math.floor((endTime - startTime) / intervalMs)));
-    const stepTime = intervalMs;
-    const effectiveStart = endTime - (totalSteps * stepTime);
+    const totalDuration = Math.max(intervalMs * 10, endTime - startTime);
+    const maxBars = 600;
+    const rawStepCount = Math.floor(totalDuration / intervalMs);
+    const stepTime = rawStepCount > maxBars ? Math.ceil(totalDuration / maxBars) : intervalMs;
+    const totalSteps = Math.min(maxBars, Math.max(30, Math.floor(totalDuration / stepTime)));
+    const effectiveStart = startTime;
 
     let currentPrice = startPrice;
     const seenSynthCounts = new Map();
+    let tpIdx = 0;
 
     for (let i = 0; i <= totalSteps; i++) {
         const currentTime = Math.floor(effectiveStart + i * stepTime);
         const dayOfWeek = new Date(currentTime).getDay();
         // Skip weekend bars (Saturday = 6, Sunday = 0) to connect Friday and Monday seamlessly
-        if (dayOfWeek === 6 || dayOfWeek === 0) {
+        if ((isForex || isGold) && (dayOfWeek === 6 || dayOfWeek === 0)) {
             continue;
         }
 
-        // Check if there's a trade milestone near this candle
-        const nearTrade = tradePoints.find(tp => Math.abs(tp.time - currentTime) < stepTime * 0.9);
-        if (nearTrade) {
-            currentPrice = nearTrade.price;
-        } else {
-            const randomChange = (Math.random() - 0.5) * volatility;
-            currentPrice += randomChange;
+        // Advance trade pointer to current window
+        while (tpIdx < tradePoints.length - 1 && tradePoints[tpIdx + 1].time < currentTime) {
+            tpIdx++;
+        }
+
+        const curTp = tradePoints[tpIdx];
+        const nextTp = tradePoints[tpIdx + 1];
+
+        if (curTp && nextTp && nextTp.time > curTp.time) {
+            const progress = Math.max(0, Math.min(1, (currentTime - curTp.time) / (nextTp.time - curTp.time)));
+            const baseline = curTp.price + (nextTp.price - curTp.price) * progress;
+            const noise = (Math.random() - 0.5) * volatility * 0.7;
+            currentPrice = baseline + noise;
+        } else if (curTp) {
+            currentPrice = curTp.price + (Math.random() - 0.5) * volatility * 0.5;
+        }
+
+        // Direct trade milestone snap for maximum precision
+        const exactTrade = tradePoints.find(tp => Math.abs(tp.time - currentTime) <= stepTime * 0.6);
+        if (exactTrade) {
+            currentPrice = exactTrade.price;
         }
 
         const open = currentPrice;
-        const delta = (Math.random() - 0.5) * volatility * 0.8;
+        const delta = (Math.random() - 0.5) * volatility * 0.6;
         const close = open + delta;
-        const high = Math.max(open, close) + Math.random() * volatility * 0.4;
-        const low = Math.min(open, close) - Math.random() * volatility * 0.4;
+        const high = Math.max(open, close) + Math.random() * volatility * 0.35;
+        const low = Math.min(open, close) - Math.random() * volatility * 0.35;
 
         const baseLabel = formatCategoryDate(currentTime);
         const count = seenSynthCounts.get(baseLabel) || 0;
@@ -242,25 +261,33 @@ export function renderCandleTooltip({ seriesIndex, dataPointIndex, w, isDark, vi
     const changePct = o > 0 ? (((c - o) / o) * 100).toFixed(2) : '0.00';
     const fmt = (v) => typeof v === 'number' ? (v >= 100 ? v.toFixed(2) : v.toFixed(5)) : (v ?? '');
 
-    const windowMs = intervalMs * 1.5;
-    const matchingEntry = parsedTrips.find(t => t.entryTs && Math.abs(t.entryTs - candleTs) <= windowMs);
-    const matchingExit = parsedTrips.find(t => t.exitTs && Math.abs(t.exitTs - candleTs) <= windowMs);
+    const startBound = (item?.startTs || candleTs) - intervalMs * 0.8;
+    const endBound = (item?.endTs || candleTs) + intervalMs * 0.8;
+    const matchingEntries = parsedTrips.filter(t => t.entryTs && t.entryTs >= startBound && t.entryTs <= endBound);
+    const matchingExits = parsedTrips.filter(t => t.exitTs && t.exitTs >= startBound && t.exitTs <= endBound);
 
     let tradeBadgeHtml = '';
-    if (matchingEntry) {
+    matchingEntries.slice(0, 3).forEach(matchingEntry => {
         tradeBadgeHtml += `
             <div style="margin-top: 6px; padding: 4px 8px; background: rgba(16, 185, 129, 0.2); border-radius: 4px; color: #10b981; font-weight: 700; font-size: 10px;">
                 [BUY] Entry #${matchingEntry.index || ''} @ ${fmt(matchingEntry.entryPrice)}
             </div>
         `;
+    });
+    if (matchingEntries.length > 3) {
+        tradeBadgeHtml += `<div style="font-size: 9.5px; color: #10b981; font-weight: 600; margin-top: 2px;">+${matchingEntries.length - 3} more entries</div>`;
     }
-    if (matchingExit) {
+
+    matchingExits.slice(0, 3).forEach(matchingExit => {
         const win = matchingExit.pnlNum > 0;
         tradeBadgeHtml += `
             <div style="margin-top: 4px; padding: 4px 8px; background: ${win ? 'rgba(245, 158, 11, 0.2)' : 'rgba(239, 68, 68, 0.2)'}; border-radius: 4px; color: ${win ? '#f59e0b' : '#ef4444'}; font-weight: 700; font-size: 10px;">
                 ${win ? '[TP]' : '[SL]'} ${matchingExit.trigger || (win ? 'TARGET' : 'STOPLOSS')} Exit @ ${fmt(matchingExit.exitPrice)} (${win ? '+' : ''}$${matchingExit.pnlNum.toFixed(2)})
             </div>
         `;
+    });
+    if (matchingExits.length > 3) {
+        tradeBadgeHtml += `<div style="font-size: 9.5px; color: #f59e0b; font-weight: 600; margin-top: 2px;">+${matchingExits.length - 3} more exits</div>`;
     }
 
     return `

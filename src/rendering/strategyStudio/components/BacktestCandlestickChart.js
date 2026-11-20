@@ -54,13 +54,12 @@ export default function BacktestCandlestickChart({
     const candleDataRef = useRef(candleData);
     candleDataRef.current = candleData;
 
-    // Reset range whenever candleData changes (default to latest 60 bars)
+    // Reset range whenever candleData changes — default to ALL bars so all total trades are visible in the graph!
     useEffect(() => {
         if (candleData && candleData.length > 0) {
             const total = candleData.length;
-            const defaultWindow = Math.min(total, 60);
             const initial = {
-                start: Math.max(0, total - defaultWindow),
+                start: 0,
                 end: total
             };
             setRange(initial);
@@ -87,6 +86,45 @@ export default function BacktestCandlestickChart({
         const e = Math.max(s + 5, Math.min(candleData.length, range.end));
         return candleData.slice(s, e);
     }, [candleData, range]);
+
+    // Adaptive Level-of-Detail (LOD): Downsamples when viewing >160 candles so ApexCharts SVG renders in <10ms with 0 lag
+    const displayCandles = useMemo(() => {
+        if (!visibleCandles || visibleCandles.length === 0) return [];
+        const MAX_BARS = 160;
+        if (visibleCandles.length <= MAX_BARS) {
+            return visibleCandles;
+        }
+
+        const bucketSize = Math.ceil(visibleCandles.length / MAX_BARS);
+        const aggregated = [];
+
+        for (let i = 0; i < visibleCandles.length; i += bucketSize) {
+            const bucket = visibleCandles.slice(i, i + bucketSize);
+            if (bucket.length === 0) continue;
+
+            const first = bucket[0];
+            const last = bucket[bucket.length - 1];
+            const open = first.y[0];
+            let high = -Infinity;
+            let low = Infinity;
+            for (let j = 0; j < bucket.length; j++) {
+                if (bucket[j].y[1] > high) high = bucket[j].y[1];
+                if (bucket[j].y[2] < low) low = bucket[j].y[2];
+            }
+            const close = last.y[3];
+
+            aggregated.push({
+                x: first.x,
+                ts: first.ts,
+                dateLabel: first.dateLabel,
+                startTs: first.ts,
+                endTs: last.ts,
+                y: [open, high, low, close]
+            });
+        }
+
+        return aggregated;
+    }, [visibleCandles]);
 
 
     // Wheel zoom handler: cursor-centered zoom in / out
@@ -278,9 +316,8 @@ export default function BacktestCandlestickChart({
         const data = candleDataRef.current;
         if (!data || data.length === 0) return;
         const total = data.length;
-        const defaultWindow = Math.min(total, 60);
         const next = {
-            start: Math.max(0, total - defaultWindow),
+            start: 0,
             end: total
         };
         rangeRef.current = next;
@@ -291,11 +328,16 @@ export default function BacktestCandlestickChart({
         const data = candleDataRef.current;
         if (!data || data.length === 0) return;
         const total = data.length;
-        const len = count === 'all' ? total : Math.min(total, parseInt(count, 10) || 60);
-        const next = {
-            start: Math.max(0, total - len),
-            end: total
-        };
+        let next;
+        if (count === 'all') {
+            next = { start: 0, end: total };
+        } else {
+            const len = Math.min(total, parseInt(count, 10) || 60);
+            next = {
+                start: Math.max(0, total - len),
+                end: total
+            };
+        }
         rangeRef.current = next;
         setRange(next);
     }, []);
@@ -312,86 +354,94 @@ export default function BacktestCandlestickChart({
         return 30 * 60 * 1000;
     }, [interval]);
 
-    // Fast binary search to find closest candle within visible range
-    const findClosestInVisible = useCallback((targetTs) => {
-        if (!visibleCandles || visibleCandles.length === 0) return null;
+    // Fast binary search to find closest candle within display range
+    const findClosestInDisplay = useCallback((targetTs) => {
+        if (!displayCandles || displayCandles.length === 0) return null;
         let low = 0;
-        let high = visibleCandles.length - 1;
+        let high = displayCandles.length - 1;
         while (low <= high) {
             const mid = (low + high) >> 1;
-            const midTs = visibleCandles[mid].ts;
-            if (midTs === targetTs) return visibleCandles[mid];
+            const midTs = displayCandles[mid].ts;
+            if (midTs === targetTs) return displayCandles[mid];
             if (midTs < targetTs) low = mid + 1;
             else high = mid - 1;
         }
-        const c1 = visibleCandles[Math.max(0, high)];
-        const c2 = visibleCandles[Math.min(visibleCandles.length - 1, low)];
+        const c1 = displayCandles[Math.max(0, high)];
+        const c2 = displayCandles[Math.min(displayCandles.length - 1, low)];
         if (!c1) return c2;
         if (!c2) return c1;
         return Math.abs(c1.ts - targetTs) <= Math.abs(c2.ts - targetTs) ? c1 : c2;
-    }, [visibleCandles]);
+    }, [displayCandles]);
 
-    // Build Annotations (Clean entry/exit markers)
+    // Build Annotations (Clean entry/exit markers across all visible trades)
     const annotations = useMemo(() => {
         const points = [];
         const xaxis = [];
-        if (!visibleCandles || visibleCandles.length === 0) return { points, xaxis };
+        if (!displayCandles || displayCandles.length === 0) return { points, xaxis };
 
-        const seenEntryCategories = new Set();
-        const seenExitCategories = new Set();
-        const firstVisibleTs = visibleCandles[0].ts - intervalMs;
-        const lastVisibleTs = visibleCandles[visibleCandles.length - 1].ts + intervalMs;
+        const firstVisibleTs = displayCandles[0].ts - intervalMs * 3;
+        const lastCandle = displayCandles[displayCandles.length - 1];
+        const lastVisibleTs = (lastCandle.endTs || lastCandle.ts) + intervalMs * 3;
 
         const visibleTrips = parsedTrips.filter(t => 
             (t.entryTs && t.entryTs >= firstVisibleTs && t.entryTs <= lastVisibleTs) ||
             (t.exitTs && t.exitTs >= firstVisibleTs && t.exitTs <= lastVisibleTs)
         );
 
+        const seenEntryPoints = new Set();
+        const seenExitPoints = new Set();
+
         for (let i = 0; i < visibleTrips.length; i++) {
             const t = visibleTrips[i];
             if (t.entryTs && t.entryPrice) {
-                const closest = findClosestInVisible(t.entryTs);
-                if (closest && Math.abs(closest.ts - t.entryTs) <= intervalMs * 2 && !seenEntryCategories.has(closest.x)) {
-                    seenEntryCategories.add(closest.x);
+                const closest = findClosestInDisplay(t.entryTs);
+                if (closest) {
                     const candleLow = Array.isArray(closest.y) ? closest.y[2] : Number(t.entryPrice);
-                    points.push({
-                        x: closest.x,
-                        y: candleLow,
-                        marker: { size: 0 },
-                        image: {
-                            path: BUY_ARROW_SVG,
-                            width: 11,
-                            height: 15,
-                            offsetX: 0,
-                            offsetY: 18
-                        }
-                    });
+                    const ptKey = `${closest.x}_${candleLow}`;
+                    if (!seenEntryPoints.has(ptKey)) {
+                        seenEntryPoints.add(ptKey);
+                        points.push({
+                            x: closest.x,
+                            y: candleLow,
+                            marker: { size: 0 },
+                            image: {
+                                path: BUY_ARROW_SVG,
+                                width: 11,
+                                height: 15,
+                                offsetX: 0,
+                                offsetY: 18
+                            }
+                        });
+                    }
                 }
             }
 
             if (t.exitTs && t.exitPrice) {
-                const closest = findClosestInVisible(t.exitTs);
-                if (closest && Math.abs(closest.ts - t.exitTs) <= intervalMs * 2 && !seenExitCategories.has(closest.x)) {
-                    seenExitCategories.add(closest.x);
+                const closest = findClosestInDisplay(t.exitTs);
+                if (closest) {
                     const candleHigh = Array.isArray(closest.y) ? closest.y[1] : Number(t.exitPrice);
-                    points.push({
-                        x: closest.x,
-                        y: candleHigh,
-                        marker: { size: 0 },
-                        image: {
-                            path: SELL_ARROW_SVG,
-                            width: 11,
-                            height: 15,
-                            offsetX: 0,
-                            offsetY: -18
-                        }
-                    });
+                    const ptKey = `${closest.x}_${candleHigh}`;
+                    if (!seenExitPoints.has(ptKey)) {
+                        seenExitPoints.add(ptKey);
+                        points.push({
+                            x: closest.x,
+                            y: candleHigh,
+                            marker: { size: 0 },
+                            image: {
+                                path: SELL_ARROW_SVG,
+                                width: 11,
+                                height: 15,
+                                offsetX: 0,
+                                offsetY: -18
+                            }
+                        });
+                    }
                 }
             }
         }
 
         return { points, xaxis };
-    }, [parsedTrips, visibleCandles, intervalMs, findClosestInVisible]);
+    }, [parsedTrips, displayCandles, intervalMs, findClosestInDisplay]);
 
     const chartOptions = useMemo(() => ({
         chart: {
@@ -452,7 +502,7 @@ export default function BacktestCandlestickChart({
                 },
                 formatter: (val, timestamp, opts) => {
                     if (!val) return '';
-                    const total = visibleCandles.length;
+                    const total = displayCandles.length;
                     if (total <= 12) return val;
                     const step = Math.max(1, Math.floor(total / 8));
                     const idx = opts?.i != null ? opts.i : -1;
@@ -508,20 +558,20 @@ export default function BacktestCandlestickChart({
                     dataPointIndex,
                     w,
                     isDark,
-                    visibleCandles,
+                    visibleCandles: displayCandles,
                     parsedTrips,
                     intervalMs
                 });
             }
         }
-    }), [isDark, visibleCandles, annotations, parsedTrips, intervalMs]);
+    }), [isDark, displayCandles, annotations, parsedTrips, intervalMs]);
 
     const series = useMemo(() => [
         {
             name: `${symbol} Price`,
-            data: visibleCandles
+            data: displayCandles
         }
-    ], [symbol, visibleCandles]);
+    ], [symbol, displayCandles]);
 
     // Compute Position Sizing Metrics dynamically
     const assumptions = results?.stats?.backtest_assumptions || {};
@@ -604,27 +654,39 @@ export default function BacktestCandlestickChart({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginLeft: 'auto' }}>
 
                     {/* Window presets */}
-                    {candleData && candleData.length > 100 && (
+                    {candleData && candleData.length > 20 && (
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', background: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)', borderRadius: '6px', padding: '2px 4px' }}>
-                            {['60', '150', 'all'].map((opt) => (
-                                <button
-                                    key={opt}
-                                    type="button"
-                                    onClick={() => setBarWindow(opt)}
-                                    style={{
-                                        background: 'transparent',
-                                        color: isDark ? '#94A3B8' : '#64748B',
-                                        border: 'none',
-                                        borderRadius: '4px',
-                                        padding: '2px 6px',
-                                        fontSize: '10.5px',
-                                        fontWeight: 600,
-                                        cursor: 'pointer'
-                                    }}
-                                >
-                                    {opt === 'all' ? 'All' : `${opt}b`}
-                                </button>
-                            ))}
+                            {[
+                                { key: 'all', label: 'All' },
+                                { key: '150', label: '150b' },
+                                { key: '60', label: '60b' }
+                            ].map((opt) => {
+                                const total = candleData.length;
+                                const isAll = opt.key === 'all';
+                                const isActive = isAll
+                                    ? range.start === 0 && range.end === total
+                                    : (range.end - range.start) === Math.min(total, parseInt(opt.key, 10));
+                                return (
+                                    <button
+                                        key={opt.key}
+                                        type="button"
+                                        onClick={() => setBarWindow(opt.key)}
+                                        style={{
+                                            background: isActive ? '#10B981' : 'transparent',
+                                            color: isActive ? '#000000' : (isDark ? '#94A3B8' : '#64748B'),
+                                            border: 'none',
+                                            borderRadius: '4px',
+                                            padding: '2px 7px',
+                                            fontSize: '10.5px',
+                                            fontWeight: 700,
+                                            cursor: 'pointer',
+                                            transition: 'all 0.15s ease'
+                                        }}
+                                    >
+                                        {opt.label}
+                                    </button>
+                                );
+                            })}
                         </div>
                     )}
 
