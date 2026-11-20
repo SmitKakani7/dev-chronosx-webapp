@@ -1,12 +1,15 @@
 'use client';
 
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState, useMemo } from 'react';
 
 import SymbolIcon from '@/icons/symbolIcon';
 import TickerSearchDropdown from '@/components/TickerSearchDropdown';
 import DownIcon from '@/icons/downIcon';
 import AttachmentDraft from '../AttachmentDraft';
 import { BrainIcon } from '@/icons/visionIcons';
+import { SparklesMiniIcon } from '@/rendering/strategyStudio/components/StudioIcons';
+import { getStrategyExploreSuggestions } from '@/lib/indicatorsData';
+import TimeframeSelector from './TimeframeSelector';
 import { useSpeechToText } from '../hooks/useSpeechToText';
 import styles from '../aiAssistant.module.scss';
 
@@ -23,6 +26,8 @@ export default function ChatInputBar({
     setActiveAnalysisMode,
     selectedPair,
     setSelectedPair,
+    selectedTimeframe = '15m',
+    setSelectedTimeframe,
     attachmentDraft,
     setAttachmentDraft,
     setPreviewAttachment,
@@ -41,6 +46,38 @@ export default function ChatInputBar({
     t
 }) {
     const baseInputRef = useRef('');
+    const [isInputFocused, setIsInputFocused] = useState(false);
+    const [isDismissed, setIsDismissed] = useState(false);
+    const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(0);
+
+    const pairLabel = selectedPair || 'Gold';
+
+    const promptPool = useMemo(() => {
+        const strategyPrompts = getStrategyExploreSuggestions() || [];
+        const marketPrompts = [
+            `Should I buy or sell ${pairLabel} right now?`,
+            `Give me ${pairLabel} 15m technical analysis`,
+            `What are the key support and resistance levels for ${pairLabel}?`,
+            `What is the current RSI and MACD bias for ${pairLabel}?`,
+            `Show latest financial news and catalysts for ${pairLabel}`,
+            `Calculate pivot points and key trade levels for ${pairLabel}`,
+            `Deep Market Analysis for ${pairLabel}`,
+            `Give me ${pairLabel} 1m scalping technical analysis`,
+            `Give me ${pairLabel} 4h swing trade setup`
+        ];
+        return [...marketPrompts, ...strategyPrompts];
+    }, [pairLabel]);
+
+    const typedSuggestions = useMemo(() => {
+        const trimmed = (chatInput || '').trim().toLowerCase();
+        if (!trimmed) return [];
+        return promptPool.filter((opt) => {
+            const optLower = opt.toLowerCase();
+            return optLower.includes(trimmed) && optLower !== trimmed;
+        }).slice(0, 5);
+    }, [chatInput, promptPool]);
+
+    const showTypedSuggestions = !isDismissed && isInputFocused && typedSuggestions.length > 0;
 
     const { isListening, toggleListening, stopListening } = useSpeechToText({
         onStart: () => {
@@ -107,6 +144,33 @@ export default function ChatInputBar({
             onDrop={handleDrop}
             onDragOver={(e) => e.preventDefault()}
         >
+            {/* As-you-type Suggestions Dropdown */}
+            {showTypedSuggestions && (
+                <div className={`${styles.typedSuggestionDropdown} ${styles.typedSuggestionDropdownAbove}`}>
+                    {typedSuggestions.map((sug, i) => (
+                        <button
+                            key={i}
+                            type="button"
+                            className={`${styles.typedSuggestionItem} ${i === activeSuggestionIndex ? styles.typedSuggestionActive : ''}`}
+                            onMouseEnter={() => setActiveSuggestionIndex(i)}
+                            onMouseDown={(e) => {
+                                e.preventDefault();
+                                setChatInput(sug);
+                                setActiveSuggestionIndex(0);
+                                setIsDismissed(true);
+                                if (textareaRef?.current) textareaRef.current.focus();
+                            }}
+                        >
+                            <div className={styles.suggestionIconWrap}>
+                                <SparklesMiniIcon size={14} color="#18C98B" />
+                            </div>
+                            <span className={styles.suggestionText}>{sug}</span>
+                            <span className={styles.suggestionHintBadge}>Tab</span>
+                        </button>
+                    ))}
+                </div>
+            )}
+
             {attachmentDraft && (
                 <AttachmentDraft
                     attachment={attachmentDraft}
@@ -121,13 +185,52 @@ export default function ChatInputBar({
                 value={chatInput}
                 maxLength={500}
                 disabled={pendingRequest}
-                onChange={(e) => setChatInput(e.target.value.trimStart().slice(0, 500))}
+                onFocus={() => {
+                    setIsInputFocused(true);
+                    setIsDismissed(false);
+                }}
+                onBlur={() => {
+                    setTimeout(() => setIsInputFocused(false), 200);
+                }}
+                onChange={(e) => {
+                    setIsDismissed(false);
+                    setActiveSuggestionIndex(0);
+                    setChatInput(e.target.value.trimStart().slice(0, 500));
+                }}
                 onPaste={handlePaste}
                 onKeyDown={(e) => {
+                    if (showTypedSuggestions && typedSuggestions.length > 0) {
+                        if (e.key === 'ArrowDown') {
+                            e.preventDefault();
+                            setActiveSuggestionIndex((prev) => (prev + 1) % typedSuggestions.length);
+                            return;
+                        }
+                        if (e.key === 'ArrowUp') {
+                            e.preventDefault();
+                            setActiveSuggestionIndex((prev) => (prev - 1 + typedSuggestions.length) % typedSuggestions.length);
+                            return;
+                        }
+                        if (e.key === 'Tab') {
+                            e.preventDefault();
+                            const chosen = typedSuggestions[activeSuggestionIndex] || typedSuggestions[0];
+                            if (chosen) {
+                                setChatInput(chosen);
+                                setActiveSuggestionIndex(0);
+                                setIsDismissed(true);
+                            }
+                            return;
+                        }
+                        if (e.key === 'Escape') {
+                            e.preventDefault();
+                            setIsDismissed(true);
+                            return;
+                        }
+                    }
                     if (e.key === 'Enter' && !e.shiftKey) {
                         e.preventDefault();
                         if (pendingRequest) return;
                         if (isListening) stopListening();
+                        setIsDismissed(true);
                         handleSendChatMessage();
                     }
                 }}
@@ -249,6 +352,13 @@ export default function ChatInputBar({
                             />
                         )}
                     </div>
+
+                    {/* Timeframe Selector directly adjacent to Pair Dropdown */}
+                    <TimeframeSelector
+                        selected={selectedTimeframe}
+                        onSelect={setSelectedTimeframe}
+                        disabled={pendingRequest}
+                    />
 
                     {/* Active Analysis Mode Tab Badge */}
                     {activeAnalysisMode && (

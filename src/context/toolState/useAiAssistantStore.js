@@ -111,6 +111,7 @@ export function useCreateAiAssistantStore() {
     const [chatMessages, setChatMessages] = useState([]);
     const [chatInput, setChatInput] = useState('');
     const [selectedPair, setSelectedPair] = useState('XAU/USD');
+    const [selectedTimeframe, setSelectedTimeframe] = useState('15m');
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [attachDropdownOpen, setAttachDropdownOpen] = useState(false);
     const [attachmentDraft, setAttachmentDraft] = useState(null);
@@ -188,6 +189,7 @@ export function useCreateAiAssistantStore() {
         currentConversationIdRef.current = null;
         setChatMessages([]);
         setChatInput('');
+        setSelectedTimeframe('15m');
         setActiveAnalysisMode(null);
         setAttachmentDraft(null);
         setPreviewAttachment(null);
@@ -208,6 +210,7 @@ export function useCreateAiAssistantStore() {
         isProcessingQueueRef.current = false;
         setQueuedCount(0);
         setPendingRequest(false);
+        setSelectedTimeframe('15m');
         const convId = extractChatId(item);
         setHistoryModalOpen(false);
         setSelectedChat(item);
@@ -398,11 +401,17 @@ export function useCreateAiAssistantStore() {
                 } catch (_) {}
             }
 
+            let payloadMessage = (nextItem.userMsgText || '').trim();
+            payloadMessage = payloadMessage.replace(/\[(Deep Market Analysis|Macro News & Events)\s+for\s+[^\]]+\]/gi, '[$1]');
+
             const chatPayload = {
-                message: nextItem.userMsgText,
-                ...(nextItem.cleanPair ? { pair: nextItem.cleanPair, timeframe: '15m' } : {}),
+                message: payloadMessage,
+                ...(nextItem.cleanPair ? { pair: nextItem.cleanPair } : {}),
+                timeframe: nextItem.timeframe || selectedTimeframe || '15m',
                 image_base64: imageBase64,
                 stream: false,
+                ...(nextItem.isDeepAnalysis ? { is_deep_analysis: true } : {}),
+                ...(nextItem.analysisType ? { analysis_type: nextItem.analysisType } : {}),
                 ...(nextItem.responseFormat ? { response_format: nextItem.responseFormat } : {}),
                 ...(activeUid ? { user_id: activeUid } : {}),
                 ...(activeConvId ? { id: activeConvId } : {})
@@ -560,13 +569,17 @@ export function useCreateAiAssistantStore() {
         }
     }, [userId, currentConversationId, fetchChatHistory]);
 
-    const handleSendChatMessage = useCallback(async (customText, customAttachment, customMode) => {
+    const handleSendChatMessage = useCallback(async (customText, customAttachment, customMode, extraOptions = {}) => {
         // Prevent asking another chat while a response is ongoing
         if (pendingRequest || isProcessingQueueRef.current) return;
 
-        const text = (customText !== undefined ? customText : chatInput).trim();
-        const activeAttachment = customAttachment !== undefined ? customAttachment : attachmentDraft;
-        const currentMode = customMode !== undefined ? customMode : activeAnalysisMode;
+        const isObjectCall = customText && typeof customText === 'object' && customText.message !== undefined;
+        const text = (isObjectCall ? customText.message : (customText !== undefined ? customText : chatInput) || '').trim();
+        const activeAttachment = isObjectCall ? (customText.attachment || null) : (customAttachment !== undefined ? customAttachment : attachmentDraft);
+        const currentMode = isObjectCall ? (customText.mode || (customText.isDeepAnalysis ? 'deep' : null)) : (customMode !== undefined ? customMode : activeAnalysisMode);
+        const explicitTf = (isObjectCall ? customText.timeframe : extraOptions?.timeframe) || selectedTimeframe || '15m';
+        const explicitDeep = isObjectCall ? Boolean(customText.isDeepAnalysis) : Boolean(extraOptions?.isDeepAnalysis || currentMode === 'deep');
+        const explicitAnalysisType = isObjectCall ? customText.analysisType : (extraOptions?.analysisType || (explicitDeep ? 'deep' : undefined));
 
         if (!text && !activeAttachment && !currentMode) return;
 
@@ -596,9 +609,9 @@ export function useCreateAiAssistantStore() {
             }
         } else {
             if (currentMode === 'deep' && !userMsgText.toLowerCase().includes('deep')) {
-                userMsgText = `[Deep Market Analysis for ${sym}] ${userMsgText}`;
+                userMsgText = `[Deep Market Analysis] ${userMsgText}`;
             } else if (currentMode === 'news' && !userMsgText.toLowerCase().includes('news') && !userMsgText.toLowerCase().includes('macro')) {
-                userMsgText = `[Macro News & Events for ${sym}] ${userMsgText}`;
+                userMsgText = `[Macro News & Events] ${userMsgText}`;
             }
         }
 
@@ -609,6 +622,7 @@ export function useCreateAiAssistantStore() {
             role: 'user',
             content: text && text.trim() ? text.trim() : userMsgText,
             pair: cleanPair,
+            timeframe: explicitTf,
             attachment: activeAttachment ? { ...activeAttachment } : null,
             status: 'active'
         };
@@ -627,6 +641,9 @@ export function useCreateAiAssistantStore() {
             msgId,
             userMsgText,
             cleanPair,
+            timeframe: explicitTf,
+            isDeepAnalysis: explicitDeep,
+            analysisType: explicitAnalysisType,
             activeAttachment: activeAttachment ? { ...activeAttachment } : null,
             currentMode,
             responseFormat
@@ -635,7 +652,7 @@ export function useCreateAiAssistantStore() {
         messageQueueRef.current = [queueItem];
         setQueuedCount(0);
         processQueue();
-    }, [chatInput, attachmentDraft, activeAnalysisMode, selectedPair, pendingRequest, processQueue, chatMessages]);
+    }, [chatInput, attachmentDraft, activeAnalysisMode, selectedPair, selectedTimeframe, pendingRequest, processQueue, chatMessages]);
 
     const handleConfirmDelete = useCallback(async () => {
         if (!pendingDeleteItem) return;
@@ -720,6 +737,8 @@ export function useCreateAiAssistantStore() {
         setChatInput,
         selectedPair,
         setSelectedPair,
+        selectedTimeframe,
+        setSelectedTimeframe,
         dropdownOpen,
         setDropdownOpen,
         attachDropdownOpen,

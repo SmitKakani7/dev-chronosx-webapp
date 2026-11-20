@@ -35,6 +35,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         setChatInput,
         selectedPair,
         setSelectedPair,
+        selectedTimeframe,
+        setSelectedTimeframe,
         dropdownOpen,
         setDropdownOpen,
         attachDropdownOpen,
@@ -463,11 +465,23 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         setHistoryModalOpen(true);
     }, [userId, fetchChatHistory, setHistoryModalOpen]);
 
-    const handleOptionClick = useCallback((optionLabel) => {
+    const handleOptionClick = useCallback((optionLabel, isDeep = false, analysisType = undefined) => {
         if (pendingRequest) return;
         setChatInput(optionLabel);
-        setTimeout(() => handleSendChatMessage(optionLabel), 50);
-    }, [pendingRequest, setChatInput, handleSendChatMessage]);
+        setTimeout(() => handleSendChatMessage(optionLabel, undefined, undefined, {
+            timeframe: selectedTimeframe,
+            isDeepAnalysis: isDeep,
+            analysisType: analysisType || (isDeep ? 'deep' : undefined)
+        }), 50);
+    }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe]);
+
+    const handleFollowUpClick = useCallback((question) => {
+        if (pendingRequest) return;
+        setChatInput(question);
+        setTimeout(() => handleSendChatMessage(question, undefined, undefined, {
+            timeframe: selectedTimeframe
+        }), 50);
+    }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe]);
 
     const openDeleteConfirm = (e, type, index, item) => {
         e.stopPropagation();
@@ -550,6 +564,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             handleMacroNewsClick={handleMacroNewsClick}
                             setPreviewAttachment={setPreviewAttachment}
                             handleOptionClick={handleOptionClick}
+                            handleFollowUpClick={handleFollowUpClick}
                             handleRetryMessage={handleRetryMessage}
                         />
                     </div>
@@ -559,7 +574,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                         textareaRef={textareaRef}
                         chatInput={chatInput}
                         setChatInput={setChatInput}
-                        handleSendChatMessage={() => handleSendChatMessage()}
+                        handleSendChatMessage={handleSendChatMessage}
                         handlePaste={handlePaste}
                         handleDrop={handleDrop}
                         pendingRequest={pendingRequest}
@@ -568,6 +583,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                         setActiveAnalysisMode={setActiveAnalysisMode}
                         selectedPair={selectedPair}
                         setSelectedPair={setSelectedPair}
+                        selectedTimeframe={selectedTimeframe}
+                        setSelectedTimeframe={setSelectedTimeframe}
                         attachmentDraft={attachmentDraft}
                         setAttachmentDraft={setAttachmentDraft}
                         setPreviewAttachment={setPreviewAttachment}
@@ -604,6 +621,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                         <TradingViewChartPane
                             ref={chartPaneRef}
                             symbol={selectedPair}
+                            timeframe={selectedTimeframe}
+                            onTimeframeChange={setSelectedTimeframe}
                             onSymbolChange={(newSymbol) => {
                                 if (!newSymbol || newSymbol === 'No Pair' || newSymbol === 'NO_PAIR' || String(newSymbol).toUpperCase().includes('NO PAIR')) {
                                     setSelectedPair('XAU/USD');

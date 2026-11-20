@@ -8,6 +8,7 @@ import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
 import { parseChatMessage, stripEmojis } from '@/utils/chatParser';
 import WelcomeActionView from './WelcomeActionView';
 import ClarificationOptionButtons from './ClarificationOptionButtons';
+import DynamicActionsView from './DynamicActionsView';
 import TradeSignalSetupCard from '@/rendering/tradeSnap/components/TradeSignalSetupCard';
 import RenderMarkdownWithWidgets from './MarkdownWidgetRenderer';
 import VisionAnalysisAccordions from './VisionAnalysisAccordions';
@@ -47,6 +48,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
     setPreviewAttachment,
     handleDownloadFullReport,
     handleOptionClick,
+    handleFollowUpClick,
     handleRetryMessage
 }) {
     const [selectedModalError, setSelectedModalError] = React.useState(null);
@@ -575,32 +577,18 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </div>
                                             )}
 
-                                            {/* 16. Dynamic CTA Buttons or Clarification Prompts */}
-                                            {Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0 ? (
-                                                <div className={styles.ctaButtonsCluster}>
-                                                    {msg.cta_buttons.map((btn, bIdx) => {
-                                                        const isLabelTruncated = typeof btn.label === 'string' && (btn.label.endsWith('...') || btn.label.endsWith('…'));
-                                                        const isValueFull = typeof btn.value === 'string' && !btn.value.endsWith('...') && !btn.value.endsWith('…');
-                                                        const displayBtnText = (isLabelTruncated && isValueFull) ? btn.value : (btn.label || btn.value);
-                                                        return (
-                                                            <button
-                                                                key={bIdx}
-                                                                type="button"
-                                                                className={styles.ctaButtonPill}
-                                                                disabled={pendingRequest}
-                                                                onClick={() => {
-                                                                    if (pendingRequest) return;
-                                                                    handleOptionClick(btn.value || btn.label);
-                                                                }}
-                                                            >
-                                                                <span>{displayBtnText}</span>
-                                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                                                    <polyline points="9 18 15 12 9 6" />
-                                                                </svg>
-                                                            </button>
-                                                        );
-                                                    })}
-                                                </div>
+                                            {/* 16. Dynamic Decision Options & Follow-Up Questions */}
+                                            {(Array.isArray(msg.dynamic_options) && msg.dynamic_options.length > 0) ||
+                                            (Array.isArray(msg.follow_up_questions) && msg.follow_up_questions.length > 0) ||
+                                            (Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0) ? (
+                                                <DynamicActionsView
+                                                    dynamicOptions={msg.dynamic_options}
+                                                    ctaButtons={msg.cta_buttons}
+                                                    followUpQuestions={msg.follow_up_questions}
+                                                    onOptionClick={(val, isDeep, analysisType) => handleOptionClick(val, isDeep, analysisType)}
+                                                    onFollowUpClick={(q) => (handleFollowUpClick ? handleFollowUpClick(q) : handleOptionClick(q))}
+                                                    disabled={pendingRequest}
+                                                />
                                             ) : msg.response_format === "interactive_clarification" ? (
                                                 <ClarificationOptionButtons onSelect={handleOptionClick} disabled={pendingRequest} />
                                             ) : null}

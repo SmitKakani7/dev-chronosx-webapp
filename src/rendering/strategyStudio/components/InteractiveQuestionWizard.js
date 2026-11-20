@@ -113,25 +113,6 @@ export default function InteractiveQuestionWizard({
                 else if (q?.question) set.add(q.question.toLowerCase().trim());
             });
         }
-
-        // Never consider the step the AI is currently asking for as "previously answered"
-        const currentStepKey = (latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
-        if (currentStepKey) {
-            set.delete(currentStepKey);
-        }
-        if (latestAiMessage?.question_title) {
-            set.delete(latestAiMessage.question_title.toLowerCase().trim());
-        }
-        if (latestAiMessage?.question) {
-            set.delete(latestAiMessage.question.toLowerCase().trim());
-        }
-        if (latestAiMessage?.saved_in_json && typeof latestAiMessage.saved_in_json === 'object') {
-            Object.entries(latestAiMessage.saved_in_json).forEach(([k, v]) => {
-                if (v && v.saved === false) {
-                    set.delete(k.toLowerCase().trim());
-                }
-            });
-        }
         return set;
     }, [messages, latestAiMessage]);
 
@@ -279,14 +260,6 @@ export default function InteractiveQuestionWizard({
             const qKey = (q.step || q.question_id || q.asking_for || '').toLowerCase().trim();
             const qTitle = (q.question || q.question_title || '').toLowerCase().trim();
 
-            // Never filter out the step the AI is currently asking for
-            if (stepKey && (stepKey === qKey || (latestAiMessage?.asking_for || '').toLowerCase().trim() === qKey)) {
-                return false;
-            }
-            if (latestAiMessage?.saved_in_json?.[qKey]?.saved === false) {
-                return false;
-            }
-
             // Check against strategy state parameters
             if (['pair', 'instrument', 'symbol', 'asset_symbol'].includes(qKey)) {
                 if ((Array.isArray(strat?.stock_name) && strat.stock_name.length > 0 && strat.stock_name[0]) || strat?.symbol) return true;
@@ -312,7 +285,7 @@ export default function InteractiveQuestionWizard({
             return false;
         };
 
-        const filteredRaw = hasDirectAiOptions ? raw : raw.filter((q) => !isQuestionAlreadyAnswered(q));
+        const filteredRaw = raw.filter((q) => !isQuestionAlreadyAnswered(q));
 
         // 4. Ensure no duplicate question IDs within the questions list
         const seenIds = new Set();

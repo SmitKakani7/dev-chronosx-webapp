@@ -1,0 +1,76 @@
+'use client';
+
+import React, { useState, useRef, useEffect } from 'react';
+import DownIcon from '@/icons/downIcon';
+import styles from '../aiAssistant.module.scss';
+
+export const TIMEFRAMES = ['1m', '5m', '15m', '1h', '4h', '1d'];
+
+export default function TimeframeSelector({
+    selected = '15m',
+    onSelect,
+    disabled = false
+}) {
+    const [open, setOpen] = useState(false);
+    const dropdownRef = useRef(null);
+
+    useEffect(() => {
+        const handleOutsideClick = (e) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+                setOpen(false);
+            }
+        };
+        if (open) {
+            document.addEventListener('mousedown', handleOutsideClick);
+            document.addEventListener('touchstart', handleOutsideClick);
+        }
+        return () => {
+            document.removeEventListener('mousedown', handleOutsideClick);
+            document.removeEventListener('touchstart', handleOutsideClick);
+        };
+    }, [open]);
+
+    return (
+        <div className={styles.timeframeDropdownContainer} ref={dropdownRef}>
+            <button
+                type="button"
+                className={styles.timeframeDropdownTrigger}
+                onClick={() => !disabled && setOpen(!open)}
+                disabled={disabled}
+                title={`Selected Timeframe: ${selected}`}
+                aria-label="Select timeframe"
+            >
+                <span className={styles.timeframeTriggerLabel}>{selected}</span>
+                <span className={`${styles.timeframeChevron} ${open ? styles.rotated : ''}`}>
+                    <DownIcon />
+                </span>
+            </button>
+
+            {open && (
+                <div className={styles.timeframeDropdownMenu}>
+                    {TIMEFRAMES.map((tf) => {
+                        const isCurrent = (selected || '').toLowerCase() === tf.toLowerCase();
+                        return (
+                            <button
+                                key={tf}
+                                type="button"
+                                className={`${styles.timeframeDropdownOption} ${isCurrent ? styles.timeframeOptionActive : ''}`}
+                                onClick={() => {
+                                    onSelect && onSelect(tf);
+                                    setOpen(false);
+                                }}
+                            >
+                                <span>{tf}</span>
+                                {isCurrent && (
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                )}
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
+        </div>
+    );
+}
