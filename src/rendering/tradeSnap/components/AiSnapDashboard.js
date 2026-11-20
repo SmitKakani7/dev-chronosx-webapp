@@ -51,12 +51,12 @@ export default function AiSnapDashboard({ analysisData, rawData, translation, ac
     const technicalScore = analysis.technical_score || {
         total: parseInt(analysis.confidence || rawPayload.confidence || 75, 10),
         max: 100,
-        label: (analysis.trade_call || rawPayload.trade_call || 'BUY').toUpperCase().includes('BUY') ? 'STRONG BULLISH' : 'STRONG BEARISH',
+        label: (() => { const _c = (analysis.trade_call || rawPayload.trade_call || 'NO_TRADE').toUpperCase(); return _c.includes('BUY') ? 'STRONG BULLISH' : _c.includes('SELL') ? 'STRONG BEARISH' : 'NEUTRAL'; })(),
         confidence: analysis.confidence || rawPayload.confidence || '75%'
     };
 
     const marketAssessment = analysis.market_assessment || {
-        verdict: (analysis.trade_call || rawPayload.trade_call || 'BUY').toUpperCase().includes('BUY') ? 'Bullish' : 'Bearish',
+        verdict: (() => { const _c = (analysis.trade_call || rawPayload.trade_call || 'NO_TRADE').toUpperCase(); return _c.includes('BUY') ? 'Bullish' : _c.includes('SELL') ? 'Bearish' : 'Neutral'; })(),
         confidence: analysis.confidence || rawPayload.confidence || '75%',
         momentum: 'Neutral',
         strength: 'Moderate'
@@ -66,8 +66,8 @@ export default function AiSnapDashboard({ analysisData, rawData, translation, ac
 
     const rawDecision = analysis.trade_decision || {};
     const tradeDecision = {
-        action: rawDecision.action || analysis.trade_call || rawPayload.trade_call || 'BUY',
-        signal_type: rawDecision.signal_type || analysis.trade_call || rawPayload.trade_call || 'BUY',
+        action: rawDecision.action || analysis.trade_call || rawPayload.trade_call || 'NO_TRADE',
+        signal_type: rawDecision.signal_type || analysis.trade_call || rawPayload.trade_call || 'NO_TRADE',
         conviction: rawDecision.conviction || analysis.confidence || rawPayload.confidence || '75%',
         entry_zone: {
             entry_price: getTradeSnapText(rawDecision.entry_zone?.entry_price || rawDecision.entry_zone || analysis.entry || rawPayload.entry || '—', currentLang),
@@ -100,9 +100,7 @@ export default function AiSnapDashboard({ analysisData, rawData, translation, ac
         ? rawPatternsList 
         : [
             {
-                name: (analysis.trade_call || rawPayload.trade_call || 'BUY').toUpperCase().includes('BUY')
-                    ? "Bull Flag / Accumulation Breakout"
-                    : "Bearish Channel / Distribution Breakdown",
+                name: (() => { const _c = (analysis.trade_call || rawPayload.trade_call || 'NO_TRADE').toUpperCase(); return _c.includes('BUY') ? "Bull Flag / Accumulation Breakout" : _c.includes('SELL') ? "Bearish Channel / Distribution Breakdown" : "Sideways Consolidation / Range-Bound Market"; })(),
                 confidence: parseInt(analysis.confidence || rawPayload.confidence || 65, 10)
             }
         ];
