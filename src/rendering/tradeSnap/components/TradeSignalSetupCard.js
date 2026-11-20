@@ -30,26 +30,30 @@ export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' 
     const entryPrice = (isNoTrade || rawEntry === null || rawEntry === undefined) ? '—' : safeVal(rawEntry);
     const executionType = safeVal(tradeDecision?.entry_zone?.execution_type || (isNoTrade ? 'WAIT / HOLD ⏸️ — Awaiting Directional Confirmation' : 'Market Order / Retracement'));
 
-    const stopLossPrice = safeVal(tradeDecision?.stop_loss?.price || tradeDecision?.stop_loss || '—');
-    const invalidationReason = safeVal(tradeDecision?.stop_loss?.invalidation_reason || tradeDecision?.stop_loss?.reason || 'Invalidation below key pivot level');
+    const stopLossPrice = isNoTrade ? '—' : safeVal(tradeDecision?.stop_loss?.price ?? tradeDecision?.stop_loss ?? '—');
+    const invalidationReason = isNoTrade
+        ? 'No active stop loss — market is consolidating / awaiting breakout confirmation'
+        : safeVal(tradeDecision?.stop_loss?.invalidation_reason || tradeDecision?.stop_loss?.reason || 'Invalidation below key pivot level');
 
-    const rawTargets = tradeDecision?.take_profit_targets || tradeDecision?.targets || {};
+    const rawTargets = (!isNoTrade && (tradeDecision?.take_profit_targets || tradeDecision?.targets)) || {};
     let tp1 = '—';
     let tp2 = '—';
     let tp3 = '—';
 
-    if (Array.isArray(rawTargets)) {
-        if (rawTargets[0]) tp1 = safeVal(rawTargets[0]);
-        if (rawTargets[1]) tp2 = safeVal(rawTargets[1]);
-        if (rawTargets[2]) tp3 = safeVal(rawTargets[2]);
-    } else if (typeof rawTargets === 'object') {
-        tp1 = safeVal(rawTargets.tp1 || rawTargets.target1 || rawTargets.TP1 || Object.values(rawTargets)[0]);
-        tp2 = safeVal(rawTargets.tp2 || rawTargets.target2 || rawTargets.TP2 || Object.values(rawTargets)[1]);
-        tp3 = safeVal(rawTargets.tp3 || rawTargets.target3 || rawTargets.TP3 || Object.values(rawTargets)[2]);
+    if (!isNoTrade) {
+        if (Array.isArray(rawTargets)) {
+            if (rawTargets[0]) tp1 = safeVal(rawTargets[0]);
+            if (rawTargets[1]) tp2 = safeVal(rawTargets[1]);
+            if (rawTargets[2]) tp3 = safeVal(rawTargets[2]);
+        } else if (typeof rawTargets === 'object') {
+            tp1 = safeVal(rawTargets.tp1 || rawTargets.target1 || rawTargets.TP1 || Object.values(rawTargets)[0]);
+            tp2 = safeVal(rawTargets.tp2 || rawTargets.target2 || rawTargets.TP2 || Object.values(rawTargets)[1]);
+            tp3 = safeVal(rawTargets.tp3 || rawTargets.target3 || rawTargets.TP3 || Object.values(rawTargets)[2]);
+        }
     }
 
-    const rrRatio = safeVal(tradeDecision?.risk_reward_ratio || tradeDecision?.risk_reward || '1:2.0');
-    const rationale = safeVal(tradeDecision?.rationale || 'High probability setup aligned with higher timeframe structural momentum.');
+    const rrRatio = isNoTrade ? '—' : safeVal(tradeDecision?.risk_reward_ratio || tradeDecision?.risk_reward || '—');
+    const rationale = safeVal(tradeDecision?.rationale || (isNoTrade ? 'Market is in consolidation / neutral zone. Awaiting directional breakout confirmation before setting trade levels.' : 'High probability setup aligned with higher timeframe structural momentum.'));
 
     const handleCopy = (text, key) => {
         if (!text || text === '—') return;
@@ -120,7 +124,7 @@ export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' 
             <div className={styles.tpSection}>
                 <div className={styles.tpSectionHeader}>
                     <span>{getTradeSnapText('TAKE PROFIT TARGETS', activeLang)}</span>
-                    <span className={styles.tpHintBadge}>{getTradeSnapText('Multiple Targets Setup', activeLang)}</span>
+                    <span className={styles.tpHintBadge}>{getTradeSnapText(isNoTrade ? 'No Active Targets (Awaiting Setup)' : 'Multiple Targets Setup', activeLang)}</span>
                 </div>
 
                 <div className={styles.tpGrid}>
