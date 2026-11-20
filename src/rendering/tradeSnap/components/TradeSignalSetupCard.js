@@ -21,12 +21,14 @@ function safeVal(val) {
 export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' }) {
     const [copiedKey, setCopiedKey] = useState(null);
 
-    const action = safeVal(tradeDecision?.action || 'BUY').toUpperCase();
+    const action = safeVal(tradeDecision?.action || 'NO_TRADE').toUpperCase();
     const isBuy = action.includes('BUY');
     const isSell = action.includes('SELL');
+    const isNoTrade = !isBuy && !isSell;
 
-    const entryPrice = safeVal(tradeDecision?.entry_zone?.entry_price || tradeDecision?.entry_zone || tradeDecision?.entry || 'Market Price');
-    const executionType = safeVal(tradeDecision?.entry_zone?.execution_type || 'Market Order / Retracement');
+    const rawEntry = tradeDecision?.entry_zone?.entry_price ?? tradeDecision?.entry ?? null;
+    const entryPrice = (isNoTrade || rawEntry === null || rawEntry === undefined) ? '—' : safeVal(rawEntry);
+    const executionType = safeVal(tradeDecision?.entry_zone?.execution_type || (isNoTrade ? 'WAIT / HOLD ⏸️ — Awaiting Directional Confirmation' : 'Market Order / Retracement'));
 
     const stopLossPrice = safeVal(tradeDecision?.stop_loss?.price || tradeDecision?.stop_loss || '—');
     const invalidationReason = safeVal(tradeDecision?.stop_loss?.invalidation_reason || tradeDecision?.stop_loss?.reason || 'Invalidation below key pivot level');
