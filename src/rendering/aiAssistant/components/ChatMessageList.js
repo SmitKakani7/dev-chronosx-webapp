@@ -49,7 +49,8 @@ const ChatMessageList = React.memo(function ChatMessageList({
     handleDownloadFullReport,
     handleOptionClick,
     handleFollowUpClick,
-    handleRetryMessage
+    handleRetryMessage,
+    showChart = false
 }) {
     const [selectedModalError, setSelectedModalError] = React.useState(null);
     const [messageTranslations, setMessageTranslations] = React.useState({});
@@ -130,6 +131,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                     handleGenerateFromImageClick={handleGenerateFromImageClick}
                     handleUploadDeviceClick={handleUploadDeviceClick}
                     handleMacroNewsClick={handleMacroNewsClick}
+                    showChart={showChart}
                 />
             ) : (
                 chatMessages.map((msg, index) => {

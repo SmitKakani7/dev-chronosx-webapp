@@ -566,6 +566,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             handleOptionClick={handleOptionClick}
                             handleFollowUpClick={handleFollowUpClick}
                             handleRetryMessage={handleRetryMessage}
+                            showChart={showChart}
                         />
                     </div>
 

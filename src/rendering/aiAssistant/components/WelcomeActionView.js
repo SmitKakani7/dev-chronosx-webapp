@@ -9,12 +9,14 @@ export default function WelcomeActionView({
     handleDeepAnalysisClick,
     handleGenerateFromImageClick,
     handleUploadDeviceClick,
-    handleMacroNewsClick
+    handleMacroNewsClick,
+    showChart = false
 }) {
     const [showImageChoice, setShowImageChoice] = useState(false);
+    const isHorizontal = !showChart;
 
     return (
-        <div className={styles.welcomeContainer}>
+        <div className={`${styles.welcomeContainer} ${isHorizontal ? styles.welcomeContainerWide : ''}`}>
             <h2 className={styles.welcomeTitle}>
                 {t('aiAssistant.welcomeTitlePre', 'Understand the Market.')}{' '}
                 <span className={styles.titleGradient}>
@@ -27,85 +29,168 @@ export default function WelcomeActionView({
                     'AI-powered market insights, chart analysis, and trading signals to help you make informed decisions.'
                 )}
             </p>
-            <div className={styles.welcomeActionCards}>
+            <div className={`${styles.welcomeActionCards} ${isHorizontal ? styles.cardsHorizontalGrid : styles.cardsVerticalStack}`}>
                 {/* 1. Deep Technical Analysis */}
                 <button
                     type="button"
-                    className={`${styles.welcomeActionCard} ${styles.deepCard}`}
+                    className={`${styles.welcomeActionCard} ${styles.deepCard} ${isHorizontal ? styles.cardHorizontal : ''}`}
                     onClick={handleDeepAnalysisClick}
                 >
-                    <div className={styles.cardIconWrapper}>
-                        <BrainIcon size={22} />
-                    </div>
-                    <div className={styles.cardTextContent}>
-                        <span className={styles.cardMainTitle}>
-                            {t('aiAssistant.deepMarketAnalysis', 'Deep Technical Analysis')}
-                        </span>
-                        <span className={styles.cardSubTitle}>
-                            {t('aiAssistant.deepAnalysisSub', 'Trends, indicators & key levels')}
-                        </span>
-                    </div>
-                    <div className={styles.cardArrow}>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="m9 18 6-6-6-6" />
-                        </svg>
-                    </div>
+                    {isHorizontal ? (
+                        <>
+                            <div className={styles.cardTopRow}>
+                                <div className={styles.cardIconWrapper}>
+                                    <BrainIcon size={22} />
+                                </div>
+                                <div className={styles.cardArrow}>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="m9 18 6-6-6-6" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div className={styles.cardTextContent}>
+                                <span className={styles.cardMainTitle}>
+                                    {t('aiAssistant.deepMarketAnalysis', 'Deep Technical Analysis')}
+                                </span>
+                                <span className={styles.cardSubTitle}>
+                                    {t('aiAssistant.deepAnalysisSub', 'Trends, indicators & key levels')}
+                                </span>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <div className={styles.cardIconWrapper}>
+                                <BrainIcon size={22} />
+                            </div>
+                            <div className={styles.cardTextContent}>
+                                <span className={styles.cardMainTitle}>
+                                    {t('aiAssistant.deepMarketAnalysis', 'Deep Technical Analysis')}
+                                </span>
+                                <span className={styles.cardSubTitle}>
+                                    {t('aiAssistant.deepAnalysisSub', 'Trends, indicators & key levels')}
+                                </span>
+                            </div>
+                            <div className={styles.cardArrow}>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </div>
+                        </>
+                    )}
                 </button>
 
                 {/* 2. Analyze Chart or upload Image */}
                 <button
                     type="button"
-                    className={`${styles.welcomeActionCard} ${styles.imageCard}`}
+                    className={`${styles.welcomeActionCard} ${styles.imageCard} ${isHorizontal ? styles.cardHorizontal : ''}`}
                     onClick={() => setShowImageChoice(true)}
                 >
-                    <div className={styles.cardIconWrapper}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                            <circle cx="12" cy="13" r="4" />
-                        </svg>
-                    </div>
-                    <div className={styles.cardTextContent}>
-                        <span className={styles.cardMainTitle}>
-                            {t('aiAssistant.generateFromImage', 'Analyze Chart or upload Image')}
-                        </span>
-                        <span className={styles.cardSubTitle}>
-                            {t('aiAssistant.generateFromImageSub', 'Upload a chart for AI insights')}
-                        </span>
-                    </div>
-                    <div className={styles.cardArrow}>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="m9 18 6-6-6-6" />
-                        </svg>
-                    </div>
+                    {isHorizontal ? (
+                        <>
+                            <div className={styles.cardTopRow}>
+                                <div className={styles.cardIconWrapper}>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                        <circle cx="12" cy="13" r="4" />
+                                    </svg>
+                                </div>
+                                <div className={styles.cardArrow}>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="m9 18 6-6-6-6" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div className={styles.cardTextContent}>
+                                <span className={styles.cardMainTitle}>
+                                    {t('aiAssistant.generateFromImage', 'Analyze Chart or upload Image')}
+                                </span>
+                                <span className={styles.cardSubTitle}>
+                                    {t('aiAssistant.generateFromImageSub', 'Upload a chart for AI insights')}
+                                </span>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <div className={styles.cardIconWrapper}>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                    <circle cx="12" cy="13" r="4" />
+                                </svg>
+                            </div>
+                            <div className={styles.cardTextContent}>
+                                <span className={styles.cardMainTitle}>
+                                    {t('aiAssistant.generateFromImage', 'Analyze Chart or upload Image')}
+                                </span>
+                                <span className={styles.cardSubTitle}>
+                                    {t('aiAssistant.generateFromImageSub', 'Upload a chart for AI insights')}
+                                </span>
+                            </div>
+                            <div className={styles.cardArrow}>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </div>
+                        </>
+                    )}
                 </button>
 
                 {/* 3. Macro & News Analysis */}
                 <button
                     type="button"
-                    className={`${styles.welcomeActionCard} ${styles.newsCard}`}
+                    className={`${styles.welcomeActionCard} ${styles.newsCard} ${isHorizontal ? styles.cardHorizontal : ''}`}
                     onClick={handleMacroNewsClick}
                 >
-                    <div className={styles.cardIconWrapper}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
-                            <path d="M18 14h-8" />
-                            <path d="M15 18h-5" />
-                            <path d="M10 6h8v4h-8z" />
-                        </svg>
-                    </div>
-                    <div className={styles.cardTextContent}>
-                        <span className={styles.cardMainTitle}>
-                            {t('aiAssistant.macroNews', 'Fundamental & Macro Analysis')}
-                        </span>
-                        <span className={styles.cardSubTitle}>
-                            {t('aiAssistant.macroNewsSub', 'Economic events & market sentiment')}
-                        </span>
-                    </div>
-                    <div className={styles.cardArrow}>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="m9 18 6-6-6-6" />
-                        </svg>
-                    </div>
+                    {isHorizontal ? (
+                        <>
+                            <div className={styles.cardTopRow}>
+                                <div className={styles.cardIconWrapper}>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                                        <path d="M18 14h-8" />
+                                        <path d="M15 18h-5" />
+                                        <path d="M10 6h8v4h-8z" />
+                                    </svg>
+                                </div>
+                                <div className={styles.cardArrow}>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="m9 18 6-6-6-6" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div className={styles.cardTextContent}>
+                                <span className={styles.cardMainTitle}>
+                                    {t('aiAssistant.macroNews', 'Fundamental & Macro Analysis')}
+                                </span>
+                                <span className={styles.cardSubTitle}>
+                                    {t('aiAssistant.macroNewsSub', 'Economic events & market sentiment')}
+                                </span>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <div className={styles.cardIconWrapper}>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                                    <path d="M18 14h-8" />
+                                    <path d="M15 18h-5" />
+                                    <path d="M10 6h8v4h-8z" />
+                                </svg>
+                            </div>
+                            <div className={styles.cardTextContent}>
+                                <span className={styles.cardMainTitle}>
+                                    {t('aiAssistant.macroNews', 'Fundamental & Macro Analysis')}
+                                </span>
+                                <span className={styles.cardSubTitle}>
+                                    {t('aiAssistant.macroNewsSub', 'Economic events & market sentiment')}
+                                </span>
+                            </div>
+                            <div className={styles.cardArrow}>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </div>
+                        </>
+                    )}
                 </button>
             </div>
 
