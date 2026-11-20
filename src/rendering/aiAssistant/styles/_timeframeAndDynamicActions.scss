@@ -422,13 +422,15 @@
 }
 
 .cardHorizontal {
+    position: relative !important;
+    overflow: hidden !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
     justify-content: space-between !important;
     padding: 24px 22px !important;
     border-radius: 16px !important;
-    background: rgba(18, 22, 28, 0.35) !important;
+    background: rgba(18, 22, 28, 0.30) !important;
     border: 1px solid rgba(255, 255, 255, 0.07) !important;
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
@@ -437,11 +439,33 @@
     text-align: left !important;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
 
+    .cardBgIcon {
+        position: absolute !important;
+        right: -16px !important;
+        bottom: -20px !important;
+        pointer-events: none !important;
+        z-index: 0 !important;
+        color: #18C98B !important;
+        opacity: 0.038 !important;
+        line-height: 1 !important;
+        transform: rotate(-10deg) !important;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+        svg {
+            display: block !important;
+        }
+    }
+
     &:hover {
-        background: rgba(24, 28, 36, 0.55) !important;
+        background: rgba(24, 28, 36, 0.50) !important;
         border-color: rgba(24, 201, 139, 0.4) !important;
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 20px rgba(24, 201, 139, 0.1) !important;
         transform: translateY(-3px) !important;
+
+        .cardBgIcon {
+            opacity: 0.075 !important;
+            transform: scale(1.08) rotate(-4deg) translateY(-4px) !important;
+        }
 
         .cardArrow {
             background: transparent !important;
@@ -453,6 +477,8 @@
     }
 
     .cardTopRow {
+        position: relative !important;
+        z-index: 1 !important;
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
@@ -492,6 +518,8 @@
     }
 
     .cardTextContent {
+        position: relative !important;
+        z-index: 1 !important;
         display: flex !important;
         flex-direction: column !important;
         gap: 6px !important;
@@ -523,6 +551,11 @@
         border: 1px solid #E2E8F0 !important;
         box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
 
+        .cardBgIcon {
+            color: #10B981 !important;
+            opacity: 0.035 !important;
+        }
+
         .cardIconWrapper {
             background: transparent !important;
             border: none !important;
@@ -549,6 +582,10 @@
             background: #FFFFFF !important;
             border-color: #10B981 !important;
             box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12) !important;
+
+            .cardBgIcon {
+                opacity: 0.07 !important;
+            }
 
             .cardArrow {
                 color: #10B981 !important;

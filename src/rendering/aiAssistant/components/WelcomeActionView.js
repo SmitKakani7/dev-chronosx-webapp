@@ -36,11 +36,16 @@ export default function WelcomeActionView({
                     className={`${styles.welcomeActionCard} ${styles.deepCard} ${isHorizontal ? styles.cardHorizontal : ''}`}
                     onClick={handleDeepAnalysisClick}
                 >
+                    {isHorizontal && (
+                        <div className={styles.cardBgIcon} aria-hidden="true">
+                            <BrainIcon size={145} />
+                        </div>
+                    )}
                     {isHorizontal ? (
                         <>
                             <div className={styles.cardTopRow}>
                                 <div className={styles.cardIconWrapper}>
-                                    <BrainIcon size={32} />
+                                    <BrainIcon size={34} />
                                 </div>
                                 <div className={styles.cardArrow}>
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -85,11 +90,19 @@ export default function WelcomeActionView({
                     className={`${styles.welcomeActionCard} ${styles.imageCard} ${isHorizontal ? styles.cardHorizontal : ''}`}
                     onClick={() => setShowImageChoice(true)}
                 >
+                    {isHorizontal && (
+                        <div className={styles.cardBgIcon} aria-hidden="true">
+                            <svg width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                <circle cx="12" cy="13" r="4" />
+                            </svg>
+                        </div>
+                    )}
                     {isHorizontal ? (
                         <>
                             <div className={styles.cardTopRow}>
                                 <div className={styles.cardIconWrapper}>
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
                                         <circle cx="12" cy="13" r="4" />
                                     </svg>
@@ -140,11 +153,21 @@ export default function WelcomeActionView({
                     className={`${styles.welcomeActionCard} ${styles.newsCard} ${isHorizontal ? styles.cardHorizontal : ''}`}
                     onClick={handleMacroNewsClick}
                 >
+                    {isHorizontal && (
+                        <div className={styles.cardBgIcon} aria-hidden="true">
+                            <svg width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                                <path d="M18 14h-8" />
+                                <path d="M15 18h-5" />
+                                <path d="M10 6h8v4h-8z" />
+                            </svg>
+                        </div>
+                    )}
                     {isHorizontal ? (
                         <>
                             <div className={styles.cardTopRow}>
                                 <div className={styles.cardIconWrapper}>
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
                                         <path d="M18 14h-8" />
                                         <path d="M15 18h-5" />
