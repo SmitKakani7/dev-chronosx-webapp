@@ -641,6 +641,16 @@ export const TRADESNAP_TRANSLATIONS = {
         vi: 'Độ tin cậy:',
         id: 'Keyakinan:',
         fil: 'Kump:',
+    },
+    'No Trade': {
+        es: 'Sin Operación',
+        ru: 'Вне рынка',
+        ar: 'لا توجد صفقة',
+        ary: 'ماكايناش صفقة',
+        zh: '无交易',
+        vi: 'Không có giao dịch',
+        id: 'Tidak Ada Transaksi',
+        fil: 'Walang Trade',
     }
 };
 

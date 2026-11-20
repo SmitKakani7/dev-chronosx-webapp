@@ -11,16 +11,16 @@
         transition: grid-template-columns 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
         &.chartClosed {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: 1fr;
 
             .resizerSplitter,
             .chartSingleBody {
-                display: none !important;
+                display: none;
             }
 
             .chatSingleBody {
-                width: 100% !important;
-                max-width: 100% !important;
+                width: 100%;
+                max-width: 100%;
             }
         }
 
