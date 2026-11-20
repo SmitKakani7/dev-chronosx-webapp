@@ -1,0 +1,309 @@
+// Timeframe Selector & Dynamic Decision Options / Follow-ups Styles
+
+.inputArea {
+    position: relative;
+}
+
+// Timeframe Dropdown in Chat Input Bar
+.timeframeDropdownContainer {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.timeframeDropdownTrigger {
+    background: rgba(24, 201, 139, 0.08);
+    border: 1px solid rgba(24, 201, 139, 0.25);
+    border-radius: 6px;
+    height: 28px;
+    box-sizing: border-box;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+
+    &:hover:not(:disabled) {
+        border-color: #18C98B;
+        background: rgba(24, 201, 139, 0.16);
+        color: #FFFFFF;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .timeframeTriggerLabel {
+        font-weight: 700;
+        color: #18C98B;
+        font-size: 12px;
+    }
+
+    .timeframeChevron {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+
+        svg {
+            width: 12px;
+            height: 12px;
+            stroke: #18C98B;
+        }
+
+        &.rotated {
+            transform: rotate(180deg);
+        }
+    }
+}
+
+.timeframeDropdownMenu {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    z-index: 10000;
+    min-width: 84px;
+    background: #0D1117;
+    border: 1px solid #30363D;
+    border-radius: 8px;
+    padding: 4px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    animation: timeframeMenuPop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    [data-theme="light"] & {
+        background: #FFFFFF;
+        border-color: #E2E8F0;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+}
+
+@keyframes timeframeMenuPop {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.timeframeDropdownOption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #94A3B8;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+
+    &:hover {
+        background: rgba(24, 201, 139, 0.1);
+        color: #FFFFFF;
+    }
+
+    &.timeframeOptionActive {
+        background: rgba(24, 201, 139, 0.18);
+        color: #18C98B;
+        font-weight: 700;
+    }
+
+    [data-theme="light"] & {
+        color: #475569;
+        &:hover {
+            background: #F1F5F9;
+            color: #0F172A;
+        }
+    }
+}
+
+.timeframeSelectorContainer {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: rgba(24, 201, 139, 0.08);
+    border: 1px solid rgba(24, 201, 139, 0.25);
+    border-radius: 6px;
+    height: 28px;
+    box-sizing: border-box;
+    padding: 2px;
+    flex-shrink: 0;
+
+    @media (max-width: 640px) {
+        overflow-x: auto;
+        max-width: 100%;
+    }
+}
+
+.timeframePill {
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    height: 22px;
+    border-radius: 4px;
+    cursor: pointer;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+
+    &:hover:not(:disabled) {
+        color: #FFFFFF;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.timeframePillActive {
+    background: #18C98B !important;
+    color: #040605 !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 8px rgba(24, 201, 139, 0.35);
+}
+
+// Dynamic Actions Container (Decisions + Follow-ups)
+.dynamicActionsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 14px;
+    width: 100%;
+}
+
+.dynamicSectionHeader {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94A3B8;
+    margin-bottom: 6px;
+    padding: 0 2px;
+}
+
+.dynamicOptionsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dynamicOptionCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #0D1117;
+    border: 1px solid #30363D;
+    border-radius: 10px;
+    color: #E6EDF3;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+
+    &:hover:not(:disabled) {
+        background: #161B22;
+        border-color: rgba(24, 201, 139, 0.6);
+        color: #FFFFFF;
+        transform: translateY(-1px);
+
+        .dynamicOptionArrow {
+            color: #18C98B;
+            opacity: 1;
+            transform: translateX(2px);
+        }
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.dynamicOptionLabel {
+    flex: 1;
+    word-break: break-word;
+}
+
+.dynamicOptionArrow {
+    color: #18C98B;
+    opacity: 0.6;
+    font-size: 15px;
+    font-weight: 700;
+    margin-left: 10px;
+    transition: all 0.2s ease;
+}
+
+// Follow-ups
+.followUpChipsRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.followUpChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: rgba(33, 38, 45, 0.8);
+    border: 1px solid #30363D;
+    color: #D1D5DB;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+
+    &:hover:not(:disabled) {
+        background: #30363D;
+        color: #FFFFFF;
+        border-color: rgba(24, 201, 139, 0.5);
+        transform: translateY(-1px);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.followUpBulbIcon {
+    font-size: 13px;
+    line-height: 1;
+}
+
+.followUpText {
+    word-break: break-word;
+}

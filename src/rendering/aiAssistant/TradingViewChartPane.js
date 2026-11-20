@@ -50,7 +50,7 @@ export {
 const DEFAULT_PANE_STUDIES = Object.freeze([]);
 
 const TradingViewChartPane = forwardRef(function TradingViewChartPane(
-    { symbol = 'XAU/USD', onSymbolChange, onAttachScreenshot },
+    { symbol = 'XAU/USD', onSymbolChange, onAttachScreenshot, timeframe = '15m', onTimeframeChange },
     ref
 ) {
     const { theme } = useTheme();
@@ -84,8 +84,17 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
     const chartSymbol = activePair;
     const activeSymbolClean = normalizeSymbol(chartSymbol);
 
-    // Chart Timeframe & Active Studies State
-    const [currentTimeframe, setCurrentTimeframe] = useState('15m');
+    // Chart Timeframe & Active Studies State (synchronized with chat store)
+    const [localTimeframe, setLocalTimeframe] = useState('15m');
+    const currentTimeframe = timeframe || localTimeframe;
+
+    const handleTimeframeChange = useCallback((newTf) => {
+        const normalized = (newTf || '15m').toLowerCase();
+        setLocalTimeframe(normalized);
+        if (onTimeframeChange) {
+            onTimeframeChange(normalized);
+        }
+    }, [onTimeframeChange]);
     const [activeStudies, setActiveStudies] = useState([]);
     const [cameraDropdownOpen, setCameraDropdownOpen] = useState(false);
 
@@ -536,7 +545,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
                 chartSymbol={chartSymbol}
                 onSymbolChange={handleSymbolChange}
                 currentTimeframe={currentTimeframe}
-                onTimeframeChange={setCurrentTimeframe}
+                onTimeframeChange={handleTimeframeChange}
                 cameraDropdownRef={cameraDropdownRef}
                 cameraDropdownOpen={cameraDropdownOpen}
                 toggleCameraDropdown={toggleCameraDropdown}
