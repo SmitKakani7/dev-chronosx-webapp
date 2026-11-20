@@ -84,7 +84,8 @@ export function renderInlineTokens(str) {
  */
 export function renderFormattedMarkdown(text) {
     if (!text) return null;
-    const lines = text.split('\n');
+    const cleanSourceText = String(text).replace(/\[buttons:\s*[^\]]+\]/gi, '').trim();
+    const lines = cleanSourceText.split('\n');
 
     return lines.map((rawLine, lineIdx) => {
         let line = rawLine.trim();

@@ -289,9 +289,22 @@ export default function StrategyCopilotChat({
             ready_for_backtest: rawLatestAiMsg.ready_for_backtest ?? resp?.ready_for_backtest,
             asking_for: rawLatestAiMsg.asking_for ?? resp?.asking_for,
             questions: rawLatestAiMsg.questions || resp?.questions,
-            options: rawLatestAiMsg.options || rawLatestAiMsg.cta_buttons || resp?.options || resp?.cta_buttons,
-            cta_buttons: rawLatestAiMsg.cta_buttons || rawLatestAiMsg.options || resp?.cta_buttons || ctaButtons,
-            ctaButtons: rawLatestAiMsg.ctaButtons || rawLatestAiMsg.cta_buttons || rawLatestAiMsg.options || resp?.cta_buttons || ctaButtons,
+            options: (Array.isArray(rawLatestAiMsg.options) && rawLatestAiMsg.options.length > 0 ? rawLatestAiMsg.options : null)
+                || (Array.isArray(rawLatestAiMsg.cta_buttons) && rawLatestAiMsg.cta_buttons.length > 0 ? rawLatestAiMsg.cta_buttons : null)
+                || (Array.isArray(resp?.options) && resp.options.length > 0 ? resp.options : null)
+                || (Array.isArray(resp?.cta_buttons) && resp.cta_buttons.length > 0 ? resp.cta_buttons : null)
+                || ctaButtons,
+            cta_buttons: (Array.isArray(rawLatestAiMsg.cta_buttons) && rawLatestAiMsg.cta_buttons.length > 0 ? rawLatestAiMsg.cta_buttons : null)
+                || (Array.isArray(rawLatestAiMsg.options) && rawLatestAiMsg.options.length > 0 ? rawLatestAiMsg.options : null)
+                || (Array.isArray(resp?.cta_buttons) && resp.cta_buttons.length > 0 ? resp.cta_buttons : null)
+                || (Array.isArray(resp?.options) && resp.options.length > 0 ? resp.options : null)
+                || ctaButtons,
+            ctaButtons: (Array.isArray(rawLatestAiMsg.ctaButtons) && rawLatestAiMsg.ctaButtons.length > 0 ? rawLatestAiMsg.ctaButtons : null)
+                || (Array.isArray(rawLatestAiMsg.cta_buttons) && rawLatestAiMsg.cta_buttons.length > 0 ? rawLatestAiMsg.cta_buttons : null)
+                || (Array.isArray(rawLatestAiMsg.options) && rawLatestAiMsg.options.length > 0 ? rawLatestAiMsg.options : null)
+                || (Array.isArray(resp?.cta_buttons) && resp.cta_buttons.length > 0 ? resp.cta_buttons : null)
+                || (Array.isArray(resp?.options) && resp.options.length > 0 ? resp.options : null)
+                || ctaButtons,
             current_question: rawLatestAiMsg.current_question || resp?.current_question,
             step: rawLatestAiMsg.step || resp?.step,
             step_title: rawLatestAiMsg.step_title || resp?.step_title,
@@ -343,6 +356,7 @@ export default function StrategyCopilotChat({
     const handleSend = (textToSend, extra = {}) => {
         const trimmed = (typeof textToSend === 'string' ? textToSend : inputValue || '').trim();
         if (!trimmed || busy) return;
+        setIsOptionBoxDismissed(false);
         onSendMessage(trimmed, extra);
         setInputValue('');
     };
