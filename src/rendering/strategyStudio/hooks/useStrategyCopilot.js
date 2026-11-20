@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 import { interactiveCopilotApi, getInteractiveApiBase, categorizeChatError } from '../utils/strategyApi';
+import { parseButtonsFromText } from '../utils/chatUiHelpers';
 
 const generateSessionId = () =>
     'sess_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -32,7 +33,7 @@ export default function useStrategyCopilot() {
     const applyResponse = useCallback((r, withMessage = true) => {
         setResp(r);
         const replyText = r?.reply || r?.text || r?.message || '';
-        const rawButtons =
+        let rawButtons =
             (Array.isArray(r?.cta_buttons) && r.cta_buttons.length > 0)
                 ? r.cta_buttons
                 : (Array.isArray(r?.options) && r.options.length > 0)
@@ -42,6 +43,11 @@ export default function useStrategyCopilot() {
                         : (Array.isArray(r?.ctaButtons) && r.ctaButtons.length > 0)
                             ? r.ctaButtons
                             : [];
+
+        if (rawButtons.length === 0 && replyText) {
+            const parsed = parseButtonsFromText(replyText);
+            if (parsed.length > 0) rawButtons = parsed;
+        }
 
         if (withMessage && (replyText || rawButtons.length > 0)) {
             setMessages((prev) => [
@@ -109,7 +115,7 @@ export default function useStrategyCopilot() {
                     ...(typeof body?.data === 'object' ? body.data : {})
                 };
 
-                const buttons =
+                let buttons =
                     (Array.isArray(combinedData.cta_buttons) && combinedData.cta_buttons.length > 0)
                         ? combinedData.cta_buttons
                         : (Array.isArray(combinedData.options) && combinedData.options.length > 0)
@@ -123,6 +129,11 @@ export default function useStrategyCopilot() {
                                         : (Array.isArray(body?.data?.options) && body.data.options.length > 0)
                                             ? body.data.options
                                             : [];
+
+                if ((!buttons || buttons.length === 0) && combinedData.reply) {
+                    const parsed = parseButtonsFromText(combinedData.reply);
+                    if (parsed.length > 0) buttons = parsed;
+                }
 
                 combinedData.cta_buttons = buttons;
                 combinedData.options = buttons;
@@ -416,7 +427,11 @@ export default function useStrategyCopilot() {
                         const rawText = typeof m.content === 'string'
                             ? m.content
                             : (m.text || m.message || m.reply || (m.content ? JSON.stringify(m.content) : ''));
-                        const rawButtons = m.cta_buttons || m.options || m.buttons || [];
+                        let rawButtons = m.cta_buttons || m.options || m.buttons || [];
+                        if ((!Array.isArray(rawButtons) || rawButtons.length === 0) && rawText) {
+                            const parsed = parseButtonsFromText(rawText);
+                            if (parsed.length > 0) rawButtons = parsed;
+                        }
                         return {
                             id: m.id || `hist_${idx}_${Date.now()}`,
                             role: (m.role === 'user' || m.role === 'human') ? 'user' : 'ai',
@@ -428,11 +443,16 @@ export default function useStrategyCopilot() {
                         };
                     });
                 } else if (sData.reply || body.reply) {
-                    const rawButtons = sData.cta_buttons || sData.options || body.cta_buttons || body.options || [];
+                    const fallbackText = sData.reply || body.reply;
+                    let rawButtons = sData.cta_buttons || sData.options || body.cta_buttons || body.options || [];
+                    if ((!Array.isArray(rawButtons) || rawButtons.length === 0) && fallbackText) {
+                        const parsed = parseButtonsFromText(fallbackText);
+                        if (parsed.length > 0) rawButtons = parsed;
+                    }
                     normalized.push({
                         id: `hist_0_${Date.now()}`,
                         role: 'ai',
-                        text: sData.reply || body.reply,
+                        text: fallbackText,
                         cta_buttons: Array.isArray(rawButtons) ? rawButtons : [],
                         options: Array.isArray(rawButtons) ? rawButtons : [],
                         buttons: Array.isArray(rawButtons) ? rawButtons : [],

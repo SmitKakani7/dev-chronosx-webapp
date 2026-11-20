@@ -113,6 +113,25 @@ export default function InteractiveQuestionWizard({
                 else if (q?.question) set.add(q.question.toLowerCase().trim());
             });
         }
+
+        // Never consider the step the AI is currently asking for as "previously answered"
+        const currentStepKey = (latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
+        if (currentStepKey) {
+            set.delete(currentStepKey);
+        }
+        if (latestAiMessage?.question_title) {
+            set.delete(latestAiMessage.question_title.toLowerCase().trim());
+        }
+        if (latestAiMessage?.question) {
+            set.delete(latestAiMessage.question.toLowerCase().trim());
+        }
+        if (latestAiMessage?.saved_in_json && typeof latestAiMessage.saved_in_json === 'object') {
+            Object.entries(latestAiMessage.saved_in_json).forEach(([k, v]) => {
+                if (v && v.saved === false) {
+                    set.delete(k.toLowerCase().trim());
+                }
+            });
+        }
         return set;
     }, [messages, latestAiMessage]);
 
@@ -142,21 +161,20 @@ export default function InteractiveQuestionWizard({
         if (latestAiMessage?.isError) return [];
 
         const stepKey = (latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
-        // Do not ask duplicate questions for parameters already locked in the strategy
-        if ((stepKey === 'timeframe' || stepKey === 'interval') && strat?.interval) {
-            return [];
-        }
-        if ((stepKey === 'pair' || stepKey === 'instrument' || stepKey === 'symbol') && Array.isArray(strat?.stock_name) && strat.stock_name.length > 0) {
-            return [];
-        }
-        if ((stepKey === 'period' || stepKey === 'duration') && strat?.from_date && strat?.to_date) {
-            return [];
-        }
-        if ((stepKey === 'entry_rules' || stepKey === 'strategy' || stepKey === 'rules' || stepKey === 'direction') && (strat?.entry_conditions?.rules?.length || 0) > 0) {
-            return [];
-        }
-        if ((stepKey === 'exit' || stepKey === 'exits' || stepKey === 'tp' || stepKey === 'sl') && (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0)) {
-            return [];
+        const hasDirectAiOptions = Boolean(
+            (Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0) ||
+            (Array.isArray(latestAiMessage?.cta_buttons) && latestAiMessage.cta_buttons.length > 0) ||
+            (Array.isArray(latestAiMessage?.ctaButtons) && latestAiMessage.ctaButtons.length > 0) ||
+            (Array.isArray(latestAiMessage?.buttons) && latestAiMessage.buttons.length > 0)
+        );
+
+        // Do not ask duplicate questions for parameters already locked in the strategy (unless AI explicitly provided options for this step)
+        if (!hasDirectAiOptions) {
+            if ((stepKey === 'timeframe' || stepKey === 'interval') && strat?.interval) return [];
+            if ((stepKey === 'pair' || stepKey === 'instrument' || stepKey === 'symbol') && Array.isArray(strat?.stock_name) && strat.stock_name.length > 0) return [];
+            if ((stepKey === 'period' || stepKey === 'duration') && strat?.from_date && strat?.to_date) return [];
+            if ((stepKey === 'entry_rules' || stepKey === 'strategy' || stepKey === 'rules' || stepKey === 'direction') && (strat?.entry_conditions?.rules?.length || 0) > 0) return [];
+            if ((stepKey === 'exit' || stepKey === 'exits' || stepKey === 'tp' || stepKey === 'sl') && (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0)) return [];
         }
 
         let raw = [];
@@ -256,6 +274,14 @@ export default function InteractiveQuestionWizard({
             const qKey = (q.step || q.question_id || q.asking_for || '').toLowerCase().trim();
             const qTitle = (q.question || q.question_title || '').toLowerCase().trim();
 
+            // Never filter out the step the AI is currently asking for
+            if (stepKey && (stepKey === qKey || (latestAiMessage?.asking_for || '').toLowerCase().trim() === qKey)) {
+                return false;
+            }
+            if (latestAiMessage?.saved_in_json?.[qKey]?.saved === false) {
+                return false;
+            }
+
             // Check against strategy state parameters
             if (['pair', 'instrument', 'symbol', 'asset_symbol'].includes(qKey)) {
                 if ((Array.isArray(strat?.stock_name) && strat.stock_name.length > 0 && strat.stock_name[0]) || strat?.symbol) return true;
@@ -281,7 +307,7 @@ export default function InteractiveQuestionWizard({
             return false;
         };
 
-        const filteredRaw = raw.filter((q) => !isQuestionAlreadyAnswered(q));
+        const filteredRaw = hasDirectAiOptions ? raw : raw.filter((q) => !isQuestionAlreadyAnswered(q));
 
         // 4. Ensure no duplicate question IDs within the questions list
         const seenIds = new Set();
@@ -453,7 +479,13 @@ export default function InteractiveQuestionWizard({
 
     const activeStepKey = (activeQuestion?.step || activeQuestion?.asking_for || activeQuestion?.question_id || latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
     const activeQTitle = (activeQuestion?.question || activeQuestion?.question_title || '').toLowerCase().trim();
-    const isRedundantQuestion = Boolean(
+    const currentAskingKey = (latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
+    const isCurrentActiveStep = Boolean(
+        (currentAskingKey && (currentAskingKey === activeStepKey)) ||
+        (latestAiMessage?.saved_in_json?.[activeStepKey]?.saved === false)
+    );
+
+    const isRedundantQuestion = !isCurrentActiveStep && Boolean(
         ((['pair', 'instrument', 'symbol', 'asset_symbol'].includes(activeStepKey)) && ((Array.isArray(strat?.stock_name) && strat.stock_name.length > 0 && strat.stock_name[0]) || strat?.symbol)) ||
         ((['timeframe', 'interval'].includes(activeStepKey)) && strat?.interval) ||
         ((['period', 'duration'].includes(activeStepKey)) && strat?.from_date && strat?.to_date) ||

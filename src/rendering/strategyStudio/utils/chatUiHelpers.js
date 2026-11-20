@@ -101,5 +101,35 @@ export function getTradingOptionDescription(val = '', lbl = '') {
     if (s.includes('1%')) return 'Standard 1.0% account equity risk per trade';
     if (s.includes('0.5%')) return 'Conservative 0.5% risk profile';
     if (s.includes('2%')) return 'Aggressive 2.0% growth risk allocation';
+    if (s.includes('TP') && s.includes('SL')) return 'Fixed Take Profit and Stop Loss protection targets';
+    if (s.includes('TRAILING')) return 'Trailing stop tracking market momentum';
+    if (s.includes('ATR')) return 'Volatility-adaptive ATR exit bounds';
+    if (s.includes('REVERSE')) return 'Exit when reverse indicator signal occurs';
     return '';
+}
+
+/**
+ * Parses [buttons: Option 1 | Option 2 | ...] syntax from AI text
+ */
+export function parseButtonsFromText(text) {
+    if (!text || typeof text !== 'string') return [];
+    const match = text.match(/\[buttons:\s*([^\]]+)\]/i);
+    if (!match || !match[1]) return [];
+    return match[1]
+        .split('|')
+        .map((b) => b.trim())
+        .filter(Boolean)
+        .map((label) => ({
+            label,
+            value: label,
+            description: getTradingOptionDescription(label, label)
+        }));
+}
+
+/**
+ * Strips [buttons: ...] syntax from text
+ */
+export function stripButtonsSyntax(str) {
+    if (!str || typeof str !== 'string') return '';
+    return str.replace(/\[buttons:\s*[^\]]+\]/gi, '').trim();
 }
