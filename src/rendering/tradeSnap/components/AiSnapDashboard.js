@@ -75,7 +75,7 @@ export default function AiSnapDashboard({ analysisData, rawData, translation, ac
         conviction: rawDecision.conviction || analysis.confidence || rawPayload.confidence || '75%',
         entry_zone: {
             entry_price: isNoTradeDecision ? noTradeText : getTradeSnapText(rawDecision.entry_zone?.entry_price ?? (typeof rawDecision.entry_zone !== 'object' ? rawDecision.entry_zone : null) ?? analysis.entry ?? rawPayload.entry ?? '—', currentLang),
-            execution_type: getTradeSnapText(rawDecision.entry_zone?.execution_type || (isNoTradeDecision ? 'WAIT / HOLD ⏸️ — Awaiting Directional Confirmation' : 'Vision AI & Technical Confluence'), currentLang)
+            execution_type: getTradeSnapText(rawDecision.entry_zone?.execution_type || (isNoTradeDecision ? 'WAIT / HOLD  — Awaiting Directional Confirmation' : 'Vision AI & Technical Confluence'), currentLang)
         },
         stop_loss: {
             price: isNoTradeDecision ? noTradeText : (rawDecision.stop_loss?.price ?? (typeof rawDecision.stop_loss !== 'object' ? rawDecision.stop_loss : null) ?? analysis.stop_loss ?? rawPayload.stop_loss ?? '—'),
@@ -91,17 +91,17 @@ export default function AiSnapDashboard({ analysisData, rawData, translation, ac
     };
 
     const liveIndicators = analysis.live_indicators || rawPayload.live_indicators;
-    
-    const rawPatternsList = analysis.patterns_detected?.chart_patterns 
-        || analysis.chart_patterns 
-        || analysis.patterns 
-        || rawPayload.chart_patterns 
-        || rawPayload.patterns 
+
+    const rawPatternsList = analysis.patterns_detected?.chart_patterns
+        || analysis.chart_patterns
+        || analysis.patterns
+        || rawPayload.chart_patterns
+        || rawPayload.patterns
         || (analysis.pattern ? [{ name: analysis.pattern, confidence: parseInt(analysis.confidence || 65, 10) }] : [])
         || (rawPayload.pattern ? [{ name: rawPayload.pattern, confidence: parseInt(rawPayload.confidence || 65, 10) }] : []);
 
-    const defaultPatterns = Array.isArray(rawPatternsList) && rawPatternsList.length > 0 
-        ? rawPatternsList 
+    const defaultPatterns = Array.isArray(rawPatternsList) && rawPatternsList.length > 0
+        ? rawPatternsList
         : [
             {
                 name: (() => { const _c = (analysis.trade_call || rawPayload.trade_call || 'NO_TRADE').toUpperCase(); return _c.includes('BUY') ? "Bull Flag / Accumulation Breakout" : _c.includes('SELL') ? "Bearish Channel / Distribution Breakdown" : "Sideways Consolidation / Range-Bound Market"; })(),

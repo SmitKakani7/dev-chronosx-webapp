@@ -41,7 +41,7 @@ export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' 
 
     const rawEntry = tradeDecision?.entry_zone?.entry_price ?? tradeDecision?.entry ?? null;
     const entryPrice = isNoTrade ? noTradeLabel : safeVal(rawEntry, noTradeLabel);
-    const executionType = safeVal(tradeDecision?.entry_zone?.execution_type || (isNoTrade ? 'WAIT / HOLD ⏸️ — Awaiting Directional Confirmation' : 'Market Order / Retracement'), 'WAIT / HOLD ⏸️ — Awaiting Directional Confirmation');
+    const executionType = safeVal(tradeDecision?.entry_zone?.execution_type || (isNoTrade ? 'WAIT / HOLD  — Awaiting Directional Confirmation' : 'Market Order / Retracement'), 'WAIT / HOLD  — Awaiting Directional Confirmation');
 
     const stopLossPrice = isNoTrade ? noTradeLabel : safeVal(tradeDecision?.stop_loss?.price ?? tradeDecision?.stop_loss, noTradeLabel);
     const invalidationReason = isNoTrade
