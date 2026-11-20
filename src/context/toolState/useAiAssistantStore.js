@@ -401,8 +401,11 @@ export function useCreateAiAssistantStore() {
                 } catch (_) {}
             }
 
+            let payloadMessage = (nextItem.userMsgText || '').trim();
+            payloadMessage = payloadMessage.replace(/\[(Deep Market Analysis|Macro News & Events)\s+for\s+[^\]]+\]/gi, '[$1]');
+
             const chatPayload = {
-                message: nextItem.userMsgText,
+                message: payloadMessage,
                 ...(nextItem.cleanPair ? { pair: nextItem.cleanPair } : {}),
                 timeframe: nextItem.timeframe || selectedTimeframe || '15m',
                 image_base64: imageBase64,
@@ -606,9 +609,9 @@ export function useCreateAiAssistantStore() {
             }
         } else {
             if (currentMode === 'deep' && !userMsgText.toLowerCase().includes('deep')) {
-                userMsgText = `[Deep Market Analysis for ${sym}] ${userMsgText}`;
+                userMsgText = `[Deep Market Analysis] ${userMsgText}`;
             } else if (currentMode === 'news' && !userMsgText.toLowerCase().includes('news') && !userMsgText.toLowerCase().includes('macro')) {
-                userMsgText = `[Macro News & Events for ${sym}] ${userMsgText}`;
+                userMsgText = `[Macro News & Events] ${userMsgText}`;
             }
         }
 
