@@ -19,18 +19,21 @@ function formatCurrentAssetPrice(price, symbol) {
     const isJpy = s.endsWith('JPY');
     const isForex = !isGold && !isJpy && s.length === 6;
 
+    // Currency prefix: Gold / Crypto / Stocks usually show $, but Forex pairs (EURUSD, GBPUSD, etc.) are exchange rate ratios and should not have $!
+    const prefix = isForex || isJpy ? '' : '$';
+
     if (cleanNumStr.includes('.')) {
         const decPart = cleanNumStr.split('.')[1];
         if (/^0+$/.test(decPart)) {
             const dec = isGold ? 2 : (isJpy ? 3 : (isForex ? 5 : 2));
-            return `$${num.toFixed(dec)}`;
+            return `${prefix}${num.toFixed(dec)}`;
         }
         const dec = Math.min(Math.max(decPart.length, 2), 5);
-        return `$${num.toFixed(dec)}`;
+        return `${prefix}${num.toFixed(dec)}`;
     }
 
     const dec = isGold ? 2 : (isJpy ? 3 : (isForex ? 5 : 2));
-    return `$${num.toFixed(dec)}`;
+    return `${prefix}${num.toFixed(dec)}`;
 }
 
 export default function AnalysisSummaryHeader({
