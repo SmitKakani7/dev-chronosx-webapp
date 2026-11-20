@@ -250,11 +250,18 @@ export default function WelcomeActionView({
                                     if (handleGenerateFromImageClick) handleGenerateFromImageClick();
                                 }}
                             >
-                                <div className={styles.imageChoiceOptionIcon}>
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                                        <circle cx="12" cy="13" r="4" />
-                                    </svg>
+                                <div className={styles.imageChoiceOptionTopRow}>
+                                    <div className={styles.imageChoiceOptionIcon}>
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                            <circle cx="12" cy="13" r="4" />
+                                        </svg>
+                                    </div>
+                                    <div className={styles.imageChoiceOptionArrow}>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                    </div>
                                 </div>
                                 <div className={styles.imageChoiceOptionContent}>
                                     <span className={styles.imageChoiceOptionTitle}>
@@ -264,9 +271,6 @@ export default function WelcomeActionView({
                                         {t('aiAssistant.takeSnapshotDesc', 'Capture live TradingView chart for analysis')}
                                     </span>
                                 </div>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="m9 18 6-6-6-6" />
-                                </svg>
                             </button>
                             <button
                                 type="button"
@@ -276,12 +280,19 @@ export default function WelcomeActionView({
                                     if (handleUploadDeviceClick) handleUploadDeviceClick();
                                 }}
                             >
-                                <div className={styles.imageChoiceOptionIcon}>
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                        <polyline points="17 8 12 3 7 8" />
-                                        <line x1="12" y1="3" x2="12" y2="15" />
-                                    </svg>
+                                <div className={styles.imageChoiceOptionTopRow}>
+                                    <div className={styles.imageChoiceOptionIcon}>
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                            <polyline points="17 8 12 3 7 8" />
+                                            <line x1="12" y1="3" x2="12" y2="15" />
+                                        </svg>
+                                    </div>
+                                    <div className={styles.imageChoiceOptionArrow}>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                    </div>
                                 </div>
                                 <div className={styles.imageChoiceOptionContent}>
                                     <span className={styles.imageChoiceOptionTitle}>
@@ -291,9 +302,6 @@ export default function WelcomeActionView({
                                         {t('aiAssistant.uploadFromDeviceDesc', 'Strictly image files (PNG, JPG, WebP — max 10MB)')}
                                     </span>
                                 </div>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="m9 18 6-6-6-6" />
-                                </svg>
                             </button>
                         </div>
                     </div>
