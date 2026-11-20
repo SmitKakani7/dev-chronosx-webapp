@@ -5,9 +5,9 @@ import { BrainIcon } from '@/icons/visionIcons';
 import styles from '../aiAssistant.module.scss';
 
 const ROTATING_WORDS_KEYS = [
-    { key: 'aiAssistant.welcomeHighlight1', fallback: 'Trade Smarter.' },
-    { key: 'aiAssistant.welcomeHighlight2', fallback: 'Trade Faster.' },
-    { key: 'aiAssistant.welcomeHighlight3', fallback: 'Trade Confidently.' }
+    { key: 'aiAssistant.welcomeHighlight1', fallback: 'Trade with Clarity.' },
+    { key: 'aiAssistant.welcomeHighlight2', fallback: 'Trade with Speed.' },
+    { key: 'aiAssistant.welcomeHighlight3', fallback: 'Trade with Conviction.' }
 ];
 
 export default function WelcomeActionView({
@@ -59,7 +59,8 @@ export default function WelcomeActionView({
     return (
         <div className={`${styles.welcomeContainer} ${isHorizontal ? styles.welcomeContainerWide : ''}`}>
             <h2 className={styles.welcomeTitle}>
-                {t('aiAssistant.welcomeTitlePre', 'Understand the Market.')}{' '}
+                <span>{t('aiAssistant.welcomeTitlePre', 'Understand the Market.')}</span>
+                <br />
                 <span className={styles.typewriterText}>
                     {currentText}
                     <span className={styles.typewriterCursor} aria-hidden="true">|</span>
@@ -75,7 +76,7 @@ export default function WelcomeActionView({
                 {/* 1. Deep Technical Analysis */}
                 <button
                     type="button"
-                    className={`${styles.welcomeActionCard} ${styles.deepCard} ${isHorizontal ? styles.cardHorizontal : ''}`}
+                    className={`${styles.welcomeActionCard} ${styles.deepCard || ''} ${isHorizontal ? styles.cardHorizontal : ''}`.trim()}
                     onClick={handleDeepAnalysisClick}
                 >
                     {isHorizontal && (
@@ -129,7 +130,7 @@ export default function WelcomeActionView({
                 {/* 2. Analyze Chart or upload Image */}
                 <button
                     type="button"
-                    className={`${styles.welcomeActionCard} ${styles.imageCard} ${isHorizontal ? styles.cardHorizontal : ''}`}
+                    className={`${styles.welcomeActionCard} ${styles.imageCard || ''} ${isHorizontal ? styles.cardHorizontal : ''}`.trim()}
                     onClick={() => setShowImageChoice(true)}
                 >
                     {isHorizontal && (
@@ -192,7 +193,7 @@ export default function WelcomeActionView({
                 {/* 3. Macro & News Analysis */}
                 <button
                     type="button"
-                    className={`${styles.welcomeActionCard} ${styles.newsCard} ${isHorizontal ? styles.cardHorizontal : ''}`}
+                    className={`${styles.welcomeActionCard} ${styles.newsCard || ''} ${isHorizontal ? styles.cardHorizontal : ''}`.trim()}
                     onClick={handleMacroNewsClick}
                 >
                     {isHorizontal && (
