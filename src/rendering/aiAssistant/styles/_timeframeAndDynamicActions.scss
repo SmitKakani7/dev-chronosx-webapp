@@ -400,13 +400,12 @@
     }
 }
 
-.rotatingWord {
-    display: inline-block !important;
+.typewriterText {
+    display: inline !important;
     position: relative !important;
     vertical-align: baseline !important;
     color: #18C98B !important;
-    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    will-change: opacity, transform !important;
+    font-weight: 800 !important;
 
     [data-theme='light'] &,
     :global(html.light) &,
@@ -417,25 +416,31 @@
     }
 }
 
-.wordFadingOut {
-    opacity: 0 !important;
-    transform: translateY(-8px) scale(0.97) !important;
-}
-
-.wordFadingIn {
+.typewriterCursor {
+    display: inline-block !important;
+    font-weight: 300 !important;
+    margin-left: 2px !important;
+    color: #18C98B !important;
+    line-height: 1 !important;
+    vertical-align: baseline !important;
     opacity: 1 !important;
-    transform: translateY(0) scale(1) !important;
-    animation: wordPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    animation: blinkTypewriterCursor 0.75s infinite ease-in-out !important;
+
+    [data-theme='light'] &,
+    :global(html.light) &,
+    :global([data-theme='light']) &,
+    :global(.isLight) &,
+    :global(.light) & {
+        color: #059669 !important;
+    }
 }
 
-@keyframes wordPopIn {
-    0% {
-        opacity: 0;
-        transform: translateY(10px) scale(0.96);
-    }
-    100% {
+@keyframes blinkTypewriterCursor {
+    0%, 100% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+    }
+    50% {
+        opacity: 0;
     }
 }
 

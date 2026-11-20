@@ -19,30 +19,50 @@ export default function WelcomeActionView({
     showChart = false
 }) {
     const [showImageChoice, setShowImageChoice] = useState(false);
-    const [wordIndex, setWordIndex] = useState(0);
-    const [isFading, setIsFading] = useState(false);
+    const [phraseIndex, setPhraseIndex] = useState(0);
+    const [currentText, setCurrentText] = useState(() => {
+        const first = ROTATING_WORDS_KEYS[0];
+        return t ? t(first.key, first.fallback) : first.fallback;
+    });
+    const [isDeleting, setIsDeleting] = useState(false);
     const isHorizontal = !showChart;
 
     useEffect(() => {
-        const interval = setInterval(() => {
-            setIsFading(true);
-            setTimeout(() => {
-                setWordIndex((prev) => (prev + 1) % ROTATING_WORDS_KEYS.length);
-                setIsFading(false);
-            }, 300);
-        }, 2800);
-        return () => clearInterval(interval);
-    }, []);
+        const item = ROTATING_WORDS_KEYS[phraseIndex] || ROTATING_WORDS_KEYS[0];
+        const fullPhrase = t(item.key, item.fallback);
+        let timer;
 
-    const currentWordItem = ROTATING_WORDS_KEYS[wordIndex] || ROTATING_WORDS_KEYS[0];
-    const currentWord = t(currentWordItem.key, currentWordItem.fallback);
+        if (isDeleting) {
+            if (currentText.length > 0) {
+                timer = setTimeout(() => {
+                    setCurrentText(fullPhrase.substring(0, currentText.length - 1));
+                }, 40);
+            } else {
+                setIsDeleting(false);
+                setPhraseIndex((prev) => (prev + 1) % ROTATING_WORDS_KEYS.length);
+            }
+        } else {
+            if (currentText.length < fullPhrase.length) {
+                timer = setTimeout(() => {
+                    setCurrentText(fullPhrase.substring(0, currentText.length + 1));
+                }, 80);
+            } else {
+                timer = setTimeout(() => {
+                    setIsDeleting(true);
+                }, 2200);
+            }
+        }
+
+        return () => clearTimeout(timer);
+    }, [currentText, isDeleting, phraseIndex, t]);
 
     return (
         <div className={`${styles.welcomeContainer} ${isHorizontal ? styles.welcomeContainerWide : ''}`}>
             <h2 className={styles.welcomeTitle}>
                 {t('aiAssistant.welcomeTitlePre', 'Understand the Market.')}{' '}
-                <span className={`${styles.titleGradient} ${styles.rotatingWord} ${isFading ? styles.wordFadingOut : styles.wordFadingIn}`}>
-                    {currentWord}
+                <span className={styles.typewriterText}>
+                    {currentText}
+                    <span className={styles.typewriterCursor} aria-hidden="true">|</span>
                 </span>
             </h2>
             <p className={styles.welcomeSubtitle}>
