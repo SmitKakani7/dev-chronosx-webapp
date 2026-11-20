@@ -373,7 +373,31 @@
 // Welcome Action Cards: Responsive Layout (Horizontal 3-col when chart is closed)
 // =============================================================================
 .welcomeContainerWide {
-    max-width: 900px !important;
+    max-width: 920px !important;
+
+    .welcomeTitle {
+        font-size: 36px !important;
+        font-weight: 800 !important;
+        line-height: 1.2 !important;
+        letter-spacing: -0.6px !important;
+        margin: 0 0 10px !important;
+    }
+
+    .welcomeSubtitle {
+        font-size: 15px !important;
+        color: rgba(255, 255, 255, 0.7) !important;
+        line-height: 1.5 !important;
+        max-width: 640px !important;
+        margin: 0 auto 30px !important;
+
+        [data-theme='light'] &,
+        :global(html.light) &,
+        :global([data-theme='light']) &,
+        :global(.isLight) &,
+        :global(.light) & {
+            color: #64748B !important;
+        }
+    }
 }
 
 .cardsHorizontalGrid {
@@ -381,7 +405,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 16px !important;
     width: 100% !important;
-    max-width: 900px !important;
+    max-width: 920px !important;
 
     @media (max-width: 860px) {
         grid-template-columns: 1fr !important;
@@ -402,26 +426,29 @@
     flex-direction: column !important;
     align-items: flex-start !important;
     justify-content: space-between !important;
-    padding: 22px 20px !important;
+    padding: 24px 22px !important;
     border-radius: 16px !important;
-    background: rgba(18, 22, 28, 0.6) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    backdrop-filter: blur(14px) !important;
-    -webkit-backdrop-filter: blur(14px) !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+    background: rgba(18, 22, 28, 0.35) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
     min-height: 155px !important;
     text-align: left !important;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
 
     &:hover {
-        background: rgba(24, 28, 36, 0.88) !important;
-        border-color: rgba(24, 201, 139, 0.45) !important;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(24, 201, 139, 0.12) !important;
+        background: rgba(24, 28, 36, 0.55) !important;
+        border-color: rgba(24, 201, 139, 0.4) !important;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 20px rgba(24, 201, 139, 0.1) !important;
         transform: translateY(-3px) !important;
 
         .cardArrow {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
             color: #18C98B !important;
-            transform: translateX(3px) !important;
+            transform: translateX(4px) !important;
         }
     }
 
@@ -430,28 +457,38 @@
         align-items: center !important;
         justify-content: space-between !important;
         width: 100% !important;
-        margin-bottom: 16px !important;
+        margin-bottom: 20px !important;
     }
 
     .cardIconWrapper {
-        width: 42px !important;
-        height: 42px !important;
-        border-radius: 12px !important;
-        background: rgba(24, 201, 139, 0.1) !important;
-        border: 1px solid rgba(24, 201, 139, 0.25) !important;
+        width: auto !important;
+        height: auto !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
         color: #18C98B !important;
         flex-shrink: 0 !important;
+        padding: 0 !important;
         margin: 0 !important;
     }
 
     .cardArrow {
-        color: rgba(255, 255, 255, 0.35) !important;
+        width: auto !important;
+        height: auto !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        color: rgba(255, 255, 255, 0.4) !important;
         transition: all 0.2s ease !important;
         display: flex !important;
         align-items: center !important;
+        justify-content: center !important;
     }
 
     .cardTextContent {
@@ -463,7 +500,7 @@
     }
 
     .cardMainTitle {
-        font-size: 15px !important;
+        font-size: 15.5px !important;
         font-weight: 700 !important;
         color: #F1F5F9 !important;
         line-height: 1.35 !important;
@@ -482,9 +519,23 @@
     :global([data-theme='light']) &,
     :global(.isLight) &,
     :global(.light) & {
-        background: #FFFFFF !important;
+        background: rgba(255, 255, 255, 0.85) !important;
         border: 1px solid #E2E8F0 !important;
         box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+
+        .cardIconWrapper {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            color: #10B981 !important;
+        }
+
+        .cardArrow {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            color: #94A3B8 !important;
+        }
 
         .cardMainTitle {
             color: #0F172A !important;
@@ -494,12 +545,8 @@
             color: #64748B !important;
         }
 
-        .cardArrow {
-            color: #94A3B8 !important;
-        }
-
         &:hover {
-            background: #F8FAFC !important;
+            background: #FFFFFF !important;
             border-color: #10B981 !important;
             box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12) !important;
 
