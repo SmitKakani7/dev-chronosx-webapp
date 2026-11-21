@@ -4,7 +4,20 @@ import { useRouter, usePathname } from 'next/navigation';
 import styles from './topbar.module.scss';
 import { dashboardApi } from '@/lib/api';
 import { getStoredUser, getStoredUserId, hydrateUserFromProfile } from '@/lib/authSession';
-import { CREDITS_UPDATED_EVENT, LOW_CREDITS_THRESHOLD, notifyCreditsUpdated, openCreditsModal } from '@/lib/credits';
+import {
+  CREDITS_UPDATED_EVENT,
+  LOW_CREDITS_THRESHOLD,
+  notifyCreditsUpdated,
+  openCreditsModal,
+  refreshCreditsFromServer,
+} from '@/lib/credits';
+import { toast } from '@/components/toast';
+import {
+  fetchBrokerCreditSettings,
+  brokerCreditsApi,
+  isApiBroker,
+  BROKER_STATUS_REFRESH_EVENT,
+} from '@/services/brokerCreditsService';
 import { useLanguage } from '@/context/LanguageContext';
 import LanguageToggle from '@/components/languageToggle';
 import ThemeToggle from '@/components/themeToggle';
@@ -75,6 +88,95 @@ const Topbar = ({ onMenuClick }) => {
   const [unreadCount, setUnreadCount] = useState(0);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [visibleTabNames, setVisibleTabNames] = useState(() => getVisibleTabNamesSync());
+  const [brokerStatus, setBrokerStatus] = useState(null);
+  const [activeBroker, setActiveBroker] = useState('Newera');
+  const [isSyncingLots, setIsSyncingLots] = useState(false);
+
+  const loadBrokerStatus = async () => {
+    try {
+      const s = await fetchBrokerCreditSettings();
+      const bName = s?.activeBroker || 'Newera';
+      setActiveBroker(bName);
+      const data = await brokerCreditsApi.getStatus(bName);
+      if (data) {
+        setBrokerStatus(data);
+      }
+    } catch (_) {
+      // Silently ignore if broker status isn't available
+    }
+  };
+
+  const handleSyncLots = async () => {
+    if (isSyncingLots) return;
+    const user = getStoredUser();
+    const userEmail = user?.email || brokerStatus?.email;
+    if (!userEmail) {
+      toast.error('User email not found. Please log in again.');
+      return;
+    }
+
+    setIsSyncingLots(true);
+    try {
+      const bName = activeBroker || 'Newera';
+      const isApi = isApiBroker(bName);
+      let res;
+      if (isApi) {
+        res = await brokerCreditsApi.syncApiBroker({
+          email: userEmail,
+          broker_name: bName,
+        });
+      } else {
+        res = await brokerCreditsApi.submitRequest({
+          broker_name: bName,
+          email: userEmail,
+          request_type: null,
+        });
+      }
+
+      const creditsGiven = Number(res?.credits_given || res?.data?.credits_given || 0);
+      const msg = res?.message || res?.data?.message || '';
+
+      if (res?.success === false) {
+        toast.error(msg || 'Unable to sync lot credits.');
+      } else if (creditsGiven > 0) {
+        toast.success(msg || `Successfully synced! You received ${creditsGiven} credits.`);
+        const refreshed = await refreshCreditsFromServer(true);
+        if (refreshed !== null) {
+          setCredits(refreshed);
+        }
+        notifyCreditsUpdated(refreshed);
+      } else if (msg) {
+        toast(msg);
+      } else {
+        toast.success('Account synced successfully.');
+      }
+
+      const nextStatus = await brokerCreditsApi.getStatus(bName);
+      if (nextStatus) setBrokerStatus(nextStatus);
+      const uid = getStoredUserId();
+      if (uid) fetchCredits(uid, true);
+    } catch (err) {
+      const msg = err?.detail?.message || err?.detail || err?.message || 'Failed to sync lot credits. Please try again.';
+      toast.error(typeof msg === 'string' ? msg : 'Failed to sync lot credits.');
+    } finally {
+      setIsSyncingLots(false);
+    }
+  };
+
+  const isPhase3 = (() => {
+    if (!brokerStatus) return false;
+    const isApi = isApiBroker(activeBroker);
+    const welcomeReceived = Boolean(brokerStatus?.welcome_received);
+    const depositReceived = Boolean(brokerStatus?.deposit_received);
+    const stage = brokerStatus?.stage;
+
+    if (isApi) {
+      const isPhase1 = !brokerStatus?.account_linked && !welcomeReceived;
+      const isPhase2 = !isPhase1 && !depositReceived;
+      return !isPhase1 && !isPhase2;
+    }
+    return stage === 'lot' || stage === 'lot_pending' || stage === 'waiting' || (welcomeReceived && depositReceived);
+  })();
 
   const currentEntry = Object.entries(ROUTE_TITLE_MAP).find(([route]) =>
     pathname === route || pathname?.startsWith(`${route}/`)
@@ -131,6 +233,7 @@ const Topbar = ({ onMenuClick }) => {
         setUserId(uid);
         await hydrateUserFromProfile(uid, parsed || { id: uid, user_id: uid });
         await fetchCredits(uid);
+        await loadBrokerStatus();
         if (!visibleTabNames || checkPermissionInSet(visibleTabNames, 'notifications')) {
           await refreshUnreadCount(uid);
         }
@@ -140,6 +243,7 @@ const Topbar = ({ onMenuClick }) => {
     };
     init();
     window.addEventListener('user:updated', init);
+    window.addEventListener(BROKER_STATUS_REFRESH_EVENT, loadBrokerStatus);
     const onNotifSync = () => {
       const uid = getStoredUserId();
       if (uid) refreshUnreadCount(uid);
@@ -147,12 +251,14 @@ const Topbar = ({ onMenuClick }) => {
     window.addEventListener('notification:updated', onNotifSync);
     return () => {
       window.removeEventListener('user:updated', init);
+      window.removeEventListener(BROKER_STATUS_REFRESH_EVENT, loadBrokerStatus);
       window.removeEventListener('notification:updated', onNotifSync);
     };
   }, [router, visibleTabNames]);
 
   useEffect(() => {
     const onCreditsUpdated = (e) => {
+      loadBrokerStatus();
       const next = e?.detail?.available_credits;
       if (next !== undefined && next !== null) {
         setCredits(next);
@@ -285,6 +391,35 @@ const Topbar = ({ onMenuClick }) => {
             <CreditCardIcon />
             <span>{credits ?? 0} {t('topbar.credits', 'credits')}</span>
           </div>
+
+          {/* Sync Trading Lots Button (Phase 3 only — after welcome & deposit) */}
+          {isPhase3 && (
+            <button
+              type="button"
+              className={styles.syncCreditsBtn}
+              onClick={handleSyncLots}
+              disabled={isSyncingLots}
+              title={isSyncingLots ? t('topbar.syncingLots', 'Syncing trading lots...') : t('topbar.syncLots', 'Sync trading lot credits')}
+              aria-label="Sync trading lot credits"
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={isSyncingLots ? styles.spinning : ''}
+              >
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+              </svg>
+              <span className={styles.syncBtnLabel}>
+                {isSyncingLots ? t('topbar.syncing', 'Syncing...') : t('topbar.sync', 'Sync')}
+              </span>
+            </button>
+          )}
         </div>
       </div>
 
