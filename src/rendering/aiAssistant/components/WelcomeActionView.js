@@ -16,7 +16,8 @@ export default function WelcomeActionView({
     handleGenerateFromImageClick,
     handleUploadDeviceClick,
     handleMacroNewsClick,
-    showChart = false
+    showChart = false,
+    inputBar = null
 }) {
     const [showImageChoice, setShowImageChoice] = useState(false);
     const [phraseIndex, setPhraseIndex] = useState(0);
@@ -57,10 +58,21 @@ export default function WelcomeActionView({
     }, [currentText, isDeleting, phraseIndex, t]);
 
     return (
-        <div className={`${styles.welcomeContainer} ${isHorizontal ? styles.welcomeContainerWide : ''}`}>
+        <div className={`${styles.welcomeContainer} ${isHorizontal ? styles.welcomeContainerWide : styles.welcomeContainerCompact}`}>
+            {/* 3D Animated Globe Sphere (Continuous Loop GIF) */}
+            <div className={styles.welcomeGlobeWrapper}>
+                <div className={styles.welcomeGlobeGlow} />
+                <img
+                    src="/assets/video/3dOrb.gif"
+                    alt="AI Market Copilot"
+                    className={styles.welcomeGlobeImage}
+                    width={isHorizontal ? 250 : 140}
+                    height={isHorizontal ? 250 : 140}
+                />
+            </div>
+
             <h2 className={styles.welcomeTitle}>
-                <span>{t('aiAssistant.welcomeTitlePre', 'Understand the Market.')}</span>
-                <br />
+                <span>{t('aiAssistant.welcomeTitlePre', 'Understand the Market.')}</span>{' '}
                 <span className={styles.typewriterText}>
                     {currentText}
                     <span className={styles.typewriterCursor} aria-hidden="true">|</span>
@@ -72,6 +84,14 @@ export default function WelcomeActionView({
                     'AI-powered market insights, chart analysis, and trading signals to help you make informed decisions.'
                 )}
             </p>
+
+            {/* Centered Chat Input in Starting Phase */}
+            {inputBar && (
+                <div className={styles.welcomeInputWrapper}>
+                    {inputBar}
+                </div>
+            )}
+
             <div className={`${styles.welcomeActionCards} ${isHorizontal ? styles.cardsHorizontalGrid : styles.cardsVerticalStack}`}>
                 {/* 1. Deep Technical Analysis */}
                 <button

@@ -177,19 +177,7 @@ $tz-spring-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .collapsedPromptCursor {
-    font-weight: 500;
-    font-size: 16px;
-    color: #18c98b;
-    margin-right: 4px;
-    margin-left: 0;
-    line-height: 1;
-    display: inline-block;
-    vertical-align: middle;
-    animation: tzBlink 1.1s infinite step-start;
-
-    [data-theme='light'] & {
-        color: #059669;
-    }
+    display: none !important;
 }
 
 @keyframes tzBlink {
