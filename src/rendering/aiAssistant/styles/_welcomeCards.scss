@@ -184,11 +184,11 @@
 
         .chatCard {
             background: #040605;
-            border-color: #2d2d34;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            border: none;
+            box-shadow: none;
 
             .chatHeader {
-                border-bottom-color: #2d2d34;
+                border-bottom: none;
 
                 .avatar {
                     background: #252529;
@@ -218,12 +218,12 @@
 
                 .welcomeContainer {
                     padding: 16px 12px 12px;
-                    max-width: 440px;
+                    max-width: 480px;
                     width: 100%;
                     margin: auto;
 
                     &.welcomeContainerWide {
-                        max-width: 960px;
+                        max-width: 860px;
                     }
 
                     @media (max-height: 580px) {
@@ -233,7 +233,7 @@
                     @include respond-to('tab') {
                         padding: 8px 10px 4px;
                         margin: 12px auto;
-                        max-width: 380px;
+                        max-width: 100%;
                     }
 
                     .welcomeHeroBadge {
@@ -321,13 +321,14 @@
                         flex-direction: column;
                         gap: 12px;
                         width: 100%;
-                        max-width: 440px;
+                        max-width: 340px;
+                        margin: 0 auto;
 
                         &.cardsHorizontalGrid {
                             display: grid;
                             grid-template-columns: repeat(3, minmax(0, 1fr));
                             gap: clamp(10px, 1.4vw, 16px);
-                            max-width: 960px;
+                            max-width: 790px;
                             width: 100%;
                             margin: 0 auto;
 
@@ -344,7 +345,7 @@
 
                         @include respond-to('tab') {
                             gap: 8px;
-                            max-width: 400px;
+                            max-width: 100%;
                         }
 
                         .welcomeActionCard {

@@ -1,4 +1,13 @@
 .aiAssistant.isDark {
+    .chatCard {
+        border: none !important;
+        box-shadow: none !important;
+
+        .chatHeader {
+            border-bottom: none !important;
+        }
+    }
+
     .visionSummaryCard {
         background: #000000;
         border-color: rgba(255, 255, 255, 0.12);
@@ -175,7 +184,7 @@
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     position: relative;
-    max-width: 170px;
+    max-width: 240px;
     min-width: 0;
     flex-shrink: 1;
 

@@ -6,25 +6,31 @@
         min-height: 0;
         gap: 12px;
 
+        .splitLayoutGrid.chartClosed & {
+            height: calc(100dvh - 112px);
+            min-height: calc(100dvh - 112px);
+            max-height: none;
+        }
+
         @include respond-to('lg') {
-            height: 580px;
-            min-height: 480px;
-            max-height: 85vh;
+            height: calc(100dvh - 112px);
+            min-height: 520px;
+            max-height: none;
             flex-shrink: 0;
             overscroll-behavior: contain;
             touch-action: pan-y;
         }
 
         @include respond-to('md') {
-            height: 520px;
-            min-height: 440px;
-            max-height: 80vh;
+            height: calc(100dvh - 100px);
+            min-height: 480px;
+            max-height: none;
         }
 
         @include respond-to('sm') {
-            height: 460px;
-            min-height: 380px;
-            max-height: 75vh;
+            height: calc(100dvh - 90px);
+            min-height: 440px;
+            max-height: none;
             gap: 10px;
         }
 
@@ -32,25 +38,26 @@
             flex: 1 1 0%;
             min-height: 0;
             background: #040605;
-            border: 1px solid rgba(24, 201, 139, 0.2);
+            border: none;
             border-radius: 14px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            box-shadow: none;
             touch-action: pan-y;
             overscroll-behavior: contain;
 
             .chatHeader {
                 display: flex;
                 align-items: center;
+                justify-content: flex-end;
                 gap: 10px;
                 padding: 0 16px;
                 height: 46px;
                 min-height: 46px;
                 max-height: 46px;
                 box-sizing: border-box;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                border-bottom: none;
                 flex-shrink: 0;
                 background: #040605;
 
@@ -126,40 +133,51 @@
                         display: inline-flex;
                         align-items: center;
                         justify-content: center;
-                        gap: 6px;
+                        gap: 0;
                         background: #18C98B;
                         color: #000000;
                         border: none;
                         border-radius: 8px;
-                        padding: 0 12px;
+                        width: 32px;
+                        min-width: 32px;
+                        padding: 0;
                         font-size: 12px;
                         font-weight: 700;
                         cursor: pointer;
                         white-space: nowrap;
-                        transition: all 0.2s ease;
+                        overflow: hidden;
+                        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
                         box-shadow: 0 2px 10px rgba(24, 201, 139, 0.35);
 
+                        span {
+                            max-width: 0;
+                            opacity: 0;
+                            overflow: hidden;
+                            white-space: nowrap;
+                            display: inline-block;
+                            transition: max-width 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+                            pointer-events: none;
+                        }
+
                         &:hover {
+                            width: auto;
+                            min-width: 32px;
+                            padding: 0 12px;
+                            gap: 6px;
                             background: #1cdf9a;
                             transform: translateY(-1px);
                             box-shadow: 0 4px 16px rgba(24, 201, 139, 0.5);
+
+                            span {
+                                max-width: 140px;
+                                opacity: 1;
+                                pointer-events: auto;
+                            }
                         }
 
                         svg {
                             flex-shrink: 0;
                             stroke: #000000;
-                        }
-
-                        @include respond-to('md') {
-                            width: 32px;
-                            min-width: 32px;
-                            max-width: 32px;
-                            padding: 0;
-                            gap: 0;
-
-                            span {
-                                display: none;
-                            }
                         }
                     }
 
@@ -171,24 +189,47 @@
                         display: inline-flex;
                         align-items: center;
                         justify-content: center;
-                        gap: 6px;
+                        gap: 0;
                         background: rgba(24, 201, 139, 0.08);
                         color: #18C98B;
                         border: 1px solid rgba(24, 201, 139, 0.4);
                         border-radius: 8px;
-                        padding: 0 12px;
+                        width: 32px;
+                        min-width: 32px;
+                        padding: 0;
                         font-size: 12px;
                         font-weight: 600;
                         cursor: pointer;
                         white-space: nowrap;
-                        transition: all 0.2s ease;
+                        overflow: hidden;
+                        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+                        span {
+                            max-width: 0;
+                            opacity: 0;
+                            overflow: hidden;
+                            white-space: nowrap;
+                            display: inline-block;
+                            transition: max-width 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+                            pointer-events: none;
+                        }
 
                         &:hover {
+                            width: auto;
+                            min-width: 32px;
+                            padding: 0 12px;
+                            gap: 6px;
                             background: rgba(24, 201, 139, 0.18);
                             color: #6EE7B7;
                             border-color: #18C98B;
                             transform: translateY(-1px);
                             box-shadow: 0 0 16px rgba(24, 201, 139, 0.25);
+
+                            span {
+                                max-width: 100px;
+                                opacity: 1;
+                                pointer-events: auto;
+                            }
                         }
 
                         &.chartHeaderBtnActive {
@@ -212,23 +253,6 @@
                             flex-shrink: 0;
                             stroke: currentColor;
                         }
-
-                        @include respond-to('md') {
-                            width: 32px;
-                            min-width: 32px;
-                            max-width: 32px;
-                            padding: 0;
-                            gap: 0;
-                            justify-content: center;
-
-                            span {
-                                display: none;
-                            }
-
-                            svg {
-                                margin: 0;
-                            }
-                        }
                     }
 
                     .historyHeaderBtn {
@@ -239,47 +263,53 @@
                         display: inline-flex;
                         align-items: center;
                         justify-content: center;
-                        gap: 6px;
+                        gap: 0;
                         background: rgba(24, 201, 139, 0.08);
                         color: #18C98B;
                         border: 1px solid rgba(24, 201, 139, 0.4);
                         border-radius: 8px;
-                        padding: 0 12px;
+                        width: 32px;
+                        min-width: 32px;
+                        padding: 0 !important;
                         font-size: 12px;
                         font-weight: 600;
                         cursor: pointer;
                         white-space: nowrap;
-                        transition: all 0.2s ease;
+                        overflow: hidden;
+                        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+                        span {
+                            max-width: 0;
+                            opacity: 0;
+                            overflow: hidden;
+                            white-space: nowrap;
+                            display: inline-block;
+                            transition: max-width 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+                            pointer-events: none;
+                        }
 
                         &:hover {
+                            width: auto;
+                            min-width: 32px;
+                            padding: 0 12px !important;
+                            gap: 6px;
                             background: rgba(24, 201, 139, 0.18);
                             color: #6EE7B7;
                             border-color: #18C98B;
                             transform: translateY(-1px);
                             box-shadow: 0 0 16px rgba(24, 201, 139, 0.25);
+
+                            span {
+                                max-width: 100px;
+                                opacity: 1;
+                                pointer-events: auto;
+                            }
                         }
 
                         svg {
                             flex-shrink: 0;
                             color: #18C98B;
                             stroke: currentColor;
-                        }
-
-                        @include respond-to('md') {
-                            width: 32px;
-                            min-width: 32px;
-                            max-width: 32px;
-                            padding: 0;
-                            gap: 0;
-                            justify-content: center;
-
-                            span {
-                                display: none;
-                            }
-
-                            svg {
-                                margin: 0;
-                            }
                         }
                     }
 
@@ -324,7 +354,7 @@
             .chatBody {
                 flex: 1 1 0%;
                 min-height: 0;
-                padding: 20px;
+                padding: 16px 20px;
                 overflow-y: auto;
                 overscroll-behavior: contain;
                 touch-action: pan-y;
@@ -332,6 +362,18 @@
                 display: flex;
                 flex-direction: column;
                 gap: 20px;
+
+                &.chatBodyWelcome {
+                    overflow-y: hidden;
+                    scrollbar-width: none;
+                    -ms-overflow-style: none;
+
+                    &::-webkit-scrollbar {
+                        display: none;
+                        width: 0;
+                        height: 0;
+                    }
+                }
 
                 @include respond-to('md') {
                     padding: 16px;
@@ -383,13 +425,14 @@
                     align-items: center;
                     justify-content: center;
                     text-align: center;
-                    padding: 16px 12px 12px;
-                    max-width: 440px;
+                    padding: 6px 12px 10px;
+                    max-width: 480px;
                     width: 100%;
-                    margin: auto;
+                    margin: 0 auto;
+                    min-height: 100%;
 
                     &.welcomeContainerWide {
-                        max-width: 960px;
+                        max-width: 860px;
                     }
 
                     @media (max-height: 580px) {
@@ -399,7 +442,7 @@
                     @include respond-to('tab') {
                         padding: 8px 10px 4px;
                         margin: 12px auto;
-                        max-width: 380px;
+                        max-width: 100%;
                     }
 
                     .welcomeHeroBadge {
@@ -464,13 +507,14 @@
                         flex-direction: column;
                         gap: 12px;
                         width: 100%;
-                        max-width: 440px;
+                        max-width: 340px;
+                        margin: 0 auto;
 
                         &.cardsHorizontalGrid {
                             display: grid;
                             grid-template-columns: repeat(3, minmax(0, 1fr));
                             gap: clamp(10px, 1.4vw, 16px);
-                            max-width: 960px;
+                            max-width: 790px;
                             width: 100%;
                             margin: 0 auto;
 
@@ -487,7 +531,7 @@
 
                         @include respond-to('tab') {
                             gap: 8px;
-                            max-width: 400px;
+                            max-width: 100%;
                         }
 
                         .welcomeActionCard {
@@ -511,14 +555,14 @@
                                 flex-direction: column;
                                 align-items: flex-start;
                                 justify-content: space-between;
-                                padding: clamp(14px, 1.8vw, 22px) clamp(12px, 1.6vw, 20px);
+                                padding: clamp(12px, 1.4vw, 18px) clamp(12px, 1.5vw, 18px);
                                 border-radius: 16px;
                                 background: rgba(18, 22, 28, 0.30);
                                 border: 1px solid rgba(255, 255, 255, 0.07);
                                 backdrop-filter: blur(16px);
                                 -webkit-backdrop-filter: blur(16px);
                                 box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-                                min-height: clamp(130px, 14vw, 155px);
+                                min-height: clamp(110px, 12vw, 138px);
                                 text-align: left;
                                 opacity: 1;
                                 transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);

@@ -50,7 +50,8 @@ const ChatMessageList = React.memo(function ChatMessageList({
     handleOptionClick,
     handleFollowUpClick,
     handleRetryMessage,
-    showChart = false
+    showChart = false,
+    inputBar = null
 }) {
     const [selectedModalError, setSelectedModalError] = React.useState(null);
     const [messageTranslations, setMessageTranslations] = React.useState({});
@@ -120,7 +121,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
     return (
         <div 
-            className={styles.chatBody}
+            className={`${styles.chatBody} ${chatMessages.length === 0 && !isLoadingChat ? styles.chatBodyWelcome : ''}`}
             data-lenis-prevent
             onWheel={(e) => e.stopPropagation()}
         >
@@ -132,6 +133,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                     handleUploadDeviceClick={handleUploadDeviceClick}
                     handleMacroNewsClick={handleMacroNewsClick}
                     showChart={showChart}
+                    inputBar={inputBar}
                 />
             ) : (
                 chatMessages.map((msg, index) => {
