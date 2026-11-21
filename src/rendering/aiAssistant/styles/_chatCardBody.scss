@@ -37,13 +37,13 @@
         .chatCard {
             flex: 1 1 0%;
             min-height: 0;
-            background: #040605;
-            border: none;
-            border-radius: 14px;
+            background: transparent;
+            border: none !important;
+            border-radius: 0;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: none;
+            box-shadow: none !important;
             touch-action: pan-y;
             overscroll-behavior: contain;
 
@@ -57,9 +57,9 @@
                 min-height: 46px;
                 max-height: 46px;
                 box-sizing: border-box;
-                border-bottom: none;
+                border-bottom: none !important;
                 flex-shrink: 0;
-                background: #040605;
+                background: transparent !important;
 
                 @include respond-to('md') {
                     padding: 0 12px;
@@ -426,7 +426,7 @@
                     justify-content: center;
                     text-align: center;
                     padding: 6px 12px 10px;
-                    max-width: 480px;
+                    max-width: 680px;
                     width: 100%;
                     margin: 0 auto;
                     min-height: 100%;

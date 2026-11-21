@@ -183,12 +183,13 @@
         }
 
         .chatCard {
-            background: #040605;
-            border: none;
-            box-shadow: none;
+            background: transparent;
+            border: none !important;
+            box-shadow: none !important;
 
             .chatHeader {
-                border-bottom: none;
+                border-bottom: none !important;
+                background: transparent !important;
 
                 .avatar {
                     background: #252529;
@@ -218,7 +219,7 @@
 
                 .welcomeContainer {
                     padding: 16px 12px 12px;
-                    max-width: 480px;
+                    max-width: 680px;
                     width: 100%;
                     margin: auto;
 
