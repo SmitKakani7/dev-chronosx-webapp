@@ -39,13 +39,18 @@
     flex-wrap: wrap;
     justify-content: center;
 
-    svg { color: #059669; }
+    svg {
+        color: #059669;
+    }
 
     :global(.dark) & {
         background: rgba(0, 255, 136, 0.1);
         border-color: rgba(0, 255, 136, 0.25);
         color: #00FF88;
-        svg { color: #00FF88; }
+
+        svg {
+            color: #00FF88;
+        }
     }
 }
 
@@ -63,7 +68,10 @@
 
     :global(.dark) & {
         color: #E2E8F0;
-        strong { color: #00FF88; }
+
+        strong {
+            color: #00FF88;
+        }
     }
 }
 
@@ -143,7 +151,7 @@
     width: 100%;
     text-align: center;
 
-    & > div {
+    &>div {
         text-align: left;
     }
 }
@@ -175,22 +183,112 @@
     }
 }
 
+.alreadyConnectedBanner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ECFDF5;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 14px;
+    padding: 12px 16px;
+    text-align: left;
+    box-sizing: border-box;
+
+    :global(.dark) & {
+        background: rgba(0, 255, 136, 0.08);
+        border-color: rgba(0, 255, 136, 0.28);
+    }
+}
+
+.connectedIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.15);
+    color: #059669;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    :global(.dark) & {
+        background: rgba(0, 255, 136, 0.2);
+        color: #00FF88;
+    }
+}
+
+.connectedText {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.connectedTitle {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #065F46;
+    letter-spacing: -0.01em;
+
+    :global(.dark) & {
+        color: #00FF88;
+    }
+}
+
+.connectedSubtitle {
+    font-size: 12px;
+    color: #047857;
+    font-weight: 500;
+    line-height: 1.4;
+
+    :global(.dark) & {
+        color: rgba(255, 255, 255, 0.75);
+    }
+}
+
 @keyframes pulse {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 @keyframes slideUp {
-    from { opacity: 0; transform: translateY(24px) scale(0.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }

@@ -227,14 +227,7 @@
     }
 }
 
-.liveDot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #10B981;
-
-    :global(.dark) & { background: #00FF88; }
-}
+@import './_brokerSelection.scss';
 
 .content {
     display: flex;

@@ -116,12 +116,14 @@ const layout = ({ children }) => {
     const [isCollapsed, setIsCollapsed] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
     const [showCreditsModal, setShowCreditsModal] = useState(false);
+    const [selectedModalBroker, setSelectedModalBroker] = useState(null);
     const [showRiskModal, setShowRiskModal] = useState(false);
     const [userId, setUserId] = useState('');
     const [isTabAllowed, setIsTabAllowed] = useState(true);
     const [showPhoneVerifyModal, setShowPhoneVerifyModal] = useState(false);
     const [userPhoneNumber, setUserPhoneNumber] = useState('');
     const latestCreditsRef = useRef(null);
+    const dismissedTabRef = useRef(null);
 
     // Real-time WebSocket notifications for broker verification & credit updates
     useBrokerNotifications(userId);
@@ -213,6 +215,11 @@ const layout = ({ children }) => {
         return /(^|\/)brokers?(\/|$)/.test(clean);
     };
 
+    const handleCloseCreditsModal = () => {
+        setShowCreditsModal(false);
+        dismissedTabRef.current = pathname;
+    };
+
     const checkAndShowModalIfZero = (currentCredits, explicitPath = null) => {
         if (currentCredits !== undefined && currentCredits !== null && currentCredits !== '') {
             const numericCredits = Number(currentCredits);
@@ -220,6 +227,8 @@ const layout = ({ children }) => {
             latestCreditsRef.current = numericCredits;
             const activePath = explicitPath || (typeof window !== 'undefined' ? window.location.pathname : pathname);
             if (numericCredits < LOW_CREDITS_THRESHOLD && !isOnBrokerRoute(activePath)) {
+                // If user dismissed modal on this specific tab, do not re-show and irritate them
+                if (dismissedTabRef.current === activePath) return;
                 setShowCreditsModal(true);
             } else {
                 setShowCreditsModal(false);
@@ -228,10 +237,17 @@ const layout = ({ children }) => {
     };
 
     useEffect(() => {
+        // Reset dismissed record when navigating to another tab/route so it can trigger there
+        if (dismissedTabRef.current && dismissedTabRef.current !== pathname) {
+            dismissedTabRef.current = null;
+        }
+
         if (isOnBrokerRoute(pathname)) {
             setShowCreditsModal(false);
         } else if (latestCreditsRef.current !== null && latestCreditsRef.current < LOW_CREDITS_THRESHOLD) {
-            setShowCreditsModal(true);
+            if (dismissedTabRef.current !== pathname) {
+                setShowCreditsModal(true);
+            }
         }
     }, [pathname]);
 
@@ -392,9 +408,11 @@ const layout = ({ children }) => {
             checkAndShowModalIfZero(currentCredits);
         };
 
-        const onOpenCreditsModal = () => {
+        const onOpenCreditsModal = (e) => {
             const activePath = typeof window !== 'undefined' ? window.location.pathname : pathname;
             if (!isOnBrokerRoute(activePath)) {
+                dismissedTabRef.current = null;
+                setSelectedModalBroker(e?.detail?.broker || null);
                 setShowCreditsModal(true);
             }
         };
@@ -508,9 +526,14 @@ const layout = ({ children }) => {
 
                     {showCreditsModal && (
                         <NeweraCreditsModal
-                            onClose={() => setShowCreditsModal(false)}
+                            broker={selectedModalBroker}
+                            onClose={() => {
+                                handleCloseCreditsModal();
+                                setSelectedModalBroker(null);
+                            }}
                             onSuccess={(creditsVal) => {
-                                setShowCreditsModal(false);
+                                handleCloseCreditsModal();
+                                setSelectedModalBroker(null);
                                 if (creditsVal !== undefined && creditsVal !== null) {
                                     notifyCreditsUpdated(creditsVal);
                                 }
