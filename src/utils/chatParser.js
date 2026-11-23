@@ -150,4 +150,68 @@ export function parseChatMessage(rawText, fullReport) {
   return result;
 }
 
+/**
+ * Resolves the creation/message timestamp across both legacy and new chat history formats:
+ * - Legacy format: items inside `messages` or `chats` array with `time` or `created_at`
+ * - New format: root `time`, `created_at`, or `response.time` / `response.created_at`
+ *
+ * @param {object} item
+ * @returns {string|null}
+ */
+export function getHistoryItemTime(item) {
+  if (!item) return null;
+  if (item.time) return String(item.time);
+  if (item.created_at) return String(item.created_at);
+  if (item.response?.time) return String(item.response.time);
+  if (item.response?.created_at) return String(item.response.created_at);
+
+  if (Array.isArray(item.messages) && item.messages.length > 0) {
+    const lastMsg = item.messages[item.messages.length - 1];
+    if (lastMsg?.time) return String(lastMsg.time);
+    if (lastMsg?.created_at) return String(lastMsg.created_at);
+    const firstMsg = item.messages[0];
+    if (firstMsg?.time) return String(firstMsg.time);
+    if (firstMsg?.created_at) return String(firstMsg.created_at);
+  }
+
+  if (Array.isArray(item.chats) && item.chats.length > 0) {
+    const lastChat = item.chats[item.chats.length - 1];
+    if (lastChat?.time) return String(lastChat.time);
+    if (lastChat?.created_at) return String(lastChat.created_at);
+    const firstChat = item.chats[0];
+    if (firstChat?.time) return String(firstChat.time);
+    if (firstChat?.created_at) return String(firstChat.created_at);
+  }
+
+  return item.timestamp || item.createdAt || item.date || item.updated_at || null;
+}
+
+/**
+ * Formats an ISO or date-like string into a clean, human-readable timestamp (e.g. "Nov 23, 06:05 AM" or "06:05 AM")
+ *
+ * @param {string|number|Date} dateStr
+ * @param {object} [options]
+ * @returns {string}
+ */
+export function formatHistoryTimestamp(dateStr, options = {}) {
+  if (!dateStr) return '';
+  try {
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return '';
+    const now = new Date();
+    const isToday = d.toDateString() === now.toDateString();
+    if (options.timeOnly || isToday) {
+      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    return d.toLocaleDateString([], {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  } catch (_) {
+    return '';
+  }
+}
+
 export default parseChatMessage;

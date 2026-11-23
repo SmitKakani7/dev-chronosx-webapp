@@ -6,6 +6,7 @@ import Modal from '@/rendering/tradeSnap/Modal';
 import Loader from '@/components/loader';
 import RemoveIcon from '@/icons/removeIcon';
 import { getBidiProps } from '@/lib/bidi';
+import { getHistoryItemTime, formatHistoryTimestamp } from '@/utils/chatParser';
 import styles from '../aiAssistant.module.scss';
 
 export default function AssistantModals({
@@ -42,6 +43,8 @@ export default function AssistantModals({
                             chatHistory.map((item, index) => {
                                 const sessionId = item?.session_id || item?.sessionId || item?.conversation_id || item?.id || item?.history_id || item?._id;
                                 const isSelected = selectedChat === item || (currentConversationId && sessionId && String(currentConversationId) === String(sessionId));
+                                const rawTime = getHistoryItemTime(item);
+                                const formattedTime = formatHistoryTimestamp(rawTime);
                                 return (
                                     <div
                                         className={`${styles.messageBox} ${isSelected ? styles.selectedBox : ''}`}
@@ -49,9 +52,16 @@ export default function AssistantModals({
                                         onClick={() => handleSelectChat(item)}
                                         data-session-id={sessionId || undefined}
                                     >
-                                        <p {...getBidiProps(getQuestionText(item), styles.truncate)}>
-                                            {getQuestionText(item)}
-                                        </p>
+                                        <div style={{ minWidth: 0, flex: 1 }}>
+                                            <p {...getBidiProps(getQuestionText(item), styles.truncate)}>
+                                                {getQuestionText(item)}
+                                            </p>
+                                            {formattedTime && (
+                                                <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', marginTop: '3px' }}>
+                                                    {formattedTime}
+                                                </span>
+                                            )}
+                                        </div>
                                         <div
                                             className={styles.icon}
                                             onClick={(e) => openDeleteConfirm(e, 'chat', index, item)}

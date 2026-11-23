@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 /**
  * AutoDeployRefresher
@@ -12,7 +12,6 @@ import { useEffect, useRef, useState } from 'react';
 export default function AutoDeployRefresher() {
     const initialVersionRef = useRef(null);
     const isReloadingRef = useRef(false);
-    const [updatingNotice, setUpdatingNotice] = useState(false);
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
@@ -24,7 +23,6 @@ export default function AutoDeployRefresher() {
         const performHardReload = (reason = '') => {
             if (isReloadingRef.current) return;
             isReloadingRef.current = true;
-            setUpdatingNotice(true);
 
             console.log(`[AutoDeploy] ${reason} -> refreshing to latest deployment...`);
 
@@ -49,10 +47,10 @@ export default function AutoDeployRefresher() {
                 } catch (_) {}
             }
 
-            // Brief delay to allow notice to render, then hard reload
+            // Hard reload after brief async cache cleanup
             setTimeout(() => {
                 window.location.reload();
-            }, 800);
+            }, 300);
         };
 
         const checkDeploymentVersion = async () => {
@@ -138,43 +136,5 @@ export default function AutoDeployRefresher() {
         };
     }, []);
 
-    if (!updatingNotice) return null;
-
-    return (
-        <div
-            style={{
-                position: 'fixed',
-                top: '20px',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                zIndex: 999999,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                padding: '12px 24px',
-                background: 'rgba(8, 20, 15, 0.92)',
-                backdropFilter: 'blur(16px)',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                borderRadius: '999px',
-                boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(16, 185, 129, 0.25)',
-                color: '#fff',
-                fontSize: '13px',
-                fontWeight: 600,
-                letterSpacing: '0.02em',
-                pointerEvents: 'none',
-                animation: 'pulse 1.5s infinite',
-            }}
-        >
-            <span
-                style={{
-                    width: '8px',
-                    height: '8px',
-                    borderRadius: '50%',
-                    backgroundColor: '#10B981',
-                    boxShadow: '0 0 10px #10B981',
-                }}
-            />
-            <span>New version deployed. Refreshing to latest build...</span>
-        </div>
-    );
+    return null;
 }

@@ -11,10 +11,10 @@ export default function PatternsKeyLevelsCard({ patternsDetected, activeLang = '
 
     const supportLevels = (patternsDetected?.support_levels && patternsDetected.support_levels.length > 0)
         ? patternsDetected.support_levels
-        : ['4276.00'];
+        : ['—'];
     const resistanceLevels = (patternsDetected?.resistance_levels && patternsDetected.resistance_levels.length > 0)
         ? patternsDetected.resistance_levels
-        : ['4286.00'];
+        : ['—'];
     const chartPatterns = (patternsDetected?.chart_patterns && patternsDetected.chart_patterns.length > 0)
         ? patternsDetected.chart_patterns
         : [

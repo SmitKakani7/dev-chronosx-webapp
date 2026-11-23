@@ -10,6 +10,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
 import { ATR } from 'technicalindicators';
 import { normalizeWidgetTags, normalizeFiguresAndTables } from '@/utils/translateHelpers';
+import { normalizeAiMarkdown } from '@/utils/markdownNormalizer';
 
 const Chart = dynamic(() => import('react-apexcharts'), { ssr: false });
 
@@ -435,8 +436,11 @@ export function normalizeMarkdownParagraphs(text = '') {
         let line = rawLines[i];
         const trimmed = line.trim();
 
-        // If markdown table row or separator, preserve as is
+        // If markdown table row or separator, preserve as is (and keep table rows contiguous)
         if ((trimmed.startsWith('|') && trimmed.endsWith('|')) || /^\|?[\s\-–—:]+(\|[\s\-–—:]+)+\|?$/.test(trimmed)) {
+            while (processedLines.length > 0 && processedLines[processedLines.length - 1].trim() === '' && processedLines[processedLines.length - 2]?.trim().startsWith('|')) {
+                processedLines.pop();
+            }
             processedLines.push(line);
             continue;
         }
@@ -494,9 +498,11 @@ export function normalizeMarkdownParagraphs(text = '') {
         }
     }
 
-    return processedLines.join('\n')
-        .replace(/([^\n])\n(- |\d+\. )/g, '$1\n\n$2')
-        .replace(/\n{3,}/g, '\n\n');
+    return normalizeAiMarkdown(
+        processedLines.join('\n')
+            .replace(/([^\n])\n(- |\d+\. )/g, '$1\n\n$2')
+            .replace(/\n{3,}/g, '\n\n')
+    );
 }
 
 // ─── Helper: Adapt Embedded HTML & Inline Styles for Light Theme ──────────────

@@ -80,6 +80,7 @@
         .titleLine1 {
             display: block;
             margin-bottom: 8px;
+            text-transform: none;
         }
 
         .titleLine2 {
@@ -88,13 +89,21 @@
             justify-content: center;
             gap: 14px;
             flex-wrap: wrap;
+            text-transform: none;
+
+            .animatedTextWrapper {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 1.2em;
+            }
 
             .gradientText {
                 color: #18c98b;
                 background: #18c98b;
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
-                display: inline;
+                display: inline-block;
             }
         }
 

@@ -213,7 +213,6 @@ export default function StudioComposerCard({
                 >
                     <div className={styles.collapsedContent}>
                         <SparklesMiniIcon size={15} color="#18C98B" />
-                        <span className={styles.collapsedPromptCursor}>|</span>
                         <span className={styles.collapsedText}>{placeholder}</span>
                     </div>
                 </button>

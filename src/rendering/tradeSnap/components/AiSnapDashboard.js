@@ -67,40 +67,41 @@ export default function AiSnapDashboard({ analysisData, rawData, translation, ac
     const rawDecision = analysis.trade_decision || {};
     const rawAct = String(rawDecision.action || analysis.trade_call || rawPayload.trade_call || 'NO_TRADE').toUpperCase();
     const isNoTradeDecision = !rawAct.includes('BUY') && !rawAct.includes('SELL');
+    const noTradeText = getTradeSnapText('No Trade', currentLang);
 
     const tradeDecision = {
         action: rawAct,
         signal_type: rawDecision.signal_type || analysis.trade_call || rawPayload.trade_call || 'NO_TRADE',
         conviction: rawDecision.conviction || analysis.confidence || rawPayload.confidence || '75%',
         entry_zone: {
-            entry_price: isNoTradeDecision ? '—' : getTradeSnapText(rawDecision.entry_zone?.entry_price || rawDecision.entry_zone || analysis.entry || rawPayload.entry || '—', currentLang),
-            execution_type: getTradeSnapText(rawDecision.entry_zone?.execution_type || (isNoTradeDecision ? 'WAIT / HOLD ⏸️ — Awaiting Directional Confirmation' : 'Vision AI & Technical Confluence'), currentLang)
+            entry_price: isNoTradeDecision ? noTradeText : getTradeSnapText(rawDecision.entry_zone?.entry_price ?? (typeof rawDecision.entry_zone !== 'object' ? rawDecision.entry_zone : null) ?? analysis.entry ?? rawPayload.entry ?? '—', currentLang),
+            execution_type: getTradeSnapText(rawDecision.entry_zone?.execution_type || (isNoTradeDecision ? 'WAIT / HOLD  — Awaiting Directional Confirmation' : 'Vision AI & Technical Confluence'), currentLang)
         },
         stop_loss: {
-            price: isNoTradeDecision ? '—' : (rawDecision.stop_loss?.price || rawDecision.stop_loss || analysis.stop_loss || rawPayload.stop_loss || '—'),
+            price: isNoTradeDecision ? noTradeText : (rawDecision.stop_loss?.price ?? (typeof rawDecision.stop_loss !== 'object' ? rawDecision.stop_loss : null) ?? analysis.stop_loss ?? rawPayload.stop_loss ?? '—'),
             invalidation_reason: getTradeSnapText(rawDecision.stop_loss?.invalidation_reason || rawDecision.stop_loss?.reason || (isNoTradeDecision ? 'No active stop loss — market is consolidating / awaiting breakout confirmation' : 'Structure protection level'), currentLang)
         },
-        take_profit_targets: isNoTradeDecision ? { tp1: '—', tp2: '—', tp3: '—' } : (rawDecision.take_profit_targets || analysis.targets || rawPayload.targets || {
+        take_profit_targets: isNoTradeDecision ? { tp1: noTradeText, tp2: noTradeText, tp3: noTradeText } : (rawDecision.take_profit_targets || analysis.targets || rawPayload.targets || {
             tp1: '—',
             tp2: '—',
             tp3: '—'
         }),
-        risk_reward_ratio: isNoTradeDecision ? '—' : (rawDecision.risk_reward_ratio || analysis.risk_reward || rawPayload.risk_reward || '—'),
+        risk_reward_ratio: isNoTradeDecision ? noTradeText : (rawDecision.risk_reward_ratio || analysis.risk_reward || rawPayload.risk_reward || '—'),
         rationale: (translation?.isTranslated && translation?.text) ? translation.text : getTradeSnapText(rawDecision.rationale || analysis.rationale || rawPayload.rationale || '', currentLang)
     };
 
     const liveIndicators = analysis.live_indicators || rawPayload.live_indicators;
-    
-    const rawPatternsList = analysis.patterns_detected?.chart_patterns 
-        || analysis.chart_patterns 
-        || analysis.patterns 
-        || rawPayload.chart_patterns 
-        || rawPayload.patterns 
+
+    const rawPatternsList = analysis.patterns_detected?.chart_patterns
+        || analysis.chart_patterns
+        || analysis.patterns
+        || rawPayload.chart_patterns
+        || rawPayload.patterns
         || (analysis.pattern ? [{ name: analysis.pattern, confidence: parseInt(analysis.confidence || 65, 10) }] : [])
         || (rawPayload.pattern ? [{ name: rawPayload.pattern, confidence: parseInt(rawPayload.confidence || 65, 10) }] : []);
 
-    const defaultPatterns = Array.isArray(rawPatternsList) && rawPatternsList.length > 0 
-        ? rawPatternsList 
+    const defaultPatterns = Array.isArray(rawPatternsList) && rawPatternsList.length > 0
+        ? rawPatternsList
         : [
             {
                 name: (() => { const _c = (analysis.trade_call || rawPayload.trade_call || 'NO_TRADE').toUpperCase(); return _c.includes('BUY') ? "Bull Flag / Accumulation Breakout" : _c.includes('SELL') ? "Bearish Channel / Distribution Breakdown" : "Sideways Consolidation / Range-Bound Market"; })(),
@@ -108,13 +109,20 @@ export default function AiSnapDashboard({ analysisData, rawData, translation, ac
             }
         ];
 
+    const defaultSup = currentPrice && !isNaN(parseFloat(currentPrice))
+        ? (parseFloat(currentPrice) * 0.995).toFixed(parseFloat(currentPrice) > 50 ? 2 : 4)
+        : '—';
+    const defaultRes = currentPrice && !isNaN(parseFloat(currentPrice))
+        ? (parseFloat(currentPrice) * 1.005).toFixed(parseFloat(currentPrice) > 50 ? 2 : 4)
+        : '—';
+
     const patternsDetected = {
         support_levels: (analysis.patterns_detected?.support_levels && analysis.patterns_detected.support_levels.length > 0)
             ? analysis.patterns_detected.support_levels
-            : [(analysis.Support_price || rawPayload.Support_price || '4276.00')],
+            : [(analysis.Support_price || rawPayload.Support_price || defaultSup)],
         resistance_levels: (analysis.patterns_detected?.resistance_levels && analysis.patterns_detected.resistance_levels.length > 0)
             ? analysis.patterns_detected.resistance_levels
-            : [(analysis.Resistance_price || rawPayload.Resistance_price || '4286.00')],
+            : [(analysis.Resistance_price || rawPayload.Resistance_price || defaultRes)],
         chart_patterns: defaultPatterns
     };
 

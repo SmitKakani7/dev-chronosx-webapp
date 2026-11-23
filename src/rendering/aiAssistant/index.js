@@ -12,6 +12,7 @@ import ChatInputBar from './components/ChatInputBar';
 import AssistantModals from './components/AssistantModals';
 import { useAiAssistantStore } from '@/context/toolState';
 import { extractChatId } from '@/context/toolState/useAiAssistantStore';
+import { getHistoryItemTime } from '@/utils/chatParser';
 
 const Logo = '/assets/logo/smallLogo.png';
 
@@ -382,7 +383,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                 let minDiff = 300000;
                 let closest = null;
                 chatHistory.forEach((it) => {
-                    const itTime = new Date(it.created_at || it.createdAt || it.timestamp || it.date).getTime();
+                    const rawTime = getHistoryItemTime(it) || it.created_at || it.createdAt || it.timestamp || it.date;
+                    const itTime = new Date(rawTime).getTime();
                     if (!isNaN(itTime)) {
                         const diff = Math.abs(t1 - itTime);
                         if (diff < minDiff) {
@@ -496,6 +498,41 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
 
     const getQuestionText = (item) => item.title || item.name || item.first_question || item.question || item.message || item.input_data || 'Untitled Conversation';
 
+    const chatInputBarElement = (
+        <ChatInputBar
+            textareaRef={textareaRef}
+            chatInput={chatInput}
+            setChatInput={setChatInput}
+            handleSendChatMessage={handleSendChatMessage}
+            handlePaste={handlePaste}
+            handleDrop={handleDrop}
+            pendingRequest={pendingRequest}
+            queuedCount={queuedCount}
+            activeAnalysisMode={activeAnalysisMode}
+            setActiveAnalysisMode={setActiveAnalysisMode}
+            selectedPair={selectedPair}
+            setSelectedPair={setSelectedPair}
+            selectedTimeframe={selectedTimeframe}
+            setSelectedTimeframe={setSelectedTimeframe}
+            attachmentDraft={attachmentDraft}
+            setAttachmentDraft={setAttachmentDraft}
+            setPreviewAttachment={setPreviewAttachment}
+            fileInputRef={fileInputRef}
+            handleFileSelect={handleFileSelect}
+            attachDropdownRef={attachDropdownRef}
+            attachDropdownOpen={attachDropdownOpen}
+            setAttachDropdownOpen={setAttachDropdownOpen}
+            dropdownRef={dropdownRef}
+            dropdownOpen={dropdownOpen}
+            setDropdownOpen={setDropdownOpen}
+            handleGenerateFromImageClick={handleGenerateFromImageClick}
+            handleDeepAnalysisClick={handleDeepAnalysisClick}
+            handleMacroNewsClick={handleMacroNewsClick}
+            isDark={isDark}
+            t={t}
+        />
+    );
+
     return (
         <div className={`${styles.aiAssistant} ${isDark ? styles.isDark : styles.isLight}`}>
             <div
@@ -511,10 +548,6 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                 <div className={styles.chatSingleBody}>
                     <div className={styles.chatCard}>
                         <div className={`${styles.chatHeader} ${chatWidthPercent <= 42 && showChart ? styles.compactHeader : ''}`}>
-                            <div className={styles.headerInfo}>
-                                <h3>{t('aiAssistant.copilotTitle', 'ChronosX Copilot')}</h3>
-                                <span>{t('aiAssistant.activePair', 'Active Pair')}: {selectedPair}</span>
-                            </div>
                             <div className={styles.headerAction}>
                                 <button
                                     type="button"
@@ -566,42 +599,13 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             handleOptionClick={handleOptionClick}
                             handleFollowUpClick={handleFollowUpClick}
                             handleRetryMessage={handleRetryMessage}
+                            showChart={showChart}
+                            inputBar={chatInputBarElement}
                         />
                     </div>
 
-                    {/* Chat input box */}
-                    <ChatInputBar
-                        textareaRef={textareaRef}
-                        chatInput={chatInput}
-                        setChatInput={setChatInput}
-                        handleSendChatMessage={handleSendChatMessage}
-                        handlePaste={handlePaste}
-                        handleDrop={handleDrop}
-                        pendingRequest={pendingRequest}
-                        queuedCount={queuedCount}
-                        activeAnalysisMode={activeAnalysisMode}
-                        setActiveAnalysisMode={setActiveAnalysisMode}
-                        selectedPair={selectedPair}
-                        setSelectedPair={setSelectedPair}
-                        selectedTimeframe={selectedTimeframe}
-                        setSelectedTimeframe={setSelectedTimeframe}
-                        attachmentDraft={attachmentDraft}
-                        setAttachmentDraft={setAttachmentDraft}
-                        setPreviewAttachment={setPreviewAttachment}
-                        fileInputRef={fileInputRef}
-                        handleFileSelect={handleFileSelect}
-                        attachDropdownRef={attachDropdownRef}
-                        attachDropdownOpen={attachDropdownOpen}
-                        setAttachDropdownOpen={setAttachDropdownOpen}
-                        dropdownRef={dropdownRef}
-                        dropdownOpen={dropdownOpen}
-                        setDropdownOpen={setDropdownOpen}
-                        handleGenerateFromImageClick={handleGenerateFromImageClick}
-                        handleDeepAnalysisClick={handleDeepAnalysisClick}
-                        handleMacroNewsClick={handleMacroNewsClick}
-                        isDark={isDark}
-                        t={t}
-                    />
+                    {/* Chat input box at bottom (only when active conversation has messages or loading) */}
+                    {(chatMessages.length > 0 || isLoadingChat) && chatInputBarElement}
                 </div>
 
                 {/* Resizable Splitter Line Handle */}

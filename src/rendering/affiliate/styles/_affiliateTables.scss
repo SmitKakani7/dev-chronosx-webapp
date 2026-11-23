@@ -18,7 +18,7 @@ $danger: #F87171;
 
         &:hover {
             transform: translateY(-2px);
-            border-color: rgba(24, 201, 139, 0.5) !important;
+            border-color: rgba(24, 201, 139, 0.5);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
     }
@@ -60,6 +60,10 @@ $danger: #F87171;
                     margin: 0;
                     font-family: "Euclid-Bold", sans-serif;
                     letter-spacing: -0.2px;
+
+                    [data-theme='light'] &, :global(html.light) &, :global([data-theme='light']) &, :global(.light) &, :global(.isLight) & {
+                        color: #0F172A !important;
+                    }
                 }
 
                 p {
@@ -67,6 +71,10 @@ $danger: #F87171;
                     font-size: 12.8px;
                     margin: 0;
                     line-height: 1.45;
+
+                    [data-theme='light'] &, :global(html.light) &, :global([data-theme='light']) &, :global(.light) &, :global(.isLight) & {
+                        color: #475569 !important;
+                    }
                 }
             }
 
@@ -117,6 +125,13 @@ $danger: #F87171;
                         font-weight: 700;
                     }
 
+                    [data-theme='light'] &, :global(html.light) &, :global([data-theme='light']) &, :global(.light) &, :global(.isLight) & {
+                        background: #F1F5F9 !important;
+                        border-color: #CBD5E1 !important;
+                        color: #475569 !important;
+                        strong { color: #0F172A !important; }
+                    }
+
                     &.chipSuccess {
                         background: rgba(24, 201, 139, 0.1);
                         border-color: rgba(24, 201, 139, 0.28);
@@ -124,6 +139,13 @@ $danger: #F87171;
 
                         strong {
                             color: #18C98B;
+                        }
+
+                        [data-theme='light'] &, :global(html.light) &, :global([data-theme='light']) &, :global(.light) &, :global(.isLight) & {
+                            background: rgba(16, 185, 129, 0.1) !important;
+                            border-color: rgba(16, 185, 129, 0.3) !important;
+                            color: #047857 !important;
+                            strong { color: #047857 !important; }
                         }
                     }
 
@@ -134,6 +156,13 @@ $danger: #F87171;
 
                         strong {
                             color: #93C5FD;
+                        }
+
+                        [data-theme='light'] &, :global(html.light) &, :global([data-theme='light']) &, :global(.light) &, :global(.isLight) & {
+                            background: rgba(59, 130, 246, 0.1) !important;
+                            border-color: rgba(59, 130, 246, 0.3) !important;
+                            color: #2563EB !important;
+                            strong { color: #1D4ED8 !important; }
                         }
                     }
                 }

@@ -559,12 +559,12 @@
         }
 
         .voiceBtn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #94A3B8;
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
+            background: transparent;
+            border: none;
+            color: #FFFFFF;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -573,20 +573,21 @@
             transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
             svg {
-                stroke: #94A3B8;
-                width: 15px;
-                height: 15px;
+                stroke: #FFFFFF;
+                color: #FFFFFF;
+                width: 19px;
+                height: 19px;
                 transition: stroke 0.2s ease, transform 0.2s ease;
             }
 
             &:hover:not(:disabled) {
-                background: rgba(24, 201, 139, 0.12);
-                border-color: rgba(24, 201, 139, 0.35);
-                color: #18C98B;
+                background: rgba(255, 255, 255, 0.08);
+                border: none;
+                color: #FFFFFF;
 
                 svg {
-                    stroke: #18C98B;
-                    transform: scale(1.08);
+                    stroke: #FFFFFF;
+                    transform: scale(1.1);
                 }
             }
 
