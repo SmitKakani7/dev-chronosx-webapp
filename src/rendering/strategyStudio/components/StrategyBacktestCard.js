@@ -27,7 +27,13 @@ function formatStatValue(it) {
     return num.toFixed(d);
 }
 
-export default function StrategyBacktestCard({ result, isBacktestOpen = false, onViewDetails }) {
+export default function StrategyBacktestCard({
+    result,
+    isBacktestOpen = false,
+    onViewDetails,
+    onCloseDetails,
+    onToggleDetails
+}) {
     if (!result) return null;
 
     if (!result.success) {
@@ -177,18 +183,25 @@ export default function StrategyBacktestCard({ result, isBacktestOpen = false, o
                 </table>
             </div>
 
-            {/* Bottom Action: View Detailed Backtest & Charts (Hidden when side backtest panel is open, shown when closed) */}
-            {!isBacktestOpen && onViewDetails && (
+            {/* Bottom Action: Toggle Detailed Backtest & Charts Panel */}
+            {(onViewDetails || onToggleDetails) && (
                 <div className={styles.cardFooterActionRow}>
                     <button
                         type="button"
                         className={styles.btnOpenFullAnalysis}
-                        onClick={onViewDetails}
-                        title="Open Detailed Backtest Panel"
+                        onClick={onToggleDetails || (isBacktestOpen ? onCloseDetails : onViewDetails)}
+                        title={isBacktestOpen ? 'Hide Detailed Backtest Panel' : 'Open Detailed Backtest Panel'}
                     >
                         <ChartTrendIcon size={14} color="currentColor" />
-                        <span>View Details & Charts</span>
-                        <ChevronRightMiniIcon size={12} color="currentColor" />
+                        <span>{isBacktestOpen ? 'Hide Details & Charts' : 'View Details & Charts'}</span>
+                        <ChevronRightMiniIcon
+                            size={12}
+                            color="currentColor"
+                            style={{
+                                transform: isBacktestOpen ? 'rotate(90deg)' : 'none',
+                                transition: 'transform 0.2s ease'
+                            }}
+                        />
                     </button>
                 </div>
             )}

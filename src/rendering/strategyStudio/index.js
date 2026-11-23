@@ -575,7 +575,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                         indIndex={indIndex}
                         formErrors={formErrors}
                         result={result}
-                        hasBacktestRun={Boolean(result || backtestResults)}
+                        hasBacktestRun={Boolean(result || simulationLoading)}
                         isBacktestOpen={isBacktestPanelOpen}
                         onSaveDraft={saveDraft}
                         onSendMessage={sendMessage}
@@ -591,10 +591,26 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                             setIsBacktestPanelOpen(true);
                             saveStudioSession({
                                 sessionId,
-                                results: backtestResults,
+                                results: backtestResults || result,
                                 roundTrips: backtestRoundTrips,
                                 executedParams,
                                 isBacktestPanelOpen: true,
+                                symbol,
+                                interval,
+                                capital,
+                                quantity,
+                                fromDate,
+                                toDate
+                            });
+                        }}
+                        onCloseBacktest={() => {
+                            setIsBacktestPanelOpen(false);
+                            saveStudioSession({
+                                sessionId,
+                                results: backtestResults || result,
+                                roundTrips: backtestRoundTrips,
+                                executedParams,
+                                isBacktestPanelOpen: false,
                                 symbol,
                                 interval,
                                 capital,
@@ -745,7 +761,10 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                 loading={historyLoading}
                 currentSessionId={sessionId}
                 onSelectSession={async (sid) => {
-                    await loadSession(sid);
+                    const loadedRes = await loadSession(sid);
+                    if (loadedRes?.backtestResult) {
+                        setBacktestResults(loadedRes.backtestResult);
+                    }
                     setIsHistoryOpen(false);
                 }}
                 onDeleteSession={(sid, e) => {

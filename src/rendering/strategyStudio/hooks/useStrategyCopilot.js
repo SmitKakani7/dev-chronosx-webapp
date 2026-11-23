@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 import { interactiveCopilotApi, getInteractiveApiBase, categorizeChatError } from '../utils/strategyApi';
 import { parseButtonsFromText } from '../utils/chatUiHelpers';
+import { tryParseBacktestStats, formatBacktestStatsToReadable, normalizeBacktestResult } from '../utils/chatTextFormatter';
 
 const generateSessionId = () =>
     'sess_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -422,11 +423,23 @@ export default function useStrategyCopilot() {
 
                 const rawMsgs = sData.messages || sData.history || body.messages || body.history || [];
                 let normalized = [];
+                let extractedBacktest = sData.result || sData.backtest_results || sData.backtest || body.result || null;
+
                 if (Array.isArray(rawMsgs) && rawMsgs.length > 0) {
                     normalized = rawMsgs.map((m, idx) => {
-                        const rawText = typeof m.content === 'string'
+                        let rawText = typeof m.content === 'string'
                             ? m.content
                             : (m.text || m.message || m.reply || (m.content ? JSON.stringify(m.content) : ''));
+                        let isSys = m.role === 'sys' || m.role === 'system';
+                        const backtestStats = tryParseBacktestStats(rawText);
+                        if (backtestStats) {
+                            rawText = formatBacktestStatsToReadable(backtestStats);
+                            isSys = true;
+                            if (!extractedBacktest) {
+                                extractedBacktest = backtestStats;
+                            }
+                        }
+
                         let rawButtons = m.cta_buttons || m.options || m.buttons || [];
                         if ((!Array.isArray(rawButtons) || rawButtons.length === 0) && rawText) {
                             const parsed = parseButtonsFromText(rawText);
@@ -434,7 +447,7 @@ export default function useStrategyCopilot() {
                         }
                         return {
                             id: m.id || `hist_${idx}_${Date.now()}`,
-                            role: (m.role === 'user' || m.role === 'human') ? 'user' : 'ai',
+                            role: (m.role === 'user' || m.role === 'human') ? 'user' : (isSys ? 'sys' : 'ai'),
                             text: rawText,
                             cta_buttons: Array.isArray(rawButtons) ? rawButtons : [],
                             options: Array.isArray(rawButtons) ? rawButtons : [],
@@ -443,7 +456,16 @@ export default function useStrategyCopilot() {
                         };
                     });
                 } else if (sData.reply || body.reply) {
-                    const fallbackText = sData.reply || body.reply;
+                    let fallbackText = sData.reply || body.reply;
+                    let isSys = false;
+                    const backtestStats = tryParseBacktestStats(fallbackText);
+                    if (backtestStats) {
+                        fallbackText = formatBacktestStatsToReadable(backtestStats);
+                        isSys = true;
+                        if (!extractedBacktest) {
+                            extractedBacktest = backtestStats;
+                        }
+                    }
                     let rawButtons = sData.cta_buttons || sData.options || body.cta_buttons || body.options || [];
                     if ((!Array.isArray(rawButtons) || rawButtons.length === 0) && fallbackText) {
                         const parsed = parseButtonsFromText(fallbackText);
@@ -451,7 +473,7 @@ export default function useStrategyCopilot() {
                     }
                     normalized.push({
                         id: `hist_0_${Date.now()}`,
-                        role: 'ai',
+                        role: isSys ? 'sys' : 'ai',
                         text: fallbackText,
                         cta_buttons: Array.isArray(rawButtons) ? rawButtons : [],
                         options: Array.isArray(rawButtons) ? rawButtons : [],
@@ -461,9 +483,12 @@ export default function useStrategyCopilot() {
                 }
 
                 setMessages(normalized);
+                const finalBacktest = extractedBacktest ? normalizeBacktestResult(extractedBacktest) : null;
+                setResult(finalBacktest);
                 if (sData.draft || sData.strategy) {
                     setEditDraft(sData.draft || sData.strategy);
                 }
+                return { ok, body, backtestResult: finalBacktest };
             }
         } catch (err) {
             setBusy(false);
