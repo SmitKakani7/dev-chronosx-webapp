@@ -161,7 +161,7 @@ export default function BacktestResultsView({
     const lossStreak = Number(results?.loss_streak ?? stats?.loss_streak ?? 0);
 
     return (
-        <div className={styles.resultsContainer}>
+        <div className={styles.resultsContainer} data-lenis-prevent="true">
             {/* Row 1: KPI Cards */}
             <div className={styles.kpiGrid}>
                 {/* 1. Trades */}

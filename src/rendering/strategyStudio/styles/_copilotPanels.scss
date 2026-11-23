@@ -756,17 +756,30 @@
         transform: translateY(-1px);
     }
 
+    &.btnOpenFullAnalysisLight,
     [data-theme='light'] &,
+    :global([data-theme='light']) &,
     :global(html.light) &,
-    :global([data-theme='light']) & {
-        background: #ecfdf5;
-        border-color: rgba(5, 150, 105, 0.35);
-        color: #059669;
+    :global(html[data-theme='light']) &,
+    :global(.light) & {
+        background: #ecfdf5 !important;
+        border: 1px solid #059669 !important;
+        color: #047857 !important;
+
+        span, svg {
+            color: #047857 !important;
+            stroke: #047857 !important;
+        }
 
         &:hover {
-            background: #059669;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+            background: #059669 !important;
+            border-color: #047857 !important;
+            color: #ffffff !important;
+
+            span, svg {
+                color: #ffffff !important;
+                stroke: #ffffff !important;
+            }
         }
     }
 }

@@ -639,7 +639,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
 
                 {/* ── RIGHT PANEL: Backtest Studio & Results (Interactive Candlestick, Performance Curves, Trades) ── */}
                 {isBacktestPanelOpen && (
-                    <div className={styles.activeResultsCard}>
+                    <div className={styles.activeResultsCard} data-lenis-prevent="true">
                         {/* Top Parameter Command Toolbar */}
                         <StudioToolbar
                             symbol={symbol}

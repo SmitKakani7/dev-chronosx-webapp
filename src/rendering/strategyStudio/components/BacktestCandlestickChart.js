@@ -9,8 +9,8 @@ import {
     parseTimestamp,
     formatCategoryDate,
     buildCandlestickData,
-    BUY_ARROW_SVG,
-    SELL_ARROW_SVG,
+    buildTradeCandleMap,
+    buildAnnotations,
     renderCandleTooltip
 } from '../utils/candlestickUtils';
 
@@ -127,6 +127,31 @@ export default function BacktestCandlestickChart({
     }, [visibleCandles]);
 
 
+    // Smooth rAF-throttled range updates to guarantee 60fps pan/zoom without event-loop starvation
+    const rafIdRef = useRef(null);
+    const pendingRangeRef = useRef(null);
+
+    const updateRangeSmooth = useCallback((next) => {
+        pendingRangeRef.current = next;
+        rangeRef.current = next;
+        if (!rafIdRef.current) {
+            rafIdRef.current = requestAnimationFrame(() => {
+                if (pendingRangeRef.current) {
+                    setRange(pendingRangeRef.current);
+                }
+                rafIdRef.current = null;
+            });
+        }
+    }, []);
+
+    useEffect(() => {
+        return () => {
+            if (rafIdRef.current) {
+                cancelAnimationFrame(rafIdRef.current);
+            }
+        };
+    }, []);
+
     // Wheel zoom handler: cursor-centered zoom in / out
     useEffect(() => {
         const el = canvasWrapRef.current;
@@ -136,6 +161,26 @@ export default function BacktestCandlestickChart({
             const data = candleDataRef.current;
             if (!data || data.length <= 10) return;
 
+            // Allow natural, buttery-smooth page scrolling when scrolling vertically without Ctrl/Cmd
+            if (!e.ctrlKey && !e.metaKey) {
+                // If horizontal gesture, pan the chart horizontally
+                if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const total = data.length;
+                    const cur = rangeRef.current;
+                    const curLen = cur.end - cur.start;
+                    const shift = Math.round(e.deltaX > 0 ? Math.max(1, curLen * 0.05) : -Math.max(1, curLen * 0.05));
+                    let newStart = cur.start + shift;
+                    if (newStart < 0) newStart = 0;
+                    if (newStart + curLen > total) newStart = total - curLen;
+                    updateRangeSmooth({ start: newStart, end: newStart + curLen });
+                }
+                // Do not preventDefault or stopPropagation - let the right panel scroll naturally
+                return;
+            }
+
+            // Ctrl/Cmd + Wheel or Trackpad Pinch: Zoom the chart
             e.preventDefault();
             e.stopPropagation();
 
@@ -176,15 +221,14 @@ export default function BacktestCandlestickChart({
             }
 
             const next = { start: newStart, end: newEnd };
-            rangeRef.current = next;
-            setRange(next);
+            updateRangeSmooth(next);
         };
 
         el.addEventListener('wheel', handleWheel, { passive: false });
         return () => {
             el.removeEventListener('wheel', handleWheel);
         };
-    }, []);
+    }, [updateRangeSmooth]);
 
     // Global mouseup / mousemove listener for smooth panning
     useEffect(() => {
@@ -205,8 +249,7 @@ export default function BacktestCandlestickChart({
             if (newStart + curLen > total) newStart = total - curLen;
 
             const next = { start: newStart, end: newStart + curLen };
-            rangeRef.current = next;
-            setRange(next);
+            updateRangeSmooth(next);
         };
 
         const onGlobalMouseUp = () => {
@@ -222,7 +265,7 @@ export default function BacktestCandlestickChart({
             window.removeEventListener('mousemove', onGlobalMouseMove);
             window.removeEventListener('mouseup', onGlobalMouseUp);
         };
-    }, []);
+    }, [updateRangeSmooth]);
 
     const handleMouseDown = (e) => {
         if (e.button !== 0) return;
@@ -258,8 +301,7 @@ export default function BacktestCandlestickChart({
         if (newStart + curLen > total) newStart = total - curLen;
 
         const next = { start: newStart, end: newStart + curLen };
-        rangeRef.current = next;
-        setRange(next);
+        updateRangeSmooth(next);
     };
 
     const handleTouchEnd = () => {
@@ -355,26 +397,12 @@ export default function BacktestCandlestickChart({
         return 30 * 60 * 1000;
     }, [interval]);
 
-    // Fast binary search to find closest candle within visible range
-    const findClosestInVisible = useCallback((targetTs) => {
-        if (!visibleCandles || visibleCandles.length === 0) return null;
-        let low = 0;
-        let high = visibleCandles.length - 1;
-        while (low <= high) {
-            const mid = (low + high) >> 1;
-            const midTs = visibleCandles[mid].ts;
-            if (midTs === targetTs) return visibleCandles[mid];
-            if (midTs < targetTs) low = mid + 1;
-            else high = mid - 1;
-        }
-        const c1 = visibleCandles[Math.max(0, high)];
-        const c2 = visibleCandles[Math.min(visibleCandles.length - 1, low)];
-        if (!c1) return c2;
-        if (!c2) return c1;
-        return Math.abs(c1.ts - targetTs) <= Math.abs(c2.ts - targetTs) ? c1 : c2;
-    }, [visibleCandles]);
+    // Pre-indexes all trades against candles: runs ONCE on data change, O(1) in tooltip & markers
+    const tradeCandleMap = useMemo(() => {
+        return buildTradeCandleMap(candleData, parsedTrips, intervalMs);
+    }, [candleData, parsedTrips, intervalMs]);
 
-    // Filter trades in the active visible window (used for annotations and dynamic trade counter)
+    // Filter trades in the active visible window (used for dynamic trade counter)
     const visibleTrips = useMemo(() => {
         if (!visibleCandles || visibleCandles.length === 0 || !parsedTrips || parsedTrips.length === 0) {
             return [];
@@ -387,60 +415,14 @@ export default function BacktestCandlestickChart({
         );
     }, [visibleCandles, parsedTrips, intervalMs]);
 
-    // Build Annotations (Clean entry/exit markers)
+    // Build Annotations with strict safety cap (max 80 markers to guarantee 60fps & prevent browser freezing)
     const annotations = useMemo(() => {
-        const points = [];
-        const xaxis = [];
-        if (!visibleCandles || visibleCandles.length === 0) return { points, xaxis };
-
-        const seenEntryCategories = new Set();
-        const seenExitCategories = new Set();
-
-        for (let i = 0; i < visibleTrips.length; i++) {
-            const t = visibleTrips[i];
-            if (t.entryTs && t.entryPrice) {
-                const closest = findClosestInVisible(t.entryTs);
-                if (closest && Math.abs(closest.ts - t.entryTs) <= intervalMs * 2 && !seenEntryCategories.has(closest.x)) {
-                    seenEntryCategories.add(closest.x);
-                    const candleLow = Array.isArray(closest.y) ? closest.y[2] : Number(t.entryPrice);
-                    points.push({
-                        x: closest.x,
-                        y: candleLow,
-                        marker: { size: 0 },
-                        image: {
-                            path: BUY_ARROW_SVG,
-                            width: 11,
-                            height: 15,
-                            offsetX: 0,
-                            offsetY: 18
-                        }
-                    });
-                }
-            }
-
-            if (t.exitTs && t.exitPrice) {
-                const closest = findClosestInVisible(t.exitTs);
-                if (closest && Math.abs(closest.ts - t.exitTs) <= intervalMs * 2 && !seenExitCategories.has(closest.x)) {
-                    seenExitCategories.add(closest.x);
-                    const candleHigh = Array.isArray(closest.y) ? closest.y[1] : Number(t.exitPrice);
-                    points.push({
-                        x: closest.x,
-                        y: candleHigh,
-                        marker: { size: 0 },
-                        image: {
-                            path: SELL_ARROW_SVG,
-                            width: 11,
-                            height: 15,
-                            offsetX: 0,
-                            offsetY: -18
-                        }
-                    });
-                }
-            }
-        }
-
-        return { points, xaxis };
-    }, [visibleTrips, visibleCandles, intervalMs, findClosestInVisible]);
+        return buildAnnotations({
+            visibleCandles,
+            tradeMap: tradeCandleMap,
+            maxMarkers: 80
+        });
+    }, [visibleCandles, tradeCandleMap]);
 
     const chartOptions = useMemo(() => ({
         chart: {
@@ -572,12 +554,13 @@ export default function BacktestCandlestickChart({
                     w,
                     isDark,
                     visibleCandles,
+                    tradeMap: tradeCandleMap,
                     parsedTrips,
                     intervalMs
                 });
             }
         }
-    }), [isDark, visibleCandles, annotations, parsedTrips, intervalMs, yaxisBounds, isGold, isJpy]);
+    }), [isDark, visibleCandles, annotations, tradeCandleMap, parsedTrips, intervalMs, yaxisBounds, isGold, isJpy]);
 
     const series = useMemo(() => [
         {
