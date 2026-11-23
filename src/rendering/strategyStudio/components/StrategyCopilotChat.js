@@ -635,11 +635,11 @@ export default function StrategyCopilotChat({
                         )}
 
                         {/* In-Chat Strategy Draft Specification Card with Dynamic JSON Viewer */}
-                        {Boolean(resp?.json_fulfilled) && (
+                        {(isStrategyComplete || Boolean(resp?.json_fulfilled) || Boolean(latestAiMessage?.json_fulfilled) || Boolean(latestAiMessage?.ready_for_backtest)) && (
                             <div className={styles.messageRow} style={{ marginTop: '8px' }}>
                                 <StrategySpecCard
-                                    strategy={resp?.strategy}
-                                    summary={summary}
+                                    strategy={latestAiMessage?.strategy || resp?.strategy || inputState?.strategy}
+                                    summary={summary || latestAiMessage?.strategy_summary || resp?.strategy_summary}
                                     onOpenModifyForm={onOpenModifyForm}
                                     onRunBacktest={onRunBacktest}
                                     busy={busy}
@@ -664,6 +664,31 @@ export default function StrategyCopilotChat({
 
                     {/* ── BOTTOM DOCKED COMPOSER BAR WITH INTERACTIVE QUESTION WIZARD ── */}
                     <div className={styles.bottomChatInputBar}>
+                        {/* Re-open Options Pill if user dismissed it but options are available */}
+                        {isOptionBoxDismissed && !busy && !isStrategyComplete && Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0 && (
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px 16px', marginBottom: '6px' }}>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsOptionBoxDismissed(false)}
+                                    style={{
+                                        background: 'rgba(24, 201, 139, 0.12)',
+                                        border: '1px solid rgba(24, 201, 139, 0.35)',
+                                        color: '#18C98B',
+                                        borderRadius: '16px',
+                                        padding: '4px 14px',
+                                        fontSize: '12px',
+                                        fontWeight: 500,
+                                        cursor: 'pointer',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '6px',
+                                    }}
+                                >
+                                    <SparklesMiniIcon size={12} color="#18C98B" />
+                                    <span>Show Options ({latestAiMessage.options.length})</span>
+                                </button>
+                            </div>
+                        )}
                         {!isOptionBoxDismissed && !busy && isLatestAiStreamCompleted && !isStrategyComplete && (
                             <InteractiveQuestionWizard
                                 latestAiMessage={latestAiMessage}
