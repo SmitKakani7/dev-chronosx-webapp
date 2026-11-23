@@ -1,3 +1,5 @@
+import { normalizeAiMarkdown } from './markdownNormalizer';
+
 /**
  * Utilities to protect graphs (candlestick & radar widgets), figures (numbers,
  * prices, ratios, percentages), and markdown tables during translation.
@@ -110,58 +112,7 @@ export function restoreWidgets(translatedText = '', widgetTokens = []) {
  */
 export function normalizeFiguresAndTables(text = '') {
     if (!text || typeof text !== 'string') return '';
-    let raw = text.replace(/｜/g, '|');
-
-    // Separate bullet or label prefix from inline markdown table
-    raw = raw.replace(/(?:^|\n)([ \t]*[-*•]?\s*(?:\*\*)?[A-Za-z0-9\s()&/_-]+:?(?:\*\*)?)\s*(\|(?:\s*[^|\r\n]+\s*\|){2,})/g, (match, prefix, tablePart) => {
-        let cleanPrefix = prefix.trim();
-        if (cleanPrefix.startsWith('•') || cleanPrefix.startsWith('*') || cleanPrefix.startsWith('-')) {
-            cleanPrefix = '- ' + cleanPrefix.replace(/^[-*•]\s*/, '');
-        }
-        if (cleanPrefix && !cleanPrefix.endsWith(':')) {
-            cleanPrefix += ':';
-        }
-        return '\n\n' + cleanPrefix + '\n\n' + tablePart;
-    });
-
-    // Unpack collapsed table rows: '| |' -> '|\n| '
-    raw = raw.replace(/^([^\r\n]*\|[\s\-–—:]+(\|[\s\-–—:]+)+\|[^\r\n]*)$/gm, (tableLine) => {
-        let rows = tableLine.replace(/\|\s*\|\s*/g, '|\n| ');
-        return '\n\n' + rows.trim() + '\n\n';
-    });
-
-    // 1. Repair markdown table delimiter rows: converts (| — | — | or | - | - |) into standard GFM (| --- | --- |)
-    raw = raw.replace(/^\|?[\s\-–—:]+(\|[\s\-–—:]+)+\|?$/gm, (delLine) => {
-        const cells = delLine.trim().split('|');
-        const norm = cells.map((cell) => {
-            const t = cell.trim();
-            if (!t) return '';
-            const l = t.startsWith(':');
-            const r = t.endsWith(':');
-            if (l && r) return ' :---: ';
-            if (l) return ' :--- ';
-            if (r) return ' ---: ';
-            return ' --- ';
-        });
-        return norm.join('|');
-    });
-
-    // 2. Repair split decimals in figures: 1. 0825 -> 1.0825
-    raw = raw.replace(/(\d+)\.\s+(\d+)/g, '$1.$2');
-
-    // 3. Repair split comma numbers: 1, 000 -> 1,000
-    raw = raw.replace(/(\d+)\s*,\s*(\d{3})/g, '$1,$2');
-
-    // 4. Repair split ratios: 1 : 2.5 -> 1:2.5
-    raw = raw.replace(/(\d+)\s*:\s*(\d+(?:\.\d+)?)/g, '$1:$2');
-
-    // 5. Repair split currency pairs: EUR / USD -> EUR/USD
-    raw = raw.replace(/\b([A-Z]{3,6})\s*\/\s*([A-Z]{3,6})\b/g, '$1/$2');
-
-    // 6. Repair split percentages: 54.2 % -> 54.2%
-    raw = raw.replace(/(\d+(?:\.\d+)?)\s*%/g, '$1%');
-
-    return raw;
+    return normalizeAiMarkdown(text);
 }
 
 /**

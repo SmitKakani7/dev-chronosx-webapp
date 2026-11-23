@@ -230,12 +230,16 @@ export function useCreateAiAssistantStore() {
                     const q = c.question || c.message || c.input_data || c.prompt;
                     const a = c.response || c.answer || c.output_data || c.output || c.result;
                     const p = c.pair || c.detected_pair || latestPair;
+                    const t = c.time || c.created_at || item?.time || item?.created_at || null;
                     if (p) latestPair = p;
-                    if (q) loaded.push({ role: 'user', content: q, pair: p || null });
+                    if (q) loaded.push({ role: 'user', content: q, pair: p || null, time: t, created_at: t });
                     if (a) {
                         let res = a;
                         if (typeof res === 'string') { try { res = JSON.parse(res); } catch {} }
-                        loaded.push(buildAssistantMessage(parseAssistantResponse(res)));
+                        const msg = buildAssistantMessage(parseAssistantResponse(res));
+                        msg.time = c.time || c.created_at || res?.time || res?.created_at || t;
+                        msg.created_at = c.created_at || c.time || res?.created_at || res?.time || t;
+                        loaded.push(msg);
                     }
                 });
             } else if (Array.isArray(item?.messages) && item.messages.length > 0) {
@@ -243,12 +247,16 @@ export function useCreateAiAssistantStore() {
                     const q = m.question || m.message || (m.role === 'user' ? (m.content || m.text) : null);
                     const a = m.answer || m.response || (m.role === 'assistant' ? (m.answer || m.content || m.text) : null);
                     const p = m.pair || m.detected_pair || latestPair;
+                    const t = m.time || m.created_at || item?.time || item?.created_at || null;
                     if (p) latestPair = p;
-                    if (q) loaded.push({ role: 'user', content: q, pair: p || null });
+                    if (q) loaded.push({ role: 'user', content: q, pair: p || null, time: t, created_at: t });
                     if (a) {
                         let res = a;
                         if (typeof res === 'string') { try { res = JSON.parse(res); } catch {} }
-                        loaded.push(buildAssistantMessage(parseAssistantResponse(res)));
+                        const msg = buildAssistantMessage(parseAssistantResponse(res));
+                        msg.time = m.time || m.created_at || res?.time || res?.created_at || t;
+                        msg.created_at = m.created_at || m.time || res?.created_at || res?.time || t;
+                        loaded.push(msg);
                     }
                 });
             }
@@ -256,18 +264,18 @@ export function useCreateAiAssistantStore() {
             if (loaded.length === 0) {
                 const question = item.question || item.message || item.first_question || item.input_data || item.input || item.prompt || item.title || item.name || '';
                 const rawResponse = item.response || item.answer || item.output_data || item.output || item.result || item.full_report || item.ai_response || item.data || item.text || item.description || null;
+                const t = item.time || item.created_at || item.response?.time || item.response?.created_at || null;
 
-                if (question) {
-                    loaded.push({ role: 'user', content: question, pair: latestPair || null });
-                }
+                if (question) loaded.push({ role: 'user', content: question, pair: latestPair || null, time: t, created_at: t });
                 if (rawResponse) {
                     let resolved = rawResponse;
-                    if (typeof resolved === 'string') {
-                        try { resolved = JSON.parse(resolved); } catch {}
-                    }
-                    loaded.push(buildAssistantMessage(parseAssistantResponse(resolved)));
+                    if (typeof resolved === 'string') { try { resolved = JSON.parse(resolved); } catch {} }
+                    const msg = buildAssistantMessage(parseAssistantResponse(resolved));
+                    msg.time = rawResponse?.time || rawResponse?.created_at || t;
+                    msg.created_at = rawResponse?.created_at || rawResponse?.time || t;
+                    loaded.push(msg);
                 } else if (question) {
-                    loaded.push({ role: 'assistant', content: 'Historical analysis data loaded.' });
+                    loaded.push({ role: 'assistant', content: 'Historical analysis data loaded.', time: t, created_at: t });
                 }
             }
 
@@ -295,29 +303,22 @@ export function useCreateAiAssistantStore() {
                         const userText = m.question || m.message || m.input_data || m.input || m.prompt || m.first_question || m.user_query || (m.role === 'user' ? (m.content || m.text) : null);
                         const ans = m.answer || m.response || m.output_data || m.output || m.result || m.full_report || m.ai_response || (m.role === 'assistant' ? (m.answer || m.content || m.text || m.response) : null);
                         const p = m.pair || m.detected_pair || latestPair;
+                        const t = m.time || m.created_at || item?.time || item?.created_at || null;
                         if (p) latestPair = p;
 
                         if (userText) {
-                            loadedMessages.push({
-                                role: 'user',
-                                content: userText,
-                                pair: p || null,
-                                timeframe: m.timeframe || null
-                            });
+                            loadedMessages.push({ role: 'user', content: userText, pair: p || null, timeframe: m.timeframe || null, time: t, created_at: t });
                         }
 
                         if (ans) {
                             let resolved = ans;
-                            if (typeof resolved === 'string') {
-                                try { resolved = JSON.parse(resolved); } catch {}
-                            }
-                            const parsed = parseAssistantResponse(resolved);
-                            loadedMessages.push(buildAssistantMessage(parsed));
+                            if (typeof resolved === 'string') { try { resolved = JSON.parse(resolved); } catch {} }
+                            const msg = buildAssistantMessage(parseAssistantResponse(resolved));
+                            msg.time = m.time || m.created_at || resolved?.time || resolved?.created_at || t;
+                            msg.created_at = m.created_at || m.time || resolved?.created_at || resolved?.time || t;
+                            loadedMessages.push(msg);
                         } else if (m.role === 'assistant' && (m.content || m.text)) {
-                            loadedMessages.push({
-                                role: 'assistant',
-                                content: m.content || m.text
-                            });
+                            loadedMessages.push({ role: 'assistant', content: m.content || m.text, time: t, created_at: t });
                         }
                     });
                 }
@@ -499,11 +500,14 @@ export function useCreateAiAssistantStore() {
                     return m;
                 });
 
+                const respTime = rawResp?.time || rawResp?.created_at || rawResp?.response?.time || rawResp?.response?.created_at || new Date().toISOString();
                 return [...updatedPrev, {
                     ...assistantMsg,
                     pair: msgPair,
                     user_prompt: nextItem.userMsgText,
-                    isNewlyGenerated: true
+                    isNewlyGenerated: true,
+                    time: respTime,
+                    created_at: respTime
                 }];
             });
 
@@ -617,6 +621,7 @@ export function useCreateAiAssistantStore() {
 
         const msgId = 'msg_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
 
+        const currentIsoTime = new Date().toISOString();
         const newUserMsg = {
             id: msgId,
             role: 'user',
@@ -624,7 +629,9 @@ export function useCreateAiAssistantStore() {
             pair: cleanPair,
             timeframe: explicitTf,
             attachment: activeAttachment ? { ...activeAttachment } : null,
-            status: 'active'
+            status: 'active',
+            time: currentIsoTime,
+            created_at: currentIsoTime
         };
 
         setChatMessages(prev => [...prev, newUserMsg]);

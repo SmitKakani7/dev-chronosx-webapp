@@ -12,6 +12,7 @@ import ChatInputBar from './components/ChatInputBar';
 import AssistantModals from './components/AssistantModals';
 import { useAiAssistantStore } from '@/context/toolState';
 import { extractChatId } from '@/context/toolState/useAiAssistantStore';
+import { getHistoryItemTime } from '@/utils/chatParser';
 
 const Logo = '/assets/logo/smallLogo.png';
 
@@ -382,7 +383,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                 let minDiff = 300000;
                 let closest = null;
                 chatHistory.forEach((it) => {
-                    const itTime = new Date(it.created_at || it.createdAt || it.timestamp || it.date).getTime();
+                    const rawTime = getHistoryItemTime(it) || it.created_at || it.createdAt || it.timestamp || it.date;
+                    const itTime = new Date(rawTime).getTime();
                     if (!isNaN(itTime)) {
                         const diff = Math.abs(t1 - itTime);
                         if (diff < minDiff) {

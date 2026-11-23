@@ -458,11 +458,11 @@
 
     .cardsVerticalStack,
     .welcomeActionCards {
-        width: 100% !important; max-width: 340px !important; box-sizing: border-box !important; margin: 0 auto !important; gap: 7px !important;
+        width: 100% !important; max-width: 380px !important; box-sizing: border-box !important; margin: 0 auto !important; gap: 8px !important;
 
         .welcomeActionCard {
             width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;
-            padding: 7px 10px !important; gap: 10px !important; border-radius: 10px !important;
+            padding: 8px 12px !important; gap: 12px !important; border-radius: 10px !important;
             background: linear-gradient(145deg, rgba(12, 24, 20, 0.7) 0%, rgba(6, 14, 18, 0.8) 100%) !important;
             border: 1px solid rgba(0, 255, 163, 0.25) !important;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
@@ -474,12 +474,12 @@
             }
 
             .cardIconWrapper {
-                width: 26px !important; height: 26px !important; color: #00FFA3 !important;
-                svg { width: 18px !important; height: 18px !important; color: #00FFA3 !important; }
+                width: 28px !important; height: 28px !important; color: #00FFA3 !important;
+                svg { width: 20px !important; height: 20px !important; color: #00FFA3 !important; }
             }
 
-            .cardMainTitle { font-size: 11.5px !important; color: #F1F5F9 !important; }
-            .cardSubTitle { font-size: 10px !important; color: #94A3B8 !important; }
+            .cardMainTitle { font-size: 13.5px !important; font-weight: 600 !important; color: #F1F5F9 !important; }
+            .cardSubTitle { font-size: 11.5px !important; color: #94A3B8 !important; }
             .cardArrow { color: #00FFA3 !important; }
 
             [data-theme='light'] &, :global(html.light) &, :global([data-theme='light']) &, :global(.isLight) &, :global(.light) &, .isLight & {

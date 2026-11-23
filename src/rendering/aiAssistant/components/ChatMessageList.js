@@ -5,7 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
-import { parseChatMessage, stripEmojis } from '@/utils/chatParser';
+import { parseChatMessage, stripEmojis, formatHistoryTimestamp } from '@/utils/chatParser';
 import WelcomeActionView from './WelcomeActionView';
 import ClarificationOptionButtons from './ClarificationOptionButtons';
 import DynamicActionsView from './DynamicActionsView';
@@ -153,7 +153,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                             key={msg.id || index}
                             className={`${styles.messageRow} ${msg.role === 'user' ? styles.userRow : ''} ${msg.fullReport ? styles.reportRow : ''} ${isQueued ? styles.userRowQueued : ''}`}
                         >
-                            {msg.role === 'user' && (hasPair || isQueued) && (
+                            {msg.role === 'user' && (hasPair || isQueued || msg.time || msg.created_at) && (
                                 <div className={styles.userHeaderBadges}>
                                     {hasPair && (
                                         <span className={styles.pairBadge}>
@@ -164,6 +164,11 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                         <span className={styles.queuedBadge}>
                                             <span className={styles.queuedPulseDot} />
                                             {t ? t('aiAssistant.queued', 'Queued') : 'Queued'}
+                                        </span>
+                                    )}
+                                    {(msg.time || msg.created_at) && (
+                                        <span style={{ fontSize: '11px', color: '#94a3b8', opacity: 0.85, padding: '0 4px' }}>
+                                            {formatHistoryTimestamp(msg.time || msg.created_at, { timeOnly: true })}
                                         </span>
                                     )}
                                 </div>
@@ -564,8 +569,15 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </div>
                                             )}
 
-                                            {/* 14. LLM Token Usage Metadata */}
-                                            <LlmUsageBadge llmUsage={msg.llm_usage} />
+                                            {/* 14. LLM Token Usage Metadata & Timestamp */}
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                                                <LlmUsageBadge llmUsage={msg.llm_usage} />
+                                                {(msg.time || msg.created_at) && (
+                                                    <span style={{ fontSize: '11px', color: '#94a3b8', opacity: 0.85 }}>
+                                                        {formatHistoryTimestamp(msg.time || msg.created_at, { timeOnly: true })}
+                                                    </span>
+                                                )}
+                                            </div>
 
                                             {/* 15. Download Report Button for Assistant Response */}
                                             {(displayContent || msg.chart_sections || msg.news || msg.economic_calendar || msg.trade_decision || msg.live_indicators || msg.analysis_results) && (
