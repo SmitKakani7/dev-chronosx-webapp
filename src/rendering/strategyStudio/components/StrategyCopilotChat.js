@@ -39,8 +39,6 @@ export default function StrategyCopilotChat({
     indIndex = {},
     formErrors = [],
     result = null,
-    hasBacktestRun = false,
-    isBacktestOpen = false,
     onSaveDraft,
     onSendMessage,
     onRetryMessage,
@@ -53,7 +51,6 @@ export default function StrategyCopilotChat({
 }) {
     const { t, language = 'en' } = useLanguage();
     const prefersReducedMotion = useReducedMotion();
-    const isBacktestExecuted = Boolean(result || hasBacktestRun);
 
     const [inputValue, setInputValue] = useState('');
     const [isStrategyMenuOpen, setIsStrategyMenuOpen] = useState(false);
@@ -121,7 +118,7 @@ export default function StrategyCopilotChat({
 
     const strategyMenuRef = useRef(null);
 
-    // Reset wizard dismissal when a new AI message arrives or active options are present
+    // Reset wizard dismissal when a new AI message arrives
     useEffect(() => {
         if (messages.length === 0) {
             completedStreamsRef.current.clear();
@@ -133,17 +130,6 @@ export default function StrategyCopilotChat({
             }
         }
     }, [messages]);
-
-    useEffect(() => {
-        if (
-            (Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0) ||
-            (Array.isArray(latestAiMessage?.cta_buttons) && latestAiMessage.cta_buttons.length > 0) ||
-            (Array.isArray(resp?.cta_buttons) && resp.cta_buttons.length > 0) ||
-            (Array.isArray(resp?.options) && resp.options.length > 0)
-        ) {
-            setIsOptionBoxDismissed(false);
-        }
-    }, [latestAiMessage?.options, latestAiMessage?.cta_buttons, resp?.cta_buttons, resp?.options]);
 
     // Close Strategy dropdown when clicking outside
     useEffect(() => {
@@ -222,12 +208,12 @@ export default function StrategyCopilotChat({
     const dynamicGreeting = useMemo(() => {
         const hour = new Date().getHours();
         if (hour >= 5 && hour < 12) {
-            return t('strategyStudio.greetingMorning', 'Good morning, Trader');
+            return t('strategyStudio.greetingMorning', 'Good morning, trader');
         }
         if (hour >= 12 && hour < 17) {
-            return t('strategyStudio.greetingAfternoon', 'Good afternoon, Trader');
+            return t('strategyStudio.greetingAfternoon', 'Good afternoon, trader');
         }
-        return t('strategyStudio.greetingEvening', 'Good evening, Trader');
+        return t('strategyStudio.greetingEvening', 'Good evening, trader');
     }, [t]);
 
     // Rotating Taglines at top of explore screen - Disabled for reduced motion
@@ -300,22 +286,9 @@ export default function StrategyCopilotChat({
             ready_for_backtest: rawLatestAiMsg.ready_for_backtest ?? resp?.ready_for_backtest,
             asking_for: rawLatestAiMsg.asking_for ?? resp?.asking_for,
             questions: rawLatestAiMsg.questions || resp?.questions,
-            options: (Array.isArray(rawLatestAiMsg.options) && rawLatestAiMsg.options.length > 0 ? rawLatestAiMsg.options : null)
-                || (Array.isArray(rawLatestAiMsg.cta_buttons) && rawLatestAiMsg.cta_buttons.length > 0 ? rawLatestAiMsg.cta_buttons : null)
-                || (Array.isArray(resp?.options) && resp.options.length > 0 ? resp.options : null)
-                || (Array.isArray(resp?.cta_buttons) && resp.cta_buttons.length > 0 ? resp.cta_buttons : null)
-                || ctaButtons,
-            cta_buttons: (Array.isArray(rawLatestAiMsg.cta_buttons) && rawLatestAiMsg.cta_buttons.length > 0 ? rawLatestAiMsg.cta_buttons : null)
-                || (Array.isArray(rawLatestAiMsg.options) && rawLatestAiMsg.options.length > 0 ? rawLatestAiMsg.options : null)
-                || (Array.isArray(resp?.cta_buttons) && resp.cta_buttons.length > 0 ? resp.cta_buttons : null)
-                || (Array.isArray(resp?.options) && resp.options.length > 0 ? resp.options : null)
-                || ctaButtons,
-            ctaButtons: (Array.isArray(rawLatestAiMsg.ctaButtons) && rawLatestAiMsg.ctaButtons.length > 0 ? rawLatestAiMsg.ctaButtons : null)
-                || (Array.isArray(rawLatestAiMsg.cta_buttons) && rawLatestAiMsg.cta_buttons.length > 0 ? rawLatestAiMsg.cta_buttons : null)
-                || (Array.isArray(rawLatestAiMsg.options) && rawLatestAiMsg.options.length > 0 ? rawLatestAiMsg.options : null)
-                || (Array.isArray(resp?.cta_buttons) && resp.cta_buttons.length > 0 ? resp.cta_buttons : null)
-                || (Array.isArray(resp?.options) && resp.options.length > 0 ? resp.options : null)
-                || ctaButtons,
+            options: rawLatestAiMsg.options || rawLatestAiMsg.cta_buttons || resp?.options || resp?.cta_buttons,
+            cta_buttons: rawLatestAiMsg.cta_buttons || rawLatestAiMsg.options || resp?.cta_buttons || ctaButtons,
+            ctaButtons: rawLatestAiMsg.ctaButtons || rawLatestAiMsg.cta_buttons || rawLatestAiMsg.options || resp?.cta_buttons || ctaButtons,
             current_question: rawLatestAiMsg.current_question || resp?.current_question,
             step: rawLatestAiMsg.step || resp?.step,
             step_title: rawLatestAiMsg.step_title || resp?.step_title,
@@ -324,16 +297,7 @@ export default function StrategyCopilotChat({
         };
     }, [rawLatestAiMsg, resp, ctaButtons]);
 
-    const hasActiveAsking = Boolean(
-        (latestAiMessage?.asking_for && latestAiMessage.asking_for !== 'none') ||
-        (resp?.asking_for && resp.asking_for !== 'none') ||
-        (Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0) ||
-        (Array.isArray(latestAiMessage?.cta_buttons) && latestAiMessage.cta_buttons.length > 0) ||
-        (Array.isArray(resp?.cta_buttons) && resp.cta_buttons.length > 0) ||
-        (Array.isArray(resp?.options) && resp.options.length > 0)
-    );
-
-    const isStrategyComplete = !hasActiveAsking && Boolean(
+    const isStrategyComplete = Boolean(
         resp?.json_fulfilled === true ||
         String(resp?.json_fulfilled) === 'true' ||
         resp?.complete === true ||
@@ -376,7 +340,6 @@ export default function StrategyCopilotChat({
     const handleSend = (textToSend, extra = {}) => {
         const trimmed = (typeof textToSend === 'string' ? textToSend : inputValue || '').trim();
         if (!trimmed || busy) return;
-        setIsOptionBoxDismissed(false);
         onSendMessage(trimmed, extra);
         setInputValue('');
     };
@@ -664,7 +627,7 @@ export default function StrategyCopilotChat({
                             );
                         })}
 
-                        {/* Transient Dynamic Thinking Loader */}
+                        {/* Transient Dynamic Thinking Loader (Transparent background & rotating quantitative stages) */}
                         {busy && (
                             <div className={styles.messageRow}>
                                 <DynamicThinkingLoader />
@@ -672,11 +635,11 @@ export default function StrategyCopilotChat({
                         )}
 
                         {/* In-Chat Strategy Draft Specification Card with Dynamic JSON Viewer */}
-                        {Boolean(resp?.json_fulfilled) && (
+                        {(isStrategyComplete || Boolean(resp?.json_fulfilled) || Boolean(latestAiMessage?.json_fulfilled) || Boolean(latestAiMessage?.ready_for_backtest)) && (
                             <div className={styles.messageRow} style={{ marginTop: '8px' }}>
                                 <StrategySpecCard
-                                    strategy={resp?.strategy}
-                                    summary={summary}
+                                    strategy={latestAiMessage?.strategy || resp?.strategy || inputState?.strategy}
+                                    summary={summary || latestAiMessage?.strategy_summary || resp?.strategy_summary}
                                     onOpenModifyForm={onOpenModifyForm}
                                     onRunBacktest={onRunBacktest}
                                     busy={busy}
@@ -691,7 +654,6 @@ export default function StrategyCopilotChat({
                                 <div style={{ width: '100%' }}>
                                     <StrategyBacktestCard
                                         result={result}
-                                        isBacktestOpen={isBacktestOpen}
                                         onViewDetails={onOpenBacktest}
                                     />
                                 </div>
@@ -700,37 +662,60 @@ export default function StrategyCopilotChat({
 
                     </div>
 
-                    {/* ── BOTTOM DOCKED COMPOSER BAR (HIDDEN AFTER RUN BACKTEST) ── */}
-                    {!isBacktestExecuted && (
-                        <div className={styles.bottomChatInputBar}>
-                            {!isOptionBoxDismissed && !busy && !isStrategyComplete && (
-                                <InteractiveQuestionWizard
-                                    latestAiMessage={latestAiMessage}
-                                    messages={messages}
-                                    onComplete={(summaryText, qaList) => {
-                                        handleSend(summaryText, { qaList });
+                    {/* ── BOTTOM DOCKED COMPOSER BAR WITH INTERACTIVE QUESTION WIZARD ── */}
+                    <div className={styles.bottomChatInputBar}>
+                        {/* Re-open Options Pill if user dismissed it but options are available */}
+                        {isOptionBoxDismissed && !busy && !isStrategyComplete && Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0 && (
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px 16px', marginBottom: '6px' }}>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsOptionBoxDismissed(false)}
+                                    style={{
+                                        background: 'rgba(24, 201, 139, 0.12)',
+                                        border: '1px solid rgba(24, 201, 139, 0.35)',
+                                        color: '#18C98B',
+                                        borderRadius: '16px',
+                                        padding: '4px 14px',
+                                        fontSize: '12px',
+                                        fontWeight: 500,
+                                        cursor: 'pointer',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '6px',
                                     }}
-                                    onDismiss={() => setIsOptionBoxDismissed(true)}
-                                    loading={busy}
-                                />
-                            )}
-                            <StudioComposerCard
-                                isExploreMode={false}
-                                input={inputValue}
-                                setInput={setInputValue}
-                                placeholder={placeholderText}
-                                onSend={handleSend}
+                                >
+                                    <SparklesMiniIcon size={12} color="#18C98B" />
+                                    <span>Show Options ({latestAiMessage.options.length})</span>
+                                </button>
+                            </div>
+                        )}
+                        {!isOptionBoxDismissed && !busy && isLatestAiStreamCompleted && !isStrategyComplete && (
+                            <InteractiveQuestionWizard
+                                latestAiMessage={latestAiMessage}
+                                messages={messages}
+                                onComplete={(summaryText, qaList) => {
+                                    handleSend(summaryText, { qaList });
+                                }}
+                                onDismiss={() => setIsOptionBoxDismissed(true)}
                                 loading={busy}
-                                onNewChat={onNewChat}
-                                typedSuggestions={typedSuggestions}
-                                showTypedSuggestions={showTypedSuggestions}
-                                activeSuggestionIndex={activeSuggestionIndex}
-                                setActiveSuggestionIndex={setActiveSuggestionIndex}
-                                onKeyDown={handleKeyDown}
-                                t={t}
                             />
-                        </div>
-                    )}
+                        )}
+                        <StudioComposerCard
+                            isExploreMode={false}
+                            input={inputValue}
+                            setInput={setInputValue}
+                            placeholder={placeholderText}
+                            onSend={handleSend}
+                            loading={busy}
+                            onNewChat={onNewChat}
+                            typedSuggestions={typedSuggestions}
+                            showTypedSuggestions={showTypedSuggestions}
+                            activeSuggestionIndex={activeSuggestionIndex}
+                            setActiveSuggestionIndex={setActiveSuggestionIndex}
+                            onKeyDown={handleKeyDown}
+                            t={t}
+                        />
+                    </div>
                 </div>
             )}
         </div>

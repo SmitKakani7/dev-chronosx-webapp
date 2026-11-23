@@ -119,48 +119,44 @@ export default function InteractiveQuestionWizard({
     // Parse questions list from AI message — never show questions if strategy is complete or fulfilled
     const questionsList = useMemo(() => {
         const strat = latestAiMessage?.strategy || {};
-        const stepKey = (latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
-        const hasDirectAiOptions = Boolean(
-            (Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0) ||
-            (Array.isArray(latestAiMessage?.cta_buttons) && latestAiMessage.cta_buttons.length > 0) ||
-            (Array.isArray(latestAiMessage?.ctaButtons) && latestAiMessage.ctaButtons.length > 0) ||
-            (Array.isArray(latestAiMessage?.buttons) && latestAiMessage.buttons.length > 0)
-        );
-
         const isReadyToProceed = Boolean(
             !latestAiMessage ||
-            (
-                !hasDirectAiOptions && (
-                    latestAiMessage?.complete === true ||
-                    String(latestAiMessage?.complete) === 'true' ||
-                    latestAiMessage?.json_fulfilled === true ||
-                    String(latestAiMessage?.json_fulfilled) === 'true' ||
-                    latestAiMessage?.is_complete === true ||
-                    latestAiMessage?.ready_for_backtest === true ||
-                    latestAiMessage?.ready_to_proceed === true ||
-                    latestAiMessage?.asking_for === 'none' ||
-                    latestAiMessage?.step === 'none'
-                )
-            ) ||
+            latestAiMessage?.complete === true ||
+            String(latestAiMessage?.complete) === 'true' ||
+            latestAiMessage?.json_fulfilled === true ||
+            String(latestAiMessage?.json_fulfilled) === 'true' ||
+            latestAiMessage?.is_complete === true ||
+            latestAiMessage?.ready_for_backtest === true ||
+            latestAiMessage?.ready_to_proceed === true ||
+            latestAiMessage?.asking_for === 'none' ||
+            latestAiMessage?.step === 'none' ||
             (
                 Boolean(strat?.stock_name?.[0]) &&
                 Boolean(strat?.interval) &&
                 Boolean(strat?.from_date && strat?.to_date) &&
                 (strat?.entry_conditions?.rules?.length || 0) > 0 &&
-                (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0) &&
-                (!latestAiMessage?.asking_for || latestAiMessage?.asking_for === 'none')
+                (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0)
             )
         );
         if (isReadyToProceed) return [];
         if (latestAiMessage?.isError) return [];
 
-        // Do not ask duplicate questions for parameters already locked in the strategy (unless AI explicitly provided options for this step)
-        if (!hasDirectAiOptions) {
-            if ((stepKey === 'timeframe' || stepKey === 'interval') && strat?.interval) return [];
-            if ((stepKey === 'pair' || stepKey === 'instrument' || stepKey === 'symbol') && Array.isArray(strat?.stock_name) && strat.stock_name.length > 0) return [];
-            if ((stepKey === 'period' || stepKey === 'duration') && strat?.from_date && strat?.to_date) return [];
-            if ((stepKey === 'entry_rules' || stepKey === 'strategy' || stepKey === 'rules' || stepKey === 'direction') && (strat?.entry_conditions?.rules?.length || 0) > 0) return [];
-            if ((stepKey === 'exit' || stepKey === 'exits' || stepKey === 'tp' || stepKey === 'sl') && (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0)) return [];
+        const stepKey = (latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
+        // Do not ask duplicate questions for parameters already locked in the strategy
+        if ((stepKey === 'timeframe' || stepKey === 'interval') && strat?.interval) {
+            return [];
+        }
+        if ((stepKey === 'pair' || stepKey === 'instrument' || stepKey === 'symbol') && Array.isArray(strat?.stock_name) && strat.stock_name.length > 0) {
+            return [];
+        }
+        if ((stepKey === 'period' || stepKey === 'duration') && strat?.from_date && strat?.to_date) {
+            return [];
+        }
+        if ((stepKey === 'entry_rules' || stepKey === 'strategy' || stepKey === 'rules' || stepKey === 'direction') && (strat?.entry_conditions?.rules?.length || 0) > 0) {
+            return [];
+        }
+        if ((stepKey === 'exit' || stepKey === 'exits' || stepKey === 'tp' || stepKey === 'sl') && (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0)) {
+            return [];
         }
 
         let raw = [];
@@ -255,12 +251,11 @@ export default function InteractiveQuestionWizard({
             return [];
         }
 
-        // 3. Strict Deduplication Filter: Filter out any questions whose parameters are already decided in the strategy draft or previously answered
+        // 3. Strict Deduplication Filter: Filter out any questions whose parameters are already decided in the strategy draft
         const isQuestionAlreadyAnswered = (q) => {
             const qKey = (q.step || q.question_id || q.asking_for || '').toLowerCase().trim();
-            const qTitle = (q.question || q.question_title || '').toLowerCase().trim();
 
-            // Check against strategy state parameters
+            // Check against strategy state parameters: only consider answered if actually present in strat
             if (['pair', 'instrument', 'symbol', 'asset_symbol'].includes(qKey)) {
                 if ((Array.isArray(strat?.stock_name) && strat.stock_name.length > 0 && strat.stock_name[0]) || strat?.symbol) return true;
             }
@@ -276,11 +271,6 @@ export default function InteractiveQuestionWizard({
             if (['exit', 'exits', 'tp', 'sl', 'stop_loss', 'take_profit'].includes(qKey)) {
                 if (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0) return true;
             }
-
-            // Check against session previously answered set
-            if (previouslyAnsweredSet.has(qKey)) return true;
-            if (q.question_id && previouslyAnsweredSet.has(q.question_id.toLowerCase().trim())) return true;
-            if (qTitle && previouslyAnsweredSet.has(qTitle)) return true;
 
             return false;
         };
@@ -435,56 +425,33 @@ export default function InteractiveQuestionWizard({
     }, [isCustomSelected, currentIndex, selectedOptionIndex]);
 
     const strat = latestAiMessage?.strategy || {};
-    const hasDirectOptions = Boolean(
-        (Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0) ||
-        (Array.isArray(latestAiMessage?.cta_buttons) && latestAiMessage.cta_buttons.length > 0) ||
-        (Array.isArray(latestAiMessage?.ctaButtons) && latestAiMessage.ctaButtons.length > 0) ||
-        (Array.isArray(latestAiMessage?.buttons) && latestAiMessage.buttons.length > 0)
-    );
-
     const isStrategyCompletedOrFulfilled = Boolean(
         !latestAiMessage ||
-        (
-            !hasDirectOptions && (
-                latestAiMessage?.complete === true ||
-                String(latestAiMessage?.complete) === 'true' ||
-                latestAiMessage?.json_fulfilled === true ||
-                String(latestAiMessage?.json_fulfilled) === 'true' ||
-                latestAiMessage?.is_complete === true ||
-                latestAiMessage?.ready_for_backtest === true ||
-                latestAiMessage?.ready_to_proceed === true ||
-                latestAiMessage?.asking_for === 'none' ||
-                latestAiMessage?.step === 'none'
-            )
-        ) ||
+        latestAiMessage?.complete === true ||
+        String(latestAiMessage?.complete) === 'true' ||
+        latestAiMessage?.json_fulfilled === true ||
+        String(latestAiMessage?.json_fulfilled) === 'true' ||
+        latestAiMessage?.is_complete === true ||
+        latestAiMessage?.ready_for_backtest === true ||
+        latestAiMessage?.ready_to_proceed === true ||
+        latestAiMessage?.asking_for === 'none' ||
+        latestAiMessage?.step === 'none' ||
         (
             Boolean(strat?.stock_name?.[0]) &&
             Boolean(strat?.interval) &&
             Boolean(strat?.from_date && strat?.to_date) &&
             (strat?.entry_conditions?.rules?.length || 0) > 0 &&
-            (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0) &&
-            (!latestAiMessage?.asking_for || latestAiMessage?.asking_for === 'none')
+            (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0)
         )
     );
 
     const activeStepKey = (activeQuestion?.step || activeQuestion?.asking_for || activeQuestion?.question_id || latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
-    const activeQTitle = (activeQuestion?.question || activeQuestion?.question_title || '').toLowerCase().trim();
-    const currentAskingKey = (latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
-    const isCurrentActiveStep = Boolean(
-        hasDirectOptions ||
-        (currentAskingKey && (currentAskingKey === activeStepKey)) ||
-        (latestAiMessage?.saved_in_json?.[activeStepKey]?.saved === false)
-    );
-
-    const isRedundantQuestion = !hasDirectOptions && !isCurrentActiveStep && Boolean(
+    const isRedundantQuestion = Boolean(
         ((['pair', 'instrument', 'symbol', 'asset_symbol'].includes(activeStepKey)) && ((Array.isArray(strat?.stock_name) && strat.stock_name.length > 0 && strat.stock_name[0]) || strat?.symbol)) ||
         ((['timeframe', 'interval'].includes(activeStepKey)) && strat?.interval) ||
         ((['period', 'duration'].includes(activeStepKey)) && strat?.from_date && strat?.to_date) ||
         ((['strategy', 'entry_rules', 'rules', 'condition', 'direction', 'entry_strategy'].includes(activeStepKey)) && (strat?.entry_conditions?.rules?.length > 0)) ||
-        ((['exit', 'exits', 'tp', 'sl', 'stop_loss', 'take_profit'].includes(activeStepKey)) && (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0)) ||
-        previouslyAnsweredSet.has(activeStepKey) ||
-        (activeQuestion?.question_id && previouslyAnsweredSet.has(activeQuestion.question_id.toLowerCase().trim())) ||
-        (activeQTitle && previouslyAnsweredSet.has(activeQTitle))
+        ((['exit', 'exits', 'tp', 'sl', 'stop_loss', 'take_profit'].includes(activeStepKey)) && (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0))
     );
 
     if (isStrategyCompletedOrFulfilled || isRedundantQuestion || !activeQuestion || activeOptions.length === 0 || loading || latestAiMessage?.isError) {
