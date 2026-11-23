@@ -627,7 +627,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 12px;
+        flex-wrap: wrap;
         padding-top: 14px;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
 
@@ -636,6 +637,8 @@
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
+            min-width: 0;
+            flex: 1 1 auto;
 
             .footerTagIcon {
                 color: #94A3B8;
@@ -681,6 +684,8 @@
             align-items: center;
             gap: 8px;
             flex-shrink: 0;
+            max-width: 100%;
+            margin-left: auto;
 
             .viewTradeDetailBtn {
                 display: inline-flex;
@@ -699,6 +704,7 @@
                 outline: none;
                 white-space: nowrap;
                 flex-shrink: 0;
+                box-sizing: border-box;
                 box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
 
                 &:hover {
@@ -712,7 +718,7 @@
     }
 
     /* Container Query for Fluid Card Responsiveness */
-    @container paircard (max-width: 480px) {
+    @container paircard (max-width: 580px) {
         padding: 16px 16px 14px;
         gap: 14px;
 
@@ -742,12 +748,30 @@
             align-items: stretch;
             gap: 12px;
 
+            .tagsContainerRow {
+                width: 100%;
+            }
+
             .cardFooterActions {
                 width: 100%;
+                margin-left: 0;
 
                 .viewTradeDetailBtn {
-                    width: 100%;
+                    flex: 1 1 0%;
+                    min-width: 0;
+                    width: auto;
                 }
+            }
+        }
+    }
+
+    @container paircard (max-width: 350px) {
+        .pairCardFooter .cardFooterActions {
+            flex-direction: column;
+            align-items: stretch;
+
+            .viewTradeDetailBtn {
+                width: 100%;
             }
         }
     }
@@ -764,6 +788,22 @@
             .cardBodyRow {
                 grid-template-columns: 1fr;
                 gap: 12px;
+            }
+
+            .pairCardFooter {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+
+                .cardFooterActions {
+                    width: 100%;
+
+                    .viewTradeDetailBtn {
+                        flex: 1 1 0%;
+                        min-width: 0;
+                        width: auto;
+                    }
+                }
             }
         }
     }

@@ -90,8 +90,16 @@ export default function NeweraCreditsModal({
                     chosen = validBrokers[0] || null;
                 }
 
-                setBrokers(merged.length > 0 ? merged : (chosen ? [chosen] : []));
-                setSelectedBroker(chosen);
+                const allBrokersList = merged.length > 0 ? merged : (chosen ? [chosen] : []);
+                setBrokers(allBrokersList);
+
+                if (initialBroker) {
+                    setSelectedBroker(initialBroker);
+                } else if (allBrokersList.length > 1) {
+                    setSelectedBroker(null);
+                } else {
+                    setSelectedBroker(chosen || allBrokersList[0] || null);
+                }
             } catch (err) {
                 console.warn('Error loading brokers for credits modal:', err);
                 if (isMounted) {
@@ -152,14 +160,29 @@ export default function NeweraCreditsModal({
     const availableCredits = status?.available_credits;
     const linkedAccount = status?.account_number || (apiSyncResult?.mt5_id ? String(apiSyncResult.mt5_id) : '');
 
-    // Map backend stage to TraderMaster 3-phase UX
-    const isPhase1 = isApi
-        ? (!status?.account_linked && !welcomeReceived)
-        : (stage === 'account_not_linked' || stage === 'account_pending');
-    const isPhase2 = isApi
-        ? (!isPhase1 && !depositReceived)
-        : (stage === 'deposit' || stage === 'deposit_pending');
-    const isPhase3 = !isPhase1 && !isPhase2;
+    // Check if user has already connected this broker account
+    const isAlreadyConnected = Boolean(
+        status?.account_linked ||
+        status?.is_connected ||
+        status?.is_linked ||
+        welcomeReceived ||
+        depositReceived ||
+        (stage && stage !== 'account_not_linked' && stage !== 'account_pending') ||
+        (linkedAccount && String(linkedAccount).trim()) ||
+        allRequests?.some((r) =>
+            (r.status === 'approved' || r.status === 'completed') &&
+            (!selectedBroker || String(r.broker_name || '').toLowerCase() === String(brokerName || '').toLowerCase())
+        )
+    );
+
+    // Map backend stage to 3-phase UX
+    const isPhase1 = !isAlreadyConnected && (
+        isApi
+            ? (!status?.account_linked && !welcomeReceived)
+            : (stage === 'account_not_linked' || stage === 'account_pending')
+    );
+    const isPhase2 = isAlreadyConnected && !depositReceived;
+    const isPhase3 = isAlreadyConnected && depositReceived;
 
     const welcomeCreditsVal = propWelcomeCredits ? String(propWelcomeCredits) : settings.welcomeCredits;
     const thresholdText = formatThreshold(settings.depositThreshold);
@@ -252,27 +275,36 @@ export default function NeweraCreditsModal({
                 </div>
             )}
 
-            {/* Broker Switcher Pills */}
-            {!initialBroker && brokers.length > 1 && (
-                <div className={styles.brokerSwitcher} role="tablist" aria-label="Select broker">
-                    {brokers.map((item) => {
-                        const itemName = resolveBrokerName(item);
-                        const isSelected = itemName.toLowerCase() === resolveBrokerName(selectedBroker).toLowerCase();
-                        const isLive = activeBrokerName && itemName.toLowerCase() === activeBrokerName.toLowerCase();
-                        return (
-                            <button
-                                key={item.id || itemName}
-                                type="button"
-                                role="tab"
-                                aria-selected={isSelected}
-                                className={`${styles.brokerPill} ${isSelected ? styles.activePill : ''}`}
-                                onClick={() => setSelectedBroker(item)}
-                            >
-                                {isLive && <span className={styles.liveDot} title="Active broker for lot credits" />}
-                                <span>{itemName}</span>
-                            </button>
-                        );
-                    })}
+            {/* Broker Switcher / Back Button for multi-broker setup */}
+            {!initialBroker && brokers.length > 1 && selectedBroker && (
+                <div className={styles.brokerTopNav}>
+                    <button
+                        type="button"
+                        className={styles.changeBrokerBtn}
+                        onClick={() => setSelectedBroker(null)}
+                    >
+                        &larr; {t('neweraModal.allBrokers', 'All Brokers')}
+                    </button>
+                    <div className={styles.brokerSwitcher} role="tablist" aria-label="Select broker">
+                        {brokers.map((item) => {
+                            const itemName = resolveBrokerName(item);
+                            const isSelected = itemName.toLowerCase() === resolveBrokerName(selectedBroker).toLowerCase();
+                            const isLive = activeBrokerName && itemName.toLowerCase() === activeBrokerName.toLowerCase();
+                            return (
+                                <button
+                                    key={item.id || itemName}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={isSelected}
+                                    className={`${styles.brokerPill} ${isSelected ? styles.activePill : ''}`}
+                                    onClick={() => setSelectedBroker(item)}
+                                >
+                                    {isLive && <span className={styles.liveDot} title="Active broker for lot credits" />}
+                                    <span>{itemName}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
                 </div>
             )}
 
@@ -285,8 +317,54 @@ export default function NeweraCreditsModal({
                         </p>
                     </div>
                 ) : !selectedBroker ? (
-                    <div className={styles.loadingContainer}>
-                        <p>No active broker is currently available. Please check back later.</p>
+                    <div className={styles.brokerSelectionView}>
+                        <div className={styles.selectionHeader}>
+                            <h2 className={styles.selectionTitle}>
+                                {t('neweraModal.selectPartnerBroker', 'Select Partner Broker')}
+                            </h2>
+                            <p className={styles.selectionSubtitle}>
+                                {t('neweraModal.selectPartnerBrokerDesc', 'Choose a broker below to link your trading account and claim welcome bonus & lot credits.')}
+                            </p>
+                        </div>
+                        <div className={styles.brokersGrid}>
+                            {brokers.map((item) => {
+                                const itemName = resolveBrokerName(item);
+                                const isApiItem = isApiBroker(itemName);
+                                const itemLogo = isApiItem
+                                    ? (theme === 'light' ? '/assets/brokers/avatrade-dark.svg' : '/assets/brokers/avatrade-light.svg')
+                                    : (item.logo || (item.isDarkLogo ? '/assets/brokers/avatrade-dark.svg' : '/assets/brokers/avatrade-light.svg'));
+                                const isLive = activeBrokerName && itemName.toLowerCase() === activeBrokerName.toLowerCase();
+                                return (
+                                    <div
+                                        key={item.id || itemName}
+                                        className={styles.brokerSelectCard}
+                                        onClick={() => setSelectedBroker(item)}
+                                        role="button"
+                                        tabIndex={0}
+                                    >
+                                        <div className={styles.cardLogoArea}>
+                                            {itemLogo ? (
+                                                <img src={itemLogo} alt={itemName} className={styles.cardLogoImg} />
+                                            ) : (
+                                                <span className={styles.cardFallbackLogo}>{itemName}</span>
+                                            )}
+                                        </div>
+                                        <div className={styles.cardInfo}>
+                                            <div className={styles.cardTitleLine}>
+                                                <span className={styles.cardBrokerName}>{itemName}</span>
+                                                {isLive && <span className={styles.cardLiveTag}>Active</span>}
+                                            </div>
+                                            <span className={styles.cardBrokerDesc}>
+                                                {item.subtitle || 'Regulated Multi-Asset Broker'}
+                                            </span>
+                                        </div>
+                                        <button type="button" className={styles.cardConnectBtn}>
+                                            Select &rarr;
+                                        </button>
+                                    </div>
+                                );
+                            })}
+                        </div>
                     </div>
                 ) : (
                     <>
@@ -361,7 +439,7 @@ export default function NeweraCreditsModal({
                                                         type="text"
                                                         name="account_number"
                                                         value={linkedAccount || accountNumber || 'Submitted'}
-                                                        onChange={() => {}}
+                                                        onChange={() => { }}
                                                         disabled
                                                     />
                                                 </div>
@@ -432,6 +510,28 @@ export default function NeweraCreditsModal({
                         {/* PHASE 2: Deposit Bonus */}
                         {isPhase2 && (
                             <div className={styles.phaseContainer}>
+                                {isAlreadyConnected && (
+                                    <div className={styles.alreadyConnectedBanner}>
+                                        <div className={styles.connectedIcon}>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                                <polyline points="20 6 9 17 4 12" />
+                                            </svg>
+                                        </div>
+                                        <div className={styles.connectedText}>
+                                            <span className={styles.connectedTitle}>
+                                                {t('neweraModal.alreadyConnectedTitle', 'Account Already Connected')}
+                                            </span>
+                                            <span className={styles.connectedSubtitle}>
+                                                {linkedAccount
+                                                    ? t('neweraModal.alreadyConnectedWithAcc', 'Your {broker} account (#{account}) is active and connected.')
+                                                        .replace('{broker}', brokerName)
+                                                        .replace('{account}', linkedAccount)
+                                                    : t('neweraModal.alreadyConnectedDesc', 'Your {broker} account is active and connected to your profile.')
+                                                        .replace('{broker}', brokerName)}
+                                            </span>
+                                        </div>
+                                    </div>
+                                )}
                                 <h2 id="modal-title" className={styles.title}>
                                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                                         <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -499,6 +599,28 @@ export default function NeweraCreditsModal({
                         {/* PHASE 3: Lot Volume Credits */}
                         {isPhase3 && (
                             <div className={styles.phaseContainer}>
+                                {isAlreadyConnected && (
+                                    <div className={styles.alreadyConnectedBanner}>
+                                        <div className={styles.connectedIcon}>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                                <polyline points="20 6 9 17 4 12" />
+                                            </svg>
+                                        </div>
+                                        <div className={styles.connectedText}>
+                                            <span className={styles.connectedTitle}>
+                                                {t('neweraModal.alreadyConnectedTitle', 'Account Already Connected')}
+                                            </span>
+                                            <span className={styles.connectedSubtitle}>
+                                                {linkedAccount
+                                                    ? t('neweraModal.alreadyConnectedWithAcc', 'Your {broker} account (#{account}) is active and connected.')
+                                                        .replace('{broker}', brokerName)
+                                                        .replace('{account}', linkedAccount)
+                                                    : t('neweraModal.alreadyConnectedDesc', 'Your {broker} account is active and connected to your profile.')
+                                                        .replace('{broker}', brokerName)}
+                                            </span>
+                                        </div>
+                                    </div>
+                                )}
                                 <h2 id="modal-title" className={styles.title}>
                                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                                         <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

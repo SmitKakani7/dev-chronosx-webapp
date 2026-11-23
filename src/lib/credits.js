@@ -4,9 +4,9 @@ export const CREDITS_UPDATED_EVENT = 'credits:updated';
 export const OPEN_CREDITS_MODAL_EVENT = 'credits:openModal';
 export const LOW_CREDITS_THRESHOLD = 10;
 
-export function openCreditsModal() {
+export function openCreditsModal(broker = null) {
     if (typeof window === 'undefined') return;
-    window.dispatchEvent(new CustomEvent(OPEN_CREDITS_MODAL_EVENT));
+    window.dispatchEvent(new CustomEvent(OPEN_CREDITS_MODAL_EVENT, { detail: { broker } }));
 }
 
 /**
@@ -55,6 +55,7 @@ export function notifyCreditsUpdated(availableCredits) {
             },
         })
     );
+    
 }
 
 /** Sync credits from dashboard stats (when response body has no credit field). */

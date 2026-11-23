@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import styles from './topbar.module.scss';
 import { dashboardApi } from '@/lib/api';
@@ -25,6 +25,7 @@ import NotificationsModal from '@/components/notificationsModal';
 import { getUnreadCount } from '@/services/notificationService';
 import { fetchVisibleTabNames, getVisibleTabNamesSync, checkPermissionInSet } from '@/lib/useTabPermission';
 import { CreditCardIcon } from '@/icons/creditIcon';
+import { CrownIcon } from '@/icons/sidebarIcons';
 
 const ROUTE_TITLE_MAP = {
   '/dashboard': 'nav.dashboard|Dashboard',
@@ -91,6 +92,37 @@ const Topbar = ({ onMenuClick }) => {
   const [brokerStatus, setBrokerStatus] = useState(null);
   const [activeBroker, setActiveBroker] = useState('Newera');
   const [isSyncingLots, setIsSyncingLots] = useState(false);
+  const [isCreditsMenuOpen, setIsCreditsMenuOpen] = useState(false);
+  const [availableBrokers, setAvailableBrokers] = useState([]);
+  const creditsMenuRef = useRef(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    import('@/lib/brokersData').then(({ fetchBrokers }) => {
+      fetchBrokers().then((list) => {
+        if (isMounted && Array.isArray(list)) {
+          setAvailableBrokers(list);
+        }
+      }).catch(() => {});
+    }).catch(() => {});
+    return () => { isMounted = false; };
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (creditsMenuRef.current && !creditsMenuRef.current.contains(e.target)) {
+        setIsCreditsMenuOpen(false);
+      }
+    };
+    if (isCreditsMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isCreditsMenuOpen]);
+
+  useEffect(() => {
+    setIsCreditsMenuOpen(false);
+  }, [pathname]);
 
   const loadBrokerStatus = async () => {
     try {
@@ -370,26 +402,110 @@ const Topbar = ({ onMenuClick }) => {
           {/* Light / Dark Theme Toggle */}
           <ThemeToggle />
 
-          {/* Credits Badge */}
-          <div
-            className={styles.credits}
-            onClick={() => {
-              if (Number(credits) < LOW_CREDITS_THRESHOLD || !hasPlansPermission) {
-                openCreditsModal();
-              } else {
-                router.push('/subscription-plans');
+          {/* Credits Badge with 2-Option Dropdown */}
+          <div className={styles.creditsWrapper} ref={creditsMenuRef}>
+            <div
+              className={`${styles.credits} ${isCreditsMenuOpen ? styles.creditsOpen : ''}`}
+              onClick={() => {
+                if (!hasPlansPermission) {
+                  openCreditsModal();
+                  return;
+                }
+                setIsCreditsMenuOpen((prev) => !prev);
+              }}
+              role="button"
+              tabIndex={0}
+              title={
+                !hasPlansPermission
+                  ? 'Connect broker to earn credits'
+                  : t('topbar.creditsTooltip', 'Manage your credits and subscription')
               }
-            }}
-            role="button"
-            tabIndex={0}
-            title={
-              Number(credits) < LOW_CREDITS_THRESHOLD
-                ? 'Connect broker to earn credits'
-                : (hasPlansPermission ? t('topbar.clickToUpgrade', 'View subscription plans') : 'Earn credits with broker')
-            }
-          >
-            <CreditCardIcon />
-            <span>{credits ?? 0} {t('topbar.credits', 'credits')}</span>
+              aria-expanded={isCreditsMenuOpen}
+              aria-haspopup="true"
+            >
+              <CreditCardIcon />
+              <span>{credits ?? 0} {t('topbar.credits', 'credits')}</span>
+              {hasPlansPermission && (
+                <svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={`${styles.caretIcon} ${isCreditsMenuOpen ? styles.caretUp : ''}`}
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              )}
+            </div>
+
+            {isCreditsMenuOpen && (
+              <div className={styles.creditsDropdown} role="menu">
+                {/* Option 1: Subscription Plans (Only visible if tab permission is granted) */}
+                {hasPlansPermission && (
+                  <button
+                    type="button"
+                    className={styles.creditsOption}
+                    onClick={() => {
+                      setIsCreditsMenuOpen(false);
+                      router.push('/subscription-plans');
+                    }}
+                    role="menuitem"
+                  >
+                    <div className={styles.optionIcon}>
+                      <CrownIcon width={18} height={18} />
+                    </div>
+                    <div className={styles.optionContent}>
+                      <span className={styles.optionTitle}>
+                        {t('topbar.subscriptionPlans', 'Subscription Plans')}
+                      </span>
+                      <span className={styles.optionDesc}>
+                        {t('topbar.subscriptionPlansDesc', 'Upgrade plan for unlimited access & extra credits')}
+                      </span>
+                    </div>
+                  </button>
+                )}
+
+                {/* Option 2: Broker Credits */}
+                <button
+                  type="button"
+                  className={styles.creditsOption}
+                  onClick={() => {
+                    setIsCreditsMenuOpen(false);
+                    openCreditsModal();
+                  }}
+                  role="menuitem"
+                >
+                  <div className={styles.optionIcon}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 12 20 22 4 22 4 12" />
+                      <rect x="2" y="7" width="20" height="5" />
+                      <line x1="12" y1="22" x2="12" y2="7" />
+                      <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                      <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                    </svg>
+                  </div>
+                  <div className={styles.optionContent}>
+                    <div className={styles.optionTitleRow}>
+                      <span className={styles.optionTitle}>
+                        {availableBrokers.length > 1
+                          ? t('topbar.partnerBrokers', 'Partner Brokers')
+                          : (activeBroker ? `${activeBroker} Credits` : t('topbar.brokerCredits', 'Broker Credits'))}
+                      </span>
+                      <span className={styles.freeBadge}>{t('topbar.freeBonus', 'Free')}</span>
+                    </div>
+                    <span className={styles.optionDesc}>
+                      {availableBrokers.length > 1
+                        ? t('topbar.multiBrokersDesc', 'Select broker to claim welcome bonus, deposit & lot credits')
+                        : t('topbar.brokerCreditsDesc', 'Claim welcome bonus, deposit & trading lot credits')}
+                    </span>
+                  </div>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Sync Trading Lots Button (Phase 3 only — after welcome & deposit) */}
@@ -416,7 +532,7 @@ const Topbar = ({ onMenuClick }) => {
                 <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
               </svg>
               <span className={styles.syncBtnLabel}>
-                {isSyncingLots ? t('topbar.syncing', 'Syncing...') : t('topbar.sync', 'Sync')}
+                {isSyncingLots ? t('topbar.syncingLots', 'Syncing Lots...') : t('topbar.syncLotsBtn', 'Sync Lots')}
               </span>
             </button>
           )}
