@@ -124,6 +124,7 @@ const layout = ({ children }) => {
     const [userPhoneNumber, setUserPhoneNumber] = useState('');
     const latestCreditsRef = useRef(null);
     const dismissedTabRef = useRef(null);
+    const isManuallyOpenedCreditsModalRef = useRef(false);
 
     // Real-time WebSocket notifications for broker verification & credit updates
     useBrokerNotifications(userId);
@@ -216,6 +217,7 @@ const layout = ({ children }) => {
     };
 
     const handleCloseCreditsModal = () => {
+        isManuallyOpenedCreditsModalRef.current = false;
         setShowCreditsModal(false);
         dismissedTabRef.current = pathname;
     };
@@ -225,6 +227,8 @@ const layout = ({ children }) => {
             const numericCredits = Number(currentCredits);
             if (Number.isNaN(numericCredits)) return;
             latestCreditsRef.current = numericCredits;
+            // Never automatically close the modal if the user manually opened it
+            if (isManuallyOpenedCreditsModalRef.current) return;
             const activePath = explicitPath || (typeof window !== 'undefined' ? window.location.pathname : pathname);
             if (numericCredits < LOW_CREDITS_THRESHOLD && !isOnBrokerRoute(activePath)) {
                 // If user dismissed modal on this specific tab, do not re-show and irritate them
@@ -412,6 +416,7 @@ const layout = ({ children }) => {
             const activePath = typeof window !== 'undefined' ? window.location.pathname : pathname;
             if (!isOnBrokerRoute(activePath)) {
                 dismissedTabRef.current = null;
+                isManuallyOpenedCreditsModalRef.current = true;
                 setSelectedModalBroker(e?.detail?.broker || null);
                 setShowCreditsModal(true);
             }

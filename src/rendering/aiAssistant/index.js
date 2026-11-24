@@ -562,18 +562,20 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                                     </svg>
                                     <span>{t('aiAssistant.chart', 'Chart')}</span>
                                 </button>
-                                <button
-                                    type="button"
-                                    className={styles.createNewBtn}
-                                    onClick={handleCreateNew}
-                                    title={t('aiAssistant.createNewChat', 'Create New Chat')}
-                                >
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                                        <path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z" />
-                                    </svg>
-                                    <span>{t('aiAssistant.createNewChat', 'Create New Chat')}</span>
-                                </button>
+                                {chatMessages && chatMessages.length > 0 && (
+                                    <button
+                                        type="button"
+                                        className={styles.createNewBtn}
+                                        onClick={handleCreateNew}
+                                        title={t('aiAssistant.createNewChat', 'Create New Chat')}
+                                    >
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                            <path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z" />
+                                        </svg>
+                                        <span>{t('aiAssistant.createNewChat', 'New Chat')}</span>
+                                    </button>
+                                )}
                                 <HistoryButton
                                     text={t('aiAssistant.history', 'History')}
                                     onClick={handleOpenHistory}
@@ -605,7 +607,11 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                     </div>
 
                     {/* Chat input box at bottom (only when active conversation has messages or loading) */}
-                    {(chatMessages.length > 0 || isLoadingChat) && chatInputBarElement}
+                    {(chatMessages.length > 0 || isLoadingChat) && (
+                        <div className={styles.bottomChatInputWrap}>
+                            {chatInputBarElement}
+                        </div>
+                    )}
                 </div>
 
                 {/* Resizable Splitter Line Handle */}
@@ -668,6 +674,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                 handleSelectChat={handleSelectChat}
                 openDeleteConfirm={openDeleteConfirm}
                 getQuestionText={getQuestionText}
+                onNewChat={handleCreateNew}
                 t={t}
             />
 

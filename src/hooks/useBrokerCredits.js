@@ -45,7 +45,7 @@ export function useBrokerCredits({
     });
     const [email, setEmail] = useState(() => getDefaultUserEmail());
     const [accountNumber, setAccountNumber] = useState('');
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
     const [requestsLoading, setRequestsLoading] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
@@ -146,7 +146,7 @@ export function useBrokerCredits({
             if (mountedRef.current && s) setSettings(s);
         });
 
-        loadStatus({ silent: false });
+        loadStatus({ silent: true });
         if (!isApi) {
             loadRequests();
         }

@@ -56,10 +56,11 @@ export function ReferralsTab({
         return referrals.filter((item) => {
             const fullName = `${item.first_name || ''} ${item.last_name || ''}`.toLowerCase();
             const email = (item.email || '').toLowerCase();
+            const phone = (item.phone_number || '').toLowerCase();
             const plan = (item.plan_name || '').toLowerCase();
             const status = (item.plan_status || '').toLowerCase();
             const refCount = String(item.referred_count ?? '');
-            return fullName.includes(q) || email.includes(q) || plan.includes(q) || status.includes(q) || refCount.includes(q);
+            return fullName.includes(q) || email.includes(q) || phone.includes(q) || plan.includes(q) || status.includes(q) || refCount.includes(q);
         });
     }, [referrals, referralsSearch]);
 
@@ -108,7 +109,7 @@ export function ReferralsTab({
                     <thead>
                         <tr>
                             <th>{t('affiliate.thTraderUser', 'Trader / User')}</th>
-                            <th>{t('affiliate.thEmail', 'Email')}</th>
+                            <th>{t('affiliate.thEmail', 'Email / Phone')}</th>
                             <th>{t('affiliate.thQualification', 'Qualification')}</th>
                             <th>{t('affiliate.thJoinedDate', 'Joined Date')}</th>
                             <th>{t('affiliate.thSubscriptionPlan', 'Subscription Plan')}</th>

@@ -97,8 +97,8 @@
     gap: 8px;
     padding: 9px 20px;
     border-radius: 10px;
-    background: rgba(24, 201, 139, 0.08);
-    border: 1px solid rgba(24, 201, 139, 0.35);
+    background: rgba(24, 201, 139, 0.12);
+    border: none;
     color: $primaryGold;
     font-size: 13px;
     font-weight: 700;
@@ -107,7 +107,7 @@
 
     &:hover {
         background: #18C98B;
-        border-color: #18C98B;
+        border: none;
         color: #040605;
         box-shadow: 0 0 16px rgba(24, 201, 139, 0.35);
         transform: translateY(-1px);

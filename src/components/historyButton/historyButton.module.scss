@@ -9,8 +9,8 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: rgba(24, 201, 139, 0.08);
-    border: 1px solid rgba(24, 201, 139, 0.35);
+    background: rgba(24, 201, 139, 0.12);
+    border: none;
     color: #18C98B;
     font-size: 14px;
     font-weight: 600;
@@ -19,7 +19,7 @@
     cursor: pointer;
     user-select: none;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    box-shadow: none;
     white-space: nowrap;
 
     svg {
@@ -35,10 +35,10 @@
     }
 
     &:hover {
-        background: rgba(24, 201, 139, 0.2);
+        background: rgba(24, 201, 139, 0.22);
         color: #18C98B;
-        border-color: #18C98B;
-        box-shadow: 0 0 16px rgba(24, 201, 139, 0.25);
+        border: none;
+        box-shadow: 0 0 16px rgba(24, 201, 139, 0.2);
 
         svg {
             color: #18C98B;
@@ -53,19 +53,19 @@
     :global(html.light) &,
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) & {
-        background: #FFFFFF;
-        border-color: rgba(24, 201, 139, 0.4);
+        background: rgba(24, 201, 139, 0.12);
+        border: none;
         color: #047857;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        box-shadow: none;
 
         svg {
             color: #047857;
         }
 
         &:hover {
-            background: rgba(24, 201, 139, 0.12);
-            border-color: #18C98B;
-            color: #047857;
+            background: rgba(24, 201, 139, 0.22);
+            border: none;
+            color: #065f46;
         }
     }
 }

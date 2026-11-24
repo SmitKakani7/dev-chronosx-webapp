@@ -728,7 +728,7 @@ export default function NeweraCreditsModal({
             {!isInline && (
                 <button
                     type="button"
-                    className={`${styles.closeBtn} ${isLightLogo ? styles.closeBtnOnDark : ''}`}
+                    className={`${styles.closeBtn} ${isLightLogo ? styles.closeBtnOnDark : styles.closeBtnOnLight}`}
                     onClick={onClose}
                     aria-label="Close modal"
                 >

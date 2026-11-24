@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Phone } from './AffiliateIcons';
 
 /**
  * Recursive Referee Row Component
@@ -83,7 +84,15 @@ export function RefereeRow({
                     )}
                 </td>
                 <td className={styles.emailCol}>
-                    <span>{referee.email || '—'}</span>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+                        <span>{referee.email || '—'}</span>
+                        {referee.phone_number && (
+                            <div style={{ fontSize: '11px', color: '#10b981', display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '3px' }}>
+                                <Phone size={10} />
+                                <span>{referee.phone_number}</span>
+                            </div>
+                        )}
+                    </div>
                 </td>
                 <td>
                     {isQualified ? (
@@ -222,7 +231,7 @@ export function RefereeRow({
                                         <thead>
                                             <tr>
                                                 <th>{t('affiliate.thTraderUser', 'Trader / User')}</th>
-                                                <th>{t('affiliate.thEmail', 'Email')}</th>
+                                                <th>{t('affiliate.thEmail', 'Email / Phone')}</th>
                                                 <th>{t('affiliate.thQualification', 'Qualification')}</th>
                                                 <th>{t('affiliate.thJoinedDate', 'Joined Date')}</th>
                                                 <th>{t('affiliate.thSubscriptionPlan', 'Subscription Plan')}</th>

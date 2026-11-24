@@ -82,10 +82,17 @@ export default function ChatHistoryDrawer({
     if (!isOpen) return null;
 
     return (
-        <div className={styles.historyDrawerOverlay} onClick={onClose}>
+        <div
+            className={styles.historyDrawerOverlay}
+            onClick={onClose}
+            data-lenis-prevent="true"
+            onWheel={(e) => e.stopPropagation()}
+        >
             <div
                 className={styles.historyDrawerContent}
                 onClick={(e) => e.stopPropagation()}
+                data-lenis-prevent="true"
+                onWheel={(e) => e.stopPropagation()}
             >
                 {/* Header */}
                 <div className={styles.historyDrawerHeader}>
@@ -148,7 +155,11 @@ export default function ChatHistoryDrawer({
                 )}
 
                 {/* List Body */}
-                <div className={styles.historyDrawerBody}>
+                <div
+                    className={styles.historyDrawerBody}
+                    data-lenis-prevent="true"
+                    onWheel={(e) => e.stopPropagation()}
+                >
                     {loading ? (
                         <div className={styles.historyLoadingState}>
                             <div className={styles.historySkeletonItem} />

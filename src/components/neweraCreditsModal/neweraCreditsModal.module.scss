@@ -124,12 +124,16 @@
     }
 
     &.hasLightHeader {
-        background: #F8FAFC;
+        background: #FFFFFF;
         border-bottom: 1px solid #E2E8F0;
 
         :global(.dark) & {
             background: #FFFFFF;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .brokerFallbackTitle {
+            color: #000000;
         }
     }
 }
@@ -581,24 +585,38 @@
     position: absolute;
     top: 18px;
     right: 18px;
-    background: #F1F5F9;
-    border: 1px solid #CBD5E1;
+    background: transparent;
+    border: none;
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    font-size: 14px;
+    font-size: 16px;
     cursor: pointer;
-    color: #64748B;
+    color: #0F172A;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.2s ease;
     z-index: 10;
+    box-shadow: none;
 
     &:hover {
-        background: #E2E8F0;
-        color: #0F172A;
+        background: rgba(0, 0, 0, 0.06);
+        color: #000000;
         transform: rotate(90deg);
+    }
+
+    &.closeBtnOnLight {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: #0F172A !important;
+
+        &:hover {
+            background: rgba(0, 0, 0, 0.06) !important;
+            color: #000000 !important;
+            border: none !important;
+        }
     }
 
     &.closeBtnOnDark {
@@ -620,6 +638,19 @@
         &:hover {
             background: #222222;
             color: #FFFFFF;
+        }
+
+        &.closeBtnOnLight {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            color: #0F172A !important;
+
+            &:hover {
+                background: rgba(0, 0, 0, 0.06) !important;
+                color: #000000 !important;
+                border: none !important;
+            }
         }
     }
 }

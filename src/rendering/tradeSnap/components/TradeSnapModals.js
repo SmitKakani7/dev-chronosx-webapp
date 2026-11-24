@@ -8,6 +8,10 @@ import AiSnapDashboard from './AiSnapDashboard';
 import { DownloadIcon } from '@/icons/aiSnapIcons';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTradeSnapExport } from '../hooks/useTradeSnapExport';
+import {
+    ClockHistoryIcon,
+    CloseDrawerIcon
+} from '@/rendering/strategyStudio/components/ChatHistoryDrawer';
 import styles from '../tradeSnap.module.scss';
 
 export default function TradeSnapModals({
@@ -79,41 +83,91 @@ export default function TradeSnapModals({
                 )}
             </Modal>
 
-            <Modal
-                open={historyOpen}
-                onClose={() => setHistoryOpen(false)}
-                title={t('tradeSnap.historyTitle', 'AI Trade History')}
-                description={t('tradeSnap.historyDesc', 'Your AI Trade analyses')}
-            >
-                {historyLoading ? (
-                    <div className={styles.loadingBox}>
-                        <Loader centered />
+            {/* Slide-in History Drawer from Side (AI Bot Builder style) */}
+            {historyOpen && (
+                <div
+                    className={styles.historyDrawerOverlay}
+                    onClick={() => setHistoryOpen(false)}
+                    data-lenis-prevent="true"
+                    onWheel={(e) => e.stopPropagation()}
+                >
+                    <div
+                        className={styles.historyDrawerContent}
+                        onClick={(e) => e.stopPropagation()}
+                        data-lenis-prevent="true"
+                        onWheel={(e) => e.stopPropagation()}
+                    >
+                        <div className={styles.historyDrawerHeader}>
+                            <div className={styles.historyHeaderTitleWrap}>
+                                <ClockHistoryIcon size={18} color="#18C98B" />
+                                <span className={styles.historyDrawerTitle}>
+                                    {t('tradeSnap.historyTitle', 'AI Trade History')}
+                                </span>
+                                {historyItems.length > 0 && (
+                                    <span className={styles.historyCountBadge}>
+                                        {historyItems.length}
+                                    </span>
+                                )}
+                            </div>
+                            <div className={styles.historyHeaderActions}>
+                                <button
+                                    type="button"
+                                    className={styles.historyCloseBtn}
+                                    onClick={() => setHistoryOpen(false)}
+                                    title={t('tradeSnap.close', 'Close')}
+                                >
+                                    <CloseDrawerIcon size={18} />
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            className={styles.historyDrawerBody}
+                            data-lenis-prevent="true"
+                            onWheel={(e) => e.stopPropagation()}
+                        >
+                            {historyLoading ? (
+                                <div className={styles.historyLoadingState}>
+                                    <div className={styles.historySkeletonItem} />
+                                    <div className={styles.historySkeletonItem} />
+                                    <div className={styles.historySkeletonItem} />
+                                </div>
+                            ) : historyItems.length === 0 ? (
+                                <div className={styles.historyEmptyState}>
+                                    <div className={styles.historyEmptyIconWrap}>
+                                        <ClockHistoryIcon size={28} color="#64748B" />
+                                    </div>
+                                    <div className={styles.historyEmptyTitle}>
+                                        {t('tradeSnap.noHistoryYet', 'No analysis history yet.')}
+                                    </div>
+                                    <p className={styles.historyEmptySubtitle}>
+                                        {t('tradeSnap.historyDesc', 'Your AI Trade analyses will appear here.')}
+                                    </p>
+                                </div>
+                            ) : (
+                                <div className={styles.historyList}>
+                                    {historyItems.map((item, index) => {
+                                        const tradeObj = (Array.isArray(item?.data) && item.data.length > 0)
+                                            ? item.data[0]
+                                            : (item?.analysis_data || item);
+                                        return (
+                                            <AnalysisResultItem
+                                                key={item.id || index}
+                                                trade={tradeObj}
+                                                onViewDetails={() => {
+                                                    setHistoryOpen(false);
+                                                    openDetailModal(tradeObj);
+                                                }}
+                                                onDelete={item.id || item.deleteId ? () => handleDeleteHistoryItem(item) : null}
+                                            />
+                                        );
+                                    })}
+                                </div>
+                            )}
+                        </div>
                     </div>
-                ) : historyItems.length === 0 ? (
-                    <div className={styles.recentEmpty}>
-                        <p>{t('tradeSnap.noHistoryYet', 'No analysis history yet.')}</p>
-                    </div>
-                ) : (
-                    <div className={styles.historyList}>
-                        {historyItems.map((item, index) => {
-                            const tradeObj = (Array.isArray(item?.data) && item.data.length > 0)
-                                ? item.data[0]
-                                : (item?.analysis_data || item);
-                            return (
-                                <AnalysisResultItem
-                                    key={item.id || index}
-                                    trade={tradeObj}
-                                    onViewDetails={() => {
-                                        setHistoryOpen(false);
-                                        openDetailModal(tradeObj);
-                                    }}
-                                    onDelete={item.id || item.deleteId ? () => handleDeleteHistoryItem(item) : null}
-                                />
-                            );
-                        })}
-                    </div>
-                )}
-            </Modal>
+                </div>
+            )}
 
             {confirmDeleteOpen && (
                 <div

@@ -475,7 +475,9 @@ const Topbar = ({ onMenuClick }) => {
                   className={styles.creditsOption}
                   onClick={() => {
                     setIsCreditsMenuOpen(false);
-                    openCreditsModal();
+                    const chosenBroker = availableBrokers.find(b => resolveBrokerName(b).toLowerCase() === 'avatrade') 
+                      || (activeBroker ? { name: activeBroker } : null);
+                    openCreditsModal(chosenBroker);
                   }}
                   role="menuitem"
                 >

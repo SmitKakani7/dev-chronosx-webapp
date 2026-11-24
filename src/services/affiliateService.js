@@ -139,7 +139,7 @@ export const affiliateService = {
                     broker_deposit_amount: toNum(ref.broker_deposit_amount, 0),
                     referred_count: toNum(ref.referred_count, 0),
                     referral_code: ref.referral_code || null,
-                    phone_number: ref.phone_number || ''
+                    phone_number: ref.phone_number || ref.phone || ref.contact || ref.phone_no || ''
                 }))
             };
         } catch (err) {
@@ -230,7 +230,7 @@ export const affiliateService = {
                     broker_deposit_amount: toNum(ref.broker_deposit_amount, 0),
                     referred_count: toNum(ref.referred_count, 0),
                     referral_code: ref.referral_code || null,
-                    phone_number: ref.phone_number || ''
+                    phone_number: ref.phone_number || ref.phone || ref.contact || ref.phone_no || ''
                 }));
             }
         } catch (err) {

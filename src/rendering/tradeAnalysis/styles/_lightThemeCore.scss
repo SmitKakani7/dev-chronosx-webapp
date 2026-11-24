@@ -33,15 +33,15 @@
         }
 
         .historyBtn {
-            background: #FFFFFF;
-            border: 1px solid rgba(24, 201, 139, 0.4);
+            background: rgba(24, 201, 139, 0.12);
+            border: none;
             color: #047857;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            box-shadow: none;
 
             &:hover {
-                background: #18C98B;
-                color: #FFFFFF;
-                border-color: #18C98B;
+                background: rgba(24, 201, 139, 0.22);
+                color: #065f46;
+                border: none;
             }
         }
     }

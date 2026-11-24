@@ -66,8 +66,8 @@ export default function WelcomeActionView({
                     src="/assets/video/3dOrb.gif"
                     alt="AI Market Copilot"
                     className={styles.welcomeGlobeImage}
-                    width={isHorizontal ? 250 : 140}
-                    height={isHorizontal ? 250 : 140}
+                    width={isHorizontal ? 190 : 130}
+                    height={isHorizontal ? 190 : 130}
                 />
             </div>
 

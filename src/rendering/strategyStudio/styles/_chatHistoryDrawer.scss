@@ -6,11 +6,14 @@
     left: 0;
     right: 0;
     bottom: 0;
+    width: 100vw;
+    height: 100vh;
     background: rgba(0, 0, 0, 0.72);
     backdrop-filter: blur(6px);
     z-index: 9999;
     display: flex;
     justify-content: flex-end;
+    overflow: hidden;
     animation: historyFadeIn 0.22s ease forwards;
 }
 
@@ -23,6 +26,7 @@
     width: 380px;
     max-width: 90vw;
     height: 100%;
+    max-height: 100vh;
     background: #0B110E;
     border-left: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
@@ -30,6 +34,7 @@
     box-shadow: -10px 0 35px rgba(0, 0, 0, 0.75);
     animation: historySlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     z-index: 10000;
+    overflow: hidden;
 
     [data-theme='light'] & {
         background: #FFFFFF;
@@ -158,6 +163,7 @@
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
+    flex-shrink: 0;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 10px;
@@ -211,17 +217,66 @@
 
 /* List Body */
 .historyDrawerBody {
-    flex: 1;
-    overflow-y: auto;
+    flex: 1 1 0px;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto !important;
+    overflow-x: hidden;
     padding: 12px 14px 20px 14px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+
+    /* Firefox */
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+    scrollbar-color: rgba(24, 201, 139, 0.45) transparent;
+
+    /* Chrome, Edge, Safari */
+    &::-webkit-scrollbar {
+        width: 6px;
+        display: block !important;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 9999px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(24, 201, 139, 0.4);
+        border-radius: 9999px;
+        transition: background 0.18s ease;
+
+        &:hover {
+            background: #18C98B;
+        }
+    }
+
+    [data-theme='light'] &,
+    :global(html[data-theme='light']) &,
+    :global(body.light-theme) & {
+        scrollbar-color: #059669 #F1F5F9;
+
+        &::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+
+            &:hover {
+                background: #059669;
+            }
+        }
+    }
 }
 
-.historySessionList {
+.historySessionList,
+.historyList {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-height: min-content;
 }
 
 .historySessionCard {
