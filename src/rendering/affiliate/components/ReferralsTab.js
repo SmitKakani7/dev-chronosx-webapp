@@ -113,7 +113,6 @@ export function ReferralsTab({
                             <th>{t('affiliate.thQualification', 'Qualification')}</th>
                             <th>{t('affiliate.thJoinedDate', 'Joined Date')}</th>
                             <th>{t('affiliate.thSubscriptionPlan', 'Subscription Plan')}</th>
-                            <th>{t('affiliate.thBrokerDeposits', 'Broker Deposits')}</th>
                             <th>{t('affiliate.thReferrals', 'Referrals')}</th>
                         </tr>
                     </thead>
@@ -131,7 +130,6 @@ export function ReferralsTab({
                                     <td><div className={styles.skeletonPulse} style={{ width: '75px', height: '22px', borderRadius: '99px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '90px', height: '18px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '85px', height: '22px', borderRadius: '99px' }} /></td>
-                                    <td><div className={styles.skeletonPulse} style={{ width: '80px', height: '18px' }} /></td>
                                     <td><div className={styles.skeletonPulse} style={{ width: '40px', height: '22px', borderRadius: '99px' }} /></td>
                                 </tr>
                             ))

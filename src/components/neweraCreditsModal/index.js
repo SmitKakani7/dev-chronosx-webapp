@@ -76,7 +76,7 @@ export default function NeweraCreditsModal({
                             String(b.name || '').trim().toLowerCase() === lowerLive ||
                             String(b.id || '').trim().toLowerCase() === lowerLive
                     );
-                    if (!chosen) {
+                    if (!chosen && validBrokers.length === 0) {
                         chosen = {
                             id: lowerLive.replace(/\s+/g, '-'),
                             name: liveName,
@@ -94,7 +94,9 @@ export default function NeweraCreditsModal({
                 setBrokers(allBrokersList);
 
                 if (initialBroker) {
-                    setSelectedBroker(initialBroker);
+                    const initName = (initialBroker.name || initialBroker.id || '').toLowerCase();
+                    const fullInitBroker = validBrokers.find(b => (b.name || b.id || '').toLowerCase() === initName) || initialBroker;
+                    setSelectedBroker(fullInitBroker);
                 } else if (allBrokersList.length > 1) {
                     setSelectedBroker(null);
                 } else {

@@ -136,22 +136,6 @@ export function RefereeRow({
                     )}
                 </td>
                 <td>
-                    <div className={styles.creditCol}>
-                        {referee.added_broker_credit ? (
-                            <>
-                                <span className={styles.creditAmount}>
-                                    +${formatCurrency(referee.broker_deposit_amount)}
-                                </span>
-                                <span className={styles.creditSub}>{t('affiliate.depositAdded', 'Deposit Added')}</span>
-                            </>
-                        ) : (
-                            <span className={styles.creditAmountZero}>
-                                $0.00 <span className={styles.creditSub}>({t('affiliate.noDeposit', 'No deposit')})</span>
-                            </span>
-                        )}
-                    </div>
-                </td>
-                <td>
                     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                         <span
                             className={`${styles.referralCountBadge} ${!hasSub ? styles.countZero : ''}`}
@@ -195,7 +179,7 @@ export function RefereeRow({
 
             {hasSub && isExpanded && (
                 <tr className={styles.nestedExpandedRow}>
-                    <td colSpan={7} className={styles.nestedExpandedCell}>
+                    <td colSpan={6} className={styles.nestedExpandedCell}>
                         <div
                             className={styles.nestedRefereeContainer}
                             style={{
@@ -235,7 +219,6 @@ export function RefereeRow({
                                                 <th>{t('affiliate.thQualification', 'Qualification')}</th>
                                                 <th>{t('affiliate.thJoinedDate', 'Joined Date')}</th>
                                                 <th>{t('affiliate.thSubscriptionPlan', 'Subscription Plan')}</th>
-                                                <th>{t('affiliate.thBrokerDeposits', 'Broker Deposits')}</th>
                                                 <th>{t('affiliate.thReferrals', 'Referrals')}</th>
                                             </tr>
                                         </thead>

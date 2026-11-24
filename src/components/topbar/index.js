@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import styles from './topbar.module.scss';
 import { dashboardApi } from '@/lib/api';
@@ -16,6 +16,7 @@ import {
   fetchBrokerCreditSettings,
   brokerCreditsApi,
   isApiBroker,
+  resolveBrokerName,
   BROKER_STATUS_REFRESH_EVENT,
 } from '@/services/brokerCreditsService';
 import { useLanguage } from '@/context/LanguageContext';
@@ -90,7 +91,7 @@ const Topbar = ({ onMenuClick }) => {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [visibleTabNames, setVisibleTabNames] = useState(() => getVisibleTabNamesSync());
   const [brokerStatus, setBrokerStatus] = useState(null);
-  const [activeBroker, setActiveBroker] = useState('Newera');
+  const [activeBroker, setActiveBroker] = useState('');
   const [isSyncingLots, setIsSyncingLots] = useState(false);
   const [isCreditsMenuOpen, setIsCreditsMenuOpen] = useState(false);
   const [availableBrokers, setAvailableBrokers] = useState([]);
@@ -101,12 +102,36 @@ const Topbar = ({ onMenuClick }) => {
     import('@/lib/brokersData').then(({ fetchBrokers }) => {
       fetchBrokers().then((list) => {
         if (isMounted && Array.isArray(list)) {
-          setAvailableBrokers(list);
+          const valid = list.filter((b) => b && b.is_active !== false);
+          setAvailableBrokers(valid);
         }
       }).catch(() => {});
     }).catch(() => {});
     return () => { isMounted = false; };
   }, []);
+
+  const effectiveBroker = useMemo(() => {
+    if (activeBroker && availableBrokers.length > 0) {
+      const found = availableBrokers.find(
+        (b) => resolveBrokerName(b).toLowerCase() === String(activeBroker).toLowerCase()
+      );
+      if (found) return found;
+    }
+    if (availableBrokers.length === 1) {
+      return availableBrokers[0];
+    }
+    if (activeBroker) {
+      return { name: activeBroker };
+    }
+    return availableBrokers[0] || null;
+  }, [activeBroker, availableBrokers]);
+
+  const effectiveBrokerName = useMemo(() => {
+    if (effectiveBroker) {
+      return resolveBrokerName(effectiveBroker);
+    }
+    return activeBroker || (availableBrokers[0] ? resolveBrokerName(availableBrokers[0]) : '');
+  }, [effectiveBroker, activeBroker, availableBrokers]);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -126,12 +151,23 @@ const Topbar = ({ onMenuClick }) => {
 
   const loadBrokerStatus = async () => {
     try {
-      const s = await fetchBrokerCreditSettings();
-      const bName = s?.activeBroker || 'Newera';
-      setActiveBroker(bName);
-      const data = await brokerCreditsApi.getStatus(bName);
-      if (data) {
-        setBrokerStatus(data);
+      const [s, list] = await Promise.all([
+        fetchBrokerCreditSettings().catch(() => null),
+        availableBrokers.length > 0 ? Promise.resolve(availableBrokers) : import('@/lib/brokersData').then(m => m.fetchBrokers()).catch(() => [])
+      ]);
+      const validBrokers = Array.isArray(list) ? list.filter((b) => b && b.is_active !== false) : [];
+      let bName = s?.activeBroker;
+      if (!bName || (validBrokers.length > 0 && !validBrokers.some(b => resolveBrokerName(b).toLowerCase() === String(bName).toLowerCase()))) {
+        if (validBrokers.length > 0) {
+          bName = resolveBrokerName(validBrokers[0]);
+        }
+      }
+      if (bName) {
+        setActiveBroker(bName);
+        const data = await brokerCreditsApi.getStatus(bName);
+        if (data) {
+          setBrokerStatus(data);
+        }
       }
     } catch (_) {
       // Silently ignore if broker status isn't available
@@ -149,7 +185,8 @@ const Topbar = ({ onMenuClick }) => {
 
     setIsSyncingLots(true);
     try {
-      const bName = activeBroker || 'Newera';
+      const bName = effectiveBrokerName || activeBroker;
+      if (!bName) return;
       const isApi = isApiBroker(bName);
       let res;
       if (isApi) {
@@ -197,7 +234,7 @@ const Topbar = ({ onMenuClick }) => {
 
   const isPhase3 = (() => {
     if (!brokerStatus) return false;
-    const isApi = isApiBroker(activeBroker);
+    const isApi = isApiBroker(effectiveBrokerName || activeBroker);
     const welcomeReceived = Boolean(brokerStatus?.welcome_received);
     const depositReceived = Boolean(brokerStatus?.deposit_received);
     const stage = brokerStatus?.stage;
@@ -475,8 +512,7 @@ const Topbar = ({ onMenuClick }) => {
                   className={styles.creditsOption}
                   onClick={() => {
                     setIsCreditsMenuOpen(false);
-                    const chosenBroker = availableBrokers.find(b => resolveBrokerName(b).toLowerCase() === 'avatrade') 
-                      || (activeBroker ? { name: activeBroker } : null);
+                    const chosenBroker = effectiveBroker || (availableBrokers.length === 1 ? availableBrokers[0] : null);
                     openCreditsModal(chosenBroker);
                   }}
                   role="menuitem"
@@ -493,14 +529,14 @@ const Topbar = ({ onMenuClick }) => {
                   <div className={styles.optionContent}>
                     <div className={styles.optionTitleRow}>
                       <span className={styles.optionTitle}>
-                        {availableBrokers.length > 1
+                        {availableBrokers.length > 1 && !activeBroker
                           ? t('topbar.partnerBrokers', 'Partner Brokers')
-                          : (activeBroker ? `${activeBroker} Credits` : t('topbar.brokerCredits', 'Broker Credits'))}
+                          : (effectiveBrokerName ? `${effectiveBrokerName} Credits` : t('topbar.brokerCredits', 'Broker Credits'))}
                       </span>
                       <span className={styles.freeBadge}>{t('topbar.freeBonus', 'Free')}</span>
                     </div>
                     <span className={styles.optionDesc}>
-                      {availableBrokers.length > 1
+                      {availableBrokers.length > 1 && !activeBroker
                         ? t('topbar.multiBrokersDesc', 'Select broker to claim welcome bonus, deposit & lot credits')
                         : t('topbar.brokerCreditsDesc', 'Claim welcome bonus, deposit & trading lot credits')}
                     </span>
