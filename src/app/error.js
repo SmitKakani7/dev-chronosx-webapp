@@ -50,6 +50,31 @@ export default function ErrorBoundary({ error, reset }) {
     performHardRefresh();
   }, [performHardRefresh]);
 
+  const handleResetSession = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      if ('caches' in window) {
+        caches.keys().then((names) => {
+          names.forEach((name) => caches.delete(name));
+        }).catch(() => {});
+      }
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((r) => r.unregister());
+        }).catch(() => {});
+      }
+      localStorage.clear();
+      sessionStorage.clear();
+      // Purge cookies
+      document.cookie.split(';').forEach((c) => {
+        document.cookie = c.replace(/^ +/, '').replace(/=.*/, '=;expires=' + new Date().toUTCString() + ';path=/');
+      });
+      window.location.href = '/login';
+    } catch (_) {
+      window.location.href = '/login';
+    }
+  }, []);
+
   useEffect(() => {
     console.error('ChronosX Segment Error caught:', error);
 
@@ -148,6 +173,20 @@ export default function ErrorBoundary({ error, reset }) {
                     ? (t('errors.boundary.reconnecting', 'RECONNECTING...'))
                     : `${t('errors.boundary.retry', 'RETRY CONNECTION')}${countdown > 0 ? ` (${countdown}s)` : ''}`}
                 </span>
+              </button>
+
+              <button
+                type="button"
+                className={`${styles.btn} ${styles.secondaryBtn}`}
+                onClick={handleResetSession}
+                title="Wipe cached scripts, invalid tokens, and re-login"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 6h18" />
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                </svg>
+                <span>{t('errors.boundary.resetSession', 'RESET & CLEAR CACHE')}</span>
               </button>
 
               <Link href="/" className={`${styles.btn} ${styles.secondaryBtn}`}>
