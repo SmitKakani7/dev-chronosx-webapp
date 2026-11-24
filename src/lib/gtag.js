@@ -112,43 +112,45 @@ export function getDeviceMetadata() {
 export function syncUserToGA(user = null) {
     if (typeof window === 'undefined' || !window.gtag) return;
 
-    const device = getDeviceMetadata();
-    const userId = user?.id || user?.user_id || '';
-    const userEmail = user?.email || '';
-    const userName = user?.name || (user?.first_name ? `${user.first_name} ${user.last_name || ''}`.trim() : '');
-    const isAuthenticated = Boolean(userId);
+    try {
+        const device = getDeviceMetadata();
+        const userId = user?.id || user?.user_id || '';
+        const userEmail = user?.email || '';
+        const userName = user?.name || (user?.first_name ? `${user.first_name} ${user.last_name || ''}`.trim() : '');
+        const isAuthenticated = Boolean(userId);
 
-    const userProperties = {
-        user_id: userId || 'anonymous',
-        user_email: userEmail || 'anonymous',
-        user_name: userName || 'Guest',
-        is_authenticated: isAuthenticated ? 'true' : 'false',
-        device_category: device.category,
-        device_os: device.os,
-        device_browser: device.browser,
-        device_screen: device.screenResolution,
-        device_viewport: device.viewport,
-        device_id: device.deviceId,
-        device_touch: device.touchSupport ? 'true' : 'false',
-        device_timezone: device.timezone,
-        device_language: device.language,
-    };
+        const userProperties = {
+            user_id: userId || 'anonymous',
+            user_email: userEmail || 'anonymous',
+            user_name: userName || 'Guest',
+            is_authenticated: isAuthenticated ? 'true' : 'false',
+            device_category: device.category,
+            device_os: device.os,
+            device_browser: device.browser,
+            device_screen: device.screenResolution,
+            device_viewport: device.viewport,
+            device_id: device.deviceId,
+            device_touch: device.touchSupport ? 'true' : 'false',
+            device_timezone: device.timezone,
+            device_language: device.language,
+        };
 
-    if (userId) {
-        window.gtag('set', 'user_id', String(userId));
-    } else {
-        window.gtag('set', 'user_id', null);
-    }
+        if (userId) {
+            window.gtag('set', 'user_id', String(userId));
+        } else {
+            window.gtag('set', 'user_id', null);
+        }
 
-    window.gtag('set', 'user_properties', userProperties);
+        window.gtag('set', 'user_properties', userProperties);
 
-    if (GA_MEASUREMENT_ID) {
-        window.gtag('config', GA_MEASUREMENT_ID, {
-            user_id: userId || undefined,
-            user_properties: userProperties,
-            send_page_view: false, // Page views handled separately on route transitions
-        });
-    }
+        if (GA_MEASUREMENT_ID) {
+            window.gtag('config', GA_MEASUREMENT_ID, {
+                user_id: userId || undefined,
+                user_properties: userProperties,
+                send_page_view: false, // Page views handled separately on route transitions
+            });
+        }
+    } catch (_) {}
 }
 
 /**
@@ -157,28 +159,30 @@ export function syncUserToGA(user = null) {
 export function trackPageView(url) {
     if (typeof window === 'undefined' || !window.gtag || !GA_MEASUREMENT_ID) return;
 
-    const device = getDeviceMetadata();
-    let storedUser = null;
     try {
-        const raw = localStorage.getItem('user');
-        if (raw && raw !== 'undefined' && raw !== 'null') {
-            storedUser = JSON.parse(raw);
-        }
+        const device = getDeviceMetadata();
+        let storedUser = null;
+        try {
+            const raw = localStorage.getItem('user');
+            if (raw && raw !== 'undefined' && raw !== 'null') {
+                storedUser = JSON.parse(raw);
+            }
+        } catch (_) {}
+
+        const userId = storedUser?.id || storedUser?.user_id || localStorage.getItem('user_id') || '';
+
+        window.gtag('config', GA_MEASUREMENT_ID, {
+            page_path: url,
+            page_location: window.location.href,
+            page_title: document.title,
+            user_id: userId || undefined,
+            device_category: device.category,
+            device_os: device.os,
+            device_browser: device.browser,
+            device_screen: device.screenResolution,
+            device_id: device.deviceId,
+        });
     } catch (_) {}
-
-    const userId = storedUser?.id || storedUser?.user_id || localStorage.getItem('user_id') || '';
-
-    window.gtag('config', GA_MEASUREMENT_ID, {
-        page_path: url,
-        page_location: window.location.href,
-        page_title: document.title,
-        user_id: userId || undefined,
-        device_category: device.category,
-        device_os: device.os,
-        device_browser: device.browser,
-        device_screen: device.screenResolution,
-        device_id: device.deviceId,
-    });
 }
 
 /**

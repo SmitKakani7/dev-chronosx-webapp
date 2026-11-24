@@ -69,20 +69,24 @@ export default function GoogleAnalytics() {
             <Script
                 strategy="afterInteractive"
                 src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+                onError={() => {}}
             />
             <Script
                 id="google-analytics-init"
                 strategy="afterInteractive"
+                onError={() => {}}
                 dangerouslySetInnerHTML={{
                     __html: `
-                        window.dataLayer = window.dataLayer || [];
-                        function gtag(){dataLayer.push(arguments);}
-                        window.gtag = gtag;
-                        gtag('js', new Date());
-                        gtag('config', '${GA_MEASUREMENT_ID}', {
-                            send_page_view: false,
-                            anonymize_ip: false
-                        });
+                        try {
+                            window.dataLayer = window.dataLayer || [];
+                            function gtag(){dataLayer.push(arguments);}
+                            window.gtag = gtag;
+                            gtag('js', new Date());
+                            gtag('config', '${GA_MEASUREMENT_ID}', {
+                                send_page_view: false,
+                                anonymize_ip: false
+                            });
+                        } catch (_) {}
                     `,
                 }}
             />

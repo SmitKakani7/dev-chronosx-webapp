@@ -78,29 +78,48 @@ export default function ErrorBoundary({ error, reset }) {
   useEffect(() => {
     console.error('ChronosX Segment Error caught:', error);
 
-    const errorMessage = String(error?.message || '');
+    const errorMessage = String(error?.message || '').toLowerCase();
+    const errorStack = String(error?.stack || '').toLowerCase();
     const errorName = String(error?.name || '');
+
+    // Ignore non-critical tracking/telemetry errors completely (Pi-hole / adblocker drops)
+    const isThirdPartyNoise =
+      errorMessage.includes('clarity') ||
+      errorMessage.includes('gtag') ||
+      errorMessage.includes('googletagmanager') ||
+      errorMessage.includes('google-analytics') ||
+      errorMessage.includes('doubleclick') ||
+      errorMessage.includes('facebook') ||
+      errorStack.includes('clarity.ms') ||
+      errorStack.includes('googletagmanager.com');
+
+    if (isThirdPartyNoise) {
+      console.warn('Non-critical third-party analytics error ignored:', errorMessage);
+      reset();
+      return;
+    }
+
     const isChunkOrNetworkError =
       errorName === 'ChunkLoadError' ||
-      errorMessage.includes('Loading chunk') ||
-      errorMessage.includes('Failed to fetch dynamically imported module') ||
-      errorMessage.includes('Load failed') ||
-      errorMessage.includes('Unexpected token') ||
-      errorMessage.includes('NetworkError');
+      errorMessage.includes('loading chunk') ||
+      errorMessage.includes('failed to fetch dynamically imported module') ||
+      errorMessage.includes('load failed') ||
+      errorMessage.includes('unexpected token') ||
+      errorMessage.includes('networkerror');
 
     if (isChunkOrNetworkError && typeof window !== 'undefined') {
       const retryKey = 'chunk_err_retry_' + window.location.pathname;
       const lastRetry = sessionStorage.getItem(retryKey);
       const now = Date.now();
-      // Auto-hard-refresh immediately for chunk errors (max once every 12 seconds per path)
-      if (!lastRetry || now - Number(lastRetry) > 12000) {
+      // Auto-hard-refresh immediately for chunk errors (capped at once every 30 seconds per path)
+      if (!lastRetry || now - Number(lastRetry) > 30000) {
         sessionStorage.setItem(retryKey, String(now));
         performHardRefresh();
         return;
       }
     }
 
-    // Check if URL already has cache-buster '_r' from a previous retry to prevent infinite reload loops
+    // Check if URL already has cache-buster '_r' from a previous retry to strictly cap retries at 1
     const hasAlreadyRetried = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('_r');
     if (hasAlreadyRetried) {
       setCountdown(0);
@@ -120,7 +139,7 @@ export default function ErrorBoundary({ error, reset }) {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [error, handleRetry]);
+  }, [error, handleRetry, reset, performHardRefresh]);
 
   return (
     <div className={styles.notFoundContainer}>
@@ -179,14 +198,12 @@ export default function ErrorBoundary({ error, reset }) {
                 type="button"
                 className={`${styles.btn} ${styles.secondaryBtn}`}
                 onClick={handleResetSession}
-                title="Wipe cached scripts, invalid tokens, and re-login"
+                title="Wipe cached scripts, invalid tokens, and re-login cleanly"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M3 6h18" />
-                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
-                <span>{t('errors.boundary.resetSession', 'RESET & CLEAR CACHE')}</span>
+                <span>{t('errors.boundary.safeLogin', 'CONTINUE TO LOGIN (SAFE MODE)')}</span>
               </button>
 
               <Link href="/" className={`${styles.btn} ${styles.secondaryBtn}`}>
