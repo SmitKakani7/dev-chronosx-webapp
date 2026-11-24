@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { BrainIcon } from '@/icons/visionIcons';
 import styles from '../aiAssistant.module.scss';
+import AiLearnGuideModal from './AiLearnGuideModal';
 
 const ROTATING_WORDS_KEYS = [
     { key: 'aiAssistant.welcomeHighlight1', fallback: 'Trade with Clarity.' },
@@ -20,6 +21,7 @@ export default function WelcomeActionView({
     inputBar = null
 }) {
     const [showImageChoice, setShowImageChoice] = useState(false);
+    const [showLearnGuide, setShowLearnGuide] = useState(false);
     const [phraseIndex, setPhraseIndex] = useState(0);
     const [currentText, setCurrentText] = useState(() => {
         const first = ROTATING_WORDS_KEYS[0];
@@ -66,8 +68,8 @@ export default function WelcomeActionView({
                     src="/assets/video/3dOrb.gif"
                     alt="AI Market Copilot"
                     className={styles.welcomeGlobeImage}
-                    width={isHorizontal ? 190 : 130}
-                    height={isHorizontal ? 190 : 130}
+                    width={isHorizontal ? 250 : 180}
+                    height={isHorizontal ? 250 : 180}
                 />
             </div>
 
@@ -84,6 +86,21 @@ export default function WelcomeActionView({
                     'AI-powered market insights, chart analysis, and trading signals to help you make informed decisions.'
                 )}
             </p>
+
+            {/* Learn About button (temporarily hidden) */}
+            {/* {isHorizontal && (
+                <button
+                    type="button"
+                    className={styles.learnAboutBtn}
+                    onClick={() => setShowLearnGuide(true)}
+                >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
+                    Learn about
+                </button>
+            )} */}
 
             {/* Centered Chat Input in Starting Phase */}
             {inputBar && (
@@ -107,22 +124,39 @@ export default function WelcomeActionView({
                     {isHorizontal ? (
                         <>
                             <div className={styles.cardTopRow}>
-                                <div className={styles.cardIconWrapper}>
-                                    <BrainIcon size={34} />
+                                <div className={`${styles.cardIconWrapper} ${styles.iconBadgeGreen}`}>
+                                    <BrainIcon size={20} />
                                 </div>
-                                <div className={styles.cardArrow}>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="m9 18 6-6-6-6" />
+                                <div className={styles.cardAuroraArt} aria-hidden="true">
+                                    <svg width="115" height="65" viewBox="0 0 115 65" fill="none">
+                                        <path d="M28 14l1.2 2.4L32 17.6l-2.8 1.2L28 21.2l-1.2-2.4L24 17.6l2.8-1.2z" fill="#FFFFFF" opacity="0.8"/>
+                                        <path d="M60 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#FFFFFF" opacity="0.65"/>
+                                        <path d="M45 26l0.8 1.6 1.6 0.8-1.6 0.8-0.8 1.6-0.8-1.6-1.6-0.8 1.6-0.8z" fill="#FFFFFF" opacity="0.55"/>
+                                        <line x1="72" y1="22" x2="72" y2="54" stroke="#00FFA3" strokeWidth="1.5" strokeOpacity="0.45"/>
+                                        <rect x="69.5" y="28" width="5" height="18" rx="1.5" fill="#00FFA3" fillOpacity="0.55"/>
+                                        <line x1="82" y1="16" x2="82" y2="50" stroke="#00FFA3" strokeWidth="1.5" strokeOpacity="0.6"/>
+                                        <rect x="79.5" y="20" width="5" height="22" rx="1.5" fill="#00FFA3" fillOpacity="0.75"/>
+                                        <line x1="92" y1="10" x2="92" y2="44" stroke="#00FFA3" strokeWidth="1.5" strokeOpacity="0.75"/>
+                                        <rect x="89.5" y="14" width="5" height="22" rx="1.5" fill="#00FFA3" fillOpacity="0.9"/>
+                                        <line x1="102" y1="6" x2="102" y2="40" stroke="#00FFA3" strokeWidth="1.5" strokeOpacity="0.85"/>
+                                        <rect x="99.5" y="10" width="5" height="22" rx="1.5" fill="#00FFA3" fillOpacity="1"/>
                                     </svg>
                                 </div>
                             </div>
-                            <div className={styles.cardTextContent}>
-                                <span className={styles.cardMainTitle}>
-                                    {t('aiAssistant.deepMarketAnalysis', 'Deep Technical Analysis')}
-                                </span>
-                                <span className={styles.cardSubTitle}>
-                                    {t('aiAssistant.deepAnalysisSub', 'Trends, indicators & key levels')}
-                                </span>
+                            <div className={styles.cardBottomRow}>
+                                <div className={styles.cardTextContent}>
+                                    <span className={styles.cardMainTitle}>
+                                        {t('aiAssistant.deepMarketAnalysis', 'Deep Technical Analysis')}
+                                    </span>
+                                    <span className={styles.cardSubTitle}>
+                                        {t('aiAssistant.deepAnalysisSub', 'Trends, indicators & key levels')}
+                                    </span>
+                                </div>
+                                <div className={styles.cardArrow}>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M5 12h14M12 5l7 7-7 7" />
+                                    </svg>
+                                </div>
                             </div>
                         </>
                     ) : (
@@ -164,25 +198,27 @@ export default function WelcomeActionView({
                     {isHorizontal ? (
                         <>
                             <div className={styles.cardTopRow}>
-                                <div className={styles.cardIconWrapper}>
-                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <div className={`${styles.cardIconWrapper} ${styles.iconBadgeTeal}`}>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
                                         <circle cx="12" cy="13" r="4" />
                                     </svg>
                                 </div>
+                            </div>
+                            <div className={styles.cardBottomRow}>
+                                <div className={styles.cardTextContent}>
+                                    <span className={styles.cardMainTitle}>
+                                        {t('aiAssistant.generateFromImage', 'Analyze Chart or upload Image')}
+                                    </span>
+                                    <span className={styles.cardSubTitle}>
+                                        {t('aiAssistant.generateFromImageSub', 'Upload a chart for AI insights')}
+                                    </span>
+                                </div>
                                 <div className={styles.cardArrow}>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="m9 18 6-6-6-6" />
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M5 12h14M12 5l7 7-7 7" />
                                     </svg>
                                 </div>
-                            </div>
-                            <div className={styles.cardTextContent}>
-                                <span className={styles.cardMainTitle}>
-                                    {t('aiAssistant.generateFromImage', 'Analyze Chart or upload Image')}
-                                </span>
-                                <span className={styles.cardSubTitle}>
-                                    {t('aiAssistant.generateFromImageSub', 'Upload a chart for AI insights')}
-                                </span>
                             </div>
                         </>
                     ) : (
@@ -229,27 +265,30 @@ export default function WelcomeActionView({
                     {isHorizontal ? (
                         <>
                             <div className={styles.cardTopRow}>
-                                <div className={styles.cardIconWrapper}>
-                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
-                                        <path d="M18 14h-8" />
-                                        <path d="M15 18h-5" />
-                                        <path d="M10 6h8v4h-8z" />
-                                    </svg>
-                                </div>
-                                <div className={styles.cardArrow}>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="m9 18 6-6-6-6" />
+                                <div className={`${styles.cardIconWrapper} ${styles.iconBadgePurple}`}>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                        <polyline points="14 2 14 8 20 8" />
+                                        <line x1="16" y1="13" x2="8" y2="13" />
+                                        <line x1="16" y1="17" x2="8" y2="17" />
+                                        <line x1="10" y1="9" x2="8" y2="9" />
                                     </svg>
                                 </div>
                             </div>
-                            <div className={styles.cardTextContent}>
-                                <span className={styles.cardMainTitle}>
-                                    {t('aiAssistant.macroNews', 'Fundamental & Macro Analysis')}
-                                </span>
-                                <span className={styles.cardSubTitle}>
-                                    {t('aiAssistant.macroNewsSub', 'Economic events & market sentiment')}
-                                </span>
+                            <div className={styles.cardBottomRow}>
+                                <div className={styles.cardTextContent}>
+                                    <span className={styles.cardMainTitle}>
+                                        {t('aiAssistant.macroNews', 'Fundamental & Macro Analysis')}
+                                    </span>
+                                    <span className={styles.cardSubTitle}>
+                                        {t('aiAssistant.macroNewsSub', 'Discover events & macro sentiment')}
+                                    </span>
+                                </div>
+                                <div className={styles.cardArrow}>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M5 12h14M12 5l7 7-7 7" />
+                                    </svg>
+                                </div>
                             </div>
                         </>
                     ) : (
@@ -369,6 +408,11 @@ export default function WelcomeActionView({
                         </div>
                     </div>
                 </div>
+            )}
+
+            {/* Learn Guide Modal */}
+            {showLearnGuide && (
+                <AiLearnGuideModal onClose={() => setShowLearnGuide(false)} t={t} />
             )}
         </div>
     );

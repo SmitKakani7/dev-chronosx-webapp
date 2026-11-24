@@ -1,0 +1,328 @@
+/* Whole-page ambient smoke / atmospheric glow */
+.aiAssistant {
+    position: relative;
+
+    &.isDark,
+    &:not(.isLight) {
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -60px;
+            pointer-events: none;
+            z-index: 0;
+            background: 
+                radial-gradient(circle 520px at 96% 92%, rgba(16, 185, 129, 0.22) 0%, rgba(13, 148, 136, 0.1) 40%, transparent 75%),
+                radial-gradient(circle 650px at 50% 28%, rgba(16, 185, 129, 0.14) 0%, rgba(99, 102, 241, 0.06) 50%, transparent 72%),
+                radial-gradient(circle 700px at 6% 48%, rgba(99, 102, 241, 0.1) 0%, rgba(124, 58, 237, 0.05) 45%, transparent 70%),
+                radial-gradient(circle 480px at 82% 18%, rgba(6, 182, 212, 0.09) 0%, transparent 68%);
+            filter: blur(55px);
+            opacity: 0.9;
+            animation: atmosphericSmoke 20s ease-in-out infinite alternate;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            right: -40px;
+            width: 520px;
+            height: 520px;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.26) 0%, rgba(13, 148, 136, 0.14) 35%, transparent 70%);
+            filter: blur(65px);
+            opacity: 0.95;
+        }
+    }
+}
+
+@keyframes atmosphericSmoke {
+    0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.06) translate(-18px, 12px);
+        opacity: 0.95;
+    }
+    100% {
+        transform: scale(0.97) translate(18px, -12px);
+        opacity: 0.82;
+    }
+}
+
+/* Learn About button */
+.learnAboutBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 10px auto 0;
+    padding: 8px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.07);
+    color: #CBD5E1;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.22s ease;
+
+    svg {
+        color: #94A3B8;
+        flex-shrink: 0;
+        transition: color 0.2s ease;
+    }
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(16, 185, 129, 0.45);
+        color: #FFFFFF;
+
+        svg { color: #10B981; }
+    }
+}
+
+/* 3D Orb sizing (width & height 250px) */
+.welcomeGlobeWrapper {
+    .welcomeGlobeGlow {
+        width: 280px !important;
+        height: 280px !important;
+        filter: blur(40px) !important;
+    }
+
+    .welcomeGlobeImage {
+        width: 250px !important;
+        height: 250px !important;
+    }
+}
+
+/* Horizontal Welcome Action Cards Grid */
+.welcomeActionCards.cardsHorizontalGrid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    max-width: 790px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    position: relative;
+    z-index: 1;
+
+    .welcomeActionCard.cardHorizontal {
+        position: relative !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+        padding: 16px 18px !important;
+        border-radius: 18px !important;
+        background: linear-gradient(165deg, rgba(16, 23, 31, 0.88) 0%, rgba(9, 14, 20, 0.94) 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.06) !important;
+        min-height: 142px !important;
+        text-align: left !important;
+        transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        cursor: pointer !important;
+
+        &:hover {
+            transform: translateY(-3px) !important;
+            border-color: rgba(24, 201, 139, 0.45) !important;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), 0 0 24px rgba(24, 201, 139, 0.16) !important;
+
+            .cardArrow {
+                background: #18C98B !important;
+                border-color: #18C98B !important;
+                color: #000000 !important;
+                transform: translateX(3px) !important;
+            }
+        }
+
+        /* Card 1: Deep Technical Analysis Aurora Glow */
+        &.deepCard {
+            background: radial-gradient(ellipse 130% 90% at 50% -15%, rgba(124, 58, 237, 0.5) 0%, rgba(79, 70, 229, 0.35) 40%, rgba(16, 185, 129, 0.32) 75%, rgba(11, 17, 25, 0.9) 100%), #0D131B !important;
+            border: 1px solid rgba(139, 92, 246, 0.38) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 25px rgba(124, 58, 237, 0.2) !important;
+
+            &:hover {
+                border-color: rgba(167, 139, 250, 0.65) !important;
+                box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55), 0 0 32px rgba(139, 92, 246, 0.32) !important;
+            }
+        }
+
+        .cardTopRow {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            width: 100% !important;
+            margin-bottom: 14px !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+
+        .cardIconWrapper {
+            width: 44px !important;
+            height: 44px !important;
+            min-width: 44px !important;
+            min-height: 44px !important;
+            border-radius: 50% !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-shrink: 0 !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            color: #ffffff !important;
+            transition: all 0.25s ease !important;
+
+            svg {
+                width: 20px !important;
+                height: 20px !important;
+                stroke: #ffffff !important;
+                color: #ffffff !important;
+            }
+
+            &.iconBadgeGreen {
+                background: radial-gradient(circle at 35% 35%, #34D399 0%, #059669 100%) !important;
+                box-shadow: 0 0 18px rgba(16, 185, 129, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+            }
+
+            &.iconBadgeTeal {
+                background: radial-gradient(circle at 35% 35%, #22D3EE 0%, #0891B2 100%) !important;
+                box-shadow: 0 0 18px rgba(6, 182, 212, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+            }
+
+            &.iconBadgePurple {
+                background: radial-gradient(circle at 35% 35%, #A78BFA 0%, #6366F1 100%) !important;
+                box-shadow: 0 0 18px rgba(139, 92, 246, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+            }
+        }
+
+        .cardAuroraArt {
+            position: absolute !important;
+            top: 0 !important;
+            right: 0 !important;
+            pointer-events: none !important;
+            z-index: 0 !important;
+            line-height: 1 !important;
+        }
+
+        .cardBottomRow {
+            display: flex !important;
+            align-items: flex-end !important;
+            justify-content: space-between !important;
+            width: 100% !important;
+            gap: 10px !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+
+        .cardTextContent {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 4px !important;
+            flex: 1 !important;
+            min-width: 0 !important;
+            text-align: left !important;
+
+            .cardMainTitle {
+                font-size: 14.5px !important;
+                font-weight: 700 !important;
+                color: #FFFFFF !important;
+                line-height: 1.25 !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+
+            .cardSubTitle {
+                font-size: 11.5px !important;
+                color: #94A3B8 !important;
+                line-height: 1.35 !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+        }
+
+        .cardArrow {
+            width: 28px !important;
+            height: 28px !important;
+            min-width: 28px !important;
+            min-height: 28px !important;
+            border-radius: 8px !important;
+            background: rgba(16, 185, 129, 0.14) !important;
+            border: 1px solid rgba(16, 185, 129, 0.3) !important;
+            color: #10B981 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-shrink: 0 !important;
+            transition: all 0.2s ease !important;
+
+            svg {
+                width: 14px !important;
+                height: 14px !important;
+                stroke: currentColor !important;
+            }
+        }
+    }
+}
+
+/* Light Theme Overrides */
+:global(html.light) .welcomeActionCards.cardsHorizontalGrid,
+:global(html[data-theme='light']) .welcomeActionCards.cardsHorizontalGrid,
+:global([data-theme='light']) .welcomeActionCards.cardsHorizontalGrid {
+    .welcomeActionCard.cardHorizontal {
+        background: linear-gradient(165deg, #F0FDF9 0%, #ECFDF5 50%, #F7FEF9 100%) !important;
+        border: 1px solid rgba(16, 185, 129, 0.2) !important;
+        box-shadow: 0 4px 18px rgba(16, 185, 129, 0.08), 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+
+        &:hover {
+            border-color: #10B981 !important;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.18), 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+        }
+
+        &.deepCard {
+            background: linear-gradient(165deg, rgba(237, 233, 254, 0.9) 0%, rgba(209, 250, 229, 0.75) 50%, rgba(240, 253, 249, 0.95) 100%) !important;
+            border: 1px solid rgba(139, 92, 246, 0.28) !important;
+            box-shadow: 0 4px 18px rgba(124, 58, 237, 0.1), 0 1px 4px rgba(15, 23, 42, 0.05) !important;
+        }
+
+        .cardTextContent {
+            .cardMainTitle {
+                color: #0F172A !important;
+            }
+            .cardSubTitle {
+                color: #64748B !important;
+            }
+        }
+
+        .cardArrow {
+            background: rgba(16, 185, 129, 0.12) !important;
+            border-color: rgba(16, 185, 129, 0.35) !important;
+            color: #059669 !important;
+        }
+    }
+}
+
+/* Light theme Learn About button */
+:global(html.light) .learnAboutBtn,
+:global(html[data-theme='light']) .learnAboutBtn,
+:global([data-theme='light']) .learnAboutBtn {
+    background: rgba(15, 23, 42, 0.06) !important;
+    border-color: rgba(15, 23, 42, 0.14) !important;
+    color: #334155 !important;
+
+    svg { color: #64748B !important; }
+
+    &:hover {
+        background: rgba(16, 185, 129, 0.08) !important;
+        border-color: rgba(16, 185, 129, 0.4) !important;
+        color: #0F172A !important;
+
+        svg { color: #10B981 !important; }
+    }
+}
