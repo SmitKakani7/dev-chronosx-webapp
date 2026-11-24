@@ -52,7 +52,10 @@ export const parseAssistantResponse = (raw) => {
     let response_format = (payload && typeof payload === 'object') ? (payload.response_format || payload.responseFormat || envelope?.response_format || null) : null;
     let disclaimer_header = parsed.disclaimerHeader || null;
     let disclaimer_footer = parsed.disclaimerFooter || null;
+    let tap_prompt = parsed.tapPrompt || payload?.tap_prompt || envelope?.tap_prompt || null;
     let cta_buttons = Array.isArray(payload?.cta_buttons) ? payload.cta_buttons : (Array.isArray(envelope?.cta_buttons) ? envelope.cta_buttons : []);
+    let dynamic_options = Array.isArray(payload?.dynamic_options) ? payload.dynamic_options : (Array.isArray(envelope?.dynamic_options) ? envelope.dynamic_options : []);
+    let follow_up_questions = Array.isArray(payload?.follow_up_questions) ? payload.follow_up_questions : (Array.isArray(envelope?.follow_up_questions) ? envelope.follow_up_questions : []);
     let trade_decision = payload?.trade_decision || payload?.tradeDecision || payload?.mt5_analysis?.trade_decision || envelope?.trade_decision || chatItem?.trade_decision || null;
     let technical_analysis = payload?.technical_analysis || payload?.technicalAnalysis || envelope?.technical_analysis || null;
     let query_type = payload?.query_type || payload?.queryType || envelope?.query_type || null;
@@ -213,6 +216,8 @@ export const parseAssistantResponse = (raw) => {
         shortContent: cleanShortContent,
         short_response: cleanShortResponse,
         cta_buttons,
+        dynamic_options,
+        follow_up_questions,
         trade_decision,
         technical_analysis,
         analysis_results,
@@ -239,7 +244,8 @@ export const parseAssistantResponse = (raw) => {
         image_url: imageUrl,
         chat_type: chatType,
         disclaimer_header,
-        disclaimer_footer
+        disclaimer_footer,
+        tap_prompt
     };
 };
 
@@ -271,6 +277,8 @@ export const buildAssistantMessage = (parsed) => {
         image_url: parsed.image_url,
         chat_type: parsed.chat_type,
         cta_buttons: parsed.cta_buttons || [],
+        dynamic_options: parsed.dynamic_options || [],
+        follow_up_questions: parsed.follow_up_questions || [],
         trade_decision: parsed.trade_decision || null,
         technical_analysis: parsed.technical_analysis || null,
         analysis_results: parsed.analysis_results || null,
@@ -286,6 +294,7 @@ export const buildAssistantMessage = (parsed) => {
         symbols: parsed.symbols || [],
         llm_usage: parsed.llm_usage || null,
         disclaimer_header: parsed.disclaimer_header || null,
-        disclaimer_footer: parsed.disclaimer_footer || null
+        disclaimer_footer: parsed.disclaimer_footer || null,
+        tap_prompt: parsed.tap_prompt || null
     };
 };

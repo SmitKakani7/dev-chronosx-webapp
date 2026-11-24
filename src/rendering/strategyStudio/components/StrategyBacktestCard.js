@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import { useTheme } from '@/context/ThemeContext';
+import { openCreditsModal } from '@/lib/credits';
 import styles from '../styles/strategyStudio.module.scss';
 import { ChartTrendIcon, ChevronRightMiniIcon } from './StudioIcons';
 
@@ -26,12 +28,28 @@ function formatStatValue(it) {
     return num.toFixed(d);
 }
 
-export default function StrategyBacktestCard({ result, onViewDetails }) {
+export default function StrategyBacktestCard({
+    result,
+    isBacktestOpen = false,
+    onViewDetails,
+    onCloseDetails,
+    onToggleDetails
+}) {
+    const { theme } = useTheme();
+    const isLight = theme === 'light';
+
     if (!result) return null;
 
     if (!result.success) {
-        const errorText = result.message || result.error || 'Backtest execution failed';
+        const errorText = (typeof result.detail === 'string' ? result.detail : result.detail?.message) || result.message || result.error || 'Backtest execution failed';
         const errorsList = result.errors || [];
+        const isCreditErr =
+            String(errorText).toLowerCase().includes('insufficient credit') ||
+            String(errorText).toLowerCase().includes('out of credit') ||
+            String(errorText).toLowerCase().includes('not enough credit') ||
+            result.error_code === 'INSUFFICIENT_CREDITS' ||
+            result.detail?.error_code === 'INSUFFICIENT_CREDITS';
+
         return (
             <div className={styles.copilotCard}>
                 <div className={styles.cardHeaderRow}>
@@ -39,6 +57,30 @@ export default function StrategyBacktestCard({ result, onViewDetails }) {
                 </div>
                 <div className={styles.validationErrors}>
                     <strong>{errorText}</strong>
+                    {isCreditErr && (
+                        <div style={{ marginTop: '12px' }}>
+                            <button
+                                type="button"
+                                onClick={() => openCreditsModal()}
+                                style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '6px',
+                                    background: '#18c98b',
+                                    color: '#030b08',
+                                    border: 'none',
+                                    borderRadius: '6px',
+                                    padding: '6px 14px',
+                                    fontSize: '12px',
+                                    fontWeight: '600',
+                                    cursor: 'pointer',
+                                    transition: 'opacity 0.2s ease'
+                                }}
+                            >
+                                Top Up Credits
+                            </button>
+                        </div>
+                    )}
                     {errorsList.length > 0 && (
                         <ul>
                             {errorsList.map((e, idx) => (
@@ -117,23 +159,32 @@ export default function StrategyBacktestCard({ result, onViewDetails }) {
                     </thead>
                     <tbody>
                         {positions && positions.length > 0 ? (
-                            positions.map((p) => {
-                                const pnlNum = Number(p.pnl);
-                                return (
-                                    <tr key={p.position_id}>
-                                        <td>{p.position_id}</td>
-                                        <td>{p.type}</td>
-                                        <td>{p.entry_time}</td>
-                                        <td>{p.entry_price}</td>
-                                        <td>{p.exit_time || '—'}</td>
-                                        <td>{p.exit_price ?? '—'}</td>
-                                        <td>{p.exit_trigger || p.status || '—'}</td>
-                                        <td className={getPnlClass(pnlNum)}>
-                                            {pnlNum > 0 ? `+$${pnlNum.toFixed(2)}` : (pnlNum < 0 ? `-$${Math.abs(pnlNum).toFixed(2)}` : `$${pnlNum.toFixed(2)}`)}
+                            <>
+                                {positions.slice(0, 50).map((p) => {
+                                    const pnlNum = Number(p.pnl);
+                                    return (
+                                        <tr key={p.position_id}>
+                                            <td>{p.position_id}</td>
+                                            <td>{p.type}</td>
+                                            <td>{p.entry_time}</td>
+                                            <td>{p.entry_price}</td>
+                                            <td>{p.exit_time || '—'}</td>
+                                            <td>{p.exit_price ?? '—'}</td>
+                                            <td>{p.exit_trigger || p.status || '—'}</td>
+                                            <td className={getPnlClass(pnlNum)}>
+                                                {pnlNum > 0 ? `+$${pnlNum.toFixed(2)}` : (pnlNum < 0 ? `-$${Math.abs(pnlNum).toFixed(2)}` : `$${pnlNum.toFixed(2)}`)}
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                                {positions.length > 50 && (
+                                    <tr>
+                                        <td colSpan="8" style={{ textAlign: 'center', padding: '10px 12px', color: '#94a3b8', fontSize: '11px', background: 'rgba(255,255,255,0.02)' }}>
+                                            Showing first 50 of {positions.length} positions • Click below to view all in Details & Charts
                                         </td>
                                     </tr>
-                                );
-                            })
+                                )}
+                            </>
                         ) : (
                             <tr>
                                 <td colSpan="8" style={{ textAlign: 'center', padding: '16px' }}>
@@ -145,18 +196,25 @@ export default function StrategyBacktestCard({ result, onViewDetails }) {
                 </table>
             </div>
 
-            {/* Bottom Action: View Detailed Backtest & Charts */}
-            {onViewDetails && (
+            {/* Bottom Action: Toggle Detailed Backtest & Charts Panel */}
+            {(onViewDetails || onToggleDetails) && (
                 <div className={styles.cardFooterActionRow}>
                     <button
                         type="button"
-                        className={styles.btnOpenFullAnalysis}
-                        onClick={onViewDetails}
-                        title="Open Detailed Backtest Panel"
+                        className={`${styles.btnOpenFullAnalysis} ${isLight ? styles.btnOpenFullAnalysisLight : ''}`}
+                        onClick={onToggleDetails || (isBacktestOpen ? onCloseDetails : onViewDetails)}
+                        title={isBacktestOpen ? 'Hide Detailed Backtest Panel' : 'Open Detailed Backtest Panel'}
                     >
                         <ChartTrendIcon size={14} color="currentColor" />
-                        <span>View Details & Charts</span>
-                        <ChevronRightMiniIcon size={12} color="currentColor" />
+                        <span>{isBacktestOpen ? 'Hide Details & Charts' : 'View Details & Charts'}</span>
+                        <ChevronRightMiniIcon
+                            size={12}
+                            color="currentColor"
+                            style={{
+                                transform: isBacktestOpen ? 'rotate(90deg)' : 'none',
+                                transition: 'transform 0.2s ease'
+                            }}
+                        />
                     </button>
                 </div>
             )}

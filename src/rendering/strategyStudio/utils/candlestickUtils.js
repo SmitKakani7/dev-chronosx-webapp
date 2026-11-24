@@ -8,11 +8,19 @@ export function parseTimestamp(dateVal) {
     if (typeof dateVal === 'number') return dateVal;
     if (dateVal instanceof Date) return dateVal.getTime();
     try {
-        const str = String(dateVal).trim().replace(' IST', '').replace(' UTC', '');
-        let d = new Date(str);
-        if (!isNaN(d.getTime())) return d.getTime();
+        let str = String(dateVal).trim().replace(' IST', '').replace(' UTC', '');
+        // Epoch milliseconds or seconds
+        if (/^\d{10,13}$/.test(str)) {
+            const num = parseInt(str, 10);
+            return str.length === 10 ? num * 1000 : num;
+        }
 
-        d = new Date(str.replace(' ', 'T'));
+        // Standardize date strings to UTC ISO to guarantee perfect alignment
+        // between backend candles and trade execution timestamps
+        const iso = str.replace(' ', 'T');
+        const hasTz = iso.endsWith('Z') || /[+-]\d{2}:?\d{2}$/.test(iso);
+        const normalized = hasTz ? iso : `${iso}Z`;
+        const d = new Date(normalized);
         if (!isNaN(d.getTime())) return d.getTime();
 
         const parts = str.split(/[- :T]/);
@@ -23,8 +31,7 @@ export function parseTimestamp(dateVal) {
             const hour = parseInt(parts[3] || '0', 10);
             const min = parseInt(parts[4] || '0', 10);
             const sec = parseInt(parts[5] || '0', 10);
-            d = new Date(year, month, day, hour, min, sec);
-            if (!isNaN(d.getTime())) return d.getTime();
+            return Date.UTC(year, month, day, hour, min, sec);
         }
     } catch {
         return Date.now();
@@ -36,12 +43,13 @@ export function formatCategoryDate(dateVal, includeYear = false) {
     if (!dateVal) return '';
     const ts = parseTimestamp(dateVal);
     const d = new Date(ts);
-    const month = d.toLocaleString('en-US', { month: 'short' });
-    const day = String(d.getDate()).padStart(2, '0');
-    const hours = String(d.getHours()).padStart(2, '0');
-    const mins = String(d.getMinutes()).padStart(2, '0');
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const month = months[d.getUTCMonth()];
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    const hours = String(d.getUTCHours()).padStart(2, '0');
+    const mins = String(d.getUTCMinutes()).padStart(2, '0');
     if (includeYear) {
-        const yr = String(d.getFullYear()).slice(-2);
+        const yr = String(d.getUTCFullYear()).slice(-2);
         return `${day} ${month} '${yr} ${hours}:${mins}`;
     }
     return `${day} ${month} ${hours}:${mins}`;
@@ -63,7 +71,10 @@ export function buildCandlestickData(results, roundTrips, symbol = 'EURUSD', int
         || results?.bars;
 
     if (Array.isArray(rawCandles) && rawCandles.length > 0) {
-        const tempParsed = rawCandles.map(c => {
+        // Downsample evenly across the full dataset if massive, rather than dropping earlier dates
+        const stepSampling = rawCandles.length > 2500 ? Math.ceil(rawCandles.length / 1800) : 1;
+        const candleSlice = stepSampling > 1 ? rawCandles.filter((_, idx) => idx % stepSampling === 0) : rawCandles;
+        const tempParsed = candleSlice.map(c => {
             const timeVal = c.time || c.Date || c.date || c.timestamp || c.datetime || c.Time;
             const ts = parseTimestamp(timeVal);
             const open = Number(c.open ?? c.Open ?? 0);
@@ -166,35 +177,53 @@ export function buildCandlestickData(results, roundTrips, symbol = 'EURUSD', int
         ? tradePoints[0].time - (6 * 3600 * 1000)
         : endTime - (30 * 24 * 3600 * 1000);
 
-    const totalSteps = Math.min(300, Math.max(40, Math.floor((endTime - startTime) / intervalMs)));
-    const stepTime = intervalMs;
-    const effectiveStart = endTime - (totalSteps * stepTime);
+    const totalDuration = Math.max(intervalMs * 10, endTime - startTime);
+    const maxBars = 600;
+    const rawStepCount = Math.floor(totalDuration / intervalMs);
+    const stepTime = rawStepCount > maxBars ? Math.ceil(totalDuration / maxBars) : intervalMs;
+    const totalSteps = Math.min(maxBars, Math.max(30, Math.floor(totalDuration / stepTime)));
+    const effectiveStart = startTime;
 
     let currentPrice = startPrice;
     const seenSynthCounts = new Map();
+    let tpIdx = 0;
 
     for (let i = 0; i <= totalSteps; i++) {
         const currentTime = Math.floor(effectiveStart + i * stepTime);
         const dayOfWeek = new Date(currentTime).getDay();
         // Skip weekend bars (Saturday = 6, Sunday = 0) to connect Friday and Monday seamlessly
-        if (dayOfWeek === 6 || dayOfWeek === 0) {
+        if ((isForex || isGold) && (dayOfWeek === 6 || dayOfWeek === 0)) {
             continue;
         }
 
-        // Check if there's a trade milestone near this candle
-        const nearTrade = tradePoints.find(tp => Math.abs(tp.time - currentTime) < stepTime * 0.9);
-        if (nearTrade) {
-            currentPrice = nearTrade.price;
-        } else {
-            const randomChange = (Math.random() - 0.5) * volatility;
-            currentPrice += randomChange;
+        // Advance trade pointer to current window
+        while (tpIdx < tradePoints.length - 1 && tradePoints[tpIdx + 1].time < currentTime) {
+            tpIdx++;
+        }
+
+        const curTp = tradePoints[tpIdx];
+        const nextTp = tradePoints[tpIdx + 1];
+
+        if (curTp && nextTp && nextTp.time > curTp.time) {
+            const progress = Math.max(0, Math.min(1, (currentTime - curTp.time) / (nextTp.time - curTp.time)));
+            const baseline = curTp.price + (nextTp.price - curTp.price) * progress;
+            const noise = (Math.random() - 0.5) * volatility * 0.7;
+            currentPrice = baseline + noise;
+        } else if (curTp) {
+            currentPrice = curTp.price + (Math.random() - 0.5) * volatility * 0.5;
+        }
+
+        // Direct trade milestone snap for maximum precision
+        const exactTrade = tradePoints.find(tp => Math.abs(tp.time - currentTime) <= stepTime * 0.6);
+        if (exactTrade) {
+            currentPrice = exactTrade.price;
         }
 
         const open = currentPrice;
-        const delta = (Math.random() - 0.5) * volatility * 0.8;
+        const delta = (Math.random() - 0.5) * volatility * 0.6;
         const close = open + delta;
-        const high = Math.max(open, close) + Math.random() * volatility * 0.4;
-        const low = Math.min(open, close) - Math.random() * volatility * 0.4;
+        const high = Math.max(open, close) + Math.random() * volatility * 0.35;
+        const low = Math.min(open, close) - Math.random() * volatility * 0.35;
 
         const baseLabel = formatCategoryDate(currentTime);
         const count = seenSynthCounts.get(baseLabel) || 0;
@@ -228,7 +257,141 @@ export const SELL_ARROW_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="26" viewBox="0 0 24 32" fill="none" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="27"/><polyline points="4 19 12 27 20 19"/></svg>'
 )}`;
 
-export function renderCandleTooltip({ seriesIndex, dataPointIndex, w, isDark, visibleCandles, parsedTrips, intervalMs }) {
+/**
+ * Fast binary search to find closest candle to target timestamp
+ */
+export function findClosestCandle(candles, targetTs) {
+    if (!candles || candles.length === 0) return null;
+    let low = 0;
+    let high = candles.length - 1;
+    while (low <= high) {
+        const mid = (low + high) >> 1;
+        const midTs = candles[mid].ts;
+        if (midTs === targetTs) return candles[mid];
+        if (midTs < targetTs) low = mid + 1;
+        else high = mid - 1;
+    }
+    const c1 = candles[Math.max(0, high)];
+    const c2 = candles[Math.min(candles.length - 1, low)];
+    if (!c1) return c2;
+    if (!c2) return c1;
+    return Math.abs(c1.ts - targetTs) <= Math.abs(c2.ts - targetTs) ? c1 : c2;
+}
+
+/**
+ * Pre-indexes all trades against candles. Runs ONCE on data change,
+ * eliminating O(N) filters on every mousemove / tooltip render.
+ */
+export function buildTradeCandleMap(candles, parsedTrips, intervalMs = 1800000) {
+    const tradeMap = new Map();
+    if (!candles || candles.length === 0 || !parsedTrips || parsedTrips.length === 0) {
+        return tradeMap;
+    }
+
+    const maxDelta = Math.max(intervalMs * 3, 2 * 3600 * 1000);
+
+    for (let i = 0; i < parsedTrips.length; i++) {
+        const t = parsedTrips[i];
+        if (t.entryTs) {
+            const closest = findClosestCandle(candles, t.entryTs);
+            if (closest && Math.abs(closest.ts - t.entryTs) <= maxDelta) {
+                let entry = tradeMap.get(closest.x);
+                if (!entry) {
+                    entry = { entries: [], exits: [], candle: closest };
+                    tradeMap.set(closest.x, entry);
+                }
+                entry.entries.push(t);
+            }
+        }
+        if (t.exitTs) {
+            const closest = findClosestCandle(candles, t.exitTs);
+            if (closest && Math.abs(closest.ts - t.exitTs) <= maxDelta) {
+                let entry = tradeMap.get(closest.x);
+                if (!entry) {
+                    entry = { entries: [], exits: [], candle: closest };
+                    tradeMap.set(closest.x, entry);
+                }
+                entry.exits.push(t);
+            }
+        }
+    }
+    return tradeMap;
+}
+
+/**
+ * Builds ApexCharts annotations with strict DOM safety cap (max 80 markers).
+ * When viewing all 1500 bars with 495 trades, this prevents browser UI thread lockup.
+ * When zooming into a subset (60b, 150b, 300b), 100% of individual trades are shown.
+ */
+export function buildAnnotations({ visibleCandles, tradeMap, maxMarkers = 80 }) {
+    const points = [];
+    const xaxis = [];
+    if (!visibleCandles || visibleCandles.length === 0 || !tradeMap || tradeMap.size === 0) {
+        return { points, xaxis };
+    }
+
+    const candleMarkers = [];
+
+    for (let i = 0; i < visibleCandles.length; i++) {
+        const c = visibleCandles[i];
+        const tradeData = tradeMap.get(c.x);
+        if (!tradeData) continue;
+
+        const { entries, exits } = tradeData;
+        const candleLow = Array.isArray(c.y) ? c.y[2] : null;
+        const candleHigh = Array.isArray(c.y) ? c.y[1] : null;
+
+        if (entries && entries.length > 0 && candleLow != null) {
+            candleMarkers.push({
+                x: c.x,
+                y: candleLow,
+                type: 'ENTRY',
+                count: entries.length,
+                marker: { size: 0 },
+                image: {
+                    path: BUY_ARROW_SVG,
+                    width: 11,
+                    height: 15,
+                    offsetX: 0,
+                    offsetY: 18
+                }
+            });
+        }
+
+        if (exits && exits.length > 0 && candleHigh != null) {
+            candleMarkers.push({
+                x: c.x,
+                y: candleHigh,
+                type: 'EXIT',
+                count: exits.length,
+                marker: { size: 0 },
+                image: {
+                    path: SELL_ARROW_SVG,
+                    width: 11,
+                    height: 15,
+                    offsetX: 0,
+                    offsetY: -18
+                }
+            });
+        }
+    }
+
+    if (candleMarkers.length <= maxMarkers) {
+        return { points: candleMarkers, xaxis };
+    }
+
+    // Evenly distribute maxMarkers across the visible range so every trade cluster is represented
+    const sampledPoints = [];
+    const step = (candleMarkers.length - 1) / (maxMarkers - 1);
+    for (let k = 0; k < maxMarkers; k++) {
+        const idx = Math.min(candleMarkers.length - 1, Math.round(k * step));
+        sampledPoints.push(candleMarkers[idx]);
+    }
+
+    return { points: sampledPoints, xaxis };
+}
+
+export function renderCandleTooltip({ seriesIndex, dataPointIndex, w, isDark, visibleCandles, tradeMap, parsedTrips, intervalMs }) {
     const o = w.globals.seriesCandleO[seriesIndex][dataPointIndex];
     const h = w.globals.seriesCandleH[seriesIndex][dataPointIndex];
     const l = w.globals.seriesCandleL[seriesIndex][dataPointIndex];
@@ -240,25 +403,44 @@ export function renderCandleTooltip({ seriesIndex, dataPointIndex, w, isDark, vi
     const changePct = o > 0 ? (((c - o) / o) * 100).toFixed(2) : '0.00';
     const fmt = (v) => typeof v === 'number' ? (v >= 100 ? v.toFixed(2) : v.toFixed(5)) : (v ?? '');
 
-    const windowMs = intervalMs * 1.5;
-    const matchingEntry = parsedTrips.find(t => t.entryTs && Math.abs(t.entryTs - candleTs) <= windowMs);
-    const matchingExit = parsedTrips.find(t => t.exitTs && Math.abs(t.exitTs - candleTs) <= windowMs);
+    let matchingEntries = [];
+    let matchingExits = [];
+
+    if (tradeMap && item?.x) {
+        const mapped = tradeMap.get(item.x);
+        if (mapped) {
+            matchingEntries = mapped.entries || [];
+            matchingExits = mapped.exits || [];
+        }
+    } else if (Array.isArray(parsedTrips) && parsedTrips.length > 0) {
+        const startBound = (item?.startTs || candleTs) - (intervalMs || 1800000) * 0.8;
+        const endBound = (item?.endTs || candleTs) + (intervalMs || 1800000) * 0.8;
+        matchingEntries = parsedTrips.filter(t => t.entryTs && t.entryTs >= startBound && t.entryTs <= endBound);
+        matchingExits = parsedTrips.filter(t => t.exitTs && t.exitTs >= startBound && t.exitTs <= endBound);
+    }
 
     let tradeBadgeHtml = '';
-    if (matchingEntry) {
+    matchingEntries.slice(0, 3).forEach(matchingEntry => {
         tradeBadgeHtml += `
             <div style="margin-top: 6px; padding: 4px 8px; background: rgba(16, 185, 129, 0.2); border-radius: 4px; color: #10b981; font-weight: 700; font-size: 10px;">
                 [BUY] Entry #${matchingEntry.index || ''} @ ${fmt(matchingEntry.entryPrice)}
             </div>
         `;
+    });
+    if (matchingEntries.length > 3) {
+        tradeBadgeHtml += `<div style="font-size: 9.5px; color: #10b981; font-weight: 600; margin-top: 2px;">+${matchingEntries.length - 3} more entries</div>`;
     }
-    if (matchingExit) {
+
+    matchingExits.slice(0, 3).forEach(matchingExit => {
         const win = matchingExit.pnlNum > 0;
         tradeBadgeHtml += `
             <div style="margin-top: 4px; padding: 4px 8px; background: ${win ? 'rgba(245, 158, 11, 0.2)' : 'rgba(239, 68, 68, 0.2)'}; border-radius: 4px; color: ${win ? '#f59e0b' : '#ef4444'}; font-weight: 700; font-size: 10px;">
                 ${win ? '[TP]' : '[SL]'} ${matchingExit.trigger || (win ? 'TARGET' : 'STOPLOSS')} Exit @ ${fmt(matchingExit.exitPrice)} (${win ? '+' : ''}$${matchingExit.pnlNum.toFixed(2)})
             </div>
         `;
+    });
+    if (matchingExits.length > 3) {
+        tradeBadgeHtml += `<div style="font-size: 9.5px; color: #f59e0b; font-weight: 600; margin-top: 2px;">+${matchingExits.length - 3} more exits</div>`;
     }
 
     return `

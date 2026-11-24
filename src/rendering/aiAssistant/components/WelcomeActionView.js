@@ -1,94 +1,375 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrainIcon } from '@/icons/visionIcons';
 import styles from '../aiAssistant.module.scss';
+
+const ROTATING_WORDS_KEYS = [
+    { key: 'aiAssistant.welcomeHighlight1', fallback: 'Trade with Clarity.' },
+    { key: 'aiAssistant.welcomeHighlight2', fallback: 'Trade with Speed.' },
+    { key: 'aiAssistant.welcomeHighlight3', fallback: 'Trade with Conviction.' }
+];
 
 export default function WelcomeActionView({
     t,
     handleDeepAnalysisClick,
     handleGenerateFromImageClick,
-    handleMacroNewsClick
+    handleUploadDeviceClick,
+    handleMacroNewsClick,
+    showChart = false,
+    inputBar = null
 }) {
+    const [showImageChoice, setShowImageChoice] = useState(false);
+    const [phraseIndex, setPhraseIndex] = useState(0);
+    const [currentText, setCurrentText] = useState(() => {
+        const first = ROTATING_WORDS_KEYS[0];
+        return t ? t(first.key, first.fallback) : first.fallback;
+    });
+    const [isDeleting, setIsDeleting] = useState(false);
+    const isHorizontal = !showChart;
+
+    useEffect(() => {
+        const item = ROTATING_WORDS_KEYS[phraseIndex] || ROTATING_WORDS_KEYS[0];
+        const fullPhrase = t(item.key, item.fallback);
+        let timer;
+
+        if (isDeleting) {
+            if (currentText.length > 0) {
+                timer = setTimeout(() => {
+                    setCurrentText(fullPhrase.substring(0, currentText.length - 1));
+                }, 40);
+            } else {
+                setIsDeleting(false);
+                setPhraseIndex((prev) => (prev + 1) % ROTATING_WORDS_KEYS.length);
+            }
+        } else {
+            if (currentText.length < fullPhrase.length) {
+                timer = setTimeout(() => {
+                    setCurrentText(fullPhrase.substring(0, currentText.length + 1));
+                }, 80);
+            } else {
+                timer = setTimeout(() => {
+                    setIsDeleting(true);
+                }, 2200);
+            }
+        }
+
+        return () => clearTimeout(timer);
+    }, [currentText, isDeleting, phraseIndex, t]);
+
     return (
-        <div className={styles.welcomeContainer}>
+        <div className={`${styles.welcomeContainer} ${isHorizontal ? styles.welcomeContainerWide : styles.welcomeContainerCompact}`}>
+            {/* 3D Animated Globe Sphere (Continuous Loop GIF) */}
+            <div className={styles.welcomeGlobeWrapper}>
+                <div className={styles.welcomeGlobeGlow} />
+                <img
+                    src="/assets/video/3dOrb.gif"
+                    alt="AI Market Copilot"
+                    className={styles.welcomeGlobeImage}
+                    width={isHorizontal ? 250 : 140}
+                    height={isHorizontal ? 250 : 140}
+                />
+            </div>
+
             <h2 className={styles.welcomeTitle}>
-                {t('aiAssistant.welcomeTitlePre', 'What do you want')} <br />{t('aiAssistant.welcomeTitleMid', 'to')}{' '}
-                <span className={styles.titleGradient}>{t('aiAssistant.welcomeTitleHighlight', 'analyze?')}</span>
+                <span>{t('aiAssistant.welcomeTitlePre', 'Understand the Market.')}</span>{' '}
+                <span className={styles.typewriterText}>
+                    {currentText}
+                    <span className={styles.typewriterCursor} aria-hidden="true">|</span>
+                </span>
             </h2>
             <p className={styles.welcomeSubtitle}>
-                {t('aiAssistant.welcomeSubtitle', 'Select an analysis mode or ask any market question to start')}
+                {t(
+                    'aiAssistant.welcomeSubtitle',
+                    'AI-powered market insights, chart analysis, and trading signals to help you make informed decisions.'
+                )}
             </p>
-            <div className={styles.welcomeActionCards}>
+
+            {/* Centered Chat Input in Starting Phase */}
+            {inputBar && (
+                <div className={styles.welcomeInputWrapper}>
+                    {inputBar}
+                </div>
+            )}
+
+            <div className={`${styles.welcomeActionCards} ${isHorizontal ? styles.cardsHorizontalGrid : styles.cardsVerticalStack}`}>
+                {/* 1. Deep Technical Analysis */}
                 <button
                     type="button"
-                    className={`${styles.welcomeActionCard} ${styles.deepCard}`}
+                    className={`${styles.welcomeActionCard} ${styles.deepCard || ''} ${isHorizontal ? styles.cardHorizontal : ''}`.trim()}
                     onClick={handleDeepAnalysisClick}
                 >
-                    <div className={styles.cardIconWrapper}>
-                        <BrainIcon size={22} />
-                    </div>
-                    <div className={styles.cardTextContent}>
-                        <span className={styles.cardMainTitle}>{t('aiAssistant.deepMarketAnalysis', 'Deep Market Analysis')}</span>
-                        <span className={styles.cardSubTitle}>
-                            {t('aiAssistant.deepAnalysisSub', 'Technical signals, key levels & trend breakdown')}
-                        </span>
-                    </div>
-                    <div className={styles.cardArrow}>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="m9 18 6-6-6-6" />
-                        </svg>
-                    </div>
+                    {isHorizontal && (
+                        <div className={styles.cardBgIcon} aria-hidden="true">
+                            <BrainIcon size={145} />
+                        </div>
+                    )}
+                    {isHorizontal ? (
+                        <>
+                            <div className={styles.cardTopRow}>
+                                <div className={styles.cardIconWrapper}>
+                                    <BrainIcon size={34} />
+                                </div>
+                                <div className={styles.cardArrow}>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="m9 18 6-6-6-6" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div className={styles.cardTextContent}>
+                                <span className={styles.cardMainTitle}>
+                                    {t('aiAssistant.deepMarketAnalysis', 'Deep Technical Analysis')}
+                                </span>
+                                <span className={styles.cardSubTitle}>
+                                    {t('aiAssistant.deepAnalysisSub', 'Trends, indicators & key levels')}
+                                </span>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <div className={styles.cardIconWrapper}>
+                                <BrainIcon size={22} />
+                            </div>
+                            <div className={styles.cardTextContent}>
+                                <span className={styles.cardMainTitle}>
+                                    {t('aiAssistant.deepMarketAnalysis', 'Deep Technical Analysis')}
+                                </span>
+                                <span className={styles.cardSubTitle}>
+                                    {t('aiAssistant.deepAnalysisSub', 'Trends, indicators & key levels')}
+                                </span>
+                            </div>
+                            <div className={styles.cardArrow}>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </div>
+                        </>
+                    )}
                 </button>
+
+                {/* 2. Analyze Chart or upload Image */}
                 <button
                     type="button"
-                    className={`${styles.welcomeActionCard} ${styles.imageCard}`}
-                    onClick={handleGenerateFromImageClick}
+                    className={`${styles.welcomeActionCard} ${styles.imageCard || ''} ${isHorizontal ? styles.cardHorizontal : ''}`.trim()}
+                    onClick={() => setShowImageChoice(true)}
                 >
-                    <div className={styles.cardIconWrapper}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                            <circle cx="12" cy="13" r="4" />
-                        </svg>
-                    </div>
-                    <div className={styles.cardTextContent}>
-                        <span className={styles.cardMainTitle}>{t('aiAssistant.generateFromImage', 'Generate From Image')}</span>
-                        <span className={styles.cardSubTitle}>
-                            {t('aiAssistant.generateFromImageSub', 'Upload chart photo or snapshot for AI diagnosis')}
-                        </span>
-                    </div>
-                    <div className={styles.cardArrow}>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="m9 18 6-6-6-6" />
-                        </svg>
-                    </div>
+                    {isHorizontal && (
+                        <div className={styles.cardBgIcon} aria-hidden="true">
+                            <svg width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                <circle cx="12" cy="13" r="4" />
+                            </svg>
+                        </div>
+                    )}
+                    {isHorizontal ? (
+                        <>
+                            <div className={styles.cardTopRow}>
+                                <div className={styles.cardIconWrapper}>
+                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                        <circle cx="12" cy="13" r="4" />
+                                    </svg>
+                                </div>
+                                <div className={styles.cardArrow}>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="m9 18 6-6-6-6" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div className={styles.cardTextContent}>
+                                <span className={styles.cardMainTitle}>
+                                    {t('aiAssistant.generateFromImage', 'Analyze Chart or upload Image')}
+                                </span>
+                                <span className={styles.cardSubTitle}>
+                                    {t('aiAssistant.generateFromImageSub', 'Upload a chart for AI insights')}
+                                </span>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <div className={styles.cardIconWrapper}>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                    <circle cx="12" cy="13" r="4" />
+                                </svg>
+                            </div>
+                            <div className={styles.cardTextContent}>
+                                <span className={styles.cardMainTitle}>
+                                    {t('aiAssistant.generateFromImage', 'Analyze Chart or upload Image')}
+                                </span>
+                                <span className={styles.cardSubTitle}>
+                                    {t('aiAssistant.generateFromImageSub', 'Upload a chart for AI insights')}
+                                </span>
+                            </div>
+                            <div className={styles.cardArrow}>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </div>
+                        </>
+                    )}
                 </button>
+
+                {/* 3. Macro & News Analysis */}
                 <button
                     type="button"
-                    className={`${styles.welcomeActionCard} ${styles.newsCard}`}
+                    className={`${styles.welcomeActionCard} ${styles.newsCard || ''} ${isHorizontal ? styles.cardHorizontal : ''}`.trim()}
                     onClick={handleMacroNewsClick}
                 >
-                    <div className={styles.cardIconWrapper}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
-                            <path d="M18 14h-8" />
-                            <path d="M15 18h-5" />
-                            <path d="M10 6h8v4h-8z" />
-                        </svg>
-                    </div>
-                    <div className={styles.cardTextContent}>
-                        <span className={styles.cardMainTitle}>{t('aiAssistant.macroNews', 'Macro News & Economic Events')}</span>
-                        <span className={styles.cardSubTitle}>
-                            {t('aiAssistant.macroNewsSub', 'High-impact calendar catalysts & market sentiment')}
-                        </span>
-                    </div>
-                    <div className={styles.cardArrow}>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="m9 18 6-6-6-6" />
-                        </svg>
-                    </div>
+                    {isHorizontal && (
+                        <div className={styles.cardBgIcon} aria-hidden="true">
+                            <svg width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                                <path d="M18 14h-8" />
+                                <path d="M15 18h-5" />
+                                <path d="M10 6h8v4h-8z" />
+                            </svg>
+                        </div>
+                    )}
+                    {isHorizontal ? (
+                        <>
+                            <div className={styles.cardTopRow}>
+                                <div className={styles.cardIconWrapper}>
+                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                                        <path d="M18 14h-8" />
+                                        <path d="M15 18h-5" />
+                                        <path d="M10 6h8v4h-8z" />
+                                    </svg>
+                                </div>
+                                <div className={styles.cardArrow}>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="m9 18 6-6-6-6" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div className={styles.cardTextContent}>
+                                <span className={styles.cardMainTitle}>
+                                    {t('aiAssistant.macroNews', 'Fundamental & Macro Analysis')}
+                                </span>
+                                <span className={styles.cardSubTitle}>
+                                    {t('aiAssistant.macroNewsSub', 'Economic events & market sentiment')}
+                                </span>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <div className={styles.cardIconWrapper}>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                                    <path d="M18 14h-8" />
+                                    <path d="M15 18h-5" />
+                                    <path d="M10 6h8v4h-8z" />
+                                </svg>
+                            </div>
+                            <div className={styles.cardTextContent}>
+                                <span className={styles.cardMainTitle}>
+                                    {t('aiAssistant.macroNews', 'Fundamental & Macro Analysis')}
+                                </span>
+                                <span className={styles.cardSubTitle}>
+                                    {t('aiAssistant.macroNewsSub', 'Economic events & market sentiment')}
+                                </span>
+                            </div>
+                            <div className={styles.cardArrow}>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </div>
+                        </>
+                    )}
                 </button>
             </div>
+
+            {/* Modal for 2 options: Take Snapshot OR Upload from device */}
+            {showImageChoice && (
+                <div
+                    className={styles.imageChoiceOverlay}
+                    onClick={() => setShowImageChoice(false)}
+                >
+                    <div
+                        className={styles.imageChoiceModal}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className={styles.imageChoiceHeader}>
+                            <h4>{t('aiAssistant.analyzeChartOrUpload', 'Analyze Chart or Upload Image')}</h4>
+                            <button
+                                type="button"
+                                className={styles.imageChoiceCloseBtn}
+                                onClick={() => setShowImageChoice(false)}
+                                aria-label="Close"
+                            >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18" />
+                                    <line x1="6" y1="6" x2="18" y2="18" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div className={styles.imageChoiceList}>
+                            <button
+                                type="button"
+                                className={styles.imageChoiceOption}
+                                onClick={() => {
+                                    setShowImageChoice(false);
+                                    if (handleGenerateFromImageClick) handleGenerateFromImageClick();
+                                }}
+                            >
+                                <div className={styles.imageChoiceOptionTopRow}>
+                                    <div className={styles.imageChoiceOptionIcon}>
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                            <circle cx="12" cy="13" r="4" />
+                                        </svg>
+                                    </div>
+                                    <div className={styles.imageChoiceOptionArrow}>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div className={styles.imageChoiceOptionContent}>
+                                    <span className={styles.imageChoiceOptionTitle}>
+                                        {t('aiAssistant.takeSnapshot', 'Take snapshot')}
+                                    </span>
+                                    <span className={styles.imageChoiceOptionDesc}>
+                                        {t('aiAssistant.takeSnapshotDesc', 'Capture live TradingView chart for analysis')}
+                                    </span>
+                                </div>
+                            </button>
+                            <button
+                                type="button"
+                                className={styles.imageChoiceOption}
+                                onClick={() => {
+                                    setShowImageChoice(false);
+                                    if (handleUploadDeviceClick) handleUploadDeviceClick();
+                                }}
+                            >
+                                <div className={styles.imageChoiceOptionTopRow}>
+                                    <div className={styles.imageChoiceOptionIcon}>
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                            <polyline points="17 8 12 3 7 8" />
+                                            <line x1="12" y1="3" x2="12" y2="15" />
+                                        </svg>
+                                    </div>
+                                    <div className={styles.imageChoiceOptionArrow}>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div className={styles.imageChoiceOptionContent}>
+                                    <span className={styles.imageChoiceOptionTitle}>
+                                        {t('aiAssistant.uploadFromDevice', 'Upload from device')}
+                                    </span>
+                                    <span className={styles.imageChoiceOptionDesc}>
+                                        {t('aiAssistant.uploadFromDeviceDesc', 'Strictly image files (PNG, JPG, WebP — max 10MB)')}
+                                    </span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

@@ -18,6 +18,33 @@ const safeParse = (str) => {
 };
 
 /**
+ * Strips heavy chart candle arrays before storing in storage
+ * to prevent QuotaExceededError and main UI thread freezes.
+ */
+function sanitizeResultsForStorage(results) {
+    if (!results || typeof results !== 'object') return null;
+    const sanitized = { ...results };
+    delete sanitized.candles;
+    delete sanitized.market_data;
+    delete sanitized.plot;
+    delete sanitized.stock_data;
+    delete sanitized.chart_candles;
+    if (Array.isArray(sanitized.data)) {
+        sanitized.data = sanitized.data.map(d => {
+            if (!d || typeof d !== 'object') return d;
+            const copy = { ...d };
+            delete copy.candles;
+            delete copy.market_data;
+            delete copy.plot;
+            delete copy.stock_data;
+            delete copy.chart_candles;
+            return copy;
+        });
+    }
+    return sanitized;
+}
+
+/**
  * Persist active backtest response and executed parameters across browser tabs and refreshes
  */
 export function saveBacktestResponse(payload) {
@@ -41,12 +68,14 @@ export function saveBacktestResponse(payload) {
 
         if (!results) return;
 
+        const sanitizedResults = sanitizeResultsForStorage(results);
+
         const dataToSave = {
             strategy_id,
             source,
             strategyName,
             activeStrategyInfo,
-            results,
+            results: sanitizedResults,
             roundTrips: Array.isArray(roundTrips) ? roundTrips : [],
             executedParams,
             symbol,

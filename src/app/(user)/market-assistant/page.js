@@ -8,11 +8,13 @@ function MarketAssistantWithParams() {
     const initialTab = params.get('tab') || undefined;
     const initialOpenId = params.get('open') || undefined;
     const initialPrompt = params.get('prompt') || params.get('q') || params.get('message') || undefined;
+    const initialPair = params.get('pair') || undefined;
     return (
         <AiAssistant
             initialTab={initialTab}
             initialOpenId={initialOpenId}
             initialPrompt={initialPrompt}
+            initialPair={initialPair}
         />
     );
 }

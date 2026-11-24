@@ -15,7 +15,7 @@ import StrategyModifyForm from './components/StrategyModifyForm';
 import { EditPencilIcon, CloseXIcon } from './components/StudioIcons';
 import useStrategyCopilot from './hooks/useStrategyCopilot';
 import { strategyStudioApi } from './utils/strategyApi';
-import { parseRoundTrips, generateSimulatedBacktest } from './utils/backtestEngine';
+import { parseRoundTrips } from './utils/backtestEngine';
 import { saveStudioSession, loadStudioSession, clearStudioSession } from './utils/sessionPersistence';
 
 export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
@@ -72,12 +72,29 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
     const [isBacktestPanelOpen, setIsBacktestPanelOpen] = useState(false);
     const [isEditingForm, setIsEditingForm] = useState(false);
     const [simulationLoading, setSimulationLoading] = useState(false);
+    const [simulationFinishing, setSimulationFinishing] = useState(false);
     const [backtestResults, setBacktestResults] = useState(null);
     const [backtestRoundTrips, setBacktestRoundTrips] = useState([]);
     const [executedParams, setExecutedParams] = useState(null);
 
     // Resizable Splitter State
     const gridRef = useRef(null);
+    const rightPanelRef = useRef(null);
+
+    // Smooth scroll right panel to top of results when response arrives
+    useEffect(() => {
+        if (!rightPanelRef.current) return;
+        const scrollPanel = () => {
+            if (rightPanelRef.current) {
+                rightPanelRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+        if (backtestResults && !simulationLoading) {
+            scrollPanel();
+            const raf = requestAnimationFrame(scrollPanel);
+            return () => cancelAnimationFrame(raf);
+        }
+    }, [backtestResults, simulationLoading]);
     const [chatWidthPercent, setChatWidthPercent] = useState(() => {
         if (typeof window !== 'undefined') {
             try {
@@ -177,11 +194,6 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                 setBacktestResults(cached.results);
                 if (Array.isArray(cached.roundTrips)) setBacktestRoundTrips(cached.roundTrips);
                 if (cached.executedParams) setExecutedParams(cached.executedParams);
-                if (cached.isBacktestPanelOpen !== undefined) {
-                    setIsBacktestPanelOpen(Boolean(cached.isBacktestPanelOpen));
-                } else {
-                    setIsBacktestPanelOpen(true);
-                }
             }
             if (cached.symbol) setSymbol(cached.symbol);
             if (cached.interval) setInterval(cached.interval);
@@ -190,6 +202,8 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
             if (cached.fromDate) setFromDate(cached.fromDate);
             if (cached.toDate) setToDate(cached.toDate);
         }
+        // Always preserve starting screen flow: backtest side opens only when user runs/opens backtest
+        setIsBacktestPanelOpen(false);
     }, []);
 
     // Rehydrate on browser tab change / visibility change if discarded
@@ -201,9 +215,6 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                     setBacktestResults(cached.results);
                     if (Array.isArray(cached.roundTrips)) setBacktestRoundTrips(cached.roundTrips);
                     if (cached.executedParams) setExecutedParams(cached.executedParams);
-                    if (cached.isBacktestPanelOpen !== undefined) {
-                        setIsBacktestPanelOpen(Boolean(cached.isBacktestPanelOpen));
-                    }
                 }
             }
         };
@@ -282,6 +293,56 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
         const from = normalizeIso(rawFrom);
         const to = normalizeIso(rawTo);
 
+        const isCreditError = (val) => {
+            if (!val) return false;
+            if (typeof val === 'string') {
+                const lower = val.toLowerCase();
+                return lower.includes('insufficient credit') || lower.includes('out of credit') || lower.includes('not enough credit');
+            }
+            const code = val.error_code || val.errorCode || val.detail?.error_code || val.body?.error_code;
+            if (code === 'INSUFFICIENT_CREDITS' || code === 'OUT_OF_CREDITS') return true;
+            const msg = String(
+                val.detail?.message ||
+                val.detail ||
+                val.message ||
+                val.error ||
+                val.body?.detail?.message ||
+                val.body?.detail ||
+                val.body?.message ||
+                val.body?.error ||
+                ''
+            ).toLowerCase();
+            return msg.includes('insufficient credit') || msg.includes('out of credit') || msg.includes('not enough credit');
+        };
+
+        const handleFail = (errOrMsg, isCredit = false) => {
+            setSimulationLoading(false);
+            setSimulationFinishing(false);
+            setBacktestResults(null);
+            setBacktestRoundTrips([]);
+            setIsBacktestPanelOpen(false);
+            saveStudioSession({
+                sessionId,
+                results: null,
+                roundTrips: [],
+                executedParams: null,
+                isBacktestPanelOpen: false,
+                symbol: sym,
+                interval: intv,
+                capital: cap,
+                quantity: qty,
+                fromDate: from,
+                toDate: to
+            });
+            if (isCredit) {
+                toast.error(typeof errOrMsg === 'string' ? errOrMsg : 'Insufficient credits to run backtest simulation.');
+                openCreditsModal();
+                refreshCreditsFromServer();
+            } else if (errOrMsg) {
+                toast.error(typeof errOrMsg === 'string' ? errOrMsg : 'Backtest execution failed.');
+            }
+        };
+
         try {
             let resData = null;
 
@@ -299,6 +360,10 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                     quantity: qty,
                     is_aibot: isAiBot,
                 }).catch(() => null);
+                if (isCreditError(byIdRes)) {
+                    handleFail(byIdRes?.error || byIdRes?.message || byIdRes?.detail, true);
+                    return;
+                }
                 if (byIdRes && (byIdRes.status === 'success' || byIdRes.success) && byIdRes.data) {
                     const dataObj = byIdRes.data || {};
                     const rawObj = byIdRes.raw || {};
@@ -346,12 +411,15 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                     capital: cap,
                     quantity: qty,
                 }).catch(() => null);
+                if (isCreditError(runRes) || isCreditError(runRes?.body)) {
+                    handleFail(runRes?.body?.detail || runRes?.body?.message || runRes?.body?.error || runRes?.error, true);
+                    return;
+                }
                 if (runRes && runRes.ok && runRes.body) {
                     const body = runRes.body;
                     const hasPositions = Array.isArray(body?.positions) && body.positions.length > 0;
                     const hasData = Array.isArray(body?.data) && body.data.length > 0;
                     if (body.success || body.total_trades !== undefined || hasPositions || hasData) {
-                        // Normalize: pull data[0] candles/chart_markers to root for easy component access
                         const stockData = hasData ? (body.data[0] || {}) : {};
                         resData = {
                             ...body,
@@ -363,7 +431,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                 }
             }
 
-            // 3. Fallback if session backtest returned empty or offline
+            // 3. Fallback direct execution via strategyStudioApi.runBacktest
             if (!resData || (!resData.success && !resData.data && resData.total_trades === undefined)) {
                 const payload = {
                     stock_name: [sym],
@@ -403,6 +471,12 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                     ...payload,
                     is_aibot: isAiBot,
                 }).catch(() => null);
+
+                if (isCreditError(res)) {
+                    handleFail(res?.error || res?.detail || res?.message, true);
+                    return;
+                }
+
                 if (res && (res.status === 'success' || res.success) && res.data) {
                     const dataObj = Array.isArray(res.data) ? res.data[0] : res.data;
                     const rawObj = res.raw || {};
@@ -415,8 +489,14 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                         positions: rawObj.positions || stockData.positions || dataObj.positions || [],
                     };
                 } else {
-                    resData = generateSimulatedBacktest(payload);
+                    handleFail(res?.error || 'Backtest simulation could not be completed.', isCreditError(res));
+                    return;
                 }
+            }
+
+            if (!resData) {
+                handleFail('No backtest results returned from engine.');
+                return;
             }
 
             const trips = parseRoundTrips(resData, cap, qty);
@@ -428,9 +508,6 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                 fromDate: from,
                 toDate: to
             };
-            setBacktestResults(resData);
-            setBacktestRoundTrips(trips);
-            setExecutedParams(execParams);
             saveStudioSession({
                 sessionId,
                 results: resData,
@@ -444,43 +521,21 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                 fromDate: from,
                 toDate: to
             });
+
+            // Smooth completion animation synced with API arrival
+            setSimulationFinishing(true);
+            setTimeout(() => {
+                setBacktestResults(resData);
+                setBacktestRoundTrips(trips);
+                setExecutedParams(execParams);
+                setSimulationLoading(false);
+                setSimulationFinishing(false);
+            }, 260);
         } catch (err) {
             console.error('Backtest error:', err);
-            const fallbackSim = generateSimulatedBacktest({
-                stock_name: [sym],
-                interval: intv,
-                inital_capital: cap,
-                quantity: qty,
-            });
-            const trips = parseRoundTrips(fallbackSim, cap, qty);
-            const execParams = {
-                symbol: sym,
-                interval: intv,
-                capital: cap,
-                quantity: qty,
-                fromDate: from,
-                toDate: to
-            };
-            setBacktestResults(fallbackSim);
-            setBacktestRoundTrips(trips);
-            setExecutedParams(execParams);
-            saveStudioSession({
-                sessionId,
-                results: fallbackSim,
-                roundTrips: trips,
-                executedParams: execParams,
-                isBacktestPanelOpen: true,
-                symbol: sym,
-                interval: intv,
-                capital: cap,
-                quantity: qty,
-                fromDate: from,
-                toDate: to
-            });
-        } finally {
-            setSimulationLoading(false);
+            handleFail(err?.message || 'Simulation execution error.', isCreditError(err));
         }
-    }, [sessionId, runBacktest, resp, symbol, interval, capital, quantity, fromDate, toDate]);
+    }, [sessionId, runBacktest, resp, symbol, interval, capital, quantity, fromDate, toDate, isAiBot]);
 
     return (
         <div
@@ -520,6 +575,8 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                         indIndex={indIndex}
                         formErrors={formErrors}
                         result={result}
+                        hasBacktestRun={Boolean(result || simulationLoading)}
+                        isBacktestOpen={isBacktestPanelOpen}
                         onSaveDraft={saveDraft}
                         onSendMessage={sendMessage}
                         onRetryMessage={retryMessage}
@@ -534,10 +591,26 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                             setIsBacktestPanelOpen(true);
                             saveStudioSession({
                                 sessionId,
-                                results: backtestResults,
+                                results: backtestResults || result,
                                 roundTrips: backtestRoundTrips,
                                 executedParams,
                                 isBacktestPanelOpen: true,
+                                symbol,
+                                interval,
+                                capital,
+                                quantity,
+                                fromDate,
+                                toDate
+                            });
+                        }}
+                        onCloseBacktest={() => {
+                            setIsBacktestPanelOpen(false);
+                            saveStudioSession({
+                                sessionId,
+                                results: backtestResults || result,
+                                roundTrips: backtestRoundTrips,
+                                executedParams,
+                                isBacktestPanelOpen: false,
                                 symbol,
                                 interval,
                                 capital,
@@ -566,7 +639,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
 
                 {/* ── RIGHT PANEL: Backtest Studio & Results (Interactive Candlestick, Performance Curves, Trades) ── */}
                 {isBacktestPanelOpen && (
-                    <div className={styles.activeResultsCard}>
+                    <div className={styles.activeResultsCard} data-lenis-prevent="true">
                         {/* Top Parameter Command Toolbar */}
                         <StudioToolbar
                             symbol={symbol}
@@ -602,10 +675,14 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                         />
 
                         {/* Right Panel Main Content Area */}
-                        <div className={styles.rightPanelContentArea} data-lenis-prevent="true">
+                        <div ref={rightPanelRef} className={styles.rightPanelContentArea} data-lenis-prevent="true">
                             {simulationLoading ? (
                                 <div className={styles.loadingOverlay}>
-                                    <SimulationProgressLoader symbol={symbol} interval={interval} />
+                                    <SimulationProgressLoader
+                                        symbol={symbol}
+                                        interval={interval}
+                                        isCompleting={simulationFinishing}
+                                    />
                                 </div>
                             ) : backtestResults ? (
                                 <BacktestResultsView
@@ -684,7 +761,10 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                 loading={historyLoading}
                 currentSessionId={sessionId}
                 onSelectSession={async (sid) => {
-                    await loadSession(sid);
+                    const loadedRes = await loadSession(sid);
+                    if (loadedRes?.backtestResult) {
+                        setBacktestResults(loadedRes.backtestResult);
+                    }
                     setIsHistoryOpen(false);
                 }}
                 onDeleteSession={(sid, e) => {

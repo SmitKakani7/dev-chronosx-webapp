@@ -183,12 +183,13 @@
         }
 
         .chatCard {
-            background: #040605;
-            border-color: #2d2d34;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            background: transparent;
+            border: none !important;
+            box-shadow: none !important;
 
             .chatHeader {
-                border-bottom-color: #2d2d34;
+                border-bottom: none !important;
+                background: transparent !important;
 
                 .avatar {
                     background: #252529;
@@ -218,9 +219,13 @@
 
                 .welcomeContainer {
                     padding: 16px 12px 12px;
-                    max-width: 440px;
+                    max-width: 680px;
                     width: 100%;
                     margin: auto;
+
+                    &.welcomeContainerWide {
+                        max-width: 860px;
+                    }
 
                     @media (max-height: 580px) {
                         margin: 16px auto;
@@ -229,7 +234,7 @@
                     @include respond-to('tab') {
                         padding: 8px 10px 4px;
                         margin: 12px auto;
-                        max-width: 380px;
+                        max-width: 100%;
                     }
 
                     .welcomeHeroBadge {
@@ -260,11 +265,11 @@
                     }
 
                     .welcomeTitle {
-                        font-size: 26px;
+                        font-size: 29px;
                         font-weight: 800;
                         color: #ffffff;
-                        margin: 0 0 8px;
-                        letter-spacing: -0.3px;
+                        margin: 0 0 10px;
+                        letter-spacing: -0.4px;
                         line-height: 1.25;
                         font-family: var(--font-plus-jakarta), var(--font-roboto), sans-serif;
 
@@ -317,11 +322,31 @@
                         flex-direction: column;
                         gap: 12px;
                         width: 100%;
-                        max-width: 440px;
+                        max-width: 340px;
+                        margin: 0 auto;
+
+                        &.cardsHorizontalGrid {
+                            display: grid;
+                            grid-template-columns: repeat(3, minmax(0, 1fr));
+                            gap: clamp(10px, 1.4vw, 16px);
+                            max-width: 790px;
+                            width: 100%;
+                            margin: 0 auto;
+
+                            &:hover {
+                                .cardHorizontal {
+                                    opacity: 0.45;
+
+                                    &:hover {
+                                        opacity: 1;
+                                    }
+                                }
+                            }
+                        }
 
                         @include respond-to('tab') {
                             gap: 8px;
-                            max-width: 400px;
+                            max-width: 100%;
                         }
 
                         .welcomeActionCard {
@@ -339,6 +364,24 @@
                             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.05);
                             position: relative;
                             overflow: hidden;
+
+                            &.cardHorizontal {
+                                display: flex;
+                                flex-direction: column;
+                                align-items: flex-start;
+                                justify-content: space-between;
+                                padding: clamp(14px, 1.8vw, 22px) clamp(12px, 1.6vw, 20px);
+                                border-radius: 16px;
+                                background: rgba(18, 22, 28, 0.30);
+                                border: 1px solid rgba(255, 255, 255, 0.07);
+                                backdrop-filter: blur(16px);
+                                -webkit-backdrop-filter: blur(16px);
+                                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+                                min-height: clamp(130px, 14vw, 155px);
+                                text-align: left;
+                                opacity: 1;
+                                transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+                            }
 
                             [data-theme='light'] &,
                             :global(html.light) &,
@@ -595,5 +638,4 @@
             }
         }
     }
-
 }

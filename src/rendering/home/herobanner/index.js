@@ -1,6 +1,6 @@
 "use client";
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { authNavigate } from '@/lib/authRedirect';
 import { useLanguage } from '@/context/LanguageContext';
@@ -14,10 +14,24 @@ import HeroTickerMarquee from './HeroTickerMarquee';
 
 const RightArrow = '/assets/icons/right.svg';
 
+const ROTATING_PHRASES = [
+  'Trade with Clarity.',
+  'Trade with Speed.',
+  'Trade with Conviction.',
+];
+
 export default function Herobanner() {
   const router = useRouter();
   const { t } = useLanguage();
   const sectionRef = useRef(null);
+  const [phraseIndex, setPhraseIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setPhraseIndex((prev) => (prev + 1) % ROTATING_PHRASES.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, []);
 
   // Scroll Progress Driven Motion Animations
   const { scrollYProgress } = useScroll({
@@ -116,14 +130,26 @@ export default function Herobanner() {
           {/* 2. Centered Headline with Candlesticks Icon Inline */}
           <h1 className={styles.heroTitle}>
             <span className={styles.titleLine1}>
-              {t('homeSections.hero.titleLine1', 'TRADE SMARTER')}
+              {t('homeSections.hero.titleLine1', 'Understand the Market.')}
             </span>
             <span className={styles.titleLine2}>
-              <span className={styles.gradientText}>{t('homeSections.hero.titleLine2', 'WITH AI THAT')}</span>
               <span className={styles.candleIconBox}>
                 <CandlesticksIcon className={styles.titleCandleIcon} width={38} height={38} />
               </span>
-              <span className={styles.gradientText}>{t('homeSections.hero.titleLine3', 'NEVER SLEEPS')}</span>
+              <span className={styles.animatedTextWrapper}>
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={phraseIndex}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -16 }}
+                    transition={{ duration: 0.35, ease: "easeOut" }}
+                    className={styles.gradientText}
+                  >
+                    {t(`homeSections.hero.phrase${phraseIndex}`, ROTATING_PHRASES[phraseIndex])}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
             </span>
           </h1>
 

@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import styles from './aiAssistant.module.scss';
 import HistoryButton from '@/components/historyButton';
 import { toast } from '@/components/toast';
-import ReportPanel from './ReportPanel';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import TradingViewChartPane, { PAIR_GROUPS, ALL_PAIRS, SYMBOL_DATABASE, normalizeSymbol } from './TradingViewChartPane';
@@ -12,12 +11,17 @@ import ChatMessageList from './components/ChatMessageList';
 import ChatInputBar from './components/ChatInputBar';
 import AssistantModals from './components/AssistantModals';
 import { useAiAssistantStore } from '@/context/toolState';
+import { extractChatId } from '@/context/toolState/useAiAssistantStore';
+import { getHistoryItemTime } from '@/utils/chatParser';
 
 const Logo = '/assets/logo/smallLogo.png';
 
 export { PAIR_GROUPS, ALL_PAIRS, SYMBOL_DATABASE, normalizeSymbol };
 
-const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
+const MAX_IMAGE_SIZE_MB = 10;
+const MAX_IMAGE_SIZE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024;
+
+const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } = {}) => {
     const { t } = useLanguage();
     const { theme } = useTheme();
     const isDark = theme !== 'light';
@@ -32,6 +36,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         setChatInput,
         selectedPair,
         setSelectedPair,
+        selectedTimeframe,
+        setSelectedTimeframe,
         dropdownOpen,
         setDropdownOpen,
         attachDropdownOpen,
@@ -41,6 +47,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         previewAttachment,
         setPreviewAttachment,
         loadingHistory,
+        fetchChatHistory,
         isLoadingChat,
         pendingRequest,
         queuedCount,
@@ -54,8 +61,6 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         setActiveAnalysisMode,
         chatWidthPercent,
         setChatWidthPercent,
-        exportData,
-        setExportData,
         handleCreateNew,
         handleSelectChat,
         handleSendChatMessage,
@@ -63,6 +68,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         handleConfirmDelete
     } = useAiAssistantStore();
 
+    const [showChart, setShowChart] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
 
@@ -79,7 +85,6 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
     const dropdownRef = useRef(null);
     const attachDropdownRef = useRef(null);
     const chatEndRef = useRef(null);
-    const exportRef = useRef(null);
     const gridRef = useRef(null);
     const fileInputRef = useRef(null);
     const chartPaneRef = useRef(null);
@@ -116,9 +121,26 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         });
     };
 
+    const validateImageFile = (file) => {
+        if (!file) return false;
+        if (!file.type || !file.type.startsWith('image/')) {
+            toast('Strictly image files allowed (PNG, JPG, WebP)');
+            return false;
+        }
+        if (file.size > MAX_IMAGE_SIZE_BYTES) {
+            toast(`Image size must be less than ${MAX_IMAGE_SIZE_MB}MB`);
+            return false;
+        }
+        return true;
+    };
+
     // Quick Action Chip & Mode Tab Handlers
     const handleGenerateFromImageClick = useCallback(async () => {
         if (pendingRequest) return;
+        if (!showChart) {
+            setShowChart(true);
+            await new Promise((resolve) => setTimeout(resolve, 350));
+        }
         let draft = null;
         if (chartPaneRef.current) {
             const dataUrl = await chartPaneRef.current.getScreenshotDataUrl();
@@ -134,7 +156,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         }
         setActiveAnalysisMode('image');
         setTimeout(() => textareaRef.current?.focus(), 60);
-    }, [pendingRequest, selectedPair, setAttachmentDraft, setActiveAnalysisMode]);
+    }, [pendingRequest, selectedPair, setAttachmentDraft, setActiveAnalysisMode, showChart]);
 
     const handleDeepAnalysisClick = useCallback(() => {
         if (pendingRequest) return;
@@ -153,8 +175,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         const file = e.target.files?.[0];
         if (!file) return;
 
-        if (!file.type.startsWith('image/')) {
-            toast('Please select an image file');
+        if (!validateImageFile(file)) {
+            e.target.value = '';
             return;
         }
 
@@ -164,7 +186,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
             const optimizedUrl = await compressImageDataUrl(rawUrl);
             setAttachmentDraft({
                 url: optimizedUrl,
-                name: file.name || 'Image Attachment'
+                name: file.name || 'Image Attachment',
+                type: file.type || 'image/jpeg'
             });
             setSelectedPair('No Pair');
         };
@@ -178,16 +201,18 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         const items = e.clipboardData?.items;
         if (!items) return;
         for (let i = 0; i < items.length; i++) {
-            if (items[i].type.indexOf('image') !== -1) {
+            if (items[i].type && items[i].type.startsWith('image/')) {
                 const file = items[i].getAsFile();
                 if (file) {
+                    if (!validateImageFile(file)) return;
                     const reader = new FileReader();
                     reader.onload = async (event) => {
                         const rawUrl = event.target.result;
                         const optimizedUrl = await compressImageDataUrl(rawUrl);
                         setAttachmentDraft({
                             url: optimizedUrl,
-                            name: file.name || 'Pasted Screenshot.jpg'
+                            name: file.name || 'Pasted Screenshot.jpg',
+                            type: file.type || 'image/jpeg'
                         });
                         setSelectedPair('No Pair');
                     };
@@ -203,14 +228,16 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         e.preventDefault();
         if (pendingRequest) return;
         const file = e.dataTransfer?.files?.[0];
-        if (file && file.type.startsWith('image/')) {
+        if (file) {
+            if (!validateImageFile(file)) return;
             const reader = new FileReader();
             reader.onload = async (event) => {
                 const rawUrl = event.target.result;
                 const optimizedUrl = await compressImageDataUrl(rawUrl);
                 setAttachmentDraft({
                     url: optimizedUrl,
-                    name: file.name || 'Image Attachment'
+                    name: file.name || 'Image Attachment',
+                    type: file.type || 'image/jpeg'
                 });
                 setSelectedPair('No Pair');
             };
@@ -287,13 +314,123 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
     }, [chatMessages, pendingRequest]);
 
     // Deep-link support
+    const initialOpenHandledRef = useRef(null);
+
+    // Sync initialPair if provided
     useEffect(() => {
-        if (!initialOpenId || chatHistory.length === 0) return;
-        const matchId = (item, index) =>
-            String(item?.id || item?.created_at || item?.createdAt || index) === String(initialOpenId);
-        const found = chatHistory.find((it, idx) => matchId(it, idx));
-        if (found) handleSelectChat(found);
-    }, [initialOpenId, chatHistory, handleSelectChat]);
+        if (!initialPair) return;
+        const clean = String(initialPair).replace(/[^A-Z0-9]/g, '').toUpperCase();
+        const match = ALL_PAIRS.find(p => p.replace(/[^A-Z0-9]/g, '').toUpperCase() === clean);
+        if (match) setSelectedPair(match);
+    }, [initialPair, setSelectedPair]);
+
+    useEffect(() => {
+        if (!initialOpenId) return;
+
+        const targetId = String(initialOpenId).trim();
+        if (initialOpenHandledRef.current === targetId) return;
+
+        // If history is currently loading from server, wait for it to arrive
+        if (loadingHistory) return;
+
+        // If history hasn't been loaded yet, trigger fetch and wait
+        if (!chatHistory || chatHistory.length === 0) {
+            if (typeof fetchChatHistory === 'function') {
+                fetchChatHistory();
+            }
+            return;
+        }
+
+        const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+        const targetCreatedAt = urlParams?.get('createdAt');
+        const targetChatIndex = urlParams?.get('chatIndex');
+        const hPrompt = urlParams?.get('historyPrompt');
+
+        // 1. Direct ID match
+        let found = chatHistory.find((it) => {
+            if (!it) return false;
+            const itemConvId = extractChatId(it);
+            const possibleIds = [
+                itemConvId,
+                it.session_id,
+                it.sessionId,
+                it.conversation_id,
+                it.chat_id,
+                it.chatId,
+                it.question_id,
+                it.history_id,
+                it.ref_id,
+                it.reference_id,
+                it._id,
+                it.id,
+            ].filter(Boolean).map(String);
+            return possibleIds.includes(targetId);
+        });
+
+        // 2. Prompt match if available and not a credit billing note
+        if (!found && hPrompt && !hPrompt.toLowerCase().includes('deduction')) {
+            const cleanH = hPrompt.replace(/^\[(?:Deep Market Analysis|Macro News & Events)[^\]]*\]\s*/i, '').trim().toLowerCase();
+            found = chatHistory.find((it) => {
+                const qText = (it.title || it.first_question || it.question || it.message || '').replace(/^\[(?:Deep Market Analysis|Macro News & Events)[^\]]*\]\s*/i, '').trim().toLowerCase();
+                return qText && cleanH && (qText === cleanH || qText.includes(cleanH) || cleanH.includes(qText));
+            });
+        }
+
+        // 3. Timestamp proximity match (within 5 minutes of activity creation)
+        if (!found && targetCreatedAt) {
+            const t1 = new Date(targetCreatedAt).getTime();
+            if (!isNaN(t1)) {
+                let minDiff = 300000;
+                let closest = null;
+                chatHistory.forEach((it) => {
+                    const rawTime = getHistoryItemTime(it) || it.created_at || it.createdAt || it.timestamp || it.date;
+                    const itTime = new Date(rawTime).getTime();
+                    if (!isNaN(itTime)) {
+                        const diff = Math.abs(t1 - itTime);
+                        if (diff < minDiff) {
+                            minDiff = diff;
+                            closest = it;
+                        }
+                    }
+                });
+                if (closest) found = closest;
+            }
+        }
+
+        // 4. Chat index match
+        if (!found && targetChatIndex !== null && targetChatIndex !== undefined) {
+            const idxNum = Number(targetChatIndex);
+            if (!isNaN(idxNum) && idxNum >= 0 && idxNum < chatHistory.length) {
+                found = chatHistory[idxNum];
+            }
+        }
+
+        // 5. Numeric targetId as index
+        if (!found && /^\d+$/.test(targetId)) {
+            const num = Number(targetId);
+            if (num >= 0 && num < chatHistory.length) {
+                found = chatHistory[num];
+            }
+        }
+
+        if (found) {
+            initialOpenHandledRef.current = targetId;
+            handleSelectChat(found);
+            return;
+        }
+
+        // 6. Direct server fetch fallback for valid non-index IDs
+        const isPureIndex = /^\d+$/.test(targetId) && Number(targetId) < 100;
+        if (!isPureIndex) {
+            initialOpenHandledRef.current = targetId;
+            handleSelectChat({
+                id: targetId,
+                conversation_id: targetId,
+                session_id: targetId,
+                _id: targetId,
+            });
+        }
+    }, [initialOpenId, chatHistory, loadingHistory, fetchChatHistory, handleSelectChat]);
 
     const initialPromptExecutedRef = useRef(false);
 
@@ -322,11 +459,31 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         return () => clearTimeout(timer);
     }, [initialPrompt, setChatInput, handleSendChatMessage]);
 
-    const handleOptionClick = useCallback((optionLabel) => {
+    const handleOpenHistory = useCallback(() => {
+        const activeUid = userId || (typeof window !== 'undefined' ? (localStorage.getItem('user_id') || localStorage.getItem('userId')) : null);
+        if (activeUid && fetchChatHistory) {
+            fetchChatHistory(activeUid);
+        }
+        setHistoryModalOpen(true);
+    }, [userId, fetchChatHistory, setHistoryModalOpen]);
+
+    const handleOptionClick = useCallback((optionLabel, isDeep = false, analysisType = undefined) => {
         if (pendingRequest) return;
         setChatInput(optionLabel);
-        setTimeout(() => handleSendChatMessage(optionLabel), 50);
-    }, [pendingRequest, setChatInput, handleSendChatMessage]);
+        setTimeout(() => handleSendChatMessage(optionLabel, undefined, undefined, {
+            timeframe: selectedTimeframe,
+            isDeepAnalysis: isDeep,
+            analysisType: analysisType || (isDeep ? 'deep' : undefined)
+        }), 50);
+    }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe]);
+
+    const handleFollowUpClick = useCallback((question) => {
+        if (pendingRequest) return;
+        setChatInput(question);
+        setTimeout(() => handleSendChatMessage(question, undefined, undefined, {
+            timeframe: selectedTimeframe
+        }), 50);
+    }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe]);
 
     const openDeleteConfirm = (e, type, index, item) => {
         e.stopPropagation();
@@ -339,224 +496,72 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
         setConfirmDeleteOpen(false);
     };
 
-    const [isExportingPdf, setIsExportingPdf] = useState(false);
-
-    const handleDownloadFullReport = useCallback((reportContent, visualData, symbol) => {
-        if (isExportingPdf || exportData) return;
-        setExportData({ fullReport: reportContent, visualData, symbol: symbol || selectedPair });
-    }, [isExportingPdf, exportData, setExportData, selectedPair]);
-
-    useEffect(() => {
-        if (!exportData) return;
-
-        const generatePdf = async () => {
-            setIsExportingPdf(true);
-            try {
-                toast('Preparing PDF download with market charts & figures...');
-                const html2canvas = (await import('html2canvas')).default;
-                const { jsPDF } = await import('jspdf');
-                await new Promise((resolve) => setTimeout(resolve, 1400));
-
-                const element = exportRef.current;
-                if (!element) throw new Error("Export element not found");
-
-                const cleanPair = (exportData.symbol && exportData.symbol !== 'No Pair')
-                    ? exportData.symbol.replace(/[^A-Z0-9]/g, '').toUpperCase()
-                    : 'MARKET';
-
-                const dateStr = new Date().toISOString().split('T')[0];
-                const filename = `ChronosX_Trading_Report_${cleanPair}_${dateStr}.pdf`;
-
-                // ── PDF page dimensions (A4 portrait in mm) ──
-                const PDF_W = 210;
-                const PDF_H = 297;
-                const MARGIN = 8; // mm on each side
-                const CONTENT_W = PDF_W - MARGIN * 2;
-                const CONTENT_H = PDF_H - MARGIN * 2;
-
-                const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-
-                // ── Collect atomic sections ──
-                const sections = element.querySelectorAll('.pdfSection');
-
-                // If no sections found, fall back to rendering entire container
-                const renderTargets = sections.length > 0
-                    ? Array.from(sections)
-                    : [element];
-
-                let cursorY = MARGIN; // mm from top on current page
-                let isFirstPage = true;
-
-                // Force light-theme styles onto the export container
-                const forceLightOnElement = (el) => {
-                    el.style.backgroundColor = '#FFFFFF';
-                    el.style.color = '#0F172A';
-                };
-                forceLightOnElement(element);
-
-                for (let i = 0; i < renderTargets.length; i++) {
-                    const section = renderTargets[i];
-
-                    // Skip hidden or empty sections
-                    if (section.offsetHeight === 0) continue;
-
-                    // Render this single section to a canvas
-                    const canvas = await html2canvas(section, {
-                        scale: 2,
-                        useCORS: true,
-                        allowTaint: true,
-                        backgroundColor: '#FFFFFF',
-                        scrollX: 0,
-                        scrollY: 0,
-                        windowWidth: 800,
-                        width: 800,
-                        logging: false,
-                        onclone: (clonedDoc, clonedEl) => {
-                            if (!clonedDoc) return;
-
-                            if (clonedDoc.documentElement) {
-                                clonedDoc.documentElement.classList.add('light');
-                                clonedDoc.documentElement.classList.remove('dark', 'isDark');
-                                clonedDoc.documentElement.setAttribute('data-theme', 'light');
-                                clonedDoc.documentElement.style.backgroundColor = '#FFFFFF';
-                                clonedDoc.documentElement.style.color = '#0F172A';
-                            }
-                            if (clonedDoc.body) {
-                                clonedDoc.body.classList.add('light', 'pdfExportLight');
-                                clonedDoc.body.classList.remove('dark', 'isDark');
-                                clonedDoc.body.style.backgroundColor = '#FFFFFF';
-                                clonedDoc.body.style.color = '#0F172A';
-                            }
-
-                            const target = clonedEl || clonedDoc.body;
-                            if (target && target.classList) {
-                                target.classList.add('pdfExportLight', 'pdfExporting');
-                            }
-
-                            // Force high-contrast text on chart elements
-                            clonedDoc.querySelectorAll('.apexcharts-text, [class*="apexcharts-text"]').forEach((textEl) => {
-                                textEl.style.fill = '#334155';
-                            });
-                            clonedDoc.querySelectorAll('.apexcharts-gridline, [class*="apexcharts-gridline"]').forEach((gridEl) => {
-                                gridEl.style.stroke = '#E2E8F0';
-                            });
-
-                            // Force light bg on widget cards inside this section
-                            clonedDoc.querySelectorAll('.inlineWidgetCard, .reportWidget, .reportRadar, .reportGauge').forEach((el) => {
-                                el.style.backgroundColor = '#F8FAFC';
-                                el.style.border = '1px solid #E2E8F0';
-                            });
-                        }
-                    });
-
-                    // Convert canvas → image dimensions in mm
-                    const imgW = CONTENT_W;
-                    const imgH = (canvas.height * CONTENT_W) / canvas.width;
-                    const imgData = canvas.toDataURL('image/jpeg', 0.95);
-
-                    // If section is taller than a full page, render it across multiple pages by slicing
-                    if (imgH > CONTENT_H) {
-                        // Start tall section on a new page for cleanliness
-                        if (cursorY > MARGIN) {
-                            pdf.addPage();
-                            cursorY = MARGIN;
-                        }
-
-                        // Slice the tall canvas across pages
-                        const totalCanvasPx = canvas.height;
-                        const pxPerMM = canvas.height / imgH;
-                        const sliceHeightMM = CONTENT_H;
-                        const sliceHeightPx = sliceHeightMM * pxPerMM;
-
-                        let srcY = 0;
-                        while (srcY < totalCanvasPx) {
-                            const thisSlicePx = Math.min(sliceHeightPx, totalCanvasPx - srcY);
-                            const thisSliceMM = thisSlicePx / pxPerMM;
-
-                            // Create a sub-canvas for this slice
-                            const sliceCanvas = document.createElement('canvas');
-                            sliceCanvas.width = canvas.width;
-                            sliceCanvas.height = thisSlicePx;
-                            const ctx = sliceCanvas.getContext('2d');
-                            ctx.fillStyle = '#FFFFFF';
-                            ctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
-                            ctx.drawImage(canvas, 0, srcY, canvas.width, thisSlicePx, 0, 0, canvas.width, thisSlicePx);
-
-                            const sliceData = sliceCanvas.toDataURL('image/jpeg', 0.95);
-                            pdf.addImage(sliceData, 'JPEG', MARGIN, MARGIN, imgW, thisSliceMM);
-
-                            srcY += thisSlicePx;
-                            if (srcY < totalCanvasPx) {
-                                pdf.addPage();
-                            }
-                        }
-
-                        cursorY = MARGIN + (((totalCanvasPx % sliceHeightPx) || sliceHeightPx) / pxPerMM);
-                        continue;
-                    }
-
-                    // If this section won't fit on the current page, start a new page
-                    if (cursorY + imgH > PDF_H - MARGIN) {
-                        pdf.addPage();
-                        cursorY = MARGIN;
-                    }
-
-                    // If not the first item on the first page and we're at page start, no extra page needed
-                    if (!isFirstPage && i > 0 && cursorY === MARGIN) {
-                        // Already on a fresh page
-                    }
-
-                    pdf.addImage(imgData, 'JPEG', MARGIN, cursorY, imgW, imgH);
-                    cursorY += imgH + 2; // 2mm gap between sections
-                    isFirstPage = false;
-                }
-
-                pdf.save(filename);
-                toast.success('Report downloaded successfully!');
-            } catch (err) {
-                console.error('PDF download error:', err);
-                if (exportData.fullReport) {
-                    const blob = new Blob([exportData.fullReport], { type: 'text/markdown' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'market-analysis-report.md';
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                }
-            } finally {
-                setExportData(null);
-                setIsExportingPdf(false);
-            }
-        };
-
-        generatePdf();
-    }, [exportData, setExportData]);
-
     const getQuestionText = (item) => item.title || item.name || item.first_question || item.question || item.message || item.input_data || 'Untitled Conversation';
+
+    const chatInputBarElement = (
+        <ChatInputBar
+            textareaRef={textareaRef}
+            chatInput={chatInput}
+            setChatInput={setChatInput}
+            handleSendChatMessage={handleSendChatMessage}
+            handlePaste={handlePaste}
+            handleDrop={handleDrop}
+            pendingRequest={pendingRequest}
+            queuedCount={queuedCount}
+            activeAnalysisMode={activeAnalysisMode}
+            setActiveAnalysisMode={setActiveAnalysisMode}
+            selectedPair={selectedPair}
+            setSelectedPair={setSelectedPair}
+            selectedTimeframe={selectedTimeframe}
+            setSelectedTimeframe={setSelectedTimeframe}
+            attachmentDraft={attachmentDraft}
+            setAttachmentDraft={setAttachmentDraft}
+            setPreviewAttachment={setPreviewAttachment}
+            fileInputRef={fileInputRef}
+            handleFileSelect={handleFileSelect}
+            attachDropdownRef={attachDropdownRef}
+            attachDropdownOpen={attachDropdownOpen}
+            setAttachDropdownOpen={setAttachDropdownOpen}
+            dropdownRef={dropdownRef}
+            dropdownOpen={dropdownOpen}
+            setDropdownOpen={setDropdownOpen}
+            handleGenerateFromImageClick={handleGenerateFromImageClick}
+            handleDeepAnalysisClick={handleDeepAnalysisClick}
+            handleMacroNewsClick={handleMacroNewsClick}
+            isDark={isDark}
+            t={t}
+        />
+    );
 
     return (
         <div className={`${styles.aiAssistant} ${isDark ? styles.isDark : styles.isLight}`}>
             <div
                 ref={gridRef}
                 suppressHydrationWarning
-                className={`${styles.splitLayoutGrid} ${isDragging ? styles.isDraggingGrid : ''}`}
-                style={!isMobile && (typeof window === 'undefined' || window.innerWidth > 1200) ? {
+                className={`${styles.splitLayoutGrid} ${!showChart ? styles.chartClosed : ''} ${isDragging ? styles.isDraggingGrid : ''}`}
+                style={showChart && !isMobile && (typeof window === 'undefined' || window.innerWidth > 1200) ? {
                     gridTemplateColumns: `minmax(380px, ${chatWidthPercent}%) 10px minmax(360px, 1fr)`,
                     transition: isDragging ? 'none' : 'grid-template-columns 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
-                } : undefined}
+                } : (!showChart ? { gridTemplateColumns: '1fr' } : undefined)}
             >
                 {/* Center / Left Panel: Chatbot conversation view */}
                 <div className={styles.chatSingleBody}>
                     <div className={styles.chatCard}>
-                        <div className={`${styles.chatHeader} ${chatWidthPercent <= 42 ? styles.compactHeader : ''}`}>
-                            <div className={styles.headerInfo}>
-                                <h3>{t('aiAssistant.copilotTitle', 'ChronosX Copilot')}</h3>
-                                <span>{t('aiAssistant.activePair', 'Active Pair')}: {selectedPair}</span>
-                            </div>
+                        <div className={`${styles.chatHeader} ${chatWidthPercent <= 42 && showChart ? styles.compactHeader : ''}`}>
                             <div className={styles.headerAction}>
+                                <button
+                                    type="button"
+                                    className={`${styles.chartHeaderBtn} ${showChart ? styles.chartHeaderBtnActive : ''}`}
+                                    onClick={() => setShowChart((prev) => !prev)}
+                                    title={showChart ? t('aiAssistant.hideChart', 'Hide Chart') : t('aiAssistant.chart', 'Chart')}
+                                >
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <line x1="18" y1="20" x2="18" y2="10" />
+                                        <line x1="12" y1="20" x2="12" y2="4" />
+                                        <line x1="6" y1="20" x2="6" y2="14" />
+                                    </svg>
+                                    <span>{t('aiAssistant.chart', 'Chart')}</span>
+                                </button>
                                 <button
                                     type="button"
                                     className={styles.createNewBtn}
@@ -571,7 +576,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
                                 </button>
                                 <HistoryButton
                                     text={t('aiAssistant.history', 'History')}
-                                    onClick={() => setHistoryModalOpen(true)}
+                                    onClick={handleOpenHistory}
                                     className={styles.historyHeaderBtn}
                                 />
                             </div>
@@ -588,84 +593,64 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
                             t={t}
                             handleDeepAnalysisClick={handleDeepAnalysisClick}
                             handleGenerateFromImageClick={handleGenerateFromImageClick}
+                            handleUploadDeviceClick={() => fileInputRef.current?.click()}
                             handleMacroNewsClick={handleMacroNewsClick}
                             setPreviewAttachment={setPreviewAttachment}
-                            handleDownloadFullReport={handleDownloadFullReport}
                             handleOptionClick={handleOptionClick}
+                            handleFollowUpClick={handleFollowUpClick}
                             handleRetryMessage={handleRetryMessage}
+                            showChart={showChart}
+                            inputBar={chatInputBarElement}
                         />
                     </div>
 
-                    {/* Chat input box */}
-                    <ChatInputBar
-                        textareaRef={textareaRef}
-                        chatInput={chatInput}
-                        setChatInput={setChatInput}
-                        handleSendChatMessage={() => handleSendChatMessage()}
-                        handlePaste={handlePaste}
-                        handleDrop={handleDrop}
-                        pendingRequest={pendingRequest}
-                        queuedCount={queuedCount}
-                        activeAnalysisMode={activeAnalysisMode}
-                        setActiveAnalysisMode={setActiveAnalysisMode}
-                        selectedPair={selectedPair}
-                        setSelectedPair={setSelectedPair}
-                        attachmentDraft={attachmentDraft}
-                        setAttachmentDraft={setAttachmentDraft}
-                        setPreviewAttachment={setPreviewAttachment}
-                        fileInputRef={fileInputRef}
-                        handleFileSelect={handleFileSelect}
-                        attachDropdownRef={attachDropdownRef}
-                        attachDropdownOpen={attachDropdownOpen}
-                        setAttachDropdownOpen={setAttachDropdownOpen}
-                        dropdownRef={dropdownRef}
-                        dropdownOpen={dropdownOpen}
-                        setDropdownOpen={setDropdownOpen}
-                        handleGenerateFromImageClick={handleGenerateFromImageClick}
-                        handleDeepAnalysisClick={handleDeepAnalysisClick}
-                        handleMacroNewsClick={handleMacroNewsClick}
-                        isDark={isDark}
-                        t={t}
-                    />
+                    {/* Chat input box at bottom (only when active conversation has messages or loading) */}
+                    {(chatMessages.length > 0 || isLoadingChat) && chatInputBarElement}
                 </div>
 
                 {/* Resizable Splitter Line Handle */}
-                <div
-                    className={`${styles.resizerSplitter} ${isDragging ? styles.resizerActive : ''}`}
-                    onMouseDown={handleMouseDown}
-                    title="Drag to resize panels"
-                >
-                    <div className={styles.resizerLine} />
-                </div>
+                {showChart && (
+                    <div
+                        className={`${styles.resizerSplitter} ${isDragging ? styles.resizerActive : ''}`}
+                        onMouseDown={handleMouseDown}
+                        title="Drag to resize panels"
+                    >
+                        <div className={styles.resizerLine} />
+                    </div>
+                )}
 
                 {/* Right Panel: TradingView Chart Pane */}
-                <div className={styles.chartSingleBody}>
-                    <TradingViewChartPane
-                        ref={chartPaneRef}
-                        symbol={selectedPair}
-                        onSymbolChange={(newSymbol) => {
-                            if (!newSymbol || newSymbol === 'No Pair' || newSymbol === 'NO_PAIR' || String(newSymbol).toUpperCase().includes('NO PAIR')) {
-                                setSelectedPair('XAU/USD');
-                                return;
-                            }
-                            const cleanNew = String(newSymbol).replace(/[^A-Z0-9]/g, '').toUpperCase();
-                            const match = ALL_PAIRS.find(p => p.replace(/[^A-Z0-9]/g, '').toUpperCase() === cleanNew);
-                            setSelectedPair(match || newSymbol);
-                        }}
-                        onAttachScreenshot={(attachment) => {
-                            if (!attachment) return;
-                            if (typeof attachment === 'string') {
-                                setAttachmentDraft({
-                                    name: `${normalizeSymbol(selectedPair)}_chart.png`,
-                                    url: attachment,
-                                    type: 'image/png'
-                                });
-                            } else {
-                                setAttachmentDraft(attachment);
-                            }
-                        }}
-                    />
-                </div>
+                {showChart && (
+                    <div className={styles.chartSingleBody}>
+                        <TradingViewChartPane
+                            ref={chartPaneRef}
+                            symbol={selectedPair}
+                            timeframe={selectedTimeframe}
+                            onTimeframeChange={setSelectedTimeframe}
+                            onSymbolChange={(newSymbol) => {
+                                if (!newSymbol || newSymbol === 'No Pair' || newSymbol === 'NO_PAIR' || String(newSymbol).toUpperCase().includes('NO PAIR')) {
+                                    setSelectedPair('XAU/USD');
+                                    return;
+                                }
+                                const cleanNew = String(newSymbol).replace(/[^A-Z0-9]/g, '').toUpperCase();
+                                const match = ALL_PAIRS.find(p => p.replace(/[^A-Z0-9]/g, '').toUpperCase() === cleanNew);
+                                setSelectedPair(match || newSymbol);
+                            }}
+                            onAttachScreenshot={(attachment) => {
+                                if (!attachment) return;
+                                if (typeof attachment === 'string') {
+                                    setAttachmentDraft({
+                                        name: `${normalizeSymbol(selectedPair)}_chart.png`,
+                                        url: attachment,
+                                        type: 'image/png'
+                                    });
+                                } else {
+                                    setAttachmentDraft(attachment);
+                                }
+                            }}
+                        />
+                    </div>
+                )}
             </div>
 
             {/* Modals */}
@@ -685,34 +670,6 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt } = {}) => {
                 getQuestionText={getQuestionText}
                 t={t}
             />
-
-            {exportData && (
-                <div
-                    style={{
-                        position: 'fixed',
-                        left: '0px',
-                        top: '0px',
-                        width: '800px',
-                        background: '#FFFFFF',
-                        backgroundColor: '#FFFFFF',
-                        zIndex: -99999,
-                        opacity: 1,
-                        pointerEvents: 'none',
-                        overflow: 'visible'
-                    }}
-                >
-                    <div ref={exportRef} className={`${styles.pdfExporting} ${styles.isLight} pdfExporting`}>
-                        <ReportPanel
-                            inline
-                            fullReport={exportData.fullReport}
-                            visualData={exportData.visualData}
-                            symbol={exportData.symbol}
-                            isLoading={false}
-                            forceLight={true}
-                        />
-                    </div>
-                </div>
-            )}
 
             <ImagePreviewModal
                 attachment={previewAttachment}

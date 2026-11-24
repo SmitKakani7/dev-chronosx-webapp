@@ -18,6 +18,44 @@ import {
 } from '@/icons/aiSnapIcons';
 import styles from '../aiAssistant.module.scss';
 
+// Highlight key market, sentiment & directional terms (red & green)
+const highlightTradingKeywords = (text) => {
+    if (!text || typeof text !== 'string') return text || '';
+    if (text.includes('style=')) return text;
+
+    const regex = /\b(US Dollar|Treasury yields|Gold|buying pressure|strong support|bullish|support|breakout|uptrend|rally|selling pressure|critical resistance|strong bearish|bearish|resistance|breakdown|downtrend|selloff)\b/gi;
+
+    return text.replace(regex, (match) => {
+        const lower = match.toLowerCase();
+        if (
+            lower.includes('bull') ||
+            lower === 'us dollar' ||
+            lower === 'treasury yields' ||
+            lower === 'gold' ||
+            lower === 'support' ||
+            lower === 'strong support' ||
+            lower === 'buying pressure' ||
+            lower === 'breakout' ||
+            lower === 'uptrend' ||
+            lower === 'rally'
+        ) {
+            return `<span style="color: #10B981; font-weight: 700;">${match}</span>`;
+        }
+        if (
+            lower.includes('bear') ||
+            lower === 'resistance' ||
+            lower === 'critical resistance' ||
+            lower === 'selling pressure' ||
+            lower === 'breakdown' ||
+            lower === 'downtrend' ||
+            lower === 'selloff'
+        ) {
+            return `<span style="color: #EF4444; font-weight: 700;">${match}</span>`;
+        }
+        return match;
+    });
+};
+
 // ─── 1. Executive Summary / Short Response Card ──────────────────────────────
 export const ExecutiveSummaryCard = React.memo(function ExecutiveSummaryCard({
     shortResponse,
@@ -29,10 +67,10 @@ export const ExecutiveSummaryCard = React.memo(function ExecutiveSummaryCard({
         return null;
     }
 
-    const cleanText = stripEmojis(shortResponse.trim());
+    const cleanText = highlightTradingKeywords(stripEmojis(shortResponse.trim()));
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(cleanText);
+        navigator.clipboard.writeText(stripEmojis(shortResponse.trim()));
         setCopied(true);
         toast.success(t ? t('aiAssistant.copiedSummary', 'Executive summary copied to clipboard!') : 'Executive summary copied to clipboard!');
         setTimeout(() => setCopied(false), 2000);

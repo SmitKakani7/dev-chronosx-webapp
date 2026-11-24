@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { strategyStudioApi, interactiveCopilotApi } from '../utils/strategyApi';
 import { getStoredUserId } from '@/lib/authSession';
 import { toast } from '@/components/toast';
+import { tryParseBacktestStats, formatBacktestStatsToReadable } from '../utils/chatTextFormatter';
 
 export default function useStrategyChatHistory({ setMessages, setCurrentDraft, setCurrentStrategy }) {
     const [currentSessionId, setCurrentSessionId] = useState(null);
@@ -75,13 +76,19 @@ export default function useStrategyChatHistory({ setMessages, setCurrentDraft, s
                 let normalized = [];
                 if (Array.isArray(rawMessages) && rawMessages.length > 0) {
                     normalized = rawMessages.map((m, idx) => {
-                        const rawText = typeof m.content === 'string'
+                        let rawText = typeof m.content === 'string'
                             ? m.content
                             : (m.text || m.message || m.reply || (m.content ? JSON.stringify(m.content) : ''));
+                        let isSys = m.role === 'sys' || m.role === 'system';
+                        const backtestStats = tryParseBacktestStats(rawText);
+                        if (backtestStats) {
+                            rawText = formatBacktestStatsToReadable(backtestStats);
+                            isSys = true;
+                        }
                         const rawButtons = m.cta_buttons || m.options || m.buttons || [];
                         return {
                             id: m.id || `hist_${idx}_${Date.now()}`,
-                            role: (m.role === 'user' || m.role === 'human') ? 'user' : 'ai',
+                            role: (m.role === 'user' || m.role === 'human') ? 'user' : (isSys ? 'sys' : 'ai'),
                             text: rawText,
                             cta_buttons: Array.isArray(rawButtons) ? rawButtons : [],
                             options: Array.isArray(rawButtons) ? rawButtons : [],
@@ -90,11 +97,18 @@ export default function useStrategyChatHistory({ setMessages, setCurrentDraft, s
                         };
                     });
                 } else if (sData.reply || body.reply) {
+                    let fallbackText = sData.reply || body.reply;
+                    let isSys = false;
+                    const backtestStats = tryParseBacktestStats(fallbackText);
+                    if (backtestStats) {
+                        fallbackText = formatBacktestStatsToReadable(backtestStats);
+                        isSys = true;
+                    }
                     const rawButtons = sData.cta_buttons || sData.options || body.cta_buttons || body.options || [];
                     normalized.push({
                         id: `hist_0_${Date.now()}`,
-                        role: 'ai',
-                        text: sData.reply || body.reply,
+                        role: isSys ? 'sys' : 'ai',
+                        text: fallbackText,
                         cta_buttons: Array.isArray(rawButtons) ? rawButtons : [],
                         options: Array.isArray(rawButtons) ? rawButtons : [],
                         buttons: Array.isArray(rawButtons) ? rawButtons : [],

@@ -46,7 +46,11 @@ export default function BacktestCharts({
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
-        setMounted(true);
+        // Stagger mounting slightly so main candlestick chart finishes layout first
+        const timer = setTimeout(() => {
+            setMounted(true);
+        }, 60);
+        return () => clearTimeout(timer);
     }, []);
 
     // Equity Curve Data (Strictly monotonic, no artificial spline spikes)
@@ -137,7 +141,7 @@ export default function BacktestCharts({
             height: 240,
             toolbar: { show: false },
             background: 'transparent',
-            animations: { enabled: true, easing: 'easeinout', speed: 350, dynamicAnimation: { enabled: false } }
+            animations: { enabled: false }
         },
         stroke: {
             curve: 'straight',
@@ -213,13 +217,7 @@ export default function BacktestCharts({
             type: 'donut',
             height: 250,
             background: 'transparent',
-            animations: {
-                enabled: true,
-                easing: 'easeinout',
-                speed: 600,
-                animateGradually: { enabled: true, delay: 150 },
-                dynamicAnimation: { enabled: true, speed: 350 }
-            }
+            animations: { enabled: false }
         },
         labels: ['Winning Trades', 'Losing Trades'],
         colors: ['#18C98B', '#FF4D6D'],

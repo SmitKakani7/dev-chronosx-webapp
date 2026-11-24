@@ -13,7 +13,8 @@ export default function TradeSnapResultsPanel({
     isAnalyzing,
     allAnalyses,
     error,
-    retryAnalysis
+    retryAnalysis,
+    onNewScan
 }) {
     const resultsContainerRef = useRef(null);
     const { exportToPdf, isExporting } = useTradeSnapExport();
@@ -55,16 +56,32 @@ export default function TradeSnapResultsPanel({
                                 </div>
                             )}
                             {!isAnalyzing && allAnalyses && allAnalyses.length > 0 && (
-                                <button
-                                    type="button"
-                                    className={styles.headerDownloadBtn}
-                                    onClick={handleDownloadPdf}
-                                    disabled={isExporting}
-                                    title="Download Complete AI Analysis Report (PDF)"
-                                >
-                                    <DownloadIcon size={14} />
-                                    <span>{isExporting ? t('tradeSnap.exporting', 'Exporting...') : t('tradeSnap.downloadPdf', 'Download PDF')}</span>
-                                </button>
+                                <>
+                                    {onNewScan && (
+                                        <button
+                                            type="button"
+                                            className={styles.headerNewScanBtn}
+                                            onClick={onNewScan}
+                                            title={t('tradeSnap.newScanTitle', 'Start a New Scan / Reset to Initial State')}
+                                        >
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                                <line x1="12" y1="5" x2="12" y2="19" />
+                                                <line x1="5" y1="12" x2="19" y2="12" />
+                                            </svg>
+                                            <span>{t('tradeSnap.newScan', 'New Scan')}</span>
+                                        </button>
+                                    )}
+                                    <button
+                                        type="button"
+                                        className={styles.headerDownloadBtn}
+                                        onClick={handleDownloadPdf}
+                                        disabled={isExporting}
+                                        title="Download Complete AI Analysis Report (PDF)"
+                                    >
+                                        <DownloadIcon size={14} />
+                                        <span>{isExporting ? t('tradeSnap.exporting', 'Exporting...') : t('tradeSnap.downloadPdf', 'Download PDF')}</span>
+                                    </button>
+                                </>
                             )}
                         </div>
                     </div>

@@ -198,12 +198,12 @@ export default function AdvisorChatView({
     const dynamicGreeting = useMemo(() => {
         const hour = new Date().getHours();
         if (hour >= 5 && hour < 12) {
-            return t('strategyStudio.greetingMorning', 'Good morning, trader');
+            return t('strategyStudio.greetingMorning', 'Good morning, Trader');
         }
         if (hour >= 12 && hour < 17) {
-            return t('strategyStudio.greetingAfternoon', 'Good afternoon, trader');
+            return t('strategyStudio.greetingAfternoon', 'Good afternoon, Trader');
         }
-        return t('strategyStudio.greetingEvening', 'Good evening, trader');
+        return t('strategyStudio.greetingEvening', 'Good evening, Trader');
     }, [t]);
 
     const scrollToBottom = useCallback((smooth = true) => {
@@ -610,7 +610,7 @@ export default function AdvisorChatView({
                                     )
                                 )
                             );
-                            if (isReadyStage || isOptionBoxDismissed || loading || !isLatestAiMessage || !isLatestAiStreamCompleted || latestAiMessage?.isError) {
+                            if (isReadyStage || isOptionBoxDismissed || loading || !isLatestAiMessage || latestAiMessage?.isError) {
                                 return null;
                             }
                             return (

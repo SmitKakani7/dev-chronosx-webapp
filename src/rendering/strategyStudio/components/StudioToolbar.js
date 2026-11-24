@@ -19,8 +19,7 @@ import {
     CoinsCapitalIcon,
     QuantityHashIcon,
     RocketRunIcon,
-    DocumentJsonIcon,
-    CloseXIcon
+    DocumentJsonIcon
 } from './StudioIcons';
 
 const SYMBOL_OPTIONS = [
@@ -260,17 +259,6 @@ export default function StudioToolbar({
                         </>
                     )}
                 </button>
-                {onClose && (
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        className={styles.toolbarCloseBtn}
-                        title={t('common.close', 'Close')}
-                        aria-label={t('common.close', 'Close')}
-                    >
-                        <CloseXIcon size={14} color="currentColor" />
-                    </button>
-                )}
             </div>
         </div>
     );

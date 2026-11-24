@@ -164,15 +164,15 @@
     }
 
     .spamNotice {
-        font-size: 13px !important;
-        color: rgba(255, 255, 255, 0.52) !important;
-        margin-top: 6px !important;
-        line-height: 1.4 !important;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.52);
+        margin-top: 6px;
+        line-height: 1.4;
 
         :global(html.light) &,
         :global(html[data-theme='light']) &,
         :global([data-theme='light']) & {
-            color: #64748B !important;
+            color: #64748B;
         }
     }
 }
@@ -278,21 +278,21 @@
     margin-bottom: 20px;
 
     button:disabled {
-        opacity: 1 !important;
-        background: rgba(255, 255, 255, 0.08) !important;
-        border: 1px solid rgba(255, 255, 255, 0.22) !important;
-        color: rgba(255, 255, 255, 0.65) !important;
-        cursor: not-allowed !important;
+        opacity: 1;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: rgba(255, 255, 255, 0.65);
+        cursor: not-allowed;
 
         :global(.btnText),
         span {
-            color: rgba(255, 255, 255, 0.65) !important;
+            color: rgba(255, 255, 255, 0.65);
         }
 
         :global(img),
         :global(svg) {
-            opacity: 0.5 !important;
-            filter: grayscale(0.5) !important;
+            opacity: 0.5;
+            filter: grayscale(0.5);
         }
     }
 }

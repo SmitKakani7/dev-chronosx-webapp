@@ -251,12 +251,11 @@ export default function InteractiveQuestionWizard({
             return [];
         }
 
-        // 3. Strict Deduplication Filter: Filter out any questions whose parameters are already decided in the strategy draft or previously answered
+        // 3. Strict Deduplication Filter: Filter out any questions whose parameters are already decided in the strategy draft
         const isQuestionAlreadyAnswered = (q) => {
             const qKey = (q.step || q.question_id || q.asking_for || '').toLowerCase().trim();
-            const qTitle = (q.question || q.question_title || '').toLowerCase().trim();
 
-            // Check against strategy state parameters
+            // Check against strategy state parameters: only consider answered if actually present in strat
             if (['pair', 'instrument', 'symbol', 'asset_symbol'].includes(qKey)) {
                 if ((Array.isArray(strat?.stock_name) && strat.stock_name.length > 0 && strat.stock_name[0]) || strat?.symbol) return true;
             }
@@ -272,11 +271,6 @@ export default function InteractiveQuestionWizard({
             if (['exit', 'exits', 'tp', 'sl', 'stop_loss', 'take_profit'].includes(qKey)) {
                 if (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0) return true;
             }
-
-            // Check against session previously answered set
-            if (previouslyAnsweredSet.has(qKey)) return true;
-            if (q.question_id && previouslyAnsweredSet.has(q.question_id.toLowerCase().trim())) return true;
-            if (qTitle && previouslyAnsweredSet.has(qTitle)) return true;
 
             return false;
         };
@@ -452,16 +446,12 @@ export default function InteractiveQuestionWizard({
     );
 
     const activeStepKey = (activeQuestion?.step || activeQuestion?.asking_for || activeQuestion?.question_id || latestAiMessage?.step || latestAiMessage?.asking_for || '').toLowerCase().trim();
-    const activeQTitle = (activeQuestion?.question || activeQuestion?.question_title || '').toLowerCase().trim();
     const isRedundantQuestion = Boolean(
         ((['pair', 'instrument', 'symbol', 'asset_symbol'].includes(activeStepKey)) && ((Array.isArray(strat?.stock_name) && strat.stock_name.length > 0 && strat.stock_name[0]) || strat?.symbol)) ||
         ((['timeframe', 'interval'].includes(activeStepKey)) && strat?.interval) ||
         ((['period', 'duration'].includes(activeStepKey)) && strat?.from_date && strat?.to_date) ||
         ((['strategy', 'entry_rules', 'rules', 'condition', 'direction', 'entry_strategy'].includes(activeStepKey)) && (strat?.entry_conditions?.rules?.length > 0)) ||
-        ((['exit', 'exits', 'tp', 'sl', 'stop_loss', 'take_profit'].includes(activeStepKey)) && (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0)) ||
-        previouslyAnsweredSet.has(activeStepKey) ||
-        (activeQuestion?.question_id && previouslyAnsweredSet.has(activeQuestion.question_id.toLowerCase().trim())) ||
-        (activeQTitle && previouslyAnsweredSet.has(activeQTitle))
+        ((['exit', 'exits', 'tp', 'sl', 'stop_loss', 'take_profit'].includes(activeStepKey)) && (strat?.exit_conditions?.target != null || strat?.exit_conditions?.stoploss != null || (strat?.exit_conditions?.rules?.length || 0) > 0))
     );
 
     if (isStrategyCompletedOrFulfilled || isRedundantQuestion || !activeQuestion || activeOptions.length === 0 || loading || latestAiMessage?.isError) {

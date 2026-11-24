@@ -4,12 +4,12 @@
     transition: background 0.15s ease;
 
     &:hover {
-        background: rgba(24, 201, 139, 0.04) !important;
+        background: rgba(24, 201, 139, 0.04);
     }
 }
 
 .subExpandedRowActive {
-    background: rgba(24, 201, 139, 0.06) !important;
+    background: rgba(24, 201, 139, 0.06);
 }
 
 .nestedChevronBtn {
@@ -33,7 +33,7 @@
 }
 
 .nestedExpandedCell {
-    padding: 0 !important;
+    padding: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 

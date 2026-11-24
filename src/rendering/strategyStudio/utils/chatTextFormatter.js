@@ -44,6 +44,105 @@ const LABEL_MAP = {
 };
 
 /**
+ * Parses and extracts backtest stats from text or JSON object.
+ */
+export function tryParseBacktestStats(text) {
+    if (!text) return null;
+    if (typeof text === 'object') {
+        if (text.trades !== undefined || text.total_trades !== undefined || text.win_rate !== undefined) {
+            return text;
+        }
+        return null;
+    }
+    if (typeof text !== 'string') return null;
+    const str = text.trim();
+    const matchPrefix = str.match(/Backtest finished:\s*(\{[\s\S]*\})/i);
+    if (matchPrefix) {
+        try {
+            const parsed = JSON.parse(matchPrefix[1]);
+            if (parsed && typeof parsed === 'object') return parsed;
+        } catch (_) {}
+    }
+    if (str.startsWith('{') && str.endsWith('}')) {
+        try {
+            const parsed = JSON.parse(str);
+            if (parsed && typeof parsed === 'object' && (parsed.trades !== undefined || parsed.total_trades !== undefined || parsed.win_rate !== undefined)) {
+                return parsed;
+            }
+        } catch (_) {}
+    }
+    return null;
+}
+
+/**
+ * Formats parsed backtest stats into a clean, human-readable summary string.
+ */
+export function formatBacktestStatsToReadable(stats) {
+    if (!stats || typeof stats !== 'object') return '';
+    const trades = stats.trades ?? stats.total_trades ?? 0;
+    const winRate = Number(stats.win_rate ?? 0).toFixed(2);
+    const pnlVal = Number(stats.pnl ?? 0);
+    const pnlStr = pnlVal > 0 ? `+$${pnlVal.toFixed(2)}` : (pnlVal < 0 ? `-$${Math.abs(pnlVal).toFixed(2)}` : `$${pnlVal.toFixed(2)}`);
+    return `Backtest finished: ${trades} trades, win rate ${winRate}%, PnL ${pnlStr}.`;
+}
+
+/**
+ * Normalizes backtest statistics object into the standard format expected by StrategyBacktestCard and BacktestResultsView.
+ */
+export function normalizeBacktestResult(stats) {
+    if (!stats || typeof stats !== 'object') return null;
+    const totalTrades = stats.trades ?? stats.total_trades ?? 0;
+    const winRate = Number(stats.win_rate ?? 0);
+    const wins = stats.win ?? stats.wins ?? 0;
+    const losses = stats.loss ?? stats.losses ?? 0;
+    const pnl = Number(stats.pnl ?? 0);
+    const pnlPct = Number(stats.pnl_percentage ?? 0);
+    const profitFactor = Number(stats.profit_factor ?? 0);
+    const maxDrawdown = Number(stats.max_drawdown ?? 0);
+    const maxDrawdownPct = Number(stats.max_drawdown_percentage ?? 0);
+    const maxGain = stats.max_gain !== undefined ? Number(stats.max_gain) : undefined;
+    const maxLoss = stats.max_loss !== undefined ? Number(stats.max_loss) : undefined;
+
+    return {
+        success: true,
+        total_trades: totalTrades,
+        trades: totalTrades,
+        win_rate: winRate,
+        wins,
+        losses,
+        pnl,
+        pnl_percentage: pnlPct,
+        profit_factor: profitFactor,
+        max_drawdown: maxDrawdown,
+        max_drawdown_percentage: maxDrawdownPct,
+        ...(maxGain !== undefined ? { max_gain: maxGain } : {}),
+        ...(maxLoss !== undefined ? { max_loss: maxLoss } : {}),
+        stats: {
+            trades: totalTrades,
+            total_trades: totalTrades,
+            win_rate: winRate,
+            win: wins,
+            wins,
+            loss: losses,
+            losses,
+            pnl,
+            pnl_percentage: pnlPct,
+            profit_factor: profitFactor,
+            max_drawdown: maxDrawdown,
+            max_drawdown_percentage: maxDrawdownPct,
+            ...(maxGain !== undefined ? { max_gain: maxGain } : {}),
+            ...(maxLoss !== undefined ? { max_loss: maxLoss } : {}),
+            expectancy: stats.expectancy ?? stats.stats?.expectancy ?? null,
+            avg_win: stats.avg_win ?? stats.stats?.avg_win ?? null,
+            avg_loss: stats.avg_loss ?? stats.stats?.avg_loss ?? null,
+            sharpe_ratio: stats.sharpe_ratio ?? stats.sharpe ?? stats.stats?.sharpe_ratio ?? null,
+        },
+        data: stats.data || (stats.positions ? [{ positions: stats.positions }] : []),
+        ...stats,
+    };
+}
+
+/**
  * Formats a key-value pair or complex object from parsed JSON into clean, human-readable bullet points
  */
 function formatJsonObjectToReadableSummary(obj) {
@@ -150,6 +249,12 @@ function extractBalancedJsonObject(str, startIndex) {
  */
 export function sanitizeRawJsonText(rawText) {
     if (!rawText || typeof rawText !== 'string') return rawText;
+
+    // 0. Clean raw backtest summary JSON
+    const backtestStats = tryParseBacktestStats(rawText);
+    if (backtestStats) {
+        return formatBacktestStatsToReadable(backtestStats);
+    }
 
     let text = rawText;
 

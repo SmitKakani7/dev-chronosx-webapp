@@ -363,4 +363,57 @@
             }
         }
     }
+
+    /* ── 9. Dynamic Decision Options & Follow-ups Light Theme ─────── */
+    .dynamicSectionHeader {
+        color: #475569;
+        font-weight: 700;
+    }
+
+    .dynamicOptionCard {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        color: #1E293B;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+
+        .dynamicOptionLabel {
+            color: #1E293B;
+            font-weight: 600;
+        }
+
+        .dynamicOptionArrow {
+            color: #10B981;
+            opacity: 0.85;
+        }
+
+        &:hover:not(:disabled) {
+            background: #F8FAFC;
+            border-color: #10B981;
+            color: #0F172A;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+
+            .dynamicOptionLabel {
+                color: #0F172A;
+            }
+
+            .dynamicOptionArrow {
+                color: #10B981;
+                opacity: 1;
+                transform: translateX(2px);
+            }
+        }
+    }
+
+    .followUpChip {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        color: #334155;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+
+        &:hover:not(:disabled) {
+            background: #F8FAFC;
+            color: #0F172A;
+            border-color: #10B981;
+        }
+    }
 }

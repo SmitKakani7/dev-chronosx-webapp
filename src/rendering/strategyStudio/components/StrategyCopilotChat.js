@@ -11,6 +11,7 @@ import {
     EditPencilIcon,
     RocketRunIcon,
     InfoCircleIcon,
+    PlusIcon,
 } from './StudioIcons';
 import InteractiveQuestionWizard from './InteractiveQuestionWizard';
 import { getDynamicStepInfo, EXPLORE_TAGLINES } from '../utils/chatUiHelpers';
@@ -26,6 +27,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 import { StreamingAiBubble, CircuitStrategyDivider, DynamicThinkingLoader, InteractiveErrorBubble } from './StudioChatBubbles';
 import { categorizeChatError } from '../utils/strategyApi';
+import { tryParseBacktestStats, formatBacktestStatsToReadable } from '../utils/chatTextFormatter';
 import { translateResponseText } from '@/lib/translateService';
 import Loader from '@/components/loader';
 
@@ -39,6 +41,8 @@ export default function StrategyCopilotChat({
     indIndex = {},
     formErrors = [],
     result = null,
+    hasBacktestRun = false,
+    isBacktestOpen = false,
     onSaveDraft,
     onSendMessage,
     onRetryMessage,
@@ -47,6 +51,7 @@ export default function StrategyCopilotChat({
     onNewChat,
     onOpenModifyForm,
     onOpenBacktest,
+    onCloseBacktest,
     isEditingForm = false,
 }) {
     const { t, language = 'en' } = useLanguage();
@@ -546,10 +551,12 @@ export default function StrategyCopilotChat({
                                 );
                             }
 
-                            if (msg.role === 'sys') {
+                            const backtestStats = tryParseBacktestStats(msg.text);
+                            if (msg.role === 'sys' || backtestStats) {
+                                const sysText = backtestStats ? formatBacktestStatsToReadable(backtestStats) : msg.text;
                                 return (
                                     <div key={msg.id || index} className={styles.messageRow} style={{ justifyContent: 'center' }}>
-                                        <div className={styles.msgSys}>{msg.text}</div>
+                                        <div className={styles.msgSys}>{sysText}</div>
                                     </div>
                                 );
                             }
@@ -635,61 +642,135 @@ export default function StrategyCopilotChat({
                         )}
 
                         {/* In-Chat Strategy Draft Specification Card with Dynamic JSON Viewer */}
-                        {Boolean(resp?.json_fulfilled) && (
-                            <div className={styles.messageRow} style={{ marginTop: '8px' }}>
-                                <StrategySpecCard
-                                    strategy={resp?.strategy}
-                                    summary={summary}
-                                    onOpenModifyForm={onOpenModifyForm}
-                                    onRunBacktest={onRunBacktest}
-                                    busy={busy}
-                                    isFormOpen={isEditingForm}
-                                />
-                            </div>
-                        )}
+                        {(() => {
+                            const hasRunBacktestOption = Boolean(
+                                isStrategyComplete ||
+                                Boolean(resp?.json_fulfilled) ||
+                                Boolean(latestAiMessage?.json_fulfilled) ||
+                                Boolean(latestAiMessage?.ready_for_backtest) ||
+                                Boolean(result) ||
+                                Boolean(hasBacktestRun)
+                            );
 
-                        {/* Backtest Results in Continued Chat */}
-                        {result && (
-                            <div className={styles.messageRow} style={{ marginTop: '10px' }}>
-                                <div style={{ width: '100%' }}>
-                                    <StrategyBacktestCard
-                                        result={result}
-                                        onViewDetails={onOpenBacktest}
-                                    />
-                                </div>
-                            </div>
-                        )}
+                            return (
+                                <>
+                                    {hasRunBacktestOption && (
+                                        <div className={styles.messageRow} style={{ marginTop: '8px' }}>
+                                            <StrategySpecCard
+                                                strategy={latestAiMessage?.strategy || resp?.strategy || inputState?.strategy}
+                                                summary={summary || latestAiMessage?.strategy_summary || resp?.strategy_summary}
+                                                onOpenModifyForm={onOpenModifyForm}
+                                                onRunBacktest={onRunBacktest}
+                                                busy={busy}
+                                                isFormOpen={isEditingForm}
+                                            />
+                                        </div>
+                                    )}
+
+                                    {/* Backtest Results in Continued Chat */}
+                                    {result && (
+                                        <div className={styles.messageRow} style={{ marginTop: '10px' }}>
+                                            <div style={{ width: '100%' }}>
+                                                <StrategyBacktestCard
+                                                    result={result}
+                                                    isBacktestOpen={isBacktestOpen}
+                                                    onViewDetails={onOpenBacktest}
+                                                    onCloseDetails={onCloseBacktest}
+                                                    onToggleDetails={() => {
+                                                        if (isBacktestOpen) {
+                                                            onCloseBacktest?.();
+                                                        } else {
+                                                            onOpenBacktest?.();
+                                                        }
+                                                    }}
+                                                />
+                                            </div>
+                                        </div>
+                                    )}
+                                </>
+                            );
+                        })()}
 
                     </div>
 
                     {/* ── BOTTOM DOCKED COMPOSER BAR WITH INTERACTIVE QUESTION WIZARD ── */}
                     <div className={styles.bottomChatInputBar}>
-                        {!isOptionBoxDismissed && !busy && isLatestAiStreamCompleted && !isStrategyComplete && (
-                            <InteractiveQuestionWizard
-                                latestAiMessage={latestAiMessage}
-                                messages={messages}
-                                onComplete={(summaryText, qaList) => {
-                                    handleSend(summaryText, { qaList });
-                                }}
-                                onDismiss={() => setIsOptionBoxDismissed(true)}
-                                loading={busy}
-                            />
+                        {(isStrategyComplete || Boolean(resp?.json_fulfilled) || Boolean(latestAiMessage?.json_fulfilled) || Boolean(latestAiMessage?.ready_for_backtest) || Boolean(result) || Boolean(hasBacktestRun)) ? (
+                            <div className={styles.postBacktestActionsBar}>
+                                <button
+                                    type="button"
+                                    className={styles.postBacktestModifyBtn}
+                                    onClick={onOpenModifyForm}
+                                    title="Modify Strategy Parameters"
+                                >
+                                    <EditPencilIcon size={14} color="currentColor" />
+                                    <span>Modify Strategy</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    className={styles.postBacktestNewChatBtn}
+                                    onClick={onNewChat}
+                                    title="Start a New Chat"
+                                >
+                                    <PlusIcon size={14} color="currentColor" />
+                                    <span>New Chat</span>
+                                </button>
+                            </div>
+                        ) : (
+                            <>
+                                {/* Re-open Options Pill if user dismissed it but options are available */}
+                                {isOptionBoxDismissed && !busy && !isStrategyComplete && Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0 && (
+                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px 16px', marginBottom: '6px' }}>
+                                        <button
+                                            type="button"
+                                            onClick={() => setIsOptionBoxDismissed(false)}
+                                            style={{
+                                                background: 'rgba(24, 201, 139, 0.12)',
+                                                border: '1px solid rgba(24, 201, 139, 0.35)',
+                                                color: '#18C98B',
+                                                borderRadius: '16px',
+                                                padding: '4px 14px',
+                                                fontSize: '12px',
+                                                fontWeight: 500,
+                                                cursor: 'pointer',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                gap: '6px',
+                                            }}
+                                        >
+                                            <SparklesMiniIcon size={12} color="#18C98B" />
+                                            <span>Show Options ({latestAiMessage.options.length})</span>
+                                        </button>
+                                    </div>
+                                )}
+                                {!isOptionBoxDismissed && !busy && isLatestAiStreamCompleted && !isStrategyComplete && (
+                                    <InteractiveQuestionWizard
+                                        latestAiMessage={latestAiMessage}
+                                        messages={messages}
+                                        onComplete={(summaryText, qaList) => {
+                                            handleSend(summaryText, { qaList });
+                                        }}
+                                        onDismiss={() => setIsOptionBoxDismissed(true)}
+                                        loading={busy}
+                                    />
+                                )}
+                                <StudioComposerCard
+                                    isExploreMode={false}
+                                    input={inputValue}
+                                    setInput={setInputValue}
+                                    placeholder={placeholderText}
+                                    onSend={handleSend}
+                                    loading={busy}
+                                    onNewChat={onNewChat}
+                                    typedSuggestions={typedSuggestions}
+                                    showTypedSuggestions={showTypedSuggestions}
+                                    activeSuggestionIndex={activeSuggestionIndex}
+                                    setActiveSuggestionIndex={setActiveSuggestionIndex}
+                                    onKeyDown={handleKeyDown}
+                                    t={t}
+                                />
+                            </>
                         )}
-                        <StudioComposerCard
-                            isExploreMode={false}
-                            input={inputValue}
-                            setInput={setInputValue}
-                            placeholder={placeholderText}
-                            onSend={handleSend}
-                            loading={busy}
-                            onNewChat={onNewChat}
-                            typedSuggestions={typedSuggestions}
-                            showTypedSuggestions={showTypedSuggestions}
-                            activeSuggestionIndex={activeSuggestionIndex}
-                            setActiveSuggestionIndex={setActiveSuggestionIndex}
-                            onKeyDown={handleKeyDown}
-                            t={t}
-                        />
                     </div>
                 </div>
             )}

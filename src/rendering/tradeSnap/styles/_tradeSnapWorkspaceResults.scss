@@ -57,6 +57,55 @@ $success: #10b981;
             }
         }
 
+        .headerNewScanBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(24, 201, 139, 0.12);
+            color: #18C98B;
+            border: 1px solid rgba(24, 201, 139, 0.35);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: "Euclid-SemiBold", sans-serif;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            white-space: nowrap;
+
+            @media (max-width: 568px) {
+                padding: 4px 8px;
+                font-size: 10.5px;
+            }
+
+            &:hover {
+                background: #18C98B;
+                color: #060706;
+                border-color: #18C98B;
+                box-shadow: 0 0 14px rgba(24, 201, 139, 0.35);
+                transform: translateY(-1px);
+            }
+
+            :global(html.light) &,
+            :global([data-theme='light']) & {
+                background: rgba(24, 201, 139, 0.12);
+                color: #047857;
+                border: 1px solid rgba(24, 201, 139, 0.45);
+
+                &:hover {
+                    background: #18C98B;
+                    color: #FFFFFF;
+                    border-color: #18C98B;
+                }
+            }
+
+            :global(.pdfExportContainer) & {
+                display: none;
+            }
+        }
+
         .headerDownloadBtn {
             display: inline-flex;
             align-items: center;

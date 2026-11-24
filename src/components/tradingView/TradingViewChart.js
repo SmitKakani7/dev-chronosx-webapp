@@ -55,7 +55,7 @@ function TradingViewChartComponent({
         widgetDiv.style.height = '100%';
         container.appendChild(widgetDiv);
 
-        // Hide copyright element without using !important
+        // Hide copyright element via inline cssText
         const hideCopyright = () => {
             if (!container) return;
             const elements = container.querySelectorAll('.tradingview-widget-copyright');

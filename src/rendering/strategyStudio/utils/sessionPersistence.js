@@ -3,6 +3,33 @@
 const BOT_SESSION_STORAGE_KEY = 'chronosx_ai_bot_studio_session';
 
 /**
+ * Strips heavy chart candle arrays before storing in localStorage
+ * to prevent QuotaExceededError and main UI thread freezes.
+ */
+function sanitizeResultsForStorage(results) {
+    if (!results || typeof results !== 'object') return null;
+    const sanitized = { ...results };
+    delete sanitized.candles;
+    delete sanitized.market_data;
+    delete sanitized.plot;
+    delete sanitized.stock_data;
+    delete sanitized.chart_candles;
+    if (Array.isArray(sanitized.data)) {
+        sanitized.data = sanitized.data.map(d => {
+            if (!d || typeof d !== 'object') return d;
+            const copy = { ...d };
+            delete copy.candles;
+            delete copy.market_data;
+            delete copy.plot;
+            delete copy.stock_data;
+            delete copy.chart_candles;
+            return copy;
+        });
+    }
+    return sanitized;
+}
+
+/**
  * Save active Bot Builder session state into localStorage
  */
 export function saveStudioSession(sessionState) {
@@ -31,12 +58,14 @@ export function saveStudioSession(sessionState) {
             return;
         }
 
+        const sanitizedResults = sanitizeResultsForStorage(results);
+
         const payload = {
             sessionId,
             messages,
             currentDraft,
             currentStrategy,
-            results,
+            results: sanitizedResults,
             roundTrips,
             executedParams,
             symbol,

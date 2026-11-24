@@ -1,0 +1,792 @@
+// Timeframe Selector & Dynamic Decision Options / Follow-ups Styles
+
+.inputArea {
+    position: relative;
+}
+
+// Timeframe Dropdown in Chat Input Bar
+.timeframeDropdownContainer {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.timeframeDropdownTrigger {
+    background: rgba(24, 201, 139, 0.08);
+    border: 1px solid rgba(24, 201, 139, 0.25);
+    border-radius: 6px;
+    height: 28px;
+    box-sizing: border-box;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+
+    &:hover:not(:disabled) {
+        border-color: #18C98B;
+        background: rgba(24, 201, 139, 0.16);
+        color: #FFFFFF;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .timeframeTriggerLabel {
+        font-weight: 700;
+        color: #18C98B;
+        font-size: 12px;
+    }
+
+    .timeframeChevron {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+
+        svg {
+            width: 12px;
+            height: 12px;
+            stroke: #18C98B;
+        }
+
+        &.rotated {
+            transform: rotate(180deg);
+        }
+    }
+}
+
+.timeframeDropdownMenu {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    z-index: 10000;
+    min-width: 84px;
+    background: #0D1117;
+    border: 1px solid #30363D;
+    border-radius: 8px;
+    padding: 4px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    animation: timeframeMenuPop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    [data-theme="light"] & {
+        background: #FFFFFF;
+        border-color: #E2E8F0;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+}
+
+@keyframes timeframeMenuPop {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.timeframeDropdownOption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #94A3B8;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+
+    &:hover {
+        background: rgba(24, 201, 139, 0.1);
+        color: #FFFFFF;
+    }
+
+    &.timeframeOptionActive {
+        background: rgba(24, 201, 139, 0.18);
+        color: #18C98B;
+        font-weight: 700;
+    }
+
+    [data-theme="light"] & {
+        color: #475569;
+        &:hover {
+            background: #F1F5F9;
+            color: #0F172A;
+        }
+    }
+}
+
+.timeframeSelectorContainer {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: rgba(24, 201, 139, 0.08);
+    border: 1px solid rgba(24, 201, 139, 0.25);
+    border-radius: 6px;
+    height: 28px;
+    box-sizing: border-box;
+    padding: 2px;
+    flex-shrink: 0;
+
+    @media (max-width: 640px) {
+        overflow-x: auto;
+        max-width: 100%;
+    }
+}
+
+.timeframePill {
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    height: 22px;
+    border-radius: 4px;
+    cursor: pointer;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+
+    &:hover:not(:disabled) {
+        color: #FFFFFF;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.timeframePillActive,
+.timeframePill.timeframePillActive {
+    background: #18C98B;
+    color: #040605;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(24, 201, 139, 0.35);
+}
+
+// Dynamic Actions Container (Decisions + Follow-ups)
+.dynamicActionsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 14px;
+    width: 100%;
+}
+
+.dynamicSectionHeader {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94A3B8;
+    margin-bottom: 6px;
+    padding: 0 2px;
+}
+
+.dynamicOptionsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dynamicOptionCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #0D1117;
+    border: 1px solid #30363D;
+    border-radius: 10px;
+    color: #E6EDF3;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+
+    &:hover:not(:disabled) {
+        background: #161B22;
+        border-color: rgba(24, 201, 139, 0.6);
+        color: #FFFFFF;
+        transform: translateY(-1px);
+
+        .dynamicOptionArrow {
+            color: #18C98B;
+            opacity: 1;
+            transform: translateX(2px);
+        }
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.dynamicOptionLabel {
+    flex: 1;
+    word-break: break-word;
+}
+
+.dynamicOptionArrow {
+    color: #18C98B;
+    opacity: 0.6;
+    font-size: 15px;
+    font-weight: 700;
+    margin-left: 10px;
+    transition: all 0.2s ease;
+}
+
+// Follow-ups
+.followUpChipsRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.followUpChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: rgba(33, 38, 45, 0.8);
+    border: 1px solid #30363D;
+    color: #D1D5DB;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+
+    &:hover:not(:disabled) {
+        background: #30363D;
+        color: #FFFFFF;
+        border-color: rgba(24, 201, 139, 0.5);
+        transform: translateY(-1px);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.followUpBulbIcon {
+    font-size: 13px;
+    line-height: 1;
+}
+
+.followUpText {
+    word-break: break-word;
+}
+
+// Global Light Theme Overrides for Dynamic Actions & Follow-ups
+:global(html.light) .dynamicSectionHeader, :global([data-theme="light"]) .dynamicSectionHeader {
+    color: #475569;
+}
+
+:global(html.light) .dynamicOptionCard, :global([data-theme="light"]) .dynamicOptionCard {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #1E293B;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+
+    .dynamicOptionLabel { color: #1E293B; font-weight: 600; }
+    .dynamicOptionArrow { color: #10B981; opacity: 0.85; }
+
+    &:hover:not(:disabled) {
+        background: #F8FAFC;
+        border-color: #10B981;
+        color: #0F172A;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.12);
+
+        .dynamicOptionLabel { color: #0F172A; }
+        .dynamicOptionArrow { color: #10B981; opacity: 1; transform: translateX(2px); }
+    }
+}
+
+:global(html.light) .followUpChip, :global([data-theme="light"]) .followUpChip {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #334155;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+
+    &:hover:not(:disabled) {
+        background: #F8FAFC;
+        color: #0F172A;
+        border-color: #10B981;
+    }
+}
+
+// =============================================================================
+// Welcome Action Cards: Responsive Layout (Horizontal 3-col when chart is closed)
+// =============================================================================
+.welcomeGlobeWrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    user-select: none;
+}
+
+.welcomeGlobeGlow {
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(24, 201, 139, 0.28) 45%, transparent 72%);
+    filter: blur(34px);
+    pointer-events: none;
+    z-index: 0;
+    animation: globeGlowPulse 4s ease-in-out infinite alternate;
+}
+
+.welcomeGlobeImage {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 250px;
+    height: 250px;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 42px rgba(0, 0, 0, 0.7));
+    transform-origin: center center;
+    animation: globeSpin360 12s linear infinite;
+
+    @media (max-width: 768px) {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+@keyframes globeSpin360 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes globeGlowPulse {
+    0% { opacity: 0.55; transform: scale(0.9); }
+    100% { opacity: 0.95; transform: scale(1.1); }
+}
+
+.welcomeInputWrapper {
+    width: 100%;
+    max-width: 860px;
+    margin: 8px auto 10px;
+    position: relative;
+    z-index: 10;
+    text-align: left;
+
+    .inputArea {
+        width: 100%;
+        box-sizing: border-box;
+        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+        border-radius: 16px !important;
+        background: rgba(10, 14, 20, 0.8) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+        &:focus-within {
+            border-color: rgba(24, 201, 139, 0.5) !important;
+            box-shadow: 0 20px 54px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(24, 201, 139, 0.35) !important;
+        }
+
+        [data-theme='light'] &,
+        :global(html.light) &,
+        :global([data-theme='light']) &,
+        :global(.isLight) &,
+        :global(.light) & {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border-color: #E2E8F0 !important;
+            box-shadow: 0 10px 32px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04) !important;
+
+            &:focus-within {
+                border-color: #10B981 !important;
+                box-shadow: 0 14px 40px rgba(16, 185, 129, 0.15), 0 0 0 1px #10B981 !important;
+            }
+        }
+    }
+}
+
+.welcomeContainerCompact,
+.chatBody .welcomeContainer:not(.welcomeContainerWide) {
+    padding: 6px 12px 10px;
+    max-width: 680px;
+    width: 100%;
+    box-sizing: border-box;
+
+    .welcomeGlobeWrapper { margin: 0 auto 8px; }
+    .welcomeGlobeGlow { width: 150px; height: 150px; filter: blur(24px); }
+    .welcomeGlobeImage { width: 140px; height: 140px; }
+    .welcomeTitle { font-size: 24px !important; margin: 0 0 6px !important; line-height: 1.22 !important; }
+    .welcomeSubtitle { font-size: 12.5px !important; line-height: 1.4 !important; margin: 0 auto 10px !important; max-width: 320px !important; }
+
+    .welcomeInputWrapper {
+        width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; margin: 8px auto 10px !important;
+        .inputArea { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+    }
+
+    .cardsVerticalStack,
+    .welcomeActionCards {
+        width: 100% !important; max-width: 380px !important; box-sizing: border-box !important; margin: 0 auto !important; gap: 8px !important;
+
+        .welcomeActionCard {
+            width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;
+            padding: 8px 12px !important; gap: 12px !important; border-radius: 10px !important;
+            background: linear-gradient(145deg, rgba(12, 24, 20, 0.7) 0%, rgba(6, 14, 18, 0.8) 100%) !important;
+            border: 1px solid rgba(0, 255, 163, 0.25) !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+
+            &:hover {
+                background: linear-gradient(145deg, rgba(16, 34, 28, 0.85) 0%, rgba(10, 20, 26, 0.9) 100%) !important;
+                border-color: rgba(0, 255, 163, 0.55) !important;
+                box-shadow: 0 6px 18px rgba(0, 255, 163, 0.16) !important;
+            }
+
+            .cardIconWrapper {
+                width: 28px !important; height: 28px !important; color: #00FFA3 !important;
+                svg { width: 20px !important; height: 20px !important; color: #00FFA3 !important; }
+            }
+
+            .cardMainTitle { font-size: 13.5px !important; font-weight: 600 !important; color: #F1F5F9 !important; }
+            .cardSubTitle { font-size: 11.5px !important; color: #94A3B8 !important; }
+            .cardArrow { color: #00FFA3 !important; }
+
+            [data-theme='light'] &, :global(html.light) &, :global([data-theme='light']) &, :global(.isLight) &, :global(.light) &, .isLight & {
+                background: #FFFFFF !important;
+                border: 1px solid rgba(16, 185, 129, 0.28) !important;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(16, 185, 129, 0.05) !important;
+                &:hover { background: #F0FDF4 !important; border-color: #10B981 !important; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14) !important; }
+                .cardIconWrapper { color: #059669 !important; svg { color: #059669 !important; } }
+                .cardMainTitle { color: #0F172A !important; }
+                .cardSubTitle { color: #64748B !important; }
+                .cardArrow { color: #059669 !important; }
+            }
+        }
+    }
+}
+
+.welcomeContainer.welcomeContainerWide,
+.welcomeContainerWide,
+.chatBody .welcomeContainer.welcomeContainerWide {
+    max-width: 860px;
+    width: 100%;
+    box-sizing: border-box;
+    container-type: inline-size;
+    container-name: welcome;
+
+    .welcomeInputWrapper {
+        width: 100% !important; max-width: 860px !important; box-sizing: border-box !important; margin: 8px auto 10px !important;
+        .inputArea { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+    }
+
+    .cardsHorizontalGrid,
+    .welcomeActionCards {
+        width: 100% !important; max-width: 790px !important; box-sizing: border-box !important; margin: 0 auto !important;
+    }
+
+    .welcomeTitle {
+        font-size: clamp(30px, 4vw, 50px);
+        font-weight: 800;
+        line-height: 1.16;
+        letter-spacing: -0.8px;
+        margin: 0 0 10px;
+
+        @media (max-width: 600px) { font-size: 24px; line-height: 1.2; }
+    }
+
+    .welcomeSubtitle {
+        font-size: clamp(13px, 1.2vw, 15.5px);
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.5;
+        max-width: 660px;
+        margin: 0 auto 12px;
+        padding: 0 10px;
+
+        [data-theme='light'] &, :global(.light) & { color: #64748B; }
+
+        @media (max-width: 600px) { margin-bottom: 8px; }
+    }
+}
+
+.typewriterText {
+    display: inline;
+    position: relative;
+    vertical-align: baseline;
+    font-weight: 800;
+    color: #00FFA3;
+    background: linear-gradient(135deg, #00FFA3 0%, #18C98B 45%, #38BDF8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    [data-theme='light'] &,
+    :global(html.light) &,
+    :global([data-theme='light']) &,
+    :global(.isLight) &,
+    :global(.light) & {
+        background: linear-gradient(135deg, #059669 0%, #10B981 50%, #0284C7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+.typewriterCursor {
+    display: inline-block;
+    font-weight: 300;
+    margin-left: 2px;
+    color: #00FFA3;
+    -webkit-text-fill-color: #00FFA3;
+    line-height: 1;
+    vertical-align: baseline;
+    opacity: 1;
+    animation: blinkTypewriterCursor 0.75s infinite ease-in-out;
+
+    [data-theme='light'] &,
+    :global(html.light) &,
+    :global([data-theme='light']) &,
+    :global(.isLight) &,
+    :global(.light) & { color: #059669; -webkit-text-fill-color: #059669; }
+}
+
+@keyframes blinkTypewriterCursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.cardsHorizontalGrid,
+.welcomeActionCards.cardsHorizontalGrid,
+.chatBody .welcomeActionCards.cardsHorizontalGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 1.4vw, 16px);
+    width: 100%;
+    max-width: 790px;
+    margin: 0 auto;
+
+    &:hover {
+        .cardHorizontal {
+            opacity: 0.45;
+            &:hover { opacity: 1; }
+        }
+    }
+
+    @media (max-width: 480px) {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+    }
+}
+
+.cardsVerticalStack,
+.welcomeActionCards.cardsVerticalStack,
+.chatBody .welcomeActionCards.cardsVerticalStack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+
+    &:hover {
+        .welcomeActionCard {
+            opacity: 0.55;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+}
+
+.cardHorizontal,
+.welcomeActionCard.cardHorizontal,
+.welcomeActionCards .welcomeActionCard.cardHorizontal,
+.chatBody .welcomeActionCards .welcomeActionCard.cardHorizontal,
+.dark .chatBody .welcomeActionCards .welcomeActionCard.cardHorizontal {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: clamp(10px, 1.2vw, 14px) clamp(12px, 1.4vw, 16px);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(10, 24, 20, 0.45) 0%, rgba(6, 14, 18, 0.55) 100%);
+    border: 1px solid rgba(0, 255, 163, 0.28);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 16px rgba(0, 255, 163, 0.08);
+    min-height: clamp(96px, 10vw, 118px);
+    text-align: left;
+    opacity: 1;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+    .cardBgIcon {
+        position: absolute;
+        right: -14px;
+        bottom: -18px;
+        pointer-events: none;
+        z-index: 0;
+        color: #00FFA3;
+        opacity: 0.12;
+        line-height: 1;
+        transform: rotate(-10deg);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+        svg {
+            display: block;
+            width: clamp(75px, 8.5vw, 135px);
+            height: clamp(75px, 8.5vw, 135px);
+        }
+    }
+
+    &:hover {
+        background: linear-gradient(145deg, rgba(14, 34, 28, 0.65) 0%, rgba(8, 20, 26, 0.7) 100%);
+        border-color: rgba(0, 255, 163, 0.6);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 255, 163, 0.22);
+        transform: translateY(-3px);
+
+        .cardBgIcon {
+            opacity: 0.2;
+            transform: scale(1.08) rotate(-4deg) translateY(-4px);
+        }
+
+        .cardArrow {
+            background: rgba(0, 255, 163, 0.16);
+            border-color: rgba(0, 255, 163, 0.35);
+            color: #00FFA3;
+            transform: translateX(4px);
+        }
+    }
+
+    .cardTopRow {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-bottom: clamp(10px, 1.3vw, 18px);
+    }
+
+    .cardIconWrapper {
+        width: auto;
+        height: auto;
+        border-radius: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00FFA3;
+        flex-shrink: 0;
+        padding: 0;
+        margin: 0;
+
+        svg {
+            width: clamp(24px, 2.4vw, 32px);
+            height: clamp(24px, 2.4vw, 32px);
+            color: #00FFA3;
+            stroke: currentColor;
+        }
+    }
+
+    .cardArrow {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: rgba(0, 255, 163, 0.08);
+        border: 1px solid rgba(0, 255, 163, 0.2);
+        box-shadow: none;
+        padding: 0;
+        color: #00FFA3;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        svg {
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    .cardTextContent {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(3px, 0.5vw, 6px);
+        text-align: left;
+        width: 100%;
+    }
+
+    .cardMainTitle {
+        font-size: clamp(12.5px, 1.1vw, 15.5px);
+        font-weight: 700;
+        color: #F1F5F9;
+        line-height: 1.3;
+        word-break: normal;
+        overflow-wrap: break-word;
+    }
+
+    .cardSubTitle {
+        font-size: clamp(10.5px, 0.9vw, 12.5px);
+        font-weight: 400;
+        color: #94A3B8;
+        line-height: 1.4;
+        word-break: normal;
+        overflow-wrap: break-word;
+    }
+
+    // Light Theme
+    [data-theme='light'] &, :global(.light) & {
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+
+        .cardBgIcon { color: #10B981; opacity: 0.08; }
+        .cardIconWrapper { background: transparent; border: none; box-shadow: none; color: #10B981; }
+        .cardArrow { background: transparent; border: none; box-shadow: none; color: #94A3B8; }
+        .cardMainTitle { color: #0F172A; }
+        .cardSubTitle { color: #64748B; }
+
+        &:hover {
+            background: #FFFFFF;
+            border-color: #10B981;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12);
+            .cardBgIcon { opacity: 0.14; }
+            .cardArrow { color: #10B981; }
+        }
+    }
+}

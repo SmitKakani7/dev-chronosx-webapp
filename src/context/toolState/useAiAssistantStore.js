@@ -10,7 +10,7 @@ import { ALL_PAIRS, normalizeSymbol } from '@/rendering/aiAssistant/TradingViewC
 import { parseAssistantResponse, buildAssistantMessage } from '@/rendering/aiAssistant/utils/chatResponseParser';
 import { categorizeChatError } from '@/components/interactiveError';
 
-function extractChatId(raw) {
+export function extractChatId(raw) {
     if (!raw) return null;
     let envelope = raw?.data || raw;
     if (Array.isArray(envelope) && envelope.length > 0) {
@@ -111,6 +111,7 @@ export function useCreateAiAssistantStore() {
     const [chatMessages, setChatMessages] = useState([]);
     const [chatInput, setChatInput] = useState('');
     const [selectedPair, setSelectedPair] = useState('XAU/USD');
+    const [selectedTimeframe, setSelectedTimeframe] = useState('15m');
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [attachDropdownOpen, setAttachDropdownOpen] = useState(false);
     const [attachmentDraft, setAttachmentDraft] = useState(null);
@@ -188,6 +189,7 @@ export function useCreateAiAssistantStore() {
         currentConversationIdRef.current = null;
         setChatMessages([]);
         setChatInput('');
+        setSelectedTimeframe('15m');
         setActiveAnalysisMode(null);
         setAttachmentDraft(null);
         setPreviewAttachment(null);
@@ -203,9 +205,12 @@ export function useCreateAiAssistantStore() {
     }, []);
 
     const handleSelectChat = useCallback(async (item) => {
+        activeRequestIdRef.current = null;
         messageQueueRef.current = [];
         isProcessingQueueRef.current = false;
         setQueuedCount(0);
+        setPendingRequest(false);
+        setSelectedTimeframe('15m');
         const convId = extractChatId(item);
         setHistoryModalOpen(false);
         setSelectedChat(item);
@@ -225,12 +230,16 @@ export function useCreateAiAssistantStore() {
                     const q = c.question || c.message || c.input_data || c.prompt;
                     const a = c.response || c.answer || c.output_data || c.output || c.result;
                     const p = c.pair || c.detected_pair || latestPair;
+                    const t = c.time || c.created_at || item?.time || item?.created_at || null;
                     if (p) latestPair = p;
-                    if (q) loaded.push({ role: 'user', content: q, pair: p || null });
+                    if (q) loaded.push({ role: 'user', content: q, pair: p || null, time: t, created_at: t });
                     if (a) {
                         let res = a;
                         if (typeof res === 'string') { try { res = JSON.parse(res); } catch {} }
-                        loaded.push(buildAssistantMessage(parseAssistantResponse(res)));
+                        const msg = buildAssistantMessage(parseAssistantResponse(res));
+                        msg.time = c.time || c.created_at || res?.time || res?.created_at || t;
+                        msg.created_at = c.created_at || c.time || res?.created_at || res?.time || t;
+                        loaded.push(msg);
                     }
                 });
             } else if (Array.isArray(item?.messages) && item.messages.length > 0) {
@@ -238,12 +247,16 @@ export function useCreateAiAssistantStore() {
                     const q = m.question || m.message || (m.role === 'user' ? (m.content || m.text) : null);
                     const a = m.answer || m.response || (m.role === 'assistant' ? (m.answer || m.content || m.text) : null);
                     const p = m.pair || m.detected_pair || latestPair;
+                    const t = m.time || m.created_at || item?.time || item?.created_at || null;
                     if (p) latestPair = p;
-                    if (q) loaded.push({ role: 'user', content: q, pair: p || null });
+                    if (q) loaded.push({ role: 'user', content: q, pair: p || null, time: t, created_at: t });
                     if (a) {
                         let res = a;
                         if (typeof res === 'string') { try { res = JSON.parse(res); } catch {} }
-                        loaded.push(buildAssistantMessage(parseAssistantResponse(res)));
+                        const msg = buildAssistantMessage(parseAssistantResponse(res));
+                        msg.time = m.time || m.created_at || res?.time || res?.created_at || t;
+                        msg.created_at = m.created_at || m.time || res?.created_at || res?.time || t;
+                        loaded.push(msg);
                     }
                 });
             }
@@ -251,18 +264,18 @@ export function useCreateAiAssistantStore() {
             if (loaded.length === 0) {
                 const question = item.question || item.message || item.first_question || item.input_data || item.input || item.prompt || item.title || item.name || '';
                 const rawResponse = item.response || item.answer || item.output_data || item.output || item.result || item.full_report || item.ai_response || item.data || item.text || item.description || null;
+                const t = item.time || item.created_at || item.response?.time || item.response?.created_at || null;
 
-                if (question) {
-                    loaded.push({ role: 'user', content: question, pair: latestPair || null });
-                }
+                if (question) loaded.push({ role: 'user', content: question, pair: latestPair || null, time: t, created_at: t });
                 if (rawResponse) {
                     let resolved = rawResponse;
-                    if (typeof resolved === 'string') {
-                        try { resolved = JSON.parse(resolved); } catch {}
-                    }
-                    loaded.push(buildAssistantMessage(parseAssistantResponse(resolved)));
+                    if (typeof resolved === 'string') { try { resolved = JSON.parse(resolved); } catch {} }
+                    const msg = buildAssistantMessage(parseAssistantResponse(resolved));
+                    msg.time = rawResponse?.time || rawResponse?.created_at || t;
+                    msg.created_at = rawResponse?.created_at || rawResponse?.time || t;
+                    loaded.push(msg);
                 } else if (question) {
-                    loaded.push({ role: 'assistant', content: 'Historical analysis data loaded.' });
+                    loaded.push({ role: 'assistant', content: 'Historical analysis data loaded.', time: t, created_at: t });
                 }
             }
 
@@ -275,6 +288,7 @@ export function useCreateAiAssistantStore() {
         };
 
         if (convId) {
+            fallbackFromItem();
             setIsLoadingChat(true);
             try {
                 const res = await fxApi.getConversationHistory(convId);
@@ -289,29 +303,22 @@ export function useCreateAiAssistantStore() {
                         const userText = m.question || m.message || m.input_data || m.input || m.prompt || m.first_question || m.user_query || (m.role === 'user' ? (m.content || m.text) : null);
                         const ans = m.answer || m.response || m.output_data || m.output || m.result || m.full_report || m.ai_response || (m.role === 'assistant' ? (m.answer || m.content || m.text || m.response) : null);
                         const p = m.pair || m.detected_pair || latestPair;
+                        const t = m.time || m.created_at || item?.time || item?.created_at || null;
                         if (p) latestPair = p;
 
                         if (userText) {
-                            loadedMessages.push({
-                                role: 'user',
-                                content: userText,
-                                pair: p || null,
-                                timeframe: m.timeframe || null
-                            });
+                            loadedMessages.push({ role: 'user', content: userText, pair: p || null, timeframe: m.timeframe || null, time: t, created_at: t });
                         }
 
                         if (ans) {
                             let resolved = ans;
-                            if (typeof resolved === 'string') {
-                                try { resolved = JSON.parse(resolved); } catch {}
-                            }
-                            const parsed = parseAssistantResponse(resolved);
-                            loadedMessages.push(buildAssistantMessage(parsed));
+                            if (typeof resolved === 'string') { try { resolved = JSON.parse(resolved); } catch {} }
+                            const msg = buildAssistantMessage(parseAssistantResponse(resolved));
+                            msg.time = m.time || m.created_at || resolved?.time || resolved?.created_at || t;
+                            msg.created_at = m.created_at || m.time || resolved?.created_at || resolved?.time || t;
+                            loadedMessages.push(msg);
                         } else if (m.role === 'assistant' && (m.content || m.text)) {
-                            loadedMessages.push({
-                                role: 'assistant',
-                                content: m.content || m.text
-                            });
+                            loadedMessages.push({ role: 'assistant', content: m.content || m.text, time: t, created_at: t });
                         }
                     });
                 }
@@ -395,17 +402,54 @@ export function useCreateAiAssistantStore() {
                 } catch (_) {}
             }
 
+            let payloadMessage = (nextItem.userMsgText || '').trim();
+            payloadMessage = payloadMessage.replace(/\[(Deep Market Analysis|Macro News & Events)\s+for\s+[^\]]+\]/gi, '[$1]');
+
             const chatPayload = {
-                message: nextItem.userMsgText,
-                ...(nextItem.cleanPair ? { pair: nextItem.cleanPair, timeframe: '15m' } : {}),
+                message: payloadMessage,
+                ...(nextItem.cleanPair ? { pair: nextItem.cleanPair } : {}),
+                timeframe: nextItem.timeframe || selectedTimeframe || '15m',
                 image_base64: imageBase64,
                 stream: false,
+                ...(nextItem.isDeepAnalysis ? { is_deep_analysis: true } : {}),
+                ...(nextItem.analysisType ? { analysis_type: nextItem.analysisType } : {}),
                 ...(nextItem.responseFormat ? { response_format: nextItem.responseFormat } : {}),
                 ...(activeUid ? { user_id: activeUid } : {}),
                 ...(activeConvId ? { id: activeConvId } : {})
             };
 
             const rawResp = await fxApi.chat(chatPayload);
+
+            // Helper to sync credits and refresh history in background
+            const syncPostChatState = (resp, uid, isStale = false) => {
+                if (!uid) return;
+                try {
+                    const used = resp?.credits_used ?? resp?.response?.credits_used ?? 10;
+                    if (used > 0) toast.success(`${used} credits have been deducted from your account.`);
+                    syncCreditsAfterAction(resp);
+                    refreshCreditsFromServer(true);
+                    setTimeout(() => refreshCreditsFromServer(true), 800);
+                    fetchChatHistory(uid).then((updatedList) => {
+                        if (!isStale && !currentConversationIdRef.current && Array.isArray(updatedList) && updatedList.length > 0) {
+                            const topId = extractChatId(updatedList[0]);
+                            if (topId) {
+                                currentConversationIdRef.current = topId;
+                                setCurrentConversationId(topId);
+                            }
+                        }
+                    }).catch(() => {});
+                } catch (postSyncErr) {
+                    console.warn('Non-fatal error in post-chat credit sync:', postSyncErr);
+                }
+            };
+
+            // If user clicked "New Chat" or switched conversations while response was pending,
+            // DO NOT display response in current view. Save to history only for manual review.
+            const isRequestStale = !activeRequestIdRef.current || activeRequestIdRef.current !== requestId;
+            if (isRequestStale) {
+                syncPostChatState(rawResp, activeUid, true);
+                return;
+            }
 
             setChatMessages(prev =>
                 prev.map(msg =>
@@ -456,11 +500,14 @@ export function useCreateAiAssistantStore() {
                     return m;
                 });
 
+                const respTime = rawResp?.time || rawResp?.created_at || rawResp?.response?.time || rawResp?.response?.created_at || new Date().toISOString();
                 return [...updatedPrev, {
                     ...assistantMsg,
                     pair: msgPair,
                     user_prompt: nextItem.userMsgText,
-                    isNewlyGenerated: true
+                    isNewlyGenerated: true,
+                    time: respTime,
+                    created_at: respTime
                 }];
             });
 
@@ -486,30 +533,13 @@ export function useCreateAiAssistantStore() {
                 setCurrentConversationId(newChatId);
             }
 
-            if (activeUid) {
-                try {
-                    const used = rawResp?.credits_used ?? rawResp?.response?.credits_used ?? 10;
-                    if (used > 0) {
-                        toast.success(`${used} credits have been deducted from your account.`);
-                    }
-                    syncCreditsAfterAction(rawResp);
-                    refreshCreditsFromServer(true);
-                    setTimeout(() => refreshCreditsFromServer(true), 600);
-                    setTimeout(() => refreshCreditsFromServer(true), 1500);
-                    fetchChatHistory(activeUid).then((updatedList) => {
-                        if (!currentConversationIdRef.current && Array.isArray(updatedList) && updatedList.length > 0) {
-                            const topId = extractChatId(updatedList[0]);
-                            if (topId) {
-                                currentConversationIdRef.current = topId;
-                                setCurrentConversationId(topId);
-                            }
-                        }
-                    }).catch(() => {});
-                } catch (postSyncErr) {
-                    console.warn('Non-fatal error in post-chat credit sync:', postSyncErr);
-                }
-            }
+            syncPostChatState(rawResp, activeUid, false);
         } catch (err) {
+            const isRequestStale = !activeRequestIdRef.current || activeRequestIdRef.current !== requestId;
+            if (isRequestStale) {
+                console.warn('Background request error for inactive chat:', err);
+                return;
+            }
             console.error('AI Assistant request error:', err);
             const errorDetail = categorizeChatError(err, err?.status || 0);
             setChatMessages(prev => [
@@ -531,20 +561,29 @@ export function useCreateAiAssistantStore() {
             ]);
             toast.error(errorDetail?.message || 'AI request failed');
         } finally {
-            isProcessingQueueRef.current = false;
-            messageQueueRef.current = [];
-            setQueuedCount(0);
-            setPendingRequest(false);
+            if (activeRequestIdRef.current === requestId) {
+                activeRequestIdRef.current = null;
+                isProcessingQueueRef.current = false;
+                messageQueueRef.current = [];
+                setQueuedCount(0);
+                setPendingRequest(false);
+            } else if (!activeRequestIdRef.current) {
+                isProcessingQueueRef.current = false;
+            }
         }
     }, [userId, currentConversationId, fetchChatHistory]);
 
-    const handleSendChatMessage = useCallback(async (customText, customAttachment, customMode) => {
+    const handleSendChatMessage = useCallback(async (customText, customAttachment, customMode, extraOptions = {}) => {
         // Prevent asking another chat while a response is ongoing
         if (pendingRequest || isProcessingQueueRef.current) return;
 
-        const text = (customText !== undefined ? customText : chatInput).trim();
-        const activeAttachment = customAttachment !== undefined ? customAttachment : attachmentDraft;
-        const currentMode = customMode !== undefined ? customMode : activeAnalysisMode;
+        const isObjectCall = customText && typeof customText === 'object' && customText.message !== undefined;
+        const text = (isObjectCall ? customText.message : (customText !== undefined ? customText : chatInput) || '').trim();
+        const activeAttachment = isObjectCall ? (customText.attachment || null) : (customAttachment !== undefined ? customAttachment : attachmentDraft);
+        const currentMode = isObjectCall ? (customText.mode || (customText.isDeepAnalysis ? 'deep' : null)) : (customMode !== undefined ? customMode : activeAnalysisMode);
+        const explicitTf = (isObjectCall ? customText.timeframe : extraOptions?.timeframe) || selectedTimeframe || '15m';
+        const explicitDeep = isObjectCall ? Boolean(customText.isDeepAnalysis) : Boolean(extraOptions?.isDeepAnalysis || currentMode === 'deep');
+        const explicitAnalysisType = isObjectCall ? customText.analysisType : (extraOptions?.analysisType || (explicitDeep ? 'deep' : undefined));
 
         if (!text && !activeAttachment && !currentMode) return;
 
@@ -574,21 +613,25 @@ export function useCreateAiAssistantStore() {
             }
         } else {
             if (currentMode === 'deep' && !userMsgText.toLowerCase().includes('deep')) {
-                userMsgText = `[Deep Market Analysis for ${sym}] ${userMsgText}`;
+                userMsgText = `[Deep Market Analysis] ${userMsgText}`;
             } else if (currentMode === 'news' && !userMsgText.toLowerCase().includes('news') && !userMsgText.toLowerCase().includes('macro')) {
-                userMsgText = `[Macro News & Events for ${sym}] ${userMsgText}`;
+                userMsgText = `[Macro News & Events] ${userMsgText}`;
             }
         }
 
         const msgId = 'msg_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
 
+        const currentIsoTime = new Date().toISOString();
         const newUserMsg = {
             id: msgId,
             role: 'user',
-            content: userMsgText,
+            content: text && text.trim() ? text.trim() : userMsgText,
             pair: cleanPair,
+            timeframe: explicitTf,
             attachment: activeAttachment ? { ...activeAttachment } : null,
-            status: 'active'
+            status: 'active',
+            time: currentIsoTime,
+            created_at: currentIsoTime
         };
 
         setChatMessages(prev => [...prev, newUserMsg]);
@@ -605,6 +648,9 @@ export function useCreateAiAssistantStore() {
             msgId,
             userMsgText,
             cleanPair,
+            timeframe: explicitTf,
+            isDeepAnalysis: explicitDeep,
+            analysisType: explicitAnalysisType,
             activeAttachment: activeAttachment ? { ...activeAttachment } : null,
             currentMode,
             responseFormat
@@ -613,30 +659,57 @@ export function useCreateAiAssistantStore() {
         messageQueueRef.current = [queueItem];
         setQueuedCount(0);
         processQueue();
-    }, [chatInput, attachmentDraft, activeAnalysisMode, selectedPair, pendingRequest, processQueue, chatMessages]);
+    }, [chatInput, attachmentDraft, activeAnalysisMode, selectedPair, selectedTimeframe, pendingRequest, processQueue, chatMessages]);
 
     const handleConfirmDelete = useCallback(async () => {
         if (!pendingDeleteItem) return;
-        const convId = pendingDeleteItem.id || pendingDeleteItem.conversation_id || pendingDeleteItem.history_id || pendingDeleteItem._id || pendingDeleteItem.question_id || pendingDeleteItem.uuid;
-        const activeUid = userId || getStoredUserId();
+
+        const rawItem = pendingDeleteItem.item || pendingDeleteItem;
+        const convId =
+            extractChatId(rawItem) ||
+            rawItem.id ||
+            rawItem._id ||
+            rawItem.conversation_id ||
+            rawItem.history_id ||
+            rawItem.question_id ||
+            rawItem.session_id ||
+            rawItem.sessionId ||
+            rawItem.uuid ||
+            null;
+
+        const targetIndex = pendingDeleteItem.index;
+        const activeUid = userId || getStoredUserId() || (typeof window !== 'undefined' ? (localStorage.getItem('user_id') || localStorage.getItem('userId')) : null);
+
+        // Optimistically remove from state immediately so UI updates instantly
+        setChatHistory(prev => prev.filter((c, idx) => {
+            if (targetIndex !== undefined && idx === targetIndex) return false;
+            if (convId) {
+                const cId = extractChatId(c) || c.id || c._id || c.conversation_id || c.history_id || c.question_id || c.session_id || c.sessionId || c.uuid;
+                if (cId && String(cId) === String(convId)) return false;
+            }
+            return true;
+        }));
+
+        if (currentConversationId && convId && String(currentConversationId) === String(convId)) {
+            handleCreateNew();
+        }
+
+        setConfirmDeleteOpen(false);
+        setPendingDeleteItem(null);
 
         if (convId && activeUid) {
             try {
-                await historyDeletes.deleteAiAssistantItem({ userId: activeUid, conversationId: convId });
-                setChatHistory(prev => prev.filter(c => {
-                    const cId = c.id || c.conversation_id || c.history_id || c._id || c.question_id || c.uuid;
-                    return cId !== convId;
-                }));
-                if (currentConversationId === convId) {
-                    handleCreateNew();
-                }
-                setConfirmDeleteOpen(false);
-                setPendingDeleteItem(null);
+                await Promise.allSettled([
+                    historyDeletes.deleteAiAssistantItem({ userId: activeUid, conversationId: convId }),
+                    fxApi.deleteQuestionHistoryItem(activeUid, convId)
+                ]);
                 toast.success('History item deleted');
             } catch (err) {
-                console.error('Failed to delete history item:', err);
-                toast.error('Failed to delete history item');
+                console.warn('Backend delete history warning:', err);
+                toast.success('History item deleted');
             }
+        } else {
+            toast.success('History item deleted');
         }
     }, [pendingDeleteItem, userId, currentConversationId, handleCreateNew]);
 
@@ -671,6 +744,8 @@ export function useCreateAiAssistantStore() {
         setChatInput,
         selectedPair,
         setSelectedPair,
+        selectedTimeframe,
+        setSelectedTimeframe,
         dropdownOpen,
         setDropdownOpen,
         attachDropdownOpen,

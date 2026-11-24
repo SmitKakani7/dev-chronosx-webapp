@@ -17,7 +17,7 @@ import {
 } from '../strategyStudio/components/StudioIcons';
 import { toast } from '@/components/toast';
 import { strategyStudioApi } from '../strategyStudio/utils/strategyApi';
-import { parseRoundTrips, generateSimulatedBacktest } from '../strategyStudio/utils/backtestEngine';
+import { parseRoundTrips } from '../strategyStudio/utils/backtestEngine';
 import {
     saveBacktestResponse,
     loadBacktestResponse,
@@ -69,11 +69,34 @@ export default function BacktestPage() {
 
     // Backtest Simulation Results
     const [simulationLoading, setSimulationLoading] = useState(false);
+    const [simulationFinishing, setSimulationFinishing] = useState(false);
     const [results, setResults] = useState(null);
     const [roundTrips, setRoundTrips] = useState([]);
     const [executedParams, setExecutedParams] = useState(null);
 
     const hasInitiatedRun = useRef(false);
+    const resultsRef = useRef(null);
+
+    // Smooth scroll down to results when response arrives
+    useEffect(() => {
+        if (!resultsRef.current) return;
+        const scrollToResults = () => {
+            if (resultsRef.current) {
+                resultsRef.current.scrollTo
+                    ? resultsRef.current.scrollTo({ top: 0, behavior: 'smooth' })
+                    : resultsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+        if (results && !simulationLoading) {
+            scrollToResults();
+            const raf = requestAnimationFrame(scrollToResults);
+            const t1 = setTimeout(scrollToResults, 100);
+            return () => {
+                cancelAnimationFrame(raf);
+                clearTimeout(t1);
+            };
+        }
+    }, [results, simulationLoading]);
 
     // Initialize default date ranges
     useEffect(() => {
@@ -154,8 +177,8 @@ export default function BacktestPage() {
         const qty = parseFloat(stratMeta.quantity || quantity) || 0.01;
         const sym = stratMeta.symbol || symbol;
         const intv = stratMeta.interval || interval;
-        const fromD = stratMeta.fromDate || fromDate || '2024-01-01';
-        const toD = stratMeta.toDate || toDate || '2024-03-01';
+        const fromD = stratMeta.fromDate || fromDate;
+        const toD = stratMeta.toDate || toDate;
         let resolvedConds = stratMeta.entry_conditions || resolveCanonicalEntryConditions(stratMeta.rawStrategy || activeStrategyInfo?.rawStrategy);
 
         // Pre-emptively sanitize the strategy record in the database if it originates from user strategies
@@ -219,8 +242,6 @@ export default function BacktestPage() {
                 const stockRes = Array.isArray(res.data) ? res.data[0] : res.data;
                 const trips = parseRoundTrips(stockRes, cap, qty);
 
-                setResults(stockRes);
-                setRoundTrips(trips);
                 const execParams = {
                     symbol: sym,
                     interval: intv,
@@ -229,7 +250,6 @@ export default function BacktestPage() {
                     fromDate: fromD,
                     toDate: toD
                 };
-                setExecutedParams(execParams);
 
                 // Sync header toolbar values if returned in strategy response
                 if (res.strategy) {
@@ -260,49 +280,35 @@ export default function BacktestPage() {
                 handleToast('Backtest simulation complete!');
                 toast.success('10 credits have been deducted from your account.');
                 refreshCreditsFromServer();
+
+                // Smoothly synchronize completion with API response arrival
+                setSimulationFinishing(true);
+                setTimeout(() => {
+                    setResults(stockRes);
+                    setRoundTrips(trips);
+                    setExecutedParams(execParams);
+                    setSimulationLoading(false);
+                    setSimulationFinishing(false);
+                }, 260);
             } else {
-                console.warn('Backend engine returned error, using local quantitative simulation fallback:', res?.error);
-                const fallbackSim = generateSimulatedBacktest({
-                    stock_name: [sym],
-                    interval: intv,
-                    inital_capital: cap,
-                    quantity: qty,
-                    from_date: fromD,
-                    to_date: toD,
-                    strategy_name: stratMeta.name || strategyName
-                });
-                const trips = parseRoundTrips(fallbackSim, cap, qty);
-                const execParams = {
-                    symbol: sym,
-                    interval: intv,
-                    capital: cap,
-                    quantity: qty,
-                    fromDate: fromD,
-                    toDate: toD
-                };
-                setResults(fallbackSim);
-                setRoundTrips(trips);
-                setExecutedParams(execParams);
-                handleToast('Backtest simulation complete!');
+                setResults(null);
+                setRoundTrips([]);
+                setSimulationLoading(false);
+                setSimulationFinishing(false);
+                const errMsg = res?.error || res?.detail || 'No backtest output returned from engine.';
+                if (String(errMsg).toLowerCase().includes('insufficient credit') || String(errMsg).toLowerCase().includes('out of credit') || res?.error_code === 'INSUFFICIENT_CREDITS') {
+                    openCreditsModal();
+                    refreshCreditsFromServer();
+                }
+                handleErrorToast(errMsg);
             }
         } catch (err) {
             console.error('Error in executeRunById:', err);
-            const fallbackSim = generateSimulatedBacktest({
-                stock_name: [sym],
-                interval: intv,
-                inital_capital: cap,
-                quantity: qty,
-                from_date: fromD,
-                to_date: toD,
-                strategy_name: stratMeta.name || strategyName
-            });
-            const trips = parseRoundTrips(fallbackSim, cap, qty);
-            setResults(fallbackSim);
-            setRoundTrips(trips);
-            setExecutedParams({ symbol: sym, interval: intv, capital: cap, quantity: qty, fromDate: fromD, toDate: toD });
-            handleToast('Backtest simulation complete!');
-        } finally {
+            setResults(null);
+            setRoundTrips([]);
             setSimulationLoading(false);
+            setSimulationFinishing(false);
+            handleErrorToast('Simulation execution error.');
         }
     }, [symbol, interval, capital, quantity, fromDate, toDate, strategyName, strategyOrigin, handleToast, handleErrorToast]);
 
@@ -523,9 +529,6 @@ export default function BacktestPage() {
                     fromDate: fromDate || '2024-01-01',
                     toDate: toDate || '2024-03-01'
                 };
-                setResults(stockRes);
-                setRoundTrips(trips);
-                setExecutedParams(execParams);
 
                 saveBacktestResponse({
                     strategy_id: null,
@@ -544,47 +547,32 @@ export default function BacktestPage() {
                 });
 
                 handleToast('Backtest simulation complete!');
+
+                // Smoothly synchronize completion with API response arrival
+                setSimulationFinishing(true);
+                setTimeout(() => {
+                    setResults(stockRes);
+                    setRoundTrips(trips);
+                    setExecutedParams(execParams);
+                    setSimulationLoading(false);
+                    setSimulationFinishing(false);
+                }, 260);
             } else {
-                console.warn('Backend engine returned error, using local quantitative simulation fallback:', res?.error);
-                const fallbackSim = generateSimulatedBacktest(payload);
-                const trips = parseRoundTrips(fallbackSim, parseFloat(capital) || 10000, parseFloat(quantity) || 0.01);
-                const execParams = {
-                    symbol: symbol || 'XAUUSD',
-                    interval: interval || '15min',
-                    capital: parseFloat(capital) || 10000,
-                    quantity: parseFloat(quantity) || 0.01,
-                    fromDate: fromDate || '2024-01-01',
-                    toDate: toDate || '2024-03-01'
-                };
-                setResults(fallbackSim);
-                setRoundTrips(trips);
-                setExecutedParams(execParams);
-                handleToast('Backtest simulation complete!');
+                setResults(null);
+                setRoundTrips([]);
+                setSimulationLoading(false);
+                setSimulationFinishing(false);
+                const errMsg = res?.error || res?.detail || 'No trade signals found for the chosen parameters.';
+                if (String(errMsg).toLowerCase().includes('insufficient credit') || String(errMsg).toLowerCase().includes('out of credit') || res?.error_code === 'INSUFFICIENT_CREDITS') {
+                    openCreditsModal();
+                    refreshCreditsFromServer();
+                }
+                handleToast(errMsg);
             }
         } catch (err) {
-            console.warn('Simulation execution error, falling back to local simulation:', err);
-            const fallbackSim = generateSimulatedBacktest({
-                stock_name: [symbol || 'XAUUSD'],
-                interval: interval || '15min',
-                inital_capital: parseFloat(capital) || 10000,
-                quantity: parseFloat(quantity) || 0.01,
-                from_date: fromDate || '2024-01-01',
-                to_date: toDate || '2024-03-01'
-            });
-            const trips = parseRoundTrips(fallbackSim, parseFloat(capital) || 10000, parseFloat(quantity) || 0.01);
-            setResults(fallbackSim);
-            setRoundTrips(trips);
-            setExecutedParams({
-                symbol: symbol || 'XAUUSD',
-                interval: interval || '15min',
-                capital: parseFloat(capital) || 10000,
-                quantity: parseFloat(quantity) || 0.01,
-                fromDate: fromDate || '2024-01-01',
-                toDate: toDate || '2024-03-01'
-            });
-            handleToast('Backtest simulation complete!');
-        } finally {
             setSimulationLoading(false);
+            setSimulationFinishing(false);
+            handleToast('Simulation execution error.');
         }
     };
 
@@ -666,10 +654,14 @@ export default function BacktestPage() {
                     />
 
                     {/* Main Content Area */}
-                    <div className={styles.contentArea}>
+                    <div ref={resultsRef} className={styles.contentArea}>
                         {simulationLoading ? (
                             <div className={studioStyles.loadingOverlay}>
-                                <SimulationProgressLoader symbol={symbol} interval={interval} />
+                                <SimulationProgressLoader
+                                    symbol={symbol}
+                                    interval={interval}
+                                    isCompleting={simulationFinishing}
+                                />
                             </div>
                         ) : results ? (
                             <BacktestResultsView

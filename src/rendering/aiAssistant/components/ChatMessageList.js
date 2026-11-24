@@ -5,9 +5,10 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
-import { parseChatMessage, stripEmojis } from '@/utils/chatParser';
+import { parseChatMessage, stripEmojis, formatHistoryTimestamp } from '@/utils/chatParser';
 import WelcomeActionView from './WelcomeActionView';
 import ClarificationOptionButtons from './ClarificationOptionButtons';
+import DynamicActionsView from './DynamicActionsView';
 import TradeSignalSetupCard from '@/rendering/tradeSnap/components/TradeSignalSetupCard';
 import RenderMarkdownWithWidgets from './MarkdownWidgetRenderer';
 import VisionAnalysisAccordions from './VisionAnalysisAccordions';
@@ -32,13 +33,6 @@ import { ensureWidgetsRetained } from '@/utils/translateHelpers';
 import Loader from '@/components/loader';
 import styles from '../aiAssistant.module.scss';
 
-const getAnalyzingPhrases = (t) => [
-    t ? t('aiAssistant.analyzingPhrase1', 'Analyzing market structure & price action...') : 'Analyzing market structure & price action...',
-    t ? t('aiAssistant.analyzingPhrase2', 'Evaluating technical indicators & key levels...') : 'Evaluating technical indicators & key levels...',
-    t ? t('aiAssistant.analyzingPhrase3', 'Scanning liquidity pools & order imbalances...') : 'Scanning liquidity pools & order imbalances...',
-    t ? t('aiAssistant.analyzingPhrase4', 'Synthesizing multi-timeframe trade outlook...') : 'Synthesizing multi-timeframe trade outlook...',
-];
-
 const ChatMessageList = React.memo(function ChatMessageList({
     chatMessages,
     isLoadingChat,
@@ -49,16 +43,18 @@ const ChatMessageList = React.memo(function ChatMessageList({
     t,
     handleDeepAnalysisClick,
     handleGenerateFromImageClick,
+    handleUploadDeviceClick,
     handleMacroNewsClick,
     setPreviewAttachment,
     handleDownloadFullReport,
     handleOptionClick,
-    handleRetryMessage
+    handleFollowUpClick,
+    handleRetryMessage,
+    showChart = false,
+    inputBar = null
 }) {
     const [selectedModalError, setSelectedModalError] = React.useState(null);
     const [messageTranslations, setMessageTranslations] = React.useState({});
-    const [phraseIndex, setPhraseIndex] = React.useState(0);
-    const analyzingPhrases = React.useMemo(() => getAnalyzingPhrases(t), [t]);
     const { language: appLanguage } = useLanguage();
     const pendingAutoTranslationsRef = React.useRef(new Set());
 
@@ -123,22 +119,9 @@ const ChatMessageList = React.memo(function ChatMessageList({
         });
     }, [chatMessages, appLanguage, messageTranslations, handleMessageTranslated]);
 
-    React.useEffect(() => {
-        if (!pendingRequest) {
-            setPhraseIndex(0);
-            return;
-        }
-
-        const interval = setInterval(() => {
-            setPhraseIndex((prev) => (prev + 1) % analyzingPhrases.length);
-        }, 1600);
-
-        return () => clearInterval(interval);
-    }, [pendingRequest, analyzingPhrases.length]);
-
     return (
         <div 
-            className={styles.chatBody}
+            className={`${styles.chatBody} ${chatMessages.length === 0 && !isLoadingChat ? styles.chatBodyWelcome : ''}`}
             data-lenis-prevent
             onWheel={(e) => e.stopPropagation()}
         >
@@ -147,7 +130,10 @@ const ChatMessageList = React.memo(function ChatMessageList({
                     t={t}
                     handleDeepAnalysisClick={handleDeepAnalysisClick}
                     handleGenerateFromImageClick={handleGenerateFromImageClick}
+                    handleUploadDeviceClick={handleUploadDeviceClick}
                     handleMacroNewsClick={handleMacroNewsClick}
+                    showChart={showChart}
+                    inputBar={inputBar}
                 />
             ) : (
                 chatMessages.map((msg, index) => {
@@ -167,7 +153,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                             key={msg.id || index}
                             className={`${styles.messageRow} ${msg.role === 'user' ? styles.userRow : ''} ${msg.fullReport ? styles.reportRow : ''} ${isQueued ? styles.userRowQueued : ''}`}
                         >
-                            {msg.role === 'user' && (hasPair || isQueued) && (
+                            {msg.role === 'user' && (hasPair || isQueued || msg.time || msg.created_at) && (
                                 <div className={styles.userHeaderBadges}>
                                     {hasPair && (
                                         <span className={styles.pairBadge}>
@@ -178,6 +164,11 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                         <span className={styles.queuedBadge}>
                                             <span className={styles.queuedPulseDot} />
                                             {t ? t('aiAssistant.queued', 'Queued') : 'Queued'}
+                                        </span>
+                                    )}
+                                    {(msg.time || msg.created_at) && (
+                                        <span style={{ fontSize: '11px', color: '#94a3b8', opacity: 0.85, padding: '0 4px' }}>
+                                            {formatHistoryTimestamp(msg.time || msg.created_at, { timeOnly: true })}
                                         </span>
                                     )}
                                 </div>
@@ -194,7 +185,15 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 <img src={msg.attachment?.url || msg.image_url} alt="Attached Chart" />
                                             </div>
                                         )}
-                                        {msg.content}
+                                        {(() => {
+                                            const raw = msg.content || '';
+                                            if (typeof raw !== 'string') return raw;
+                                            const tagMatch = raw.match(/^\[(?:Deep Market Analysis|Macro News & Events)[^\]]*\]\s*(.+)$/i);
+                                            if (tagMatch) {
+                                                return tagMatch[1].trim();
+                                            }
+                                            return raw.replace(/^\[((?:Deep Market Analysis|Macro News & Events)[^\]]*)\]$/i, '$1');
+                                        })()}
                                     </>
                                 ) : (() => {
                                     const userMsg = index > 0 ? chatMessages[index - 1] : null;
@@ -231,6 +230,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                     const sections = msg.chart_sections || (parsed.jsonData ? (parsed.jsonData.chart_sections || parsed.jsonData) : null);
                                     const disclaimerHeader = msg.disclaimer_header || parsed.disclaimerHeader;
                                     const disclaimerFooter = msg.disclaimer_footer || parsed.disclaimerFooter;
+                                    const tapPrompt = msg.tap_prompt || parsed.tapPrompt;
                                     let contentText = parsed.fallbackText || (typeof msg.content === 'string' && !msg.content.trim().startsWith('{') ? msg.content : '');
 
                                     // If contentText is still raw JSON (e.g. from historical sessions in DB), format it cleanly
@@ -332,9 +332,13 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                         ? cleanedDisplayContent
                                         : (displayContent && displayContent.trim() !== (msg.short_response || '').trim() ? displayContent : (msg.fullReport || displayContent || ''));
 
-                                    const finalRenderableContent = (msg.query_type === 'trade_decision_clarification' || msg.response_format === 'interactive_clarification')
+                                    const rawRenderable = (msg.query_type === 'trade_decision_clarification' || msg.response_format === 'interactive_clarification')
                                         ? rawCandidateContent.replace(/^(Welcome[!,\.]?\s*(?:to\s+Chronos[xX][!,\.]?\s*)?(?:I\s+am\s+here\s+to\s+help\s+you\s+navigate\s+your\s+[A-Za-z0-9\/]+\s+trade\s+today[!\.]?\s*)?)/i, '').trim()
                                         : rawCandidateContent;
+
+                                    const finalRenderableContent = (tapPrompt && rawRenderable)
+                                        ? rawRenderable.replace(tapPrompt, '').trim()
+                                        : rawRenderable;
 
                                     // Content should ALWAYS render when text is available
                                     const shouldRenderContent = Boolean(
@@ -346,22 +350,34 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
                                     return (
                                         <div dir={isCurrentRTL ? 'rtl' : undefined} style={isCurrentRTL ? { textAlign: 'right' } : undefined}>
-                                            {/* 1. Disclaimer Banner if present on message */}
-                                            {disclaimerHeader && (
+                                            {/* 1. Disclaimer Banner & Tap Prompt Box if present on message */}
+                                            {(disclaimerHeader || tapPrompt) && (
                                                 <div className={styles.visionWarningCard} style={{ marginBottom: 12 }}>
                                                     <span className={styles.visionWarningIcon}>
                                                         <WarningIcon size={16} />
                                                     </span>
-                                                    <div className={styles.chatMarkdown}>
-                                                        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
-                                                            {(() => {
-                                                                let cleanH = stripEmojis(disclaimerHeader || '').replace(/^[>\s]+/, '').trim();
-                                                                cleanH = cleanH.replace(/^[^a-zA-Z0-9*#>]+\s*/, '');
-                                                                cleanH = cleanH.replace(/^\*(?!\*)/, '').replace(/(?<!\*)\*$/, '').trim();
-                                                                cleanH = cleanH.replace(/^(Risk Notice|Disclaimer):?\s*/i, '**$1:** ');
-                                                                return cleanH;
-                                                            })()}
-                                                        </ReactMarkdown>
+                                                    <div className={styles.chatMarkdown} style={{ width: '100%' }}>
+                                                        {disclaimerHeader && (
+                                                            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
+                                                                {(() => {
+                                                                    let cleanH = stripEmojis(disclaimerHeader || '').replace(/^[>\s]+/, '').trim();
+                                                                    cleanH = cleanH.replace(/^[^a-zA-Z0-9*#>]+\s*/, '');
+                                                                    cleanH = cleanH.replace(/^\*(?!\*)/, '').replace(/(?<!\*)\*$/, '').trim();
+                                                                    cleanH = cleanH.replace(/^(Risk Notice|Disclaimer):?\s*/i, '**$1:** ');
+                                                                    return cleanH;
+                                                                })()}
+                                                            </ReactMarkdown>
+                                                        )}
+                                                        {tapPrompt && (
+                                                            <div
+                                                                className={styles.tapPromptCallout}
+                                                                style={disclaimerHeader ? { marginTop: 8, paddingTop: 8 } : undefined}
+                                                            >
+                                                                <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
+                                                                    {tapPrompt}
+                                                                </ReactMarkdown>
+                                                            </div>
+                                                        )}
                                                     </div>
                                                 </div>
                                             )}
@@ -553,8 +569,15 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </div>
                                             )}
 
-                                            {/* 14. LLM Token Usage Metadata */}
-                                            <LlmUsageBadge llmUsage={msg.llm_usage} />
+                                            {/* 14. LLM Token Usage Metadata & Timestamp */}
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                                                <LlmUsageBadge llmUsage={msg.llm_usage} />
+                                                {(msg.time || msg.created_at) && (
+                                                    <span style={{ fontSize: '11px', color: '#94a3b8', opacity: 0.85 }}>
+                                                        {formatHistoryTimestamp(msg.time || msg.created_at, { timeOnly: true })}
+                                                    </span>
+                                                )}
+                                            </div>
 
                                             {/* 15. Download Report Button for Assistant Response */}
                                             {(displayContent || msg.chart_sections || msg.news || msg.economic_calendar || msg.trade_decision || msg.live_indicators || msg.analysis_results) && (
@@ -570,32 +593,18 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </div>
                                             )}
 
-                                            {/* 16. Dynamic CTA Buttons or Clarification Prompts */}
-                                            {Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0 ? (
-                                                <div className={styles.ctaButtonsCluster}>
-                                                    {msg.cta_buttons.map((btn, bIdx) => {
-                                                        const isLabelTruncated = typeof btn.label === 'string' && (btn.label.endsWith('...') || btn.label.endsWith('…'));
-                                                        const isValueFull = typeof btn.value === 'string' && !btn.value.endsWith('...') && !btn.value.endsWith('…');
-                                                        const displayBtnText = (isLabelTruncated && isValueFull) ? btn.value : (btn.label || btn.value);
-                                                        return (
-                                                            <button
-                                                                key={bIdx}
-                                                                type="button"
-                                                                className={styles.ctaButtonPill}
-                                                                disabled={pendingRequest}
-                                                                onClick={() => {
-                                                                    if (pendingRequest) return;
-                                                                    handleOptionClick(btn.value || btn.label);
-                                                                }}
-                                                            >
-                                                                <span>{displayBtnText}</span>
-                                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                                                    <polyline points="9 18 15 12 9 6" />
-                                                                </svg>
-                                                            </button>
-                                                        );
-                                                    })}
-                                                </div>
+                                            {/* 16. Dynamic Decision Options & Follow-Up Questions */}
+                                            {(Array.isArray(msg.dynamic_options) && msg.dynamic_options.length > 0) ||
+                                            (Array.isArray(msg.follow_up_questions) && msg.follow_up_questions.length > 0) ||
+                                            (Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0) ? (
+                                                <DynamicActionsView
+                                                    dynamicOptions={msg.dynamic_options}
+                                                    ctaButtons={msg.cta_buttons}
+                                                    followUpQuestions={msg.follow_up_questions}
+                                                    onOptionClick={(val, isDeep, analysisType) => handleOptionClick(val, isDeep, analysisType)}
+                                                    onFollowUpClick={(q) => (handleFollowUpClick ? handleFollowUpClick(q) : handleOptionClick(q))}
+                                                    disabled={pendingRequest}
+                                                />
                                             ) : msg.response_format === "interactive_clarification" ? (
                                                 <ClarificationOptionButtons onSelect={handleOptionClick} disabled={pendingRequest} />
                                             ) : null}
@@ -620,7 +629,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                     </div>
                 </div>
             )}
-            {/* When live generating new analysis: show loader dots with contextual status text */}
+            {/* When live generating new analysis: show loader dots only */}
             {pendingRequest && (
                 <div className={styles.messageRow}>
                     <div className={styles.assistantMessage}>
@@ -630,9 +639,6 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                 <span></span>
                                 <span></span>
                             </div>
-                            <span className={styles.analyzingStatusText}>
-                                {analyzingPhrases[phraseIndex]}
-                            </span>
                             {queuedCount > 0 && (
                                 <span className={styles.queueCountIndicator}>
                                     • {queuedCount} {t ? t('aiAssistant.inQueue', 'in queue') : 'in queue'}
