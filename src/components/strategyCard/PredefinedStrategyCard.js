@@ -89,32 +89,32 @@ const safeJson = (v) => {
 
 export default function PredefinedStrategyCard({
  strategy, isLight: isLightProp, onCopy }) {
+    const router = useRouter();
+    const { t } = useLanguage();
     const { theme } = useTheme();
     const isLight = isLightProp !== undefined ? isLightProp : theme === 'light';
     const [copied, setCopied] = useState(false);
 
-    if (!strategy) return null;
+    const bConfig = safeJson(strategy?.backtest_config) || {};
+    const overall = safeJson(strategy?.overall_results) || {};
+    const oos = safeJson(strategy?.oos_results) || {};
+    const raw = safeJson(strategy?.raw_strategy_json) || {};
 
-    const bConfig = safeJson(strategy.backtest_config) || {};
-    const overall = safeJson(strategy.overall_results) || {};
-    const oos = safeJson(strategy.oos_results) || {};
-    const raw = safeJson(strategy.raw_strategy_json) || {};
-
-    const rank = strategy.rank || 1;
-    const strategyName = strategy.strategy_name || strategy.name || raw.strategy_name || 'AI Quantitative Strategy';
-    const symbol = strategy.symbol || (Array.isArray(raw.stock_name) ? raw.stock_name[0] : raw.stock_name) || 'XAUUSD';
-    const category = strategy.category || raw.category || 'Institutional';
-    const tradersCount = strategy.traders_count ?? raw.traders_count ?? 20;
-    const activeCount = strategy.active_count ?? raw.active_count ?? 17;
-    const riskLevel = strategy.risk_level || raw.risk_level || 'Conservative';
+    const rank = strategy?.rank || 1;
+    const strategyName = strategy?.strategy_name || strategy?.name || raw.strategy_name || 'AI Quantitative Strategy';
+    const symbol = strategy?.symbol || (Array.isArray(raw.stock_name) ? raw.stock_name[0] : raw.stock_name) || 'XAUUSD';
+    const category = strategy?.category || raw.category || 'Institutional';
+    const tradersCount = strategy?.traders_count ?? raw.traders_count ?? 20;
+    const activeCount = strategy?.active_count ?? raw.active_count ?? 17;
+    const riskLevel = strategy?.risk_level || raw.risk_level || 'Conservative';
     
-    const timeframes = Array.isArray(strategy.timeframes)
+    const timeframes = Array.isArray(strategy?.timeframes)
         ? strategy.timeframes.join(', ')
-        : (strategy.timeframe || raw.interval || '15min').toUpperCase();
+        : (strategy?.timeframe || raw.interval || '15min').toUpperCase();
 
     // Quantitative metrics with guaranteed non-null display
-    const target = bConfig.take_profit ?? raw.exit_conditions?.target ?? strategy.target ?? 80;
-    const stopLoss = bConfig.stop_loss ?? raw.exit_conditions?.stoploss ?? strategy.stop_loss ?? 40;
+    const target = bConfig.take_profit ?? raw.exit_conditions?.target ?? strategy?.target ?? 80;
+    const stopLoss = bConfig.stop_loss ?? raw.exit_conditions?.stoploss ?? strategy?.stop_loss ?? 40;
     
     const winRate = overall.win_rate_percent !== undefined
         ? parseFloat(overall.win_rate_percent)
@@ -170,8 +170,10 @@ export default function PredefinedStrategyCard({
         if (strategyName && symbol) {
             return `${strategyName} algorithmic execution on ${symbol}. (Target: ${target} pts, Stop Loss: ${stopLoss} pts)`;
         }
-        return strategy.description || `Algorithmic strategy on ${symbol} with target ${target} pts and stop loss ${stopLoss} pts.`;
+        return strategy?.description || `Algorithmic strategy on ${symbol} with target ${target} pts and stop loss ${stopLoss} pts.`;
     }, [strategy, raw, strategyName, symbol, target, stopLoss]);
+
+    if (!strategy) return null;
 
     const handleCopy = async () => {
         try {
@@ -212,9 +214,6 @@ export default function PredefinedStrategyCard({
         if (risk.includes('mod')) return styles.riskModerate;
         return styles.riskAggressive;
     };
-
-    const router = useRouter();
-    const { t } = useLanguage();
 
     const handleRunBacktest = () => {
         const stratId = strategy.strategy_id || strategy.id || strategy._id || raw?.strategy_id || raw?.id || 'predefined';

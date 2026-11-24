@@ -348,12 +348,19 @@ const ContinueWithGoogle = ({ redirectTo = '/dashboard', onPendingPhone }) => {
                 script.async = true;
                 script.defer = true;
                 script.onload = init;
+                script.onerror = () => {
+                    console.warn('[GoogleAuth] Google Identity Services script failed to load (blocked by network/DNS).');
+                };
                 document.head.appendChild(script);
             } else {
+                let attempts = 0;
                 const interval = setInterval(() => {
+                    attempts++;
                     if (window.google?.accounts?.id) {
                         clearInterval(interval);
                         init();
+                    } else if (attempts > 30) {
+                        clearInterval(interval);
                     }
                 }, 100);
             }
