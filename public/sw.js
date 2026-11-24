@@ -99,9 +99,7 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => {
-          return caches.match(request).then((cached) => {
-            return cached || caches.match('/');
-          });
+          return caches.match(request);
         })
     );
   }

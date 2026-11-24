@@ -30,6 +30,13 @@ export default function ErrorBoundary({ error, reset }) {
         }).catch(() => {});
       }
 
+      // Unregister stale service workers to purge outdated chunk caches
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((r) => r.unregister());
+        }).catch(() => {});
+      }
+
       // Force browser to bypass disk cache by navigating with cache-buster
       const url = new URL(window.location.href);
       url.searchParams.set('_r', String(Date.now()));
@@ -143,14 +150,12 @@ export default function ErrorBoundary({ error, reset }) {
                 </span>
               </button>
 
-              <Link href="/dashboard" className={`${styles.btn} ${styles.secondaryBtn}`}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect width="7" height="9" x="3" y="3" rx="1" />
-                  <rect width="7" height="5" x="14" y="3" rx="1" />
-                  <rect width="7" height="9" x="14" y="12" rx="1" />
-                  <rect width="7" height="5" x="3" y="16" rx="1" />
+              <Link href="/" className={`${styles.btn} ${styles.secondaryBtn}`}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
                 </svg>
-                <span>{t('errors.boundary.dashboard', 'DASHBOARD')}</span>
+                <span>{t('errors.global.returnHome', 'RETURN HOME')}</span>
               </Link>
             </div>
           </div>
