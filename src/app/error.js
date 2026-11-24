@@ -68,7 +68,14 @@ export default function ErrorBoundary({ error, reset }) {
       }
     }
 
-    // Auto-countdown to reconnect automatically so the user is never permanently stuck
+    // Check if URL already has cache-buster '_r' from a previous retry to prevent infinite reload loops
+    const hasAlreadyRetried = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('_r');
+    if (hasAlreadyRetried) {
+      setCountdown(0);
+      return;
+    }
+
+    // Auto-countdown to reconnect automatically so transient network hiccups self-heal
     const timer = setInterval(() => {
       setCountdown((prev) => {
         if (prev <= 1) {

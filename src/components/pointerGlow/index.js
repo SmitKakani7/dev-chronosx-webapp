@@ -30,12 +30,9 @@ export default function PointerGlow({
         return () => mediaQuery.removeEventListener('change', handler);
     }, []);
 
-    // Disable entirely if reduced motion or not enabled
-    if (prefersReducedMotion || !enabled) {
-        return null;
-    }
-
     useEffect(() => {
+        if (prefersReducedMotion || !enabled) return;
+
         const glowEl = glowRef.current;
         if (!glowEl) return;
 
@@ -118,7 +115,11 @@ export default function PointerGlow({
             target.removeEventListener('pointerleave', handlePointerLeave);
             if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
         };
-    }, [contained, enabled]);
+    }, [contained, enabled, prefersReducedMotion]);
+
+    if (prefersReducedMotion || !enabled) {
+        return null;
+    }
 
     return (
         <div

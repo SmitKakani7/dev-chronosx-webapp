@@ -294,10 +294,16 @@ export const strategyStudioApi = {
                 ...payload,
             };
 
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
+
             const res = await fetch(`${apiBase}/interactive-run`, {
                 method: "POST",
                 headers: getAuthHeaders(),
-                body: JSON.stringify(interactivePayload)
+                body: JSON.stringify(interactivePayload),
+                signal: controller?.signal
+            }).finally(() => {
+                if (timeoutId) clearTimeout(timeoutId);
             });
             if (res.ok) {
                 const json = await res.json();
@@ -318,20 +324,23 @@ export const strategyStudioApi = {
                 };
             } else {
                 const errText = await res.text().catch(() => '');
-                console.warn(`[strategyApi] /backtest/v1/interactive-run returned HTTP ${res.status}:`, errText);
+                const cleanErr = errText.includes('<html') ? 'Engine offline or returned non-JSON response.' : errText;
+                console.warn(`[strategyApi] /backtest/v1/interactive-run returned HTTP ${res.status}:`, cleanErr);
                 return {
                     status: "error",
                     success: false,
-                    error: `Engine returned status ${res.status}: ${errText || 'Backtest execution failed'}`,
+                    error: `Engine returned status ${res.status}: ${cleanErr || 'Backtest execution failed'}`,
                     data: null
                 };
             }
         } catch (err) {
-            console.error("Backend backtest server unreachable:", err.message);
+            const isTimeout = err?.name === 'AbortError' || err?.message?.includes('aborted');
+            const errMsg = isTimeout ? 'Request timed out after 15s.' : err.message;
+            console.error("Backend backtest server unreachable:", errMsg);
             return {
                 status: "error",
                 success: false,
-                error: `Backend unreachable: ${err.message}`,
+                error: isTimeout ? 'Backtest engine request timed out.' : `Backend unreachable: ${err.message}`,
                 data: null
             };
         }
@@ -353,6 +362,9 @@ export const strategyStudioApi = {
             const apiBase = getApiBase();
             const effectiveStratId = strategy_id || strategyId;
             const isAi = Boolean(is_aibot || isAiBot || extra?.is_aibot || false);
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
+
             const res = await fetch(`${apiBase}/interactive-run`, {
                 method: "POST",
                 headers: getAuthHeaders(),
@@ -362,7 +374,10 @@ export const strategyStudioApi = {
                     is_aibot: isAi,
                     ...(userId ? { user_id: userId } : {}),
                     ...extra
-                })
+                }),
+                signal: controller?.signal
+            }).finally(() => {
+                if (timeoutId) clearTimeout(timeoutId);
             });
             if (res.ok) {
                 const json = await res.json();
@@ -376,20 +391,23 @@ export const strategyStudioApi = {
                 };
             } else {
                 const errText = await res.text().catch(() => '');
-                console.warn(`[strategyApi] /backtest/v1/interactive-run returned HTTP ${res.status}:`, errText);
+                const cleanErr = errText.includes('<html') ? 'Engine offline or returned non-JSON response.' : errText;
+                console.warn(`[strategyApi] /backtest/v1/interactive-run returned HTTP ${res.status}:`, cleanErr);
                 return {
                     status: "error",
                     success: false,
-                    error: `Engine returned status ${res.status}: ${errText || 'Backtest execution failed'}`,
+                    error: `Engine returned status ${res.status}: ${cleanErr || 'Backtest execution failed'}`,
                     data: null
                 };
             }
         } catch (err) {
-            console.error("Backend backtest server unreachable for interactive-run:", err.message);
+            const isTimeout = err?.name === 'AbortError' || err?.message?.includes('aborted');
+            const errMsg = isTimeout ? 'Request timed out after 15s.' : err.message;
+            console.error("Backend backtest server unreachable for interactive-run:", errMsg);
             return {
                 status: "error",
                 success: false,
-                error: `Backend unreachable: ${err.message}`,
+                error: isTimeout ? 'Backtest engine request timed out.' : `Backend unreachable: ${err.message}`,
                 data: null
             };
         }
