@@ -11,7 +11,8 @@ import {
     buildCandlestickData,
     buildTradeCandleMap,
     buildAnnotations,
-    renderCandleTooltip
+    renderCandleTooltip,
+    aggregateCandles
 } from '../utils/candlestickUtils';
 
 const ReactApexChart = dynamic(() => import('react-apexcharts'), {
@@ -93,16 +94,21 @@ export default function BacktestCandlestickChart({
         return candleData.slice(s, e);
     }, [candleData, range]);
 
-    // Dynamic Y-axis min/max computed from visible candles so candlesticks fill vertical height comfortably
+    // Rendered candles for ApexCharts SVG DOM optimization (capped at 200 bars for buttery 60fps)
+    const renderedCandles = useMemo(() => {
+        return aggregateCandles(visibleCandles, 200);
+    }, [visibleCandles]);
+
+    // Dynamic Y-axis min/max computed from rendered candles so candlesticks fill vertical height comfortably
     const yaxisBounds = useMemo(() => {
-        if (!visibleCandles || visibleCandles.length === 0) {
+        if (!renderedCandles || renderedCandles.length === 0) {
             return { min: undefined, max: undefined };
         }
         let minPrice = Infinity;
         let maxPrice = -Infinity;
 
-        for (let i = 0; i < visibleCandles.length; i++) {
-            const y = visibleCandles[i].y;
+        for (let i = 0; i < renderedCandles.length; i++) {
+            const y = renderedCandles[i].y;
             if (Array.isArray(y) && y.length >= 4) {
                 // y is [open, high, low, close]
                 const h = Number(y[1]);
@@ -124,7 +130,7 @@ export default function BacktestCandlestickChart({
             min: Number((minPrice - pad).toFixed(4)),
             max: Number((maxPrice + pad).toFixed(4))
         };
-    }, [visibleCandles]);
+    }, [renderedCandles]);
 
 
     // Smooth rAF-throttled range updates to guarantee 60fps pan/zoom without event-loop starvation
@@ -397,10 +403,16 @@ export default function BacktestCandlestickChart({
         return 30 * 60 * 1000;
     }, [interval]);
 
-    // Pre-indexes all trades against candles: runs ONCE on data change, O(1) in tooltip & markers
+    const effectiveIntervalMs = useMemo(() => {
+        if (!visibleCandles || visibleCandles.length <= 200) return intervalMs;
+        const factor = Math.ceil(visibleCandles.length / 200);
+        return intervalMs * factor;
+    }, [visibleCandles, intervalMs]);
+
+    // Pre-indexes all trades against rendered candles: runs ONCE on data change, O(1) in tooltip & markers
     const tradeCandleMap = useMemo(() => {
-        return buildTradeCandleMap(candleData, parsedTrips, intervalMs);
-    }, [candleData, parsedTrips, intervalMs]);
+        return buildTradeCandleMap(renderedCandles, parsedTrips, effectiveIntervalMs);
+    }, [renderedCandles, parsedTrips, effectiveIntervalMs]);
 
     // Filter trades in the active visible window (used for dynamic trade counter)
     const visibleTrips = useMemo(() => {
@@ -415,14 +427,14 @@ export default function BacktestCandlestickChart({
         );
     }, [visibleCandles, parsedTrips, intervalMs]);
 
-    // Build Annotations with strict safety cap (max 80 markers to guarantee 60fps & prevent browser freezing)
+    // Build Annotations with strict safety cap (max 60 markers to guarantee 60fps & prevent browser freezing)
     const annotations = useMemo(() => {
         return buildAnnotations({
-            visibleCandles,
+            visibleCandles: renderedCandles,
             tradeMap: tradeCandleMap,
-            maxMarkers: 80
+            maxMarkers: 60
         });
-    }, [visibleCandles, tradeCandleMap]);
+    }, [renderedCandles, tradeCandleMap]);
 
     const chartOptions = useMemo(() => ({
         chart: {
@@ -483,7 +495,7 @@ export default function BacktestCandlestickChart({
                 },
                 formatter: (val, timestamp, opts) => {
                     if (!val) return '';
-                    const total = visibleCandles.length;
+                    const total = renderedCandles.length;
                     if (total <= 12) return val;
                     const step = Math.max(1, Math.floor(total / 8));
                     const idx = opts?.i != null ? opts.i : -1;
@@ -553,21 +565,21 @@ export default function BacktestCandlestickChart({
                     dataPointIndex,
                     w,
                     isDark,
-                    visibleCandles,
+                    visibleCandles: renderedCandles,
                     tradeMap: tradeCandleMap,
                     parsedTrips,
-                    intervalMs
+                    intervalMs: effectiveIntervalMs
                 });
             }
         }
-    }), [isDark, visibleCandles, annotations, tradeCandleMap, parsedTrips, intervalMs, yaxisBounds, isGold, isJpy]);
+    }), [isDark, renderedCandles, annotations, tradeCandleMap, parsedTrips, effectiveIntervalMs, yaxisBounds, isGold, isJpy]);
 
     const series = useMemo(() => [
         {
             name: `${symbol} Price`,
-            data: visibleCandles
+            data: renderedCandles
         }
-    ], [symbol, visibleCandles]);
+    ], [symbol, renderedCandles]);
 
     // Compute Position Sizing Metrics dynamically
     const assumptions = results?.stats?.backtest_assumptions || {};

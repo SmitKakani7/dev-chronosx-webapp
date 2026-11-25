@@ -187,6 +187,7 @@ export function buildCandlestickData(results, roundTrips, symbol = 'EURUSD', int
     let currentPrice = startPrice;
     const seenSynthCounts = new Map();
     let tpIdx = 0;
+    let exactIdx = 0;
 
     for (let i = 0; i <= totalSteps; i++) {
         const currentTime = Math.floor(effectiveStart + i * stepTime);
@@ -213,8 +214,13 @@ export function buildCandlestickData(results, roundTrips, symbol = 'EURUSD', int
             currentPrice = curTp.price + (Math.random() - 0.5) * volatility * 0.5;
         }
 
-        // Direct trade milestone snap for maximum precision
-        const exactTrade = tradePoints.find(tp => Math.abs(tp.time - currentTime) <= stepTime * 0.6);
+        // Direct trade milestone snap for maximum precision in O(1) amortized
+        while (exactIdx < tradePoints.length && tradePoints[exactIdx].time < currentTime - stepTime * 0.6) {
+            exactIdx++;
+        }
+        const exactTrade = (exactIdx < tradePoints.length && Math.abs(tradePoints[exactIdx].time - currentTime) <= stepTime * 0.6)
+            ? tradePoints[exactIdx]
+            : null;
         if (exactTrade) {
             currentPrice = exactTrade.price;
         }
@@ -258,6 +264,62 @@ export const SELL_ARROW_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
 )}`;
 
 /**
+ * Downsample or bucket candle bars for DOM/SVG safety (max 200 bars on wide view like "All").
+ * Preserves exact OHLC dynamics, start/end timestamps, and prevents browser freeze.
+ */
+export function aggregateCandles(candles, maxBars = 200) {
+    if (!candles || candles.length <= maxBars) {
+        return candles || [];
+    }
+
+    const total = candles.length;
+    const step = total / maxBars;
+    const aggregated = [];
+    const seenBucketCounts = new Map();
+
+    for (let i = 0; i < maxBars; i++) {
+        const startIdx = Math.floor(i * step);
+        const endIdx = Math.min(total, Math.floor((i + 1) * step));
+        if (startIdx >= total) break;
+
+        const slice = candles.slice(startIdx, endIdx);
+        if (slice.length === 0) continue;
+
+        const first = slice[0];
+        const last = slice[slice.length - 1];
+        let high = -Infinity;
+        let low = Infinity;
+
+        for (let j = 0; j < slice.length; j++) {
+            const y = slice[j].y;
+            if (Array.isArray(y) && y.length >= 4) {
+                if (y[1] > high) high = y[1];
+                if (y[2] < low) low = y[2];
+            }
+        }
+
+        const baseLabel = first.dateLabel || first.x;
+        const count = seenBucketCounts.get(baseLabel) || 0;
+        seenBucketCounts.set(baseLabel, count + 1);
+        const uniqueLabel = count === 0 ? baseLabel : `${baseLabel} (${count})`;
+
+        aggregated.push({
+            x: uniqueLabel,
+            ts: first.ts,
+            dateLabel: uniqueLabel,
+            y: [
+                first.y[0],
+                high === -Infinity ? first.y[1] : high,
+                low === Infinity ? first.y[2] : low,
+                last.y[3]
+            ]
+        });
+    }
+
+    return aggregated;
+}
+
+/**
  * Fast binary search to find closest candle to target timestamp
  */
 export function findClosestCandle(candles, targetTs) {
@@ -288,7 +350,7 @@ export function buildTradeCandleMap(candles, parsedTrips, intervalMs = 1800000) 
         return tradeMap;
     }
 
-    const maxDelta = Math.max(intervalMs * 3, 2 * 3600 * 1000);
+    const maxDelta = Math.max(intervalMs * 4, 72 * 3600 * 1000);
 
     for (let i = 0; i < parsedTrips.length; i++) {
         const t = parsedTrips[i];

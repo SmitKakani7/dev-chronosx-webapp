@@ -42,9 +42,23 @@ export default function TradesTable({
         return filteredTrades.slice(0, visibleCount);
     }, [filteredTrades, visibleCount]);
 
-    const displayTotal = safeRoundTrips.length > 0 ? safeRoundTrips.length : totalTrades;
-    const displayWins = safeRoundTrips.length > 0 ? safeRoundTrips.filter(t => (Number(t?.pnl) || 0) > 0).length : wins;
-    const displayLosses = safeRoundTrips.length > 0 ? safeRoundTrips.filter(t => (Number(t?.pnl) || 0) < 0).length : losses;
+    const counts = useMemo(() => {
+        if (safeRoundTrips.length === 0) {
+            return { total: totalTrades, wins, losses };
+        }
+        let w = 0;
+        let l = 0;
+        for (let i = 0; i < safeRoundTrips.length; i++) {
+            const pnl = Number(safeRoundTrips[i]?.pnl) || 0;
+            if (pnl > 0) w++;
+            else if (pnl < 0) l++;
+        }
+        return { total: safeRoundTrips.length, wins: w, losses: l };
+    }, [safeRoundTrips, totalTrades, wins, losses]);
+
+    const displayTotal = counts.total;
+    const displayWins = counts.wins;
+    const displayLosses = counts.losses;
 
     return (
         <div className={styles.tableCard}>

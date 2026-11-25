@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import BacktestCandlestickChart from './BacktestCandlestickChart';
 import BacktestCharts from './BacktestCharts';
@@ -85,6 +85,41 @@ export default function BacktestResultsView({
 
     const stats = results?.stats || {};
     const safeTrips = Array.isArray(roundTrips) ? roundTrips : [];
+
+    // Single-pass O(N) memoized metric computation to eliminate multiple array allocations and passes
+    const tripsMetrics = useMemo(() => {
+        let winCount = 0;
+        let lossCount = 0;
+        let totalPnl = 0;
+        let sumWin = 0;
+        let sumLoss = 0;
+        let maxG = 0;
+        let maxL = 0;
+
+        for (let i = 0; i < safeTrips.length; i++) {
+            const pnl = Number(safeTrips[i]?.pnl) || 0;
+            totalPnl += pnl;
+            if (pnl > 0) {
+                winCount++;
+                sumWin += pnl;
+                if (pnl > maxG) maxG = pnl;
+            } else {
+                lossCount++;
+                sumLoss += Math.abs(pnl);
+                if (Math.abs(pnl) > maxL) maxL = Math.abs(pnl);
+            }
+        }
+
+        return {
+            wins: winCount,
+            losses: lossCount,
+            totalPnL: totalPnl,
+            avgWin: winCount > 0 ? sumWin / winCount : 0,
+            avgLoss: lossCount > 0 ? sumLoss / lossCount : 0,
+            maxGain: maxG,
+            maxLoss: maxL
+        };
+    }, [safeTrips]);
     
     // Total completed trades: extract from top-level, stats, or safeTrips
     const totalCompleted = Number(
@@ -100,18 +135,18 @@ export default function BacktestResultsView({
         results?.wins ?? 
         stats?.win ?? 
         stats?.wins ?? 
-        (safeTrips.length > 0 ? safeTrips.filter(t => (Number(t?.pnl) || 0) > 0).length : 0)
+        (safeTrips.length > 0 ? tripsMetrics.wins : 0)
     );
 
     const losses = Number(
         results?.losses ?? 
         stats?.loss ?? 
         stats?.losses ?? 
-        (safeTrips.length > 0 ? safeTrips.filter(t => (Number(t?.pnl) || 0) <= 0).length : 0)
+        (safeTrips.length > 0 ? tripsMetrics.losses : 0)
     );
 
     // Total PnL
-    const rawPnL = results?.pnl ?? results?.net_profit ?? stats?.pnl ?? (safeTrips.length > 0 ? safeTrips.reduce((acc, t) => acc + (Number(t?.pnl) || 0), 0) : 0);
+    const rawPnL = results?.pnl ?? results?.net_profit ?? stats?.pnl ?? (safeTrips.length > 0 ? tripsMetrics.totalPnL : 0);
     const totalPnL = parseFloat(Number(rawPnL || 0).toFixed(2));
 
     // PnL percentage
@@ -132,13 +167,8 @@ export default function BacktestResultsView({
     const expectancy = Number(stats?.expectancy ?? results?.expectancy ?? (totalCompleted > 0 ? totalPnL / totalCompleted : 0));
 
     // Average Win & Average Loss
-    const winTrips = safeTrips.filter(t => (Number(t?.pnl) || 0) > 0);
-    const avgWinFallback = winTrips.length > 0 ? (winTrips.reduce((acc, t) => acc + Number(t.pnl), 0) / winTrips.length) : 0;
-    const avgWin = Math.abs(Number(stats?.avg_win ?? results?.avg_win ?? avgWinFallback));
-
-    const lossTrips = safeTrips.filter(t => (Number(t?.pnl) || 0) < 0);
-    const avgLossFallback = lossTrips.length > 0 ? Math.abs(lossTrips.reduce((acc, t) => acc + Number(t.pnl), 0) / lossTrips.length) : 0;
-    const avgLoss = Math.abs(Number(stats?.avg_loss ?? results?.avg_loss ?? avgLossFallback));
+    const avgWin = Math.abs(Number(stats?.avg_win ?? results?.avg_win ?? tripsMetrics.avgWin));
+    const avgLoss = Math.abs(Number(stats?.avg_loss ?? results?.avg_loss ?? tripsMetrics.avgLoss));
 
     // Sharpe ratio
     const sharpeRatio = Number(stats?.sharpe_ratio ?? results?.sharpe_ratio ?? 0);
@@ -147,13 +177,13 @@ export default function BacktestResultsView({
     const maxGain = Number(
         results?.max_gain ?? 
         stats?.max_gain ?? 
-        (safeTrips.length > 0 ? Math.max(0, ...safeTrips.map(t => Number(t?.pnl) || 0)) : 0)
+        (safeTrips.length > 0 ? tripsMetrics.maxGain : 0)
     );
 
     const maxLoss = Math.abs(Number(
         results?.max_loss ?? 
         stats?.max_loss ?? 
-        (safeTrips.length > 0 ? Math.min(0, ...safeTrips.map(t => Number(t?.pnl) || 0)) : 0)
+        (safeTrips.length > 0 ? tripsMetrics.maxLoss : 0)
     ));
 
     // Streaks
