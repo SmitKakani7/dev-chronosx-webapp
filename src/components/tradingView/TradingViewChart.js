@@ -214,7 +214,7 @@ function TradingViewChartComponent({
             className={`${styles.chartWrapper} ${isLight ? styles.lightTheme : ''} ${className}`}
             style={{ height, ...style }}
         >
-            {/* Smooth TraderMaster Institutional Chart Loader */}
+            {/* Smooth ChronosX Institutional Chart Loader */}
             <div
                 className={`${styles.chartLoaderOverlay} ${isLight ? styles.loaderLight : ''} ${!isLoading ? styles.loaderHidden : ''}`}
                 aria-hidden={!isLoading}

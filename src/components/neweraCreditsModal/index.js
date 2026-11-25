@@ -253,7 +253,7 @@ export default function NeweraCreditsModal({
         >
             <div className={styles.accentLayer} />
 
-            {/* Adaptive Broker Brand Header (TraderMaster style) */}
+            {/* Adaptive Broker Brand Header (ChronosX style) */}
             {selectedBroker && (
                 <div className={`${styles.brandHeader} ${isLightLogo ? styles.hasDarkHeader : styles.hasLightHeader}`}>
                     <div className={styles.logoWrapper}>

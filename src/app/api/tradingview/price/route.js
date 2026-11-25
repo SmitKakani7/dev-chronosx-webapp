@@ -47,7 +47,7 @@ export async function GET(request) {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) TraderMasterApp'
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ChronosXApp'
                 },
                 body: JSON.stringify({
                     symbols: { tickers: ['OANDA:XAUUSD'] },
@@ -60,7 +60,7 @@ export async function GET(request) {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) TraderMasterApp'
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ChronosXApp'
                 },
                 body: JSON.stringify({
                     symbols: { tickers: ['FX:EURUSD', 'FX:GBPUSD', 'FX:GBPJPY', 'FX:EURJPY', 'FX:USDCAD'] },

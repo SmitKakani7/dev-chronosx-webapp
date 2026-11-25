@@ -1,4 +1,4 @@
-// TradingView Standard Symbols mapping for existing TraderMaster currency pairs and commodities
+// TradingView Standard Symbols mapping for existing ChronosX currency pairs and commodities
 
 export const TRADINGVIEW_PAIR_MAP = {
     // Commodities
@@ -38,9 +38,9 @@ export const TRADINGVIEW_PAIR_MAP = {
 };
 
 /**
- * Standard 6 major pairs actively used across TraderMaster
+ * Standard 6 major pairs actively used across ChronosX
  */
-export const EXISTING_TRADERMASTER_PAIRS = [
+export const EXISTING_CHRONOSX_PAIRS = [
     { symbol: 'XAUUSD', pair_name: 'XAU/USD', display_name: 'Gold / U.S. Dollar', tvSymbol: 'OANDA:XAUUSD', category: 'Commodities' },
     { symbol: 'EURUSD', pair_name: 'EUR/USD', display_name: 'Euro / U.S. Dollar', tvSymbol: 'FX:EURUSD', category: 'Forex' },
     { symbol: 'GBPUSD', pair_name: 'GBP/USD', display_name: 'British Pound / U.S. Dollar', tvSymbol: 'FX:GBPUSD', category: 'Forex' },
@@ -48,6 +48,8 @@ export const EXISTING_TRADERMASTER_PAIRS = [
     { symbol: 'EURJPY', pair_name: 'EUR/JPY', display_name: 'Euro / Japanese Yen', tvSymbol: 'FX:EURJPY', category: 'Forex' },
     { symbol: 'USDCAD', pair_name: 'USD/CAD', display_name: 'U.S. Dollar / Canadian Dollar', tvSymbol: 'FX:USDCAD', category: 'Forex' },
 ];
+
+export const EXISTING_TRADERMASTER_PAIRS = EXISTING_CHRONOSX_PAIRS;
 
 /**
  * Convert any symbol representation into a valid TradingView ticker
@@ -106,6 +108,3 @@ export function toTradingViewInterval(tf) {
             return '15';
     }
 }
-
-
-export const EXISTING_CHRONOSX_PAIRS = EXISTING_TRADERMASTER_PAIRS;
