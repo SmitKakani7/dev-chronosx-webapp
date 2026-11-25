@@ -80,6 +80,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
     // Resizable Splitter State
     const gridRef = useRef(null);
     const rightPanelRef = useRef(null);
+    const toolbarDirtyRef = useRef(false);
 
     // Smooth scroll right panel to top of results when response arrives
     useEffect(() => {
@@ -229,8 +230,11 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
             const sym = (Array.isArray(s.stock_name) ? s.stock_name[0] : s.stock_name) || s.symbol;
             if (sym) setSymbol(sym);
             if (s.interval || s.timeframe) setInterval(s.interval || s.timeframe);
+            if (s.from_date) setFromDate(s.from_date);
+            if (s.to_date) setToDate(s.to_date);
             if (s.inital_capital || s.capital) setCapital(Number(s.inital_capital || s.capital));
             if (s.quantity) setQuantity(Number(s.quantity));
+            toolbarDirtyRef.current = false;
         }
     }, [resp]);
 
@@ -256,6 +260,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
 
     const handleNewChatAction = useCallback(() => {
         clearStudioSession();
+        toolbarDirtyRef.current = false;
         setIsBacktestPanelOpen(false);
         setIsEditingForm(false);
         setBacktestResults(null);
@@ -346,10 +351,9 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
         try {
             let resData = null;
 
-            // 1. Direct Run via /backtest/v1/run-by-id if strategy_id exists
+            // 1. Direct Run via /interactive-run with strategy_id (backend fetches full JSON from DB metadata)
             if (stratId) {
-                const byIdRes = await strategyStudioApi.runBacktestById({
-                    strategy_id: stratId,
+                const overrideParams = customParams || (toolbarDirtyRef.current ? {
                     symbol: sym,
                     stock_name: [sym],
                     interval: intv,
@@ -358,7 +362,11 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                     inital_capital: cap,
                     capital: cap,
                     quantity: qty,
+                } : {});
+                const byIdRes = await strategyStudioApi.runBacktestById({
+                    strategy_id: stratId,
                     is_aibot: isAiBot,
+                    ...overrideParams,
                 }).catch(() => null);
                 if (isCreditError(byIdRes)) {
                     handleFail(byIdRes?.error || byIdRes?.message || byIdRes?.detail, true);
@@ -643,17 +651,17 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                         {/* Top Parameter Command Toolbar */}
                         <StudioToolbar
                             symbol={symbol}
-                            setSymbol={setSymbol}
+                            setSymbol={(v) => { toolbarDirtyRef.current = true; setSymbol(v); }}
                             interval={interval}
-                            setInterval={setInterval}
+                            setInterval={(v) => { toolbarDirtyRef.current = true; setInterval(v); }}
                             fromDate={fromDate}
-                            setFromDate={setFromDate}
+                            setFromDate={(v) => { toolbarDirtyRef.current = true; setFromDate(v); }}
                             toDate={toDate}
-                            setToDate={setToDate}
+                            setToDate={(v) => { toolbarDirtyRef.current = true; setToDate(v); }}
                             capital={capital}
-                            setCapital={setCapital}
+                            setCapital={(v) => { toolbarDirtyRef.current = true; setCapital(v); }}
                             quantity={quantity}
-                            setQuantity={setQuantity}
+                            setQuantity={(v) => { toolbarDirtyRef.current = true; setQuantity(v); }}
                             onRunBacktest={() => handleExecuteBacktest()}
                             loading={simulationLoading}
                             onClose={() => {

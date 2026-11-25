@@ -2,14 +2,24 @@
 
 export const normalizeInterval = (tf) => {
     if (!tf) return null;
-    const s = String(tf).toLowerCase().trim();
-    if (s === '1d' || s === '1day' || s === 'd1' || s === 'daily' || s === 'day') return '1day';
-    if (s === '60m' || s === '60min' || s === '1h' || s === 'h1' || s === '1hr' || s === '1hour') return '60min';
-    if (s === '30m' || s === '30min' || s === 'm30') return '30min';
-    if (s === '15m' || s === '15min' || s === 'm15') return '15min';
-    if (s === '5m' || s === '5min' || s === 'm5') return '5min';
-    if (s.includes('min')) return s;
-    return `${s}min`;
+    let s = String(tf).toLowerCase().trim().replace(/\s+/g, '');
+    // Strip accidental 'min'/'mins' glued onto any already-unitized timeframe (e.g. 4hourmin, 4hmin, 1dmin, 15mmin)
+    s = s.replace(/^(\d+(?:min|mins|m|h|hr|hrs|hour|hours|d|day|days|w|wk|week|weeks|mth|mon|month|months))mins?$/i, '$1');
+    s = s.replace(/^(\d+(?:hour|day|week|month))s$/i, '$1');
+    if (['1d', '1day', 'daily', 'd1', 'day'].includes(s)) return '1day';
+    if (['1h', '60m', '60min', '1hour', 'h1', '1hr'].includes(s)) return '60min';
+    if (['2h', '2hour', 'h2', '2hr'].includes(s)) return '2hour';
+    if (['3h', '3hour', 'h3', '3hr'].includes(s)) return '3hour';
+    if (['4h', '4hour', 'h4', '4hr'].includes(s)) return '4hour';
+    if (['1w', '1week', 'weekly', 'w1'].includes(s)) return '1week';
+    if (['1mth', '1month', 'monthly'].includes(s)) return '1month';
+    if (['45m', '45min', 'm45'].includes(s)) return '45min';
+    if (['30m', '30min', 'm30'].includes(s)) return '30min';
+    if (['15m', '15min', 'm15'].includes(s)) return '15min';
+    if (['10m', '10min', 'm10'].includes(s)) return '10min';
+    if (['5m', '5min', 'm5'].includes(s)) return '5min';
+    if (/^\d+$/.test(s)) return `${s}min`;
+    return s;
 };
 
 export const normalizeSymbol = (sym) => {
