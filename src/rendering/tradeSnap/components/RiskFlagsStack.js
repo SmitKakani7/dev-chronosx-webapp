@@ -27,6 +27,8 @@ export default function RiskFlagsStack({ riskFlags, activeLang = 'en' }) {
                         : styles.riskInfoCard;
 
                     const iconColor = isDanger ? '#EF4444' : isWarning ? '#38BDF8' : '#18C98B';
+                    const rawMsg = typeof flag === 'object' ? (flag.message || flag.flag || '') : String(flag || '');
+                    const cleanMsg = rawMsg.replace(/^\[(INFO|WARNING|DANGER|ERROR|ALERT|CAUTION|NOTICE)\]\s*/i, '');
 
                     return (
                         <div key={index} className={`${styles.riskCard} ${cardClass}`}>
@@ -34,7 +36,7 @@ export default function RiskFlagsStack({ riskFlags, activeLang = 'en' }) {
                                 <ShieldAlertIcon size={16} />
                             </div>
                             <div className={styles.riskMessageText}>
-                                <strong>[{level.toUpperCase()}]</strong> {getTradeSnapText(flag.message || flag, activeLang)}
+                                {getTradeSnapText(cleanMsg, activeLang)}
                             </div>
                         </div>
                     );

@@ -23,6 +23,7 @@ import { WithdrawalsTab } from './components/WithdrawalsTab';
 import { ReferralsTab } from './components/ReferralsTab';
 import { OverviewTab } from './components/OverviewTab';
 import { useAffiliateWebSocket } from './hooks/useAffiliateWebSocket';
+import Loader from '@/components/loader';
 
 export default function AffiliatePage() {
     const { t } = useLanguage();
@@ -36,28 +37,10 @@ export default function AffiliatePage() {
     const [showWithdrawModal, setShowWithdrawModal] = useState(false);
     const [showQrModal, setShowQrModal] = useState(false);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     // Dashboard State
-    const [stats, setStats] = useState({
-        total_earned: 0,
-        withdrawable_balance: 0,
-        pending_lock_balance: 0,
-        pending_withdrawal: 0,
-        total_withdrawn: 0,
-        referral_count: 0,
-        total_referrals: 0,
-        qualified_referrals: 0,
-        active_traders: 0,
-        commission_eligible: false,
-        active_commission_rate: 0,
-        min_referrals_for_commission: 11,
-        referrals_needed: 11,
-        min_withdrawal_amount: 50.00,
-        referral_code: '',
-        referral_link: '',
-        next_slab: null,
-        slabs: []
-    });
+    const [stats, setStats] = useState(null);
 
     const [commissionHistory, setCommissionHistory] = useState([]);
     const [withdrawalsList, setWithdrawalsList] = useState([]);
@@ -85,20 +68,20 @@ export default function AffiliatePage() {
 
     // Compute active referral code and link dynamically
     const referralCode = useMemo(() => {
-        if (stats.referral_code) return stats.referral_code;
+        if (stats?.referral_code) return stats.referral_code;
         if (user?.referral_code) return user.referral_code;
         if (userId) return 'REF-' + String(userId).slice(0, 8).toUpperCase();
         return '';
-    }, [stats.referral_code, user?.referral_code, userId]);
+    }, [stats?.referral_code, user?.referral_code, userId]);
 
     const referralUrl = useMemo(() => {
-        if (stats.referral_link) return stats.referral_link;
+        if (stats?.referral_link) return stats.referral_link;
         if (!referralCode) return '';
         if (typeof window !== 'undefined') {
             return `${window.location.origin}/signup?ref=${referralCode}`;
         }
         return `https://chronosx.com/signup?ref=${referralCode}`;
-    }, [stats.referral_link, referralCode]);
+    }, [stats?.referral_link, referralCode]);
 
     const loadReferrals = useCallback(async (page = 1) => {
         try {
@@ -118,7 +101,10 @@ export default function AffiliatePage() {
         try {
             const res = await affiliateService.getDashboard();
             if (res?.data) {
-                setStats(prev => ({ ...prev, ...res.data }));
+                setStats(res.data);
+                setError(null);
+            } else if (res?.status === 'error') {
+                setError(res?.message || 'Failed to refresh dashboard');
             }
         } catch (e) {
             console.warn('Error refreshing dashboard:', e);
@@ -203,7 +189,10 @@ export default function AffiliatePage() {
 
                 if (isMounted) {
                     if (dashRes?.data) {
-                        setStats(prev => ({ ...prev, ...dashRes.data }));
+                        setStats(dashRes.data);
+                        setError(null);
+                    } else if (dashRes?.status === 'error') {
+                        setError(dashRes?.message || 'Failed to load affiliate dashboard');
                     }
                     if (commRes?.data) {
                         setCommissionHistory(commRes.data);
@@ -358,10 +347,32 @@ export default function AffiliatePage() {
         return isNaN(num) ? '0' : num.toLocaleString('en-US');
     };
 
-    const activeRate = stats?.commission_eligible ? Number(stats?.active_commission_rate || 10) : 0;
+    const activeRate = stats?.commission_eligible ? Number(stats?.active_commission_rate || 0) : 0;
     const totalSignups = Number(stats?.total_referrals ?? stats?.referral_count ?? 0);
     const qualifiedPaying = Number(stats?.qualified_referrals ?? stats?.active_traders ?? 0);
     const pendingWithdrawalVal = Number(stats?.pending_withdrawal ?? stats?.pending_lock_balance ?? 0);
+
+    if (loading) {
+        return (
+            <div className={styles.affiliateLoadingWrapper}>
+                <Loader centered size="lg" text={t('affiliate.loading', 'Loading Affiliate Program...')} />
+            </div>
+        );
+    }
+
+    if (error && !stats) {
+        return (
+            <div className={styles.affiliateLoadingWrapper}>
+                <div className={styles.affiliateErrorBox}>
+                    <h3>{t('affiliate.errorTitle', 'Unable to load affiliate data')}</h3>
+                    <p>{error}</p>
+                    <button type="button" onClick={refreshAll} className={styles.retryBtn}>
+                        {t('affiliate.retry', 'Retry')}
+                    </button>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className={styles.affiliatePage}>

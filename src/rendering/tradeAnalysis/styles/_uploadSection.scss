@@ -279,6 +279,81 @@
             }
         }
 
+        .sampleDemoBtn {
+            background: rgba(24, 201, 139, 0.12);
+            border: 1px solid rgba(24, 201, 139, 0.45);
+            color: #18C98B;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(8px);
+            transition: all 0.2s ease;
+
+            svg {
+                width: 16px;
+                height: 16px;
+                stroke: currentColor;
+            }
+
+            &:hover:not(:disabled) {
+                background: rgba(24, 201, 139, 0.22);
+                border-color: #18C98B;
+                color: #ffffff;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 18px rgba(24, 201, 139, 0.25);
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+    .sampleDownloadRow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: $textDim;
+
+        .sampleDivider {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .downloadSampleLink {
+            color: #18C98B;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: rgba(24, 201, 139, 0.08);
+            border: 1px solid rgba(24, 201, 139, 0.2);
+            transition: all 0.2s ease;
+
+            svg {
+                width: 13px;
+                height: 13px;
+                stroke: currentColor;
+            }
+
+            &:hover {
+                background: rgba(24, 201, 139, 0.18);
+                color: #34D399;
+                border-color: rgba(24, 201, 139, 0.4);
+                text-decoration: none;
+            }
+        }
     }
 
     .dragDropText {

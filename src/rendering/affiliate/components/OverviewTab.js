@@ -27,16 +27,13 @@ export function OverviewTab({
 }) {
     const isEligible = Boolean(stats?.commission_eligible);
     const qualified = Number(stats?.qualified_referrals ?? stats?.active_traders ?? 0);
-    const minTarget = Number(stats?.min_referrals_for_commission ?? 11);
-    const progressPercent = Math.min(100, Math.max(0, (qualified / minTarget) * 100));
+    const minTarget = Number(stats?.min_referrals_for_commission ?? 0);
+    const progressPercent = minTarget > 0 ? Math.min(100, Math.max(0, (qualified / minTarget) * 100)) : 100;
 
     // Commission rate is 0 until user is eligible
-    const activeRate = isEligible ? Number(stats?.active_commission_rate ?? 10) : 0;
+    const activeRate = isEligible ? Number(stats?.active_commission_rate ?? 0) : 0;
     const nextSlab = stats?.next_slab;
-    const slabs = Array.isArray(stats?.slabs) && stats.slabs.length > 0 ? stats.slabs : [
-        { min_referrals: 0, max_referrals: 29, rate: 10 },
-        { min_referrals: 30, max_referrals: null, rate: 20 }
-    ];
+    const slabs = Array.isArray(stats?.slabs) ? stats.slabs : [];
 
     return (
         <div className={styles.overviewGrid}>
@@ -80,7 +77,7 @@ export function OverviewTab({
                         </div>
                         <div className={styles.skeletonPulse} style={{ width: '85%', height: '12px', borderRadius: '4px', marginTop: '2px' }} />
                     </div>
-                ) : !isEligible ? (
+                ) : (!isEligible && minTarget > 0) ? (
                     <div className={styles.eligibilityBanner}>
                         <div className={styles.eligibilityTop}>
                             <span>
@@ -136,6 +133,12 @@ export function OverviewTab({
                                             </td>
                                         </tr>
                                     ))
+                                ) : slabs.length === 0 ? (
+                                    <tr>
+                                        <td colSpan={3} style={{ textAlign: 'center', color: '#94a3b8', padding: '18px 12px', fontSize: '13px' }}>
+                                            {t('affiliate.noSlabsAvailable', 'No commission tiers configured')}
+                                        </td>
+                                    </tr>
                                 ) : (
                                     slabs.map((slab, idx) => {
                                     const min = Number(slab.min_referrals ?? 0);

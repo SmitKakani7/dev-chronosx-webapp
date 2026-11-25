@@ -5,18 +5,23 @@
         display: grid;
         grid-template-columns: minmax(280px, 35%) 10px minmax(0, 1fr);
         gap: 0;
-        height: calc(100dvh - 112px);
+        height: 100%;
+        max-height: 100%;
         min-height: 0;
         position: relative;
+        overflow: hidden;
         transition: grid-template-columns 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
         &.chartClosed {
             grid-template-columns: 1fr;
-            height: calc(100dvh - 112px);
+            height: 100%;
+            max-height: 100%;
+            min-height: 0;
 
             @include respond-to('lg') {
-                height: calc(100dvh - 112px);
-                min-height: calc(100dvh - 112px);
+                height: 100%;
+                min-height: 0;
+                max-height: 100%;
             }
 
             .resizerSplitter,
@@ -43,14 +48,23 @@
             }
         }
 
-        @include respond-to('lg') {
+        @include respond-to('md') {
             display: flex;
-            flex-direction: column;
-            gap: 16px;
-            height: auto;
+            flex-direction: column-reverse;
+            gap: 14px;
+            height: calc(100dvh - 112px);
             min-height: 0;
-            overflow: visible;
-            touch-action: pan-y;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 20px;
+            box-sizing: border-box;
+
+            &.chartClosed {
+                display: block;
+                flex-direction: column;
+                overflow-y: visible;
+                padding-bottom: 0;
+            }
         }
     }
 
@@ -117,21 +131,23 @@
         border-radius: 14px;
 
         @include respond-to('lg') {
-            height: 520px;
-            min-height: 450px;
+            height: 100%;
+            min-height: 400px;
+            width: 100%;
+        }
+
+        @include respond-to('md') {
+            height: clamp(280px, 42vh, 420px);
+            min-height: 260px;
             flex-shrink: 0;
             width: 100%;
             touch-action: pan-y;
         }
 
-        @include respond-to('md') {
-            height: 480px;
-            min-height: 400px;
-        }
-
         @include respond-to('sm') {
-            height: 380px;
-            min-height: 320px;
+            height: clamp(240px, 38vh, 320px);
+            min-height: 220px;
+            border-radius: 10px;
         }
     }
 
@@ -312,10 +328,20 @@
         gap: 8px;
         flex-wrap: nowrap;
         z-index: 60;
-        overflow: visible;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
 
         &::-webkit-scrollbar {
             display: none;
+            width: 0;
+            height: 0;
+        }
+
+        @include respond-to('sm') {
+            padding: 0 8px;
+            gap: 6px;
         }
     }
 

@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { toast } from '@/components/toast';
 import { analyzeTradesReport, analyzeIndividualTrade, validateStatementFiles } from '@/lib/tradeAnalyzeApi';
 import { formatCurrency } from '@/icons/tradeAnalysisIcons';
+import { SAMPLE_REPORT_DATA, isSampleStatementFile } from '@/rendering/tradeAnalysis/utils/sampleReportData';
 
 const STORAGE_KEYS = {
     DATA: 'chronosx_trade_analysis_data',
@@ -65,6 +66,32 @@ export function useCreateTradeAnalysisStore() {
         const targetFiles = filesToAnalyze || files;
         if (!targetFiles || targetFiles.length === 0) {
             toast.error('Please select at least one trading statement file.');
+            return;
+        }
+
+        const firstFile = targetFiles[0];
+
+        // ── ZERO-API STATIC SAMPLE DEMO BYPASS ──
+        if (firstFile && isSampleStatementFile(firstFile.name)) {
+            setLoading(true);
+            setTimeout(() => {
+                setAnalysisData(SAMPLE_REPORT_DATA);
+                const meta = {
+                    name: firstFile.name || 'Demo Report.xlsx',
+                    size: firstFile.size || 52595,
+                    lastModified: firstFile.lastModified || Date.now()
+                };
+                setFileMeta(meta);
+
+                if (typeof window !== 'undefined') {
+                    try {
+                        localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(SAMPLE_REPORT_DATA));
+                        localStorage.setItem(STORAGE_KEYS.FILE_META, JSON.stringify(meta));
+                    } catch (saveErr) {}
+                }
+                setLoading(false);
+                toast.success('Sample statement analysis loaded (Zero API calls / 0 credits used)!');
+            }, 600);
             return;
         }
 
@@ -152,6 +179,28 @@ export function useCreateTradeAnalysisStore() {
         }
     }, []);
 
+    const handleLoadSampleDemo = useCallback(() => {
+        setLoading(true);
+        setTimeout(() => {
+            setAnalysisData(SAMPLE_REPORT_DATA);
+            const meta = {
+                name: 'Demo Report.xlsx',
+                size: 52595,
+                lastModified: Date.now()
+            };
+            setFileMeta(meta);
+
+            if (typeof window !== 'undefined') {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(SAMPLE_REPORT_DATA));
+                    localStorage.setItem(STORAGE_KEYS.FILE_META, JSON.stringify(meta));
+                } catch (saveErr) {}
+            }
+            setLoading(false);
+            toast.success('Demo statement report loaded (Zero API calls / 0 credits used)!');
+        }, 500);
+    }, []);
+
     const resetAnalysis = useCallback(() => {
         setAnalysisData(null);
         setFiles([]);
@@ -196,6 +245,7 @@ export function useCreateTradeAnalysisStore() {
         runAnalysis,
         handleFilesSelected,
         handleAnalyzeIndividualTrade,
+        handleLoadSampleDemo,
         resetAnalysis
     };
 }

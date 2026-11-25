@@ -726,6 +726,46 @@ $danger: #F87171;
         display: inline-block;
         vertical-align: middle;
     }
+    .affiliateLoadingWrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100dvh - 160px);
+        width: 100%;
+        padding: 40px 20px;
+        box-sizing: border-box;
+
+        .affiliateErrorBox {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+            max-width: 420px;
+            padding: 32px 24px;
+            border-radius: 16px;
+            background: #0C0E0D;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            h3 { font-size: 18px; color: #FFFFFF; margin: 0; }
+            p { font-size: 13px; color: rgba(255, 255, 255, 0.6); margin: 0; }
+
+            .retryBtn {
+                margin-top: 8px;
+                padding: 8px 20px;
+                border-radius: 8px;
+                background: #18C98B;
+                color: #000000;
+                font-weight: 700;
+                font-size: 13px;
+                border: none;
+                cursor: pointer;
+                transition: opacity 0.2s ease;
+                &:hover { opacity: 0.9; }
+            }
+        }
+    }
 }
 
 @keyframes affiliateShimmer {

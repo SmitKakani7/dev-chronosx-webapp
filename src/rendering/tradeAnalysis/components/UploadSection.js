@@ -6,6 +6,8 @@ import { useLanguage } from '@/context/LanguageContext';
 import {
     PdfIcon,
     UploadIcon,
+    DownloadIcon,
+    SparklesIcon,
     CheckIcon,
     HistoryIcon,
     LockIcon,
@@ -21,6 +23,7 @@ export default function UploadSection({
     handleDragLeave,
     handleDrop,
     handleFilesSelected,
+    handleLoadSampleDemo,
     loading
 }) {
     const { t } = useLanguage();
@@ -129,9 +132,36 @@ export default function UploadSection({
                             <UploadIcon />
                             <span>{loading ? t('tradeAnalysis.uploading', 'Processing Statement...') : t('tradeAnalysis.selectFilesBtn', 'Choose Statement File')}</span>
                         </button>
+
+                        <button
+                            type="button"
+                            className={styles.sampleDemoBtn}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                if (handleLoadSampleDemo) handleLoadSampleDemo();
+                            }}
+                            disabled={loading}
+                            title={t('tradeAnalysis.trySampleDemoTooltip', 'Instant preview using sample statement (0 credits, no API call)')}
+                        >
+                            <SparklesIcon />
+                            <span>{t('tradeAnalysis.trySampleDemo', 'Try Demo Report')}</span>
+                        </button>
                     </div>
 
-                    <span className={styles.dragDropText}>{t('tradeAnalysis.supportedFormats', 'Supported: MetaTrader 5, TradingView CSV, Binance, Bybit')}</span>
+                    <div className={styles.sampleDownloadRow}>
+                        <span className={styles.dragDropText}>{t('tradeAnalysis.supportedFormats', 'Supported: MetaTrader 5, TradingView CSV, Binance, Bybit')}</span>
+                        <span className={styles.sampleDivider}>•</span>
+                        <a
+                            href="/Sample/Demo Report.xlsx"
+                            download="Demo Report.xlsx"
+                            className={styles.downloadSampleLink}
+                            onClick={(e) => e.stopPropagation()}
+                            title={t('tradeAnalysis.downloadSampleTitle', 'Download sample MT5 statement file')}
+                        >
+                            <DownloadIcon />
+                            <span>{t('tradeAnalysis.downloadSampleText', 'Download Sample (.xlsx)')}</span>
+                        </a>
+                    </div>
 
                     <div className={styles.securityNotice}>
                         <LockIcon />

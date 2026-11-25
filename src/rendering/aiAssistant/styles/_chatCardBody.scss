@@ -2,35 +2,44 @@
     .chatSingleBody {
         display: flex;
         flex-direction: column;
-        height: calc(100dvh - 112px);
+        height: 100%;
+        max-height: 100%;
         min-height: 0;
         gap: 12px;
 
         .splitLayoutGrid.chartClosed & {
-            height: calc(100dvh - 112px);
-            min-height: calc(100dvh - 112px);
-            max-height: none;
+            height: 100%;
+            min-height: 0;
+            max-height: 100%;
+        }
+
+        .splitLayoutGrid:not(.chartClosed) & {
+            @include respond-to('md') {
+                height: auto;
+                min-height: 360px;
+                flex: 1 0 auto;
+            }
         }
 
         @include respond-to('lg') {
-            height: calc(100dvh - 112px);
-            min-height: 520px;
-            max-height: none;
+            height: 100%;
+            min-height: 0;
+            max-height: 100%;
             flex-shrink: 0;
             overscroll-behavior: contain;
             touch-action: pan-y;
         }
 
         @include respond-to('md') {
-            height: calc(100dvh - 100px);
-            min-height: 480px;
-            max-height: none;
+            height: 100%;
+            min-height: 0;
+            max-height: 100%;
         }
 
         @include respond-to('sm') {
-            height: calc(100dvh - 90px);
-            min-height: 440px;
-            max-height: none;
+            height: 100%;
+            min-height: 0;
+            max-height: 100%;
             gap: 10px;
         }
 
@@ -334,19 +343,36 @@
                 margin-left: auto;
                 margin-right: auto;
                 box-sizing: border-box;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+
+                &::-webkit-scrollbar {
+                    display: none;
+                    width: 0;
+                    height: 0;
+                }
 
                 &.chatBodyWelcome {
                     overflow-y: hidden;
+                    -webkit-overflow-scrolling: touch;
+                    overscroll-behavior-y: contain;
+                    padding-top: 0;
+                    padding-bottom: 0;
+                    justify-content: center;
                     scrollbar-width: none;
                     -ms-overflow-style: none;
-                    padding-top: 0;
-                    padding-bottom: 8px;
-                    justify-content: center;
 
                     &::-webkit-scrollbar {
                         display: none;
                         width: 0;
                         height: 0;
+                    }
+
+                    @media (max-height: 700px), (max-width: 880px) {
+                        overflow-y: auto;
+                        padding-top: 4px;
+                        padding-bottom: 12px;
+                        justify-content: flex-start;
                     }
                 }
 
@@ -357,41 +383,6 @@
                 @include respond-to('sm') {
                     padding: 12px 14px;
                     gap: 16px;
-                }
-
-                scrollbar-width: thin;
-                scrollbar-color: rgba(24, 201, 139, 0.25) transparent;
-
-                &::-webkit-scrollbar {
-                    width: 6px;
-                }
-
-                &::-webkit-scrollbar-track {
-                    background: transparent;
-                }
-
-                &::-webkit-scrollbar-thumb {
-                    background: rgba(24, 201, 139, 0.25);
-                    border-radius: 4px;
-                }
-
-                :global(html.light) &,
-                :global([data-theme='light']) &,
-                :global(.light) &,
-                :global(body.light-theme) & {
-                    scrollbar-color: #10B981 #F1F5F9;
-
-                    &::-webkit-scrollbar-track {
-                        background: #F1F5F9;
-                    }
-
-                    &::-webkit-scrollbar-thumb {
-                        background: #10B981;
-
-                        &:hover {
-                            background: #059669;
-                        }
-                    }
                 }
 
                 .welcomeContainer {
@@ -405,7 +396,7 @@
                     width: 100%;
                     margin: 0 auto;
                     min-height: 100%;
-                    transform: translateY(-24px);
+                    transform: translateY(-38px);
 
                     @include respond-to('tab') {
                         transform: none;
@@ -654,48 +645,6 @@
                                         width: 12px;
                                         height: 12px;
                                     }
-                                }
-                            }
-
-                            :global(html.dark) &:hover {
-                                background: linear-gradient(145deg, rgba(24, 26, 36, 0.95) 0%, rgba(14, 15, 22, 0.98) 100%);
-                                border-color: rgba(24, 201, 139, 0.7);
-                                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(24, 201, 139, 0.18), inset 0 1px 1px rgba(24, 201, 139, 0.2);
-                                transform: translateY(-2.5px);
-
-                                &::after {
-                                    left: 200%;
-                                }
-
-                                .cardIconWrapper {
-                                    background: linear-gradient(145deg, rgba(24, 201, 139, 0.25) 0%, rgba(24, 201, 139, 0.15) 100%);
-                                    border-color: #18C98B;
-                                    box-shadow: 0 0 20px rgba(24, 201, 139, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3);
-                                    color: #6EE7B7;
-                                    transform: scale(1.06);
-
-                                    svg {
-                                        color: #6EE7B7;
-                                        filter: drop-shadow(0 0 8px rgba(24, 201, 139, 0.8));
-                                        transform: scale(1.05);
-                                    }
-                                }
-
-                                .cardMainTitle {
-                                    color: #6EE7B7;
-                                    text-shadow: 0 0 12px rgba(24, 201, 139, 0.3);
-                                }
-
-                                .cardSubTitle {
-                                    color: rgba(255, 255, 255, 0.85);
-                                }
-
-                                .cardArrow {
-                                    background: rgba(24, 201, 139, 0.2);
-                                    border-color: #18C98B;
-                                    color: #6EE7B7;
-                                    box-shadow: 0 0 10px rgba(24, 201, 139, 0.3);
-                                    transform: translateX(3px);
                                 }
                             }
                         }

@@ -368,41 +368,9 @@ export const affiliateService = {
             return {
                 status: 'error',
                 message: err?.message || 'Failed to load affiliate dashboard',
-                data: {
-                    referral_code: '',
-                    referral_link: '',
-                    total_referrals: 0,
-                    qualified_referrals: 0,
-                    min_referrals_for_commission: 11,
-                    referrals_needed: 11,
-                    commission_eligible: false,
-                    active_commission_rate: 10,
-                    next_slab: null,
-                    slabs: [],
-                    min_withdrawal_amount: 50,
-                    balance: {
-                        total_earned: 0,
-                        withdrawable_balance: 0,
-                        pending_withdrawal: 0,
-                        total_withdrawn: 0
-                    },
-                    total_earned: 0,
-                    withdrawable_balance: 0,
-                    pending_lock_balance: 0,
-                    total_withdrawn: 0,
-                    referral_count: 0,
-                    active_traders: 0,
-                    current_tier: {
-                        level: 1,
-                        name: 'Tier 1 - Standard Partner',
-                        rate_percentage: 10,
-                        next_tier_name: 'Tier 2 - Pro Partner (20%)',
-                        next_tier_threshold: 30,
-                        progress_count: 0,
-                        min_withdrawal: 50.00
-                    }
-                }
+                data: null
             };
+        }
         }
     },
 

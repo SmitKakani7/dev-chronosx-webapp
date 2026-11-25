@@ -40,3 +40,8 @@
         }
     }
 }
+
+body:has([class*="aiAssistant"]),
+.children-wrapper:has([class*="aiAssistant"]) {
+    overflow-y: hidden !important;
+}

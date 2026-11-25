@@ -74,7 +74,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
 
     useEffect(() => {
         const checkMobile = () => {
-            setIsMobile(window.innerWidth <= 1200);
+            setIsMobile(window.innerWidth <= 1024);
         };
         checkMobile();
         window.addEventListener('resize', checkMobile);
@@ -539,8 +539,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                 ref={gridRef}
                 suppressHydrationWarning
                 className={`${styles.splitLayoutGrid} ${!showChart ? styles.chartClosed : ''} ${isDragging ? styles.isDraggingGrid : ''}`}
-                style={showChart && !isMobile && (typeof window === 'undefined' || window.innerWidth > 1200) ? {
-                    gridTemplateColumns: `minmax(380px, ${chatWidthPercent}%) 10px minmax(360px, 1fr)`,
+                style={showChart && !isMobile && (typeof window === 'undefined' || window.innerWidth > 1024) ? {
+                    gridTemplateColumns: `minmax(320px, ${chatWidthPercent}%) 10px minmax(360px, 1fr)`,
                     transition: isDragging ? 'none' : 'grid-template-columns 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
                 } : (!showChart ? { gridTemplateColumns: '1fr' } : undefined)}
             >

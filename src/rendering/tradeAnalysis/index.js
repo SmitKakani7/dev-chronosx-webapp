@@ -47,6 +47,7 @@ export default function TradeAnalysis() {
         setFilterSide,
         handleFilesSelected,
         handleAnalyzeIndividualTrade,
+        handleLoadSampleDemo,
         resetAnalysis
     } = useTradeAnalysisStore();
 
@@ -358,6 +359,7 @@ export default function TradeAnalysis() {
                             handleDragLeave={handleDragLeave}
                             handleDrop={handleDrop}
                             handleFilesSelected={handleFilesSelected}
+                            handleLoadSampleDemo={handleLoadSampleDemo}
                             loading={loading}
                         />
                     </motion.div>
