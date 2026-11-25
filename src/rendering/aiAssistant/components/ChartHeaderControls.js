@@ -103,7 +103,10 @@ export default function ChartHeaderControls({
                 justifyContent: 'space-between',
                 padding: '8px 14px',
                 background: isLight ? '#FFFFFF' : 'rgba(11, 14, 20, 0.95)',
-                borderBottom: isLight ? '1px solid #E2E8F0' : '1px solid rgba(255, 255, 255, 0.08)'
+                borderBottom: isLight ? '1px solid #E2E8F0' : '1px solid rgba(255, 255, 255, 0.08)',
+                position: 'relative',
+                zIndex: 100,
+                overflow: 'visible'
             }}
         >
             {/* Full-viewport transparent backdrop to reliably intercept clicks outside (including over the chart iframe) */}

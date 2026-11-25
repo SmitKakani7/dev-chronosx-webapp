@@ -50,13 +50,13 @@
 
         @include respond-to('md') {
             display: flex;
-            flex-direction: column-reverse;
-            gap: 14px;
-            height: calc(100dvh - 112px);
-            min-height: 0;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            padding-bottom: 20px;
+            flex-direction: column;
+            gap: 16px;
+            height: auto !important;
+            min-height: 100% !important;
+            max-height: none !important;
+            overflow: visible !important;
+            padding-bottom: 30px;
             box-sizing: border-box;
 
             &.chartClosed {
@@ -64,6 +64,29 @@
                 flex-direction: column;
                 overflow-y: visible;
                 padding-bottom: 0;
+            }
+
+            .resizerSplitter {
+                display: none !important;
+            }
+
+            .chatSingleBody {
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                min-height: auto !important;
+                flex: none !important;
+            }
+
+            .chartSingleBody {
+                display: flex !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 520px !important;
+                min-height: 520px !important;
+                flex: none !important;
+                border-radius: 12px;
+                overflow: visible !important;
             }
         }
     }
@@ -137,16 +160,16 @@
         }
 
         @include respond-to('md') {
-            height: clamp(280px, 42vh, 420px);
-            min-height: 260px;
+            height: 520px;
+            min-height: 520px;
             flex-shrink: 0;
             width: 100%;
             touch-action: pan-y;
         }
 
         @include respond-to('sm') {
-            height: clamp(240px, 38vh, 320px);
-            min-height: 220px;
+            height: 480px;
+            min-height: 480px;
             border-radius: 10px;
         }
     }
@@ -162,7 +185,7 @@
         background: #040605;
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 14px;
-        overflow: hidden;
+        overflow: visible;
         touch-action: pan-y;
         font-family: 'Inter', system-ui, sans-serif;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
@@ -309,7 +332,7 @@
     }
 
     .chartHeaderControls {
-        position: absolute;
+        position: relative;
         top: 0;
         left: 0;
         right: 0;
@@ -325,11 +348,11 @@
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px 14px 0 0;
         gap: 8px;
         flex-wrap: nowrap;
-        z-index: 60;
-        overflow-x: auto;
-        overflow-y: hidden;
+        z-index: 100;
+        overflow: visible !important;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
 

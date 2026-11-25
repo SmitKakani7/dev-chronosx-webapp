@@ -383,6 +383,16 @@ export function getStrategyExploreSuggestions(indicators = DEFAULT_INDICATOR_DEF
         suggestions.push('Build a MACD & RSI multi-timeframe strategy');
     }
 
+    // Popular archetype & keyword suggestions
+    suggestions.push('Donchian Breakout Model with multi-timeframe channel high/low');
+    suggestions.push('EMA 20/50 Trend Confluence with RSI volume filter');
+    suggestions.push('Bollinger Mean Reversion with standard deviation envelope');
+    suggestions.push('Liquidity Sweep & ICT Scalp with institutional order blocks');
+    suggestions.push('Trend Following breakout strategy with 200 EMA');
+    suggestions.push('Scalping strategy on 1-minute and 5-minute timeframes');
+    suggestions.push('Gold (XAU/USD) 15-minute scalping strategy');
+    suggestions.push('EUR/USD swing strategy with 1:2 risk to reward');
+
     return Array.from(new Set(suggestions));
 }
 

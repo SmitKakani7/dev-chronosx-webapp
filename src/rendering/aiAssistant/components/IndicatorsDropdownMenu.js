@@ -34,6 +34,7 @@ function IndicatorsDropdownMenuComponent({
         <div
             className={`${styles.dropdownMenuFloating} ${styles.rightAligned}`}
             data-lenis-prevent="true"
+            onClick={(e) => e.stopPropagation()}
             onWheel={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}
             style={{
@@ -43,7 +44,7 @@ function IndicatorsDropdownMenuComponent({
                 background: isLight ? '#FFFFFF' : '#121514',
                 border: isLight ? '1px solid #CBD5E1' : '1px solid rgba(255, 255, 255, 0.14)',
                 borderRadius: '10px',
-                zIndex: 110,
+                zIndex: 120,
                 boxShadow: isLight ? '0 14px 36px rgba(15, 23, 42, 0.16)' : '0 16px 40px rgba(0,0,0,0.7)',
                 display: 'flex',
                 flexDirection: 'column',

@@ -23,7 +23,6 @@ import { useStreamingText } from '../utils/streamingRenderer';
 import StrategyBacktestCard from './StrategyBacktestCard';
 import StrategySpecCard from './StrategySpecCard';
 import WhatToIncludePopup from './WhatToIncludePopup';
-import StudioStarterSuggestions from './StudioStarterSuggestions';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 import { StreamingAiBubble, CircuitStrategyDivider, DynamicThinkingLoader, InteractiveErrorBubble } from './StudioChatBubbles';
@@ -520,15 +519,6 @@ export default function StrategyCopilotChat({
                                     ))}
                                 </div>
                             </div>
-                        )}
-
-                        {/* Restored Suggestions (Archetype Cards & Quick Pills) */}
-                        {!isWhatToIncludeOpen && !isStrategyMenuOpen && (
-                            <StudioStarterSuggestions
-                                onSelectSuggestion={(prompt) => {
-                                    handleSend(prompt);
-                                }}
-                            />
                         )}
                     </div>
                 </div>

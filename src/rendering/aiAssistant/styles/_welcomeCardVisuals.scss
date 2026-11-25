@@ -5,6 +5,15 @@
     height: calc(100dvh - 96px) !important;
     max-height: calc(100dvh - 96px) !important;
 
+    @include respond-to('md') {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        height: auto !important;
+        min-height: calc(100dvh - 96px) !important;
+        max-height: none !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
     &.isDark,
     &:not(.isLight) {
         &::before {
