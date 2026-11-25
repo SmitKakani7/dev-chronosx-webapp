@@ -371,7 +371,6 @@ export const affiliateService = {
                 data: null
             };
         }
-        }
     },
 
     /**
