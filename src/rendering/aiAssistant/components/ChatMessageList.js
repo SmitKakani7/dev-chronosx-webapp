@@ -50,7 +50,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
     handleOptionClick,
     handleFollowUpClick,
     handleRetryMessage,
-    showChart = false,
+    showChart = true,
     inputBar = null
 }) {
     const [selectedModalError, setSelectedModalError] = React.useState(null);

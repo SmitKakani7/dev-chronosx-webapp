@@ -72,10 +72,17 @@ export default function BackToTop() {
         const childrenWrapper = document.querySelector('.children-wrapper');
         const childrenScrollTop = childrenWrapper ? childrenWrapper.scrollTop : 0;
         const windowScrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-        const scrollTop = Math.max(windowScrollTop, childrenScrollTop);
+        const rightPanel = document.querySelector('[class*="rightPanelContentArea"]');
+        const rightPanelScrollTop = rightPanel ? rightPanel.scrollTop : 0;
 
-        const scrollHeight = (document.documentElement.scrollHeight - document.documentElement.clientHeight) ||
+        const scrollTop = Math.max(windowScrollTop, childrenScrollTop, rightPanelScrollTop);
+
+        let scrollHeight = (document.documentElement.scrollHeight - document.documentElement.clientHeight) ||
             (childrenWrapper ? childrenWrapper.scrollHeight - childrenWrapper.clientHeight : 0);
+
+        if (rightPanel && rightPanelScrollTop > 0) {
+            scrollHeight = Math.max(scrollHeight, rightPanel.scrollHeight - rightPanel.clientHeight);
+        }
 
         if (scrollHeight > 0 && circleRef.current) {
             const progress = Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100));
@@ -100,16 +107,16 @@ export default function BackToTop() {
         };
 
         handleScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        document.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+        document.addEventListener('scroll', onScroll, { capture: true, passive: true });
         const childrenWrapper = document.querySelector('.children-wrapper');
         if (childrenWrapper) {
             childrenWrapper.addEventListener('scroll', onScroll, { passive: true });
         }
 
         return () => {
-            window.removeEventListener('scroll', onScroll);
-            document.removeEventListener('scroll', onScroll);
+            window.removeEventListener('scroll', onScroll, { capture: true });
+            document.removeEventListener('scroll', onScroll, { capture: true });
             if (childrenWrapper) {
                 childrenWrapper.removeEventListener('scroll', onScroll);
             }
@@ -169,6 +176,15 @@ export default function BackToTop() {
                 childrenWrapper.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
             } catch (_) {
                 childrenWrapper.scrollTop = 0;
+            }
+        }
+
+        const rightPanel = document.querySelector('[class*="rightPanelContentArea"]');
+        if (rightPanel && rightPanel.scrollTop > 0) {
+            try {
+                rightPanel.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+            } catch (_) {
+                rightPanel.scrollTop = 0;
             }
         }
     };

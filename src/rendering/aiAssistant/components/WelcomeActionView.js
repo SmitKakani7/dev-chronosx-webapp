@@ -17,7 +17,7 @@ export default function WelcomeActionView({
     handleGenerateFromImageClick,
     handleUploadDeviceClick,
     handleMacroNewsClick,
-    showChart = false,
+    showChart = true,
     inputBar = null
 }) {
     const [showImageChoice, setShowImageChoice] = useState(false);

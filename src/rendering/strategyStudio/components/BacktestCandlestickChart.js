@@ -317,80 +317,6 @@ export default function BacktestCandlestickChart({
         }
     };
 
-    // Zoom button controls
-    const handleZoomIn = useCallback(() => {
-        const data = candleDataRef.current;
-        if (!data || data.length === 0) return;
-        const total = data.length;
-        const cur = rangeRef.current;
-        const curLen = cur.end - cur.start;
-        const newLen = Math.max(12, Math.round(curLen * 0.75));
-        const mid = (cur.start + cur.end) / 2;
-        let newStart = Math.max(0, Math.round(mid - newLen / 2));
-        let newEnd = newStart + newLen;
-        if (newEnd > total) {
-            newEnd = total;
-            newStart = Math.max(0, newEnd - newLen);
-        }
-        const next = { start: newStart, end: newEnd };
-        rangeRef.current = next;
-        setRange(next);
-    }, []);
-
-    const handleZoomOut = useCallback(() => {
-        const data = candleDataRef.current;
-        if (!data || data.length === 0) return;
-        const total = data.length;
-        const cur = rangeRef.current;
-        const curLen = cur.end - cur.start;
-        const newLen = Math.min(total, Math.round(curLen * 1.35));
-        const mid = (cur.start + cur.end) / 2;
-        let newStart = Math.max(0, Math.round(mid - newLen / 2));
-        let newEnd = newStart + newLen;
-        if (newStart < 0) {
-            newStart = 0;
-            newEnd = Math.min(total, newStart + newLen);
-        }
-        if (newEnd > total) {
-            newEnd = total;
-            newStart = Math.max(0, newEnd - newLen);
-        }
-        const next = { start: newStart, end: newEnd };
-        rangeRef.current = next;
-        setRange(next);
-    }, []);
-
-    const handleResetZoom = useCallback(() => {
-        const data = candleDataRef.current;
-        if (!data || data.length === 0) return;
-        const total = data.length;
-        const next = {
-            start: 0,
-            end: total
-        };
-        rangeRef.current = next;
-        setRange(next);
-    }, []);
-
-    const setBarWindow = useCallback((count) => {
-        const data = candleDataRef.current;
-        if (!data || data.length === 0) return;
-        const total = data.length;
-        if (count === 'all') {
-            const next = { start: 0, end: total };
-            rangeRef.current = next;
-            setRange(next);
-            return;
-        }
-        const len = Math.min(total, parseInt(count, 10) || 60);
-        const next = {
-            start: Math.max(0, total - len),
-            end: total
-        };
-        rangeRef.current = next;
-        setRange(next);
-    }, []);
-
     const intervalMs = useMemo(() => {
         const intvClean = (interval || '').toLowerCase().trim();
         if (intvClean === '1min' || intvClean === '1m') return 60 * 1000;
@@ -413,19 +339,6 @@ export default function BacktestCandlestickChart({
     const tradeCandleMap = useMemo(() => {
         return buildTradeCandleMap(renderedCandles, parsedTrips, effectiveIntervalMs);
     }, [renderedCandles, parsedTrips, effectiveIntervalMs]);
-
-    // Filter trades in the active visible window (used for dynamic trade counter)
-    const visibleTrips = useMemo(() => {
-        if (!visibleCandles || visibleCandles.length === 0 || !parsedTrips || parsedTrips.length === 0) {
-            return [];
-        }
-        const firstVisibleTs = visibleCandles[0].ts - intervalMs;
-        const lastVisibleTs = visibleCandles[visibleCandles.length - 1].ts + intervalMs;
-        return parsedTrips.filter(t => 
-            (t.entryTs && t.entryTs >= firstVisibleTs && t.entryTs <= lastVisibleTs) ||
-            (t.exitTs && t.exitTs >= firstVisibleTs && t.exitTs <= lastVisibleTs)
-        );
-    }, [visibleCandles, parsedTrips, intervalMs]);
 
     // Build Annotations with strict safety cap (max 60 markers to guarantee 60fps & prevent browser freezing)
     const annotations = useMemo(() => {
@@ -612,18 +525,6 @@ export default function BacktestCandlestickChart({
     const nominalValue = positionUnits * (isGold ? lastPrice : 1);
     const leverage = ((nominalValue) / (Number(capital) || 10000)).toFixed(2);
 
-    // Dynamic window presets tailored to dataset size
-    const windowPresets = useMemo(() => {
-        if (!candleData || candleData.length <= 40) return [];
-        const total = candleData.length;
-        if (total <= 100) return ['30', '60', 'all'];
-        if (total <= 250) return ['60', '150', 'all'];
-        return ['60', '150', '300', 'all'];
-    }, [candleData]);
-
-    const totalTradesCount = parsedTrips ? parsedTrips.length : (Array.isArray(roundTrips) ? roundTrips.length : 0);
-    const visibleTripsCount = visibleTrips ? visibleTrips.length : 0;
-    const isAllVisible = !candleData || candleData.length === 0 || visibleCandles.length >= candleData.length;
 
     return (
         <div className={styles.candlestickChartCard}>
@@ -667,80 +568,6 @@ export default function BacktestCandlestickChart({
                     <div className={styles.liveIndicatorPulse} />
                     <h3>Market Data & Executions</h3>
                     <span className={styles.chartSubBadge}>Candlestick Chart with Entry/Exit Markers</span>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginLeft: 'auto' }}>
-
-                    {/* Window presets */}
-                    {windowPresets.length > 0 && (
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', background: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)', borderRadius: '6px', padding: '2px 4px' }}>
-                            {windowPresets.map((opt) => {
-                                const isAll = opt === 'all';
-                                const optVal = isAll ? (candleData ? candleData.length : 0) : parseInt(opt, 10);
-                                const isCurActive = isAll
-                                    ? isAllVisible
-                                    : Math.abs(visibleCandles.length - optVal) <= 3;
-                                return (
-                                    <button
-                                        key={opt}
-                                        type="button"
-                                        onClick={() => setBarWindow(opt)}
-                                        style={{
-                                            background: isCurActive ? (isDark ? 'rgba(16, 185, 129, 0.25)' : 'rgba(16, 185, 129, 0.15)') : 'transparent',
-                                            color: isCurActive ? '#10B981' : (isDark ? '#94A3B8' : '#64748B'),
-                                            border: isCurActive ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid transparent',
-                                            borderRadius: '4px',
-                                            padding: '2px 6px',
-                                            fontSize: '10.5px',
-                                            fontWeight: isCurActive ? 700 : 600,
-                                            cursor: 'pointer',
-                                            transition: 'all 0.15s ease'
-                                        }}
-                                    >
-                                        {opt === 'all' ? 'All' : `${opt}b`}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    )}
-
-                    {/* Interactive Zoom & Pan Controls */}
-                    <div className={styles.chartZoomControls}>
-                        <span className={styles.zoomLevelBadge} title="Trades and Candlesticks in Visible View">
-                            {totalTradesCount > 0
-                                ? (isAllVisible
-                                    ? `${totalTradesCount} Trades • All (${visibleCandles.length} bars)`
-                                    : `${visibleTripsCount} of ${totalTradesCount} Trades • ${visibleCandles.length} bars`)
-                                : `${visibleCandles.length} bars`}
-                        </span>
-                        <button
-                            type="button"
-                            className={styles.chartZoomBtn}
-                            onClick={handleZoomIn}
-                            title="Zoom In (Scroll Up)"
-                            aria-label="Zoom in"
-                        >
-                            +
-                        </button>
-                        <button
-                            type="button"
-                            className={styles.chartZoomBtn}
-                            onClick={handleZoomOut}
-                            title="Zoom Out (Scroll Down)"
-                            aria-label="Zoom out"
-                        >
-                            &minus;
-                        </button>
-                        <button
-                            type="button"
-                            className={styles.chartZoomBtn}
-                            onClick={handleResetZoom}
-                            title="Reset Zoom to All Trades"
-                            aria-label="Reset zoom"
-                        >
-                            &#x21BA;
-                        </button>
-                    </div>
                 </div>
             </div>
 

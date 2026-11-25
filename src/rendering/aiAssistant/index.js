@@ -68,7 +68,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         handleConfirmDelete
     } = useAiAssistantStore();
 
-    const [showChart, setShowChart] = useState(false);
+    const [showChart, setShowChart] = useState(true);
     const [isDragging, setIsDragging] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
 
