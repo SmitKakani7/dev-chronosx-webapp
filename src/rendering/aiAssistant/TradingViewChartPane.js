@@ -504,7 +504,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
     const downloadChartImage = async () => {
         const snap = await captureRealChartSnapshot();
         if (snap) {
-            const brand = (typeof document !== 'undefined' && document.title.includes('TraderMaster')) ? 'tradermaster' : 'chronosx';
+            const brand = 'chronosx';
             const link = document.createElement('a');
             link.download = `${brand}_${activeSymbolClean}_${currentTimeframe}.png`;
             link.href = snap;

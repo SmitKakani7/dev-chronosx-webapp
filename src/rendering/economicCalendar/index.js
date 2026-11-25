@@ -110,7 +110,7 @@ export default function EconomicCalendar() {
       />
 
       <div className={styles.widgetCard}>
-        {/* TraderMaster Branded Macro Event Calendar Loader */}
+        {/* ChronosX Branded Macro Event Calendar Loader */}
         <div
           className={`${styles.calendarLoaderOverlay} ${isLight ? styles.loaderLight : ''} ${!isLoading ? styles.loaderHidden : ''}`}
           aria-hidden={!isLoading}
