@@ -54,6 +54,8 @@ export function useBrokerCredits({
 
     const submittingRef = useRef(false);
     const mountedRef = useRef(true);
+    const loadingStatusRef = useRef(false);
+    const lastStatusTimeRef = useRef(0);
 
     useEffect(() => {
         mountedRef.current = true;
@@ -91,6 +93,12 @@ export function useBrokerCredits({
             if (mountedRef.current) setLoading(false);
             return null;
         }
+        const now = Date.now();
+        if (loadingStatusRef.current || (now - lastStatusTimeRef.current < 3000)) {
+            return null;
+        }
+        loadingStatusRef.current = true;
+        lastStatusTimeRef.current = now;
         if (!silent && mountedRef.current) setLoading(true);
         try {
             const data = await brokerCreditsApi.getStatus(brokerName);
@@ -109,6 +117,7 @@ export function useBrokerCredits({
             }
             return null;
         } finally {
+            loadingStatusRef.current = false;
             if (!silent && mountedRef.current) setLoading(false);
         }
     }, [enabled, brokerName, isApi, applyStatus]);

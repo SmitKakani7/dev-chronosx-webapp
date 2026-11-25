@@ -96,6 +96,8 @@ const Topbar = ({ onMenuClick }) => {
   const [isCreditsMenuOpen, setIsCreditsMenuOpen] = useState(false);
   const [availableBrokers, setAvailableBrokers] = useState([]);
   const creditsMenuRef = useRef(null);
+  const loadingBrokerStatusRef = useRef(false);
+  const lastBrokerStatusTimeRef = useRef(0);
 
   useEffect(() => {
     let isMounted = true;
@@ -150,6 +152,10 @@ const Topbar = ({ onMenuClick }) => {
   }, [pathname]);
 
   const loadBrokerStatus = async () => {
+    const now = Date.now();
+    if (loadingBrokerStatusRef.current || (now - lastBrokerStatusTimeRef.current < 4000)) return;
+    loadingBrokerStatusRef.current = true;
+    lastBrokerStatusTimeRef.current = now;
     try {
       const [s, list] = await Promise.all([
         fetchBrokerCreditSettings().catch(() => null),
@@ -171,6 +177,8 @@ const Topbar = ({ onMenuClick }) => {
       }
     } catch (_) {
       // Silently ignore if broker status isn't available
+    } finally {
+      loadingBrokerStatusRef.current = false;
     }
   };
 
@@ -327,7 +335,6 @@ const Topbar = ({ onMenuClick }) => {
 
   useEffect(() => {
     const onCreditsUpdated = (e) => {
-      loadBrokerStatus();
       const next = e?.detail?.available_credits;
       if (next !== undefined && next !== null) {
         setCredits(next);
