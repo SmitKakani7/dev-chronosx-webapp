@@ -41,7 +41,9 @@
     }
 }
 
-body:has([class*="aiAssistant"]),
-.children-wrapper:has([class*="aiAssistant"]) {
-    overflow-y: hidden !important;
+@media (min-width: 1025px) {
+    body:has([class*="aiAssistant"]),
+    .children-wrapper:has([class*="aiAssistant"]) {
+        overflow-y: hidden !important;
+    }
 }

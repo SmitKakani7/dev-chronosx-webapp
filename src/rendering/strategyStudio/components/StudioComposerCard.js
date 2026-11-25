@@ -28,7 +28,6 @@ export default function StudioComposerCard({
     const textareaRef = useRef(null);
     const baseInputRef = useRef('');
     const [isExpanded, setIsExpanded] = useState(() => Boolean(input && input.trim()));
-    const [textareaHeight, setTextareaHeight] = useState(44);
 
     const hasText = Boolean(input && input.trim());
 
@@ -46,11 +45,6 @@ export default function StudioComposerCard({
             setInput(nextText);
             if (textareaRef?.current) {
                 textareaRef.current.value = nextText;
-                textareaRef.current.style.height = 'auto';
-                const scrollH = textareaRef.current.scrollHeight;
-                const newHeight = Math.min(Math.max(scrollH, 44), 115);
-                textareaRef.current.style.height = `${newHeight}px`;
-                setTextareaHeight(newHeight);
             }
         }
     });
@@ -79,10 +73,6 @@ export default function StudioComposerCard({
         if (isListening) stopListening();
         onSend(input);
         setIsExpanded(false);
-        setTextareaHeight(44);
-        if (textareaRef.current) {
-            textareaRef.current.style.height = '44px';
-        }
     };
 
     const handleMainActionClick = (e) => {
@@ -142,17 +132,6 @@ export default function StudioComposerCard({
         };
     }, [input, isListening]);
 
-    // Auto-grow textarea up to 115px
-    useEffect(() => {
-        if (textareaRef?.current) {
-            textareaRef.current.style.height = 'auto';
-            const scrollH = textareaRef.current.scrollHeight;
-            const newHeight = Math.min(Math.max(scrollH, 44), 115);
-            textareaRef.current.style.height = `${newHeight}px`;
-            setTextareaHeight(newHeight);
-        }
-    }, [input]);
-
     const handleInternalKeyDown = (e) => {
         if (onKeyDown) {
             onKeyDown(e);
@@ -165,8 +144,8 @@ export default function StudioComposerCard({
         }
     };
 
-    // Height calculations: Collapsed is 58px (exact Tradezee spec), Expanded is 142px (or auto-scales)
-    const cardHeight = isExpanded ? Math.max(142, textareaHeight + 66) : 58;
+    // Height calculation: Collapsed is 58px, Expanded is fixed 142px (one-time increase, stable while typing)
+    const cardHeight = isExpanded ? 142 : 58;
 
     const composerClass = [
         styles.composerCard,
@@ -234,31 +213,6 @@ export default function StudioComposerCard({
                     }}
                     onKeyDown={handleInternalKeyDown}
                 />
-
-                {/* ── As-you-type Suggestions Dropdown ── */}
-                {showTypedSuggestions && isExpanded && (
-                    <div className={dropdownClass}>
-                        {typedSuggestions.map((sug, i) => (
-                            <button
-                                key={i}
-                                type="button"
-                                className={`${styles.typedSuggestionItem} ${i === activeSuggestionIndex ? styles.typedSuggestionActive : ''}`}
-                                onMouseEnter={() => setActiveSuggestionIndex && setActiveSuggestionIndex(i)}
-                                onClick={() => {
-                                    setInput(sug.slice(0, 500));
-                                    if (setActiveSuggestionIndex) setActiveSuggestionIndex(0);
-                                    if (textareaRef.current) textareaRef.current.focus();
-                                }}
-                            >
-                                <div className={styles.suggestionIconWrap}>
-                                    <SparklesMiniIcon size={14} color="currentColor" />
-                                </div>
-                                <span className={styles.suggestionText}>{sug}</span>
-                                <span className={styles.suggestionHintBadge}>Tab</span>
-                            </button>
-                        ))}
-                    </div>
-                )}
 
                 {/* ── 3. BOTTOM CONTROLS ROW (Tradezee blur-sm translate-y-2 entrance) ── */}
                 <div
@@ -374,6 +328,31 @@ export default function StudioComposerCard({
                     </span>
                 </button>
             </div>
+
+            {/* ── As-you-type Suggestions Dropdown (placed outside composerCard so overflow: hidden doesn't clip it) ── */}
+            {showTypedSuggestions && isExpanded && (
+                <div className={dropdownClass}>
+                    {typedSuggestions.map((sug, i) => (
+                        <button
+                            key={i}
+                            type="button"
+                            className={`${styles.typedSuggestionItem} ${i === activeSuggestionIndex ? styles.typedSuggestionActive : ''}`}
+                            onMouseEnter={() => setActiveSuggestionIndex && setActiveSuggestionIndex(i)}
+                            onClick={() => {
+                                setInput(sug.slice(0, 500));
+                                if (setActiveSuggestionIndex) setActiveSuggestionIndex(0);
+                                if (textareaRef.current) textareaRef.current.focus();
+                            }}
+                        >
+                            <div className={styles.suggestionIconWrap}>
+                                <SparklesMiniIcon size={14} color="currentColor" />
+                            </div>
+                            <span className={styles.suggestionText}>{sug}</span>
+                            <span className={styles.suggestionHintBadge}>Tab</span>
+                        </button>
+                    ))}
+                </div>
+            )}
         </div>
     );
 }
