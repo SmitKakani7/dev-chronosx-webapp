@@ -129,17 +129,12 @@ export default function WelcomeActionView({
                                 </div>
                                 <div className={styles.cardAuroraArt} aria-hidden="true">
                                     <svg width="115" height="65" viewBox="0 0 115 65" fill="none">
-                                        <path d="M28 14l1.2 2.4L32 17.6l-2.8 1.2L28 21.2l-1.2-2.4L24 17.6l2.8-1.2z" fill="#FFFFFF" opacity="0.8"/>
-                                        <path d="M60 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#FFFFFF" opacity="0.65"/>
-                                        <path d="M45 26l0.8 1.6 1.6 0.8-1.6 0.8-0.8 1.6-0.8-1.6-1.6-0.8 1.6-0.8z" fill="#FFFFFF" opacity="0.55"/>
-                                        <line x1="72" y1="22" x2="72" y2="54" stroke="#00FFA3" strokeWidth="1.5" strokeOpacity="0.45"/>
-                                        <rect x="69.5" y="28" width="5" height="18" rx="1.5" fill="#00FFA3" fillOpacity="0.55"/>
-                                        <line x1="82" y1="16" x2="82" y2="50" stroke="#00FFA3" strokeWidth="1.5" strokeOpacity="0.6"/>
-                                        <rect x="79.5" y="20" width="5" height="22" rx="1.5" fill="#00FFA3" fillOpacity="0.75"/>
-                                        <line x1="92" y1="10" x2="92" y2="44" stroke="#00FFA3" strokeWidth="1.5" strokeOpacity="0.75"/>
-                                        <rect x="89.5" y="14" width="5" height="22" rx="1.5" fill="#00FFA3" fillOpacity="0.9"/>
-                                        <line x1="102" y1="6" x2="102" y2="40" stroke="#00FFA3" strokeWidth="1.5" strokeOpacity="0.85"/>
-                                        <rect x="99.5" y="10" width="5" height="22" rx="1.5" fill="#00FFA3" fillOpacity="1"/>
+                                        <path d="M28 14l1.2 2.4L32 17.6l-2.8 1.2L28 21.2l-1.2-2.4L24 17.6l2.8-1.2z" fill="#FFFFFF" opacity="0.85"/>
+                                        <path d="M60 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#FFFFFF" opacity="0.7"/>
+                                        <path d="M45 26l0.8 1.6 1.6 0.8-1.6 0.8-0.8 1.6-0.8-1.6-1.6-0.8 1.6-0.8z" fill="#FFFFFF" opacity="0.6"/>
+                                        <path d="M78 18l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#FFFFFF" opacity="0.75"/>
+                                        <path d="M96 12l1.2 2.4 2.8 1.2-2.8 1.2-1.2 2.4-1.2-2.4-2.8-1.2 2.8-1.2z" fill="#FFFFFF" opacity="0.85"/>
+                                        <path d="M104 28l0.8 1.6 1.6 0.8-1.6 0.8-0.8 1.6-0.8-1.6-1.6-0.8 1.6-0.8z" fill="#FFFFFF" opacity="0.6"/>
                                     </svg>
                                 </div>
                             </div>
