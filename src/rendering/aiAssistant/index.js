@@ -66,6 +66,11 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         clearAnalysisModes,
         selectedTerm,
         setSelectedTerm,
+        chatMode,
+        setChatMode,
+        deepResearchEngine,
+        setDeepResearchEngine,
+        analysisOptions,
         chatWidthPercent,
         setChatWidthPercent,
         handleCreateNew,
@@ -584,6 +589,11 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
             handleGenerateFromImageClick={handleGenerateFromImageClick}
             handleDeepAnalysisClick={handleDeepAnalysisClick}
             handleMacroNewsClick={handleMacroNewsClick}
+            chatMode={chatMode}
+            setChatMode={setChatMode}
+            deepResearchEngine={deepResearchEngine}
+            setDeepResearchEngine={setDeepResearchEngine}
+            analysisOptions={analysisOptions}
             isDark={isDark}
             t={t}
         />

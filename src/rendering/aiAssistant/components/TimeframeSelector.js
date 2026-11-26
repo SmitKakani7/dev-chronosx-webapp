@@ -9,10 +9,13 @@ export const TIMEFRAMES = ['1m', '5m', '15m', '1h', '4h', '1d'];
 export default function TimeframeSelector({
     selected = '15m',
     onSelect,
-    disabled = false
+    disabled = false,
+    options = TIMEFRAMES
 }) {
     const [open, setOpen] = useState(false);
     const dropdownRef = useRef(null);
+
+    const list = Array.isArray(options) && options.length > 0 ? options : TIMEFRAMES;
 
     useEffect(() => {
         const handleOutsideClick = (e) => {
@@ -48,7 +51,7 @@ export default function TimeframeSelector({
 
             {open && (
                 <div className={styles.timeframeDropdownMenu}>
-                    {TIMEFRAMES.map((tf) => {
+                    {list.map((tf) => {
                         const isCurrent = (selected || '').toLowerCase() === tf.toLowerCase();
                         return (
                             <button

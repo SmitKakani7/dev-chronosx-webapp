@@ -11,6 +11,9 @@ import { SparklesMiniIcon } from '@/rendering/strategyStudio/components/StudioIc
 import { getStrategyExploreSuggestions } from '@/lib/indicatorsData';
 import TimeframeSelector from './TimeframeSelector';
 import TermSelector from './TermSelector';
+import DeepResearchEngineControls from './DeepResearchEngineControls';
+import { CHAT_MODES, DEEP_RESEARCH_ENGINES, DR_TIMEFRAMES, DR_DEFAULT_INSTRUMENTS, ANALYSIS_PERIODS } from '../types/chatContracts';
+import { toast } from '@/components/toast';
 import { useSpeechToText } from '../hooks/useSpeechToText';
 import styles from '../aiAssistant.module.scss';
 
@@ -48,6 +51,11 @@ export default function ChatInputBar({
     handleGenerateFromImageClick,
     handleDeepAnalysisClick,
     handleMacroNewsClick,
+    chatMode = CHAT_MODES.NORMAL,
+    setChatMode,
+    deepResearchEngine = DEEP_RESEARCH_ENGINES.TECHNICAL,
+    setDeepResearchEngine,
+    analysisOptions,
     isDark,
     t
 }) {
@@ -55,6 +63,8 @@ export default function ChatInputBar({
     const [isInputFocused, setIsInputFocused] = useState(false);
     const [isDismissed, setIsDismissed] = useState(false);
     const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(0);
+
+    const isDr = chatMode === CHAT_MODES.DEEP_RESEARCH;
 
     const modes = useMemo(() => {
         if (Array.isArray(activeAnalysisModes) && activeAnalysisModes.length > 0) {
@@ -67,8 +77,12 @@ export default function ChatInputBar({
     const isFundamental = modes.includes('news') || modes.includes('fundamental');
 
     const showPairDropdown = true;
-    const showTimeframeDropdown = !isFundamental;
-    const showTermSelector = isFundamental;
+    const showTimeframeDropdown = isDr
+        ? deepResearchEngine === DEEP_RESEARCH_ENGINES.TECHNICAL
+        : !isFundamental;
+    const showTermSelector = isDr
+        ? (deepResearchEngine === DEEP_RESEARCH_ENGINES.FUNDAMENTAL || deepResearchEngine === DEEP_RESEARCH_ENGINES.MACRO)
+        : isFundamental;
 
     const pairLabel = selectedPair || 'Gold';
 
@@ -164,6 +178,24 @@ export default function ChatInputBar({
             onDrop={handleDrop}
             onDragOver={(e) => e.preventDefault()}
         >
+            {/* Mode Switcher & Deep Research Engine Controls */}
+            {setChatMode && (
+                <DeepResearchEngineControls
+                    chatMode={chatMode}
+                    setChatMode={setChatMode}
+                    deepResearchEngine={deepResearchEngine}
+                    setDeepResearchEngine={setDeepResearchEngine}
+                    selectedPair={selectedPair}
+                    setSelectedPair={setSelectedPair}
+                    selectedTerm={selectedTerm}
+                    setSelectedTerm={setSelectedTerm}
+                    selectedTimeframe={selectedTimeframe}
+                    setSelectedTimeframe={setSelectedTimeframe}
+                    analysisOptions={analysisOptions}
+                    disabled={pendingRequest}
+                    t={t}
+                />
+            )}
             {/* As-you-type Suggestions Dropdown */}
             {showTypedSuggestions && (
                 <div className={`${styles.typedSuggestionDropdown} ${styles.typedSuggestionDropdownAbove}`}>
@@ -281,11 +313,16 @@ export default function ChatInputBar({
                             <div className={styles.attachFloatingMenu}>
                                 <button
                                     type="button"
-                                    className={styles.attachMenuItem}
+                                    className={`${styles.attachMenuItem} ${isDr ? styles.disabledMenuItem : ''}`}
                                     onClick={() => {
+                                        if (isDr) {
+                                            toast.info(t('aiAssistant.imageGatedInDr', 'Chart image upload is available in Normal Chat'));
+                                            return;
+                                        }
                                         setAttachDropdownOpen(false);
                                         fileInputRef.current?.click();
                                     }}
+                                    title={isDr ? t('aiAssistant.imageGatedInDr', 'Chart image upload is available in Normal Chat') : t('aiAssistant.uploadFiles', 'Upload files')}
                                 >
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
@@ -294,11 +331,16 @@ export default function ChatInputBar({
                                 </button>
                                 <button
                                     type="button"
-                                    className={`${styles.attachMenuItem} ${modes.includes('image') ? styles.attachMenuItemActive : ''}`}
+                                    className={`${styles.attachMenuItem} ${modes.includes('image') ? styles.attachMenuItemActive : ''} ${isDr ? styles.disabledMenuItem : ''}`}
                                     onClick={() => {
+                                        if (isDr) {
+                                            toast.info(t('aiAssistant.imageGatedInDr', 'Chart image upload is available in Normal Chat'));
+                                            return;
+                                        }
                                         setAttachDropdownOpen(false);
                                         handleGenerateFromImageClick();
                                     }}
+                                    title={isDr ? t('aiAssistant.imageGatedInDr', 'Chart image upload is available in Normal Chat') : t('aiAssistant.chartSnapshot', 'Chart Snapshot')}
                                 >
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
@@ -365,11 +407,19 @@ export default function ChatInputBar({
                             {dropdownOpen && (
                                 <TickerSearchDropdown
                                     selectedSymbol={selectedPair}
-                                    onSelectSymbol={(newSym) => setSelectedPair(newSym)}
+                                    onSelectSymbol={(newSym) => {
+                                        if (isDr && deepResearchEngine !== DEEP_RESEARCH_ENGINES.MACRO && newSym === 'ALL') {
+                                            setSelectedPair('XAU/USD');
+                                            return;
+                                        }
+                                        setSelectedPair(newSym);
+                                    }}
                                     onClose={() => setDropdownOpen(false)}
                                     position="top"
                                     isDark={isDark}
-                                    allowNoPair={true}
+                                    allowNoPair={!isDr}
+                                    allowAllPairs={isDr && deepResearchEngine === DEEP_RESEARCH_ENGINES.MACRO}
+                                    allowedInstruments={isDr ? (analysisOptions?.instruments || DR_DEFAULT_INSTRUMENTS) : null}
                                 />
                             )}
                         </div>
@@ -381,15 +431,17 @@ export default function ChatInputBar({
                             selected={selectedTimeframe}
                             onSelect={setSelectedTimeframe}
                             disabled={pendingRequest}
+                            options={isDr ? (analysisOptions?.timeframes || DR_TIMEFRAMES) : undefined}
                         />
                     )}
 
-                    {/* Horizon Term Selector (Visible when Fundamental analysis is selected) */}
+                    {/* Horizon Term Selector */}
                     {showTermSelector && (
                         <TermSelector
                             selected={selectedTerm}
                             onSelect={setSelectedTerm}
                             disabled={pendingRequest}
+                            options={isDr ? (analysisOptions?.analysis_periods || ANALYSIS_PERIODS) : undefined}
                         />
                     )}
 

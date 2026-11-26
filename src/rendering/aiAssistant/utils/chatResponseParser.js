@@ -245,7 +245,16 @@ export const parseAssistantResponse = (raw) => {
         chat_type: chatType,
         disclaimer_header,
         disclaimer_footer,
-        tap_prompt
+        tap_prompt,
+        chat_mode: (payload && typeof payload === 'object' && payload.chat_mode) || envelope?.chat_mode || 'normal_chat',
+        deep_research_type: (payload && typeof payload === 'object' && payload.deep_research_type) || envelope?.deep_research_type || null,
+        analysis_period: (payload && typeof payload === 'object' && payload.analysis_period) || envelope?.analysis_period || null,
+        timeframe: (payload && typeof payload === 'object' && payload.timeframe) || envelope?.timeframe || null,
+        instrument: (payload && typeof payload === 'object' && payload.instrument) || envelope?.instrument || null,
+        intent_category: (payload && typeof payload === 'object' && payload.intent_category) || envelope?.intent_category || null,
+        data_freshness: (payload && typeof payload === 'object' && payload.data_freshness) || envelope?.data_freshness || null,
+        data_conflicts: (payload && typeof payload === 'object' && payload.data_conflicts) || envelope?.data_conflicts || [],
+        missing_fields: (payload && typeof payload === 'object' && payload.missing_fields) || envelope?.missing_fields || []
     };
 };
 
@@ -295,6 +304,31 @@ export const buildAssistantMessage = (parsed) => {
         llm_usage: parsed.llm_usage || null,
         disclaimer_header: parsed.disclaimer_header || null,
         disclaimer_footer: parsed.disclaimer_footer || null,
-        tap_prompt: parsed.tap_prompt || null
+        tap_prompt: parsed.tap_prompt || null,
+        chat_mode: parsed.chat_mode || 'normal_chat',
+        deep_research_type: parsed.deep_research_type || null,
+        analysis_period: parsed.analysis_period || null,
+        timeframe: parsed.timeframe || null,
+        instrument: parsed.instrument || null,
+        intent_category: parsed.intent_category || null,
+        data_freshness: parsed.data_freshness || null,
+        data_conflicts: parsed.data_conflicts || [],
+        missing_fields: parsed.missing_fields || []
     };
 };
+
+/**
+ * Safely parse JSON-encoded answer strings from conversation history
+ */
+export function parseHistoryAnswer(rawAnswer, fallbackMeta = {}) {
+    if (typeof rawAnswer === 'object' && rawAnswer !== null) {
+        return { ...fallbackMeta, ...rawAnswer };
+    }
+    if (typeof rawAnswer === 'string' && rawAnswer.trim().startsWith('{')) {
+        try {
+            const parsed = JSON.parse(rawAnswer);
+            return { ...fallbackMeta, ...parsed };
+        } catch (_) {}
+    }
+    return { text: String(rawAnswer ?? ''), ...fallbackMeta };
+}

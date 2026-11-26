@@ -1,7 +1,7 @@
 import { extractAvailableCredits, notifyCreditsUpdated, openCreditsModal } from '@/lib/credits';
 import { clearAuthSession } from '@/lib/authSession';
 
-const BASE_URL = `${(process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '')}/api/v1`;
+export const BASE_URL = `${(process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '')}/api/v1`;
 
 // Prevent multiple simultaneous refresh calls
 let refreshPromise = null;

@@ -192,6 +192,11 @@ export const fxApi = {
         return fxApi.chat(payload);
     },
 
+    getAnalysisOptions: () =>
+        request('/analysis/options', {
+            headers: getAuthHeaders(),
+        }),
+
     generateBlog: (input_data, is_content) =>
         request('/blog_generation', {
             method: 'POST',

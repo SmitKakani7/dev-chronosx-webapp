@@ -32,6 +32,7 @@ import { translateResponseText } from '@/lib/translateService';
 import { ensureWidgetsRetained } from '@/utils/translateHelpers';
 import Loader from '@/components/loader';
 import { isMarketOverviewOrNoPair } from '@/context/toolState/aiAssistantStoreHelpers';
+import ResponseMetadataBadges from './ResponseMetadataBadges';
 import styles from '../aiAssistant.module.scss';
 
 const ChatMessageList = React.memo(function ChatMessageList({
@@ -360,6 +361,21 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
                                     return (
                                         <div dir={isCurrentRTL ? 'rtl' : undefined} style={isCurrentRTL ? { textAlign: 'right' } : undefined}>
+                                            {/* Metadata & Thinking Progress Badges */}
+                                            <ResponseMetadataBadges
+                                                chatMode={msg.chat_mode}
+                                                deepResearchType={msg.deep_research_type}
+                                                timeframe={msg.timeframe}
+                                                analysisPeriod={msg.analysis_period}
+                                                instrument={msg.instrument || msg.detected_pair || msg.pair}
+                                                intentCategory={msg.intent_category}
+                                                dataFreshness={msg.data_freshness}
+                                                dataConflicts={msg.data_conflicts}
+                                                streamingStage={msg.streamingStage}
+                                                isStreaming={Boolean(msg.isStreaming)}
+                                                t={t}
+                                            />
+
                                             {/* 1. Disclaimer Banner & Tap Prompt Box if present on message */}
                                             {(disclaimerHeader || tapPrompt) && (
                                                 <div className={styles.visionWarningCard} style={{ marginBottom: 12 }}>
