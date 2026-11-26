@@ -1,5 +1,14 @@
 .aiAssistant {
-
+    &.chartOpen {
+        @include respond-to('md') {
+            height: auto !important;
+            min-height: 100% !important;
+            max-height: none !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            touch-action: pan-y !important;
+        }
+    }
 
     .splitLayoutGrid {
         display: grid;
@@ -76,6 +85,7 @@
                 }
             }
 
+            &.chartOpen,
             &:not(.chartClosed) {
                 height: auto !important;
                 min-height: 100% !important;
@@ -88,7 +98,44 @@
                     max-width: 100% !important;
                     height: auto !important;
                     min-height: auto !important;
+                    max-height: none !important;
+                    overflow: visible !important;
                     flex: none !important;
+                    overscroll-behavior: auto !important;
+                    touch-action: pan-y !important;
+
+                    .chatCard {
+                        height: auto !important;
+                        min-height: auto !important;
+                        max-height: none !important;
+                        overflow: visible !important;
+                        flex: none !important;
+                        overscroll-behavior: auto !important;
+                        touch-action: pan-y !important;
+
+                        .chatBody {
+                            height: auto !important;
+                            min-height: auto !important;
+                            max-height: none !important;
+                            overflow: visible !important;
+                            overflow-y: visible !important;
+                            flex: none !important;
+                            overscroll-behavior: auto !important;
+                            touch-action: pan-y !important;
+
+                            &.chatBodyWelcome {
+                                overflow: visible !important;
+                                overflow-y: visible !important;
+                                height: auto !important;
+                                max-height: none !important;
+                            }
+
+                            .welcomeContainer {
+                                min-height: auto !important;
+                                transform: none !important;
+                            }
+                        }
+                    }
                 }
             }
 
@@ -102,9 +149,10 @@
                 max-width: 100% !important;
                 height: 520px !important;
                 min-height: 520px !important;
+                max-height: 520px !important;
                 flex: none !important;
                 border-radius: 12px;
-                overflow: visible !important;
+                overflow: hidden !important;
             }
         }
     }

@@ -1,4 +1,62 @@
 .aiAssistant {
+    &.chartClosed .chatSingleBody {
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 1 0% !important;
+        overflow: hidden !important;
+
+        .chatCard {
+            height: 100% !important;
+            min-height: 0 !important;
+            max-height: 100% !important;
+            flex: 1 1 0% !important;
+            display: flex !important;
+            flex-direction: column !important;
+            overflow: hidden !important;
+
+            .chatBody {
+                flex: 1 1 0% !important;
+                min-height: 0 !important;
+                overflow-y: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+                touch-action: pan-y !important;
+                overscroll-behavior-y: contain !important;
+            }
+        }
+
+        .bottomChatInputWrap {
+            flex-shrink: 0 !important;
+        }
+    }
+
+    &.chartOpen .chatSingleBody,
+    &:not(.chartClosed) .chatSingleBody {
+        @include respond-to('md') {
+            height: auto !important;
+            min-height: auto !important;
+            max-height: none !important;
+            flex: none !important;
+
+            .chatCard {
+                height: auto !important;
+                min-height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+
+                .chatBody {
+                    height: auto !important;
+                    min-height: auto !important;
+                    max-height: none !important;
+                    overflow: visible !important;
+                    overflow-y: visible !important;
+                }
+            }
+        }
+    }
+
     .chatSingleBody {
         display: flex;
         flex-direction: column;
@@ -6,62 +64,6 @@
         max-height: 100%;
         min-height: 0;
         gap: 12px;
-
-        .splitLayoutGrid.chartClosed & {
-            height: 100% !important;
-            min-height: 0 !important;
-            max-height: 100% !important;
-            display: flex !important;
-            flex-direction: column !important;
-            flex: 1 1 0% !important;
-            overflow: hidden !important;
-
-            .chatCard {
-                height: 100% !important;
-                min-height: 0 !important;
-                max-height: 100% !important;
-                flex: 1 1 0% !important;
-                display: flex !important;
-                flex-direction: column !important;
-                overflow: hidden !important;
-
-                .chatBody {
-                    flex: 1 1 0% !important;
-                    min-height: 0 !important;
-                    overflow-y: auto !important;
-                    -webkit-overflow-scrolling: touch !important;
-                    touch-action: pan-y !important;
-                    overscroll-behavior-y: contain !important;
-                }
-            }
-
-            .bottomChatInputWrap {
-                flex-shrink: 0 !important;
-            }
-        }
-
-        .splitLayoutGrid:not(.chartClosed) & {
-            @include respond-to('md') {
-                height: auto !important;
-                min-height: auto !important;
-                max-height: none !important;
-                flex: none !important;
-
-                .chatCard {
-                    height: auto !important;
-                    min-height: auto !important;
-                    max-height: none !important;
-                    overflow: visible !important;
-
-                    .chatBody {
-                        height: auto !important;
-                        min-height: auto !important;
-                        max-height: none !important;
-                        overflow-y: visible !important;
-                    }
-                }
-            }
-        }
 
         @include respond-to('lg') {
             height: 100%;
@@ -73,16 +75,7 @@
         }
 
         @include respond-to('md') {
-            height: 100%;
-            min-height: 0;
-            max-height: 100%;
             gap: 10px;
-
-            .splitLayoutGrid:not(.chartClosed) & {
-                height: auto !important;
-                min-height: auto !important;
-                max-height: none !important;
-            }
         }
 
         .chatCard {

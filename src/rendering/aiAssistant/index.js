@@ -100,6 +100,25 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         }
     }, []);
 
+    // Dynamically toggle chart layout classes on body and children-wrapper for seamless mobile scrolling
+    useEffect(() => {
+        if (typeof document === 'undefined') return;
+        const wrapper = document.querySelector('.children-wrapper');
+        if (showChart) {
+            wrapper?.classList.add('chart-mode-open');
+            wrapper?.classList.remove('chart-mode-closed');
+            document.body.classList.add('ai-chart-open');
+        } else {
+            wrapper?.classList.remove('chart-mode-open');
+            wrapper?.classList.add('chart-mode-closed');
+            document.body.classList.remove('ai-chart-open');
+        }
+        return () => {
+            wrapper?.classList.remove('chart-mode-open', 'chart-mode-closed');
+            document.body.classList.remove('ai-chart-open');
+        };
+    }, [showChart]);
+
     // Refs
     const dropdownRef = useRef(null);
     const attachDropdownRef = useRef(null);
@@ -571,12 +590,12 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
     );
 
     return (
-        <div className={`${styles.aiAssistant} ${isDark ? styles.isDark : styles.isLight}`} data-lenis-prevent="true">
+        <div className={`${styles.aiAssistant} ${showChart ? `${styles.chartOpen} chartOpen` : `${styles.chartClosed} chartClosed`} ${isDark ? styles.isDark : styles.isLight}`} data-lenis-prevent="true">
             <div
                 ref={gridRef}
                 suppressHydrationWarning
                 data-lenis-prevent="true"
-                className={`${styles.splitLayoutGrid} ${!showChart ? styles.chartClosed : ''} ${isDragging ? styles.isDraggingGrid : ''}`}
+                className={`${styles.splitLayoutGrid} ${showChart ? `${styles.chartOpen} chartOpen` : `${styles.chartClosed} chartClosed`} ${isDragging ? styles.isDraggingGrid : ''}`}
                 style={showChart && !isMobile && (typeof window === 'undefined' || window.innerWidth > 1024) ? {
                     gridTemplateColumns: `minmax(320px, ${chatWidthPercent}%) 10px minmax(360px, 1fr)`,
                     transition: isDragging ? 'none' : 'grid-template-columns 0.4s cubic-bezier(0.16, 1, 0.3, 1)'

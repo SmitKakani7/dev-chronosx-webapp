@@ -87,6 +87,17 @@
             height: 0 !important;
         }
     }
+
+    /* When chart is open on mobile: allow welcome screen to expand and scroll down to chart */
+    &.chartOpen .chatCard .chatBody.chatBodyWelcome,
+    &.chartOpen .chatBody.chatBodyWelcome {
+        @include respond-to('md') {
+            overflow: visible !important;
+            overflow-y: visible !important;
+            height: auto !important;
+            max-height: none !important;
+        }
+    }
 }
 
 @keyframes atmosphericSmoke {
