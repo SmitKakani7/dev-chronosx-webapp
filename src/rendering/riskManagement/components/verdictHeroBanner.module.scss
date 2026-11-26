@@ -1,57 +1,40 @@
+/* Dashboard Card Signature Gradient — Border None, 14px Radius */
 .heroCard {
-    border-radius: 16px;
-    padding: 22px 26px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        #121514;
+    border: none;
+    border-radius: 14px;
+    padding: 22px 28px;
+    box-shadow: none;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
     transition: all 0.3s ease;
 
     @media (max-width: 640px) {
-        padding: 18px;
+        padding: 16px;
     }
 }
 
-.approvedCard {
-    background: #09120e;
-    border: 1px solid rgba(24, 201, 139, 0.4);
-    box-shadow: 0 4px 20px rgba(24, 201, 139, 0.12);
-
-    .iconBadge {
-        background: rgba(24, 201, 139, 0.18);
-        color: #18C98B;
-        border: 1px solid rgba(24, 201, 139, 0.35);
-    }
-}
-
-.waitCard {
-    background: #120e06;
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.1);
-
-    .iconBadge {
-        background: rgba(245, 158, 11, 0.18);
-        color: #f59e0b;
-        border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-}
-
-.avoidCard {
-    background: #14080a;
-    border: 1px solid rgba(239, 68, 68, 0.35);
-    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.12);
-
-    .iconBadge {
-        background: rgba(239, 68, 68, 0.18);
-        color: #ef4444;
-        border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-}
-
-.topRow {
+.heroLayout {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 32px;
+
+    @media (max-width: 900px) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+}
+
+.verdictInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
 .iconAndTitle {
@@ -72,6 +55,9 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    background: rgba(24, 201, 139, 0.18);
+    color: #18C98B;
+    border: 1px solid rgba(24, 201, 139, 0.35);
 }
 
 .badgeRow {
@@ -80,29 +66,6 @@
     gap: 10px;
     margin-bottom: 6px;
     flex-wrap: wrap;
-}
-
-.verdictBadge {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    padding: 3px 9px;
-    border-radius: 6px;
-}
-
-.badgeApproved {
-    background: #18C98B;
-    color: #040e09;
-}
-
-.badgeWait {
-    background: #f59e0b;
-    color: #451a03;
-}
-
-.badgeAvoid {
-    background: #ef4444;
-    color: #450a0a;
 }
 
 .confidenceBadge {
@@ -122,7 +85,7 @@
 }
 
 .title {
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 800;
     color: #ffffff;
     margin: 0 0 4px;
@@ -142,8 +105,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 8px;
 }
 
 .reasonItem {
@@ -164,69 +126,145 @@
     flex-shrink: 0;
 }
 
+/* ── Portfolio Resilience Terminology Block ── */
+.portfolioResilienceBlock {
+    padding-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.resilienceTitle {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #f1f5f9;
+    letter-spacing: -0.01em;
+}
+
+.resilienceDesc {
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.65;
+    margin-top: 2px;
+}
+
+.summaryPill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0 3px;
+    vertical-align: baseline;
+    letter-spacing: 0.02em;
+}
+
+.pillBlue {
+    background: rgba(56, 189, 248, 0.14);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.pillGreen {
+    background: rgba(24, 201, 139, 0.16);
+    color: #18C98B;
+    border: 1px solid rgba(24, 201, 139, 0.35);
+}
+
+.pillPurple {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.pillOrange {
+    background: #f97316;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.lastUpdated {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* ── Speedometer in Banner Corner (Enlarged) ── */
+.cornerSpeedometer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding-left: 12px;
+
+    @media (max-width: 900px) {
+        padding-left: 0;
+    }
+}
+
+.speedometerContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bannerSpeedometerSvg {
+    width: 270px;
+    height: auto;
+    display: block;
+    overflow: visible;
+
+    @media (max-width: 1080px) {
+        width: 230px;
+    }
+
+    @media (max-width: 640px) {
+        width: 190px;
+    }
+}
+
+.speedoBottomLabel {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin-top: 4px;
+}
+
 /* Light Theme Overrides */
-:global(html.light),
-:global([data-theme='light']) {
-    .approvedCard {
-        background: #f0fdf4;
-        border-color: rgba(24, 201, 139, 0.4);
-        box-shadow: 0 4px 20px rgba(24, 201, 139, 0.08);
+:global(html.light) .heroCard,
+:global([data-theme='light']) .heroCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 80%),
+        #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
 
-        .title {
-            color: #065f46;
-        }
-
-        .subtitle {
-            color: #047857;
-        }
-
-        .reasonItem {
-            color: #1f2937;
-        }
+    .title {
+        color: #0f172a;
     }
 
-    .waitCard {
-        background: #fffbeb;
-        border-color: rgba(245, 158, 11, 0.35);
-        box-shadow: 0 4px 20px rgba(245, 158, 11, 0.08);
-
-        .title {
-            color: #92400e;
-        }
-
-        .subtitle {
-            color: #b45309;
-        }
-
-        .reasonItem {
-            color: #1f2937;
-        }
+    .subtitle,
+    .resilienceDesc {
+        color: #64748b;
     }
 
-    .avoidCard {
-        background: #fef2f2;
-        border-color: rgba(239, 68, 68, 0.35);
-        box-shadow: 0 4px 20px rgba(239, 68, 68, 0.08);
-
-        .title {
-            color: #991b1b;
-        }
-
-        .subtitle {
-            color: #b91c1c;
-        }
-
-        .reasonItem {
-            color: #1f2937;
-        }
+    .resilienceTitle {
+        color: #0f172a;
     }
 
-    .metaBadge {
-        background: rgba(0, 0, 0, 0.06);
-        color: #4b5563;
+    .reasonItem {
+        color: #1e293b;
     }
 
-    .reasonsList {
-        border-top-color: rgba(0, 0, 0, 0.08);
+    .bannerSpeedometerSvg text {
+        fill: #0f172a;
+    }
+
+    .speedoBottomLabel {
+        color: #64748b;
     }
 }

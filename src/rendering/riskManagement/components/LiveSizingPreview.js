@@ -8,8 +8,33 @@ export default function LiveSizingPreview({ calculation, symbol, isMarketOpen })
     if (!calculation) {
         return (
             <div className={`${commonStyles.card} ${styles.placeholderCard}`}>
-                <div className={styles.loadingPulse} />
-                <span>Synchronizing asset quote & volatility telemetry...</span>
+                {/* Skeleton Header */}
+                <div className={commonStyles.cardHeader}>
+                    <div className={styles.skeletonLine} style={{ width: '150px', height: '18px' }} />
+                    <div className={styles.skeletonBadge} />
+                </div>
+
+                {/* Skeleton Hero Row */}
+                <div className={styles.skeletonHeroRow}>
+                    <div>
+                        <div className={styles.skeletonLine} style={{ width: '85px', height: '10px', marginBottom: '8px' }} />
+                        <div className={styles.skeletonLine} style={{ width: '130px', height: '24px' }} />
+                    </div>
+                    <div>
+                        <div className={styles.skeletonLine} style={{ width: '75px', height: '10px', marginBottom: '8px', marginLeft: 'auto' }} />
+                        <div className={styles.skeletonLine} style={{ width: '50px', height: '24px', marginLeft: 'auto' }} />
+                    </div>
+                </div>
+
+                {/* Skeleton Stats Grid */}
+                <div className={styles.skeletonStatsGrid}>
+                    {[...Array(8)].map((_, i) => (
+                        <div key={i} className={styles.skeletonStatItem}>
+                            <div className={styles.skeletonLine} style={{ width: '60px', height: '10px' }} />
+                            <div className={styles.skeletonLine} style={{ width: '90px', height: '16px' }} />
+                        </div>
+                    ))}
+                </div>
             </div>
         );
     }

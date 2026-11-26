@@ -136,6 +136,26 @@
     }
 }
 
+.resultsSplitGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    align-items: start;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.resultsCol {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+
 /* Full-Width AI Audit Results View */
 .fullResultsView {
     display: flex;

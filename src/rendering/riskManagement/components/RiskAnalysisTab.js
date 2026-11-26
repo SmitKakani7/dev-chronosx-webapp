@@ -7,9 +7,11 @@ import RiskInputForm from './RiskInputForm';
 import LiveSizingPreview from './LiveSizingPreview';
 import VerdictHeroBanner from './VerdictHeroBanner';
 import AccountHealthCard from './AccountHealthCard';
+import ScoreFactorCard from './ScoreFactorCard';
 import PositionSizingCard from './PositionSizingCard';
 import VolatilityAtrCard from './VolatilityAtrCard';
 import AiPreTradeAdvisorCard from './AiPreTradeAdvisorCard';
+import TechnicalContextCard from './TechnicalContextCard';
 import { riskService } from '@/services/riskService';
 import { toast } from '@/components/toast';
 
@@ -107,17 +109,45 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                 <VerdictHeroBanner
                     verdict={analysisResult.verdict}
                     responseTimeMs={analysisResult.response_time_ms}
+                    accountHealth={analysisResult.account_health}
+                    aiAdvisor={analysisResult.ai_pre_trade_advisor}
+                    calculationResult={analysisResult.calculation_result}
+                    symbol={selectedSymbol}
                 />
 
-                <div className={commonStyles.cardsGrid}>
-                    <AccountHealthCard data={analysisResult.account_health} />
-                    <PositionSizingCard data={analysisResult.calculation_result} />
-                    <VolatilityAtrCard
-                        data={analysisResult.volatility_check}
-                        stopLossPips={analysisResult.calculation_result?.stop_loss_pips}
-                    />
-                    <AiPreTradeAdvisorCard data={analysisResult.ai_pre_trade_advisor} />
+                <div className={commonStyles.resultsSplitGrid}>
+                    {/* Left Column: Enlarged Concentric Circular Score Breakdown + Account Health & Exposure Card */}
+                    <div className={commonStyles.resultsCol}>
+                        <ScoreFactorCard
+                            data={analysisResult.account_health}
+                            calculationResult={analysisResult.calculation_result}
+                            verdict={analysisResult.verdict}
+                        />
+                        <AccountHealthCard
+                            data={analysisResult.account_health}
+                            calculationResult={analysisResult.calculation_result}
+                            verdict={analysisResult.verdict}
+                        />
+                    </div>
+
+                    {/* Right Column: Position Sizing + Volatility Progress Bar + Technical Context Progress Bar */}
+                    <div className={commonStyles.resultsCol}>
+                        <PositionSizingCard data={analysisResult.calculation_result} />
+                        <VolatilityAtrCard
+                            data={analysisResult.volatility_check}
+                            calculationResult={analysisResult.calculation_result}
+                            stopLossPips={analysisResult.calculation_result?.stop_loss_pips}
+                        />
+                        <TechnicalContextCard
+                            data={analysisResult.technical_context || analysisResult.calculation_result}
+                            calculationResult={analysisResult.calculation_result}
+                            symbol={selectedSymbol}
+                        />
+                    </div>
                 </div>
+
+                {/* Full-Width AI Pre-Trade Telemetry & Parameter Checks */}
+                <AiPreTradeAdvisorCard data={analysisResult.ai_pre_trade_advisor} />
             </div>
         );
     }
