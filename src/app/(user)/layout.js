@@ -261,57 +261,6 @@ const layout = ({ children }) => {
         setUserId(uid);
 
         if (uid) {
-            const syncUtmToDb = async () => {
-                try {
-                    const { getUtmParameters } = await import('@/lib/utm');
-                    const utmParams = getUtmParameters();
-                    const hasAnyUtm = Boolean(
-                        utmParams.utm_source ||
-                        utmParams.utm_medium ||
-                        utmParams.utm_campaign ||
-                        utmParams.utm_id ||
-                        utmParams.utm_term ||
-                        utmParams.utm_content
-                    );
-                    if (hasAnyUtm && supabase) {
-                        const { data: dbUser } = await supabase
-                            .from('users')
-                            .select('utm_source, utm_medium, utm_campaign, utm_id, utm_term, utm_content')
-                            .eq('id', uid)
-                            .maybeSingle();
-
-                        const needsUpdate = dbUser && (
-                            (!dbUser.utm_source && utmParams.utm_source) ||
-                            (!dbUser.utm_medium && utmParams.utm_medium) ||
-                            (!dbUser.utm_campaign && utmParams.utm_campaign) ||
-                            (!dbUser.utm_id && utmParams.utm_id) ||
-                            (!dbUser.utm_term && utmParams.utm_term) ||
-                            (!dbUser.utm_content && utmParams.utm_content)
-                        );
-
-                        if (needsUpdate) {
-                            const updatePayload = {};
-                            if (!dbUser.utm_source && utmParams.utm_source) updatePayload.utm_source = utmParams.utm_source;
-                            if (!dbUser.utm_medium && utmParams.utm_medium) updatePayload.utm_medium = utmParams.utm_medium;
-                            if (!dbUser.utm_campaign && utmParams.utm_campaign) updatePayload.utm_campaign = utmParams.utm_campaign;
-                            if (!dbUser.utm_id && utmParams.utm_id) updatePayload.utm_id = utmParams.utm_id;
-                            if (!dbUser.utm_term && utmParams.utm_term) updatePayload.utm_term = utmParams.utm_term;
-                            if (!dbUser.utm_content && utmParams.utm_content) updatePayload.utm_content = utmParams.utm_content;
-
-                            if (Object.keys(updatePayload).length > 0) {
-                                await supabase
-                                    .from('users')
-                                    .update(updatePayload)
-                                    .eq('id', uid);
-                            }
-                        }
-                    }
-                } catch (e) {
-                    console.warn("Failed to sync UTM parameters:", e);
-                }
-            };
-            syncUtmToDb();
-
             const checkPhoneStatus = async () => {
                 if (!uid) return;
                 try {

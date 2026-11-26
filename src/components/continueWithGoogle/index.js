@@ -14,6 +14,7 @@ import {
 } from '@/lib/authSession';
 import { toast } from '@/components/toast';
 import { supabase } from '@/lib/supabaseClient';
+import { getUtmParameters } from '@/lib/utm';
 import PhoneInput from '@/components/phoneInput';
 import Button from '@/components/button';
 import { isValidPhoneNumber } from 'react-phone-number-input';
@@ -135,7 +136,8 @@ const ContinueWithGoogle = ({ redirectTo = '/dashboard', onPendingPhone }) => {
         setLoading(true);
 
         try {
-            const result = await authApi.googleLogin(response.credential);
+            const utm = getUtmParameters();
+            const result = await authApi.googleLogin(response.credential, utm);
             const accessToken = extractAccessToken(result);
 
             if (accessToken) {

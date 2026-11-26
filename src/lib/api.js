@@ -1,235 +1,47 @@
-import { extractAvailableCredits, notifyCreditsUpdated, openCreditsModal } from '@/lib/credits';
+import {
+    clearAuthAndRedirect,
+    tryRefreshToken,
+    getActiveRefreshPromise,
+    request,
+    getAuthHeaders,
+} from '@/lib/apiClient';
+import { getOrCreateDeviceId } from '@/lib/deviceId';
+import { getUtmParameters } from '@/lib/utm';
 
-const BASE_URL = `${(process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '')}/api/v1`;
+export { clearAuthAndRedirect, tryRefreshToken, getActiveRefreshPromise };
 
 const DEFAULT_ROLE_ID = '44b71348-74d5-42ef-831a-be7c2da4882e';
 
-// Prevent multiple simultaneous refresh calls
-let refreshPromise = null;
-
-import { clearAuthSession } from '@/lib/authSession';
-
-export function clearAuthAndRedirect() {
-    if (typeof window === 'undefined') return;
-    clearAuthSession();
-    window.dispatchEvent(new CustomEvent('auth:unauthorized'));
+/** Safely read stored or URL UTM parameters without failing auth requests. */
+function safeGetUtmParameters() {
+    try {
+        return getUtmParameters();
+    } catch (_) {
+        return {};
+    }
 }
 
-export async function tryRefreshToken() {
-    const refreshToken = typeof window !== 'undefined'
-        ? localStorage.getItem('refresh_token')
-        : null;
-
-    if (!refreshToken) return null;
-
-    // Deduplicate concurrent refresh calls
-    if (!refreshPromise) {
-        refreshPromise = fetch(`${BASE_URL}/auth/refresh-token`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                accept: 'application/json',
-                'ngrok-skip-browser-warning': 'true',
-            },
-            body: JSON.stringify({ refresh_token: refreshToken }),
-        })
-            .then(async (res) => {
-                if (!res.ok) return null;
-                const data = await res.json().catch(() => null);
-                const newToken = data?.data?.access_token || data?.access_token;
-                const newRefresh = data?.data?.refresh_token || data?.refresh_token;
-                if (!newToken) return null;
-                localStorage.setItem('access_token', newToken);
-                if (newRefresh) localStorage.setItem('refresh_token', newRefresh);
-                document.cookie = `auth_token=${newToken}; path=/; SameSite=Lax`;
-                return newToken;
-            })
-            .catch(() => null)
-            .finally(() => { refreshPromise = null; });
-    }
-
-    return refreshPromise;
-}
-
-export function getActiveRefreshPromise() {
-    return refreshPromise;
-}
-
-// In-flight deduplication cache for concurrent identical GET requests
-const inFlightGetRequests = new Map();
-
-async function request(path, options = {}, _isRetry = false) {
-    const isAuthEndpoint = path.startsWith('/auth/');
-    const method = (options.method || 'GET').toUpperCase();
-
-    // 1. If a token refresh is currently in progress, wait for it so we don't send expired tokens
-    if (refreshPromise && !isAuthEndpoint) {
-        try {
-            const freshToken = await refreshPromise;
-            if (freshToken) {
-                options = {
-                    ...options,
-                    headers: {
-                        ...options.headers,
-                        Authorization: `Bearer ${freshToken}`,
-                    },
-                };
-            }
-        } catch (_) {}
-    }
-
-    // 2. Deduplicate concurrent GET requests to the same path
-    if (method === 'GET' && !_isRetry && !isAuthEndpoint) {
-        const authHeader = options.headers?.Authorization || (typeof window !== 'undefined' ? (localStorage.getItem('access_token') || '') : '');
-        const dedupKey = `GET:${path}:${authHeader}`;
-
-        if (inFlightGetRequests.has(dedupKey)) {
-            return inFlightGetRequests.get(dedupKey);
-        }
-
-        const promise = executeRequest(path, options, _isRetry)
-            .finally(() => {
-                inFlightGetRequests.delete(dedupKey);
-            });
-
-        inFlightGetRequests.set(dedupKey, promise);
-        return promise;
-    }
-
-    return executeRequest(path, options, _isRetry);
-}
-
-async function executeRequest(path, options = {}, _isRetry = false) {
-    const isAuthEndpoint = path.startsWith('/auth/');
-    let { headers = {}, body, ...restOptions } = options;
-
-    // Ensure headers always have the latest valid token if Authorization wasn't explicitly passed
-    if (!isAuthEndpoint && !headers.Authorization && typeof window !== 'undefined') {
-        const token = localStorage.getItem('access_token');
-        if (token) {
-            headers = { ...headers, Authorization: `Bearer ${token}` };
-        }
-    }
-
-    const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
-    const defaultHeaders = {
-        accept: 'application/json',
-        'ngrok-skip-browser-warning': 'true',
-        ...(!isFormData ? { 'Content-Type': 'application/json' } : {}),
-        ...headers,
+/** Build device ID headers and optional body field for auth endpoints. */
+function buildDeviceContext() {
+    const deviceId = getOrCreateDeviceId();
+    return {
+        headers: deviceId ? { 'X-Device-Id': deviceId } : {},
+        devicePayload: deviceId ? { device_id: deviceId } : {},
     };
-    const res = await fetch(`${BASE_URL}${path}`, {
-        headers: defaultHeaders,
-        body,
-        ...restOptions,
-    });
-
-    if (res.status === 401 && !_isRetry && !isAuthEndpoint) {
-        // Try to refresh and retry once
-        const newToken = await tryRefreshToken();
-        if (newToken) {
-            // Rebuild options with the new token in Authorization header
-            const retryOptions = {
-                ...options,
-                headers: {
-                    ...options.headers,
-                    Authorization: `Bearer ${newToken}`,
-                },
-            };
-            return executeRequest(path, retryOptions, true);
-        }
-        // Refresh failed — log out
-        clearAuthAndRedirect();
-        const err = new Error('Session expired. Please log in again.');
-        err.status = 401;
-        throw err;
-    }
-
-    const data = await res.json().catch(() => ({}));
-
-    if (!res.ok) {
-        if ((res.status === 401 || res.status === 403) && !isAuthEndpoint) {
-            clearAuthAndRedirect();
-            const err = new Error('Session expired. Please log in again.');
-            err.status = 401;
-            throw err;
-        }
-        let errorMessage = null;
-
-        // Handle string detail that may contain plain string or embedded JSON
-        if (typeof data?.detail === 'string') {
-            try {
-                const jsonMatch = data.detail.match(/\{[\s\S]*\}/);
-                if (jsonMatch) {
-                    const parsed = JSON.parse(jsonMatch[0]);
-                    errorMessage = parsed?.msg || parsed?.detail || parsed?.message;
-                }
-            } catch (_) {}
-            if (!errorMessage) {
-                errorMessage = data.detail;
-            }
-        }
-
-        if (!errorMessage) {
-            errorMessage = data?.detail?.message || data?.message || (typeof data?.detail === 'string' ? data.detail : null) || data?.error || 'Something went wrong';
-        }
-
-        if (typeof errorMessage === 'string') {
-            const lower = errorMessage.toLowerCase().trim();
-            if (
-                lower.includes('account is not active') ||
-                lower.includes('account is inactive') ||
-                lower === 'account not active' ||
-                lower === 'account is not active.'
-            ) {
-                errorMessage = 'Account is not active. Please contact admin.';
-            }
-        }
-
-        const isCreditError =
-            res.status === 402 ||
-            data?.detail?.error_code === 'INSUFFICIENT_CREDITS' ||
-            data?.error_code === 'INSUFFICIENT_CREDITS' ||
-            (typeof errorMessage === 'string' && (
-                errorMessage.toLowerCase().includes('insufficient credits') ||
-                errorMessage.toLowerCase().includes('out of credits') ||
-                errorMessage.toLowerCase().includes('no credit')
-            ));
-
-        if (isCreditError) {
-            notifyCreditsUpdated(0);
-            setTimeout(() => openCreditsModal(), 500);
-        }
-
-        const err = new Error(errorMessage);
-        err.detail = data?.detail;
-        err.status = res.status;
-        err.data = data;
-        if (res.status === 503 || data?.status === 'maintenance' || data?.error === 'Service Temporarily Unavailable') {
-            err.isMaintenance = true;
-        }
-        throw err;
-    }
-
-    const credits = extractAvailableCredits(data);
-    if (credits !== null) notifyCreditsUpdated(credits);
-
-    return data;
 }
-
-import { getOrCreateDeviceId } from '@/lib/deviceId';
 
 export const authApi = {
     signup: (body) => {
-        const deviceId = getOrCreateDeviceId();
-        const headers = deviceId ? { 'X-Device-Id': deviceId } : {};
+        const utm = safeGetUtmParameters();
+        const { headers, devicePayload } = buildDeviceContext();
         return request('/auth/signup', {
             method: 'POST',
             headers,
             body: JSON.stringify({
+                ...utm,
                 ...body,
                 role_id: DEFAULT_ROLE_ID,
-                ...(deviceId ? { device_id: deviceId } : {})
+                ...devicePayload,
             }),
         });
     },
@@ -237,14 +49,17 @@ export const authApi = {
     verifyEmail: (token) =>
         request(`/auth/verify-email?token=${encodeURIComponent(token)}`),
 
-    verifyOtp: (email, otp) =>
-        request('/auth/verify-otp', {
+    verifyOtp: (email, otp) => {
+        const utm = safeGetUtmParameters();
+        return request('/auth/verify-otp', {
             method: 'POST',
             body: JSON.stringify({
                 email: (email || '').trim().toLowerCase(),
-                otp: String(otp || '').trim()
+                otp: String(otp || '').trim(),
+                ...utm,
             }),
-        }),
+        });
+    },
 
     resendOtp: (email) =>
         request('/auth/resend-otp', {
@@ -254,11 +69,18 @@ export const authApi = {
             }),
         }),
 
-    login: (email, password) =>
-        request('/auth/login', {
+    login: (email, password) => {
+        const utm = safeGetUtmParameters();
+        return request('/auth/login', {
             method: 'POST',
-            body: JSON.stringify({ email, password, isAdmin: false }),
-        }),
+            body: JSON.stringify({
+                email,
+                password,
+                isAdmin: false,
+                ...utm,
+            }),
+        });
+    },
 
     refreshToken: (refresh_token) =>
         request('/auth/refresh-token', {
@@ -285,15 +107,17 @@ export const authApi = {
         });
     },
 
-    googleLogin: (credential) => {
-        const deviceId = getOrCreateDeviceId();
-        const headers = deviceId ? { 'X-Device-Id': deviceId } : {};
+    googleLogin: (credential, extra = {}) => {
+        const utm = safeGetUtmParameters();
+        const { headers, devicePayload } = buildDeviceContext();
         return request('/auth/google-login', {
             method: 'POST',
             headers,
             body: JSON.stringify({
                 credential,
-                ...(deviceId ? { device_id: deviceId } : {})
+                ...utm,
+                ...extra,
+                ...devicePayload,
             }),
         });
     },
@@ -324,16 +148,6 @@ export const authApi = {
         });
     },
 };
-
-function getAuthHeaders() {
-    if (typeof window !== 'undefined') {
-        const token = localStorage.getItem('access_token');
-        if (token) {
-            return { Authorization: `Bearer ${token}` };
-        }
-    }
-    return {};
-}
 
 export const fxApi = {
     chat: (arg1, arg2, arg3) => {

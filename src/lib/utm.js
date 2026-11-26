@@ -75,8 +75,9 @@ export function getUtmParameters(defaults = {}) {
         // 2. Override with current URL if present
         const urlParams = new URLSearchParams(window.location.search);
         UTM_PARAMS.forEach(param => {
-            if (urlParams.has(param)) {
-                merged[param] = urlParams.get(param);
+            const val = urlParams.get(param);
+            if (val) {
+                merged[param] = val;
             }
         });
     } catch (e) {
