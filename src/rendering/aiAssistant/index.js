@@ -11,7 +11,7 @@ import ChatMessageList from './components/ChatMessageList';
 import ChatInputBar from './components/ChatInputBar';
 import AssistantModals from './components/AssistantModals';
 import { useAiAssistantStore } from '@/context/toolState';
-import { extractChatId } from '@/context/toolState/useAiAssistantStore';
+import { extractChatId, isMarketOverviewOrNoPair } from '@/context/toolState/useAiAssistantStore';
 import { getHistoryItemTime } from '@/utils/chatParser';
 
 const Logo = '/assets/logo/smallLogo.png';
@@ -59,6 +59,13 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         setHistoryModalOpen,
         activeAnalysisMode,
         setActiveAnalysisMode,
+        activeAnalysisModes,
+        setActiveAnalysisModes,
+        toggleAnalysisMode,
+        removeAnalysisMode,
+        clearAnalysisModes,
+        selectedTerm,
+        setSelectedTerm,
         chatWidthPercent,
         setChatWidthPercent,
         handleCreateNew,
@@ -79,6 +86,18 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         checkMobile();
         window.addEventListener('resize', checkMobile);
         return () => window.removeEventListener('resize', checkMobile);
+    }, []);
+
+    // Stop Lenis on AI Assistant so native panel scrolling works smoothly
+    useEffect(() => {
+        if (typeof window !== 'undefined' && window.lenis) {
+            window.lenis.stop();
+            return () => {
+                if (typeof window !== 'undefined' && window.lenis) {
+                    window.lenis.start();
+                }
+            };
+        }
     }, []);
 
     // Refs
@@ -160,15 +179,28 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
 
     const handleDeepAnalysisClick = useCallback(() => {
         if (pendingRequest) return;
-        setActiveAnalysisMode(prev => prev === 'deep' ? null : 'deep');
+        if (toggleAnalysisMode) {
+            toggleAnalysisMode('deep');
+        } else {
+            setActiveAnalysisMode(prev => prev === 'deep' ? null : 'deep');
+        }
         setTimeout(() => textareaRef.current?.focus(), 60);
-    }, [pendingRequest, setActiveAnalysisMode]);
+    }, [pendingRequest, toggleAnalysisMode, setActiveAnalysisMode]);
 
     const handleMacroNewsClick = useCallback(() => {
         if (pendingRequest) return;
-        setActiveAnalysisMode(prev => prev === 'news' ? null : 'news');
+        if (toggleAnalysisMode) {
+            toggleAnalysisMode('news');
+        } else {
+            setActiveAnalysisMode(prev => prev === 'news' ? null : 'news');
+        }
         setTimeout(() => textareaRef.current?.focus(), 60);
-    }, [pendingRequest, setActiveAnalysisMode]);
+    }, [pendingRequest, toggleAnalysisMode, setActiveAnalysisMode]);
+
+    const handleSelectStarterQuestion = useCallback((q) => {
+        setChatInput(q);
+        setTimeout(() => textareaRef.current?.focus(), 60);
+    }, [setChatInput]);
 
     const handleFileSelect = (e) => {
         if (pendingRequest) return;
@@ -189,10 +221,10 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                 name: file.name || 'Image Attachment',
                 type: file.type || 'image/jpeg'
             });
-            setSelectedPair('No Pair');
+            setSelectedPair('Market Overview');
         };
         reader.readAsDataURL(file);
-        setSelectedPair('No Pair');
+        setSelectedPair('Market Overview');
         e.target.value = '';
     };
 
@@ -214,10 +246,10 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             name: file.name || 'Pasted Screenshot.jpg',
                             type: file.type || 'image/jpeg'
                         });
-                        setSelectedPair('No Pair');
+                        setSelectedPair('Market Overview');
                     };
                     reader.readAsDataURL(file);
-                    setSelectedPair('No Pair');
+                    setSelectedPair('Market Overview');
                     break;
                 }
             }
@@ -239,10 +271,10 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                     name: file.name || 'Image Attachment',
                     type: file.type || 'image/jpeg'
                 });
-                setSelectedPair('No Pair');
+                setSelectedPair('Market Overview');
             };
             reader.readAsDataURL(file);
-            setSelectedPair('No Pair');
+            setSelectedPair('Market Overview');
         }
     };
 
@@ -510,6 +542,11 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
             queuedCount={queuedCount}
             activeAnalysisMode={activeAnalysisMode}
             setActiveAnalysisMode={setActiveAnalysisMode}
+            activeAnalysisModes={activeAnalysisModes}
+            toggleAnalysisMode={toggleAnalysisMode}
+            removeAnalysisMode={removeAnalysisMode}
+            selectedTerm={selectedTerm}
+            setSelectedTerm={setSelectedTerm}
             selectedPair={selectedPair}
             setSelectedPair={setSelectedPair}
             selectedTimeframe={selectedTimeframe}
@@ -534,10 +571,11 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
     );
 
     return (
-        <div className={`${styles.aiAssistant} ${isDark ? styles.isDark : styles.isLight}`}>
+        <div className={`${styles.aiAssistant} ${isDark ? styles.isDark : styles.isLight}`} data-lenis-prevent="true">
             <div
                 ref={gridRef}
                 suppressHydrationWarning
+                data-lenis-prevent="true"
                 className={`${styles.splitLayoutGrid} ${!showChart ? styles.chartClosed : ''} ${isDragging ? styles.isDraggingGrid : ''}`}
                 style={showChart && !isMobile && (typeof window === 'undefined' || window.innerWidth > 1024) ? {
                     gridTemplateColumns: `minmax(320px, ${chatWidthPercent}%) 10px minmax(360px, 1fr)`,
@@ -545,22 +583,27 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                 } : (!showChart ? { gridTemplateColumns: '1fr' } : undefined)}
             >
                 {/* Center / Left Panel: Chatbot conversation view */}
-                <div className={styles.chatSingleBody}>
-                    <div className={styles.chatCard}>
+                <div className={styles.chatSingleBody} data-lenis-prevent="true">
+                    <div className={styles.chatCard} data-lenis-prevent="true">
                         <div className={`${styles.chatHeader} ${chatWidthPercent <= 42 && showChart ? styles.compactHeader : ''}`}>
                             <div className={styles.headerAction}>
                                 <button
                                     type="button"
-                                    className={`${styles.chartHeaderBtn} ${showChart ? styles.chartHeaderBtnActive : ''}`}
+                                    className={`${styles.chartHeaderBtn} ${showChart ? styles.chartHeaderBtnActive : styles.chartHeaderBtnInactive}`}
                                     onClick={() => setShowChart((prev) => !prev)}
-                                    title={showChart ? t('aiAssistant.hideChart', 'Hide Chart') : t('aiAssistant.chart', 'Chart')}
+                                    title={showChart ? t('aiAssistant.hideChart', 'Hide Chart (ON)') : t('aiAssistant.showChart', 'Show Chart (OFF)')}
+                                    aria-label="Toggle Chart On/Off"
                                 >
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                        <line x1="18" y1="20" x2="18" y2="10" />
-                                        <line x1="12" y1="20" x2="12" y2="4" />
-                                        <line x1="6" y1="20" x2="6" y2="14" />
-                                    </svg>
-                                    <span>{t('aiAssistant.chart', 'Chart')}</span>
+                                    <span className={`${styles.chartPillSwitch} ${showChart ? styles.chartPillSwitchOn : styles.chartPillSwitchOff}`}>
+                                        <span className={styles.chartPillLabel}>{t('aiAssistant.chart', 'Chart')}</span>
+                                        <span className={styles.chartPillThumb}>
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={styles.thumbChartIcon}>
+                                                <line x1="18" y1="20" x2="18" y2="10" />
+                                                <line x1="12" y1="20" x2="12" y2="4" />
+                                                <line x1="6" y1="20" x2="6" y2="14" />
+                                            </svg>
+                                        </span>
+                                    </span>
                                 </button>
                                 {chatMessages && chatMessages.length > 0 && (
                                     <button
@@ -587,6 +630,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                         {/* Chat Messages */}
                         <ChatMessageList
                             chatMessages={chatMessages}
+                            chatInput={chatInput}
                             isLoadingChat={isLoadingChat}
                             pendingRequest={pendingRequest}
                             queuedCount={queuedCount}
@@ -597,6 +641,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             handleGenerateFromImageClick={handleGenerateFromImageClick}
                             handleUploadDeviceClick={() => fileInputRef.current?.click()}
                             handleMacroNewsClick={handleMacroNewsClick}
+                            handleSelectStarterQuestion={handleSelectStarterQuestion}
+                            activeAnalysisModes={activeAnalysisModes}
                             setPreviewAttachment={setPreviewAttachment}
                             handleOptionClick={handleOptionClick}
                             handleFollowUpClick={handleFollowUpClick}
@@ -634,7 +680,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             timeframe={selectedTimeframe}
                             onTimeframeChange={setSelectedTimeframe}
                             onSymbolChange={(newSymbol) => {
-                                if (!newSymbol || newSymbol === 'No Pair' || newSymbol === 'NO_PAIR' || String(newSymbol).toUpperCase().includes('NO PAIR')) {
+                                if (!newSymbol || isMarketOverviewOrNoPair(newSymbol)) {
                                     setSelectedPair('XAU/USD');
                                     return;
                                 }

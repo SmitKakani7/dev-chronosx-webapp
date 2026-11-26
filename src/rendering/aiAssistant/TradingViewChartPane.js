@@ -58,21 +58,23 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
     const isDark = theme !== 'light';
 
     // Active Symbol Clean Resolution with local state to ensure instantaneous UI updates
+    const isInvalidChartSymbol = (s) => !s || s === 'No Pair' || s === 'NO_PAIR' || s === 'Market Overview' || String(s).toUpperCase().includes('NO PAIR') || String(s).toUpperCase().includes('MARKET OVERVIEW');
+
     const [activePair, setActivePair] = useState(() => {
-        if (!symbol || symbol === 'No Pair' || symbol === 'NO_PAIR' || String(symbol).toUpperCase().includes('NO PAIR')) {
+        if (isInvalidChartSymbol(symbol)) {
             return 'XAU/USD';
         }
         return symbol;
     });
 
     useEffect(() => {
-        if (symbol && symbol !== 'No Pair' && symbol !== 'NO_PAIR' && !String(symbol).toUpperCase().includes('NO PAIR')) {
+        if (!isInvalidChartSymbol(symbol)) {
             setActivePair(symbol);
         }
     }, [symbol]);
 
     const handleSymbolChange = useCallback((newSymbol) => {
-        if (!newSymbol || newSymbol === 'No Pair' || newSymbol === 'NO_PAIR' || String(newSymbol).toUpperCase().includes('NO PAIR')) {
+        if (isInvalidChartSymbol(newSymbol)) {
             return;
         }
         setActivePair(newSymbol);

@@ -64,33 +64,56 @@
                 }
 
                 .chartHeaderBtn {
-                    background: rgba(24, 201, 139, 0.12);
-                    color: #047857;
-                    border: none;
+                    background: transparent !important;
+                    border: none !important;
+                    box-shadow: none !important;
 
-                    &:hover {
-                        background: rgba(24, 201, 139, 0.22);
-                        color: #065f46;
-                        border: none;
-                    }
+                    .chartPillSwitch {
+                        border: none !important;
+                        box-shadow: none !important;
 
-                    svg {
-                        color: #047857;
-                    }
+                        &.chartPillSwitchOn {
+                            background: rgba(24, 201, 139, 0.12) !important;
+                            border: none !important;
+                            box-shadow: none !important;
 
-                    &.chartHeaderBtnActive {
-                        background: #10b981;
-                        color: #ffffff;
-                        border: none;
+                            .chartPillLabel {
+                                color: #047857 !important;
+                                text-shadow: none !important;
+                            }
 
-                        svg {
-                            stroke: #ffffff;
-                            color: #ffffff;
+                            .chartPillThumb {
+                                background: #10B981 !important;
+                                border: none !important;
+                                box-shadow: 0 1px 4px rgba(16, 185, 129, 0.4) !important;
+
+                                .thumbChartIcon {
+                                    color: #FFFFFF !important;
+                                    stroke: #FFFFFF !important;
+                                }
+                            }
                         }
 
-                        &:hover {
-                            background: #059669;
-                            color: #ffffff;
+                        &.chartPillSwitchOff {
+                            background: #F1F5F9 !important;
+                            border: none !important;
+                            box-shadow: none !important;
+
+                            .chartPillLabel {
+                                color: #64748B !important;
+                                text-shadow: none !important;
+                            }
+
+                            .chartPillThumb {
+                                background: #FFFFFF !important;
+                                border: none !important;
+                                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+
+                                .thumbChartIcon {
+                                    color: #334155 !important;
+                                    stroke: #334155 !important;
+                                }
+                            }
                         }
                     }
                 }

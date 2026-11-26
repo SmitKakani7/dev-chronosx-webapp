@@ -9,98 +9,18 @@ import { historyDeletes } from '@/lib/historyDeletes';
 import { ALL_PAIRS, normalizeSymbol } from '@/rendering/aiAssistant/TradingViewChartPane';
 import { parseAssistantResponse, buildAssistantMessage } from '@/rendering/aiAssistant/utils/chatResponseParser';
 import { categorizeChatError } from '@/components/interactiveError';
+import {
+    extractChatId,
+    isLastMessageClarification,
+    detectExplicitTargetPair,
+    isMarketOverviewOrNoPair
+} from './aiAssistantStoreHelpers';
 
-export function extractChatId(raw) {
-    if (!raw) return null;
-    let envelope = raw?.data || raw;
-    if (Array.isArray(envelope) && envelope.length > 0) {
-        envelope = envelope[envelope.length - 1];
-    }
-
-    const findId = (obj) => {
-        if (!obj || typeof obj !== 'object') return null;
-        return (
-            obj.session_id ||
-            obj.sessionId ||
-            obj.conversation_id ||
-            obj.chat_id ||
-            obj.chatId ||
-            obj.id ||
-            obj._id ||
-            obj.question_id ||
-            obj.history_id ||
-            obj.uuid ||
-            null
-        );
-    };
-
-    let id = findId(raw) || findId(envelope);
-    if (id) return id;
-
-    const chats = (Array.isArray(envelope?.chats) && envelope.chats) || (Array.isArray(raw?.chats) && raw.chats) || null;
-    if (chats && chats.length > 0) {
-        id = findId(chats[chats.length - 1]) || findId(chats[0]);
-        if (id) return id;
-    }
-
-    return null;
-}
-
-export const isLastMessageClarification = (messages) => {
-    if (!Array.isArray(messages) || messages.length === 0) return false;
-    for (let i = messages.length - 1; i >= 0; i--) {
-        const m = messages[i];
-        if (m.role === 'assistant') {
-            const qType = m.query_type || '';
-            if (['pair_mismatch_clarification', 'pair_clarification'].includes(qType)) {
-                return true;
-            }
-            const content = (m.content || '').toLowerCase();
-            if (
-                content.includes('which pair') ||
-                content.includes('kaunsa pair') ||
-                content.includes('kayo pair') ||
-                content.includes('kis pair') ||
-                content.includes('would you like to analyze')
-            ) {
-                return true;
-            }
-            return false;
-        }
-    }
-    return false;
-};
-
-export const detectExplicitTargetPair = (text, allPairs = ALL_PAIRS, isReplyingToClarification = false) => {
-    if (!text || typeof text !== 'string') return null;
-    const cleanText = text.trim();
-    if (!cleanText) return null;
-
-    // 1. Explicit CTA clarification buttons: e.g. "Analyze GBPUSD (Requested)", "Analyze XAUUSD (Active)"
-    const ctaMatch = cleanText.match(/([A-Za-z0-9/]+)\s*\((?:Requested|Active|Selected)\)/i);
-    if (ctaMatch) {
-        const candidate = ctaMatch[1].replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-        const matched = allPairs.find(p => p.replace(/[^A-Za-z0-9]/g, '').toUpperCase() === candidate);
-        if (matched && matched !== 'No Pair') return matched;
-    }
-
-    // 2. Only if the user is replying to a previous clarification question or starts with No Pair:
-    if (isReplyingToClarification) {
-        const analyzeMatch = cleanText.match(/^Analyze\s+(?:[A-Za-z]+\s+)?\(?([A-Za-z0-9/]+)\)?/i);
-        if (analyzeMatch) {
-            const candidate = analyzeMatch[1].replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-            const matched = allPairs.find(p => p.replace(/[^A-Za-z0-9]/g, '').toUpperCase() === candidate);
-            if (matched && matched !== 'No Pair') return matched;
-        }
-
-        const standaloneCandidate = cleanText.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-        if (['XAUUSD', 'EURUSD', 'GBPUSD', 'GBPJPY', 'EURJPY', 'USDCAD'].includes(standaloneCandidate)) {
-            const matched = allPairs.find(p => p.replace(/[^A-Za-z0-9]/g, '').toUpperCase() === standaloneCandidate);
-            if (matched && matched !== 'No Pair') return matched;
-        }
-    }
-
-    return null;
+export {
+    extractChatId,
+    isLastMessageClarification,
+    detectExplicitTargetPair,
+    isMarketOverviewOrNoPair
 };
 
 export function useCreateAiAssistantStore() {
@@ -125,8 +45,38 @@ export function useCreateAiAssistantStore() {
     const [historyModalOpen, setHistoryModalOpen] = useState(false);
 
     const [activeAnalysisMode, setActiveAnalysisMode] = useState(null);
+    const [activeAnalysisModes, setActiveAnalysisModes] = useState([]);
+    const [selectedTerm, setSelectedTerm] = useState('Short Term');
     const [chatWidthPercent, setChatWidthPercent] = useState(46);
     const [exportData, setExportData] = useState(null);
+
+    const toggleAnalysisMode = useCallback((mode) => {
+        setActiveAnalysisModes((prev) => {
+            const arr = Array.isArray(prev) ? prev : (prev ? [prev] : []);
+            let next;
+            if (arr.includes(mode)) {
+                next = arr.filter((m) => m !== mode);
+            } else {
+                next = [...arr, mode];
+            }
+            setActiveAnalysisMode(next.includes('deep') ? 'deep' : (next[0] || null));
+            return next;
+        });
+    }, []);
+
+    const removeAnalysisMode = useCallback((mode) => {
+        setActiveAnalysisModes((prev) => {
+            const arr = Array.isArray(prev) ? prev : [];
+            const next = arr.filter((m) => m !== mode);
+            setActiveAnalysisMode(next.includes('deep') ? 'deep' : (next[0] || null));
+            return next;
+        });
+    }, []);
+
+    const clearAnalysisModes = useCallback(() => {
+        setActiveAnalysisModes([]);
+        setActiveAnalysisMode(null);
+    }, []);
 
     // Queue state and references for sequential message handling
     const [queuedCount, setQueuedCount] = useState(0);
@@ -588,7 +538,7 @@ export function useCreateAiAssistantStore() {
         if (!text && !activeAttachment && !currentMode) return;
 
         let activeSelectedPair = selectedPair;
-        const isCurrentNoPair = !selectedPair || selectedPair === 'No Pair' || selectedPair === 'NO_PAIR' || String(selectedPair).toLowerCase().includes('no pair') || String(selectedPair).toLowerCase() === 'none';
+        const isCurrentNoPair = isMarketOverviewOrNoPair(selectedPair);
         const replyingToClarification = isLastMessageClarification(chatMessages);
         const explicitTarget = detectExplicitTargetPair(text, ALL_PAIRS, replyingToClarification || isCurrentNoPair);
         if (explicitTarget && explicitTarget !== selectedPair) {
@@ -596,7 +546,7 @@ export function useCreateAiAssistantStore() {
             setSelectedPair(explicitTarget);
         }
 
-        const isNoPair = !activeSelectedPair || activeSelectedPair === 'No Pair' || activeSelectedPair === 'NO_PAIR' || String(activeSelectedPair).toLowerCase().includes('no pair') || String(activeSelectedPair).toLowerCase() === 'none';
+        const isNoPair = isMarketOverviewOrNoPair(activeSelectedPair);
         const cleanPair = isNoPair ? null : (normalizeSymbol(activeSelectedPair) || null);
         const sym = cleanPair || 'the market';
 
@@ -621,6 +571,17 @@ export function useCreateAiAssistantStore() {
 
         const msgId = 'msg_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
 
+        const activeModes = Array.isArray(activeAnalysisModes) && activeAnalysisModes.length > 0
+            ? activeAnalysisModes
+            : (currentMode ? [currentMode] : []);
+
+        const userTags = [];
+        if (activeModes.includes('deep')) userTags.push('Deep Analysis');
+        if (activeModes.includes('news') || activeModes.includes('fundamental')) userTags.push('Fundamental & Macro');
+        if ((activeModes.includes('news') || activeModes.includes('fundamental')) && selectedTerm) {
+            userTags.push(selectedTerm);
+        }
+
         const currentIsoTime = new Date().toISOString();
         const newUserMsg = {
             id: msgId,
@@ -628,6 +589,7 @@ export function useCreateAiAssistantStore() {
             content: text && text.trim() ? text.trim() : userMsgText,
             pair: cleanPair,
             timeframe: explicitTf,
+            tags: userTags,
             attachment: activeAttachment ? { ...activeAttachment } : null,
             status: 'active',
             time: currentIsoTime,
@@ -637,7 +599,7 @@ export function useCreateAiAssistantStore() {
         setChatMessages(prev => [...prev, newUserMsg]);
         setChatInput('');
         setAttachmentDraft(null);
-        setActiveAnalysisMode(null);
+        clearAnalysisModes();
 
         let responseFormat = undefined;
         if (currentMode === 'deep') responseFormat = 'deep_analysis';
@@ -769,6 +731,13 @@ export function useCreateAiAssistantStore() {
         setHistoryModalOpen,
         activeAnalysisMode,
         setActiveAnalysisMode,
+        activeAnalysisModes,
+        setActiveAnalysisModes,
+        toggleAnalysisMode,
+        removeAnalysisMode,
+        clearAnalysisModes,
+        selectedTerm,
+        setSelectedTerm,
         chatWidthPercent,
         setChatWidthPercent,
         exportData,

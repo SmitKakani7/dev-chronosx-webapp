@@ -49,7 +49,7 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
     const { t } = useLanguage();
     const { setupsList, wsStatus, loading, initialLoaded } = useStrategyStream();
 
-    // Telegram Notify Me
+    // Telegram Notify Me (dynamically controlled by Admin Panel permissions via dashboard_tabs)
     const hasNotifyMePermission = useTabPermission('Notify Me');
     const {
         config: tgConfig,
@@ -60,7 +60,7 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
         isSymbolActive, isToggling,
     } = useTelegramSignal();
 
-    const isNotifyMeVisible = hasNotifyMePermission && tgConfig.enabled !== false;
+    const isNotifyMeVisible = hasNotifyMePermission;
 
     const selectedStrategy = Array.isArray(strategies) ? strategies.find(s => (s.id || s.strategy_id) === selectedStrategyId) : null;
     const finalSetups = setupsList;

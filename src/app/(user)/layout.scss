@@ -47,3 +47,29 @@
         overflow-y: hidden !important;
     }
 }
+
+@media (max-width: 1024px) {
+    .children-wrapper:has([class*="aiAssistant"]) {
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden !important;
+
+        .children-spacing {
+            height: calc(100dvh - 60px);
+            max-height: calc(100dvh - 60px);
+            padding: 8px !important;
+            overflow: hidden !important;
+            display: flex;
+            flex-direction: column;
+
+            > div[class*="aiAssistant"] {
+                height: 100% !important;
+                max-height: 100% !important;
+                min-height: 0 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                overflow: hidden !important;
+            }
+        }
+    }
+}

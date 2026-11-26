@@ -19,7 +19,12 @@ export default function TickerSearchDropdown({
   const [activeCategoryTab, setActiveCategoryTab] = useState('all');
 
   const filteredSymbols = SYMBOL_DATABASE.filter((item) => {
-    if (!allowNoPair && (item.symbol === 'No Pair' || item.symbol.toLowerCase().includes('no pair'))) {
+    if (!allowNoPair && (
+      item.symbol === 'No Pair' ||
+      item.symbol === 'Market Overview' ||
+      item.symbol.toLowerCase().includes('no pair') ||
+      item.symbol.toLowerCase().includes('market overview')
+    )) {
       return false;
     }
     const matchesCategory = activeCategoryTab === 'all' || item.category === activeCategoryTab;

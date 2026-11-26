@@ -52,30 +52,48 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
-            height: auto !important;
-            min-height: 100% !important;
-            max-height: none !important;
-            overflow: visible !important;
-            padding-bottom: 30px;
             box-sizing: border-box;
 
             &.chartClosed {
-                display: block;
-                flex-direction: column;
-                overflow-y: visible;
-                padding-bottom: 0;
+                display: flex !important;
+                flex-direction: column !important;
+                height: 100% !important;
+                max-height: 100% !important;
+                min-height: 0 !important;
+                overflow: hidden !important;
+                padding-bottom: 0 !important;
+
+                .chatSingleBody {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    height: 100% !important;
+                    max-height: 100% !important;
+                    min-height: 0 !important;
+                    flex: 1 1 0% !important;
+                    display: flex !important;
+                    flex-direction: column !important;
+                    overflow: hidden !important;
+                }
+            }
+
+            &:not(.chartClosed) {
+                height: auto !important;
+                min-height: 100% !important;
+                max-height: none !important;
+                overflow: visible !important;
+                padding-bottom: 30px;
+
+                .chatSingleBody {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    height: auto !important;
+                    min-height: auto !important;
+                    flex: none !important;
+                }
             }
 
             .resizerSplitter {
                 display: none !important;
-            }
-
-            .chatSingleBody {
-                width: 100% !important;
-                max-width: 100% !important;
-                height: auto !important;
-                min-height: auto !important;
-                flex: none !important;
             }
 
             .chartSingleBody {
