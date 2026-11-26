@@ -43,6 +43,7 @@ export const getNavSections = (t) => [
       { label: t('nav.marketAssistant', 'AI Market Assistant'), href: "/market-assistant", icon: AiChatBotIcon },
       { label: t('nav.chartScanner', 'AI Chart Scanner'), href: "/chart-scanner", icon: AiTradeSparkIcon },
       { label: t('nav.tradeAudit', 'AI Past Trade Analyzer'), href: "/trade-advisor", icon: AiTradeAnalysisIcon },
+      { label: t('nav.riskManagement', 'Risk Management'), href: "/risk-management", icon: CreditShieldIcon },
       {
         label: t('nav.strategyHub', 'AI Trading Signal'),
         href: "/trading-signal",

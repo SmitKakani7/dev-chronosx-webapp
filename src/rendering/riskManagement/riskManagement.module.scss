@@ -1,0 +1,530 @@
+/* ============================================================
+   RISK MANAGEMENT & PRE-TRADE AUDIT STYLES
+   Dashboard Card Signature Gradient, No Borders, Uniform 14px Radius
+   Layout:
+   Left: 1. Calc (RiskInputForm), 2. Preview (LiveSizingPreview)
+   Right: 1. Showcase (Title, History Button, Corner Video), 2. Instructions
+   ============================================================ */
+
+.riskManagementContainer {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 0 32px;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+
+    @media (max-width: 768px) {
+        gap: 14px;
+        padding-bottom: 24px;
+    }
+}
+
+/* Dashboard Card Signature Gradient — Border None, 14px Radius */
+.card {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        #121514;
+    border: none;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: none;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    h3 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #f1f5f9;
+        margin: 0;
+
+        svg {
+            color: #18C98B;
+        }
+    }
+}
+
+.headerBadge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #94a3b8;
+}
+
+/* 2-Column Responsive Dashboard Layout (Optimized Proportions) */
+.analysisLayout {
+    display: grid;
+    grid-template-columns: minmax(360px, 0.88fr) minmax(500px, 1.12fr);
+    gap: 20px;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+
+    @media (max-width: 1140px) {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+.leftColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    > div {
+        height: 100%;
+    }
+}
+
+.rightColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    justify-content: space-between;
+}
+
+.formColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+}
+
+.resultsColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+}
+
+.cardsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    width: 100%;
+
+    @media (max-width: 880px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Full-Width AI Audit Results View */
+.fullResultsView {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.resultsHeaderBar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.backBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    svg {
+        stroke: #18C98B;
+        transition: transform 0.2s ease;
+    }
+
+    &:hover {
+        background: rgba(24, 201, 139, 0.15);
+        border-color: #18C98B;
+        color: #18C98B;
+
+        svg {
+            transform: translateX(-3px);
+        }
+    }
+}
+
+/* ============================================================
+   RIGHT COLUMN: TOP 2-BOX SPLIT & BOTTOM FULL-WIDTH PROTOCOL
+   ============================================================ */
+.topSplitRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+
+.showcaseCard {
+    background:
+        radial-gradient(circle 260px at 0% 0%, rgba(24, 201, 139, 0.22) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 75%),
+        radial-gradient(circle 220px at 0% 100%, rgba(24, 201, 139, 0.22) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 75%),
+        #000000 !important;
+    border: none;
+    border-radius: 14px;
+    padding: 24px 26px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.showcaseLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.showcaseTitle {
+    color: #f8fafc;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+
+.showcaseSubtitle {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 82%;
+}
+
+.showcaseActionRow {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+}
+
+.guidelinesLinkBtn {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+
+    svg {
+        transition: transform 0.2s ease;
+        stroke: #ffffff;
+    }
+
+    &:hover {
+        color: #18C98B !important;
+
+        svg {
+            stroke: #18C98B;
+            transform: translateX(4px);
+        }
+    }
+}
+
+.showcaseVideoCorner {
+    position: absolute;
+    right: 0;
+    bottom: -15px;
+    width: 65%;
+    height: 95%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.riskVideoSmall {
+    width: 100%;
+    height: 100%;
+    max-width: 520px;
+    max-height: 340px;
+    object-fit: contain;
+    object-position: right bottom;
+    display: block;
+    mix-blend-mode: screen;
+    background: transparent;
+}
+
+/* ============================================================
+   RIGHT COLUMN: BOTTOM INSTRUCTIONS CARD
+   ============================================================ */
+.instructionsCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        #121514;
+    border: none;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+.instructionsHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    h4 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: #f1f5f9;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        svg {
+            color: #18C98B;
+        }
+    }
+}
+
+.stepsList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stepCard {
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(8, 10, 14, 0.85);
+    border: none;
+    transition: background 0.2s ease;
+
+    &:hover {
+        background: rgba(24, 201, 139, 0.04);
+    }
+}
+
+.stepIconWrap {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(24, 201, 139, 0.1);
+    color: #18C98B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stepContent {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+
+    h4 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: #f1f5f9;
+    }
+
+    p {
+        margin: 0;
+        font-size: 12px;
+        color: #94a3b8;
+        line-height: 1.45;
+    }
+}
+
+/* Status Colors — Brand Emerald, Amber, Rose */
+.badgeGood {
+    background: rgba(24, 201, 139, 0.12);
+    color: #18C98B;
+}
+
+.badgeWarning {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+}
+
+.badgeDanger {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+}
+
+.badgeInfo {
+    background: rgba(24, 201, 139, 0.12);
+    color: #18C98B;
+}
+
+/* ============================================================
+   LIGHT THEME OVERRIDES
+   ============================================================ */
+:global(html.light) .riskManagementContainer,
+:global([data-theme='light']) .riskManagementContainer {
+    color: #1e293b;
+
+    .card,
+    .instructionsCard {
+        background:
+            radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 80%),
+            #ffffff !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    /* Video showcase card in light mode: pure black with soft white corner radial gradients */
+    .showcaseCard {
+        background:
+            radial-gradient(circle 260px at 0% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 75%),
+            radial-gradient(circle 220px at 0% 100%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 75%),
+            #000000 !important;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25) !important;
+
+        .showcaseTitle {
+            color: #f8fafc !important;
+        }
+
+        .showcaseSubtitle {
+            color: #cbd5e1 !important;
+        }
+    }
+
+    .cardHeader {
+        border-bottom-color: rgba(0, 0, 0, 0.06);
+
+        h3 {
+            color: #0f172a;
+        }
+    }
+
+    .backBtn {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+        &:hover {
+            background: rgba(24, 201, 139, 0.1) !important;
+            border-color: #18C98B !important;
+            color: #059669 !important;
+        }
+    }
+
+    .headerBadge {
+        background: rgba(0, 0, 0, 0.04);
+        color: #64748b;
+    }
+
+    .videoCornerBox,
+    .videoBoxInner {
+        background: #000000 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .instructionsHeader {
+        border-bottom-color: rgba(0, 0, 0, 0.06);
+
+        h4 {
+            color: #0f172a;
+        }
+    }
+
+    .stepCard {
+        background: #f8fafc;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+
+        &:hover {
+            background: #f1f5f9;
+        }
+    }
+
+    .stepContent {
+        h4 {
+            color: #0f172a;
+        }
+
+        p {
+            color: #64748b;
+        }
+    }
+
+    .stepIconWrap {
+        background: rgba(24, 201, 139, 0.14);
+        color: #059669;
+    }
+
+    .badgeGood {
+        background: rgba(24, 201, 139, 0.14);
+        color: #059669;
+    }
+
+    .badgeWarning {
+        background: rgba(245, 158, 11, 0.14);
+        color: #d97706;
+    }
+
+    .badgeDanger {
+        background: rgba(239, 68, 68, 0.14);
+        color: #dc2626;
+    }
+
+    .badgeInfo {
+        background: rgba(24, 201, 139, 0.14);
+        color: #059669;
+    }
+}

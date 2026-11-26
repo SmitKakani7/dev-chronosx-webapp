@@ -1,0 +1,232 @@
+.heroCard {
+    border-radius: 16px;
+    padding: 22px 26px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: all 0.3s ease;
+
+    @media (max-width: 640px) {
+        padding: 18px;
+    }
+}
+
+.approvedCard {
+    background: #09120e;
+    border: 1px solid rgba(24, 201, 139, 0.4);
+    box-shadow: 0 4px 20px rgba(24, 201, 139, 0.12);
+
+    .iconBadge {
+        background: rgba(24, 201, 139, 0.18);
+        color: #18C98B;
+        border: 1px solid rgba(24, 201, 139, 0.35);
+    }
+}
+
+.waitCard {
+    background: #120e06;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.1);
+
+    .iconBadge {
+        background: rgba(245, 158, 11, 0.18);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+}
+
+.avoidCard {
+    background: #14080a;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.12);
+
+    .iconBadge {
+        background: rgba(239, 68, 68, 0.18);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+}
+
+.topRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.iconAndTitle {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    @media (max-width: 640px) {
+        gap: 12px;
+    }
+}
+
+.iconBadge {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.badgeRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.verdictBadge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 3px 9px;
+    border-radius: 6px;
+}
+
+.badgeApproved {
+    background: #18C98B;
+    color: #040e09;
+}
+
+.badgeWait {
+    background: #f59e0b;
+    color: #451a03;
+}
+
+.badgeAvoid {
+    background: #ef4444;
+    color: #450a0a;
+}
+
+.confidenceBadge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+}
+
+.latencyBadge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 4px;
+
+    @media (max-width: 640px) {
+        font-size: 16px;
+    }
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 0;
+}
+
+.reasonsList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.reasonItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #e2e8f0;
+}
+
+.bulletDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+/* Light Theme Overrides */
+:global(html.light),
+:global([data-theme='light']) {
+    .approvedCard {
+        background: #f0fdf4;
+        border-color: rgba(24, 201, 139, 0.4);
+        box-shadow: 0 4px 20px rgba(24, 201, 139, 0.08);
+
+        .title {
+            color: #065f46;
+        }
+
+        .subtitle {
+            color: #047857;
+        }
+
+        .reasonItem {
+            color: #1f2937;
+        }
+    }
+
+    .waitCard {
+        background: #fffbeb;
+        border-color: rgba(245, 158, 11, 0.35);
+        box-shadow: 0 4px 20px rgba(245, 158, 11, 0.08);
+
+        .title {
+            color: #92400e;
+        }
+
+        .subtitle {
+            color: #b45309;
+        }
+
+        .reasonItem {
+            color: #1f2937;
+        }
+    }
+
+    .avoidCard {
+        background: #fef2f2;
+        border-color: rgba(239, 68, 68, 0.35);
+        box-shadow: 0 4px 20px rgba(239, 68, 68, 0.08);
+
+        .title {
+            color: #991b1b;
+        }
+
+        .subtitle {
+            color: #b91c1c;
+        }
+
+        .reasonItem {
+            color: #1f2937;
+        }
+    }
+
+    .metaBadge {
+        background: rgba(0, 0, 0, 0.06);
+        color: #4b5563;
+    }
+
+    .reasonsList {
+        border-top-color: rgba(0, 0, 0, 0.08);
+    }
+}
