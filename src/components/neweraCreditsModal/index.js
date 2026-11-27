@@ -261,7 +261,7 @@ export default function NeweraCreditsModal({
         }
     };
 
-    const loading = resolvingBroker || statusLoading;
+    const loading = resolvingBroker || statusLoading || (Boolean(selectedBroker) && !status && !error);
 
     const boxContent = (
         <div
@@ -312,9 +312,6 @@ export default function NeweraCreditsModal({
                 {loading ? (
                     <div className={styles.loadingContainer}>
                         <div className={styles.spinnerLarge} />
-                        <p {...getBidiProps(t('neweraModal.loadingDetails', 'Loading account details...'))}>
-                            {t('neweraModal.loadingDetails', 'Loading account details...')}
-                        </p>
                     </div>
                 ) : !selectedBroker ? (
                     <div className={styles.brokerSelectionView}>

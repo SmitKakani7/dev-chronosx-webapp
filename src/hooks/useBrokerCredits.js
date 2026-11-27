@@ -54,7 +54,7 @@ export function useBrokerCredits({
         setEmailState(val);
     }, []);
     const [accountNumber, setAccountNumber] = useState('');
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(() => Boolean(enabled && brokerName));
     const [requestsLoading, setRequestsLoading] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
@@ -160,6 +160,7 @@ export function useBrokerCredits({
             setLoading(false);
             return;
         }
+        setStatus(null);
         setError('');
         setLastNotice('');
         setApiSyncResult(null);
@@ -168,7 +169,7 @@ export function useBrokerCredits({
             if (mountedRef.current && s) setSettings(s);
         });
 
-        loadStatus({ silent: true });
+        loadStatus({ silent: false });
         if (!isApi) {
             loadRequests();
         }

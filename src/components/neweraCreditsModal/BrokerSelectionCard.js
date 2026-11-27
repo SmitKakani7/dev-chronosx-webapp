@@ -10,7 +10,7 @@ import styles from './neweraCreditsModal.module.scss';
  * Partner broker selection card with dynamic logo contrast background
  * matching the Associated Brokers list cards.
  */
-export default function BrokerSelectionCard({ item, activeBrokerName, onSelect }) {
+export default function BrokerSelectionCard({ item, onSelect }) {
     const { theme } = useTheme();
     const itemName = resolveBrokerName(item);
     const isApiItem = isApiBroker(itemName);
@@ -23,7 +23,6 @@ export default function BrokerSelectionCard({ item, activeBrokerName, onSelect }
         [item, itemLogo]
     );
     const isDarkLogo = useLogoLuminance(brokerForLuminance);
-    const isLive = activeBrokerName && itemName.toLowerCase() === activeBrokerName.toLowerCase();
 
     return (
         <div
@@ -48,7 +47,6 @@ export default function BrokerSelectionCard({ item, activeBrokerName, onSelect }
             <div className={styles.cardInfo}>
                 <div className={styles.cardTitleLine}>
                     <span className={styles.cardBrokerName}>{itemName}</span>
-                    {isLive && <span className={styles.cardLiveTag}>Active</span>}
                 </div>
                 <span className={styles.cardBrokerDesc}>
                     {item.subtitle || 'Regulated Multi-Asset Broker'}

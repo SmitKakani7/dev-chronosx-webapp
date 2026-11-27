@@ -183,7 +183,7 @@ export default function ModalPhaseContent({
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
                                             required
-                                            disabled={submitting}
+                                            disabled
                                         />
                                     </div>
                                     {error && <p className={styles.error} role="alert">{error}</p>}
