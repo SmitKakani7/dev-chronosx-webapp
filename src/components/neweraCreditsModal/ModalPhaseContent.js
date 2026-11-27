@@ -242,10 +242,16 @@ export default function ModalPhaseContent({
                         )}
 
                         <p className={styles.statusMessage}>
-                            {thresholdText ? (
-                                <>Deposit at least <strong>{thresholdText}</strong> into your <strong>{brokerName}</strong> trading account to claim your deposit credits.</>
+                            {thresholdText && depositCreditsVal ? (
+                                (isApi || isFifo) ? (
+                                    <>Deposit <strong>{thresholdText}</strong> into your <strong>{brokerName}</strong> trading account to receive <strong>{depositCreditsVal}</strong> additional credits.</>
+                                ) : (
+                                    <>Deposit at least <strong>{thresholdText}</strong> into your <strong>{brokerName}</strong> account to receive <strong>{depositCreditsVal}</strong> deposit credits.</>
+                                )
+                            ) : thresholdText ? (
+                                <>Deposit at least <strong>{thresholdText}</strong> into your <strong>{brokerName}</strong> account first, then claim your deposit credit.</>
                             ) : (
-                                <>Make a qualifying deposit into your <strong>{brokerName}</strong> trading account to claim your deposit credits.</>
+                                <>Make a qualifying deposit into your <strong>{brokerName}</strong> account first, then claim your deposit credit.</>
                             )}
                         </p>
 
@@ -346,7 +352,7 @@ export default function ModalPhaseContent({
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     required
-                                    disabled={submitting}
+                                    disabled
                                 />
                             </div>
                         )}

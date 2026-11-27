@@ -26,7 +26,10 @@ const Input = ({ label, placeholder, type = 'text', value, onChange, name, icon,
     const handleChange = (e) => {
         if (e && e.target && type !== 'file') {
             let val = e.target.value;
-            if (type === 'email' || type === 'password') {
+            if (type === 'email') {
+                // no spaces allowed and force strictly lowercase
+                val = val.replace(/\s/g, '').toLowerCase();
+            } else if (type === 'password') {
                 // no spaces allowed at all
                 val = val.replace(/\s/g, '');
             } else {

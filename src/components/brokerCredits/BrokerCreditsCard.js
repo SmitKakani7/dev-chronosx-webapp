@@ -132,7 +132,7 @@ export default function BrokerCreditsCard({
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     required
-                                    disabled={submitting}
+                                    disabled
                                 />
                             </div>
                         </div>
@@ -200,7 +200,9 @@ export default function BrokerCreditsCard({
                 const hint = thresholdText
                     ? `Deposit at least ${thresholdText} into your account first.`
                     : 'Make a qualifying deposit into your account first.';
-                const rewardText = 'Claim your deposit credits once your deposit is settled.';
+                const rewardText = settings.depositCredits
+                    ? `Claim ${settings.depositCredits} deposit credits once your deposit is settled.`
+                    : 'Claim your deposit credit once your deposit is settled.';
 
                 return (
                     <div className={styles.stagePanel}>
@@ -289,7 +291,7 @@ export default function BrokerCreditsCard({
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     required
-                                    disabled={submitting}
+                                    disabled
                                 />
                             </div>
                         )}
@@ -384,7 +386,7 @@ export default function BrokerCreditsCard({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                        disabled={submitting}
+                        disabled
                     />
                 </div>
 

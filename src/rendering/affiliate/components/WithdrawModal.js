@@ -251,7 +251,7 @@ export function QrModal({
                                 alt="Referral QR Code"
                                 className={styles.qrImage}
                             />
-                            <span className={styles.qrCodeText}>{t('affiliate.codePrefix', 'Code:')} {referralCode}</span>
+                            <span className={styles.qrCodeText}>{t('affiliate.codePrefix', 'Code:')} <span className={styles.qrCodeValue}>{referralCode}</span></span>
                         </div>
 
                         <button
@@ -259,7 +259,7 @@ export function QrModal({
                             className={styles.modalSubmitBtn}
                             onClick={handleCopyLink}
                         >
-                            {t('affiliate.copyLink', 'Copy Link')} ({referralCode})
+                            {t('affiliate.copyLink', 'Copy Link')} (<span className={styles.btnCodeValue}>{referralCode}</span>)
                         </button>
                     </motion.div>
                 </div>

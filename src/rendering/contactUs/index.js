@@ -411,7 +411,10 @@ export default function ContactUs() {
                                                             name="email"
                                                             placeholder={t('contactUs.placeholderEmail', 'example@chronosx.com')}
                                                             value={formData.email}
-                                                            onChange={handleInputChange}
+                                                            onChange={(e) => {
+                                                                e.target.value = e.target.value.replace(/\s/g, '').toLowerCase();
+                                                                handleInputChange(e);
+                                                            }}
                                                             required
                                                             autoComplete="email"
                                                         />
