@@ -99,20 +99,36 @@
     }
 
     .cardLogoArea {
-        height: 44px;
+        height: 54px;
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        padding-bottom: 8px;
-        border-bottom: 1px solid #F1F5F9;
+        padding: 10px 14px;
+        border-radius: 10px;
+        transition: background 0.25s ease, border-color 0.25s ease;
 
-        :global(.dark) & {
-            border-bottom-color: rgba(255, 255, 255, 0.08);
+        &.hasLightBg {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+            .cardFallbackLogo {
+                color: #0F172A;
+            }
+        }
+
+        &.hasDarkBg {
+            background: linear-gradient(135deg, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.04) 50%, rgba(4, 6, 5, 0.6) 100%), #0B120F;
+            border: 1px solid rgba(24, 201, 139, 0.22);
+
+            .cardFallbackLogo {
+                color: #FFFFFF;
+            }
         }
 
         .cardLogoImg {
-            max-height: 36px;
-            max-width: 140px;
+            max-height: 32px;
+            max-width: 150px;
             object-fit: contain;
         }
 

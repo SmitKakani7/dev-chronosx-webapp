@@ -3,6 +3,7 @@
 import React from 'react';
 import Loader from '@/components/loader';
 import { useBrokerCredits } from '@/hooks/useBrokerCredits';
+import { formatLotCreditCopy } from '@/services/brokerCreditsService';
 import BrokerRequestsHistory from './BrokerRequestsHistory';
 import styles from './brokerCredits.module.scss';
 
@@ -22,6 +23,7 @@ export default function BrokerCreditsCard({
     const {
         brokerName,
         isApiBroker,
+        isFifoBroker: isFifo,
         status,
         settings,
         email,
@@ -76,8 +78,12 @@ export default function BrokerCreditsCard({
                     : 'Get welcome credits';
 
                 const description = welcomeReceived
-                    ? `Enter your ${brokerName} account number and email to link your account for admin verification.`
-                    : `Link your ${brokerName} trading account to submit for verification and claim your welcome credits.`;
+                    ? (isFifo
+                        ? `Enter your ${brokerName} account email to link and verify your account.`
+                        : `Enter your ${brokerName} account number and email to link your account for admin verification.`)
+                    : (isFifo
+                        ? `Link your ${brokerName} trading account to verify automatically and claim your welcome credits.`
+                        : `Link your ${brokerName} trading account to submit for verification and claim your welcome credits.`);
 
                 return (
                     <form onSubmit={handleManualSubmit} className={styles.stagePanel}>
@@ -92,28 +98,30 @@ export default function BrokerCreditsCard({
                         )}
 
                         <div className={styles.formGrid}>
-                            <div className={styles.singleField}>
-                                <label className={styles.fieldLabel} htmlFor={`broker-acc-${brokerName}`}>
-                                    Account Number
-                                </label>
-                                <input
-                                    id={`broker-acc-${brokerName}`}
-                                    type="text"
-                                    inputMode="numeric"
-                                    pattern="[0-9]+"
-                                    className={styles.fieldInput}
-                                    placeholder="e.g. 778899"
-                                    value={accountNumber}
-                                    onKeyDown={(e) => {
-                                        if (['-', '+', 'e', 'E', '.'].includes(e.key)) {
-                                            e.preventDefault();
-                                        }
-                                    }}
-                                    onChange={(e) => setAccountNumber(e.target.value.replace(/[^0-9]/g, ''))}
-                                    required
-                                    disabled={submitting}
-                                />
-                            </div>
+                            {!isFifo && (
+                                <div className={styles.singleField}>
+                                    <label className={styles.fieldLabel} htmlFor={`broker-acc-${brokerName}`}>
+                                        Account Number
+                                    </label>
+                                    <input
+                                        id={`broker-acc-${brokerName}`}
+                                        type="text"
+                                        inputMode="numeric"
+                                        pattern="[0-9]+"
+                                        className={styles.fieldInput}
+                                        placeholder="e.g. 778899"
+                                        value={accountNumber}
+                                        onKeyDown={(e) => {
+                                            if (['-', '+', 'e', 'E', '.'].includes(e.key)) {
+                                                e.preventDefault();
+                                            }
+                                        }}
+                                        onChange={(e) => setAccountNumber(e.target.value.replace(/[^0-9]/g, ''))}
+                                        required
+                                        disabled={submitting}
+                                    />
+                                </div>
+                            )}
                             <div className={styles.singleField}>
                                 <label className={styles.fieldLabel} htmlFor={`broker-email-${brokerName}`}>
                                     Broker Account Email
@@ -135,7 +143,7 @@ export default function BrokerCreditsCard({
                             <button
                                 type="submit"
                                 className={styles.primaryBtn}
-                                disabled={submitting || !accountNumber.trim() || !email.trim()}
+                                disabled={submitting || (!isFifo && !accountNumber.trim()) || !email.trim()}
                             >
                                 {submitting && <span className={styles.spinner} />}
                                 <span>{submitting ? 'Submitting...' : 'Link Account'}</span>
@@ -166,15 +174,17 @@ export default function BrokerCreditsCard({
                             Your {brokerName} account link request is awaiting admin verification. We will notify you as soon as it is reviewed.
                         </p>
                         <div className={styles.formGrid}>
-                            <div className={styles.singleField}>
-                                <label className={styles.fieldLabel}>Account Number</label>
-                                <input
-                                    type="text"
-                                    className={styles.fieldInput}
-                                    value={linkedAccount || accountNumber || 'Submitted'}
-                                    disabled
-                                />
-                            </div>
+                            {!isFifo && (
+                                <div className={styles.singleField}>
+                                    <label className={styles.fieldLabel}>Account Number</label>
+                                    <input
+                                        type="text"
+                                        className={styles.fieldInput}
+                                        value={linkedAccount || accountNumber || 'Submitted'}
+                                        disabled
+                                    />
+                                </div>
+                            )}
                             <div className={styles.singleField}>
                                 <label className={styles.fieldLabel}>Email</label>
                                 <input
@@ -260,9 +270,7 @@ export default function BrokerCreditsCard({
                     <div className={styles.stagePanel}>
                         <h4 className={styles.stageHeadline}>Claim lot credits</h4>
                         <p className={styles.stageDescription}>
-                            {settings.tradeCreditsPerLot
-                                ? `Submit a request to earn ${settings.tradeCreditsPerLot} credits per closed lot traded on ${brokerName}.`
-                                : `Submit a request to claim credits for your closed trading lots on ${brokerName}.`}
+                            {formatLotCreditCopy(settings, brokerName, isFifo)}
                         </p>
 
                         {latestRejectedForStage && (
@@ -272,15 +280,33 @@ export default function BrokerCreditsCard({
                             </div>
                         )}
 
+                        {isFifo && (
+                            <div className={styles.singleField} style={{ marginBottom: '12px' }}>
+                                <label className={styles.fieldLabel} htmlFor={`broker-lot-email-${brokerName}`}>
+                                    {brokerName} Account Email
+                                </label>
+                                <input
+                                    id={`broker-lot-email-${brokerName}`}
+                                    type="email"
+                                    className={styles.fieldInput}
+                                    placeholder="you@example.com"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    required
+                                    disabled={submitting}
+                                />
+                            </div>
+                        )}
+
                         <div className={styles.actionsRow}>
                             <button
                                 type="button"
                                 className={styles.primaryBtn}
                                 onClick={handleManualSubmit}
-                                disabled={submitting}
+                                disabled={submitting || (isFifo && (!email.trim() || !email.includes('@')))}
                             >
                                 {submitting && <span className={styles.spinner} />}
-                                <span>{submitting ? 'Submitting...' : 'Claim lot credits'}</span>
+                                <span>{submitting ? (isFifo ? 'Checking lots...' : 'Submitting...') : 'Claim lot credits'}</span>
                             </button>
                         </div>
                     </div>
@@ -427,14 +453,16 @@ export default function BrokerCreditsCard({
                         <p className={styles.cardSub}>
                             {isApiBroker
                                 ? 'Automatic MT5 API credit sync for welcome, deposit, and traded lots.'
+                                : isFifo
+                                ? 'Automatic FIFO API verification for welcome, deposit, and closed live lots.'
                                 : 'Link your account and submit requests verified by our admin team.'}
                         </p>
                     </div>
                 </div>
 
                 <div className={styles.actionsRow}>
-                    <span className={`${styles.kindBadge} ${!isApiBroker ? styles.manualBadge : ''}`}>
-                        {isApiBroker ? 'MT5 Auto Sync' : 'Manual Verification'}
+                    <span className={`${styles.kindBadge} ${!isApiBroker && !isFifo ? styles.manualBadge : ''}`}>
+                        {isApiBroker ? 'MT5 Auto Sync' : isFifo ? 'FIFO Auto Sync' : 'Manual Verification'}
                     </span>
                     <button
                         type="button"
@@ -459,8 +487,8 @@ export default function BrokerCreditsCard({
                         <div className={styles.summaryStrip}>
                             <div className={styles.summaryItem}>
                                 <span className={styles.summaryLabel}>Linked Account</span>
-                                <span className={`${styles.summaryValue} ${linkedAccount ? styles.positive : styles.muted}`}>
-                                    {linkedAccount || 'Not linked'}
+                                <span className={`${styles.summaryValue} ${(linkedAccount || status?.account_linked) ? styles.positive : styles.muted}`}>
+                                    {linkedAccount || (status?.account_linked ? 'Linked' : 'Not linked')}
                                 </span>
                             </div>
                             <div className={styles.summaryItem}>

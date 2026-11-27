@@ -4,6 +4,7 @@ import { supabase } from '@/lib/supabaseClient';
 export const BROKER_STATUS_REFRESH_EVENT = 'broker:status:refresh';
 
 const API_BROKER_PATTERN = /^new\s*era(\s|$|365)/i;
+const FIFO_BROKER_PATTERN = /^fifo(\s*markets)?$/i;
 
 /**
  * Returns true if the broker uses automatic MT5 API sync (e.g. Newera),
@@ -13,6 +14,32 @@ export function isApiBroker(brokerName) {
     if (!brokerName) return false;
     const normalized = String(brokerName).trim();
     return API_BROKER_PATTERN.test(normalized) || normalized.toLowerCase() === 'newera';
+}
+
+/**
+ * Returns true if the broker is FIFO Markets (email-only linking, instant auto-verified lot credits).
+ */
+export function isFifoBroker(brokerName) {
+    if (!brokerName) return false;
+    const raw = String(brokerName).trim().toLowerCase();
+    if (!raw) return false;
+    const tokens = raw.split(/[\s_-]+/).filter(Boolean);
+    return tokens.includes('fifo') || raw === 'fifomarket' || raw === 'fifomarkets';
+}
+
+/**
+ * Format lot-to-credit copy using system_settings (FIFO uses fifo_lot_unit / fifo_lot_credits).
+ */
+export function formatLotCreditCopy(settings, brokerName, isFifo = false) {
+    if (isFifo && settings?.fifoLotUnit && settings?.fifoLotCredits) {
+        const unitNum = Number(settings.fifoLotUnit);
+        const unitLabel = unitNum === 1 ? '1 closed live lot' : `${settings.fifoLotUnit} closed live lots`;
+        return `Earn ${settings.fifoLotCredits} credits per ${unitLabel} on ${brokerName}.`;
+    }
+    if (settings?.tradeCreditsPerLot) {
+        return `Submit a request to earn ${settings.tradeCreditsPerLot} credits per closed lot traded on ${brokerName}.`;
+    }
+    return `Submit a request to claim credits for your closed trading lots on ${brokerName}.`;
 }
 
 /**
@@ -157,6 +184,8 @@ export async function fetchBrokerCreditSettings(force = false) {
         depositThreshold: null,
         depositCredits: null,
         tradeCreditsPerLot: null,
+        fifoLotUnit: null,
+        fifoLotCredits: null,
     };
 
     if (!supabase) return result;
@@ -167,12 +196,15 @@ export async function fetchBrokerCreditSettings(force = false) {
             .select('key, value')
             .in('key', [
                 'active_broker',
+                'credits_for_linking_account',
                 'welcome_credits',
                 'broker_welcome_credits',
                 'newera_welcome_credits',
+                'credits_deposit_threshold',
                 'deposit_threshold',
                 'broker_deposit_threshold',
                 'newera_deposit_threshold',
+                'credits_by_deposits',
                 'deposit_credits',
                 'broker_deposit_credits',
                 'newera_deposit_credits',
@@ -180,6 +212,8 @@ export async function fetchBrokerCreditSettings(force = false) {
                 'broker_trade_credits_per_lot',
                 'newera_trade_credits_per_lot',
                 'credits_per_lot',
+                'fifo_lot_unit',
+                'fifo_lot_credits',
             ]);
 
         if (Array.isArray(data)) {
@@ -192,16 +226,19 @@ export async function fetchBrokerCreditSettings(force = false) {
 
             result.activeBroker = map.get('active_broker') || null;
             result.welcomeCredits =
+                map.get('credits_for_linking_account') ||
                 map.get('welcome_credits') ||
                 map.get('broker_welcome_credits') ||
                 map.get('newera_welcome_credits') ||
                 null;
             result.depositThreshold =
+                map.get('credits_deposit_threshold') ||
                 map.get('deposit_threshold') ||
                 map.get('broker_deposit_threshold') ||
                 map.get('newera_deposit_threshold') ||
                 null;
             result.depositCredits =
+                map.get('credits_by_deposits') ||
                 map.get('deposit_credits') ||
                 map.get('broker_deposit_credits') ||
                 map.get('newera_deposit_credits') ||
@@ -212,6 +249,8 @@ export async function fetchBrokerCreditSettings(force = false) {
                 map.get('broker_trade_credits_per_lot') ||
                 map.get('newera_trade_credits_per_lot') ||
                 null;
+            result.fifoLotUnit = map.get('fifo_lot_unit') || null;
+            result.fifoLotCredits = map.get('fifo_lot_credits') || null;
         }
 
         cachedSettings = result;
