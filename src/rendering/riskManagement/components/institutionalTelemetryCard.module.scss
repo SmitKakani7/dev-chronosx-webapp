@@ -1,0 +1,174 @@
+.telemetryLayout {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.factorsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+
+    @media (max-width: 500px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.factorCard {
+    background: #080a0e;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fLabel {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.fScoreRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fScoreVal {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.fScoreDanger {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #ef4444;
+}
+
+.scorePillGood {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(24, 201, 139, 0.15);
+    color: #18C98B;
+    border: 1px solid rgba(24, 201, 139, 0.3);
+}
+
+.scorePillWarn {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.scorePillDanger {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.specsRow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+
+    @media (max-width: 600px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.specItem {
+    background: #080a0e;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.specLabel {
+    font-size: 10.5px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.specVal {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+.specValHighlight {
+    font-size: 12px;
+    font-weight: 800;
+    color: #18C98B;
+}
+
+.warningsList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 4px;
+}
+
+.warningItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+/* Light Theme Overrides */
+:global(html.light),
+:global([data-theme='light']) {
+    .factorCard {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+    }
+
+    .fLabel {
+        color: #64748b;
+    }
+
+    .fScoreVal {
+        color: #0f172a;
+    }
+
+    .specItem {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+    }
+
+    .specLabel {
+        color: #64748b;
+    }
+
+    .specVal {
+        color: #0f172a;
+    }
+
+    .warningItem {
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        color: #92400e;
+    }
+}

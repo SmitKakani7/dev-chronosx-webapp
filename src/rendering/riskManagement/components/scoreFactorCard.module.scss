@@ -19,36 +19,26 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 16px;
     width: 100%;
-    padding: 10px 4px;
+    padding: 6px 2px;
 
-    @media (max-width: 640px) {
+    @media (max-width: 1380px) {
         flex-direction: column;
         align-items: center;
         gap: 16px;
     }
 }
 
-/* Enlarged Concentric Rings Container */
+/* Enlarged Concentric Rings Container - Preserved size */
 .ringsWrap {
-    width: 210px;
-    height: 210px;
+    width: 200px;
+    height: 200px;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-
-    @media (max-width: 1200px) {
-        width: 190px;
-        height: 190px;
-    }
-
-    @media (max-width: 900px) {
-        width: 175px;
-        height: 175px;
-    }
 }
 
 .ringsSvg {
@@ -92,12 +82,54 @@
     margin-top: 4px;
 }
 
+/* Center Hover Display on Ring Hover - Big, Clean, Legible Number */
+.centerHoverDisplay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    animation: zoomFade 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes zoomFade {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.hoverMainVal {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.hoverSubLabel {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+}
+
 /* Factor Items List */
 .factorsList {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 18px;
+    gap: 14px;
     flex: 1;
     min-width: 0;
 }
@@ -107,6 +139,16 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover,
+    &.factorItemActive {
+        background: rgba(255, 255, 255, 0.05);
+        transform: translateX(4px) scale(1.02);
+    }
 }
 
 .factorLeft {
@@ -175,6 +217,15 @@
     }
 
     .factorPts {
+        color: #64748b;
+    }
+
+    .factorItem:hover,
+    .factorItem.factorItemActive {
+        background: #f1f5f9;
+    }
+
+    .hoverSubLabel {
         color: #64748b;
     }
 

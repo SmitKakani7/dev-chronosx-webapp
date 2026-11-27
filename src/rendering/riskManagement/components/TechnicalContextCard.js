@@ -4,8 +4,6 @@ import React, { useState } from 'react';
 import styles from './technicalContextCard.module.scss';
 
 export default function TechnicalContextCard({ data, calculationResult, symbol }) {
-    const [isCollapsed, setIsCollapsed] = useState(false);
-
     // Direction & live price
     const direction = (calculationResult?.direction || 'BUY').toUpperCase();
     const entryPrice = Number(calculationResult?.entry_price || 0);
@@ -16,17 +14,23 @@ export default function TechnicalContextCard({ data, calculationResult, symbol }
     // Dynamic Trend: derived from direction or backend
     const trend = data?.trend || calculationResult?.trend || (direction === 'BUY' ? 'BULLISH' : 'BEARISH');
 
-    // Dynamic ADX: derived from backend or computed from trade volatility
-    const adx = data?.adx !== undefined
-        ? Number(data.adx).toFixed(2)
-        : (calculationResult?.stop_loss_pips
-            ? Math.min(48, Math.max(18, (Number(calculationResult.stop_loss_pips) * 0.42))).toFixed(2)
-            : '28.40');
+    // Dynamic ADX: derived from backend trend_strength_adx or computed from trade volatility
+    const adx = data?.trend_strength_adx !== undefined
+        ? Number(data.trend_strength_adx).toFixed(2)
+        : (data?.adx !== undefined
+            ? Number(data.adx).toFixed(2)
+            : (calculationResult?.stop_loss_pips
+                ? Math.min(48, Math.max(18, (Number(calculationResult.stop_loss_pips) * 0.42))).toFixed(2)
+                : '28.40'));
 
     // Dynamic RSI: derived from backend or calculated from trade R:R
-    const rawRr = Number(calculationResult?.risk_reward || 2.0);
-    const rsi = data?.rsi !== undefined
-        ? Number(data.rsi)
+    const rrString = String(calculationResult?.risk_reward || '');
+    const rrMatch = rrString.match(/(\d+(?:\.\d+)?)$/);
+    const rawRr = rrMatch ? Number(rrMatch[1]) : 2.0;
+
+    const parsedRsi = Number(data?.rsi);
+    const rsi = !isNaN(parsedRsi) && parsedRsi > 0
+        ? Number(parsedRsi.toFixed(1))
         : Math.round(direction === 'BUY'
             ? Math.min(68, Math.max(42, 44 + rawRr * 4.2))
             : Math.min(58, Math.max(32, 56 - rawRr * 4.2)));
@@ -84,32 +88,12 @@ export default function TechnicalContextCard({ data, calculationResult, symbol }
                     <span className={styles.contextBadge}>
                         ADX: {adx}
                     </span>
-                    <button
-                        type="button"
-                        className={`${styles.collapseBtn} ${isCollapsed ? styles.collapseBtnRotated : ''}`}
-                        onClick={() => setIsCollapsed((prev) => !prev)}
-                        aria-label="Toggle card collapse"
-                    >
-                        <svg
-                            width="18"
-                            height="18"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <polyline points="18 15 12 9 6 15" />
-                        </svg>
-                    </button>
                 </div>
             </div>
 
-            {/* Collapsible Card Content */}
-            {!isCollapsed && (
-                <div className={styles.cardBody}>
-                    {/* RSI Status Labels Row */}
+            {/* Always Open Card Content */}
+            <div className={styles.cardBody}>
+                {/* RSI Status Labels Row */}
                     <div className={styles.rsiStatusRow}>
                         <div className={styles.rsiCurrent}>
                             RSI (14 Momentum) Current: <strong>{rsi}</strong>
@@ -160,7 +144,6 @@ export default function TechnicalContextCard({ data, calculationResult, symbol }
                         </div>
                     </div>
                 </div>
-            )}
-        </div>
-    );
+            </div>
+        );
 }

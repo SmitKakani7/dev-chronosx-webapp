@@ -75,7 +75,6 @@ export default function AiPreTradeAdvisorCard({ data }) {
 
             {/* Executive Summary Banner */}
             <div className={styles.aiSummaryBox}>
-                <div className={styles.aiSparkleIcon}>✨</div>
                 <div className={styles.aiSummaryText}>{summary}</div>
             </div>
 

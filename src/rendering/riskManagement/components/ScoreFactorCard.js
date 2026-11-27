@@ -1,30 +1,46 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import styles from './scoreFactorCard.module.scss';
 
-export default function ScoreFactorCard({ data, calculationResult, verdict }) {
-    if (!data && !calculationResult) return null;
+export default function ScoreFactorCard({ data, calculationResult, verdict, scoreData }) {
+    const [hoveredIndex, setHoveredIndex] = useState(null);
 
-    const score = Number(verdict?.safety_score ?? data?.health_score ?? data?.score ?? 85);
-    const breakdown = data?.score_breakdown || {};
+    if (!data && !calculationResult && !verdict && !scoreData) return null;
 
-    // Dynamic R:R score derived from live trade parameters
+    // Dynamically resolve safety score from scoreData, verdict reasons, or verdict properties
+    let parsedSafetyScore = scoreData?.safety_score ?? verdict?.safety_score ?? verdict?.score;
+    if (parsedSafetyScore === undefined && Array.isArray(verdict?.reasons)) {
+        for (const r of verdict.reasons) {
+            const m = String(r).match(/safety score\s*(\d+)/i);
+            if (m) {
+                parsedSafetyScore = Number(m[1]);
+                break;
+            }
+        }
+    }
+    const score = Number(parsedSafetyScore ?? data?.health_score ?? data?.score ?? 85);
+
+    const breakdown = scoreData?.breakdown || data?.score_breakdown || {};
+
+    // Dynamic R:R score derived from backend score breakdown or live trade parameters
     const rawRr = Number(calculationResult?.risk_reward);
-    const rrScore = breakdown.risk_to_reward !== undefined
-        ? Number(breakdown.risk_to_reward)
-        : (data?.risk_to_reward !== undefined
-            ? Number(data.risk_to_reward)
-            : (!isNaN(rawRr) && rawRr > 0
-                ? Math.min(25, Math.max(8, Math.round(rawRr * 10.5)))
-                : 21));
+    const rrScore = breakdown.risk_reward !== undefined
+        ? Number(breakdown.risk_reward)
+        : (breakdown.risk_to_reward !== undefined
+            ? Number(breakdown.risk_to_reward)
+            : (data?.risk_to_reward !== undefined
+                ? Number(data.risk_to_reward)
+                : (!isNaN(rawRr) && rawRr > 0
+                    ? Math.min(25, Math.max(8, Math.round((rawRr / 2.5) * 25)))
+                    : 21)));
 
-    const newsScore = Number(breakdown.news_impact ?? data?.news_impact ?? 25);
+    const newsScore = Number(breakdown.news ?? breakdown.news_impact ?? data?.news_impact ?? 25);
     const entryScore = Number(breakdown.entry_quality ?? data?.entry_quality ?? Math.round(score * 0.10));
 
     const rrMax = Number(breakdown.risk_to_reward_max ?? data?.risk_to_reward_max ?? 25);
-    const newsMax = Number(breakdown.news_impact_max ?? data?.news_impact_max ?? 25);
+    const newsMax = Number(breakdown.news_max ?? breakdown.news_impact_max ?? data?.news_impact_max ?? 25);
     const entryMax = Number(breakdown.entry_quality_max ?? data?.entry_quality_max ?? 10);
 
     const factors = [
@@ -65,7 +81,7 @@ export default function ScoreFactorCard({ data, calculationResult, verdict }) {
             </div>
 
             <div className={styles.chartLayout}>
-                {/* Enlarged Concentric Rings Chart */}
+                {/* Enlarged Concentric Rings Chart with Hover Zoom & Value readout */}
                 <div className={styles.ringsWrap}>
                     <svg viewBox="0 0 200 200" className={styles.ringsSvg}>
                         {factors.map((item, i) => {
@@ -73,16 +89,25 @@ export default function ScoreFactorCard({ data, calculationResult, verdict }) {
                             const circ = 2 * Math.PI * r;
                             const pct = Math.min(1, Math.max(0, item.value / (item.max || 1)));
                             const offset = circ * (1 - pct);
+                            const isHovered = hoveredIndex === i;
+                            const isDimmed = hoveredIndex !== null && !isHovered;
 
                             return (
-                                <React.Fragment key={i}>
+                                <g
+                                    key={i}
+                                    className={styles.ringGroup}
+                                    onMouseEnter={() => setHoveredIndex(i)}
+                                    onMouseLeave={() => setHoveredIndex(null)}
+                                    style={{ cursor: 'pointer' }}
+                                >
                                     <circle
                                         cx={CX}
                                         cy={CY}
                                         r={r}
                                         fill="none"
                                         className={styles.ringTrack}
-                                        strokeWidth={SW}
+                                        strokeWidth={isHovered ? SW + 3 : SW}
+                                        opacity={isDimmed ? 0.3 : 1}
                                     />
                                     <circle
                                         cx={CX}
@@ -90,30 +115,47 @@ export default function ScoreFactorCard({ data, calculationResult, verdict }) {
                                         r={r}
                                         fill="none"
                                         stroke={item.color}
-                                        strokeWidth={SW}
+                                        strokeWidth={isHovered ? SW + 3.5 : SW}
                                         strokeLinecap="round"
                                         strokeDasharray={circ}
                                         strokeDashoffset={offset}
+                                        opacity={isDimmed ? 0.35 : 1}
                                         style={{
-                                            transition: 'stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1)',
+                                            filter: isHovered ? `drop-shadow(0 0 7px ${item.color})` : 'none',
+                                            transition: 'stroke-width 0.25s ease, opacity 0.25s ease, stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1)',
                                         }}
                                     />
-                                </React.Fragment>
+                                </g>
                             );
                         })}
                     </svg>
-                    <div className={styles.centerScoreText}>
-                        <span className={styles.centerScoreVal}>{score}</span>
-                        <span className={styles.centerScoreLabel}>SCORE</span>
-                    </div>
+
+                    {/* Clean Large Main Value Display on Hover */}
+                    {hoveredIndex !== null && (
+                        <div className={styles.centerHoverDisplay}>
+                            <span className={styles.hoverMainVal} style={{ color: factors[hoveredIndex].color }}>
+                                {factors[hoveredIndex].value}
+                            </span>
+                            <span className={styles.hoverSubLabel}>
+                                PTS
+                            </span>
+                        </div>
+                    )}
                 </div>
 
                 {/* Factors Legend & Breakdown Details */}
                 <div className={styles.factorsList}>
                     {factors.map((item, i) => {
                         const pct = Math.round(Math.min(100, Math.max(0, (item.value / (item.max || 1)) * 100)));
+                        const isHovered = hoveredIndex === i;
+
                         return (
-                            <div key={i} className={styles.factorItem}>
+                            <div
+                                key={i}
+                                className={`${styles.factorItem} ${isHovered ? styles.factorItemActive : ''}`}
+                                onMouseEnter={() => setHoveredIndex(i)}
+                                onMouseLeave={() => setHoveredIndex(null)}
+                            >
                                 <div className={styles.factorLeft}>
                                     <span className={styles.factorDot} style={{ backgroundColor: item.color }} />
                                     <span className={styles.factorName}>{item.label}</span>

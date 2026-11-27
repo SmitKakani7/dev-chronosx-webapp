@@ -73,196 +73,6 @@
     margin-bottom: 2px;
 }
 
-/* ── Big Concentric Rings Card ("Top Enquires" Style) ── */
-.bigRingsCardLayout {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-    padding: 10px 4px;
-
-    @media (max-width: 540px) {
-        flex-direction: column;
-        align-items: center;
-        gap: 18px;
-    }
-}
-
-.bigRingsSvgWrap {
-    flex-shrink: 0;
-    width: 148px;
-    height: 148px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.bigRingsSvg {
-    width: 100%;
-    height: 100%;
-    transform: rotate(-90deg);
-}
-
-.bigRingsLegend {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    width: 100%;
-}
-
-.bigLegendItem {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.bigLegendDot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.bigLegendName {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #f1f5f9;
-}
-
-.legendRight {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.bigLegendPts {
-    font-size: 13px;
-    font-weight: 700;
-    color: #cbd5e1;
-}
-
-.legendPctBadge {
-    font-size: 11.5px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.06);
-}
-
-/* ── Score Factor Concentric Rings ("Top Enquires" Style) ── */
-.ringsContainer {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    padding: 6px 0 4px;
-
-    @media (max-width: 480px) {
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
-    }
-}
-
-.ringsSvgWrap {
-    flex-shrink: 0;
-    width: 124px;
-    height: 124px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.ringsSvg {
-    width: 100%;
-    height: 100%;
-    transform: rotate(-90deg);
-}
-
-.ringTrack {
-    stroke: rgba(255, 255, 255, 0.08);
-}
-
-.ringsLegend {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 100%;
-}
-
-.legendItem {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.legendLeft {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.legendDot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.legendName {
-    font-size: 13px;
-    font-weight: 600;
-    color: #f1f5f9;
-}
-
-.legendPts {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #94a3b8;
-}
-
-.scoreBarItem {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.scoreBarHeader {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.scoreBarLabel {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #f1f5f9;
-}
-
-.scoreBarValue {
-    font-size: 12px;
-    font-weight: 700;
-    color: #94a3b8;
-}
-
-.scoreBarTrack {
-    height: 5px;
-    background: rgba(255, 255, 255, 0.07);
-    border-radius: 99px;
-    overflow: hidden;
-}
-
-.scoreBarFill {
-    height: 100%;
-    background: linear-gradient(90deg, #18C98B 0%, #10b981 100%);
-    border-radius: 99px;
-    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 0 6px rgba(24, 201, 139, 0.4);
-}
-
 .gaugeMeta {
     flex: 1;
 }
@@ -305,6 +115,13 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px) scale(1.02);
+        border-color: rgba(24, 201, 139, 0.3);
+        background: rgba(24, 201, 139, 0.03);
+    }
 }
 
 .metricLabel {
@@ -617,29 +434,29 @@
         stroke: rgba(0, 0, 0, 0.06);
     }
 
-    .legendName {
-        color: #0f172a;
-    }
+        .legendName {
+            color: #0f172a;
+        }
 
-    .legendPts {
-        color: #64748b;
-    }
+        .legendPts {
+            color: #64748b;
+        }
 
-    .scoreCircle {
-        background: #f8fafc;
-        box-shadow: 0 0 16px rgba(24, 201, 139, 0.1);
-    }
+        .scoreCircle {
+            background: #f8fafc;
+            box-shadow: 0 0 16px rgba(24, 201, 139, 0.1);
+        }
 
-    .metaTitle {
-        color: #0f172a;
-    }
+        .metaTitle {
+            color: #0f172a;
+        }
 
-    .metaSub {
-        color: #64748b;
-    }
+        .metaSub {
+            color: #64748b;
+        }
 
-    .scoreLabel {
-        color: #64748b;
+        .scoreLabel {
+            color: #64748b;
     }
 
     .healthStatBox,
@@ -648,6 +465,89 @@
     .checkItem {
         background: #f8fafc;
         border-color: #e2e8f0;
+    }
+
+    .metricItem {
+        background: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+
+        &:hover {
+            background: #f1f5f9 !important;
+            border-color: rgba(24, 201, 139, 0.4) !important;
+        }
+    }
+
+    .metricLabel {
+        color: #64748b !important;
+    }
+
+    .metricValue {
+        color: #0f172a !important;
+    }
+
+    .highlightValue,
+    .goodValue {
+        color: #059669 !important;
+    }
+
+    .dangerValue {
+        color: #dc2626 !important;
+    }
+
+    .lotHeroRow {
+        background: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+    }
+
+    .lotLabel {
+        color: #64748b !important;
+    }
+
+    .lotValue {
+        color: #059669 !important;
+    }
+
+    .lotUnit {
+        color: #64748b !important;
+    }
+
+    .rrPill {
+        background: #ffffff !important;
+        border-color: #e2e8f0 !important;
+    }
+
+    .rrLabel {
+        color: #64748b !important;
+    }
+
+    .rrValue {
+        color: #0f172a !important;
+    }
+
+    .rrStatus {
+        color: #059669 !important;
+    }
+
+    .checkCard {
+        background: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+    }
+
+    .checkName {
+        color: #0f172a !important;
+    }
+
+    .checkNote {
+        color: #475569 !important;
+    }
+
+    .aiSummaryBox {
+        background: #f0fdf4 !important;
+        border-color: rgba(16, 185, 129, 0.25) !important;
+    }
+
+    .aiSummaryText {
+        color: #166534 !important;
     }
 
     .statBoxLabel,
