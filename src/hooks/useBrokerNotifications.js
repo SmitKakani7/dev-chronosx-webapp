@@ -38,6 +38,7 @@ function normalizeNotificationPayload(raw) {
         event_type: String(item.event_type || item.type || raw.event_type || '').toLowerCase().trim(),
         message: item.message || item.body || raw.message || '',
         data: (dataObj && typeof dataObj === 'object') ? dataObj : {},
+        isOfflineReplay: Boolean(raw.is_offline_replay || item.is_offline_replay || raw.type === 'offline_notifications'),
     };
 }
 
@@ -105,8 +106,18 @@ export function useBrokerNotifications(userId) {
                         const parsed = typeof event.data === 'string' ? JSON.parse(event.data) : null;
                         if (!parsed || parsed.type === 'ping' || parsed.type === 'pong') return;
 
+                        if (parsed.type === 'offline_notifications') {
+                            window.dispatchEvent(new CustomEvent('notification:updated', { detail: parsed }));
+                            return;
+                        }
+
                         const notif = normalizeNotificationPayload(parsed);
                         if (!notif) return;
+
+                        if (notif.isOfflineReplay) {
+                            // Offline/login replays are old unread items; update badge/lists only, never pop login toasts.
+                            return;
+                        }
 
                         window.dispatchEvent(new CustomEvent('notification:updated', { detail: notif }));
 
@@ -134,7 +145,8 @@ export function useBrokerNotifications(userId) {
                             refreshCreditsFromServer(true);
                         }
 
-                        if (!alreadySeen && notif.message) {
+                        // Instant auto-verified flows (e.g. FIFO Markets) already show their toast in the submit response.
+                        if (!alreadySeen && !notif.data?.auto_verified && notif.message) {
                             if (notif.event_type === 'broker_request_rejected') {
                                 toast.error(notif.message);
                             } else {
