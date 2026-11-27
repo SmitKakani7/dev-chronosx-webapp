@@ -30,15 +30,10 @@ export function isFifoBroker(brokerName) {
  * Format lot-to-credit copy using system_settings (FIFO uses fifo_lot_unit / fifo_lot_credits).
  */
 export function formatLotCreditCopy(settings, brokerName, isFifo = false) {
-    if (isFifo && settings?.fifoLotUnit && settings?.fifoLotCredits) {
-        const unitNum = Number(settings.fifoLotUnit);
-        const unitLabel = unitNum === 1 ? '1 closed live lot' : `${settings.fifoLotUnit} closed live lots`;
-        return `Earn ${settings.fifoLotCredits} credits per ${unitLabel} on ${brokerName}.`;
+    if (isFifo) {
+        return `Continue trading with your ${brokerName} account to earn credits for your closed live lots.`;
     }
-    if (settings?.tradeCreditsPerLot) {
-        return `Submit a request to earn ${settings.tradeCreditsPerLot} credits per closed lot traded on ${brokerName}.`;
-    }
-    return `Submit a request to claim credits for your closed trading lots on ${brokerName}.`;
+    return `Continue trading with your ${brokerName} account to earn credits for your closed lots.`;
 }
 
 /**

@@ -71,11 +71,8 @@ export default function BrokerCreditsCard({
     const renderManualStage = () => {
         switch (stage) {
             case 'account_not_linked': {
-                const welcomeNum = Number(settings.welcomeCredits || 0);
                 const heading = welcomeReceived
                     ? `Link your ${brokerName} account`
-                    : welcomeNum > 0
-                    ? `Get ${settings.welcomeCredits} welcome credits`
                     : 'Get welcome credits';
 
                 const description = welcomeReceived
@@ -203,9 +200,7 @@ export default function BrokerCreditsCard({
                 const hint = thresholdText
                     ? `Deposit at least ${thresholdText} into your account first.`
                     : 'Make a qualifying deposit into your account first.';
-                const rewardText = settings.depositCredits
-                    ? `Claim ${settings.depositCredits} deposit credits once your deposit is settled.`
-                    : 'Claim your deposit credit once your deposit is settled.';
+                const rewardText = 'Claim your deposit credits once your deposit is settled.';
 
                 return (
                     <div className={styles.stagePanel}>
@@ -351,9 +346,7 @@ export default function BrokerCreditsCard({
     const renderApiBrokerPanel = () => {
         const isNotLinked = !status?.account_linked && !welcomeReceived;
         const heading = isNotLinked
-            ? (settings.welcomeCredits
-                ? `Connect ${brokerName} & get ${settings.welcomeCredits} welcome credits`
-                : `Connect your ${brokerName} account`)
+            ? `Connect your ${brokerName} account`
             : !depositReceived
             ? 'Sync deposit credits'
             : stage === 'lot_broker_inactive'

@@ -211,27 +211,20 @@ export default function NeweraCreditsModal({
         ...(tradeCreditsVal ? { '{trade_credits}': tradeCreditsVal } : {}),
     };
 
-    const welcomeNum = Number(welcomeCreditsVal || 0);
     const resolvedWelcomeMsg = welcomeReceived
         ? `Link your ${brokerName} trading account to verify your account and earn lot credits.`
-        : (welcomeMessage || message || (welcomeNum > 0
-            ? `Connect your {broker} trading account and receive {credits} welcome credits.`
-            : `Connect your {broker} trading account and claim your welcome credits.`));
+        : (welcomeMessage || message || `Connect your {broker} trading account to claim your welcome credits.`);
 
     const resolvedRegisterMsg = registerMessage || (welcomeReceived
         ? `Don't have a {broker} account? Register one in a new tab to start trading.`
-        : (welcomeNum > 0
-            ? `Don't have a {broker} account? Register one in a new tab to start trading and get {credits} free credits.`
-            : `Don't have a {broker} account? Register one in a new tab to start trading and claim welcome credits.`));
+        : `Don't have a {broker} account? Register one in a new tab to start trading and claim welcome credits.`);
 
     const resolvedLinkMsg = linkMessage || (isApi
         ? `Enter your {broker} account email address below to sync your account.`
         : isFifo
             ? (welcomeReceived
                 ? `Enter your {broker} account email address below to link your account.`
-                : (welcomeNum > 0
-                    ? `Enter your {broker} account email address below to claim your {credits} free credits.`
-                    : `Enter your {broker} account email address below to link your account.`))
+                : `Enter your {broker} account email address below to link your account and claim welcome credits.`)
             : welcomeReceived
                 ? `Enter your {broker} account number and email below to link your account.`
                 : `Enter your {broker} account number and email below to submit for verification.`);
