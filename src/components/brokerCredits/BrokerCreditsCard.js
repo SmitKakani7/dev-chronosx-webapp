@@ -71,9 +71,10 @@ export default function BrokerCreditsCard({
     const renderManualStage = () => {
         switch (stage) {
             case 'account_not_linked': {
+                const welcomeNum = Number(settings.welcomeCredits || 0);
                 const heading = welcomeReceived
                     ? `Link your ${brokerName} account`
-                    : settings.welcomeCredits
+                    : welcomeNum > 0
                     ? `Get ${settings.welcomeCredits} welcome credits`
                     : 'Get welcome credits';
 
@@ -526,7 +527,7 @@ export default function BrokerCreditsCard({
                         </div>
                     )}
 
-                    {showHistory && (!isApiBroker || allRequests.length > 0) && (
+                    {!isFifo && showHistory && (!isApiBroker || allRequests.length > 0) && (
                         <BrokerRequestsHistory
                             brokerName={brokerName}
                             brokerRequests={brokerRequests}

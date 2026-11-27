@@ -4,7 +4,6 @@ import { supabase } from '@/lib/supabaseClient';
 export const BROKER_STATUS_REFRESH_EVENT = 'broker:status:refresh';
 
 const API_BROKER_PATTERN = /^new\s*era(\s|$|365)/i;
-const FIFO_BROKER_PATTERN = /^fifo(\s*markets)?$/i;
 
 /**
  * Returns true if the broker uses automatic MT5 API sync (e.g. Newera),

@@ -247,8 +247,11 @@ export function useBrokerCredits({
             }
 
             if (reqStatus === 'approved' && creditsAwarded > 0) {
+                if (payload?.available_credits !== undefined && payload?.available_credits !== null) {
+                    notifyCreditsUpdated(Number(payload.available_credits));
+                }
                 const refreshed = await refreshCreditsFromServer(true);
-                if (refreshed === null) {
+                if (refreshed === null && (payload?.available_credits === undefined || payload?.available_credits === null)) {
                     notifyCreditsUpdated();
                 }
                 onCreditsEarned?.(creditsAwarded, payload);
@@ -368,10 +371,11 @@ export function useBrokerCredits({
     const brokerRequests = useMemo(() => {
         if (!brokerName) return allRequests;
         const lower = brokerName.toLowerCase();
-        return allRequests.filter(
-            (r) => String(r?.broker_name || '').trim().toLowerCase() === lower
-        );
-    }, [allRequests, brokerName]);
+        return allRequests.filter((r) => {
+            const reqBroker = String(r?.broker_name || '').trim().toLowerCase();
+            return reqBroker === lower || (isFifo && isFifoBroker(reqBroker));
+        });
+    }, [allRequests, brokerName, isFifo]);
 
     // Pre-fill linked FIFO email from approved welcome/link request in my-requests
     useEffect(() => {

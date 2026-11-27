@@ -14,6 +14,7 @@ import ModalPhaseContent from './ModalPhaseContent';
 import {
     fetchBrokerCreditSettings,
     isApiBroker,
+    isFifoBroker,
     resolveBrokerName,
 } from '@/services/brokerCreditsService';
 import {
@@ -171,10 +172,18 @@ export default function NeweraCreditsModal({
         status?.is_linked ||
         (stage && stage !== 'account_not_linked' && stage !== 'account_pending') ||
         (linkedAccount && String(linkedAccount).trim()) ||
-        allRequests?.some((r) =>
-            (r.status === 'approved' || r.status === 'completed') &&
-            (!selectedBroker || String(r.broker_name || '').toLowerCase() === String(brokerName || '').toLowerCase())
-        )
+        allRequests?.some((r) => {
+            const reqBroker = String(r.broker_name || '').trim().toLowerCase();
+            const reqType = String(r.request_type || '').toLowerCase();
+            const sameBroker = !selectedBroker ||
+                reqBroker === String(brokerName || '').trim().toLowerCase() ||
+                (isFifo && isFifoBroker(reqBroker));
+            return (
+                (r.status === 'approved' || r.status === 'completed') &&
+                ['welcome', 'link'].includes(reqType) &&
+                sameBroker
+            );
+        })
     );
 
     // Map backend stage to 3-phase UX
@@ -202,15 +211,16 @@ export default function NeweraCreditsModal({
         ...(tradeCreditsVal ? { '{trade_credits}': tradeCreditsVal } : {}),
     };
 
+    const welcomeNum = Number(welcomeCreditsVal || 0);
     const resolvedWelcomeMsg = welcomeReceived
         ? `Link your ${brokerName} trading account to verify your account and earn lot credits.`
-        : (welcomeMessage || message || (welcomeCreditsVal
+        : (welcomeMessage || message || (welcomeNum > 0
             ? `Connect your {broker} trading account and receive {credits} welcome credits.`
             : `Connect your {broker} trading account and claim your welcome credits.`));
 
     const resolvedRegisterMsg = registerMessage || (welcomeReceived
         ? `Don't have a {broker} account? Register one in a new tab to start trading.`
-        : (welcomeCreditsVal
+        : (welcomeNum > 0
             ? `Don't have a {broker} account? Register one in a new tab to start trading and get {credits} free credits.`
             : `Don't have a {broker} account? Register one in a new tab to start trading and claim welcome credits.`));
 
@@ -219,7 +229,7 @@ export default function NeweraCreditsModal({
         : isFifo
             ? (welcomeReceived
                 ? `Enter your {broker} account email address below to link your account.`
-                : (welcomeCreditsVal
+                : (welcomeNum > 0
                     ? `Enter your {broker} account email address below to claim your {credits} free credits.`
                     : `Enter your {broker} account email address below to link your account.`))
             : welcomeReceived

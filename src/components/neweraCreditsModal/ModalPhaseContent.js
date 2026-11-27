@@ -343,6 +343,20 @@ export default function ModalPhaseContent({
                             )}
                         </p>
 
+                        {isFifo && stage === 'lot' && (
+                            <div className={styles.inputWrapper}>
+                                <Input
+                                    type="email"
+                                    placeholder={t('neweraModal.enterEmailPlaceholder', 'Enter FIFO Account Email')}
+                                    name="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    required
+                                    disabled={submitting}
+                                />
+                            </div>
+                        )}
+
                         {latestRejectedForStage && (
                             <div className={styles.rejectedBanner} role="alert">
                                 <strong>Previous lot request rejected:</strong>{' '}
@@ -399,8 +413,8 @@ export default function ModalPhaseContent({
                 </div>
             )}
 
-            {/* Optional Compact Request History Drawer */}
-            {allRequests.length > 0 && (
+            {/* Optional Compact Request History Drawer (hidden for FIFO Markets auto-sync) */}
+            {!isFifo && allRequests.length > 0 && (
                 <div className={styles.historyFooter}>
                     <button
                         type="button"
