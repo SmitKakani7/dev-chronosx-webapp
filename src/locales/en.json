@@ -2965,7 +2965,7 @@
     "aiCardFeat2": "Multi-market MT5 simulation & metrics backtest",
     "aiCardFeat3": "Interactive AI Copilot parameter tuning",
     "aiCardBtn": "Launch AI Bot Builder",
-    "customCardTitle": "AI Trading Bot Builder",
+    "customCardTitle": "Custom Bot Builder",
     "customCardDesc": "Assemble technical indicators (RSI, EMA, MACD, Bollinger Bands, Order Blocks), define deterministic entry/exit triggers, position sizing, and risk-reward ratios step-by-step.",
     "customCardFeat1": "20+ Technical indicator trigger & filter blocks",
     "customCardFeat2": "Dynamic Take Profit, Stop Loss & Trailing Stops",

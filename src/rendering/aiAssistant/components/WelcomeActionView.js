@@ -129,23 +129,6 @@ const WelcomeActionView = React.memo(function WelcomeActionView({
                 </button>
             )} */}
 
-            {/* Suggestions: hidden initially, shown as user starts typing */}
-            {suggestions.length > 0 && (
-                <div className={styles.starterQuestionsRow}>
-                    {suggestions.map((q, idx) => (
-                        <button
-                            key={idx}
-                            type="button"
-                            className={styles.starterQuestionChip}
-                            onClick={() => onSelectStarterQuestion && onSelectStarterQuestion(q)}
-                        >
-                            <SparklesMiniIcon size={12} color="#18C98B" />
-                            <span>{q}</span>
-                        </button>
-                    ))}
-                </div>
-            )}
-
             {/* Centered Chat Input in Starting Phase */}
             {inputBar && (
                 <div className={styles.welcomeInputWrapper}>
