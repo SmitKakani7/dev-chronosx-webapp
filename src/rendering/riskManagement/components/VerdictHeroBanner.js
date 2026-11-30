@@ -54,6 +54,30 @@ function renderHighlightedSummary(text) {
 /* ── Semicircle Speedometer for Banner Corner (Centered with Hover Zoom & Value) ── */
 function BannerSpeedometer({ score = 80, maxScore = 100 }) {
     const [isHovered, setIsHovered] = React.useState(false);
+    const [animatedScore, setAnimatedScore] = React.useState(0);
+
+    const validMax = maxScore > 0 ? maxScore : 100;
+    const targetScore = Math.min(validMax, Math.max(0, score));
+
+    React.useEffect(() => {
+        setAnimatedScore(0);
+        const duration = 900;
+        const start = performance.now();
+        let frameId;
+        const animate = (now) => {
+            const elapsed = now - start;
+            const progress = Math.min(1, elapsed / duration);
+            const ease = 1 - Math.pow(1 - progress, 3);
+            setAnimatedScore(Math.round(targetScore * ease));
+            if (progress < 1) {
+                frameId = requestAnimationFrame(animate);
+            }
+        };
+        frameId = requestAnimationFrame(animate);
+        return () => {
+            if (frameId) cancelAnimationFrame(frameId);
+        };
+    }, [score, targetScore]);
 
     const TOTAL = 32;
     const ARC = 180;
@@ -64,8 +88,7 @@ function BannerSpeedometer({ score = 80, maxScore = 100 }) {
     const OR = 106;
     const SW = 4.6;
 
-    const validMax = maxScore > 0 ? maxScore : 100;
-    const litCount = Math.round((Math.min(validMax, Math.max(0, score)) / validMax) * TOTAL);
+    const litCount = Math.round((animatedScore / validMax) * TOTAL);
 
     const getColor = (i) => {
         const pct = i / (TOTAL - 1);
@@ -132,7 +155,7 @@ function BannerSpeedometer({ score = 80, maxScore = 100 }) {
                         transition: 'filter 0.2s ease'
                     }}
                 >
-                    {score}
+                    {animatedScore}
                 </text>
                 {/* /max touching the exact same baseline line */}
                 <text

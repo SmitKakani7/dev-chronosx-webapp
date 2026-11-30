@@ -13,7 +13,7 @@ export const ThemeProvider = ({ children }) => {
     const [theme, setThemeState] = useState('dark');
 
     useEffect(() => {
-        const savedTheme = localStorage.getItem('theme') || 'dark';
+        const savedTheme = localStorage.getItem('theme') || (document.cookie.match(/(?:^|; )theme=([^;]+)/) || [])[1] || 'dark';
         setThemeState(savedTheme);
         applyTheme(savedTheme);
     }, []);
@@ -29,7 +29,10 @@ export const ThemeProvider = ({ children }) => {
             root.classList.add('dark');
             root.setAttribute('data-theme', 'dark');
         }
-        localStorage.setItem('theme', newTheme);
+        try {
+            localStorage.setItem('theme', newTheme);
+            document.cookie = `theme=${newTheme}; path=/; max-age=31536000; SameSite=Lax`;
+        } catch (_) {}
     };
 
     /**

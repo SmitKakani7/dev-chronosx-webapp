@@ -29,12 +29,17 @@
         radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
         #121514;
     border: none;
-    border-radius: 14px;
+    border-radius: 20px;
     padding: 20px;
     box-shadow: none;
     box-sizing: border-box;
     position: relative;
     overflow: hidden;
+
+    @media (max-width: 540px) {
+        padding: 16px 14px;
+        border-radius: 16px;
+    }
 }
 
 .cardHeader {
@@ -74,13 +79,13 @@
 /* 2-Column Responsive Dashboard Layout (Optimized Proportions) */
 .analysisLayout {
     display: grid;
-    grid-template-columns: minmax(360px, 0.88fr) minmax(500px, 1.12fr);
+    grid-template-columns: minmax(320px, 0.92fr) minmax(360px, 1.25fr);
     gap: 20px;
     align-items: stretch;
     width: 100%;
     box-sizing: border-box;
 
-    @media (max-width: 1140px) {
+    @media (max-width: 1200px) {
         grid-template-columns: 1fr;
         gap: 16px;
     }
@@ -193,8 +198,21 @@
 .resultsHeaderBar {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
     width: 100%;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    @media (max-width: 600px) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+
+        .backBtn {
+            justify-content: center;
+            width: 100%;
+        }
+    }
 }
 
 .backBtn {
@@ -236,7 +254,7 @@
     gap: 16px;
     width: 100%;
 
-    @media (max-width: 768px) {
+    @media (max-width: 960px) {
         grid-template-columns: 1fr;
         gap: 14px;
     }
@@ -244,11 +262,10 @@
 
 .showcaseCard {
     background:
-        radial-gradient(circle 260px at 0% 0%, rgba(24, 201, 139, 0.22) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 75%),
-        radial-gradient(circle 220px at 0% 100%, rgba(24, 201, 139, 0.22) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 75%),
-        #000000 !important;
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        #121514 !important;
     border: none;
-    border-radius: 14px;
+    border-radius: 20px;
     padding: 24px 26px;
     box-sizing: border-box;
     display: flex;
@@ -257,6 +274,12 @@
     min-height: 100%;
     position: relative;
     overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+
+    @media (max-width: 540px) {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
 }
 
 .showcaseLeft {
@@ -265,11 +288,34 @@
     gap: 10px;
     width: 100%;
     position: relative;
-    z-index: 2;
+    z-index: 3;
+}
+
+.showcaseCandlestickBg {
+    position: absolute;
+    right: 12px;
+    bottom: -15px;
+    height: 90%;
+    max-height: 230px;
+    width: auto;
+    object-fit: contain;
+    object-position: right bottom;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.38;
+    filter: drop-shadow(0 0 16px rgba(24, 201, 139, 0.12));
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.6) 20%, black 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.6) 20%, black 100%);
+    transition: opacity 0.3s ease;
+
+    @media (max-width: 640px) {
+        height: 75%;
+        opacity: 0.25;
+    }
 }
 
 .showcaseTitle {
-    color: #f8fafc;
+    color: #f1f5f9 !important;
     font-size: 21px;
     font-weight: 800;
     margin: 0;
@@ -278,11 +324,12 @@
 }
 
 .showcaseSubtitle {
-    color: #94a3b8;
+    color: #94a3b8 !important;
     font-size: 13px;
     line-height: 1.5;
     margin: 0;
     max-width: 82%;
+    font-weight: 500;
 }
 
 .showcaseActionRow {
@@ -307,14 +354,14 @@
 
     svg {
         transition: transform 0.2s ease;
-        stroke: #ffffff;
+        stroke: #ffffff !important;
     }
 
     &:hover {
         color: #18C98B !important;
 
         svg {
-            stroke: #18C98B;
+            stroke: #18C98B !important;
             transform: translateX(4px);
         }
     }
@@ -323,25 +370,27 @@
 .showcaseVideoCorner {
     position: absolute;
     right: 0;
-    bottom: -15px;
-    width: 65%;
-    height: 95%;
+    bottom: -40px;
+    width: 55%;
+    height: 100%;
     display: flex;
     justify-content: flex-end;
     align-items: flex-end;
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
+
+    @media (max-width: 640px) {
+        width: 45%;
+        opacity: 0.85;
+    }
 }
 
 .riskVideoSmall {
     width: 100%;
     height: 100%;
-    max-width: 520px;
-    max-height: 340px;
     object-fit: contain;
-    object-position: right bottom;
+    object-position: center center;
     display: block;
-    mix-blend-mode: screen;
     background: transparent;
 }
 
@@ -353,12 +402,17 @@
         radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
         #121514;
     border: none;
-    border-radius: 14px;
+    border-radius: 20px;
     padding: 18px 20px;
     display: flex;
     flex-direction: column;
     gap: 12px;
     box-sizing: border-box;
+
+    @media (max-width: 540px) {
+        padding: 16px 14px;
+        border-radius: 16px;
+    }
 }
 
 .instructionsHeader {
@@ -472,20 +526,42 @@
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
     }
 
-    /* Video showcase card in light mode: pure black with soft white corner radial gradients */
+    /* Video showcase card in light mode */
     .showcaseCard {
         background:
-            radial-gradient(circle 260px at 0% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 75%),
-            radial-gradient(circle 220px at 0% 100%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 75%),
-            #000000 !important;
-        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25) !important;
+            radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 80%),
+            #ffffff !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+        border: none !important;
 
         .showcaseTitle {
-            color: #f8fafc !important;
+            color: #0f172a !important;
         }
 
         .showcaseSubtitle {
-            color: #cbd5e1 !important;
+            color: #475569 !important;
+        }
+
+        .showcaseCandlestickBg {
+            opacity: 0.22 !important;
+            mix-blend-mode: multiply;
+        }
+
+        .guidelinesLinkBtn {
+            color: #0f172a !important;
+
+            svg {
+                stroke: #0f172a !important;
+            }
+
+            &:hover {
+                color: #059669 !important;
+
+                svg {
+                    stroke: #059669 !important;
+                    transform: translateX(4px);
+                }
+            }
         }
     }
 

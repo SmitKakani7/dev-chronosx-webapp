@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import styles from './volatilityAtrCard.module.scss';
 
 export default function VolatilityAtrCard({ data, volatility, calculationResult, aiAdvisor, stopLossPips }) {
+    const [animProgress, setAnimProgress] = useState(0);
     // Extract dynamic Stop Loss from inputs, calculation result, or AI summary
     let resolvedSl = stopLossPips !== undefined && stopLossPips !== null ? Number(stopLossPips) : null;
     if (resolvedSl === null && calculationResult?.stop_loss_pips !== undefined) {
@@ -73,6 +74,14 @@ export default function VolatilityAtrCard({ data, volatility, calculationResult,
     const maxReference = Math.max(slMax * 1.15, userSlRaw * 1.15, 100);
     const progressPct = Math.min(Math.max((userSlRaw / maxReference) * 100, 5), 95);
 
+    useEffect(() => {
+        setAnimProgress(0);
+        const timer = setTimeout(() => setAnimProgress(1), 60);
+        return () => clearTimeout(timer);
+    }, [userSlRaw, rawAtr]);
+
+    const animatedLeft = progressPct * animProgress;
+
     return (
         <div className={styles.volatilityCard}>
             {/* Header with Pulse Icon, Title & Collapse Chevron */}
@@ -118,7 +127,10 @@ export default function VolatilityAtrCard({ data, volatility, calculationResult,
                         <div className={styles.gradientBar} />
                         <div
                             className={styles.sliderThumb}
-                            style={{ left: `${progressPct}%` }}
+                            style={{
+                                left: `${animatedLeft}%`,
+                                transition: 'left 0.85s cubic-bezier(0.16, 1, 0.3, 1)',
+                            }}
                         />
                     </div>
 

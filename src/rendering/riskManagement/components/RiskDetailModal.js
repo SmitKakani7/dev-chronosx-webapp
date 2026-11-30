@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import styles from './riskDetailModal.module.scss';
+import Loader from '@/components/loader';
 import { riskService } from '@/services/riskService';
 
 export default function RiskDetailModal({ recordId, onClose }) {
@@ -62,9 +63,8 @@ export default function RiskDetailModal({ recordId, onClose }) {
                 </div>
 
                 {loading ? (
-                    <div className={styles.loadingBox}>
-                        <div className={styles.spinner} />
-                        <span>Unpacking institutional risk snapshot...</span>
+                    <div style={{ padding: '48px 0', display: 'flex', justifyContent: 'center' }}>
+                        <Loader size="md" text="Unpacking institutional risk snapshot..." />
                     </div>
                 ) : error ? (
                     <div className={styles.errorBox}>{error}</div>

@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import styles from './riskInputForm.module.scss';
+import InstrumentSelectDropdown from './InstrumentSelectDropdown';
+import HistoryButton from '@/components/historyButton';
 
 export default function RiskInputForm({
     instruments = [],
@@ -13,6 +15,8 @@ export default function RiskInputForm({
     initialCalculation,
     onAnalyze,
     loading,
+    onToggleHistory,
+    onValuesChange,
 }) {
     const [direction, setDirection] = useState('BUY');
     const [accountBalance, setAccountBalance] = useState(10000);
@@ -20,6 +24,53 @@ export default function RiskInputForm({
     const [entryPrice, setEntryPrice] = useState('');
     const [stopLossPips, setStopLossPips] = useState(50);
     const [takeProfitPips, setTakeProfitPips] = useState(110);
+
+    // Notify parent of values for live calculation
+    useEffect(() => {
+        if (onValuesChange) {
+            onValuesChange({
+                direction,
+                accountBalance: Number(accountBalance) || 0,
+                riskPercent: Number(riskPercent) || 0,
+                entryPrice: Number(entryPrice) || Number(livePrice) || 0,
+                stopLossPips: Number(stopLossPips) || 0,
+                takeProfitPips: Number(takeProfitPips) || 0,
+            });
+        }
+    }, [direction, accountBalance, riskPercent, entryPrice, stopLossPips, takeProfitPips, livePrice]);
+
+    // Prevent negative and exponent characters in number fields
+    const blockInvalidKeys = (e, allowDecimal = false) => {
+        if (['-', '+', 'e', 'E'].includes(e.key)) {
+            e.preventDefault();
+        }
+        if (!allowDecimal && e.key === '.') {
+            e.preventDefault();
+        }
+    };
+
+    const handleBalanceChange = (e) => {
+        const val = e.target.value.replace(/[^0-9]/g, '').slice(0, 10);
+        setAccountBalance(val);
+    };
+
+    const handleEntryPriceChange = (e) => {
+        let val = e.target.value.replace(/[^0-9.]/g, '');
+        const parts = val.split('.');
+        if (parts.length > 2) val = parts[0] + '.' + parts.slice(1).join('');
+        val = val.slice(0, 14);
+        setEntryPrice(val);
+    };
+
+    const handleStopLossChange = (e) => {
+        const val = e.target.value.replace(/[^0-9]/g, '').slice(0, 5);
+        setStopLossPips(val);
+    };
+
+    const handleTakeProfitChange = (e) => {
+        const val = e.target.value.replace(/[^0-9]/g, '').slice(0, 5);
+        setTakeProfitPips(val);
+    };
 
     // Sync entry price when live price becomes available and input is empty
     useEffect(() => {
@@ -74,40 +125,26 @@ export default function RiskInputForm({
                     </svg>
                     Trade Parameters
                 </h3>
-                <span className={styles.costBadge}>
-                    <span>COST: 10 CREDITS</span>
-                </span>
+                <div className={styles.headerRightActions}>
+                    {onToggleHistory && (
+                        <HistoryButton
+                            text="History"
+                            onClick={onToggleHistory}
+                        />
+                    )}
+                </div>
             </div>
 
             <form onSubmit={handleSubmit} className={styles.form}>
                 {/* Symbol Selection */}
                 <div className={styles.fieldGroup}>
                     <label className={styles.fieldLabel}>Asset / Instrument</label>
-                    <div className={styles.selectWrapper}>
-                        <select
-                            className={styles.selectInput}
-                            value={selectedSymbol}
-                            onChange={(e) => onSymbolChange(e.target.value)}
-                        >
-                            {Object.keys(byCategory).length > 0 ? (
-                                Object.entries(byCategory).map(([catName, list]) => (
-                                    <optgroup key={catName} label={catName}>
-                                        {list.map((inst) => (
-                                            <option key={inst.symbol} value={inst.symbol}>
-                                                {inst.symbol} — {inst.display_name || inst.symbol}
-                                            </option>
-                                        ))}
-                                    </optgroup>
-                                ))
-                            ) : (
-                                instruments.map((inst) => (
-                                    <option key={inst.symbol} value={inst.symbol}>
-                                        {inst.symbol} ({inst.category || 'Asset'})
-                                    </option>
-                                ))
-                            )}
-                        </select>
-                    </div>
+                    <InstrumentSelectDropdown
+                        selectedSymbol={selectedSymbol}
+                        onSelectSymbol={onSymbolChange}
+                        byCategory={byCategory}
+                        instruments={instruments}
+                    />
                 </div>
 
                 {/* Direction Toggle */}
@@ -139,12 +176,13 @@ export default function RiskInputForm({
                     <div className={styles.inputWithIcon}>
                         <span className={styles.inputPrefix}>$</span>
                         <input
-                            type="number"
-                            min="100"
-                            step="100"
+                            type="text"
+                            inputMode="numeric"
+                            maxLength={10}
                             className={styles.textInput}
                             value={accountBalance}
-                            onChange={(e) => setAccountBalance(e.target.value)}
+                            onKeyDown={(e) => blockInvalidKeys(e, false)}
+                            onChange={handleBalanceChange}
                             required
                         />
                     </div>
@@ -197,12 +235,14 @@ export default function RiskInputForm({
                         )}
                     </div>
                     <input
-                        type="number"
-                        step="any"
+                        type="text"
+                        inputMode="decimal"
+                        maxLength={14}
                         className={styles.textInput}
                         value={entryPrice}
                         placeholder={livePrice ? String(livePrice) : 'Enter entry level'}
-                        onChange={(e) => setEntryPrice(e.target.value)}
+                        onKeyDown={(e) => blockInvalidKeys(e, true)}
+                        onChange={handleEntryPriceChange}
                         required
                     />
                 </div>
@@ -212,24 +252,26 @@ export default function RiskInputForm({
                     <div className={styles.fieldGroup}>
                         <label className={styles.fieldLabel}>Stop Loss (Pips)</label>
                         <input
-                            type="number"
-                            min="1"
-                            step="1"
+                            type="text"
+                            inputMode="numeric"
+                            maxLength={5}
                             className={styles.textInput}
                             value={stopLossPips}
-                            onChange={(e) => setStopLossPips(e.target.value)}
+                            onKeyDown={(e) => blockInvalidKeys(e, false)}
+                            onChange={handleStopLossChange}
                             required
                         />
                     </div>
                     <div className={styles.fieldGroup}>
                         <label className={styles.fieldLabel}>Take Profit (Pips)</label>
                         <input
-                            type="number"
-                            min="1"
-                            step="1"
+                            type="text"
+                            inputMode="numeric"
+                            maxLength={5}
                             className={styles.textInput}
                             value={takeProfitPips}
-                            onChange={(e) => setTakeProfitPips(e.target.value)}
+                            onKeyDown={(e) => blockInvalidKeys(e, false)}
+                            onChange={handleTakeProfitChange}
                             required
                         />
                     </div>

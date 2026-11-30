@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import styles from './scoreFactorCard.module.scss';
 
 export default function ScoreFactorCard({ data, calculationResult, verdict, scoreData }) {
     const [hoveredIndex, setHoveredIndex] = useState(null);
+    const [animProgress, setAnimProgress] = useState(0);
 
     if (!data && !calculationResult && !verdict && !scoreData) return null;
 
@@ -49,6 +50,12 @@ export default function ScoreFactorCard({ data, calculationResult, verdict, scor
         { label: 'Entry Quality', value: entryScore, max: entryMax, color: '#38bdf8' }, // Sky
     ];
 
+    useEffect(() => {
+        setAnimProgress(0);
+        const timer = setTimeout(() => setAnimProgress(1), 60);
+        return () => clearTimeout(timer);
+    }, [score, rrScore, newsScore, entryScore]);
+
     // Concentric circle geometry - Enlarged for visual balance
     const CX = 100;
     const CY = 100;
@@ -88,7 +95,7 @@ export default function ScoreFactorCard({ data, calculationResult, verdict, scor
                             const r = radii[i];
                             const circ = 2 * Math.PI * r;
                             const pct = Math.min(1, Math.max(0, item.value / (item.max || 1)));
-                            const offset = circ * (1 - pct);
+                            const offset = circ * (1 - pct * animProgress);
                             const isHovered = hoveredIndex === i;
                             const isDimmed = hoveredIndex !== null && !isHovered;
 

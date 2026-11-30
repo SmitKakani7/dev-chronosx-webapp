@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import styles from './technicalContextCard.module.scss';
 
 export default function TechnicalContextCard({ data, calculationResult, symbol }) {
+    const [animProgress, setAnimProgress] = useState(0);
     // Direction & live price
     const direction = (calculationResult?.direction || 'BUY').toUpperCase();
     const entryPrice = Number(calculationResult?.entry_price || 0);
@@ -54,6 +55,14 @@ export default function TechnicalContextCard({ data, calculationResult, symbol }
         : rsi < 30
             ? styles.thumbOversold
             : '';
+
+    useEffect(() => {
+        setAnimProgress(0);
+        const timer = setTimeout(() => setAnimProgress(1), 60);
+        return () => clearTimeout(timer);
+    }, [rsi, clampedRsi]);
+
+    const animatedRsiLeft = 50 + (clampedRsi - 50) * animProgress;
 
     return (
         <div className={styles.technicalCard}>
@@ -120,7 +129,10 @@ export default function TechnicalContextCard({ data, calculationResult, symbol }
                         </div>
                         <div
                             className={`${styles.sliderThumb} ${thumbClass}`}
-                            style={{ left: `${clampedRsi}%` }}
+                            style={{
+                                left: `${animatedRsiLeft}%`,
+                                transition: 'left 0.85s cubic-bezier(0.16, 1, 0.3, 1)',
+                            }}
                         />
                     </div>
 

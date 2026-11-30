@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import styles from './riskHistoryTab.module.scss';
 import RiskDetailModal from './RiskDetailModal';
+import Loader from '@/components/loader';
 import { riskService } from '@/services/riskService';
 import { toast } from '@/components/toast';
 
@@ -113,9 +114,8 @@ export default function RiskHistoryTab({ refreshTrigger }) {
                         {loading ? (
                             <tr>
                                 <td colSpan="11" className={styles.loadingCell}>
-                                    <div className={styles.loadingRow}>
-                                        <div className={styles.spinner} />
-                                        <span>Loading audit history...</span>
+                                    <div style={{ padding: '36px 0', display: 'flex', justifyContent: 'center' }}>
+                                        <Loader size="md" text="Loading audit history..." />
                                     </div>
                                 </td>
                             </tr>

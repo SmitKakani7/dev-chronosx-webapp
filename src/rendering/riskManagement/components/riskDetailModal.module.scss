@@ -8,6 +8,10 @@
     justify-content: center;
     z-index: 9999;
     padding: 20px;
+
+    @media (max-width: 480px) {
+        padding: 10px;
+    }
 }
 
 .modalContent {
@@ -337,7 +341,8 @@
 /* Light Theme Overrides */
 :global(html.light),
 :global([data-theme='light']) {
-    .modalContainer {
+    .modalContainer,
+    .modalContent {
         background: #ffffff;
         box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
     }

@@ -5,10 +5,9 @@ import commonStyles from '../riskManagement.module.scss';
 import styles from './cards.module.scss';
 
 export default function AccountHealthCard({ data, calculationResult, verdict }) {
-    if (!data && !calculationResult) return null;
-
-    const safetyScore = Number(verdict?.safety_score ?? data?.health_score ?? data?.score ?? 85);
-    const status = data?.health_status
+    const health = data || {};
+    const safetyScore = Number(verdict?.safety_score ?? health.health_score ?? health.score ?? 85);
+    const status = health.health_status
         || (safetyScore >= 80 ? 'HEALTHY' : safetyScore >= 50 ? 'MODERATE' : 'CRITICAL');
 
     const getStatusBadge = () => {

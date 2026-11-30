@@ -174,7 +174,7 @@ export default function SpeedometerGauge({
                 }}
             >
                 <svg
-                    viewBox={tightViewBox ? "70 15 250 188" : "0 0 390 215"}
+                    viewBox={tightViewBox ? "70 12 250 196" : "0 0 390 215"}
                     className={styles.speedometerSvg}
                     style={{
                         width: '100%',

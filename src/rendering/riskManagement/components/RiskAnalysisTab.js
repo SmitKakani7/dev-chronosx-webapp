@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import HistoryButton from '@/components/historyButton';
 import RiskInputForm from './RiskInputForm';
@@ -12,12 +12,19 @@ import PositionSizingCard from './PositionSizingCard';
 import VolatilityAtrCard from './VolatilityAtrCard';
 import AiPreTradeAdvisorCard from './AiPreTradeAdvisorCard';
 import TechnicalContextCard from './TechnicalContextCard';
-import TradeExecutionLevelsCard from './TradeExecutionLevelsCard';
 import InstitutionalTelemetryCard from './InstitutionalTelemetryCard';
+import RiskCoinVideo from './RiskCoinVideo';
+import SafetyGuidelinesModal from './SafetyGuidelinesModal';
+import RiskHistoryDrawer from './RiskHistoryDrawer';
+import RiskAnalysisSkeleton from './RiskAnalysisSkeleton';
+import { useTheme } from '@/context/ThemeContext';
 import { riskService } from '@/services/riskService';
 import { toast } from '@/components/toast';
 
-export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isHistoryActive }) {
+export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isHistoryActive, historyRefreshKey }) {
+    const { theme } = useTheme();
+    const isDark = theme !== 'light';
+
     const [instruments, setInstruments] = useState([]);
     const [byCategory, setByCategory] = useState({});
     const [selectedSymbol, setSelectedSymbol] = useState('XAUUSD');
@@ -26,7 +33,12 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
 
     const [loadingInstruments, setLoadingInstruments] = useState(false);
     const [analyzing, setAnalyzing] = useState(false);
+    const [loadingHistory, setLoadingHistory] = useState(false);
     const [analysisResult, setAnalysisResult] = useState(null);
+    const [showSafetyModal, setShowSafetyModal] = useState(false);
+    const [showHistoryDrawer, setShowHistoryDrawer] = useState(false);
+
+    const debounceCalcRef = useRef(null);
 
     // Load instruments and initial preview
     useEffect(() => {
@@ -73,6 +85,55 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
         };
     }, [selectedSymbol]);
 
+    // Real-time calculation updater based on user form inputs
+    const handleFormValuesChange = useCallback((vals) => {
+        const bal = Number(vals.accountBalance) || 10000;
+        const riskPct = Number(vals.riskPercent) || 1;
+        const slPips = Number(vals.stopLossPips) || 50;
+        const tpPips = Number(vals.takeProfitPips) || 110;
+
+        // Instant optimistic calculation update for smooth UI
+        setCalculation((prev) => {
+            if (!prev) return prev;
+            const pipVal = Number(prev.pip_value_per_lot ?? 10);
+            const riskBudget = bal * (riskPct / 100);
+            const rawLots = slPips > 0 && pipVal > 0 ? riskBudget / (slPips * pipVal) : 0.01;
+            const flooredLots = Math.max(0.01, Math.floor(rawLots * 100) / 100);
+            const actualRisk = flooredLots * slPips * pipVal;
+            const potentialProfit = flooredLots * tpPips * pipVal;
+            const rr = slPips > 0 ? (tpPips / slPips).toFixed(2) : '2.20';
+
+            return {
+                ...prev,
+                lots: flooredLots,
+                actual_risk_amount: actualRisk > 0 ? actualRisk : riskBudget,
+                actual_risk_percent: bal > 0 ? Number(((actualRisk / bal) * 100).toFixed(2)) : riskPct,
+                potential_profit: potentialProfit,
+                stop_loss_pips: slPips,
+                take_profit_pips: tpPips,
+                risk_reward: rr,
+            };
+        });
+
+        // Debounced API call to get server-verified calculations
+        if (debounceCalcRef.current) clearTimeout(debounceCalcRef.current);
+        debounceCalcRef.current = setTimeout(async () => {
+            try {
+                const res = await riskService.getInstruments({
+                    symbol: selectedSymbol,
+                    account_balance: bal,
+                    risk_percent: riskPct,
+                    direction: vals.direction,
+                    include_instruments: false,
+                });
+                const data = res?.data || res;
+                if (data?.calculation) {
+                    setCalculation(data.calculation);
+                }
+            } catch (_) {}
+        }, 350);
+    }, [selectedSymbol]);
+
     // Handle Deep AI Audit Submission
     const handleAnalyze = async (payload) => {
         setAnalyzing(true);
@@ -90,6 +151,73 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
         }
     };
 
+    // Handle selecting past audit from the side history drawer
+    const handleSelectHistoryAudit = async (recordId) => {
+        setShowHistoryDrawer(false);
+        setLoadingHistory(true);
+        try {
+            const res = await riskService.getHistoryDetail(recordId);
+            const detail = res?.data || res;
+            if (detail) {
+                // Ensure calculation_result and account_health are normalized if stored under alternate keys
+                const calcResult = detail.calculation_result || detail.calculation || {
+                    position_size: detail.lots || detail.lot_size || 0.01,
+                    lot_size: detail.lots || 0.01,
+                    actual_risk_amount: detail.risk_amount || detail.actual_risk_amount || 100,
+                    actual_risk_percent: detail.risk_percent || detail.actual_risk_percent || 1,
+                    potential_profit: detail.potential_profit || detail.potential_gain || 220,
+                    margin_required: detail.margin_required || detail.margin || 733.16,
+                    pip_value: detail.pip_value || 10,
+                    risk_reward: detail.risk_reward || detail.risk_reward_ratio || '1 : 2.2',
+                    risk_reward_status: detail.risk_reward_status || 'Good',
+                    stop_loss_pips: detail.stop_loss_pips || 50,
+                    take_profit_pips: detail.take_profit_pips || 110,
+                    account_balance: detail.account_balance || detail.balance || 10000,
+                };
+
+                const healthData = detail.account_health || detail.health || {
+                    health_score: detail.safety_score || detail.score?.safety_score || 80,
+                    health_status: detail.verdict?.status || 'HEALTHY',
+                    max_open_exposure: detail.max_open_exposure || '4.5% / 10%',
+                    daily_drawdown: detail.daily_drawdown || '-3.2% / 5.0%',
+                    active_trades: detail.active_trades || '3 / 3',
+                    consecutive_losses: detail.consecutive_losses || '0 / 3',
+                    average_rr: detail.average_rr || '1:2.4',
+                    safety_clearance: detail.safety_clearance || 'Passed All Gates',
+                };
+
+                const normalized = {
+                    ...detail,
+                    calculation_result: calcResult,
+                    account_health: healthData,
+                };
+
+                setAnalysisResult(normalized);
+                if (detail.symbol) setSelectedSymbol(detail.symbol);
+            }
+        } catch (err) {
+            console.error('Failed to load audit snapshot:', err);
+            toast?.error?.('Failed to load past audit snapshot');
+        } finally {
+            setLoadingHistory(false);
+        }
+    };
+
+    // Show high-fidelity animated skeleton while awaiting AI Risk Audit or History snapshot response
+    if (analyzing || loadingHistory) {
+        return (
+            <>
+                <RiskAnalysisSkeleton onToggleHistory={() => setShowHistoryDrawer(true)} />
+                <RiskHistoryDrawer
+                    isOpen={showHistoryDrawer}
+                    onClose={() => setShowHistoryDrawer(false)}
+                    onSelectAudit={handleSelectHistoryAudit}
+                    refreshTrigger={historyRefreshKey}
+                />
+            </>
+        );
+    }
+
     // If audit result is present, show full-screen result with a back button
     if (analysisResult) {
         return (
@@ -106,6 +234,10 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                         </svg>
                         <span>Back to Calculator</span>
                     </button>
+                    <HistoryButton
+                        text="History"
+                        onClick={() => setShowHistoryDrawer(true)}
+                    />
                 </div>
 
                 <VerdictHeroBanner
@@ -163,6 +295,14 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
 
                 {/* Full-Width AI Pre-Trade Telemetry & Parameter Checks */}
                 <AiPreTradeAdvisorCard data={analysisResult.ai_pre_trade_advisor} />
+
+                {/* Risk History Drawer (opens from right) */}
+                <RiskHistoryDrawer
+                    isOpen={showHistoryDrawer}
+                    onClose={() => setShowHistoryDrawer(false)}
+                    onSelectAudit={handleSelectHistoryAudit}
+                    refreshTrigger={historyRefreshKey}
+                />
             </div>
         );
     }
@@ -180,6 +320,8 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                     initialCalculation={calculation}
                     onAnalyze={handleAnalyze}
                     loading={analyzing}
+                    onToggleHistory={() => setShowHistoryDrawer(true)}
+                    onValuesChange={handleFormValuesChange}
                 />
             </div>
 
@@ -196,6 +338,14 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
 
                     {/* Top Right Right: Title, Subtitle, Guidelines Link & Bottom-Right Corner Video */}
                     <div className={commonStyles.showcaseCard}>
+                        {/* Candlestick chart background positioned behind coin */}
+                        <img
+                            src="/images/risk-candlesticks-bg.png"
+                            alt=""
+                            aria-hidden="true"
+                            className={commonStyles.showcaseCandlestickBg}
+                        />
+
                         <div className={commonStyles.showcaseLeft}>
                             <h3 className={commonStyles.showcaseTitle}>
                                 Institutional Pre-Trade Risk Verification
@@ -207,12 +357,7 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                                 <button
                                     type="button"
                                     className={commonStyles.guidelinesLinkBtn}
-                                    onClick={() => {
-                                        const protocolCard = document.getElementById('preTradeSafetyProtocol');
-                                        if (protocolCard) {
-                                            protocolCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                                        }
-                                    }}
+                                    onClick={() => setShowSafetyModal(true)}
                                 >
                                     <span>Safety Guidelines</span>
                                     <svg width="22" height="14" viewBox="0 0 24 14" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -222,16 +367,7 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                                 </button>
                             </div>
                         </div>
-                        <div className={commonStyles.showcaseVideoCorner}>
-                            <video
-                                src="/video/risk.mp4"
-                                autoPlay
-                                loop
-                                muted
-                                playsInline
-                                className={commonStyles.riskVideoSmall}
-                            />
-                        </div>
+                        <RiskCoinVideo />
                     </div>
                 </div>
 
@@ -287,6 +423,20 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                             </div>
                         </div>
             </div>
+
+            {/* Institutional Safety Guidelines Popup Modal */}
+            <SafetyGuidelinesModal
+                isOpen={showSafetyModal}
+                onClose={() => setShowSafetyModal(false)}
+            />
+
+            {/* Risk History Drawer (opens from right) */}
+            <RiskHistoryDrawer
+                isOpen={showHistoryDrawer}
+                onClose={() => setShowHistoryDrawer(false)}
+                onSelectAudit={handleSelectHistoryAudit}
+                refreshTrigger={historyRefreshKey}
+            />
         </div>
     );
 }
