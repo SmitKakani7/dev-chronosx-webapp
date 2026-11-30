@@ -28,8 +28,12 @@ export default function ResponseMetadataBadges({
         <div className={styles.responseBadgesRow}>
             {/* Live Streaming Stage Pill */}
             {isStreaming && (
-                <div className={`${styles.streamingStatusPill} ${styles.pulseAnim}`}>
-                    <span className={styles.stagePulseDot} />
+                <div className={styles.streamingStatusPill}>
+                    <div className={styles.stageLoadingDots}>
+                        <span />
+                        <span />
+                        <span />
+                    </div>
                     <span>{formatStageLabel(streamingStage)}</span>
                 </div>
             )}

@@ -33,7 +33,21 @@ import { ensureWidgetsRetained } from '@/utils/translateHelpers';
 import Loader from '@/components/loader';
 import { isMarketOverviewOrNoPair } from '@/context/toolState/aiAssistantStoreHelpers';
 import ResponseMetadataBadges from './ResponseMetadataBadges';
+import TechnicalAnalysisPanel from './TechnicalAnalysisPanel';
 import styles from '../aiAssistant.module.scss';
+
+const isTechnicalStageActive = (stage) => {
+    if (!stage) return false;
+    if (typeof stage === 'string') {
+        const lower = stage.toLowerCase();
+        return lower.includes('indicator') || lower.includes('technical');
+    }
+    if (typeof stage === 'object') {
+        const text = `${stage.stage || ''} ${stage.detail || ''}`.toLowerCase();
+        return text.includes('indicator') || text.includes('technical');
+    }
+    return false;
+};
 
 const ChatMessageList = React.memo(function ChatMessageList({
     chatMessages,
@@ -42,6 +56,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
     pendingRequest,
     queuedCount = 0,
     selectedPair,
+    selectedTimeframe = '15m',
     chatEndRef,
     t,
     handleDeepAnalysisClick,
@@ -527,6 +542,16 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                     </div>
                                                                 </div>
                                                             )}
+                                                            {/* Technical Analysis Speedometer Gauges & Market Panel */}
+                                                            {(msg.technical_ui || (msg.isStreaming && (msg.deep_research_type === 'technical' || isTechnicalStageActive(msg.streamingStage)))) && (
+                                                                <TechnicalAnalysisPanel
+                                                                    technicalUi={msg.technical_ui}
+                                                                    isStreaming={Boolean(msg.isStreaming)}
+                                                                    instrument={msg.detected_pair || msg.pair || selectedPair || ''}
+                                                                    timeframe={msg.timeframe || selectedTimeframe || '15m'}
+                                                                />
+                                                            )}
+
                                                             <RenderMarkdownWithWidgets
                                                                 content={finalRenderableContent || cleanedDisplayContent || displayContent}
                                                                 visualData={msg.visualData}
@@ -655,8 +680,8 @@ const ChatMessageList = React.memo(function ChatMessageList({
                     </div>
                 </div>
             )}
-            {/* When live generating new analysis: show loader dots only */}
-            {pendingRequest && (
+            {/* When live generating new analysis: show bottom loader only if no streaming assistant bubble exists */}
+            {pendingRequest && !chatMessages?.some((m) => m.role === 'assistant' && m.isStreaming) && (
                 <div className={styles.messageRow}>
                     <div className={styles.assistantMessage}>
                         <div className={styles.analyzingStateWrapper}>

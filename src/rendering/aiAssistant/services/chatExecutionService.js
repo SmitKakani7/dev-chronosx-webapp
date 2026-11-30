@@ -59,6 +59,9 @@ export async function executeChatTurn({
 
     const isStale = () => !activeRequestIdRef.current || activeRequestIdRef.current !== requestId;
 
+    const isTechnicalQuery = activeMode === CHAT_MODES.DEEP_RESEARCH ||
+        Boolean(item.isDeepAnalysis || item.currentMode === 'deep' || (item.userMsgText && /technical|gauge|indicator|speedometer|signal|buy.*sell|sell.*buy/i.test(item.userMsgText)));
+
     // Place assistant message placeholder for streaming
     const assistantPlaceholderId = `asst_${Date.now()}`;
     setChatMessages((prev) => [
@@ -70,6 +73,8 @@ export async function executeChatTurn({
             isStreaming: true,
             chat_mode: activeMode,
             pair: activePair,
+            timeframe: item.timeframe || '15m',
+            deep_research_type: isTechnicalQuery ? 'technical' : undefined,
             user_prompt: item.userMsgText,
             time: new Date().toISOString(),
         },
@@ -77,6 +82,16 @@ export async function executeChatTurn({
 
     try {
         const result = await streamChatRequest(payload, {
+            onTechnicalUi: (techUi) => {
+                if (isStale()) return;
+                setChatMessages((prev) =>
+                    prev.map((m) =>
+                        m.id === assistantPlaceholderId
+                            ? { ...m, technical_ui: techUi }
+                            : m
+                    )
+                );
+            },
             onStatus: (status) => {
                 if (isStale()) return;
                 setLiveStreamingStatus(status);
@@ -126,6 +141,7 @@ export async function executeChatTurn({
                                 data_freshness: respObj.data_freshness,
                                 data_conflicts: respObj.data_conflicts,
                                 missing_fields: respObj.missing_fields,
+                                technical_ui: respObj.technical_ui || doneData.technical_ui || null,
                             }
                             : m
                     )

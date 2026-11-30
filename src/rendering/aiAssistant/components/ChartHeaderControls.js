@@ -137,9 +137,9 @@ export default function ChartHeaderControls({
                 />
             )}
 
-            <div className={styles.leftControlsGroup} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div className={styles.leftControlsGroup} style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0, minWidth: 0 }}>
                 {/* 1. Pair Selector Dropdown */}
-                <div style={{ position: 'relative', zIndex: pairOpen ? 110 : 'auto' }} ref={pairDropdownRef}>
+                <div style={{ position: 'relative', zIndex: pairOpen ? 110 : 'auto', flexShrink: 0 }} ref={pairDropdownRef}>
                     <button
                         type="button"
                         onClick={() => {
@@ -282,7 +282,7 @@ export default function ChartHeaderControls({
                 </div>
             </div>
 
-            <div className={styles.rightControlsGroup} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className={styles.rightControlsGroup} style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
                 {/* Indicators Toggle Dropdown Menu */}
                 <div
                     className={styles.controlDropdownWrapper}

@@ -234,6 +234,10 @@
                             }
                         }
 
+                        .chartCompactIcon {
+                            display: none !important;
+                        }
+
                         &:hover {
                             opacity: 0.92;
                         }
@@ -326,74 +330,80 @@
                             height: 32px !important;
                             border-radius: 8px !important;
                             padding: 0 !important;
-                            overflow: hidden;
+                            overflow: hidden !important;
                             flex-shrink: 0;
+                            display: inline-flex !important;
+                            align-items: center !important;
+                            justify-content: center !important;
+                            box-sizing: border-box;
 
                             .chartPillSwitch {
-                                width: 32px !important;
-                                height: 32px !important;
-                                min-width: 32px !important;
-                                max-width: 32px !important;
-                                border-radius: 8px !important;
+                                display: none !important;
+                            }
+
+                            .chartCompactIcon {
                                 display: flex !important;
                                 align-items: center !important;
                                 justify-content: center !important;
-                                padding: 0 !important;
+                                width: 100% !important;
+                                height: 100% !important;
+                            }
 
-                                .chartPillLabel { display: none !important; }
+                            &.chartHeaderBtnActive {
+                                background: rgba(24, 201, 139, 0.16) !important;
+                                border: 1px solid rgba(24, 201, 139, 0.3) !important;
+                                color: #18C98B !important;
 
-                                .chartPillThumb {
-                                    position: static !important;
-                                    transform: none !important;
-                                    width: 100% !important;
-                                    height: 100% !important;
-                                    display: flex !important;
-                                    align-items: center !important;
-                                    justify-content: center !important;
-                                    background: transparent !important;
-                                    box-shadow: none !important;
+                                svg {
+                                    color: #18C98B !important;
+                                    stroke: #18C98B !important;
                                 }
 
-                                &.chartPillSwitchOn {
-                                    background: rgba(24, 201, 139, 0.16) !important;
-                                    border: 1px solid rgba(24, 201, 139, 0.3) !important;
-                                    .chartPillThumb .thumbChartIcon {
-                                        color: #18C98B !important;
-                                        stroke: #18C98B !important;
-                                    }
+                                :global(html.light) &,
+                                [data-theme='light'] & {
+                                    background: rgba(24, 201, 139, 0.15) !important;
+                                    border-color: rgba(16, 185, 129, 0.3) !important;
+                                    color: #047857 !important;
 
-                                    :global(html.light) &,
-                                    [data-theme='light'] & {
-                                        background: rgba(24, 201, 139, 0.15) !important;
-                                        border-color: rgba(16, 185, 129, 0.3) !important;
-                                        .chartPillThumb .thumbChartIcon {
-                                            color: #047857 !important;
-                                            stroke: #047857 !important;
-                                        }
+                                    svg {
+                                        color: #047857 !important;
+                                        stroke: #047857 !important;
                                     }
                                 }
+                            }
 
-                                &.chartPillSwitchOff {
-                                    background: rgba(255, 255, 255, 0.06) !important;
-                                    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-                                    .chartPillThumb .thumbChartIcon {
-                                        color: rgba(255, 255, 255, 0.6) !important;
-                                        stroke: rgba(255, 255, 255, 0.6) !important;
-                                    }
+                            &.chartHeaderBtnInactive {
+                                background: rgba(255, 255, 255, 0.06) !important;
+                                border: 1px solid rgba(255, 255, 255, 0.12) !important;
+                                color: rgba(255, 255, 255, 0.6) !important;
 
-                                    :global(html.light) &,
-                                    [data-theme='light'] & {
-                                        background: #F1F5F9 !important;
-                                        border-color: #CBD5E1 !important;
-                                        .chartPillThumb .thumbChartIcon {
-                                            color: #64748B !important;
-                                            stroke: #64748B !important;
-                                        }
+                                svg {
+                                    color: rgba(255, 255, 255, 0.6) !important;
+                                    stroke: rgba(255, 255, 255, 0.6) !important;
+                                }
+
+                                :global(html.light) &,
+                                [data-theme='light'] & {
+                                    background: #F1F5F9 !important;
+                                    border-color: #CBD5E1 !important;
+                                    color: #64748B !important;
+
+                                    svg {
+                                        color: #64748B !important;
+                                        stroke: #64748B !important;
                                     }
                                 }
                             }
                         }
                     }
+                }
+
+                @include respond-to('lg') {
+                    @include compactHeaderStyle;
+                }
+
+                @include respond-to('md') {
+                    @include compactHeaderStyle;
                 }
 
                 @include respond-to('tab') {

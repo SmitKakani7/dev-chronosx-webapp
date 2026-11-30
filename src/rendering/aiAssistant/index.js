@@ -614,7 +614,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                 {/* Center / Left Panel: Chatbot conversation view */}
                 <div className={styles.chatSingleBody} data-lenis-prevent="true">
                     <div className={styles.chatCard} data-lenis-prevent="true">
-                        <div className={`${styles.chatHeader} ${chatWidthPercent <= 42 && showChart ? styles.compactHeader : ''}`}>
+                        <div className={`${styles.chatHeader} ${(chatWidthPercent <= 48 && showChart) || isMobile ? styles.compactHeader : ''}`}>
                             <div className={styles.headerAction}>
                                 <button
                                     type="button"
@@ -632,6 +632,13 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                                                 <line x1="6" y1="20" x2="6" y2="14" />
                                             </svg>
                                         </span>
+                                    </span>
+                                    <span className={styles.chartCompactIcon}>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                            <line x1="18" y1="20" x2="18" y2="10" />
+                                            <line x1="12" y1="20" x2="12" y2="4" />
+                                            <line x1="6" y1="20" x2="6" y2="14" />
+                                        </svg>
                                     </span>
                                 </button>
                                 {chatMessages && chatMessages.length > 0 && (
@@ -664,6 +671,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             pendingRequest={pendingRequest}
                             queuedCount={queuedCount}
                             selectedPair={selectedPair}
+                            selectedTimeframe={selectedTimeframe}
                             chatEndRef={chatEndRef}
                             t={t}
                             handleDeepAnalysisClick={handleDeepAnalysisClick}

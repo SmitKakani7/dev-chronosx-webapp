@@ -19,6 +19,7 @@ export async function streamChatRequest(payload, callbacks = {}, signal = null) 
         onDelta = () => {},
         onDone = () => {},
         onError = () => {},
+        onTechnicalUi = () => {},
     } = callbacks;
 
     // Build headers
@@ -152,6 +153,11 @@ export async function streamChatRequest(payload, callbacks = {}, signal = null) 
 
                 if (eventName === 'status') {
                     onStatus(parsedData);
+                    if (parsedData?.technical_ui) {
+                        onTechnicalUi(parsedData.technical_ui);
+                    }
+                } else if (eventName === 'technical_ui' || eventName === 'technicalUi' || eventName === 'signals' || eventName === 'signal') {
+                    onTechnicalUi(parsedData?.technical_ui || parsedData);
                 } else if (eventName === 'delta') {
                     const deltaText = parsedData?.text || '';
                     fullTextBuffer += deltaText;

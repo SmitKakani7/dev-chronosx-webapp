@@ -72,6 +72,7 @@ export const parseAssistantResponse = (raw) => {
     let candles = payload?.candles || payload?.candle_data || envelope?.candles || envelope?.candle_data || null;
     let symbols = payload?.symbols || envelope?.symbols || [];
     let llm_usage = payload?.llm_usage || payload?.llmUsage || chatItem?.llm_usage || envelope?.llm_usage || null;
+    let technical_ui = payload?.technical_ui || payload?.technicalUi || payload?.response?.technical_ui || chatItem?.technical_ui || chatItem?.metadata?.technical_ui || envelope?.technical_ui || envelope?.metadata?.technical_ui || null;
 
     if (parsed.jsonData && typeof parsed.jsonData === 'object') {
         const isVision = Boolean(
@@ -117,6 +118,7 @@ export const parseAssistantResponse = (raw) => {
         if (!candles) candles = parsed.jsonData.candles || parsed.jsonData.candle_data;
         if (!llm_usage) llm_usage = parsed.jsonData.llm_usage || parsed.jsonData.llmUsage;
         if (!query_type) query_type = parsed.jsonData.query_type || parsed.jsonData.queryType;
+        if (!technical_ui) technical_ui = parsed.jsonData.technical_ui || parsed.jsonData.technicalUi;
     }
 
     if (!detected_pair) {
@@ -248,6 +250,7 @@ export const parseAssistantResponse = (raw) => {
         tap_prompt,
         chat_mode: (payload && typeof payload === 'object' && payload.chat_mode) || envelope?.chat_mode || 'normal_chat',
         deep_research_type: (payload && typeof payload === 'object' && payload.deep_research_type) || envelope?.deep_research_type || null,
+        technical_ui,
         analysis_period: (payload && typeof payload === 'object' && payload.analysis_period) || envelope?.analysis_period || null,
         timeframe: (payload && typeof payload === 'object' && payload.timeframe) || envelope?.timeframe || null,
         instrument: (payload && typeof payload === 'object' && payload.instrument) || envelope?.instrument || null,
@@ -307,6 +310,7 @@ export const buildAssistantMessage = (parsed) => {
         tap_prompt: parsed.tap_prompt || null,
         chat_mode: parsed.chat_mode || 'normal_chat',
         deep_research_type: parsed.deep_research_type || null,
+        technical_ui: parsed.technical_ui || null,
         analysis_period: parsed.analysis_period || null,
         timeframe: parsed.timeframe || null,
         instrument: parsed.instrument || null,
@@ -324,11 +328,21 @@ export function parseHistoryAnswer(rawAnswer, fallbackMeta = {}) {
     if (typeof rawAnswer === 'object' && rawAnswer !== null) {
         return { ...fallbackMeta, ...rawAnswer };
     }
-    if (typeof rawAnswer === 'string' && rawAnswer.trim().startsWith('{')) {
-        try {
-            const parsed = JSON.parse(rawAnswer);
-            return { ...fallbackMeta, ...parsed };
-        } catch (_) {}
+    if (typeof rawAnswer === 'string') {
+        const trimmed = rawAnswer.trim();
+        if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+            try {
+                const parsed = JSON.parse(trimmed);
+                return { ...fallbackMeta, ...parsed };
+            } catch (_) {}
+        }
+        const jsonMatch = trimmed.match(/```(?:json)?\s*(\{[\s\S]*?"technical_ui"[\s\S]*?\})\s*```/);
+        if (jsonMatch) {
+            try {
+                const parsed = JSON.parse(jsonMatch[1]);
+                return { ...fallbackMeta, ...parsed, text: trimmed };
+            } catch (_) {}
+        }
     }
     return { text: String(rawAnswer ?? ''), ...fallbackMeta };
 }

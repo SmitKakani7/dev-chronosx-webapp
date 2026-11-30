@@ -8,10 +8,8 @@ import DownIcon from '@/icons/downIcon';
 import AttachmentDraft from '../AttachmentDraft';
 import { BrainIcon } from '@/icons/visionIcons';
 import { SparklesMiniIcon } from '@/rendering/strategyStudio/components/StudioIcons';
-import { getStrategyExploreSuggestions } from '@/lib/indicatorsData';
 import TimeframeSelector from './TimeframeSelector';
 import TermSelector from './TermSelector';
-import DeepResearchEngineControls from './DeepResearchEngineControls';
 import { CHAT_MODES, DEEP_RESEARCH_ENGINES, DR_TIMEFRAMES, DR_DEFAULT_INSTRUMENTS, ANALYSIS_PERIODS } from '../types/chatContracts';
 import { toast } from '@/components/toast';
 import { useSpeechToText } from '../hooks/useSpeechToText';
@@ -64,8 +62,6 @@ export default function ChatInputBar({
     const [isDismissed, setIsDismissed] = useState(false);
     const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(0);
 
-    const isDr = chatMode === CHAT_MODES.DEEP_RESEARCH;
-
     const modes = useMemo(() => {
         if (Array.isArray(activeAnalysisModes) && activeAnalysisModes.length > 0) {
             return activeAnalysisModes;
@@ -74,6 +70,7 @@ export default function ChatInputBar({
     }, [activeAnalysisModes, activeAnalysisMode]);
 
     const isDeep = modes.includes('deep');
+    const isDr = isDeep;
     const isFundamental = modes.includes('news') || modes.includes('fundamental');
 
     const showPairDropdown = true;
@@ -83,19 +80,29 @@ export default function ChatInputBar({
     const pairLabel = selectedPair || 'Gold';
 
     const promptPool = useMemo(() => {
-        const strategyPrompts = getStrategyExploreSuggestions() || [];
-        const marketPrompts = [
+        return [
             `Should I buy or sell ${pairLabel} right now?`,
+            `Give me ${pairLabel} buy or sell signal with entry, SL, and TP`,
             `Give me ${pairLabel} 15m technical analysis`,
+            `What is the EMA trend and buy/sell bias for ${pairLabel}?`,
+            `Is 20/50 EMA showing a bullish or bearish crossover on ${pairLabel}?`,
+            `What is the 9/21 EMA trend-following momentum for ${pairLabel}?`,
+            `What is the 200 EMA long-term trend direction for ${pairLabel}?`,
             `What are the key support and resistance levels for ${pairLabel}?`,
-            `What is the current RSI and MACD bias for ${pairLabel}?`,
-            `Show latest financial news and catalysts for ${pairLabel}`,
+            `What is the current RSI and MACD buy/sell bias for ${pairLabel}?`,
+            `Is ${pairLabel} overbought or oversold on RSI(14)?`,
+            `Analyze Bollinger Bands volatility and squeeze for ${pairLabel}`,
+            `Show latest financial news, macro drivers and catalysts for ${pairLabel}`,
             `Calculate pivot points and key trade levels for ${pairLabel}`,
-            `Deep Market Analysis for ${pairLabel}`,
+            `Deep Market Analysis & risk-to-reward trade setup for ${pairLabel}`,
             `Give me ${pairLabel} 1m scalping technical analysis`,
-            `Give me ${pairLabel} 4h swing trade setup`
+            `Give me ${pairLabel} 5m intraday buy or sell outlook`,
+            `Give me ${pairLabel} 1h swing trade setup with key levels`,
+            `Give me ${pairLabel} 4h high-conviction trade setup`,
+            `Check volume confirmation and order flow for ${pairLabel}`,
+            `Analyze candlestick price action and momentum for ${pairLabel}`,
+            `What is the ATR volatility and stop loss distance for ${pairLabel}?`
         ];
-        return [...marketPrompts, ...strategyPrompts];
     }, [pairLabel]);
 
     const typedSuggestions = useMemo(() => {
@@ -170,24 +177,6 @@ export default function ChatInputBar({
 
     return (
         <div className={styles.chatInputBarWrapper}>
-            {/* Mode Switcher & Deep Research Engine Controls */}
-            {setChatMode && (
-                <DeepResearchEngineControls
-                    chatMode={chatMode}
-                    setChatMode={setChatMode}
-                    deepResearchEngine={deepResearchEngine}
-                    setDeepResearchEngine={setDeepResearchEngine}
-                    selectedPair={selectedPair}
-                    setSelectedPair={setSelectedPair}
-                    selectedTerm={selectedTerm}
-                    setSelectedTerm={setSelectedTerm}
-                    selectedTimeframe={selectedTimeframe}
-                    setSelectedTimeframe={setSelectedTimeframe}
-                    analysisOptions={analysisOptions}
-                    disabled={pendingRequest}
-                    t={t}
-                />
-            )}
             <div
                 className={styles.inputArea}
                 onDrop={handleDrop}
@@ -526,7 +515,7 @@ export default function ChatInputBar({
                             </div>
                         ) : (
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3-3z" />
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
                                 <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
                                 <line x1="12" y1="19" x2="12" y2="23" />
                                 <line x1="8" y1="23" x2="16" y2="23" />
