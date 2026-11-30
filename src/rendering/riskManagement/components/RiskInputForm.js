@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import styles from './riskInputForm.module.scss';
 import InstrumentSelectDropdown from './InstrumentSelectDropdown';
@@ -25,16 +25,19 @@ export default function RiskInputForm({
     const [stopLossPips, setStopLossPips] = useState(50);
     const [takeProfitPips, setTakeProfitPips] = useState(110);
 
+    const prevSymbolRef = useRef(selectedSymbol);
+    const hasInitializedRef = useRef(false);
+
     // Notify parent of values for live calculation
     useEffect(() => {
         if (onValuesChange) {
             onValuesChange({
                 direction,
-                accountBalance: Number(accountBalance) || 0,
+                accountBalance: accountBalance !== '' ? Number(accountBalance) : 0,
                 riskPercent: Number(riskPercent) || 0,
-                entryPrice: Number(entryPrice) || Number(livePrice) || 0,
-                stopLossPips: Number(stopLossPips) || 0,
-                takeProfitPips: Number(takeProfitPips) || 0,
+                entryPrice: entryPrice !== '' ? Number(entryPrice) : (Number(livePrice) || 0),
+                stopLossPips: stopLossPips !== '' ? Number(stopLossPips) : 0,
+                takeProfitPips: takeProfitPips !== '' ? Number(takeProfitPips) : 0,
             });
         }
     }, [direction, accountBalance, riskPercent, entryPrice, stopLossPips, takeProfitPips, livePrice]);
@@ -72,24 +75,30 @@ export default function RiskInputForm({
         setTakeProfitPips(val);
     };
 
-    // Sync entry price when live price becomes available and input is empty
+    // Sync defaults from initial calculation or livePrice when symbol changes or on initial mount only
     useEffect(() => {
-        if (livePrice && !entryPrice) {
+        const symbolChanged = prevSymbolRef.current !== selectedSymbol;
+        if (symbolChanged) {
+            prevSymbolRef.current = selectedSymbol;
+            hasInitializedRef.current = false;
+        }
+
+        if (initialCalculation && (!hasInitializedRef.current || symbolChanged)) {
+            hasInitializedRef.current = true;
+            if (initialCalculation.stop_loss_pips) {
+                setStopLossPips(String(initialCalculation.stop_loss_pips));
+            }
+            if (initialCalculation.take_profit_pips) {
+                setTakeProfitPips(String(initialCalculation.take_profit_pips));
+            }
+            if (initialCalculation.live_price || livePrice) {
+                setEntryPrice(String(initialCalculation.live_price || livePrice));
+            }
+        } else if (livePrice && !entryPrice && !hasInitializedRef.current) {
+            hasInitializedRef.current = true;
             setEntryPrice(String(livePrice));
         }
-    }, [livePrice]);
-
-    // Sync defaults from initial calculation if provided
-    useEffect(() => {
-        if (initialCalculation) {
-            if (initialCalculation.stop_loss_pips && !stopLossPips) {
-                setStopLossPips(initialCalculation.stop_loss_pips);
-            }
-            if (initialCalculation.take_profit_pips && !takeProfitPips) {
-                setTakeProfitPips(initialCalculation.take_profit_pips);
-            }
-        }
-    }, [initialCalculation]);
+    }, [initialCalculation, livePrice, selectedSymbol]);
 
     const handleUseLivePrice = () => {
         if (livePrice) {
@@ -181,6 +190,7 @@ export default function RiskInputForm({
                             maxLength={10}
                             className={styles.textInput}
                             value={accountBalance}
+                            placeholder="10000"
                             onKeyDown={(e) => blockInvalidKeys(e, false)}
                             onChange={handleBalanceChange}
                             required
@@ -257,6 +267,7 @@ export default function RiskInputForm({
                             maxLength={5}
                             className={styles.textInput}
                             value={stopLossPips}
+                            placeholder="50"
                             onKeyDown={(e) => blockInvalidKeys(e, false)}
                             onChange={handleStopLossChange}
                             required
@@ -270,6 +281,7 @@ export default function RiskInputForm({
                             maxLength={5}
                             className={styles.textInput}
                             value={takeProfitPips}
+                            placeholder="110"
                             onKeyDown={(e) => blockInvalidKeys(e, false)}
                             onChange={handleTakeProfitChange}
                             required
