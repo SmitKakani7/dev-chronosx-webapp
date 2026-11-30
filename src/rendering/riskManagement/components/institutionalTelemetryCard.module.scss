@@ -5,78 +5,68 @@
     width: 100%;
 }
 
-.factorsGrid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+.speedometerCluster {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    padding: 18px 16px 14px;
+    background: #080a0e;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
 
-    @media (max-width: 500px) {
-        grid-template-columns: 1fr;
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
     }
 }
 
-.factorCard {
-    background: #080a0e;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 10px;
-    padding: 10px 14px;
+.gaugeSideCol {
+    flex: 1 1 0;
+    max-width: 320px;
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-}
-
-.fLabel {
-    font-size: 11px;
-    color: #94a3b8;
-    font-weight: 500;
-}
-
-.fScoreRow {
-    display: flex;
     align-items: center;
-    justify-content: space-between;
+    text-align: center;
+    gap: 6px;
+
+    @media (max-width: 768px) {
+        max-width: 320px;
+    }
 }
 
-.fScoreVal {
-    font-size: 13.5px;
+.gaugeCenterCol {
+    flex: 1.25 1 0;
+    max-width: 380px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+
+    @media (max-width: 768px) {
+        max-width: 360px;
+    }
+}
+
+.clusterGaugeTitle {
+    font-size: 11.5px;
     font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.clusterGaugeTitleMain {
+    font-size: 13px;
+    font-weight: 800;
     color: #f1f5f9;
-}
-
-.fScoreDanger {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #ef4444;
-}
-
-.scorePillGood {
-    font-size: 10px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background: rgba(24, 201, 139, 0.15);
-    color: #18C98B;
-    border: 1px solid rgba(24, 201, 139, 0.3);
-}
-
-.scorePillWarn {
-    font-size: 10px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background: rgba(245, 158, 11, 0.15);
-    color: #f59e0b;
-    border: 1px solid rgba(245, 158, 11, 0.3);
-}
-
-.scorePillDanger {
-    font-size: 10px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background: rgba(239, 68, 68, 0.15);
-    color: #ef4444;
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
 }
 
 .specsRow {
@@ -117,6 +107,12 @@
     color: #18C98B;
 }
 
+.specValDanger {
+    font-size: 12px;
+    font-weight: 800;
+    color: #ef4444;
+}
+
 .warningsList {
     display: flex;
     flex-direction: column;
@@ -140,16 +136,16 @@
 /* Light Theme Overrides */
 :global(html.light),
 :global([data-theme='light']) {
-    .factorCard {
+    .speedometerCluster {
         background: #f8fafc;
         border: 1px solid #e2e8f0;
     }
 
-    .fLabel {
+    .clusterGaugeTitle {
         color: #64748b;
     }
 
-    .fScoreVal {
+    .clusterGaugeTitleMain {
         color: #0f172a;
     }
 

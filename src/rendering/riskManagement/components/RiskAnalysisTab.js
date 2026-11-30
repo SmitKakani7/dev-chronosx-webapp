@@ -150,24 +150,16 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                     />
                 </div>
 
-                {/* 3rd Row: New Row using unused response data + Execution Levels Price Ladder Chart */}
-                <div className={commonStyles.resultsRow2}>
-                    <TradeExecutionLevelsCard
-                        market={analysisResult.market}
-                        position={analysisResult.position}
-                        inputs={analysisResult.inputs}
-                        volatility={analysisResult.volatility}
-                        calculationResult={analysisResult.calculation_result}
-                        symbol={selectedSymbol}
-                    />
-                    <InstitutionalTelemetryCard
-                        score={analysisResult.score}
-                        instrument={analysisResult.instrument}
-                        warnings={analysisResult.warnings}
-                        dataSources={analysisResult.data_sources}
-                        volatility={analysisResult.volatility}
-                    />
-                </div>
+                {/* 3rd Row: Institutional Risk Matrix & Telemetry (Full Width) */}
+                <InstitutionalTelemetryCard
+                    score={analysisResult.score}
+                    instrument={analysisResult.instrument}
+                    warnings={analysisResult.warnings}
+                    dataSources={analysisResult.data_sources}
+                    volatility={analysisResult.volatility}
+                    verdict={analysisResult.verdict}
+                    aiAdvisor={analysisResult.ai_pre_trade_advisor}
+                />
 
                 {/* Full-Width AI Pre-Trade Telemetry & Parameter Checks */}
                 <AiPreTradeAdvisorCard data={analysisResult.ai_pre_trade_advisor} />
