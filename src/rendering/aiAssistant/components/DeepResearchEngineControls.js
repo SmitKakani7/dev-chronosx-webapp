@@ -68,44 +68,6 @@ export default function DeepResearchEngineControls({
                     <span className={styles.proPillBadge}>PRO</span>
                 </button>
             </div>
-
-            {/* Deep Research Engine Bar (when deep_research is active) */}
-            {isDeepResearch && (
-                <div className={styles.engineBar}>
-                    <div className={styles.enginePills}>
-                        <button
-                            type="button"
-                            className={`${styles.enginePill} ${deepResearchEngine === DEEP_RESEARCH_ENGINES.TECHNICAL ? styles.enginePillActive : ''}`}
-                            onClick={() => handleEngineChange(DEEP_RESEARCH_ENGINES.TECHNICAL)}
-                            disabled={disabled}
-                        >
-                            <span>Technical</span>
-                        </button>
-                        <button
-                            type="button"
-                            className={`${styles.enginePill} ${deepResearchEngine === DEEP_RESEARCH_ENGINES.FUNDAMENTAL ? styles.enginePillActive : ''}`}
-                            onClick={() => handleEngineChange(DEEP_RESEARCH_ENGINES.FUNDAMENTAL)}
-                            disabled={disabled}
-                        >
-                            <span>Fundamental</span>
-                        </button>
-                        <button
-                            type="button"
-                            className={`${styles.enginePill} ${deepResearchEngine === DEEP_RESEARCH_ENGINES.MACRO ? styles.enginePillActive : ''}`}
-                            onClick={() => handleEngineChange(DEEP_RESEARCH_ENGINES.MACRO)}
-                            disabled={disabled}
-                        >
-                            <span>Macro</span>
-                        </button>
-                    </div>
-
-                    {deepResearchEngine === DEEP_RESEARCH_ENGINES.TECHNICAL && (
-                        <span className={styles.engineHintCaption}>
-                            {t('aiAssistant.mt5CandlesHint', 'Uses live MT5 completed candles only')}
-                        </span>
-                    )}
-                </div>
-            )}
         </div>
     );
 }

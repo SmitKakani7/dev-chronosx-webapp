@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
 import styles from '../aiAssistant.module.scss';
 import { useTheme } from '@/context/ThemeContext';
 import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
@@ -505,65 +504,117 @@ export function normalizeMarkdownParagraphs(text = '') {
     );
 }
 
-// ─── Helper: Adapt Embedded HTML & Inline Styles for Light Theme ──────────────
-export function adaptHtmlTheme(rawText = '', isDark = true) {
-    if (!rawText || isDark) return rawText;
-    if (!rawText.includes('style=')) return rawText;
+// ─── 3-State Number Coloring (Positive + Green / Negative - Red / Neutral Default) ─────────────
+const SIGNED_OR_DECIMAL_RE = /(^|[\s([>:|])(([+-](?:US\$|\$|€|£|¥)?\d[\d,]*(?:\.\d+)?(?:\s*(?:%|bps|pips))?)|((?:US\$|\$|€|£|¥)\d[\d,]*(?:\.\d+)?|\d[\d,]*\.\d+(?:\s*(?:%|bps|pips))?|0(?:\.0+)?%))(?=[\s.,;:!?)}\]]|$)/g;
 
-    return rawText.replace(/style=["']([^"']+)["']/gi, (match, styleContent) => {
-        let style = styleContent;
-
-        // 1. Support / Bullish tags (green)
-        if (/#10b981|#059669|#18C98B|#22c55e|rgb\(\s*16\s*,\s*185|rgba\(\s*16\s*,\s*185/i.test(style) && /border|background/i.test(style)) {
-            style = style
-                .replace(/background(-color)?:\s*[^;]+;?/gi, 'background: #ECFDF5;')
-                .replace(/border(-color)?:\s*[^;]+;?/gi, 'border: 1px solid #A7F3D0;')
-                .replace(/color:\s*[^;]+;?/gi, 'color: #047857;');
-            return `style="${style}"`;
-        }
-
-        // 2. Resistance / Bearish tags (red)
-        if (/#ef4444|#dc2626|#b91c1c|#f87171|rgb\(\s*239\s*,\s*68|rgba\(\s*239\s*,\s*68/i.test(style) && /border|background/i.test(style)) {
-            style = style
-                .replace(/background(-color)?:\s*[^;]+;?/gi, 'background: #FEF2F2;')
-                .replace(/border(-color)?:\s*[^;]+;?/gi, 'border: 1px solid #FECACA;')
-                .replace(/color:\s*[^;]+;?/gi, 'color: #B91C1C;');
-            return `style="${style}"`;
-        }
-
-        // 3. Pattern / Structure tags (purple)
-        if (/#a855f7|#9333ea|#7c3aed|#c084fc|rgb\(\s*168\s*,\s*85|rgba\(\s*168\s*,\s*85/i.test(style) && /border|background/i.test(style)) {
-            style = style
-                .replace(/background(-color)?:\s*[^;]+;?/gi, 'background: #F5F3FF;')
-                .replace(/border(-color)?:\s*[^;]+;?/gi, 'border: 1px solid #DDD6FE;')
-                .replace(/color:\s*[^;]+;?/gi, 'color: #6D28D9;');
-            return `style="${style}"`;
-        }
-
-        // 4. Pivot / Neutral tags (amber/yellow)
-        if (/#f59e0b|#d97706|#b45309|#fbbf24|rgb\(\s*245\s*,\s*158|rgba\(\s*245\s*,\s*158/i.test(style) && /border|background/i.test(style)) {
-            style = style
-                .replace(/background(-color)?:\s*[^;]+;?/gi, 'background: #FFFBEB;')
-                .replace(/border(-color)?:\s*[^;]+;?/gi, 'border: 1px solid #FDE68A;')
-                .replace(/color:\s*[^;]+;?/gi, 'color: #B45309;');
-            return `style="${style}"`;
-        }
-
-        // 5. Replace dark container backgrounds with clean light cards
-        style = style.replace(/background(-color)?:\s*(?:#(?:0[0-9a-f]{2,5}|1[0-9a-f]{2,5}|2[0-9a-f]{2,5})|rgba?\(\s*(?:[0-2]?[0-9]|3[0-5])\s*,\s*(?:[0-2]?[0-9]|3[0-5])\s*,\s*(?:[0-2]?[0-9]|3[0-5])(?:[^)]*)\))[^;]*/gi, 'background: #F8FAFC');
-
-        // 6. Replace dark borders with light borders (#E2E8F0)
-        style = style.replace(/border(-color)?:\s*(?:1px\s+solid\s+)?(?:#(?:0[0-9a-f]{2,5}|1[0-9a-f]{2,5}|2[0-9a-f]{2,5}|3[0-3][0-9a-f]{4})|rgba?\(\s*(?:[0-5]?[0-9])\s*,\s*(?:[0-5]?[0-9])\s*,\s*(?:[0-5]?[0-9])(?:[^)]*)\))[^;]*/gi, 'border: 1px solid #E2E8F0');
-
-        // 7. Replace white/light text with readable dark text (#0F172A)
-        style = style.replace(/color:\s*(?:#fff(?:fff)?|#f8fafc|#f1f5f9|#e2e8f0|rgb\(\s*255\s*,\s*255\s*,\s*255\s*\))[^;]*/gi, 'color: #0F172A');
-
-        // 8. Replace muted dark-mode text (#787b86, #94a3b8, #64748b) with readable slate text (#475569)
-        style = style.replace(/color:\s*(?:#787b86|#94a3b8|#64748b)[^;]*/gi, 'color: #475569');
-
-        return `style="${style}"`;
-    });
+function getNumericToneStyle(token) {
+    if (token.startsWith('+')) return { color: '#22c55e', fontWeight: 600, fontVariantNumeric: 'tabular-nums' };
+    if (token.startsWith('-')) return { color: '#ef4444', fontWeight: 600, fontVariantNumeric: 'tabular-nums' };
+    return { color: '#e2e8f0', fontWeight: 500, fontVariantNumeric: 'tabular-nums' };
 }
+
+function decorateFinancialText(text) {
+    if (typeof text !== 'string') return text;
+    const parts = [];
+    let lastIndex = 0;
+    for (const match of text.matchAll(SIGNED_OR_DECIMAL_RE)) {
+        const full = match[0];
+        const prefix = match[1] ?? '';
+        const token = match[2];
+        const tokenStart = (match.index ?? 0) + prefix.length;
+        if (tokenStart > lastIndex) {
+            parts.push(text.slice(lastIndex, tokenStart));
+        }
+        parts.push(
+            React.createElement('span', {
+                key: `${tokenStart}-${token}`,
+                style: getNumericToneStyle(token)
+            }, token)
+        );
+        lastIndex = (match.index ?? 0) + full.length;
+    }
+    if (lastIndex < text.length) {
+        parts.push(text.slice(lastIndex));
+    }
+    return parts.length > 0 ? parts : text;
+}
+
+function renderColoredChildren(children) {
+    return React.Children.map(children, (child) =>
+        typeof child === 'string' ? decorateFinancialText(child) : child
+    );
+}
+
+const customMarkdownComponents = {
+    ...bidiMarkdownComponents,
+    p: ({ children, ...props }) => (
+        <p dir="auto" className="bidi-auto" {...props}>{renderColoredChildren(children)}</p>
+    ),
+    li: ({ children, ...props }) => (
+        <li dir="auto" className="bidi-auto" {...props}>{renderColoredChildren(children)}</li>
+    ),
+    td: ({ children, ...props }) => (
+        <td dir="auto" className="bidi-auto" {...props}>{renderColoredChildren(children)}</td>
+    ),
+    th: ({ children, ...props }) => (
+        <th dir="auto" className="bidi-auto" {...props}>{renderColoredChildren(children)}</th>
+    ),
+    strong: ({ children, ...props }) => (
+        <strong dir="auto" className="bidi-auto" {...props}>{renderColoredChildren(children)}</strong>
+    ),
+    em: ({ children, ...props }) => (
+        <em dir="auto" className="bidi-auto" {...props}>{renderColoredChildren(children)}</em>
+    ),
+    blockquote: ({ children, ...props }) => (
+        <blockquote dir="auto" className="bidi-auto" style={{ borderLeft: '3px solid #64748B', paddingLeft: '12px', color: '#CBD5E1' }} {...props}>
+            {renderColoredChildren(children)}
+        </blockquote>
+    ),
+    code: ({ inline, className, children, ...props }) => {
+        const raw = String(children ?? '').trim();
+        const isNumeric = /^[+-]?(?:US\$|\$|€|£|¥)?\d[\d,]*(?:\.\d+)?(?:\s*(?:%|bps|pips))?$/i.test(raw);
+        if (inline || isNumeric) {
+            if (isNumeric) {
+                return <span style={getNumericToneStyle(raw)}>{raw}</span>;
+            }
+            return (
+                <code
+                    style={{
+                        background: 'rgba(30, 41, 59, 0.8)',
+                        color: '#e2e8f0',
+                        border: '1px solid rgba(51, 65, 85, 0.8)',
+                        padding: '2px 6px',
+                        borderRadius: '4px',
+                        fontFamily: 'monospace',
+                        fontSize: '12.5px'
+                    }}
+                    {...props}
+                >
+                    {children}
+                </code>
+            );
+        }
+        return <code className={className} {...props}>{children}</code>;
+    },
+    a: ({ href, children, ...props }) => (
+        <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: '#10B981', textDecoration: 'underline', textUnderlineOffset: '2px' }}
+            {...props}
+        >
+            {children}
+        </a>
+    ),
+    table: ({ children, ...props }) => (
+        <div style={{ overflowX: 'auto', margin: '12px 0' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }} {...props}>
+                {children}
+            </table>
+        </div>
+    ),
+};
 
 // ─── 3. Main Widget-Aware Markdown Renderer ───────────────────────────────────
 const RenderMarkdownWithWidgets = React.memo(function RenderMarkdownWithWidgets({
@@ -663,8 +714,7 @@ const RenderMarkdownWithWidgets = React.memo(function RenderMarkdownWithWidgets(
                     <div key={`md-${index}`} className={`${styles.pdfSection} pdfSection`} data-pdf-section="text">
                         <ReactMarkdown
                             remarkPlugins={[remarkGfm]}
-                            rehypePlugins={[rehypeRaw]}
-                            components={bidiMarkdownComponents}
+                            components={customMarkdownComponents}
                         >
                             {part}
                         </ReactMarkdown>

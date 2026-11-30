@@ -77,12 +77,8 @@ export default function ChatInputBar({
     const isFundamental = modes.includes('news') || modes.includes('fundamental');
 
     const showPairDropdown = true;
-    const showTimeframeDropdown = isDr
-        ? deepResearchEngine === DEEP_RESEARCH_ENGINES.TECHNICAL
-        : !isFundamental;
-    const showTermSelector = isDr
-        ? (deepResearchEngine === DEEP_RESEARCH_ENGINES.FUNDAMENTAL || deepResearchEngine === DEEP_RESEARCH_ENGINES.MACRO)
-        : isFundamental;
+    const showTimeframeDropdown = true;
+    const showTermSelector = false;
 
     const pairLabel = selectedPair || 'Gold';
 
@@ -173,11 +169,7 @@ export default function ChatInputBar({
     };
 
     return (
-        <div
-            className={styles.inputArea}
-            onDrop={handleDrop}
-            onDragOver={(e) => e.preventDefault()}
-        >
+        <div className={styles.chatInputBarWrapper}>
             {/* Mode Switcher & Deep Research Engine Controls */}
             {setChatMode && (
                 <DeepResearchEngineControls
@@ -196,7 +188,12 @@ export default function ChatInputBar({
                     t={t}
                 />
             )}
-            {/* As-you-type Suggestions Dropdown */}
+            <div
+                className={styles.inputArea}
+                onDrop={handleDrop}
+                onDragOver={(e) => e.preventDefault()}
+            >
+                {/* As-you-type Suggestions Dropdown */}
             {showTypedSuggestions && (
                 <div className={`${styles.typedSuggestionDropdown} ${styles.typedSuggestionDropdownAbove}`}>
                     {typedSuggestions.map((sug, i) => (
@@ -557,5 +554,6 @@ export default function ChatInputBar({
                 </div>
             </div>
         </div>
+    </div>
     );
 }

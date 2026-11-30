@@ -87,36 +87,10 @@ export function buildChatRequestPayload(params) {
         };
     }
 
-    // Deep Research Mode
-    const drType = deepResearchType || DEEP_RESEARCH_ENGINES.TECHNICAL;
-
-    // Macro Deep Research
-    if (drType === DEEP_RESEARCH_ENGINES.MACRO) {
-        return {
-            ...basePayload,
-            chat_mode: CHAT_MODES.DEEP_RESEARCH,
-            deep_research_type: DEEP_RESEARCH_ENGINES.MACRO,
-            pair: pair || 'ALL',
-            analysis_period: normalizeAnalysisPeriod(analysisPeriod),
-        };
-    }
-
-    // Fundamental Deep Research
-    if (drType === DEEP_RESEARCH_ENGINES.FUNDAMENTAL) {
-        return {
-            ...basePayload,
-            chat_mode: CHAT_MODES.DEEP_RESEARCH,
-            deep_research_type: DEEP_RESEARCH_ENGINES.FUNDAMENTAL,
-            pair: pair === 'ALL' ? 'XAU/USD' : (pair || 'XAU/USD'),
-            analysis_period: normalizeAnalysisPeriod(analysisPeriod),
-        };
-    }
-
-    // Technical Deep Research (M1..D1, analysis_period forbidden)
+    // Deep Research Mode (strictly omit deep_research_type, analysis_period, candle_count, image_base64, image_url)
     return {
         ...basePayload,
         chat_mode: CHAT_MODES.DEEP_RESEARCH,
-        deep_research_type: DEEP_RESEARCH_ENGINES.TECHNICAL,
         pair: pair === 'ALL' ? 'XAU/USD' : (pair || 'XAU/USD'),
         timeframe: normalizeDrTimeframe(timeframe),
     };

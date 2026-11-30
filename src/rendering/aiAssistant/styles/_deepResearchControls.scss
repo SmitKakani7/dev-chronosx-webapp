@@ -1,9 +1,23 @@
+.chatInputBarWrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
 .aiAssistant {
+    .chatInputBarWrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
     .drControlsRoot {
         display: flex;
         flex-direction: column;
         gap: 6px;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
         width: 100%;
     }
 

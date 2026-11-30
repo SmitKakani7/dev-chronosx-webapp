@@ -1,0 +1,409 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.aiAssistant {
+    .chatSingleBody {
+        .chatCard {
+            .chatHeader {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 10px;
+                padding: 0 16px;
+                height: 46px;
+                min-height: 46px;
+                max-height: 46px;
+                box-sizing: border-box;
+                border-bottom: none !important;
+                flex-shrink: 0;
+                background: transparent !important;
+
+                @include respond-to('md') {
+                    padding: 0 12px;
+                }
+
+                .avatar {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 8px;
+                    background: rgba(24, 201, 139, 0.12);
+                    border: 1px solid rgba(24, 201, 139, 0.35);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                    overflow: hidden;
+
+                    img {
+                        width: 24px;
+                        height: 24px;
+                        object-fit: contain;
+                        filter: drop-shadow(0 0 6px rgba(24, 201, 139, 0.3));
+                    }
+
+                    svg {
+                        width: 18px;
+                        height: 18px;
+                        color: #18C98B;
+                    }
+                }
+
+                .headerInfo {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+                    flex: 1;
+                    min-width: 0;
+
+                    h3 {
+                        color: #ffffff;
+                        font-size: 14px;
+                        font-weight: 600;
+                        margin: 0;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+                    span {
+                        color: #94a3b8;
+                        font-size: 11px;
+                        font-weight: 500;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                }
+
+                .headerAction {
+                    margin-left: auto;
+                    flex-shrink: 0;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+
+                    .createNewBtn {
+                        height: 32px;
+                        min-height: 32px;
+                        max-height: 32px;
+                        box-sizing: border-box;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 6px;
+                        background: #18C98B;
+                        color: #000000;
+                        border: none;
+                        border-radius: 8px;
+                        width: auto;
+                        min-width: 32px;
+                        padding: 0 12px;
+                        font-size: 12px;
+                        font-weight: 700;
+                        cursor: pointer;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+                        box-shadow: 0 2px 10px rgba(24, 201, 139, 0.35);
+
+                        span {
+                            max-width: none;
+                            opacity: 1;
+                            overflow: visible;
+                            white-space: nowrap;
+                            display: inline-block;
+                            pointer-events: auto;
+                        }
+
+                        &:hover {
+                            background: #1cdf9a;
+                            transform: translateY(-1px);
+                            box-shadow: 0 4px 16px rgba(24, 201, 139, 0.5);
+                        }
+
+                        svg {
+                            flex-shrink: 0;
+                            stroke: #000000;
+                        }
+                    }
+
+                    .chartHeaderBtn {
+                        height: 32px;
+                        min-height: 32px;
+                        max-height: 32px;
+                        box-sizing: border-box;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent !important;
+                        border: none !important;
+                        border-radius: 9999px;
+                        padding: 0 !important;
+                        cursor: pointer;
+                        box-shadow: none !important;
+                        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+                        .chartPillSwitch {
+                            display: inline-flex;
+                            align-items: center;
+                            width: 84px;
+                            height: 32px;
+                            border-radius: 9999px;
+                            box-sizing: border-box;
+                            position: relative;
+                            cursor: pointer;
+                            border: none !important;
+                            box-shadow: none !important;
+                            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+                            user-select: none;
+
+                            .chartPillLabel {
+                                position: absolute;
+                                top: 50%;
+                                transform: translateY(-50%);
+                                font-size: 12px !important;
+                                font-weight: 600 !important;
+                                line-height: 1;
+                                letter-spacing: -0.1px;
+                                text-shadow: none !important;
+                                transition: left 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+                                pointer-events: none;
+                            }
+
+                            .chartPillThumb {
+                                position: absolute;
+                                top: 3px;
+                                width: 26px;
+                                height: 26px;
+                                border-radius: 50%;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                box-sizing: border-box;
+                                border: none !important;
+                                transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, box-shadow 0.25s ease;
+
+                                .thumbChartIcon {
+                                    display: block;
+                                    width: 14px;
+                                    height: 14px;
+                                    stroke-width: 2.2;
+                                    stroke: currentColor;
+                                    transition: color 0.25s ease;
+                                }
+                            }
+
+                            &.chartPillSwitchOn {
+                                background: rgba(24, 201, 139, 0.12) !important;
+
+                                .chartPillLabel {
+                                    left: 12px;
+                                    color: #18C98B !important;
+                                }
+
+                                .chartPillThumb {
+                                    transform: translateX(55px);
+                                    background: #18C98B !important;
+                                    box-shadow: 0 1px 4px rgba(24, 201, 139, 0.4);
+
+                                    .thumbChartIcon {
+                                        color: #04261B !important;
+                                        stroke: #04261B !important;
+                                    }
+                                }
+                            }
+
+                            &.chartPillSwitchOff {
+                                background: rgba(255, 255, 255, 0.08) !important;
+
+                                .chartPillLabel {
+                                    left: 36px;
+                                    color: #FFFFFF !important;
+                                }
+
+                                .chartPillThumb {
+                                    transform: translateX(3px);
+                                    background: rgba(255, 255, 255, 0.18) !important;
+                                    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+
+                                    .thumbChartIcon {
+                                        color: #FFFFFF !important;
+                                        stroke: #FFFFFF !important;
+                                    }
+                                }
+                            }
+                        }
+
+                        &:hover {
+                            opacity: 0.92;
+                        }
+                    }
+
+                    .historyHeaderBtn {
+                        height: 32px;
+                        min-height: 32px;
+                        max-height: 32px;
+                        box-sizing: border-box;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 6px;
+                        background: rgba(24, 201, 139, 0.12);
+                        color: #18C98B;
+                        border: none !important;
+                        border-radius: 8px;
+                        width: auto;
+                        min-width: 32px;
+                        padding: 0 12px !important;
+                        font-size: 12px;
+                        font-weight: 600;
+                        cursor: pointer;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+                        span {
+                            max-width: none;
+                            opacity: 1;
+                            overflow: visible;
+                            white-space: nowrap;
+                            display: inline-block;
+                            pointer-events: auto;
+                        }
+
+                        &:hover {
+                            background: rgba(24, 201, 139, 0.22);
+                            color: #6EE7B7;
+                            border: none !important;
+                            transform: translateY(-1px);
+                            box-shadow: 0 0 16px rgba(24, 201, 139, 0.2);
+                        }
+
+                        svg {
+                            flex-shrink: 0;
+                            color: #18C98B;
+                            stroke: currentColor;
+                        }
+                    }
+
+                    button {
+                        height: 32px;
+                        min-height: 32px;
+                        max-height: 32px;
+                        box-sizing: border-box;
+                    }
+                }
+
+                @mixin compactHeaderStyle {
+                    padding: 0 10px;
+                    gap: 6px;
+
+                    .headerAction {
+                        gap: 6px;
+
+                        .createNewBtn,
+                        .historyHeaderBtn {
+                            width: 32px;
+                            min-width: 32px;
+                            max-width: 32px;
+                            height: 32px;
+                            padding: 0 !important;
+                            border-radius: 8px;
+                            box-sizing: border-box;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            flex-shrink: 0;
+
+                            span { display: none !important; }
+                            svg { margin: 0; flex-shrink: 0; }
+                        }
+
+                        .chartHeaderBtn {
+                            width: 32px !important;
+                            min-width: 32px !important;
+                            max-width: 32px !important;
+                            height: 32px !important;
+                            border-radius: 8px !important;
+                            padding: 0 !important;
+                            overflow: hidden;
+                            flex-shrink: 0;
+
+                            .chartPillSwitch {
+                                width: 32px !important;
+                                height: 32px !important;
+                                min-width: 32px !important;
+                                max-width: 32px !important;
+                                border-radius: 8px !important;
+                                display: flex !important;
+                                align-items: center !important;
+                                justify-content: center !important;
+                                padding: 0 !important;
+
+                                .chartPillLabel { display: none !important; }
+
+                                .chartPillThumb {
+                                    position: static !important;
+                                    transform: none !important;
+                                    width: 100% !important;
+                                    height: 100% !important;
+                                    display: flex !important;
+                                    align-items: center !important;
+                                    justify-content: center !important;
+                                    background: transparent !important;
+                                    box-shadow: none !important;
+                                }
+
+                                &.chartPillSwitchOn {
+                                    background: rgba(24, 201, 139, 0.16) !important;
+                                    border: 1px solid rgba(24, 201, 139, 0.3) !important;
+                                    .chartPillThumb .thumbChartIcon {
+                                        color: #18C98B !important;
+                                        stroke: #18C98B !important;
+                                    }
+
+                                    :global(html.light) &,
+                                    [data-theme='light'] & {
+                                        background: rgba(24, 201, 139, 0.15) !important;
+                                        border-color: rgba(16, 185, 129, 0.3) !important;
+                                        .chartPillThumb .thumbChartIcon {
+                                            color: #047857 !important;
+                                            stroke: #047857 !important;
+                                        }
+                                    }
+                                }
+
+                                &.chartPillSwitchOff {
+                                    background: rgba(255, 255, 255, 0.06) !important;
+                                    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+                                    .chartPillThumb .thumbChartIcon {
+                                        color: rgba(255, 255, 255, 0.6) !important;
+                                        stroke: rgba(255, 255, 255, 0.6) !important;
+                                    }
+
+                                    :global(html.light) &,
+                                    [data-theme='light'] & {
+                                        background: #F1F5F9 !important;
+                                        border-color: #CBD5E1 !important;
+                                        .chartPillThumb .thumbChartIcon {
+                                            color: #64748B !important;
+                                            stroke: #64748B !important;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                @include respond-to('tab') {
+                    @include compactHeaderStyle;
+                }
+
+                &.compactHeader {
+                    @include compactHeaderStyle;
+                }
+            }
+        }
+    }
+}
