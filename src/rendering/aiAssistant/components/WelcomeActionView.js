@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { BrainIcon } from '@/icons/visionIcons';
+import { SparklesMiniIcon } from '@/rendering/strategyStudio/components/StudioIcons';
 import styles from '../aiAssistant.module.scss';
 import AiLearnGuideModal from './AiLearnGuideModal';
 
@@ -11,14 +12,18 @@ const ROTATING_WORDS_KEYS = [
     { key: 'aiAssistant.welcomeHighlight3', fallback: 'Trade with Conviction.' }
 ];
 
-export default function WelcomeActionView({
+const WelcomeActionView = React.memo(function WelcomeActionView({
     t,
     handleDeepAnalysisClick,
     handleGenerateFromImageClick,
     handleUploadDeviceClick,
     handleMacroNewsClick,
     showChart = true,
-    inputBar = null
+    inputBar = null,
+    selectedPair = 'XAU/USD',
+    chatInput = '',
+    onSelectStarterQuestion = null,
+    activeAnalysisModes = []
 }) {
     const [showImageChoice, setShowImageChoice] = useState(false);
     const [showLearnGuide, setShowLearnGuide] = useState(false);
@@ -29,6 +34,28 @@ export default function WelcomeActionView({
     });
     const [isDeleting, setIsDeleting] = useState(false);
     const isHorizontal = !showChart;
+
+    const isDeepActive = activeAnalysisModes.includes('deep');
+    const isNewsActive = activeAnalysisModes.includes('news') || activeAnalysisModes.includes('fundamental');
+
+    const suggestions = useMemo(() => {
+        if (!chatInput || !chatInput.trim()) return [];
+        const query = chatInput.toLowerCase().trim();
+        const pair = selectedPair && !selectedPair.toLowerCase().includes('no pair') && !selectedPair.toLowerCase().includes('market overview')
+            ? selectedPair
+            : 'market';
+
+        const pool = [
+            `What is the current trend & key levels for ${pair}?`,
+            `Identify support, resistance & momentum for ${pair}`,
+            `Latest high-impact news & catalysts for ${pair}`,
+            `What are the best entry and exit zones for ${pair}?`,
+            `What is the risk-to-reward trade setup for ${pair}?`
+        ];
+
+        const matched = pool.filter(q => q.toLowerCase().includes(query));
+        return matched.length > 0 ? matched.slice(0, 3) : pool.slice(0, 3);
+    }, [chatInput, selectedPair]);
 
     useEffect(() => {
         const item = ROTATING_WORDS_KEYS[phraseIndex] || ROTATING_WORDS_KEYS[0];
@@ -113,7 +140,7 @@ export default function WelcomeActionView({
                 {/* 1. Deep Technical Analysis */}
                 <button
                     type="button"
-                    className={`${styles.welcomeActionCard} ${styles.deepCard || ''} ${isHorizontal ? styles.cardHorizontal : ''}`.trim()}
+                    className={`${styles.welcomeActionCard} ${styles.deepCard || ''} ${isHorizontal ? styles.cardHorizontal : ''} ${isDeepActive ? styles.welcomeActionCardActive : ''}`.trim()}
                     onClick={handleDeepAnalysisClick}
                 >
                     {isHorizontal && (
@@ -244,7 +271,7 @@ export default function WelcomeActionView({
                 {/* 3. Macro & News Analysis */}
                 <button
                     type="button"
-                    className={`${styles.welcomeActionCard} ${styles.newsCard || ''} ${isHorizontal ? styles.cardHorizontal : ''}`.trim()}
+                    className={`${styles.welcomeActionCard} ${styles.newsCard || ''} ${isHorizontal ? styles.cardHorizontal : ''} ${isNewsActive ? styles.welcomeActionCardActive : ''}`.trim()}
                     onClick={handleMacroNewsClick}
                 >
                     {isHorizontal && (
@@ -262,11 +289,10 @@ export default function WelcomeActionView({
                             <div className={styles.cardTopRow}>
                                 <div className={`${styles.cardIconWrapper} ${styles.iconBadgeGreen}`}>
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                        <polyline points="14 2 14 8 20 8" />
-                                        <line x1="16" y1="13" x2="8" y2="13" />
-                                        <line x1="16" y1="17" x2="8" y2="17" />
-                                        <line x1="10" y1="9" x2="8" y2="9" />
+                                        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                                        <path d="M18 14h-8" />
+                                        <path d="M15 18h-5" />
+                                        <path d="M10 6h8v4h-8z" />
                                     </svg>
                                 </div>
                             </div>
@@ -276,7 +302,7 @@ export default function WelcomeActionView({
                                         {t('aiAssistant.macroNews', 'Fundamental & Macro Analysis')}
                                     </span>
                                     <span className={styles.cardSubTitle}>
-                                        {t('aiAssistant.macroNewsSub', 'Discover events & macro sentiment')}
+                                        {t('aiAssistant.macroNewsSub', 'Economic events & market sentiment')}
                                     </span>
                                 </div>
                                 <div className={styles.cardArrow}>
@@ -411,4 +437,6 @@ export default function WelcomeActionView({
             )}
         </div>
     );
-}
+});
+
+export default WelcomeActionView;

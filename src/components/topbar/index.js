@@ -16,6 +16,7 @@ import {
   fetchBrokerCreditSettings,
   brokerCreditsApi,
   isApiBroker,
+  isFifoBroker,
   resolveBrokerName,
   BROKER_STATUS_REFRESH_EVENT,
 } from '@/services/brokerCreditsService';
@@ -185,17 +186,41 @@ const Topbar = ({ onMenuClick }) => {
   const handleSyncLots = async () => {
     if (isSyncingLots) return;
     const user = getStoredUser();
-    const userEmail = user?.email || brokerStatus?.email;
-    if (!userEmail) {
-      toast.error('User email not found. Please log in again.');
-      return;
-    }
+    let userEmail = brokerStatus?.email || user?.email;
 
     setIsSyncingLots(true);
     try {
       const bName = effectiveBrokerName || activeBroker;
       if (!bName) return;
       const isApi = isApiBroker(bName);
+      const isFifo = isFifoBroker(bName);
+
+      if (isFifo) {
+        try {
+          const requests = await brokerCreditsApi.getMyRequests();
+          const lower = bName.toLowerCase();
+          const fifoLinked = (Array.isArray(requests) ? requests : []).find((r) => {
+            const rBroker = String(r?.broker_name || '').trim().toLowerCase();
+            const rStatus = String(r?.status || '').toLowerCase();
+            const rType = String(r?.request_type || '').toLowerCase();
+            return (rBroker === lower || isFifoBroker(rBroker)) &&
+              (rStatus === 'approved' || rStatus === 'completed') &&
+              (rType === 'welcome' || rType === 'link') &&
+              Boolean(r?.email);
+          });
+          if (fifoLinked?.email) {
+            userEmail = String(fifoLinked.email).trim();
+          }
+        } catch (_) {
+          // Fall back to user/status email if my-requests fails
+        }
+      }
+
+      if (!userEmail) {
+        toast.error('User email not found. Please log in again.');
+        return;
+      }
+
       let res;
       if (isApi) {
         res = await brokerCreditsApi.syncApiBroker({
@@ -210,11 +235,17 @@ const Topbar = ({ onMenuClick }) => {
         });
       }
 
-      const creditsGiven = Number(res?.credits_given || res?.data?.credits_given || 0);
-      const msg = res?.message || res?.data?.message || '';
+      const payload = res?.data || res || {};
+      const creditsGiven = Number(
+        res?.credits_given ?? payload?.credits_given ?? payload?.credits_awarded ?? res?.credits_awarded ?? 0
+      );
+      const resStatus = String(res?.status ?? payload?.status ?? '').toLowerCase();
+      const msg = res?.message || payload?.message || '';
 
       if (res?.success === false) {
         toast.error(msg || 'Unable to sync lot credits.');
+      } else if (resStatus === 'waiting' || resStatus === 'no_new_lots' || resStatus === 'insufficient_lots') {
+        if (msg) toast(msg);
       } else if (creditsGiven > 0) {
         toast.success(msg || `Successfully synced! You received ${creditsGiven} credits.`);
         const refreshed = await refreshCreditsFromServer(true);
@@ -519,7 +550,9 @@ const Topbar = ({ onMenuClick }) => {
                   className={styles.creditsOption}
                   onClick={() => {
                     setIsCreditsMenuOpen(false);
-                    const chosenBroker = effectiveBroker || (availableBrokers.length === 1 ? availableBrokers[0] : null);
+                    const chosenBroker = availableBrokers.length > 1
+                      ? null
+                      : (effectiveBroker || availableBrokers[0] || null);
                     openCreditsModal(chosenBroker);
                   }}
                   role="menuitem"
@@ -536,14 +569,14 @@ const Topbar = ({ onMenuClick }) => {
                   <div className={styles.optionContent}>
                     <div className={styles.optionTitleRow}>
                       <span className={styles.optionTitle}>
-                        {availableBrokers.length > 1 && !activeBroker
+                        {availableBrokers.length > 1
                           ? t('topbar.partnerBrokers', 'Partner Brokers')
                           : (effectiveBrokerName ? `${effectiveBrokerName} Credits` : t('topbar.brokerCredits', 'Broker Credits'))}
                       </span>
                       <span className={styles.freeBadge}>{t('topbar.freeBonus', 'Free')}</span>
                     </div>
                     <span className={styles.optionDesc}>
-                      {availableBrokers.length > 1 && !activeBroker
+                      {availableBrokers.length > 1
                         ? t('topbar.multiBrokersDesc', 'Select broker to claim welcome bonus, deposit & lot credits')
                         : t('topbar.brokerCreditsDesc', 'Claim welcome bonus, deposit & trading lot credits')}
                     </span>

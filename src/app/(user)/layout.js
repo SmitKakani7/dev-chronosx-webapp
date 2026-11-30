@@ -25,7 +25,7 @@ const safeDynamic = (importFn) =>
 
 const NeweraCreditsModal = safeDynamic(() => import('@/components/neweraCreditsModal'));
 const RiskDisclosureModal = safeDynamic(() => import('@/components/riskDisclosureModal'));
-// const FirebasePhoneModal = safeDynamic(() => import('@/components/firebasePhoneModal'));
+const FirebasePhoneModal = safeDynamic(() => import('@/components/firebasePhoneModal'));
 const AccessDeniedScreen = safeDynamic(() => import('@/components/AccessDeniedScreen'));
 
 const TOOL_ROUTES = [
@@ -504,21 +504,11 @@ const layout = ({ children }) => {
                             onAccept={() => setShowRiskModal(false)}
                         />
                     )}
-                    {/* TEMPORARILY COMMENTED: FirebasePhoneModal with OTP verification */}
-                    {/* {showPhoneVerifyModal && (
+                    {showPhoneVerifyModal && (
                         <FirebasePhoneModal
                             isOpen={showPhoneVerifyModal}
                             phoneNumber={userPhoneNumber}
                             autoTriggerSend={false}
-                            onSuccess={handlePhoneVerifySuccess}
-                            onClose={handleCloseOrSkipPhoneModal}
-                            onSkip={handleCloseOrSkipPhoneModal}
-                        />
-                    )} */}
-                    {showPhoneVerifyModal && (
-                        <PhoneNumberModal
-                            isOpen={showPhoneVerifyModal}
-                            phoneNumber={userPhoneNumber}
                             onSuccess={handlePhoneVerifySuccess}
                             onClose={handleCloseOrSkipPhoneModal}
                             onSkip={handleCloseOrSkipPhoneModal}

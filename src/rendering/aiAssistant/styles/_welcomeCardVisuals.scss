@@ -47,8 +47,37 @@
         }
     }
 
-    /* Completely eliminate all scrollbars inside AI Assistant */
-    .chatCard .chatBody {
+    /* Visible sleek scrollbar for chatBody ONLY during active conversation (not welcome) */
+    .chatCard .chatBody:not(.chatBodyWelcome) {
+        overflow-y: auto !important;
+        scrollbar-width: thin !important;
+        scrollbar-color: rgba(24, 201, 139, 0.45) transparent !important;
+        -ms-overflow-style: auto !important;
+
+        &::-webkit-scrollbar {
+            display: block !important;
+            width: 6px !important;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent !important;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: rgba(24, 201, 139, 0.35) !important;
+            border-radius: 9999px !important;
+
+            &:hover {
+                background: rgba(24, 201, 139, 0.7) !important;
+            }
+        }
+    }
+
+    /* On Welcome Screen: strictly hide scrollbar */
+    .chatCard .chatBody.chatBodyWelcome,
+    .chatBody.chatBodyWelcome {
+        overflow: hidden !important;
+        overflow-y: hidden !important;
         scrollbar-width: none !important;
         -ms-overflow-style: none !important;
 
@@ -56,6 +85,17 @@
             display: none !important;
             width: 0 !important;
             height: 0 !important;
+        }
+    }
+
+    /* When chart is open on mobile: allow welcome screen to expand and scroll down to chart */
+    &.chartOpen .chatCard .chatBody.chatBodyWelcome,
+    &.chartOpen .chatBody.chatBodyWelcome {
+        @include respond-to('md') {
+            overflow: visible !important;
+            overflow-y: visible !important;
+            height: auto !important;
+            max-height: none !important;
         }
     }
 }
@@ -127,7 +167,7 @@
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 12px !important;
-    max-width: 790px !important;
+    max-width: 860px !important;
     width: 100% !important;
     margin: 0 auto !important;
     position: relative;
@@ -147,15 +187,38 @@
         backdrop-filter: blur(20px) !important;
         -webkit-backdrop-filter: blur(20px) !important;
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.06) !important;
-        min-height: clamp(96px, 12vh, 120px) !important;
+        min-height: clamp(104px, 13vh, 128px) !important;
         text-align: left !important;
         transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
         cursor: pointer !important;
+
+        .cardBgIcon {
+            position: absolute !important;
+            right: -14px !important;
+            bottom: -18px !important;
+            pointer-events: none !important;
+            z-index: 0 !important;
+            color: #10B981 !important;
+            opacity: 0.14 !important;
+            line-height: 1 !important;
+            transform: rotate(-8deg) !important;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+            svg {
+                display: block !important;
+                stroke: currentColor !important;
+            }
+        }
 
         &:hover {
             transform: translateY(-3px) !important;
             border-color: rgba(24, 201, 139, 0.45) !important;
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), 0 0 24px rgba(24, 201, 139, 0.16) !important;
+
+            .cardBgIcon {
+                opacity: 0.24 !important;
+                transform: scale(1.08) rotate(-4deg) translateY(-4px) !important;
+            }
 
             .cardArrow {
                 background: #18C98B !important;
@@ -254,22 +317,26 @@
             text-align: left !important;
 
             .cardMainTitle {
-                font-size: 14.5px !important;
+                font-size: 13.5px !important;
                 font-weight: 700 !important;
                 color: #FFFFFF !important;
-                line-height: 1.25 !important;
-                white-space: nowrap !important;
-                overflow: hidden !important;
-                text-overflow: ellipsis !important;
+                line-height: 1.3 !important;
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+                word-break: normal !important;
+                overflow-wrap: break-word !important;
             }
 
             .cardSubTitle {
                 font-size: 11.5px !important;
                 color: #94A3B8 !important;
                 line-height: 1.35 !important;
-                white-space: nowrap !important;
-                overflow: hidden !important;
-                text-overflow: ellipsis !important;
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+                word-break: normal !important;
+                overflow-wrap: break-word !important;
             }
         }
 
@@ -558,5 +625,51 @@
             padding: 12px 14px !important;
         }
     }
+}
+
+/* Starter Questions above input field */
+.starterQuestionsRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto 10px;
+    width: 100%;
+    max-width: 680px;
+    z-index: 5;
+    position: relative;
+}
+
+.starterQuestionChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: rgba(18, 24, 21, 0.7);
+    border: 1px solid rgba(24, 201, 139, 0.25);
+    color: #E2E8F0;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+
+    &:hover {
+        background: rgba(24, 201, 139, 0.16);
+        border-color: #18C98B;
+        color: #FFFFFF;
+        transform: translateY(-1.5px);
+        box-shadow: 0 4px 14px rgba(24, 201, 139, 0.3);
+    }
+}
+
+/* Active Highlight on Action Cards when toggled */
+.welcomeActionCardActive {
+    border-color: #18C98B !important;
+    background: linear-gradient(145deg, rgba(24, 201, 139, 0.15) 0%, rgba(13, 20, 16, 0.95) 100%) !important;
+    box-shadow: 0 0 16px rgba(24, 201, 139, 0.35), inset 0 0 10px rgba(24, 201, 139, 0.1) !important;
 }
 

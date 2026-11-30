@@ -58,9 +58,12 @@ export default function DynamicActionsView({
 
             {/* Dynamic Follow-Up Questions */}
             {hasFollowUps && (
-                <div className={styles.followUpsSection}>
-                    <div className={styles.dynamicSectionHeader}>
-                        <span>Suggested Next Questions:</span>
+                <div className={`${styles.followUpsSection} ${styles.followUpsSectionHighlighted}`}>
+                    <div className={`${styles.dynamicSectionHeader} ${styles.followUpHeaderHighlighted}`}>
+                        <span className={styles.followUpHeaderGlow}>
+                            <span className={styles.followUpSparkleDot}>✦</span>
+                            <span>SUGGESTED NEXT QUESTIONS:</span>
+                        </span>
                     </div>
                     <div className={styles.followUpChipsRow}>
                         {followUpQuestions.map((question, qIdx) => {
@@ -71,7 +74,7 @@ export default function DynamicActionsView({
                                     type="button"
                                     disabled={disabled}
                                     onClick={() => onFollowUpClick && onFollowUpClick(question)}
-                                    className={styles.followUpChip}
+                                    className={`${styles.followUpChip} ${styles.followUpChipHighlighted}`}
                                 >
                                     <span className={styles.followUpBulbIcon}>💡</span>
                                     <span className={styles.followUpText}>{question}</span>

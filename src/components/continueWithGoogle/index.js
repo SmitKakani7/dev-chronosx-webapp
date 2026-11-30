@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from './continueWithGoogle.module.scss';
-import { authApi, profileApi } from '@/lib/api';
+import { authApi, profileApi, getClientGeoContext } from '@/lib/api';
 import {
     persistAuthSession,
     extractAccessToken,
@@ -65,8 +65,9 @@ const ContinueWithGoogle = ({ redirectTo = '/dashboard', onPendingPhone }) => {
 
     const callbackRef = useRef(null);
 
-    // Check localStorage for previously remembered Google user
+    // Check localStorage for previously remembered Google user & warm free GeoIP cache
     useEffect(() => {
+        getClientGeoContext().catch(() => {});
         try {
             if (typeof window !== 'undefined') {
                 const saved = localStorage.getItem('last_google_user');

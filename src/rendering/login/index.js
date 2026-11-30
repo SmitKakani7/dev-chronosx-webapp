@@ -281,6 +281,30 @@ const Login = () => {
             return;
         }
 
+        // Immediately persist phone number before opening OTP modal
+        setSavingPhone(true);
+        try {
+            await profileApi.updateProfile({ phone_number: phoneNumber });
+            if (activeUid) {
+                await fetch('/api/v1/user/phone', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: activeUid, phone_number: phoneNumber, is_phone_verified: false })
+                });
+            }
+            if (typeof window !== 'undefined') {
+                const parsed = JSON.parse(localStorage.getItem('user') || '{}');
+                parsed.phone_number = phoneNumber;
+                localStorage.setItem('user', JSON.stringify(parsed));
+                document.cookie = 'has_phone=true; path=/; SameSite=Lax';
+                window.dispatchEvent(new CustomEvent('user:updated'));
+            }
+        } catch (saveErr) {
+            console.warn('Pre-save phone error:', saveErr);
+        } finally {
+            setSavingPhone(false);
+        }
+
         setPhoneError('');
         setShowOtpModal(true);
     };
@@ -458,18 +482,6 @@ const Login = () => {
                                                 disabled={savingPhone}
                                             >
                                                 {savingPhone ? t('auth.saving', 'Saving...') : t('auth.continue', 'Continue')}
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => {
-                                                    if (typeof window !== 'undefined') {
-                                                        sessionStorage.setItem('skipPhoneVerification', 'true');
-                                                        window.location.assign(resolvePostAuthTarget());
-                                                    }
-                                                }}
-                                                className={styles.skipBtn}
-                                            >
-                                                {t('auth.skipForNow', 'Skip for now')}
                                             </button>
                                             <button
                                                 type="button"

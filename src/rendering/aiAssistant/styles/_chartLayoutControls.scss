@@ -1,5 +1,14 @@
 .aiAssistant {
-
+    &.chartOpen {
+        @include respond-to('md') {
+            height: auto !important;
+            min-height: 100% !important;
+            max-height: none !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            touch-action: pan-y !important;
+        }
+    }
 
     .splitLayoutGrid {
         display: grid;
@@ -52,30 +61,86 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
-            height: auto !important;
-            min-height: 100% !important;
-            max-height: none !important;
-            overflow: visible !important;
-            padding-bottom: 30px;
             box-sizing: border-box;
 
             &.chartClosed {
-                display: block;
-                flex-direction: column;
-                overflow-y: visible;
-                padding-bottom: 0;
+                display: flex !important;
+                flex-direction: column !important;
+                height: 100% !important;
+                max-height: 100% !important;
+                min-height: 0 !important;
+                overflow: hidden !important;
+                padding-bottom: 0 !important;
+
+                .chatSingleBody {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    height: 100% !important;
+                    max-height: 100% !important;
+                    min-height: 0 !important;
+                    flex: 1 1 0% !important;
+                    display: flex !important;
+                    flex-direction: column !important;
+                    overflow: hidden !important;
+                }
+            }
+
+            &.chartOpen,
+            &:not(.chartClosed) {
+                height: auto !important;
+                min-height: 100% !important;
+                max-height: none !important;
+                overflow: visible !important;
+                padding-bottom: 30px;
+
+                .chatSingleBody {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    height: auto !important;
+                    min-height: auto !important;
+                    max-height: none !important;
+                    overflow: visible !important;
+                    flex: none !important;
+                    overscroll-behavior: auto !important;
+                    touch-action: pan-y !important;
+
+                    .chatCard {
+                        height: auto !important;
+                        min-height: auto !important;
+                        max-height: none !important;
+                        overflow: visible !important;
+                        flex: none !important;
+                        overscroll-behavior: auto !important;
+                        touch-action: pan-y !important;
+
+                        .chatBody {
+                            height: auto !important;
+                            min-height: auto !important;
+                            max-height: none !important;
+                            overflow: visible !important;
+                            overflow-y: visible !important;
+                            flex: none !important;
+                            overscroll-behavior: auto !important;
+                            touch-action: pan-y !important;
+
+                            &.chatBodyWelcome {
+                                overflow: visible !important;
+                                overflow-y: visible !important;
+                                height: auto !important;
+                                max-height: none !important;
+                            }
+
+                            .welcomeContainer {
+                                min-height: auto !important;
+                                transform: none !important;
+                            }
+                        }
+                    }
+                }
             }
 
             .resizerSplitter {
                 display: none !important;
-            }
-
-            .chatSingleBody {
-                width: 100% !important;
-                max-width: 100% !important;
-                height: auto !important;
-                min-height: auto !important;
-                flex: none !important;
             }
 
             .chartSingleBody {
@@ -84,9 +149,10 @@
                 max-width: 100% !important;
                 height: 520px !important;
                 min-height: 520px !important;
+                max-height: 520px !important;
                 flex: none !important;
                 border-radius: 12px;
-                overflow: visible !important;
+                overflow: hidden !important;
             }
         }
     }

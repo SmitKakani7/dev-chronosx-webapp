@@ -386,7 +386,10 @@ export default function WhiteLabelInquiryForm() {
                                                 name="email"
                                                 placeholder="alex@company.com"
                                                 value={formData.email}
-                                                onChange={handleInputChange}
+                                                onChange={(e) => {
+                                                    e.target.value = e.target.value.replace(/\s/g, '').toLowerCase();
+                                                    handleInputChange(e);
+                                                }}
                                                 className={`${styles.textInput} ${styles.withIcon} ${errors.email ? styles.inputError : ''}`}
                                             />
                                         </div>

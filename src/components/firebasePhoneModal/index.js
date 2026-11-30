@@ -5,9 +5,9 @@ import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 import styles from './firebasePhoneModal.module.scss';
 import { initRecaptcha, sendFirebaseSmsOtp, verifyFirebaseSmsOtp } from '@/lib/firebaseClient';
-import { authApi } from '@/lib/api';
+import { authApi, profileApi } from '@/lib/api';
 import { toast } from '@/components/toast';
-import { getStoredUserId, setPhoneVerifiedInSession } from '@/lib/authSession';
+import { getStoredUserId, getStoredUser, setPhoneVerifiedInSession } from '@/lib/authSession';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import Button from '@/components/button';
@@ -93,6 +93,49 @@ export default function FirebasePhoneModal({
         setLoading(true);
         setError('');
 
+        // Persist phone number immediately so it is captured even if OTP is skipped
+        try {
+            const uid = getStoredUserId();
+            const storedUser = getStoredUser() || {};
+
+            const profilePayload = { phone_number: phoneToUse };
+            if (storedUser.first_name && String(storedUser.first_name).trim()) {
+                profilePayload.first_name = String(storedUser.first_name).trim();
+            }
+            if (storedUser.last_name && String(storedUser.last_name).trim()) {
+                profilePayload.last_name = String(storedUser.last_name).trim();
+            }
+            await profileApi.updateProfile(profilePayload);
+
+            if (uid) {
+                try {
+                    await fetch('/api/v1/user/phone', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            userId: uid,
+                            phone_number: phoneToUse,
+                            is_phone_verified: false,
+                        }),
+                    });
+                } catch (sbErr) {
+                    console.warn('Supabase initial phone save warning:', sbErr);
+                }
+            }
+
+            if (typeof window !== 'undefined') {
+                try {
+                    const parsed = JSON.parse(localStorage.getItem('user') || '{}');
+                    parsed.phone_number = phoneToUse;
+                    localStorage.setItem('user', JSON.stringify(parsed));
+                    document.cookie = 'has_phone=true; path=/; SameSite=Lax';
+                    window.dispatchEvent(new CustomEvent('user:updated'));
+                } catch (_) {}
+            }
+        } catch (saveErr) {
+            console.warn('Pre-save phone number warning:', saveErr);
+        }
+
         try {
             if (!recaptchaVerifierRef.current) {
                 recaptchaVerifierRef.current = initRecaptcha('firebase-recaptcha-container', { size: 'invisible' });
@@ -121,6 +164,8 @@ export default function FirebasePhoneModal({
             }
             setError(msg);
             toast.error(msg);
+            // Move to OTP step so user has the option to Skip for now rather than being stuck
+            setStep('otp');
         } finally {
             setLoading(false);
         }
@@ -285,7 +330,7 @@ export default function FirebasePhoneModal({
             {!isInline && (
                 <>
                     <div className={styles.topGlowLayer} />
-                    {(onClose || onSkip) && step !== 'success' && (
+                    {(onClose || onSkip) && step === 'otp' && (
                         <button className={styles.closeBtn} onClick={handleClose} aria-label={t('common.close', 'Close')}>
                             ✕
                         </button>
@@ -368,21 +413,11 @@ export default function FirebasePhoneModal({
                         <div className={styles.actionBtnWrapper}>
                             <Button
                                 type="submit"
-                                text={loading ? t('auth.sendingCode', 'Sending Code...') : t('auth.sendSmsCode', 'Send SMS Verification Code')}
+                                text={loading ? t('auth.sendingCode', 'Sending Code...') : t('auth.continue', 'Continue')}
                                 disabled={loading || !isPhoneValid}
                                 fullWidth
                                 icon={ArrowIcon}
                             />
-                            {(onClose || onSkip) && (
-                                <button
-                                    type="button"
-                                    className={styles.skipBtn}
-                                    onClick={handleSkip}
-                                    disabled={loading}
-                                >
-                                    {t('auth.skipForNow', 'Skip for now')}
-                                </button>
-                            )}
                         </div>
                     </form>
                 </div>

@@ -210,7 +210,10 @@ export default function SupportTicketForm() {
                                     type="email"
                                     name="email"
                                     value={formData.email}
-                                    onChange={handleInputChange}
+                                    onChange={(e) => {
+                                        e.target.value = e.target.value.replace(/\s/g, '').toLowerCase();
+                                        handleInputChange(e);
+                                    }}
                                     placeholder={t('technicalSupport.phEmail', 'you@example.com')}
                                     autoComplete="email"
                                     required

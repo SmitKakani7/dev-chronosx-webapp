@@ -397,9 +397,15 @@ $danger: #F87171;
 
                 .qrCodeText {
                     color: #18C98B;
-                    font-family: monospace;
+                    font-family: 'Consolas', 'Menlo', 'Monaco', 'Courier New', Courier, monospace;
                     font-size: 14px;
                     font-weight: 700;
+                    letter-spacing: 0.5px;
+
+                    .qrCodeValue {
+                        font-family: 'Consolas', 'Menlo', 'Monaco', 'Courier New', Courier, monospace;
+                        font-weight: 700;
+                    }
                 }
             }
 
@@ -411,6 +417,12 @@ $danger: #F87171;
                 color: #040300;
                 font-weight: 700;
                 cursor: pointer;
+
+                .btnCodeValue {
+                    font-family: 'Consolas', 'Menlo', 'Monaco', 'Courier New', Courier, monospace;
+                    font-weight: 700;
+                    letter-spacing: 0.5px;
+                }
             }
         }
     }

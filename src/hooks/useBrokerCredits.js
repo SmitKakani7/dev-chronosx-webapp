@@ -5,6 +5,7 @@ import {
     brokerCreditsApi,
     fetchBrokerCreditSettings,
     isApiBroker,
+    isFifoBroker,
     resolveBrokerName,
     extractBrokerError,
     BROKER_STATUS_REFRESH_EVENT,
@@ -33,6 +34,7 @@ export function useBrokerCredits({
 } = {}) {
     const brokerName = resolveBrokerName(broker);
     const isApi = isApiBroker(brokerName);
+    const isFifo = isFifoBroker(brokerName);
 
     const [status, setStatus] = useState(null);
     const [allRequests, setAllRequests] = useState([]);
@@ -42,10 +44,17 @@ export function useBrokerCredits({
         depositThreshold: null,
         depositCredits: null,
         tradeCreditsPerLot: null,
+        fifoLotUnit: null,
+        fifoLotCredits: null,
     });
-    const [email, setEmail] = useState(() => getDefaultUserEmail());
+    const [email, setEmailState] = useState(() => getDefaultUserEmail());
+    const userEditedEmailRef = useRef(false);
+    const setEmail = useCallback((val) => {
+        userEditedEmailRef.current = true;
+        setEmailState(val);
+    }, []);
     const [accountNumber, setAccountNumber] = useState('');
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(() => Boolean(enabled && brokerName));
     const [requestsLoading, setRequestsLoading] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
@@ -68,12 +77,12 @@ export function useBrokerCredits({
     useEffect(() => {
         if (!email) {
             const storedEmail = getDefaultUserEmail();
-            if (storedEmail) setEmail(storedEmail);
+            if (storedEmail) setEmailState(storedEmail);
         }
         const onUserUpdated = () => {
             const storedEmail = getDefaultUserEmail();
             if (storedEmail) {
-                setEmail((prev) => prev || storedEmail);
+                setEmailState((prev) => prev || storedEmail);
             }
         };
         window.addEventListener('user:updated', onUserUpdated);
@@ -86,6 +95,9 @@ export function useBrokerCredits({
         if (nextStatus.account_number) {
             setAccountNumber((prev) => prev || String(nextStatus.account_number));
         }
+        if (nextStatus.email) {
+            setEmailState(String(nextStatus.email).trim());
+        }
     }, []);
 
     const loadStatus = useCallback(async ({ silent = false } = {}) => {
@@ -94,7 +106,7 @@ export function useBrokerCredits({
             return null;
         }
         const now = Date.now();
-        if (loadingStatusRef.current || (now - lastStatusTimeRef.current < 3000)) {
+        if (loadingStatusRef.current || (silent && now - lastStatusTimeRef.current < 3000)) {
             return null;
         }
         loadingStatusRef.current = true;
@@ -143,10 +155,12 @@ export function useBrokerCredits({
 
     // Initial load: settings + status + my-requests
     useEffect(() => {
+        userEditedEmailRef.current = false;
         if (!enabled || !brokerName) {
             setLoading(false);
             return;
         }
+        setStatus(null);
         setError('');
         setLastNotice('');
         setApiSyncResult(null);
@@ -155,7 +169,7 @@ export function useBrokerCredits({
             if (mountedRef.current && s) setSettings(s);
         });
 
-        loadStatus({ silent: true });
+        loadStatus({ silent: false });
         if (!isApi) {
             loadRequests();
         }
@@ -198,11 +212,11 @@ export function useBrokerCredits({
             return null;
         }
         if (currentStage === 'account_not_linked') {
-            if (!targetAccount) {
+            if (!isFifo && !targetAccount) {
                 setError('Please enter your broker account number.');
                 return null;
             }
-            if (!/^\d+$/.test(targetAccount) || Number(targetAccount) <= 0) {
+            if (targetAccount && (!/^\d+$/.test(targetAccount) || Number(targetAccount) <= 0)) {
                 setError('Please enter a valid positive account number.');
                 return null;
             }
@@ -217,12 +231,14 @@ export function useBrokerCredits({
             const res = await brokerCreditsApi.submitRequest({
                 broker_name: brokerName,
                 email: targetEmail,
-                account_number: currentStage === 'account_not_linked' ? targetAccount : (targetAccount || null),
+                account_number: (!isFifo && currentStage === 'account_not_linked') ? targetAccount : (targetAccount || null),
                 request_type: null,
             });
 
-            const payload = res?.data || {};
+            const payload = res?.data || res || {};
             const msg = res?.message || payload?.message || '';
+            const reqStatus = payload?.status;
+            const creditsAwarded = Number(payload?.credits_awarded || 0);
 
             // Always re-render directly from data.broker_status (no redundant /status call)
             if (payload?.broker_status) {
@@ -231,9 +247,20 @@ export function useBrokerCredits({
                 await loadStatus({ silent: true });
             }
 
+            if (reqStatus === 'approved' && creditsAwarded > 0) {
+                if (payload?.available_credits !== undefined && payload?.available_credits !== null) {
+                    notifyCreditsUpdated(Number(payload.available_credits));
+                }
+                const refreshed = await refreshCreditsFromServer(true);
+                if (refreshed === null && (payload?.available_credits === undefined || payload?.available_credits === null)) {
+                    notifyCreditsUpdated();
+                }
+                onCreditsEarned?.(creditsAwarded, payload);
+            }
+
             if (msg) {
                 setLastNotice(msg);
-                if (payload?.status === 'waiting') {
+                if (reqStatus === 'waiting' || reqStatus === 'no_new_lots' || reqStatus === 'insufficient_lots') {
                     toast(msg);
                 } else {
                     toast.success(msg);
@@ -261,7 +288,7 @@ export function useBrokerCredits({
             submittingRef.current = false;
             if (mountedRef.current) setSubmitting(false);
         }
-    }, [brokerName, status, email, accountNumber, applyStatus, loadStatus, loadRequests]);
+    }, [brokerName, isFifo, status, email, accountNumber, applyStatus, loadStatus, loadRequests, onCreditsEarned]);
 
     // API broker sync (Newera): POST /api/v1/newera/credit (unwrapped response)
     const syncApiBroker = useCallback(async ({ emailOverride, login = null, silent = false } = {}) => {
@@ -345,10 +372,29 @@ export function useBrokerCredits({
     const brokerRequests = useMemo(() => {
         if (!brokerName) return allRequests;
         const lower = brokerName.toLowerCase();
-        return allRequests.filter(
-            (r) => String(r?.broker_name || '').trim().toLowerCase() === lower
-        );
-    }, [allRequests, brokerName]);
+        return allRequests.filter((r) => {
+            const reqBroker = String(r?.broker_name || '').trim().toLowerCase();
+            return reqBroker === lower || (isFifo && isFifoBroker(reqBroker));
+        });
+    }, [allRequests, brokerName, isFifo]);
+
+    // Pre-fill linked FIFO email from approved welcome/link request in my-requests
+    useEffect(() => {
+        if (!isFifo || userEditedEmailRef.current || brokerRequests.length === 0) return;
+        const linkedReq = brokerRequests.find((r) => {
+            const reqStatus = String(r?.status || '').toLowerCase();
+            const reqType = String(r?.request_type || '').toLowerCase();
+            return (reqStatus === 'approved' || reqStatus === 'completed') &&
+                (reqType === 'welcome' || reqType === 'link') &&
+                Boolean(r?.email);
+        }) || brokerRequests.find((r) => {
+            const reqStatus = String(r?.status || '').toLowerCase();
+            return (reqStatus === 'approved' || reqStatus === 'completed') && Boolean(r?.email);
+        }) || brokerRequests.find((r) => Boolean(r?.email));
+        if (linkedReq?.email) {
+            setEmailState(String(linkedReq.email).trim());
+        }
+    }, [isFifo, brokerRequests]);
 
     // Latest rejected request matching the current actionable stage (so user sees the reason & can retry)
     const latestRejectedForStage = useMemo(() => {
@@ -368,6 +414,7 @@ export function useBrokerCredits({
     return {
         brokerName,
         isApiBroker: isApi,
+        isFifoBroker: isFifo,
         status,
         settings,
         email,

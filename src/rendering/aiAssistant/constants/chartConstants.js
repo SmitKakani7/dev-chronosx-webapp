@@ -12,7 +12,7 @@ export const DEFAULT_INDICATOR_CONFIGS = {
 };
 
 export const SYMBOL_DATABASE = [
-    { symbol: 'No Pair', name: 'No Specific Currency Pair', category: 'all' },
+    { symbol: 'Market Overview', name: 'General Market & Macro Insights', category: 'all' },
     { symbol: 'XAU/USD', name: 'Gold / US Dollar', category: 'commodities' },
     { symbol: 'EUR/USD', name: 'Euro / US Dollar', category: 'forex' },
     { symbol: 'GBP/USD', name: 'British Pound / US Dollar', category: 'forex' },
@@ -32,7 +32,7 @@ export const PAIR_GROUPS = [
     },
 ];
 
-export const ALL_PAIRS = ['No Pair', 'XAU/USD', 'EUR/USD', 'GBP/USD', 'GBP/JPY', 'EUR/JPY', 'USD/CAD'];
+export const ALL_PAIRS = ['Market Overview', 'XAU/USD', 'EUR/USD', 'GBP/USD', 'GBP/JPY', 'EUR/JPY', 'USD/CAD'];
 
 export const TIMEFRAMES = [
     { label: '1m', value: '1m' },

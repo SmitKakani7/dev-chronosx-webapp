@@ -7,7 +7,7 @@ function parsePair(symbol) {
   if (!symbol) return { base: 'USD', quote: '' };
   const raw = String(symbol).trim().toUpperCase();
 
-  if (raw === 'NO PAIR' || raw === 'NO_PAIR' || raw.includes('NO PAIR')) {
+  if (raw === 'NO PAIR' || raw === 'NO_PAIR' || raw.includes('NO PAIR') || raw === 'MARKET OVERVIEW' || raw.includes('MARKET OVERVIEW') || raw === 'GENERAL MARKET') {
     return { base: 'NOPAIR', quote: '' };
   }
 

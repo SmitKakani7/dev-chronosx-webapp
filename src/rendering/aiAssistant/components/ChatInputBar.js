@@ -10,6 +10,7 @@ import { BrainIcon } from '@/icons/visionIcons';
 import { SparklesMiniIcon } from '@/rendering/strategyStudio/components/StudioIcons';
 import { getStrategyExploreSuggestions } from '@/lib/indicatorsData';
 import TimeframeSelector from './TimeframeSelector';
+import TermSelector from './TermSelector';
 import { useSpeechToText } from '../hooks/useSpeechToText';
 import styles from '../aiAssistant.module.scss';
 
@@ -24,6 +25,11 @@ export default function ChatInputBar({
     queuedCount = 0,
     activeAnalysisMode,
     setActiveAnalysisMode,
+    activeAnalysisModes = [],
+    toggleAnalysisMode,
+    removeAnalysisMode,
+    selectedTerm = 'Short Term',
+    setSelectedTerm,
     selectedPair,
     setSelectedPair,
     selectedTimeframe = '15m',
@@ -49,6 +55,20 @@ export default function ChatInputBar({
     const [isInputFocused, setIsInputFocused] = useState(false);
     const [isDismissed, setIsDismissed] = useState(false);
     const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(0);
+
+    const modes = useMemo(() => {
+        if (Array.isArray(activeAnalysisModes) && activeAnalysisModes.length > 0) {
+            return activeAnalysisModes;
+        }
+        return activeAnalysisMode ? [activeAnalysisMode] : [];
+    }, [activeAnalysisModes, activeAnalysisMode]);
+
+    const isDeep = modes.includes('deep');
+    const isFundamental = modes.includes('news') || modes.includes('fundamental');
+
+    const showPairDropdown = true;
+    const showTimeframeDropdown = !isFundamental;
+    const showTermSelector = isFundamental;
 
     const pairLabel = selectedPair || 'Gold';
 
@@ -274,7 +294,7 @@ export default function ChatInputBar({
                                 </button>
                                 <button
                                     type="button"
-                                    className={`${styles.attachMenuItem} ${activeAnalysisMode === 'image' ? styles.attachMenuItemActive : ''}`}
+                                    className={`${styles.attachMenuItem} ${modes.includes('image') ? styles.attachMenuItemActive : ''}`}
                                     onClick={() => {
                                         setAttachDropdownOpen(false);
                                         handleGenerateFromImageClick();
@@ -285,23 +305,23 @@ export default function ChatInputBar({
                                         <circle cx="12" cy="13" r="4" />
                                     </svg>
                                     <span>{t('aiAssistant.chartSnapshot', 'Chart Snapshot')}</span>
-                                    {activeAnalysisMode === 'image' && <span className={styles.activeModeDot} />}
+                                    {modes.includes('image') && <span className={styles.activeModeDot} />}
                                 </button>
                                 <button
                                     type="button"
-                                    className={`${styles.attachMenuItem} ${activeAnalysisMode === 'deep' ? styles.attachMenuItemActive : ''}`}
+                                    className={`${styles.attachMenuItem} ${modes.includes('deep') ? styles.attachMenuItemActive : ''}`}
                                     onClick={() => {
                                         setAttachDropdownOpen(false);
                                         handleDeepAnalysisClick();
                                     }}
                                 >
                                     <BrainIcon size={16} />
-                                    <span>{t('aiAssistant.deepMarketAnalysis', 'Deep Market Analysis')}</span>
-                                    {activeAnalysisMode === 'deep' && <span className={styles.activeModeDot} />}
+                                    <span>{t('aiAssistant.deepMarketAnalysis', 'Deep Analysis')}</span>
+                                    {modes.includes('deep') && <span className={styles.activeModeDot} />}
                                 </button>
                                 <button
                                     type="button"
-                                    className={`${styles.attachMenuItem} ${activeAnalysisMode === 'news' ? styles.attachMenuItemActive : ''}`}
+                                    className={`${styles.attachMenuItem} ${(modes.includes('news') || modes.includes('fundamental')) ? styles.attachMenuItemActive : ''}`}
                                     onClick={() => {
                                         setAttachDropdownOpen(false);
                                         handleMacroNewsClick();
@@ -313,8 +333,8 @@ export default function ChatInputBar({
                                         <path d="M15 18h-5" />
                                         <path d="M10 6h8v4h-8z" />
                                     </svg>
-                                    <span>{t('aiAssistant.macroNews', 'Macro News & Economic Events')}</span>
-                                    {activeAnalysisMode === 'news' && <span className={styles.activeModeDot} />}
+                                    <span>{t('aiAssistant.macroNews', 'Fundamental & Macro Analysis')}</span>
+                                    {(modes.includes('news') || modes.includes('fundamental')) && <span className={styles.activeModeDot} />}
                                 </button>
                             </div>
                         )}
@@ -328,44 +348,57 @@ export default function ChatInputBar({
                         onChange={handleFileSelect}
                     />
 
-                    {/* Custom Dropdown Trigger */}
-                    <div className={styles.dropdownContainer} ref={dropdownRef}>
-                        <button
-                            className={styles.dropdownTrigger}
-                            onClick={() => setDropdownOpen(!dropdownOpen)}
-                            type="button"
-                        >
-                            <SymbolIcon symbol={selectedPair} size={18} />
-                            <span>{selectedPair}</span>
-                            <span className={`${styles.chevron} ${dropdownOpen ? styles.rotated : ''}`}>
-                                <DownIcon />
-                            </span>
-                        </button>
-                        {dropdownOpen && (
-                            <TickerSearchDropdown
-                                selectedSymbol={selectedPair}
-                                onSelectSymbol={(newSym) => setSelectedPair(newSym)}
-                                onClose={() => setDropdownOpen(false)}
-                                position="top"
-                                isDark={isDark}
-                                allowNoPair={true}
-                            />
-                        )}
-                    </div>
+                    {/* Custom Pair Dropdown Trigger */}
+                    {showPairDropdown && (
+                        <div className={styles.dropdownContainer} ref={dropdownRef}>
+                            <button
+                                className={styles.dropdownTrigger}
+                                onClick={() => setDropdownOpen(!dropdownOpen)}
+                                type="button"
+                            >
+                                <SymbolIcon symbol={selectedPair} size={18} />
+                                <span>{selectedPair}</span>
+                                <span className={`${styles.chevron} ${dropdownOpen ? styles.rotated : ''}`}>
+                                    <DownIcon />
+                                </span>
+                            </button>
+                            {dropdownOpen && (
+                                <TickerSearchDropdown
+                                    selectedSymbol={selectedPair}
+                                    onSelectSymbol={(newSym) => setSelectedPair(newSym)}
+                                    onClose={() => setDropdownOpen(false)}
+                                    position="top"
+                                    isDark={isDark}
+                                    allowNoPair={true}
+                                />
+                            )}
+                        </div>
+                    )}
 
-                    {/* Timeframe Selector directly adjacent to Pair Dropdown */}
-                    <TimeframeSelector
-                        selected={selectedTimeframe}
-                        onSelect={setSelectedTimeframe}
-                        disabled={pendingRequest}
-                    />
+                    {/* Timeframe Selector */}
+                    {showTimeframeDropdown && (
+                        <TimeframeSelector
+                            selected={selectedTimeframe}
+                            onSelect={setSelectedTimeframe}
+                            disabled={pendingRequest}
+                        />
+                    )}
 
-                    {/* Active Analysis Mode Tab Badge */}
-                    {activeAnalysisMode && (
-                        <div className={`${styles.activeModeTab} ${styles[`mode_${activeAnalysisMode}`]}`}>
+                    {/* Horizon Term Selector (Visible when Fundamental analysis is selected) */}
+                    {showTermSelector && (
+                        <TermSelector
+                            selected={selectedTerm}
+                            onSelect={setSelectedTerm}
+                            disabled={pendingRequest}
+                        />
+                    )}
+
+                    {/* Active Analysis Mode Badges (Multi-tag support) */}
+                    {modes.map((mode) => (
+                        <div key={mode} className={`${styles.activeModeTab} ${styles[`mode_${mode}`]}`}>
                             <span className={styles.activeModeIcon}>
-                                {activeAnalysisMode === 'deep' && <BrainIcon size={14} />}
-                                {activeAnalysisMode === 'news' && (
+                                {mode === 'deep' && <BrainIcon size={14} />}
+                                {(mode === 'news' || mode === 'fundamental') && (
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
                                         <path d="M18 14h-8" />
@@ -373,7 +406,7 @@ export default function ChatInputBar({
                                         <path d="M10 6h8v4h-8z" />
                                     </svg>
                                 )}
-                                {activeAnalysisMode === 'image' && (
+                                {mode === 'image' && (
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
                                         <circle cx="12" cy="13" r="4" />
@@ -381,7 +414,11 @@ export default function ChatInputBar({
                                 )}
                             </span>
                             <span className={styles.activeModeLabel}>
-                                {activeAnalysisMode === 'deep' ? t('aiAssistant.deepAnalysis', 'Deep Analysis') : activeAnalysisMode === 'news' ? t('aiAssistant.macroNewsTab', 'Fundamental & Macro') : t('aiAssistant.chartVision', 'Chart Vision')}
+                                {mode === 'deep'
+                                    ? t('aiAssistant.deepAnalysis', 'Deep Analysis')
+                                    : (mode === 'news' || mode === 'fundamental')
+                                        ? t('aiAssistant.macroNewsTab', 'Fundamental & Macro')
+                                        : t('aiAssistant.chartVision', 'Chart Vision')}
                             </span>
                             <button
                                 type="button"
@@ -389,7 +426,11 @@ export default function ChatInputBar({
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     if (pendingRequest) return;
-                                    setActiveAnalysisMode(null);
+                                    if (removeAnalysisMode) {
+                                        removeAnalysisMode(mode);
+                                    } else {
+                                        setActiveAnalysisMode(null);
+                                    }
                                 }}
                                 disabled={pendingRequest}
                                 title={t('aiAssistant.clearMode', 'Clear mode')}
@@ -400,7 +441,7 @@ export default function ChatInputBar({
                                 </svg>
                             </button>
                         </div>
-                    )}
+                    ))}
                 </div>
 
                 {/* Right Input Controls: Voice button + Send button */}
@@ -453,7 +494,7 @@ export default function ChatInputBar({
                             if (isListening) stopListening();
                             handleSendChatMessage();
                         }}
-                        disabled={pendingRequest || (!chatInput.trim() && !attachmentDraft && !activeAnalysisMode)}
+                        disabled={pendingRequest || (!chatInput.trim() && !attachmentDraft && modes.length === 0)}
                         title={pendingRequest ? t('aiAssistant.waitingResponse', 'Please wait for response to complete...') : t('aiAssistant.send', 'Send message')}
                     >
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

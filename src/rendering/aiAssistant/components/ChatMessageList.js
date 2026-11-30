@@ -31,10 +31,12 @@ import { useLanguage } from '@/context/LanguageContext';
 import { translateResponseText } from '@/lib/translateService';
 import { ensureWidgetsRetained } from '@/utils/translateHelpers';
 import Loader from '@/components/loader';
+import { isMarketOverviewOrNoPair } from '@/context/toolState/aiAssistantStoreHelpers';
 import styles from '../aiAssistant.module.scss';
 
 const ChatMessageList = React.memo(function ChatMessageList({
     chatMessages,
+    chatInput = '',
     isLoadingChat,
     pendingRequest,
     queuedCount = 0,
@@ -45,6 +47,8 @@ const ChatMessageList = React.memo(function ChatMessageList({
     handleGenerateFromImageClick,
     handleUploadDeviceClick,
     handleMacroNewsClick,
+    handleSelectStarterQuestion,
+    activeAnalysisModes = [],
     setPreviewAttachment,
     handleDownloadFullReport,
     handleOptionClick,
@@ -122,8 +126,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
     return (
         <div 
             className={`${styles.chatBody} ${chatMessages.length === 0 && !isLoadingChat ? styles.chatBodyWelcome : ''}`}
-            data-lenis-prevent
-            onWheel={(e) => e.stopPropagation()}
+            data-lenis-prevent="true"
         >
             {chatMessages.length === 0 && !isLoadingChat ? (
                 <WelcomeActionView
@@ -134,6 +137,10 @@ const ChatMessageList = React.memo(function ChatMessageList({
                     handleMacroNewsClick={handleMacroNewsClick}
                     showChart={showChart}
                     inputBar={inputBar}
+                    selectedPair={selectedPair}
+                    chatInput={chatInput}
+                    onSelectStarterQuestion={handleSelectStarterQuestion}
+                    activeAnalysisModes={activeAnalysisModes}
                 />
             ) : (
                 chatMessages.map((msg, index) => {
@@ -143,23 +150,26 @@ const ChatMessageList = React.memo(function ChatMessageList({
                         msg.pair &&
                         typeof msg.pair === 'string' &&
                         msg.pair.trim() !== '' &&
-                        msg.pair !== 'No Pair' &&
-                        msg.pair !== 'NO_PAIR' &&
-                        !msg.pair.toLowerCase().includes('no pair') &&
-                        msg.pair.toLowerCase() !== 'none';
+                        !isMarketOverviewOrNoPair(msg.pair);
+                    const hasTags = msg.role === 'user' && Array.isArray(msg.tags) && msg.tags.length > 0;
 
                     return (
                         <div
                             key={msg.id || index}
                             className={`${styles.messageRow} ${msg.role === 'user' ? styles.userRow : ''} ${msg.fullReport ? styles.reportRow : ''} ${isQueued ? styles.userRowQueued : ''}`}
                         >
-                            {msg.role === 'user' && (hasPair || isQueued || msg.time || msg.created_at) && (
+                            {msg.role === 'user' && (hasPair || hasTags || isQueued || msg.time || msg.created_at) && (
                                 <div className={styles.userHeaderBadges}>
                                     {hasPair && (
                                         <span className={styles.pairBadge}>
                                             <ChatIcon size={12} /> {msg.pair.toUpperCase()}
                                         </span>
                                     )}
+                                    {hasTags && msg.tags.map((tag, tIdx) => (
+                                        <span key={tIdx} className={styles.tagBadge}>
+                                            {tag}
+                                        </span>
+                                    ))}
                                     {isQueued && (
                                         <span className={styles.queuedBadge}>
                                             <span className={styles.queuedPulseDot} />
