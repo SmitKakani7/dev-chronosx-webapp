@@ -30,6 +30,58 @@ function buildDeviceContext() {
     };
 }
 
+const CLIENT_GEO_CACHE_KEY = 'client_geo_context';
+
+async function fetchJsonWithTimeout(url, timeoutMs = 1500) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) return null;
+        return await res.json();
+    } catch (_) {
+        return null;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+/**
+ * Best-effort, free client IP & country lookup (no API key required).
+ * Caches in sessionStorage so login adds 0ms when prefetched.
+ */
+export async function getClientGeoContext() {
+    if (typeof window === 'undefined') return {};
+    try {
+        const cached = sessionStorage.getItem(CLIENT_GEO_CACHE_KEY);
+        if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed?.client_ip || parsed?.country_code) return parsed;
+        }
+    } catch (_) { /* ignore storage errors */ }
+
+    let geo = {};
+    const countryRes = await fetchJsonWithTimeout('https://api.country.is/', 1500);
+    if (countryRes?.ip || countryRes?.country) {
+        geo = {
+            ...(countryRes.ip ? { client_ip: String(countryRes.ip).trim() } : {}),
+            ...(countryRes.country ? { country_code: String(countryRes.country).trim().toUpperCase() } : {}),
+        };
+    } else {
+        const ipifyRes = await fetchJsonWithTimeout('https://api.ipify.org?format=json', 1200);
+        if (ipifyRes?.ip) {
+            geo = { client_ip: String(ipifyRes.ip).trim() };
+        }
+    }
+
+    if (geo.client_ip || geo.country_code) {
+        try {
+            sessionStorage.setItem(CLIENT_GEO_CACHE_KEY, JSON.stringify(geo));
+        } catch (_) { /* ignore storage errors */ }
+    }
+    return geo;
+}
+
 export const authApi = {
     signup: (body) => {
         const utm = safeGetUtmParameters();
@@ -107,15 +159,17 @@ export const authApi = {
         });
     },
 
-    googleLogin: (credential, extra = {}) => {
+    googleLogin: async (credential, extra = {}) => {
         const utm = safeGetUtmParameters();
         const { headers, devicePayload } = buildDeviceContext();
+        const geoPayload = await getClientGeoContext();
         return request('/auth/google-login', {
             method: 'POST',
             headers,
             body: JSON.stringify({
                 credential,
                 ...utm,
+                ...geoPayload,
                 ...extra,
                 ...devicePayload,
             }),
