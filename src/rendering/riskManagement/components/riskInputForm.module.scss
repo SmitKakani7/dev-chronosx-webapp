@@ -1,0 +1,443 @@
+.formCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        #121514;
+    border: none;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.headerRightActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    @media (max-width: 480px) {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 6px;
+    }
+}
+
+.costBadge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(24, 201, 139, 0.12);
+    color: #18C98B;
+    border: 1px solid rgba(24, 201, 139, 0.3);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 18px;
+}
+
+.fieldGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.labelRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fieldLabel {
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.selectWrapper {
+    position: relative;
+}
+
+.selectInput {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #080a0e;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:focus {
+        border-color: #18C98B;
+        box-shadow: 0 0 0 2px rgba(24, 201, 139, 0.2);
+    }
+
+    option, optgroup {
+        background: #080a0e;
+        color: #f8fafc;
+    }
+}
+
+.directionToggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.dirBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #080a0e;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.buyBtn {
+    color: #94a3b8;
+
+    &:hover {
+        color: #18C98B;
+        border-color: rgba(24, 201, 139, 0.3);
+    }
+}
+
+.dirActiveBuy {
+    background: rgba(24, 201, 139, 0.15) !important;
+    border-color: #18C98B !important;
+    color: #18C98B !important;
+    box-shadow: 0 2px 10px rgba(24, 201, 139, 0.2);
+}
+
+.sellBtn {
+    color: #94a3b8;
+
+    &:hover {
+        color: #f87171;
+        border-color: rgba(239, 68, 68, 0.3);
+    }
+}
+
+.dirActiveSell {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border-color: #ef4444 !important;
+    color: #f87171 !important;
+    box-shadow: 0 2px 10px rgba(239, 68, 68, 0.2);
+}
+
+.inputWithIcon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.inputPrefix {
+    position: absolute;
+    left: 14px;
+    color: #64748b;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.textInput {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #080a0e;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    transition: all 0.2s ease;
+
+    .inputWithIcon & {
+        padding-left: 28px;
+    }
+
+    &:focus {
+        border-color: #18C98B;
+        box-shadow: 0 0 0 2px rgba(24, 201, 139, 0.2);
+    }
+}
+
+.riskBadge {
+    font-size: 12px;
+    font-weight: 800;
+    color: #18C98B;
+    background: rgba(24, 201, 139, 0.12);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.presetsRow {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.presetBtn {
+    flex: 1;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #080a0e;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #f8fafc;
+    }
+}
+
+.presetActive {
+    background: rgba(24, 201, 139, 0.14) !important;
+    border-color: #18C98B !important;
+    color: #18C98B !important;
+}
+
+.slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(to right, #18C98B 0%, #10b981 var(--slider-pct, 20%), rgba(255, 255, 255, 0.12) var(--slider-pct, 20%), rgba(255, 255, 255, 0.12) 100%);
+    border-radius: 9999px;
+    outline: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #18C98B;
+        box-shadow: 0 0 10px rgba(24, 201, 139, 0.6), 0 2px 4px rgba(0, 0, 0, 0.4);
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 14px rgba(24, 201, 139, 0.85);
+        }
+    }
+
+    &::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        border: none;
+        border-radius: 50%;
+        background: #18C98B;
+        box-shadow: 0 0 10px rgba(24, 201, 139, 0.6), 0 2px 4px rgba(0, 0, 0, 0.4);
+        cursor: pointer;
+    }
+}
+
+.useLiveBtn {
+    font-size: 11px;
+    font-weight: 600;
+    color: #18C98B;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+
+    &:hover {
+        color: #34d399;
+    }
+}
+
+.twoColRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    @media (max-width: 480px) {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+.submitBtn {
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: 12px;
+    border: none;
+    background: #18C98B;
+    color: #040e09;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 16px rgba(24, 201, 139, 0.25);
+    margin-top: 6px;
+
+    &:hover:not(:disabled) {
+        background: #15b87e;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(24, 201, 139, 0.35);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        box-shadow: none;
+    }
+}
+
+.btnSpinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(0, 0, 0, 0.2);
+    border-top-color: #040e09;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Light Theme Overrides */
+:global(html.light) .formCard,
+:global([data-theme='light']) .formCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 80%),
+        #ffffff !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+    .fieldLabel {
+        color: #334155 !important;
+    }
+
+    .selectInput,
+    .textInput {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+
+        &:focus {
+            border-color: #18C98B !important;
+            background: #ffffff !important;
+            box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.15) !important;
+        }
+
+        option, optgroup {
+            background: #ffffff !important;
+            color: #0f172a !important;
+        }
+    }
+
+    .inputPrefix {
+        color: #64748b !important;
+    }
+
+    .dirBtn {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #475569 !important;
+
+        &:hover {
+            color: #0f172a !important;
+            background: #f1f5f9 !important;
+        }
+    }
+
+    .buyBtn:hover {
+        border-color: #18C98B !important;
+        color: #059669 !important;
+    }
+
+    .sellBtn:hover {
+        border-color: #ef4444 !important;
+        color: #dc2626 !important;
+    }
+
+    .dirActiveBuy {
+        background: rgba(24, 201, 139, 0.15) !important;
+        border-color: #18C98B !important;
+        color: #059669 !important;
+    }
+
+    .dirActiveSell {
+        background: rgba(239, 68, 68, 0.12) !important;
+        border-color: #ef4444 !important;
+        color: #dc2626 !important;
+    }
+
+    .presetBtn {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #475569 !important;
+
+        &:hover {
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+    }
+
+    .presetActive {
+        background: rgba(24, 201, 139, 0.15) !important;
+        border-color: #18C98B !important;
+        color: #059669 !important;
+    }
+
+    .slider {
+        background: linear-gradient(to right, #18C98B 0%, #10b981 var(--slider-pct, 20%), #cbd5e1 var(--slider-pct, 20%), #cbd5e1 100%) !important;
+    }
+
+    .riskBadge {
+        background: rgba(24, 201, 139, 0.15) !important;
+        color: #059669 !important;
+        border-color: rgba(24, 201, 139, 0.3) !important;
+    }
+
+    .useLiveBtn {
+        color: #059669 !important;
+
+        &:hover {
+            color: #047857 !important;
+        }
+    }
+
+    .submitBtn {
+        background: #18C98B !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 16px rgba(24, 201, 139, 0.2) !important;
+
+        &:hover:not(:disabled) {
+            background: #15b87e !important;
+            box-shadow: 0 6px 20px rgba(24, 201, 139, 0.3) !important;
+        }
+    }
+}

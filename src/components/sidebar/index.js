@@ -120,6 +120,7 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
     '/dashboard': 'Dashboard', '/chart-scanner': 'AI Chart Scanner', '/ai-chart-scanner': 'AI Chart Scanner',
     '/trade-audit': 'AI Past Trade Analyzer', '/ai-trade-audit': 'AI Past Trade Analyzer',
     '/trade-advisor': 'AI Past Trade Analyzer', '/ai-trade-advisor': 'AI Past Trade Analyzer',
+    '/risk-management': 'Risk Management', '/ai-risk-management': 'Risk Management',
     '/my-bots': 'My Bots', '/ai-bot-builder': 'AI Bot Builder', '/manual-bot-builder': 'Custom Bot Builder',
     '/custom-bot-builder': 'Custom Bot Builder', '/bot-library': 'Browse Bots Library', '/browse-bots': 'Browse Bots Library',
     '/bot-builder': 'AI Bot Builder', '/strategy-studio': 'AI Bot Builder', '/ai-strategy-studio': 'AI Bot Builder',

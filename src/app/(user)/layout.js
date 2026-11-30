@@ -52,10 +52,12 @@ const TOOL_ROUTES = [
     '/ai-strategy-studio',
     '/ai-bot-builder',
     '/bot-builder',
+    '/risk-management',
 ];
 
 const ROUTE_TAB_MAP = {
     '/dashboard': 'Dashboard',
+    '/risk-management': 'Risk Management',
     '/chart-scanner': 'AI Chart Scanner',
     '/ai-chart-scanner': 'AI Chart Scanner',
     '/trade-audit': 'AI Past Trade Analyzer',

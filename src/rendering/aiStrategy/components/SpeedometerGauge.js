@@ -11,7 +11,9 @@ export default function SpeedometerGauge({
     size = 'normal',
     showLabels = true,
     customMax = 100,
-    mode = 'labels' // 'numeric' (0 to 100 numbers) or 'labels' (Bull/Bear strings)
+    mode = 'labels', // 'numeric' (0 to 100 numbers) or 'labels' (Bull/Bear strings)
+    statusText = '',
+    tightViewBox = false
 }) {
     const { theme } = useTheme();
     const isDark = theme !== 'light';
@@ -103,6 +105,18 @@ export default function SpeedometerGauge({
         activeZone = 'bullish';
         activeName = 'BULLISH';
         activeColor = '#18C98B';
+    } else if (normalizedLabel.includes('MODERATE') || normalizedLabel.includes('MEDIUM')) {
+        activeZone = 'neutral';
+        activeName = 'MODERATE RISK';
+        activeColor = '#EAB308';
+    } else if (normalizedLabel.includes('HIGH') && normalizedLabel.includes('RISK')) {
+        activeZone = 'strong_bearish';
+        activeName = 'HIGH RISK';
+        activeColor = '#EF4444';
+    } else if (normalizedLabel.includes('LOW') && normalizedLabel.includes('RISK')) {
+        activeZone = 'strong_bullish';
+        activeName = 'LOW RISK';
+        activeColor = '#18C98B';
     } else {
         if (animatedScore < 20) {
             activeZone = 'strong_bearish';
@@ -140,11 +154,34 @@ export default function SpeedometerGauge({
     const displayScore = customMax === 100 ? animatedScore : Math.round((animatedScore / 100) * customMax);
 
     return (
-        <div className={styles.speedometerContainer}>
-            <div className={styles.speedometerSvgWrapper}>
+        <div
+            className={styles.speedometerContainer}
+            style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                width: '100%',
+                maxWidth: '380px',
+                margin: '0 auto'
+            }}
+        >
+            <div
+                className={styles.speedometerSvgWrapper}
+                style={{
+                    width: '100%',
+                    display: 'flex',
+                    justifyContent: 'center'
+                }}
+            >
                 <svg
-                    viewBox="0 0 390 215"
+                    viewBox={tightViewBox ? "70 12 250 196" : "0 0 390 215"}
                     className={styles.speedometerSvg}
+                    style={{
+                        width: '100%',
+                        maxWidth: '380px',
+                        height: 'auto',
+                        overflow: 'visible'
+                    }}
                 >
                     <defs>
                         {/* Rich Multi-zone Gradient Arc: Red (Bearish) to Theme Green (Bullish) */}
@@ -160,13 +197,13 @@ export default function SpeedometerGauge({
                     {showLabels && (
                         mode === 'numeric' ? (
                             <>
-                                {/* TECHNICAL SCORE: 0 to 100 Numeric Scale Markers */}
+                                {/* TECHNICAL SCORE: Dynamic Scale Markers based on customMax */}
                                 <text x={cx - r - 16} y={cy} textAnchor="end" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore <= 10 ? '#EF4444' : defaultTextColor} fontFamily="monospace">0</text>
-                                <text x="120" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 10 && animatedScore <= 30 ? '#F97316' : defaultTextColor} fontFamily="monospace">20</text>
-                                <text x="160" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 30 && animatedScore <= 50 ? '#EAB308' : defaultTextColor} fontFamily="monospace">40</text>
-                                <text x="230" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 50 && animatedScore <= 70 ? '#84CC16' : defaultTextColor} fontFamily="monospace">60</text>
-                                <text x="270" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 70 && animatedScore <= 90 ? '#10B981' : defaultTextColor} fontFamily="monospace">80</text>
-                                <text x={cx + r + 16} y={cy} textAnchor="start" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore > 90 ? '#18C98B' : defaultTextColor} fontFamily="monospace">100</text>
+                                <text x="120" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 10 && animatedScore <= 30 ? '#F97316' : defaultTextColor} fontFamily="monospace">{customMax === 100 ? 20 : Math.round(customMax * 0.2)}</text>
+                                <text x="160" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 30 && animatedScore <= 50 ? '#EAB308' : defaultTextColor} fontFamily="monospace">{customMax === 100 ? 40 : Math.round(customMax * 0.4)}</text>
+                                <text x="230" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 50 && animatedScore <= 70 ? '#84CC16' : defaultTextColor} fontFamily="monospace">{customMax === 100 ? 60 : Math.round(customMax * 0.6)}</text>
+                                <text x="270" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 70 && animatedScore <= 90 ? '#10B981' : defaultTextColor} fontFamily="monospace">{customMax === 100 ? 80 : Math.round(customMax * 0.8)}</text>
+                                <text x={cx + r + 16} y={cy} textAnchor="start" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore > 90 ? '#18C98B' : defaultTextColor} fontFamily="monospace">{customMax}</text>
                             </>
                         ) : (
                             <>
@@ -309,7 +346,7 @@ export default function SpeedometerGauge({
                         />
                     </g>
 
-                    {/* Status Label below needle pivot (e.g. BULLISH) */}
+                    {/* Status Label below needle pivot (e.g. BULLISH or MODERATE RISK) */}
                     <text
                         x={cx}
                         y={cy + 30}
@@ -320,7 +357,7 @@ export default function SpeedometerGauge({
                         letterSpacing="0.8px"
                         fontFamily="'Euclid-Bold', 'Inter', sans-serif"
                     >
-                        {activeName}
+                        {statusText || activeName}
                     </text>
 
                     {/* Numeric Score readout (e.g. 75/100) */}

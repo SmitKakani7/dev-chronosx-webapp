@@ -110,10 +110,15 @@ export const metadata = {
 
 export default async function RootLayout({ children }) {
   let lang = 'en';
+  let initialTheme = 'dark';
   try {
     const headerStore = await headers();
     const headerLang = headerStore.get('x-chronosx-lang');
     const cookieStore = await cookies();
+    const cookieTheme = cookieStore.get('theme')?.value;
+    if (cookieTheme === 'light' || cookieTheme === 'dark') {
+      initialTheme = cookieTheme;
+    }
     const cookieLang = cookieStore.get('app_language')?.value || cookieStore.get('NEXT_LOCALE')?.value;
     const candidate = normalizeLocale(headerLang || cookieLang);
     if (candidate && SUPPORTED_LOCALES.includes(candidate)) {
@@ -166,7 +171,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang={lang} dir={dir} className={`${antonSans.variable} ${robotoSans.variable} ${plusSans.variable}`} suppressHydrationWarning>
+    <html lang={lang} dir={dir} data-theme={initialTheme} className={`${initialTheme} ${antonSans.variable} ${robotoSans.variable} ${plusSans.variable}`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -178,7 +183,8 @@ export default async function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                var storedTheme = localStorage.getItem('theme') || 'dark';
+                var storedTheme = localStorage.getItem('theme') || (document.cookie.match(/(?:^|; )theme=([^;]+)/) || [])[1] || 'dark';
+                document.documentElement.classList.remove(storedTheme === 'light' ? 'dark' : 'light');
                 document.documentElement.classList.add(storedTheme);
                 document.documentElement.setAttribute('data-theme', storedTheme);
 

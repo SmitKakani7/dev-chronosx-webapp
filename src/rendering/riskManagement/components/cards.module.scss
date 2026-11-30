@@ -1,0 +1,576 @@
+.healthGaugeRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    @media (max-width: 500px) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ── Speedometer (thin-spoke style) ───────────────────────────────── */
+.speedometerWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.speedometerSvg {
+    width: 180px;
+    height: 126px;
+    display: block;
+    overflow: visible;
+}
+
+/* keep legacy names so nothing else breaks */
+.scoreCircle { display: none; }
+.scoreNumber  { font-size: 24px; font-weight: 800; line-height: 1; }
+.scoreLabel   { font-size: 10px; color: #64748b; font-weight: 600; }
+
+/* ── Speedometer standalone Card ──────────────────────────────────── */
+.speedometerCard {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.bigSpeedometerWrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 0 4px;
+}
+
+.bigSpeedometerSvg {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+/* ── Score Factor Breakdown ────────────────────────────────────────── */
+.scoreBreakdownBlock {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.scoreBreakdownTitle {
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+}
+
+.gaugeMeta {
+    flex: 1;
+}
+
+.metaTitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 4px;
+}
+
+.metaDesc {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.45;
+}
+
+.lastUpdated {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+/* Metrics Grid */
+.metricsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+
+    @media (max-width: 440px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.metricItem {
+    background: #080a0e;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px) scale(1.02);
+        border-color: rgba(24, 201, 139, 0.3);
+        background: rgba(24, 201, 139, 0.03);
+    }
+}
+
+.metricLabel {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.metricValue {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.highlightValue {
+    color: #18C98B;
+}
+
+.goodValue {
+    color: #18C98B;
+}
+
+.dangerValue {
+    color: #f87171;
+}
+
+/* Position Sizing Card */
+.lotHeroRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.lotLabel {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.lotValue {
+    font-size: 32px;
+    font-weight: 900;
+    color: #18C98B;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-top: 2px;
+}
+
+.lotUnit {
+    font-size: 15px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.rrPill {
+    background: rgba(24, 201, 139, 0.1);
+    border: 1px solid rgba(24, 201, 139, 0.3);
+    border-radius: 12px;
+    padding: 8px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.rrLabel {
+    font-size: 10px;
+    color: #94a3b8;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.rrValue {
+    font-size: 16px;
+    font-weight: 800;
+    color: #18C98B;
+}
+
+.rrStatus {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* ATR Card */
+.atrRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.atrLabel {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.atrValue {
+    font-size: 28px;
+    font-weight: 800;
+    color: #18C98B;
+    line-height: 1.1;
+    margin-top: 2px;
+}
+
+.atrUnit {
+    font-size: 14px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.slBandBox {
+    text-align: right;
+}
+
+.bandLabel {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-bottom: 2px;
+}
+
+.bandRange {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.bandRatio {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.atrMessageBox {
+    background: #080a0e;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.atrMessagePrimary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.atrMessageSub {
+    font-size: 12px;
+    color: #94a3b8;
+    padding-left: 24px;
+}
+
+.slCurrentRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    font-size: 12px;
+    color: #94a3b8;
+
+    strong {
+        color: #f8fafc;
+        font-size: 13px;
+    }
+}
+
+/* AI Pre-Trade Advisor */
+.fullWidthCard {
+    grid-column: 1 / -1;
+}
+
+.aiSummaryBox {
+    background: rgba(24, 201, 139, 0.06);
+    border: 1px solid rgba(24, 201, 139, 0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.aiSparkleIcon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.aiSummaryText {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #f1f5f9;
+    font-weight: 500;
+}
+
+.checksGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+
+    @media (max-width: 1024px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.checkCard {
+    background: #080a0e;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: rgba(255, 255, 255, 0.12);
+    }
+}
+
+.checkHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.checkTitleRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkName {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.checkStatusBadge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.checkNote {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* Light Theme Overrides */
+:global(html.light),
+:global([data-theme='light']) {
+    .speedometerSvg text {
+        fill: #0f172a;
+    }
+
+    .scoreBreakdownTitle {
+        color: #94a3b8;
+    }
+
+    .scoreBarLabel {
+        color: #0f172a;
+    }
+
+    .scoreBarValue {
+        color: #64748b;
+    }
+
+    .scoreBarTrack {
+        background: rgba(0, 0, 0, 0.08);
+    }
+
+    .bigLegendName {
+        color: #0f172a;
+    }
+
+    .bigLegendPts {
+        color: #475569;
+    }
+
+    .legendPctBadge {
+        background: rgba(0, 0, 0, 0.05);
+    }
+
+    .ringTrack {
+        stroke: rgba(0, 0, 0, 0.06);
+    }
+
+        .legendName {
+            color: #0f172a;
+        }
+
+        .legendPts {
+            color: #64748b;
+        }
+
+        .scoreCircle {
+            background: #f8fafc;
+            box-shadow: 0 0 16px rgba(24, 201, 139, 0.1);
+        }
+
+        .metaTitle {
+            color: #0f172a;
+        }
+
+        .metaSub {
+            color: #64748b;
+        }
+
+        .scoreLabel {
+            color: #64748b;
+    }
+
+    .healthStatBox,
+    .sizingGrid .sizingStatBox,
+    .atrBox,
+    .checkItem {
+        background: #f8fafc;
+        border-color: #e2e8f0;
+    }
+
+    .metricItem {
+        background: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+
+        &:hover {
+            background: #f1f5f9 !important;
+            border-color: rgba(24, 201, 139, 0.4) !important;
+        }
+    }
+
+    .metricLabel {
+        color: #64748b !important;
+    }
+
+    .metricValue {
+        color: #0f172a !important;
+    }
+
+    .highlightValue,
+    .goodValue {
+        color: #059669 !important;
+    }
+
+    .dangerValue {
+        color: #dc2626 !important;
+    }
+
+    .lotHeroRow {
+        background: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+    }
+
+    .lotLabel {
+        color: #64748b !important;
+    }
+
+    .lotValue {
+        color: #059669 !important;
+    }
+
+    .lotUnit {
+        color: #64748b !important;
+    }
+
+    .rrPill {
+        background: #ffffff !important;
+        border-color: #e2e8f0 !important;
+    }
+
+    .rrLabel {
+        color: #64748b !important;
+    }
+
+    .rrValue {
+        color: #0f172a !important;
+    }
+
+    .rrStatus {
+        color: #059669 !important;
+    }
+
+    .checkCard {
+        background: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+    }
+
+    .checkName {
+        color: #0f172a !important;
+    }
+
+    .checkNote {
+        color: #475569 !important;
+    }
+
+    .aiSummaryBox {
+        background: #f0fdf4 !important;
+        border-color: rgba(16, 185, 129, 0.25) !important;
+    }
+
+    .aiSummaryText {
+        color: #166534 !important;
+    }
+
+    .statBoxLabel,
+    .atrBoxLabel {
+        color: #64748b;
+    }
+
+    .statBoxVal,
+    .atrBoxVal,
+    .checkName {
+        color: #0f172a;
+    }
+
+    .checkNote {
+        color: #64748b;
+    }
+
+    .summaryBox {
+        background: #f8fafc;
+        border-color: #e2e8f0;
+
+        p {
+            color: #334155;
+        }
+    }
+}

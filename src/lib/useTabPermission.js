@@ -26,6 +26,20 @@ export function checkPermissionInSet(set, tabName) {
   }
 
   if (
+    target === 'risk management' ||
+    target === 'risk_management' ||
+    target === 'ai risk management' ||
+    target === 'risk'
+  ) {
+    return (
+      set.has('risk management') ||
+      set.has('risk_management') ||
+      set.has('ai risk management') ||
+      set.has('risk')
+    );
+  }
+
+  if (
     target === 'ai past trade analyzer' ||
     target === 'past trade analyzer' ||
     target === 'ai trade advisor' ||

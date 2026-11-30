@@ -1,0 +1,186 @@
+.previewCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        #121514;
+    border: none;
+    border-radius: 20px;
+}
+
+.placeholderCard {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 20px;
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        #121514;
+    border: none;
+    border-radius: 20px;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.skeletonLine {
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.04) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.skeletonBadge {
+    width: 96px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.04) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.skeletonHeroRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.skeletonStatsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.skeletonStatItem {
+    background: #080a0e;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.topBanner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+}
+
+.priceValue {
+    font-size: 22px;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.01em;
+}
+
+.lotsHeroBox {
+    text-align: right;
+}
+
+.lotsValue {
+    font-size: 24px;
+    font-weight: 900;
+    color: #18C98B;
+}
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.statItem {
+    background: #080a0e;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.statLabel {
+    font-size: 10px;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.statVal {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.profitVal {
+    color: #18C98B;
+}
+
+.emeraldVal {
+    color: #18C98B;
+}
+
+/* Light Theme Overrides */
+:global(html.light) .previewCard,
+:global([data-theme='light']) .previewCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 80%),
+        #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+    .topBanner {
+        border-bottom-color: rgba(0, 0, 0, 0.06);
+    }
+
+    .label {
+        color: #64748b;
+    }
+
+    .priceValue {
+        color: #0f172a;
+    }
+
+    .lotsValue {
+        color: #059669;
+    }
+
+    .statItem {
+        background: #f8fafc;
+    }
+
+    .statLabel {
+        color: #64748b;
+    }
+
+    .statVal {
+        color: #0f172a;
+    }
+
+    .profitVal {
+        color: #059669;
+    }
+
+    .emeraldVal {
+        color: #059669;
+    }
+}

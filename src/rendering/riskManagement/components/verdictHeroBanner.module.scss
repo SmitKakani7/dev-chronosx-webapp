@@ -1,0 +1,370 @@
+/* Dashboard Card Signature Gradient — Border None, 14px Radius */
+.heroCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        #121514;
+    border: none;
+    border-radius: 20px;
+    padding: 22px 28px;
+    box-shadow: none;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    @media (max-width: 640px) {
+        padding: 16px;
+    }
+}
+
+.heroLayout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+
+    @media (max-width: 900px) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+}
+
+.verdictInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.iconAndTitle {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    @media (max-width: 640px) {
+        gap: 12px;
+    }
+}
+
+.iconBadge {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(24, 201, 139, 0.18);
+    color: #18C98B;
+    border: 1px solid rgba(24, 201, 139, 0.35);
+}
+
+.badgeRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.confidenceBadge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+}
+
+.latencyBadge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 4px;
+
+    @media (max-width: 640px) {
+        font-size: 16px;
+    }
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 0;
+}
+
+.reasonsList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+}
+
+.reasonItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #e2e8f0;
+}
+
+.bulletDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+/* ── AI Pre-Trade Advisory Block ── */
+.portfolioResilienceBlock {
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.advisoryHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.advisoryIconBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: #ffffff;
+    border-radius: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.advisoryTitle {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #10b981;
+    text-transform: uppercase;
+}
+
+.resilienceDesc {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-top: 2px;
+}
+
+.summaryPill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0 3px;
+    vertical-align: middle;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+}
+
+.pillBlue {
+    background: rgba(30, 58, 138, 0.45);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+}
+
+.pillGreen {
+    background: rgba(6, 78, 59, 0.55);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.pillPurple {
+    background: rgba(88, 28, 135, 0.45);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.45);
+}
+
+.pillOrange {
+    background: #f97316;
+    color: #ffffff;
+    font-weight: 800;
+    border: 1px solid #ea580c;
+    padding: 1px 6px;
+}
+
+.lastUpdated {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* ── Speedometer in Banner Corner (Enlarged) ── */
+.cornerSpeedometer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding-left: 12px;
+
+    @media (max-width: 900px) {
+        padding-left: 0;
+    }
+}
+
+.speedometerContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.speedometerHovered {
+        transform: scale(1.06);
+    }
+}
+
+.bannerSpeedometerSvg {
+    width: 270px;
+    height: auto;
+    display: block;
+    overflow: visible;
+
+    @media (max-width: 1080px) {
+        width: 230px;
+    }
+
+    @media (max-width: 640px) {
+        width: 190px;
+    }
+}
+
+.speedoBottomLabel {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin-top: 4px;
+    min-height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.speedoHoverReadout {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    animation: speedoFade 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes speedoFade {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Light Theme Overrides */
+:global(html.light) .heroCard,
+:global([data-theme='light']) .heroCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 80%),
+        #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+
+    .title {
+        color: #0f172a;
+    }
+
+    .subtitle,
+    .resilienceDesc {
+        color: #64748b;
+    }
+
+    .resilienceTitle {
+        color: #0f172a;
+    }
+
+    .reasonItem {
+        color: #1e293b;
+    }
+
+    .unlitSpoke {
+        stroke: rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .advisoryHeader {
+        .advisoryTitle {
+            color: #059669;
+        }
+    }
+
+    .advisoryIconBox {
+        background: #f0fdf4;
+        border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .resilienceDesc {
+        color: #334155;
+    }
+
+    .pillBlue {
+        background: #e0f2fe;
+        color: #0284c7;
+        border: 1px solid #bae6fd;
+    }
+
+    .pillGreen {
+        background: #dcfce7;
+        color: #15803d;
+        border: 1px solid #bbf7d0;
+    }
+
+    .pillPurple {
+        background: #f3e8ff;
+        color: #7e22ce;
+        border: 1px solid #e9d5ff;
+    }
+
+    .pillOrange {
+        background: #ea580c;
+        color: #ffffff;
+        border: 1px solid #c2410c;
+    }
+
+    .confidenceBadge {
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+    .latencyBadge {
+        color: #64748b;
+    }
+
+    .speedoBottomLabel {
+        color: #64748b;
+    }
+}

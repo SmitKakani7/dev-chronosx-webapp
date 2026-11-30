@@ -1,0 +1,324 @@
+/* Technical & Market Context Snapshot Card */
+
+.technicalCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        #121514 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 20px;
+    padding: 16px 20px;
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: all 0.25s ease;
+}
+
+.headerRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.iconBox {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(24, 201, 139, 0.12);
+    border: 1px solid rgba(24, 201, 139, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #18C98B;
+}
+
+.cardTitle {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #f1f5f9;
+    letter-spacing: -0.01em;
+}
+
+.headerRight {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contextBadge {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.collapseBtn {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    color: #94a3b8;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: color 0.2s ease, transform 0.25s ease;
+
+    &:hover {
+        color: #f1f5f9;
+    }
+}
+
+.collapseBtnRotated {
+    transform: rotate(180deg);
+}
+
+.cardBody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+/* RSI Metric Information Row */
+.rsiStatusRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #94a3b8;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rsiCurrent {
+    font-weight: 500;
+
+    strong {
+        color: #18C98B;
+        font-weight: 700;
+        margin-left: 2px;
+    }
+}
+
+.rsiNeutralRange {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.rsiOverboughtInfo {
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .neutralPct {
+        color: #64748b;
+    }
+
+    .overboughtTag {
+        color: #ef4444;
+        font-weight: 600;
+    }
+}
+
+/* Multi-Zone Segmented Slider */
+.sliderTrackContainer {
+    position: relative;
+    width: 100%;
+    margin: 6px 0 10px 0;
+    padding: 6px 0;
+    cursor: pointer;
+
+    &:hover .sliderThumb {
+        transform: translate(-50%, -50%) scale(1.3);
+    }
+}
+
+.segmentedBar {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    display: flex;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.zoneOversold {
+    width: 30%;
+    height: 100%;
+    background: #10b981;
+}
+
+.zoneNeutral {
+    width: 40%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.zoneOverbought {
+    width: 30%;
+    height: 100%;
+    background: #ef4444;
+}
+
+.sliderThumb {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #10b981;
+    border: 2.5px solid #121514;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.9), 0 0 4px rgba(16, 185, 129, 1);
+    pointer-events: none;
+    transition: left 0.3s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.thumbOverbought {
+    background: #ef4444;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.9), 0 0 4px rgba(239, 68, 68, 1);
+}
+
+.thumbOversold {
+    background: #10b981;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.9), 0 0 4px rgba(16, 185, 129, 1);
+}
+
+/* Dotted Divider */
+.dashedDivider {
+    border: none;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.09);
+    margin: 4px 0;
+    width: 100%;
+}
+
+/* Key Moving Averages Row */
+.maRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.maLabel {
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.maPillsGroup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.emaPill {
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.28);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: #93c5fd;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    strong {
+        color: #dbeafe;
+        font-weight: 700;
+    }
+}
+
+/* Light Mode Overrides */
+:global(html.light),
+:global([data-theme='light']) {
+    .technicalCard {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .headerRow {
+        border-bottom-color: rgba(0, 0, 0, 0.06);
+    }
+
+    .cardTitle {
+        color: #0f172a;
+    }
+
+    .contextBadge {
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        color: #334155;
+    }
+
+    .rsiStatusRow {
+        color: #64748b;
+    }
+
+    .rsiCurrent strong {
+        color: #0f172a;
+    }
+
+    .segmentedBar {
+        background: #e2e8f0;
+    }
+
+    .zoneNeutral {
+        background: #cbd5e1;
+    }
+
+    .sliderThumb {
+        border-color: #ffffff;
+    }
+
+    .dashedDivider {
+        border-bottom-color: #e2e8f0;
+    }
+
+    .maLabel {
+        color: #2563eb;
+    }
+
+    .emaPill {
+        background: #f8fafc;
+        border-color: #e2e8f0;
+        color: #64748b;
+
+        span {
+            color: #64748b;
+        }
+
+        strong {
+            color: #0f172a;
+        }
+    }
+}

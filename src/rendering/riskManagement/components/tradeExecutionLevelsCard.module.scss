@@ -1,0 +1,136 @@
+.chartContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.ladderWrap {
+    width: 100%;
+    background: #080a0e;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.ladderSvg {
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    display: block;
+    overflow: visible;
+}
+
+.executionFooter {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.footerItem {
+    background: #080a0e;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fLabel {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.fValue {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fValueHighlight {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #18C98B;
+}
+
+.unit {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.statusPill {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(24, 201, 139, 0.15);
+    color: #18C98B;
+    border: 1px solid rgba(24, 201, 139, 0.3);
+}
+
+.entryLine {
+    stroke: #ffffff;
+}
+
+.entryDot {
+    fill: #ffffff;
+}
+
+.entryText {
+    fill: #f1f5f9;
+}
+
+/* Light Mode Overrides */
+:global(html.light),
+:global([data-theme='light']) {
+    .ladderWrap {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+    }
+
+    .footerItem {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+    }
+
+    .fLabel {
+        color: #64748b;
+    }
+
+    .fValue {
+        color: #0f172a;
+    }
+
+    .unit {
+        color: #64748b;
+    }
+
+    .entryLine {
+        stroke: #0f172a !important;
+    }
+
+    .entryDot {
+        fill: #0f172a !important;
+    }
+
+    .entryText {
+        fill: #0f172a !important;
+    }
+
+    .statusPill {
+        background: #dcfce7;
+        color: #15803d;
+        border-color: #bbf7d0;
+    }
+}
