@@ -504,6 +504,10 @@ export function normalizeMarkdownParagraphs(text = '') {
     );
 }
 
+export function adaptHtmlTheme(rawText = '') {
+    return rawText;
+}
+
 // ─── 3-State Number Coloring (Positive + Green / Negative - Red / Neutral Default) ─────────────
 const SIGNED_OR_DECIMAL_RE = /(^|[\s([>:|])(([+-](?:US\$|\$|€|£|¥)?\d[\d,]*(?:\.\d+)?(?:\s*(?:%|bps|pips))?)|((?:US\$|\$|€|£|¥)\d[\d,]*(?:\.\d+)?|\d[\d,]*\.\d+(?:\s*(?:%|bps|pips))?|0(?:\.0+)?%))(?=[\s.,;:!?)}\]]|$)/g;
 
@@ -629,9 +633,8 @@ const RenderMarkdownWithWidgets = React.memo(function RenderMarkdownWithWidgets(
     const isDark = forceLight ? false : (theme !== 'light');
 
     const normalizedContent = useMemo(() => {
-        const normalized = normalizeMarkdownParagraphs(content);
-        return isDark ? normalized : adaptHtmlTheme(normalized, false);
-    }, [content, isDark]);
+        return normalizeMarkdownParagraphs(content);
+    }, [content]);
 
     const words = React.useMemo(() => {
         if (!normalizedContent) return [];
