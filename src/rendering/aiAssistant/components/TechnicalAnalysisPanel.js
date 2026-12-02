@@ -4,6 +4,7 @@ import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import TechnicalGaugeMeter from './TechnicalGaugeMeter';
+import TechnicalMtfOverview from './TechnicalMtfOverview';
 import { TECHNICAL_I18N, GAUGE_COLORS } from '../utils/technicalGauge';
 import styles from '../aiAssistant.module.scss';
 
@@ -68,6 +69,8 @@ export default function TechnicalAnalysisPanel({
         market_conditions,
         key_levels,
         trade_plan,
+        daily_pivots_available,
+        daily_pivots_unavailable_reason,
     } = technicalUi;
 
     const isOpen = Boolean(market_session.is_open || market_session.status === 'open');
@@ -201,8 +204,8 @@ export default function TechnicalAnalysisPanel({
                             <line x1="6" y1="20" x2="6" y2="14" />
                         </svg>
                         <span>{dict.marketConditions}</span>
-                        {market_conditions.note && (
-                            <span className={styles.headingNote}>• {market_conditions.note}</span>
+                        {(market_conditions.non_voting_note || market_conditions.note) && (
+                            <span className={styles.headingNote}>• {market_conditions.non_voting_note || market_conditions.note}</span>
                         )}
                     </div>
                     <div className={styles.conditionChipsWrap}>
@@ -232,7 +235,16 @@ export default function TechnicalAnalysisPanel({
             )}
 
             {/* Key Levels & Pivots Table */}
-            {key_levels && Array.isArray(key_levels.pivots) && key_levels.pivots.length > 0 && (
+            {daily_pivots_available === false ? (
+                <div className={styles.keyLevelsCard}>
+                    <div className={styles.sectionHeading}>
+                        <span>{dict.keyLevels}</span>
+                    </div>
+                    <div className={styles.headingNote} style={{ fontSize: 12.5 }}>
+                        {daily_pivots_unavailable_reason || 'Standard daily pivots are unavailable for this timeframe/session.'}
+                    </div>
+                </div>
+            ) : (key_levels && Array.isArray(key_levels.pivots) && key_levels.pivots.length > 0 && (
                 <div className={styles.keyLevelsCard}>
                     <div className={styles.sectionHeading}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -253,17 +265,19 @@ export default function TechnicalAnalysisPanel({
                             </thead>
                             <tbody>
                                 {key_levels.pivots.map((p, idx) => {
-                                    const levelColor = getPivotColor(p.role, p.key);
+                                    const pKey = p.level_key || p.key;
+                                    const pRole = p.level_type || p.role || p.label || '';
+                                    const levelColor = getPivotColor(pRole, pKey);
                                     return (
                                         <tr key={idx}>
                                             <td className={styles.pivotKeyCell} style={{ color: levelColor }}>
-                                                {p.key}
+                                                {pKey}
                                             </td>
                                             <td className={styles.pivotPriceCell}>
                                                 {typeof p.price === 'number' ? p.price.toFixed(p.price < 10 ? 4 : 2) : p.price}
                                             </td>
                                             <td className={styles.pivotRoleCell} style={{ color: levelColor }}>
-                                                {p.role || p.label || ''}
+                                                {pRole}
                                             </td>
                                             <td className={styles.pivotSigCell}>
                                                 {p.significance || ''}
@@ -275,7 +289,14 @@ export default function TechnicalAnalysisPanel({
                         </table>
                     </div>
                 </div>
-            )}
+            ))}
+
+            {/* MTF Overview, Disclosures & Conditional Scenarios */}
+            <TechnicalMtfOverview
+                technicalUi={technicalUi}
+                palette={palette}
+                dict={dict}
+            />
 
             {/* Conditional Actionable Trade Plan Card (Rendered only if trade_plan is non-null) */}
             {trade_plan && (

@@ -55,17 +55,18 @@ export default function TechnicalGaugeMeter({
     const dict = TECHNICAL_I18N[langKey] || TECHNICAL_I18N.en;
 
     const hasIndicators = Array.isArray(data.indicators) && data.indicators.length > 0;
+    const isUnavailable = data.ratingCode === 'UNAVAILABLE' || data.counts?.evaluated === 0;
 
     return (
-        <div className={`${styles.technicalGaugeCard} ${isLarge ? styles.gaugeCardLg : styles.gaugeCardSm}`}>
+        <div className={`${styles.technicalGaugeCard} ${isLarge ? styles.gaugeCardLg : styles.gaugeCardSm} ${isUnavailable ? styles.gaugeCardUnavailable : ''}`}>
             {/* Header: Title & Dynamic Verdict */}
             <div className={styles.gaugeCardHeader}>
                 <span className={styles.gaugeTitle}>{data.title}</span>
                 <span
                     className={styles.gaugeVerdict}
-                    style={{ color: data.activeColor }}
+                    style={{ color: isUnavailable ? palette.UNAVAILABLE : data.activeColor }}
                 >
-                    {data.rating}
+                    {isUnavailable ? dict.unavailable : data.rating}
                 </span>
             </div>
 
@@ -110,7 +111,8 @@ export default function TechnicalGaugeMeter({
                         opacity={0.5}
                     />
 
-                    {/* Tapered Rotating Needle */}
+                    {/* Tapered Rotating Needle (hidden when Unavailable) */}
+                    {!isUnavailable && (
                     <g
                         className={styles.gaugeNeedleGroup}
                         style={{
@@ -148,6 +150,7 @@ export default function TechnicalGaugeMeter({
                             fill={data.activeColor}
                         />
                     </g>
+                    )}
                 </svg>
             </div>
 

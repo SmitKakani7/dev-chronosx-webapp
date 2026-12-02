@@ -23,6 +23,21 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 11. **Before completing a task, check modified files for the 810-line limit.**
 12. **If any modified file exceeds the limit, refactor it before finishing.**
 
+# DEVELOPMENT RULES
+
+1. **Always understand the existing project structure before making changes.**
+2. **Follow the existing coding style and naming conventions.**
+3. **Use modular, reusable and maintainable code.**
+4. **Do not duplicate existing functionality.**
+5. **Never remove existing features without permission.**
+6. **Before changing an API, check its dependencies and existing usage.**
+7. **Handle errors and exceptions properly.**
+8. **Keep frontend and backend logic separate.**
+9. **Test all changes before completing a task.**
+10. **Explain which files were modified and why.**
+11. **Never expose API keys, passwords or secrets.**
+12. **Do not make unnecessary changes outside the requested task.**
+
 # RESPONSE RULES — BE FAST AND DIRECT
 
 1. **Give direct answers first.** Avoid lengthy analysis and explanations.

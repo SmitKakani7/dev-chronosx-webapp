@@ -8,6 +8,7 @@ import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
 import { parseChatMessage, stripEmojis, formatHistoryTimestamp } from '@/utils/chatParser';
 import WelcomeActionView from './WelcomeActionView';
 import ClarificationOptionButtons from './ClarificationOptionButtons';
+import ClarificationChipsView from './ClarificationChipsView';
 import DynamicActionsView from './DynamicActionsView';
 import TradeSignalSetupCard from '@/rendering/tradeSnap/components/TradeSignalSetupCard';
 import RenderMarkdownWithWidgets from './MarkdownWidgetRenderer';
@@ -69,6 +70,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
     handleDownloadFullReport,
     handleOptionClick,
     handleFollowUpClick,
+    handleSwitchPairAndResume,
     handleRetryMessage,
     showChart = true,
     inputBar = null
@@ -160,6 +162,8 @@ const ChatMessageList = React.memo(function ChatMessageList({
                 />
             ) : (
                 chatMessages.map((msg, index) => {
+                    const lastAssistantIdx = chatMessages.reduce((acc, m, idx) => (m.role === 'assistant' ? idx : acc), -1);
+                    const isLatestAssistant = index === lastAssistantIdx;
                     const isDeepAnalysis = msg.response_format === "deep_analysis" || msg.response_format === "deep_decision";
                     const isQueued = msg.role === 'user' && msg.status === 'queued';
                     const hasPair = msg.role === 'user' &&
@@ -380,8 +384,15 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                             <ResponseMetadataBadges
                                                 chatMode={msg.chat_mode}
                                                 deepResearchType={msg.deep_research_type}
+                                                queryType={msg.query_type}
                                                 timeframe={msg.timeframe}
+                                                anchorTimeframe={msg.anchor_timeframe}
+                                                analyzedTimeframes={msg.analyzed_timeframes}
+                                                userRoleLabels={msg.user_role_labels}
                                                 analysisPeriod={msg.analysis_period}
+                                                analysisPeriods={msg.analysis_periods}
+                                                timeframeSource={msg.timeframe_source}
+                                                requestedDomains={msg.requested_domains}
                                                 instrument={msg.instrument || msg.detected_pair || msg.pair}
                                                 intentCategory={msg.intent_category}
                                                 dataFreshness={msg.data_freshness}
@@ -631,7 +642,9 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                             </div>
 
                                             {/* 15. Download Report Button for Assistant Response */}
-                                            {(displayContent || msg.chart_sections || msg.news || msg.economic_calendar || msg.trade_decision || msg.live_indicators || msg.analysis_results) && (
+                                            {!['pair_mismatch_clarification', 'slot_clarification', 'slot_clarification_followup', 'cross_turn_recall'].includes(msg.query_type) &&
+                                             msg.response_format !== 'price_quote' &&
+                                             (displayContent || msg.chart_sections || msg.news || msg.economic_calendar || msg.trade_decision || msg.live_indicators || msg.analysis_results) && (
                                                 <div className={styles.downloadReportRow} style={{ marginTop: 12 }}>
                                                     <button
                                                         type="button"
@@ -644,21 +657,49 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </div>
                                             )}
 
-                                            {/* 16. Dynamic Decision Options & Follow-Up Questions */}
-                                            {(Array.isArray(msg.dynamic_options) && msg.dynamic_options.length > 0) ||
-                                            (Array.isArray(msg.follow_up_questions) && msg.follow_up_questions.length > 0) ||
-                                            (Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0) ? (
-                                                <DynamicActionsView
-                                                    dynamicOptions={msg.dynamic_options}
-                                                    ctaButtons={msg.cta_buttons}
-                                                    followUpQuestions={msg.follow_up_questions}
-                                                    onOptionClick={(val, isDeep, analysisType) => handleOptionClick(val, isDeep, analysisType)}
-                                                    onFollowUpClick={(q) => (handleFollowUpClick ? handleFollowUpClick(q) : handleOptionClick(q))}
-                                                    disabled={pendingRequest}
-                                                />
-                                            ) : msg.response_format === "interactive_clarification" ? (
-                                                <ClarificationOptionButtons onSelect={handleOptionClick} disabled={pendingRequest} />
-                                            ) : null}
+                                            {/* 16. Clarification Chips / Pair Mismatch Switch / Dynamic Actions */}
+                                            {(() => {
+                                                const isSlotOrPairClarification = Boolean(
+                                                    msg.clarification?.is_clarification ||
+                                                    msg.pending_clarification ||
+                                                    ['pair_mismatch_clarification', 'slot_clarification', 'slot_clarification_followup'].includes(msg.query_type)
+                                                );
+
+                                                if (isSlotOrPairClarification) {
+                                                    if (!isLatestAssistant || msg.isStreaming) return null;
+                                                    return (
+                                                        <ClarificationChipsView
+                                                            msg={msg}
+                                                            onSwitchPair={handleSwitchPairAndResume}
+                                                            onSendChipText={(val) => handleOptionClick(val)}
+                                                            disabled={pendingRequest}
+                                                        />
+                                                    );
+                                                }
+
+                                                if (
+                                                    (Array.isArray(msg.dynamic_options) && msg.dynamic_options.length > 0) ||
+                                                    (Array.isArray(msg.follow_up_questions) && msg.follow_up_questions.length > 0) ||
+                                                    (Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0)
+                                                ) {
+                                                    return (
+                                                        <DynamicActionsView
+                                                            dynamicOptions={msg.dynamic_options}
+                                                            ctaButtons={msg.cta_buttons}
+                                                            followUpQuestions={msg.follow_up_questions}
+                                                            onOptionClick={(val, isDeep, analysisType) => handleOptionClick(val, isDeep, analysisType)}
+                                                            onFollowUpClick={(q) => (handleFollowUpClick ? handleFollowUpClick(q) : handleOptionClick(q))}
+                                                            disabled={pendingRequest}
+                                                        />
+                                                    );
+                                                }
+
+                                                if (msg.response_format === 'interactive_clarification') {
+                                                    return <ClarificationOptionButtons onSelect={handleOptionClick} disabled={pendingRequest} />;
+                                                }
+
+                                                return null;
+                                            })()}
                                         </div>
                                     );
                                 })()}

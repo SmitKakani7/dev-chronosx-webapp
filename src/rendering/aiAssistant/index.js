@@ -76,8 +76,12 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         handleCreateNew,
         handleSelectChat,
         handleSendChatMessage,
+        handleSwitchPairAndResume,
         handleRetryMessage,
-        handleConfirmDelete
+        handleConfirmDelete,
+        highlightPairSelector,
+        setHighlightPairSelector,
+        hasUserPickedTimeframe
     } = useAiAssistantStore();
 
     const [showChart, setShowChart] = useState(true);
@@ -527,19 +531,19 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         if (pendingRequest) return;
         setChatInput(optionLabel);
         setTimeout(() => handleSendChatMessage(optionLabel, undefined, undefined, {
-            timeframe: selectedTimeframe,
+            timeframe: hasUserPickedTimeframe ? selectedTimeframe : undefined,
             isDeepAnalysis: isDeep,
             analysisType: analysisType || (isDeep ? 'deep' : undefined)
         }), 50);
-    }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe]);
+    }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe, hasUserPickedTimeframe]);
 
     const handleFollowUpClick = useCallback((question) => {
         if (pendingRequest) return;
         setChatInput(question);
         setTimeout(() => handleSendChatMessage(question, undefined, undefined, {
-            timeframe: selectedTimeframe
+            timeframe: hasUserPickedTimeframe ? selectedTimeframe : undefined
         }), 50);
-    }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe]);
+    }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe, hasUserPickedTimeframe]);
 
     const openDeleteConfirm = (e, type, index, item) => {
         e.stopPropagation();
@@ -594,6 +598,9 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
             deepResearchEngine={deepResearchEngine}
             setDeepResearchEngine={setDeepResearchEngine}
             analysisOptions={analysisOptions}
+            hasUserPickedTimeframe={hasUserPickedTimeframe}
+            highlightPairSelector={highlightPairSelector}
+            setHighlightPairSelector={setHighlightPairSelector}
             isDark={isDark}
             t={t}
         />
@@ -683,6 +690,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             setPreviewAttachment={setPreviewAttachment}
                             handleOptionClick={handleOptionClick}
                             handleFollowUpClick={handleFollowUpClick}
+                            handleSwitchPairAndResume={handleSwitchPairAndResume}
                             handleRetryMessage={handleRetryMessage}
                             showChart={showChart}
                             inputBar={chatInputBarElement}

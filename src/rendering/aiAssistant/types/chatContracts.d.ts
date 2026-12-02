@@ -21,15 +21,32 @@ export interface AnalysisOptionsResponse {
   };
 }
 
+export interface PendingClarification {
+  original_question?: string;
+  missing_slots?: string[];
+  known_context?: {
+    active_pair?: string;
+    requested_pairs?: string[];
+    instrument?: string;
+    requested_timeframes?: string[];
+    timeframes?: string[];
+    [key: string]: unknown;
+  };
+}
+
 export interface ChatRequestPayload {
   message: string;
   id?: string | null;
   chat_mode?: ChatMode;
   stream?: boolean;
   pair?: string;
-  timeframe?: string;
+  timeframe?: UIInputTimeframe; // Only include when user explicitly selected one (omit on "Auto")
   deep_research_type?: DeepResearchEngine;
   analysis_period?: AnalysisPeriod;
+  analysis_periods?: AnalysisPeriod[];
+  ui_timeframe_explicit?: boolean | null;
+  ui_period_explicit?: boolean | null;
+  include_mtf?: boolean | null;
   image_base64?: string | null;
   image_url?: string | null;
   response_format?: string | null;
@@ -39,7 +56,9 @@ export interface ChatRequestPayload {
 }
 
 export interface ChatResponsePayload {
-  status: "success";
+  status: "success" | "error";
+  error_code?: string;
+  retryable?: boolean;
   user_id: string;
   id: string;
   available_credits: number | null;
@@ -53,6 +72,35 @@ export interface ChatResponsePayload {
     chat_mode: ChatMode;
     query_type?: string;
     response_format?: string;
+    pending_clarification?: PendingClarification | null;
+    clarification?: {
+      is_clarification: boolean;
+      missing_slots?: string[];
+      known_context?: PendingClarification["known_context"];
+      selection_mode?: "single" | "single_or_multi" | "multi";
+      default_timeframe?: string;
+      supports_custom_timeframe?: boolean;
+      supports_multi_timeframe?: boolean;
+      supported_timeframes?: DRTimeframe[];
+      max_mtf_timeframes?: number;
+      options?: Array<{
+        label: string;
+        value: string;
+        domain?: string;
+        timeframe?: string;
+        period?: string;
+        pair?: string;
+        is_default?: boolean;
+        is_mtf?: boolean;
+        is_custom_trigger?: boolean;
+      }>;
+    } | null;
+    anchor_timeframe?: string | null;
+    analyzed_timeframes?: string[] | null;
+    user_role_labels?: Record<string, string> | null;
+    analysis_periods?: AnalysisPeriod[] | null;
+    timeframe_source?: string | null;
+    requested_domains?: string[] | null;
     symbols?: string[];
     follow_up_questions?: string[];
     cta_buttons?: Array<{ label: string; value: string }>;

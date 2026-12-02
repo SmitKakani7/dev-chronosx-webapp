@@ -257,7 +257,16 @@ export const parseAssistantResponse = (raw) => {
         intent_category: (payload && typeof payload === 'object' && payload.intent_category) || envelope?.intent_category || null,
         data_freshness: (payload && typeof payload === 'object' && payload.data_freshness) || envelope?.data_freshness || null,
         data_conflicts: (payload && typeof payload === 'object' && payload.data_conflicts) || envelope?.data_conflicts || [],
-        missing_fields: (payload && typeof payload === 'object' && payload.missing_fields) || envelope?.missing_fields || []
+        missing_fields: (payload && typeof payload === 'object' && payload.missing_fields) || envelope?.missing_fields || [],
+        pending_clarification: (payload && typeof payload === 'object' && payload.pending_clarification) || envelope?.pending_clarification || null,
+        clarification: (payload && typeof payload === 'object' && payload.clarification) || envelope?.clarification || null,
+        anchor_timeframe: (payload && typeof payload === 'object' && payload.anchor_timeframe) || envelope?.anchor_timeframe || null,
+        analyzed_timeframes: (payload && typeof payload === 'object' && payload.analyzed_timeframes) || envelope?.analyzed_timeframes || null,
+        user_role_labels: (payload && typeof payload === 'object' && payload.user_role_labels) || envelope?.user_role_labels || null,
+        analysis_periods: (payload && typeof payload === 'object' && payload.analysis_periods) || envelope?.analysis_periods || null,
+        timeframe_source: (payload && typeof payload === 'object' && payload.timeframe_source) || envelope?.timeframe_source || null,
+        requested_domains: (payload && typeof payload === 'object' && payload.requested_domains) || envelope?.requested_domains || null,
+        credits_used: (payload && typeof payload === 'object' && payload.credits_used !== undefined) ? payload.credits_used : (envelope?.credits_used ?? null)
     };
 };
 
@@ -317,7 +326,16 @@ export const buildAssistantMessage = (parsed) => {
         intent_category: parsed.intent_category || null,
         data_freshness: parsed.data_freshness || null,
         data_conflicts: parsed.data_conflicts || [],
-        missing_fields: parsed.missing_fields || []
+        missing_fields: parsed.missing_fields || [],
+        pending_clarification: parsed.pending_clarification || null,
+        clarification: parsed.clarification || null,
+        anchor_timeframe: parsed.anchor_timeframe || null,
+        analyzed_timeframes: parsed.analyzed_timeframes || null,
+        user_role_labels: parsed.user_role_labels || null,
+        analysis_periods: parsed.analysis_periods || null,
+        timeframe_source: parsed.timeframe_source || null,
+        requested_domains: parsed.requested_domains || null,
+        credits_used: parsed.credits_used ?? null
     };
 };
 

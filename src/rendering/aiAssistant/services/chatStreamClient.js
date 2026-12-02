@@ -106,7 +106,7 @@ export async function streamChatRequest(payload, callbacks = {}, signal = null) 
         // Fallback for non-streaming response (e.g. image upload returns standard JSON)
         if (!contentType.includes('text/event-stream')) {
             const json = await res.json();
-            if (json.available_credits !== undefined && json.available_credits !== null) {
+            if (json?.status !== 'error' && json.available_credits !== undefined && json.available_credits !== null) {
                 notifyCreditsUpdated(json.available_credits);
             }
             onDone(json);
@@ -164,16 +164,20 @@ export async function streamChatRequest(payload, callbacks = {}, signal = null) 
                     onDelta(deltaText, fullTextBuffer);
                 } else if (eventName === 'done') {
                     finalDonePayload = parsedData;
-                    if (parsedData?.available_credits !== undefined && parsedData?.available_credits !== null) {
-                        notifyCreditsUpdated(parsedData.available_credits);
-                    } else if (parsedData?.response?.available_credits !== undefined) {
-                        notifyCreditsUpdated(parsedData.response.available_credits);
+                    if (parsedData?.status !== 'error') {
+                        if (parsedData?.available_credits !== undefined && parsedData?.available_credits !== null) {
+                            notifyCreditsUpdated(parsedData.available_credits);
+                        } else if (parsedData?.response?.available_credits !== undefined) {
+                            notifyCreditsUpdated(parsedData.response.available_credits);
+                        }
                     }
                     onDone(parsedData);
                 } else if (eventName === 'error') {
-                    const errorMsg = parsedData?.error || 'An error occurred during streaming.';
+                    const errorMsg = parsedData?.message || parsedData?.error || parsedData?.text || 'An error occurred during streaming.';
                     const err = new Error(errorMsg);
                     err.credits_used = 0;
+                    err.retryable = parsedData?.retryable ?? true;
+                    err.error_code = parsedData?.error_code;
                     onError(err);
                     throw err;
                 }

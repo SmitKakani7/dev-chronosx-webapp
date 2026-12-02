@@ -4,11 +4,13 @@ import React, { useState, useRef, useEffect } from 'react';
 import DownIcon from '@/icons/downIcon';
 import styles from '../aiAssistant.module.scss';
 
-export const TIMEFRAMES = ['1m', '5m', '15m', '1h', '4h', '1d'];
+export const TIMEFRAMES = ['M1', 'M5', 'M15', 'M30', 'H1', 'H4', 'D1'];
 
 export default function TimeframeSelector({
     selected = '15m',
     onSelect,
+    onResetAuto,
+    hasUserPicked = false,
     disabled = false,
     options = TIMEFRAMES
 }) {
@@ -40,10 +42,10 @@ export default function TimeframeSelector({
                 className={styles.timeframeDropdownTrigger}
                 onClick={() => !disabled && setOpen(!open)}
                 disabled={disabled}
-                title={`Selected Timeframe: ${selected}`}
+                title={hasUserPicked ? `Selected Timeframe: ${selected}` : 'Timeframe: Auto (AI decides or asks)'}
                 aria-label="Select timeframe"
             >
-                <span className={styles.timeframeTriggerLabel}>{selected}</span>
+                <span className={styles.timeframeTriggerLabel}>{hasUserPicked ? selected : 'Auto'}</span>
                 <span className={`${styles.timeframeChevron} ${open ? styles.rotated : ''}`}>
                     <DownIcon />
                 </span>
@@ -51,8 +53,25 @@ export default function TimeframeSelector({
 
             {open && (
                 <div className={styles.timeframeDropdownMenu}>
+                    {onResetAuto && (
+                        <button
+                            type="button"
+                            className={`${styles.timeframeDropdownOption} ${!hasUserPicked ? styles.timeframeOptionActive : ''}`}
+                            onClick={() => {
+                                onResetAuto();
+                                setOpen(false);
+                            }}
+                        >
+                            <span>Auto</span>
+                            {!hasUserPicked && (
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            )}
+                        </button>
+                    )}
                     {list.map((tf) => {
-                        const isCurrent = (selected || '').toLowerCase() === tf.toLowerCase();
+                        const isCurrent = hasUserPicked && (selected || '').toLowerCase() === tf.toLowerCase();
                         return (
                             <button
                                 key={tf}

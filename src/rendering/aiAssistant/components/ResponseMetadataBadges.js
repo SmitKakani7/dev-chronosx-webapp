@@ -3,11 +3,38 @@
 import React from 'react';
 import styles from '../aiAssistant.module.scss';
 
+const PERIOD_LABELS = {
+    short_term: 'Short-term',
+    mid_term: 'Medium-term',
+    long_term: 'Long-term',
+};
+
+const SOURCE_TOOLTIPS = {
+    ui_selector: 'from your chart bar',
+    user_text: 'you asked for it',
+    history: 'same as before',
+    inferred_from_wording: 'matched to your wording',
+};
+
+const DOMAIN_LABELS = {
+    technical: 'Chart',
+    news: 'News',
+    fundamental: 'Fundamental',
+    macro: 'Macro',
+};
+
 export default function ResponseMetadataBadges({
     chatMode,
     deepResearchType,
+    queryType,
     timeframe,
+    anchorTimeframe,
+    analyzedTimeframes,
+    userRoleLabels,
     analysisPeriod,
+    analysisPeriods,
+    timeframeSource,
+    requestedDomains,
     instrument,
     intentCategory,
     dataFreshness,
@@ -17,12 +44,49 @@ export default function ResponseMetadataBadges({
     t
 }) {
     const isDr = chatMode === 'deep_research';
+    const isClarification = [
+        'pair_mismatch_clarification',
+        'slot_clarification',
+        'slot_clarification_followup',
+    ].includes(queryType);
 
     const formatStageLabel = (stage) => {
         if (!stage) return 'Thinking...';
         if (typeof stage === 'string') return stage;
         return stage.detail || stage.stage || 'Thinking...';
     };
+
+    // Build settings line parts (Section 5)
+    const settingsParts = [];
+    if (!isStreaming && !isClarification) {
+        if (userRoleLabels && typeof userRoleLabels === 'object' && Object.keys(userRoleLabels).length > 0) {
+            settingsParts.push(
+                Object.entries(userRoleLabels)
+                    .map(([tf, role]) => `${tf} ${role}`)
+                    .join(' · ')
+            );
+        } else if (Array.isArray(analyzedTimeframes) && analyzedTimeframes.length > 0) {
+            settingsParts.push(analyzedTimeframes.join(' · '));
+        } else if (anchorTimeframe || timeframe) {
+            settingsParts.push(`Chart: ${anchorTimeframe || timeframe}`);
+        }
+
+        if (Array.isArray(analysisPeriods) && analysisPeriods.length > 0) {
+            settingsParts.push(
+                analysisPeriods.map((p) => PERIOD_LABELS[p] || p.replace(/_/g, ' ')).join(' · ')
+            );
+        } else if (analysisPeriod) {
+            settingsParts.push(PERIOD_LABELS[analysisPeriod] || analysisPeriod.replace(/_/g, ' '));
+        }
+
+        if (Array.isArray(requestedDomains) && requestedDomains.length > 0) {
+            settingsParts.push(
+                requestedDomains.map((d) => DOMAIN_LABELS[d] || d).join(' + ')
+            );
+        }
+    }
+
+    const tfTooltip = timeframeSource ? (SOURCE_TOOLTIPS[timeframeSource] || timeframeSource) : undefined;
 
     return (
         <div className={styles.responseBadgesRow}>
@@ -47,6 +111,13 @@ export default function ResponseMetadataBadges({
                         {instrument ? ` • ${instrument}` : ''}
                         {timeframe ? ` • ${timeframe}` : (analysisPeriod ? ` • ${analysisPeriod.replace('_', ' ').toUpperCase()}` : '')}
                     </span>
+                </div>
+            )}
+
+            {/* Settings Used Line */}
+            {!isStreaming && !isClarification && settingsParts.length > 0 && (
+                <div className={styles.settingsSummaryPill} title={tfTooltip}>
+                    <span>{settingsParts.join(' · ')}</span>
                 </div>
             )}
 

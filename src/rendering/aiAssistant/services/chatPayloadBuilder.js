@@ -1,6 +1,27 @@
 import { CHAT_MODES, DEEP_RESEARCH_ENGINES } from '../types/chatContracts';
 
 /**
+ * Format pair selector value for backend: "XAUUSD", "EURUSD", ..., or "ALL".
+ */
+export function formatPairForBackend(pair) {
+    if (!pair) return 'ALL';
+    const raw = String(pair).trim();
+    const lower = raw.toLowerCase();
+    if (
+        lower === 'all' ||
+        lower === 'no pair' ||
+        lower === 'no_pair' ||
+        lower === 'none' ||
+        lower.includes('market overview') ||
+        lower.includes('general market')
+    ) {
+        return 'ALL';
+    }
+    const clean = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    return clean || 'ALL';
+}
+
+/**
  * Normalize timeframe string into MT5 DR timeframe format (M1..D1)
  */
 export function normalizeDrTimeframe(tf) {
@@ -49,10 +70,12 @@ export function buildChatRequestPayload(params) {
         id = null,
         chatMode = CHAT_MODES.NORMAL,
         stream = true,
-        pair = 'XAU/USD',
-        timeframe = '15m',
+        pair = 'ALL',
+        timeframe = null,
+        timeframeTouched = false,
         deepResearchType = DEEP_RESEARCH_ENGINES.TECHNICAL,
-        analysisPeriod = 'short_term',
+        analysisPeriod = null,
+        analysisPeriods = null,
         imageBase64 = null,
         imageUrl = null,
         responseFormat = null,
@@ -63,6 +86,7 @@ export function buildChatRequestPayload(params) {
     const basePayload = {
         message: String(message || '').trim(),
         stream: Boolean(stream),
+        pair: formatPairForBackend(pair),
     };
 
     if (id) {
@@ -73,13 +97,29 @@ export function buildChatRequestPayload(params) {
         basePayload.user_id = userId;
     }
 
-    // Normal Chat Mode: strictly omit deep_research_type, analysis_period
+    const shouldSendTimeframe = Boolean(timeframeTouched && timeframe);
+    const hasExplicitPeriod = Boolean((Array.isArray(analysisPeriods) && analysisPeriods.length > 0) || analysisPeriod);
+
+    // Optional horizon picked in UI
+    const horizonFields = {};
+    if (Array.isArray(analysisPeriods) && analysisPeriods.length > 0) {
+        horizonFields.analysis_periods = analysisPeriods.slice(0, 3).map(normalizeAnalysisPeriod);
+        horizonFields.ui_period_explicit = true;
+    } else if (analysisPeriod) {
+        horizonFields.analysis_period = normalizeAnalysisPeriod(analysisPeriod);
+        horizonFields.ui_period_explicit = true;
+    } else {
+        horizonFields.ui_period_explicit = false;
+    }
+
+    // Normal Chat Mode
     if (chatMode !== CHAT_MODES.DEEP_RESEARCH) {
         return {
             ...basePayload,
             chat_mode: CHAT_MODES.NORMAL,
-            pair: pair === 'ALL' ? 'XAU/USD' : pair,
-            timeframe: timeframe || '15m',
+            ui_timeframe_explicit: shouldSendTimeframe,
+            ...(shouldSendTimeframe ? { timeframe } : {}),
+            ...horizonFields,
             ...(imageBase64 ? { image_base64: imageBase64 } : {}),
             ...(imageUrl ? { image_url: imageUrl } : {}),
             ...(responseFormat ? { response_format: responseFormat } : {}),
@@ -87,11 +127,12 @@ export function buildChatRequestPayload(params) {
         };
     }
 
-    // Deep Research Mode (strictly omit deep_research_type, analysis_period, candle_count, image_base64, image_url)
+    // Deep Research Mode
     return {
         ...basePayload,
         chat_mode: CHAT_MODES.DEEP_RESEARCH,
-        pair: pair === 'ALL' ? 'XAU/USD' : (pair || 'XAU/USD'),
-        timeframe: normalizeDrTimeframe(timeframe),
+        ui_timeframe_explicit: shouldSendTimeframe,
+        ...(shouldSendTimeframe ? { timeframe: normalizeDrTimeframe(timeframe) } : {}),
+        ...horizonFields,
     };
 }

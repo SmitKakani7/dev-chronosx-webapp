@@ -374,11 +374,13 @@ export default function BacktestResultsView({
                         <span>Max Gain / Loss</span>
                         <SlidersTuneIcon size={14} color="#18C98B" />
                     </div>
-                    <div className={`${styles.kpiValue} ${styles.positive}`}>
-                        +${maxGain.toFixed(2)}
+                    <div className={styles.kpiValue}>
+                        <span style={{ color: '#10B981' }}>+${maxGain.toFixed(2)}</span>
+                        <span style={{ opacity: 0.55, margin: '0 4px' }}>/</span>
+                        <span style={{ color: '#F43F5E' }}>-${maxLoss.toFixed(2)}</span>
                     </div>
-                    <div className={styles.kpiSub} style={{ color: '#F43F5E' }}>
-                        -${maxLoss.toFixed(2)}
+                    <div className={styles.kpiSub}>
+                        Best / Worst trade
                     </div>
                 </div>
 

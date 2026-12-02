@@ -54,6 +54,9 @@ export default function ChatInputBar({
     deepResearchEngine = DEEP_RESEARCH_ENGINES.TECHNICAL,
     setDeepResearchEngine,
     analysisOptions,
+    hasUserPickedTimeframe = false,
+    highlightPairSelector = false,
+    setHighlightPairSelector,
     isDark,
     t
 }) {
@@ -380,8 +383,11 @@ export default function ChatInputBar({
                     {showPairDropdown && (
                         <div className={styles.dropdownContainer} ref={dropdownRef}>
                             <button
-                                className={styles.dropdownTrigger}
-                                onClick={() => setDropdownOpen(!dropdownOpen)}
+                                className={`${styles.dropdownTrigger} ${highlightPairSelector ? styles.pairSelectorHighlighted : ''}`}
+                                onClick={() => {
+                                    setDropdownOpen(!dropdownOpen);
+                                    if (setHighlightPairSelector) setHighlightPairSelector(false);
+                                }}
                                 type="button"
                             >
                                 <SymbolIcon symbol={selectedPair} size={18} />
@@ -415,9 +421,11 @@ export default function ChatInputBar({
                     {showTimeframeDropdown && (
                         <TimeframeSelector
                             selected={selectedTimeframe}
-                            onSelect={setSelectedTimeframe}
+                            hasUserPicked={hasUserPickedTimeframe}
+                            onSelect={(tf) => setSelectedTimeframe && setSelectedTimeframe(tf, true)}
+                            onResetAuto={() => setSelectedTimeframe && setSelectedTimeframe('15m', false)}
                             disabled={pendingRequest}
-                            options={isDr ? (analysisOptions?.timeframes || DR_TIMEFRAMES) : undefined}
+                            options={analysisOptions?.timeframes || DR_TIMEFRAMES}
                         />
                     )}
 

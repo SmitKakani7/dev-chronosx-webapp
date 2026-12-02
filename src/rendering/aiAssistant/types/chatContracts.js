@@ -35,6 +35,13 @@ export const FALLBACK_ANALYSIS_OPTIONS = {
     instruments: DR_DEFAULT_INSTRUMENTS,
     analysis_periods: ANALYSIS_PERIODS,
     timeframes: DR_TIMEFRAMES,
+    mtf_supported: true,
+    mtf_limits: { auto_max: 3, explicit_max: 3 },
+    dynamic_mode: true,
+    multi_horizon_supported: true,
+    max_fundamental_horizons: 3,
+    role_assignment_modes: ['auto', 'explicit_positional', 'user_defined', 'comparison'],
+    timeframe_role_vocabulary: ['higher_trend', 'intermediate_context', 'primary', 'entry_confirmation'],
     engines: {
         fundamental: { requires: ['pair', 'analysis_period'] },
         macro: { requires: ['pair', 'analysis_period'], supports_all_pairs: true },

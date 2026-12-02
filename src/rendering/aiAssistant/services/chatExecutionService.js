@@ -4,7 +4,13 @@ import { extractChatId } from '@/context/toolState/aiAssistantStoreHelpers';
 import { categorizeChatError } from '@/components/interactiveError';
 import { buildChatRequestPayload } from './chatPayloadBuilder';
 import { streamChatRequest } from './chatStreamClient';
-import { CHAT_MODES } from '../types/chatContracts';
+import { CHAT_MODES, DEEP_RESEARCH_ENGINES } from '../types/chatContracts';
+
+const CLARIFICATION_QUERY_TYPES = new Set([
+    'pair_mismatch_clarification',
+    'slot_clarification',
+    'slot_clarification_followup',
+]);
 
 /**
  * Execute chat turn via SSE stream or standard fallback.
@@ -16,6 +22,7 @@ export async function executeChatTurn({
     selectedTerm,
     selectedPair,
     selectedTimeframe,
+    hasUserPickedTimeframe = false,
     activeUid,
     activeConvId,
     requestId,
@@ -26,13 +33,14 @@ export async function executeChatTurn({
     setLiveStreamingStatus,
     fetchChatHistory,
     refreshCreditsFromServer,
-    setSelectedPair,
+    setHighlightPairSelector,
 }) {
     const activeMode = item.chatMode || chatMode || CHAT_MODES.NORMAL;
     const activeDrType = item.deepResearchEngine || deepResearchEngine || DEEP_RESEARCH_ENGINES.TECHNICAL;
-    const activeTerm = item.selectedTerm || selectedTerm;
-    const activePair = item.selectedPair || item.cleanPair || selectedPair || 'XAU/USD';
-    const activeTf = item.timeframe || selectedTimeframe || '15m';
+    const activeTerm = item.selectedTerm || selectedTerm || null;
+    const activePair = item.selectedPair || item.cleanPair || selectedPair || 'ALL';
+    const timeframeTouched = Boolean(item.timeframe || hasUserPickedTimeframe);
+    const activeTf = item.timeframe || (hasUserPickedTimeframe ? selectedTimeframe : null);
 
     let imageBase64 = null;
     if (activeMode === CHAT_MODES.NORMAL && item.activeAttachment?.url && item.activeAttachment.url.startsWith('data:image/')) {
@@ -49,8 +57,10 @@ export async function executeChatTurn({
         stream: true,
         pair: activePair,
         timeframe: activeTf,
+        timeframeTouched,
         deepResearchType: activeDrType,
         analysisPeriod: activeTerm,
+        analysisPeriods: item.analysisPeriods || null,
         imageBase64,
         responseFormat: item.responseFormat || null,
         isDeepAnalysis: item.isDeepAnalysis || false,
@@ -116,8 +126,46 @@ export async function executeChatTurn({
             onDone: (doneData) => {
                 if (isStale()) return;
                 const respObj = doneData?.response || {};
+
+                const newId = doneData?.id || respObj?.id || extractChatId(doneData);
+                if (newId && (!currentConversationIdRef.current || currentConversationIdRef.current !== newId)) {
+                    currentConversationIdRef.current = newId;
+                    setCurrentConversationId(newId);
+                }
+
+                // HTTP 200 with status = "error": show friendly message + Retry, never deduct credits
+                if (doneData?.status === 'error') {
+                    const errText = respObj?.text || doneData?.text || doneData?.message || 'Temporary upstream error. Please try again.';
+                    if (setHighlightPairSelector) setHighlightPairSelector(false);
+                    setChatMessages((prev) => [
+                        ...prev.filter((m) => m.id !== assistantPlaceholderId),
+                        {
+                            id: `err_${Date.now()}`,
+                            role: 'error',
+                            isError: true,
+                            errorType: doneData?.error_code || 'UPSTREAM_TEMPORARY_ERROR',
+                            error_code: doneData?.error_code || 'UPSTREAM_TEMPORARY_ERROR',
+                            retryable: doneData?.retryable ?? true,
+                            title: 'Temporary Service Error',
+                            message: errText,
+                            rawError: errText,
+                            user_prompt: item.userMsgText,
+                            retryPayload: item,
+                        },
+                    ]);
+                    return;
+                }
+
+                const resolvedQueryType = respObj?.query_type || doneData?.query_type || null;
+                const resolvedResponseFormat = respObj?.response_format || doneData?.response_format || null;
+                const resolvedPendingClarification = respObj?.pending_clarification || doneData?.pending_clarification || null;
+                const resolvedClarification = respObj?.clarification || doneData?.clarification || null;
                 const finalContent = respObj.text || doneData.message || '';
                 const respTime = doneData?.time || doneData?.created_at || respObj?.time || respObj?.created_at || new Date().toISOString();
+
+                if (setHighlightPairSelector) {
+                    setHighlightPairSelector(resolvedQueryType === 'pair_mismatch_clarification');
+                }
 
                 setChatMessages((prev) =>
                     prev.map((m) =>
@@ -129,10 +177,20 @@ export async function executeChatTurn({
                                 streamingStage: null,
                                 time: respTime,
                                 created_at: respTime,
+                                query_type: resolvedQueryType,
+                                response_format: resolvedResponseFormat,
+                                pending_clarification: resolvedPendingClarification,
+                                clarification: resolvedClarification,
                                 chat_mode: activeMode === CHAT_MODES.NORMAL ? CHAT_MODES.NORMAL : (respObj.chat_mode || activeMode),
                                 deep_research_type: activeMode === CHAT_MODES.NORMAL ? null : (respObj.deep_research_type || activeDrType),
-                                analysis_period: activeMode === CHAT_MODES.NORMAL ? null : (respObj.analysis_period || activeTerm),
-                                timeframe: activeMode === CHAT_MODES.NORMAL ? activeTf : (respObj.timeframe || activeTf),
+                                analysis_period: respObj.analysis_period || null,
+                                analysis_periods: respObj.analysis_periods || null,
+                                timeframe: respObj.timeframe ?? respObj.anchor_timeframe ?? null,
+                                anchor_timeframe: respObj.anchor_timeframe || null,
+                                analyzed_timeframes: respObj.analyzed_timeframes || null,
+                                user_role_labels: respObj.user_role_labels || null,
+                                timeframe_source: respObj.timeframe_source || null,
+                                requested_domains: respObj.requested_domains || null,
                                 instrument: respObj.instrument,
                                 intent_category: respObj.intent_category,
                                 follow_up_questions: respObj.follow_up_questions || [],
@@ -142,30 +200,28 @@ export async function executeChatTurn({
                                 data_conflicts: respObj.data_conflicts,
                                 missing_fields: respObj.missing_fields,
                                 technical_ui: respObj.technical_ui || doneData.technical_ui || null,
+                                credits_used: doneData?.credits_used ?? respObj?.credits_used ?? null,
                             }
                             : m
                     )
                 );
 
-                const newId = doneData?.id || respObj?.id || extractChatId(doneData);
-                if (newId && (!currentConversationIdRef.current || currentConversationIdRef.current !== newId)) {
-                    currentConversationIdRef.current = newId;
-                    setCurrentConversationId(newId);
-                }
-
-                const detected = respObj?.instrument || respObj?.detected_pair || (Array.isArray(respObj?.symbols) && respObj.symbols[0]);
-                if (detected && detected !== 'ALL' && detected !== selectedPair && setSelectedPair) {
-                    setSelectedPair(detected);
-                }
-
                 if (activeUid) {
-                    const used = doneData?.credits_used ?? respObj?.credits_used ?? 10;
-                    if (used > 0) toast.success(`${used} credits have been deducted from your account.`);
-                    syncCreditsAfterAction(doneData);
-                    if (typeof refreshCreditsFromServer === 'function') {
-                        refreshCreditsFromServer(true);
-                    } else {
-                        fetchCreditsFromServer(true);
+                    const isClarificationTurn = CLARIFICATION_QUERY_TYPES.has(resolvedQueryType);
+                    const used = doneData?.credits_used ?? respObj?.credits_used;
+                    if (!isClarificationTurn && typeof used === 'number' && used > 0) {
+                        toast.success(`${used} credits have been deducted from your account.`);
+                    }
+                    if (!isClarificationTurn) {
+                        syncCreditsAfterAction(doneData);
+                        const hasInlineCredits = doneData?.available_credits !== undefined && doneData?.available_credits !== null;
+                        if (!hasInlineCredits) {
+                            if (typeof refreshCreditsFromServer === 'function') {
+                                refreshCreditsFromServer(true);
+                            } else {
+                                fetchCreditsFromServer(true);
+                            }
+                        }
                     }
                     fetchChatHistory(activeUid).catch(() => {});
                 }

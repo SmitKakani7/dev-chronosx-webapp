@@ -57,12 +57,15 @@ export function useCreateAiAssistantStore() {
     const [deepResearchEngine, setDeepResearchEngine] = useState(DEEP_RESEARCH_ENGINES.TECHNICAL);
     const [analysisOptions, setAnalysisOptions] = useState(getCachedAnalysisOptions());
     const [liveStreamingStatus, setLiveStreamingStatus] = useState(null);
+    const [hasUserPickedTimeframe, setHasUserPickedTimeframe] = useState(false);
+    const [highlightPairSelector, setHighlightPairSelector] = useState(false);
 
     const chatModeRef = useRef(CHAT_MODES.NORMAL);
     const deepResearchEngineRef = useRef(DEEP_RESEARCH_ENGINES.TECHNICAL);
-    const selectedTermRef = useRef('Short Term');
+    const selectedTermRef = useRef(null);
     const selectedPairRef = useRef(selectedPair);
     const selectedTimeframeRef = useRef(selectedTimeframe);
+    const hasUserPickedTimeframeRef = useRef(false);
 
     useEffect(() => {
         chatModeRef.current = chatMode;
@@ -102,11 +105,14 @@ export function useCreateAiAssistantStore() {
     const setSelectedPairWithRef = useCallback((pair) => {
         selectedPairRef.current = pair;
         setSelectedPair(pair);
+        setHighlightPairSelector(false);
     }, []);
 
-    const setSelectedTimeframeWithRef = useCallback((tf) => {
+    const setSelectedTimeframeWithRef = useCallback((tf, isUserAction = true) => {
         selectedTimeframeRef.current = tf;
         setSelectedTimeframe(tf);
+        hasUserPickedTimeframeRef.current = Boolean(isUserAction);
+        setHasUserPickedTimeframe(Boolean(isUserAction));
     }, []);
 
     // Hydrate options discovery from GET /api/v1/analysis/options
@@ -208,6 +214,10 @@ export function useCreateAiAssistantStore() {
         setSelectedChat(null);
         setCurrentConversationId(null);
         currentConversationIdRef.current = null;
+        setSelectedTimeframe('15m');
+        hasUserPickedTimeframeRef.current = false;
+        setHasUserPickedTimeframe(false);
+        setHighlightPairSelector(false);
         setChatMessages([]);
         setChatInput('');
         setSelectedTimeframeWithRef('15m');
@@ -236,6 +246,9 @@ export function useCreateAiAssistantStore() {
         setQueuedCount(0);
         setPendingRequest(false);
         setSelectedTimeframe('15m');
+        hasUserPickedTimeframeRef.current = false;
+        setHasUserPickedTimeframe(false);
+        setHighlightPairSelector(false);
         const convId = extractChatId(item);
         setHistoryModalOpen(false);
         setSelectedChat(item);
@@ -383,6 +396,10 @@ export function useCreateAiAssistantStore() {
 
                 if (loadedMessages.length > 0) {
                     setChatMessages(loadedMessages);
+                    const lastMsg = loadedMessages[loadedMessages.length - 1];
+                    if (lastMsg?.role === 'assistant' && lastMsg?.query_type === 'pair_mismatch_clarification') {
+                        setHighlightPairSelector(true);
+                    }
                     if (latestPair && ALL_PAIRS.includes(latestPair)) {
                         setSelectedPair(latestPair);
                     }
@@ -430,9 +447,9 @@ export function useCreateAiAssistantStore() {
 
             const targetChatMode = nextItem.chatMode || chatModeRef.current || chatMode || CHAT_MODES.NORMAL;
             const targetEngine = nextItem.deepResearchEngine || deepResearchEngineRef.current || deepResearchEngine;
-            const targetTerm = nextItem.selectedTerm || selectedTermRef.current || selectedTerm;
+            const targetTerm = nextItem.selectedTerm || null;
             const targetPair = nextItem.selectedPair || nextItem.cleanPair || selectedPairRef.current || selectedPair;
-            const targetTf = nextItem.timeframe || selectedTimeframeRef.current || selectedTimeframe;
+            const targetTf = nextItem.timeframe || (hasUserPickedTimeframeRef.current ? (selectedTimeframeRef.current || selectedTimeframe) : null);
 
             await executeChatTurn({
                 item: nextItem,
@@ -441,6 +458,7 @@ export function useCreateAiAssistantStore() {
                 selectedTerm: targetTerm,
                 selectedPair: targetPair,
                 selectedTimeframe: targetTf,
+                hasUserPickedTimeframe: Boolean(nextItem.timeframe || hasUserPickedTimeframeRef.current),
                 activeUid,
                 activeConvId,
                 requestId,
@@ -451,7 +469,7 @@ export function useCreateAiAssistantStore() {
                 setLiveStreamingStatus,
                 fetchChatHistory,
                 refreshCreditsFromServer,
-                setSelectedPair,
+                setHighlightPairSelector,
             });
         } catch (err) {
             const isRequestStale = !activeRequestIdRef.current || activeRequestIdRef.current !== requestId;
@@ -500,7 +518,7 @@ export function useCreateAiAssistantStore() {
         const text = (isObjectCall ? customText.message : (customText !== undefined ? customText : chatInput) || '').trim();
         const activeAttachment = isObjectCall ? (customText.attachment || null) : (customAttachment !== undefined ? customAttachment : attachmentDraft);
         const currentMode = isObjectCall ? (customText.mode || (customText.isDeepAnalysis ? 'deep' : null)) : (customMode !== undefined ? customMode : activeAnalysisMode);
-        const explicitTf = (isObjectCall ? customText.timeframe : extraOptions?.timeframe) || selectedTimeframeRef.current || selectedTimeframe || '15m';
+        const explicitTf = (isObjectCall ? customText.timeframe : extraOptions?.timeframe) || (hasUserPickedTimeframeRef.current ? (selectedTimeframeRef.current || selectedTimeframe) : null);
         const explicitDeep = isObjectCall ? Boolean(customText.isDeepAnalysis) : Boolean(extraOptions?.isDeepAnalysis || currentMode === 'deep');
         const explicitAnalysisType = isObjectCall ? customText.analysisType : (extraOptions?.analysisType || (explicitDeep ? 'deep' : undefined));
 
@@ -513,22 +531,16 @@ export function useCreateAiAssistantStore() {
         );
         const activeChatMode = isDeepSelected ? CHAT_MODES.DEEP_RESEARCH : CHAT_MODES.NORMAL;
         const activeDrEngine = extraOptions?.deepResearchEngine || (isObjectCall && customText.deepResearchEngine) || deepResearchEngineRef.current || deepResearchEngine || DEEP_RESEARCH_ENGINES.TECHNICAL;
-        const activeTerm = extraOptions?.selectedTerm || (isObjectCall && customText.selectedTerm) || selectedTermRef.current || selectedTerm || 'Short Term';
+        const activeTerm = extraOptions?.selectedTerm || (isObjectCall && customText.selectedTerm) || selectedTermRef.current || null;
 
         if (!text && !activeAttachment && !currentMode) return;
 
-        let activeSelectedPair = selectedPair;
-        const isCurrentNoPair = isMarketOverviewOrNoPair(selectedPair);
-        const replyingToClarification = isLastMessageClarification(chatMessages);
-        const explicitTarget = detectExplicitTargetPair(text, ALL_PAIRS, replyingToClarification || isCurrentNoPair);
-        if (explicitTarget && explicitTarget !== selectedPair) {
-            activeSelectedPair = explicitTarget;
-            setSelectedPair(explicitTarget);
-        }
-
-        const isNoPair = isMarketOverviewOrNoPair(activeSelectedPair);
-        const cleanPair = isNoPair ? null : (normalizeSymbol(activeSelectedPair) || null);
-        const sym = cleanPair || 'the market';
+        setHighlightPairSelector(false);
+        const overridePair = (isObjectCall ? customText.pair : extraOptions?.pair) || null;
+        const activeSelectedPair = overridePair || selectedPairRef.current || selectedPair;
+        const isNoPair = isMarketOverviewOrNoPair(activeSelectedPair) || String(activeSelectedPair).toUpperCase() === 'ALL';
+        const cleanPair = isNoPair ? 'ALL' : (normalizeSymbol(activeSelectedPair) || 'ALL');
+        const sym = cleanPair === 'ALL' ? 'the market' : cleanPair;
 
         let userMsgText = text;
         if (!userMsgText) {
@@ -667,6 +679,18 @@ export function useCreateAiAssistantStore() {
         }
     }, [pendingDeleteItem, userId, currentConversationId, handleCreateNew]);
 
+    const handleSwitchPairAndResume = useCallback((targetPair) => {
+        if (!targetPair || pendingRequest || isProcessingQueueRef.current) return;
+        const cleanTarget = String(targetPair).trim().toUpperCase();
+        if (cleanTarget === 'ALL') {
+            setSelectedPairWithRef('Market Overview');
+        } else {
+            const match = ALL_PAIRS.find((p) => p.replace(/[^A-Z0-9]/g, '').toUpperCase() === cleanTarget.replace(/[^A-Z0-9]/g, ''));
+            setSelectedPairWithRef(match || targetPair);
+        }
+        handleSendChatMessage({ message: 'done', pair: cleanTarget === 'ALL' ? 'ALL' : cleanTarget });
+    }, [pendingRequest, setSelectedPairWithRef, handleSendChatMessage]);
+
     const handleRetryMessage = useCallback((retryPayload) => {
         if (!retryPayload) return;
         setChatMessages(prev => {
@@ -685,6 +709,7 @@ export function useCreateAiAssistantStore() {
                 deepResearchEngine: retryPayload.deepResearchEngine,
                 selectedTerm: retryPayload.selectedTerm,
                 timeframe: retryPayload.timeframe,
+                pair: retryPayload.selectedPair || retryPayload.cleanPair,
             }
         );
     }, [handleSendChatMessage]);
@@ -754,7 +779,11 @@ export function useCreateAiAssistantStore() {
         handleCreateNew,
         handleSelectChat,
         handleSendChatMessage,
+        handleSwitchPairAndResume,
         handleRetryMessage,
-        handleConfirmDelete
+        handleConfirmDelete,
+        highlightPairSelector,
+        setHighlightPairSelector,
+        hasUserPickedTimeframe
     };
 }

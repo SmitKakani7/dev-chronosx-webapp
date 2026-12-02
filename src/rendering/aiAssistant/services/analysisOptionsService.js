@@ -24,6 +24,13 @@ export async function fetchAnalysisOptions(forceRefresh = false) {
                     instruments: data.instruments,
                     analysis_periods: Array.isArray(data.analysis_periods) ? data.analysis_periods : FALLBACK_ANALYSIS_OPTIONS.analysis_periods,
                     timeframes: Array.isArray(data.timeframes) ? data.timeframes : FALLBACK_ANALYSIS_OPTIONS.timeframes,
+                    mtf_supported: data.mtf_supported ?? FALLBACK_ANALYSIS_OPTIONS.mtf_supported,
+                    mtf_limits: data.mtf_limits || FALLBACK_ANALYSIS_OPTIONS.mtf_limits,
+                    dynamic_mode: data.dynamic_mode ?? FALLBACK_ANALYSIS_OPTIONS.dynamic_mode,
+                    multi_horizon_supported: data.multi_horizon_supported ?? FALLBACK_ANALYSIS_OPTIONS.multi_horizon_supported,
+                    max_fundamental_horizons: data.max_fundamental_horizons ?? FALLBACK_ANALYSIS_OPTIONS.max_fundamental_horizons,
+                    role_assignment_modes: Array.isArray(data.role_assignment_modes) ? data.role_assignment_modes : FALLBACK_ANALYSIS_OPTIONS.role_assignment_modes,
+                    timeframe_role_vocabulary: Array.isArray(data.timeframe_role_vocabulary) ? data.timeframe_role_vocabulary : FALLBACK_ANALYSIS_OPTIONS.timeframe_role_vocabulary,
                     engines: data.engines || FALLBACK_ANALYSIS_OPTIONS.engines,
                 };
             } else {
