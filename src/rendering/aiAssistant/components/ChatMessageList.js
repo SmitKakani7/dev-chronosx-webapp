@@ -671,7 +671,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                         <ClarificationChipsView
                                                             msg={msg}
                                                             onSwitchPair={handleSwitchPairAndResume}
-                                                            onSendChipText={(val) => handleOptionClick(val)}
+                                                            onSendChipText={(val, extra) => handleOptionClick(val, false, undefined, extra)}
                                                             disabled={pendingRequest}
                                                         />
                                                     );

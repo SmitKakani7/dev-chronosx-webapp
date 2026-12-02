@@ -77,7 +77,7 @@ export default function ChatInputBar({
     const isFundamental = modes.includes('news') || modes.includes('fundamental');
 
     const showPairDropdown = true;
-    const showTimeframeDropdown = true;
+    const showTimeframeDropdown = false;
     const showTermSelector = false;
 
     const pairLabel = selectedPair || 'Gold';

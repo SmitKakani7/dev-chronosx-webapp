@@ -527,11 +527,11 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         setHistoryModalOpen(true);
     }, [userId, fetchChatHistory, setHistoryModalOpen]);
 
-    const handleOptionClick = useCallback((optionLabel, isDeep = false, analysisType = undefined) => {
+    const handleOptionClick = useCallback((optionLabel, isDeep = false, analysisType = undefined, extra = {}) => {
         if (pendingRequest) return;
         setChatInput(optionLabel);
         setTimeout(() => handleSendChatMessage(optionLabel, undefined, undefined, {
-            timeframe: hasUserPickedTimeframe ? selectedTimeframe : undefined,
+            timeframe: extra?.timeframe || (hasUserPickedTimeframe ? selectedTimeframe : undefined),
             isDeepAnalysis: isDeep,
             analysisType: analysisType || (isDeep ? 'deep' : undefined)
         }), 50);

@@ -213,24 +213,24 @@ export default function TechnicalGaugeMeter({
                                 const sigColor = palette[sig] || palette.NEUTRAL;
                                 return (
                                     <div key={idx} className={styles.indicatorRow}>
-                                        <div className={styles.indicatorInfo}>
-                                            <span className={styles.indicatorName}>{ind.name}</span>
-                                            {ind.value !== null && ind.value !== undefined && (
-                                                <span className={styles.indicatorVal}>
-                                                    {String(ind.value)}
-                                                </span>
-                                            )}
+                                        <div className={styles.indicatorHeaderRow}>
+                                            <span className={styles.indicatorName} title={ind.name}>{ind.name}</span>
+                                            <span
+                                                className={styles.indicatorSignalBadge}
+                                                style={{
+                                                    backgroundColor: `${sigColor}22`,
+                                                    color: sigColor,
+                                                    borderColor: `${sigColor}44`,
+                                                }}
+                                            >
+                                                {sig}
+                                            </span>
                                         </div>
-                                        <span
-                                            className={styles.indicatorSignalBadge}
-                                            style={{
-                                                backgroundColor: `${sigColor}22`,
-                                                color: sigColor,
-                                                borderColor: `${sigColor}44`,
-                                            }}
-                                        >
-                                            {sig}
-                                        </span>
+                                        {ind.value !== null && ind.value !== undefined && (
+                                            <div className={styles.indicatorVal}>
+                                                {String(ind.value)}
+                                            </div>
+                                        )}
                                     </div>
                                 );
                             })}

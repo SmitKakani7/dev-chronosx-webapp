@@ -11,9 +11,11 @@ export type DRInstrument =
   | "USD/CAD";
 
 export interface AnalysisOptionsResponse {
-  instruments: DRInstrument[];
+  instruments: SupportedInstrument[];
+  analysis_domains?: AnalysisDomain[];
   analysis_periods: Array<{ value: AnalysisPeriod; label: string }>;
   timeframes: DRTimeframe[];
+  default_timeframe?: string;
   engines: {
     fundamental: { requires: ["pair", "analysis_period"] };
     macro: { requires: ["pair", "analysis_period"]; supports_all_pairs: true };
@@ -90,6 +92,7 @@ export interface ChatResponsePayload {
         timeframe?: string;
         period?: string;
         pair?: string;
+        action?: "select_default" | "enable_mtf" | "open_custom_timeframe_selector" | string;
         is_default?: boolean;
         is_mtf?: boolean;
         is_custom_trigger?: boolean;

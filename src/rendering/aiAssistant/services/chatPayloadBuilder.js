@@ -98,9 +98,8 @@ export function buildChatRequestPayload(params) {
     }
 
     const shouldSendTimeframe = Boolean(timeframeTouched && timeframe);
-    const hasExplicitPeriod = Boolean((Array.isArray(analysisPeriods) && analysisPeriods.length > 0) || analysisPeriod);
 
-    // Optional horizon picked in UI
+    // Optional horizon picked in UI — OMIT completely unless explicitly chosen in clarification
     const horizonFields = {};
     if (Array.isArray(analysisPeriods) && analysisPeriods.length > 0) {
         horizonFields.analysis_periods = analysisPeriods.slice(0, 3).map(normalizeAnalysisPeriod);
@@ -108,8 +107,6 @@ export function buildChatRequestPayload(params) {
     } else if (analysisPeriod) {
         horizonFields.analysis_period = normalizeAnalysisPeriod(analysisPeriod);
         horizonFields.ui_period_explicit = true;
-    } else {
-        horizonFields.ui_period_explicit = false;
     }
 
     // Normal Chat Mode
@@ -117,8 +114,7 @@ export function buildChatRequestPayload(params) {
         return {
             ...basePayload,
             chat_mode: CHAT_MODES.NORMAL,
-            ui_timeframe_explicit: shouldSendTimeframe,
-            ...(shouldSendTimeframe ? { timeframe } : {}),
+            ...(shouldSendTimeframe ? { timeframe, ui_timeframe_explicit: true } : {}),
             ...horizonFields,
             ...(imageBase64 ? { image_base64: imageBase64 } : {}),
             ...(imageUrl ? { image_url: imageUrl } : {}),
@@ -131,8 +127,7 @@ export function buildChatRequestPayload(params) {
     return {
         ...basePayload,
         chat_mode: CHAT_MODES.DEEP_RESEARCH,
-        ui_timeframe_explicit: shouldSendTimeframe,
-        ...(shouldSendTimeframe ? { timeframe: normalizeDrTimeframe(timeframe) } : {}),
+        ...(shouldSendTimeframe ? { timeframe: normalizeDrTimeframe(timeframe), ui_timeframe_explicit: true } : {}),
         ...horizonFields,
     };
 }

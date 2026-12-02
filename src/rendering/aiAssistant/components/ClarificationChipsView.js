@@ -114,10 +114,12 @@ export default function ClarificationChipsView({
 
     const submitCustomTfs = () => {
         if (disabled || customSelectedTfs.length === 0) return;
+        const isSingleTf = customSelectedTfs.length === 1;
         const text = formatJoinedValues(customSelectedTfs);
+        const tfOverride = isSingleTf ? customSelectedTfs[0] : undefined;
         setCustomSelectedTfs([]);
         setShowCustomTfTray(false);
-        onSendChipText && onSendChipText(text);
+        onSendChipText && onSendChipText(text, tfOverride ? { timeframe: tfOverride } : undefined);
     };
 
     // 2. Backend-supplied localized options (covers analysis_domain, timeframe, mtf_timeframes, analysis_horizon, etc.)
@@ -146,7 +148,7 @@ export default function ClarificationChipsView({
                         const isSelected = selectedChips.includes(val);
                         const handleOptClick = () => {
                             if (disabled) return;
-                            if (opt.is_custom_trigger && clarMeta.supports_custom_timeframe) {
+                            if ((opt.is_custom_trigger || opt.action === 'open_custom_timeframe_selector') && clarMeta.supports_custom_timeframe) {
                                 setShowCustomTfTray((prev) => !prev);
                                 return;
                             }
