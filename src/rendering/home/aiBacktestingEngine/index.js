@@ -11,10 +11,10 @@ const LEFT_CARDS = [
       'Evaluate your trading strategies against years of tick-level historical market data across multiple timeframes, volatility regimes, and asset classes before risking live capital.',
   },
   {
-    id: 'risk-detection',
-    title: 'Risk Detection',
+    id: 'smart-optimization',
+    title: 'Smart Optimization',
     description:
-      'Automatically identify hidden drawdowns, over-leveraged exposure, correlation spikes, and tail-risk scenarios so you can harden your execution rules against sudden market shifts.',
+      'Discover data-backed opportunities to refine entry timing, stop-loss placement, and position sizing without overfitting, unlocking stronger risk-adjusted returns.',
   },
 ];
 
@@ -26,10 +26,10 @@ const RIGHT_CARDS = [
       'Analyze win rate, profit factor, Sharpe ratio, expectancy, and cumulative equity curves in granular detail to understand exactly where your edge performs best.',
   },
   {
-    id: 'smart-optimization',
-    title: 'Smart Optimization',
+    id: 'risk-detection',
+    title: 'Risk Detection',
     description:
-      'Discover data-backed opportunities to refine entry timing, stop-loss placement, and position sizing without overfitting, unlocking stronger risk-adjusted returns.',
+      'Automatically identify hidden drawdowns, over-leveraged exposure, correlation spikes, and tail-risk scenarios so you can harden your execution rules against sudden market shifts.',
   },
 ];
 
@@ -111,7 +111,7 @@ export default function AiBacktestingEngine() {
         <SectionHeader
           align="center"
           badge="NEURAL SIMULATION CORE"
-          title1="AI Backtesting"
+          title1="Backtesting"
           title2="Engine"
           description="Validate every strategy against historical market regimes with real-time risk, performance, and optimization telemetry."
         />
@@ -135,10 +135,9 @@ export default function AiBacktestingEngine() {
               </linearGradient>
 
               <linearGradient id="signalFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="rgba(24, 201, 139, 0)" />
-                <stop offset="45%" stopColor="#18c98b" />
-                <stop offset="85%" stopColor="#b6ffea" />
-                <stop offset="100%" stopColor="#ffffff" />
+                <stop offset="0%" stopColor="#18c98b" />
+                <stop offset="50%" stopColor="#ffffff" />
+                <stop offset="100%" stopColor="#18c98b" />
               </linearGradient>
             </defs>
 
@@ -264,7 +263,6 @@ export default function AiBacktestingEngine() {
             </div>
             <div className={styles.engineOuterFrame}>
               <div className={styles.engineCore}>
-                <span className={styles.engineAi}>AI</span>
                 <span className={styles.engineLabel}>
                   Backtesting
                   <br />

@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { useTheme } from '@/context/ThemeContext';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { navigateFeature } from '@/lib/authRedirect';
@@ -9,6 +10,8 @@ import SectionHeader from '@/components/sectionHeader';
 
 export default function Capabilities() {
   const { t } = useLanguage();
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
   const router = useRouter();
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
@@ -627,7 +630,7 @@ export default function Capabilities() {
                       <path
                         d="M 30 102 A 90 90 0 0 1 210 102"
                         fill="none"
-                        stroke="rgba(255, 255, 255, 0.14)"
+                        stroke={isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(255, 255, 255, 0.14)'}
                         strokeWidth="14"
                         strokeLinecap="butt"
                         strokeDasharray="67 4"
@@ -679,8 +682,8 @@ export default function Capabilities() {
                           <circle cx="0" cy="0" r="76" fill="transparent" />
                           <polygon
                             points="0,-74 -4,0 4,0"
-                            fill="#FFFFFF"
-                            filter="drop-shadow(0 0 6px rgba(255,255,255,0.8))"
+                            fill={isLight ? '#334155' : '#FFFFFF'}
+                            filter={isLight ? 'drop-shadow(0 0 4px rgba(15,23,42,0.25))' : 'drop-shadow(0 0 6px rgba(255,255,255,0.8))'}
                           />
                         </motion.g>
                       </g>
