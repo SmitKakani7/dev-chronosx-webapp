@@ -672,8 +672,8 @@ export default function Capabilities() {
                       {/* Needle pivoted at exact (120, 102) */}
                       <g transform="translate(120, 102)">
                         <motion.g
-                          initial={{ rotate: 0 }}
-                          animate={{ rotate: hoveredIndex === 4 ? 30 : 0 }}
+                          initial={{ rotate: -90 }}
+                          animate={{ rotate: hoveredIndex === 4 ? 30 : -90 }}
                           transition={{ duration: 0.75, type: 'spring', stiffness: 110, damping: 14 }}
                         >
                           <circle cx="0" cy="0" r="76" fill="transparent" />

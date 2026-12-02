@@ -25,6 +25,7 @@ export default function Header() {
     const pathname = usePathname();
     const hasPlansPermission = useTabPermission('Subscription Plans');
     const [scrolled, setScrolled] = useState(false);
+    const [hidden, setHidden] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [activeDropdown, setActiveDropdown] = useState(null);
     const [openMobileDropdown, setOpenMobileDropdown] = useState(null);
@@ -50,6 +51,8 @@ export default function Header() {
     useEffect(() => {
         let ticking = false;
         let isScrolledState = false;
+        let isHiddenState = false;
+        let lastScrollY = window.scrollY;
 
         const handleScroll = () => {
             if (ticking) return;
@@ -57,11 +60,29 @@ export default function Header() {
 
             requestAnimationFrame(() => {
                 ticking = false;
-                const isPastThreshold = window.scrollY > 20;
+                const currentScrollY = Math.max(0, window.scrollY);
+                const isPastThreshold = currentScrollY > 20;
+
                 if (isPastThreshold !== isScrolledState) {
                     isScrolledState = isPastThreshold;
                     setScrolled(isPastThreshold);
                 }
+
+                let nextHidden = isHiddenState;
+                if (currentScrollY <= 20) {
+                    nextHidden = false;
+                } else if (currentScrollY > lastScrollY) {
+                    nextHidden = true;
+                } else if (currentScrollY < lastScrollY) {
+                    nextHidden = false;
+                }
+
+                if (nextHidden !== isHiddenState) {
+                    isHiddenState = nextHidden;
+                    setHidden(nextHidden);
+                }
+
+                lastScrollY = currentScrollY;
             });
         };
 
@@ -395,7 +416,7 @@ export default function Header() {
     };
 
     return (
-        <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ''}`}>
+        <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ''} ${hidden && !mobileMenuOpen ? styles.headerHidden : ''}`}>
             <div className='container'>
                 <div className={`${styles.headerAlignment} ${scrolled ? styles.alignmentScrolled : ''}`}>
                     {/* Brand Logo */}
