@@ -183,41 +183,41 @@ export default function AiBacktestingEngine() {
                   <path
                     d={trace.d}
                     className={styles.pipeAura}
-                    stroke="rgba(24, 201, 139, 0.16)"
-                    strokeWidth="20"
+                    stroke="rgba(24, 201, 139, 0.34)"
+                    strokeWidth="22"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  {/* Dark 3D glass outer body */}
+                  {/* Translucent emerald-glass outer body */}
                   <path
                     d={trace.d}
                     className={styles.pipeBody}
-                    stroke="rgba(6, 18, 15, 0.92)"
-                    strokeWidth="14"
+                    stroke="rgba(12, 46, 38, 0.85)"
+                    strokeWidth="15"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  {/* Glass bevel rim */}
+                  {/* Bright glass bevel rim */}
                   <path
                     d={trace.d}
-                    stroke="rgba(24, 201, 139, 0.22)"
-                    strokeWidth="12"
+                    stroke="rgba(24, 201, 139, 0.48)"
+                    strokeWidth="12.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  {/* Subtle inner glass highlight */}
+                  {/* Luminous inner glass highlight */}
                   <path
                     d={trace.d}
-                    stroke="rgba(182, 255, 234, 0.1)"
-                    strokeWidth="7"
+                    stroke="rgba(182, 255, 234, 0.28)"
+                    strokeWidth="7.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  {/* Inner teal core */}
+                  {/* Bright inner teal core */}
                   <path
                     d={trace.d}
-                    stroke="rgba(24, 201, 139, 0.36)"
-                    strokeWidth="3.5"
+                    stroke="rgba(24, 201, 139, 0.65)"
+                    strokeWidth="3.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
@@ -227,7 +227,7 @@ export default function AiBacktestingEngine() {
                     pathLength="100"
                     className={styles.cardSignal}
                     stroke="url(#signalFlowGrad)"
-                    strokeWidth="4.2"
+                    strokeWidth="4.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     style={{ animationDuration: trace.dur, animationDelay: trace.delay }}

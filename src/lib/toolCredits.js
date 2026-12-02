@@ -7,33 +7,27 @@ import { supabase } from '@/lib/supabaseClient';
 const ROUTE_CREDIT_CONFIG = [
     {
         routes: ['/chart-scanner', '/ai-chart-scanner'],
-        settingKey: 'chart_scanner_credits',
-        defaultCredits: 5,
+        settingKey: 'analysis_credits',
     },
     {
         routes: ['/risk-management'],
-        settingKey: 'risk_management_credits',
-        defaultCredits: 10,
+        settingKey: 'risk_managment_credit',
     },
     {
         routes: ['/market-assistant', '/ai-market-assistant'],
-        settingKey: 'market_assistant_credits',
-        defaultCredits: 2,
+        settingKey: 'chat_credits',
     },
     {
         routes: ['/ai-bot-builder', '/bot-builder', '/strategy-studio', '/ai-strategy-studio'],
-        settingKey: 'ai_bot_builder_credits',
-        defaultCredits: 10,
+        settingKey: 'bot_builder_strategy_credits',
     },
     {
         routes: ['/manual-bot-builder', '/custom-bot-builder', '/ai-trading-bot-builder'],
-        settingKey: 'custom_bot_builder_credits',
-        defaultCredits: 10,
+        settingKey: 'bot_builder_strategy_credits',
     },
     {
         routes: ['/backtest', '/backtesting'],
         settingKey: 'backtest_credits',
-        defaultCredits: 5,
     },
 ];
 
@@ -98,5 +92,5 @@ export async function getToolCreditCost(pathname) {
     if (settingsMap.has(config.settingKey)) {
         return settingsMap.get(config.settingKey);
     }
-    return config.defaultCredits;
+    return null;
 }
