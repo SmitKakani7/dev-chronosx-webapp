@@ -129,6 +129,23 @@ export default function Header() {
             )
         },
         {
+            label: t('header.products.riskManagement.title', 'AI Risk Management'),
+            desc: t('header.products.riskManagement.desc', 'Institutional position sizing, Wilder ATR buffers & Gemini AI pre-trade audit'),
+            href: '/ai-risk-management',
+            badge: t('header.products.riskManagement.badge', 'NEW'),
+            icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="12" y1="3" x2="12" y2="21" />
+                    <path d="M5 21h14" />
+                    <path d="M3 7l5 3-5 3" />
+                    <path d="M21 7l-5 3 5 3" />
+                    <line x1="3" y1="7" x2="21" y2="7" />
+                    <path d="M3 10a5 5 0 0 0 5 5" />
+                    <path d="M21 10a5 5 0 0 1-5 5" />
+                </svg>
+            )
+        },
+        {
             label: t('header.products.strategyHub.title', 'AI Strategy Core'),
             desc: t('header.products.strategyHub.desc', 'Algorithmic backtesting, quantitative playbooks & strategy signals'),
             href: '/ai-strategy-core',

@@ -607,15 +607,15 @@
     }
 
     &.closeBtnOnLight {
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        color: #0F172A !important;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        color: #0F172A;
 
         &:hover {
-            background: rgba(0, 0, 0, 0.06) !important;
-            color: #000000 !important;
-            border: none !important;
+            background: rgba(0, 0, 0, 0.06);
+            color: #000000;
+            border: none;
         }
     }
 
@@ -641,15 +641,15 @@
         }
 
         &.closeBtnOnLight {
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            color: #0F172A !important;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            color: #0F172A;
 
             &:hover {
-                background: rgba(0, 0, 0, 0.06) !important;
-                color: #000000 !important;
-                border: none !important;
+                background: rgba(0, 0, 0, 0.06);
+                color: #000000;
+                border: none;
             }
         }
     }

@@ -1521,15 +1521,15 @@
     },
     "capabilities": {
       "badge": "平台核心功能",
-      "title1": "四大工具 ·",
+      "title1": "六大工具。",
       "title2": "一个智能驾驶舱",
-      "description": "四大集成 AI 模块，统一高效工作流。实时扫描高确定性形态，咨询 AI 交易顾问，部署验证策略并在实盘前模拟回测。",
+      "description": "六大集成 AI 模块，统一工作流。扫描高胜率机会、实时咨询 AI 顾问、构建自动化交易机器人、管理交易前风险并模拟策略表现。",
       "card1Title": "AI 图表扫描仪",
       "card1Desc": "实时市场智能筛选、多周期技术形态识别及神经 OCR 图表视觉。",
       "card2Title": "AI 市场助手",
       "card2Desc": "随时提问、验证交易方案，获取机构级实时深度市场洞察。",
-      "card3Title": "AI 交易信号",
-      "card3Desc": "执行实时市场智能情报，自动化运行经过验证的策略手册。",
+      "card3Title": "AI 机器人构建器",
+      "card3Desc": "使用自然语言或自定义规则设计、回测并部署自动化交易机器人。",
       "card4Title": "AI 历史交易复盘",
       "card4Desc": "在投入资金前审计胜率、盈亏比及最大资金回撤曲线。",
       "liveConviction": "实时信号确定度",
@@ -1538,7 +1538,9 @@
       "equityCurve": "资金曲线 · 示意图",
       "win": "胜率",
       "maxDd": "最大回撤",
-      "trades": "交易数"
+      "trades": "交易数",
+      "card5Title": "风险管理",
+      "card5Desc": "精确到经纪商步长的仓位计算、14周期 Wilder ATR 缓冲及 Gemini AI 交易前风控验证。"
     },
     "howItWorks": {
       "badge": "MT5 顶级经纪商集成",

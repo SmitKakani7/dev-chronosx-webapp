@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import NextScreenshotTimer from '../NextScreenshotTimer';
+import { getToolCreditCost } from '@/lib/toolCredits';
 import {
     LiveIcon,
     MonitorOffIcon,
@@ -25,6 +26,16 @@ export default function TradeSnapScannerPanel({
     renderVideoPlaceholder,
     t
 }) {
+    const [creditCost, setCreditCost] = useState(null);
+
+    useEffect(() => {
+        let active = true;
+        getToolCreditCost('/chart-scanner').then((cost) => {
+            if (active) setCreditCost(cost);
+        });
+        return () => { active = false; };
+    }, []);
+
     return (
         <div className={styles.panel}>
             <div className={styles.panelHeader}>
@@ -41,7 +52,13 @@ export default function TradeSnapScannerPanel({
                         </>
                     )}
                 </h3>
-                {isSharing && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginLeft: 'auto' }}>
+                    {creditCost > 0 && (
+                        <span style={{ fontSize: '12px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 10px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
+                            {creditCost} Credits / Usage
+                        </span>
+                    )}
+                    {isSharing && (
                     <div className={styles.autoCapture}>
                         <label htmlFor="auto-capture-single">{t('tradeSnap.autoCapture', 'Auto Capture')}</label>
                         <select
@@ -56,7 +73,8 @@ export default function TradeSnapScannerPanel({
                             ))}
                         </select>
                     </div>
-                )}
+                    )}
+                </div>
             </div>
             <div className={styles.videoFrame}>
                 {isSharing && stream ? (

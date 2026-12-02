@@ -263,7 +263,7 @@
 .showcaseCard {
     background:
         radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
-        #121514 !important;
+        #121514;
     border: none;
     border-radius: 20px;
     padding: 24px 26px;
@@ -315,7 +315,7 @@
 }
 
 .showcaseTitle {
-    color: #f1f5f9 !important;
+    color: #f1f5f9;
     font-size: 21px;
     font-weight: 800;
     margin: 0;
@@ -324,7 +324,7 @@
 }
 
 .showcaseSubtitle {
-    color: #94a3b8 !important;
+    color: #94a3b8;
     font-size: 13px;
     line-height: 1.5;
     margin: 0;
@@ -339,10 +339,10 @@
 }
 
 .guidelinesLinkBtn {
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    color: #ffffff !important;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #ffffff;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -354,14 +354,14 @@
 
     svg {
         transition: transform 0.2s ease;
-        stroke: #ffffff !important;
+        stroke: #ffffff;
     }
 
     &:hover {
-        color: #18C98B !important;
+        color: #18C98B;
 
         svg {
-            stroke: #18C98B !important;
+            stroke: #18C98B;
             transform: translateX(4px);
         }
     }
@@ -522,43 +522,43 @@
     .instructionsCard {
         background:
             radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 80%),
-            #ffffff !important;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+            #ffffff;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
     }
 
     /* Video showcase card in light mode */
     .showcaseCard {
         background:
             radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 80%),
-            #ffffff !important;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
-        border: none !important;
+            #ffffff;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        border: none;
 
         .showcaseTitle {
-            color: #0f172a !important;
+            color: #0f172a;
         }
 
         .showcaseSubtitle {
-            color: #475569 !important;
+            color: #475569;
         }
 
         .showcaseCandlestickBg {
-            opacity: 0.22 !important;
+            opacity: 0.22;
             mix-blend-mode: multiply;
         }
 
         .guidelinesLinkBtn {
-            color: #0f172a !important;
+            color: #0f172a;
 
             svg {
-                stroke: #0f172a !important;
+                stroke: #0f172a;
             }
 
             &:hover {
-                color: #059669 !important;
+                color: #059669;
 
                 svg {
-                    stroke: #059669 !important;
+                    stroke: #059669;
                     transform: translateX(4px);
                 }
             }
@@ -574,15 +574,15 @@
     }
 
     .backBtn {
-        background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        color: #0f172a !important;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #0f172a;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 
         &:hover {
-            background: rgba(24, 201, 139, 0.1) !important;
-            border-color: #18C98B !important;
-            color: #059669 !important;
+            background: rgba(24, 201, 139, 0.1);
+            border-color: #18C98B;
+            color: #059669;
         }
     }
 
@@ -593,9 +593,9 @@
 
     .videoCornerBox,
     .videoBoxInner {
-        background: #000000 !important;
-        border: none !important;
-        box-shadow: none !important;
+        background: #000000;
+        border: none;
+        box-shadow: none;
     }
 
     .instructionsHeader {

@@ -1520,15 +1520,15 @@
     },
     "capabilities": {
       "badge": "MGA KAKAYAHAN NG PLATFORMA",
-      "title1": "Apat na Tool.",
+      "title1": "Anim na Tool.",
       "title2": "Isang Matalinong Cockpit.",
-      "description": "Apat na pinagsamang AI module sa isang maayos na workflow. Mag-scan ng high-conviction setups, kumonsulta sa AI advisor, at mag-simulate bago maglagay ng kapital.",
+      "description": "Anim na pinagsamang AI module. Isang pinag-isang workflow. Mag-scan ng mga high-conviction setup, kumonsulta sa real-time AI advisor, gumawa ng automated bot, pamahalaan ang pre-trade risk, at i-simulate ang performance.",
       "card1Title": "SCANNER NG TSART NG AI",
       "card1Desc": "Agarang pagsusuri ng merkado, pagtukoy sa teknikal na pattern, at paningin ng AI tsart.",
       "card2Title": "KATULONG SA MERKADO NG AI",
       "card2Desc": "Magtanong, patunayan ang mga setup ng kalakalan, at tumanggap ng real-time na impormasyon mula sa mga institusyon.",
-      "card3Title": "SINYAL SA PAG-TRADE NG AI",
-      "card3Desc": "Magsagawa ng live market intelligence at i-automate ang mga napatunayang playbook ng estratehiya.",
+      "card3Title": "AI BOT BUILDER",
+      "card3Desc": "Magdisenyo, mag-backtest, at mag-deploy ng mga automated trading bot gamit ang natural na wika o custom na panuntunan.",
       "card4Title": "ANALYZER NG NAKARAANG TRADE NG AI",
       "card4Desc": "Mag-audit ng win rate, profit factor, at drawdown bago maglagay ng totoong pondo.",
       "liveConviction": "LIVE CONVICTION",
@@ -1537,7 +1537,9 @@
       "equityCurve": "KURBA NG EQUITY · ILUSTRASYON",
       "win": "PANALO",
       "maxDd": "MAX DD",
-      "trades": "MGA TRADE"
+      "trades": "MGA TRADE",
+      "card5Title": "RISK MANAGEMENT",
+      "card5Desc": "Broker-floored lot sizing, 14-period Wilder ATR buffers, at Gemini AI pre-trade verification."
     },
     "howItWorks": {
       "badge": "INTEGRASYON SA MT5 BROKER",

@@ -5,6 +5,7 @@ import commonStyles from '../riskManagement.module.scss';
 import styles from './riskInputForm.module.scss';
 import InstrumentSelectDropdown from './InstrumentSelectDropdown';
 import HistoryButton from '@/components/historyButton';
+import { getToolCreditCost } from '@/lib/toolCredits';
 
 export default function RiskInputForm({
     instruments = [],
@@ -18,6 +19,15 @@ export default function RiskInputForm({
     onToggleHistory,
     onValuesChange,
 }) {
+    const [creditCost, setCreditCost] = useState(null);
+
+    useEffect(() => {
+        let active = true;
+        getToolCreditCost('/risk-management').then((cost) => {
+            if (active) setCreditCost(cost);
+        });
+        return () => { active = false; };
+    }, []);
     const [direction, setDirection] = useState('BUY');
     const [accountBalance, setAccountBalance] = useState(10000);
     const [riskPercent, setRiskPercent] = useState(1.0);
@@ -305,7 +315,7 @@ export default function RiskInputForm({
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                             </svg>
-                            Run AI Risk Audit
+                            Run AI Risk Audit{creditCost > 0 ? ` (${creditCost} Credits)` : ''}
                         </>
                     )}
                 </button>

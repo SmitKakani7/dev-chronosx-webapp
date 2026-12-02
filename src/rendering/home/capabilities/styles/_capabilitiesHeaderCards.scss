@@ -314,7 +314,7 @@
   /* 2x2 Grid Container with gaps between individual card boxes */
   .cockpitContainer {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 22px;
     background: transparent;
     border: none;
@@ -364,29 +364,30 @@
       opacity: 0.5;
     }
 
-    /* 2-Part Internal Split */
+    /* 2-Part Internal Split -> Vertical Stack: Title/01 -> Animation -> Description */
     .cardTwoPartSplit {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 22px;
-      align-items: stretch;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
       width: 100%;
       height: 100%;
-
-      @include respond-to("md") {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
     }
 
     .cardLeftData {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+      display: contents;
+    }
+
+    .cardHeaderMeta {
+      order: 1;
+    }
+
+    .cardFooter {
+      order: 3;
+      margin-top: auto;
     }
 
     .cardRightAnim {
+      order: 2;
       display: flex;
       flex-direction: column;
       justify-content: center;

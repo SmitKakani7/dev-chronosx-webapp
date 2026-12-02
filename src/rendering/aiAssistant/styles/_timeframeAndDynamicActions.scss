@@ -435,16 +435,16 @@
     .inputArea {
         width: 100%;
         box-sizing: border-box;
-        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
-        border-radius: 16px !important;
-        background: rgba(10, 14, 20, 0.8) !important;
-        backdrop-filter: blur(20px) !important;
-        -webkit-backdrop-filter: blur(20px) !important;
-        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        background: rgba(10, 14, 20, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
         &:focus-within {
-            border-color: rgba(24, 201, 139, 0.5) !important;
-            box-shadow: 0 20px 54px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(24, 201, 139, 0.35) !important;
+            border-color: rgba(24, 201, 139, 0.5);
+            box-shadow: 0 20px 54px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(24, 201, 139, 0.35);
         }
 
         [data-theme='light'] &,
@@ -452,13 +452,13 @@
         :global([data-theme='light']) &,
         :global(.isLight) &,
         :global(.light) & {
-            background: rgba(255, 255, 255, 0.92) !important;
-            border-color: #E2E8F0 !important;
-            box-shadow: 0 10px 32px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04) !important;
+            background: rgba(255, 255, 255, 0.92);
+            border-color: #E2E8F0;
+            box-shadow: 0 10px 32px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
 
             &:focus-within {
-                border-color: #10B981 !important;
-                box-shadow: 0 14px 40px rgba(16, 185, 129, 0.15), 0 0 0 1px #10B981 !important;
+                border-color: #10B981;
+                box-shadow: 0 14px 40px rgba(16, 185, 129, 0.15), 0 0 0 1px #10B981;
             }
         }
     }
@@ -474,49 +474,49 @@
     .welcomeGlobeWrapper { margin: 0 auto 8px; }
     .welcomeGlobeGlow { width: 150px; height: 150px; filter: blur(24px); }
     .welcomeGlobeImage { width: 140px; height: 140px; }
-    .welcomeTitle { font-size: 24px !important; margin: 0 0 6px !important; line-height: 1.22 !important; }
-    .welcomeSubtitle { font-size: 12.5px !important; line-height: 1.4 !important; margin: 0 auto 10px !important; max-width: 320px !important; }
+    .welcomeTitle { font-size: 24px; margin: 0 0 6px; line-height: 1.22; }
+    .welcomeSubtitle { font-size: 12.5px; line-height: 1.4; margin: 0 auto 10px; max-width: 320px; }
 
     .welcomeInputWrapper {
-        width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; margin: 8px auto 10px !important;
-        .inputArea { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+        width: 100%; max-width: 100%; box-sizing: border-box; margin: 8px auto 10px;
+        .inputArea { width: 100%; max-width: 100%; box-sizing: border-box; }
     }
 
     .cardsVerticalStack,
     .welcomeActionCards {
-        width: 100% !important; max-width: 380px !important; box-sizing: border-box !important; margin: 0 auto !important; gap: 8px !important;
+        width: 100%; max-width: 380px; box-sizing: border-box; margin: 0 auto; gap: 8px;
 
         .welcomeActionCard {
-            width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;
-            padding: 8px 12px !important; gap: 12px !important; border-radius: 10px !important;
-            background: linear-gradient(145deg, rgba(12, 24, 20, 0.7) 0%, rgba(6, 14, 18, 0.8) 100%) !important;
-            border: 1px solid rgba(0, 255, 163, 0.25) !important;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+            width: 100%; max-width: 100%; box-sizing: border-box;
+            padding: 8px 12px; gap: 12px; border-radius: 10px;
+            background: linear-gradient(145deg, rgba(12, 24, 20, 0.7) 0%, rgba(6, 14, 18, 0.8) 100%);
+            border: 1px solid rgba(0, 255, 163, 0.25);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 
             &:hover {
-                background: linear-gradient(145deg, rgba(16, 34, 28, 0.85) 0%, rgba(10, 20, 26, 0.9) 100%) !important;
-                border-color: rgba(0, 255, 163, 0.55) !important;
-                box-shadow: 0 6px 18px rgba(0, 255, 163, 0.16) !important;
+                background: linear-gradient(145deg, rgba(16, 34, 28, 0.85) 0%, rgba(10, 20, 26, 0.9) 100%);
+                border-color: rgba(0, 255, 163, 0.55);
+                box-shadow: 0 6px 18px rgba(0, 255, 163, 0.16);
             }
 
             .cardIconWrapper {
-                width: 28px !important; height: 28px !important; color: #00FFA3 !important;
-                svg { width: 20px !important; height: 20px !important; color: #00FFA3 !important; }
+                width: 28px; height: 28px; color: #00FFA3;
+                svg { width: 20px; height: 20px; color: #00FFA3; }
             }
 
-            .cardMainTitle { font-size: 13.5px !important; font-weight: 600 !important; color: #F1F5F9 !important; }
-            .cardSubTitle { font-size: 11.5px !important; color: #94A3B8 !important; }
-            .cardArrow { color: #00FFA3 !important; }
+            .cardMainTitle { font-size: 13.5px; font-weight: 600; color: #F1F5F9; }
+            .cardSubTitle { font-size: 11.5px; color: #94A3B8; }
+            .cardArrow { color: #00FFA3; }
 
             [data-theme='light'] &, :global(html.light) &, :global([data-theme='light']) &, :global(.isLight) &, :global(.light) &, .isLight & {
-                background: #FFFFFF !important;
-                border: 1px solid rgba(16, 185, 129, 0.28) !important;
-                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(16, 185, 129, 0.05) !important;
-                &:hover { background: #F0FDF4 !important; border-color: #10B981 !important; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14) !important; }
-                .cardIconWrapper { color: #059669 !important; svg { color: #059669 !important; } }
-                .cardMainTitle { color: #0F172A !important; }
-                .cardSubTitle { color: #64748B !important; }
-                .cardArrow { color: #059669 !important; }
+                background: #FFFFFF;
+                border: 1px solid rgba(16, 185, 129, 0.28);
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(16, 185, 129, 0.05);
+                &:hover { background: #F0FDF4; border-color: #10B981; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14); }
+                .cardIconWrapper { color: #059669; svg { color: #059669; } }
+                .cardMainTitle { color: #0F172A; }
+                .cardSubTitle { color: #64748B; }
+                .cardArrow { color: #059669; }
             }
         }
     }
@@ -532,13 +532,13 @@
     container-name: welcome;
 
     .welcomeInputWrapper {
-        width: 100% !important; max-width: 860px !important; box-sizing: border-box !important; margin: 8px auto 10px !important;
-        .inputArea { width: 100% !important; max-width: 860px !important; box-sizing: border-box !important; }
+        width: 100%; max-width: 860px; box-sizing: border-box; margin: 8px auto 10px;
+        .inputArea { width: 100%; max-width: 860px; box-sizing: border-box; }
     }
 
     .cardsHorizontalGrid,
     .welcomeActionCards {
-        width: 100% !important; max-width: 860px !important; box-sizing: border-box !important; margin: 0 auto !important;
+        width: 100%; max-width: 860px; box-sizing: border-box; margin: 0 auto;
     }
 
     .welcomeTitle {

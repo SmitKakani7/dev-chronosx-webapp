@@ -8,6 +8,7 @@ import {
     ArrowUpIcon
 } from './StudioIcons';
 import { useSpeechToText } from '@/hooks/useSpeechToText';
+import { getToolCreditCost } from '@/lib/toolCredits';
 
 export default function StudioComposerCard({
     isExploreMode = false,
@@ -28,6 +29,15 @@ export default function StudioComposerCard({
     const textareaRef = useRef(null);
     const baseInputRef = useRef('');
     const [isExpanded, setIsExpanded] = useState(() => Boolean(input && input.trim()));
+    const [creditCost, setCreditCost] = useState(null);
+
+    useEffect(() => {
+        let active = true;
+        getToolCreditCost('/ai-bot-builder').then((cost) => {
+            if (active) setCreditCost(cost);
+        });
+        return () => { active = false; };
+    }, []);
 
     const hasText = Boolean(input && input.trim());
 
@@ -316,7 +326,12 @@ export default function StudioComposerCard({
                             </svg>
                         </span>
 
-                        {/* Stop Listening Square Icon */}
+                    {creditCost > 0 && (
+                        <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap', marginRight: '6px' }}>
+                            {creditCost} Credits / Usage
+                        </span>
+                    )}
+                    {/* Stop Listening Square Icon */}
                         <span
                             className={`${styles.iconLayer} ${isListening ? styles.layerVisible : styles.layerHiddenStop}`}
                             aria-hidden={!isListening}

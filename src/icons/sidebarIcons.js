@@ -50,8 +50,13 @@ export const CalendarIcon = () => (
 
 export const CreditShieldIcon = () => (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <path d="M12 8v5M12 16h.01" />
+        <line x1="12" y1="3" x2="12" y2="21" />
+        <path d="M5 21h14" />
+        <path d="M3 7l5 3-5 3" />
+        <path d="M21 7l-5 3 5 3" />
+        <line x1="3" y1="7" x2="21" y2="7" />
+        <path d="M3 10a5 5 0 0 0 5 5" />
+        <path d="M21 10a5 5 0 0 1-5 5" />
     </svg>
 );
 

@@ -1520,15 +1520,15 @@
     },
     "capabilities": {
       "badge": "CAPACIDADES DE LA PLATAFORMA",
-      "title1": "Cuatro Herramientas.",
+      "title1": "Seis Herramientas.",
       "title2": "Una Cabina Inteligente.",
-      "description": "Cuatro módulos de IA integrados en un flujo unificado. Escanea configuraciones de alta convicción, consulta a tu asesor de IA y simula el rendimiento antes de arriesgar capital.",
+      "description": "Seis módulos de IA integrados. Un flujo de trabajo unificado. Escanea configuraciones de alta convicción, consulta a tu asesor de IA en tiempo real, crea bots automatizados, gestiona el riesgo previo a la operación y simula el rendimiento.",
       "card1Title": "ESCÁNER DE GRÁFICOS IA",
       "card1Desc": "Detección de patrones técnicos multitemporales y visión neuronal OCR de gráficos.",
       "card2Title": "ASISTENTE DE MERCADO IA",
       "card2Desc": "Haz preguntas, valida configuraciones y recibe análisis institucionales en tiempo real.",
-      "card3Title": "SEÑALES DE TRADING IA",
-      "card3Desc": "Ejecuta inteligencia de mercado en vivo y automatiza estrategias probadas.",
+      "card3Title": "CREADOR DE BOTS IA",
+      "card3Desc": "Diseña, prueba y despliega bots de trading automatizados usando lenguaje natural o reglas personalizadas.",
       "card4Title": "ANALIZADOR DE TRADES PASADOS IA",
       "card4Desc": "Audita tasas de acierto, factor de ganancia y curvas de reducción máxima.",
       "liveConviction": "CONVICCIÓN EN VIVO",
@@ -1537,7 +1537,9 @@
       "equityCurve": "CURVA DE CAPITAL · ILUSTRATIVA",
       "win": "ACIERTO",
       "maxDd": "MÁX DD",
-      "trades": "TRADES"
+      "trades": "TRADES",
+      "card5Title": "GESTIÓN DE RIESGOS",
+      "card5Desc": "Cálculo de lotes ajustado al bróker, buffers ATR de Wilder de 14 períodos y verificación previa con Gemini IA."
     },
     "howItWorks": {
       "badge": "INTEGRACIÓN CON BROKERS MT5",

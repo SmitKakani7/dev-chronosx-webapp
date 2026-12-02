@@ -25,14 +25,14 @@
     .chatSingleBody {
         .chatCard {
             background: transparent;
-            border: none !important;
+            border: none;
             border-radius: 0;
             overflow: hidden;
-            box-shadow: none !important;
+            box-shadow: none;
 
             .chatHeader {
-                background: transparent !important;
-                border-bottom: none !important;
+                background: transparent;
+                border-bottom: none;
 
                 .avatar {
                     background: rgba(16, 185, 129, 0.12);
@@ -64,54 +64,54 @@
                 }
 
                 .chartHeaderBtn {
-                    background: transparent !important;
-                    border: none !important;
-                    box-shadow: none !important;
+                    background: transparent;
+                    border: none;
+                    box-shadow: none;
 
                     .chartPillSwitch {
-                        border: none !important;
-                        box-shadow: none !important;
+                        border: none;
+                        box-shadow: none;
 
                         &.chartPillSwitchOn {
-                            background: rgba(24, 201, 139, 0.12) !important;
-                            border: none !important;
-                            box-shadow: none !important;
+                            background: rgba(24, 201, 139, 0.12);
+                            border: none;
+                            box-shadow: none;
 
                             .chartPillLabel {
-                                color: #047857 !important;
-                                text-shadow: none !important;
+                                color: #047857;
+                                text-shadow: none;
                             }
 
                             .chartPillThumb {
-                                background: #10B981 !important;
-                                border: none !important;
-                                box-shadow: 0 1px 4px rgba(16, 185, 129, 0.4) !important;
+                                background: #10B981;
+                                border: none;
+                                box-shadow: 0 1px 4px rgba(16, 185, 129, 0.4);
 
                                 .thumbChartIcon {
-                                    color: #FFFFFF !important;
-                                    stroke: #FFFFFF !important;
+                                    color: #FFFFFF;
+                                    stroke: #FFFFFF;
                                 }
                             }
                         }
 
                         &.chartPillSwitchOff {
-                            background: #F1F5F9 !important;
-                            border: none !important;
-                            box-shadow: none !important;
+                            background: #F1F5F9;
+                            border: none;
+                            box-shadow: none;
 
                             .chartPillLabel {
-                                color: #64748B !important;
-                                text-shadow: none !important;
+                                color: #64748B;
+                                text-shadow: none;
                             }
 
                             .chartPillThumb {
-                                background: #FFFFFF !important;
-                                border: none !important;
-                                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+                                background: #FFFFFF;
+                                border: none;
+                                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 
                                 .thumbChartIcon {
-                                    color: #334155 !important;
-                                    stroke: #334155 !important;
+                                    color: #334155;
+                                    stroke: #334155;
                                 }
                             }
                         }
@@ -119,18 +119,18 @@
                 }
 
                 .historyHeaderBtn {
-                    background: rgba(24, 201, 139, 0.12) !important;
-                    color: #047857 !important;
-                    border: none !important;
+                    background: rgba(24, 201, 139, 0.12);
+                    color: #047857;
+                    border: none;
 
                     &:hover {
-                        background: rgba(24, 201, 139, 0.22) !important;
-                        color: #065f46 !important;
-                        border: none !important;
+                        background: rgba(24, 201, 139, 0.22);
+                        color: #065f46;
+                        border: none;
                     }
 
                     svg {
-                        color: #047857 !important;
+                        color: #047857;
                     }
                 }
             }

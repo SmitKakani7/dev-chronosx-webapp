@@ -3,8 +3,8 @@
 .scoreCard {
     background:
         radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
-        #121514 !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        #121514;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 20px;
     padding: 18px 20px;
     box-sizing: border-box;
@@ -199,8 +199,8 @@
 :global(html.light),
 :global([data-theme='light']) {
     .scoreCard {
-        background: #ffffff !important;
-        border-color: #e2e8f0 !important;
+        background: #ffffff;
+        border-color: #e2e8f0;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 

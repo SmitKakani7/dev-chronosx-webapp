@@ -36,6 +36,7 @@ const ROUTE_TITLE_MAP = {
   '/trade-audit': 'nav.tradeAudit|AI Past Trade Analyzer',
   '/ai-trade-audit': 'nav.tradeAudit|AI Past Trade Analyzer',
   '/trade-advisor': 'nav.tradeAudit|AI Past Trade Analyzer',
+  '/risk-management': 'nav.riskManagement|Risk Management',
   '/my-bots': 'nav.myBots|My Bots',
   '/ai-bot-builder': 'nav.aiBotBuilder|AI Bot Builder',
   '/manual-bot-builder': 'nav.customBotBuilder|Custom Bot Builder',

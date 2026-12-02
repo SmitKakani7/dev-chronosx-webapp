@@ -3,8 +3,8 @@
 .volatilityCard {
     background:
         radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
-        #121514 !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        #121514;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 20px;
     padding: 16px 20px;
     box-sizing: border-box;
@@ -226,8 +226,8 @@
 :global(html.light),
 :global([data-theme='light']) {
     .volatilityCard {
-        background: #ffffff !important;
-        border: 1px solid #e2e8f0 !important;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
     }
 
@@ -240,9 +240,9 @@
     }
 
     .yourSlPill {
-        background: #f0fdf4 !important;
-        border-color: rgba(24, 201, 139, 0.4) !important;
-        color: #15803d !important;
+        background: #f0fdf4;
+        border-color: rgba(24, 201, 139, 0.4);
+        color: #15803d;
     }
 
     .metricsRow {
@@ -251,7 +251,7 @@
 
     .metricCenter strong,
     .metricRight strong {
-        color: #0f172a !important;
+        color: #0f172a;
     }
 
     .sliderThumb {
@@ -259,25 +259,25 @@
     }
 
     .suggestedBanner {
-        background: #f8fafc !important;
-        border-color: #e2e8f0 !important;
-        border-left: 3.5px solid #18C98B !important;
+        background: #f8fafc;
+        border-color: #e2e8f0;
+        border-left: 3.5px solid #18C98B;
     }
 
     .suggestedTitle {
-        color: #0f172a !important;
+        color: #0f172a;
     }
 
     .bufferNote {
-        color: #475569 !important;
+        color: #475569;
     }
 
     .bannerDivider {
-        color: #cbd5e1 !important;
+        color: #cbd5e1;
     }
 
     .lightbulbWrap {
-        background: #f0fdf4 !important;
-        border-color: rgba(24, 201, 139, 0.3) !important;
+        background: #f0fdf4;
+        border-color: rgba(24, 201, 139, 0.3);
     }
 }

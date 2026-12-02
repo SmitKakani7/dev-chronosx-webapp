@@ -762,23 +762,23 @@
     :global(html.light) &,
     :global(html[data-theme='light']) &,
     :global(.light) & {
-        background: #ecfdf5 !important;
-        border: 1px solid #059669 !important;
-        color: #047857 !important;
+        background: #ecfdf5;
+        border: 1px solid #059669;
+        color: #047857;
 
         span, svg {
-            color: #047857 !important;
-            stroke: #047857 !important;
+            color: #047857;
+            stroke: #047857;
         }
 
         &:hover {
-            background: #059669 !important;
-            border-color: #047857 !important;
-            color: #ffffff !important;
+            background: #059669;
+            border-color: #047857;
+            color: #ffffff;
 
             span, svg {
-                color: #ffffff !important;
-                stroke: #ffffff !important;
+                color: #ffffff;
+                stroke: #ffffff;
             }
         }
     }

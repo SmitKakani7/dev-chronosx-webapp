@@ -20,9 +20,9 @@ export default function Capabilities() {
         <SectionHeader
           align="split"
           badge={t('homeSections.capabilities.badge', 'PLATFORM CAPABILITIES')}
-          title1={t('homeSections.capabilities.title1', 'Four Tools.')}
+          title1={t('homeSections.capabilities.title1', 'Six Tools.')}
           title2={t('homeSections.capabilities.title2', 'One Intelligent Cockpit.')}
-          description={t('homeSections.capabilities.description', 'Four integrated AI modules. One unified workflow. Scan high-conviction setups, consult your real-time AI advisor, deploy verified strategies, and simulate performance before putting capital at risk.')}
+          description={t('homeSections.capabilities.description', 'Six integrated AI modules. One unified workflow. Scan high-conviction setups, consult your real-time AI advisor, build automated bots, manage pre-trade risk, and simulate performance.')}
         />
 
         {/* Connected Cockpit Grid Container */}
@@ -292,10 +292,151 @@ export default function Capabilities() {
             </div>
           </div>
 
-          {/* Card 3: STRATEGY HUB */}
+          {/* Card 3: AI BOT BUILDER */}
           <div
             className={`${styles.cockpitCard} ${hoveredIndex === 2 ? styles.cardActive : ''} ${hoveredIndex !== null && hoveredIndex !== 2 ? styles.cardDimmed : ''}`}
             onMouseEnter={() => setHoveredIndex(2)}
+            onMouseLeave={() => setHoveredIndex(null)}
+            onClick={() => router.push('/ai-trading-bot-builder')}
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                router.push('/ai-trading-bot-builder');
+              }
+            }}
+          >
+            <div className={styles.cardTwoPartSplit}>
+              <div className={styles.cardLeftData}>
+                <div className={styles.cardHeaderMeta}>
+                  <div className={styles.topRowHeader}>
+                    <div className={styles.capLabelRow}>
+                      <span className={styles.watermarkNum}>03</span>
+                    </div>
+                  </div>
+                  <h3>{t('homeSections.capabilities.card5Title', 'AI BOT BUILDER')}</h3>
+                </div>
+
+                <div className={styles.cardFooter}>
+                  <p className={styles.cardDesc}>
+                    {t('homeSections.capabilities.card5Desc', 'Design, backtest, and deploy automated trading bots using natural language or custom rules.')}
+                  </p>
+                </div>
+              </div>
+
+              <div className={styles.cardRightAnim}>
+                <div className={`${styles.widgetBox} ${hoveredIndex === 2 ? styles.widgetActive : ''}`}>
+                  <div className={styles.widgetTopRow}>
+                    <span className={styles.equityLabel}>BOT LOGIC · AUTOMATED</span>
+                    <span className={styles.sampleBadge}>ACTIVE</span>
+                  </div>
+
+                  <div className={styles.equityArea}>
+                    <svg viewBox="0 0 240 110" className={styles.equitySvg}>
+                      <defs>
+                        <linearGradient id="botZigZagGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stopColor="#18c98b" stopOpacity="0.32" />
+                          <stop offset="100%" stopColor="#18c98b" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
+                      {hoveredIndex === 2 ? (
+                        <g>
+                          <motion.path
+                            d="M 15 90 L 45 68 L 72 80 L 105 55 L 135 66 L 168 38 L 198 46 L 228 16 L 228 102 L 15 102 Z"
+                            fill="url(#botZigZagGrad)"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.6 }}
+                          />
+                          <motion.path
+                            d="M 15 90 L 45 68 L 72 80 L 105 55 L 135 66 L 168 38 L 198 46 L 228 16"
+                            fill="none"
+                            stroke="#18c98b"
+                            strokeWidth="2.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            initial={{ pathLength: 0 }}
+                            animate={{ pathLength: 1 }}
+                            transition={{ duration: 0.85, ease: 'easeOut' }}
+                            filter="drop-shadow(0 0 8px rgba(24, 201, 139, 0.9))"
+                          />
+                          {[
+                            [15, 90, 0.05],
+                            [45, 68, 0.16],
+                            [72, 80, 0.27],
+                            [105, 55, 0.38],
+                            [135, 66, 0.49],
+                            [168, 38, 0.60],
+                            [198, 46, 0.71],
+                            [228, 16, 0.82],
+                          ].map(([cx, cy, delay], i) => (
+                            <motion.circle
+                              key={i}
+                              cx={cx}
+                              cy={cy}
+                              r={i === 7 ? 4.5 : 3.4}
+                              fill={i === 7 ? '#FFFFFF' : '#18c98b'}
+                              initial={{ scale: 0, opacity: 0 }}
+                              animate={{ scale: 1, opacity: 1 }}
+                              transition={{ duration: 0.25, delay }}
+                              filter="drop-shadow(0 0 6px #6EE7B7)"
+                            />
+                          ))}
+                        </g>
+                      ) : (
+                        <g>
+                          <path
+                            d="M 15 90 L 45 68 L 72 80 L 105 55 L 135 66 L 168 38 L 198 46 L 228 16"
+                            fill="none"
+                            stroke="rgba(255, 255, 255, 0.2)"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          {[
+                            [15, 90],
+                            [45, 68],
+                            [72, 80],
+                            [105, 55],
+                            [135, 66],
+                            [168, 38],
+                            [198, 46],
+                            [228, 16],
+                          ].map(([cx, cy], i) => (
+                            <circle key={i} cx={cx} cy={cy} r="2.5" fill="rgba(255, 255, 255, 0.35)" />
+                          ))}
+                        </g>
+                      )}
+                    </svg>
+
+                    <motion.div
+                      className={styles.statBoxesRow}
+                      animate={hoveredIndex === 2 ? { y: [6, 0], opacity: 1 } : { opacity: 0.7 }}
+                      transition={{ duration: 0.35, delay: 0.2 }}
+                    >
+                      <div className={`${styles.statPill} ${hoveredIndex === 2 ? styles.statPillActive : ''}`}>
+                        <span className={styles.statTitle}>WIN</span>
+                        <span className={styles.statNum}>68%</span>
+                      </div>
+                      <div className={`${styles.statPill} ${hoveredIndex === 2 ? styles.statPillActive : ''}`}>
+                        <span className={styles.statTitle}>PF</span>
+                        <span className={styles.statNum}>2.14</span>
+                      </div>
+                      <div className={`${styles.statPill} ${hoveredIndex === 2 ? styles.statPillActive : ''}`}>
+                        <span className={styles.statTitle}>MODE</span>
+                        <span className={styles.statNum}>24/7</span>
+                      </div>
+                    </motion.div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 4: STRATEGY HUB */}
+          <div
+            className={`${styles.cockpitCard} ${hoveredIndex === 3 ? styles.cardActive : ''} ${hoveredIndex !== null && hoveredIndex !== 3 ? styles.cardDimmed : ''}`}
+            onMouseEnter={() => setHoveredIndex(3)}
             onMouseLeave={() => setHoveredIndex(null)}
             onClick={() => router.push('/ai-trading-signal')}
             tabIndex={0}
@@ -312,7 +453,7 @@ export default function Capabilities() {
                 <div className={styles.cardHeaderMeta}>
                   <div className={styles.topRowHeader}>
                     <div className={styles.capLabelRow}>
-                      <span className={styles.watermarkNum}>03</span>
+                      <span className={styles.watermarkNum}>04</span>
                     </div>
                   </div>
                   <h3>{t('homeSections.capabilities.card3Title', 'AI TRADING SIGNAL')}</h3>
@@ -327,10 +468,10 @@ export default function Capabilities() {
 
               {/* Right Side: Interactive Animation Box */}
               <div className={styles.cardRightAnim}>
-                <div className={`${styles.widgetBox} ${hoveredIndex === 2 ? styles.widgetActive : ''}`}>
+                <div className={`${styles.widgetBox} ${hoveredIndex === 3 ? styles.widgetActive : ''}`}>
                   <div className={styles.widgetTopRow}>
                     <span className={styles.resLabel}>{t('homeSections.capabilities.resistanceBreak', 'RESISTANCE BREAK')}</span>
-                    <span className={`${styles.momText} ${hoveredIndex === 2 ? styles.momActive : ''}`}>MOM 0.86</span>
+                    <span className={`${styles.momText} ${hoveredIndex === 3 ? styles.momActive : ''}`}>MOM 0.86</span>
                   </div>
 
                   <div className={styles.breakoutArea}>
@@ -347,7 +488,7 @@ export default function Capabilities() {
 
                       <line x1="6" y1="74" x2="234" y2="74" stroke="rgba(24, 201, 139, 0.45)" strokeDasharray="4 4" strokeWidth="1.2" />
 
-                      {hoveredIndex === 2 ? (
+                      {hoveredIndex === 3 ? (
                         <g>
                           <motion.path
                             d="M 12 110 L 68 102 L 120 74 Q 165 70 215 28 L 215 125 L 12 125 Z"
@@ -417,8 +558,8 @@ export default function Capabilities() {
                     </svg>
 
                     <motion.div
-                      className={`${styles.breakoutToast} ${hoveredIndex === 2 ? styles.toastActive : ''}`}
-                      animate={hoveredIndex === 2 ? { y: [8, 0], opacity: 1 } : { opacity: 0.6 }}
+                      className={`${styles.breakoutToast} ${hoveredIndex === 3 ? styles.toastActive : ''}`}
+                      animate={hoveredIndex === 3 ? { y: [8, 0], opacity: 1 } : { opacity: 0.6 }}
                       transition={{ duration: 0.35, delay: 0.2 }}
                     >
                       <span className={styles.arrowIcon}>↗</span>
@@ -432,10 +573,129 @@ export default function Capabilities() {
             </div>
           </div>
 
-          {/* Card 4: AI TRADE AUDIT */}
+          {/* Card 5: RISK MANAGEMENT */}
           <div
-            className={`${styles.cockpitCard} ${hoveredIndex === 3 ? styles.cardActive : ''} ${hoveredIndex !== null && hoveredIndex !== 3 ? styles.cardDimmed : ''}`}
-            onMouseEnter={() => setHoveredIndex(3)}
+            className={`${styles.cockpitCard} ${hoveredIndex === 4 ? styles.cardActive : ''} ${hoveredIndex !== null && hoveredIndex !== 4 ? styles.cardDimmed : ''}`}
+            onMouseEnter={() => setHoveredIndex(4)}
+            onMouseLeave={() => setHoveredIndex(null)}
+            onClick={() => router.push('/ai-risk-management')}
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                router.push('/ai-risk-management');
+              }
+            }}
+          >
+            <div className={styles.cardTwoPartSplit}>
+              <div className={styles.cardLeftData}>
+                <div className={styles.cardHeaderMeta}>
+                  <div className={styles.topRowHeader}>
+                    <div className={styles.capLabelRow}>
+                      <span className={styles.watermarkNum}>05</span>
+                    </div>
+                  </div>
+                  <h3>{t('homeSections.capabilities.card6Title', 'RISK MANAGEMENT')}</h3>
+                </div>
+
+                <div className={styles.cardFooter}>
+                  <p className={styles.cardDesc}>
+                    {t('homeSections.capabilities.card6Desc', 'Broker-floored lot sizing, 14-period Wilder ATR buffers, and Gemini AI pre-trade verification.')}
+                  </p>
+                </div>
+              </div>
+
+              <div className={styles.cardRightAnim}>
+                <div className={`${styles.widgetBox} ${hoveredIndex === 4 ? styles.widgetActive : ''}`}>
+                  <div className={styles.widgetTopRow}>
+                    <span className={styles.equityLabel}>PRE-TRADE AUDIT · 14-ATR</span>
+                    <span className={styles.sampleBadge}>SCORE 86</span>
+                  </div>
+
+                  <div className={styles.equityArea} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <svg viewBox="0 0 240 130" className={styles.equitySvg} style={{ width: '100%', height: '100%' }}>
+                      <defs>
+                        <linearGradient id="riskGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#18c98b" />
+                          <stop offset="40%" stopColor="#facc15" />
+                          <stop offset="72%" stopColor="#f97316" />
+                          <stop offset="100%" stopColor="#ef4444" />
+                        </linearGradient>
+                      </defs>
+
+                      {/* Grey Background Track */}
+                      <path
+                        d="M 30 102 A 90 90 0 0 1 210 102"
+                        fill="none"
+                        stroke="rgba(255, 255, 255, 0.14)"
+                        strokeWidth="14"
+                        strokeLinecap="butt"
+                        strokeDasharray="67 4"
+                      />
+
+                      {/* Colored Arc: 0 when idle (all grey), fills up to needle on hover */}
+                      <motion.path
+                        d="M 30 102 A 90 90 0 0 1 210 102"
+                        fill="none"
+                        stroke="url(#riskGaugeGrad)"
+                        strokeWidth="14"
+                        strokeLinecap="butt"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: hoveredIndex === 4 ? 0.67 : 0 }}
+                        transition={{ duration: 0.75, ease: 'easeOut' }}
+                      />
+
+                      {/* Segment divider ticks */}
+                      {[45, 90, 135].map((deg) => {
+                        const rad = (deg * Math.PI) / 180;
+                        const x1 = 120 - Math.cos(rad) * 82;
+                        const y1 = 102 - Math.sin(rad) * 82;
+                        const x2 = 120 - Math.cos(rad) * 98;
+                        const y2 = 102 - Math.sin(rad) * 98;
+                        return (
+                          <line
+                            key={deg}
+                            x1={x1}
+                            y1={y1}
+                            x2={x2}
+                            y2={y2}
+                            stroke="#060d0a"
+                            strokeWidth="3.5"
+                          />
+                        );
+                      })}
+
+                      {/* Low / High labels */}
+                      <text x="16" y="122" fill="#18c98b" fontSize="9.5" fontWeight="700">LOW</text>
+                      <text x="196" y="122" fill="#ef4444" fontSize="9.5" fontWeight="700">HIGH</text>
+
+                      {/* Needle pivoted at exact (120, 102) */}
+                      <g transform="translate(120, 102)">
+                        <motion.g
+                          initial={{ rotate: 0 }}
+                          animate={{ rotate: hoveredIndex === 4 ? 30 : 0 }}
+                          transition={{ duration: 0.75, type: 'spring', stiffness: 110, damping: 14 }}
+                        >
+                          <circle cx="0" cy="0" r="76" fill="transparent" />
+                          <polygon
+                            points="0,-74 -4,0 4,0"
+                            fill="#FFFFFF"
+                            filter="drop-shadow(0 0 6px rgba(255,255,255,0.8))"
+                          />
+                        </motion.g>
+                      </g>
+                      <circle cx="120" cy="102" r="8" fill="#0f1f19" stroke="#18c98b" strokeWidth="2.5" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 6: AI TRADE AUDIT */}
+          <div
+            className={`${styles.cockpitCard} ${hoveredIndex === 5 ? styles.cardActive : ''} ${hoveredIndex !== null && hoveredIndex !== 5 ? styles.cardDimmed : ''}`}
+            onMouseEnter={() => setHoveredIndex(5)}
             onMouseLeave={() => setHoveredIndex(null)}
             onClick={() => router.push('/ai-trade-advisor')}
             tabIndex={0}
@@ -452,7 +712,7 @@ export default function Capabilities() {
                 <div className={styles.cardHeaderMeta}>
                   <div className={styles.topRowHeader}>
                     <div className={styles.capLabelRow}>
-                      <span className={styles.watermarkNum}>04</span>
+                      <span className={styles.watermarkNum}>06</span>
                     </div>
                   </div>
                   <h3>{t('homeSections.capabilities.card4Title', 'AI PAST TRADE ANALYZER')}</h3>
@@ -467,7 +727,7 @@ export default function Capabilities() {
 
               {/* Right Side: Interactive Animation Box */}
               <div className={styles.cardRightAnim}>
-                <div className={`${styles.widgetBox} ${hoveredIndex === 3 ? styles.widgetActive : ''}`}>
+                <div className={`${styles.widgetBox} ${hoveredIndex === 5 ? styles.widgetActive : ''}`}>
                   <div className={styles.widgetTopRow}>
                     <span className={styles.equityLabel}>{t('homeSections.capabilities.equityCurve', 'EQUITY CURVE · ILLUSTRATIVE')}</span>
                     <span className={styles.sampleBadge}>SAMPLE</span>
@@ -483,7 +743,7 @@ export default function Capabilities() {
                         </linearGradient>
                       </defs>
 
-                      {hoveredIndex === 3 ? (
+                      {hoveredIndex === 5 ? (
                         <g>
                           <motion.path
                             d="M 10 95 Q 50 86 90 76 T 150 48 T 205 32 T 232 20 L 232 108 L 10 108 Z"
@@ -532,18 +792,18 @@ export default function Capabilities() {
 
                     <motion.div
                       className={styles.statBoxesRow}
-                      animate={hoveredIndex === 3 ? { y: [6, 0], opacity: 1 } : { opacity: 0.7 }}
+                      animate={hoveredIndex === 5 ? { y: [6, 0], opacity: 1 } : { opacity: 0.7 }}
                       transition={{ duration: 0.35, delay: 0.2 }}
                     >
-                      <div className={`${styles.statPill} ${hoveredIndex === 3 ? styles.statPillActive : ''}`}>
+                      <div className={`${styles.statPill} ${hoveredIndex === 5 ? styles.statPillActive : ''}`}>
                         <span className={styles.statTitle}>{t('homeSections.capabilities.win', 'WIN')}</span>
                         <span className={styles.statNum}>64%</span>
                       </div>
-                      <div className={`${styles.statPill} ${hoveredIndex === 3 ? styles.statPillActive : ''}`}>
+                      <div className={`${styles.statPill} ${hoveredIndex === 5 ? styles.statPillActive : ''}`}>
                         <span className={styles.statTitle}>{t('homeSections.capabilities.maxDd', 'MAX DD')}</span>
                         <span className={styles.statNum}>-8.2%</span>
                       </div>
-                      <div className={`${styles.statPill} ${hoveredIndex === 3 ? styles.statPillActive : ''}`}>
+                      <div className={`${styles.statPill} ${hoveredIndex === 5 ? styles.statPillActive : ''}`}>
                         <span className={styles.statTitle}>{t('homeSections.capabilities.trades', 'TRADES')}</span>
                         <span className={styles.statNum}>124</span>
                       </div>

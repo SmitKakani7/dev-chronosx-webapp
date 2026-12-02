@@ -1520,15 +1520,15 @@
     },
     "capabilities": {
       "badge": "KAPABILITAS PLATFORM",
-      "title1": "Empat Alat.",
+      "title1": "Enam Alat.",
       "title2": "Satu Kokpit Pintar.",
-      "description": "Empat modul AI terintegrasi dalam satu alur kerja terpadu. Pindai pengaturan probabilitas tinggi, konsultasikan dengan penasihat AI, dan simulasikan kinerja sebelum mengambil risiko modal.",
+      "description": "Enam modul AI terintegrasi. Satu alur kerja terpadu. Pindai peluang berkeyakinan tinggi, konsultasikan dengan penasihat AI real-time, bangun bot otomatis, kelola risiko pra-trading, dan simulasikan performa.",
       "card1Title": "PEMINDAI GRAFIK AI",
       "card1Desc": "Penyaringan pasar instan, deteksi pola teknis, dan penglihatan grafik AI.",
       "card2Title": "ASISTEN PASAR AI",
       "card2Desc": "Ajukan pertanyaan, validasi pengaturan perdagangan, dan dapatkan wawasan institusional real-time.",
-      "card3Title": "SINYAL TRADING AI",
-      "card3Desc": "Eksekusi intelijen pasar langsung dan otomatisasi strategi yang telah terbukti.",
+      "card3Title": "PEMBUAT BOT AI",
+      "card3Desc": "Rancang, uji ulang, dan jalankan bot trading otomatis menggunakan bahasa alami atau aturan kustom.",
       "card4Title": "ANALISIS TRADING LALU AI",
       "card4Desc": "Audit tingkat kemenangan, faktor keuntungan, dan drawdown maksimum sebelum mengambil risiko modal.",
       "liveConviction": "KEYAKINAN LANGSUNG",
@@ -1537,7 +1537,9 @@
       "equityCurve": "KURVA EKUITAS · ILUSTRATIF",
       "win": "MENANG",
       "maxDd": "MAKS DD",
-      "trades": "TRADING"
+      "trades": "TRADING",
+      "card5Title": "MANAJEMEN RISIKO",
+      "card5Desc": "Ukuran lot presisi broker, buffer Wilder ATR 14-periode, dan verifikasi pra-trading Gemini AI."
     },
     "howItWorks": {
       "badge": "INTEGRASI BROKER MT5",

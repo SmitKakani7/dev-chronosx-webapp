@@ -15,6 +15,7 @@ import StepExitRules from './components/StepExitRules';
 import StepRisk from './components/StepRisk';
 import StepReview from './components/StepReview';
 import StepFooterNav from './components/StepFooterNav';
+import { getToolCreditCost } from '@/lib/toolCredits';
 import { validateEntryCondition, INDICATOR_DEFINITIONS } from './constants';
 import { fetchIndicatorsFromSupabase } from '@/lib/indicatorsData';
 import { botBuilderApi, normalizeSymbol, normalizeTimeframe, resolveCanonicalEntryConditions, sanitizeAndSyncUserStrategy } from '@/lib/botBuilderApi';
@@ -488,6 +489,24 @@ export default function CustomBotBuilderView() {
                 isDeploying={isDeploying}
                 isNextDisabled={!isCurrentStepValid}
             />
+            <CustomBotCreditNote />
         </div>
+    );
+}
+
+function CustomBotCreditNote() {
+    const [creditCost, setCreditCost] = React.useState(null);
+    React.useEffect(() => {
+        let active = true;
+        getToolCreditCost('/manual-bot-builder').then((cost) => {
+            if (active) setCreditCost(cost);
+        });
+        return () => { active = false; };
+    }, []);
+    if (!creditCost || creditCost <= 0) return null;
+    return (
+        <p style={{ marginTop: '12px', textAlign: 'center', fontSize: '12.5px', color: '#94A3B8' }}>
+            Note: {creditCost} Credits / Usage
+        </p>
     );
 }

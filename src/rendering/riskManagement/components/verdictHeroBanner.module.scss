@@ -291,9 +291,9 @@
 :global([data-theme='light']) .heroCard {
     background:
         radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 80%),
-        #ffffff !important;
-    border: none !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+        #ffffff;
+    border: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 
     .title {
         color: #0f172a;
@@ -313,7 +313,7 @@
     }
 
     .unlitSpoke {
-        stroke: rgba(0, 0, 0, 0.08) !important;
+        stroke: rgba(0, 0, 0, 0.08);
     }
 
     .advisoryHeader {
