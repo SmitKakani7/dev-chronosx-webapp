@@ -234,6 +234,11 @@ export default function StudioComposerCard({
                         <div className={styles.tzModelBadge}>
                             <SparklesMiniIcon size={12} color="currentColor" />
                             <span>ChronosX AI</span>
+                            {creditCost > 0 && (
+                                <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap', marginLeft: '8px' }}>
+                                    {creditCost} Credits / Usage
+                                </span>
+                            )}
                         </div>
 
                         {onNewChat && (
@@ -326,11 +331,6 @@ export default function StudioComposerCard({
                             </svg>
                         </span>
 
-                    {creditCost > 0 && (
-                        <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap', marginRight: '6px' }}>
-                            {creditCost} Credits / Usage
-                        </span>
-                    )}
                     {/* Stop Listening Square Icon */}
                         <span
                             className={`${styles.iconLayer} ${isListening ? styles.layerVisible : styles.layerHiddenStop}`}

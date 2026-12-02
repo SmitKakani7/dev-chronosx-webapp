@@ -507,6 +507,10 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                 return;
             }
 
+            if (typeof window !== 'undefined') {
+                window.dispatchEvent(new Event('user:updated'));
+            }
+
             const trips = parseRoundTrips(resData, cap, qty);
             const execParams = {
                 symbol: sym,
