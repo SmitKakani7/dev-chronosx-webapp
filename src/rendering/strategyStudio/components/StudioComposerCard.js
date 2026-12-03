@@ -9,6 +9,23 @@ import {
 } from './StudioIcons';
 import { useSpeechToText } from '@/hooks/useSpeechToText';
 import { getToolCreditCost } from '@/lib/toolCredits';
+import { useLanguage } from '@/context/LanguageContext';
+
+const SPEECH_LANG_MAP = {
+    en: 'en-US',
+    ar: 'ar-SA',
+    ary: 'ar-MA',
+    es: 'es-ES',
+    ru: 'ru-RU',
+    zh: 'zh-CN',
+    vi: 'vi-VN',
+    id: 'id-ID',
+    fil: 'fil-PH',
+    hi: 'hi-IN',
+    gu: 'gu-IN',
+    hinglish: 'en-IN',
+    gujlish: 'en-IN',
+};
 
 export default function StudioComposerCard({
     isExploreMode = false,
@@ -23,8 +40,11 @@ export default function StudioComposerCard({
     activeSuggestionIndex = 0,
     setActiveSuggestionIndex,
     onKeyDown,
-    t
+    t,
+    chatLanguageCode,
 }) {
+    const { language = 'en' } = useLanguage();
+    const speechLang = SPEECH_LANG_MAP[chatLanguageCode] || SPEECH_LANG_MAP[language] || 'en-US';
     const containerRef = useRef(null);
     const textareaRef = useRef(null);
     const baseInputRef = useRef('');
@@ -42,6 +62,7 @@ export default function StudioComposerCard({
     const hasText = Boolean(input && input.trim());
 
     const { isListening, toggleListening, stopListening } = useSpeechToText({
+        lang: speechLang,
         onStart: () => {
             setIsExpanded(true);
             baseInputRef.current = input ? `${input.trim()} ` : '';
@@ -197,7 +218,7 @@ export default function StudioComposerCard({
                         e.stopPropagation();
                         handleExpand();
                     }}
-                    aria-label="Open prompt input"
+                    aria-label={t ? t('strategyStudio.openPromptInput', 'Open prompt input') : 'Open prompt input'}
                     tabIndex={isExpanded ? -1 : 0}
                 >
                     <div className={styles.collapsedContent}>
@@ -236,7 +257,7 @@ export default function StudioComposerCard({
                             <span>ChronosX AI</span>
                             {creditCost > 0 && (
                                 <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap', marginLeft: '8px' }}>
-                                    {creditCost} Credits / Usage
+                                    {creditCost} {t ? t('strategyStudio.creditsUsage', 'Credits / Usage') : 'Credits / Usage'}
                                 </span>
                             )}
                         </div>
@@ -298,15 +319,15 @@ export default function StudioComposerCard({
                         isListening
                             ? (t ? t('aiAssistant.stopListening', 'Stop Voice Input') : 'Stop Voice Input')
                             : hasText
-                                ? 'Send prompt'
+                                ? (t ? t('strategyStudio.sendPrompt', 'Send prompt') : 'Send prompt')
                                 : (t ? t('aiAssistant.voiceInput', 'Voice Input') : 'Voice Input')
                     }
                     title={
                         isListening
-                            ? 'Listening... Click to stop'
+                            ? (t ? t('strategyStudio.listeningClickToStop', 'Listening... Click to stop') : 'Listening... Click to stop')
                             : hasText
-                                ? 'Send Message'
-                                : 'Click to speak'
+                                ? (t ? t('strategyStudio.sendMessage', 'Send Message') : 'Send Message')
+                                : (t ? t('strategyStudio.clickToSpeak', 'Click to speak') : 'Click to speak')
                     }
                 >
                     <span className={styles.iconStack}>

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
+import { useLanguage } from '@/context/LanguageContext';
 import { interactiveCopilotApi, getInteractiveApiBase, categorizeChatError } from '../utils/strategyApi';
 import { parseButtonsFromText } from '../utils/chatUiHelpers';
 import { tryParseBacktestStats, formatBacktestStatsToReadable, normalizeBacktestResult } from '../utils/chatTextFormatter';
@@ -10,6 +11,7 @@ const generateSessionId = () =>
     'sess_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
 export default function useStrategyCopilot() {
+    const { language = 'en' } = useLanguage();
     const [sessionId, setSessionId] = useState(generateSessionId);
     const [metadata, setMetadata] = useState(null);
     const [indIndex, setIndIndex] = useState({});
@@ -86,6 +88,7 @@ export default function useStrategyCopilot() {
             try {
                 const { ok, status, body } = await interactiveCopilotApi.chat({
                     session_id: sid,
+                    language: payload?.language || language,
                     ...payload,
                 });
 
@@ -113,7 +116,9 @@ export default function useStrategyCopilot() {
                 // Merge body and body.data to ensure cta_buttons / options are never missed
                 const combinedData = {
                     ...(typeof body === 'object' ? body : {}),
-                    ...(typeof body?.data === 'object' ? body.data : {})
+                    ...(typeof body?.data === 'object' ? body.data : {}),
+                    language: body?.data?.language || body?.language || undefined,
+                    language_code: body?.data?.language_code || body?.language_code || undefined,
                 };
 
                 let buttons =
@@ -155,7 +160,7 @@ export default function useStrategyCopilot() {
                 ]);
             }
         },
-        [busy, sessionId, applyResponse]
+        [busy, sessionId, language, applyResponse]
     );
 
     // Retry a failed message seamlessly
@@ -452,6 +457,7 @@ export default function useStrategyCopilot() {
                             cta_buttons: Array.isArray(rawButtons) ? rawButtons : [],
                             options: Array.isArray(rawButtons) ? rawButtons : [],
                             buttons: Array.isArray(rawButtons) ? rawButtons : [],
+                            language_code: sData.language_code || body.language_code || undefined,
                             fromHistory: true,
                         };
                     });

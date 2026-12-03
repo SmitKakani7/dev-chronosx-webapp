@@ -2,6 +2,7 @@
 
 import React, { useMemo } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 import {
     CpuChipIcon,
     EditPencilIcon,
@@ -51,7 +52,8 @@ export default function StrategySpecCard({
     busy = false,
     isFormOpen = false,
 }) {
-    const title = strategy?.strategy_name || summary?.title || 'Configured Strategy';
+    const { t, isRTL = false } = useLanguage();
+    const title = strategy?.strategy_name || summary?.title || t('strategyStudio.configuredStrategy', 'Configured Strategy');
     const symbol = (Array.isArray(strategy?.stock_name) ? strategy.stock_name[0] : strategy?.stock_name) || summary?.market?.pair || 'XAUUSD';
     const timeframe = strategy?.interval || strategy?.timeframe || summary?.market?.timeframe || '15min';
     const capital = strategy?.inital_capital || strategy?.capital || 10000;
@@ -78,13 +80,13 @@ export default function StrategySpecCard({
 
     // Direction label
     const directionLabel = useMemo(() => {
-        if (strategy?.entry_type === 1) return 'Long Only';
-        if (strategy?.entry_type === 2) return 'Short Only';
-        return 'Long & Short';
-    }, [strategy?.entry_type]);
+        if (strategy?.entry_type === 0) return t('strategyStudio.longOnly', 'Long Only');
+        if (strategy?.entry_type === 1) return t('strategyStudio.shortOnly', 'Short Only');
+        return t('strategyStudio.longAndShort', 'Long & Short');
+    }, [strategy?.entry_type, t]);
 
     return (
-        <div className={styles.strategySpecCard}>
+        <div className={styles.strategySpecCard} dir={isRTL ? 'rtl' : undefined}>
             {/* Header: Title, Metadata, and Primary Action Buttons */}
             <div className={styles.strategySpecHeader}>
                 <div className={styles.strategySpecHeaderLeft}>
@@ -100,7 +102,7 @@ export default function StrategySpecCard({
                             <span>•</span>
                             <span className={styles.strategySpecReadyBadge}>
                                 <span className={styles.strategySpecPulseDot} />
-                                Ready to Run
+                                {t('strategyStudio.readyToRun', 'Ready to Run')}
                             </span>
                         </div>
                     </div>
@@ -112,10 +114,10 @@ export default function StrategySpecCard({
                         className={styles.btnGhostAction}
                         style={{ padding: '7px 14px', fontSize: '12.5px' }}
                         onClick={() => onOpenModifyForm?.()}
-                        title="Open strategy modification side-by-side with chat"
+                        title={t('strategyStudio.modifyStrategyTitle', 'Open strategy modification side-by-side with chat')}
                     >
                         <EditPencilIcon size={14} color="currentColor" />
-                        <span>{isFormOpen ? 'Modify Strategy (Active)' : 'Modify Strategy'}</span>
+                        <span>{isFormOpen ? t('strategyStudio.modifyStrategyActive', 'Modify Strategy (Active)') : t('strategyStudio.modifyStrategy', 'Modify Strategy')}</span>
                     </button>
 
                     <button
@@ -126,7 +128,7 @@ export default function StrategySpecCard({
                         disabled={busy}
                     >
                         <RocketRunIcon size={14} color="currentColor" />
-                        <span>Run Backtest</span>
+                        <span>{t('strategyStudio.runBacktest', 'Run Backtest')}</span>
                     </button>
                 </div>
             </div>
@@ -136,33 +138,33 @@ export default function StrategySpecCard({
                 {/* 1. Target Market */}
                 <div className={styles.specMetricCard}>
                     <div className={styles.specMetricTop}>
-                        <span className={styles.specMetricLabel}>Target Market</span>
+                        <span className={styles.specMetricLabel}>{t('strategyStudio.targetMarket', 'Target Market')}</span>
                         <CpuChipIcon size={13} color="#18c98b" />
                     </div>
                     <div className={styles.specMetricValue}>{symbol}</div>
                     <div className={styles.specMetricSub}>
-                        <span>{dataProvider} Feed</span>
+                        <span>{dataProvider} {t('strategyStudio.feed', 'Feed')}</span>
                         <span>•</span>
-                        <span>{isMis ? 'Intraday (MIS)' : 'Positional'}</span>
+                        <span>{isMis ? t('strategyStudio.intradayMis', 'Intraday (MIS)') : t('strategyStudio.positional', 'Positional')}</span>
                     </div>
                 </div>
 
                 {/* 2. Timeframe & Interval */}
                 <div className={styles.specMetricCard}>
                     <div className={styles.specMetricTop}>
-                        <span className={styles.specMetricLabel}>Timeframe</span>
+                        <span className={styles.specMetricLabel}>{t('strategyStudio.timeframeLabel', 'Timeframe')}</span>
                         <ClockIntervalIcon size={13} color="#18c98b" />
                     </div>
                     <div className={styles.specMetricValue}>{timeframe}</div>
                     <div className={styles.specMetricSub}>
-                        <span>Window: {windowStart}–{windowEnd}</span>
+                        <span>{t('strategyStudio.window', 'Window')}: {windowStart}–{windowEnd}</span>
                     </div>
                 </div>
 
                 {/* 3. Capital & Lot Size */}
                 <div className={styles.specMetricCard}>
                     <div className={styles.specMetricTop}>
-                        <span className={styles.specMetricLabel}>Capital & Sizing</span>
+                        <span className={styles.specMetricLabel}>{t('strategyStudio.capitalAndSizing', 'Capital & Sizing')}</span>
                         <CoinsCapitalIcon size={13} color="#18c98b" />
                     </div>
                     <div className={styles.specMetricValue}>
@@ -178,14 +180,14 @@ export default function StrategySpecCard({
                 {/* 4. Backtest Period */}
                 <div className={styles.specMetricCard}>
                     <div className={styles.specMetricTop}>
-                        <span className={styles.specMetricLabel}>Date Window</span>
+                        <span className={styles.specMetricLabel}>{t('strategyStudio.dateWindow', 'Date Window')}</span>
                         <CalendarDateIcon size={13} color="#18c98b" />
                     </div>
                     <div className={styles.specMetricValue} style={{ fontSize: '13px' }}>
                         {fromDate}
                     </div>
                     <div className={styles.specMetricSub}>
-                        <span>Until {toDate}</span>
+                        <span>{t('strategyStudio.until', 'Until')} {toDate}</span>
                     </div>
                 </div>
             </div>
@@ -195,10 +197,10 @@ export default function StrategySpecCard({
                 <div className={styles.specSectionHeader}>
                     <div className={styles.specSectionTitleWrap}>
                         <SparklesMiniIcon size={14} color="#18c98b" />
-                        <span className={styles.specSectionTitle}>Entry Conditions & Triggers</span>
+                        <span className={styles.specSectionTitle}>{t('strategyStudio.entryConditionsTitle', 'Entry Conditions & Triggers')}</span>
                     </div>
                     <span className={styles.specLogicBadge}>
-                        Logic: {conditionType === 'all' ? 'Match ALL Conditions (AND)' : 'Match ANY Condition (OR)'}
+                        {t('strategyStudio.logic', 'Logic')}: {conditionType === 'all' ? t('strategyStudio.matchAll', 'Match ALL Conditions (AND)') : t('strategyStudio.matchAny', 'Match ANY Condition (OR)')}
                     </span>
                 </div>
 
