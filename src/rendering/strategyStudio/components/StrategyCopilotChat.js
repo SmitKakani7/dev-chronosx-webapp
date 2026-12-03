@@ -63,6 +63,8 @@ export default function StrategyCopilotChat({
     const [isOptionBoxDismissed, setIsOptionBoxDismissed] = useState(false);
     const [user, setUser] = useState(null);
     const [messageTranslations, setMessageTranslations] = useState({});
+    const messageTranslationsRef = useRef(messageTranslations);
+    messageTranslationsRef.current = messageTranslations;
     const [dynamicOptions, setDynamicOptions] = useState(() => getStrategyExploreSuggestions());
     const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(0);
     const pendingCopilotTranslationsRef = useRef(new Set());
@@ -70,7 +72,7 @@ export default function StrategyCopilotChat({
     const handleMessageTranslated = useCallback((key, text, lang, isTranslated, userReverted = false) => {
         setMessageTranslations((prev) => ({
             ...prev,
-            [key]: { text, lang, isTranslated, userReverted, targetLang: lang, isTranslating: false }
+            [key]: { text, lang, isTranslated, userReverted, targetLang: lang, isTranslating: false, failed: false }
         }));
     }, []);
 
@@ -91,13 +93,17 @@ export default function StrategyCopilotChat({
             }
 
             const key = msg.id || idx;
-            const existing = messageTranslations[key];
+            const existing = messageTranslationsRef.current[key];
 
             if (existing?.userReverted && existing?.targetLang === language) {
                 return;
             }
 
             if (existing?.isTranslated && existing?.lang === language) {
+                return;
+            }
+
+            if (existing?.failed && existing?.targetLang === language) {
                 return;
             }
 
@@ -110,7 +116,7 @@ export default function StrategyCopilotChat({
             pendingCopilotTranslationsRef.current.add(key);
             setMessageTranslations((prev) => ({
                 ...prev,
-                [key]: { ...(prev[key] || {}), isTranslating: true, targetLang: language }
+                [key]: { ...(prev[key] || {}), isTranslating: true, targetLang: language, failed: false }
             }));
 
             translateResponseText(msg.text, language)
@@ -121,14 +127,14 @@ export default function StrategyCopilotChat({
                     console.warn(`[AutoTranslate] Copilot translation error for ${key}:`, err);
                     setMessageTranslations((prev) => ({
                         ...prev,
-                        [key]: { ...(prev[key] || {}), isTranslating: false }
+                        [key]: { ...(prev[key] || {}), isTranslating: false, targetLang: language, failed: true }
                     }));
                 })
                 .finally(() => {
                     pendingCopilotTranslationsRef.current.delete(key);
                 });
         });
-    }, [messages, language, messageTranslations, handleMessageTranslated]);
+    }, [messages, language, handleMessageTranslated]);
 
     const strategyMenuRef = useRef(null);
 
@@ -348,7 +354,10 @@ export default function StrategyCopilotChat({
         : null;
 
     const isLatestAiStreamCompleted = Boolean(
-        !latestAiMsgKey || completedStreamsRef.current.has(latestAiMsgKey) || rawLatestAiMsg?.fromHistory
+        !latestAiMsgKey ||
+        !String(rawLatestAiMsg?.text || '').trim() ||
+        completedStreamsRef.current.has(latestAiMsgKey) ||
+        rawLatestAiMsg?.fromHistory
     );
 
     const handleSend = (textToSend, extra = {}) => {

@@ -60,6 +60,9 @@ export default function StudioComposerCard({
     }, []);
 
     const hasText = Boolean(input && input.trim());
+    const inputValueRef = useRef(input);
+    inputValueRef.current = input;
+    const isListeningRef = useRef(false);
 
     const { isListening, toggleListening, stopListening } = useSpeechToText({
         lang: speechLang,
@@ -79,6 +82,7 @@ export default function StudioComposerCard({
             }
         }
     });
+    isListeningRef.current = isListening;
 
     const handleExpand = () => {
         setIsExpanded(true);
@@ -122,9 +126,9 @@ export default function StudioComposerCard({
         if (input && input.trim()) {
             if (!isExpanded) setIsExpanded(true);
         }
-    }, [input]);
+    }, [input, isExpanded]);
 
-    // Outside click & escape handling
+    // Outside click & escape handling (mounted once using refs to avoid per-keystroke listener churn)
     useEffect(() => {
         const handlePointerDownOutside = (e) => {
             if (!containerRef.current) return;
@@ -135,7 +139,7 @@ export default function StudioComposerCard({
                 return;
             }
 
-            if ((!input || !input.trim()) && !isListening) {
+            if ((!inputValueRef.current || !inputValueRef.current.trim()) && !isListeningRef.current) {
                 setIsExpanded(false);
                 if (textareaRef.current) {
                     textareaRef.current.blur();
@@ -145,7 +149,7 @@ export default function StudioComposerCard({
 
         const handleGlobalKeyDown = (e) => {
             if (e.key === 'Escape') {
-                if ((!input || !input.trim()) && !isListening) {
+                if ((!inputValueRef.current || !inputValueRef.current.trim()) && !isListeningRef.current) {
                     setIsExpanded(false);
                     if (textareaRef.current) textareaRef.current.blur();
                 }
@@ -161,7 +165,7 @@ export default function StudioComposerCard({
             document.removeEventListener('touchstart', handlePointerDownOutside);
             window.removeEventListener('keydown', handleGlobalKeyDown);
         };
-    }, [input, isListening]);
+    }, []);
 
     const handleInternalKeyDown = (e) => {
         if (onKeyDown) {

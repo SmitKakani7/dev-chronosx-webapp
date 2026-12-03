@@ -88,6 +88,8 @@ export default function InteractiveQuestionWizard({
     const inputRef = useRef(null);
     const containerRef = useRef(null);
     const isSubmittingRef = useRef(false);
+    const translatedKeysRef = useRef(new Set());
+    const pendingTranslateKeysRef = useRef(new Set());
 
     // Collect all questions that the user has already answered in the chat session
     const previouslyAnsweredSet = useMemo(() => {
@@ -413,16 +415,23 @@ export default function InteractiveQuestionWizard({
             selectedOption.label?.toLowerCase().startsWith('custom'))
     );
 
-    // Auto-focus container or custom input
+    // Reset submission lock whenever parent loading state clears
+    useEffect(() => {
+        if (!loading) {
+            isSubmittingRef.current = false;
+        }
+    }, [loading]);
+
+    // Auto-focus container or custom input without fighting chat scroll
     useEffect(() => {
         if (isCustomSelected) {
             const timer = setTimeout(() => {
-                inputRef.current?.focus();
+                inputRef.current?.focus({ preventScroll: true });
             }, 60);
             return () => clearTimeout(timer);
         } else {
             const timer = setTimeout(() => {
-                containerRef.current?.focus();
+                containerRef.current?.focus({ preventScroll: true });
             }, 60);
             return () => clearTimeout(timer);
         }
@@ -465,9 +474,10 @@ export default function InteractiveQuestionWizard({
     useEffect(() => {
         if (!language || language === 'en') return;
         if (isStrategyCompletedOrFulfilled || isRedundantQuestion || !activeQuestion || activeOptions.length === 0) return;
-        if (translatedContent[translationKey]) return;
+        if (translatedKeysRef.current.has(translationKey) || pendingTranslateKeysRef.current.has(translationKey)) return;
 
         let cancelled = false;
+        pendingTranslateKeysRef.current.add(translationKey);
         const backendMatchedLang = !latestAiMessage?.fromHistory && latestAiMessage?.language_code === language;
         const isCodeOnlyStep = ['pair', 'instrument', 'symbol', 'asset_symbol', 'timeframe', 'interval'].includes(activeStepKey);
 
@@ -477,37 +487,42 @@ export default function InteractiveQuestionWizard({
         };
 
         const runTranslation = async () => {
-            const needTitle = !backendMatchedLang && Boolean(activeTitleText.trim());
-            const needDesc = !backendMatchedLang && Boolean(activeDescText.trim());
+            try {
+                const needTitle = !backendMatchedLang && Boolean(activeTitleText.trim());
+                const needDesc = !backendMatchedLang && Boolean(activeDescText.trim());
 
-            const [tTitle, tDesc, tOptions] = await Promise.all([
-                needTitle ? safeTranslate(activeTitleText) : Promise.resolve(activeTitleText),
-                needDesc ? safeTranslate(activeDescText) : Promise.resolve(activeDescText),
-                Promise.all(
-                    activeOptions.map(async (choice) => {
-                        if (choice.is_custom) {
-                            return { label: choice.label, description: choice.description };
-                        }
-                        const needLabel = !backendMatchedLang && !isCodeOnlyStep && Boolean(choice.label?.trim());
-                        const isFallbackDesc = Boolean(choice.description) && (
-                            choice.description === getTradingOptionDescription(choice.value, choice.label) ||
-                            /^Select\s+/i.test(choice.description)
-                        );
-                        const needOptDesc = Boolean(choice.description?.trim()) && (!backendMatchedLang || isFallbackDesc);
-                        const [lbl, desc] = await Promise.all([
-                            needLabel ? safeTranslate(choice.label) : Promise.resolve(choice.label),
-                            needOptDesc ? safeTranslate(choice.description) : Promise.resolve(choice.description),
-                        ]);
-                        return { label: lbl, description: desc };
-                    })
-                ),
-            ]);
+                const [tTitle, tDesc, tOptions] = await Promise.all([
+                    needTitle ? safeTranslate(activeTitleText) : Promise.resolve(activeTitleText),
+                    needDesc ? safeTranslate(activeDescText) : Promise.resolve(activeDescText),
+                    Promise.all(
+                        activeOptions.map(async (choice) => {
+                            if (choice.is_custom) {
+                                return { label: choice.label, description: choice.description };
+                            }
+                            const needLabel = !backendMatchedLang && !isCodeOnlyStep && Boolean(choice.label?.trim());
+                            const isFallbackDesc = Boolean(choice.description) && (
+                                choice.description === getTradingOptionDescription(choice.value, choice.label) ||
+                                /^Select\s+/i.test(choice.description)
+                            );
+                            const needOptDesc = Boolean(choice.description?.trim()) && (!backendMatchedLang || isFallbackDesc);
+                            const [lbl, desc] = await Promise.all([
+                                needLabel ? safeTranslate(choice.label) : Promise.resolve(choice.label),
+                                needOptDesc ? safeTranslate(choice.description) : Promise.resolve(choice.description),
+                            ]);
+                            return { label: lbl, description: desc };
+                        })
+                    ),
+                ]);
 
-            if (!cancelled) {
-                setTranslatedContent((prev) => ({
-                    ...prev,
-                    [translationKey]: { title: tTitle, desc: tDesc, options: tOptions },
-                }));
+                if (!cancelled) {
+                    translatedKeysRef.current.add(translationKey);
+                    setTranslatedContent((prev) => ({
+                        ...prev,
+                        [translationKey]: { title: tTitle, desc: tDesc, options: tOptions },
+                    }));
+                }
+            } finally {
+                pendingTranslateKeysRef.current.delete(translationKey);
             }
         };
 
@@ -525,7 +540,6 @@ export default function InteractiveQuestionWizard({
         latestAiMessage,
         isStrategyCompletedOrFulfilled,
         isRedundantQuestion,
-        translatedContent,
         activeQuestion,
     ]);
 
@@ -590,6 +604,10 @@ export default function InteractiveQuestionWizard({
             isSubmittingRef.current = true;
             // Visually show option selected with arrow before submitting
             setTimeout(() => {
+                if (loading) {
+                    isSubmittingRef.current = false;
+                    return;
+                }
                 handleAnswerSubmit(choice.value, choice.label, dispLabel);
             }, 180);
         }
