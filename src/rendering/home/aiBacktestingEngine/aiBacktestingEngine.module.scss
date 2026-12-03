@@ -350,6 +350,11 @@
     color: #ffffff;
     text-shadow: 0 2px 14px rgba(0, 242, 254, 0.45);
     letter-spacing: -0.02em;
+
+    @media (max-width: 600px) {
+        font-size: 22px;
+        padding: 0 10px;
+    }
 }
 
 .coreSparkles {
