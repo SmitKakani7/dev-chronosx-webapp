@@ -1,7 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { CREDITS_UPDATED_EVENT, refreshCreditsFromServer } from '@/lib/credits';
+import { trackFeatureVisit } from '@/lib/featureTracking';
 import styles from '../styles/strategyStudio.module.scss';
 import CustomSelect from './CustomSelect';
 import CustomDatePicker from '@/components/customDatePicker';
@@ -58,9 +60,28 @@ export default function StudioToolbar({
     onManualClick,
     onRunBacktest,
     loading,
-    onClose
+    onClose,
+    creditCost = 15
 }) {
     const { t } = useLanguage();
+    const [credits, setCredits] = useState(null);
+
+    useEffect(() => {
+        let mounted = true;
+        refreshCreditsFromServer(false).then((val) => {
+            if (mounted && typeof val === 'number') setCredits(val);
+        }).catch(() => {});
+
+        const onCreditsUpdated = (e) => {
+            const next = e?.detail?.availableCredits;
+            if (typeof next === 'number') setCredits(next);
+        };
+        window.addEventListener(CREDITS_UPDATED_EVENT, onCreditsUpdated);
+        return () => {
+            mounted = false;
+            window.removeEventListener(CREDITS_UPDATED_EVENT, onCreditsUpdated);
+        };
+    }, []);
     // 3-Year past limit & 1-Year maximum range difference
     const todayStr = getTodayDateStr();
     const threeYearsAgoStr = getPastYearsDateStr(3);
@@ -241,10 +262,23 @@ export default function StudioToolbar({
 
             {/* Actions */}
             <div className={styles.toolbarActionsRow}>
+                <div className={styles.creditBadgeWrap} tabIndex={0}>
+                    <span className={styles.creditBadgeLabel}>
+                        {t('strategyStudio.credits', 'Credits')}:{' '}
+                        <strong>{credits !== null ? credits : '—'}</strong>
+                    </span>
+                    <div className={styles.creditTooltip} role="tooltip">
+                        {`Running backtests will deduct ${creditCost} credits.`}
+                    </div>
+                </div>
                 <button
                     type="button"
                     className={styles.btnNeonRunBacktest}
-                    onClick={onRunBacktest}
+                    onClick={() => {
+                        trackFeatureVisit('backtesting', 'use');
+                        trackFeatureVisit('ai_trading_bot', 'use');
+                        onRunBacktest?.();
+                    }}
                     disabled={loading}
                 >
                     {loading ? (

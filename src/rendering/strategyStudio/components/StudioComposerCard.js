@@ -168,6 +168,7 @@ export default function StudioComposerCard({
         : `${styles.typedSuggestionDropdown} ${styles.typedSuggestionDropdownAbove}`;
 
     return (
+        <>
         <div className={styles.tzHeroComposerWrap}>
             <div
                 ref={containerRef}
@@ -236,7 +237,7 @@ export default function StudioComposerCard({
                             <span>ChronosX AI</span>
                             {creditCost > 0 && (
                                 <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap', marginLeft: '8px' }}>
-                                    {creditCost} Credits / Usage
+                                    {creditCost} Credits
                                 </span>
                             )}
                         </div>
@@ -369,5 +370,11 @@ export default function StudioComposerCard({
                 </div>
             )}
         </div>
+        {creditCost > 0 && (
+            <p style={{ margin: '10px 0 0', textAlign: 'center', fontSize: '12px', color: 'rgba(255, 255, 255, 0.55)' }}>
+                Note: Each backtest simulation deducts {creditCost} credits from your balance.
+            </p>
+        )}
+        </>
     );
 }
