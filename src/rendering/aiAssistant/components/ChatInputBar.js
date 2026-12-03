@@ -13,6 +13,7 @@ import TermSelector from './TermSelector';
 import { CHAT_MODES, DEEP_RESEARCH_ENGINES, DR_TIMEFRAMES, DR_DEFAULT_INSTRUMENTS, ANALYSIS_PERIODS } from '../types/chatContracts';
 import { toast } from '@/components/toast';
 import { useSpeechToText } from '../hooks/useSpeechToText';
+import { getToolCreditCost } from '@/lib/toolCredits';
 import styles from '../aiAssistant.module.scss';
 
 export default function ChatInputBar({
@@ -64,6 +65,15 @@ export default function ChatInputBar({
     const [isInputFocused, setIsInputFocused] = useState(false);
     const [isDismissed, setIsDismissed] = useState(false);
     const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(0);
+    const [creditCost, setCreditCost] = useState(null);
+
+    useEffect(() => {
+        let active = true;
+        getToolCreditCost('/market-assistant').then((cost) => {
+            if (active) setCreditCost(cost);
+        });
+        return () => { active = false; };
+    }, []);
 
     const modes = useMemo(() => {
         if (Array.isArray(activeAnalysisModes) && activeAnalysisModes.length > 0) {
@@ -490,8 +500,13 @@ export default function ChatInputBar({
                     ))}
                 </div>
 
-                {/* Right Input Controls: Voice button + Send button */}
+                {/* Right Input Controls: Credit cost + Voice button + Send button */}
                 <div className={styles.rightInputControls}>
+                    {creditCost > 0 && (
+                        <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
+                            {creditCost} Credits / Usage
+                        </span>
+                    )}
                     {chatInput && chatInput.length > 0 && (
                         <span className={`${styles.charCounter} ${chatInput.length >= 500 ? styles.atLimit : chatInput.length >= 450 ? styles.nearLimit : ''}`}>
                             {chatInput.length}/500

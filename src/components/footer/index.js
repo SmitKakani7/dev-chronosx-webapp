@@ -101,6 +101,7 @@ export default function Footer() {
             <ul>
               <li><Link href="/ai-chart-scanner">{t('header.products.chartScanner.title', 'AI Chart Scanner')}</Link></li>
               <li><Link href="/ai-market-assistant">{t('header.products.marketAssistant.title', 'AI Market Assistant')}</Link></li>
+              <li><Link href="/ai-risk-management">{t('header.products.riskManagement.title', 'AI Risk Management')}</Link></li>
               <li><Link href="/ai-trading-signal">{t('header.products.strategyHub.title', 'AI Trading Signal')}</Link></li>
             </ul>
           </div>

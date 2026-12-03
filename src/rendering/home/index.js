@@ -5,6 +5,7 @@ import Herobanner from './herobanner'
 import Capabilities from './capabilities'
 
 // Dynamically split below-the-fold components for blazing fast initial page load
+const AiBacktestingEngine = dynamic(() => import('./aiBacktestingEngine'))
 const MetricsSection = dynamic(() => import('./metricsSection'))
 const AiCockpit = dynamic(() => import('./aiCockpit'))
 const AiAnalyst = dynamic(() => import('./aiAnalyst'))
@@ -24,6 +25,7 @@ export default function HomePage() {
             <Herobanner />
             <div className={styles.contentSections}>
                 <Capabilities />
+                {/* <AiBacktestingEngine /> */}
                 <MetricsSection />
                 <AiCockpit isHero={false} showHeader={true} />
                 <AiAnalyst />

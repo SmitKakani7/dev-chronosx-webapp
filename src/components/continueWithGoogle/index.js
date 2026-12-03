@@ -422,7 +422,14 @@ const ContinueWithGoogle = ({ redirectTo = '/dashboard', onPendingPhone }) => {
                 onClose={() => {
                     setShowPhoneModal(false);
                     if (typeof window !== 'undefined') {
-                        sessionStorage.setItem('skipPhoneVerification', 'true');
+                        try {
+                            const uid = userId || getStoredUserId();
+                            sessionStorage.setItem('skipPhoneVerification', 'true');
+                            localStorage.setItem('skipPhoneVerification', 'true');
+                            if (uid) {
+                                localStorage.setItem(`skipPhoneVerification_${uid}`, 'true');
+                            }
+                        } catch (_) {}
                         const target = resolvePostAuthTarget();
                         window.location.assign(target);
                     }
@@ -430,7 +437,14 @@ const ContinueWithGoogle = ({ redirectTo = '/dashboard', onPendingPhone }) => {
                 onSkip={() => {
                     setShowPhoneModal(false);
                     if (typeof window !== 'undefined') {
-                        sessionStorage.setItem('skipPhoneVerification', 'true');
+                        try {
+                            const uid = userId || getStoredUserId();
+                            sessionStorage.setItem('skipPhoneVerification', 'true');
+                            localStorage.setItem('skipPhoneVerification', 'true');
+                            if (uid) {
+                                localStorage.setItem(`skipPhoneVerification_${uid}`, 'true');
+                            }
+                        } catch (_) {}
                         const target = resolvePostAuthTarget();
                         window.location.assign(target);
                     }

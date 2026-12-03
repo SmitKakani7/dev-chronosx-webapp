@@ -266,6 +266,19 @@ const layout = ({ children }) => {
             const checkPhoneStatus = async () => {
                 if (!uid) return;
                 try {
+                    // Check if user already skipped / dismissed / completed for now
+                    if (typeof window !== 'undefined') {
+                        try {
+                            const isSkippedSession = sessionStorage.getItem('skipPhoneVerification') === 'true';
+                            const isSkippedLocal = localStorage.getItem(`skipPhoneVerification_${uid}`) === 'true' || localStorage.getItem('skipPhoneVerification') === 'true';
+                            const isPhoneAdded = localStorage.getItem(`phone_added_${uid}`) === 'true' || localStorage.getItem('phone_added') === 'true';
+                            if (isSkippedSession || isSkippedLocal || isPhoneAdded) {
+                                setShowPhoneVerifyModal(false);
+                                return;
+                            }
+                        } catch (_) {}
+                    }
+
                     let phoneNumber = '';
                     let isVerified = false;
                     let found = false;
@@ -306,8 +319,31 @@ const layout = ({ children }) => {
                     }
 
                     setUserPhoneNumber(phoneNumber);
-                    const hasPhone = Boolean(phoneNumber && String(phoneNumber).trim());
-                    setShowPhoneVerifyModal(!isVerified && !hasPhone);
+                    const hasPhone = Boolean(
+                        (phoneNumber && String(phoneNumber).trim()) ||
+                        (typeof window !== 'undefined' && (
+                            localStorage.getItem(`phone_added_${uid}`) ||
+                            localStorage.getItem('phone_added') ||
+                            (document.cookie.match(/(?:^|; )has_phone=([^;]+)/) || [])[1] === 'true'
+                        ))
+                    );
+
+                    if (isVerified || hasPhone) {
+                        setShowPhoneVerifyModal(false);
+                        return;
+                    }
+
+                    if (typeof window !== 'undefined') {
+                        const isSkipped = sessionStorage.getItem('skipPhoneVerification') === 'true' ||
+                            localStorage.getItem(`skipPhoneVerification_${uid}`) === 'true' ||
+                            localStorage.getItem('skipPhoneVerification') === 'true';
+                        if (isSkipped) {
+                            setShowPhoneVerifyModal(false);
+                            return;
+                        }
+                    }
+
+                    setShowPhoneVerifyModal(true);
                 } catch (err) {
                     console.warn("Failed to check user phone verification:", err);
                 }
@@ -386,10 +422,14 @@ const layout = ({ children }) => {
     const handleCloseOrSkipPhoneModal = () => {
         setShowPhoneVerifyModal(false);
         if (typeof window !== 'undefined') {
-            sessionStorage.setItem('skipPhoneVerification', 'true');
-            if (window.location.pathname !== '/dashboard') {
-                window.location.assign('/dashboard');
-            }
+            try {
+                sessionStorage.setItem('skipPhoneVerification', 'true');
+                localStorage.setItem('skipPhoneVerification', 'true');
+                const activeUid = userId || getStoredUserId();
+                if (activeUid) {
+                    localStorage.setItem(`skipPhoneVerification_${activeUid}`, 'true');
+                }
+            } catch (_) {}
         }
     };
 

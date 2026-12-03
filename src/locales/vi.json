@@ -1520,15 +1520,15 @@
     },
     "capabilities": {
       "badge": "NĂNG LỰC NỀN TẢNG",
-      "title1": "Bốn Công Cụ.",
+      "title1": "Sáu Công Cụ.",
       "title2": "Một Buồng Lái Thông Minh.",
-      "description": "Bốn mô-đun AI tích hợp trong một quy trình thống nhất. Quét các thiết lập độ chuẩn xác cao, tham khảo cố vấn AI và mô phỏng trước khi rủi ro vốn.",
+      "description": "Sáu mô-đun AI tích hợp. Một quy trình thống nhất. Quét cơ hội xác suất cao, hỏi cố vấn AI thời gian thực, tạo bot tự động, quản lý rủi ro trước giao dịch và mô phỏng hiệu suất.",
       "card1Title": "TRÌNH QUÉT BIỂU ĐỒ AI",
       "card1Desc": "Sàng lọc thị trường ngay lập tức, phát hiện mô hình kỹ thuật và thị giác biểu đồ AI.",
       "card2Title": "TRỢ LÝ THỊ TRƯỜNG AI",
       "card2Desc": "Đặt câu hỏi, xác thực lệnh và nhận thông tin chi tiết tổ chức theo thời gian thực.",
-      "card3Title": "TÍN HIỆU GIAO DỊCH AI",
-      "card3Desc": "Thực thi thông tin thị trường trực tiếp và tự động hóa các chiến lược đã được kiểm chứng.",
+      "card3Title": "TRÌNH TẠO BOT AI",
+      "card3Desc": "Thiết kế, kiểm thử và triển khai bot giao dịch tự động bằng ngôn ngữ tự nhiên hoặc quy tắc tùy chỉnh.",
       "card4Title": "PHÂN TÍCH LỆNH QUÁ KHỨ AI",
       "card4Desc": "Kiểm toán tỷ lệ thắng, hệ số lợi nhuận và mức sụt giảm tài khoản tối đa trước khi rủi ro vốn.",
       "liveConviction": "ĐỘ TIN CẬY TRỰC TIẾP",
@@ -1537,7 +1537,9 @@
       "equityCurve": "ĐƯỜNG CONG TÀI KHOẢN · MINH HỌA",
       "win": "THẮNG",
       "maxDd": "SỤT GIẢM TỐI ĐA",
-      "trades": "SỐ LỆNH"
+      "trades": "SỐ LỆNH",
+      "card5Title": "QUẢN LÝ RỦI RO",
+      "card5Desc": "Tính khối lượng lot chuẩn sàn, bộ đệm Wilder ATR 14 chu kỳ và xác minh rủi ro trước giao dịch bằng Gemini AI."
     },
     "howItWorks": {
       "badge": "TÍCH HỢP SÀN GIAO DỊCH MT5",

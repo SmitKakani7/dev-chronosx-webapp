@@ -128,6 +128,13 @@ export default function FirebasePhoneModal({
                     const parsed = JSON.parse(localStorage.getItem('user') || '{}');
                     parsed.phone_number = phoneToUse;
                     localStorage.setItem('user', JSON.stringify(parsed));
+                    localStorage.setItem('phone_added', 'true');
+                    sessionStorage.setItem('skipPhoneVerification', 'true');
+                    localStorage.setItem('skipPhoneVerification', 'true');
+                    if (uid) {
+                        localStorage.setItem(`phone_added_${uid}`, 'true');
+                        localStorage.setItem(`skipPhoneVerification_${uid}`, 'true');
+                    }
                     document.cookie = 'has_phone=true; path=/; SameSite=Lax';
                     window.dispatchEvent(new CustomEvent('user:updated'));
                 } catch (_) {}
@@ -295,24 +302,30 @@ export default function FirebasePhoneModal({
         executeVerification();
     };
 
+    const markSkippedState = () => {
+        if (typeof window !== 'undefined') {
+            try {
+                const uid = getStoredUserId();
+                sessionStorage.setItem('skipPhoneVerification', 'true');
+                localStorage.setItem('skipPhoneVerification', 'true');
+                if (uid) {
+                    localStorage.setItem(`skipPhoneVerification_${uid}`, 'true');
+                }
+            } catch (_) {}
+        }
+    };
+
     const handleSkip = () => {
+        markSkippedState();
         if (typeof onSkip === 'function') {
             onSkip();
         } else if (typeof onClose === 'function') {
-            if (typeof window !== 'undefined') {
-                sessionStorage.setItem('skipPhoneVerification', 'true');
-                if (window.location.pathname !== '/dashboard') {
-                    window.location.assign('/dashboard');
-                }
-            }
             onClose();
-        } else if (typeof window !== 'undefined') {
-            sessionStorage.setItem('skipPhoneVerification', 'true');
-            window.location.assign('/dashboard');
         }
     };
 
     const handleClose = () => {
+        markSkippedState();
         if (typeof onClose === 'function') {
             onClose();
         } else {

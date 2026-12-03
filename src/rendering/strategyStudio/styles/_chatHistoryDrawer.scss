@@ -220,7 +220,7 @@
     flex: 1 1 0px;
     min-height: 0;
     max-height: 100%;
-    overflow-y: auto !important;
+    overflow-y: auto;
     overflow-x: hidden;
     padding: 12px 14px 20px 14px;
     overscroll-behavior: contain;
@@ -234,7 +234,7 @@
     /* Chrome, Edge, Safari */
     &::-webkit-scrollbar {
         width: 6px;
-        display: block !important;
+        display: block;
     }
 
     &::-webkit-scrollbar-track {

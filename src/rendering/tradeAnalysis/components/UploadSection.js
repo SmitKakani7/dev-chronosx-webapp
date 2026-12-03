@@ -167,6 +167,10 @@ export default function UploadSection({
                         <LockIcon />
                         <span>{t('tradeAnalysis.enginePillar1', 'Zero Data Retention: Processed in memory')}</span>
                     </div>
+
+                    <p style={{ marginTop: '10px', fontSize: '12px', color: '#94A3B8', textAlign: 'center' }}>
+                        {t('tradeAnalysis.dailyLimitNote', 'Note: Limit of 2 uploads per day per user.')}
+                    </p>
                 </div>
 
                 {/* Right Box: Neural Data Extraction Engine */}

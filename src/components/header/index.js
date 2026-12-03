@@ -25,6 +25,7 @@ export default function Header() {
     const pathname = usePathname();
     const hasPlansPermission = useTabPermission('Subscription Plans');
     const [scrolled, setScrolled] = useState(false);
+    const [hidden, setHidden] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [activeDropdown, setActiveDropdown] = useState(null);
     const [openMobileDropdown, setOpenMobileDropdown] = useState(null);
@@ -50,6 +51,8 @@ export default function Header() {
     useEffect(() => {
         let ticking = false;
         let isScrolledState = false;
+        let isHiddenState = false;
+        let lastScrollY = window.scrollY;
 
         const handleScroll = () => {
             if (ticking) return;
@@ -57,11 +60,29 @@ export default function Header() {
 
             requestAnimationFrame(() => {
                 ticking = false;
-                const isPastThreshold = window.scrollY > 20;
+                const currentScrollY = Math.max(0, window.scrollY);
+                const isPastThreshold = currentScrollY > 20;
+
                 if (isPastThreshold !== isScrolledState) {
                     isScrolledState = isPastThreshold;
                     setScrolled(isPastThreshold);
                 }
+
+                let nextHidden = isHiddenState;
+                if (currentScrollY <= 20) {
+                    nextHidden = false;
+                } else if (currentScrollY > lastScrollY) {
+                    nextHidden = true;
+                } else if (currentScrollY < lastScrollY) {
+                    nextHidden = false;
+                }
+
+                if (nextHidden !== isHiddenState) {
+                    isHiddenState = nextHidden;
+                    setHidden(nextHidden);
+                }
+
+                lastScrollY = currentScrollY;
             });
         };
 
@@ -125,6 +146,23 @@ export default function Header() {
                     <path d="M9 16c1 .75 2 .75 3 .75s2 0 3-.75" />
                     <line x1="1" y1="13" x2="3" y2="13" />
                     <line x1="21" y1="13" x2="23" y2="13" />
+                </svg>
+            )
+        },
+        {
+            label: t('header.products.riskManagement.title', 'AI Risk Management'),
+            desc: t('header.products.riskManagement.desc', 'Institutional position sizing, Wilder ATR buffers & Gemini AI pre-trade audit'),
+            href: '/ai-risk-management',
+            badge: t('header.products.riskManagement.badge', 'NEW'),
+            icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="12" y1="3" x2="12" y2="21" />
+                    <path d="M5 21h14" />
+                    <path d="M3 7l5 3-5 3" />
+                    <path d="M21 7l-5 3 5 3" />
+                    <line x1="3" y1="7" x2="21" y2="7" />
+                    <path d="M3 10a5 5 0 0 0 5 5" />
+                    <path d="M21 10a5 5 0 0 1-5 5" />
                 </svg>
             )
         },
@@ -378,7 +416,7 @@ export default function Header() {
     };
 
     return (
-        <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ''}`}>
+        <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ''} ${hidden && !mobileMenuOpen ? styles.headerHidden : ''}`}>
             <div className='container'>
                 <div className={`${styles.headerAlignment} ${scrolled ? styles.alignmentScrolled : ''}`}>
                     {/* Brand Logo */}

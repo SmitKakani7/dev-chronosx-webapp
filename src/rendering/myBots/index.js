@@ -14,6 +14,7 @@ import StrategyDetailModal from './components/StrategyDetailModal';
 import MyBotsStats from './components/MyBotsStats';
 import MyBotsFilterBar from './components/MyBotsFilterBar';
 import MyBotCard from './components/MyBotCard';
+import { getToolCreditCost } from '@/lib/toolCredits';
 import CreateBotModal from './components/CreateBotModal';
 import MyBotsEmptyState from './components/MyBotsEmptyState';
 import { fetchVisibleTabNames, getVisibleTabNamesSync, checkPermissionInSet } from '@/lib/useTabPermission';
@@ -372,6 +373,7 @@ export default function MyBots() {
                     />
 
                     {/* Bot Cards Grid or No Found State */}
+                    <BacktestCreditNote />
                     {filteredBots.length > 0 ? (
                         <div className={styles.botsGrid}>
                             {filteredBots.map((bot) => (
@@ -444,6 +446,42 @@ export default function MyBots() {
                 onConfirm={handleConfirmDelete}
                 isDeleting={isDeleting}
             />
+        </div>
+    );
+}
+
+function BacktestCreditNote() {
+    const [credits, setCredits] = React.useState(null);
+    React.useEffect(() => {
+        let active = true;
+        getToolCreditCost('/backtest').then((cost) => {
+            if (active) setCredits(cost);
+        });
+        return () => { active = false; };
+    }, []);
+    if (!credits || credits <= 0) return null;
+    return (
+        <div
+            style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '8px 14px',
+                margin: '0 0 16px',
+                borderRadius: '10px',
+                background: 'rgba(24, 201, 139, 0.08)',
+                border: '1px solid rgba(24, 201, 139, 0.28)',
+                fontSize: '12.5px',
+                fontWeight: 500,
+                color: '#18C98B',
+            }}
+        >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>Note: Each backtest deducts <strong>{credits} Credits</strong>.</span>
         </div>
     );
 }
