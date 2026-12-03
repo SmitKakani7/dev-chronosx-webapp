@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
     DashboardGridIcon,
     AiTradeSparkIcon,
@@ -252,7 +252,7 @@ export const getQuickJumpSections = (t) => [
             {
                 id: 'broker',
                 title: t('nav.broker', 'Associated Brokers'),
-                subtitle: t('quickJump.brokerSub', 'Connect MT4/MT5 accounts, broker API & credentials'),
+                subtitle: t('quickJump.brokerSub', 'Connect Broker accounts, broker API & credentials'),
                 href: '/brokers',
                 keywords: ['broker', 'mt5', 'mt4', 'metatrader', 'account', 'deposit', 'credentials'],
                 icon: <BrokerBankIcon />,

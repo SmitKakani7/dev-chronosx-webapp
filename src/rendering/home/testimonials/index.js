@@ -60,8 +60,9 @@ export default function Testimonials() {
       <div className='container'>
         <SectionHeader
           badge={t('homeSections.testimonials.badge', 'TESTIMONIALS')}
-          title1={t('homeSections.testimonials.title1', 'Used by Serious')}
-          title2={t('homeSections.testimonials.title2', 'Forex Traders')}
+change ther language files too          title1={t('homeSections.testimonials.title1', 'What')}
+          title2={t('homeSections.testimonials.title2', 'traders say.')}
+          breakLine={false}
           description={t('homeSections.testimonials.description', 'Real reviews from active traders using ChronosX.')}
         />
       </div>

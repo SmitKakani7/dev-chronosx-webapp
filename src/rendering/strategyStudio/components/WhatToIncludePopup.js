@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
@@ -10,7 +10,7 @@ export const WHAT_TO_INCLUDE_STEPS = [
         id: 'asset_symbol',
         category: 'Asset / Symbol',
         shortLabel: 'Asset',
-        question: 'Which MT5 pair or metal do you trade?',
+        question: 'Which pair or metal do you trade?',
         strategyKey: 'stock_name',
         options: [
             { label: '+ Gold (XAUUSD)', text: 'Trade Gold (XAUUSD)', value: 'XAUUSD', mapping: { stock_name: ['XAUUSD'] } },
@@ -176,7 +176,7 @@ export const WHAT_TO_INCLUDE_STEPS = [
         id: 'lot_sizing',
         category: 'Lot Sizing',
         shortLabel: 'Lot Sizing',
-        question: 'What MT5 volume / lot size per trade?',
+        question: 'What volume / lot size per trade?',
         strategyKey: 'quantity',
         options: [
             {

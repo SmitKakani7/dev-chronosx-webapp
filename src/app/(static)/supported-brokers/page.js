@@ -1,8 +1,8 @@
-import BrokerPage from '@/rendering/broker';
+﻿import BrokerPage from '@/rendering/broker';
 
 export const metadata = {
     title: 'Supported Brokers & Liquidity Partners | ChronosX',
-    description: 'Explore verified broker partners with Tier-1 liquidity, zero-latency MT5 bridges, and raw spreads.',
+    description: 'Explore verified broker partners with Tier-1 liquidity, zero-latency bridges, and raw spreads.',
 };
 
 export default function SupportedBrokersPage() {

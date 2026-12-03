@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -99,7 +99,7 @@ export default function ComparisonFaqSection({ openFaq, setOpenFaq }) {
                         badge={t('aiChat.faqBadge', 'FREQUENTLY ASKED QUESTIONS')}
                         title1={t('aiChat.faqTitle1', 'ANSWERS TO')}
                         title2={t('aiChat.faqTitle2', 'YOUR QUESTIONS')}
-                        description={t('aiChat.faqSubtitle', 'Everything you need to know about ChronosX AI Chat, MT5 feeds, and risk calculation.')}
+                        description={t('aiChat.faqSubtitle', 'Everything you need to know about ChronosX AI Chat, feeds, and risk calculation.')}
                         align="center"
                     />
 

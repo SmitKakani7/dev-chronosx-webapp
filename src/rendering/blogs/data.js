@@ -1,4 +1,4 @@
-export const BLOG_POSTS = [
+﻿export const BLOG_POSTS = [
     {
         id: '1',
         slug: 'deconstructing-ict-liquidity-pools-order-blocks',
@@ -316,7 +316,7 @@ Modern AI architectures, like the neural vision engine powering **ChronosX Trade
 
 ### Neural Chart Vision Pipeline: How TradeSnap Operates
  
-1. **Raw Chart Ingestion:** Reads clean MT5/TradingView screenshot coordinates.
+1. **Raw Chart Ingestion:** Reads clean/TradingView screenshot coordinates.
 2. **Vision Transformer (ViT) Feature Extraction:** Deconstructs candlestick bodies and wick ratios.
 3. **Price Normalization:** Maps High, Low, Open, and Close institutional levels.
 4. **Structural Shift Detection:** Automatically detects Market Structure Shifts (MSS) & Fair Value Gaps (FVG).

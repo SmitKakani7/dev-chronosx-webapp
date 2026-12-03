@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import SectionHeader from '@/components/sectionHeader';
+import CommonCta from '@/components/commonCta';
 import styles from './riskManagementOuter.module.scss';
 
 const WALKTHROUGH_STEPS = [
@@ -116,13 +118,12 @@ export default function RiskManagementOuter() {
             {/* Section 2: Interactive Walkthrough (Video-Style Auto-Playing Demo) */}
             <section id="walkthrough" className={styles.walkthroughSection}>
                 <div className={styles.container}>
-                    <div className={styles.sectionHeader}>
-                        <span className={styles.sectionTag}>INTERACTIVE WALKTHROUGH</span>
-                        <h2 className={styles.sectionTitle}>How to Use AI Risk Management</h2>
-                        <p className={styles.sectionDesc}>
-                            Watch the 4-step institutional workflow from trade parameters to final AI verdict.
-                        </p>
-                    </div>
+                    <SectionHeader
+                        badge="INTERACTIVE WALKTHROUGH"
+                        title1="How to Use"
+                        title2="AI Risk Management"
+                        description="Watch the 4-step institutional workflow from trade parameters to final AI verdict."
+                    />
 
                     <div className={styles.playerShell}>
                         <div className={styles.playerTopBar}>
@@ -193,10 +194,11 @@ export default function RiskManagementOuter() {
             {/* Section 3: Core Capabilities */}
             <section className={styles.capabilitiesSection}>
                 <div className={styles.container}>
-                    <div className={styles.sectionHeader}>
-                        <span className={styles.sectionTag}>CORE CAPABILITIES</span>
-                        <h2 className={styles.sectionTitle}>Built for Capital Preservation</h2>
-                    </div>
+                    <SectionHeader
+                        badge="CORE CAPABILITIES"
+                        title1="Built for"
+                        title2="Capital Preservation"
+                    />
 
                     <div className={styles.capabilitiesGrid}>
                         {CAPABILITIES.map((cap) => (
@@ -268,20 +270,14 @@ export default function RiskManagementOuter() {
             </section>
 
             {/* Section 5: Final CTA */}
-            <section className={styles.ctaSection}>
-                <div className={styles.container}>
-                    <div className={styles.ctaBox}>
-                        <h2>Ready to Audit Your Next Trade?</h2>
-                        <p>
-                            Eliminate guesswork, protect your account balance, and trade with
-                            institutional-grade risk discipline.
-                        </p>
-                        <Link href="/risk-management" className={styles.primaryBtn}>
-                            Open AI Risk Management
-                        </Link>
-                    </div>
-                </div>
-            </section>
+            <CommonCta
+                badge="INSTITUTIONAL RISK AUDIT"
+                title1="Ready to Audit"
+                title2="Your Next Trade?"
+                description="Eliminate guesswork, protect your account balance, and trade with institutional-grade risk discipline."
+                primaryBtnText="Open AI Risk Management"
+                primaryBtnAction="/risk-management"
+            />
         </div>
     );
 }

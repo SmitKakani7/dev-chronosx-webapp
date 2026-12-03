@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+﻿import { NextResponse } from 'next/server';
 import { serverFetch } from '@/lib/serverFetch';
 
 export const dynamic = 'force-dynamic';
@@ -45,5 +45,5 @@ export async function GET(request) {
         } catch (_) {}
     }
 
-    return NextResponse.json({ success: false, error: 'Failed to fetch live price from MT5' }, { status: 502 });
+    return NextResponse.json({ success: false, error: 'Failed to fetch live price from' }, { status: 502 });
 }

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
@@ -67,7 +67,7 @@ export default function MyBotsEmptyState({
 
                             <div className={styles.featureList}>
                                 <div className={styles.botList}><span className={styles.checkIcon}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12" /></svg></span><span>{t('myBots.aiCardFeat1', 'Instant hypothesis to algorithmic rule conversion')}</span></div>
-                                <div className={styles.botList}><span className={styles.checkIcon}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12" /></svg></span><span>{t('myBots.aiCardFeat2', 'Multi-market MT5 simulation & metrics backtest')}</span></div>
+                                <div className={styles.botList}><span className={styles.checkIcon}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12" /></svg></span><span>{t('myBots.aiCardFeat2', 'Multi-market simulation & metrics backtest')}</span></div>
                                 <div className={styles.botList}><span className={styles.checkIcon}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12" /></svg></span><span>{t('myBots.aiCardFeat3', 'Interactive AI Copilot parameter tuning')}</span></div>
                             </div>
                         </div>

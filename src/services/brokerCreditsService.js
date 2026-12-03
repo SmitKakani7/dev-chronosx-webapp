@@ -6,7 +6,7 @@ export const BROKER_STATUS_REFRESH_EVENT = 'broker:status:refresh';
 const API_BROKER_PATTERN = /^new\s*era(\s|$|365)/i;
 
 /**
- * Returns true if the broker uses automatic MT5 API sync (e.g. Newera),
+ * Returns true if the broker uses automatic API sync (e.g. Newera),
  * false for manual admin-verified brokers (e.g. Tickmill, AvaTrade, etc.).
  */
 export function isApiBroker(brokerName) {

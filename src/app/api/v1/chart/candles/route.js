@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+﻿import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabaseClient';
 import { serverFetch } from '@/lib/serverFetch';
 import { EMA, ATR } from 'technicalindicators';
@@ -171,7 +171,7 @@ export async function GET(request) {
 
         const strippedSymbol = rawSymbol.replace(/[^A-Z0-9]/gi, '').toUpperCase();
 
-        // 1. Primary: Fetch real live MT5 candles directly from configured Backend API or Production Fallback
+        // 1. Primary: Fetch real live candles directly from configured Backend API or Production Fallback
         const candidateBases = Array.from(new Set([
             (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, ''),
             (process.env.BACKEND_URL || '').replace(/\/+$/, ''),

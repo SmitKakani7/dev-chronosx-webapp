@@ -1,11 +1,11 @@
-/**
+﻿/**
  * Section HTML Renderers for AI Assistant Institutional PDF Exports
  * Provides modular HTML templates for all assistant response formats:
  * - Risk Notice Banner
  * - Instrument Overview Strip
  * - Executive Summary Callout
  * - Actionable Trade Signals
- * - MT5 Indicator Confluence
+ * - Indicator Confluence
  * - Detected Patterns & Key Levels
  * - Technical Key Levels & Pivot Breakdown (Forex Widgets)
  * - Technical Indicators Signals Summary (Forex Widgets)
@@ -169,7 +169,7 @@ export function renderLiveIndicatorsPdf(indicators, parseInline = (s) => s) {
         <div class="pdfBlock" style="background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
             <div style="font-size: 10.5px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px; display: flex; align-items: center; gap: 5px;">
                 <span style="color: #64748B;">📊</span>
-                <span>MT5 Live Indicators Confluence</span>
+                <span>Live Indicators Confluence</span>
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px;">
                 ${entries.map(([k, v]) => {
