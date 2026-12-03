@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
 import styles from './broker.module.scss';
@@ -83,7 +83,7 @@ export default function BrokerPage({ isPublic = false }) {
                         </h1>
 
                         <p className={styles.heroSubtitle}>
-                            {t('broker.subtitle', 'Connect your MT5 account, view verified broker partners, and earn automated CX Credits on every traded lot.')}
+                            {t('broker.subtitle', 'Connect your account, view verified broker partners, and earn automated CX Credits on every traded lot.')}
                         </p>
 
                         {/* 4 Micro Metrics Grid */}
@@ -108,7 +108,7 @@ export default function BrokerPage({ isPublic = false }) {
                                 </div>
                                 <div className={styles.metricTexts}>
                                     <span className={styles.metricVal}>&lt; 15ms Latency</span>
-                                    <span className={styles.metricLbl}>{t('broker.directBridge', 'Direct MT5 Bridge')}</span>
+                                    <span className={styles.metricLbl}>{t('broker.directBridge', 'Direct Bridge')}</span>
                                 </div>
                             </div>
 

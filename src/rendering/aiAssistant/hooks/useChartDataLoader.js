@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import { CandlestickSeries, LineSeries, AreaSeries, HistogramSeries } from 'lightweight-charts';
@@ -431,7 +431,7 @@ export default function useChartDataLoader({
             }
 
             // Continuous Background Candle Sync:
-            // Syncs authoritative MT5 server bars every 3 seconds (relaxed to 30s when market is closed on weekends)
+            // Syncs authoritative server bars every 3 seconds (relaxed to 30s when market is closed on weekends)
             let isSyncing = false;
             const isClosed = typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(activeSymbolClean);
             const syncIntervalMs = isClosed ? 30000 : 3000;
@@ -547,7 +547,7 @@ export default function useChartDataLoader({
 
         let updatedBar;
         if (expectedBucket > lastCandle.time) {
-            // Real-time rollover at :00: Start new candle cleanly aligned to MT5 timeframe bucket!
+            // Real-time rollover at :00: Start new candle cleanly aligned to timeframe bucket!
             const open = lastCandle.close || price;
             const high = Math.max(open, price);
             const rawLow = Math.min(open, price);

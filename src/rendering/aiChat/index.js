@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef } from 'react';
 import { toast } from '@/components/toast';
@@ -73,7 +73,7 @@ export default function AiChat() {
                     { name: 'RSI (14)', status: '56.2 (Healthy Inflow)', val: 'Bullish' },
                     { name: 'Order Block', status: 'Institutional Liquidity Absorbed', val: 'Support @ 1.24400' }
                 ],
-                note: "Calculated with live MT5 feed algorithms. Manage risk with disciplined stop-loss sizing."
+                note: "Calculated with live feed algorithms. Manage risk with disciplined stop-loss sizing."
             }
         };
 

@@ -111,8 +111,8 @@ export default function AiBacktestingEngine() {
         <SectionHeader
           align="center"
           badge="NEURAL SIMULATION CORE"
-          title1="Backtesting"
-          title2="Engine"
+          title1="Simulate Before"
+          title2="You Trade"
           description="Validate every strategy against historical market regimes with real-time risk, performance, and optimization telemetry."
         />
 
@@ -158,7 +158,7 @@ export default function AiBacktestingEngine() {
                     pathLength="100"
                     className={styles.traceSignal}
                     stroke="url(#signalFlowGrad)"
-                    strokeWidth="1.5"
+                    strokeWidth="1.9"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     style={{ animationDuration: trace.dur, animationDelay: trace.delay }}

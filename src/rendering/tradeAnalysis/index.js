@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import CommonSectionHeader from '@/components/CommonSectionHeader';
 import React, { useRef, useMemo, useEffect, useState } from 'react';
@@ -329,7 +329,7 @@ export default function TradeAnalysis() {
                     </svg>
                 }
                 title={t('tradeAnalysis.title', 'AI Past Trade Analyzer')}
-                subtitle={t('tradeAnalysis.subtitle', 'Upload your broker statement (MT5, CSV) to reveal execution leaks, win-rate edge, and psychological biases.')}
+                subtitle={t('tradeAnalysis.subtitle', 'Upload your broker statement (Platform, CSV) to reveal execution leaks, win-rate edge, and psychological biases.')}
                 isCard={true}
             />
 

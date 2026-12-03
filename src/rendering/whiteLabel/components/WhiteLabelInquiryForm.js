@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import Image from 'next/image';
@@ -51,7 +51,7 @@ const CAPABILITIES_OPTIONS = [
     'Backtesting',
     'Economic Calendar',
     'Forex Calculator',
-    'MT5 Integration',
+    'Integration',
     'Custom AI Features',
     'Other'
 ];

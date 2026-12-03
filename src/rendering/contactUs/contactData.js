@@ -1,4 +1,4 @@
-// Curated List of Global Countries
+﻿// Curated List of Global Countries
 export const COUNTRIES = [
     'United Arab Emirates',
     'United States',
@@ -43,8 +43,8 @@ export const getContactFaqs = (t) => [
         a: t('contactUs.faqA1', 'Our support routing system prioritizes urgent trading requests immediately. General inquiries are typically answered within 15 minutes, while VIP and Institutional partners receive direct Slack/Telegram channels with sub-5-minute SLA.')
     },
     {
-        q: t('contactUs.faqQ2', 'Can I integrate ChronosX AI signals directly into my MT5 or broker account?'),
-        a: t('contactUs.faqA2', 'Yes! ChronosX provides ultra-low latency webhook APIs, MT5 bridge connectors, and automated signal alerts compatible with leading prop firms and global brokers.')
+        q: t('contactUs.faqQ2', 'Can I integrate ChronosX AI signals directly into my or broker account?'),
+        a: t('contactUs.faqA2', 'Yes! ChronosX provides ultra-low latency webhook APIs, bridge connectors, and automated signal alerts compatible with leading prop firms and global brokers.')
     },
     {
         q: t('contactUs.faqQ3', 'Do you offer 1-on-1 personalized demo onboarding?'),

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
@@ -22,7 +22,7 @@ export default function ChatHeroSection() {
                         badge={t('aiChat.heroBadge', 'INSTITUTIONAL AI TRADING DESK')}
                         title1={t('aiChat.heroTitle1', 'Your 24/7 AI-Powered')}
                         title2={t('aiChat.heroTitle2', 'Institutional Forex & Trading Copilot')}
-                        description={t('aiChat.heroSubtitle', 'Ask questions, analyze real-time market trends, calculate precise risk management parameters, and receive instant data-driven trade setups powered by live MetaTrader 5 (MT5) market feeds.')}
+                        description={t('aiChat.heroSubtitle', 'Ask questions, analyze real-time market trends, calculate precise risk management parameters, and receive instant data-driven trade setups powered by live MetaTrader 5 market feeds.')}
                         align="center"
                     />
 

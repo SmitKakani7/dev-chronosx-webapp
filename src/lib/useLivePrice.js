@@ -4,8 +4,8 @@ import { useState, useEffect, useRef } from 'react';
 import { unifiedSocket, cleanPairSymbol } from './unifiedSocket';
 
 /**
- * Live MT5 Price Stream Hook (Unified WebSocket Powered)
- * Subscribes to the single global Unified MT5 Live WebSocket
+ * Live  Price Stream Hook (Unified WebSocket Powered)
+ * Subscribes to the single global Unified  Live WebSocket
  * and receives real-time price_update ticks.
  */
 export function useLivePrice(symbol = 'XAUUSD') {
@@ -51,7 +51,7 @@ export function useLivePrice(symbol = 'XAUUSD') {
             const eventSym = cleanPairSymbol(payload.symbol);
             if (eventSym !== cleanSymbol) return;
 
-            // When market is closed on weekends, reject external scanner quotes or micro-ticks to preserve MT5 closing price
+            // When market is closed on weekends, reject external scanner quotes or micro-ticks to preserve  closing price
             if (typeof unifiedSocket?.isMarketOpen === 'function' && !unifiedSocket.isMarketOpen(cleanSymbol)) {
                 if (payload.is_scanner_live || payload.is_micro_tick || payload.source === 'scanner') {
                     return;

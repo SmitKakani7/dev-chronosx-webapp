@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 // Top Feature Highlights Badges Data (3-4 Badges)
 export const TOP_HIGHLIGHTS = [
@@ -71,8 +71,8 @@ export const STEPS = [
     },
     {
         number: "02",
-        title: "Dual Vision AI & MT5 Analysis",
-        desc: "Our Gemini Vision AI scans pattern structures and liquidity zones, combining them with live MT5 indicator calculations (EMAs, SuperTrend, Pivots).",
+        title: "Dual Vision AI & Analysis",
+        desc: "Our Gemini Vision AI scans pattern structures and liquidity zones, combining them with live indicator calculations (EMAs, SuperTrend, Pivots).",
         icon: (
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
@@ -176,7 +176,7 @@ export const SAMPLE_PRESETS = [
         tp2: '2,756.00',
         tp3: '2,765.00',
         rrr: '1 : 2.4',
-        rationale: 'Vision AI detected an ascending triangle breakout above 2,740.00, confirmed by MT5 Technical Engine showing price holding firmly above the 20 & 50 EMAs with bullish SuperTrend alignment.',
+        rationale: 'Vision AI detected an ascending triangle breakout above 2,740.00, confirmed by Technical Engine showing price holding firmly above the 20 & 50 EMAs with bullish SuperTrend alignment.',
         currentPrice: '2,742.50',
         resistance: 'R1 = 2,748.50 | R2 = 2,756.00',
         support: 'S1 = 2,735.00 | S2 = 2,728.00'
@@ -195,7 +195,7 @@ export const SAMPLE_PRESETS = [
         tp2: '1.07800',
         tp3: '1.07400',
         rrr: '1 : 2.8',
-        rationale: 'Vision AI detected a sharp liquidity sweep into the 1H supply zone, confirmed by MT5 SuperTrend bearish flip and EMA 20 rejection.',
+        rationale: 'Vision AI detected a sharp liquidity sweep into the 1H supply zone, confirmed by SuperTrend bearish flip and EMA 20 rejection.',
         currentPrice: '1.08480',
         resistance: 'R1 = 1.08750 | R2 = 1.09100',
         support: 'S1 = 1.08150 | S2 = 1.07800'
@@ -261,7 +261,7 @@ export const COMPARISON_DATA = [
         highlight: true
     },
     {
-        feature: "MT5 Indicator Confluence",
+        feature: "Indicator Confluence",
         manual: { status: 'warn', text: "Manual & Slow Calculation" },
         aiTrade: { status: 'check', text: "Automated Real-Time Indicator Engine" },
         highlight: true
@@ -282,7 +282,7 @@ export const FAQS = [
     },
     {
         question: "How does AI Trade ensure accuracy?",
-        answer: "AI Trade uses a dual-engine architecture: Vision AI analyzes the visual patterns and structures on your uploaded image, while our backend cross-checks current live market tick data and MT5 indicators to confirm the signal."
+        answer: "AI Trade uses a dual-engine architecture: Vision AI analyzes the visual patterns and structures on your uploaded image, while our backend cross-checks current live market tick data and indicators to confirm the signal."
     },
     {
         question: "What happens if my screenshot doesn't show a clear timeframe?",
@@ -290,7 +290,7 @@ export const FAQS = [
     },
     {
         question: "Can I upload charts from mobile broker apps?",
-        answer: "Yes, absolutely. You can take a screenshot directly on your smartphone (iOS/Android) from MT4, MT5, TradingView, or proprietary broker apps and upload it directly."
+        answer: "Yes, absolutely. You can take a screenshot directly on your smartphone (iOS/Android) from MT4,, TradingView, or proprietary broker apps and upload it directly."
     },
     {
         question: "How many targets (Take-Profits) are provided per setup?",

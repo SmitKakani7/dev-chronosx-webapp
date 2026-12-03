@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -107,7 +107,7 @@ export default function StrategySimulatorSection({
                                     <line x1="12" y1="16" x2="12" y2="12" />
                                     <line x1="12" y1="8" x2="12.01" y2="8" />
                                 </svg>
-                                <span>Feed streams 600+ ticks/min via MT5 Bridge</span>
+                                <span>Feed streams 600+ ticks/min via Bridge</span>
                             </div>
                         </div>
 

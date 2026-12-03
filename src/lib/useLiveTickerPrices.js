@@ -118,7 +118,7 @@ export function useLiveTickerPrices(initialAssets = []) {
         // 2. Poll TradingView quotes every 10 seconds for continuous live refresh
         const tvInterval = setInterval(fetchTradingViewData, 10000);
 
-        // 3. Listen for window livePriceUpdate events (from MT5 WebSocket / cockpit stream)
+        // 3. Listen for window livePriceUpdate events (from  WebSocket / cockpit stream)
         const handleGlobalPrice = (e) => {
             if (!isMounted) return;
             const detail = e?.detail;

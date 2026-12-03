@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import styles from '../aiStrategy.module.scss';
@@ -28,7 +28,7 @@ export default function EvidenceSection({
                 </div>
                 <span className={styles.evidenceVerifiedBadge}>
                     <span className={styles.verifiedDot} />
-                    MT5 Quantitative Validation
+                    Quantitative Validation
                 </span>
             </div>
 

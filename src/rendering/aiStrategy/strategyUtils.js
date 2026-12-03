@@ -1,4 +1,4 @@
-// 6 MT5 currency pairs list
+﻿// 6 currency pairs list
 export const pairs = [
     "XAU/USD",
     "EUR/USD",

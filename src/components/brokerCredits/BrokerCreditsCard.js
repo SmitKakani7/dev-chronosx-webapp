@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import Loader from '@/components/loader';
@@ -356,7 +356,7 @@ export default function BrokerCreditsCard({
             : 'Sync trading lot credits';
 
         const helperText = isNotLinked
-            ? `Sync your ${brokerName} email automatically via MT5 API to claim your welcome credits.`
+            ? `Sync your ${brokerName} email automatically via API to claim your welcome credits.`
             : !depositReceived
             ? (thresholdText
                 ? `Deposit at least ${thresholdText} into your ${brokerName} account, then sync to receive your deposit credits.`
@@ -448,7 +448,7 @@ export default function BrokerCreditsCard({
                         <h3 className={styles.cardTitle}>{brokerName} Credits</h3>
                         <p className={styles.cardSub}>
                             {isApiBroker
-                                ? 'Automatic MT5 API credit sync for welcome, deposit, and traded lots.'
+                                ? 'Automatic API credit sync for welcome, deposit, and traded lots.'
                                 : isFifo
                                 ? 'Automatic FIFO API verification for welcome, deposit, and closed live lots.'
                                 : 'Link your account and submit requests verified by our admin team.'}
@@ -458,7 +458,7 @@ export default function BrokerCreditsCard({
 
                 <div className={styles.actionsRow}>
                     <span className={`${styles.kindBadge} ${!isApiBroker && !isFifo ? styles.manualBadge : ''}`}>
-                        {isApiBroker ? 'MT5 Auto Sync' : isFifo ? 'FIFO Auto Sync' : 'Manual Verification'}
+                        {isApiBroker ? 'Auto Sync' : isFifo ? 'FIFO Auto Sync' : 'Manual Verification'}
                     </span>
                     <button
                         type="button"

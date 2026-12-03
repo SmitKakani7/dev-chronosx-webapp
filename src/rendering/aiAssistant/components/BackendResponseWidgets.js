@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -234,7 +234,7 @@ export const LiveIndicatorsConfluenceCard = React.memo(function LiveIndicatorsCo
         <div className={styles.liveIndicatorsGrid}>
             <div className={styles.sectionTitleRow}>
                 <GaugeIcon size={15} />
-                <span>{t ? t('aiAssistant.liveIndicators', 'MT5 Live Indicators Confluence') : 'MT5 Live Indicators Confluence'}</span>
+                <span>{t ? t('aiAssistant.liveIndicators', 'Live Indicators Confluence') : 'Live Indicators Confluence'}</span>
             </div>
             <div className={styles.indicatorsGrid}>
                 {rsi && (

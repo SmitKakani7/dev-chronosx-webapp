@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -523,7 +523,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </>
                                             ) : null}
 
-                                            {/* 5. Live MT5 Indicators Confluence (RSI, MACD, ATR, EMA) */}
+                                            {/* 5. Live Indicators Confluence (RSI, MACD, ATR, EMA) */}
                                             <LiveIndicatorsConfluenceCard
                                                 liveIndicators={msg.live_indicators}
                                                 t={t}

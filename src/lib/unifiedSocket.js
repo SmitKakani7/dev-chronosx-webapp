@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * Unified MT5 Live WebSocket Manager (Singleton)
+ * Unified Live WebSocket Manager (Singleton)
  *
- * Implements persistent MT5 live streaming with automatic TradingView scanner fallback.
+ * Implements persistent live streaming with automatic TradingView scanner fallback.
  * Guarantees zero freezes and continuous live price feeds.
  */
 
@@ -96,12 +96,12 @@ class UnifiedSocketManager {
                             ? item.rawPrice
                             : parseFloat(String(item.price).replace(/,/g, ''));
                         if (!isNaN(raw) && raw > 0) {
-                            // If market is closed on weekends, NEVER overwrite frozen MT5 closing price with scanner
+                            // If market is closed on weekends, NEVER overwrite frozen closing price with scanner
                             if (!this.isMarketOpen(sym)) {
                                 return;
                             }
 
-                            // Gold prices must strictly originate from MT5 bridge
+                            // Gold prices must strictly originate from  bridge
                             if (sym === 'XAUUSD' || sym === 'GOLD') {
                                 if (item.source !== 'mt5') return;
                             }

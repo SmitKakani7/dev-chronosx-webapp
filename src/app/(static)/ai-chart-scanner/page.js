@@ -1,13 +1,13 @@
-import AiTrade from "@/rendering/aiTrade";
+﻿import AiTrade from "@/rendering/aiTrade";
 
 export const metadata = {
     title: "AI Chart Scanner — Instant Vision AI Technical Pattern Scanner",
     description:
-        "Upload any TradingView, MT4/MT5, or broker chart screenshot and get instant institutional AI trade signals. Dual Vision AI and live MT5 indicator confluence with precise Entry, Stop-Loss, and Multi-TP targets.",
+        "Upload any TradingView, Broker, or broker chart screenshot and get instant institutional AI trade signals. Dual Vision AI and live indicator confluence with precise Entry, Stop-Loss, and Multi-TP targets.",
     openGraph: {
         title: "AI Chart Scanner — Instant Vision AI Technical Pattern Scanner | ChronosX",
         description:
-            "Upload any TradingView, MT4/MT5, or broker chart screenshot and get instant institutional AI trade signals.",
+            "Upload any TradingView, Broker, or broker chart screenshot and get instant institutional AI trade signals.",
         url: "https://chronosx.com/ai-chart-scanner",
         siteName: "ChronosX",
         images: [
@@ -40,7 +40,7 @@ const jsonLd = {
     "operatingSystem": "Web",
     "applicationCategory": "FinanceApplication",
     "url": "https://chronosx.com/ai-chart-scanner",
-    "description": "Upload any TradingView, MT4/MT5, or broker chart screenshot and get instant institutional AI trade signals with Entry, Stop-Loss, and Multi-TP targets.",
+    "description": "Upload any TradingView, Broker, or broker chart screenshot and get instant institutional AI trade signals with Entry, Stop-Loss, and Multi-TP targets.",
     "offers": {
         "@type": "Offer",
         "price": "0",

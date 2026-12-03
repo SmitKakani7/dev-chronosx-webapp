@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Trading Profile Data Mapper & Schema Converter
  */
 
@@ -6,7 +6,7 @@ export const EXPERIENCE_LEVELS = [
     { value: 'Beginner', label: 'Beginner', desc: '0–1 years. Guided AI validation & foundational models.' },
     { value: 'Intermediate', label: 'Intermediate', desc: '1–3 years. Indicator confluence & multi-timeframe setups.' },
     { value: 'Advanced', label: 'Advanced', desc: '3–5+ years. Orderflow, liquidity pools & quantitative risk.' },
-    { value: 'Professional', label: 'Professional / Prop Firm', desc: 'Full-time trader focused on algorithmic execution & MT5 EAs.' },
+    { value: 'Professional', label: 'Professional / Prop Firm', desc: 'Full-time trader focused on algorithmic execution & EAs.' },
 ];
 
 export const TRADING_STYLES = [

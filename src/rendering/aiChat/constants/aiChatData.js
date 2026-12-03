@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 // Pre-built Quick Prompts Data
 export const QUICK_PROMPTS = [
@@ -218,9 +218,9 @@ export const KEY_FEATURES = [
 // Comparison Matrix Data
 export const COMPARISON_DATA = [
     {
-        feature: "Live MT5 Price Stream",
+        feature: "Live Price Stream",
         generic: { status: 'cross', text: "No (Outdated static knowledge cutoffs)" },
-        chronosx: { status: 'check', text: "Direct MT5 Integration (Real-time live tick stream)" },
+        chronosx: { status: 'check', text: "Direct Integration (Real-time live tick stream)" },
         highlight: true
     },
     {
@@ -259,7 +259,7 @@ export const COMPARISON_DATA = [
 export const FAQS = [
     {
         question: "How does the AI Chat analyze forex markets?",
-        answer: "Our AI model reads live tick and candle data directly from MT5 terminals, combining institutional technical indicators (EMAs, RSI, Pivots, SuperTrend) with quantitative risk management models to give clear, actionable insights."
+        answer: "Our AI model reads live tick and candle data directly from terminals, combining institutional technical indicators (EMAs, RSI, Pivots, SuperTrend) with quantitative risk management models to give clear, actionable insights."
     },
     {
         question: "Can the AI calculate my lot size and risk per trade?",
@@ -274,7 +274,7 @@ export const FAQS = [
         answer: "ChronosX AI Chat supports all major, minor, and exotic Forex currency pairs (EURUSD, GBPUSD, USDJPY, AUDUSD, etc.), precious metals (XAUUSD Gold, XAGUSD Silver), energies (USOIL, UKOIL), and global indices (US30, NAS100)."
     },
     {
-        question: "Do I need coding experience or manual MT5 configuration?",
-        answer: "None at all. ChronosX handles all server-side MT5 terminal routing and algorithmic analysis automatically in the cloud. You interact through a clean, conversational natural-language chat interface."
+        question: "Do I need coding experience or manual configuration?",
+        answer: "None at all. ChronosX handles all server-side terminal routing and algorithmic analysis automatically in the cloud. You interact through a clean, conversational natural-language chat interface."
     }
 ];

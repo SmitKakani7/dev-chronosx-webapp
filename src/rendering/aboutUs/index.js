@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -88,7 +88,7 @@ const TIMELINE = [
     {
         year: '2026',
         title: 'Conversational Copilot & Institutional Desk',
-        desc: 'Rolled out institutional webhook bridges for MT5, conversational AI assistant, and custom algorithmic indicator engineering for prop firms.'
+        desc: 'Rolled out institutional webhook bridges for, conversational AI assistant, and custom algorithmic indicator engineering for prop firms.'
     }
 ];
 
@@ -109,7 +109,7 @@ const LEADERSHIP = [
     {
         name: 'Marcus Vance',
         role: 'VP of Distributed Infrastructure',
-        bio: 'Ex-telecoms and high-frequency trading infrastructure architect. Oversees ChronosX zero-latency global edge network and MT5 bridge stability.',
+        bio: 'Ex-telecoms and high-frequency trading infrastructure architect. Oversees ChronosX zero-latency global edge network and bridge stability.',
         tag: 'INFRASTRUCTURE'
     },
     {
