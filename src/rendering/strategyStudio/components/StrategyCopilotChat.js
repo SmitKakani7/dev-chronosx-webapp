@@ -74,12 +74,21 @@ export default function StrategyCopilotChat({
         }));
     }, []);
 
-    // Auto-translate AI copilot messages to active site language
+    // Auto-translate AI copilot messages to active site language when backend returned English or restored history
     useEffect(() => {
         if (!language || language === 'en') return;
 
         messages.forEach((msg, idx) => {
             if (msg.role !== 'ai' || msg.isThinking) return;
+
+            // Skip auto-translation if backend already replied in this exact site language (and not from old history)
+            if (!msg.fromHistory && msg.language_code && msg.language_code === language) {
+                return;
+            }
+            // Respect explicit user-chosen chat language (e.g. Hindi/Gujarati/Hinglish/Gujlish) when not English
+            if (!msg.fromHistory && msg.language_code && msg.language_code !== 'en') {
+                return;
+            }
 
             const key = msg.id || idx;
             const existing = messageTranslations[key];
@@ -379,8 +388,13 @@ export default function StrategyCopilotChat({
     };
 
     const isInitialStartingView = messages.length === 0;
-    const placeholderText =
-        inputState?.placeholder || t('strategyStudio.inputPlaceholder', 'What would you like to explore?');
+    const canUseBackendPlaceholder = Boolean(
+        inputState?.placeholder &&
+        (language === 'en' || latestAiMessage?.language_code === language || (latestAiMessage?.language_code && latestAiMessage.language_code !== 'en'))
+    );
+    const placeholderText = canUseBackendPlaceholder
+        ? inputState.placeholder
+        : t('strategyStudio.inputPlaceholder', 'What would you like to explore?');
     const summary = resp?.strategy_summary;
     const isReady = resp?.stage === 'review';
 
@@ -395,10 +409,10 @@ export default function StrategyCopilotChat({
                             type="button"
                             className={styles.btnHistory}
                             onClick={onNewChat}
-                            title="Start new conversation"
+                            title={t('strategyStudio.startNewChatTitle', 'Start new conversation')}
                             style={{ marginRight: '6px' }}
                         >
-                            <span>New Chat</span>
+                            <span>{t('strategyStudio.newChat', 'New Chat')}</span>
                         </button>
                     )}
 
@@ -407,7 +421,7 @@ export default function StrategyCopilotChat({
                             type="button"
                             className={styles.btnHistory}
                             onClick={onOpenHistory}
-                            title="View chat history"
+                            title={t('strategyStudio.viewChatHistoryTitle', 'View chat history')}
                         >
                             <ClockIntervalIcon size={15} color="#18C98B" />
                             <span>{t('strategyStudio.history', 'History')}</span>
@@ -423,7 +437,7 @@ export default function StrategyCopilotChat({
                         {/* Rotating Tagline Header */}
                         <div className={styles.rotatingTaglineWrap}>
                             <div className={`${styles.taglineText} ${taglineFading ? styles.taglineFadeOut : styles.taglineFadeIn}`}>
-                                {EXPLORE_TAGLINES[taglineIndex]}
+                                {t(`strategyStudio.tagline${taglineIndex}`, EXPLORE_TAGLINES[taglineIndex])}
                             </div>
                         </div>
 
@@ -463,7 +477,7 @@ export default function StrategyCopilotChat({
                                 }}
                             >
                                 <SparklesMiniIcon size={13} color="#18C98B" />
-                                <span>What to include</span>
+                                <span>{t('strategyStudio.whatToInclude', 'What to include')}</span>
                             </button>
                             <button
                                 type="button"
@@ -474,7 +488,7 @@ export default function StrategyCopilotChat({
                                 }}
                             >
                                 <CpuChipIcon size={13} color="#18C98B" />
-                                <span>Strategy</span>
+                                <span>{t('strategyStudio.strategyBtn', 'Strategy')}</span>
                             </button>
                         </div>
 
@@ -491,13 +505,13 @@ export default function StrategyCopilotChat({
                                 <div className={styles.popupHeader}>
                                     <div className={styles.popupHeaderTitle}>
                                         <CpuChipIcon size={15} color="#18C98B" />
-                                        <span>Strategy</span>
+                                        <span>{t('strategyStudio.strategyBtn', 'Strategy')}</span>
                                     </div>
                                     <button
                                         type="button"
                                         className={styles.popupCloseBtn}
                                         onClick={() => setIsStrategyMenuOpen(false)}
-                                        title="Close"
+                                        title={t('topbar.cancel', 'Close')}
                                     >
                                         <CloseXIcon size={14} />
                                     </button>
@@ -577,7 +591,7 @@ export default function StrategyCopilotChat({
                                                     <div className={styles.qaListBlock}>
                                                         {msg.qaList.map((item, qIdx) => (
                                                             <div key={qIdx} className={styles.qaPairItem}>
-                                                                <div className={styles.qaAnswerValue}>{item.answer || item.label}</div>
+                                                                <div className={styles.qaAnswerValue}>{item.displayLabel || item.answer || item.label}</div>
                                                             </div>
                                                         ))}
                                                     </div>
@@ -593,17 +607,18 @@ export default function StrategyCopilotChat({
                                             const translation = messageTranslations[msg.id || index];
                                             const isTranslating = Boolean(
                                                 translation?.isTranslating ||
-                                                (language && language !== 'en' && !translation?.isTranslated && pendingCopilotTranslationsRef.current.has(msgKey))
+                                                (language && language !== 'en' && (msg.fromHistory || !msg.language_code || msg.language_code === 'en') && !translation?.isTranslated && pendingCopilotTranslationsRef.current.has(msgKey))
                                             );
                                             const displayText = translation?.isTranslated && translation.text ? translation.text : msg.text;
-                                            const isRTL = translation?.isTranslated && (translation.lang === 'ar' || translation.lang === 'ary');
+                                            const resolvedLangCode = translation?.isTranslated ? translation.lang : (msg.language_code || language);
+                                            const isRTL = resolvedLangCode === 'ar' || resolvedLangCode === 'ary';
 
                                             if (isTranslating) {
                                                 return (
                                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxWidth: '86%', padding: '8px 4px' }}>
                                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#18C98B', fontSize: '13px', fontWeight: 600 }}>
                                                             <Loader size="sm" />
-                                                            <span>Translating response...</span>
+                                                            <span>{t('strategyStudio.translatingResponse', 'Translating response...')}</span>
                                                         </div>
                                                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                                             <div style={{ width: '85%', height: '11px', borderRadius: '4px', background: 'rgba(255,255,255,0.08)' }} />
@@ -612,6 +627,10 @@ export default function StrategyCopilotChat({
                                                         </div>
                                                     </div>
                                                 );
+                                            }
+
+                                            if (!displayText || !String(displayText).trim()) {
+                                                return null;
                                             }
 
                                             return (
@@ -701,19 +720,19 @@ export default function StrategyCopilotChat({
                                     type="button"
                                     className={styles.postBacktestModifyBtn}
                                     onClick={onOpenModifyForm}
-                                    title="Modify Strategy Parameters"
+                                    title={t('strategyStudio.modifyStrategyTitle', 'Modify Strategy Parameters')}
                                 >
                                     <EditPencilIcon size={14} color="currentColor" />
-                                    <span>Modify Strategy</span>
+                                    <span>{t('strategyStudio.modifyStrategy', 'Modify Strategy')}</span>
                                 </button>
                                 <button
                                     type="button"
                                     className={styles.postBacktestNewChatBtn}
                                     onClick={onNewChat}
-                                    title="Start a New Chat"
+                                    title={t('strategyStudio.startNewChatTitle', 'Start a New Chat')}
                                 >
                                     <PlusIcon size={14} color="currentColor" />
-                                    <span>New Chat</span>
+                                    <span>{t('strategyStudio.newChat', 'New Chat')}</span>
                                 </button>
                             </div>
                         ) : (
@@ -739,7 +758,7 @@ export default function StrategyCopilotChat({
                                             }}
                                         >
                                             <SparklesMiniIcon size={12} color="#18C98B" />
-                                            <span>Show Options ({latestAiMessage.options.length})</span>
+                                            <span>{t('strategyStudio.showOptions', 'Show Options')} ({latestAiMessage.options.length})</span>
                                         </button>
                                     </div>
                                 )}
@@ -768,6 +787,7 @@ export default function StrategyCopilotChat({
                                     setActiveSuggestionIndex={setActiveSuggestionIndex}
                                     onKeyDown={handleKeyDown}
                                     t={t}
+                                    chatLanguageCode={latestAiMessage?.language_code}
                                 />
                             </>
                         )}

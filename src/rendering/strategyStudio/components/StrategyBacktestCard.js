@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { openCreditsModal } from '@/lib/credits';
 import styles from '../styles/strategyStudio.module.scss';
 import { ChartTrendIcon, ChevronRightMiniIcon } from './StudioIcons';
@@ -36,6 +37,7 @@ export default function StrategyBacktestCard({
     onToggleDetails
 }) {
     const { theme } = useTheme();
+    const { t, isRTL = false } = useLanguage();
     const isLight = theme === 'light';
 
     if (!result) return null;
@@ -95,18 +97,18 @@ export default function StrategyBacktestCard({
 
     const st = result.stats || {};
     const items = [
-        { label: 'Trades', val: result.total_trades, d: 0 },
-        { label: 'Win Rate', val: result.win_rate, d: 2, isPercent: true },
-        { label: 'Net PnL', val: result.pnl, d: 2, isCurrency: true, isPnl: true },
-        { label: 'Return', val: result.pnl_percentage, d: 2, isPercent: true, isPnl: true },
-        { label: 'Profit Factor', val: result.profit_factor, d: 2 },
-        { label: 'Max DD', val: result.max_drawdown_percentage, d: 2, isPercent: true },
-        { label: 'Wins', val: result.wins, d: 0 },
-        { label: 'Losses', val: result.losses, d: 0 },
-        { label: 'Expectancy', val: st.expectancy, d: 2, isCurrency: true, isPnl: true },
-        { label: 'Avg Win', val: st.avg_win, d: 2, isCurrency: true, forcePos: true },
-        { label: 'Avg Loss', val: st.avg_loss, d: 2, isCurrency: true, forceNeg: true },
-        { label: 'Sharpe', val: st.sharpe_ratio, d: 2 },
+        { label: t('strategyStudio.trades', 'Trades'), val: result.total_trades, d: 0 },
+        { label: t('strategyStudio.winRate', 'Win Rate'), val: result.win_rate, d: 2, isPercent: true },
+        { label: t('strategyStudio.netPnl', 'Net PnL'), val: result.pnl, d: 2, isCurrency: true, isPnl: true },
+        { label: t('strategyStudio.returnLabel', 'Return'), val: result.pnl_percentage, d: 2, isPercent: true, isPnl: true },
+        { label: t('strategyStudio.profitFactor', 'Profit Factor'), val: result.profit_factor, d: 2 },
+        { label: t('strategyStudio.maxDd', 'Max DD'), val: result.max_drawdown_percentage, d: 2, isPercent: true },
+        { label: t('strategyStudio.wins', 'Wins'), val: result.wins, d: 0 },
+        { label: t('strategyStudio.losses', 'Losses'), val: result.losses, d: 0 },
+        { label: t('strategyStudio.expectancy', 'Expectancy'), val: st.expectancy, d: 2, isCurrency: true, isPnl: true },
+        { label: t('strategyStudio.avgWin', 'Avg Win'), val: st.avg_win, d: 2, isCurrency: true, forcePos: true },
+        { label: t('strategyStudio.avgLoss', 'Avg Loss'), val: st.avg_loss, d: 2, isCurrency: true, forceNeg: true },
+        { label: t('strategyStudio.sharpe', 'Sharpe'), val: st.sharpe_ratio, d: 2 },
     ];
 
     const positions = (result.data && result.data[0] && result.data[0].positions) || [];
@@ -119,11 +121,11 @@ export default function StrategyBacktestCard({
     };
 
     return (
-        <div className={styles.copilotCard}>
+        <div className={styles.copilotCard} dir={isRTL ? 'rtl' : undefined}>
             <div className={styles.cardHeaderRow}>
-                <h2 className={styles.cardTitle}>Backtest Results</h2>
+                <h2 className={styles.cardTitle}>{t('strategyStudio.backtestResults', 'Backtest Results')}</h2>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span className={`${styles.stageChip} ${styles.chipReady}`}>Complete</span>
+                    <span className={`${styles.stageChip} ${styles.chipReady}`}>{t('strategyStudio.complete', 'Complete')}</span>
                     {/* Removed duplicate View Details */}
                 </div>
             </div>
@@ -206,7 +208,7 @@ export default function StrategyBacktestCard({
                         title={isBacktestOpen ? 'Hide Detailed Backtest Panel' : 'Open Detailed Backtest Panel'}
                     >
                         <ChartTrendIcon size={14} color="currentColor" />
-                        <span>{isBacktestOpen ? 'Hide Details & Charts' : 'View Details & Charts'}</span>
+                        <span>{isBacktestOpen ? t('strategyStudio.hideDetailsCharts', 'Hide Details & Charts') : t('strategyStudio.viewDetailsCharts', 'View Details & Charts')}</span>
                         <ChevronRightMiniIcon
                             size={12}
                             color="currentColor"
