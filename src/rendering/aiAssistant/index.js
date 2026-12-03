@@ -81,7 +81,9 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         handleConfirmDelete,
         highlightPairSelector,
         setHighlightPairSelector,
-        hasUserPickedTimeframe
+        hasUserPickedTimeframe,
+        thinkMode,
+        setThinkMode
     } = useAiAssistantStore();
 
     const [showChart, setShowChart] = useState(true);
@@ -601,6 +603,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
             hasUserPickedTimeframe={hasUserPickedTimeframe}
             highlightPairSelector={highlightPairSelector}
             setHighlightPairSelector={setHighlightPairSelector}
+            thinkMode={thinkMode}
+            setThinkMode={setThinkMode}
             isDark={isDark}
             t={t}
         />

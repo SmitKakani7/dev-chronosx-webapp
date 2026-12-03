@@ -266,7 +266,12 @@ export const parseAssistantResponse = (raw) => {
         analysis_periods: (payload && typeof payload === 'object' && payload.analysis_periods) || envelope?.analysis_periods || null,
         timeframe_source: (payload && typeof payload === 'object' && payload.timeframe_source) || envelope?.timeframe_source || null,
         requested_domains: (payload && typeof payload === 'object' && payload.requested_domains) || envelope?.requested_domains || null,
-        credits_used: (payload && typeof payload === 'object' && payload.credits_used !== undefined) ? payload.credits_used : (envelope?.credits_used ?? null)
+        credits_used: (payload && typeof payload === 'object' && payload.credits_used !== undefined) ? payload.credits_used : (envelope?.credits_used ?? null),
+        model_id: (payload && typeof payload === 'object' && payload.model_id) || envelope?.model_id || null,
+        think_mode: (payload && typeof payload === 'object' && payload.think_mode !== undefined) ? Boolean(payload.think_mode) : (envelope?.think_mode !== undefined ? Boolean(envelope.think_mode) : false),
+        thinking_level: (payload && typeof payload === 'object' && payload.thinking_level) || envelope?.thinking_level || null,
+        thinking_summary: (payload && typeof payload === 'object' && payload.thinking_summary) || envelope?.thinking_summary || null,
+        thinking_duration_s: (payload && typeof payload === 'object' && payload.thinking_duration_s !== undefined) ? payload.thinking_duration_s : (envelope?.thinking_duration_s ?? null)
     };
 };
 
@@ -335,7 +340,12 @@ export const buildAssistantMessage = (parsed) => {
         analysis_periods: parsed.analysis_periods || null,
         timeframe_source: parsed.timeframe_source || null,
         requested_domains: parsed.requested_domains || null,
-        credits_used: parsed.credits_used ?? null
+        credits_used: parsed.credits_used ?? null,
+        model_id: parsed.model_id || null,
+        think_mode: Boolean(parsed.think_mode),
+        thinking_level: parsed.thinking_level || null,
+        thinking_summary: parsed.thinking_summary || null,
+        thinking_duration_s: parsed.thinking_duration_s ?? null
     };
 };
 

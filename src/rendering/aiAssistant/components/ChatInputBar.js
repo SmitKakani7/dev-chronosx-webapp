@@ -30,7 +30,7 @@ export default function ChatInputBar({
     activeAnalysisModes = [],
     toggleAnalysisMode,
     removeAnalysisMode,
-    selectedTerm = 'Short Term',
+    selectedTerm = null,
     setSelectedTerm,
     selectedPair,
     setSelectedPair,
@@ -58,6 +58,8 @@ export default function ChatInputBar({
     hasUserPickedTimeframe = false,
     highlightPairSelector = false,
     setHighlightPairSelector,
+    thinkMode = false,
+    setThinkMode,
     isDark,
     t
 }) {
@@ -447,6 +449,28 @@ export default function ChatInputBar({
                             disabled={pendingRequest}
                             options={isDr ? (analysisOptions?.analysis_periods || ANALYSIS_PERIODS) : undefined}
                         />
+                    )}
+
+                    {/* Think Mode Pill (Normal Chat toggle / Deep Research mandatory) */}
+                    {setThinkMode && (
+                        <button
+                            type="button"
+                            onClick={() => {
+                                if (pendingRequest || isDr) return;
+                                setThinkMode(!thinkMode);
+                            }}
+                            disabled={pendingRequest || isDr}
+                            aria-pressed={isDr ? true : Boolean(thinkMode)}
+                            title={isDr ? 'Thinking is always enabled in Deep Research' : 'Toggle Think mode for deeper reasoning'}
+                            className={`${styles.thinkToggleBtn} ${isDr ? styles.thinkToggleLocked : (thinkMode ? styles.thinkToggleActive : '')}`}
+                        >
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M9 18h6" />
+                                <path d="M10 22h4" />
+                                <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z" />
+                            </svg>
+                            <span>{isDr ? 'Think (Auto)' : 'Think'}</span>
+                        </button>
                     )}
 
                     {/* Active Analysis Mode Badges (Multi-tag support) */}

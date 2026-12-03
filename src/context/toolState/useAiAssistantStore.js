@@ -49,7 +49,7 @@ export function useCreateAiAssistantStore() {
 
     const [activeAnalysisMode, setActiveAnalysisMode] = useState(null);
     const [activeAnalysisModes, setActiveAnalysisModes] = useState([]);
-    const [selectedTerm, setSelectedTerm] = useState('Short Term');
+    const [selectedTerm, setSelectedTerm] = useState(null);
     const [chatWidthPercent, setChatWidthPercent] = useState(46);
     const [exportData, setExportData] = useState(null);
 
@@ -59,6 +59,7 @@ export function useCreateAiAssistantStore() {
     const [liveStreamingStatus, setLiveStreamingStatus] = useState(null);
     const [hasUserPickedTimeframe, setHasUserPickedTimeframe] = useState(false);
     const [highlightPairSelector, setHighlightPairSelector] = useState(false);
+    const [thinkMode, setThinkMode] = useState(false);
 
     const chatModeRef = useRef(CHAT_MODES.NORMAL);
     const deepResearchEngineRef = useRef(DEEP_RESEARCH_ENGINES.TECHNICAL);
@@ -66,6 +67,7 @@ export function useCreateAiAssistantStore() {
     const selectedPairRef = useRef(selectedPair);
     const selectedTimeframeRef = useRef(selectedTimeframe);
     const hasUserPickedTimeframeRef = useRef(false);
+    const thinkModeRef = useRef(false);
 
     useEffect(() => {
         chatModeRef.current = chatMode;
@@ -113,6 +115,12 @@ export function useCreateAiAssistantStore() {
         setSelectedTimeframe(tf);
         hasUserPickedTimeframeRef.current = Boolean(isUserAction);
         setHasUserPickedTimeframe(Boolean(isUserAction));
+    }, []);
+
+    const setThinkModeWithRef = useCallback((val) => {
+        const next = typeof val === 'function' ? val(thinkModeRef.current) : Boolean(val);
+        thinkModeRef.current = next;
+        setThinkMode(next);
     }, []);
 
     // Hydrate options discovery from GET /api/v1/analysis/options
@@ -217,6 +225,8 @@ export function useCreateAiAssistantStore() {
         setSelectedTimeframe('15m');
         hasUserPickedTimeframeRef.current = false;
         setHasUserPickedTimeframe(false);
+        setSelectedTerm(null);
+        selectedTermRef.current = null;
         setHighlightPairSelector(false);
         setChatMessages([]);
         setChatInput('');
@@ -248,6 +258,8 @@ export function useCreateAiAssistantStore() {
         setSelectedTimeframe('15m');
         hasUserPickedTimeframeRef.current = false;
         setHasUserPickedTimeframe(false);
+        setSelectedTerm(null);
+        selectedTermRef.current = null;
         setHighlightPairSelector(false);
         const convId = extractChatId(item);
         setHistoryModalOpen(false);
@@ -385,6 +397,10 @@ export function useCreateAiAssistantStore() {
                             msg.data_conflicts = parsedObj.data_conflicts || msg.data_conflicts || [];
                             msg.cta_buttons = parsedObj.cta_buttons || respObj.cta_buttons || msg.cta_buttons || [];
                             msg.follow_up_questions = parsedObj.follow_up_questions || respObj.follow_up_questions || msg.follow_up_questions || [];
+                            msg.think_mode = parsedObj.think_mode ?? respObj?.think_mode ?? m.think_mode ?? msg.think_mode ?? false;
+                            msg.thinking_summary = parsedObj.thinking_summary || respObj?.thinking_summary || m.thinking_summary || m.metadata?.thinking_summary || msg.thinking_summary || null;
+                            msg.thinking_duration_s = parsedObj.thinking_duration_s ?? respObj?.thinking_duration_s ?? m.thinking_duration_s ?? m.metadata?.thinking_duration_s ?? msg.thinking_duration_s ?? null;
+                            msg.thinking_level = parsedObj.thinking_level || respObj?.thinking_level || m.thinking_level || msg.thinking_level || null;
                             msg.time = m.time || m.created_at || parsedObj?.time || parsedObj?.created_at || t;
                             msg.created_at = m.created_at || m.time || parsedObj?.created_at || parsedObj?.time || t;
                             loadedMessages.push(msg);
@@ -459,6 +475,7 @@ export function useCreateAiAssistantStore() {
                 selectedPair: targetPair,
                 selectedTimeframe: targetTf,
                 hasUserPickedTimeframe: Boolean(nextItem.timeframe || hasUserPickedTimeframeRef.current),
+                thinkMode: nextItem.thinkMode ?? thinkModeRef.current,
                 activeUid,
                 activeConvId,
                 requestId,
@@ -553,12 +570,8 @@ export function useCreateAiAssistantStore() {
             } else {
                 userMsgText = `Analyze chart setup and market outlook for ${sym}`;
             }
-        } else {
-            if (currentMode === 'deep' && !userMsgText.toLowerCase().includes('deep')) {
-                userMsgText = `[Deep Market Analysis] ${userMsgText}`;
-            } else if (currentMode === 'news' && !userMsgText.toLowerCase().includes('news') && !userMsgText.toLowerCase().includes('macro')) {
-                userMsgText = `[Macro News & Events] ${userMsgText}`;
-            }
+        } else if (currentMode === 'news' && !userMsgText.toLowerCase().includes('news') && !userMsgText.toLowerCase().includes('macro')) {
+            userMsgText = `[Macro News & Events] ${userMsgText}`;
         }
 
         const msgId = 'msg_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
@@ -619,7 +632,8 @@ export function useCreateAiAssistantStore() {
             analysisType: explicitAnalysisType,
             activeAttachment: activeAttachment ? { ...activeAttachment } : null,
             currentMode,
-            responseFormat
+            responseFormat,
+            thinkMode: thinkModeRef.current
         };
 
         messageQueueRef.current = [queueItem];
@@ -784,6 +798,8 @@ export function useCreateAiAssistantStore() {
         handleConfirmDelete,
         highlightPairSelector,
         setHighlightPairSelector,
-        hasUserPickedTimeframe
+        hasUserPickedTimeframe,
+        thinkMode,
+        setThinkMode: setThinkModeWithRef
     };
 }

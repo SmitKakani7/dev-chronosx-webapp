@@ -148,7 +148,13 @@ export default function ClarificationChipsView({
                         const isSelected = selectedChips.includes(val);
                         const handleOptClick = () => {
                             if (disabled) return;
-                            if ((opt.is_custom_trigger || opt.action === 'open_custom_timeframe_selector') && clarMeta.supports_custom_timeframe) {
+                            const isCustom = Boolean(
+                                opt.is_custom_trigger ||
+                                opt.action === 'open_custom_timeframe_selector' ||
+                                val === 'custom' ||
+                                val === 'open_custom_timeframe_selector'
+                            );
+                            if (isCustom && (clarMeta.supports_custom_timeframe !== false)) {
                                 setShowCustomTfTray((prev) => !prev);
                                 return;
                             }
@@ -165,9 +171,13 @@ export default function ClarificationChipsView({
                                 type="button"
                                 disabled={disabled}
                                 onClick={handleOptClick}
-                                className={`${styles.clarificationChipBtn} ${isSelected ? styles.clarificationChipSelected : ''}`}
+                                title={opt.description || undefined}
+                                className={`${styles.clarificationChipBtn} ${opt.description ? styles.clarificationChipWithDesc : ''} ${isSelected ? styles.clarificationChipSelected : ''}`}
                             >
-                                {opt.label || val}
+                                <span className={styles.clarificationChipLabel}>{opt.label || val}</span>
+                                {opt.description && (
+                                    <span className={styles.clarificationChipDesc}>{opt.description}</span>
+                                )}
                             </button>
                         );
                     })}
@@ -242,8 +252,14 @@ export default function ClarificationChipsView({
 
     let chips = [];
     let isTimeframeSlot = false;
+    const isCombinedSlots = missingSlots.includes('timeframe') && missingSlots.includes('analysis_horizon');
 
-    if (primarySlot === 'analysis_horizon') {
+    if (isCombinedSlots) {
+        chips = [
+            ...PRIMARY_TF_CHIPS.map((tf) => ({ label: tf, value: tf })),
+            ...HORIZON_CHIPS,
+        ];
+    } else if (primarySlot === 'analysis_horizon') {
         chips = HORIZON_CHIPS;
     } else if (primarySlot === 'timeframe' || primarySlot === 'mtf_timeframes') {
         isTimeframeSlot = true;

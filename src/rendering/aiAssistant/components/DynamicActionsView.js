@@ -44,7 +44,12 @@ export default function DynamicActionsView({
                                     onClick={() => onOptionClick && onOptionClick(value, isDeep, analysisType)}
                                     className={styles.dynamicOptionCard}
                                 >
-                                    <span className={styles.dynamicOptionLabel}>{label}</span>
+                                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2px', flex: 1, minWidth: 0 }}>
+                                        <span className={styles.dynamicOptionLabel}>{label}</span>
+                                        {opt.description && (
+                                            <span className={styles.dynamicOptionDesc}>{opt.description}</span>
+                                        )}
+                                    </div>
                                     <span className={styles.dynamicOptionArrow}>&rarr;</span>
                                 </button>
                             );

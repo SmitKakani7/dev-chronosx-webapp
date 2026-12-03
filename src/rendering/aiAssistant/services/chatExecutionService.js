@@ -23,6 +23,7 @@ export async function executeChatTurn({
     selectedPair,
     selectedTimeframe,
     hasUserPickedTimeframe = false,
+    thinkMode = false,
     activeUid,
     activeConvId,
     requestId,
@@ -41,6 +42,7 @@ export async function executeChatTurn({
     const activePair = item.selectedPair || item.cleanPair || selectedPair || 'ALL';
     const timeframeTouched = Boolean(item.timeframe || hasUserPickedTimeframe);
     const activeTf = item.timeframe || (hasUserPickedTimeframe ? selectedTimeframe : null);
+    const activeThinkMode = activeMode === CHAT_MODES.DEEP_RESEARCH ? true : Boolean(item.thinkMode ?? thinkMode);
 
     let imageBase64 = null;
     if (activeMode === CHAT_MODES.NORMAL && item.activeAttachment?.url && item.activeAttachment.url.startsWith('data:image/')) {
@@ -48,7 +50,9 @@ export async function executeChatTurn({
     }
 
     let payloadMessage = (item.userMsgText || '').trim();
-    payloadMessage = payloadMessage.replace(/\[(Deep Market Analysis|Macro News & Events)\s+for\s+[^\]]+\]/gi, '[$1]');
+    payloadMessage = payloadMessage
+        .replace(/^\[Deep Market Analysis[^\]]*\]\s*/i, '')
+        .replace(/\[(Macro News & Events)\s+for\s+[^\]]+\]/gi, '[$1]');
 
     const payload = buildChatRequestPayload({
         message: payloadMessage,
@@ -64,6 +68,7 @@ export async function executeChatTurn({
         imageBase64,
         responseFormat: item.responseFormat || null,
         isDeepAnalysis: item.isDeepAnalysis || false,
+        thinkMode: activeThinkMode,
         userId: activeUid,
     });
 
@@ -91,7 +96,8 @@ export async function executeChatTurn({
     ]);
 
     try {
-        const result = await streamChatRequest(payload, {
+        let thinkingStartedAt = null;
+    const result = await streamChatRequest(payload, {
             onTechnicalUi: (techUi) => {
                 if (isStale()) return;
                 setChatMessages((prev) =>
@@ -113,12 +119,29 @@ export async function executeChatTurn({
                     )
                 );
             },
+            onThinking: (chunk, fullThinkingBuffer, meta) => {
+                if (isStale()) return;
+                if (!thinkingStartedAt) thinkingStartedAt = Date.now();
+                setChatMessages((prev) =>
+                    prev.map((m) =>
+                        m.id === assistantPlaceholderId
+                            ? {
+                                ...m,
+                                isThinking: true,
+                                think_mode: true,
+                                thinking_summary: fullThinkingBuffer,
+                                thinking_level: meta?.thinking_level || m.thinking_level || 'HIGH',
+                            }
+                            : m
+                    )
+                );
+            },
             onDelta: (deltaText, fullBuffer) => {
                 if (isStale()) return;
                 setChatMessages((prev) =>
                     prev.map((m) =>
                         m.id === assistantPlaceholderId
-                            ? { ...m, content: fullBuffer, isStreaming: true }
+                            ? { ...m, content: fullBuffer, isStreaming: true, isThinking: false }
                             : m
                     )
                 );
@@ -174,9 +197,15 @@ export async function executeChatTurn({
                                 ...m,
                                 content: finalContent,
                                 isStreaming: false,
+                                isThinking: false,
                                 streamingStage: null,
                                 time: respTime,
                                 created_at: respTime,
+                                model_id: respObj.model_id || m.model_id || null,
+                                think_mode: respObj.think_mode !== undefined ? Boolean(respObj.think_mode) : (m.think_mode ?? activeThinkMode),
+                                thinking_level: respObj.thinking_level || m.thinking_level || null,
+                                thinking_summary: respObj.thinking_summary || m.thinking_summary || null,
+                                thinking_duration_s: respObj.thinking_duration_s ?? (thinkingStartedAt ? (Date.now() - thinkingStartedAt) / 1000 : null),
                                 query_type: resolvedQueryType,
                                 response_format: resolvedResponseFormat,
                                 pending_clarification: resolvedPendingClarification,

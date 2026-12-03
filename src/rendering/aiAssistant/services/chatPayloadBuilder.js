@@ -80,6 +80,7 @@ export function buildChatRequestPayload(params) {
         imageUrl = null,
         responseFormat = null,
         isDeepAnalysis = false,
+        thinkMode = false,
         userId = null,
     } = params;
 
@@ -114,6 +115,7 @@ export function buildChatRequestPayload(params) {
         return {
             ...basePayload,
             chat_mode: CHAT_MODES.NORMAL,
+            think_mode: Boolean(thinkMode),
             ...(shouldSendTimeframe ? { timeframe, ui_timeframe_explicit: true } : {}),
             ...horizonFields,
             ...(imageBase64 ? { image_base64: imageBase64 } : {}),
@@ -127,6 +129,7 @@ export function buildChatRequestPayload(params) {
     return {
         ...basePayload,
         chat_mode: CHAT_MODES.DEEP_RESEARCH,
+        think_mode: true,
         ...(shouldSendTimeframe ? { timeframe: normalizeDrTimeframe(timeframe), ui_timeframe_explicit: true } : {}),
         ...horizonFields,
     };

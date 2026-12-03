@@ -49,6 +49,7 @@ export interface ChatRequestPayload {
   ui_timeframe_explicit?: boolean | null;
   ui_period_explicit?: boolean | null;
   include_mtf?: boolean | null;
+  think_mode?: boolean;
   image_base64?: string | null;
   image_url?: string | null;
   response_format?: string | null;
@@ -120,6 +121,9 @@ export interface ChatResponsePayload {
     intent_category?: string;
     model_id?: string;
     thinking_level?: string;
+    think_mode?: boolean;
+    thinking_summary?: string | null;
+    thinking_duration_s?: number | null;
     data_freshness?: string;
     data_conflicts?: unknown[];
     missing_fields?: unknown[];

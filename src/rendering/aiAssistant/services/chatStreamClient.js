@@ -16,6 +16,7 @@ import { notifyCreditsUpdated, openCreditsModal } from '@/lib/credits';
 export async function streamChatRequest(payload, callbacks = {}, signal = null) {
     const {
         onStatus = () => {},
+        onThinking = () => {},
         onDelta = () => {},
         onDone = () => {},
         onError = () => {},
@@ -118,6 +119,7 @@ export async function streamChatRequest(payload, callbacks = {}, signal = null) 
         const decoder = new TextDecoder('utf-8');
         let buffer = '';
         let fullTextBuffer = '';
+        let thinkingBuffer = '';
         let currentEvent = 'message';
         let finalDonePayload = null;
 
@@ -158,6 +160,16 @@ export async function streamChatRequest(payload, callbacks = {}, signal = null) 
                     }
                 } else if (eventName === 'technical_ui' || eventName === 'technicalUi' || eventName === 'signals' || eventName === 'signal') {
                     onTechnicalUi(parsedData?.technical_ui || parsedData);
+                } else if (eventName === 'thinking') {
+                    const thinkingChunk = parsedData?.text || parsedData?.message || '';
+                    if (thinkingChunk) {
+                        if (parsedData?.is_stage_update) {
+                            thinkingBuffer += (thinkingBuffer && !thinkingBuffer.endsWith('\n') ? '\n' : '') + thinkingChunk + '\n';
+                        } else {
+                            thinkingBuffer += thinkingChunk;
+                        }
+                    }
+                    onThinking(thinkingChunk, thinkingBuffer, parsedData);
                 } else if (eventName === 'delta') {
                     const deltaText = parsedData?.text || '';
                     fullTextBuffer += deltaText;

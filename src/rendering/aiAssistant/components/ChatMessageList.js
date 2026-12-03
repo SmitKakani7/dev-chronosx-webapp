@@ -10,6 +10,7 @@ import WelcomeActionView from './WelcomeActionView';
 import ClarificationOptionButtons from './ClarificationOptionButtons';
 import ClarificationChipsView from './ClarificationChipsView';
 import DynamicActionsView from './DynamicActionsView';
+import ThinkingDrawer from './ThinkingDrawer';
 import TradeSignalSetupCard from '@/rendering/tradeSnap/components/TradeSignalSetupCard';
 import RenderMarkdownWithWidgets from './MarkdownWidgetRenderer';
 import VisionAnalysisAccordions from './VisionAnalysisAccordions';
@@ -401,6 +402,9 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 isStreaming={Boolean(msg.isStreaming)}
                                                 t={t}
                                             />
+
+                                            {/* Collapsible Thinking / Thought Duration Drawer */}
+                                            <ThinkingDrawer msg={msg} />
 
                                             {/* 1. Disclaimer Banner & Tap Prompt Box if present on message */}
                                             {(disclaimerHeader || tapPrompt) && (
