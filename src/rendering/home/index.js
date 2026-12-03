@@ -27,15 +27,15 @@ export default function HomePage() {
             <div className={styles.contentSections}>
                 <Capabilities />
                 <AiBacktestingEngine />
-                <MetricsSection />
-                <AiCockpit isHero={false} showHeader={true} />
+                <BrokersSection />  
                 <PlainEnglishTrading />
-                <AiAnalyst />
+                <MetricsSection />
                 <BeforeAfterComparison />
+                <AiCockpit isHero={false} showHeader={true} />
+                <AiAnalyst />
                 <HowitWorks />
                 <MarketIntelligence />
                 <BreakoutDetection />
-                <BrokersSection />  
                 <TeamUp />
                 <GlobalNetworkMap />
                 <Testimonials />
