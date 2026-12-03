@@ -37,7 +37,7 @@ export default function StrategyPageHero({
                     >
                         <button
                             type="button"
-                            onClick={() => authNavigate(router, '/market-assistant')}
+                            onClick={() => authNavigate(router, '/signal-terminal')}
                             className={styles.heroPrimaryBtn}
                         >
                             <span>{t('aiStrategy.launchLiveFeed', 'LAUNCH LIVE ANALYSIS FEED')}</span>

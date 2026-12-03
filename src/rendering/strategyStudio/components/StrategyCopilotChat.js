@@ -228,12 +228,12 @@ export default function StrategyCopilotChat({
     const dynamicGreeting = useMemo(() => {
         const hour = new Date().getHours();
         if (hour >= 5 && hour < 12) {
-            return t('strategyStudio.greetingMorning', 'Good morning, trader');
+            return t('strategyStudio.greetingMorning', 'Good Morning, Trader');
         }
         if (hour >= 12 && hour < 17) {
-            return t('strategyStudio.greetingAfternoon', 'Good afternoon, trader');
+            return t('strategyStudio.greetingAfternoon', 'Good Afternoon, Trader');
         }
-        return t('strategyStudio.greetingEvening', 'Good evening, trader');
+        return t('strategyStudio.greetingEvening', 'Good Evening, Trader');
     }, [t]);
 
     // Rotating Taglines at top of explore screen - Disabled for reduced motion

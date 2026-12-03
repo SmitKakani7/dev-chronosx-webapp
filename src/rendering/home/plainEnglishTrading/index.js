@@ -1,8 +1,9 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
+import { authNavigate } from '@/lib/authRedirect'
 import SectionHeader from '@/components/sectionHeader'
 import styles from './plainEnglishTrading.module.scss'
 
@@ -245,8 +246,14 @@ function ChessPieceGlyph({ type, className }) {
 }
 
 function CtaCard({ className }) {
+  const router = useRouter()
   return (
-    <Link href="/login" className={`${styles.ctaCard} ${className || ''}`}>
+    <button
+      type="button"
+      onClick={() => authNavigate(router, '/bot-builder')}
+      className={`${styles.ctaCard} ${className || ''}`}
+      style={{ border: 0, cursor: 'pointer' }}
+    >
       <div className={styles.ctaIconWrap}>
         <SmoothArrowIcon className={styles.ctaIconStatic} />
         <div className={styles.ctaMarquee} aria-hidden="true">
@@ -260,7 +267,7 @@ function CtaCard({ className }) {
         <br />
         the platform
       </span>
-    </Link>
+    </button>
   )
 }
 
@@ -292,7 +299,7 @@ export default function PlainEnglishTrading() {
           badge="PLAIN ENGLISH TRADING"
           title1="Trade in plain English,"
           title2="with no code and no dashboards"
-          description="Ask for analysis, describe the strategy you want, and let Tradezee run it — you keep the final say on every trade."
+          description="Ask for analysis, describe the strategy you want, and let ChronosX run it — you keep the final say on every trade."
         />
 
         {/* Desktop 10x5 Architectural Chess & Circuit Board */}
