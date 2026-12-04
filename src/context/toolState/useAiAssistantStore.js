@@ -34,7 +34,7 @@ export function useCreateAiAssistantStore() {
     const [chatMessages, setChatMessages] = useState([]);
     const [chatInput, setChatInput] = useState('');
     const [selectedPair, setSelectedPair] = useState('XAU/USD');
-    const [selectedTimeframe, setSelectedTimeframe] = useState('15m');
+    const [selectedTimeframe, setSelectedTimeframe] = useState(null);
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [attachDropdownOpen, setAttachDropdownOpen] = useState(false);
     const [attachmentDraft, setAttachmentDraft] = useState(null);
@@ -222,7 +222,7 @@ export function useCreateAiAssistantStore() {
         setSelectedChat(null);
         setCurrentConversationId(null);
         currentConversationIdRef.current = null;
-        setSelectedTimeframe('15m');
+        setSelectedTimeframe(null);
         hasUserPickedTimeframeRef.current = false;
         setHasUserPickedTimeframe(false);
         setSelectedTerm(null);
@@ -255,7 +255,7 @@ export function useCreateAiAssistantStore() {
         isProcessingQueueRef.current = false;
         setQueuedCount(0);
         setPendingRequest(false);
-        setSelectedTimeframe('15m');
+        setSelectedTimeframe(null);
         hasUserPickedTimeframeRef.current = false;
         setHasUserPickedTimeframe(false);
         setSelectedTerm(null);
@@ -693,7 +693,7 @@ export function useCreateAiAssistantStore() {
         }
     }, [pendingDeleteItem, userId, currentConversationId, handleCreateNew]);
 
-    const handleSwitchPairAndResume = useCallback((targetPair) => {
+    const handleSwitchPairAndResume = useCallback((targetPair, customMessage = 'done') => {
         if (!targetPair || pendingRequest || isProcessingQueueRef.current) return;
         const cleanTarget = String(targetPair).trim().toUpperCase();
         if (cleanTarget === 'ALL') {
@@ -702,7 +702,7 @@ export function useCreateAiAssistantStore() {
             const match = ALL_PAIRS.find((p) => p.replace(/[^A-Z0-9]/g, '').toUpperCase() === cleanTarget.replace(/[^A-Z0-9]/g, ''));
             setSelectedPairWithRef(match || targetPair);
         }
-        handleSendChatMessage({ message: 'done', pair: cleanTarget === 'ALL' ? 'ALL' : cleanTarget });
+        handleSendChatMessage({ message: customMessage || 'done', pair: cleanTarget === 'ALL' ? 'ALL' : cleanTarget });
     }, [pendingRequest, setSelectedPairWithRef, handleSendChatMessage]);
 
     const handleRetryMessage = useCallback((retryPayload) => {

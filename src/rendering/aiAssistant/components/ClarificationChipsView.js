@@ -4,13 +4,12 @@ import React, { useState } from 'react';
 import styles from '../aiAssistant.module.scss';
 
 const HORIZON_CHIPS = [
-    { label: 'Short-term', value: 'short-term' },
-    { label: 'Mid-term', value: 'mid-term' },
-    { label: 'Long-term', value: 'long-term' },
+    { label: 'Short-term', value: 'Short-term', period: 'short_term' },
+    { label: 'Mid-term', value: 'Mid-term', period: 'mid_term' },
+    { label: 'Long-term', value: 'Long-term', period: 'long_term' },
 ];
 
 const PRIMARY_TF_CHIPS = ['M15', 'H1', 'H4', 'D1'];
-const MORE_TF_CHIPS = ['M1', 'M5', 'M30'];
 const ALL_CANONICAL_TFS = ['M1', 'M5', 'M15', 'M30', 'H1', 'H4', 'D1'];
 const SUPPORTED_INSTRUMENTS = ['XAU/USD', 'EUR/USD', 'GBP/USD', 'GBP/JPY', 'EUR/JPY', 'USD/CAD'];
 
@@ -20,10 +19,20 @@ function formatJoinedValues(values) {
     return `${values.slice(0, -1).join(', ')}, and ${values[values.length - 1]}`;
 }
 
+export function resolveCtaButtons(msg) {
+    if (!msg || typeof msg !== 'object') return [];
+    const candidates =
+        (Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0 && msg.cta_buttons) ||
+        (Array.isArray(msg.dynamic_options) && msg.dynamic_options.length > 0 && msg.dynamic_options) ||
+        (Array.isArray(msg.clarification?.options) && msg.clarification.options.length > 0 && msg.clarification.options) ||
+        [];
+    return candidates.filter((item) => item && typeof item === 'object' && (item.label || item.value));
+}
+
 /**
- * Renders pair-mismatch switch buttons and slot-clarification quick-pick chips.
- * Prefers backend-supplied localized options (clarification.options / dynamic_options / cta_buttons)
- * and supports inline custom/multi-timeframe selection when clarification.supports_custom_timeframe is true.
+ * Universal Backend CTA Panel (<ChatCtaPanel />).
+ * Renders cta_buttons / dynamic_options / clarification.options across Normal Chat, Deep Research,
+ * pair mismatch, trade_decision_clarification, and slot_clarification turns.
  */
 export default function ClarificationChipsView({
     msg,
@@ -31,10 +40,8 @@ export default function ClarificationChipsView({
     onSendChipText,
     disabled = false,
 }) {
-    const [selectedChips, setSelectedChips] = useState([]);
-    const [showMoreTf, setShowMoreTf] = useState(false);
-    const [showCustomTfTray, setShowCustomTfTray] = useState(false);
-    const [customSelectedTfs, setCustomSelectedTfs] = useState([]);
+    const [selectedItems, setSelectedItems] = useState([]);
+    const [multiToggleOn, setMultiToggleOn] = useState(false);
 
     if (!msg) return null;
 
@@ -43,9 +50,12 @@ export default function ClarificationChipsView({
     const clarMeta = msg.clarification || {};
     const missingSlots = pending.missing_slots || clarMeta.missing_slots || [];
     const knownCtx = pending.known_context || clarMeta.known_context || {};
+    const primarySlot = missingSlots[0] || '';
 
-    // 1. Pair mismatch clarification: "Switch to <PAIR>" (+ "All" if multiple)
-    if (qType === 'pair_mismatch_clarification') {
+    const ctaButtons = resolveCtaButtons(msg);
+
+    // Pair mismatch fallback when backend sent requested_pairs without cta_buttons
+    if (qType === 'pair_mismatch_clarification' && ctaButtons.length === 0) {
         const requestedPairs = Array.isArray(knownCtx.requested_pairs) ? knownCtx.requested_pairs : [];
         if (requestedPairs.length === 0) return null;
 
@@ -57,7 +67,7 @@ export default function ClarificationChipsView({
                             key={pair}
                             type="button"
                             disabled={disabled}
-                            onClick={() => onSwitchPair && onSwitchPair(pair)}
+                            onClick={() => onSwitchPair && onSwitchPair(pair, 'done')}
                             className={`${styles.clarificationChipBtn} ${styles.clarificationSwitchBtn}`}
                         >
                             Switch to {pair}
@@ -67,7 +77,7 @@ export default function ClarificationChipsView({
                         <button
                             type="button"
                             disabled={disabled}
-                            onClick={() => onSwitchPair && onSwitchPair('ALL')}
+                            onClick={() => onSwitchPair && onSwitchPair('ALL', 'done')}
                             className={styles.clarificationChipBtn}
                         >
                             All
@@ -78,254 +88,153 @@ export default function ClarificationChipsView({
         );
     }
 
-    const isSlotClarification =
-        Boolean(clarMeta.is_clarification || msg.pending_clarification) ||
-        qType === 'slot_clarification' ||
-        qType === 'slot_clarification_followup';
+    if (primarySlot === 'timeframe_roles' && ctaButtons.length === 0) {
+        return null;
+    }
 
-    if (!isSlotClarification) return null;
+    const maxSelections = clarMeta.max_mtf_timeframes ?? clarMeta.max_selections ?? 3;
+    const selectionMode = clarMeta.selection_mode || (
+        (primarySlot === 'mtf_timeframes' || primarySlot === 'timeframe_selection')
+            ? 'multi'
+            : (primarySlot === 'analysis_horizon' || clarMeta.allow_multi_select)
+                ? 'single_or_multi'
+                : 'single'
+    );
 
-    const primarySlot = missingSlots[0] || '';
-    if (primarySlot === 'timeframe_roles') return null;
+    const isForcedMulti = selectionMode === 'multi';
+    const canToggleMulti = selectionMode === 'single_or_multi' && (clarMeta.allow_multi_select || primarySlot === 'analysis_horizon');
+    const isMultiActive = isForcedMulti || (canToggleMulti && multiToggleOn);
+    const minSelections = isForcedMulti ? 2 : 1;
 
-    const backendOptions =
-        (Array.isArray(clarMeta.options) && clarMeta.options.length > 0 && clarMeta.options) ||
-        (Array.isArray(msg.dynamic_options) && msg.dynamic_options.length > 0 && msg.dynamic_options) ||
-        (Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0 && msg.cta_buttons) ||
-        null;
+    // Build fallback options if backend omitted cta_buttons/dynamic_options/clarification.options
+    let optionsToRender = ctaButtons;
+    if (optionsToRender.length === 0) {
+        if (primarySlot === 'instrument' || primarySlot === 'pair_selection') {
+            const pairList = primarySlot === 'pair_selection' && Array.isArray(knownCtx.requested_pairs) && knownCtx.requested_pairs.length > 0
+                ? knownCtx.requested_pairs
+                : SUPPORTED_INSTRUMENTS;
+            optionsToRender = pairList.map((p) => ({ label: p, value: p, pair: p }));
+        } else if (missingSlots.includes('timeframe') && missingSlots.includes('analysis_horizon')) {
+            optionsToRender = [
+                ...PRIMARY_TF_CHIPS.map((tf) => ({ label: tf, value: tf, timeframe: tf })),
+                ...HORIZON_CHIPS,
+            ];
+        } else if (primarySlot === 'analysis_horizon') {
+            optionsToRender = HORIZON_CHIPS;
+        } else if (primarySlot === 'timeframe' || primarySlot === 'mtf_timeframes' || primarySlot === 'timeframe_selection') {
+            const tfs = clarMeta.supported_timeframes || knownCtx.requested_timeframes || PRIMARY_TF_CHIPS;
+            optionsToRender = (Array.isArray(tfs) ? tfs : ALL_CANONICAL_TFS).map((tf) => ({ label: tf, value: tf, timeframe: tf }));
+        }
+    }
 
-    const maxMtf = clarMeta.max_mtf_timeframes || 3;
-    const selectionMode = clarMeta.selection_mode || (primarySlot === 'analysis_horizon' ? 'single_or_multi' : primarySlot === 'mtf_timeframes' ? 'multi' : 'single');
-    const isMultiMode = selectionMode === 'multi' || selectionMode === 'single_or_multi';
+    if (optionsToRender.length === 0) return null;
 
-    // Custom / Multi-Timeframe Tray handler
-    const supportedTfs = Array.isArray(clarMeta.supported_timeframes) && clarMeta.supported_timeframes.length > 0
-        ? clarMeta.supported_timeframes
-        : ALL_CANONICAL_TFS;
+    const getSubmissionToken = (opt) => {
+        if (opt.timeframe && !opt.is_mtf) return opt.timeframe;
+        return opt.value || opt.label;
+    };
 
-    const toggleCustomTf = (tf) => {
+    const toggleMultiItem = (opt) => {
         if (disabled) return;
-        setCustomSelectedTfs((prev) => {
-            if (prev.includes(tf)) return prev.filter((x) => x !== tf);
-            if (prev.length >= maxMtf) return [...prev.slice(1), tf];
-            return [...prev, tf];
+        const token = getSubmissionToken(opt);
+        setSelectedItems((prev) => {
+            if (prev.includes(token)) return prev.filter((item) => item !== token);
+            if (prev.length >= maxSelections) return [...prev.slice(1), token];
+            return [...prev, token];
         });
     };
 
-    const submitCustomTfs = () => {
-        if (disabled || customSelectedTfs.length === 0) return;
-        const isSingleTf = customSelectedTfs.length === 1;
-        const text = formatJoinedValues(customSelectedTfs);
-        const tfOverride = isSingleTf ? customSelectedTfs[0] : undefined;
-        setCustomSelectedTfs([]);
-        setShowCustomTfTray(false);
-        onSendChipText && onSendChipText(text, tfOverride ? { timeframe: tfOverride } : undefined);
-    };
-
-    // 2. Backend-supplied localized options (covers analysis_domain, timeframe, mtf_timeframes, analysis_horizon, etc.)
-    if (backendOptions) {
-        const toggleOption = (val) => {
-            if (disabled) return;
-            setSelectedChips((prev) => {
-                if (prev.includes(val)) return prev.filter((item) => item !== val);
-                if (prev.length >= maxMtf) return [...prev.slice(1), val];
-                return [...prev, val];
-            });
-        };
-
-        const submitSelected = () => {
-            if (disabled || selectedChips.length === 0) return;
-            const text = formatJoinedValues(selectedChips);
-            setSelectedChips([]);
-            onSendChipText && onSendChipText(text);
-        };
-
-        return (
-            <div className={styles.clarificationChipsContainer}>
-                <div className={styles.clarificationChipsRow}>
-                    {backendOptions.map((opt) => {
-                        const val = opt.value ?? opt.label;
-                        const isSelected = selectedChips.includes(val);
-                        const handleOptClick = () => {
-                            if (disabled) return;
-                            const isCustom = Boolean(
-                                opt.is_custom_trigger ||
-                                opt.action === 'open_custom_timeframe_selector' ||
-                                val === 'custom' ||
-                                val === 'open_custom_timeframe_selector'
-                            );
-                            if (isCustom && (clarMeta.supports_custom_timeframe !== false)) {
-                                setShowCustomTfTray((prev) => !prev);
-                                return;
-                            }
-                            if (opt.is_default || opt.is_mtf || !isMultiMode || primarySlot === 'analysis_domain' || primarySlot === 'instrument') {
-                                onSendChipText && onSendChipText(val);
-                                return;
-                            }
-                            toggleOption(val);
-                        };
-
-                        return (
-                            <button
-                                key={val}
-                                type="button"
-                                disabled={disabled}
-                                onClick={handleOptClick}
-                                title={opt.description || undefined}
-                                className={`${styles.clarificationChipBtn} ${opt.description ? styles.clarificationChipWithDesc : ''} ${isSelected ? styles.clarificationChipSelected : ''}`}
-                            >
-                                <span className={styles.clarificationChipLabel}>{opt.label || val}</span>
-                                {opt.description && (
-                                    <span className={styles.clarificationChipDesc}>{opt.description}</span>
-                                )}
-                            </button>
-                        );
-                    })}
-                    {isMultiMode && selectedChips.length > 0 && (
-                        <button
-                            type="button"
-                            disabled={disabled}
-                            onClick={submitSelected}
-                            className={styles.clarificationSendBtn}
-                        >
-                            Send ({selectedChips.length})
-                        </button>
-                    )}
-                </div>
-
-                {showCustomTfTray && (
-                    <div className={styles.clarificationChipsRow} style={{ marginTop: 8 }}>
-                        {supportedTfs.map((tf) => {
-                            const isPicked = customSelectedTfs.includes(tf);
-                            return (
-                                <button
-                                    key={tf}
-                                    type="button"
-                                    disabled={disabled}
-                                    onClick={() => toggleCustomTf(tf)}
-                                    className={`${styles.clarificationChipBtn} ${isPicked ? styles.clarificationChipSelected : ''}`}
-                                >
-                                    {tf}
-                                </button>
-                            );
-                        })}
-                        {customSelectedTfs.length > 0 && (
-                            <button
-                                type="button"
-                                disabled={disabled}
-                                onClick={submitCustomTfs}
-                                className={styles.clarificationSendBtn}
-                            >
-                                Send ({customSelectedTfs.length})
-                            </button>
-                        )}
-                    </div>
-                )}
-            </div>
-        );
-    }
-
-    // 3. Fallback static chips if backend options were omitted
-    if (primarySlot === 'instrument' || primarySlot === 'pair_selection') {
-        const pairList = primarySlot === 'pair_selection' && Array.isArray(knownCtx.requested_pairs) && knownCtx.requested_pairs.length > 0
-            ? knownCtx.requested_pairs
-            : SUPPORTED_INSTRUMENTS;
-
-        return (
-            <div className={styles.clarificationChipsContainer}>
-                <div className={styles.clarificationChipsRow}>
-                    {pairList.map((pair) => (
-                        <button
-                            key={pair}
-                            type="button"
-                            disabled={disabled}
-                            onClick={() => onSendChipText && onSendChipText(pair)}
-                            className={styles.clarificationChipBtn}
-                        >
-                            {pair}
-                        </button>
-                    ))}
-                </div>
-            </div>
-        );
-    }
-
-    let chips = [];
-    let isTimeframeSlot = false;
-    const isCombinedSlots = missingSlots.includes('timeframe') && missingSlots.includes('analysis_horizon');
-
-    if (isCombinedSlots) {
-        chips = [
-            ...PRIMARY_TF_CHIPS.map((tf) => ({ label: tf, value: tf })),
-            ...HORIZON_CHIPS,
-        ];
-    } else if (primarySlot === 'analysis_horizon') {
-        chips = HORIZON_CHIPS;
-    } else if (primarySlot === 'timeframe' || primarySlot === 'mtf_timeframes') {
-        isTimeframeSlot = true;
-        const base = showMoreTf ? [...PRIMARY_TF_CHIPS, ...MORE_TF_CHIPS] : PRIMARY_TF_CHIPS;
-        chips = base.map((tf) => ({ label: tf, value: tf }));
-    } else if (primarySlot === 'timeframe_selection') {
-        const named = knownCtx.requested_timeframes || knownCtx.timeframes || PRIMARY_TF_CHIPS;
-        chips = (Array.isArray(named) ? named : PRIMARY_TF_CHIPS).map((tf) => ({ label: tf, value: tf }));
-    }
-
-    if (chips.length === 0) return null;
-
-    const toggleChip = (val) => {
+    const submitSingleOption = (opt) => {
         if (disabled) return;
-        setSelectedChips((prev) => {
-            if (prev.includes(val)) return prev.filter((item) => item !== val);
-            if (prev.length >= maxMtf) return [...prev.slice(1), val];
-            return [...prev, val];
-        });
+        if (opt.pair && (opt.action === 'switch_pair' || missingSlots.includes('instrument') || qType === 'pair_mismatch_clarification')) {
+            const msgToSend = opt.action === 'switch_pair' ? (opt.value || 'done') : (opt.value || opt.pair);
+            onSwitchPair && onSwitchPair(opt.pair, msgToSend);
+            return;
+        }
+        const msgToSend = getSubmissionToken(opt);
+        onSendChipText && onSendChipText(msgToSend);
     };
 
-    const handleConfirmSelection = () => {
-        if (disabled || selectedChips.length === 0) return;
-        const text = formatJoinedValues(selectedChips);
-        setSelectedChips([]);
-        onSendChipText && onSendChipText(text);
+    const submitMultiSelection = () => {
+        if (disabled || selectedItems.length < minSelections) return;
+        const joined = formatJoinedValues(selectedItems);
+        setSelectedItems([]);
+        setMultiToggleOn(false);
+        onSendChipText && onSendChipText(joined);
     };
 
     return (
         <div className={styles.clarificationChipsContainer}>
-            <div className={styles.clarificationChipsRow}>
-                {chips.map((chip) => {
-                    const isSelected = selectedChips.includes(chip.value);
-                    return (
+            {(isForcedMulti || canToggleMulti) && (
+                <div className={styles.clarificationChipsRow} style={{ marginBottom: 6, justifyContent: 'space-between' }}>
+                    <span className={styles.clarificationChipDesc}>
+                        {isForcedMulti
+                            ? `Select ${minSelections} to ${maxSelections} timeframes`
+                            : (multiToggleOn ? `Select up to ${maxSelections} to compare` : 'Click one option or compare multiple')}
+                    </span>
+                    {canToggleMulti && (
                         <button
-                            key={chip.value}
                             type="button"
                             disabled={disabled}
-                            onClick={() => toggleChip(chip.value)}
-                            className={`${styles.clarificationChipBtn} ${isSelected ? styles.clarificationChipSelected : ''}`}
+                            onClick={() => {
+                                setMultiToggleOn((prev) => !prev);
+                                setSelectedItems([]);
+                            }}
+                            className={styles.clarificationMoreBtn}
                         >
-                            {chip.label}
+                            {multiToggleOn ? 'Single click' : 'Compare multiple'}
+                        </button>
+                    )}
+                </div>
+            )}
+
+            <div className={styles.clarificationChipsRow}>
+                {optionsToRender.map((opt, idx) => {
+                    const token = getSubmissionToken(opt);
+                    const isSelected = selectedItems.includes(token);
+                    const isDefaultBadge = Boolean(opt.is_default || opt.action === 'select_default');
+                    const isMtfBadge = Boolean(opt.is_mtf || opt.action === 'enable_mtf');
+
+                    return (
+                        <button
+                            key={`${token}-${idx}`}
+                            type="button"
+                            disabled={disabled}
+                            onClick={() => {
+                                if (isMultiActive && !isMtfBadge) {
+                                    toggleMultiItem(opt);
+                                } else {
+                                    submitSingleOption(opt);
+                                }
+                            }}
+                            title={opt.description || undefined}
+                            className={`${styles.clarificationChipBtn} ${opt.description ? styles.clarificationChipWithDesc : ''} ${isSelected ? styles.clarificationChipSelected : ''} ${opt.action === 'switch_pair' ? styles.clarificationSwitchBtn : ''}`}
+                        >
+                            <span className={styles.clarificationChipLabel} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                                <span>{opt.label || opt.value}</span>
+                                {isDefaultBadge && <span className={styles.clarificationMoreBtn} style={{ padding: '1px 6px', fontSize: 10 }}>Default</span>}
+                                {isMtfBadge && <span className={styles.clarificationMoreBtn} style={{ padding: '1px 6px', fontSize: 10 }}>MTF</span>}
+                            </span>
+                            {opt.description && (
+                                <span className={styles.clarificationChipDesc}>{opt.description}</span>
+                            )}
                         </button>
                     );
                 })}
-                {isTimeframeSlot && (
+            </div>
+
+            {isMultiActive && selectedItems.length > 0 && (
+                <div className={styles.clarificationChipsRow} style={{ marginTop: 8 }}>
                     <button
                         type="button"
-                        disabled={disabled}
-                        onClick={() => setShowMoreTf((prev) => !prev)}
-                        className={styles.clarificationMoreBtn}
-                    >
-                        {showMoreTf ? 'Less' : 'More'}
-                    </button>
-                )}
-                {selectedChips.length > 0 && (
-                    <button
-                        type="button"
-                        disabled={disabled}
-                        onClick={handleConfirmSelection}
+                        disabled={disabled || selectedItems.length < minSelections}
+                        onClick={submitMultiSelection}
                         className={styles.clarificationSendBtn}
                     >
-                        Send ({selectedChips.length})
+                        {isForcedMulti ? `Compare Timeframes (${selectedItems.length})` : `Compare Selected (${selectedItems.length})`}
                     </button>
-                )}
-            </div>
+                </div>
+            )}
         </div>
     );
 }

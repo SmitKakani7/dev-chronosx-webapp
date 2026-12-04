@@ -116,7 +116,9 @@ export function buildChatRequestPayload(params) {
             ...basePayload,
             chat_mode: CHAT_MODES.NORMAL,
             think_mode: Boolean(thinkMode),
-            ...(shouldSendTimeframe ? { timeframe, ui_timeframe_explicit: true } : {}),
+            ui_timeframe_explicit: shouldSendTimeframe,
+            ui_period_explicit: Boolean(horizonFields.ui_period_explicit),
+            ...(shouldSendTimeframe ? { timeframe } : {}),
             ...horizonFields,
             ...(imageBase64 ? { image_base64: imageBase64 } : {}),
             ...(imageUrl ? { image_url: imageUrl } : {}),
@@ -130,7 +132,9 @@ export function buildChatRequestPayload(params) {
         ...basePayload,
         chat_mode: CHAT_MODES.DEEP_RESEARCH,
         think_mode: true,
-        ...(shouldSendTimeframe ? { timeframe: normalizeDrTimeframe(timeframe), ui_timeframe_explicit: true } : {}),
+        ui_timeframe_explicit: shouldSendTimeframe,
+        ui_period_explicit: Boolean(horizonFields.ui_period_explicit),
+        ...(shouldSendTimeframe ? { timeframe: normalizeDrTimeframe(timeframe) } : {}),
         ...horizonFields,
     };
 }

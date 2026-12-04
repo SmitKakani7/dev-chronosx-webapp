@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -8,7 +8,7 @@ import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
 import { parseChatMessage, stripEmojis, formatHistoryTimestamp } from '@/utils/chatParser';
 import WelcomeActionView from './WelcomeActionView';
 import ClarificationOptionButtons from './ClarificationOptionButtons';
-import ClarificationChipsView from './ClarificationChipsView';
+import ClarificationChipsView, { resolveCtaButtons } from './ClarificationChipsView';
 import DynamicActionsView from './DynamicActionsView';
 import ThinkingDrawer from './ThinkingDrawer';
 import TradeSignalSetupCard from '@/rendering/tradeSnap/components/TradeSignalSetupCard';
@@ -163,8 +163,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                 />
             ) : (
                 chatMessages.map((msg, index) => {
-                    const lastAssistantIdx = chatMessages.reduce((acc, m, idx) => (m.role === 'assistant' ? idx : acc), -1);
-                    const isLatestAssistant = index === lastAssistantIdx;
+                    const isLatestMessage = index === chatMessages.length - 1;
                     const isDeepAnalysis = msg.response_format === "deep_analysis" || msg.response_format === "deep_decision";
                     const isQueued = msg.role === 'user' && msg.status === 'queued';
                     const hasPair = msg.role === 'user' &&
@@ -661,16 +660,24 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </div>
                                             )}
 
-                                            {/* 16. Clarification Chips / Pair Mismatch Switch / Dynamic Actions */}
+                                            {/* 16. Universal CTA Panel / Follow-Up Questions */}
                                             {(() => {
-                                                const isSlotOrPairClarification = Boolean(
+                                                const ctaButtons = resolveCtaButtons(msg);
+                                                const isClarificationTurn = Boolean(
                                                     msg.clarification?.is_clarification ||
                                                     msg.pending_clarification ||
-                                                    ['pair_mismatch_clarification', 'slot_clarification', 'slot_clarification_followup'].includes(msg.query_type)
+                                                    ctaButtons.length > 0 ||
+                                                    [
+                                                        'slot_clarification',
+                                                        'slot_clarification_followup',
+                                                        'clarification_needed',
+                                                        'pair_mismatch_clarification',
+                                                        'trade_decision_clarification',
+                                                    ].includes(msg.query_type)
                                                 );
 
-                                                if (isSlotOrPairClarification) {
-                                                    if (!isLatestAssistant || msg.isStreaming) return null;
+                                                if (isClarificationTurn) {
+                                                    if (!isLatestMessage || msg.isStreaming) return null;
                                                     return (
                                                         <ClarificationChipsView
                                                             msg={msg}
@@ -681,25 +688,17 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                     );
                                                 }
 
-                                                if (
-                                                    (Array.isArray(msg.dynamic_options) && msg.dynamic_options.length > 0) ||
-                                                    (Array.isArray(msg.follow_up_questions) && msg.follow_up_questions.length > 0) ||
-                                                    (Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0)
-                                                ) {
+                                                if (Array.isArray(msg.follow_up_questions) && msg.follow_up_questions.length > 0) {
                                                     return (
                                                         <DynamicActionsView
-                                                            dynamicOptions={msg.dynamic_options}
-                                                            ctaButtons={msg.cta_buttons}
+                                                            dynamicOptions={[]}
+                                                            ctaButtons={[]}
                                                             followUpQuestions={msg.follow_up_questions}
                                                             onOptionClick={(val, isDeep, analysisType) => handleOptionClick(val, isDeep, analysisType)}
                                                             onFollowUpClick={(q) => (handleFollowUpClick ? handleFollowUpClick(q) : handleOptionClick(q))}
                                                             disabled={pendingRequest}
                                                         />
                                                     );
-                                                }
-
-                                                if (msg.response_format === 'interactive_clarification') {
-                                                    return <ClarificationOptionButtons onSelect={handleOptionClick} disabled={pendingRequest} />;
                                                 }
 
                                                 return null;
