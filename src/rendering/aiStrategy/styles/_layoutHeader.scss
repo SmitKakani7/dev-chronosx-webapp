@@ -21,14 +21,14 @@
             font-size: 26px;
             font-weight: 700;
             font-family: "Euclid-Bold", sans-serif;
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             margin: 0 0 4px;
             letter-spacing: 0.2px;
         }
 
         p {
             font-size: 14px;
-            color: rgba(255, 255, 255, 0.65);
+            color: rgba(var(--palette-white-rgb), 0.65);
             font-family: "Euclid-Regular", sans-serif;
             margin: 0;
             max-width: 700px;
@@ -49,15 +49,15 @@
     align-items: center;
     gap: 10px;
     background: #080E0B;
-    border: 1px solid rgba(24, 201, 139, 0.35);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     border-radius: 10px;
     padding: 6px 14px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 2px 10px rgba(var(--palette-black-rgb), 0.4);
     position: relative;
     z-index: 50;
 
     .dropdownLabel {
-        color: rgba(255, 255, 255, 0.6);
+        color: rgba(var(--palette-white-rgb), 0.6);
         font-weight: 700;
         font-size: 12px;
         text-transform: uppercase;
@@ -79,14 +79,14 @@
             padding: 2px 4px;
 
             .selectedText {
-                color: #18C98B;
+                color: var(--brand-primary);
                 font-weight: 700;
                 font-family: "Euclid-Bold", sans-serif;
                 font-size: 14px;
             }
 
             .chevronIcon {
-                color: #18C98B;
+                color: var(--brand-primary);
                 transition: transform 0.2s ease;
 
                 &.chevronRotated {
@@ -100,9 +100,9 @@
             top: calc(100% + 8px);
             right: 0;
             background: #0D0E13;
-            border: 1px solid rgba(24, 201, 139, 0.4);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
             border-radius: 10px;
-            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.9), 0 0 15px rgba(24, 201, 139, 0.15);
+            box-shadow: 0 14px 35px rgba(var(--palette-black-rgb), 0.9), 0 0 15px rgba(var(--palette-emerald-rgb), 0.15);
             min-width: 230px;
             max-height: 320px;
             overflow-y: auto;
@@ -128,7 +128,7 @@
                 text-align: left;
                 font-size: 13px;
                 font-weight: 500;
-                color: rgba(255, 255, 255, 0.85);
+                color: rgba(var(--palette-white-rgb), 0.85);
                 cursor: pointer;
                 display: flex;
                 align-items: center;
@@ -136,17 +136,17 @@
                 transition: all 0.15s ease;
 
                 &:hover {
-                    background: rgba(24, 201, 139, 0.12);
-                    color: #18C98B;
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    color: var(--brand-primary);
                 }
 
                 &.itemSelected {
-                    background: rgba(24, 201, 139, 0.2);
-                    color: #6EE7B7;
+                    background: rgba(var(--palette-emerald-rgb), 0.2);
+                    color: var(--palette-emerald-mint);
                     font-weight: 700;
 
                     .checkmarkIcon {
-                        color: #18C98B;
+                        color: var(--brand-primary);
                         font-weight: bold;
                     }
                 }
@@ -177,12 +177,12 @@
     gap: 16px;
     padding: 10px 16px;
     background: rgba(10, 18, 14, 0.65);
-    border: 1px solid rgba(24, 201, 139, 0.18);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
     border-radius: 12px;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     margin-bottom: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.25);
     overflow-x: auto;
     scrollbar-width: none;
     width: 100%;
@@ -209,7 +209,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     font-size: 14px;
     font-weight: 600;
     font-family: "Euclid-SemiBold", sans-serif;
@@ -218,7 +218,7 @@
     user-select: none;
 
     .filterIcon {
-        color: rgba(255, 255, 255, 0.85);
+        color: rgba(var(--palette-white-rgb), 0.85);
         flex-shrink: 0;
     }
 }
@@ -250,16 +250,16 @@
     white-space: nowrap;
     cursor: pointer;
     background: #08130E;
-    color: rgba(255, 255, 255, 0.7);
-    border: 1px solid rgba(24, 201, 139, 0.16);
+    color: rgba(var(--palette-white-rgb), 0.7);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.16);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     user-select: none;
     outline: none;
 
     &:hover {
-        background: rgba(24, 201, 139, 0.12);
-        color: #18C98B;
-        border-color: rgba(24, 201, 139, 0.35);
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        color: var(--brand-primary);
+        border-color: rgba(var(--palette-emerald-rgb), 0.35);
         transform: translateY(-1px);
     }
 
@@ -273,8 +273,8 @@
         transform: translateY(-1px);
 
         &:hover {
-            background: #18C98B;
-            border-color: #18C98B;
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
             color: #041811;
         }
     }
@@ -303,8 +303,8 @@
     gap: 12px;
     padding: 8px 16px;
     border-radius: 8px;
-    background: rgba(24, 201, 139, 0.06);
-    border: 1px solid rgba(24, 201, 139, 0.2);
+    background: rgba(var(--palette-emerald-rgb), 0.06);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
@@ -329,8 +329,8 @@
         gap: 6px;
         padding: 3px 8px;
         border-radius: 4px;
-        background: rgba(24, 201, 139, 0.15);
-        color: #18C98B;
+        background: rgba(var(--palette-emerald-rgb), 0.15);
+        color: var(--brand-primary);
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.5px;
@@ -340,29 +340,29 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: #18C98B;
-            box-shadow: 0 0 6px #18C98B;
+            background: var(--brand-primary);
+            box-shadow: 0 0 6px var(--brand-primary);
             animation: pulseFeedDot 1.8s infinite ease-in-out;
         }
     }
 
     .feedDisclosureText {
         font-size: 12px;
-        color: rgba(255, 255, 255, 0.65);
+        color: rgba(var(--palette-white-rgb), 0.65);
         line-height: 1.4;
 
         [data-theme='light'] &,
         :global(html.light) &,
         :global([data-theme='light']) & {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
     }
 
     [data-theme='light'] &,
     :global(html.light) &,
     :global([data-theme='light']) & {
-        background: #F0FDF4;
-        border-color: rgba(24, 201, 139, 0.3);
+        background: var(--palette-emerald-100);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
     }
 }
 

@@ -2,9 +2,9 @@
 
 .technicalCard {
     background:
-        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.03) 50%, transparent 80%),
         #121514;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 20px;
     padding: 16px 20px;
     box-sizing: border-box;
@@ -32,20 +32,20 @@
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: rgba(24, 201, 139, 0.12);
-    border: 1px solid rgba(24, 201, 139, 0.3);
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    color: #18C98B;
+    color: var(--brand-primary);
 }
 
 .cardTitle {
     margin: 0;
     font-size: 15px;
     font-weight: 700;
-    color: #f1f5f9;
+    color: var(--palette-slate-100);
     letter-spacing: -0.01em;
 }
 
@@ -56,13 +56,13 @@
 }
 
 .contextBadge {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(var(--palette-white-rgb), 0.06);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.12);
     border-radius: 6px;
     padding: 4px 10px;
     font-size: 11px;
     font-weight: 700;
-    color: #cbd5e1;
+    color: var(--palette-slate-300);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     display: inline-flex;
@@ -75,7 +75,7 @@
     border: none;
     outline: none;
     cursor: pointer;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     padding: 4px;
     display: flex;
     align-items: center;
@@ -84,7 +84,7 @@
     transition: color 0.2s ease, transform 0.25s ease;
 
     &:hover {
-        color: #f1f5f9;
+        color: var(--palette-slate-100);
     }
 }
 
@@ -105,7 +105,7 @@
     align-items: center;
     justify-content: space-between;
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     flex-wrap: wrap;
     gap: 8px;
 }
@@ -114,14 +114,14 @@
     font-weight: 500;
 
     strong {
-        color: #18C98B;
+        color: var(--brand-primary);
         font-weight: 700;
         margin-left: 2px;
     }
 }
 
 .rsiNeutralRange {
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     font-size: 11px;
     font-weight: 500;
 }
@@ -133,11 +133,11 @@
     gap: 6px;
 
     .neutralPct {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .overboughtTag {
-        color: #ef4444;
+        color: var(--palette-red-500);
         font-weight: 600;
     }
 }
@@ -161,25 +161,25 @@
     border-radius: 999px;
     display: flex;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(var(--palette-white-rgb), 0.08);
 }
 
 .zoneOversold {
     width: 30%;
     height: 100%;
-    background: #10b981;
+    background: var(--palette-emerald-500);
 }
 
 .zoneNeutral {
     width: 40%;
     height: 100%;
-    background: rgba(255, 255, 255, 0.45);
+    background: rgba(var(--palette-white-rgb), 0.45);
 }
 
 .zoneOverbought {
     width: 30%;
     height: 100%;
-    background: #ef4444;
+    background: var(--palette-red-500);
 }
 
 .sliderThumb {
@@ -189,27 +189,27 @@
     width: 15px;
     height: 15px;
     border-radius: 50%;
-    background: #10b981;
+    background: var(--palette-emerald-500);
     border: 2.5px solid #121514;
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.9), 0 0 4px rgba(16, 185, 129, 1);
+    box-shadow: 0 0 12px rgba(var(--palette-emerald-500-rgb), 0.9), 0 0 4px rgba(var(--palette-emerald-500-rgb), 1);
     pointer-events: none;
     transition: left 0.3s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
 }
 
 .thumbOverbought {
-    background: #ef4444;
+    background: var(--palette-red-500);
     box-shadow: 0 0 12px rgba(239, 68, 68, 0.9), 0 0 4px rgba(239, 68, 68, 1);
 }
 
 .thumbOversold {
-    background: #10b981;
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.9), 0 0 4px rgba(16, 185, 129, 1);
+    background: var(--palette-emerald-500);
+    box-shadow: 0 0 12px rgba(var(--palette-emerald-500-rgb), 0.9), 0 0 4px rgba(var(--palette-emerald-500-rgb), 1);
 }
 
 /* Dotted Divider */
 .dashedDivider {
     border: none;
-    border-bottom: 1px dashed rgba(255, 255, 255, 0.09);
+    border-bottom: 1px dashed rgba(var(--palette-white-rgb), 0.09);
     margin: 4px 0;
     width: 100%;
 }
@@ -261,64 +261,64 @@
 :global(html.light),
 :global([data-theme='light']) {
     .technicalCard {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.05);
     }
 
     .headerRow {
-        border-bottom-color: rgba(0, 0, 0, 0.06);
+        border-bottom-color: rgba(var(--palette-black-rgb), 0.06);
     }
 
     .cardTitle {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .contextBadge {
-        background: #f1f5f9;
-        border: 1px solid #e2e8f0;
-        color: #334155;
+        background: var(--palette-slate-100);
+        border: 1px solid var(--palette-slate-200);
+        color: var(--palette-slate-700);
     }
 
     .rsiStatusRow {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .rsiCurrent strong {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .segmentedBar {
-        background: #e2e8f0;
+        background: var(--palette-slate-200);
     }
 
     .zoneNeutral {
-        background: #cbd5e1;
+        background: var(--palette-slate-300);
     }
 
     .sliderThumb {
-        border-color: #ffffff;
+        border-color: var(--palette-white);
     }
 
     .dashedDivider {
-        border-bottom-color: #e2e8f0;
+        border-bottom-color: var(--palette-slate-200);
     }
 
     .maLabel {
-        color: #2563eb;
+        color: var(--palette-blue-600);
     }
 
     .emaPill {
-        background: #f8fafc;
-        border-color: #e2e8f0;
-        color: #64748b;
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
+        color: var(--palette-slate-500);
 
         span {
-            color: #64748b;
+            color: var(--palette-slate-500);
         }
 
         strong {
-            color: #0f172a;
+            color: var(--text-on-light);
         }
     }
 }

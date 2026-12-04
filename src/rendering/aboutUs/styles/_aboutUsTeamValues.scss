@@ -25,16 +25,16 @@
 
 .teamCard {
     background: linear-gradient(160deg, rgba(20, 16, 10, 0.85) 0%, rgba(10, 9, 8, 0.95) 100%);
-    border: 1px solid rgba(24, 201, 139, 0.25);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 18px;
     padding: 26px 22px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(24, 201, 139, 0.1);
+    box-shadow: 0 12px 30px rgba(var(--palette-black-rgb), 0.5), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.1);
     backdrop-filter: blur(16px);
     transition: all 0.3s ease;
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.6);
-        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(24, 201, 139, 0.12);
+        border-color: rgba(var(--palette-emerald-rgb), 0.6);
+        box-shadow: 0 18px 45px rgba(var(--palette-black-rgb), 0.7), 0 0 25px rgba(var(--palette-emerald-rgb), 0.12);
     }
 }
 
@@ -49,32 +49,32 @@
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: linear-gradient(135deg, rgba(24, 201, 139, 0.2) 0%, rgba(24, 201, 139, 0.1) 100%);
-    border: 1.5px solid rgba(24, 201, 139, 0.4);
+    background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-rgb), 0.1) 100%);
+    border: 1.5px solid rgba(var(--palette-emerald-rgb), 0.4);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--brand-primary);
     font-family: var(--font-plus-jakarta), sans-serif;
     font-size: 15px;
     font-weight: 800;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 14px rgba(var(--palette-black-rgb), 0.4);
 }
 
 .teamTag {
     font-size: 9.5px;
     font-weight: 800;
     letter-spacing: 0.6px;
-    color: #18C98B;
-    background: rgba(24, 201, 139, 0.12);
-    border: 1px solid rgba(24, 201, 139, 0.3);
+    color: var(--brand-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     padding: 3px 8px;
     border-radius: 5px;
     text-transform: uppercase;
 }
 
 .memberName {
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     font-size: 17px;
     font-weight: 700;
     font-family: var(--font-plus-jakarta), sans-serif;
@@ -82,14 +82,14 @@
 }
 
 .memberRole {
-    color: #18C98B;
+    color: var(--brand-primary);
     font-size: 12px;
     font-weight: 600;
     margin-bottom: 12px;
 }
 
 .memberBio {
-    color: rgba(255, 255, 255, 0.62);
+    color: rgba(var(--palette-white-rgb), 0.62);
     font-size: 13px;
     line-height: 1.55;
     margin: 0;
@@ -108,10 +108,10 @@
 
 .hubsCard {
     background: linear-gradient(160deg, rgba(20, 16, 10, 0.9) 0%, rgba(8, 7, 6, 0.96) 100%);
-    border: 1px solid rgba(24, 201, 139, 0.32);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.32);
     border-radius: 22px;
     padding: 36px 36px 40px;
-    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(24, 201, 139, 0.12);
+    box-shadow: 0 16px 45px rgba(var(--palette-black-rgb), 0.65), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.12);
     backdrop-filter: blur(18px);
 
     @include respond-to('sm') {
@@ -127,9 +127,9 @@
 
 .hubsBadge {
     display: inline-block;
-    background: rgba(24, 201, 139, 0.12);
-    border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    color: var(--brand-primary);
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.8px;
@@ -139,7 +139,7 @@
 }
 
 .hubsTitle {
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     font-size: 26px;
     font-weight: 800;
     font-family: var(--font-plus-jakarta), sans-serif;
@@ -151,7 +151,7 @@
 }
 
 .hubsSubtitle {
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(var(--palette-white-rgb), 0.65);
     font-size: 14.5px;
     margin: 0;
 }
@@ -171,8 +171,8 @@
 }
 
 .hubItem {
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(var(--palette-black-rgb), 0.4);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 12px;
     padding: 16px;
     text-align: left;
@@ -186,19 +186,19 @@
 }
 
 .hubCity {
-    color: #18C98B;
+    color: var(--brand-primary);
     font-size: 15px;
     font-weight: 700;
 }
 
 .hubTz {
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--palette-white-rgb), 0.45);
     font-size: 11px;
     font-family: monospace;
 }
 
 .hubRole {
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(var(--palette-white-rgb), 0.65);
     font-size: 12px;
     line-height: 1.4;
     margin: 0;
@@ -216,15 +216,15 @@
 
 .ctaCard {
     position: relative;
-    background: radial-gradient(ellipse at 50% -20%, rgba(24, 201, 139, 0.25) 0%, rgba(20, 16, 10, 0.95) 70%);
-    border: 1px solid rgba(24, 201, 139, 0.4);
+    background: radial-gradient(ellipse at 50% -20%, rgba(var(--palette-emerald-rgb), 0.25) 0%, rgba(20, 16, 10, 0.95) 70%);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
     border-radius: 24px;
     padding: 44px 40px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 32px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(24, 201, 139, 0.2);
+    box-shadow: 0 20px 50px rgba(var(--palette-black-rgb), 0.7), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.2);
     overflow: hidden;
 
     @include respond-to('md') {
@@ -241,8 +241,8 @@
     left: 30%;
     right: 30%;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.9) 50%, transparent 100%);
-    box-shadow: 0 0 20px rgba(24, 201, 139, 0.8);
+    background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.9) 50%, transparent 100%);
+    box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.8);
     pointer-events: none;
 }
 
@@ -251,7 +251,7 @@
 }
 
 .ctaTitle {
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     font-size: 28px;
     font-weight: 800;
     font-family: var(--font-plus-jakarta), sans-serif;
@@ -264,7 +264,7 @@
 }
 
 .ctaSubtitle {
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(var(--palette-white-rgb), 0.72);
     font-size: 15px;
     line-height: 1.55;
     margin: 0;
@@ -291,17 +291,17 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #18C98B;
-    color: #040605;
+    background: var(--brand-primary);
+    color: var(--button-primary-text);
     padding: 16px 36px;
     border-radius: 9999px;
-    border: 1px solid #18C98B;
+    border: 1px solid var(--brand-primary);
     cursor: pointer;
     font-size: 15px;
     font-weight: 800;
     font-family: var(--font-plus-jakarta), sans-serif;
     text-decoration: none;
-    box-shadow: 0 4px 18px rgba(24, 201, 139, 0.35);
+    box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.35);
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     white-space: nowrap;
 
@@ -311,10 +311,10 @@
     }
 
     &:hover {
-        background: #15b77e;
-        border-color: #15b77e;
+        background: var(--button-primary-hover);
+        border-color: var(--button-primary-hover);
         transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(24, 201, 139, 0.5);
+        box-shadow: 0 8px 24px rgba(var(--palette-emerald-rgb), 0.5);
     }
 }
 
@@ -322,9 +322,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #FFFFFF;
+    background: rgba(var(--palette-white-rgb), 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.2);
+    color: var(--text-on-dark);
     padding: 16px 28px;
     border-radius: 9999px;
     font-size: 15px;
@@ -340,15 +340,15 @@
     }
 
     &:hover {
-        background: rgba(255, 255, 255, 0.16);
-        border-color: rgba(24, 201, 139, 0.5);
-        color: #18C98B;
+        background: rgba(var(--palette-white-rgb), 0.16);
+        border-color: rgba(var(--palette-emerald-rgb), 0.5);
+        color: var(--brand-primary);
     }
 }
 
 :global(html.light) .aboutPage {
-    background: #F8FAFC;
-    color: #0F172A;
+    background: var(--palette-slate-50);
+    color: var(--text-on-light);
 
     .gridOverlay {
         opacity: 0.08;
@@ -364,12 +364,12 @@
     /* 1. Hero Section & Status Pill (Screenshot Fix 1) */
     .statusPillWrapper {
         .statusPill {
-            background: #FFFFFF;
-            border: 1px solid rgba(24, 201, 139, 0.45);
-            box-shadow: 0 4px 18px rgba(24, 201, 139, 0.12);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
+            box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.12);
 
             .pillTag {
-                color: #047857;
+                color: var(--palette-emerald-700);
                 font-weight: 800;
                 background: transparent;
                 background-color: transparent;
@@ -379,11 +379,11 @@
             }
 
             .pillDivider {
-                color: rgba(15, 23, 42, 0.25);
+                color: rgba(var(--palette-slate-900-rgb), 0.25);
             }
 
             .pillText {
-                color: #0F172A;
+                color: var(--text-on-light);
                 font-weight: 600;
                 background: transparent;
                 background-color: transparent;
@@ -393,24 +393,24 @@
             }
 
             .pillBadge {
-                background: #F0FDF4;
-                border: 1px solid rgba(24, 201, 139, 0.35);
-                color: #047857;
+                background: var(--palette-emerald-100);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                color: var(--palette-emerald-700);
                 font-weight: 700;
             }
         }
     }
 
     .mainTitle {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .mainSubtitle {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .goldGradient {
-        color: #18C98B;
+        color: var(--brand-primary);
         background: none;
         -webkit-background-clip: unset;
         -webkit-text-fill-color: initial;
@@ -418,220 +418,220 @@
 
     /* Common Section Headings */
     .sectionTitle {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .sectionSubtitle {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .sectionBadge,
     .hubsBadge {
-        background: rgba(24, 201, 139, 0.12);
-        border: 1px solid rgba(24, 201, 139, 0.3);
-        color: #047857;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+        color: var(--palette-emerald-700);
     }
 
     /* 2. Institutional Metrics Strip */
     .metricCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.25);
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 6px 20px rgba(var(--palette-slate-900-rgb), 0.05);
 
         &:hover {
-            border-color: #18C98B;
-            box-shadow: 0 10px 28px rgba(24, 201, 139, 0.12);
+            border-color: var(--brand-primary);
+            box-shadow: 0 10px 28px rgba(var(--palette-emerald-rgb), 0.12);
         }
 
         .metricNumber {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
 
         .metricLabel {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .metricSub {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
     }
 
     /* 3. Mission & Vision Bento Cards */
     .missionCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.25);
-        box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 8px 25px rgba(var(--palette-slate-900-rgb), 0.05);
 
         &:hover {
-            border-color: #18C98B;
-            box-shadow: 0 12px 30px rgba(24, 201, 139, 0.12);
+            border-color: var(--brand-primary);
+            box-shadow: 0 12px 30px rgba(var(--palette-emerald-rgb), 0.12);
         }
 
         .missionCardIcon {
-            background: #F0FDF4;
-            border-color: rgba(24, 201, 139, 0.35);
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
         }
 
         .missionCardTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .missionCardDesc {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
 
         .missionHighlight {
-            background: #F0FDF4;
-            border-color: rgba(24, 201, 139, 0.3);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.3);
+            color: var(--palette-emerald-700);
         }
     }
 
     /* 4. Core Technology Pillars */
     .pillarCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.25);
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 6px 20px rgba(var(--palette-slate-900-rgb), 0.05);
 
         &:hover {
-            border-color: #18C98B;
-            box-shadow: 0 10px 28px rgba(24, 201, 139, 0.12);
+            border-color: var(--brand-primary);
+            box-shadow: 0 10px 28px rgba(var(--palette-emerald-rgb), 0.12);
         }
 
         .pillarIconBox {
-            background: #F0FDF4;
-            border-color: rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .pillarTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .pillarDesc {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
     }
 
     /* 5. Evolutionary Timeline */
     .timelineCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.25);
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 6px 20px rgba(var(--palette-slate-900-rgb), 0.05);
 
         .timelineYear {
-            background: rgba(24, 201, 139, 0.12);
-            border-color: rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .timelineTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .timelineDesc {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
     }
 
     .timelineDot {
-        background: #FFFFFF;
-        border-color: #18C98B;
-        box-shadow: 0 0 10px rgba(24, 201, 139, 0.3);
+        background: var(--bg-surface-light);
+        border-color: var(--brand-primary);
+        box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.3);
     }
 
     /* 6. Executive & Quant Leadership */
     .teamCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.25);
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 6px 20px rgba(var(--palette-slate-900-rgb), 0.05);
 
         &:hover {
-            border-color: #18C98B;
-            box-shadow: 0 10px 28px rgba(24, 201, 139, 0.12);
+            border-color: var(--brand-primary);
+            box-shadow: 0 10px 28px rgba(var(--palette-emerald-rgb), 0.12);
         }
 
         .avatarPlaceholder {
-            background: #F0FDF4;
-            border-color: rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
             box-shadow: none;
         }
 
         .teamTag {
-            background: rgba(24, 201, 139, 0.12);
-            border-color: rgba(24, 201, 139, 0.3);
-            color: #047857;
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border-color: rgba(var(--palette-emerald-rgb), 0.3);
+            color: var(--palette-emerald-700);
         }
 
         .memberName {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .memberRole {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
 
         .memberBio {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
     }
 
     /* 7. Global Financial Hubs (Screenshot Fix 2) */
     .hubsCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.28);
-        box-shadow: 0 10px 35px rgba(15, 23, 42, 0.06);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 10px 35px rgba(var(--palette-slate-900-rgb), 0.06);
 
         .hubsTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .hubsSubtitle {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
 
         .hubItem {
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            background: var(--palette-slate-50);
+            border: 1px solid var(--palette-slate-200);
 
             .hubCity {
-                color: #047857;
+                color: var(--palette-emerald-700);
                 font-weight: 800;
             }
 
             .hubTz {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
 
             .hubRole {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
         }
     }
 
     /* 8. CTA Buttons */
     .ctaButtonPrimary {
-        background: #18C98B;
-        color: #040605;
-        border-color: #18C98B;
-        box-shadow: 0 2px 10px rgba(24, 201, 139, 0.2);
+        background: var(--brand-primary);
+        color: var(--button-primary-text);
+        border-color: var(--brand-primary);
+        box-shadow: 0 2px 10px rgba(var(--palette-emerald-rgb), 0.2);
 
         &:hover {
-            background: #15B77E;
-            border-color: #15B77E;
+            background: var(--button-primary-hover);
+            border-color: var(--button-primary-hover);
         }
     }
 
     .ctaButtonSecondary {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.15);
-        color: #0F172A;
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.15);
+        color: var(--text-on-light);
 
         &:hover {
-            background: #F1F5F9;
-            border-color: #18C98B;
-            color: #047857;
+            background: var(--palette-slate-100);
+            border-color: var(--brand-primary);
+            color: var(--palette-emerald-700);
         }
     }
 }

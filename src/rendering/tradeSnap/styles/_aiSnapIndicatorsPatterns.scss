@@ -20,16 +20,16 @@
     :global(html.light) &,
     :global(.light) &,
     :global(.pdfExportLight) & {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.12);
-        box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+        box-shadow: 0 4px 20px -2px rgba(var(--palette-black-rgb), 0.05);
 
         .sectionHeaderRow h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .sectionTitleIcon {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
     }
 }
@@ -83,7 +83,7 @@
     }
 
     strong {
-        color: #10B981;
+        color: var(--palette-emerald-500);
     }
 
     :global(html[data-theme='light']) &,
@@ -91,12 +91,12 @@
     :global(html.light) &,
     :global(.light) &,
     :global(.pdfExportLight) & {
-        background: #F1F5F9;
-        border-color: rgba(15, 23, 42, 0.12);
-        color: #334155;
+        background: var(--palette-slate-100);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+        color: var(--palette-slate-700);
 
         strong {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
     }
 }
@@ -146,20 +146,20 @@
     :global(html.light) &,
     :global(.light) &,
     :global(.pdfExportLight) & {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.12);
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+        box-shadow: 0 1px 4px rgba(var(--palette-black-rgb), 0.03);
 
         .indicatorName {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
 
         .indicatorValue {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .indicatorSubLabel {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
     }
 }
@@ -187,22 +187,22 @@
     border-radius: 6px;
 
     &.badgeGreen {
-        background: rgba(16, 185, 129, 0.15);
-        color: #10B981;
+        background: rgba(var(--palette-emerald-500-rgb), 0.15);
+        color: var(--palette-emerald-500);
 
         :global(html[data-theme='light']) &,
         :global([data-theme='light']) &,
         :global(html.light) &,
         :global(.light) &,
         :global(.pdfExportLight) & {
-            background: rgba(16, 185, 129, 0.18);
-            color: #047857;
+            background: rgba(var(--palette-emerald-500-rgb), 0.18);
+            color: var(--palette-emerald-700);
         }
     }
 
     &.badgeRed {
         background: rgba(239, 68, 68, 0.15);
-        color: #EF4444;
+        color: var(--palette-red-500);
 
         :global(html[data-theme='light']) &,
         :global([data-theme='light']) &,
@@ -210,13 +210,13 @@
         :global(.light) &,
         :global(.pdfExportLight) & {
             background: rgba(239, 68, 68, 0.18);
-            color: #DC2626;
+            color: var(--palette-red-600);
         }
     }
 
     &.badgeAmber {
         background: rgba(14, 165, 233, 0.15);
-        color: #38BDF8;
+        color: var(--palette-blue-400);
 
         :global(html[data-theme='light']) &,
         :global([data-theme='light']) &,
@@ -255,7 +255,7 @@
     :global(html.light) &,
     :global(.light) &,
     :global(.pdfExportLight) & {
-        background: #E2E8F0;
+        background: var(--palette-slate-200);
     }
 }
 
@@ -363,7 +363,7 @@
     .supportDot {
         width: 8px;
         height: 8px;
-        background: #10B981;
+        background: var(--palette-emerald-500);
         border-radius: 50%;
         flex-shrink: 0;
     }
@@ -371,13 +371,13 @@
     .resistanceDot {
         width: 8px;
         height: 8px;
-        background: #EF4444;
+        background: var(--palette-red-500);
         border-radius: 50%;
         flex-shrink: 0;
     }
 
     .flameIcon {
-        color: #38BDF8;
+        color: var(--palette-blue-400);
     }
 }
 
@@ -408,13 +408,13 @@
     .pillIndex {
         font-size: 10px;
         font-weight: 800;
-        color: #10B981;
+        color: var(--palette-emerald-500);
     }
 
     .pillIndexRes {
         font-size: 10px;
         font-weight: 800;
-        color: #EF4444;
+        color: var(--palette-red-500);
     }
 
     .pillPrice {
@@ -440,11 +440,11 @@
 }
 
 .supportPill {
-    border-color: rgba(16, 185, 129, 0.35);
-    background: rgba(16, 185, 129, 0.05);
+    border-color: rgba(var(--palette-emerald-500-rgb), 0.35);
+    background: rgba(var(--palette-emerald-500-rgb), 0.05);
 
     .pillIndex {
-        color: #10B981;
+        color: var(--palette-emerald-500);
     }
 }
 
@@ -454,7 +454,7 @@
 
     .pillIndex,
     .pillIndexRes {
-        color: #EF4444;
+        color: var(--palette-red-500);
     }
 }
 
@@ -523,7 +523,7 @@
 
 .patternFill {
     height: 100%;
-    background: linear-gradient(90deg, #18C98B 0%, #18C98B 100%);
+    background: linear-gradient(90deg, var(--brand-primary) 0%, var(--brand-primary) 100%);
     border-radius: 999px;
 }
 
@@ -567,7 +567,7 @@
     }
 
     .riskSectionIcon {
-        color: #EF4444;
+        color: var(--palette-red-500);
         flex-shrink: 0;
     }
 }
@@ -606,8 +606,8 @@
     }
 
     &.riskInfoCard {
-        background: rgba(24, 201, 139, 0.08);
-        border-color: rgba(24, 201, 139, 0.3);
+        background: rgba(var(--palette-emerald-rgb), 0.08);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
     }
 }
 
@@ -646,68 +646,68 @@
     .liveIndicatorsSection,
     .patternsKeyLevelsCard,
     .riskFlagsSection {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.12);
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+        box-shadow: 0 1px 4px rgba(var(--palette-black-rgb), 0.04);
 
         h3,
         .cardHeaderRow h3,
         .sectionHeaderRow h3,
         .riskSectionHeader h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 
     .strengthBadge {
-        background: #F1F5F9;
-        border: 1px solid rgba(15, 23, 42, 0.12);
-        color: #1E293B;
+        background: var(--palette-slate-100);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+        color: var(--palette-slate-800);
 
         strong {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
     }
 
     .indicatorCard {
-        background: #F8FAFC;
-        border: 1px solid rgba(15, 23, 42, 0.1);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        background: var(--palette-slate-50);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+        box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.02);
 
         .indicatorName {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
 
         .indicatorValue {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .indicatorSubLabel {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
     }
 
     .indicatorName {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .indicatorValue {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .indicatorSubLabel {
-        color: #64748B;
+        color: var(--palette-slate-500);
     }
 
     .statusBadge {
         &.badgeGreen {
-            background: rgba(16, 185, 129, 0.15);
-            color: #047857;
-            border: 1px solid rgba(16, 185, 129, 0.3);
+            background: rgba(var(--palette-emerald-500-rgb), 0.15);
+            color: var(--palette-emerald-700);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
         }
 
         &.badgeRed {
             background: rgba(239, 68, 68, 0.15);
-            color: #DC2626;
+            color: var(--palette-red-600);
             border: 1px solid rgba(239, 68, 68, 0.3);
         }
 
@@ -719,55 +719,55 @@
     }
 
     .patternCountBadge {
-        background: rgba(24, 201, 139, 0.12);
-        border-color: rgba(24, 201, 139, 0.35);
-        color: #047857;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border-color: rgba(var(--palette-emerald-rgb), 0.35);
+        color: var(--palette-emerald-700);
     }
 
     .levelGroupHeader {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .levelPill {
-        background: #F8FAFC;
-        border: 1px solid rgba(15, 23, 42, 0.12);
+        background: var(--palette-slate-50);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
 
         .pillPrice {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .pillCopyBtn {
-            color: #64748B;
+            color: var(--palette-slate-500);
 
             &:hover {
-                color: #047857;
+                color: var(--palette-emerald-700);
             }
         }
     }
 
     .patternItemCard {
-        background: #F8FAFC;
-        border: 1px solid rgba(15, 23, 42, 0.1);
+        background: var(--palette-slate-50);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
 
         .patternName {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .patternConfVal {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
     }
 
     .patternTrack,
     .indicatorBarTrack {
-        background: #E2E8F0;
+        background: var(--palette-slate-200);
     }
 
     .riskCard {
         &.riskDangerCard {
             background: rgba(239, 68, 68, 0.08);
             border-color: rgba(239, 68, 68, 0.25);
-            color: #991B1B;
+            color: var(--palette-red-800);
         }
 
         &.riskWarningCard {
@@ -777,13 +777,13 @@
         }
 
         &.riskInfoCard {
-            background: rgba(24, 201, 139, 0.08);
-            border-color: rgba(24, 201, 139, 0.25);
-            color: #065F46;
+            background: rgba(var(--palette-emerald-rgb), 0.08);
+            border-color: rgba(var(--palette-emerald-rgb), 0.25);
+            color: var(--palette-emerald-800);
         }
     }
 
     .riskMessageText {
-        color: #1E293B;
+        color: var(--palette-slate-800);
     }
 }

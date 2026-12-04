@@ -262,15 +262,6 @@ export default function StudioToolbar({
 
             {/* Actions */}
             <div className={styles.toolbarActionsRow}>
-                <div className={styles.creditBadgeWrap} tabIndex={0}>
-                    <span className={styles.creditBadgeLabel}>
-                        {t('strategyStudio.credits', 'Credits')}:{' '}
-                        <strong>{credits !== null ? credits : '—'}</strong>
-                    </span>
-                    <div className={styles.creditTooltip} role="tooltip">
-                        {`Running backtests will deduct ${creditCost} credits.`}
-                    </div>
-                </div>
                 <button
                     type="button"
                     className={styles.btnNeonRunBacktest}

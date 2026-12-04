@@ -1,7 +1,7 @@
 /* Dashboard Card Signature Gradient — Border None, 14px Radius */
 .heroCard {
     background:
-        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.03) 50%, transparent 80%),
         #121514;
     border: none;
     border-radius: 20px;
@@ -55,9 +55,9 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    background: rgba(24, 201, 139, 0.18);
-    color: #18C98B;
-    border: 1px solid rgba(24, 201, 139, 0.35);
+    background: rgba(var(--palette-emerald-rgb), 0.18);
+    color: var(--brand-primary);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
 }
 
 .badgeRow {
@@ -74,20 +74,20 @@
     letter-spacing: 0.05em;
     padding: 3px 8px;
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #cbd5e1;
+    background: rgba(var(--palette-white-rgb), 0.08);
+    color: var(--palette-slate-300);
 }
 
 .latencyBadge {
     font-size: 11px;
     font-weight: 600;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
 }
 
 .title {
     font-size: 19px;
     font-weight: 800;
-    color: #ffffff;
+    color: var(--text-on-dark);
     margin: 0 0 4px;
 
     @media (max-width: 640px) {
@@ -97,7 +97,7 @@
 
 .subtitle {
     font-size: 13px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     margin: 0;
 }
 
@@ -114,7 +114,7 @@
     gap: 10px;
     font-size: 13px;
     line-height: 1.5;
-    color: #e2e8f0;
+    color: var(--palette-slate-200);
 }
 
 .bulletDot {
@@ -146,23 +146,23 @@
     justify-content: center;
     width: 20px;
     height: 20px;
-    background: #ffffff;
+    background: var(--bg-surface-light);
     border-radius: 5px;
     flex-shrink: 0;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.3);
 }
 
 .advisoryTitle {
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #10b981;
+    color: var(--palette-emerald-500);
     text-transform: uppercase;
 }
 
 .resilienceDesc {
     font-size: 13.5px;
-    color: #cbd5e1;
+    color: var(--palette-slate-300);
     line-height: 1.7;
     margin-top: 2px;
 }
@@ -189,8 +189,8 @@
 
 .pillGreen {
     background: rgba(6, 78, 59, 0.55);
-    color: #34d399;
-    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: var(--palette-emerald-300);
+    border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.45);
 }
 
 .pillPurple {
@@ -201,7 +201,7 @@
 
 .pillOrange {
     background: #f97316;
-    color: #ffffff;
+    color: var(--text-on-dark);
     font-weight: 800;
     border: 1px solid #ea580c;
     padding: 1px 6px;
@@ -209,7 +209,7 @@
 
 .lastUpdated {
     font-size: 11px;
-    color: #64748b;
+    color: var(--palette-slate-500);
     margin-top: 2px;
 }
 
@@ -257,7 +257,7 @@
 .speedoBottomLabel {
     font-size: 10.5px;
     font-weight: 700;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     text-transform: uppercase;
     letter-spacing: 0.12em;
     text-align: center;
@@ -290,45 +290,45 @@
 :global(html.light) .heroCard,
 :global([data-theme='light']) .heroCard {
     background:
-        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 80%),
-        #ffffff;
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(var(--palette-emerald-500-rgb), 0.02) 50%, transparent 80%),
+        var(--palette-white);
     border: none;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.05);
 
     .title {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .subtitle,
     .resilienceDesc {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .resilienceTitle {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .reasonItem {
-        color: #1e293b;
+        color: var(--palette-slate-800);
     }
 
     .unlitSpoke {
-        stroke: rgba(0, 0, 0, 0.08);
+        stroke: rgba(var(--palette-black-rgb), 0.08);
     }
 
     .advisoryHeader {
         .advisoryTitle {
-            color: #059669;
+            color: var(--palette-emerald-600);
         }
     }
 
     .advisoryIconBox {
-        background: #f0fdf4;
-        border: 1px solid rgba(16, 185, 129, 0.25);
+        background: var(--palette-emerald-100);
+        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);
     }
 
     .resilienceDesc {
-        color: #334155;
+        color: var(--palette-slate-700);
     }
 
     .pillBlue {
@@ -351,20 +351,20 @@
 
     .pillOrange {
         background: #ea580c;
-        color: #ffffff;
+        color: var(--text-on-dark);
         border: 1px solid #c2410c;
     }
 
     .confidenceBadge {
-        background: #f1f5f9;
-        color: #475569;
+        background: var(--palette-slate-100);
+        color: var(--palette-slate-600);
     }
 
     .latencyBadge {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .speedoBottomLabel {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 }

@@ -2,16 +2,16 @@
 .rightSidebar,
 .rightSummaryColumn {
     background:
-        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.18) 0%, rgba(16, 185, 129, 0.05) 50%, transparent 80%),
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 80%),
         radial-gradient(ellipse 70% 80% at 0% 100%, rgba(0, 242, 254, 0.1) 0%, transparent 75%),
         #121514;
-    border: 1px solid rgba(24, 201, 139, 0.22);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 8px;
     padding: 12px 14px;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.6), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.05);
     position: sticky;
     top: 80px;
     height: fit-content;
@@ -29,16 +29,16 @@
     }
 
     &::-webkit-scrollbar-thumb {
-        background: rgba(24, 201, 139, 0.2);
+        background: rgba(var(--palette-emerald-rgb), 0.2);
         border-radius: 4px;
 
         &:hover {
-            background: rgba(24, 201, 139, 0.5);
+            background: rgba(var(--palette-emerald-rgb), 0.5);
         }
     }
 
     scrollbar-width: thin;
-    scrollbar-color: rgba(24, 201, 139, 0.25) transparent;
+    scrollbar-color: rgba(var(--palette-emerald-rgb), 0.25) transparent;
 
     @include respond-to('md') {
         position: static;
@@ -56,7 +56,7 @@
         flex-direction: column;
         gap: 8px;
         box-shadow: none;
-        border-bottom: 1px solid rgba(24, 201, 139, 0.14);
+        border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.14);
 
         &:last-child {
             border-bottom: none;
@@ -64,7 +64,7 @@
         }
 
         .rightCardTitle {
-            color: #18C98B;
+            color: var(--brand-primary);
             font-size: 13.5px;
             font-weight: 700;
             font-family: "Euclid-Bold", sans-serif;
@@ -85,12 +85,12 @@
                 gap: 8px;
 
                 .summaryLabel {
-                    color: rgba(255, 255, 255, 0.6);
+                    color: rgba(var(--palette-white-rgb), 0.6);
                     white-space: nowrap;
                 }
 
                 .summaryProTag {
-                    color: #18C98B;
+                    color: var(--brand-primary);
                     font-weight: 700;
                     font-size: 12px;
                     background: transparent;
@@ -102,7 +102,7 @@
                 }
 
                 .summaryActiveTag {
-                    color: #34D399;
+                    color: var(--palette-emerald-300);
                     font-weight: 700;
                     font-size: 12px;
                     background: transparent;
@@ -118,7 +118,7 @@
         /* Credits Box */
         .creditsCardBox {
             background: rgba(13, 14, 19, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.05);
             border-radius: 10px;
             padding: 8px 12px;
             display: flex;
@@ -131,7 +131,7 @@
                 justify-content: space-between;
 
                 .creditsLabel {
-                    color: rgba(255, 255, 255, 0.55);
+                    color: rgba(var(--palette-white-rgb), 0.55);
                     font-size: 11.5px;
                     font-weight: 600;
                 }
@@ -141,13 +141,13 @@
                     border: none;
                     cursor: pointer;
                     padding: 0;
-                    color: #18C98B;
+                    color: var(--brand-primary);
                     font-size: 11.5px;
                     font-weight: 600;
                     transition: color 0.15s ease;
 
                     &:hover {
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                     }
                 }
             }
@@ -160,7 +160,7 @@
 
                 .creditsNumbers {
                     .creditsAmount {
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                         font-size: 19px;
                         font-weight: 700;
                         font-family: "Euclid-Bold", sans-serif;
@@ -168,7 +168,7 @@
 
                         span {
                             font-size: 12px;
-                            color: #18C98B;
+                            color: var(--brand-primary);
                             font-weight: 600;
                         }
                     }
@@ -189,7 +189,7 @@
                 gap: 8px;
                 font-size: 12px;
                 background: rgba(13, 14, 19, 0.55);
-                border: 1px solid rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.05);
                 border-radius: 8px;
                 padding: 6px 10px;
 
@@ -199,7 +199,7 @@
                     gap: 7px;
                     min-width: 0;
                     flex: 1;
-                    color: rgba(255, 255, 255, 0.85);
+                    color: rgba(var(--palette-white-rgb), 0.85);
 
                     span {
                         white-space: nowrap;
@@ -209,7 +209,7 @@
                 }
 
                 .verifStatusGreen {
-                    color: #34D399;
+                    color: var(--palette-emerald-300);
                     font-weight: 700;
                     font-size: 11.5px;
                     white-space: nowrap;
@@ -217,7 +217,7 @@
                 }
 
                 .verifStatusPending {
-                    color: #F59E0B;
+                    color: var(--palette-amber-500);
                     font-weight: 700;
                     font-size: 11.5px;
                     white-space: nowrap;
@@ -229,10 +229,10 @@
                     align-items: center;
                     justify-content: center;
                     gap: 4px;
-                    background: rgba(24, 201, 139, 0.12);
-                    border: 1px solid rgba(24, 201, 139, 0.35);
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
                     border-radius: 999px;
-                    color: #18C98B;
+                    color: var(--brand-primary);
                     font-size: 11px;
                     font-weight: 700;
                     padding: 3px 10px;
@@ -248,8 +248,8 @@
                     }
 
                     &:hover {
-                        background: #18C98B;
-                        color: #040605;
+                        background: var(--brand-primary);
+                        color: var(--button-primary-text);
 
                         .verifArrow {
                             transform: translateX(2px);
@@ -267,7 +267,7 @@
 
             .actionGridBtn {
                 background: rgba(13, 14, 19, 0.6);
-                border: 1px solid rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.08);
                 border-radius: 8px;
                 padding: 7px 4px;
                 display: flex;
@@ -275,7 +275,7 @@
                 align-items: center;
                 justify-content: center;
                 gap: 4px;
-                color: rgba(255, 255, 255, 0.85);
+                color: rgba(var(--palette-white-rgb), 0.85);
                 font-size: 10.5px;
                 font-weight: 600;
                 cursor: pointer;
@@ -293,9 +293,9 @@
                 }
 
                 &:hover {
-                    border-color: rgba(24, 201, 139, 0.6);
-                    background: rgba(24, 201, 139, 0.12);
-                    color: #18C98B;
+                    border-color: rgba(var(--palette-emerald-rgb), 0.6);
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    color: var(--brand-primary);
                     transform: translateY(-1px);
                 }
             }
@@ -310,7 +310,7 @@
                 border: 1px solid rgba(239, 68, 68, 0.25);
                 border-radius: 10px;
                 padding: 10px 14px;
-                color: #EF4444;
+                color: var(--palette-red-500);
                 font-size: 12px;
                 font-weight: 600;
                 cursor: pointer;
@@ -322,8 +322,8 @@
 
                 &:hover {
                     background: rgba(239, 68, 68, 0.18);
-                    border-color: #EF4444;
-                    color: #FFFFFF;
+                    border-color: var(--palette-red-500);
+                    color: var(--text-on-dark);
                 }
             }
         }
@@ -333,7 +333,7 @@
 /* Security Priority Banner */
 .securityPriorityCard {
     background: rgba(13, 14, 19, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.06);
     border-radius: 8px;
     padding: 8px 10px;
     display: flex;
@@ -349,8 +349,8 @@
             width: 28px;
             height: 28px;
             border-radius: 6px;
-            background: rgba(24, 201, 139, 0.12);
-            border: 1px solid rgba(24, 201, 139, 0.35);
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -364,7 +364,7 @@
 
         .secPriorityTexts {
             h5 {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-size: 11.5px;
                 font-weight: 700;
                 margin: 0 0 1px;
@@ -372,7 +372,7 @@
             }
 
             p {
-                color: rgba(255, 255, 255, 0.5);
+                color: rgba(var(--palette-white-rgb), 0.5);
                 font-size: 10px;
                 margin: 0;
                 line-height: 1.2;
@@ -383,27 +383,27 @@
     :global(html.light) &,
     :global([data-theme='light']) &,
     :global(html[data-theme='light']) & {
-        background: #F8FAFC;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        background: var(--palette-slate-50);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.03);
 
         .securityPriorityLeft {
             .secShieldIcon {
-                background: #ECFDF5;
+                background: var(--palette-emerald-50);
                 border-color: #A7F3D0;
 
                 svg {
-                    stroke: #059669;
+                    stroke: var(--palette-emerald-600);
                 }
             }
 
             .secPriorityTexts {
                 h5 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 p {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
             }
         }

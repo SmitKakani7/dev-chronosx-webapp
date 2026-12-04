@@ -1,8 +1,9 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
+import { authNavigate } from '@/lib/authRedirect'
 import SectionHeader from '@/components/sectionHeader'
 import styles from './plainEnglishTrading.module.scss'
 
@@ -11,25 +12,25 @@ const FEATURE_CARDS = [
     id: 'chat',
     colStart: 1,
     rowStart: 1,
-    text: 'Analysis, strategy and live orders from one chat — trade in plain English, no code or clunky dashboards.',
+    text: 'Chat naturally in English, Hindi, Hinglish, Gujarati, Arabic, Spanish, and more — AI turns your idea into structured rules.',
   },
   {
     id: 'agents',
     colStart: 9,
     rowStart: 1,
-    text: 'AI agents watch the market around the clock and execute the moment your conditions hit — even while you sleep.',
+    text: 'Backtest across major FX pairs and Gold on multiple timeframes, then export ready-to-run trading bots.',
   },
   {
     id: 'copy',
     colStart: 4,
     rowStart: 3,
-    text: 'Copy battle-tested strategies from top traders, or publish your own and get paid when others follow.',
+    text: 'Start in chat or clone verified bot templates and predefined strategies, customize any indicator rule, and save to your library.',
   },
   {
     id: 'auditor',
     colStart: 8,
     rowStart: 4,
-    text: 'A built-in AI auditor reviews every position for risk and slippage, so nothing ever runs unchecked.',
+    text: 'Built-in validation checks pair limits, lot sizes, indicator ranges, TP/SL safeguards, and slippage before every run.',
   },
 ]
 
@@ -245,8 +246,14 @@ function ChessPieceGlyph({ type, className }) {
 }
 
 function CtaCard({ className }) {
+  const router = useRouter()
   return (
-    <Link href="/login" className={`${styles.ctaCard} ${className || ''}`}>
+    <button
+      type="button"
+      onClick={() => authNavigate(router, '/bot-builder')}
+      className={`${styles.ctaCard} ${className || ''}`}
+      style={{ border: 0, cursor: 'pointer' }}
+    >
       <div className={styles.ctaIconWrap}>
         <SmoothArrowIcon className={styles.ctaIconStatic} />
         <div className={styles.ctaMarquee} aria-hidden="true">
@@ -260,7 +267,7 @@ function CtaCard({ className }) {
         <br />
         the platform
       </span>
-    </Link>
+    </button>
   )
 }
 
@@ -289,10 +296,10 @@ export default function PlainEnglishTrading() {
 
       <div className={styles.container}>
         <SectionHeader
-          badge="PLAIN ENGLISH TRADING"
-          title1="Trade in plain English,"
-          title2="with no code and no dashboards"
-          description="Ask for analysis, describe the strategy you want, and let Tradezee run it — you keep the final say on every trade."
+          badge="MULTILINGUAL AI BOT BUILDER"
+          title1="Build bots in your language,"
+          title2="with zero code and real backtests"
+          description="Describe your strategy in any supported language, fine-tune rules in the visual form, and let ChronosX backtest it on real historical data."
         />
 
         {/* Desktop 10x5 Architectural Chess & Circuit Board */}

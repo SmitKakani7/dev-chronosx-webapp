@@ -4,12 +4,12 @@
 .termsAndConditions {
     padding: 180px 0 80px 0;
     min-height: 80vh;
-    background: #040605;
-    color: #ffffff;
+    background: var(--bg-page-dark);
+    color: var(--text-on-dark);
 
     :global(html.light) & {
-        background: #F8FAFC;
-        color: #0F172A;
+        background: var(--palette-slate-50);
+        color: var(--text-on-light);
     }
 
     @include respond-to('md') {
@@ -24,7 +24,7 @@
         margin-bottom: 60px;
 
         h1 {
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-size: 44px;
             font-weight: 700;
             font-family: var(--font-plus-jakarta), sans-serif;
@@ -40,7 +40,7 @@
         }
 
         p {
-            color: rgba(255, 255, 255, 0.55);
+            color: rgba(var(--palette-white-rgb), 0.55);
             font-size: 16px;
             font-weight: 500;
 
@@ -59,7 +59,7 @@
             }
 
             h2 {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-size: 26px;
                 font-weight: 700;
                 margin-bottom: 18px;
@@ -74,9 +74,9 @@
                     top: 4px;
                     bottom: 4px;
                     width: 4px;
-                    background: #18C98B;
+                    background: var(--brand-primary);
                     border-radius: 4px;
-                    box-shadow: 0 0 8px rgba(24, 201, 139, 0.4);
+                    box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.4);
                 }
 
                 @include respond-to('md') {
@@ -90,7 +90,7 @@
             }
 
             p {
-                color: rgba(255, 255, 255, 0.75);
+                color: rgba(var(--palette-white-rgb), 0.75);
                 font-size: 16px;
                 line-height: 1.8;
                 margin-bottom: 16px;
@@ -110,7 +110,7 @@
             }
 
             a {
-                color: #18C98B;
+                color: var(--brand-primary);
                 text-decoration: none;
                 font-weight: 600;
                 transition: opacity 0.2s;
@@ -122,37 +122,37 @@
             }
 
             strong {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
             }
         }
     }
 
     :global(html.light) & {
-        background: #F8FAFC;
-        color: #0F172A;
+        background: var(--palette-slate-50);
+        color: var(--text-on-light);
 
         .header {
             h1 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             p {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
         }
 
         .content {
             section {
                 h2 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 p {
-                    color: #334155;
+                    color: var(--palette-slate-700);
                 }
 
                 strong {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
         }

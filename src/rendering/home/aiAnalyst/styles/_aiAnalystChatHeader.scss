@@ -21,7 +21,7 @@
     width: 100%;
     max-width: 1200px;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.25) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.25) 50%, transparent 100%);
     z-index: 5;
     pointer-events: none;
   }
@@ -79,24 +79,24 @@
     transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 
     &:hover {
-      background: #047857;
-      border-color: #059669;
+      background: var(--palette-emerald-700);
+      border-color: var(--palette-emerald-600);
       transform: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(24, 201, 139, 0.25);
+      box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.5), 0 0 16px rgba(var(--palette-emerald-rgb), 0.25);
 
       .numBadge {
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         background: transparent;
         box-shadow: none;
       }
 
       .featureContent {
         h3 {
-          color: #FFFFFF;
+          color: var(--text-on-dark);
         }
 
         p {
-          color: rgba(255, 255, 255, 0.92);
+          color: rgba(var(--palette-white-rgb), 0.92);
         }
       }
     }
@@ -104,7 +104,7 @@
     .numBadge {
       @include font-bold;
       font-size: 25px;
-      color: #18c98b;
+      color: var(--brand-primary);
       background: transparent;
       border: none;
       box-shadow: none;
@@ -125,7 +125,7 @@
       h3 {
         @include font-bold;
         font-size: 16px;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         letter-spacing: -0.2px;
         margin: 0;
         transition: color 0.25s ease;
@@ -146,163 +146,163 @@
   :global(html[data-theme='light']) &,
   :global([data-theme='light']) &,
   :global(.light) & {
-    background: #FFFFFF;
-    border-bottom: 1px solid rgba(24, 201, 139, 0.15);
+    background: var(--bg-surface-light);
+    border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
 
     .terminalContainer {
-      background: #FFFFFF;
-      border: 1px solid rgba(24, 201, 139, 0.3);
-      box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+      background: var(--bg-surface-light);
+      border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+      box-shadow: 0 10px 40px rgba(var(--palette-slate-900-rgb), 0.08);
     }
 
     .sidebarDock {
-      background: #F8FAFC;
-      border-right-color: #E2E8F0;
+      background: var(--palette-slate-50);
+      border-right-color: var(--palette-slate-200);
     }
 
     .dockIconBtn {
-      color: #64748B;
+      color: var(--palette-slate-500);
 
       &:hover,
       &.activeDockBtn {
-        color: #047857;
+        color: var(--palette-emerald-700);
       }
     }
 
     .terminalHeader {
-      border-bottom-color: #E2E8F0;
+      border-bottom-color: var(--palette-slate-200);
 
       .chronosLogoText {
-        color: #0F172A;
+        color: var(--text-on-light);
       }
 
       .headerSubtitle {
-        color: #64748B;
+        color: var(--palette-slate-500);
       }
     }
 
     .tickersBar {
-      border-bottom-color: #E2E8F0;
+      border-bottom-color: var(--palette-slate-200);
 
       .tickerName {
-        color: #64748B;
+        color: var(--palette-slate-500);
       }
 
       .tickerPrice {
-        color: #0F172A;
+        color: var(--text-on-light);
       }
 
       .tickerDivider {
-        background: #E2E8F0;
+        background: var(--palette-slate-200);
       }
     }
 
     .userBubbleCard {
-      background: #F1F5F9;
-      border-color: #E2E8F0;
+      background: var(--palette-slate-100);
+      border-color: var(--palette-slate-200);
 
       .userHeaderName {
-        color: #0F172A;
+        color: var(--text-on-light);
       }
 
       .userQueryText {
-        color: #334155;
+        color: var(--palette-slate-700);
       }
 
       .userTimestampRow {
-        color: #64748B;
+        color: var(--palette-slate-500);
       }
     }
 
     .aiResponseCard {
       background: #FAFDFA;
-      border-color: rgba(16, 185, 129, 0.35);
-      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.08);
+      border-color: rgba(var(--palette-emerald-500-rgb), 0.35);
+      box-shadow: 0 4px 20px rgba(var(--palette-emerald-500-rgb), 0.08);
 
       .aiBotName {
-        color: #0F172A;
+        color: var(--text-on-light);
       }
 
       .aiCardTime {
-        color: #64748B;
+        color: var(--palette-slate-500);
       }
 
       .aiHeadlineIntro {
-        color: #047857;
+        color: var(--palette-emerald-700);
       }
 
       .breakoutNumber,
       .breakoutSymbol {
-        color: #0F172A;
+        color: var(--text-on-light);
       }
 
       .breakoutSubdesc {
-        color: #475569;
+        color: var(--palette-slate-600);
       }
     }
 
     .sourcesBtn,
     .filterPill {
-      background: #F1F5F9;
-      border-color: #E2E8F0;
-      color: #475569;
+      background: var(--palette-slate-100);
+      border-color: var(--palette-slate-200);
+      color: var(--palette-slate-600);
 
       &:hover,
       &.activeFilterPill {
-        background: rgba(16, 185, 129, 0.12);
-        border-color: rgba(5, 150, 105, 0.4);
-        color: #047857;
+        background: rgba(var(--palette-emerald-500-rgb), 0.12);
+        border-color: rgba(var(--palette-emerald-600-rgb), 0.4);
+        color: var(--palette-emerald-700);
       }
     }
 
     .chatInputContainer {
-      background: #F8FAFC;
-      border-color: #E2E8F0;
+      background: var(--palette-slate-50);
+      border-color: var(--palette-slate-200);
 
       .terminalInput {
-        color: #0F172A;
+        color: var(--text-on-light);
 
         &::placeholder {
-          color: #94A3B8;
+          color: var(--palette-slate-400);
         }
       }
 
       .attachmentBtn,
       .micBtn {
-        color: #64748B;
+        color: var(--palette-slate-500);
       }
     }
 
     .featureItem {
-      background: #FFFFFF;
-      border: 1px solid rgba(24, 201, 139, 0.22);
+      background: var(--bg-surface-light);
+      border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
       transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 
       &:hover {
-        background: #059669;
-        border-color: #059669;
-        box-shadow: 0 8px 24px rgba(5, 150, 105, 0.3);
+        background: var(--palette-emerald-600);
+        border-color: var(--palette-emerald-600);
+        box-shadow: 0 8px 24px rgba(var(--palette-emerald-600-rgb), 0.3);
         transform: none;
 
         .numBadge {
-          color: #FFFFFF;
+          color: var(--text-on-dark);
           background: transparent;
           box-shadow: none;
         }
 
         .featureContent {
           h3 {
-            color: #FFFFFF;
+            color: var(--text-on-dark);
           }
 
           p {
-            color: rgba(255, 255, 255, 0.92);
+            color: rgba(var(--palette-white-rgb), 0.92);
           }
         }
       }
 
       .numBadge {
-        color: #047857;
+        color: var(--palette-emerald-700);
         background: transparent;
         box-shadow: none;
         transition: all 0.25s ease;
@@ -310,12 +310,12 @@
 
       .featureContent {
         h3 {
-          color: #0F172A;
+          color: var(--text-on-light);
           transition: color 0.25s ease;
         }
 
         p {
-          color: #475569;
+          color: var(--palette-slate-600);
           transition: color 0.25s ease;
         }
       }

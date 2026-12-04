@@ -1,7 +1,7 @@
 .modalOverlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(var(--palette-black-rgb), 0.8);
     backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
@@ -13,18 +13,18 @@
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     [data-theme='light'] & {
-        background: rgba(15, 23, 42, 0.45);
+        background: rgba(var(--palette-slate-900-rgb), 0.45);
     }
 }
 
 .modalContent {
     background: #0D0E13;
-    border: 1px solid rgba(24, 201, 139, 0.4);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
     border-radius: 8px;
     padding: 24px;
     width: 100%;
     max-width: 440px;
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 16px 48px rgba(var(--palette-black-rgb), 0.9);
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -34,10 +34,10 @@
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     [data-theme='light'] & {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.3);
-        box-shadow: 0 16px 48px rgba(15, 23, 42, 0.12);
-        color: #0F172A;
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+        box-shadow: 0 16px 48px rgba(var(--palette-slate-900-rgb), 0.12);
+        color: var(--text-on-light);
     }
 
     @include respond-to('sm') {
@@ -51,7 +51,7 @@
         justify-content: space-between;
 
         h3 {
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-size: 17px;
             font-weight: 700;
             font-family: "Euclid-Bold", sans-serif;
@@ -61,31 +61,31 @@
             :global(html[data-theme='light']) &,
             :global([data-theme='light']) &,
             [data-theme='light'] & {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
         }
 
         .closeBtn {
             background: transparent;
             border: none;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(var(--palette-white-rgb), 0.6);
             font-size: 16px;
             cursor: pointer;
             padding: 4px;
             transition: color 0.2s ease;
 
             &:hover {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
             }
 
             :global(html.light) &,
             :global(html[data-theme='light']) &,
             :global([data-theme='light']) &,
             [data-theme='light'] & {
-                color: #64748B;
+                color: var(--palette-slate-500);
 
                 &:hover {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
         }
@@ -97,12 +97,12 @@
         gap: 14px;
 
         p {
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(var(--palette-white-rgb), 0.8);
             font-size: 14px;
             margin: 8px 0 16px;
 
             [data-theme='light'] & {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
         }
     }
@@ -115,9 +115,9 @@
         margin-top: 10px;
 
         .cancelFormBtn {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            color: #FFFFFF;
+            background: rgba(var(--palette-white-rgb), 0.07);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.18);
+            color: var(--text-on-dark);
             height: 44px;
             padding: 0 24px;
             font-size: 14px;
@@ -132,9 +132,9 @@
             box-sizing: border-box;
 
             &:hover:not(:disabled) {
-                background: rgba(255, 255, 255, 0.14);
-                border-color: rgba(255, 255, 255, 0.35);
-                color: #FFFFFF;
+                background: rgba(var(--palette-white-rgb), 0.14);
+                border-color: rgba(var(--palette-white-rgb), 0.35);
+                color: var(--text-on-dark);
                 transform: translateY(-1px);
             }
 
@@ -142,13 +142,13 @@
             :global(html[data-theme='light']) &,
             :global([data-theme='light']) &,
             [data-theme='light'] & {
-                background: #F1F5F9;
-                border: 1px solid #CBD5E1;
-                color: #0F172A;
+                background: var(--palette-slate-100);
+                border: 1px solid var(--palette-slate-300);
+                color: var(--text-on-light);
 
                 &:hover:not(:disabled) {
-                    background: #E2E8F0;
-                    color: #0F172A;
+                    background: var(--palette-slate-200);
+                    color: var(--text-on-light);
                 }
             }
 
@@ -159,9 +159,9 @@
         }
 
         .submitModalBtn {
-            background: #18C98B;
-            border: 1px solid #18C98B;
-            color: #040605;
+            background: var(--brand-primary);
+            border: 1px solid var(--brand-primary);
+            color: var(--button-primary-text);
             height: 44px;
             padding: 0 26px;
             font-size: 14px;
@@ -174,15 +174,15 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 16px rgba(24, 201, 139, 0.35);
+            box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.35);
             transition: all 0.25s ease;
             box-sizing: border-box;
 
             &:hover:not(:disabled) {
-                background: #15B77E;
-                border-color: #15B77E;
+                background: var(--button-primary-hover);
+                border-color: var(--button-primary-hover);
                 transform: translateY(-1px);
-                box-shadow: 0 6px 22px rgba(24, 201, 139, 0.5);
+                box-shadow: 0 6px 22px rgba(var(--palette-emerald-rgb), 0.5);
             }
 
             &:disabled {
@@ -194,9 +194,9 @@
         }
 
         .confirmLogoutBtn {
-            background: #EF4444;
-            border: 1px solid #EF4444;
-            color: #FFFFFF;
+            background: var(--palette-red-500);
+            border: 1px solid var(--palette-red-500);
+            color: var(--text-on-dark);
             height: 44px;
             padding: 0 26px;
             font-size: 14px;
@@ -213,8 +213,8 @@
             box-sizing: border-box;
 
             &:hover:not(:disabled) {
-                background: #DC2626;
-                border-color: #DC2626;
+                background: var(--palette-red-600);
+                border-color: var(--palette-red-600);
                 transform: translateY(-1px);
                 box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
             }

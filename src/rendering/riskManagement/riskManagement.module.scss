@@ -11,7 +11,7 @@
     max-width: 100%;
     margin: 0;
     padding: 0 0 32px;
-    color: #e2e8f0;
+    color: var(--palette-slate-200);
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -26,7 +26,7 @@
 /* Dashboard Card Signature Gradient — Border None, 14px Radius */
 .card {
     background:
-        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.03) 50%, transparent 80%),
         #121514;
     border: none;
     border-radius: 20px;
@@ -48,7 +48,7 @@
     justify-content: space-between;
     margin-bottom: 16px;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.05);
 
     h3 {
         display: flex;
@@ -56,11 +56,11 @@
         gap: 10px;
         font-size: 15px;
         font-weight: 700;
-        color: #f1f5f9;
+        color: var(--palette-slate-100);
         margin: 0;
 
         svg {
-            color: #18C98B;
+            color: var(--brand-primary);
         }
     }
 }
@@ -72,8 +72,8 @@
     letter-spacing: 0.05em;
     padding: 3px 9px;
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.05);
-    color: #94a3b8;
+    background: rgba(var(--palette-white-rgb), 0.05);
+    color: var(--palette-slate-400);
 }
 
 /* 2-Column Responsive Dashboard Layout (Optimized Proportions) */
@@ -221,23 +221,23 @@
     gap: 8px;
     padding: 9px 18px;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #f8fafc;
+    background: rgba(var(--palette-white-rgb), 0.05);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+    color: var(--palette-slate-50);
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
 
     svg {
-        stroke: #18C98B;
+        stroke: var(--brand-primary);
         transition: transform 0.2s ease;
     }
 
     &:hover {
-        background: rgba(24, 201, 139, 0.15);
-        border-color: #18C98B;
-        color: #18C98B;
+        background: rgba(var(--palette-emerald-rgb), 0.15);
+        border-color: var(--brand-primary);
+        color: var(--brand-primary);
 
         svg {
             transform: translateX(-3px);
@@ -262,7 +262,7 @@
 
 .showcaseCard {
     background:
-        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.03) 50%, transparent 80%),
         #121514;
     border: none;
     border-radius: 20px;
@@ -274,7 +274,7 @@
     min-height: 100%;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 8px 30px rgba(var(--palette-black-rgb), 0.28);
 
     @media (max-width: 540px) {
         padding: 20px 16px;
@@ -303,9 +303,9 @@
     pointer-events: none;
     z-index: 1;
     opacity: 0.38;
-    filter: drop-shadow(0 0 16px rgba(24, 201, 139, 0.12));
-    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.6) 20%, black 100%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.6) 20%, black 100%);
+    filter: drop-shadow(0 0 16px rgba(var(--palette-emerald-rgb), 0.12));
+    mask-image: linear-gradient(to right, transparent 0%, rgba(var(--palette-black-rgb), 0.6) 20%, black 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(var(--palette-black-rgb), 0.6) 20%, black 100%);
     transition: opacity 0.3s ease;
 
     @media (max-width: 640px) {
@@ -315,7 +315,7 @@
 }
 
 .showcaseTitle {
-    color: #f1f5f9;
+    color: var(--palette-slate-100);
     font-size: 21px;
     font-weight: 800;
     margin: 0;
@@ -324,7 +324,7 @@
 }
 
 .showcaseSubtitle {
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     font-size: 13px;
     line-height: 1.5;
     margin: 0;
@@ -342,7 +342,7 @@
     background: transparent;
     border: none;
     padding: 0;
-    color: #ffffff;
+    color: var(--text-on-dark);
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -354,14 +354,14 @@
 
     svg {
         transition: transform 0.2s ease;
-        stroke: #ffffff;
+        stroke: var(--text-on-dark);
     }
 
     &:hover {
-        color: #18C98B;
+        color: var(--brand-primary);
 
         svg {
-            stroke: #18C98B;
+            stroke: var(--brand-primary);
             transform: translateX(4px);
         }
     }
@@ -399,7 +399,7 @@
    ============================================================ */
 .instructionsCard {
     background:
-        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.03) 50%, transparent 80%),
         #121514;
     border: none;
     border-radius: 20px;
@@ -420,19 +420,19 @@
     align-items: center;
     justify-content: space-between;
     padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.05);
 
     h4 {
         margin: 0;
         font-size: 14px;
         font-weight: 700;
-        color: #f1f5f9;
+        color: var(--palette-slate-100);
         display: flex;
         align-items: center;
         gap: 8px;
 
         svg {
-            color: #18C98B;
+            color: var(--brand-primary);
         }
     }
 }
@@ -453,7 +453,7 @@
     transition: background 0.2s ease;
 
     &:hover {
-        background: rgba(24, 201, 139, 0.04);
+        background: rgba(var(--palette-emerald-rgb), 0.04);
     }
 }
 
@@ -461,8 +461,8 @@
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background: rgba(24, 201, 139, 0.1);
-    color: #18C98B;
+    background: rgba(var(--palette-emerald-rgb), 0.1);
+    color: var(--brand-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -479,21 +479,21 @@
         margin: 0;
         font-size: 13px;
         font-weight: 600;
-        color: #f1f5f9;
+        color: var(--palette-slate-100);
     }
 
     p {
         margin: 0;
         font-size: 12px;
-        color: #94a3b8;
+        color: var(--palette-slate-400);
         line-height: 1.45;
     }
 }
 
 /* Status Colors — Brand Emerald, Amber, Rose */
 .badgeGood {
-    background: rgba(24, 201, 139, 0.12);
-    color: #18C98B;
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    color: var(--brand-primary);
 }
 
 .badgeWarning {
@@ -503,12 +503,12 @@
 
 .badgeDanger {
     background: rgba(239, 68, 68, 0.12);
-    color: #f87171;
+    color: var(--palette-red-400);
 }
 
 .badgeInfo {
-    background: rgba(24, 201, 139, 0.12);
-    color: #18C98B;
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    color: var(--brand-primary);
 }
 
 /* ============================================================
@@ -516,30 +516,30 @@
    ============================================================ */
 :global(html.light) .riskManagementContainer,
 :global([data-theme='light']) .riskManagementContainer {
-    color: #1e293b;
+    color: var(--palette-slate-800);
 
     .card,
     .instructionsCard {
         background:
-            radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 80%),
-            #ffffff;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(var(--palette-emerald-500-rgb), 0.02) 50%, transparent 80%),
+            var(--palette-white);
+        box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.05);
     }
 
     /* Video showcase card in light mode */
     .showcaseCard {
         background:
-            radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 80%),
-            #ffffff;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(var(--palette-emerald-500-rgb), 0.02) 50%, transparent 80%),
+            var(--palette-white);
+        box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.05);
         border: none;
 
         .showcaseTitle {
-            color: #0f172a;
+            color: var(--text-on-light);
         }
 
         .showcaseSubtitle {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
 
         .showcaseCandlestickBg {
@@ -548,17 +548,17 @@
         }
 
         .guidelinesLinkBtn {
-            color: #0f172a;
+            color: var(--text-on-light);
 
             svg {
-                stroke: #0f172a;
+                stroke: var(--text-on-light);
             }
 
             &:hover {
-                color: #059669;
+                color: var(--palette-emerald-600);
 
                 svg {
-                    stroke: #059669;
+                    stroke: var(--palette-emerald-600);
                     transform: translateX(4px);
                 }
             }
@@ -566,87 +566,87 @@
     }
 
     .cardHeader {
-        border-bottom-color: rgba(0, 0, 0, 0.06);
+        border-bottom-color: rgba(var(--palette-black-rgb), 0.06);
 
         h3 {
-            color: #0f172a;
+            color: var(--text-on-light);
         }
     }
 
     .backBtn {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        color: #0f172a;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-300);
+        color: var(--text-on-light);
+        box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.05);
 
         &:hover {
-            background: rgba(24, 201, 139, 0.1);
-            border-color: #18C98B;
-            color: #059669;
+            background: rgba(var(--palette-emerald-rgb), 0.1);
+            border-color: var(--brand-primary);
+            color: var(--palette-emerald-600);
         }
     }
 
     .headerBadge {
-        background: rgba(0, 0, 0, 0.04);
-        color: #64748b;
+        background: rgba(var(--palette-black-rgb), 0.04);
+        color: var(--palette-slate-500);
     }
 
     .videoCornerBox,
     .videoBoxInner {
-        background: #000000;
+        background: var(--palette-black);
         border: none;
         box-shadow: none;
     }
 
     .instructionsHeader {
-        border-bottom-color: rgba(0, 0, 0, 0.06);
+        border-bottom-color: rgba(var(--palette-black-rgb), 0.06);
 
         h4 {
-            color: #0f172a;
+            color: var(--text-on-light);
         }
     }
 
     .stepCard {
-        background: #f8fafc;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        background: var(--palette-slate-50);
+        box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
 
         &:hover {
-            background: #f1f5f9;
+            background: var(--palette-slate-100);
         }
     }
 
     .stepContent {
         h4 {
-            color: #0f172a;
+            color: var(--text-on-light);
         }
 
         p {
-            color: #64748b;
+            color: var(--palette-slate-500);
         }
     }
 
     .stepIconWrap {
-        background: rgba(24, 201, 139, 0.14);
-        color: #059669;
+        background: rgba(var(--palette-emerald-rgb), 0.14);
+        color: var(--palette-emerald-600);
     }
 
     .badgeGood {
-        background: rgba(24, 201, 139, 0.14);
-        color: #059669;
+        background: rgba(var(--palette-emerald-rgb), 0.14);
+        color: var(--palette-emerald-600);
     }
 
     .badgeWarning {
         background: rgba(245, 158, 11, 0.14);
-        color: #d97706;
+        color: var(--palette-amber-600);
     }
 
     .badgeDanger {
         background: rgba(239, 68, 68, 0.14);
-        color: #dc2626;
+        color: var(--palette-red-600);
     }
 
     .badgeInfo {
-        background: rgba(24, 201, 139, 0.14);
-        color: #059669;
+        background: rgba(var(--palette-emerald-rgb), 0.14);
+        color: var(--palette-emerald-600);
     }
 }

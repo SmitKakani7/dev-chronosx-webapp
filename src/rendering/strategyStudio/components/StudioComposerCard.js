@@ -397,7 +397,7 @@ export default function StudioComposerCard({
         </div>
         {creditCost > 0 && (
             <p style={{ margin: '10px 0 0', textAlign: 'center', fontSize: '12px', color: 'rgba(255, 255, 255, 0.55)' }}>
-                Note: Each backtest simulation deducts {creditCost} credits from your balance.
+                Note: Creating a strategy and running a backtest simulation deducts {creditCost} credits from your balance.
             </p>
         )}
         </>

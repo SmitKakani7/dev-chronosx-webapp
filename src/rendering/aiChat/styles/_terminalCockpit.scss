@@ -22,8 +22,8 @@
     margin: 0 auto;
     border-radius: 20px;
     background: rgba(10, 9, 6, 0.95);
-    border: 1px solid rgba(24, 201, 139, 0.3);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(24, 201, 139, 0.1);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+    box-shadow: 0 20px 60px rgba(var(--palette-black-rgb), 0.8), 0 0 35px rgba(var(--palette-emerald-rgb), 0.1);
     backdrop-filter: blur(20px);
     overflow: hidden;
 }
@@ -36,7 +36,7 @@
     justify-content: space-between;
     padding: 14px 20px;
     background: rgba(18, 15, 10, 0.98);
-    border-bottom: 1px solid rgba(24, 201, 139, 0.2);
+    border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     gap: 12px;
 
     @include respond-to('tab') {
@@ -70,7 +70,7 @@
 
 .dotYellow,
 .controlDotYellow {
-    background: #38BDF8;
+    background: var(--palette-blue-400);
 }
 
 .dotGreen,
@@ -84,7 +84,7 @@
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #18C98B;
+    color: var(--brand-primary);
     text-transform: uppercase;
     display: inline-flex;
     align-items: center;
@@ -95,8 +95,8 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #10B981;
-    box-shadow: 0 0 8px #10B981;
+    background: var(--palette-emerald-500);
+    box-shadow: 0 0 8px var(--palette-emerald-500);
     display: inline-block;
 }
 
@@ -110,8 +110,8 @@
 .termTabBtn {
     padding: 5px 12px;
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(var(--palette-white-rgb), 0.04);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     color: #9CA3AF;
     font-size: 12px;
     font-weight: 600;
@@ -119,15 +119,15 @@
     transition: all 0.2s ease;
 
     &:hover {
-        background: rgba(24, 201, 139, 0.1);
-        color: #18C98B;
+        background: rgba(var(--palette-emerald-rgb), 0.1);
+        color: var(--brand-primary);
     }
 }
 
 .termTabActive {
-    background: rgba(24, 201, 139, 0.18);
-    border-color: rgba(24, 201, 139, 0.5);
-    color: #18C98B;
+    background: rgba(var(--palette-emerald-rgb), 0.18);
+    border-color: rgba(var(--palette-emerald-rgb), 0.5);
+    color: var(--brand-primary);
 }
 
 .terminalLiveIndicator,
@@ -138,7 +138,7 @@
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.06em;
-    color: #10B981;
+    color: var(--palette-emerald-500);
 }
 
 /* Chat Stream Area */
@@ -169,31 +169,31 @@
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: rgba(24, 201, 139, 0.12);
-    border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    color: var(--brand-primary);
     display: flex;
     align-items: center;
     justify-content: center;
     order: 2;
     flex-shrink: 0;
-    box-shadow: 0 0 12px rgba(24, 201, 139, 0.15);
+    box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.15);
 }
 
 .traderBubble {
     background: linear-gradient(135deg, rgba(30, 26, 18, 0.95), rgba(45, 38, 26, 0.95));
-    border: 1px solid rgba(24, 201, 139, 0.25);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 16px 16px 4px 16px;
     padding: 14px 18px;
     max-width: 650px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.4);
     order: 1;
 
     .bubbleSender {
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.05em;
-        color: #18C98B;
+        color: var(--brand-primary);
         margin-bottom: 4px;
         text-align: right;
     }
@@ -201,7 +201,7 @@
     .bubbleText {
         font-size: 14px;
         line-height: 1.5;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         font-style: italic;
     }
 }
@@ -217,23 +217,23 @@
     width: 40px;
     height: 40px;
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(24, 201, 139, 0.2), rgba(24, 201, 139, 0.1));
-    border: 1px solid rgba(24, 201, 139, 0.45);
+    background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.2), rgba(var(--palette-emerald-rgb), 0.1));
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--brand-primary);
     flex-shrink: 0;
-    box-shadow: 0 0 16px rgba(24, 201, 139, 0.25), inset 0 0 8px rgba(24, 201, 139, 0.1);
+    box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.25), inset 0 0 8px rgba(var(--palette-emerald-rgb), 0.1);
 }
 
 .aiResponseCard {
     background: rgba(18, 15, 10, 0.9);
-    border: 1px solid rgba(24, 201, 139, 0.25);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 4px 18px 18px 18px;
     padding: 24px;
     flex-grow: 1;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 8px 30px rgba(var(--palette-black-rgb), 0.6);
 
     @include respond-to('sm') {
         padding: 16px;
@@ -245,7 +245,7 @@
     align-items: center;
     justify-content: space-between;
     padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
     margin-bottom: 20px;
     flex-wrap: wrap;
     gap: 10px;
@@ -260,24 +260,24 @@
 .aiName {
     font-size: 14px;
     font-weight: 800;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
 }
 
 .aiTag {
     padding: 2px 7px;
     border-radius: 4px;
-    background: rgba(24, 201, 139, 0.15);
-    border: 1px solid rgba(24, 201, 139, 0.3);
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     font-size: 9.5px;
     font-weight: 800;
-    color: #18C98B;
+    color: var(--brand-primary);
     letter-spacing: 0.06em;
 }
 
 .aiPairBadge {
     padding: 2px 8px;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(var(--palette-white-rgb), 0.06);
     font-size: 10.5px;
     font-weight: 600;
     color: #D1D5DB;
@@ -289,8 +289,8 @@
     gap: 6px;
     padding: 5px 10px;
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(var(--palette-white-rgb), 0.04);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.12);
     color: #D1D5DB;
     font-size: 12px;
     font-weight: 600;
@@ -298,9 +298,9 @@
     transition: all 0.2s ease;
 
     &:hover {
-        background: rgba(24, 201, 139, 0.15);
-        border-color: rgba(24, 201, 139, 0.4);
-        color: #18C98B;
+        background: rgba(var(--palette-emerald-rgb), 0.15);
+        border-color: rgba(var(--palette-emerald-rgb), 0.4);
+        color: var(--brand-primary);
     }
 }
 
@@ -325,7 +325,7 @@
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #18C98B;
+        background: var(--brand-primary);
         animation: typingDot 1.4s infinite ease-in-out both;
 
         &:nth-child(1) {
@@ -374,19 +374,19 @@
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background: rgba(24, 201, 139, 0.12);
-    border: 1px solid rgba(24, 201, 139, 0.3);
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--brand-primary);
     flex-shrink: 0;
 }
 
 .setupTitle {
     font-size: 17px;
     font-weight: 800;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     letter-spacing: -0.01em;
 
     @include respond-to('sm') {
@@ -401,8 +401,8 @@
     gap: 12px;
     padding: 16px;
     border-radius: 12px;
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(var(--palette-black-rgb), 0.45);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.06);
 
     @include respond-to('sm') {
         grid-template-columns: 1fr;
@@ -427,19 +427,19 @@
 .telPrice {
     font-size: 16px;
     font-weight: 800;
-    color: #18C98B;
+    color: var(--brand-primary);
 }
 
 .telBullish {
     font-size: 13px;
     font-weight: 700;
-    color: #10B981;
+    color: var(--palette-emerald-500);
 }
 
 .telNeutral {
     font-size: 13px;
     font-weight: 700;
-    color: #38BDF8;
+    color: var(--palette-blue-400);
 }
 
 .telVal {
@@ -447,4 +447,4 @@
     font-weight: 600;
     color: #E5E7EB;
 }
-
+

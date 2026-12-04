@@ -1,9 +1,9 @@
-$primary: #18C98B;
-$text: #FFFFFF;
-$muted: rgba(255, 255, 255, 0.6);
-$border: rgba(24, 201, 139, 0.35);
+$primary: var(--brand-primary);
+$text: var(--palette-white);
+$muted: rgba(var(--palette-white-rgb), 0.6);
+$border: rgba(var(--palette-emerald-rgb), 0.35);
 $danger: #FF5757;
-$success: #10b981;
+$success: var(--palette-emerald-500);
 
 .tradeSnap {
     .snapshotHeader {
@@ -33,7 +33,7 @@ $success: #10b981;
                 border-radius: 9999px;
                 background: rgba(239, 68, 68, 0.12);
                 border: 1px solid rgba(239, 68, 68, 0.35);
-                color: #EF4444;
+                color: var(--palette-red-500);
                 font-size: 13px;
                 font-weight: 600;
                 cursor: pointer;
@@ -41,7 +41,7 @@ $success: #10b981;
 
                 &:hover {
                     background: rgba(239, 68, 68, 0.22);
-                    border-color: #EF4444;
+                    border-color: var(--palette-red-500);
                     transform: translateY(-1px);
                 }
 
@@ -54,7 +54,7 @@ $success: #10b981;
                 :global([data-theme='light']) & {
                     background: rgba(239, 68, 68, 0.08);
                     border-color: rgba(239, 68, 68, 0.3);
-                    color: #DC2626;
+                    color: var(--palette-red-600);
                 }
             }
         }
@@ -92,7 +92,7 @@ $success: #10b981;
     .scannerOverlay {
         position: absolute;
         inset: 0;
-        background: radial-gradient(circle at center, rgba(24, 201, 139, 0.16) 0%, rgba(6, 12, 10, 0.78) 85%);
+        background: radial-gradient(circle at center, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(6, 12, 10, 0.78) 85%);
         pointer-events: none;
         z-index: 5;
         display: flex;
@@ -113,10 +113,10 @@ $success: #10b981;
         padding: 16px 20px;
         margin: auto;
         background: rgba(6, 12, 10, 0.88);
-        border: 1px solid rgba(24, 201, 139, 0.35);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
         border-radius: 14px;
         backdrop-filter: blur(12px);
-        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7), 0 0 24px rgba(24, 201, 139, 0.12);
+        box-shadow: 0 12px 36px rgba(var(--palette-black-rgb), 0.7), 0 0 24px rgba(var(--palette-emerald-rgb), 0.12);
         pointer-events: auto;
         gap: 10px;
 
@@ -137,7 +137,7 @@ $success: #10b981;
                 width: 68px;
                 height: 68px;
                 border-radius: 50%;
-                background: radial-gradient(circle, rgba(24, 201, 139, 0.35) 0%, transparent 70%);
+                background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.35) 0%, transparent 70%);
                 filter: blur(8px);
                 pointer-events: none;
             }
@@ -167,11 +167,11 @@ $success: #10b981;
                 height: 38px;
                 border-radius: 50%;
                 background: rgba(6, 12, 10, 0.95);
-                border: 1.5px solid rgba(24, 201, 139, 0.6);
+                border: 1.5px solid rgba(var(--palette-emerald-rgb), 0.6);
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                box-shadow: 0 0 16px rgba(24, 201, 139, 0.45);
+                box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.45);
             }
         }
 
@@ -197,16 +197,16 @@ $success: #10b981;
             margin: 0;
             font-size: 16px;
             font-weight: 700;
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-family: "Euclid-Bold", sans-serif;
             letter-spacing: 0.3px;
-            text-shadow: 0 0 10px rgba(24, 201, 139, 0.4);
+            text-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.4);
         }
 
         .rotatingSubMessage {
             margin: 0;
             font-size: 12px;
-            color: rgba(255, 255, 255, 0.75);
+            color: rgba(var(--palette-white-rgb), 0.75);
             font-family: "Euclid-Regular", sans-serif;
             max-width: 360px;
             line-height: 1.4;
@@ -224,17 +224,17 @@ $success: #10b981;
             width: 100%;
             height: 6px;
             border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(var(--palette-white-rgb), 0.12);
             overflow: hidden;
         }
 
         .analyzingProgressBarFill {
             height: 100%;
-            background: linear-gradient(90deg, #18C98B 0%, #38BDF8 50%, #18C98B 100%);
+            background: linear-gradient(90deg, var(--brand-primary) 0%, var(--palette-blue-400) 50%, var(--brand-primary) 100%);
             background-size: 200% 100%;
             animation: shimmerProgressSweep 2s linear infinite;
             border-radius: 9999px;
-            box-shadow: 0 0 10px rgba(24, 201, 139, 0.7);
+            box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.7);
         }
 
         .analyzingMetaFooter {
@@ -243,13 +243,13 @@ $success: #10b981;
             justify-content: space-between;
             width: 100%;
             font-size: 11px;
-            color: rgba(255, 255, 255, 0.65);
+            color: rgba(var(--palette-white-rgb), 0.65);
             font-family: "Euclid-Medium", monospace;
         }
 
         .analyzingPercentNumber {
             font-weight: 800;
-            color: #18C98B;
+            color: var(--brand-primary);
             font-size: 12px;
             font-family: monospace;
         }
@@ -259,8 +259,8 @@ $success: #10b981;
         position: absolute;
         inset: 0;
         background-image:
-            linear-gradient(rgba(24, 201, 139, 0.12) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(24, 201, 139, 0.12) 1px, transparent 1px);
+            linear-gradient(rgba(var(--palette-emerald-rgb), 0.12) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(var(--palette-emerald-rgb), 0.12) 1px, transparent 1px);
         background-size: 24px 24px;
         opacity: 0.7;
     }
@@ -270,8 +270,8 @@ $success: #10b981;
         left: 0;
         right: 0;
         height: 3px;
-        background: linear-gradient(90deg, transparent 0%, #18C98B 20%, #38BDF8 50%, #18C98B 80%, transparent 100%);
-        box-shadow: 0 0 16px #18C98B, 0 0 32px rgba(56, 189, 248, 0.85);
+        background: linear-gradient(90deg, transparent 0%, var(--brand-primary) 20%, var(--palette-blue-400) 50%, var(--brand-primary) 80%, transparent 100%);
+        box-shadow: 0 0 16px var(--brand-primary), 0 0 32px rgba(56, 189, 248, 0.85);
         animation: laserScanSweep 2.2s ease-in-out infinite alternate;
         z-index: 6;
     }
@@ -299,10 +299,10 @@ $success: #10b981;
         position: absolute;
         width: 16px;
         height: 16px;
-        border-color: #18C98B;
+        border-color: var(--brand-primary);
         border-style: solid;
         z-index: 7;
-        filter: drop-shadow(0 0 6px rgba(24, 201, 139, 0.6));
+        filter: drop-shadow(0 0 6px rgba(var(--palette-emerald-rgb), 0.6));
     }
 
     .cornerBracketTL {
@@ -342,7 +342,7 @@ $success: #10b981;
             display: flex;
             align-items: center;
             gap: 7px;
-            color: #EF4444;
+            color: var(--palette-red-500);
             font-size: 13px;
             font-weight: 600;
             font-family: "Euclid-Medium", sans-serif;
@@ -351,8 +351,8 @@ $success: #10b981;
         .retryActionBtn {
             padding: 5px 14px;
             border-radius: 6px;
-            background: #EF4444;
-            color: #FFFFFF;
+            background: var(--palette-red-500);
+            color: var(--text-on-dark);
             font-size: 12px;
             font-weight: 700;
             font-family: "Euclid-Bold", sans-serif;
@@ -361,7 +361,7 @@ $success: #10b981;
             transition: all 0.2s ease;
 
             &:hover {
-                background: #DC2626;
+                background: var(--palette-red-600);
                 box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
             }
         }

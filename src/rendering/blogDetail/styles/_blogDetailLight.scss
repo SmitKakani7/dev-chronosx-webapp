@@ -5,30 +5,30 @@
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     :global(.light) & {
-        background: #F8FAFC;
-        color: #0F172A;
+        background: var(--palette-slate-50);
+        color: var(--text-on-light);
 
         &::before {
-            background: radial-gradient(circle, rgba(5, 150, 105, 0.06) 0%, rgba(248, 250, 252, 0) 70%);
+            background: radial-gradient(circle, rgba(var(--palette-emerald-600-rgb), 0.06) 0%, rgba(248, 250, 252, 0) 70%);
         }
 
         // 1. Breadcrumbs
         .breadcrumb {
-            color: #64748B;
+            color: var(--palette-slate-500);
 
             a {
-                color: #059669;
+                color: var(--palette-emerald-600);
 
                 &:hover {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
             }
 
             span {
-                color: #94A3B8;
+                color: var(--palette-slate-400);
 
                 &:last-child {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                     font-weight: 600;
                 }
             }
@@ -36,63 +36,63 @@
 
         // 2. Article Header
         .articleHeader {
-            border-bottom: 1px solid rgba(5, 150, 105, 0.2);
+            border-bottom: 1px solid rgba(var(--palette-emerald-600-rgb), 0.2);
 
             .metaBadgeRow {
                 .categoryBadge {
-                    background: rgba(5, 150, 105, 0.08);
-                    border: 1px solid rgba(5, 150, 105, 0.28);
-                    color: #047857;
+                    background: rgba(var(--palette-emerald-600-rgb), 0.08);
+                    border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.28);
+                    color: var(--palette-emerald-700);
                 }
 
                 .publishDate,
                 .readTime {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
 
                 span {
-                    color: #94A3B8;
+                    color: var(--palette-slate-400);
                 }
             }
 
             h1 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             // Author & Share Bar
             .authorProfileBar {
-                background: #FFFFFF;
-                border: 1px solid rgba(5, 150, 105, 0.25);
-                box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.25);
+                box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.05);
 
                 .authorLeft {
                     .authorAvatar {
-                        background: rgba(5, 150, 105, 0.08);
-                        border: 1.5px solid #059669;
-                        color: #047857;
+                        background: rgba(var(--palette-emerald-600-rgb), 0.08);
+                        border: 1.5px solid var(--palette-emerald-600);
+                        color: var(--palette-emerald-700);
                     }
 
                     .authorMeta {
                         .name {
-                            color: #0F172A;
+                            color: var(--text-on-light);
                         }
 
                         .role {
-                            color: #64748B;
+                            color: var(--palette-slate-500);
                         }
                     }
                 }
 
                 .shareGroup {
                     .shareBtn {
-                        background: #F8FAFC;
-                        border: 1px solid rgba(15, 23, 42, 0.12);
-                        color: #334155;
+                        background: var(--palette-slate-50);
+                        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+                        color: var(--palette-slate-700);
 
                         &:hover {
-                            background: #FFFFFF;
-                            border-color: #059669;
-                            color: #047857;
+                            background: var(--bg-surface-light);
+                            border-color: var(--palette-emerald-600);
+                            color: var(--palette-emerald-700);
                         }
 
                         svg {
@@ -105,147 +105,147 @@
 
         // 3. Featured Cover Image
         .articleCoverImageWrap {
-            border-color: rgba(5, 150, 105, 0.25);
-            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+            border-color: rgba(var(--palette-emerald-600-rgb), 0.25);
+            box-shadow: 0 16px 40px rgba(var(--palette-slate-900-rgb), 0.08);
 
             .coverImgOverlay {
-                background: linear-gradient(180deg, rgba(255, 255, 255, 0) 70%, rgba(248, 250, 252, 0.5) 100%);
+                background: linear-gradient(180deg, rgba(var(--palette-white-rgb), 0) 70%, rgba(248, 250, 252, 0.5) 100%);
             }
         }
 
         // 4. Executive Summary Takeaways Box
         .takeawaysBox {
-            background: #FFFFFF;
-            border: 1.5px solid rgba(5, 150, 105, 0.3);
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05), 0 0 16px rgba(5, 150, 105, 0.06);
+            background: var(--bg-surface-light);
+            border: 1.5px solid rgba(var(--palette-emerald-600-rgb), 0.3);
+            box-shadow: 0 8px 24px rgba(var(--palette-slate-900-rgb), 0.05), 0 0 16px rgba(var(--palette-emerald-600-rgb), 0.06);
 
             .takeawaysHeader {
-                color: #047857;
+                color: var(--palette-emerald-700);
 
                 svg {
-                    stroke: #047857;
+                    stroke: var(--palette-emerald-700);
                 }
 
                 span {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
             }
 
             p {
-                color: #334155;
+                color: var(--palette-slate-700);
             }
         }
 
         // 5. Article Body
         .articleBody {
-            color: #334155;
+            color: var(--palette-slate-700);
 
             h2,
             h3 {
-                color: #0F172A;
-                border-left-color: #059669;
+                color: var(--text-on-light);
+                border-left-color: var(--palette-emerald-600);
             }
 
             h4 {
-                color: #047857;
+                color: var(--palette-emerald-700);
             }
 
             p {
-                color: #334155;
+                color: var(--palette-slate-700);
             }
 
             strong,
             b {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             ul,
             ol {
                 li {
-                    color: #334155;
+                    color: var(--palette-slate-700);
                 }
             }
 
             blockquote {
-                background: #F8FAFC;
-                border-left-color: #059669;
-                color: #1E293B;
-                box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+                background: var(--palette-slate-50);
+                border-left-color: var(--palette-emerald-600);
+                color: var(--palette-slate-800);
+                box-shadow: 0 2px 10px rgba(var(--palette-slate-900-rgb), 0.04);
 
                 strong {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
             }
 
             table {
-                background: #FFFFFF;
-                border: 1px solid rgba(5, 150, 105, 0.25);
-                box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.25);
+                box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.04);
 
                 th {
-                    background: #F8FAFC;
-                    color: #047857;
-                    border-bottom: 1px solid rgba(5, 150, 105, 0.25);
+                    background: var(--palette-slate-50);
+                    color: var(--palette-emerald-700);
+                    border-bottom: 1px solid rgba(var(--palette-emerald-600-rgb), 0.25);
                 }
 
                 td {
-                    color: #1E293B;
-                    border-bottom: 1px solid #E2E8F0;
+                    color: var(--palette-slate-800);
+                    border-bottom: 1px solid var(--palette-slate-200);
                 }
 
                 tr:hover td {
-                    background: rgba(5, 150, 105, 0.03);
+                    background: rgba(var(--palette-emerald-600-rgb), 0.03);
                 }
             }
 
             hr {
-                border-top-color: rgba(5, 150, 105, 0.2);
+                border-top-color: rgba(var(--palette-emerald-600-rgb), 0.2);
             }
         }
 
         // 6. Sidebar Widgets
         .sidebarWidget {
             .ctaCard {
-                background: #FFFFFF;
-                border: 1.5px solid rgba(5, 150, 105, 0.3);
-                box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+                background: var(--bg-surface-light);
+                border: 1.5px solid rgba(var(--palette-emerald-600-rgb), 0.3);
+                box-shadow: 0 8px 24px rgba(var(--palette-slate-900-rgb), 0.06);
 
                 h4 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 p {
-                    color: #475569;
+                    color: var(--palette-slate-600);
                 }
 
                 .ctaBtn {
-                    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-                    color: #FFFFFF;
+                    background: linear-gradient(135deg, var(--palette-emerald-500) 0%, var(--palette-emerald-600) 100%);
+                    color: var(--text-on-dark);
 
                     &:hover {
-                        box-shadow: 0 6px 20px rgba(5, 150, 105, 0.35);
+                        box-shadow: 0 6px 20px rgba(var(--palette-emerald-600-rgb), 0.35);
                     }
                 }
             }
 
             .tagsCard {
-                background: #FFFFFF;
-                border: 1px solid rgba(5, 150, 105, 0.25);
-                box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.25);
+                box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.05);
 
                 h5 {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
 
                 .tagsWrap {
                     .tag {
-                        background: #F1F5F9;
-                        border: 1px solid rgba(5, 150, 105, 0.2);
-                        color: #334155;
+                        background: var(--palette-slate-100);
+                        border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.2);
+                        color: var(--palette-slate-700);
 
                         &:hover {
-                            background: rgba(5, 150, 105, 0.1);
-                            color: #047857;
+                            background: rgba(var(--palette-emerald-600-rgb), 0.1);
+                            color: var(--palette-emerald-700);
                         }
                     }
                 }
@@ -254,18 +254,18 @@
 
         // 7. Footer Nav
         .articleFooterNav {
-            border-top-color: rgba(5, 150, 105, 0.2);
+            border-top-color: rgba(var(--palette-emerald-600-rgb), 0.2);
 
             .navBtn {
-                background: #FFFFFF;
-                border: 1px solid rgba(5, 150, 105, 0.3);
-                color: #047857;
-                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.3);
+                color: var(--palette-emerald-700);
+                box-shadow: 0 2px 8px rgba(var(--palette-slate-900-rgb), 0.05);
 
                 &:hover {
-                    background: rgba(5, 150, 105, 0.08);
-                    border-color: #059669;
-                    color: #059669;
+                    background: rgba(var(--palette-emerald-600-rgb), 0.08);
+                    border-color: var(--palette-emerald-600);
+                    color: var(--palette-emerald-600);
                 }
 
                 svg {

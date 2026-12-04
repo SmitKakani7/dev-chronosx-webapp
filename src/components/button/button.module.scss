@@ -16,10 +16,10 @@
     }
 
     button {
-        background: #18c98b;
-        color: #040605;
+        background: var(--brand-primary);
+        color: var(--button-primary-text);
         padding: 14px 32px;
-        border: 1px solid rgba(24, 201, 139, 0.4);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
         outline: none;
         @include font-semibold;
         font-size: 15px;
@@ -32,13 +32,13 @@
         font-weight: 700;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 4px 16px rgba(24, 201, 139, 0.3);
+        box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.3);
         transition: all 0.25s ease;
 
         .btnText {
             display: inline-block;
             letter-spacing: 0.5px;
-            color: #040605;
+            color: var(--button-primary-text);
         }
 
         .iconWrapper {
@@ -57,16 +57,16 @@
                 width: 16px;
                 height: 16px;
                 display: block;
-                color: #040605;
+                color: var(--button-primary-text);
                 stroke: currentColor;
             }
         }
 
         &:hover:not(:disabled) {
-            background: #15b77e;
-            border-color: #15b77e;
+            background: var(--button-primary-hover);
+            border-color: var(--button-primary-hover);
             transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(24, 201, 139, 0.4);
+            box-shadow: 0 6px 20px rgba(var(--palette-emerald-rgb), 0.4);
         }
 
         &:active:not(:disabled) {
@@ -79,12 +79,12 @@
             pointer-events: none;
             box-shadow: none;
             transform: none;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            color: rgba(255, 255, 255, 0.65);
+            background: rgba(var(--palette-white-rgb), 0.08);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.22);
+            color: rgba(var(--palette-white-rgb), 0.65);
 
             .btnText {
-                color: rgba(255, 255, 255, 0.65);
+                color: rgba(var(--palette-white-rgb), 0.65);
             }
 
             .iconWrapper img,
@@ -97,13 +97,13 @@
 
     :global(html.light) & {
         button {
-            background: #18C98B;
-            color: #040605;
-            border: 1px solid #18C98B;
-            box-shadow: 0 2px 8px rgba(24, 201, 139, 0.2);
+            background: var(--brand-primary);
+            color: var(--button-primary-text);
+            border: 1px solid var(--brand-primary);
+            box-shadow: 0 2px 8px rgba(var(--palette-emerald-rgb), 0.2);
 
             .btnText {
-                color: #040605;
+                color: var(--button-primary-text);
             }
 
             .iconWrapper img {
@@ -111,14 +111,14 @@
             }
 
             .iconWrapper svg {
-                color: #040605;
+                color: var(--button-primary-text);
                 stroke: currentColor;
             }
 
             &:hover {
-                background: #15B77E;
-                border-color: #15B77E;
-                box-shadow: 0 4px 12px rgba(24, 201, 139, 0.3);
+                background: var(--button-primary-hover);
+                border-color: var(--button-primary-hover);
+                box-shadow: 0 4px 12px rgba(var(--palette-emerald-rgb), 0.3);
             }
         }
     }

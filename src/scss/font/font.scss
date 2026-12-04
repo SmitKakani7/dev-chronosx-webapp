@@ -92,18 +92,18 @@
 }
 
 @mixin text-gradient {
-    color: #18c98b;
+    color: var(--brand-primary);
     background: none;
     -webkit-text-fill-color: initial;
 }
 
 @mixin heading-white-gradient {
-    color: #fff;
+    color: var(--text-on-dark);
 }
 
 @mixin heading-gold-gradient {
-    color: #18c98b;
-    background: #18c98b;
+    color: var(--brand-primary);
+    background: var(--brand-primary);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -115,14 +115,14 @@
     font-weight: 800;
     line-height: 1.14;
     letter-spacing: -1.2px;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
 
     span {
-        color: #18c98b;
-        background: #18c98b;
+        color: var(--brand-primary);
+        background: var(--brand-primary);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -134,12 +134,12 @@
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     :global(.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
         font-weight: 800;
 
         span {
-            color: #059669;
-            background: #059669;
+            color: var(--palette-emerald-600);
+            background: var(--palette-emerald-600);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;

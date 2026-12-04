@@ -4,123 +4,123 @@
 :global(html.light) .pageWrapper,
 :global(html.light) .aiChatWrapper,
 :global(html.light) .mainWrapper {
-    background: #F8FAFC;
-    color: #0F172A;
+    background: var(--palette-slate-50);
+    color: var(--text-on-light);
 
     .sectionDivider {
         display: block;
         width: 100%;
         height: 1px;
-        background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.35) 50%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.35) 50%, transparent 100%);
         margin: 40px 0;
     }
 
     /* Section Headings */
     .sectionTitle {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .sectionSubtitle {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .sectionBadge {
-        background: rgba(24, 201, 139, 0.12);
-        border: 1px solid rgba(24, 201, 139, 0.3);
-        color: #047857;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+        color: var(--palette-emerald-700);
     }
 
     /* 1. Hero Section & Status Pill */
     .statusPill {
-        background: #FFFFFF;
-        border: 1px solid rgba(5, 150, 105, 0.25);
-        box-shadow: 0 4px 18px rgba(5, 150, 105, 0.08);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.25);
+        box-shadow: 0 4px 18px rgba(var(--palette-emerald-600-rgb), 0.08);
 
         .pulseDot {
-            background: #059669;
+            background: var(--palette-emerald-600);
 
             .pulseRing {
-                border-color: #059669;
+                border-color: var(--palette-emerald-600);
             }
         }
 
         .pillTag {
-            color: #059669;
+            color: var(--palette-emerald-600);
         }
 
         .pillText {
-            color: #0F172A;
+            color: var(--text-on-light);
             font-weight: 700;
         }
 
         .pillBadge {
-            background: rgba(5, 150, 105, 0.1);
-            border: 1px solid rgba(5, 150, 105, 0.25);
-            color: #059669;
+            background: rgba(var(--palette-emerald-600-rgb), 0.1);
+            border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.25);
+            color: var(--palette-emerald-600);
             font-weight: 800;
         }
     }
 
     .heroMainTitle {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .heroSubtitle {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .heroSecondaryBtn {
-        background: #FFFFFF;
-        border: 1px solid rgba(15, 23, 42, 0.15);
-        color: #0F172A;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.15);
+        color: var(--text-on-light);
+        box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
 
         &:hover {
-            background: #F8FAFC;
-            border-color: #18C98B;
-            color: #047857;
+            background: var(--palette-slate-50);
+            border-color: var(--brand-primary);
+            color: var(--palette-emerald-700);
         }
     }
 
     /* 2. Top 3 Value Badges */
     .valueBadgeCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.25);
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 6px 20px rgba(var(--palette-slate-900-rgb), 0.05);
 
         &:hover {
-            border-color: #18C98B;
-            box-shadow: 0 10px 30px rgba(24, 201, 139, 0.12);
+            border-color: var(--brand-primary);
+            box-shadow: 0 10px 30px rgba(var(--palette-emerald-rgb), 0.12);
         }
 
         .badgeIconWrap {
-            background: #F0FDF4;
-            border-color: rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .iconGreen {
-            background: #F0FDF4;
-            border-color: rgba(16, 185, 129, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-500-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .iconAmber {
-            background: #F0FDF4;
-            border-color: rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .badgeContent {
             background: transparent;
 
             h4 {
-                color: #0F172A;
+                color: var(--text-on-light);
                 background: transparent;
             }
 
             p {
-                color: #64748B;
+                color: var(--palette-slate-500);
                 background: transparent;
             }
         }
@@ -128,80 +128,80 @@
 
     /* 3. Pre-Built Quick Prompt Cards */
     .promptCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.22);
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
 
         &:hover,
         &.promptCardActive {
-            background: #FFFFFF;
-            border-color: #18C98B;
-            box-shadow: 0 8px 25px rgba(24, 201, 139, 0.14);
+            background: var(--bg-surface-light);
+            border-color: var(--brand-primary);
+            box-shadow: 0 8px 25px rgba(var(--palette-emerald-rgb), 0.14);
         }
 
         .promptIconWrap {
-            background: #F0FDF4;
-            border-color: rgba(24, 201, 139, 0.3);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.3);
+            color: var(--palette-emerald-700);
         }
 
         .promptCategory {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .promptText {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
 
         .promptBadge {
-            background: rgba(24, 201, 139, 0.12);
-            color: #047857;
-            border: 1px solid rgba(24, 201, 139, 0.3);
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            color: var(--palette-emerald-700);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
         }
 
         .promptActionLink {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
     }
 
     /* 4. Live Interactive Chat Demo Cockpit */
     .terminalCockpit,
     .chatTerminalCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.28);
-        box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 15px 45px rgba(var(--palette-slate-900-rgb), 0.08);
 
         .terminalHeader,
         .terminalWindowBar {
-            background: #F8FAFC;
-            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            background: var(--palette-slate-50);
+            border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
             .terminalBrand,
             .terminalTitle {
-                color: #0F172A;
+                color: var(--text-on-light);
                 font-weight: 700;
             }
 
             .terminalStatus,
             .terminalLiveIndicator {
-                color: #047857;
+                color: var(--palette-emerald-700);
                 font-weight: 800;
             }
 
             .termTabBtn {
-                background: #FFFFFF;
-                border: 1px solid rgba(15, 23, 42, 0.12);
-                color: #475569;
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+                color: var(--palette-slate-600);
 
                 &:hover {
-                    color: #047857;
-                    border-color: #18C98B;
+                    color: var(--palette-emerald-700);
+                    border-color: var(--brand-primary);
                 }
 
                 &.termTabActive {
-                    background: #18C98B;
-                    color: #040605;
-                    border-color: #18C98B;
+                    background: var(--brand-primary);
+                    color: var(--button-primary-text);
+                    border-color: var(--brand-primary);
                     font-weight: 700;
                 }
             }
@@ -213,104 +213,104 @@
         }
 
         .traderAvatar {
-            background: #FFFFFF;
-            border: 1px solid rgba(24, 201, 139, 0.35);
-            color: #047857;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
+            box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
         }
 
         .traderBubble {
-            background: #FFFFFF;
-            border: 1px solid rgba(24, 201, 139, 0.28);
-            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+            box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.04);
 
             .bubbleSender {
-                color: #047857;
+                color: var(--palette-emerald-700);
                 font-weight: 700;
             }
 
             .bubbleText {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
         }
 
         .aiAvatar {
-            background: #FFFFFF;
-            border: 1px solid rgba(24, 201, 139, 0.35);
-            color: #047857;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
+            box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
         }
 
         .aiResponseCard {
-            background: #FFFFFF;
-            border: 1px solid rgba(15, 23, 42, 0.1);
-            box-shadow: 0 6px 25px rgba(15, 23, 42, 0.05);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+            box-shadow: 0 6px 25px rgba(var(--palette-slate-900-rgb), 0.05);
 
             .aiCardHeader {
-                border-bottom: 1px solid #F1F5F9;
+                border-bottom: 1px solid var(--palette-slate-100);
 
                 .aiName {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 .aiTag {
-                    background: rgba(24, 201, 139, 0.12);
-                    color: #047857;
-                    border: 1px solid rgba(24, 201, 139, 0.3);
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    color: var(--palette-emerald-700);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
                 }
 
                 .aiPairBadge {
-                    background: #F1F5F9;
-                    color: #334155;
-                    border: 1px solid #E2E8F0;
+                    background: var(--palette-slate-100);
+                    color: var(--palette-slate-700);
+                    border: 1px solid var(--palette-slate-200);
                 }
 
                 .copyBtn {
-                    background: #F1F5F9;
-                    border: 1px solid #E2E8F0;
-                    color: #475569;
+                    background: var(--palette-slate-100);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--palette-slate-600);
 
                     &:hover {
-                        background: #18C98B;
-                        color: #040605;
-                        border-color: #18C98B;
+                        background: var(--brand-primary);
+                        color: var(--button-primary-text);
+                        border-color: var(--brand-primary);
                     }
                 }
             }
 
             .setupTitleRow {
                 .setupTitleIconBox {
-                    background: #F0FDF4;
-                    border-color: rgba(24, 201, 139, 0.35);
-                    color: #047857;
+                    background: var(--palette-emerald-100);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                    color: var(--palette-emerald-700);
                 }
 
                 .setupTitle {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
 
             .telemetryGrid {
-                background: #F1F5F9;
-                border: 1px solid #E2E8F0;
+                background: var(--palette-slate-100);
+                border: 1px solid var(--palette-slate-200);
 
                 .telLabel {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                     font-weight: 700;
                 }
 
                 .telVal {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                     font-weight: 700;
                 }
 
                 .telPrice {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                     font-weight: 800;
                 }
 
                 .telBullish {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                     font-weight: 700;
                 }
 
@@ -321,94 +321,94 @@
             }
 
             .tradePlanBox {
-                background: #FFFFFF;
-                border: 1px solid rgba(24, 201, 139, 0.3);
-                box-shadow: 0 4px 15px rgba(24, 201, 139, 0.05);
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                box-shadow: 0 4px 15px rgba(var(--palette-emerald-rgb), 0.05);
 
                 .planHeader {
                     .targetIconBox {
-                        background: #F0FDF4;
-                        border-color: rgba(24, 201, 139, 0.35);
-                        color: #047857;
+                        background: var(--palette-emerald-100);
+                        border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                        color: var(--palette-emerald-700);
                     }
 
                     h5 {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                         font-weight: 800;
                     }
                 }
 
                 .planRow {
-                    border-bottom: 1px dashed #E2E8F0;
+                    border-bottom: 1px dashed var(--palette-slate-200);
 
                     .planKey {
-                        color: #475569;
+                        color: var(--palette-slate-600);
                         font-weight: 600;
                     }
 
                     .planValHighlight {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                         font-weight: 700;
                     }
 
                     .planValSl {
-                        color: #DC2626;
+                        color: var(--palette-red-600);
                         font-weight: 700;
                     }
 
                     .planValTp {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                         font-weight: 700;
                     }
 
                     .planValRrr {
-                        background: rgba(24, 201, 139, 0.14);
-                        color: #047857;
+                        background: rgba(var(--palette-emerald-rgb), 0.14);
+                        color: var(--palette-emerald-700);
                         font-weight: 800;
-                        border: 1px solid rgba(24, 201, 139, 0.3);
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
                     }
                 }
             }
 
             .calcBreakdownBox {
-                background: #F8FAFC;
-                border: 1px solid rgba(24, 201, 139, 0.3);
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
 
                 .calcHeader {
                     .calcIconBox {
-                        background: #F0FDF4;
-                        border-color: rgba(24, 201, 139, 0.35);
-                        color: #047857;
+                        background: var(--palette-emerald-100);
+                        border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                        color: var(--palette-emerald-700);
                     }
 
                     h5 {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                     }
                 }
 
                 .calcItem {
-                    color: #475569;
+                    color: var(--palette-slate-600);
 
                     strong {
-                        color: #0F172A;
+                        color: var(--text-on-light);
                     }
 
                     .lotHighlight {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                     }
                 }
             }
 
             .indPill {
-                background: #F8FAFC;
-                border: 1px solid #E2E8F0;
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
 
                 .indName {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
 
                 .indStatus {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                     font-weight: 700;
                 }
             }
@@ -416,50 +416,50 @@
             .alertNoteBox {
                 background: #FEF2F2;
                 border: 1px solid #FECACA;
-                color: #991B1B;
+                color: var(--palette-red-800);
 
                 .alertIconBox {
                     background: #FEE2E2;
-                    color: #DC2626;
+                    color: var(--palette-red-600);
                 }
 
                 p strong {
-                    color: #991B1B;
+                    color: var(--palette-red-800);
                 }
             }
         }
 
         .terminalInputBar {
-            background: #FFFFFF;
-            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            background: var(--bg-surface-light);
+            border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
             .inputForm {
-                background: #F8FAFC;
-                border: 1px solid rgba(15, 23, 42, 0.15);
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.15);
 
                 &:focus-within {
-                    border-color: #18C98B;
-                    box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.15);
+                    border-color: var(--brand-primary);
+                    box-shadow: 0 0 0 3px rgba(var(--palette-emerald-rgb), 0.15);
                 }
 
                 .inputPrefix {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
 
                 .customChatInput,
                 .chatInputField {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                     background: transparent;
 
                     &::placeholder {
-                        color: #94A3B8;
+                        color: var(--palette-slate-400);
                     }
                 }
 
                 .inputSubmitBtn,
                 .launchFullDeskBtn {
-                    background: #18C98B;
-                    color: #040605;
+                    background: var(--brand-primary);
+                    color: var(--button-primary-text);
                     font-weight: 700;
                 }
             }
@@ -468,69 +468,69 @@
 
     /* Direct traderBubble override for anywhere inside light mode */
     .traderBubble {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.28);
-        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.04);
 
         .bubbleSender {
-            color: #047857;
+            color: var(--palette-emerald-700);
             font-weight: 700;
         }
 
         .bubbleText {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 
     /* 5. 3 Steps Section */
     .stepCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.22);
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
 
         .stepNumBadge {
-            background: #F0FDF4;
-            border: 1px solid rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .stepTag {
             background: transparent;
             background-color: transparent;
-            color: #64748B;
+            color: var(--palette-slate-500);
             border: none;
             box-shadow: none;
         }
 
         .stepIconWrap {
-            background: #F0FDF4;
-            border-color: rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .stepTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .stepDesc {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
     }
 
     /* 6. Key Features Grid */
     .featureCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.25);
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
 
         .cardGlowHover {
-            background: radial-gradient(circle at 50% 0%, rgba(24, 201, 139, 0.08) 0%, transparent 70%);
+            background: radial-gradient(circle at 50% 0%, rgba(var(--palette-emerald-rgb), 0.08) 0%, transparent 70%);
         }
 
         .featureIconWrap {
-            background: #F0FDF4;
-            border: 1px solid rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .featureNum {
@@ -538,14 +538,14 @@
         }
 
         .featureBadgePill {
-            background: #F1F5F9;
-            border: 1px solid rgba(15, 23, 42, 0.1);
-            color: #475569;
+            background: var(--palette-slate-100);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+            color: var(--palette-slate-600);
         }
 
         .featureCardTitle,
         .featureTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
             background: transparent;
             border: none;
             box-shadow: none;
@@ -553,7 +553,7 @@
 
         .featureCardDesc,
         .featureDesc {
-            color: #475569;
+            color: var(--palette-slate-600);
             background: transparent;
             border: none;
             box-shadow: none;
@@ -563,18 +563,18 @@
         .statBox {
             background: transparent;
             border: none;
-            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
             box-shadow: none;
 
             .statLabel {
-                color: #64748B;
+                color: var(--palette-slate-500);
                 background: transparent;
                 border: none;
             }
 
             .statVal,
             .statValue {
-                color: #047857;
+                color: var(--palette-emerald-700);
                 font-weight: 800;
                 background: transparent;
                 border: none;
@@ -584,26 +584,26 @@
 
     /* 7. Comparison Table */
     .tableCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.28);
-        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 8px 30px rgba(var(--palette-slate-900-rgb), 0.05);
 
         th {
-            background: #F1F5F9;
-            color: #475569;
+            background: var(--palette-slate-100);
+            color: var(--palette-slate-600);
         }
 
         td {
-            color: #1E293B;
-            border-bottom-color: #F1F5F9;
+            color: var(--palette-slate-800);
+            border-bottom-color: var(--palette-slate-100);
         }
 
         .genericText {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         .chronosText {
-            color: #047857;
+            color: var(--palette-emerald-700);
             font-weight: 700;
         }
     }
@@ -611,32 +611,32 @@
     /* 8. FAQs */
     .faqItem,
     .faqItemOpen {
-        background: #FFFFFF;
-        background-color: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.28);
-        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.03);
 
         .faqQuestionBtn {
-            color: #0F172A;
+            color: var(--text-on-light);
             background: transparent;
         }
 
         .qText {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .faqAnswerWrapper {
-            background: #FFFFFF;
-            background-color: #FFFFFF;
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
         }
 
         .faqAnswerContent {
-            border-top: 1px solid #F1F5F9;
-            background: #FFFFFF;
-            background-color: #FFFFFF;
+            border-top: 1px solid var(--palette-slate-100);
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
 
             p {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
         }
     }

@@ -4,7 +4,7 @@
     gap: 10px;
     margin-bottom: 16px;
     padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
 
     @media (max-width: 500px) {
         flex-direction: column;
@@ -30,7 +30,7 @@
 /* keep legacy names so nothing else breaks */
 .scoreCircle { display: none; }
 .scoreNumber  { font-size: 24px; font-weight: 800; line-height: 1; }
-.scoreLabel   { font-size: 10px; color: #64748b; font-weight: 600; }
+.scoreLabel   { font-size: 10px; color: var(--palette-slate-500); font-weight: 600; }
 
 /* ── Speedometer standalone Card ──────────────────────────────────── */
 .speedometerCard {
@@ -58,7 +58,7 @@
 .scoreBreakdownBlock {
     margin-bottom: 16px;
     padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -67,7 +67,7 @@
 .scoreBreakdownTitle {
     font-size: 10px;
     font-weight: 700;
-    color: #64748b;
+    color: var(--palette-slate-500);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 2px;
@@ -80,19 +80,19 @@
 .metaTitle {
     font-size: 15px;
     font-weight: 700;
-    color: #f8fafc;
+    color: var(--palette-slate-50);
     margin-bottom: 4px;
 }
 
 .metaDesc {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     line-height: 1.45;
 }
 
 .lastUpdated {
     font-size: 11px;
-    color: #64748b;
+    color: var(--palette-slate-500);
     margin-top: 6px;
 }
 
@@ -109,7 +109,7 @@
 
 .metricItem {
     background: #080a0e;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.05);
     border-radius: 10px;
     padding: 10px 14px;
     display: flex;
@@ -119,33 +119,33 @@
 
     &:hover {
         transform: translateY(-2px) scale(1.02);
-        border-color: rgba(24, 201, 139, 0.3);
-        background: rgba(24, 201, 139, 0.03);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
+        background: rgba(var(--palette-emerald-rgb), 0.03);
     }
 }
 
 .metricLabel {
     font-size: 11px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     font-weight: 500;
 }
 
 .metricValue {
     font-size: 14px;
     font-weight: 700;
-    color: #f1f5f9;
+    color: var(--palette-slate-100);
 }
 
 .highlightValue {
-    color: #18C98B;
+    color: var(--brand-primary);
 }
 
 .goodValue {
-    color: #18C98B;
+    color: var(--brand-primary);
 }
 
 .dangerValue {
-    color: #f87171;
+    color: var(--palette-red-400);
 }
 
 /* Position Sizing Card */
@@ -155,14 +155,14 @@
     justify-content: space-between;
     margin-bottom: 20px;
     padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
     flex-wrap: wrap;
     gap: 14px;
 }
 
 .lotLabel {
     font-size: 11px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -171,7 +171,7 @@
 .lotValue {
     font-size: 32px;
     font-weight: 900;
-    color: #18C98B;
+    color: var(--brand-primary);
     letter-spacing: -0.02em;
     line-height: 1.1;
     margin-top: 2px;
@@ -180,12 +180,12 @@
 .lotUnit {
     font-size: 15px;
     font-weight: 600;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
 }
 
 .rrPill {
-    background: rgba(24, 201, 139, 0.1);
-    border: 1px solid rgba(24, 201, 139, 0.3);
+    background: rgba(var(--palette-emerald-rgb), 0.1);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     border-radius: 12px;
     padding: 8px 16px;
     display: flex;
@@ -196,7 +196,7 @@
 
 .rrLabel {
     font-size: 10px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     font-weight: 700;
     text-transform: uppercase;
 }
@@ -204,12 +204,12 @@
 .rrValue {
     font-size: 16px;
     font-weight: 800;
-    color: #18C98B;
+    color: var(--brand-primary);
 }
 
 .rrStatus {
     font-size: 11px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
 }
 
 /* ATR Card */
@@ -219,19 +219,19 @@
     justify-content: space-between;
     margin-bottom: 16px;
     padding-bottom: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
 }
 
 .atrLabel {
     font-size: 11px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     font-weight: 600;
 }
 
 .atrValue {
     font-size: 28px;
     font-weight: 800;
-    color: #18C98B;
+    color: var(--brand-primary);
     line-height: 1.1;
     margin-top: 2px;
 }
@@ -239,7 +239,7 @@
 .atrUnit {
     font-size: 14px;
     font-weight: 600;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
 }
 
 .slBandBox {
@@ -249,25 +249,25 @@
 .bandLabel {
     display: block;
     font-size: 11px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     margin-bottom: 2px;
 }
 
 .bandRange {
     font-size: 15px;
     font-weight: 700;
-    color: #f1f5f9;
+    color: var(--palette-slate-100);
 }
 
 .bandRatio {
     display: block;
     font-size: 11px;
-    color: #64748b;
+    color: var(--palette-slate-500);
 }
 
 .atrMessageBox {
     background: #080a0e;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.06);
     border-radius: 10px;
     padding: 12px 14px;
     display: flex;
@@ -281,12 +281,12 @@
     gap: 8px;
     font-size: 13px;
     font-weight: 600;
-    color: #f1f5f9;
+    color: var(--palette-slate-100);
 }
 
 .atrMessageSub {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     padding-left: 24px;
 }
 
@@ -296,10 +296,10 @@
     justify-content: space-between;
     margin-top: 14px;
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
 
     strong {
-        color: #f8fafc;
+        color: var(--palette-slate-50);
         font-size: 13px;
     }
 }
@@ -310,8 +310,8 @@
 }
 
 .aiSummaryBox {
-    background: rgba(24, 201, 139, 0.06);
-    border: 1px solid rgba(24, 201, 139, 0.2);
+    background: rgba(var(--palette-emerald-rgb), 0.06);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     border-radius: 12px;
     padding: 16px 20px;
     display: flex;
@@ -328,7 +328,7 @@
 .aiSummaryText {
     font-size: 14px;
     line-height: 1.5;
-    color: #f1f5f9;
+    color: var(--palette-slate-100);
     font-weight: 500;
 }
 
@@ -348,7 +348,7 @@
 
 .checkCard {
     background: #080a0e;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.06);
     border-radius: 12px;
     padding: 14px;
     display: flex;
@@ -357,7 +357,7 @@
     transition: all 0.2s ease;
 
     &:hover {
-        border-color: rgba(255, 255, 255, 0.12);
+        border-color: rgba(var(--palette-white-rgb), 0.12);
     }
 }
 
@@ -377,7 +377,7 @@
 .checkName {
     font-size: 13px;
     font-weight: 700;
-    color: #f1f5f9;
+    color: var(--palette-slate-100);
 }
 
 .checkStatusBadge {
@@ -390,7 +390,7 @@
 
 .checkNote {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     line-height: 1.45;
     margin: 0;
 }
@@ -399,151 +399,151 @@
 :global(html.light),
 :global([data-theme='light']) {
     .speedometerSvg text {
-        fill: #0f172a;
+        fill: var(--text-on-light);
     }
 
     .scoreBreakdownTitle {
-        color: #94a3b8;
+        color: var(--palette-slate-400);
     }
 
     .scoreBarLabel {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .scoreBarValue {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .scoreBarTrack {
-        background: rgba(0, 0, 0, 0.08);
+        background: rgba(var(--palette-black-rgb), 0.08);
     }
 
     .bigLegendName {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .bigLegendPts {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .legendPctBadge {
-        background: rgba(0, 0, 0, 0.05);
+        background: rgba(var(--palette-black-rgb), 0.05);
     }
 
     .ringTrack {
-        stroke: rgba(0, 0, 0, 0.06);
+        stroke: rgba(var(--palette-black-rgb), 0.06);
     }
 
         .legendName {
-            color: #0f172a;
+            color: var(--text-on-light);
         }
 
         .legendPts {
-            color: #64748b;
+            color: var(--palette-slate-500);
         }
 
         .scoreCircle {
-            background: #f8fafc;
-            box-shadow: 0 0 16px rgba(24, 201, 139, 0.1);
+            background: var(--palette-slate-50);
+            box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.1);
         }
 
         .metaTitle {
-            color: #0f172a;
+            color: var(--text-on-light);
         }
 
         .metaSub {
-            color: #64748b;
+            color: var(--palette-slate-500);
         }
 
         .scoreLabel {
-            color: #64748b;
+            color: var(--palette-slate-500);
     }
 
     .healthStatBox,
     .sizingGrid .sizingStatBox,
     .atrBox,
     .checkItem {
-        background: #f8fafc;
-        border-color: #e2e8f0;
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
     }
 
     .metricItem {
-        background: #f8fafc;
-        border-color: #e2e8f0;
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
 
         &:hover {
-            background: #f1f5f9;
-            border-color: rgba(24, 201, 139, 0.4);
+            background: var(--palette-slate-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.4);
         }
     }
 
     .metricLabel {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .metricValue {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .highlightValue,
     .goodValue {
-        color: #059669;
+        color: var(--palette-emerald-600);
     }
 
     .dangerValue {
-        color: #dc2626;
+        color: var(--palette-red-600);
     }
 
     .lotHeroRow {
-        background: #f8fafc;
-        border-color: #e2e8f0;
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
     }
 
     .lotLabel {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .lotValue {
-        color: #059669;
+        color: var(--palette-emerald-600);
     }
 
     .lotUnit {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .rrPill {
-        background: #ffffff;
-        border-color: #e2e8f0;
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
     }
 
     .rrLabel {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .rrValue {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .rrStatus {
-        color: #059669;
+        color: var(--palette-emerald-600);
     }
 
     .checkCard {
-        background: #f8fafc;
-        border-color: #e2e8f0;
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
     }
 
     .checkName {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .checkNote {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .aiSummaryBox {
-        background: #f0fdf4;
-        border-color: rgba(16, 185, 129, 0.25);
+        background: var(--palette-emerald-100);
+        border-color: rgba(var(--palette-emerald-500-rgb), 0.25);
     }
 
     .aiSummaryText {
@@ -552,25 +552,25 @@
 
     .statBoxLabel,
     .atrBoxLabel {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .statBoxVal,
     .atrBoxVal,
     .checkName {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .checkNote {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .summaryBox {
-        background: #f8fafc;
-        border-color: #e2e8f0;
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
 
         p {
-            color: #334155;
+            color: var(--palette-slate-700);
         }
     }
 }

@@ -1,7 +1,7 @@
 /* INDIVIDUAL TRADE AUDIT MODAL */
 .tradeAuditModalContainer {
     background: #0D0F12;
-    border: 1px solid rgba(24, 201, 139, 0.35);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     border-radius: 18px;
     width: 100%;
     max-width: 680px;
@@ -9,27 +9,27 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(24, 201, 139, 0.15);
+    box-shadow: 0 24px 64px rgba(var(--palette-black-rgb), 0.8), 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.15);
     display: flex;
     flex-direction: column;
     animation: modalIn 0.25s ease-out;
 
     /* Custom smooth scrollbar */
     scrollbar-width: thin;
-    scrollbar-color: #18C98B rgba(255, 255, 255, 0.05);
+    scrollbar-color: var(--brand-primary) rgba(var(--palette-white-rgb), 0.05);
 
     &::-webkit-scrollbar {
         width: 6px;
     }
 
     &::-webkit-scrollbar-track {
-        background: rgba(255, 255, 255, 0.04);
+        background: rgba(var(--palette-white-rgb), 0.04);
         border-radius: 999px;
         margin: 8px 0;
     }
 
     &::-webkit-scrollbar-thumb {
-        background: #18C98B;
+        background: var(--brand-primary);
         border-radius: 999px;
 
         &:hover {
@@ -39,7 +39,7 @@
 
     .modalHeader {
         padding: 18px 24px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -77,8 +77,8 @@
         }
 
         .closeBtn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(var(--palette-white-rgb), 0.05);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.1);
             color: $textMuted;
             border-radius: 8px;
             width: 32px;
@@ -90,8 +90,8 @@
             transition: all 0.2s ease;
 
             &:hover {
-                background: rgba(255, 255, 255, 0.12);
-                color: #FFFFFF;
+                background: rgba(var(--palette-white-rgb), 0.12);
+                color: var(--text-on-dark);
             }
         }
     }
@@ -103,8 +103,8 @@
         gap: 18px;
 
         .tradeDetailsBanner {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(var(--palette-white-rgb), 0.03);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.08);
             border-radius: 12px;
             padding: 14px 18px;
             display: grid;
@@ -143,8 +143,8 @@
                 .greenPill {
                     font-size: 11px;
                     font-weight: 800;
-                    color: #34D399;
-                    background: rgba(16, 185, 129, 0.15);
+                    color: var(--palette-emerald-300);
+                    background: rgba(var(--palette-emerald-500-rgb), 0.15);
                     padding: 2px 6px;
                     border-radius: 4px;
                     width: fit-content;
@@ -153,7 +153,7 @@
                 .redPill {
                     font-size: 11px;
                     font-weight: 800;
-                    color: #F87171;
+                    color: var(--palette-red-400);
                     background: rgba(239, 68, 68, 0.15);
                     padding: 2px 6px;
                     border-radius: 4px;
@@ -163,13 +163,13 @@
                 .detailValueGreen {
                     font-size: 14px;
                     font-weight: 800;
-                    color: #34D399;
+                    color: var(--palette-emerald-300);
                 }
 
                 .detailValueRed {
                     font-size: 14px;
                     font-weight: 800;
-                    color: #F87171;
+                    color: var(--palette-red-400);
                 }
             }
         }
@@ -178,7 +178,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
             padding-bottom: 12px;
 
             .modalTabBtn {
@@ -202,7 +202,7 @@
 
                 &:hover {
                     color: $textWhite;
-                    background: rgba(255, 255, 255, 0.04);
+                    background: rgba(var(--palette-white-rgb), 0.04);
                 }
 
                 &.active {
@@ -219,7 +219,7 @@
             gap: 16px;
 
             .auditScoreCard {
-                background: linear-gradient(135deg, rgba(244, 209, 122, 0.08) 0%, rgba(16, 185, 129, 0.06) 100%);
+                background: linear-gradient(135deg, rgba(244, 209, 122, 0.08) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 100%);
                 border: 1px solid rgba(244, 209, 122, 0.3);
                 border-radius: 12px;
                 padding: 16px 20px;
@@ -231,7 +231,7 @@
                     width: 56px;
                     height: 56px;
                     border-radius: 50%;
-                    background: rgba(0, 0, 0, 0.5);
+                    background: rgba(var(--palette-black-rgb), 0.5);
                     border: 2px solid $primaryGold;
                     display: flex;
                     flex-direction: column;
@@ -274,9 +274,9 @@
                             font-weight: 800;
                             text-transform: uppercase;
                             letter-spacing: 0.5px;
-                            color: #34D399;
-                            background: rgba(16, 185, 129, 0.15);
-                            border: 1px solid rgba(16, 185, 129, 0.3);
+                            color: var(--palette-emerald-300);
+                            background: rgba(var(--palette-emerald-500-rgb), 0.15);
+                            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
                             padding: 2px 6px;
                             border-radius: 4px;
                         }
@@ -284,7 +284,7 @@
 
                     p {
                         font-size: 13px;
-                        color: rgba(255, 255, 255, 0.8);
+                        color: rgba(var(--palette-white-rgb), 0.8);
                         margin: 0;
                         line-height: 1.5;
                     }
@@ -297,8 +297,8 @@
                 gap: 10px;
 
                 .subScoreCard {
-                    background: rgba(0, 0, 0, 0.35);
-                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    background: rgba(var(--palette-black-rgb), 0.35);
+                    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
                     border-radius: 10px;
                     padding: 10px 12px;
                     display: flex;
@@ -318,19 +318,19 @@
                         gap: 2px;
 
                         .scoreGreen {
-                            color: #34D399;
+                            color: var(--palette-emerald-300);
                             font-size: 15px;
                             font-weight: 800;
                         }
 
                         .scoreAmber {
-                            color: #38BDF8;
+                            color: var(--palette-blue-400);
                             font-size: 15px;
                             font-weight: 800;
                         }
 
                         .scoreRed {
-                            color: #F87171;
+                            color: var(--palette-red-400);
                             font-size: 15px;
                             font-weight: 800;
                         }
@@ -344,8 +344,8 @@
             }
 
             .macroContextCard {
-                background: rgba(255, 255, 255, 0.02);
-                border: 1px solid rgba(255, 255, 255, 0.08);
+                background: rgba(var(--palette-white-rgb), 0.02);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.08);
                 border-radius: 12px;
                 padding: 16px 18px;
                 display: flex;
@@ -374,13 +374,13 @@
 
                         &.riskHigh {
                             background: rgba(248, 113, 113, 0.15);
-                            color: #F87171;
+                            color: var(--palette-red-400);
                             border: 1px solid rgba(248, 113, 113, 0.3);
                         }
 
                         &.riskLow {
                             background: rgba(52, 211, 153, 0.15);
-                            color: #34D399;
+                            color: var(--palette-emerald-300);
                             border: 1px solid rgba(52, 211, 153, 0.3);
                         }
                     }
@@ -397,15 +397,15 @@
                         font-weight: 700;
                         padding: 3px 8px;
                         border-radius: 6px;
-                        background: rgba(255, 255, 255, 0.05);
-                        border: 1px solid rgba(255, 255, 255, 0.1);
-                        color: rgba(255, 255, 255, 0.9);
+                        background: rgba(var(--palette-white-rgb), 0.05);
+                        border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+                        color: rgba(var(--palette-white-rgb), 0.9);
                     }
                 }
 
                 .macroAssessmentText {
                     font-size: 13px;
-                    color: rgba(255, 255, 255, 0.8);
+                    color: rgba(var(--palette-white-rgb), 0.8);
                     margin: 0;
                     line-height: 1.5;
                 }
@@ -429,15 +429,15 @@
                         align-items: center;
                         gap: 8px;
                         font-size: 12px;
-                        background: rgba(0, 0, 0, 0.25);
+                        background: rgba(var(--palette-black-rgb), 0.25);
                         padding: 6px 10px;
                         border-radius: 6px;
-                        border: 1px solid rgba(255, 255, 255, 0.05);
+                        border: 1px solid rgba(var(--palette-white-rgb), 0.05);
 
                         .eventBadge {
                             font-size: 10px;
                             font-weight: 800;
-                            color: #38BDF8;
+                            color: var(--palette-blue-400);
                         }
 
                         .eventName {
@@ -450,7 +450,7 @@
                             color: $textDim;
 
                             strong {
-                                color: #34D399;
+                                color: var(--palette-emerald-300);
                             }
                         }
                     }
@@ -460,8 +460,8 @@
             .mistakesBox,
             .recommendationsBox,
             .suggestionsBox {
-                background: rgba(255, 255, 255, 0.02);
-                border: 1px solid rgba(255, 255, 255, 0.08);
+                background: rgba(var(--palette-white-rgb), 0.02);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.08);
                 border-radius: 12px;
                 padding: 16px 18px;
                 display: flex;
@@ -491,10 +491,10 @@
                         align-items: flex-start;
                         gap: 8px;
                         font-size: 13px;
-                        color: rgba(255, 255, 255, 0.85);
+                        color: rgba(var(--palette-white-rgb), 0.85);
 
                         span {
-                            color: #F87171;
+                            color: var(--palette-red-400);
                             font-weight: 800;
                             flex-shrink: 0;
                         }
@@ -510,10 +510,10 @@
                         align-items: flex-start;
                         gap: 8px;
                         font-size: 13px;
-                        color: rgba(255, 255, 255, 0.85);
+                        color: rgba(var(--palette-white-rgb), 0.85);
 
                         span {
-                            color: #34D399;
+                            color: var(--palette-emerald-300);
                             font-weight: 800;
                             flex-shrink: 0;
                         }
@@ -529,7 +529,7 @@
                         align-items: flex-start;
                         gap: 8px;
                         font-size: 13px;
-                        color: rgba(255, 255, 255, 0.9);
+                        color: rgba(var(--palette-white-rgb), 0.9);
 
                         .bulbIcon {
                             font-size: 13px;
@@ -545,8 +545,8 @@
             }
 
             .diagnosticDetailsBox {
-                background: rgba(255, 255, 255, 0.02);
-                border: 1px solid rgba(255, 255, 255, 0.08);
+                background: rgba(var(--palette-white-rgb), 0.02);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.08);
                 border-radius: 12px;
                 padding: 16px 18px;
                 display: flex;
@@ -572,8 +572,8 @@
                     gap: 12px;
 
                     .diagCard {
-                        background: rgba(0, 0, 0, 0.3);
-                        border: 1px solid rgba(255, 255, 255, 0.05);
+                        background: rgba(var(--palette-black-rgb), 0.3);
+                        border: 1px solid rgba(var(--palette-white-rgb), 0.05);
                         border-radius: 8px;
                         padding: 12px;
                         display: flex;
@@ -590,7 +590,7 @@
 
                         p {
                             font-size: 12px;
-                            color: rgba(255, 255, 255, 0.8);
+                            color: rgba(var(--palette-white-rgb), 0.8);
                             margin: 0;
                             line-height: 1.45;
                         }
@@ -613,8 +613,8 @@
 }
 
 .reportTakeawayBox {
-    background: rgba(24, 201, 139, 0.08);
-    border: 1px solid rgba(24, 201, 139, 0.35);
+    background: rgba(var(--palette-emerald-rgb), 0.08);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     border-radius: 12px;
     padding: 16px 20px;
     margin-top: 14px;
@@ -633,7 +633,7 @@
     p {
         margin: 0;
         font-size: 13px;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         line-height: 1.5;
     }
 }

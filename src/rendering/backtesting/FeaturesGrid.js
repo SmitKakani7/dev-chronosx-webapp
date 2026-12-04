@@ -96,7 +96,7 @@ export default function FeaturesGrid() {
       <div className="container">
         {/* Section Header */}
         <SectionHeader
-          badge="backTESTING SUITE"
+          badge="BACKTESTING SUITE"
           title1="Everything You Need for"
           title2="Smarter Strategy Testing"
           description="From simple inputs to advanced configurations, ChronosX Backtesting gives you the flexibility and insights to evaluate your trading ideas."

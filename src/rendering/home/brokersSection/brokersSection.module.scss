@@ -21,7 +21,7 @@
         transform: translateX(-50%);
         width: 600px;
         height: 350px;
-        background: radial-gradient(circle, rgba(24, 201, 139, 0.08) 0%, rgba(0, 242, 254, 0.03) 50%, transparent 70%);
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(0, 242, 254, 0.03) 50%, transparent 70%);
         filter: blur(80px);
         pointer-events: none;
         z-index: 0;
@@ -90,26 +90,26 @@
             gap: 10px;
             padding: 12px 28px;
             border-radius: 999px;
-            background: linear-gradient(135deg, rgba(24, 201, 139, 0.12) 0%, rgba(0, 242, 254, 0.08) 100%);
-            border: 1px solid rgba(24, 201, 139, 0.35);
-            color: #18C98B;
+            background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(0, 242, 254, 0.08) 100%);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--brand-primary);
             font-size: 14px;
             font-weight: 600;
             text-decoration: none;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 18px rgba(var(--palette-black-rgb), 0.3), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.08);
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             user-select: none;
 
             svg {
-                stroke: #18C98B;
+                stroke: var(--brand-primary);
                 transition: transform 0.2s ease;
             }
 
             &:hover {
-                background: linear-gradient(135deg, #10B981 0%, #00F2FE 100%);
+                background: linear-gradient(135deg, var(--palette-emerald-500) 0%, #00F2FE 100%);
                 border-color: transparent;
                 color: #051814;
-                box-shadow: 0 6px 24px rgba(24, 201, 139, 0.4), 0 0 20px rgba(0, 242, 254, 0.25);
+                box-shadow: 0 6px 24px rgba(var(--palette-emerald-rgb), 0.4), 0 0 20px rgba(0, 242, 254, 0.25);
                 transform: translateY(-2px);
 
                 svg {
@@ -125,24 +125,24 @@
 :global(html.light) .brokersSection,
 :global([data-theme="light"]) .brokersSection {
     .ambientGlow {
-        background: radial-gradient(circle, rgba(24, 201, 139, 0.05) 0%, transparent 60%);
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.05) 0%, transparent 60%);
     }
 
     .footerActionRow {
         .viewAllBtn {
-            background: #FFFFFF;
-            border: 1px solid rgba(24, 201, 139, 0.4);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
             color: #0F766E;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 2px 10px rgba(var(--palette-black-rgb), 0.04);
 
             svg {
                 stroke: #0F766E;
             }
 
             &:hover {
-                background: linear-gradient(135deg, #10B981 0%, #00F2FE 100%);
+                background: linear-gradient(135deg, var(--palette-emerald-500) 0%, #00F2FE 100%);
                 color: #051814;
-                box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+                box-shadow: 0 6px 20px rgba(var(--palette-emerald-500-rgb), 0.25);
                 border-color: transparent;
 
                 svg {

@@ -16,9 +16,9 @@
     }
 
     .pending {
-        color: #18C98B;
-        background: rgba(24, 201, 139, 0.12);
-        border: 1px solid rgba(24, 201, 139, 0.3);
+        color: var(--brand-primary);
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
         border-radius: 8px;
         font-size: 13px;
         text-align: center;
@@ -27,7 +27,7 @@
     }
 
     .loading {
-        color: #18C98B;
+        color: var(--brand-primary);
         font-size: 13px;
         text-align: center;
         margin: 0 0 10px;
@@ -42,26 +42,26 @@
         height: 46px;
         border-radius: 9999px;
         background: #08080A;
-        border: 1.5px solid rgba(24, 201, 139, 0.4);
+        border: 1.5px solid rgba(var(--palette-emerald-rgb), 0.4);
         overflow: hidden;
         transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
         cursor: pointer;
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--brand-primary);
             background: #111319;
-            box-shadow: 0 0 14px rgba(24, 201, 139, 0.22);
+            box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.22);
         }
 
         :global(html.light) &,
         :global(html[data-theme='light']) & {
-            background: #FFFFFF;
-            border: 1.5px solid rgba(15, 23, 42, 0.15);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            background: var(--bg-surface-light);
+            border: 1.5px solid rgba(var(--palette-slate-900-rgb), 0.15);
+            box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.05);
 
             &:hover {
-                background: #F8FAFC;
-                border-color: #18C98B;
+                background: var(--palette-slate-50);
+                border-color: var(--brand-primary);
             }
         }
     }
@@ -76,7 +76,7 @@
         justify-content: center;
         gap: 12px;
         pointer-events: none;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         font-size: 15px;
         font-weight: 500;
         line-height: normal;
@@ -87,7 +87,7 @@
 
         :global(html.light) &,
         :global(html[data-theme='light']) & {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         img {
@@ -100,7 +100,7 @@
                 width: 22px;
                 height: 22px;
                 border-radius: 50%;
-                border: 1px solid rgba(24, 201, 139, 0.6);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.6);
                 object-fit: cover;
             }
         }
@@ -158,7 +158,7 @@
         padding: 32px 24px;
         animation: fadeIn 0.25s ease-out;
         border-radius: 24px;
-        border: 1px solid rgba(24, 201, 139, 0.3);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
 
         @include respond-to('sm') {
             border-radius: 12px;
@@ -186,7 +186,7 @@
         }
 
         h3 {
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-size: 22px;
             font-weight: 700;
             margin: 0 0 8px;
@@ -194,7 +194,7 @@
         }
 
         .modalSub {
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(var(--palette-white-rgb), 0.7);
             font-size: 15px;
             margin: 0 0 24px;
             line-height: 1.5;

@@ -10,9 +10,9 @@
 .skeletonPulse {
   background: linear-gradient(
     90deg,
-    rgba(24, 201, 139, 0.04) 0%,
-    rgba(24, 201, 139, 0.12) 50%,
-    rgba(24, 201, 139, 0.04) 100%
+    rgba(var(--palette-emerald-rgb), 0.04) 0%,
+    rgba(var(--palette-emerald-rgb), 0.12) 50%,
+    rgba(var(--palette-emerald-rgb), 0.04) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.6s infinite ease-in-out;
@@ -22,10 +22,10 @@
 /* 1. Card Skeleton */
 .cardSkeleton {
   background: #080B0A;
-  border: 1px solid rgba(24, 201, 139, 0.2);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.45);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -37,7 +37,7 @@
   background: #0B0E0D;
   position: relative;
   padding: 14px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.04);
   display: flex;
   align-items: center;
 }
@@ -87,13 +87,13 @@
 .highlightItem {
   height: 38px;
   border-radius: 10px;
-  background: rgba(24, 201, 139, 0.04);
-  border: 1px solid rgba(24, 201, 139, 0.12);
+  background: rgba(var(--palette-emerald-rgb), 0.04);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.12);
 }
 
 .cardFooter {
   padding: 14px 16px;
-  border-top: 1px solid rgba(24, 201, 139, 0.1);
+  border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.1);
   display: flex;
   gap: 8px;
 }
@@ -102,8 +102,8 @@
   flex: 1;
   height: 38px;
   border-radius: 9999px;
-  background: rgba(24, 201, 139, 0.08);
-  border: 1px solid rgba(24, 201, 139, 0.2);
+  background: rgba(var(--palette-emerald-rgb), 0.08);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
 }
 
 /* 2. Detail Skeleton */
@@ -116,7 +116,7 @@
 
 .detailBanner {
   background: #070A09;
-  border: 1px solid rgba(24, 201, 139, 0.28);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
   border-radius: 20px;
   padding: 32px 36px;
   display: flex;
@@ -152,7 +152,7 @@
 
 .detailCardSection {
   background: #080B0A;
-  border: 1px solid rgba(24, 201, 139, 0.18);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
   border-radius: 16px;
   padding: 24px;
   display: flex;
@@ -175,8 +175,8 @@
 .featureBox {
   height: 42px;
   border-radius: 10px;
-  background: rgba(24, 201, 139, 0.04);
-  border: 1px solid rgba(24, 201, 139, 0.12);
+  background: rgba(var(--palette-emerald-rgb), 0.04);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.12);
 }
 
 /* ============================================================
@@ -186,68 +186,68 @@
   .skeletonPulse {
     background: linear-gradient(
       90deg,
-      #E2E8F0 0%,
-      #F1F5F9 50%,
-      #E2E8F0 100%
+      var(--palette-slate-200) 0%,
+      var(--palette-slate-100) 50%,
+      var(--palette-slate-200) 100%
     );
     background-size: 200% 100%;
   }
 
   .cardSkeleton {
     background: 
-      radial-gradient(ellipse 35% 85% at 0% 50%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.04) 50%, transparent 75%),
+      radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
       radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
-      radial-gradient(ellipse 35% 85% at 100% 50%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.04) 50%, transparent 75%),
+      radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
       #f3f3f3;
-    border: 1px solid rgba(24, 201, 139, 0.2);
-    box-shadow: 0 8px 30px rgba(24, 201, 139, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+    box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
   }
 
   .bannerHeader {
-    background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
-    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    background: linear-gradient(135deg, var(--palette-slate-50) 0%, var(--palette-slate-100) 100%);
+    border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
     .logoCircle {
-      background: #FFFFFF;
-      border: 1px solid rgba(15, 23, 42, 0.09);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      background: var(--bg-surface-light);
+      border: 1px solid rgba(var(--palette-slate-900-rgb), 0.09);
+      box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
     }
   }
 
   .highlightItem {
-    background: #F8FAFC;
-    border-color: rgba(15, 23, 42, 0.08);
+    background: var(--palette-slate-50);
+    border-color: rgba(var(--palette-slate-900-rgb), 0.08);
   }
 
   .cardFooter {
-    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
   }
 
   .btnSkeleton {
-    background: #F1F5F9;
-    border-color: #E2E8F0;
+    background: var(--palette-slate-100);
+    border-color: var(--palette-slate-200);
   }
 
   .detailBanner {
-    background: linear-gradient(135deg, #F8FAFC 0%, #EDF8F3 100%);
-    border-color: rgba(24, 201, 139, 0.25);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    background: linear-gradient(135deg, var(--palette-slate-50) 0%, #EDF8F3 100%);
+    border-color: rgba(var(--palette-emerald-rgb), 0.25);
+    box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.05);
 
     .detailLogo {
-      background: #FFFFFF;
-      border: 1px solid rgba(15, 23, 42, 0.09);
+      background: var(--bg-surface-light);
+      border: 1px solid rgba(var(--palette-slate-900-rgb), 0.09);
     }
   }
 
   .detailCardSection {
-    background: #FFFFFF;
-    border-color: #E2E8F0;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    background: var(--bg-surface-light);
+    border-color: var(--palette-slate-200);
+    box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.04);
   }
 
   .featureBox {
-    background: #F8FAFC;
-    border-color: #E2E8F0;
+    background: var(--palette-slate-50);
+    border-color: var(--palette-slate-200);
   }
 }
 

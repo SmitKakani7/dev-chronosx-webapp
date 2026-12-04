@@ -2,7 +2,7 @@
 .modalOverlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(var(--palette-black-rgb), 0.85);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     display: flex;
@@ -22,27 +22,27 @@
     -webkit-overflow-scrolling: touch;
     background: radial-gradient(130% 100% at 50% 0%, #171510 0%, #0A0A0D 100%);
     border-radius: 18px;
-    border: 1px solid rgba(24, 201, 139, 0.35);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95), 0 0 32px rgba(24, 201, 139, 0.08);
-    color: #ffffff;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    box-shadow: 0 24px 64px rgba(var(--palette-black-rgb), 0.95), 0 0 32px rgba(var(--palette-emerald-rgb), 0.08);
+    color: var(--text-on-dark);
     box-sizing: border-box;
 
     /* Sleek custom scrollbar */
     scrollbar-width: thin;
-    scrollbar-color: #18C98B rgba(255, 255, 255, 0.05);
+    scrollbar-color: var(--brand-primary) rgba(var(--palette-white-rgb), 0.05);
 
     &::-webkit-scrollbar {
         width: 6px;
     }
 
     &::-webkit-scrollbar-track {
-        background: rgba(255, 255, 255, 0.04);
+        background: rgba(var(--palette-white-rgb), 0.04);
         border-radius: 999px;
         margin: 12px 0;
     }
 
     &::-webkit-scrollbar-thumb {
-        background: #18C98B;
+        background: var(--brand-primary);
         border-radius: 999px;
 
         &:hover {
@@ -81,8 +81,8 @@
 .modalHeader {
     position: relative;
     padding: 20px 24px;
-    border-bottom: 1px solid rgba(24, 201, 139, 0.18);
-    background: linear-gradient(180deg, rgba(24, 201, 139, 0.04) 0%, transparent 100%);
+    border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+    background: linear-gradient(180deg, rgba(var(--palette-emerald-rgb), 0.04) 0%, transparent 100%);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -110,14 +110,14 @@
         margin: 0 0 4px;
         font-size: 20px;
         font-weight: 700;
-        color: #ffffff;
+        color: var(--text-on-dark);
         letter-spacing: 0.2px;
         font-family: "Euclid-Bold", sans-serif;
     }
 
     p {
         margin: 0;
-        color: rgba(255, 255, 255, 0.65);
+        color: rgba(var(--palette-white-rgb), 0.65);
         font-size: 13.5px;
         font-family: "Euclid-Regular", sans-serif;
         text-align: justify;
@@ -129,9 +129,9 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #18C98B;
+    background: var(--brand-primary);
     color: #060706;
-    border: 1px solid #18C98B;
+    border: 1px solid var(--brand-primary);
     padding: 6px 14px;
     border-radius: 4px;
     font-size: 12px;
@@ -145,7 +145,7 @@
 
     &:hover:not(:disabled) {
         background: #15b57c;
-        box-shadow: 0 0 14px rgba(24, 201, 139, 0.4);
+        box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.4);
         transform: translateY(-1px);
     }
 
@@ -166,9 +166,9 @@
 
 .modalClose {
     position: static;
-    border: 1px solid rgba(24, 201, 139, 0.25);
-    background: rgba(255, 255, 255, 0.04);
-    color: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    background: rgba(var(--palette-white-rgb), 0.04);
+    color: rgba(var(--palette-white-rgb), 0.75);
     width: 32px;
     height: 32px;
     border-radius: 6px;
@@ -181,9 +181,9 @@
     flex-shrink: 0;
 
     &:hover {
-        background: rgba(24, 201, 139, 0.15);
-        color: #18C98B;
-        border-color: #18C98B;
+        background: rgba(var(--palette-emerald-rgb), 0.15);
+        color: var(--brand-primary);
+        border-color: var(--brand-primary);
         transform: scale(1.05);
     }
 
@@ -193,7 +193,7 @@
 }
 
 .modalBody {
-    color: #ffffff;
+    color: var(--text-on-dark);
 }
 
 .modalFooter {
@@ -201,8 +201,8 @@
     justify-content: flex-end;
     gap: 12px;
     padding: 18px 24px 24px;
-    border-top: 1px solid rgba(24, 201, 139, 0.15);
-    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
+    background: rgba(var(--palette-black-rgb), 0.2);
 }
 
 // Dedicated Ultra-Sleek Delete Confirmation Modal
@@ -211,7 +211,7 @@
     max-width: 440px;
     background: radial-gradient(130% 100% at 50% 0%, #171510 0%, #0A0A0D 100%);
     border: 1px solid rgba(239, 68, 68, 0.35);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95), 0 0 32px rgba(239, 68, 68, 0.12);
+    box-shadow: 0 24px 64px rgba(var(--palette-black-rgb), 0.95), 0 0 32px rgba(239, 68, 68, 0.12);
     border-radius: 18px;
     padding: 28px 24px 24px;
     display: flex;
@@ -226,9 +226,9 @@
     position: absolute;
     top: 14px;
     right: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.04);
-    color: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+    background: rgba(var(--palette-white-rgb), 0.04);
+    color: rgba(var(--palette-white-rgb), 0.6);
     width: 30px;
     height: 30px;
     border-radius: 8px;
@@ -240,7 +240,7 @@
 
     &:hover {
         background: rgba(239, 68, 68, 0.15);
-        color: #EF4444;
+        color: var(--palette-red-500);
         border-color: rgba(239, 68, 68, 0.35);
         transform: scale(1.05);
     }
@@ -255,7 +255,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #EF4444;
+    color: var(--palette-red-500);
     box-shadow: 0 0 24px rgba(239, 68, 68, 0.25);
     margin-bottom: 14px;
 
@@ -268,7 +268,7 @@
 .deleteConfirmTitle {
     font-size: 20px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin: 0 0 8px;
     letter-spacing: -0.01em;
     font-family: "Euclid-Bold", sans-serif;
@@ -276,7 +276,7 @@
 
 .deleteConfirmMessage {
     font-size: 14px;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(var(--palette-white-rgb), 0.7);
     line-height: 1.55;
     margin: 0 0 24px;
     font-family: "Euclid-Regular", sans-serif;
@@ -296,9 +296,9 @@
 
 .deleteCancelBtn {
     flex: 1;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #CBD5E1;
+    background: rgba(var(--palette-white-rgb), 0.06);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.14);
+    color: var(--palette-slate-300);
     font-size: 13.5px;
     font-weight: 600;
     padding: 11px 18px;
@@ -309,16 +309,16 @@
     font-family: "Euclid-Medium", sans-serif;
 
     &:hover {
-        background: rgba(255, 255, 255, 0.12);
-        color: #FFFFFF;
+        background: rgba(var(--palette-white-rgb), 0.12);
+        color: var(--text-on-dark);
     }
 }
 
 .deleteConfirmBtn {
     flex: 1;
-    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+    background: linear-gradient(135deg, var(--palette-red-500) 0%, var(--palette-red-600) 100%);
     border: none;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     font-size: 13.5px;
     font-weight: 700;
     padding: 11px 18px;
@@ -330,7 +330,7 @@
     font-family: "Euclid-SemiBold", sans-serif;
 
     &:hover {
-        background: linear-gradient(135deg, #F87171 0%, #EF4444 100%);
+        background: linear-gradient(135deg, var(--palette-red-400) 0%, var(--palette-red-500) 100%);
         box-shadow: 0 6px 20px rgba(239, 68, 68, 0.55);
         transform: translateY(-1px);
     }
@@ -346,56 +346,56 @@
 :global(html.light),
 :global(body.light-theme) {
     .modalBox {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        box-shadow: 0 24px 64px rgba(15, 23, 42, 0.12), 0 0 1px rgba(15, 23, 42, 0.1);
-        color: #0F172A;
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 24px 64px rgba(var(--palette-slate-900-rgb), 0.12), 0 0 1px rgba(var(--palette-slate-900-rgb), 0.1);
+        color: var(--text-on-light);
 
-        scrollbar-color: #10B981 #F1F5F9;
+        scrollbar-color: var(--palette-emerald-500) var(--palette-slate-100);
 
         &::-webkit-scrollbar-track {
-            background: #F1F5F9;
+            background: var(--palette-slate-100);
         }
 
         &::-webkit-scrollbar-thumb {
-            background: #10B981;
+            background: var(--palette-emerald-500);
         }
     }
 
     .modalHeader {
-        background: #F8FAFC;
-        border-bottom: 1px solid #E2E8F0;
+        background: var(--palette-slate-50);
+        border-bottom: 1px solid var(--palette-slate-200);
 
         h2, h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         p {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
     }
 
     .modalClose {
-        background: #F1F5F9;
-        border: 1px solid #CBD5E1;
-        color: #0F172A;
+        background: var(--palette-slate-100);
+        border: 1px solid var(--palette-slate-300);
+        color: var(--text-on-light);
         font-weight: 700;
 
         &:hover {
-            background: #E2E8F0;
-            color: #047857;
-            border-color: #10B981;
+            background: var(--palette-slate-200);
+            color: var(--palette-emerald-700);
+            border-color: var(--palette-emerald-500);
         }
     }
 
     .modalBody {
-        color: #1E293B;
-        background: #FFFFFF;
+        color: var(--palette-slate-800);
+        background: var(--bg-surface-light);
     }
 
     .modalFooter {
-        background: #F8FAFC;
-        border-top: 1px solid #E2E8F0;
+        background: var(--palette-slate-50);
+        border-top: 1px solid var(--palette-slate-200);
     }
 
     .modalBox.noDividers {
@@ -411,19 +411,19 @@
     }
 
     .deleteConfirmModalBox {
-        background: #FFFFFF;
+        background: var(--bg-surface-light);
         border: 1px solid rgba(239, 68, 68, 0.3);
-        box-shadow: 0 24px 64px rgba(15, 23, 42, 0.15), 0 0 24px rgba(239, 68, 68, 0.1);
+        box-shadow: 0 24px 64px rgba(var(--palette-slate-900-rgb), 0.15), 0 0 24px rgba(239, 68, 68, 0.1);
     }
 
     .deleteModalCloseBtn {
-        background: #F1F5F9;
-        border-color: #E2E8F0;
-        color: #64748B;
+        background: var(--palette-slate-100);
+        border-color: var(--palette-slate-200);
+        color: var(--palette-slate-500);
 
         &:hover {
             background: #FEE2E2;
-            color: #DC2626;
+            color: var(--palette-red-600);
             border-color: rgba(220, 38, 38, 0.3);
         }
     }
@@ -435,21 +435,21 @@
     }
 
     .deleteConfirmTitle {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .deleteConfirmMessage {
-        color: #64748B;
+        color: var(--palette-slate-500);
     }
 
     .deleteCancelBtn {
-        background: #F1F5F9;
-        border-color: #E2E8F0;
-        color: #475569;
+        background: var(--palette-slate-100);
+        border-color: var(--palette-slate-200);
+        color: var(--palette-slate-600);
 
         &:hover {
-            background: #E2E8F0;
-            color: #0F172A;
+            background: var(--palette-slate-200);
+            color: var(--text-on-light);
         }
     }
 }

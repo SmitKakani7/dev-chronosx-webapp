@@ -1,16 +1,16 @@
 @use '../../scss/main.scss' as *;
 @use '../../scss/breakpoints/breakpoints.scss' as *;
 
-$primary: #18C98B;
-$primaryDark: #10B981;
-$bgDark: #040605;
+$primary: var(--brand-primary);
+$primaryDark: var(--palette-emerald-500);
+$bgDark: var(--palette-page-dark);
 $cardDark: #040D09;
-$border: rgba(24, 201, 139, 0.35);
-$borderSubtle: rgba(24, 201, 139, 0.18);
-$text: #FFFFFF;
-$textMuted: rgba(255, 255, 255, 0.65);
-$success: #34D399;
-$danger: #F87171;
+$border: rgba(var(--palette-emerald-rgb), 0.35);
+$borderSubtle: rgba(var(--palette-emerald-rgb), 0.18);
+$text: var(--palette-white);
+$textMuted: rgba(var(--palette-white-rgb), 0.65);
+$success: var(--palette-emerald-300);
+$danger: var(--palette-red-400);
 
 .brokerPage {
     display: flex;
@@ -54,7 +54,7 @@ $danger: #F87171;
                 border: 1px solid $borderSubtle;
                 border-radius: 9999px;
                 padding: 8px 18px;
-                color: rgba(255, 255, 255, 0.7);
+                color: rgba(var(--palette-white-rgb), 0.7);
                 font-size: 13px;
                 font-weight: 600;
                 font-family: "Euclid-Medium", sans-serif;
@@ -66,7 +66,7 @@ $danger: #F87171;
                 transition: all 0.2s ease;
 
                 .tabBadge {
-                    background: rgba(255, 255, 255, 0.08);
+                    background: rgba(var(--palette-white-rgb), 0.08);
                     border-radius: 99px;
                     padding: 1px 7px;
                     font-size: 10.5px;
@@ -74,20 +74,20 @@ $danger: #F87171;
                 }
 
                 &:hover {
-                    background: rgba(24, 201, 139, 0.08);
-                    border-color: rgba(24, 201, 139, 0.35);
-                    color: #18C98B;
+                    background: rgba(var(--palette-emerald-rgb), 0.08);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                    color: var(--brand-primary);
                 }
 
                 &.active {
-                    background: rgba(24, 201, 139, 0.16);
-                    border-color: rgba(24, 201, 139, 0.5);
-                    color: #18C98B;
+                    background: rgba(var(--palette-emerald-rgb), 0.16);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.5);
+                    color: var(--brand-primary);
                     font-weight: 700;
 
                     .tabBadge {
-                        background: rgba(24, 201, 139, 0.25);
-                        color: #FFFFFF;
+                        background: rgba(var(--palette-emerald-rgb), 0.25);
+                        color: var(--text-on-dark);
                     }
                 }
             }
@@ -95,7 +95,7 @@ $danger: #F87171;
 
         .searchBox {
             background: #0D0E13;
-            border: 1px solid rgba(24, 201, 139, 0.25);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
             border-radius: 9999px;
             padding: 8px 18px;
             display: flex;
@@ -110,33 +110,33 @@ $danger: #F87171;
             }
 
             &:focus-within {
-                border-color: #18C98B;
-                box-shadow: 0 0 12px rgba(24, 201, 139, 0.2);
+                border-color: var(--brand-primary);
+                box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.2);
             }
 
             input {
                 background: transparent;
                 border: none;
                 outline: none;
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-size: 13px;
                 width: 100%;
 
                 &::placeholder {
-                    color: rgba(255, 255, 255, 0.4);
+                    color: rgba(var(--palette-white-rgb), 0.4);
                 }
             }
 
             .clearSearchBtn {
                 background: transparent;
                 border: none;
-                color: rgba(255, 255, 255, 0.5);
+                color: rgba(var(--palette-white-rgb), 0.5);
                 font-size: 12px;
                 cursor: pointer;
                 padding: 0;
 
                 &:hover {
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                 }
             }
         }
@@ -156,7 +156,7 @@ $danger: #F87171;
 
     /* Empty State */
     .emptyState {
-        background: #040605;
+        background: var(--bg-page-dark);
         border: 1px solid $border;
         border-radius: 16px;
         padding: 48px 24px;
@@ -166,14 +166,14 @@ $danger: #F87171;
         justify-content: center;
         text-align: center;
         gap: 12px;
-        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 4px 24px rgba(var(--palette-black-rgb), 0.5);
 
         .emptyIconBox {
             width: 60px;
             height: 60px;
             border-radius: 50%;
-            background: rgba(24, 201, 139, 0.12);
-            border: 1px solid rgba(24, 201, 139, 0.3);
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -181,7 +181,7 @@ $danger: #F87171;
         }
 
         h3 {
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-size: 18px;
             font-weight: 700;
             font-family: "Euclid-Bold", sans-serif;
@@ -189,16 +189,16 @@ $danger: #F87171;
         }
 
         p {
-            color: rgba(255, 255, 255, 0.55);
+            color: rgba(var(--palette-white-rgb), 0.55);
             font-size: 14px;
             margin: 0;
             max-width: 400px;
         }
 
         .resetFiltersBtn {
-            background: rgba(24, 201, 139, 0.15);
-            border: 1px solid rgba(24, 201, 139, 0.4);
-            color: #18C98B;
+            background: rgba(var(--palette-emerald-rgb), 0.15);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+            color: var(--brand-primary);
             border-radius: 8px;
             padding: 8px 18px;
             font-size: 13px;
@@ -208,9 +208,9 @@ $danger: #F87171;
             transition: all 0.2s ease;
 
             &:hover {
-                background: linear-gradient(180deg, #10B981 0%, #059669 100%);
-                color: #FFFFFF;
-                border-color: #18C98B;
+                background: linear-gradient(180deg, var(--palette-emerald-500) 0%, var(--palette-emerald-600) 100%);
+                color: var(--text-on-dark);
+                border-color: var(--brand-primary);
             }
         }
     }
@@ -221,95 +221,95 @@ $danger: #F87171;
     .controlsRow {
         .tabs {
             .tabBtn {
-                background: #FFFFFF;
-                border: 1px solid #E2E8F0;
-                color: #475569;
-                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+                background: var(--bg-surface-light);
+                border: 1px solid var(--palette-slate-200);
+                color: var(--palette-slate-600);
+                box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
 
                 .tabBadge {
-                    background: #F1F5F9;
-                    color: #475569;
+                    background: var(--palette-slate-100);
+                    color: var(--palette-slate-600);
                 }
 
                 &:hover {
-                    background: #F8FAFC;
-                    border-color: rgba(24, 201, 139, 0.4);
-                    color: #059669;
+                    background: var(--palette-slate-50);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                    color: var(--palette-emerald-600);
 
                     .tabBadge {
-                        background: rgba(24, 201, 139, 0.15);
-                        color: #047857;
+                        background: rgba(var(--palette-emerald-rgb), 0.15);
+                        color: var(--palette-emerald-700);
                     }
                 }
 
                 &.active {
-                    background: #18C98B;
-                    border-color: #18C98B;
-                    color: #040605;
-                    box-shadow: 0 2px 8px rgba(24, 201, 139, 0.3);
+                    background: var(--brand-primary);
+                    border-color: var(--brand-primary);
+                    color: var(--button-primary-text);
+                    box-shadow: 0 2px 8px rgba(var(--palette-emerald-rgb), 0.3);
 
                     .tabBadge {
-                        background: rgba(4, 6, 5, 0.16);
-                        color: #040605;
+                        background: rgba(var(--palette-page-dark-rgb), 0.16);
+                        color: var(--button-primary-text);
                     }
                 }
             }
         }
 
         .searchBox {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            background: var(--bg-surface-light);
+            border: 1px solid var(--palette-slate-200);
+            box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
 
             &:focus-within {
-                border-color: #18C98B;
-                box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.15);
+                border-color: var(--brand-primary);
+                box-shadow: 0 0 0 3px rgba(var(--palette-emerald-rgb), 0.15);
             }
 
             input {
-                color: #0F172A;
+                color: var(--text-on-light);
 
                 &::placeholder {
-                    color: #94A3B8;
+                    color: var(--palette-slate-400);
                 }
             }
 
             .clearSearchBtn {
-                color: #94A3B8;
+                color: var(--palette-slate-400);
 
                 &:hover {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
         }
     }
 
     .emptyState {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.05);
 
         .emptyIconBox {
-            background: rgba(24, 201, 139, 0.12);
-            border-color: rgba(24, 201, 139, 0.3);
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border-color: rgba(var(--palette-emerald-rgb), 0.3);
         }
 
         h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         p {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         .resetFiltersBtn {
-            background: #18C98B;
-            border-color: #18C98B;
-            color: #040605;
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: var(--button-primary-text);
 
             &:hover {
-                background: #15b77e;
-                border-color: #15b77e;
+                background: var(--button-primary-hover);
+                border-color: var(--button-primary-hover);
             }
         }
     }

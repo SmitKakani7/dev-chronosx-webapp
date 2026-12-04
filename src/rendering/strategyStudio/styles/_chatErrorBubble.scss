@@ -21,7 +21,7 @@
     &.errorCredits {
         background: rgba(245, 158, 11, 0.08);
         border: 1px solid rgba(245, 158, 11, 0.35);
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4), 0 0 16px rgba(245, 158, 11, 0.08);
+        box-shadow: 0 8px 28px rgba(var(--palette-black-rgb), 0.4), 0 0 16px rgba(245, 158, 11, 0.08);
 
         .errorIconBadge {
             background: rgba(245, 158, 11, 0.16);
@@ -36,8 +36,8 @@
         }
 
         .errorPrimaryBtn {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: #000000;
+            background: linear-gradient(135deg, var(--palette-amber-500) 0%, var(--palette-amber-600) 100%);
+            color: var(--palette-black);
             font-weight: 800;
 
             &:hover:not(:disabled) {
@@ -51,28 +51,28 @@
     &.errorApi {
         background: rgba(239, 68, 68, 0.08);
         border: 1px solid rgba(239, 68, 68, 0.35);
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4), 0 0 16px rgba(239, 68, 68, 0.08);
+        box-shadow: 0 8px 28px rgba(var(--palette-black-rgb), 0.4), 0 0 16px rgba(239, 68, 68, 0.08);
 
         .errorIconBadge {
             background: rgba(239, 68, 68, 0.16);
-            color: #f87171;
+            color: var(--palette-red-400);
             border: 1px solid rgba(239, 68, 68, 0.35);
         }
 
         .errorTag {
             background: rgba(239, 68, 68, 0.16);
-            color: #f87171;
+            color: var(--palette-red-400);
             border: 1px solid rgba(239, 68, 68, 0.3);
         }
 
         .errorPrimaryBtn {
-            background: #18c98b;
+            background: var(--brand-primary);
             color: #040806;
             font-weight: 800;
 
             &:hover:not(:disabled) {
                 background: #15b37b;
-                box-shadow: 0 0 16px rgba(24, 201, 139, 0.45);
+                box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.45);
                 transform: translateY(-1px);
             }
         }
@@ -105,7 +105,7 @@
     .errorTitle {
         font-size: 15px;
         font-weight: 700;
-        color: #ffffff;
+        color: var(--text-on-dark);
         letter-spacing: -0.01em;
     }
 
@@ -129,13 +129,13 @@
     .errorDesc {
         font-size: 13.5px;
         line-height: 1.55;
-        color: #e2e8f0;
+        color: var(--palette-slate-200);
     }
 
     .errorSuggestion {
         font-size: 12.5px;
         line-height: 1.5;
-        color: #94a3b8;
+        color: var(--palette-slate-400);
     }
 
     /* ── Action Buttons ── */
@@ -181,9 +181,9 @@
         border-radius: 8px;
         font-size: 12.5px;
         font-weight: 600;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        color: #cbd5e1;
+        background: rgba(var(--palette-white-rgb), 0.05);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.12);
+        color: var(--palette-slate-300);
         cursor: pointer;
         transition: all 0.2s ease;
         text-decoration: none;
@@ -195,8 +195,8 @@
         }
 
         &:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
+            background: rgba(var(--palette-white-rgb), 0.1);
+            color: var(--text-on-dark);
         }
     }
 
@@ -224,28 +224,28 @@
             border-color: #fecaca;
             box-shadow: 0 4px 18px rgba(239, 68, 68, 0.1);
 
-            .errorTitle { color: #991b1b; }
+            .errorTitle { color: var(--palette-red-800); }
             .errorDesc { color: #7f1d1d; }
             .errorSuggestion { color: #b91c1c; }
             .errorTag {
                 background: #fee2e2;
-                color: #991b1b;
+                color: var(--palette-red-800);
                 border-color: #fecaca;
             }
             .errorPrimaryBtn {
-                background: #059669;
-                color: #ffffff;
+                background: var(--palette-emerald-600);
+                color: var(--text-on-dark);
             }
         }
 
         .errorSecondaryBtn {
-            background: #ffffff;
-            border-color: #e2e8f0;
-            color: #475569;
+            background: var(--bg-surface-light);
+            border-color: var(--palette-slate-200);
+            color: var(--palette-slate-600);
 
             &:hover {
-                background: #f8fafc;
-                color: #0f172a;
+                background: var(--palette-slate-50);
+                color: var(--text-on-light);
             }
         }
     }

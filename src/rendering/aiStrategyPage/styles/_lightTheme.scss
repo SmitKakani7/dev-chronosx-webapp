@@ -4,113 +4,113 @@
 :global(html.light) .pageWrapper,
 :global(html.light) .aiStrategyPageWrapper,
 :global(html.light) .mainWrapper {
-    background: #F8FAFC;
-    color: #0F172A;
+    background: var(--palette-slate-50);
+    color: var(--text-on-light);
 
     .sectionDivider {
         display: block;
         width: 100%;
         height: 1px;
-        background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.35) 50%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.35) 50%, transparent 100%);
         margin: 40px 0;
     }
 
     .faqItem,
     .faqItemOpen {
-        background: #FFFFFF;
-        background-color: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.28);
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
         box-shadow: none;
 
         .faqQuestionBtn {
-            color: #0F172A;
+            color: var(--text-on-light);
             background: transparent;
         }
 
         .qText {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .faqAnswerWrapper {
-            background: #FFFFFF;
-            background-color: #FFFFFF;
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
         }
 
         .faqAnswerContent {
-            border-top: 1px solid #F1F5F9;
-            background: #FFFFFF;
-            background-color: #FFFFFF;
+            border-top: 1px solid var(--palette-slate-100);
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
 
             p {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
         }
     }
 
     /* Section Headings */
     .sectionTitle {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .sectionSubtitle {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .sectionBadge {
-        background: rgba(24, 201, 139, 0.12);
-        border: 1px solid rgba(24, 201, 139, 0.3);
-        color: #047857;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+        color: var(--palette-emerald-700);
     }
 
     /* 1. Hero Section */
     .heroMainTitle {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .heroSubtitle {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .heroSecondaryBtn {
-        background: #FFFFFF;
-        border: 1px solid rgba(15, 23, 42, 0.15);
-        color: #0F172A;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.15);
+        color: var(--text-on-light);
+        box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
 
         &:hover {
-            background: #F8FAFC;
-            border-color: #18C98B;
-            color: #047857;
+            background: var(--palette-slate-50);
+            border-color: var(--brand-primary);
+            color: var(--palette-emerald-700);
         }
     }
 
     /* 2. Top Feature Highlights */
     .highlightCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.25);
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 6px 20px rgba(var(--palette-slate-900-rgb), 0.05);
 
         &:hover {
-            border-color: #18C98B;
-            box-shadow: 0 10px 30px rgba(24, 201, 139, 0.12);
+            border-color: var(--brand-primary);
+            box-shadow: 0 10px 30px rgba(var(--palette-emerald-rgb), 0.12);
         }
 
         .highlightIconBox {
-            background: #F0FDF4;
-            border: 1px solid rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .highlightContent {
             background: transparent;
 
             h4 {
-                color: #0F172A;
+                color: var(--text-on-light);
                 background: transparent;
             }
 
             p {
-                color: #64748B;
+                color: var(--palette-slate-500);
                 background: transparent;
             }
         }
@@ -118,151 +118,151 @@
 
     /* 3. 3-Step Process Cards */
     .stepCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.22);
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
 
         .stepNumBadge {
-            background: #F0FDF4;
-            border: 1px solid rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .stepTag {
             background: transparent;
             background-color: transparent;
-            color: #64748B;
+            color: var(--palette-slate-500);
             border: none;
             box-shadow: none;
         }
 
         .stepIconWrap {
-            background: #F0FDF4;
-            border-color: rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .stepTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .stepDesc {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
     }
 
     /* 4. Live Technical Score Feed Cockpit */
     .feedCockpit {
-        background: #FFFFFF;
-        border: 1px solid rgba(5, 150, 105, 0.25);
-        box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.25);
+        box-shadow: 0 15px 45px rgba(var(--palette-slate-900-rgb), 0.08);
 
         .cockpitNavHeader {
-            background: #F8FAFC;
-            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            background: var(--palette-slate-50);
+            border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
             .brandTitle {
-                color: #0F172A;
+                color: var(--text-on-light);
                 font-weight: 800;
             }
 
             .stratLabel {
-                color: #475569;
+                color: var(--palette-slate-600);
                 font-weight: 800;
             }
 
             .stratBtn {
-                background: #FFFFFF;
-                border: 1px solid rgba(15, 23, 42, 0.12);
-                color: #475569;
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+                color: var(--palette-slate-600);
 
                 &:hover {
-                    color: #059669;
-                    border-color: #059669;
-                    background: #F0FDF4;
+                    color: var(--palette-emerald-600);
+                    border-color: var(--palette-emerald-600);
+                    background: var(--palette-emerald-100);
                 }
 
                 &.stratBtnActive {
-                    background: rgba(5, 150, 105, 0.12);
-                    color: #059669;
-                    border-color: #059669;
+                    background: rgba(var(--palette-emerald-600-rgb), 0.12);
+                    color: var(--palette-emerald-600);
+                    border-color: var(--palette-emerald-600);
                     font-weight: 800;
                     box-shadow: none;
                 }
             }
 
             .liveTelemetryTag {
-                color: #059669;
+                color: var(--palette-emerald-600);
                 font-weight: 800;
 
                 .pulsingDot {
-                    background: #059669;
-                    box-shadow: 0 0 8px rgba(5, 150, 105, 0.6);
+                    background: var(--palette-emerald-600);
+                    box-shadow: 0 0 8px rgba(var(--palette-emerald-600-rgb), 0.6);
                 }
             }
         }
 
         /* Left Column: 6-Pair Interactive Watchlist */
         .watchlistPane {
-            background: #F8FAFC;
-            border-right: 1px solid rgba(15, 23, 42, 0.08);
+            background: var(--palette-slate-50);
+            border-right: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
             @include respond-to('md') {
                 border-right: none;
-                border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+                border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
             }
 
             .paneHeader {
-                color: #64748B;
-                border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+                color: var(--palette-slate-500);
+                border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
             }
 
             .paneCount {
-                color: #059669;
-                background: rgba(5, 150, 105, 0.1);
-                border-color: rgba(5, 150, 105, 0.25);
+                color: var(--palette-emerald-600);
+                background: rgba(var(--palette-emerald-600-rgb), 0.1);
+                border-color: rgba(var(--palette-emerald-600-rgb), 0.25);
             }
 
             .pairItemBtn {
-                background: #FFFFFF;
-                border: 1px solid rgba(15, 23, 42, 0.08);
-                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+                box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.02);
 
                 &:hover {
-                    background: #F1F5F9;
-                    border-color: rgba(5, 150, 105, 0.3);
+                    background: var(--palette-slate-100);
+                    border-color: rgba(var(--palette-emerald-600-rgb), 0.3);
                 }
 
                 &.pairItemActive {
-                    background: #F0FDF4;
-                    border-color: #059669;
-                    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.12);
+                    background: var(--palette-emerald-100);
+                    border-color: var(--palette-emerald-600);
+                    box-shadow: 0 4px 12px rgba(var(--palette-emerald-600-rgb), 0.12);
                 }
 
                 .pairSymbol {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 .pairName {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
 
                 .pairPrice {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 .scoreTag {
                     &.bullish,
                     &.strong_bullish {
-                        background: #F0FDF4;
-                        color: #059669;
-                        border-color: rgba(5, 150, 105, 0.3);
+                        background: var(--palette-emerald-100);
+                        color: var(--palette-emerald-600);
+                        border-color: rgba(var(--palette-emerald-600-rgb), 0.3);
                     }
 
                     &.bearish,
                     &.strong_bearish {
                         background: #FEF2F2;
-                        color: #DC2626;
+                        color: var(--palette-red-600);
                         border-color: rgba(220, 38, 38, 0.3);
                     }
 
@@ -275,41 +275,41 @@
             }
 
             .deskHintBanner {
-                background: #FFFFFF;
-                border: 1px solid rgba(15, 23, 42, 0.08);
-                color: #64748B;
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+                color: var(--palette-slate-500);
 
                 svg {
-                    color: #059669;
+                    color: var(--palette-emerald-600);
                 }
             }
         }
 
         /* Right Column: Detailed Quantitative Audit Scorecard */
         .scorecardPane {
-            background: #FFFFFF;
+            background: var(--bg-surface-light);
 
             .scorecardHeroBar {
-                border-bottom: 1px solid #F1F5F9;
+                border-bottom: 1px solid var(--palette-slate-100);
 
                 .assetSymbolRow {
                     h3 {
-                        color: #0F172A;
+                        color: var(--text-on-light);
                     }
                 }
 
                 .biasBadge {
                     &.bullish,
                     &.strong_bullish {
-                        background: #F0FDF4;
-                        color: #059669;
-                        border-color: rgba(5, 150, 105, 0.35);
+                        background: var(--palette-emerald-100);
+                        color: var(--palette-emerald-600);
+                        border-color: rgba(var(--palette-emerald-600-rgb), 0.35);
                     }
 
                     &.bearish,
                     &.strong_bearish {
                         background: #FEF2F2;
-                        color: #DC2626;
+                        color: var(--palette-red-600);
                         border-color: rgba(220, 38, 38, 0.35);
                     }
 
@@ -321,84 +321,84 @@
                 }
 
                 .assetSubTitle {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
 
                     strong {
-                        color: #059669;
+                        color: var(--palette-emerald-600);
                     }
                 }
 
                 .scoreNumber {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 .scoreDenominator {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
 
                 .confidenceLabel {
-                    color: #059669;
+                    color: var(--palette-emerald-600);
                 }
             }
 
             .pillarsGrid {
                 .pillarCard {
-                    background: #F8FAFC;
-                    border: 1px solid rgba(15, 23, 42, 0.08);
-                    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+                    background: var(--palette-slate-50);
+                    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+                    box-shadow: 0 2px 8px rgba(var(--palette-slate-900-rgb), 0.02);
 
                     &:hover {
-                        background: #FFFFFF;
-                        border-color: rgba(5, 150, 105, 0.3);
-                        box-shadow: 0 4px 14px rgba(5, 150, 105, 0.08);
+                        background: var(--bg-surface-light);
+                        border-color: rgba(var(--palette-emerald-600-rgb), 0.3);
+                        box-shadow: 0 4px 14px rgba(var(--palette-emerald-600-rgb), 0.08);
                     }
 
                     .pillarHeader {
-                        color: #0F172A;
+                        color: var(--text-on-light);
                     }
 
                     .pillarScore {
-                        color: #059669;
+                        color: var(--palette-emerald-600);
                     }
 
                     .pillarProgressBar {
-                        background: #E2E8F0;
+                        background: var(--palette-slate-200);
                     }
 
                     .pillarProgressFill {
-                        background: linear-gradient(90deg, #059669 0%, #10B981 100%);
+                        background: linear-gradient(90deg, var(--palette-emerald-600) 0%, var(--palette-emerald-500) 100%);
                     }
 
                     .pillarNote {
-                        color: #475569;
+                        color: var(--palette-slate-600);
                     }
                 }
             }
 
             .activeIndicatorsRow {
-                border-top: 1px solid #F1F5F9;
+                border-top: 1px solid var(--palette-slate-100);
 
                 .indicatorsTitle {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
 
                 .indicatorTag {
-                    background: #F8FAFC;
-                    border: 1px solid #E2E8F0;
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
 
                     .indName {
-                        color: #64748B;
+                        color: var(--palette-slate-500);
                     }
 
                     .indVal {
-                        color: #0F172A;
+                        color: var(--text-on-light);
                     }
 
                     &.bullish,
                     &.strong_bullish {
-                        border-color: rgba(5, 150, 105, 0.3);
+                        border-color: rgba(var(--palette-emerald-600-rgb), 0.3);
                         .indVal {
-                            color: #059669;
+                            color: var(--palette-emerald-600);
                         }
                     }
 
@@ -406,7 +406,7 @@
                     &.strong_bearish {
                         border-color: rgba(220, 38, 38, 0.3);
                         .indVal {
-                            color: #DC2626;
+                            color: var(--palette-red-600);
                         }
                     }
 
@@ -420,32 +420,32 @@
             }
 
             .cockpitFooter {
-                border-top: 1px solid #F1F5F9;
+                border-top: 1px solid var(--palette-slate-100);
 
                 .evidenceSummary {
-                    background: #F8FAFC;
-                    border: 1px solid #E2E8F0;
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
 
                     .evidenceTitle {
-                        color: #059669;
+                        color: var(--palette-emerald-600);
 
                         svg {
-                            color: #059669;
+                            color: var(--palette-emerald-600);
                         }
                     }
 
                     p {
-                        color: #334155;
+                        color: var(--palette-slate-700);
                     }
                 }
 
                 .launchDeskActionBtn {
-                    background: #18C98B;
-                    color: #040605;
+                    background: var(--brand-primary);
+                    color: var(--button-primary-text);
                     font-weight: 800;
 
                     &:hover {
-                        background: #15b77e;
+                        background: var(--button-primary-hover);
                     }
                 }
             }
@@ -454,18 +454,18 @@
 
     /* 5. Key Features Grid */
     .featureCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.25);
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
 
         .cardGlowHover {
-            background: radial-gradient(circle at 50% 0%, rgba(24, 201, 139, 0.08) 0%, transparent 70%);
+            background: radial-gradient(circle at 50% 0%, rgba(var(--palette-emerald-rgb), 0.08) 0%, transparent 70%);
         }
 
         .featureIconWrap {
-            background: #F0FDF4;
-            border: 1px solid rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .featureNum {
@@ -473,14 +473,14 @@
         }
 
         .featureBadgePill {
-            background: #F1F5F9;
-            border: 1px solid rgba(15, 23, 42, 0.1);
-            color: #475569;
+            background: var(--palette-slate-100);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+            color: var(--palette-slate-600);
         }
 
         .featureCardTitle,
         .featureTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
             background: transparent;
             border: none;
             box-shadow: none;
@@ -488,7 +488,7 @@
 
         .featureCardDesc,
         .featureDesc {
-            color: #475569;
+            color: var(--palette-slate-600);
             background: transparent;
             border: none;
             box-shadow: none;
@@ -498,18 +498,18 @@
         .statBox {
             background: transparent;
             border: none;
-            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
             box-shadow: none;
 
             .statLabel {
-                color: #64748B;
+                color: var(--palette-slate-500);
                 background: transparent;
                 border: none;
             }
 
             .statVal,
             .statValue {
-                color: #047857;
+                color: var(--palette-emerald-700);
                 font-weight: 800;
                 background: transparent;
                 border: none;
@@ -519,67 +519,67 @@
 
     /* 6. Comparison Table */
     .tableCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.28);
-        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 8px 30px rgba(var(--palette-slate-900-rgb), 0.05);
 
         th {
-            background: #F1F5F9;
-            color: #334155;
+            background: var(--palette-slate-100);
+            color: var(--palette-slate-700);
             font-weight: 700;
         }
 
         .thFeature {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .thManual {
-            color: #334155;
+            color: var(--palette-slate-700);
         }
 
         .thAiTrade {
-            background: rgba(24, 201, 139, 0.12);
-            color: #047857;
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            color: var(--palette-emerald-700);
         }
 
         tr {
-            border-bottom: 1px solid #F1F5F9;
+            border-bottom: 1px solid var(--palette-slate-100);
 
             &:hover {
-                background: #F8FAFC;
+                background: var(--palette-slate-50);
             }
         }
 
         .rowHighlight {
-            background: rgba(24, 201, 139, 0.04);
+            background: rgba(var(--palette-emerald-rgb), 0.04);
         }
 
         td {
-            color: #1E293B;
-            border-bottom-color: #F1F5F9;
+            color: var(--palette-slate-800);
+            border-bottom-color: var(--palette-slate-100);
         }
 
         .tdFeature {
-            color: #0F172A;
+            color: var(--text-on-light);
             font-weight: 700;
         }
 
         .tdManual {
-            color: #334155;
+            color: var(--palette-slate-700);
         }
 
         .manualText {
-            color: #334155;
+            color: var(--palette-slate-700);
             font-weight: 600;
         }
 
         .genericText {
-            color: #334155;
+            color: var(--palette-slate-700);
             font-weight: 600;
         }
 
         .chronosText {
-            color: #047857;
+            color: var(--palette-emerald-700);
             font-weight: 700;
         }
 
@@ -592,20 +592,20 @@
         .statusIconCross {
             background: rgba(239, 68, 68, 0.12);
             border-color: rgba(239, 68, 68, 0.35);
-            color: #DC2626;
+            color: var(--palette-red-600);
         }
 
         .statusIconCheck {
-            background: rgba(16, 185, 129, 0.15);
-            border-color: rgba(16, 185, 129, 0.4);
-            color: #059669;
+            background: rgba(var(--palette-emerald-500-rgb), 0.15);
+            border-color: rgba(var(--palette-emerald-500-rgb), 0.4);
+            color: var(--palette-emerald-600);
         }
 
         .tdAiTrade {
-            background: rgba(24, 201, 139, 0.05);
-            border-left: 1px solid rgba(24, 201, 139, 0.18);
-            border-right: 1px solid rgba(24, 201, 139, 0.18);
-            color: #047857;
+            background: rgba(var(--palette-emerald-rgb), 0.05);
+            border-left: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+            border-right: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+            color: var(--palette-emerald-700);
             font-weight: 700;
         }
     }
@@ -613,32 +613,32 @@
     /* 7. FAQs */
     .faqItem,
     .faqItemOpen {
-        background: #FFFFFF;
-        background-color: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.28);
-        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.03);
 
         .faqQuestionBtn {
-            color: #0F172A;
+            color: var(--text-on-light);
             background: transparent;
         }
 
         .qText {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .faqAnswerWrapper {
-            background: #FFFFFF;
-            background-color: #FFFFFF;
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
         }
 
         .faqAnswerContent {
-            border-top: 1px solid #F1F5F9;
-            background: #FFFFFF;
-            background-color: #FFFFFF;
+            border-top: 1px solid var(--palette-slate-100);
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
 
             p {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
         }
     }

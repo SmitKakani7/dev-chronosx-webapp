@@ -1,15 +1,15 @@
 @keyframes pulseBeacon {
     0% {
         transform: scale(0.92);
-        box-shadow: 0 0 0 0 rgba(24, 201, 139, 0.7);
+        box-shadow: 0 0 0 0 rgba(var(--palette-emerald-rgb), 0.7);
     }
     70% {
         transform: scale(1);
-        box-shadow: 0 0 0 6px rgba(24, 201, 139, 0);
+        box-shadow: 0 0 0 6px rgba(var(--palette-emerald-rgb), 0);
     }
     100% {
         transform: scale(0.92);
-        box-shadow: 0 0 0 0 rgba(24, 201, 139, 0);
+        box-shadow: 0 0 0 0 rgba(var(--palette-emerald-rgb), 0);
     }
 }
 
@@ -19,11 +19,11 @@
     width: 100%;
     background: linear-gradient(135deg, rgba(8, 16, 22, 0.95) 0%, rgba(4, 13, 9, 0.98) 100%);
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(24, 201, 139, 0.25);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 20px;
     padding: 26px 30px;
     overflow: hidden;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 35px rgba(24, 201, 139, 0.08);
+    box-shadow: 0 10px 40px rgba(var(--palette-black-rgb), 0.45), 0 0 35px rgba(var(--palette-emerald-rgb), 0.08);
 
     @include respond-to('sm') {
         padding: 20px 16px;
@@ -35,62 +35,62 @@
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     :global(.light) & {
-        background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
-        border: 1px solid #E2E8F0;
-        box-shadow: 0 10px 35px rgba(15, 23, 42, 0.06);
+        background: linear-gradient(135deg, var(--bg-surface-light) 0%, var(--palette-slate-50) 100%);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 10px 35px rgba(var(--palette-slate-900-rgb), 0.06);
 
         &::before {
-            background: radial-gradient(circle, rgba(24, 201, 139, 0.1) 0%, rgba(16, 185, 129, 0.02) 45%, transparent 70%);
+            background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.1) 0%, rgba(var(--palette-emerald-500-rgb), 0.02) 45%, transparent 70%);
         }
 
         &::after {
             background-image: 
-                linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+                linear-gradient(to right, rgba(var(--palette-slate-900-rgb), 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(var(--palette-slate-900-rgb), 0.03) 1px, transparent 1px);
         }
 
         .heroLeftCol {
             .hubBadge {
-                background: rgba(24, 201, 139, 0.12);
-                border-color: rgba(24, 201, 139, 0.35);
-                color: #047857;
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                color: var(--palette-emerald-700);
             }
 
             .heroTitle {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             .heroSubtitle {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
 
             .metricsGrid {
-                border-top-color: #E2E8F0;
+                border-top-color: var(--palette-slate-200);
 
                 .metricCard {
-                    background: #F8FAFC;
-                    border-color: #E2E8F0;
-                    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+                    background: var(--palette-slate-50);
+                    border-color: var(--palette-slate-200);
+                    box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.02);
 
                     &:hover {
-                        background: #FFFFFF;
-                        border-color: rgba(24, 201, 139, 0.4);
-                        box-shadow: 0 4px 12px rgba(24, 201, 139, 0.1);
+                        background: var(--bg-surface-light);
+                        border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                        box-shadow: 0 4px 12px rgba(var(--palette-emerald-rgb), 0.1);
                         transform: translateY(-1px);
                     }
 
                     .metricIconWrap {
-                        background: rgba(24, 201, 139, 0.12);
-                        color: #059669;
+                        background: rgba(var(--palette-emerald-rgb), 0.12);
+                        color: var(--palette-emerald-600);
                     }
 
                     .metricTexts {
                         .metricVal {
-                            color: #0F172A;
+                            color: var(--text-on-light);
                         }
 
                         .metricLbl {
-                            color: #059669;
+                            color: var(--palette-emerald-600);
                         }
                     }
                 }
@@ -99,36 +99,36 @@
 
         .heroRightCol {
             .telemetryCard {
-                background: #FFFFFF;
-                border-color: #CBD5E1;
-                box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+                background: var(--bg-surface-light);
+                border-color: var(--palette-slate-300);
+                box-shadow: 0 8px 30px rgba(var(--palette-slate-900-rgb), 0.06);
 
                 .telemetryHeader {
-                    border-bottom-color: #F1F5F9;
+                    border-bottom-color: var(--palette-slate-100);
 
                     .telemetryTag {
-                        color: #64748B;
+                        color: var(--palette-slate-500);
                     }
                 }
 
                 .telemetryStatsList {
                     .telemetryStatRow {
                         .rowLabel {
-                            color: #64748B;
+                            color: var(--palette-slate-500);
                         }
 
                         .rowValue {
-                            color: #0F172A;
+                            color: var(--text-on-light);
 
                             &.greenVal {
-                                color: #059669;
+                                color: var(--palette-emerald-600);
                             }
                         }
                     }
                 }
 
                 .telemetryFooterNote {
-                    color: #94A3B8;
+                    color: var(--palette-slate-400);
                 }
             }
         }
@@ -141,7 +141,7 @@
         right: -60px;
         width: 380px;
         height: 380px;
-        background: radial-gradient(circle, rgba(24, 201, 139, 0.15) 0%, rgba(16, 185, 129, 0.04) 45%, transparent 70%);
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.15) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 45%, transparent 70%);
         pointer-events: none;
         z-index: 0;
     }
@@ -151,8 +151,8 @@
         position: absolute;
         inset: 0;
         background-image: 
-            linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            linear-gradient(to right, rgba(var(--palette-white-rgb), 0.02) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(var(--palette-white-rgb), 0.02) 1px, transparent 1px);
         background-size: 32px 32px;
         pointer-events: none;
         z-index: 0;
@@ -177,12 +177,12 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(24, 201, 139, 0.1);
-            border: 1px solid rgba(24, 201, 139, 0.3);
+            background: rgba(var(--palette-emerald-rgb), 0.1);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
             border-radius: 9999px;
             padding: 5px 14px;
             width: fit-content;
-            color: #18C98B;
+            color: var(--brand-primary);
             font-size: 11.5px;
             font-weight: 700;
             letter-spacing: 0.6px;
@@ -192,14 +192,14 @@
         .heroTitle {
             font-size: 26px;
             font-weight: 800;
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             letter-spacing: -0.4px;
             line-height: 1.25;
             margin: 0;
             font-family: "Euclid-Bold", sans-serif;
 
             .gradientText {
-                color: #18C98B;
+                color: var(--brand-primary);
                 display: inline;
                 font-weight: 800;
 
@@ -207,9 +207,9 @@
                 :global(html[data-theme='light']) &,
                 :global([data-theme='light']) &,
                 :global(.light) & {
-                    color: #059669;
+                    color: var(--palette-emerald-600);
                     background: none;
-                    -webkit-text-fill-color: #059669;
+                    -webkit-text-fill-color: var(--palette-emerald-600);
                 }
             }
 
@@ -220,7 +220,7 @@
 
         .heroSubtitle {
             font-size: 13.5px;
-            color: rgba(255, 255, 255, 0.68);
+            color: rgba(var(--palette-white-rgb), 0.68);
             line-height: 1.5;
             margin: 0;
             max-width: 660px;
@@ -237,7 +237,7 @@
             gap: 10px;
             margin-top: 4px;
             padding-top: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(var(--palette-white-rgb), 0.08);
 
             @include respond-to('md') {
                 grid-template-columns: repeat(2, 1fr);
@@ -249,8 +249,8 @@
             }
 
             .metricCard {
-                background: rgba(255, 255, 255, 0.03);
-                border: 1px solid rgba(255, 255, 255, 0.07);
+                background: rgba(var(--palette-white-rgb), 0.03);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.07);
                 border-radius: 12px;
                 padding: 9px 12px;
                 display: flex;
@@ -259,8 +259,8 @@
                 transition: all 0.2s ease;
 
                 &:hover {
-                    background: rgba(24, 201, 139, 0.06);
-                    border-color: rgba(24, 201, 139, 0.28);
+                    background: rgba(var(--palette-emerald-rgb), 0.06);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.28);
                     transform: translateY(-1px);
                 }
 
@@ -268,12 +268,12 @@
                     width: 32px;
                     height: 32px;
                     border-radius: 8px;
-                    background: rgba(24, 201, 139, 0.12);
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     flex-shrink: 0;
-                    color: #18C98B;
+                    color: var(--brand-primary);
                 }
 
                 .metricTexts {
@@ -283,7 +283,7 @@
                     overflow: hidden;
 
                     .metricVal {
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                         font-size: 12.5px;
                         font-weight: 700;
                         white-space: nowrap;
@@ -291,7 +291,7 @@
                     }
 
                     .metricLbl {
-                        color: #18C98B;
+                        color: var(--brand-primary);
                         font-size: 11px;
                         font-weight: 600;
                         white-space: nowrap;
@@ -313,26 +313,26 @@
         .telemetryCard {
             width: 100%;
             background: rgba(6, 12, 16, 0.92);
-            border: 1px solid rgba(24, 201, 139, 0.32);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.32);
             border-radius: 16px;
             padding: 16px 18px;
             display: flex;
             flex-direction: column;
             gap: 12px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 30px rgba(var(--palette-black-rgb), 0.5), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.08);
 
             .telemetryHeader {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
                 padding-bottom: 10px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+                border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.07);
 
                 .telemetryTag {
                     font-size: 11px;
                     font-weight: 700;
                     letter-spacing: 0.8px;
-                    color: #94A3B8;
+                    color: var(--palette-slate-400);
                     text-transform: uppercase;
                     font-family: monospace;
                 }
@@ -343,18 +343,18 @@
                     gap: 5px;
                     font-size: 10px;
                     font-weight: 700;
-                    color: #18C98B;
-                    background: rgba(24, 201, 139, 0.12);
+                    color: var(--brand-primary);
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
                     padding: 2px 7px;
                     border-radius: 9999px;
-                    border: 1px solid rgba(24, 201, 139, 0.3);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
 
                     .liveDot {
                         width: 6px;
                         height: 6px;
                         border-radius: 50%;
-                        background: #18C98B;
-                        box-shadow: 0 0 8px #18C98B;
+                        background: var(--brand-primary);
+                        box-shadow: 0 0 8px var(--brand-primary);
                         animation: pulseBeacon 1.8s infinite;
                     }
                 }
@@ -372,18 +372,18 @@
                     font-size: 11.5px;
 
                     .rowLabel {
-                        color: #94A3B8;
+                        color: var(--palette-slate-400);
                     }
 
                     .rowValue {
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                         font-weight: 600;
                         display: flex;
                         align-items: center;
                         gap: 4px;
 
                         &.greenVal {
-                            color: #18C98B;
+                            color: var(--brand-primary);
                         }
                     }
                 }
@@ -393,7 +393,7 @@
                 width: 100%;
                 height: 36px;
                 border-radius: 9999px;
-                background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+                background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
                 border: none;
                 color: #061510;
                 font-size: 12.5px;
@@ -403,12 +403,12 @@
                 justify-content: center;
                 gap: 6px;
                 cursor: pointer;
-                box-shadow: 0 4px 14px rgba(24, 201, 139, 0.35);
+                box-shadow: 0 4px 14px rgba(var(--palette-emerald-rgb), 0.35);
                 transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
                 &:hover {
                     transform: translateY(-1px);
-                    box-shadow: 0 6px 20px rgba(24, 201, 139, 0.5);
+                    box-shadow: 0 6px 20px rgba(var(--palette-emerald-rgb), 0.5);
                     filter: brightness(1.08);
                 }
 
@@ -419,7 +419,7 @@
 
             .telemetryFooterNote {
                 font-size: 10px;
-                color: #64748B;
+                color: var(--palette-slate-500);
                 text-align: center;
                 margin: 0;
             }
@@ -431,7 +431,7 @@
 .connectModalOverlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.78);
+    background: rgba(var(--palette-black-rgb), 0.78);
     backdrop-filter: blur(8px);
     z-index: 9999;
     display: flex;
@@ -442,12 +442,12 @@
 
 .connectModalCard {
     background: #08110E;
-    border: 1px solid rgba(24, 201, 139, 0.35);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     border-radius: 20px;
     padding: 24px;
     max-width: 440px;
     width: 100%;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(24, 201, 139, 0.15);
+    box-shadow: 0 20px 50px rgba(var(--palette-black-rgb), 0.75), 0 0 30px rgba(var(--palette-emerald-rgb), 0.15);
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -455,9 +455,9 @@
 
     [data-theme='light'] &,
     :global(html.light) & {
-        background: #FFFFFF;
-        border-color: #E2E8F0;
-        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
+        box-shadow: 0 20px 50px rgba(var(--palette-slate-900-rgb), 0.15);
     }
 }
 
@@ -469,23 +469,23 @@
     h3 {
         font-size: 18px;
         font-weight: 700;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         margin: 0;
 
         [data-theme='light'] &,
         :global(html.light) & {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 
     p {
         font-size: 12.5px;
-        color: #94A3B8;
+        color: var(--palette-slate-400);
         margin: 4px 0 0;
 
         [data-theme='light'] &,
         :global(html.light) & {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
     }
 }
@@ -493,14 +493,14 @@
 .connectModalCloseBtn {
     background: transparent;
     border: none;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
     cursor: pointer;
     padding: 4px;
     border-radius: 6px;
 
     &:hover {
-        color: #FFFFFF;
-        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-on-dark);
+        background: rgba(var(--palette-white-rgb), 0.1);
     }
 }
 
@@ -512,37 +512,37 @@
     label {
         font-size: 11.5px;
         font-weight: 600;
-        color: #94A3B8;
+        color: var(--palette-slate-400);
         text-transform: uppercase;
         letter-spacing: 0.5px;
 
         [data-theme='light'] &,
         :global(html.light) & {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
     }
 
     input, select {
         width: 100%;
         height: 38px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(var(--palette-white-rgb), 0.05);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.12);
         border-radius: 10px;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         padding: 0 12px;
         font-size: 13px;
         outline: none;
 
         &:focus {
-            border-color: #18C98B;
-            box-shadow: 0 0 10px rgba(24, 201, 139, 0.25);
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.25);
         }
 
         [data-theme='light'] &,
         :global(html.light) & {
-            background: #F8FAFC;
-            border-color: #CBD5E1;
-            color: #0F172A;
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-300);
+            color: var(--text-on-light);
         }
     }
 }
@@ -556,15 +556,15 @@
         flex: 1;
         height: 36px;
         border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        color: #FFFFFF;
+        background: rgba(var(--palette-white-rgb), 0.06);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.15);
+        color: var(--text-on-dark);
         font-size: 12.5px;
         font-weight: 600;
         cursor: pointer;
 
         &:hover {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(var(--palette-white-rgb), 0.12);
         }
     }
 
@@ -572,13 +572,13 @@
         flex: 2;
         height: 36px;
         border-radius: 9999px;
-        background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+        background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
         border: none;
         color: #061510;
         font-size: 12.5px;
         font-weight: 700;
         cursor: pointer;
-        box-shadow: 0 4px 14px rgba(24, 201, 139, 0.35);
+        box-shadow: 0 4px 14px rgba(var(--palette-emerald-rgb), 0.35);
 
         &:hover {
             filter: brightness(1.08);

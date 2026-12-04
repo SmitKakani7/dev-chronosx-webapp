@@ -2,15 +2,15 @@
    PANEL 3: ANALYSIS PANEL (DASHBOARD THEME)
    ============================================================ */
 .analysisPanel {
-    background: #000000;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--palette-black);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 14px;
     padding: 10px 24px;
     overflow: auto;
     height: calc(100dvh - 181px);
     display: flex;
     flex-direction: column;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.6);
 
     &.analysisErrorWrapper {
         display: flex;
@@ -20,8 +20,8 @@
     }
 
     .analysisErrorBox {
-        background: rgba(255, 255, 255, 0.02);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(var(--palette-white-rgb), 0.02);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.08);
         border-radius: 14px;
         padding: 36px 24px;
         display: flex;
@@ -31,7 +31,7 @@
         max-width: 340px;
         width: 100%;
         gap: 12px;
-        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 4px 24px rgba(var(--palette-black-rgb), 0.4);
 
         .analysisErrorIconBox {
             width: 52px;
@@ -46,7 +46,7 @@
         }
 
         .analysisErrorTitle {
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-size: 16px;
             font-weight: 700;
             font-family: "Euclid-Bold", "Inter", sans-serif;
@@ -54,7 +54,7 @@
         }
 
         .analysisErrorSubtitle {
-            color: #94A3B8;
+            color: var(--palette-slate-400);
             font-size: 13px;
             line-height: 1.5;
             margin: 0;
@@ -62,9 +62,9 @@
 
         .analysisRetryBtn {
             margin-top: 6px;
-            background: rgba(24, 201, 139, 0.15);
-            border: 1px solid rgba(24, 201, 139, 0.4);
-            color: #18C98B;
+            background: rgba(var(--palette-emerald-rgb), 0.15);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+            color: var(--brand-primary);
             border-radius: 8px;
             padding: 9px 20px;
             font-size: 13px;
@@ -77,9 +77,9 @@
             transition: all 0.2s ease;
 
             &:hover {
-                background: #18C98B;
+                background: var(--brand-primary);
                 color: #08090C;
-                box-shadow: 0 0 14px rgba(24, 201, 139, 0.35);
+                box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.35);
                 transform: translateY(-1px);
             }
         }
@@ -90,12 +90,12 @@
     }
 
     &::-webkit-scrollbar-track {
-        background: rgba(255, 255, 255, 0.02);
+        background: rgba(var(--palette-white-rgb), 0.02);
         border-radius: 4px;
     }
 
     &::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.15);
+        background: rgba(var(--palette-white-rgb), 0.15);
         border-radius: 4px;
     }
 
@@ -119,9 +119,9 @@
 
         .skeletonPulse {
             background: linear-gradient(90deg,
-                    rgba(255, 255, 255, 0.03) 25%,
-                    rgba(24, 201, 139, 0.09) 50%,
-                    rgba(255, 255, 255, 0.03) 75%);
+                    rgba(var(--palette-white-rgb), 0.03) 25%,
+                    rgba(var(--palette-emerald-rgb), 0.09) 50%,
+                    rgba(var(--palette-white-rgb), 0.03) 75%);
             background-size: 200% 100%;
             animation: analysisSkeletonShimmer 1.6s infinite ease-in-out;
             border-radius: 6px;
@@ -129,7 +129,7 @@
 
         .skeletonCard {
             background: #0D0E13;
-            border: 1px solid rgba(24, 201, 139, 0.2);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
             border-radius: 10px;
             padding: 14px;
             display: flex;
@@ -214,26 +214,26 @@
         gap: 12px;
         padding: 24px;
         text-align: center;
-        color: rgba(255, 255, 255, 0.7);
+        color: rgba(var(--palette-white-rgb), 0.7);
 
         .analysisSpinner {
             width: 32px;
             height: 32px;
-            border: 3px solid rgba(24, 201, 139, 0.2);
-            border-top-color: #18C98B;
+            border: 3px solid rgba(var(--palette-emerald-rgb), 0.2);
+            border-top-color: var(--brand-primary);
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
         }
 
         .analysisErrorText {
-            color: #F87171;
+            color: var(--palette-red-400);
             font-size: 14px;
         }
 
         .analysisRetryBtn {
-            background: rgba(24, 201, 139, 0.15);
-            border: 1px solid rgba(24, 201, 139, 0.4);
-            color: #18C98B;
+            background: rgba(var(--palette-emerald-rgb), 0.15);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+            color: var(--brand-primary);
             border-radius: 6px;
             padding: 6px 14px;
             font-size: 12px;
@@ -241,7 +241,7 @@
             cursor: pointer;
 
             &:hover {
-                background: rgba(24, 201, 139, 0.25);
+                background: rgba(var(--palette-emerald-rgb), 0.25);
             }
         }
     }
@@ -250,7 +250,7 @@
         display: flex;
         flex-direction: column;
         border-radius: 10px;
-        border: 1px solid rgba(24, 201, 139, 0.25);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
         background: #0D0E13;
         margin: 0 0 10px 0;
 
@@ -265,7 +265,7 @@
             transition: background 0.2s ease;
 
             span {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-size: 13px;
                 font-weight: 700;
                 letter-spacing: 0.5px;
@@ -273,7 +273,7 @@
             }
 
             svg {
-                color: #18C98B;
+                color: var(--brand-primary);
             }
 
             &:hover {
@@ -296,7 +296,7 @@
         align-items: center;
         justify-content: space-between;
         padding-bottom: 8px;
-        border-bottom: 1px solid rgba(24, 201, 139, 0.2);
+        border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
 
         .scoreTextGroup {
             display: flex;
@@ -311,7 +311,7 @@
 
                 .scoreDivider {
                     font-size: 14px;
-                    color: rgba(255, 255, 255, 0.5);
+                    color: rgba(var(--palette-white-rgb), 0.5);
                     font-weight: 600;
                     margin-left: 2px;
                 }
@@ -333,12 +333,12 @@
             .confLabel {
                 font-size: 10px;
                 font-weight: 700;
-                color: rgba(255, 255, 255, 0.5);
+                color: rgba(var(--palette-white-rgb), 0.5);
                 letter-spacing: 0.5px;
             }
 
             .confValue {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-size: 15px;
                 font-weight: 700;
             }
@@ -369,7 +369,7 @@
         transition: background 0.15s ease;
 
         &:hover {
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(var(--palette-white-rgb), 0.04);
         }
 
         .progressBarLabelGroup {
@@ -377,19 +377,19 @@
             align-items: center;
             gap: 6px;
             min-width: 85px;
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(var(--palette-white-rgb), 0.85);
             font-size: 12px;
             font-weight: 600;
 
             svg {
-                color: #18C98B;
+                color: var(--brand-primary);
             }
         }
 
         .progressOuterTrack {
             flex: 1;
             height: 6px;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(var(--palette-white-rgb), 0.08);
             border-radius: 3px;
             overflow: hidden;
 
@@ -410,18 +410,18 @@
             .progressScoreText {
                 font-size: 12px;
                 font-weight: 700;
-                color: #FFFFFF;
+                color: var(--text-on-dark);
             }
 
             .subChevron {
-                color: rgba(255, 255, 255, 0.5);
+                color: rgba(var(--palette-white-rgb), 0.5);
             }
         }
     }
 
     .progressSubDetailsCollapse {
         background: #080705;
-        border: 1px solid rgba(24, 201, 139, 0.2);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
         border-radius: 8px;
         padding: 8px 10px;
     }
@@ -437,18 +437,18 @@
             justify-content: space-between;
             font-size: 12px;
             padding: 3px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.04);
 
             &:last-child {
                 border-bottom: none;
             }
 
             .metricName {
-                color: rgba(255, 255, 255, 0.6);
+                color: rgba(var(--palette-white-rgb), 0.6);
             }
 
             .metricVal {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-weight: 600;
             }
 
@@ -469,10 +469,10 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(var(--palette-white-rgb), 0.6);
 
             strong {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-weight: 600;
             }
         }
@@ -483,11 +483,11 @@
         align-items: center;
         justify-content: space-between;
         padding-top: 6px;
-        border-top: 1px solid rgba(24, 201, 139, 0.2);
+        border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
         font-size: 12px;
 
         .formulaTitle {
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(var(--palette-white-rgb), 0.5);
             font-weight: 700;
             letter-spacing: 0.5px;
         }
@@ -507,7 +507,7 @@
         align-items: center;
         justify-content: space-between;
         padding-bottom: 12px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
 
         .headerTitleGroup {
             display: flex;
@@ -523,7 +523,7 @@
             }
 
             .headerMainTitle {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-size: 14px;
                 font-weight: 700;
                 letter-spacing: 0.6px;
@@ -535,22 +535,22 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(var(--palette-white-rgb), 0.04);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.08);
             border-radius: 6px;
             padding: 4px 10px;
 
             .confLabel {
                 font-size: 10px;
                 font-weight: 700;
-                color: rgba(255, 255, 255, 0.5);
+                color: rgba(var(--palette-white-rgb), 0.5);
                 letter-spacing: 0.5px;
             }
 
             .confValText {
                 font-size: 13px;
                 font-weight: 700;
-                color: #10B981;
+                color: var(--palette-emerald-500);
             }
         }
     }

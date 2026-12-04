@@ -2,9 +2,9 @@
 
 .scoreCard {
     background:
-        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%),
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.03) 50%, transparent 80%),
         #121514;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 20px;
     padding: 18px 20px;
     box-sizing: border-box;
@@ -48,7 +48,7 @@
 }
 
 .ringTrack {
-    stroke: rgba(255, 255, 255, 0.06);
+    stroke: rgba(var(--palette-white-rgb), 0.06);
 }
 
 /* Center Score Text */
@@ -68,7 +68,7 @@
 .centerScoreVal {
     font-size: 36px;
     font-weight: 900;
-    color: #18C98B;
+    color: var(--brand-primary);
     line-height: 1;
     letter-spacing: -0.02em;
 }
@@ -76,7 +76,7 @@
 .centerScoreLabel {
     font-size: 10px;
     font-weight: 700;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     text-transform: uppercase;
     letter-spacing: 0.12em;
     margin-top: 4px;
@@ -118,7 +118,7 @@
 .hoverSubLabel {
     font-size: 11px;
     font-weight: 700;
-    color: #64748b;
+    color: var(--palette-slate-500);
     text-transform: uppercase;
     letter-spacing: 0.1em;
     margin-top: 2px;
@@ -146,7 +146,7 @@
 
     &:hover,
     &.factorItemActive {
-        background: rgba(255, 255, 255, 0.05);
+        background: rgba(var(--palette-white-rgb), 0.05);
         transform: translateX(4px) scale(1.02);
     }
 }
@@ -168,7 +168,7 @@
 .factorName {
     font-size: 14px;
     font-weight: 700;
-    color: #f1f5f9;
+    color: var(--palette-slate-100);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -184,7 +184,7 @@
 .factorPts {
     font-size: 13px;
     font-weight: 600;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
 }
 
 .factorPctBadge {
@@ -192,44 +192,44 @@
     font-weight: 700;
     padding: 3px 8px;
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(var(--palette-white-rgb), 0.06);
 }
 
 /* Light Theme Overrides */
 :global(html.light),
 :global([data-theme='light']) {
     .scoreCard {
-        background: #ffffff;
-        border-color: #e2e8f0;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
+        box-shadow: 0 2px 10px rgba(var(--palette-black-rgb), 0.04);
     }
 
     .ringTrack {
-        stroke: rgba(0, 0, 0, 0.06);
+        stroke: rgba(var(--palette-black-rgb), 0.06);
     }
 
     .centerScoreLabel {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .factorName {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .factorPts {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .factorItem:hover,
     .factorItem.factorItemActive {
-        background: #f1f5f9;
+        background: var(--palette-slate-100);
     }
 
     .hoverSubLabel {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .factorPctBadge {
-        background: rgba(0, 0, 0, 0.05);
+        background: rgba(var(--palette-black-rgb), 0.05);
     }
 }

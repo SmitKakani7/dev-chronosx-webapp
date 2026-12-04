@@ -5,11 +5,11 @@
 /* Tab Content Panels (Security, Activity, Credit History) */
 .tabContentPanel,
 .tabCardContainer {
-    background: #040605;
+    background: var(--bg-page-dark);
     border: 1px solid $border;
     border-radius: 8px;
     padding: 22px 24px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.6), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.05);
     width: 100%;
     box-sizing: border-box;
 
@@ -27,7 +27,7 @@
         margin-bottom: 18px;
 
         h3 {
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-size: 17px;
             font-weight: 700;
             font-family: "Euclid-Bold", sans-serif;
@@ -39,12 +39,12 @@
 
             [data-theme='light'] &,
             :global(html.light) & {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
         }
 
         p {
-            color: rgba(255, 255, 255, 0.55);
+            color: rgba(var(--palette-white-rgb), 0.55);
             font-size: 13px;
             margin: 0;
 
@@ -54,7 +54,7 @@
 
             [data-theme='light'] &,
             :global(html.light) & {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
     }
@@ -63,13 +63,13 @@
 /* Tab Content Panel (wrapper for Security / Activity / Payment History tabs) */
 .tabContentPanel {
     background:
-        radial-gradient(ellipse 40% 70% at 100% 0%, rgba(24, 201, 139, 0.18) 0%, rgba(16, 185, 129, 0.05) 50%, transparent 80%),
+        radial-gradient(ellipse 40% 70% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 80%),
         radial-gradient(ellipse 40% 70% at 0% 100%, rgba(0, 242, 254, 0.1) 0%, transparent 75%),
         #121514;
-    border: 1px solid rgba(24, 201, 139, 0.22);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 8px;
     padding: 20px 22px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.6), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.05);
     height: auto;
     min-height: 0;
     max-height: none;
@@ -82,10 +82,10 @@
     .panelHeaderRow {
         margin-bottom: 18px;
         padding-bottom: 14px;
-        border-bottom: 1px solid rgba(24, 201, 139, 0.15);
+        border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
 
         h3 {
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-size: 17px;
             font-weight: 700;
             font-family: "Euclid-Bold", sans-serif;
@@ -93,19 +93,19 @@
 
             [data-theme='light'] &,
             :global(html.light) & {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
         }
 
         p,
         .panelSubtitle {
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(var(--palette-white-rgb), 0.5);
             font-size: 13px;
             margin: 0;
 
             [data-theme='light'] &,
             :global(html.light) & {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
     }
@@ -120,7 +120,7 @@
 /* Security Banner Card */
 .securityBannerCard {
     background: rgba(13, 14, 19, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.06);
     border-radius: 8px;
     padding: 20px 22px;
     display: flex;
@@ -130,7 +130,7 @@
     transition: border-color 0.2s ease;
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.3);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
     }
 
     @include respond-to('sm') {
@@ -149,8 +149,8 @@
             width: 44px;
             height: 44px;
             border-radius: 10px;
-            background: rgba(24, 201, 139, 0.1);
-            border: 1px solid rgba(24, 201, 139, 0.3);
+            background: rgba(var(--palette-emerald-rgb), 0.1);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -163,7 +163,7 @@
             gap: 4px;
 
             h4 {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-size: 15px;
                 font-weight: 700;
                 font-family: "Euclid-Bold", sans-serif;
@@ -171,7 +171,7 @@
             }
 
             p {
-                color: rgba(255, 255, 255, 0.55);
+                color: rgba(var(--palette-white-rgb), 0.55);
                 font-size: 13px;
                 margin: 0;
                 line-height: 1.4;
@@ -180,9 +180,9 @@
     }
 
     .bannerActionBtn {
-        background: rgba(24, 201, 139, 0.12);
-        border: 1px solid rgba(24, 201, 139, 0.4);
-        color: #18C98B;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+        color: var(--brand-primary);
         border-radius: 10px;
         padding: 10px 20px;
         font-size: 13px;
@@ -193,10 +193,10 @@
         transition: all 0.2s ease;
 
         &:hover {
-            background: #18C98B;
-            color: #040605;
-            border-color: #18C98B;
-            box-shadow: 0 0 14px rgba(24, 201, 139, 0.35);
+            background: var(--brand-primary);
+            color: var(--button-primary-text);
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.35);
         }
     }
 }
@@ -213,7 +213,7 @@
     align-items: flex-start;
     gap: 16px;
     padding: 16px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
     position: relative;
 
     &:last-child {
@@ -224,9 +224,9 @@
         width: 10px;
         height: 10px;
         border-radius: 50%;
-        background: #18C98B;
-        border: 2px solid rgba(24, 201, 139, 0.3);
-        box-shadow: 0 0 8px rgba(24, 201, 139, 0.4);
+        background: var(--brand-primary);
+        border: 2px solid rgba(var(--palette-emerald-rgb), 0.3);
+        box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.4);
         flex-shrink: 0;
         margin-top: 5px;
     }
@@ -251,14 +251,14 @@
             }
 
             .timelineTitle {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-size: 14px;
                 font-weight: 600;
                 font-family: "Euclid-SemiBold", sans-serif;
             }
 
             .timelineTime {
-                color: rgba(255, 255, 255, 0.45);
+                color: rgba(var(--palette-white-rgb), 0.45);
                 font-size: 12px;
                 font-weight: 500;
                 white-space: nowrap;
@@ -270,17 +270,17 @@
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(var(--palette-white-rgb), 0.5);
             font-size: 13px;
 
             .ipBadge {
-                background: rgba(255, 255, 255, 0.05);
-                border: 1px solid rgba(255, 255, 255, 0.1);
+                background: rgba(var(--palette-white-rgb), 0.05);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.1);
                 border-radius: 5px;
                 padding: 1px 7px;
                 font-size: 11px;
                 font-family: monospace, sans-serif;
-                color: rgba(255, 255, 255, 0.6);
+                color: rgba(var(--palette-white-rgb), 0.6);
             }
         }
     }
@@ -296,7 +296,7 @@
     text-align: center;
 
     p {
-        color: rgba(255, 255, 255, 0.4);
+        color: rgba(var(--palette-white-rgb), 0.4);
         font-size: 13px;
         margin: 0;
     }
@@ -319,14 +319,14 @@
     justify-content: space-between;
 
     h4 {
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         font-size: 14px;
         font-weight: 600;
         margin: 0 0 2px;
     }
 
     span {
-        color: rgba(255, 255, 255, 0.5);
+        color: rgba(var(--palette-white-rgb), 0.5);
         font-size: 12px;
     }
 }
@@ -353,7 +353,7 @@
 
 .activityItemRow {
     background: rgba(13, 14, 19, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.07);
     border-radius: 12px;
     padding: 16px 20px;
     display: flex;
@@ -363,18 +363,18 @@
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.3);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
         background: rgba(18, 19, 26, 0.95);
         transform: translateY(-1px);
     }
 
     &.activeActivityRow {
-        border-color: rgba(24, 201, 139, 0.3);
-        background: rgba(24, 201, 139, 0.04);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
+        background: rgba(var(--palette-emerald-rgb), 0.04);
 
         &:hover {
-            border-color: rgba(24, 201, 139, 0.5);
-            background: rgba(24, 201, 139, 0.08);
+            border-color: rgba(var(--palette-emerald-rgb), 0.5);
+            background: rgba(var(--palette-emerald-rgb), 0.08);
         }
     }
 
@@ -401,20 +401,20 @@
             width: 42px;
             height: 42px;
             border-radius: 10px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(var(--palette-white-rgb), 0.03);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.08);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(var(--palette-white-rgb), 0.5);
             flex-shrink: 0;
             transition: all 0.2s ease;
 
             &.activeActivityIconBox {
-                background: rgba(24, 201, 139, 0.12);
-                border-color: rgba(24, 201, 139, 0.35);
-                color: #18C98B;
-                box-shadow: 0 0 12px rgba(24, 201, 139, 0.2);
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                color: var(--brand-primary);
+                box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.2);
             }
 
             svg {
@@ -435,7 +435,7 @@
                 flex-wrap: wrap;
 
                 .activityDateText {
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                     font-size: 14px;
                     font-weight: 600;
                     font-family: "Euclid-SemiBold", sans-serif;
@@ -443,14 +443,14 @@
                 }
 
                 .dateDotSeparator {
-                    color: rgba(255, 255, 255, 0.3);
+                    color: rgba(var(--palette-white-rgb), 0.3);
                     font-size: 10px;
                     line-height: 1;
                     user-select: none;
                 }
 
                 .activityTimeText {
-                    color: rgba(255, 255, 255, 0.5);
+                    color: rgba(var(--palette-white-rgb), 0.5);
                     font-size: 13px;
                     font-family: monospace, sans-serif;
                     font-weight: 500;
@@ -458,7 +458,7 @@
             }
 
             .activityDescText {
-                color: rgba(255, 255, 255, 0.65);
+                color: rgba(var(--palette-white-rgb), 0.65);
                 font-size: 13px;
                 line-height: 1.4;
             }
@@ -476,9 +476,9 @@
             gap: 7px;
             padding: 5px 14px;
             border-radius: 9999px;
-            background: rgba(24, 201, 139, 0.12);
-            border: 1px solid rgba(24, 201, 139, 0.35);
-            color: #18C98B;
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--brand-primary);
             font-size: 12px;
             font-weight: 600;
             letter-spacing: 0.2px;
@@ -488,8 +488,8 @@
                 width: 6px;
                 height: 6px;
                 border-radius: 50%;
-                background: #18C98B;
-                box-shadow: 0 0 8px #18C98B;
+                background: var(--brand-primary);
+                box-shadow: 0 0 8px var(--brand-primary);
                 animation: activePulse 2s infinite ease-in-out;
             }
         }
@@ -499,9 +499,9 @@
             align-items: center;
             padding: 5px 12px;
             border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: rgba(255, 255, 255, 0.45);
+            background: rgba(var(--palette-white-rgb), 0.04);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+            color: rgba(var(--palette-white-rgb), 0.45);
             font-size: 12px;
             font-weight: 500;
             white-space: nowrap;
@@ -520,13 +520,13 @@
         align-items: flex-start;
         gap: 14px;
         background: rgba(13, 14, 19, 0.6);
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.06);
         border-radius: 12px;
         padding: 14px 16px;
         transition: all 0.2s ease;
 
         &:hover {
-            border-color: rgba(24, 201, 139, 0.35);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
             background: rgba(18, 19, 26, 0.95);
         }
 
@@ -534,8 +534,8 @@
             width: 10px;
             height: 10px;
             border-radius: 50%;
-            background: #18C98B;
-            box-shadow: 0 0 8px #18C98B;
+            background: var(--brand-primary);
+            box-shadow: 0 0 8px var(--brand-primary);
             margin-top: 6px;
             flex-shrink: 0;
         }
@@ -555,14 +555,14 @@
                 flex-wrap: wrap;
 
                 .timelineTitle {
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                     font-size: 14px;
                     font-weight: 700;
                     font-family: "Euclid-SemiBold", sans-serif;
                 }
 
                 .timelineTime {
-                    color: rgba(255, 255, 255, 0.5);
+                    color: rgba(var(--palette-white-rgb), 0.5);
                     font-size: 12px;
                 }
             }
@@ -571,14 +571,14 @@
                 display: flex;
                 align-items: center;
                 gap: 8px;
-                color: rgba(255, 255, 255, 0.6);
+                color: rgba(var(--palette-white-rgb), 0.6);
                 font-size: 13px;
                 flex-wrap: wrap;
 
                 .ipBadge {
-                    background: rgba(24, 201, 139, 0.12);
-                    border: 1px solid rgba(24, 201, 139, 0.25);
-                    color: #18C98B;
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                    color: var(--brand-primary);
                     padding: 1px 7px;
                     border-radius: 4px;
                     font-size: 11px;
@@ -597,7 +597,7 @@
     justify-content: center;
     padding: 36px 16px;
     gap: 12px;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--palette-white-rgb), 0.45);
     font-size: 14px;
     text-align: center;
-}
+}

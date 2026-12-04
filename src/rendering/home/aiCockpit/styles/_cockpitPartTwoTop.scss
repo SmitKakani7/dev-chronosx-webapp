@@ -10,7 +10,7 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 16px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), inset 0 1px 0 var(--border-subtle);
+    box-shadow: 0 16px 40px rgba(var(--palette-black-rgb), 0.85), inset 0 1px 0 var(--border-subtle);
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -39,45 +39,45 @@
         font-family: monospace, sans-serif;
         font-size: 11px;
         font-weight: 700;
-        color: #64748B;
+        color: var(--palette-slate-500);
         letter-spacing: 0.5px;
         flex-wrap: wrap;
 
         .arrowLeft {
           font-size: 14px;
-          color: #94A3B8;
+          color: var(--palette-slate-400);
         }
 
         .parentName {
-          color: #94A3B8;
+          color: var(--palette-slate-400);
 
           :global(html.light) &,
           :global(html[data-theme='light']) &,
           :global([data-theme='light']) &,
           :global(.light) & {
-            color: #64748B;
+            color: var(--palette-slate-500);
           }
         }
 
         .slash {
-          color: #475569;
+          color: var(--palette-slate-600);
 
           :global(html.light) &,
           :global(html[data-theme='light']) &,
           :global([data-theme='light']) &,
           :global(.light) & {
-            color: #94A3B8;
+            color: var(--palette-slate-400);
           }
         }
 
         .activeAssetTicker {
-          color: var(--cockpit-active-ticker-color, #6EE7B7);
+          color: var(--cockpit-active-ticker-color, var(--palette-emerald-mint));
 
           :global(html.light) &,
           :global(html[data-theme='light']) &,
           :global([data-theme='light']) &,
           :global(.light) & {
-            color: #047857;
+            color: var(--palette-emerald-700);
             font-weight: 800;
           }
         }
@@ -93,13 +93,13 @@
         font-family: monospace, sans-serif;
         font-size: 10.5px;
         font-weight: 700;
-        color: #94A3B8;
+        color: var(--palette-slate-400);
         letter-spacing: 0.6px;
 
         .starSvg {
           width: 12px;
           height: 12px;
-          color: #F59E0B;
+          color: var(--palette-amber-500);
           flex-shrink: 0;
         }
       }
@@ -159,7 +159,7 @@
             flex-wrap: wrap;
 
             .assetTickerText {
-              color: var(--cockpit-ticker-color, #FFFFFF);
+              color: var(--cockpit-ticker-color, var(--text-on-dark));
               font-size: 22px;
               font-weight: 800;
               margin: 0;
@@ -170,7 +170,7 @@
               :global(html[data-theme='light']) &,
               :global([data-theme='light']) &,
               :global(.light) & {
-                color: #0F172A;
+                color: var(--text-on-light);
               }
 
               @include respond-to("sm") {
@@ -181,7 +181,7 @@
               :global(html[data-theme='light']) &,
               :global([data-theme='light']) &,
               :global(.light) & {
-                color: #0F172A;
+                color: var(--text-on-light);
               }
             }
 
@@ -191,7 +191,7 @@
               gap: 5px;
               background: transparent;
               border: none;
-              color: #34D399;
+              color: var(--palette-emerald-300);
               font-family: monospace, sans-serif;
               font-size: 10px;
               font-weight: 800;
@@ -202,30 +202,30 @@
               :global(html[data-theme='light']) &,
               :global([data-theme='light']) &,
               :global(.light) & {
-                color: #047857;
+                color: var(--palette-emerald-700);
               }
 
               .liveGreenBeacon {
                 width: 5px;
                 height: 5px;
                 border-radius: 50%;
-                background: #34D399;
-                box-shadow: 0 0 6px #34D399;
+                background: var(--palette-emerald-300);
+                box-shadow: 0 0 6px var(--palette-emerald-300);
                 animation: pulseDot 1.5s infinite;
 
                 :global(html.light) &,
                 :global(html[data-theme='light']) &,
                 :global([data-theme='light']) &,
                 :global(.light) & {
-                  background: #059669;
-                  box-shadow: 0 0 6px #059669;
+                  background: var(--palette-emerald-600);
+                  box-shadow: 0 0 6px var(--palette-emerald-600);
                 }
               }
             }
           }
 
           .assetSubDetails {
-            color: var(--cockpit-detail-color, #94A3B8);
+            color: var(--cockpit-detail-color, var(--palette-slate-400));
             font-size: 12px;
             margin: 0;
             @include font-normal;
@@ -236,7 +236,7 @@
             :global(html[data-theme='light']) &,
             :global([data-theme='light']) &,
             :global(.light) & {
-              color: #64748B;
+              color: var(--palette-slate-500);
             }
 
             @include respond-to("sm") {
@@ -247,7 +247,7 @@
             :global(html[data-theme='light']) &,
             :global([data-theme='light']) &,
             :global(.light) & {
-              color: #475569;
+              color: var(--palette-slate-600);
             }
           }
         }
@@ -277,19 +277,19 @@
         }
 
         &.priceGreen {
-          color: #34D399;
+          color: var(--palette-emerald-300);
         }
 
         &.priceRed {
-          color: #F87171;
+          color: var(--palette-red-400);
         }
 
         &.flashUp {
-          color: #34D399;
+          color: var(--palette-emerald-300);
         }
 
         &.flashDown {
-          color: #F87171;
+          color: var(--palette-red-400);
         }
       }
 
@@ -308,7 +308,7 @@
           font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
           font-size: 14px;
           font-weight: 700;
-          color: #10B981;
+          color: var(--palette-emerald-500);
           display: inline-flex;
           align-items: center;
           gap: 4px;
@@ -324,14 +324,14 @@
           }
 
           &.changeNegative {
-            color: #F43F5E;
+            color: var(--palette-rose-500);
           }
         }
 
         .liveClockET {
           font-family: monospace, sans-serif;
           font-size: 11px;
-          color: #64748B;
+          color: var(--palette-slate-500);
 
           @include respond-to("sm") {
             font-size: 10px;
@@ -346,7 +346,7 @@
       width: 100%;
       min-width: 0;
       gap: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
       padding-bottom: 12px;
       user-select: none;
 
@@ -364,11 +364,11 @@
       }
 
       .tabLink {
-        background: rgba(255, 255, 255, 0.025);
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(var(--palette-white-rgb), 0.025);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.06);
         border-radius: 10px;
         padding: 8px 10px;
-        color: #94A3B8;
+        color: var(--palette-slate-400);
         font-size: 13px;
         font-weight: 700;
         display: flex;
@@ -390,31 +390,31 @@
         }
 
         svg {
-          color: #64748B;
+          color: var(--palette-slate-500);
           flex-shrink: 0;
           transition: all 0.25s ease;
         }
 
         span {
-          color: #CBD5E1;
+          color: var(--palette-slate-300);
           letter-spacing: 0.2px;
           white-space: nowrap;
           transition: color 0.25s ease;
         }
 
         &:hover {
-          background: rgba(24, 201, 139, 0.12);
-          border-color: rgba(24, 201, 139, 0.35);
-          box-shadow: 0 0 16px rgba(24, 201, 139, 0.22), inset 0 1px 0 rgba(24, 201, 139, 0.25);
+          background: rgba(var(--palette-emerald-rgb), 0.12);
+          border-color: rgba(var(--palette-emerald-rgb), 0.35);
+          box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.22), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.25);
           transform: translateY(-1px);
 
           svg {
-            color: #6EE7B7;
+            color: var(--palette-emerald-mint);
             transform: scale(1.1);
           }
 
           span {
-            color: #6EE7B7;
+            color: var(--palette-emerald-mint);
           }
         }
 

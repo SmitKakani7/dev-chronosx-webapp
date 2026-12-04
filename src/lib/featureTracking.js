@@ -1,6 +1,6 @@
 'use client';
 
-import { getAuthHeaders, API_BASE_URL } from '@/lib/api';
+import { apiRequest, getAuthHeaders } from '@/lib/api';
 
 export const FEATURE_ROUTE_MAP = {
     // Primary app routes
@@ -29,7 +29,9 @@ export const FEATURE_ROUTE_MAP = {
 
 export function resolveFeatureFromPath(pathname) {
     if (!pathname) return null;
-    const clean = pathname.split('?')[0].replace(/\/+$/, '') || '/';
+    let clean = pathname.split('?')[0].replace(/\/+$/, '') || '/';
+    // Strip leading locale prefix (e.g., /en/bot-builder -> /bot-builder)
+    clean = clean.replace(/^\/(en|es|ar|ary|fil|id|ru|vi|zh|ma|ph)(?=\/|$)/, '') || '/';
     if (FEATURE_ROUTE_MAP[clean]) return FEATURE_ROUTE_MAP[clean];
 
     for (const [prefix, feature] of Object.entries(FEATURE_ROUTE_MAP)) {
@@ -46,7 +48,13 @@ export async function trackFeatureVisit(featureName, action = 'visit') {
         const headers = getAuthHeaders();
         if (!headers?.Authorization) return;
 
-        await fetch(`${API_BASE_URL}/api/v1/user/features/visit`, {
+        if (action === 'use') {
+            const usedKey = `cx_used_feature_${featureName}`;
+            if (sessionStorage.getItem(usedKey) === '1') return;
+            sessionStorage.setItem(usedKey, '1');
+        }
+
+        await apiRequest('/user/features/visit', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
