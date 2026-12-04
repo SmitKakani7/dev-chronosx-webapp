@@ -732,7 +732,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                         <TradingViewChartPane
                             ref={chartPaneRef}
                             symbol={selectedPair}
-                            timeframe={selectedTimeframe}
+                            timeframe={selectedTimeframe || '15m'}
                             onTimeframeChange={setSelectedTimeframe}
                             onSymbolChange={(newSymbol) => {
                                 if (!newSymbol || isMarketOverviewOrNoPair(newSymbol)) {
