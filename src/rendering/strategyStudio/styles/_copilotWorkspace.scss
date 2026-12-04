@@ -432,9 +432,9 @@
 .postBacktestActionsBar {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     width: 100%;
-    padding: 6px 0;
+    padding: 2px 0;
 }
 
 .postBacktestModifyBtn {
@@ -442,13 +442,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 12px 20px;
+    gap: 6px;
+    padding: 8px 14px;
     background: rgba(24, 201, 139, 0.12);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    border-radius: 12px;
+    border-radius: 10px;
     color: #18c98b;
-    font-size: 13.5px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -477,13 +477,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 12px 20px;
+    gap: 6px;
+    padding: 8px 14px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
+    border-radius: 10px;
     color: #f1f5f9;
-    font-size: 13.5px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;

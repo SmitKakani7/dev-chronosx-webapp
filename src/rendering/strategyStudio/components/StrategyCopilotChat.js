@@ -397,13 +397,23 @@ export default function StrategyCopilotChat({
     };
 
     const isInitialStartingView = messages.length === 0;
+    const isCompletedOrPostBacktest = Boolean(
+        isStrategyComplete ||
+        Boolean(resp?.json_fulfilled) ||
+        Boolean(latestAiMessage?.json_fulfilled) ||
+        Boolean(latestAiMessage?.ready_for_backtest) ||
+        Boolean(result) ||
+        Boolean(hasBacktestRun)
+    );
     const canUseBackendPlaceholder = Boolean(
         inputState?.placeholder &&
         (language === 'en' || latestAiMessage?.language_code === language || (latestAiMessage?.language_code && latestAiMessage.language_code !== 'en'))
     );
     const placeholderText = canUseBackendPlaceholder
         ? inputState.placeholder
-        : t('strategyStudio.inputPlaceholder', 'What would you like to explore?');
+        : isCompletedOrPostBacktest
+            ? t('strategyStudio.postCompletePlaceholder', 'Update your strategy (e.g. SL 800 pts, add ADX filter, switch to 15min) or ask a question...')
+            : t('strategyStudio.inputPlaceholder', 'What would you like to explore?');
     const summary = resp?.strategy_summary;
     const isReady = resp?.stage === 'review';
 
@@ -721,9 +731,9 @@ export default function StrategyCopilotChat({
 
                     </div>
 
-                    {/* ── BOTTOM DOCKED COMPOSER BAR WITH INTERACTIVE QUESTION WIZARD ── */}
+                    {/* ── BOTTOM DOCKED COMPOSER BAR WITH INTERACTIVE QUESTION WIZARD & CONTINUOUS EDIT CHAT ── */}
                     <div className={styles.bottomChatInputBar}>
-                        {(isStrategyComplete || Boolean(resp?.json_fulfilled) || Boolean(latestAiMessage?.json_fulfilled) || Boolean(latestAiMessage?.ready_for_backtest) || Boolean(result) || Boolean(hasBacktestRun)) ? (
+                        {isCompletedOrPostBacktest ? (
                             <div className={styles.postBacktestActionsBar}>
                                 <button
                                     type="button"
@@ -782,24 +792,24 @@ export default function StrategyCopilotChat({
                                         loading={busy}
                                     />
                                 )}
-                                <StudioComposerCard
-                                    isExploreMode={false}
-                                    input={inputValue}
-                                    setInput={setInputValue}
-                                    placeholder={placeholderText}
-                                    onSend={handleSend}
-                                    loading={busy}
-                                    onNewChat={onNewChat}
-                                    typedSuggestions={typedSuggestions}
-                                    showTypedSuggestions={showTypedSuggestions}
-                                    activeSuggestionIndex={activeSuggestionIndex}
-                                    setActiveSuggestionIndex={setActiveSuggestionIndex}
-                                    onKeyDown={handleKeyDown}
-                                    t={t}
-                                    chatLanguageCode={latestAiMessage?.language_code}
-                                />
                             </>
                         )}
+                        <StudioComposerCard
+                            isExploreMode={false}
+                            input={inputValue}
+                            setInput={setInputValue}
+                            placeholder={placeholderText}
+                            onSend={handleSend}
+                            loading={busy}
+                            onNewChat={onNewChat}
+                            typedSuggestions={typedSuggestions}
+                            showTypedSuggestions={showTypedSuggestions}
+                            activeSuggestionIndex={activeSuggestionIndex}
+                            setActiveSuggestionIndex={setActiveSuggestionIndex}
+                            onKeyDown={handleKeyDown}
+                            t={t}
+                            chatLanguageCode={latestAiMessage?.language_code}
+                        />
                     </div>
                 </div>
             )}
