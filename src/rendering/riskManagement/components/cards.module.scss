@@ -137,11 +137,11 @@
 }
 
 .highlightValue {
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .goodValue {
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .dangerValue {
@@ -171,7 +171,7 @@
 .lotValue {
     font-size: 32px;
     font-weight: 900;
-    color: #18C98B;
+    color: var(--color-primary);
     letter-spacing: -0.02em;
     line-height: 1.1;
     margin-top: 2px;
@@ -204,7 +204,7 @@
 .rrValue {
     font-size: 16px;
     font-weight: 800;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .rrStatus {
@@ -231,7 +231,7 @@
 .atrValue {
     font-size: 28px;
     font-weight: 800;
-    color: #18C98B;
+    color: var(--color-primary);
     line-height: 1.1;
     margin-top: 2px;
 }

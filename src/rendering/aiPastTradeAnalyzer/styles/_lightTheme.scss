@@ -97,7 +97,7 @@
     }
 
     .heroTagline {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     .heroDesc {
@@ -112,7 +112,7 @@
 
         &:hover {
             background: #F8FAFC;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             color: #047857;
         }
     }
@@ -139,13 +139,13 @@
 
                 &:hover {
                     color: #047857;
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                 }
 
                 &.cockpitTabBtnActive {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                     font-weight: 700;
                     box-shadow: none;
                 }
@@ -256,7 +256,7 @@
             box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 
             &:hover {
-                border-color: #18C98B;
+                border-color: var(--color-primary);
                 box-shadow: 0 10px 30px rgba(24, 201, 139, 0.12);
             }
 
@@ -315,7 +315,7 @@
     }
 
     .stepConnector {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     /* 5. Section 3: WHAT YOU'LL GET & INTERACTIVE LIVE AUDIT RESULT (Screenshot Fix) */
@@ -337,7 +337,7 @@
 
                 &:hover {
                     background: #F8FAFC;
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                     box-shadow: 0 6px 20px rgba(24, 201, 139, 0.12);
                 }
 
@@ -375,15 +375,15 @@
 
                     &:hover {
                         color: #047857;
-                        border-color: #18C98B;
+                        border-color: var(--color-primary);
                         background: #F8FAFC;
                     }
 
                     &.presetBtnActive {
-                        background: #18C98B;
+                        background: var(--color-primary);
                         color: #040605;
                         font-weight: 700;
-                        border-color: #18C98B;
+                        border-color: var(--color-primary);
                         box-shadow: none;
                     }
                 }

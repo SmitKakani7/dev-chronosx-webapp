@@ -1,5 +1,5 @@
 
-$primary: #18C98B;
+$primary: var(--color-primary);
 $primaryDark: #10B981;
 $bgDark: #040605;
 $cardDark: #040D09;
@@ -106,7 +106,7 @@ $danger: #F87171;
             }
 
             .baroValueGold {
-                color: #18C98B;
+                color: var(--color-primary);
                 font-weight: 700;
             }
         }

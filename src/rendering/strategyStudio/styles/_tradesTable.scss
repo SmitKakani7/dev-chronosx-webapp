@@ -68,7 +68,7 @@
 
     &.active {
         background: rgba(24, 201, 139, 0.22);
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
     }
 

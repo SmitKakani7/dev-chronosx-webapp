@@ -134,7 +134,7 @@
     border-radius: 12px;
     background: rgba(24, 201, 139, 0.12);
     border: 1px solid rgba(24, 201, 139, 0.25);
-    color: #18C98B;
+    color: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -317,7 +317,7 @@
     border-radius: 20px;
     background: rgba(24, 201, 139, 0.15);
     border: 1px solid rgba(24, 201, 139, 0.4);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.8px;
@@ -382,7 +382,7 @@
     justify-content: center;
     gap: 6px;
     padding: 8px 16px;
-    background: #18C98B;
+    background: var(--color-primary);
     color: #05140E;
     border: none;
     border-radius: 10px;
@@ -580,12 +580,12 @@
   }
 
   &.green {
-    color: #18C98B;
+    color: var(--color-primary);
 
     .badgeIconCircle {
       background: rgba(24, 201, 139, 0.18);
       border: 1px solid rgba(24, 201, 139, 0.5);
-      color: #18C98B;
+      color: var(--color-primary);
     }
 
     :global(html.light) & {
@@ -646,7 +646,7 @@
     display: inline-flex;
     align-items: center;
     gap: 1px;
-    color: #18C98B;
+    color: var(--color-primary);
 
     svg {
       width: 12px;

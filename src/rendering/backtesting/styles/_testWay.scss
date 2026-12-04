@@ -73,7 +73,7 @@
 
     &:hover {
       background: #FFFFFF;
-      border-color: #18c98b;
+      border-color: var(--color-primary);
       box-shadow: 0 20px 45px rgba(24, 201, 139, 0.2), 0 4px 15px rgba(15, 23, 42, 0.1);
     }
   }
@@ -99,7 +99,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #18c98b;
+  color: var(--color-primary);
   transition: all 0.3s ease;
 
   @media (max-width: 576px) {

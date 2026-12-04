@@ -236,7 +236,7 @@
         transition: border-color 0.15s ease;
 
         &:focus {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
         }
 
         &::placeholder {
@@ -274,7 +274,7 @@
         }
 
         &.activeTab {
-            background: #18C98B;
+            background: var(--color-primary);
             color: #ffffff;
         }
     }
@@ -344,7 +344,7 @@
     }
 
     .tickerCheckmark {
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
         font-size: 14px;
     }
@@ -384,7 +384,7 @@
     }
 
     .doneBtn {
-        background: #18C98B;
+        background: var(--color-primary);
         border: none;
         color: #ffffff;
         padding: 8px 20px;

@@ -84,7 +84,7 @@
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0px 8px 16px rgba(24, 201, 139, 0.45)) drop-shadow(0px 0px 5px #18c98b);
+  filter: drop-shadow(0px 8px 16px rgba(24, 201, 139, 0.45)) drop-shadow(0px 0px 5px var(--color-primary));
 }
 
 /* Animated Entrance Stroke (draws left to right) */
@@ -110,7 +110,7 @@
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 0 10px #18c98b);
+  filter: drop-shadow(0 0 10px var(--color-primary));
   opacity: 0.95;
 }
 
@@ -128,7 +128,7 @@
 
 .pointerPulse {
   fill: none;
-  stroke: #18c98b;
+  stroke: var(--color-primary);
   stroke-width: 2;
   opacity: 0.8;
   animation: pointerPulseAnim 1.8s infinite ease-out;
@@ -147,9 +147,9 @@
 
 .pointerDot {
   fill: #ffffff;
-  stroke: #18c98b;
+  stroke: var(--color-primary);
   stroke-width: 3.5;
-  filter: drop-shadow(0 0 10px #18c98b);
+  filter: drop-shadow(0 0 10px var(--color-primary));
 }
 
 .pointerGlowRing {
@@ -198,7 +198,7 @@
     color: #ffffff;
 
     span {
-      color: #18c98b;
+      color: var(--color-primary);
     }
   }
 }
@@ -217,7 +217,7 @@
   border-radius: 99px;
   background: rgba(24, 201, 139, 0.15);
   border: 1px solid rgba(24, 201, 139, 0.4);
-  color: #18c98b;
+  color: var(--color-primary);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -226,8 +226,8 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #18c98b;
-    box-shadow: 0 0 8px #18c98b;
+    background-color: var(--color-primary);
+    box-shadow: 0 0 8px var(--color-primary);
     animation: blink 1.2s infinite alternate;
   }
 }

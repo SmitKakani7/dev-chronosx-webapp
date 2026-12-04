@@ -1,7 +1,7 @@
 @use '../../scss/main.scss' as *;
 @use '../../scss/breakpoints/breakpoints.scss' as *;
 
-$primary: #18C98B;
+$primary: var(--color-primary);
 $primaryDark: #10B981;
 $bgDark: #040605;
 $cardDark: #040D09;
@@ -301,7 +301,7 @@ $danger: #F87171;
         font-size: 12px;
         font-weight: 700;
         font-family: "Euclid-Bold", sans-serif;
-        color: #18C98B;
+        color: var(--color-primary);
         border-bottom: 1px solid rgba(24, 201, 139, 0.25);
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -393,7 +393,7 @@ $danger: #F87171;
     .paginationButton {
         background: rgba(22, 19, 14, 0.95);
         border: 1px solid rgba(24, 201, 139, 0.4);
-        color: #18C98B;
+        color: var(--color-primary);
         border-radius: 9999px;
         padding: 8px 20px;
         font-size: 13px;
@@ -403,9 +403,9 @@ $danger: #F87171;
         transition: all 0.2s ease;
 
         &:hover:not(:disabled) {
-            background: #18C98B;
+            background: var(--color-primary);
             color: #040605;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 12px rgba(24, 201, 139, 0.3);
         }
 

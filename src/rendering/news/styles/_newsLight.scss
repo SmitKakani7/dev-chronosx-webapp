@@ -49,7 +49,7 @@
 
             &.activeToggle {
                 background: rgba(24, 201, 139, 0.15);
-                border-color: #18C98B;
+                border-color: var(--color-primary);
                 color: #047857;
             }
         }
@@ -75,8 +75,8 @@
             }
 
             &.activeCat {
-                background: #18C98B;
-                border-color: #18C98B;
+                background: var(--color-primary);
+                border-color: var(--color-primary);
                 color: #040605;
             }
         }

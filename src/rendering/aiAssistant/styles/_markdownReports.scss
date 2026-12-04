@@ -86,7 +86,7 @@
 .mdChartTitle {
     font-size: 12px;
     font-weight: 700;
-    color: #18C98B;
+    color: var(--color-primary);
     background: #16130e;
     border-bottom: 1px solid rgba(24, 201, 139, 0.12);
     padding: 8px 12px;
@@ -115,7 +115,7 @@
         font-size: 14.5px;
         font-weight: 700;
         margin: 8px 0 4px;
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     :global(h4),
@@ -145,7 +145,7 @@
             text-justify: inter-word;
 
             &::marker {
-                color: #18C98B;
+                color: var(--color-primary);
             }
         }
     }
@@ -194,7 +194,7 @@
     padding: 6px 12px;
     font-size: 12px;
     font-weight: 600;
-    color: #18C98B;
+    color: var(--color-primary);
     background: #ebf2fc;
     border: 1px solid rgba(24, 201, 139, 0.25);
     border-radius: 6px;
@@ -233,7 +233,7 @@
 .inlineDownloadBtn {
     display: inline-flex;
     align-items: center;
-    background: #18C98B;
+    background: var(--color-primary);
     border: none;
     color: #fff;
     font-size: 13px;
@@ -285,7 +285,7 @@
     font-size: 12px;
     font-weight: 600;
     color: #fff;
-    background: #18C98B;
+    background: var(--color-primary);
     border: none;
     border-radius: 6px;
     cursor: pointer;
@@ -419,14 +419,14 @@
 
     &:hover {
         border-color: rgba(24, 201, 139, 0.4);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 
 .srToggleActive {
     background: #ebf2fc;
     border-color: rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 
@@ -434,7 +434,7 @@
     margin: 0 0 8px;
     font-size: 14px;
     font-weight: 700;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .reportWidgetMissing {
@@ -454,7 +454,7 @@
     .inlineDownloadBtn {
         display: inline-flex;
         align-items: center;
-        background: #18C98B;
+        background: var(--color-primary);
         border: none;
         color: #fff;
         font-size: 13px;
@@ -506,7 +506,7 @@
         font-size: 12px;
         font-weight: 600;
         color: #fff;
-        background: #18C98B;
+        background: var(--color-primary);
         border: none;
         border-radius: 6px;
         cursor: pointer;

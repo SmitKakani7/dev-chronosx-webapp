@@ -118,7 +118,7 @@
                 }
 
                 .goldGradient {
-                    color: #18c98b;
+                    color: var(--color-primary);
                     background: none;
                     -webkit-text-fill-color: initial;
                     display: inline-block;
@@ -154,9 +154,9 @@
                 width: 100%;
 
                 .ctaGoldBtn {
-                    background: #18c98b;
+                    background: var(--color-primary);
                     color: #040605;
-                    border: 1px solid #18c98b;
+                    border: 1px solid var(--color-primary);
                     padding: 15px 36px;
                     border-radius: 9999px;
                     font-size: 14px;
@@ -177,9 +177,9 @@
                     }
 
                     :global(html.light) & {
-                        background: #18C98B;
+                        background: var(--color-primary);
                         color: #040605;
-                        border-color: #18C98B;
+                        border-color: var(--color-primary);
                         box-shadow: 0 2px 10px rgba(24, 201, 139, 0.2);
                     }
 

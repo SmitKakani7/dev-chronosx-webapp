@@ -63,7 +63,7 @@
     .statValue {
         font-size: 1.15rem;
         font-weight: 800;
-        color: #18c98b;
+        color: var(--color-primary);
         margin: 0;
     }
 }
@@ -162,7 +162,7 @@
     align-items: center;
     gap: 5px;
     background: rgba(24, 201, 139, 0.1);
-    color: #18c98b;
+    color: var(--color-primary);
     border: 1px solid rgba(24, 201, 139, 0.3);
     border-radius: 6px;
     padding: 3px 8px;
@@ -180,7 +180,7 @@
     align-items: center;
     gap: 5px;
     background: rgba(24, 201, 139, 0.12);
-    color: #18c98b;
+    color: var(--color-primary);
     border: 1px solid rgba(24, 201, 139, 0.35);
     border-radius: 6px;
     padding: 3px 8px;
@@ -224,7 +224,7 @@
 
     &.statusSuccess {
         background: rgba(24, 201, 139, 0.12);
-        color: #18c98b;
+        color: var(--color-primary);
         border: 1px solid rgba(24, 201, 139, 0.25);
     }
 
@@ -286,8 +286,8 @@
 
     &:hover:not(:disabled):not(.btnDisabled) {
         background: rgba(24, 201, 139, 0.15);
-        border-color: #18c98b;
-        color: #18c98b;
+        border-color: var(--color-primary);
+        color: var(--color-primary);
     }
 
     &:disabled,
@@ -328,7 +328,7 @@
     }
 
     .exploreBtn {
-        background: linear-gradient(135deg, #18c98b 0%, #10b981 100%);
+        background: linear-gradient(135deg, var(--color-primary) 0%, #10b981 100%);
         color: #03130c;
         font-weight: 800;
         font-size: 0.82rem;
@@ -367,7 +367,7 @@
 
         &:hover {
             background: #F1F5F9;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
         }
 
         .statLabel {
@@ -457,7 +457,7 @@
 
         &:hover:not(:disabled):not(.btnDisabled) {
             background: rgba(24, 201, 139, 0.15);
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             color: #047857;
             box-shadow: 0 2px 8px rgba(24, 201, 139, 0.2);
         }

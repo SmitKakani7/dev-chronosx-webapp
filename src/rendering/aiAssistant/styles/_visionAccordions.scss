@@ -30,12 +30,12 @@
     border-radius: 0;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-left: 3px solid #18C98B;
+    border-left: 3px solid var(--color-primary);
 
     :global(html.dark) & {
         background: #111318;
         border-color: rgba(255, 255, 255, 0.1);
-        border-left-color: #18C98B;
+        border-left-color: var(--color-primary);
     }
 }
 
@@ -79,8 +79,8 @@
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 
     &.visionAccordionOpen {
-        border-color: #18C98B;
-        border-left: 3px solid #18C98B;
+        border-color: var(--color-primary);
+        border-left: 3px solid var(--color-primary);
     }
 
     :global(html.dark) & {
@@ -89,8 +89,8 @@
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 
         &.visionAccordionOpen {
-            border-color: #18C98B;
-            border-left: 3px solid #18C98B;
+            border-color: var(--color-primary);
+            border-left: 3px solid var(--color-primary);
         }
     }
 }
@@ -130,11 +130,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--color-primary);
     flex-shrink: 0;
 
     :global(html.dark) & {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 
@@ -164,7 +164,7 @@
     letter-spacing: 0.4px;
     border-radius: 0;
     background: rgba(24, 201, 139, 0.08);
-    color: #18C98B;
+    color: var(--color-primary);
     border: 1px solid rgba(24, 201, 139, 0.25);
 
     &.badgeBullish {
@@ -205,12 +205,12 @@
 
     &.visionChevronOpen {
         transform: rotate(180deg);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     :global(html.dark) & {
         &.visionChevronOpen {
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 }
@@ -294,7 +294,7 @@
     }
 
     :global(html.dark) & {
-        color: #18C98B;
+        color: var(--color-primary);
 
         strong {
             color: #7dd3fc;
@@ -361,12 +361,12 @@
 
 .badgeBlue {
     background: rgba(24, 201, 139, 0.08);
-    color: #18C98B;
+    color: var(--color-primary);
     border-color: rgba(24, 201, 139, 0.25);
 
     :global(html.dark) & {
         background: rgba(24, 201, 139, 0.18);
-        color: #18C98B;
+        color: var(--color-primary);
         border-color: rgba(24, 201, 139, 0.4);
     }
 }

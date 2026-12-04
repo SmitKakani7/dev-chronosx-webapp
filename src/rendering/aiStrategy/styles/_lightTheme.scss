@@ -73,7 +73,7 @@
             &:hover {
                 background: rgba(24, 201, 139, 0.1);
                 color: #047857;
-                border-color: #18C98B;
+                border-color: var(--color-primary);
             }
 
             &.activeCategoryPill {
@@ -83,7 +83,7 @@
                 box-shadow: 0 2px 10px rgba(0, 229, 163, 0.35);
 
                 &:hover {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #041811;
                 }
             }
@@ -124,7 +124,7 @@
             &:hover,
             &.activeCard {
                 background: rgba(24, 201, 139, 0.08);
-                border-color: #18C98B;
+                border-color: var(--color-primary);
             }
 
             .symbolText {
@@ -326,7 +326,7 @@
                 }
 
                 &.activeTf {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
                 }
             }

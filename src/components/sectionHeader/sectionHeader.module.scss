@@ -42,7 +42,7 @@
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     .badgeText {
-      color: #18c98b;
+      color: var(--color-primary);
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 1.8px;
@@ -114,8 +114,8 @@
     }
 
     .title2 {
-      color: #18c98b;
-      background: #18c98b;
+      color: var(--color-primary);
+      background: var(--color-primary);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;

@@ -226,8 +226,8 @@
             }
 
             .cardArrow {
-                background: #18C98B;
-                border-color: #18C98B;
+                background: var(--color-primary);
+                border-color: var(--color-primary);
                 color: #000000;
                 transform: translateX(3px);
             }
@@ -664,7 +664,7 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.16);
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         color: #FFFFFF;
         transform: translateY(-1.5px);
         box-shadow: 0 4px 14px rgba(24, 201, 139, 0.3);
@@ -673,7 +673,7 @@
 
 /* Active Highlight on Action Cards when toggled */
 .welcomeActionCardActive {
-    border-color: #18C98B;
+    border-color: var(--color-primary);
     background: linear-gradient(145deg, rgba(24, 201, 139, 0.15) 0%, rgba(13, 20, 16, 0.95) 100%);
     box-shadow: 0 0 16px rgba(24, 201, 139, 0.35), inset 0 0 10px rgba(24, 201, 139, 0.1);
 }

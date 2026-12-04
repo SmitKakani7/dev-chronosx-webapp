@@ -222,7 +222,7 @@
 
     :global(html.dark) &,
     :global([data-theme='dark']) & {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 

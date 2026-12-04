@@ -163,7 +163,7 @@
         }
 
         .aiEngineText {
-            color: #18C98B;
+            color: var(--color-primary);
             font-weight: 700;
         }
     }
@@ -173,6 +173,6 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 800;
 }

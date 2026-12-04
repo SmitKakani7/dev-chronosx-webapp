@@ -80,7 +80,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .featureNum {
@@ -135,6 +135,6 @@
     .statVal {
         font-size: 13px;
         font-weight: 800;
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }

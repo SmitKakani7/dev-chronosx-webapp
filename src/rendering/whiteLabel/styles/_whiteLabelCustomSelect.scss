@@ -41,7 +41,7 @@
     }
 
     &.selectBtnOpen {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.4), 0 0 14px rgba(24, 201, 139, 0.15);
     }
 
@@ -59,7 +59,7 @@
         }
 
         &.selectBtnOpen {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.35);
         }
     }
@@ -104,7 +104,7 @@
 
     &.chevronOpen {
         transform: rotate(180deg);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     :global(html.light) &,
@@ -192,17 +192,17 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.12);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     &.optionSelected {
         background: rgba(24, 201, 139, 0.18);
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
     }
 
     .optionCheckIcon {
-        color: #18C98B;
+        color: var(--color-primary);
         flex-shrink: 0;
     }
 

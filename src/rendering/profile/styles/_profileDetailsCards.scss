@@ -94,7 +94,7 @@
         .editProfileBtn {
             background: rgba(24, 201, 139, 0.12);
             border: 1px solid rgba(24, 201, 139, 0.4);
-            color: #18C98B;
+            color: var(--color-primary);
             border-radius: 8px;
             padding: 8px 18px;
             font-size: 13px;
@@ -105,9 +105,9 @@
             flex-shrink: 0;
 
             &:hover {
-                background: #18C98B;
+                background: var(--color-primary);
                 color: #040605;
-                border-color: #18C98B;
+                border-color: var(--color-primary);
                 box-shadow: 0 0 12px rgba(24, 201, 139, 0.3);
             }
 
@@ -118,7 +118,7 @@
                 color: #047857;
 
                 &:hover {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
                 }
             }
@@ -146,7 +146,7 @@
             width: 76px;
             height: 76px;
             border-radius: 50%;
-            border: 2px solid #18C98B;
+            border: 2px solid var(--color-primary);
             background: #0D0E13;
             display: flex;
             align-items: center;
@@ -156,7 +156,7 @@
             .avatarInitialsText {
                 font-size: 26px;
                 font-weight: 700;
-                color: #18C98B;
+                color: var(--color-primary);
                 font-family: "Euclid-Bold", sans-serif;
                 letter-spacing: 1px;
                 text-transform: uppercase;
@@ -166,7 +166,7 @@
             [data-theme='light'] &,
             :global(html.light) & {
                 background: #F8FAFC;
-                border-color: #18C98B;
+                border-color: var(--color-primary);
                 box-shadow: 0 4px 16px rgba(24, 201, 139, 0.2);
 
                 .avatarInitialsText {

@@ -92,7 +92,7 @@
             border-radius: 999px;
             background: linear-gradient(135deg, rgba(24, 201, 139, 0.12) 0%, rgba(0, 242, 254, 0.08) 100%);
             border: 1px solid rgba(24, 201, 139, 0.35);
-            color: #18C98B;
+            color: var(--color-primary);
             font-size: 14px;
             font-weight: 600;
             text-decoration: none;
@@ -101,7 +101,7 @@
             user-select: none;
 
             svg {
-                stroke: #18C98B;
+                stroke: var(--color-primary);
                 transition: transform 0.2s ease;
             }
 

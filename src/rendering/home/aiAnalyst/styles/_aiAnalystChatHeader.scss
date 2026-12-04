@@ -104,7 +104,7 @@
     .numBadge {
       @include font-bold;
       font-size: 25px;
-      color: #18c98b;
+      color: var(--color-primary);
       background: transparent;
       border: none;
       box-shadow: none;

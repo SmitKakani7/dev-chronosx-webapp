@@ -1,4 +1,4 @@
-$primary: #18C98B;
+$primary: var(--color-primary);
 $primaryDark: #10B981;
 $bgDark: #040605;
 $cardDark: #0C0E0D;
@@ -23,7 +23,7 @@ $danger: #F87171;
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+        background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
         border: none;
         border-radius: 9999px;
         padding: 9px 20px;
@@ -38,7 +38,7 @@ $danger: #F87171;
         &:hover {
             transform: translateY(-1px);
             box-shadow: 0 6px 24px rgba(24, 201, 139, 0.5);
-            background: linear-gradient(135deg, #22e6a1 0%, #18C98B 100%);
+            background: linear-gradient(135deg, #22e6a1 0%, var(--color-primary) 100%);
         }
     }
 
@@ -83,7 +83,7 @@ $danger: #F87171;
                 .kpiBadge {
                     background: rgba(24, 201, 139, 0.12);
                     border: none;
-                    color: #18C98B;
+                    color: var(--color-primary);
                     padding: 3px 8px;
                     border-radius: 99px;
                     font-size: 10px;
@@ -92,7 +92,7 @@ $danger: #F87171;
                 .readyBadge {
                     background: rgba(24, 201, 139, 0.16);
                     border: none;
-                    color: #18C98B;
+                    color: var(--color-primary);
                     padding: 3px 8px;
                     border-radius: 99px;
                     font-size: 10px;
@@ -122,7 +122,7 @@ $danger: #F87171;
                 }
             }
             .kpiValueEmerald {
-                color: #18C98B;
+                color: var(--color-primary);
                 font-size: 26px;
                 font-weight: 700;
                 font-family: "Euclid-Bold", sans-serif;
@@ -208,11 +208,11 @@ $danger: #F87171;
                 &.tabActive {
                     background: rgba(24, 201, 139, 0.12);
                     border: none;
-                    color: #18C98B;
+                    color: var(--color-primary);
                     font-weight: 700;
 
                     .countBadge {
-                        background: #18C98B;
+                        background: var(--color-primary);
                         color: #040300;
                         border: none;
                     }
@@ -265,7 +265,7 @@ $danger: #F87171;
                     .rateBigValue {
                         font-size: 32px;
                         font-weight: 800;
-                        color: #18C98B;
+                        color: var(--color-primary);
                         font-family: "Euclid-Bold", sans-serif;
                         line-height: 1;
                     }
@@ -276,7 +276,7 @@ $danger: #F87171;
                     gap: 6px;
                     background: rgba(24, 201, 139, 0.1);
                     border: 1px solid rgba(24, 201, 139, 0.3);
-                    color: #18C98B;
+                    color: var(--color-primary);
                     padding: 6px 14px;
                     border-radius: 9999px;
                     font-size: 12px;
@@ -318,7 +318,7 @@ $danger: #F87171;
 
                     .progressBarFill {
                         height: 100%;
-                        background: linear-gradient(90deg, #F59E0B 0%, #18C98B 100%);
+                        background: linear-gradient(90deg, #F59E0B 0%, var(--color-primary) 100%);
                         border-radius: 9999px;
                         box-shadow: 0 0 8px rgba(24, 201, 139, 0.4);
                         transition: width 0.4s ease;
@@ -386,7 +386,7 @@ $danger: #F87171;
                                     background: rgba(24, 201, 139, 0.08);
 
                                     td {
-                                        color: #18C98B;
+                                        color: var(--color-primary);
                                     }
                                 }
 
@@ -395,12 +395,12 @@ $danger: #F87171;
                                     color: rgba(255, 255, 255, 0.75);
 
                                     strong {
-                                        color: #18C98B;
+                                        color: var(--color-primary);
                                     }
                                     .currentSlabBadge {
                                         background: rgba(24, 201, 139, 0.2);
                                         border: 1px solid rgba(24, 201, 139, 0.4);
-                                        color: #18C98B;
+                                        color: var(--color-primary);
                                         padding: 2px 8px;
                                         border-radius: 9999px;
                                         font-size: 10.5px;
@@ -452,7 +452,7 @@ $danger: #F87171;
                     gap: 6px;
 
                     strong {
-                        color: #18C98B;
+                        color: var(--color-primary);
                         font-size: 13px;
                     }
 
@@ -524,7 +524,7 @@ $danger: #F87171;
                     display: inline-flex;
                     align-items: center;
                     gap: 6px;
-                    background: #18C98B;
+                    background: var(--color-primary);
                     border: none;
                     color: #040605;
                     padding: 8px 16px;
@@ -568,7 +568,7 @@ $danger: #F87171;
                         border: none;
                         padding: 4px 10px;
                         border-radius: 6px;
-                        color: #18C98B;
+                        color: var(--color-primary);
                         font-family: 'Consolas', 'Menlo', 'Monaco', 'Courier New', Courier, monospace;
                         font-weight: 700;
                         font-size: 13px;
@@ -584,7 +584,7 @@ $danger: #F87171;
                         padding: 4px;
 
                         &:hover {
-                            color: #18C98B;
+                            color: var(--color-primary);
                         }
                     }
                 }
@@ -723,7 +723,7 @@ $danger: #F87171;
                 margin-top: 8px;
                 padding: 8px 20px;
                 border-radius: 8px;
-                background: #18C98B;
+                background: var(--color-primary);
                 color: #000000;
                 font-weight: 700;
                 font-size: 13px;

@@ -76,7 +76,7 @@
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .pillDivider {
@@ -156,14 +156,14 @@
     gap: 10px;
     padding: 16px 36px;
     border-radius: 9999px;
-    background: #18C98B;
+    background: var(--color-primary);
     color: #040605;
     font-family: var(--font-plus-jakarta), "Euclid Circular A", "Euclid-Bold", sans-serif;
     font-size: 14.5px;
     font-weight: 800;
     letter-spacing: 0.4px;
     text-transform: uppercase;
-    border: 1px solid #18C98B;
+    border: 1px solid var(--color-primary);
     cursor: pointer;
     box-shadow: 0 4px 18px rgba(24, 201, 139, 0.35);
     transition: all 0.25s cubic-bezier(0.2, 0, 0.38, 0.9);
@@ -203,7 +203,7 @@
     border-radius: 9999px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(24, 201, 139, 0.3);
-    color: #18C98B;
+    color: var(--color-primary);
     font-family: var(--font-plus-jakarta), "Euclid Circular A", "Euclid-Bold", sans-serif;
     font-size: 14px;
     font-weight: 800;
@@ -218,12 +218,12 @@
         font-size: 14px;
         font-weight: 800;
         letter-spacing: 0.4px;
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     &:hover {
         background: rgba(24, 201, 139, 0.12);
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         transform: translateY(-2px);
     }
 
@@ -304,7 +304,7 @@
 .iconGold {
     background: rgba(24, 201, 139, 0.15);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    color: var(--color-primary);
 
     :global(html.light) &,
     :global(html[data-theme="light"]) &,

@@ -1,0 +1,137 @@
+/* ==========================================================================
+   CHRONOSX CENTRALIZED GLOBAL DESIGN TOKENS & COLOR SYSTEM
+   Single source of truth for all application colors (Dark & Light Themes)
+   ========================================================================== */
+
+:root,
+html.dark,
+html[data-theme="dark"] {
+  /* --- Brand & Primary Colors --- */
+  --color-primary: #18c98b;
+  --color-primary-hover: #10b981;
+  --color-primary-active: #059669;
+  --color-primary-subtle: rgba(24, 201, 139, 0.12);
+  --color-primary-glow: rgba(24, 201, 139, 0.4);
+  --color-primary-border: rgba(24, 201, 139, 0.28);
+
+  /* --- Secondary & Accent Colors --- */
+  --color-secondary: #3b82f6;
+  --color-accent: #8b5cf6;
+  --color-accent-subtle: rgba(139, 92, 246, 0.16);
+
+  /* --- Backgrounds & Surfaces --- */
+  --color-background: #040605;
+  --color-surface: #0a0e0b;
+  --color-surface-elevated: #0d120f;
+  --color-card: rgba(10, 14, 11, 0.75);
+  --color-card-solid: #0d120f;
+  --color-card-hover: #131c17;
+  --color-overlay: rgba(4, 6, 5, 0.78);
+
+  /* --- Text Colors --- */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #0f172a;
+
+  /* --- Borders & Dividers --- */
+  --color-border: rgba(24, 201, 139, 0.18);
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-medium: rgba(255, 255, 255, 0.14);
+  --color-border-focus: #18c98b;
+
+  /* --- Inputs & Interactive States --- */
+  --color-input-bg: rgba(13, 18, 15, 0.9);
+  --color-input-border: rgba(255, 255, 255, 0.12);
+  --color-hover-bg: rgba(24, 201, 139, 0.08);
+  --color-active-bg: rgba(24, 201, 139, 0.16);
+  --color-disabled-bg: rgba(255, 255, 255, 0.04);
+  --color-disabled-text: #475569;
+
+  /* --- Semantic Status Colors --- */
+  --color-success: #10b981;
+  --color-success-subtle: rgba(16, 185, 129, 0.14);
+  --color-warning: #f59e0b;
+  --color-warning-subtle: rgba(245, 158, 11, 0.14);
+  --color-danger: #ef4444;
+  --color-danger-subtle: rgba(239, 68, 68, 0.14);
+  --color-info: #3b82f6;
+  --color-info-subtle: rgba(59, 130, 246, 0.14);
+
+  /* --- Chart & Trading Visualization --- */
+  --color-bullish: #10b981;
+  --color-bearish: #f43f5e;
+  --color-chart-grid: rgba(255, 255, 255, 0.05);
+  --color-chart-text: #94a3b8;
+
+  /* --- Shadows & Gradients --- */
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --gradient-primary: linear-gradient(135deg, #18c98b 0%, #059669 100%);
+}
+
+html.light,
+html[data-theme="light"] {
+  /* --- Brand & Primary Colors --- */
+  --color-primary: #059669;
+  --color-primary-hover: #047857;
+  --color-primary-active: #065f46;
+  --color-primary-subtle: rgba(5, 150, 105, 0.1);
+  --color-primary-glow: rgba(5, 150, 105, 0.25);
+  --color-primary-border: rgba(5, 150, 105, 0.25);
+
+  /* --- Secondary & Accent Colors --- */
+  --color-secondary: #2563eb;
+  --color-accent: #7c3aed;
+  --color-accent-subtle: rgba(124, 58, 237, 0.1);
+
+  /* --- Backgrounds & Surfaces --- */
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f1f5f9;
+  --color-card: #ffffff;
+  --color-card-solid: #ffffff;
+  --color-card-hover: #f1f5f9;
+  --color-overlay: rgba(15, 23, 42, 0.45);
+
+  /* --- Text Colors --- */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #ffffff;
+
+  /* --- Borders & Dividers --- */
+  --color-border: rgba(15, 23, 42, 0.12);
+  --color-border-subtle: rgba(15, 23, 42, 0.06);
+  --color-border-medium: rgba(15, 23, 42, 0.14);
+  --color-border-focus: #059669;
+
+  /* --- Inputs & Interactive States --- */
+  --color-input-bg: #ffffff;
+  --color-input-border: #cbd5e1;
+  --color-hover-bg: rgba(5, 150, 105, 0.08);
+  --color-active-bg: rgba(5, 150, 105, 0.14);
+  --color-disabled-bg: #f1f5f9;
+  --color-disabled-text: #94a3b8;
+
+  /* --- Semantic Status Colors --- */
+  --color-success: #10b981;
+  --color-success-subtle: rgba(16, 185, 129, 0.12);
+  --color-warning: #d97706;
+  --color-warning-subtle: rgba(217, 119, 6, 0.12);
+  --color-danger: #ef4444;
+  --color-danger-subtle: rgba(239, 68, 68, 0.12);
+  --color-info: #2563eb;
+  --color-info-subtle: rgba(37, 99, 235, 0.12);
+
+  /* --- Chart & Trading Visualization --- */
+  --color-bullish: #10b981;
+  --color-bearish: #ef4444;
+  --color-chart-grid: rgba(15, 23, 42, 0.08);
+  --color-chart-text: #475569;
+
+  /* --- Shadows & Gradients --- */
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+  --shadow-elevated: 0 12px 32px rgba(15, 23, 42, 0.1);
+  --gradient-primary: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}

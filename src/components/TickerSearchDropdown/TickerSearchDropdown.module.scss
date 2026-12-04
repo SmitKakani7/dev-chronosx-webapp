@@ -44,7 +44,7 @@
       }
 
       &:focus {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         background: #FFFFFF;
       }
     }
@@ -62,7 +62,7 @@
       }
 
       &.activeTab {
-        background: #18C98B;
+        background: var(--color-primary);
         color: #ffffff;
       }
     }
@@ -122,7 +122,7 @@
   transition: border-color 0.15s ease;
 
   &:focus {
-    border-color: #18C98B;
+    border-color: var(--color-primary);
     box-shadow: 0 0 10px rgba(24, 201, 139, 0.2);
   }
 
@@ -156,12 +156,12 @@
   transition: all 0.15s ease;
 
   &:hover {
-    color: #18C98B;
+    color: var(--color-primary);
     background: rgba(24, 201, 139, 0.15);
   }
 
   &.activeTab {
-    background: #18C98B;
+    background: var(--color-primary);
     color: #000000;
   }
 }
@@ -199,12 +199,12 @@
 
   &:hover {
     background: rgba(24, 201, 139, 0.15);
-    color: #18C98B;
+    color: var(--color-primary);
   }
 
   &.activeTickerItem {
     background: rgba(24, 201, 139, 0.25);
-    color: #18C98B;
+    color: var(--color-primary);
   }
 }
 
@@ -221,7 +221,7 @@
 }
 
 .tickerCheckmark {
-  color: #18C98B;
+  color: var(--color-primary);
   font-weight: 700;
   font-size: 14px;
 }

@@ -1,4 +1,4 @@
-$primary: #18C98B;
+$primary: var(--color-primary);
 $text: #FFFFFF;
 $muted: rgba(255, 255, 255, 0.6);
 $border: rgba(24, 201, 139, 0.35);
@@ -189,7 +189,7 @@ $success: #10b981;
             }
 
             svg {
-                color: #18C98B;
+                color: var(--color-primary);
             }
         }
     }
@@ -215,7 +215,7 @@ $success: #10b981;
             outline: none;
 
             &:focus {
-                border-color: #18C98B;
+                border-color: var(--color-primary);
                 box-shadow: 0 0 10px rgba(24, 201, 139, 0.2);
             }
         }
@@ -286,7 +286,7 @@ $success: #10b981;
         .placeholderIcon {
             width: 46px;
             height: 46px;
-            color: #18C98B;
+            color: var(--color-primary);
             opacity: 0.9;
             filter: drop-shadow(0 0 12px rgba(24, 201, 139, 0.35));
 
@@ -343,12 +343,12 @@ $success: #10b981;
     .btnPrimary,
     .btnAnalyze {
         padding: 10px 24px;
-        background: #18C98B;
+        background: var(--color-primary);
         color: #040605;
         font-weight: 700;
         font-family: "Euclid-Bold", sans-serif;
         border-radius: 9999px;
-        border: 1px solid #18C98B;
+        border: 1px solid var(--color-primary);
         box-shadow: 0 4px 16px rgba(24, 201, 139, 0.35);
 
         &:hover:not(:disabled) {
@@ -378,11 +378,11 @@ $success: #10b981;
             cursor: wait;
             background: rgba(24, 201, 139, 0.18);
             border: 1px solid rgba(24, 201, 139, 0.45);
-            color: #18C98B;
+            color: var(--color-primary);
             box-shadow: 0 0 14px rgba(24, 201, 139, 0.25);
 
             .analyzingTextWrap {
-                color: #18C98B;
+                color: var(--color-primary);
                 font-weight: 700;
             }
         }
@@ -404,13 +404,13 @@ $success: #10b981;
     .btnSecondary {
         padding: 10px 22px;
         background: rgba(255, 255, 255, 0.05);
-        color: #18C98B;
+        color: var(--color-primary);
         border-radius: 9999px;
         border: 1px solid rgba(24, 201, 139, 0.3);
 
         &:hover:not(:disabled) {
             background: rgba(24, 201, 139, 0.15);
-            border-color: #18C98B;
+            border-color: var(--color-primary);
         }
     }
 
@@ -448,8 +448,8 @@ $success: #10b981;
 
         &:hover {
             background: rgba(24, 201, 139, 0.15);
-            border-color: #18C98B;
-            color: #18C98B;
+            border-color: var(--color-primary);
+            color: var(--color-primary);
             box-shadow: 0 0 12px rgba(24, 201, 139, 0.15);
         }
     }
@@ -457,8 +457,8 @@ $success: #10b981;
     .btnSecondary {
         padding: 8px 18px;
         border-radius: 8px;
-        background: linear-gradient(135deg, #18C98B 0%, #059669 100%);
-        border: 1px solid #18C98B;
+        background: linear-gradient(135deg, var(--color-primary) 0%, #059669 100%);
+        border: 1px solid var(--color-primary);
         color: #000000;
         font-size: 13px;
         font-weight: 700;

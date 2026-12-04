@@ -26,7 +26,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: #18C98B;
+                color: var(--color-primary);
                 flex-shrink: 0;
             }
 
@@ -64,7 +64,7 @@
                 &.filterBtnActive {
                     background: rgba(24, 201, 139, 0.15);
                     border-color: rgba(24, 201, 139, 0.4);
-                    color: #18C98B;
+                    color: var(--color-primary);
                     font-weight: 600;
                 }
             }

@@ -427,7 +427,7 @@
               }
 
               .sparklineIdleDot {
-                fill: #18C98B;
+                fill: var(--color-primary);
                 transition: fill 0.3s ease;
               }
             }

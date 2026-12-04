@@ -56,7 +56,7 @@
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
     color: #040300;
     font-size: 16px;
     font-weight: 900;
@@ -88,7 +88,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--color-primary);
     margin-bottom: 20px;
 }
 

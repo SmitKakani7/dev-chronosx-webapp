@@ -35,14 +35,14 @@
     overflow: hidden;
 
     &:hover {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         transform: translateY(-4px);
         box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(24, 201, 139, 0.15);
 
         .pillarIconWrap {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             background: rgba(24, 201, 139, 0.2);
-            color: #18C98B;
+            color: var(--color-primary);
             transform: scale(1.05);
         }
     }
@@ -60,7 +60,7 @@
         box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 12px 36px rgba(24, 201, 139, 0.12);
         }
     }
@@ -79,7 +79,7 @@
     border-radius: 12px;
     background: rgba(24, 201, 139, 0.1);
     border: 1px solid rgba(24, 201, 139, 0.3);
-    color: #18C98B;
+    color: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -100,7 +100,7 @@
     font-weight: 800;
     letter-spacing: 1.2px;
     text-transform: uppercase;
-    color: #18C98B;
+    color: var(--color-primary);
     padding: 4px 10px;
     border-radius: 6px;
     background: rgba(24, 201, 139, 0.08);
@@ -163,7 +163,7 @@
         color: rgba(255, 255, 255, 0.85);
 
         svg {
-            color: #18C98B;
+            color: var(--color-primary);
             flex-shrink: 0;
             margin-top: 2px;
         }
@@ -269,9 +269,9 @@
         }
 
         .capabilityIconWrap {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             background: rgba(24, 201, 139, 0.25);
-            color: #18C98B;
+            color: var(--color-primary);
             box-shadow: 0 0 20px rgba(24, 201, 139, 0.4);
             transform: scale(1.06);
         }
@@ -292,7 +292,7 @@
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 14px 36px rgba(24, 201, 139, 0.14);
         }
     }
@@ -326,7 +326,7 @@
     border-radius: 12px;
     background: rgba(24, 201, 139, 0.1);
     border: 1px solid rgba(24, 201, 139, 0.3);
-    color: #18C98B;
+    color: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -425,7 +425,7 @@
         &:hover {
             background: rgba(24, 201, 139, 0.12);
             border-color: rgba(24, 201, 139, 0.4);
-            color: #18C98B;
+            color: var(--color-primary);
             transform: translateY(-1px);
         }
 

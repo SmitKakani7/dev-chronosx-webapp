@@ -79,7 +79,7 @@
 
 
                 .stepNum {
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
 
                 .pulseHalo {
@@ -165,7 +165,7 @@
 
     &:hover,
     &.activeDrag {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         background:
             radial-gradient(ellipse 30% 90% at 0% 50%, rgba(24, 201, 139, 0.28) 0%, rgba(16, 185, 129, 0.1) 50%, transparent 75%),
             radial-gradient(ellipse 55% 65% at 50% 30%, rgba(0, 242, 254, 0.18) 0%, rgba(110, 231, 183, 0.08) 50%, transparent 70%),
@@ -175,7 +175,7 @@
         transform: translateY(-2px);
 
         .cornerBracket {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 8px rgba(24, 201, 139, 0.4);
         }
 
@@ -211,7 +211,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #18C98B;
+            color: var(--color-primary);
             position: relative;
             z-index: 2;
             box-shadow: 0 0 20px rgba(24, 201, 139, 0.2);
@@ -254,7 +254,7 @@
         justify-content: center;
 
         .chooseFileBtn {
-            background: linear-gradient(135deg, #6EE7B7 0%, #18C98B 50%, #10B981 100%);
+            background: linear-gradient(135deg, #6EE7B7 0%, var(--color-primary) 50%, #10B981 100%);
             border: none;
             color: #040605;
             padding: 13px 32px;
@@ -282,7 +282,7 @@
         .sampleDemoBtn {
             background: rgba(24, 201, 139, 0.12);
             border: 1px solid rgba(24, 201, 139, 0.45);
-            color: #18C98B;
+            color: var(--color-primary);
             padding: 12px 22px;
             border-radius: 10px;
             font-size: 14px;
@@ -302,7 +302,7 @@
 
             &:hover:not(:disabled) {
                 background: rgba(24, 201, 139, 0.22);
-                border-color: #18C98B;
+                border-color: var(--color-primary);
                 color: #ffffff;
                 transform: translateY(-2px);
                 box-shadow: 0 4px 18px rgba(24, 201, 139, 0.25);
@@ -329,7 +329,7 @@
         }
 
         .downloadSampleLink {
-            color: #18C98B;
+            color: var(--color-primary);
             text-decoration: none;
             display: inline-flex;
             align-items: center;
@@ -374,7 +374,7 @@
         border: 1px solid rgba(255, 255, 255, 0.05);
 
         svg {
-            color: #18C98B;
+            color: var(--color-primary);
             flex-shrink: 0;
         }
     }
@@ -413,7 +413,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #18C98B;
+            color: var(--color-primary);
             flex-shrink: 0;
 
             svg {
@@ -464,7 +464,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: #18C98B;
+                color: var(--color-primary);
                 flex-shrink: 0;
 
                 svg {
@@ -539,7 +539,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: #18C98B;
+                color: var(--color-primary);
                 flex-shrink: 0;
 
                 svg {

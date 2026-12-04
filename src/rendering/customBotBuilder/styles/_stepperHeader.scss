@@ -62,14 +62,14 @@
 }
 
 .stepPillActive {
-    background: #18C98B;
-    border-color: #18C98B;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
     color: #040605;
     box-shadow: 0 0 18px rgba(24, 201, 139, 0.5);
 
     :global(html.light) & {
-        background: #18C98B;
-        border-color: #18C98B;
+        background: var(--color-primary);
+        border-color: var(--color-primary);
         color: #040605;
     }
 }
@@ -77,11 +77,11 @@
 .stepPillCompleted {
     background: rgba(24, 201, 139, 0.1);
     border-color: rgba(24, 201, 139, 0.45);
-    color: #18C98B;
+    color: var(--color-primary);
 
     :global(html.light) & {
         background: rgba(24, 201, 139, 0.12);
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         color: #047857;
     }
 }
@@ -111,6 +111,6 @@
 }
 
 .stepConnectorActive {
-    background: #18C98B;
+    background: var(--color-primary);
     box-shadow: 0 0 10px rgba(24, 201, 139, 0.6);
 }

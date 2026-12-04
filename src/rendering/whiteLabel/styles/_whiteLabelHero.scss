@@ -119,7 +119,7 @@
     border-radius: 9999px;
     background: rgba(24, 201, 139, 0.08);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 1.2px;
@@ -131,8 +131,8 @@
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: #18C98B;
-        box-shadow: 0 0 8px #18C98B;
+        background: var(--color-primary);
+        box-shadow: 0 0 8px var(--color-primary);
         animation: heroPulse 2s infinite ease-in-out;
     }
 }
@@ -152,8 +152,8 @@
     letter-spacing: -1.2px;
 
     .gradientText {
-        color: #18c98b;
-        background: #18c98b;
+        color: var(--color-primary);
+        background: var(--color-primary);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         display: inline;
@@ -207,7 +207,7 @@
 
 .heroFoundationNote {
     font-size: 14.5px;
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 500;
     margin: 0 auto 36px auto;
     max-width: 740px;
@@ -235,7 +235,7 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
     color: #040806;
     font-size: 14px;
     font-weight: 700;
@@ -286,7 +286,7 @@
     &:hover {
         background: rgba(255, 255, 255, 0.08);
         border-color: rgba(24, 201, 139, 0.4);
-        color: #18C98B;
+        color: var(--color-primary);
         transform: translateY(-2px);
     }
 
@@ -302,7 +302,7 @@
         &:hover {
             background: #F1F5F9;
             color: #047857;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
         }
     }
 }
@@ -318,7 +318,7 @@
     margin-bottom: 48px;
 
     span {
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
     }
 
@@ -385,7 +385,7 @@
     background: rgba(13, 14, 19, 0.85);
     border: 1px solid rgba(24, 201, 139, 0.4);
     backdrop-filter: blur(12px);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 11px;
     font-weight: 700;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
@@ -415,11 +415,11 @@
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #18C98B;
+        background: var(--color-primary);
     }
 
     strong {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     @include respond-to('sm') {

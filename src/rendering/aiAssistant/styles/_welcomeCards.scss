@@ -33,12 +33,12 @@
 
             &:hover {
                 background: rgba(24, 201, 139, 0.15);
-                color: #18C98B;
+                color: var(--color-primary);
             }
 
             &.activeItem {
                 background: rgba(24, 201, 139, 0.2);
-                color: #18C98B;
+                color: var(--color-primary);
             }
         }
 
@@ -55,7 +55,7 @@
             }
 
             &.activeTf {
-                background: #18C98B;
+                background: var(--color-primary);
                 color: #ffffff;
             }
         }
@@ -139,9 +139,9 @@
             color: #787b86;
 
             &.activeToggle {
-                background: #18C98B;
+                background: var(--color-primary);
                 color: #ffffff;
-                border-color: #18C98B;
+                border-color: var(--color-primary);
             }
         }
 
@@ -162,7 +162,7 @@
         }
 
         .doneBtn {
-            background: #18C98B;
+            background: var(--color-primary);
 
             &:hover {
                 background: #10B981;
@@ -195,7 +195,7 @@
                     background: #252529;
 
                     svg {
-                        color: #18C98B;
+                        color: var(--color-primary);
                     }
                 }
 
@@ -258,7 +258,7 @@
                         }
 
                         span {
-                            color: #18C98B;
+                            color: var(--color-primary);
                             background: none;
                             -webkit-text-fill-color: initial;
                         }
@@ -290,7 +290,7 @@
                         }
 
                         .titleGradient {
-                            color: #18C98B;
+                            color: var(--color-primary);
                             background: none;
                             -webkit-text-fill-color: initial;
                             filter: none;
@@ -441,7 +441,7 @@
                                 flex-shrink: 0;
                                 background: transparent;
                                 border: none;
-                                color: #18C98B;
+                                color: var(--color-primary);
                                 transition: all 0.25s ease;
 
                                 @include respond-to('tab') {
@@ -450,7 +450,7 @@
                                 }
 
                                 svg {
-                                    color: #18C98B;
+                                    color: var(--color-primary);
                                     transition: all 0.25s ease;
 
                                     @include respond-to('tab') {
@@ -534,7 +534,7 @@
 
                                 .cardIconWrapper {
                                     background: linear-gradient(145deg, rgba(24, 201, 139, 0.25) 0%, rgba(24, 201, 139, 0.15) 100%);
-                                    border-color: #18C98B;
+                                    border-color: var(--color-primary);
                                     box-shadow: 0 0 20px rgba(24, 201, 139, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3);
                                     color: #6EE7B7;
                                     transform: scale(1.06);
@@ -557,7 +557,7 @@
 
                                 .cardArrow {
                                     background: rgba(24, 201, 139, 0.2);
-                                    border-color: #18C98B;
+                                    border-color: var(--color-primary);
                                     color: #6EE7B7;
                                     box-shadow: 0 0 10px rgba(24, 201, 139, 0.3);
                                     transform: translateX(3px);
@@ -572,7 +572,7 @@
         .messageRow {
             .pairBadge {
                 background: rgba(24, 201, 139, 0.15);
-                color: #18C98B;
+                color: var(--color-primary);
                 border: 1px solid rgba(24, 201, 139, 0.3);
             }
 
@@ -614,7 +614,7 @@
 
             .blogTypeBadge {
                 background: rgba(24, 201, 139, 0.15);
-                color: #18C98B;
+                color: var(--color-primary);
             }
 
             .blogContent {
@@ -628,7 +628,7 @@
                 .blogLoadingState {
                     .spinner {
                         border-color: rgba(24, 201, 139, 0.1);
-                        border-top-color: #18C98B;
+                        border-top-color: var(--color-primary);
                     }
 
                     p {

@@ -67,7 +67,7 @@
 }
 
 .chatUserBubble {
-    background: #18C98B;
+    background: var(--color-primary);
     color: #040605;
     font-weight: 500;
     font-size: 14px;
@@ -194,7 +194,7 @@
     padding: 4px 10px;
     font-size: 12.5px;
     font-weight: 500;
-    color: #18C98B;
+    color: var(--color-primary);
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     font-family: inherit;
@@ -276,7 +276,7 @@
     color: #E2E8F0;
 
     strong {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     [data-theme='light'] & {
@@ -298,7 +298,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #18C98B;
+    background: var(--color-primary);
     color: #040605;
     font-weight: 700;
     font-size: 12px;
@@ -320,7 +320,7 @@
     gap: 6px;
     background: rgba(24, 201, 139, 0.12);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 600;
     font-size: 12px;
     padding: 8px 16px;
@@ -366,7 +366,7 @@
     pointer-events: auto;
 
     &:focus-within {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 32px rgba(24, 201, 139, 0.28), inset 0 1px 1px 0 rgba(24, 201, 139, 0.35);
     }
 
@@ -385,7 +385,7 @@
 
 /* ── Streaming Cursor Animation ── */
 .streamingCursorChar {
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 300;
     animation: cursorBlink 0.8s ease-in-out infinite;
     margin-left: 1px;
@@ -439,7 +439,7 @@
     gap: 8px;
     font-size: 13px;
     font-weight: 700;
-    color: #18C98B;
+    color: var(--color-primary);
     letter-spacing: -0.01em;
 
     [data-theme='light'] & {
@@ -494,7 +494,7 @@
 
 .progressStepDone {
     .progressStepLabel {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     [data-theme='light'] & {
@@ -521,7 +521,7 @@
     width: 14px;
     height: 14px;
     border: 2px solid rgba(24, 201, 139, 0.25);
-    border-top-color: #18C98B;
+    border-top-color: var(--color-primary);
     border-radius: 50%;
     animation: progressSpin 0.7s linear infinite;
 }

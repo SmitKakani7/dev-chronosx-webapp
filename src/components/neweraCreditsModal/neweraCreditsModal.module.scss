@@ -87,7 +87,7 @@
         position: absolute;
         top: 0; left: 0; right: 0;
         height: 4px;
-        background: linear-gradient(90deg, #059669 0%, #18C98B 50%, #10B981 100%);
+        background: linear-gradient(90deg, #059669 0%, var(--color-primary) 50%, #10B981 100%);
     }
 
     :global(.dark) & {

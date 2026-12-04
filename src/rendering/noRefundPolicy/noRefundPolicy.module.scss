@@ -75,7 +75,7 @@
                     top: 4px;
                     bottom: 4px;
                     width: 4px;
-                    background: #18C98B;
+                    background: var(--color-primary);
                     border-radius: 4px;
                     box-shadow: 0 0 8px rgba(24, 201, 139, 0.4);
                 }
@@ -128,7 +128,7 @@
             }
 
             a {
-                color: #18C98B;
+                color: var(--color-primary);
                 text-decoration: none;
                 font-weight: 600;
                 transition: opacity 0.2s;

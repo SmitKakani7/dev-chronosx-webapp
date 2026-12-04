@@ -308,7 +308,7 @@
     }
 
     &:focus {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.4), 0 0 14px rgba(24, 201, 139, 0.15);
     }
 
@@ -334,7 +334,7 @@
         }
 
         &:focus {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.35);
         }
     }
@@ -426,7 +426,7 @@
     }
 
     &:focus {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.4), 0 0 14px rgba(24, 201, 139, 0.15);
     }
 
@@ -452,7 +452,7 @@
         }
 
         &:focus {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.35);
         }
     }
@@ -478,7 +478,7 @@
 .inquiryCapabilitiesCounter {
     font-size: 11.5px;
     font-weight: 600;
-    color: #18C98B;
+    color: var(--color-primary);
     background: rgba(24, 201, 139, 0.1);
     padding: 1px 7px;
     border-radius: 5px;
@@ -537,7 +537,7 @@
         border-radius: 12px;
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             background: #F0FDF4;
         }
     }
@@ -545,18 +545,18 @@
 
 .capabilityPillActive {
     background: rgba(24, 201, 139, 0.12);
-    border-color: #18C98B;
+    border-color: var(--color-primary);
     border-radius: 12px;
     box-shadow: 0 0 12px rgba(24, 201, 139, 0.2);
 
     .customCheckSquare {
-        background: #18C98B;
-        border-color: #18C98B;
+        background: var(--color-primary);
+        border-color: var(--color-primary);
         color: #0A0D0B;
     }
 
     .capabilityLabel {
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
     }
 

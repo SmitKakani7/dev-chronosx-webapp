@@ -26,7 +26,7 @@
 
     &:focus-visible,
     &.isOpen {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 0 2px rgba(24, 201, 139, 0.2);
     }
 }
@@ -77,7 +77,7 @@
 
     &.rotated {
         transform: rotate(180deg);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 
@@ -178,7 +178,7 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #18C98B;
+    color: var(--color-primary);
     background: rgba(24, 201, 139, 0.04);
 }
 
@@ -199,7 +199,7 @@
         background: rgba(24, 201, 139, 0.1);
 
         .optionSymbol {
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 
@@ -207,7 +207,7 @@
         background: rgba(24, 201, 139, 0.15);
 
         .optionSymbol {
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 }
@@ -242,7 +242,7 @@
 }
 
 .checkIcon {
-    color: #18C98B;
+    color: var(--color-primary);
     flex-shrink: 0;
 }
 
@@ -262,7 +262,7 @@
         color: #0f172a;
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             background: #f8fafc;
         }
 

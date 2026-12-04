@@ -112,7 +112,7 @@
 
                 &.tagBreakout {
                     background: rgba(24, 201, 139, 0.12);
-                    color: #18C98B;
+                    color: var(--color-primary);
                     border: 1px solid rgba(24, 201, 139, 0.25);
                 }
 
@@ -139,7 +139,7 @@
                 padding: 2px 10px;
                 border-radius: 9999px;
                 background: rgba(24, 201, 139, 0.12);
-                color: #18C98B;
+                color: var(--color-primary);
                 border: 1px solid rgba(24, 201, 139, 0.28);
                 display: flex;
                 align-items: center;
@@ -156,12 +156,12 @@
     .totalPips {
         font-size: 20px;
         font-weight: 700;
-        color: #18C98B;
+        color: var(--color-primary);
         letter-spacing: -0.3px;
         display: block;
 
         &.pipsPositive {
-            color: #18C98B;
+            color: var(--color-primary);
         }
 
         &.pipsNegative {
@@ -191,10 +191,10 @@
         display: flex;
         align-items: center;
         gap: 6px;
-        color: #18C98B;
+        color: var(--color-primary);
 
         svg {
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 
@@ -205,7 +205,7 @@
         color: rgba(255, 255, 255, 0.7);
 
         svg {
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 }
@@ -247,11 +247,11 @@
             border-color: rgba(24, 201, 139, 0.25);
 
             .statIcon {
-                color: #18C98B;
+                color: var(--color-primary);
             }
 
             .statValue {
-                color: #18C98B;
+                color: var(--color-primary);
             }
         }
 
@@ -273,7 +273,7 @@
             border-color: rgba(24, 201, 139, 0.15);
 
             .statIcon {
-                color: #18C98B;
+                color: var(--color-primary);
             }
         }
 
@@ -282,14 +282,14 @@
             border-color: rgba(255, 255, 255, 0.08);
 
             .statIcon {
-                color: #18C98B;
+                color: var(--color-primary);
             }
         }
 
         .statIcon {
             font-size: 14px;
             margin-bottom: 4px;
-            color: #18C98B;
+            color: var(--color-primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -356,7 +356,7 @@
         }
 
         .periodPnl {
-            color: #18C98B;
+            color: var(--color-primary);
             font-weight: 700;
             font-family: inherit;
 
@@ -404,7 +404,7 @@
     .progressFill {
         height: 100%;
         border-radius: 999px;
-        background: linear-gradient(90deg, #10B981, #18C98B);
+        background: linear-gradient(90deg, #10B981, var(--color-primary));
         box-shadow: 0 0 10px rgba(24, 201, 139, 0.4);
         transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }

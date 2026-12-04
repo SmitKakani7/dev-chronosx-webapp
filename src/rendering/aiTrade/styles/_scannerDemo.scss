@@ -72,7 +72,7 @@
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #18C98B;
+    color: var(--color-primary);
     text-transform: uppercase;
 }
 
@@ -96,14 +96,14 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.1);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 
 .tabBtnActive {
     background: rgba(24, 201, 139, 0.18);
     border-color: rgba(24, 201, 139, 0.5);
-    color: #18C98B;
+    color: var(--color-primary);
     box-shadow: 0 0 10px rgba(24, 201, 139, 0.15);
 }
 
@@ -176,7 +176,7 @@
         font-size: 13px;
         font-weight: 800;
         letter-spacing: 0.06em;
-        color: #18C98B;
+        color: var(--color-primary);
         margin-bottom: 8px;
     }
 
@@ -195,7 +195,7 @@
     right: 0;
     height: 2px;
     background: linear-gradient(90deg, transparent, #18C98B, transparent);
-    box-shadow: 0 0 15px #18C98B;
+    box-shadow: 0 0 15px var(--color-primary);
     animation: laserScanAnim 1.8s infinite ease-in-out;
 }
 
@@ -224,7 +224,7 @@
     height: 36px;
     border-radius: 50%;
     border: 3px solid rgba(24, 201, 139, 0.2);
-    border-top-color: #18C98B;
+    border-top-color: var(--color-primary);
     animation: spin 0.8s linear infinite;
     margin: 0 auto 16px auto;
 }
@@ -278,7 +278,7 @@
     border: 1px solid rgba(24, 201, 139, 0.35);
     font-size: 11px;
     font-weight: 700;
-    color: #18C98B;
+    color: var(--color-primary);
     backdrop-filter: blur(8px);
 }
 
@@ -305,7 +305,7 @@
     border-radius: 8px;
     background: rgba(24, 201, 139, 0.08);
     border: 1px dashed rgba(24, 201, 139, 0.4);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -313,7 +313,7 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.16);
-        border-color: #18C98B;
+        border-color: var(--color-primary);
     }
 }
 
@@ -354,14 +354,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .resultHeaderTag {
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #18C98B;
+    color: var(--color-primary);
     display: block;
 }
 
@@ -400,7 +400,7 @@
     &:hover {
         background: rgba(24, 201, 139, 0.15);
         border-color: rgba(24, 201, 139, 0.4);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 
@@ -470,7 +470,7 @@
 .convVal {
     font-size: 18px;
     font-weight: 900;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 /* Execution Box */
@@ -496,14 +496,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #18C98B;
+            color: var(--color-primary);
         }
 
         h5 {
             font-size: 12px;
             font-weight: 800;
             letter-spacing: 0.06em;
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 }
@@ -539,7 +539,7 @@
 }
 
 .execValHighlight {
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 700;
 }
 
@@ -582,14 +582,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #18C98B;
+            color: var(--color-primary);
         }
 
         h5 {
             font-size: 12px;
             font-weight: 800;
             letter-spacing: 0.05em;
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 }
@@ -612,7 +612,7 @@
     gap: 8px;
     padding: 12px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
     color: #040300;
     font-size: 13px;
     font-weight: 800;

@@ -132,7 +132,7 @@
         color: #047857;
 
         &:hover {
-            background: #18C98B;
+            background: var(--color-primary);
             color: #FFFFFF;
         }
     }
@@ -392,7 +392,7 @@
 
                 .scoreCircle {
                     background: #FFFFFF;
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
 
                     .scoreNum {
                         color: #047857;

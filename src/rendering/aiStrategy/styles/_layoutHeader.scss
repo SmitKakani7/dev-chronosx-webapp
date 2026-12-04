@@ -79,14 +79,14 @@
             padding: 2px 4px;
 
             .selectedText {
-                color: #18C98B;
+                color: var(--color-primary);
                 font-weight: 700;
                 font-family: "Euclid-Bold", sans-serif;
                 font-size: 14px;
             }
 
             .chevronIcon {
-                color: #18C98B;
+                color: var(--color-primary);
                 transition: transform 0.2s ease;
 
                 &.chevronRotated {
@@ -137,7 +137,7 @@
 
                 &:hover {
                     background: rgba(24, 201, 139, 0.12);
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
 
                 &.itemSelected {
@@ -146,7 +146,7 @@
                     font-weight: 700;
 
                     .checkmarkIcon {
-                        color: #18C98B;
+                        color: var(--color-primary);
                         font-weight: bold;
                     }
                 }
@@ -258,7 +258,7 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.12);
-        color: #18C98B;
+        color: var(--color-primary);
         border-color: rgba(24, 201, 139, 0.35);
         transform: translateY(-1px);
     }
@@ -273,8 +273,8 @@
         transform: translateY(-1px);
 
         &:hover {
-            background: #18C98B;
-            border-color: #18C98B;
+            background: var(--color-primary);
+            border-color: var(--color-primary);
             color: #041811;
         }
     }
@@ -330,7 +330,7 @@
         padding: 3px 8px;
         border-radius: 4px;
         background: rgba(24, 201, 139, 0.15);
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.5px;
@@ -340,8 +340,8 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: #18C98B;
-            box-shadow: 0 0 6px #18C98B;
+            background: var(--color-primary);
+            box-shadow: 0 0 6px var(--color-primary);
             animation: pulseFeedDot 1.8s infinite ease-in-out;
         }
     }

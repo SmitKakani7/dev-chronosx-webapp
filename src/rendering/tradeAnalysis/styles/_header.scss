@@ -53,8 +53,8 @@
                 width: 6px;
                 height: 6px;
                 border-radius: 50%;
-                background: #18C98B;
-                box-shadow: 0 0 8px #18C98B;
+                background: var(--color-primary);
+                box-shadow: 0 0 8px var(--color-primary);
                 animation: pulseGlow 1.8s infinite;
             }
         }
@@ -106,7 +106,7 @@
     transition: all 0.2s ease;
 
     &:hover {
-        background: #18C98B;
+        background: var(--color-primary);
         border: none;
         color: #040605;
         box-shadow: 0 0 16px rgba(24, 201, 139, 0.35);

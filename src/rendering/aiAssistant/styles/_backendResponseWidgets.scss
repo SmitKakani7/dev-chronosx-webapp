@@ -22,7 +22,7 @@
         left: 0;
         width: 3px;
         height: 100%;
-        background: linear-gradient(180deg, #18C98B 0%, rgba(24, 201, 139, 0.2) 100%);
+        background: linear-gradient(180deg, var(--color-primary) 0%, rgba(24, 201, 139, 0.2) 100%);
     }
 
     .summaryHeader {
@@ -54,7 +54,7 @@
             height: 26px;
             border-radius: 6px;
             background: rgba(24, 201, 139, 0.15);
-            color: #18C98B;
+            color: var(--color-primary);
             border: 1px solid rgba(24, 201, 139, 0.3);
             flex-shrink: 0;
         }
@@ -77,7 +77,7 @@
             padding: 2px 7px;
             border-radius: 9999px;
             background: rgba(24, 201, 139, 0.18);
-            color: #18C98B;
+            color: var(--color-primary);
             border: 1px solid rgba(24, 201, 139, 0.3);
 
             @media (max-width: 480px) {
@@ -200,7 +200,7 @@
         gap: 6px;
         font-size: 12px;
         font-weight: 700;
-        color: #18C98B;
+        color: var(--color-primary);
         background: rgba(24, 201, 139, 0.12);
         padding: 4px 10px;
         border-radius: 6px;
@@ -230,7 +230,7 @@
             color: #FFFFFF;
             white-space: nowrap;
 
-            &.positive { color: #18C98B; }
+            &.positive { color: var(--color-primary); }
             &.negative { color: #EF4444; }
         }
     }
@@ -247,7 +247,7 @@
         white-space: nowrap;
         flex-shrink: 0;
 
-        &.verdictBullish { background: rgba(24, 201, 139, 0.16); color: #18C98B; border: 1px solid rgba(24, 201, 139, 0.4); }
+        &.verdictBullish { background: rgba(24, 201, 139, 0.16); color: var(--color-primary); border: 1px solid rgba(24, 201, 139, 0.4); }
         &.verdictBearish { background: rgba(239, 68, 68, 0.16); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.4); }
         &.verdictNeutral { background: rgba(59, 130, 246, 0.16); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.4); }
     }
@@ -363,14 +363,14 @@
         .indicatorSignal {
             font-size: 11px;
             font-weight: 600;
-            color: #18C98B;
+            color: var(--color-primary);
 
             @media (max-width: 568px) {
                 font-size: 10px;
             }
 
             &.signalBullish {
-                color: #18C98B;
+                color: var(--color-primary);
             }
 
             &.signalBearish {
@@ -437,7 +437,7 @@
 
         &.supportPill {
             background: rgba(24, 201, 139, 0.12);
-            color: #18C98B;
+            color: var(--color-primary);
             border: 1px solid rgba(24, 201, 139, 0.25);
         }
 
@@ -449,7 +449,7 @@
 
         &.patternPill {
             background: rgba(24, 201, 139, 0.12);
-            color: #18C98B;
+            color: var(--color-primary);
             border: 1px solid rgba(24, 201, 139, 0.25);
         }
     }
@@ -589,7 +589,7 @@
 
             &.sentimentBullish {
                 background: rgba(24, 201, 139, 0.15);
-                color: #18C98B;
+                color: var(--color-primary);
             }
 
             &.sentimentBearish {
@@ -615,7 +615,7 @@
             }
 
             &:hover {
-                color: #18C98B;
+                color: var(--color-primary);
                 text-decoration: underline;
             }
         }
@@ -760,7 +760,7 @@
         width: 5px;
         height: 5px;
         border-radius: 50%;
-        background: #18C98B;
+        background: var(--color-primary);
         opacity: 0.6;
         flex-shrink: 0;
     }

@@ -1,7 +1,7 @@
 @use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
-$primary: #18C98B;
+$primary: var(--color-primary);
 $primaryDark: #10B981;
 $bgDark: #040605;
 $cardDark: #080B0A;
@@ -37,7 +37,7 @@ $textMuted: rgba(255, 255, 255, 0.65);
             gap: 8px;
             background: rgba(24, 201, 139, 0.08);
             border: 1px solid rgba(24, 201, 139, 0.25);
-            color: #18C98B;
+            color: var(--color-primary);
             padding: 8px 18px;
             border-radius: 9999px;
             font-size: 13px;
@@ -48,13 +48,13 @@ $textMuted: rgba(255, 255, 255, 0.65);
             transition: all 0.2s ease;
 
             svg {
-                stroke: #18C98B;
+                stroke: var(--color-primary);
                 transition: transform 0.2s ease;
             }
 
             &:hover {
-                background: #18C98B;
-                border-color: #18C98B;
+                background: var(--color-primary);
+                border-color: var(--color-primary);
                 color: #040605;
                 transform: translateX(-2px);
 
@@ -117,7 +117,7 @@ $textMuted: rgba(255, 255, 255, 0.65);
                 .categoryBadge {
                     background: rgba(24, 201, 139, 0.14);
                     border: 1px solid rgba(24, 201, 139, 0.35);
-                    color: #18C98B;
+                    color: var(--color-primary);
                     padding: 4px 14px;
                     border-radius: 9999px;
                     font-size: 11.5px;
@@ -210,7 +210,7 @@ $textMuted: rgba(255, 255, 255, 0.65);
                 .categoryBadge {
                     background: rgba(24, 201, 139, 0.14);
                     border: 1px solid rgba(24, 201, 139, 0.35);
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
 
                 .statusBadge {
@@ -320,7 +320,7 @@ $textMuted: rgba(255, 255, 255, 0.65);
                             border-radius: 50%;
                             padding: 4px;
                             flex-shrink: 0;
-                            color: #18C98B;
+                            color: var(--color-primary);
 
                             svg {
                                 width: 14px;
@@ -372,13 +372,13 @@ $textMuted: rgba(255, 255, 255, 0.65);
                     padding: 10px 14px;
                     border-radius: 10px;
                     font-size: 12.5px;
-                    color: #18C98B;
+                    color: var(--color-primary);
                     font-weight: 600;
                     word-break: break-all;
                     font-family: monospace;
 
                     svg {
-                        stroke: #18C98B;
+                        stroke: var(--color-primary);
                         flex-shrink: 0;
                     }
 
@@ -395,9 +395,9 @@ $textMuted: rgba(255, 255, 255, 0.65);
                     justify-content: center;
                     gap: 8px;
                     padding: 12px 22px;
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
-                    border: 1px solid #18C98B;
+                    border: 1px solid var(--color-primary);
                     border-radius: 9999px;
                     font-size: 14px;
                     font-weight: 700;
@@ -449,7 +449,7 @@ $textMuted: rgba(255, 255, 255, 0.65);
         align-items: center;
         gap: 8px;
         padding: 10px 22px;
-        background: #18C98B;
+        background: var(--color-primary);
         color: #040605;
         border-radius: 9999px;
         text-decoration: none;
@@ -479,8 +479,8 @@ $textMuted: rgba(255, 255, 255, 0.65);
             }
 
             &:hover {
-                background: #18C98B;
-                border-color: #18C98B;
+                background: var(--color-primary);
+                border-color: var(--color-primary);
                 color: #040605;
 
                 svg {
@@ -589,7 +589,7 @@ $textMuted: rgba(255, 255, 255, 0.65);
                 }
 
                 .visitOfficialBtn {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
                     font-weight: 700;
                     box-shadow: 0 4px 14px rgba(24, 201, 139, 0.3);

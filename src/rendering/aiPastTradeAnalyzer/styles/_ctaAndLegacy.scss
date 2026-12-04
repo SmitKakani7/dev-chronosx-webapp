@@ -63,7 +63,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--color-primary);
     flex-shrink: 0;
     box-shadow: 0 0 20px rgba(24, 201, 139, 0.2);
 }
@@ -112,7 +112,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: linear-gradient(135deg, #A7F3D0 0%, #18C98B 50%, #10B981 100%);
+    background: linear-gradient(135deg, #A7F3D0 0%, var(--color-primary) 50%, #10B981 100%);
     color: #040300;
     border: none;
     padding: 16px 32px;

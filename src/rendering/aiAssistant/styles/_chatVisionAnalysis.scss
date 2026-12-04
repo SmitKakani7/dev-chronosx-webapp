@@ -245,14 +245,14 @@
 
                         .visionSectionIcon,
                         .visionSectionTitle {
-                            color: #18C98B;
+                            color: var(--color-primary);
                         }
 
                         .visionChevron {
                             color: rgba(255, 255, 255, 0.5);
 
                             &.visionChevronOpen {
-                                color: #18C98B;
+                                color: var(--color-primary);
                             }
                         }
                     }
@@ -273,7 +273,7 @@
                             }
 
                             .visionObservationText {
-                                color: #18C98B;
+                                color: var(--color-primary);
                                 strong { color: #7DD3FC; }
                             }
 
@@ -542,14 +542,14 @@
                     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 
                     &:hover {
-                        border-color: #18C98B;
+                        border-color: var(--color-primary);
                         background: linear-gradient(145deg, rgba(28, 23, 14, 0.95) 0%, rgba(14, 12, 8, 0.98) 100%);
                         transform: translateY(-2px);
                         box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7), 0 0 16px rgba(24, 201, 139, 0.15);
                     }
 
                     .clarificationOptionIcon {
-                        color: #18C98B;
+                        color: var(--color-primary);
                         background: rgba(24, 201, 139, 0.12);
                         border: 1px solid rgba(24, 201, 139, 0.25);
                     }

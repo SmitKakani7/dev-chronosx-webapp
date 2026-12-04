@@ -3,22 +3,22 @@
 // ==========================================
 
 // --- Brand & Primary Colors ---
-$color-brand-primary: #18C98B;
-$color-brand-hover: #10B981;
-$color-brand-active: #059669;
+$color-brand-primary: var(--color-primary);
+$color-brand-hover: var(--color-primary-hover);
+$color-brand-active: var(--color-primary-active);
 $color-brand-dark: #064E3B;
 $color-brand-light: #D1FAE5;
-$color-brand-subtle: rgba(24, 201, 139, 0.12);
-$color-brand-border: rgba(24, 201, 139, 0.28);
-$color-brand-glow: 0 0 20px rgba(24, 201, 139, 0.25);
+$color-brand-subtle: var(--color-primary-subtle);
+$color-brand-border: var(--color-primary-border);
+$color-brand-glow: 0 0 20px var(--color-primary-glow);
 
 // --- Semantic Accent Colors ---
-$color-accent-blue: #3B82F6;
-$color-accent-purple: #8B5CF6;
-$color-accent-amber: #F59E0B;
-$color-accent-danger: #EF4444;
+$color-accent-blue: var(--color-info);
+$color-accent-purple: var(--color-accent);
+$color-accent-amber: var(--color-warning);
+$color-accent-danger: var(--color-danger);
 $color-accent-danger-dark: #991B1B;
-$color-accent-success: #10B981;
+$color-accent-success: var(--color-success);
 
 // --- Dark Theme Surfaces & Backgrounds ---
 $bg-dark-base: #070B12;

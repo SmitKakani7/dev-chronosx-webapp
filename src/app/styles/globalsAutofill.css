@@ -54,7 +54,7 @@ select:-webkit-autofill:active {
   box-shadow: 0 0 0 1000px #071a13 inset;
   -webkit-text-fill-color: #ffffff;
   color: #ffffff;
-  caret-color: #18c98b;
+  caret-color: var(--color-primary);
   transition: background-color 9999999s ease-in-out 0s, color 9999999s ease-in-out 0s;
 }
 

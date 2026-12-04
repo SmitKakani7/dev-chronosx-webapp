@@ -78,8 +78,8 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #18C98B;
-    box-shadow: 0 0 8px #18C98B;
+    background: var(--color-primary);
+    box-shadow: 0 0 8px var(--color-primary);
   }
 
   :global(html.light) & {

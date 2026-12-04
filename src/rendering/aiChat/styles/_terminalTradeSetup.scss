@@ -24,7 +24,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #18C98B;
+            color: var(--color-primary);
             flex-shrink: 0;
         }
 
@@ -32,7 +32,7 @@
             font-size: 13px;
             font-weight: 800;
             letter-spacing: 0.05em;
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 }
@@ -68,7 +68,7 @@
 }
 
 .planValHighlight {
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 700;
 }
 
@@ -224,7 +224,7 @@
     transition: border-color 0.2s ease;
 
     &:focus-within {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
     }
 
     @include respond-to('sm') {
@@ -236,7 +236,7 @@
 }
 
 .inputPrefix {
-    color: #18C98B;
+    color: var(--color-primary);
     display: flex;
     align-items: center;
 }
@@ -260,7 +260,7 @@
     gap: 6px;
     padding: 9px 18px;
     border-radius: 8px;
-    background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
     color: #040300;
     font-size: 12px;
     font-weight: 800;

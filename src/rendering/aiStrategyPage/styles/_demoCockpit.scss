@@ -72,7 +72,7 @@
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #18C98B;
+    color: var(--color-primary);
     text-transform: uppercase;
 }
 
@@ -111,15 +111,15 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.12);
-        color: #18C98B;
+        color: var(--color-primary);
         border-color: rgba(24, 201, 139, 0.35);
     }
 }
 
 .stratBtnActive {
     background: rgba(24, 201, 139, 0.2);
-    border-color: #18C98B;
-    color: #18C98B;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
     box-shadow: 0 0 12px rgba(24, 201, 139, 0.2);
 }
 
@@ -205,7 +205,7 @@
 .paneCount {
     font-size: 10px;
     font-weight: 800;
-    color: #18C98B;
+    color: var(--color-primary);
     background: rgba(24, 201, 139, 0.12);
     padding: 3px 8px;
     border-radius: 999px;
@@ -320,7 +320,7 @@
     color: #9CA3AF;
 
     svg {
-        color: #18C98B;
+        color: var(--color-primary);
         flex-shrink: 0;
     }
 }
@@ -420,7 +420,7 @@
     margin: 0;
 
     strong {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 
@@ -454,7 +454,7 @@
 .confidenceLabel {
     font-size: 12px;
     font-weight: 700;
-    color: #18C98B;
+    color: var(--color-primary);
     letter-spacing: 0.02em;
 }
 
@@ -499,7 +499,7 @@
 .pillarScore {
     font-size: 12px;
     font-weight: 800;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .pillarProgressBar {
@@ -512,7 +512,7 @@
 
 .pillarProgressFill {
     height: 100%;
-    background: linear-gradient(90deg, #18C98B 0%, #10B981 100%);
+    background: linear-gradient(90deg, var(--color-primary) 0%, #10B981 100%);
     border-radius: 4px;
     transition: width 0.4s ease;
 }
@@ -619,11 +619,11 @@
         font-size: 10.5px;
         font-weight: 800;
         letter-spacing: 0.08em;
-        color: #18C98B;
+        color: var(--color-primary);
         text-transform: uppercase;
 
         svg {
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 
@@ -643,7 +643,7 @@
     gap: 10px;
     padding: 14px;
     border-radius: 12px;
-    background: #18C98B;
+    background: var(--color-primary);
     color: #040605;
     font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), sans-serif;
     font-size: 14px;

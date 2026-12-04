@@ -300,7 +300,7 @@
 
         &.activeItem {
             background: rgba(24, 201, 139, 0.25);
-            color: #18C98B;
+            color: var(--color-primary);
             font-weight: 700;
         }
     }
@@ -317,7 +317,7 @@
     }
 
     .pairCheck {
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
         font-size: 12px;
     }
@@ -399,7 +399,7 @@
         }
 
         &.activeTf {
-            background: #18C98B;
+            background: var(--color-primary);
             color: #ffffff;
         }
     }

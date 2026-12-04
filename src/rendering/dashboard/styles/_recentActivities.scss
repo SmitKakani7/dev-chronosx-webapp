@@ -70,7 +70,7 @@
 
                 &.tfActive {
                     background: rgba(24, 201, 139, 0.2);
-                    color: #18C98B;
+                    color: var(--color-primary);
                     font-weight: 700;
                 }
             }
@@ -145,7 +145,7 @@
 
                 &.sigNeutral {
                     background: rgba(24, 201, 139, 0.15);
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
             }
         }
@@ -195,7 +195,7 @@
             }
 
             .openStrategyText {
-                color: #18C98B;
+                color: var(--color-primary);
                 font-weight: 600;
             }
         }

@@ -70,7 +70,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
     color: #04100A;
     font-size: 13px;
     font-weight: 700;
@@ -264,7 +264,7 @@
 .libraryLinkBtn {
     background: transparent;
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 12.5px;
     font-weight: 600;
     padding: 8px 16px;
@@ -275,7 +275,7 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.1);
-        border-color: #18C98B;
+        border-color: var(--color-primary);
     }
 }
 
@@ -363,7 +363,7 @@
 }
 
 .activeColor {
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .posColor {
@@ -429,7 +429,7 @@
 .filterPill.activePill {
     background: rgba(24, 201, 139, 0.12);
     border-color: rgba(24, 201, 139, 0.3);
-    color: #18C98B;
+    color: var(--color-primary);
 
     :global(html.light) &,
     :global([data-theme='light']) &,

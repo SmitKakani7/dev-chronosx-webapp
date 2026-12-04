@@ -48,11 +48,11 @@
 
 .riskPresetActive {
     background: rgba(24, 201, 139, 0.1);
-    border-color: #18C98B;
+    border-color: var(--color-primary);
     box-shadow: 0 0 14px rgba(24, 201, 139, 0.3);
 
     .presetTitle {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 
@@ -107,7 +107,7 @@
 }
 
 .riskIconGreen {
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -148,7 +148,7 @@
     }
 
     &:focus {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.4);
     }
 
@@ -167,7 +167,7 @@
         }
 
         &:focus {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
         }
     }
 }
@@ -228,7 +228,7 @@
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        background: #18C98B;
+        background: var(--color-primary);
         cursor: pointer;
         box-shadow: 0 0 10px rgba(24, 201, 139, 0.7);
         margin-top: -6px;
@@ -245,7 +245,7 @@
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        background: #18C98B;
+        background: var(--color-primary);
         cursor: pointer;
         box-shadow: 0 0 10px rgba(24, 201, 139, 0.7);
         border: 2px solid #040605;

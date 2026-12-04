@@ -44,7 +44,7 @@
         background: rgba(6, 14, 10, 0.9);
     }
     &.open {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.18);
         background: rgba(6, 14, 10, 0.95);
     }
@@ -72,7 +72,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--color-primary);
     transition: transform 0.2s ease;
     &.rotate { transform: rotate(180deg); }
 }
@@ -128,11 +128,11 @@
     }
     &:hover {
         background: rgba(24, 201, 139, 0.14);
-        color: #18C98B;
+        color: var(--color-primary);
     }
     &.selected {
         background: rgba(24, 201, 139, 0.2);
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
     }
     [data-theme='light'] & {

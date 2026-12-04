@@ -111,8 +111,8 @@
             }
 
             &:checked {
-                background: #18C98B;
-                border-color: #18C98B;
+                background: var(--color-primary);
+                border-color: var(--color-primary);
 
                 &::after {
                     content: '';
@@ -244,7 +244,7 @@
 
         &:hover {
             background: rgba(0, 0, 0, 0.06);
-            color: #18C98B;
+            color: var(--color-primary);
         }
 
         :global(html.dark) & {
@@ -252,7 +252,7 @@
 
             &:hover {
                 background: rgba(255, 255, 255, 0.12);
-                color: #18C98B;
+                color: var(--color-primary);
             }
         }
     }
@@ -326,7 +326,7 @@
 
     &:hover {
         background: rgba(255, 255, 255, 0.12);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     &.dimmed {

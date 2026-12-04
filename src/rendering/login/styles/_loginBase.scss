@@ -209,8 +209,8 @@
                 }
 
                 .highlightText {
-                    color: #18C98B;
-                    background: linear-gradient(135deg, #18C98B 0%, #34D399 100%);
+                    color: var(--color-primary);
+                    background: linear-gradient(135deg, var(--color-primary) 0%, #34D399 100%);
                     -webkit-background-clip: text;
                     -webkit-text-fill-color: transparent;
                     display: inline;
@@ -264,7 +264,7 @@
                     border-radius: 10px;
                     background: rgba(24, 201, 139, 0.08);
                     border: 1px solid rgba(24, 201, 139, 0.22);
-                    color: #18C98B;
+                    color: var(--color-primary);
                     flex-shrink: 0;
                     transition: all 0.32s ease;
 
@@ -365,7 +365,7 @@
             margin-top: 14px;
 
             svg {
-                color: #18C98B;
+                color: var(--color-primary);
                 flex-shrink: 0;
             }
         }
@@ -528,7 +528,7 @@
             }
 
             a {
-                color: #18C98B;
+                color: var(--color-primary);
                 font-size: 13px;
                 font-family: "Euclid-Medium", sans-serif;
                 text-decoration: none;
@@ -559,9 +559,9 @@
                 0 0 20px rgba(24, 201, 139, 0.25);
 
             &:hover:not(:disabled) {
-                background: #18C98B;
+                background: var(--color-primary);
                 color: #020403;
-                border-color: #18C98B;
+                border-color: var(--color-primary);
                 box-shadow: 0 0 24px rgba(24, 201, 139, 0.6);
                 transform: translateY(-1px);
             }
@@ -596,7 +596,7 @@
 
             &:hover:not(:disabled) {
                 background: rgba(24, 201, 139, 0.16);
-                color: #18C98B;
+                color: var(--color-primary);
                 border-color: rgba(24, 201, 139, 0.5);
                 box-shadow: 0 0 20px rgba(24, 201, 139, 0.35);
                 transform: translateY(-1px);
@@ -626,7 +626,7 @@
             display: block;
 
             &:hover {
-                color: #18C98B;
+                color: var(--color-primary);
                 text-decoration: underline;
             }
         }
@@ -650,7 +650,7 @@
                     transition: color 0.2s ease;
 
                     &:hover {
-                        color: #18C98B;
+                        color: var(--color-primary);
                         text-decoration: underline;
                     }
                 }

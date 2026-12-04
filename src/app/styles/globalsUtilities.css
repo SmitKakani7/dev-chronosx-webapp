@@ -87,14 +87,14 @@ html[data-theme='light'] [class*="inputWrapper"] input {
 .apexcharts-toolbar > [class*="-icon"]:hover,
 .apexcharts-toolbar > div:not(.apexcharts-menu):hover {
   background: rgba(24, 201, 139, 0.16);
-  color: #18C98B;
+  color: var(--color-primary);
 }
 
 .apexcharts-toolbar button.apexcharts-selected,
 .apexcharts-toolbar > [class*="-icon"].apexcharts-selected,
 .apexcharts-toolbar > div:not(.apexcharts-menu).apexcharts-selected {
   background: rgba(24, 201, 139, 0.25);
-  color: #18C98B;
+  color: var(--color-primary);
 }
 
 .apexcharts-toolbar svg,
@@ -215,7 +215,7 @@ html[data-theme="light"] .apexcharts-toolbar > div:not(.apexcharts-menu).apexcha
 .apexcharts-menu .apexcharts-menu-item:hover,
 .apexcharts-menu-item:hover {
   background: rgba(24, 201, 139, 0.18);
-  color: #18C98B;
+  color: var(--color-primary);
 }
 
 /* Light Theme: ApexCharts Menu */
@@ -258,8 +258,8 @@ html[data-theme="light"] .apexcharts-menu-item:hover,
 .text-gradient,
 .title-gradient,
 .gradientText {
-  color: #18c98b;
-  background: #18c98b;
+  color: var(--color-primary);
+  background: var(--color-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

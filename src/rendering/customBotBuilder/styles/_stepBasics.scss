@@ -61,7 +61,7 @@
     }
 
     &:focus {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.4), 0 0 12px rgba(24, 201, 139, 0.15);
     }
 
@@ -84,7 +84,7 @@
         }
 
         &:focus {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.35);
         }
     }
@@ -178,7 +178,7 @@
 .highlightBadge {
     background: rgba(24, 201, 139, 0.2);
     border: 1px solid rgba(24, 201, 139, 0.45);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 12px;
     font-weight: 700;
     padding: 4px 10px;

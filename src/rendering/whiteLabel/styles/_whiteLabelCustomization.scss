@@ -67,7 +67,7 @@
         height: 36px;
         border-radius: 8px;
         background: rgba(24, 201, 139, 0.12);
-        color: #18C98B;
+        color: var(--color-primary);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -148,7 +148,7 @@
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 16px 40px rgba(24, 201, 139, 0.12);
         }
     }
@@ -227,7 +227,7 @@
     box-sizing: border-box;
 
     .pillIcon {
-        color: #18C98B;
+        color: var(--color-primary);
         flex-shrink: 0;
     }
 

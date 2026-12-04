@@ -1,4 +1,4 @@
-$primary: #18C98B;
+$primary: var(--color-primary);
 $primaryDark: #10B981;
 $bgDark: #040605;
 $cardDark: #0C0E0D;
@@ -52,7 +52,7 @@ $danger: #F87171;
                         border-radius: 10px;
                         background: rgba(24, 201, 139, 0.12);
                         border: none;
-                        color: #18C98B;
+                        color: var(--color-primary);
                         display: flex;
                         align-items: center;
                         justify-content: center;
@@ -109,7 +109,7 @@ $danger: #F87171;
                     }
 
                     .balanceAmount {
-                        color: #18C98B;
+                        color: var(--color-primary);
                         font-size: 15px;
                         font-weight: 700;
                         font-family: "Euclid-Bold", sans-serif;
@@ -181,16 +181,16 @@ $danger: #F87171;
                                 padding: 2px 6px;
                                 border-radius: 6px;
                                 background: rgba(24, 201, 139, 0.2);
-                                color: #18C98B;
+                                color: var(--color-primary);
                                 font-weight: 700;
                                 font-size: 11px;
                                 font-family: monospace;
                             }
 
                             &.assetActive {
-                                border-color: #18C98B;
+                                border-color: var(--color-primary);
                                 background: rgba(24, 201, 139, 0.15);
-                                color: #18C98B;
+                                color: var(--color-primary);
                             }
                         }
                     }
@@ -227,11 +227,11 @@ $danger: #F87171;
                             }
 
                             &.netActive {
-                                border-color: #18C98B;
+                                border-color: var(--color-primary);
                                 background: rgba(24, 201, 139, 0.15);
 
                                 .netName {
-                                    color: #18C98B;
+                                    color: var(--color-primary);
                                 }
                             }
                         }
@@ -253,7 +253,7 @@ $danger: #F87171;
                             outline: none;
 
                             &:focus {
-                                border-color: #18C98B;
+                                border-color: var(--color-primary);
                                 box-shadow: 0 0 12px rgba(24, 201, 139, 0.2);
                             }
                         }
@@ -264,7 +264,7 @@ $danger: #F87171;
                             right: 8px;
                             background: rgba(24, 201, 139, 0.18);
                             border: 1px solid rgba(24, 201, 139, 0.4);
-                            color: #18C98B;
+                            color: var(--color-primary);
                             border-radius: 6px;
                             padding: 4px 10px;
                             font-size: 12px;
@@ -272,7 +272,7 @@ $danger: #F87171;
                             cursor: pointer;
 
                             &:hover {
-                                background: #18C98B;
+                                background: var(--color-primary);
                                 color: #040300;
                             }
                         }
@@ -296,7 +296,7 @@ $danger: #F87171;
                         font-size: 12px;
 
                         .feeFree {
-                            color: #18C98B;
+                            color: var(--color-primary);
                             font-weight: 700;
                         }
 
@@ -307,7 +307,7 @@ $danger: #F87171;
                             font-size: 14px;
 
                             strong {
-                                color: #18C98B;
+                                color: var(--color-primary);
                                 font-size: 15px;
                             }
                         }
@@ -315,7 +315,7 @@ $danger: #F87171;
                 }
 
                 .modalSubmitBtn {
-                    background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+                    background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
                     border: none;
                     border-radius: 10px;
                     padding: 12px;
@@ -396,7 +396,7 @@ $danger: #F87171;
                 }
 
                 .qrCodeText {
-                    color: #18C98B;
+                    color: var(--color-primary);
                     font-family: 'Consolas', 'Menlo', 'Monaco', 'Courier New', Courier, monospace;
                     font-size: 14px;
                     font-weight: 700;
@@ -410,7 +410,7 @@ $danger: #F87171;
             }
 
             .modalSubmitBtn {
-                background: #18C98B;
+                background: var(--color-primary);
                 border: none;
                 border-radius: 8px;
                 padding: 10px;

@@ -98,7 +98,7 @@
             }
 
             .connectorDot {
-                background: #18C98B;
+                background: var(--color-primary);
                 box-shadow: 0 0 6px rgba(24, 201, 139, 0.6);
             }
         }
@@ -120,7 +120,7 @@
                 radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
                 radial-gradient(ellipse 35% 85% at 100% 50%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.04) 50%, transparent 75%),
                 #f7f6f6;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 12px 32px rgba(24, 201, 139, 0.15);
         }
 
@@ -148,7 +148,7 @@
         }
 
         .chooseFileBtn {
-            background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+            background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
             color: #FFFFFF;
             box-shadow: 0 4px 16px rgba(24, 201, 139, 0.35);
         }
@@ -294,7 +294,7 @@
             }
 
             .viewTradesBtn {
-                background: #18C98B;
+                background: var(--color-primary);
                 color: #FFFFFF;
                 box-shadow: 0 4px 16px rgba(24, 201, 139, 0.35);
             }
@@ -317,9 +317,9 @@
                 box-shadow: 0 2px 8px rgba(16, 185, 129, 0.12);
 
                 &:hover:not(:disabled) {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #FFFFFF;
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                     box-shadow: 0 4px 14px rgba(24, 201, 139, 0.28);
                 }
             }

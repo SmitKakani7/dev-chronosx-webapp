@@ -44,7 +44,7 @@
   border-radius: 99px;
   background: rgba(24, 201, 139, 0.18);
   border: 1px solid rgba(24, 201, 139, 0.35);
-  color: #18C98B;
+  color: var(--color-primary);
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -123,13 +123,13 @@
   gap: 10px;
   padding: 16px 36px;
   border-radius: 9999px;
-  background: #18C98B;
+  background: var(--color-primary);
   color: #040605;
   font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  border: 1px solid #18C98B;
+  border: 1px solid var(--color-primary);
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(24, 201, 139, 0.35);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -159,7 +159,7 @@
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(24, 201, 139, 0.4);
-  color: #18C98B;
+  color: var(--color-primary);
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -177,7 +177,7 @@
 
   &:hover {
     background: rgba(24, 201, 139, 0.15);
-    border-color: #18C98B;
+    border-color: var(--color-primary);
     color: #FFFFFF;
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(24, 201, 139, 0.25);

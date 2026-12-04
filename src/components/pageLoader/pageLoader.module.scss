@@ -54,7 +54,7 @@
     inset: 0;
     border-radius: 50%;
     border: 2.5px solid transparent;
-    border-top-color: #18C98B;
+    border-top-color: var(--color-primary);
     border-bottom-color: rgba(24, 201, 139, 0.3);
     animation: spinClockwise 1.1s linear infinite;
     box-shadow: 0 0 16px rgba(24, 201, 139, 0.4);
@@ -101,7 +101,7 @@
     max-height: 32px;
     border-radius: 50%;
     background: rgba(24, 201, 139, 0.14);
-    color: #18C98B;
+    color: var(--color-primary);
     animation: corePulse 1.6s ease-in-out infinite alternate;
     overflow: hidden;
     flex-shrink: 0;
@@ -166,7 +166,7 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #18C98B;
+    color: var(--color-primary);
 
     :global(html.light) &,
     :global(html[data-theme='light']) &,
@@ -182,8 +182,8 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #18C98B;
-    box-shadow: 0 0 8px #18C98B;
+    background: var(--color-primary);
+    box-shadow: 0 0 8px var(--color-primary);
     animation: pulseDot 1.4s ease-in-out infinite;
 
     :global(html.light) &,
@@ -257,7 +257,7 @@
     top: 0;
     bottom: 0;
     width: 40%;
-    background: linear-gradient(90deg, transparent, #18C98B 50%, #00F2FE 80%, transparent);
+    background: linear-gradient(90deg, transparent, var(--color-primary) 50%, #00F2FE 80%, transparent);
     box-shadow: 0 0 10px rgba(24, 201, 139, 0.8);
     animation: laserScan 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 

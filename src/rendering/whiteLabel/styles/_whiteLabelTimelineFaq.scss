@@ -38,7 +38,7 @@
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
     &:hover {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         transform: translateY(-4px);
         box-shadow: 0 16px 36px rgba(24, 201, 139, 0.15);
     }
@@ -52,7 +52,7 @@
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 12px 30px rgba(24, 201, 139, 0.12);
         }
     }
@@ -68,13 +68,13 @@
         font-size: 32px;
         font-weight: 800;
         letter-spacing: -0.5px;
-        color: #18C98B;
+        color: var(--color-primary);
         line-height: 1;
     }
 
     .stepIconWrap {
         border-radius: 10px;    
-        color: #18C98B;
+        color: var(--color-primary);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -84,7 +84,7 @@
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 1px;
-        color: #18C98B;
+        color: var(--color-primary);
         padding: 3px 8px;
         border-radius: 4px;
         background: rgba(24, 201, 139, 0.1);
@@ -141,7 +141,7 @@
 .stepOutcomeTag {
     font-size: 12px;
     font-weight: 600;
-    color: #18C98B;
+    color: var(--color-primary);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     padding-top: 12px;
 
@@ -194,7 +194,7 @@
         border-color: rgba(15, 23, 42, 0.1);
 
         &.faqOpen {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 4px 16px rgba(24, 201, 139, 0.08);
         }
     }
@@ -217,7 +217,7 @@
     transition: color 0.2s ease;
 
     &:hover {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     .faqToggleIcon {
@@ -225,7 +225,7 @@
         height: 24px;
         border-radius: 50%;
         background: rgba(24, 201, 139, 0.12);
-        color: #18C98B;
+        color: var(--color-primary);
         display: flex;
         align-items: center;
         justify-content: center;

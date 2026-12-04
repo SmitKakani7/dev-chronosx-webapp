@@ -133,13 +133,13 @@
 
     &.activeNode {
       .nodeCircle {
-        background: #18C98B;
-        border-color: #18C98B;
+        background: var(--color-primary);
+        border-color: var(--color-primary);
         color: #FFFFFF;
         box-shadow: 0 0 18px rgba(24, 201, 139, 0.45);
       }
       .nodeLabel {
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
       }
     }
@@ -147,8 +147,8 @@
     &.completedNode {
       .nodeCircle {
         background: rgba(24, 201, 139, 0.2);
-        border-color: #18C98B;
-        color: #18C98B;
+        border-color: var(--color-primary);
+        color: var(--color-primary);
       }
     }
 
@@ -259,7 +259,7 @@
       }
 
       &:focus {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
       }
     }
   }
@@ -341,7 +341,7 @@
     border-radius: 12px;
     background: rgba(24, 201, 139, 0.14);
     border: 1px solid rgba(24, 201, 139, 0.25);
-    color: #18C98B;
+    color: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;

@@ -304,8 +304,8 @@
         }
 
         .actionBtnGreen {
-            background: #18C98B;
-            border: 1px solid #18C98B;
+            background: var(--color-primary);
+            border: 1px solid var(--color-primary);
             color: #040605;
             border-radius: 9999px;
             box-shadow: 0 4px 14px rgba(24, 201, 139, 0.25);

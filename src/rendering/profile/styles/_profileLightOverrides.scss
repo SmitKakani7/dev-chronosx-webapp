@@ -105,7 +105,7 @@
                 color: #047857;
 
                 &:hover {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
                 }
             }
@@ -113,7 +113,7 @@
 
         .avatarCircle {
             background: #F8FAFC;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 4px 16px rgba(24, 201, 139, 0.2);
 
             .avatarInitialsText {
@@ -258,7 +258,7 @@
                 color: #047857;
 
                 &:hover {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
                 }
             }
@@ -420,9 +420,9 @@
                     color: #047857;
 
                     &:hover {
-                        background: #18C98B;
+                        background: var(--color-primary);
                         color: #FFFFFF;
-                        border-color: #18C98B;
+                        border-color: var(--color-primary);
                     }
                 }
             }
@@ -560,7 +560,7 @@
                 color: #047857;
 
                 &:hover {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
                 }
             }
@@ -687,8 +687,8 @@
             }
 
             .submitModalBtn {
-                background: #18C98B;
-                border-color: #18C98B;
+                background: var(--color-primary);
+                border-color: var(--color-primary);
                 color: #040605;
                 box-shadow: 0 2px 8px rgba(24, 201, 139, 0.25);
 

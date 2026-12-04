@@ -1,4 +1,4 @@
-$primary: #18C98B;
+$primary: var(--color-primary);
 $primaryDark: #10B981;
 $bgDark: #040605;
 $cardDark: #040D09;
@@ -557,11 +557,11 @@ $danger: #F87171;
 
                             &.assetActive {
                                 background: rgba(24, 201, 139, 0.12);
-                                border-color: #18C98B;
+                                border-color: var(--color-primary);
                                 color: #059669;
 
                                 .coinCircle {
-                                    background: #18C98B;
+                                    background: var(--color-primary);
                                     color: #040300;
                                 }
                             }
@@ -586,7 +586,7 @@ $danger: #F87171;
 
                             &.netActive {
                                 background: rgba(24, 201, 139, 0.12);
-                                border-color: #18C98B;
+                                border-color: var(--color-primary);
 
                                 .netName {
                                     color: #059669;
@@ -608,7 +608,7 @@ $danger: #F87171;
                             }
 
                             &:focus {
-                                border-color: #18C98B;
+                                border-color: var(--color-primary);
                                 box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.15);
                             }
                         }
@@ -619,7 +619,7 @@ $danger: #F87171;
                             color: #059669;
 
                             &:hover {
-                                background: #18C98B;
+                                background: var(--color-primary);
                                 color: #040300;
                             }
                         }
@@ -708,7 +708,7 @@ $danger: #F87171;
                 }
             }
             .modalSubmitBtn {
-                background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+                background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
                 color: #040300;
                 box-shadow: 0 4px 16px rgba(24, 201, 139, 0.25);
                 border-radius: 10px;

@@ -47,7 +47,7 @@
 
   &:hover,
   &.btnActive {
-    border-color: #18C98B;
+    border-color: var(--color-primary);
     background: rgba(24, 201, 139, 0.12);
     box-shadow: 0 0 14px rgba(24, 201, 139, 0.25);
     color: #FFFFFF;
@@ -78,7 +78,7 @@
 
     &:hover,
     &.btnActive {
-      border-color: #18C98B;
+      border-color: var(--color-primary);
       background: rgba(24, 201, 139, 0.12);
     }
   }
@@ -103,7 +103,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #18C98B;
+  color: var(--color-primary);
   transition: transform 0.2s ease;
 
   &.rotated {
@@ -199,7 +199,7 @@
   &:hover {
     background: rgba(24, 201, 139, 0.12);
     border-color: rgba(24, 201, 139, 0.25);
-    color: #18C98B;
+    color: var(--color-primary);
 
     .optionSubLabel {
       color: rgba(24, 201, 139, 0.75);
@@ -207,18 +207,18 @@
   }
 
   &.activeOption {
-    color: #18C98B;
+    color: var(--color-primary);
     background: rgba(24, 201, 139, 0.15);
     border-color: rgba(24, 201, 139, 0.4);
 
     .optionLabel {
-      color: #18C98B;
+      color: var(--color-primary);
     }
   }
 }
 
 .checkIcon {
-  color: #18C98B;
+  color: var(--color-primary);
   flex-shrink: 0;
 }
 

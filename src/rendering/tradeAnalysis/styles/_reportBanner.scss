@@ -71,7 +71,7 @@
                 &.fileBadgeTxt {
                     background: rgba(24, 201, 139, 0.15);
                     border: 1px solid rgba(24, 201, 139, 0.35);
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
             }
 
@@ -166,8 +166,8 @@
             width: 100%;
 
             .viewTradesBtn {
-                background: #18C98B;
-                border: 1px solid #18C98B;
+                background: var(--color-primary);
+                border: 1px solid var(--color-primary);
                 color: #040605;
                 padding: 9px 20px;
                 border-radius: 9999px;
@@ -222,7 +222,7 @@
             .downloadReportBtn {
                 background: rgba(24, 201, 139, 0.12);
                 border: 1px solid rgba(24, 201, 139, 0.4);
-                color: #18C98B;
+                color: var(--color-primary);
                 padding: 9px 18px;
                 border-radius: 9999px;
                 font-size: 12.5px;
@@ -242,9 +242,9 @@
                 }
 
                 &:hover:not(:disabled) {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                     box-shadow: 0 4px 16px rgba(24, 201, 139, 0.35);
                     transform: translateY(-1px);
                 }

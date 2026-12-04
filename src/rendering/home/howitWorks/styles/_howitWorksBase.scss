@@ -73,7 +73,7 @@
       margin: 0 0 22px;
 
       span {
-        color: #18c98b;
+        color: var(--color-primary);
         background: none;
         -webkit-text-fill-color: initial;
       }
@@ -152,7 +152,7 @@
         &.dotActive {
           width: 22px;
           border-radius: 3px;
-          background: #18c98b;
+          background: var(--color-primary);
         }
       }
     }

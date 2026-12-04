@@ -35,7 +35,7 @@
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    color: #18C98B;
+                    color: var(--color-primary);
                     flex-shrink: 0;
                 }
 
@@ -287,7 +287,7 @@
 
                         .stochBarFill {
                             height: 100%;
-                            background: #18C98B;
+                            background: var(--color-primary);
                             border-radius: 2px;
                         }
                     }
@@ -422,7 +422,7 @@
                     width: 7px;
                     height: 7px;
                     border-radius: 50%;
-                    background: #18C98B;
+                    background: var(--color-primary);
                     box-shadow: 0 0 8px rgba(24, 201, 139, 0.8);
                     flex-shrink: 0;
                 }
@@ -439,7 +439,7 @@
                 .evidenceVerifiedBadge {
                     font-size: 10px;
                     font-weight: 700;
-                    color: #18C98B;
+                    color: var(--color-primary);
                     background: rgba(24, 201, 139, 0.12);
                     border: 1px solid rgba(24, 201, 139, 0.25);
                     padding: 2px 7px;

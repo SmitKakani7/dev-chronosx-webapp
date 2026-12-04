@@ -233,7 +233,7 @@
     /* GPU Accelerated Sonar Pulse Rings */
     .hubGlowRing {
       fill: none;
-      stroke: #18c98b;
+      stroke: var(--color-primary);
       stroke-width: 1.2;
       opacity: 0.45;
       transform-box: fill-box;
@@ -242,7 +242,7 @@
     }
 
     .hubRippleRing {
-      fill: #18c98b;
+      fill: var(--color-primary);
       opacity: 0.25;
       transform-box: fill-box;
       transform-origin: center;
@@ -250,7 +250,7 @@
     }
 
     .hubCoreDot {
-      fill: #18c98b;
+      fill: var(--color-primary);
     }
 
     /* Native SVG City Tag Badge */
@@ -388,7 +388,7 @@
 
     0%,
     100% {
-      stroke: #18c98b;
+      stroke: var(--color-primary);
       filter: drop-shadow(0 0 4px rgba(24, 201, 139, 0.5));
       fill: rgba(5, 22, 17, 0.95);
     }

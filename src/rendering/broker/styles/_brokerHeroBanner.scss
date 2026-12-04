@@ -182,7 +182,7 @@
             border-radius: 9999px;
             padding: 5px 14px;
             width: fit-content;
-            color: #18C98B;
+            color: var(--color-primary);
             font-size: 11.5px;
             font-weight: 700;
             letter-spacing: 0.6px;
@@ -199,7 +199,7 @@
             font-family: "Euclid-Bold", sans-serif;
 
             .gradientText {
-                color: #18C98B;
+                color: var(--color-primary);
                 display: inline;
                 font-weight: 800;
 
@@ -273,7 +273,7 @@
                     align-items: center;
                     justify-content: center;
                     flex-shrink: 0;
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
 
                 .metricTexts {
@@ -291,7 +291,7 @@
                     }
 
                     .metricLbl {
-                        color: #18C98B;
+                        color: var(--color-primary);
                         font-size: 11px;
                         font-weight: 600;
                         white-space: nowrap;
@@ -343,7 +343,7 @@
                     gap: 5px;
                     font-size: 10px;
                     font-weight: 700;
-                    color: #18C98B;
+                    color: var(--color-primary);
                     background: rgba(24, 201, 139, 0.12);
                     padding: 2px 7px;
                     border-radius: 9999px;
@@ -353,8 +353,8 @@
                         width: 6px;
                         height: 6px;
                         border-radius: 50%;
-                        background: #18C98B;
-                        box-shadow: 0 0 8px #18C98B;
+                        background: var(--color-primary);
+                        box-shadow: 0 0 8px var(--color-primary);
                         animation: pulseBeacon 1.8s infinite;
                     }
                 }
@@ -383,7 +383,7 @@
                         gap: 4px;
 
                         &.greenVal {
-                            color: #18C98B;
+                            color: var(--color-primary);
                         }
                     }
                 }
@@ -393,7 +393,7 @@
                 width: 100%;
                 height: 36px;
                 border-radius: 9999px;
-                background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+                background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
                 border: none;
                 color: #061510;
                 font-size: 12.5px;
@@ -534,7 +534,7 @@
         outline: none;
 
         &:focus {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 10px rgba(24, 201, 139, 0.25);
         }
 
@@ -572,7 +572,7 @@
         flex: 2;
         height: 36px;
         border-radius: 9999px;
-        background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+        background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
         border: none;
         color: #061510;
         font-size: 12.5px;

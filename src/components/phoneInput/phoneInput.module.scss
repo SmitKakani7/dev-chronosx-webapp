@@ -26,7 +26,7 @@
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
     &:focus-within {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
     }
 
     &.hasError {
@@ -93,7 +93,7 @@
             box-shadow: 0 0 0 1000px #071a13 inset;
             -webkit-text-fill-color: #FFFFFF;
             color: #FFFFFF;
-            caret-color: #18C98B;
+            caret-color: var(--color-primary);
             border-radius: 7px;
             transition: background-color 9999999s ease-in-out 0s, color 9999999s ease-in-out 0s;
         }
@@ -248,7 +248,7 @@
                 border-radius: 4px;
 
                 &:hover {
-                    background: #18C98B;
+                    background: var(--color-primary);
                 }
             }
 
@@ -296,7 +296,7 @@
                     }
 
                     .callingCode {
-                        color: #18C98B;
+                        color: var(--color-primary);
                         font-weight: 700;
                     }
                 }

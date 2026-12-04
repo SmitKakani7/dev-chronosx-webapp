@@ -34,8 +34,8 @@
         &:focus,
         &.open {
             outline: none;
-            border-color: #18C98B;
-            box-shadow: 0 0 0 1px #18C98B;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 1px var(--color-primary);
         }
 
         &.hasError {
@@ -80,7 +80,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #18C98B;
+            color: var(--color-primary);
             flex-shrink: 0;
 
             svg {
@@ -110,7 +110,7 @@
 
             &.rotate {
                 transform: rotate(180deg);
-                color: #18C98B;
+                color: var(--color-primary);
             }
         }
     }
@@ -141,7 +141,7 @@
             svg {
                 position: absolute;
                 left: 20px;
-                color: #18C98B;
+                color: var(--color-primary);
                 pointer-events: none;
             }
 
@@ -156,7 +156,7 @@
                 outline: none;
 
                 &:focus {
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                 }
 
                 &::placeholder {
@@ -226,7 +226,7 @@
 
             &.selected {
                 background: rgba(24, 201, 139, 0.18);
-                color: #18C98B;
+                color: var(--color-primary);
                 font-family: "Euclid-SemiBold", sans-serif;
             }
 

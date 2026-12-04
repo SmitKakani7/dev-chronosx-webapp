@@ -1,7 +1,7 @@
 @use '../../scss/main.scss' as *;
 @use '../../scss/breakpoints/breakpoints.scss' as *;
 
-$primary: #18C98B;
+$primary: var(--color-primary);
 $primaryDark: #10B981;
 $bgDark: #040605;
 $cardDark: #040D09;
@@ -178,7 +178,7 @@ $success: #34D399;
         .subtitleTag {
             font-size: 11px;
             font-weight: 600;
-            color: #18C98B;
+            color: var(--color-primary);
             margin: 0 0 4px 0;
             display: inline-block;
         }
@@ -277,7 +277,7 @@ $success: #34D399;
             background: rgba(24, 201, 139, 0.08);
             border-radius: 9999px;
             padding: 8px 10px;
-            color: #18C98B;
+            color: var(--color-primary);
             font-size: 11.5px;
             font-weight: 600;
             text-decoration: none;
@@ -292,7 +292,7 @@ $success: #34D399;
 
             &:hover {
                 background: rgba(24, 201, 139, 0.18);
-                border-color: #18C98B;
+                border-color: var(--color-primary);
                 color: #FFFFFF;
             }
         }
@@ -304,8 +304,8 @@ $success: #34D399;
             align-items: center;
             justify-content: center;
             gap: 4px;
-            background: #18C98B;
-            border: 1px solid #18C98B;
+            background: var(--color-primary);
+            border: 1px solid var(--color-primary);
             border-radius: 9999px;
             padding: 8px 10px;
             color: #040605;
@@ -532,8 +532,8 @@ $success: #34D399;
             }
 
             .viewDetailsBtn {
-                background: #18C98B;
-                border-color: #18C98B;
+                background: var(--color-primary);
+                border-color: var(--color-primary);
                 color: #040605;
                 box-shadow: 0 4px 14px rgba(24, 201, 139, 0.3);
 

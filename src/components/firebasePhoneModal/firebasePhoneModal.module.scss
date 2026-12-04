@@ -56,7 +56,7 @@
 
 .topGlowLayer {
     border-radius: 442px;
-    background: #18C98B;
+    background: var(--color-primary);
     filter: blur(40px);
     width: 85%;
     height: 18px;
@@ -123,8 +123,8 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.15);
-        color: #18C98B;
-        border-color: #18C98B;
+        color: var(--color-primary);
+        border-color: var(--color-primary);
         transform: scale(1.06);
     }
 
@@ -139,7 +139,7 @@
         &:hover {
             background: rgba(24, 201, 139, 0.15);
             color: #059669;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
         }
     }
 }
@@ -197,7 +197,7 @@
 
     .verifyFirstNotice {
         display: block;
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
         font-size: 16px;
         letter-spacing: -0.2px;
@@ -211,7 +211,7 @@
     }
 
     strong {
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
     }
 
@@ -252,7 +252,7 @@
     transition: all 0.2s ease;
 
     &:focus-within {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.15);
         background: rgba(255, 255, 255, 0.07);
     }
@@ -300,7 +300,7 @@
 
         &:focus-within {
             background: #FFFFFF;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.16);
         }
 
@@ -352,7 +352,7 @@
     transition: all 0.2s ease;
 
     &:focus {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.2);
         background: rgba(255, 255, 255, 0.08);
         transform: translateY(-1px);
@@ -360,8 +360,8 @@
 
     &.filled {
         background: rgba(24, 201, 139, 0.12);
-        border-color: #18C98B;
-        color: #18C98B;
+        border-color: var(--color-primary);
+        color: var(--color-primary);
     }
 
     :global(html.light) &,
@@ -374,13 +374,13 @@
 
         &:focus {
             background: #FFFFFF;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.16);
         }
 
         &.filled {
             background: rgba(24, 201, 139, 0.12);
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             color: #059669;
         }
     }
@@ -475,7 +475,7 @@
     color: rgba(255, 255, 255, 0.6);
 
     strong {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     :global(html.light) &,
@@ -493,7 +493,7 @@
 .resendBtn {
     background: none;
     border: none;
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 700;
     font-size: 13px;
     cursor: pointer;
@@ -518,7 +518,7 @@
 .changePhoneLink {
     background: none;
     border: none;
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -589,7 +589,7 @@
 
         .verifyFirstNotice {
             display: block;
-            color: #18C98B;
+            color: var(--color-primary);
             font-weight: 600;
             margin-bottom: 4px;
         }

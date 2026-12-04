@@ -1,4 +1,4 @@
-$primary: #18C98B;
+$primary: var(--color-primary);
 $primaryDark: #10B981;
 $bgDark: #040605;
 $cardDark: #0C0E0D;
@@ -135,10 +135,10 @@ $danger: #F87171;
                     &.chipSuccess {
                         background: rgba(24, 201, 139, 0.1);
                         border-color: rgba(24, 201, 139, 0.28);
-                        color: #18C98B;
+                        color: var(--color-primary);
 
                         strong {
-                            color: #18C98B;
+                            color: var(--color-primary);
                         }
 
                         [data-theme='light'] &, :global(html.light) &, :global([data-theme='light']) &, :global(.light) &, :global(.isLight) & {
@@ -175,14 +175,14 @@ $danger: #F87171;
                 border: none;
                 border-radius: 9999px;
                 padding: 9px 20px;
-                color: #18C98B;
+                color: var(--color-primary);
                 font-size: 13px;
                 font-weight: 700;
                 cursor: pointer;
                 transition: all 0.2s ease;
 
                 &:hover {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040300;
                 }
             }
@@ -221,7 +221,7 @@ $danger: #F87171;
 
                     .tierPill {
                         background: rgba(24, 201, 139, 0.15);
-                        color: #18C98B;
+                        color: var(--color-primary);
                         padding: 2px 8px;
                         border-radius: 4px;
                         font-weight: 700;
@@ -229,7 +229,7 @@ $danger: #F87171;
                     }
 
                     .commissionVal {
-                        color: #18C98B;
+                        color: var(--color-primary);
                         font-weight: 700;
                     }
 
@@ -271,7 +271,7 @@ $danger: #F87171;
                             padding: 0;
 
                             &:hover {
-                                color: #18C98B;
+                                color: var(--color-primary);
                             }
                         }
                     }
@@ -290,7 +290,7 @@ $danger: #F87171;
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            color: #18C98B;
+                            color: var(--color-primary);
                             font-weight: 700;
                             font-size: 13px;
                             flex-shrink: 0;
@@ -331,7 +331,7 @@ $danger: #F87171;
                         font-weight: 700;
                         background: rgba(24, 201, 139, 0.12);
                         border: 1px solid rgba(24, 201, 139, 0.35);
-                        color: #18C98B;
+                        color: var(--color-primary);
 
                         &.countZero {
                             background: rgba(255, 255, 255, 0.05);
@@ -352,7 +352,7 @@ $danger: #F87171;
                         &.planActive {
                             background: rgba(24, 201, 139, 0.15);
                             border: 1px solid rgba(24, 201, 139, 0.4);
-                            color: #18C98B;
+                            color: var(--color-primary);
                         }
 
                         &.planExpired {
@@ -375,7 +375,7 @@ $danger: #F87171;
 
                         .creditAmount {
                             font-weight: 700;
-                            color: #18C98B;
+                            color: var(--color-primary);
                             font-size: 13px;
                         }
 
@@ -393,7 +393,7 @@ $danger: #F87171;
                         display: inline-flex;
                         align-items: center;
                         gap: 4px;
-                        color: #18C98B;
+                        color: var(--color-primary);
                         text-decoration: none;
                         font-size: 12px;
                         font-family: monospace;
@@ -421,7 +421,7 @@ $danger: #F87171;
                     &.statusApproved {
                         background: rgba(24, 201, 139, 0.15);
                         border: 1px solid rgba(24, 201, 139, 0.4);
-                        color: #18C98B;
+                        color: var(--color-primary);
                     }
 
                     &.statusPending {
@@ -479,7 +479,7 @@ $danger: #F87171;
                     &:hover:not(:disabled) {
                         background: rgba(24, 201, 139, 0.15);
                         border-color: rgba(24, 201, 139, 0.4);
-                        color: #18C98B;
+                        color: var(--color-primary);
                     }
 
                     &:disabled {
@@ -542,7 +542,7 @@ $danger: #F87171;
                     gap: 6px;
                     background: rgba(24, 201, 139, 0.12);
                     border: 1px solid rgba(24, 201, 139, 0.35);
-                    color: #18C98B;
+                    color: var(--color-primary);
                     padding: 6px 14px;
                     border-radius: 9999px;
                     font-size: 12px;
@@ -560,9 +560,9 @@ $danger: #F87171;
                     }
 
                     &:hover {
-                        background: #18C98B;
+                        background: var(--color-primary);
                         color: #040605;
-                        border-color: #18C98B;
+                        border-color: var(--color-primary);
                         box-shadow: 0 0 14px rgba(24, 201, 139, 0.35);
                     }
 
@@ -576,7 +576,7 @@ $danger: #F87171;
             .pitchBody {
                 background: rgba(0, 0, 0, 0.3);
                 border: 1px solid rgba(24, 201, 139, 0.12);
-                border-left: 3px solid #18C98B;
+                border-left: 3px solid var(--color-primary);
                 border-radius: 10px;
                 padding: 14px 16px;
                 color: rgba(255, 255, 255, 0.85);
@@ -587,7 +587,7 @@ $danger: #F87171;
                 flex-grow: 1;
 
                 .linkHighlight {
-                    color: #18C98B;
+                    color: var(--color-primary);
                     word-break: break-all;
                 }
             }
@@ -605,7 +605,7 @@ $danger: #F87171;
                 .channelTag {
                     font-size: 12px;
                     font-weight: 700;
-                    color: #18C98B;
+                    color: var(--color-primary);
                     background: rgba(24, 201, 139, 0.08);
                     border: 1px solid rgba(24, 201, 139, 0.2);
                     padding: 5px 12px;

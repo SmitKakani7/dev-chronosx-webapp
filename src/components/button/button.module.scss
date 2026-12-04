@@ -16,7 +16,7 @@
     }
 
     button {
-        background: #18c98b;
+        background: var(--color-primary);
         color: #040605;
         padding: 14px 32px;
         border: 1px solid rgba(24, 201, 139, 0.4);
@@ -97,9 +97,9 @@
 
     :global(html.light) & {
         button {
-            background: #18C98B;
+            background: var(--color-primary);
             color: #040605;
-            border: 1px solid #18C98B;
+            border: 1px solid var(--color-primary);
             box-shadow: 0 2px 8px rgba(24, 201, 139, 0.2);
 
             .btnText {

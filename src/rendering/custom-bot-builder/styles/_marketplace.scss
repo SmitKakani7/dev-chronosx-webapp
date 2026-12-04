@@ -81,7 +81,7 @@
     height: 24px;
     border-radius: 50%;
     background: rgba(24, 201, 139, 0.18);
-    color: #18C98B;
+    color: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -148,8 +148,8 @@
   }
 
   &.activeTab {
-    background: #18C98B;
-    border-color: #18C98B;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
     color: #FFFFFF;
     box-shadow: 0 4px 18px rgba(24, 201, 139, 0.4);
   }
@@ -236,7 +236,7 @@
     border-radius: 8px;
     background: rgba(24, 201, 139, 0.14);
     border: 1px solid rgba(24, 201, 139, 0.25);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 0.78rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -278,7 +278,7 @@
       color: #FFFFFF;
 
       &.positiveReturn {
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
       }
     }
@@ -290,7 +290,7 @@
     border-radius: 10px;
     background: rgba(24, 201, 139, 0.15);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 700;
     font-size: 0.88rem;
     letter-spacing: 0.5px;
@@ -303,7 +303,7 @@
     }
 
     &:hover {
-      background: #18C98B;
+      background: var(--color-primary);
       color: #FFFFFF;
       box-shadow: 0 4px 15px rgba(24, 201, 139, 0.3);
     }

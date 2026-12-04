@@ -36,7 +36,7 @@
         gap: 8px;
         margin-top: 24px;
         padding: 10px 22px;
-        background: #18C98B;
+        background: var(--color-primary);
         color: #000000;
         border-radius: 10px;
         font-size: 13px;
@@ -95,6 +95,6 @@
     .mobileMonitor {
         width: 36px;
         height: 36px;
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }

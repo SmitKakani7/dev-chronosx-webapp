@@ -20,7 +20,7 @@
 
       &:hover {
         background: #FFFFFF;
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 8px 25px rgba(24, 201, 139, 0.15);
       }
 
@@ -138,7 +138,7 @@
       margin: 0 0 18px 0;
 
       span {
-        color: #18c98b;
+        color: var(--color-primary);
         background: none;
         -webkit-text-fill-color: initial;
         display: inline;
@@ -435,7 +435,7 @@
     justify-content: center;
 
     .ctaBtn {
-      background: linear-gradient(135deg, #6EE7B7 0%, #18c98b 50%, #10b981 100%);
+      background: linear-gradient(135deg, #6EE7B7 0%, var(--color-primary) 50%, #10b981 100%);
       color: #040605;
       border: none;
       padding: 16px 40px;

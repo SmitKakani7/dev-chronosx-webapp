@@ -265,7 +265,7 @@
 
         .starterCardArrow {
             transform: translateX(3px);
-            color: #18c98b;
+            color: var(--color-primary);
             background: rgba(24, 201, 139, 0.2);
             border-color: rgba(24, 201, 139, 0.4);
         }
@@ -295,7 +295,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18c98b;
+    color: var(--color-primary);
     flex-shrink: 0;
 
     [data-theme="light"] & {

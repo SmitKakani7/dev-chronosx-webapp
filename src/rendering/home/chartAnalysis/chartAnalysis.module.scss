@@ -79,7 +79,7 @@
     }
 
     &::before {
-        background-color: #18c98b;
+        background-color: var(--color-primary);
         position: absolute;
         top: 0;
         left: 50%;
@@ -120,7 +120,7 @@
             margin: 0 0 16px 0;
 
             span {
-                color: #18c98b;
+                color: var(--color-primary);
                 background: none;
                 -webkit-text-fill-color: initial;
                 display: inline;
@@ -161,7 +161,7 @@
             background: linear-gradient(90deg,
                     transparent 0%,
                     rgba(24, 201, 139, 0.4) 15%,
-                    #18c98b 50%,
+                    var(--color-primary) 50%,
                     rgba(24, 201, 139, 0.4) 85%,
                     transparent 100%);
             box-shadow: 0 0 15px rgba(24, 201, 139, 0.7);
@@ -179,8 +179,8 @@
             height: 40px;
             border-radius: 50%;
             background: radial-gradient(circle, #1a140f 0%, #0c0907 100%);
-            border: 1.5px solid #18c98b;
-            color: #18c98b;
+            border: 1.5px solid var(--color-primary);
+            color: var(--color-primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -366,7 +366,7 @@
                 inset: 0;
                 border-radius: 16px;
                 padding: 1.5px;
-                background: linear-gradient(0deg, #18c98b 0%, rgba(24, 201, 139, 0.6) 30%, rgba(24, 201, 139, 0.15) 60%, transparent 100%);
+                background: linear-gradient(0deg, var(--color-primary) 0%, rgba(24, 201, 139, 0.6) 30%, rgba(24, 201, 139, 0.15) 60%, transparent 100%);
                 -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
                 -webkit-mask-composite: xor;
                 mask-composite: exclude;
@@ -398,7 +398,7 @@
                 border-radius: 99px;
                 background: rgba(24, 201, 139, 0.1);
                 border: 1px solid rgba(24, 201, 139, 0.35);
-                color: #18c98b;
+                color: var(--color-primary);
                 font-size: 12px;
                 font-weight: 700;
                 letter-spacing: 0.8px;

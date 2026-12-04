@@ -186,7 +186,7 @@
             justify-content: center;
             padding: 13px 32px;
             border-radius: 12px;
-            background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+            background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
             color: #040300;
             font-family: "Euclid-SemiBold", sans-serif;
             font-size: 15px;
@@ -198,7 +198,7 @@
             &:hover {
                 transform: translateY(-2px);
                 box-shadow: 0 6px 25px rgba(24, 201, 139, 0.4);
-                background: linear-gradient(135deg, #6EE7B7 0%, #18C98B 100%);
+                background: linear-gradient(135deg, #6EE7B7 0%, var(--color-primary) 100%);
             }
         }
     }
@@ -213,7 +213,7 @@
     box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.08);
 
     .text h2 {
-        color: #18C98B;
+        color: var(--color-primary);
         background: none;
         -webkit-background-clip: unset;
         -webkit-text-fill-color: initial;

@@ -42,7 +42,7 @@
 }
 
 .highlightGradient {
-    background: linear-gradient(135deg, #18C98B 0%, #00F2FE 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #00F2FE 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-block;
@@ -80,7 +80,7 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #18C98B 0%, #3B82F6 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #3B82F6 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -104,7 +104,7 @@
     right: -1px;
     width: 12px;
     height: 12px;
-    background: #18C98B;
+    background: var(--color-primary);
     border: 2px solid #0B0F17;
     border-radius: 50%;
 
@@ -145,7 +145,7 @@
     padding: 2px 7px;
     border-radius: 6px;
     background: rgba(24, 201, 139, 0.15);
-    color: #18C98B;
+    color: var(--color-primary);
     letter-spacing: 0.4px;
 }
 
@@ -184,7 +184,7 @@
 .latencyVal {
     font-size: 12.5px;
     font-weight: 700;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 // Feature Grid (2x2)
@@ -217,7 +217,7 @@
 
         .featArrow {
             transform: translateX(4px);
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 
@@ -247,7 +247,7 @@
 
 .featIconGreen {
     background: rgba(24, 201, 139, 0.12);
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .featIconCyan {
@@ -314,7 +314,7 @@
     gap: 10px;
     padding: 15px 24px;
     border-radius: 16px;
-    background: linear-gradient(135deg, #18C98B 0%, #00C675 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #00C675 100%);
     border: none;
     outline: none;
     color: #040605;
@@ -365,7 +365,7 @@
     }
 
     input[type="checkbox"] {
-        accent-color: #18C98B;
+        accent-color: var(--color-primary);
         cursor: pointer;
         width: 14px;
         height: 14px;

@@ -54,7 +54,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--color-primary);
     font-family: var(--font-plus-jakarta), sans-serif;
     font-size: 15px;
     font-weight: 800;
@@ -65,7 +65,7 @@
     font-size: 9.5px;
     font-weight: 800;
     letter-spacing: 0.6px;
-    color: #18C98B;
+    color: var(--color-primary);
     background: rgba(24, 201, 139, 0.12);
     border: 1px solid rgba(24, 201, 139, 0.3);
     padding: 3px 8px;
@@ -82,7 +82,7 @@
 }
 
 .memberRole {
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 12px;
     font-weight: 600;
     margin-bottom: 12px;
@@ -129,7 +129,7 @@
     display: inline-block;
     background: rgba(24, 201, 139, 0.12);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.8px;
@@ -186,7 +186,7 @@
 }
 
 .hubCity {
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 15px;
     font-weight: 700;
 }
@@ -291,11 +291,11 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #18C98B;
+    background: var(--color-primary);
     color: #040605;
     padding: 16px 36px;
     border-radius: 9999px;
-    border: 1px solid #18C98B;
+    border: 1px solid var(--color-primary);
     cursor: pointer;
     font-size: 15px;
     font-weight: 800;
@@ -342,7 +342,7 @@
     &:hover {
         background: rgba(255, 255, 255, 0.16);
         border-color: rgba(24, 201, 139, 0.5);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 
@@ -410,7 +410,7 @@
     }
 
     .goldGradient {
-        color: #18C98B;
+        color: var(--color-primary);
         background: none;
         -webkit-background-clip: unset;
         -webkit-text-fill-color: initial;
@@ -439,7 +439,7 @@
         box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 10px 28px rgba(24, 201, 139, 0.12);
         }
 
@@ -463,7 +463,7 @@
         box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 12px 30px rgba(24, 201, 139, 0.12);
         }
 
@@ -494,7 +494,7 @@
         box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 10px 28px rgba(24, 201, 139, 0.12);
         }
 
@@ -536,7 +536,7 @@
 
     .timelineDot {
         background: #FFFFFF;
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 10px rgba(24, 201, 139, 0.3);
     }
 
@@ -547,7 +547,7 @@
         box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 10px 28px rgba(24, 201, 139, 0.12);
         }
 
@@ -612,9 +612,9 @@
 
     /* 8. CTA Buttons */
     .ctaButtonPrimary {
-        background: #18C98B;
+        background: var(--color-primary);
         color: #040605;
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 2px 10px rgba(24, 201, 139, 0.2);
 
         &:hover {
@@ -630,7 +630,7 @@
 
         &:hover {
             background: #F1F5F9;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             color: #047857;
         }
     }

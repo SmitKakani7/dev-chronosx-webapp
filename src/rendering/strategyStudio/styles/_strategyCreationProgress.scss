@@ -46,7 +46,7 @@
     font-size: 11px;
     font-weight: 700;
     font-family: "Euclid-Bold", "Euclid Circular A", sans-serif;
-    color: #18C98B;
+    color: var(--color-primary);
     letter-spacing: 0.8px;
     text-transform: uppercase;
     [data-theme='light'] & { color: #059669; }
@@ -67,7 +67,7 @@
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
     &:focus {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 14px rgba(24, 201, 139, 0.3);
     }
 
@@ -96,8 +96,8 @@
     gap: 8px;
     padding: 10px 24px;
     border-radius: 8px;
-    background: #18C98B;
-    border: 1px solid #18C98B;
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
     color: #040906;
     font-size: 13.5px;
     font-weight: 700;
@@ -224,7 +224,7 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #18C98B;
+    background: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -276,7 +276,7 @@
     transition: background 0.3s ease;
 
     &.activeConnector {
-        background: #18C98B;
+        background: var(--color-primary);
     }
 
     [data-theme='light'] & {
@@ -290,7 +290,7 @@
     font-weight: 700;
     color: #64748B;
 
-    .completedStep & { color: #18C98B; [data-theme='light'] & { color: #059669; } }
+    .completedStep & { color: var(--color-primary); [data-theme='light'] & { color: #059669; } }
     .activeStep & { color: #FFFFFF; [data-theme='light'] & { color: #0F172A; } }
     .idleStep & { color: #64748B; [data-theme='light'] & { color: #94A3B8; } }
 }
@@ -309,7 +309,7 @@
     height: 12px;
     border-radius: 50%;
     border: 1.8px solid rgba(255, 255, 255, 0.15);
-    border-top-color: #18C98B;
+    border-top-color: var(--color-primary);
     animation: spin 0.8s linear infinite;
     flex-shrink: 0;
 

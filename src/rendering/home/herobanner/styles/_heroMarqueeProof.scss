@@ -293,7 +293,7 @@
                 &.avatarCount {
                     background: #1F1B12;
                     border-color: rgba(24, 201, 139, 0.6);
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
             }
         }
@@ -311,7 +311,7 @@
                 gap: 6px;
 
                 .stars {
-                    color: #18C98B;
+                    color: var(--color-primary);
                     font-size: 13px;
                     letter-spacing: 1px;
                 }
@@ -370,7 +370,7 @@
             }
 
             .speedSub {
-                color: #18C98B;
+                color: var(--color-primary);
                 font-size: 11px;
                 font-family: "Euclid-Medium", sans-serif;
             }

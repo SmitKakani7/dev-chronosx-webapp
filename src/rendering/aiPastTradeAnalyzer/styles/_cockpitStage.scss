@@ -71,7 +71,7 @@
     }
 
     .cockpitTitleText {
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.8px;
@@ -96,13 +96,13 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.12);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     &.tabBtnActive {
-        background: #18C98B;
+        background: var(--color-primary);
         color: #040300;
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 12px rgba(24, 201, 139, 0.4);
     }
 }
@@ -119,7 +119,7 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
 
     strong {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     .telemetryDivider {
@@ -208,7 +208,7 @@
 .scoreBig {
     font-size: 26px;
     font-weight: 900;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .scoreMax {
@@ -219,7 +219,7 @@
 .scoreStatusPill {
     font-size: 10px;
     font-weight: 800;
-    color: #18C98B;
+    color: var(--color-primary);
     background: rgba(24, 201, 139, 0.12);
     padding: 2px 7px;
     border-radius: 4px;
@@ -354,7 +354,7 @@
     .diagBadge {
         font-size: 10px;
         font-weight: 800;
-        color: #18C98B;
+        color: var(--color-primary);
         letter-spacing: 0.8px;
         text-transform: uppercase;
         display: inline-block;
@@ -367,7 +367,7 @@
     line-height: 1.45;
     font-style: italic;
     margin: 0;
-    border-left: 2px solid #18C98B;
+    border-left: 2px solid var(--color-primary);
     padding-left: 10px;
 }
 

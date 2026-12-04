@@ -117,7 +117,7 @@
         inset: 2px;
         border-radius: 50%;
         border: 2.5px solid rgba(24, 201, 139, 0.14);
-        border-top-color: #18c98b;
+        border-top-color: var(--color-primary);
         border-right-color: #00e5a3;
         box-shadow: 0 0 14px rgba(24, 201, 139, 0.35);
         animation: spinLoader 0.95s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
@@ -135,7 +135,7 @@
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: #18c98b;
+        background: var(--color-primary);
         box-shadow: 0 0 10px #18c98b, 0 0 20px rgba(24, 201, 139, 0.6);
         animation: pulseCoreDot 1.4s ease-in-out infinite alternate;
       }
@@ -171,7 +171,7 @@
           width: 3px;
           height: 3px;
           border-radius: 50%;
-          background: #18c98b;
+          background: var(--color-primary);
           display: inline-block;
           animation: bounceDots 1.4s infinite ease-in-out both;
 

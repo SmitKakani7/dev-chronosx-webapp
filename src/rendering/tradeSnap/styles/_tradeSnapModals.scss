@@ -29,7 +29,7 @@
 
     /* Sleek custom scrollbar */
     scrollbar-width: thin;
-    scrollbar-color: #18C98B rgba(255, 255, 255, 0.05);
+    scrollbar-color: var(--color-primary) rgba(255, 255, 255, 0.05);
 
     &::-webkit-scrollbar {
         width: 6px;
@@ -42,7 +42,7 @@
     }
 
     &::-webkit-scrollbar-thumb {
-        background: #18C98B;
+        background: var(--color-primary);
         border-radius: 999px;
 
         &:hover {
@@ -129,9 +129,9 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #18C98B;
+    background: var(--color-primary);
     color: #060706;
-    border: 1px solid #18C98B;
+    border: 1px solid var(--color-primary);
     padding: 6px 14px;
     border-radius: 4px;
     font-size: 12px;
@@ -182,8 +182,8 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.15);
-        color: #18C98B;
-        border-color: #18C98B;
+        color: var(--color-primary);
+        border-color: var(--color-primary);
         transform: scale(1.05);
     }
 

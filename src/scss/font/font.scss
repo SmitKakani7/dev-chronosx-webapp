@@ -92,7 +92,7 @@
 }
 
 @mixin text-gradient {
-    color: #18c98b;
+    color: var(--color-primary);
     background: none;
     -webkit-text-fill-color: initial;
 }
@@ -102,8 +102,8 @@
 }
 
 @mixin heading-gold-gradient {
-    color: #18c98b;
-    background: #18c98b;
+    color: var(--color-primary);
+    background: var(--color-primary);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -121,8 +121,8 @@
     text-rendering: optimizeLegibility;
 
     span {
-        color: #18c98b;
-        background: #18c98b;
+        color: var(--color-primary);
+        background: var(--color-primary);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;

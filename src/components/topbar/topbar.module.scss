@@ -43,7 +43,7 @@
             background: none;
             border: none;
             cursor: pointer;
-            color: #18C98B;
+            color: var(--color-primary);
             padding: 6px;
             margin-left: -6px;
             margin-right: 8px;
@@ -97,7 +97,7 @@
             font-size: 12px;
             font-weight: 600;
             letter-spacing: 0.2px;
-            color: #18C98B;
+            color: var(--color-primary);
             background: rgba(24, 201, 139, 0.12);
             border: 1px solid rgba(24, 201, 139, 0.3);
             white-space: nowrap;
@@ -138,7 +138,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            color: #18C98B;
+            color: var(--color-primary);
             padding: 0;
             flex-shrink: 0;
             transition: all 0.2s ease;
@@ -178,7 +178,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            color: #18C98B;
+            color: var(--color-primary);
             padding: 0;
             flex-shrink: 0;
             position: relative;
@@ -255,11 +255,11 @@
             min-height: 38px;
             box-sizing: border-box;
             gap: 8px;
-            background: #18c98b38;
+            background: var(--color-primary)38;
             border: 1px solid transparent;
             border-radius: 10px;
             padding: 0 16px;
-            color: #18C98B;
+            color: var(--color-primary);
             font-size: 14px;
             font-weight: 600;
             font-family: "Euclid-SemiBold", sans-serif;
@@ -393,7 +393,7 @@
                 height: 36px;
                 border-radius: 10px;
                 background: rgba(24, 201, 139, 0.15);
-                color: #18C98B;
+                color: var(--color-primary);
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -522,7 +522,7 @@
             border: 1px solid rgba(24, 201, 139, 0.45);
             border-radius: 10px;
             padding: 0 12px;
-            color: #18C98B;
+            color: var(--color-primary);
             font-size: 13px;
             font-weight: 600;
             font-family: "Euclid-SemiBold", sans-serif;

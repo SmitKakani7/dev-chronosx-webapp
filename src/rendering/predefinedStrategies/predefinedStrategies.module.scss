@@ -45,7 +45,7 @@
             &:focus-within {
                 border-color: rgba(24, 201, 139, 0.45);
                 background: rgba(24, 201, 139, 0.04);
-                color: #18C98B;
+                color: var(--color-primary);
             }
 
             input {
@@ -87,7 +87,7 @@
                 &.filterBtnActive {
                     background: rgba(24, 201, 139, 0.15);
                     border-color: rgba(24, 201, 139, 0.45);
-                    color: #18C98B;
+                    color: var(--color-primary);
                     font-weight: 600;
                 }
             }
@@ -200,7 +200,7 @@
 
                     &.filterBtnActive {
                         background: #EBFDF5;
-                        border-color: #18C98B;
+                        border-color: var(--color-primary);
                         color: #10B981;
                     }
                 }

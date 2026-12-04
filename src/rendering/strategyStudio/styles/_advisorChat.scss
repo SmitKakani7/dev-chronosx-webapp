@@ -203,7 +203,7 @@
 
 .markdownInlineCode {
     background: rgba(24, 201, 139, 0.15);
-    color: #18C98B;
+    color: var(--color-primary);
     padding: 1px 5px;
     border-radius: 4px;
     font-size: 0.9em;
@@ -267,7 +267,7 @@
     font-size: 14.5px;
 
     .bulletDot {
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 1.1em;
         flex-shrink: 0;
         line-height: 1.6;
@@ -340,7 +340,7 @@
     }
 
     .bulletDot {
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 1.15em;
         flex-shrink: 0;
         line-height: 1.6;
@@ -389,7 +389,7 @@
 
 .streamingCursorChar {
     display: inline-block;
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 900;
     margin-left: 2px;
     animation: streamPulse 0.7s infinite alternate;
@@ -430,7 +430,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #18C98B;
+    background: var(--color-primary);
     animation: loaderDotPulse 1.4s infinite ease-in-out both;
 
     &:nth-child(1) { animation-delay: -0.32s; }
@@ -457,7 +457,7 @@
 .loaderText {
     font-size: 12px;
     font-weight: 500;
-    color: #18C98B;
+    color: var(--color-primary);
     letter-spacing: 0.01em;
     animation: loaderFadeIn 0.35s ease;
 
@@ -557,7 +557,7 @@
     align-items: center;
     font-size: 13px;
     font-weight: 700;
-    color: #18C98B;
+    color: var(--color-primary);
 
     [data-theme='light'] & {
         color: #15803D;
@@ -599,7 +599,7 @@
 .btnDraftSecondary {
     background: rgba(24, 201, 139, 0.12);
     border: 1px solid rgba(24, 201, 139, 0.28);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 11px;
     font-weight: 600;
     padding: 6px 12px;
@@ -644,7 +644,7 @@
     gap: 6px;
     background: rgba(24, 201, 139, 0.08);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 13px;
     font-weight: 600;
     padding: 7px 14px;
@@ -657,7 +657,7 @@
 
     &:hover:not(:disabled) {
         background: rgba(24, 201, 139, 0.2);
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         color: #FFFFFF;
         transform: translateY(-1.5px);
         box-shadow: 0 4px 14px rgba(24, 201, 139, 0.25);

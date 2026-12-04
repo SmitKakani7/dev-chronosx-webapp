@@ -62,7 +62,7 @@
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(180deg, transparent, #18C98B 40%, #00F2FE 60%, transparent);
+    background: linear-gradient(180deg, transparent, var(--color-primary) 40%, #00F2FE 60%, transparent);
     box-shadow: 0 0 16px rgba(24, 201, 139, 0.8), 0 0 32px rgba(0, 242, 254, 0.4);
     animation: scanRadar 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     z-index: 3;
@@ -190,7 +190,7 @@
         height: 100%;
         border-radius: 50%;
         border: 2.5px solid rgba(24, 201, 139, 0.18);
-        border-top-color: #18C98B;
+        border-top-color: var(--color-primary);
         animation: spinRing 0.85s linear infinite;
 
         [data-theme='light'] & {
@@ -290,7 +290,7 @@
         overflow: visible;
 
         path {
-            stroke: #18C98B;
+            stroke: var(--color-primary);
             stroke-width: 2.5;
             fill: none;
             stroke-dasharray: 600;
@@ -362,7 +362,7 @@
             }
 
             &.segmentWin {
-                stroke: #18C98B;
+                stroke: var(--color-primary);
                 stroke-dasharray: 240;
                 stroke-dashoffset: 80;
                 animation: donutSpin 2s ease-in-out infinite alternate;

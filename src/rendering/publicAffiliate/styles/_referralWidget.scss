@@ -86,7 +86,7 @@
   .copyBtn {
     padding: 10px 20px;
     border-radius: 10px;
-    background: #18C98B;
+    background: var(--color-primary);
     border: none;
     color: #FFFFFF;
     font-weight: 700;
@@ -178,8 +178,8 @@
 
     &:hover {
       background: rgba(24, 201, 139, 0.15);
-      border-color: #18C98B;
-      color: #18C98B;
+      border-color: var(--color-primary);
+      color: var(--color-primary);
     }
 
     :global(html.light) &,
@@ -203,7 +203,7 @@
   color: rgba(255, 255, 255, 0.7);
 
   strong {
-    color: #18C98B;
+    color: var(--color-primary);
   }
 
   :global(html.light) &,

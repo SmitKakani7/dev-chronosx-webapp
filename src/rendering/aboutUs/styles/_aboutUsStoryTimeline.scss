@@ -145,7 +145,7 @@
 }
 
 .pillTag {
-    color: #18C98B;
+    color: var(--color-primary);
     font-family: var(--font-plus-jakarta), sans-serif;
     font-size: 11px;
     font-weight: 700;
@@ -172,7 +172,7 @@
 .pillBadge {
     background: rgba(24, 201, 139, 0.15);
     border: 1px solid rgba(24, 201, 139, 0.4);
-    color: #18C98B;
+    color: var(--color-primary);
     padding: 2px 7px;
     border-radius: 99px;
     font-size: 9.5px;
@@ -206,7 +206,7 @@
 }
 
 .goldGradient {
-    color: #18c98b;
+    color: var(--color-primary);
     background: none;
     -webkit-text-fill-color: initial;
     display: inline-block;
@@ -278,7 +278,7 @@
     font-weight: 800;
     line-height: 1.1;
     margin-bottom: 6px;
-    color: #18c98b;
+    color: var(--color-primary);
     background: none;
     -webkit-text-fill-color: initial;
 
@@ -310,7 +310,7 @@
     display: inline-block;
     background: rgba(24, 201, 139, 0.12);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.8px;
@@ -420,7 +420,7 @@
     padding: 10px 14px;
     font-size: 13px;
     font-weight: 600;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .checkIcon {
@@ -484,7 +484,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .pillarBadge {
@@ -497,7 +497,7 @@
 
     &.gold {
         background: rgba(24, 201, 139, 0.15);
-        color: #18C98B;
+        color: var(--color-primary);
         border: 1px solid rgba(24, 201, 139, 0.4);
     }
 
@@ -564,7 +564,7 @@
     top: 10px;
     bottom: 10px;
     width: 2px;
-    background: linear-gradient(180deg, #18C98B 0%, rgba(24, 201, 139, 0.4) 50%, rgba(24, 201, 139, 0.1) 100%);
+    background: linear-gradient(180deg, var(--color-primary) 0%, rgba(24, 201, 139, 0.4) 50%, rgba(24, 201, 139, 0.1) 100%);
 }
 
 .timelineList {
@@ -585,7 +585,7 @@
     height: 18px;
     border-radius: 50%;
     background: #040605;
-    border: 2px solid #18C98B;
+    border: 2px solid var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -599,7 +599,7 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #18C98B;
+        background: var(--color-primary);
     }
 }
 
@@ -613,7 +613,7 @@
 
 .timelineYear {
     display: inline-block;
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.8px;

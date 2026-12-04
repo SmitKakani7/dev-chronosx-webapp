@@ -77,7 +77,7 @@
 
         &:hover {
             background: #F8FAFC;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             color: #047857;
         }
     }
@@ -89,7 +89,7 @@
         box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 10px 30px rgba(24, 201, 139, 0.12);
         }
 
@@ -135,7 +135,7 @@
         &:hover,
         &.promptCardActive {
             background: #FFFFFF;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 8px 25px rgba(24, 201, 139, 0.14);
         }
 
@@ -195,13 +195,13 @@
 
                 &:hover {
                     color: #047857;
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                 }
 
                 &.termTabActive {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                     font-weight: 700;
                 }
             }
@@ -271,9 +271,9 @@
                     color: #475569;
 
                     &:hover {
-                        background: #18C98B;
+                        background: var(--color-primary);
                         color: #040605;
-                        border-color: #18C98B;
+                        border-color: var(--color-primary);
                     }
                 }
             }
@@ -438,7 +438,7 @@
                 border: 1px solid rgba(15, 23, 42, 0.15);
 
                 &:focus-within {
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                     box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.15);
                 }
 
@@ -458,7 +458,7 @@
 
                 .inputSubmitBtn,
                 .launchFullDeskBtn {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
                     font-weight: 700;
                 }

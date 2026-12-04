@@ -63,7 +63,7 @@
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #18c98b;
+  color: var(--color-primary);
   background: rgba(24, 201, 139, 0.12);
   padding: 4px 12px;
   border-radius: 9999px;
@@ -78,8 +78,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #18c98b;
-  box-shadow: 0 0 8px #18c98b;
+  background: var(--color-primary);
+  box-shadow: 0 0 8px var(--color-primary);
   animation: pulseDot 1.6s infinite;
 }
 
@@ -101,7 +101,7 @@
   margin: 0;
 
   strong {
-    color: #18c98b;
+    color: var(--color-primary);
     font-weight: 700;
   }
 
@@ -177,7 +177,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #18c98b;
+  background: var(--color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -209,7 +209,7 @@
   position: absolute;
   inset: 0;
   border: 2.5px solid rgba(24, 201, 139, 0.2);
-  border-top-color: #18c98b;
+  border-top-color: var(--color-primary);
   border-right-color: #00f2fe;
   border-radius: 50%;
   animation: stepSpin 0.8s linear infinite;
@@ -224,7 +224,7 @@
 .activeStepNumber {
   font-size: 11.5px;
   font-weight: 800;
-  color: #18c98b;
+  color: var(--color-primary);
 }
 
 .stepPendingCircle {
@@ -269,7 +269,7 @@
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.6px;
-  color: #18c98b;
+  color: var(--color-primary);
   background: rgba(24, 201, 139, 0.12);
   padding: 2px 7px;
   border-radius: 4px;
@@ -329,7 +329,7 @@
   transition: all 0.3s ease;
 
   &.lineCompleted {
-    background: #18c98b;
+    background: var(--color-primary);
     box-shadow: 0 0 8px rgba(24, 201, 139, 0.6);
   }
 
@@ -394,7 +394,7 @@
   font-weight: 500;
 
   strong {
-    color: #18c98b;
+    color: var(--color-primary);
     font-weight: 700;
   }
 

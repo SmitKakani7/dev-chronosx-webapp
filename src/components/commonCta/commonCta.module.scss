@@ -76,9 +76,9 @@
                 margin-top: 10px;
 
                 .ctaPrimaryBtn {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
-                    border: 1px solid #18C98B;
+                    border: 1px solid var(--color-primary);
                     padding: 15px 36px;
                     border-radius: 9999px;
                     font-size: 14px;
@@ -122,7 +122,7 @@
                     border-radius: 9999px;
                     background: rgba(255, 255, 255, 0.05);
                     border: 1px solid rgba(24, 201, 139, 0.3);
-                    color: #18C98B;
+                    color: var(--color-primary);
                     font-size: 14px;
                     font-weight: 700;
                     letter-spacing: 0.04em;
@@ -134,7 +134,7 @@
 
                     &:hover {
                         background: rgba(24, 201, 139, 0.12);
-                        border-color: #18C98B;
+                        border-color: var(--color-primary);
                         transform: translateY(-2px);
                     }
                 }
@@ -178,9 +178,9 @@
         }
 
         .ctaPrimaryBtn {
-            background: #18C98B;
+            background: var(--color-primary);
             color: #040605;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 4px 18px rgba(24, 201, 139, 0.25);
 
             &:hover {

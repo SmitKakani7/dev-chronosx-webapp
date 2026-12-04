@@ -42,7 +42,7 @@
             }
 
             .headerIcon {
-                color: #18C98B;
+                color: var(--color-primary);
             }
 
             .closeBtn {
@@ -94,11 +94,11 @@
 
                 &:hover {
                     background: #f1f5f9;
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
 
                 &.activeTab {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #ffffff;
 
                     .tabCountBadge {
@@ -137,7 +137,7 @@
             }
 
             .indicatorActiveDot {
-                background: #18C98B;
+                background: var(--color-primary);
                 box-shadow: 0 0 6px rgba(24, 201, 139, 0.6);
             }
 
@@ -145,7 +145,7 @@
                 background: #f1f5f9;
 
                 .indicatorRowName {
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
             }
 
@@ -163,7 +163,7 @@
             }
 
             .footerDoneBtn {
-                background: #18C98B;
+                background: var(--color-primary);
                 color: #ffffff;
 
                 &:hover {
@@ -188,7 +188,7 @@
         gap: 10px;
 
         .headerIcon {
-            color: #18C98B;
+            color: var(--color-primary);
             flex-shrink: 0;
         }
 
@@ -249,7 +249,7 @@
         transition: border-color 0.15s ease, background 0.15s ease;
 
         &:focus {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             background: rgba(24, 201, 139, 0.05);
         }
 
@@ -321,7 +321,7 @@
         }
 
         &.activeTab {
-            background: #18C98B;
+            background: var(--color-primary);
             color: #ffffff;
             font-weight: 600;
 
@@ -375,23 +375,23 @@
         border-radius: 0;
 
         .indicatorRowName {
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 
     &.indicatorRowActive {
         background: rgba(24, 201, 139, 0.22);
-        border-left: 3px solid #18C98B;
+        border-left: 3px solid var(--color-primary);
         padding-left: 17px;
         border-radius: 0;
 
         .indicatorRowName {
-            color: #18C98B;
+            color: var(--color-primary);
             font-weight: 700;
         }
 
         .indicatorCategory {
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 
@@ -428,7 +428,7 @@
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        background: #18C98B;
+        background: var(--color-primary);
         color: #ffffff;
         box-shadow: 0 0 8px rgba(24, 201, 139, 0.8);
         flex-shrink: 0;
@@ -462,7 +462,7 @@
 
     .footerDoneBtn {
         padding: 7px 18px;
-        background: #18C98B;
+        background: var(--color-primary);
         border: none;
         border-radius: 4px;
         color: #ffffff;

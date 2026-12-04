@@ -79,7 +79,7 @@
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px;
-    color: #18C98B;
+    color: var(--color-primary);
 
     svg {
         width: 28px;
@@ -141,7 +141,7 @@
         }
 
         strong {
-            color: #18C98B;
+            color: var(--color-primary);
             font-weight: 600;
         }
     }
@@ -149,7 +149,7 @@
     .editEmailBtn {
         background: none;
         border: none;
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 13.5px;
         font-weight: 600;
         cursor: pointer;
@@ -215,7 +215,7 @@
     }
 
     &:focus {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.25);
         background: rgba(255, 255, 255, 0.08);
         transform: translateY(-1px);
@@ -223,8 +223,8 @@
 
     &.filled {
         background: rgba(24, 201, 139, 0.12);
-        border-color: #18C98B;
-        color: #18C98B;
+        border-color: var(--color-primary);
+        color: var(--color-primary);
     }
 
     &:disabled {
@@ -241,13 +241,13 @@
 
         &:focus {
             background: #FFFFFF;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.16);
         }
 
         &.filled {
             background: rgba(24, 201, 139, 0.08);
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             color: #059669;
         }
     }
@@ -317,7 +317,7 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 600;
         font-variant-numeric: tabular-nums;
     }
@@ -325,7 +325,7 @@
     .resendBtn {
         background: none;
         border: none;
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 600;
         cursor: pointer;
         padding: 0;
@@ -371,7 +371,7 @@
         a {
             background: none;
             border: none;
-            color: #18C98B;
+            color: var(--color-primary);
             font-weight: 600;
             cursor: pointer;
             text-decoration: none;

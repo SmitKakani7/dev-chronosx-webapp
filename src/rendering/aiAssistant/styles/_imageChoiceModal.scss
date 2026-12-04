@@ -94,8 +94,8 @@
             transform: translateY(-2px);
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
 
-            .imageChoiceOptionIcon { color: #18C98B; background: rgba(24, 201, 139, 0.16); }
-            .imageChoiceOptionArrow { color: #18C98B; transform: translateX(3px); }
+            .imageChoiceOptionIcon { color: var(--color-primary); background: rgba(24, 201, 139, 0.16); }
+            .imageChoiceOptionArrow { color: var(--color-primary); transform: translateX(3px); }
         }
 
         .imageChoiceOptionTopRow {
@@ -113,7 +113,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #18C98B;
+            color: var(--color-primary);
             flex-shrink: 0;
             transition: all 0.2s ease;
         }

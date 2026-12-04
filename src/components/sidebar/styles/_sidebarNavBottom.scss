@@ -75,7 +75,7 @@
                 .upgradeMain {
                     font-size: 14px;
                     font-weight: 700;
-                    color: #18C98B;
+                    color: var(--color-primary);
                     font-family: "Euclid-Bold", sans-serif;
                     letter-spacing: 0.3px;
                     background: transparent;
@@ -87,7 +87,7 @@
                 width: 24px;
                 height: 24px;
                 border-radius: 6px;
-                background: linear-gradient(135deg, #6EE7B7 0%, #18C98B 50%, #10B981 100%);
+                background: linear-gradient(135deg, #6EE7B7 0%, var(--color-primary) 50%, #10B981 100%);
                 border: none;
                 display: flex;
                 align-items: center;
@@ -186,7 +186,7 @@
                 }
 
                 .avatarInitials {
-                    color: #18C98B;
+                    color: var(--color-primary);
                     font-size: 14px;
                     font-weight: 700;
                     font-family: "Euclid-Bold", sans-serif;
@@ -229,7 +229,7 @@
             .chevronBox {
                 display: flex;
                 align-items: center;
-                color: #18C98B;
+                color: var(--color-primary);
                 flex-shrink: 0;
                 background: transparent;
                 border: none;
@@ -334,10 +334,10 @@
 
                 &:hover {
                     background: rgba(24, 201, 139, 0.12);
-                    color: #18C98B;
+                    color: var(--color-primary);
 
                     svg {
-                        stroke: #18C98B;
+                        stroke: var(--color-primary);
                     }
                 }
 

@@ -145,7 +145,7 @@
 }
 
 .pillTag {
-    color: #18C98B;
+    color: var(--color-primary);
     font-family: var(--font-plus-jakarta), sans-serif;
     font-size: 11px;
     font-weight: 700;
@@ -206,8 +206,8 @@
 }
 
 .goldGradient {
-    color: #18c98b;
-    background: #18c98b;
+    color: var(--color-primary);
+    background: var(--color-primary);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-block;
@@ -306,7 +306,7 @@
     display: inline-block;
     background: rgba(24, 201, 139, 0.12);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.8px;
@@ -369,7 +369,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--color-primary);
     flex-shrink: 0;
     margin-top: 2px;
 }
@@ -386,7 +386,7 @@
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.8px;
-    color: #18C98B;
+    color: var(--color-primary);
     text-transform: uppercase;
     margin-bottom: 4px;
 }
@@ -403,7 +403,7 @@
     text-overflow: ellipsis;
 
     &:hover {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 
@@ -439,7 +439,7 @@
     &:hover {
         background: rgba(24, 201, 139, 0.15);
         border-color: rgba(24, 201, 139, 0.4);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 
@@ -514,7 +514,7 @@
     display: inline-block;
     background: rgba(24, 201, 139, 0.12);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.8px;
@@ -576,7 +576,7 @@
 }
 
 .required {
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 /* Standard Input & Select Wrapper */
@@ -592,7 +592,7 @@
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 
     &:focus-within {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 16px rgba(24, 201, 139, 0.25);
     }
 
@@ -680,7 +680,7 @@
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 
     &:focus-within {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 16px rgba(24, 201, 139, 0.25);
     }
 }

@@ -131,7 +131,7 @@
                     svg {
                         width: 18px;
                         height: 18px;
-                        color: #18C98B;
+                        color: var(--color-primary);
                     }
                 }
 
@@ -178,7 +178,7 @@
                         align-items: center;
                         justify-content: center;
                         gap: 6px;
-                        background: #18C98B;
+                        background: var(--color-primary);
                         color: #000000;
                         border: none;
                         border-radius: 8px;
@@ -285,12 +285,12 @@
 
                                 .chartPillLabel {
                                     left: 12px;
-                                    color: #18C98B;
+                                    color: var(--color-primary);
                                 }
 
                                 .chartPillThumb {
                                     transform: translateX(55px);
-                                    background: #18C98B;
+                                    background: var(--color-primary);
                                     box-shadow: 0 1px 4px rgba(24, 201, 139, 0.4);
 
                                     .thumbChartIcon {
@@ -336,7 +336,7 @@
                         justify-content: center;
                         gap: 6px;
                         background: rgba(24, 201, 139, 0.12);
-                        color: #18C98B;
+                        color: var(--color-primary);
                         border: none;
                         border-radius: 8px;
                         width: auto;
@@ -368,7 +368,7 @@
 
                         svg {
                             flex-shrink: 0;
-                            color: #18C98B;
+                            color: var(--color-primary);
                             stroke: currentColor;
                         }
                     }
@@ -528,7 +528,7 @@
                         letter-spacing: 0.2px;
 
                         span {
-                            color: #18C98B;
+                            color: var(--color-primary);
                             background: none;
                             -webkit-text-fill-color: initial;
                         }
@@ -549,7 +549,7 @@
                         }
 
                         .titleGradient {
-                            color: #18C98B;
+                            color: var(--color-primary);
                             background: none;
                             -webkit-text-fill-color: initial;
                             filter: none;
@@ -663,7 +663,7 @@
                                 flex-shrink: 0;
                                 background: transparent;
                                 border: none;
-                                color: #18C98B;
+                                color: var(--color-primary);
                                 transition: all 0.25s ease;
 
                                 @include respond-to('tab') {
@@ -672,7 +672,7 @@
                                 }
 
                                 svg {
-                                    color: #18C98B;
+                                    color: var(--color-primary);
                                     transition: all 0.25s ease;
 
                                     @include respond-to('tab') {

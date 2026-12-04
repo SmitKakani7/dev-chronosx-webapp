@@ -62,7 +62,7 @@
         font-weight: 800;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #18C98B;
+        color: var(--color-primary);
         background: rgba(24, 201, 139, 0.12);
         border: 1px solid rgba(24, 201, 139, 0.3);
         padding: 3px 9px;
@@ -121,7 +121,7 @@
     .statPillValue {
         font-size: 13px;
         font-weight: 800;
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 
@@ -190,8 +190,8 @@
 
     &.active {
         background: rgba(24, 201, 139, 0.18);
-        border-color: #18C98B;
-        color: #18C98B;
+        border-color: var(--color-primary);
+        color: var(--color-primary);
     }
 }
 
@@ -291,7 +291,7 @@
         font-weight: 800;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #18C98B;
+        color: var(--color-primary);
         margin-top: 2px;
     }
 }
@@ -371,12 +371,12 @@
 }
 
 .vertexDotOuter {
-    fill: #18C98B;
+    fill: var(--color-primary);
     opacity: 0.4;
 }
 
 .vertexDotInner {
-    fill: #18C98B;
+    fill: var(--color-primary);
 }
 
 .radarLabel {
@@ -444,7 +444,7 @@
         .catScoreVal {
             font-size: 18px;
             font-weight: 900;
-            color: #18C98B;
+            color: var(--color-primary);
         }
 
         .catScoreDenom {
@@ -460,7 +460,7 @@
     background: rgba(24, 201, 139, 0.15);
     border: 1px solid rgba(24, 201, 139, 0.35);
     border-radius: 8px;
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 14px;
     font-weight: 900;
 }
@@ -475,7 +475,7 @@
 
 .progressBarFill {
     height: 100%;
-    background: linear-gradient(90deg, #10B981 0%, #18C98B 100%);
+    background: linear-gradient(90deg, #10B981 0%, var(--color-primary) 100%);
     border-radius: 4px;
     transition: width 0.8s ease-out;
 }
@@ -607,8 +607,8 @@
         height: 22px;
         border-radius: 50%;
         background: rgba(24, 201, 139, 0.2);
-        border: 1px solid #18C98B;
-        color: #18C98B;
+        border: 1px solid var(--color-primary);
+        color: var(--color-primary);
         font-size: 11px;
         font-weight: 800;
         display: flex;

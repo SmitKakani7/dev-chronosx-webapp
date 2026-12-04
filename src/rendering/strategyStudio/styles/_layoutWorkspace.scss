@@ -73,7 +73,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #18c98b;
+  color: var(--color-primary);
   flex-shrink: 0;
 }
 
@@ -94,14 +94,14 @@
   gap: 5px;
   font-size: 10px;
   font-weight: 600;
-  color: #18c98b;
+  color: var(--color-primary);
   margin-top: 1px;
 
   .statusDot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #18c98b;
+    background-color: var(--color-primary);
     box-shadow: 0 0 8px rgba(24, 201, 139, 0.8);
     animation: statusPulse 2s infinite ease-in-out;
   }
@@ -124,7 +124,7 @@
 .btnHeaderNewSession {
   background: rgba(24, 201, 139, 0.12);
   border: 1px solid rgba(24, 201, 139, 0.25);
-  color: #18c98b;
+  color: var(--color-primary);
   font-size: 12px;
   font-weight: 600;
   padding: 0 12px;
@@ -160,7 +160,7 @@
 .panelBadge {
   background: rgba(24, 201, 139, 0.15);
   border: 1px solid rgba(24, 201, 139, 0.35);
-  color: #18c98b;
+  color: var(--color-primary);
   font-size: 10px;
   font-weight: 700;
   padding: 3px 8px;
@@ -276,7 +276,7 @@
     .resizerLine {
       width: 3px;
       height: 80%;
-      background: #18c98b;
+      background: var(--color-primary);
       box-shadow: 0 0 12px rgba(24, 201, 139, 0.6);
     }
   }
@@ -358,7 +358,7 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 18px;
-    color: #18c98b;
+    color: var(--color-primary);
     filter: drop-shadow(0 0 16px rgba(24, 201, 139, 0.45));
     transition: transform 0.3s ease;
 
@@ -428,7 +428,7 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 10px;
-      color: #18c98b;
+      color: var(--color-primary);
       transition: all 0.2s ease;
     }
 
@@ -676,7 +676,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #18c98b;
+  background: var(--color-primary);
   border: 1px solid rgba(24, 201, 139, 0.8);
   color: #040806;
   font-size: 13px;

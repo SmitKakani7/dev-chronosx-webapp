@@ -77,7 +77,7 @@
         }
 
         .searchIcon {
-            color: #18C98B;
+            color: var(--color-primary);
             width: 14px;
             height: 14px;
             flex-shrink: 0;
@@ -199,7 +199,7 @@
 
             &.quoteActiveItem {
                 background: rgba(16, 185, 129, 0.2);
-                border-left: 3px solid #18C98B;
+                border-left: 3px solid var(--color-primary);
             }
         }
 
@@ -225,13 +225,13 @@
 
             &.quoteActiveItem {
                 background: rgba(24, 201, 139, 0.15);
-                border-left: 3px solid #18C98B;
+                border-left: 3px solid var(--color-primary);
             }
         }
 
         &.quoteActiveItem {
             .quoteSymbolName {
-                color: #18C98B;
+                color: var(--color-primary);
             }
         }
 
@@ -278,7 +278,7 @@
             transition: color 0.2s ease;
 
             &.priceUp {
-                color: #18C98B;
+                color: var(--color-primary);
             }
 
             &.priceDown {
@@ -299,7 +299,7 @@
             font-family: "Euclid-SemiBold", "Inter", monospace;
 
             &.pctUp {
-                color: #18C98B;
+                color: var(--color-primary);
             }
 
             &.pctDown {
@@ -330,7 +330,7 @@
         pointer-events: none;
 
         &.quoteActiveItem {
-            border-left: 3px solid #18C98B;
+            border-left: 3px solid var(--color-primary);
             background: rgba(24, 201, 139, 0.06);
         }
 

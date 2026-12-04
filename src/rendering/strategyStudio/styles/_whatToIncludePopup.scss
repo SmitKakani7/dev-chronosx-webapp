@@ -68,7 +68,7 @@
     font-size: 11px;
     font-weight: 600;
     background: rgba(24, 201, 139, 0.15);
-    color: #18c98b;
+    color: var(--color-primary);
     border: 1px solid rgba(24, 201, 139, 0.3);
 
     [data-theme="light"] & {
@@ -159,7 +159,7 @@
         background: transparent;
         border: none;
         box-shadow: none;
-        color: #18c98b;
+        color: var(--color-primary);
         font-weight: 700;
     }
 
@@ -208,14 +208,14 @@
     transition: all 0.2s ease;
 
     .wtiStepTabActive & {
-        background: #18c98b;
+        background: var(--color-primary);
         color: #040806;
         box-shadow: 0 0 10px rgba(24, 201, 139, 0.35);
     }
 
     .wtiStepTabCompleted & {
         background: rgba(24, 201, 139, 0.2);
-        color: #18c98b;
+        color: var(--color-primary);
     }
 
     [data-theme="light"] & {
@@ -261,7 +261,7 @@
 
 .wtiProgressBar {
     height: 100%;
-    background: linear-gradient(90deg, #10b981 0%, #18c98b 100%);
+    background: linear-gradient(90deg, #10b981 0%, var(--color-primary) 100%);
     border-radius: 0 2px 2px 0;
     transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     box-shadow: 0 0 8px rgba(24, 201, 139, 0.4);
@@ -317,7 +317,7 @@
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
-    color: #18c98b;
+    color: var(--color-primary);
     margin: 0;
     white-space: nowrap;
     flex-shrink: 0;
@@ -386,7 +386,7 @@
 
     &.wtiOptionBtnSelected {
         background: rgba(24, 201, 139, 0.2);
-        border-color: #18c98b;
+        border-color: var(--color-primary);
         color: #34d399;
     }
 
@@ -415,7 +415,7 @@
 .wtiOptionPlus {
     font-size: 14px;
     font-weight: 700;
-    color: #18c98b;
+    color: var(--color-primary);
 
     [data-theme="light"] & {
         color: #059669;
@@ -484,8 +484,8 @@
     }
 
     &.wtiDoneBtn {
-        background: #18c98b;
-        border-color: #18c98b;
+        background: var(--color-primary);
+        border-color: var(--color-primary);
         color: #000000;
         font-weight: 700;
 

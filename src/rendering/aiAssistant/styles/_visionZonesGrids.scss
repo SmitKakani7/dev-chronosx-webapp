@@ -36,7 +36,7 @@
 .visionPatternText {
     margin: 0;
     font-size: 13px;
-    color: #18C98B;
+    color: var(--color-primary);
     line-height: 1.5;
 
     strong {
@@ -44,7 +44,7 @@
     }
 
     :global(html.dark) & {
-        color: #18C98B;
+        color: var(--color-primary);
 
         strong {
             color: #7dd3fc;
@@ -364,12 +364,12 @@
     display: block;
     font-size: 12px;
     font-weight: 700;
-    color: #18C98B;
+    color: var(--color-primary);
     margin-bottom: 4px;
     text-transform: capitalize;
 
     :global(html.dark) & {
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 

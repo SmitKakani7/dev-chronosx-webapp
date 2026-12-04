@@ -100,7 +100,7 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #18C98B 0%, #059669 100%);
+      background: linear-gradient(135deg, var(--color-primary) 0%, #059669 100%);
       color: #FFFFFF;
       font-weight: 800;
       display: flex;
@@ -127,7 +127,7 @@
 
     .authorRole {
       font-size: 0.82rem;
-      color: #18C98B;
+      color: var(--color-primary);
 
       @media (max-width: 576px) {
         font-size: 0.78rem;

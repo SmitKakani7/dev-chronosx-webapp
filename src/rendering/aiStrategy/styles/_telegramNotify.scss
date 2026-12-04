@@ -1,6 +1,6 @@
 /* ============================================================
    TELEGRAM "NOTIFY ME" — BUTTON STYLES
-   Brand palette: Telegram blue (#2AABEE) × ChronosX green (#18C98B)
+   Brand palette: Telegram blue (#2AABEE) × ChronosX green (var(--color-primary))
    ============================================================ */
 
 /* ── Notify-Me Button on strategy cards ─────────────────────── */
@@ -42,7 +42,7 @@
     &.active {
         background: rgba(24, 201, 139, 0.12);
         border-color: rgba(24, 201, 139, 0.5);
-        color: #18C98B;
+        color: var(--color-primary);
         box-shadow: 0 0 10px rgba(24, 201, 139, 0.15);
 
         &:hover:not(:disabled) {

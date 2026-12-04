@@ -154,7 +154,7 @@
   }
 
   &:focus {
-    border-color: #18c98b;
+    border-color: var(--color-primary);
     box-shadow: 0 0 12px rgba(24, 201, 139, 0.25);
   }
 
@@ -164,7 +164,7 @@
     color: #0F172A;
 
     &:focus {
-      border-color: #18c98b;
+      border-color: var(--color-primary);
       box-shadow: 0 0 12px rgba(24, 201, 139, 0.25);
     }
   }
@@ -187,7 +187,7 @@
   gap: 12px;
   padding: 14px 40px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #18c98b 0%, #00F2FE 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #00F2FE 100%);
   color: #040605;
   font-size: 15px;
   font-weight: 700;
@@ -269,7 +269,7 @@
 .equityValue {
   font-size: 22px;
   font-weight: 800;
-  color: #18c98b;
+  color: var(--color-primary);
 
   @media (max-width: 576px) {
     font-size: 18px;
@@ -321,7 +321,7 @@
 
     &:hover {
       background: #FFFFFF;
-      border-color: #18c98b;
+      border-color: var(--color-primary);
       box-shadow: 0 8px 20px rgba(24, 201, 139, 0.15);
     }
   }
@@ -351,7 +351,7 @@
   }
 
   &.positive {
-    color: #18c98b;
+    color: var(--color-primary);
   }
 
   :global(html.light) & {

@@ -18,7 +18,7 @@
     --wrapper-border: rgba(24, 201, 139, 0.2);
     --pill-bg: rgba(24, 201, 139, 0.12);
     --pill-border: rgba(24, 201, 139, 0.25);
-    --pill-color: #18C98B;
+    --pill-color: var(--color-primary);
     --stat-card-bg: rgba(24, 201, 139, 0.06);
     --code-bg: rgba(24, 201, 139, 0.06);
     --code-color: rgba(255, 255, 255, 0.7);
@@ -186,9 +186,9 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #18C98B;
+        background: var(--color-primary);
         color: #060706;
-        border: 1px solid #18C98B;
+        border: 1px solid var(--color-primary);
         padding: 4px 11px;
         border-radius: 6px;
         font-size: 11px;

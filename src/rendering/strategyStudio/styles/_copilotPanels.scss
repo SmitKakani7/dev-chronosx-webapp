@@ -49,8 +49,8 @@
     letter-spacing: 0.5px;
     &.chipReady {
         background: rgba(24, 201, 139, 0.15);
-        border: 1px solid #18c98b;
-        color: #18c98b;
+        border: 1px solid var(--color-primary);
+        color: var(--color-primary);
     }
     &.chipDraft {
         background: rgba(245, 158, 11, 0.15);
@@ -72,8 +72,8 @@
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.15);
     &.chipDone {
-        border-color: #18c98b;
-        color: #18c98b;
+        border-color: var(--color-primary);
+        color: var(--color-primary);
         background: rgba(24, 201, 139, 0.08);
     }
     &.chipTodo {
@@ -164,8 +164,8 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    background: #18c98b;
-    border: 1px solid #18c98b;
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
     color: #040806;
     font-size: 13px;
     font-weight: 800;
@@ -202,7 +202,7 @@
     gap: 6px;
     background: transparent;
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18c98b;
+    color: var(--color-primary);
     font-size: 13px;
     font-weight: 700;
     padding: 9px 16px;
@@ -304,7 +304,7 @@
     }
 }
 .strategyReadyTag {
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 700;
     [data-theme='light'] &,
     :global(html.light) &,
@@ -344,7 +344,7 @@
 .strategyModifyTitle {
     font-size: 13.5px;
     font-weight: 800;
-    color: #18c98b;
+    color: var(--color-primary);
     text-transform: uppercase;
     letter-spacing: 0.5px;
     [data-theme='light'] &,
@@ -420,13 +420,13 @@
         min-height: 38px;
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
         &:focus {
-            border-color: #18c98b;
+            border-color: var(--color-primary);
             outline: none;
             box-shadow: 0 0 0 2px rgba(24, 201, 139, 0.15);
         }
         optgroup {
             background: #09120d;
-            color: #18c98b;
+            color: var(--color-primary);
             font-weight: 700;
         }
         option {
@@ -477,7 +477,7 @@
 .ruleTitle {
     font-size: 13px;
     font-weight: 800;
-    color: #18c98b;
+    color: var(--color-primary);
     letter-spacing: -0.01em;
     [data-theme='light'] &,
     :global(html.light) &,
@@ -486,7 +486,7 @@
     }
 }
 .operandWrap {
-    border-left: 3px solid #18c98b;
+    border-left: 3px solid var(--color-primary);
     padding-left: 10px;
     margin: 6px 0;
     select {
@@ -500,13 +500,13 @@
         cursor: pointer;
         width: 100%;
         &:focus {
-            border-color: #18c98b;
+            border-color: var(--color-primary);
             outline: none;
             box-shadow: 0 0 0 2px rgba(24, 201, 139, 0.15);
         }
         optgroup {
             background: #09120d;
-            color: #18c98b;
+            color: var(--color-primary);
             font-weight: 700;
         }
         option {
@@ -560,7 +560,7 @@
             color: #FFFFFF;
             min-height: 34px;
             &:focus {
-                border-color: #18c98b;
+                border-color: var(--color-primary);
                 outline: none;
                 box-shadow: 0 0 0 2px rgba(24, 201, 139, 0.15);
             }
@@ -607,7 +607,7 @@
         font-weight: 800;
         color: #ffffff;
         &.pos {
-            color: #18c98b;
+            color: var(--color-primary);
         }
         &.neg {
             color: #ef4444;
@@ -660,7 +660,7 @@
             letter-spacing: 0.4px;
         }
         .pos {
-            color: #18c98b;
+            color: var(--color-primary);
             font-weight: 700;
         }
         .neg {
@@ -688,7 +688,7 @@
     gap: 5px;
     background: rgba(24, 201, 139, 0.15);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18c98b;
+    color: var(--color-primary);
     font-size: 11px;
     font-weight: 700;
     padding: 3px 9px;
@@ -698,7 +698,7 @@
     white-space: nowrap;
 
     &:hover {
-        background: #18c98b;
+        background: var(--color-primary);
         color: #040605;
         box-shadow: 0 0 10px rgba(24, 201, 139, 0.5);
         transform: translateY(-1px);
@@ -740,7 +740,7 @@
     gap: 7px;
     background: linear-gradient(135deg, rgba(24, 201, 139, 0.2) 0%, rgba(16, 185, 129, 0.1) 100%);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18c98b;
+    color: var(--color-primary);
     font-size: 12px;
     font-weight: 700;
     padding: 8px 16px;
@@ -750,7 +750,7 @@
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
     &:hover {
-        background: linear-gradient(135deg, #18c98b 0%, #10b981 100%);
+        background: linear-gradient(135deg, var(--color-primary) 0%, #10b981 100%);
         color: #040605;
         box-shadow: 0 4px 16px rgba(24, 201, 139, 0.4);
         transform: translateY(-1px);

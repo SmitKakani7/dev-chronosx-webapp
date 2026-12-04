@@ -147,15 +147,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--color-primary);
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.08);
     flex-shrink: 0;
     transition: all 0.25s ease;
 
     svg {
         display: block;
-        color: #18C98B;
-        stroke: #18C98B;
+        color: var(--color-primary);
+        stroke: var(--color-primary);
     }
 
     @media (max-width: 640px) {
@@ -250,7 +250,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 11px;
         line-height: 1;
 
@@ -316,8 +316,8 @@
     }
 
     .highlight {
-        color: #18c98b;
-        background: #18c98b;
+        color: var(--color-primary);
+        background: var(--color-primary);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -376,7 +376,7 @@
     }
 
     &.activeTab {
-        background: #18C98B;
+        background: var(--color-primary);
         color: #040605;
         font-weight: 700;
         box-shadow: 0 2px 8px rgba(24, 201, 139, 0.35);

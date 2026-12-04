@@ -101,7 +101,7 @@
                     }
 
                     &.activeTf {
-                        background: #18C98B;
+                        background: var(--color-primary);
                         color: #040605;
                     }
                 }
@@ -310,7 +310,7 @@
                     color: #64748B;
 
                     &.filterTabActive {
-                        background: #18C98B;
+                        background: var(--color-primary);
                         color: #040605;
                     }
                 }

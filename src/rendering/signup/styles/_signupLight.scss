@@ -205,9 +205,9 @@
             border-color: #0F172A;
 
             &:hover:not(:disabled) {
-                background: #18C98B;
+                background: var(--color-primary);
                 color: #020403;
-                border-color: #18C98B;
+                border-color: var(--color-primary);
             }
         }
 
@@ -233,7 +233,7 @@
                 color: #0F172A;
 
                 &:hover {
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
             }
         }

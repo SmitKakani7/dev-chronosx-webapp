@@ -47,7 +47,7 @@
 }
 
 .triggerBtnActive {
-    background: #18C98B;
+    background: var(--color-primary);
     color: #040605;
     font-weight: 700;
     box-shadow: 0 0 12px rgba(24, 201, 139, 0.35);
@@ -105,7 +105,7 @@
     height: 24px;
     border-radius: 8px;
     background: rgba(24, 201, 139, 0.15);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 12px;
     font-weight: 700;
     display: flex;
@@ -195,7 +195,7 @@
         color: #0F172A;
 
         &:focus {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
         }
 
         &.inputError {
@@ -236,7 +236,7 @@
     border-radius: 12px;
     background: rgba(24, 201, 139, 0.06);
     border: 1px dashed rgba(24, 201, 139, 0.4);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 14px;
     font-weight: 700;
     display: flex;
@@ -248,7 +248,7 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.14);
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 14px rgba(24, 201, 139, 0.2);
     }
 }
@@ -279,7 +279,7 @@
     height: 44px;
     border-radius: 12px;
     background: rgba(24, 201, 139, 0.1);
-    color: #18C98B;
+    color: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;

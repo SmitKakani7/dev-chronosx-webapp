@@ -75,7 +75,7 @@
 
                     &:hover {
                         transform: scale(1.02);
-                        border-color: #18C98B;
+                        border-color: var(--color-primary);
                     }
 
                     img {
@@ -127,7 +127,7 @@
             span {
                 width: 7px;
                 height: 7px;
-                background-color: #18C98B;
+                background-color: var(--color-primary);
                 border-radius: 50%;
                 display: inline-block;
                 animation: dotPulse 1.4s infinite ease-in-out both;
@@ -144,7 +144,7 @@
 
         .typewriterCursor {
             display: inline-block;
-            color: #18C98B;
+            color: var(--color-primary);
             font-size: 0.85em;
             margin-left: 2px;
             vertical-align: baseline;
@@ -171,7 +171,7 @@
             .blogTypeBadge {
                 align-self: flex-start;
                 background: rgba(24, 201, 139, 0.1);
-                color: #18C98B;
+                color: var(--color-primary);
                 font-size: 11px;
                 font-weight: 600;
                 padding: 4px 8px;
@@ -216,7 +216,7 @@
                         height: 32px;
                         border: 3px solid rgba(24, 201, 139, 0.1);
                         border-radius: 50%;
-                        border-top-color: #18C98B;
+                        border-top-color: var(--color-primary);
                         animation: spin 1s ease-in-out infinite;
                     }
 

@@ -90,7 +90,7 @@
     width: 250px;
 
     &:focus {
-        border-color: #18c98b;
+        border-color: var(--color-primary);
         outline: none;
     }
 
@@ -108,7 +108,7 @@
 .btnNewChat {
     background: rgba(24, 201, 139, 0.12);
     border: 1px solid rgba(24, 201, 139, 0.3);
-    color: #18c98b;
+    color: var(--color-primary);
     font-size: 12px;
     font-weight: 700;
     padding: 6px 14px;
@@ -186,7 +186,7 @@
 
     code {
         background: rgba(24, 201, 139, 0.12);
-        color: #18c98b;
+        color: var(--color-primary);
         padding: 2px 6px;
         border-radius: 5px;
         font-size: 12px;
@@ -210,7 +210,7 @@
 }
 
 .msgUser {
-    background: linear-gradient(135deg, #18c98b 0%, #059669 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #059669 100%);
     color: #ffffff;
     font-weight: 500;
     align-self: flex-end;
@@ -270,7 +270,7 @@
         width: 6.5px;
         height: 6.5px;
         border-radius: 50%;
-        background: #18C98B;
+        background: var(--color-primary);
         box-shadow: 0 0 8px rgba(24, 201, 139, 0.7);
         animation: dotPulseLoader 1.4s infinite ease-in-out both;
 
@@ -329,7 +329,7 @@
 .ctaPill {
     background: rgba(24, 201, 139, 0.08);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18c98b;
+    color: var(--color-primary);
     border-radius: 999px;
     padding: 6px 14px;
     font-size: 12px;
@@ -339,7 +339,7 @@
     white-space: nowrap;
 
     &:hover:not(:disabled) {
-        background: #18c98b;
+        background: var(--color-primary);
         color: #040806;
         box-shadow: 0 0 12px rgba(24, 201, 139, 0.4);
         transform: translateY(-1px);
@@ -387,7 +387,7 @@
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
     &:focus {
-        border-color: #18c98b;
+        border-color: var(--color-primary);
         outline: none;
     }
 
@@ -408,8 +408,8 @@
 }
 
 .btnSend {
-    background: #18c98b;
-    border: 1px solid #18c98b;
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
     color: #040806;
     font-size: 13px;
     font-weight: 800;
@@ -447,7 +447,7 @@
     background: rgba(24, 201, 139, 0.12);
     border: 1px solid rgba(24, 201, 139, 0.35);
     border-radius: 12px;
-    color: #18c98b;
+    color: var(--color-primary);
     font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;

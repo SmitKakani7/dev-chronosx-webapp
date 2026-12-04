@@ -154,11 +154,11 @@
     -webkit-backdrop-filter: blur(14px);
     border: 1.5px solid rgba(24, 201, 139, 0.45);
     box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08), 0 0 14px rgba(24, 201, 139, 0.15);
-    color: #18c98b;
+    color: var(--color-primary);
 
     &:hover {
         background: #f0fdf4;
-        border-color: #18c98b;
+        border-color: var(--color-primary);
         box-shadow: 0 6px 24px rgba(24, 201, 139, 0.35);
         color: #047857;
 
@@ -172,7 +172,7 @@
     }
 
     .progressRingIndicator {
-        stroke: #18c98b;
+        stroke: var(--color-primary);
     }
 }
 

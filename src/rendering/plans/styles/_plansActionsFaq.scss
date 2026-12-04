@@ -66,9 +66,9 @@
 .basicBuyBtn,
 .featuredBuyBtn,
 .premiumBuyBtn {
-    background: #18C98B;
+    background: var(--color-primary);
     color: #040605;
-    border: 1px solid #18C98B;
+    border: 1px solid var(--color-primary);
     box-shadow: 0 4px 18px rgba(24, 201, 139, 0.35);
 
     .btnIconBox {
@@ -94,9 +94,9 @@
 
     :global(html.light) &,
     :global([data-theme='light']) & {
-        background: #18C98B;
+        background: var(--color-primary);
         color: #040605;
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 2px 10px rgba(24, 201, 139, 0.25);
 
         .btnIconBox {
@@ -155,7 +155,7 @@
             width: 44px;
             height: 44px;
             border-radius: 12px;
-            background: linear-gradient(145deg, #A7F3D0 0%, #18C98B 35%, #059669 70%, #047857 100%);
+            background: linear-gradient(145deg, #A7F3D0 0%, var(--color-primary) 35%, #059669 70%, #047857 100%);
             color: #040300;
             display: flex;
             align-items: center;
@@ -212,7 +212,7 @@
         margin-bottom: 36px;
 
         .faqTag {
-            color: #18C98B;
+            color: var(--color-primary);
             font-size: 12px;
             font-weight: 800;
             letter-spacing: 1.2px;
@@ -272,7 +272,7 @@
             }
 
             .faqChevron {
-                color: #18C98B;
+                color: var(--color-primary);
                 transition: transform 0.3s ease;
                 flex-shrink: 0;
             }
@@ -348,7 +348,7 @@
     }
 
     .goldGradient {
-        color: #18C98B;
+        color: var(--color-primary);
         background: none;
         -webkit-background-clip: unset;
         -webkit-text-fill-color: initial;
@@ -393,7 +393,7 @@
 
     .featuredCard {
         background: #FFFFFF;
-        border: 2px solid #18C98B;
+        border: 2px solid var(--color-primary);
         box-shadow: 0 12px 35px rgba(24, 201, 139, 0.18);
     }
 
@@ -424,7 +424,7 @@
     .buyBtn {
         &.featuredBuyBtn,
         &.premiumBuyBtn {
-            background: #18C98B;
+            background: var(--color-primary);
             color: #040605;
             font-weight: 800;
             box-shadow: 0 4px 18px rgba(24, 201, 139, 0.25);
@@ -495,7 +495,7 @@
         box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             background: #F8FAFC;
         }
 
@@ -516,7 +516,7 @@
     }
 
     .faqCardOpen {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         background: #FFFFFF;
         box-shadow: 0 6px 22px rgba(24, 201, 139, 0.1);
     }

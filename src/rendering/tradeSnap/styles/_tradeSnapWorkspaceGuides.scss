@@ -1,4 +1,4 @@
-$primary: #18C98B;
+$primary: var(--color-primary);
 $text: #FFFFFF;
 $muted: rgba(255, 255, 255, 0.6);
 $border: rgba(24, 201, 139, 0.35);
@@ -56,7 +56,7 @@ $success: #10b981;
                 border: 1px solid rgba(24, 201, 139, 0.35);
                 font-size: 10px;
                 font-weight: 700;
-                color: #18C98B;
+                color: var(--color-primary);
                 font-family: monospace;
                 letter-spacing: 0.5px;
 
@@ -162,7 +162,7 @@ $success: #10b981;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: #18C98B;
+                color: var(--color-primary);
                 flex-shrink: 0;
 
                 @media (min-width: 1400px) {
@@ -230,7 +230,7 @@ $success: #10b981;
             .stepBadge {
                 font-size: 9.5px;
                 font-weight: 800;
-                color: #18C98B;
+                color: var(--color-primary);
                 background: rgba(24, 201, 139, 0.12);
                 border: 1px solid rgba(24, 201, 139, 0.3);
                 border-radius: 4px;
@@ -319,7 +319,7 @@ $success: #10b981;
                 width: 5px;
                 height: 5px;
                 border-radius: 50%;
-                background: #18C98B;
+                background: var(--color-primary);
                 margin-top: 4px;
                 flex-shrink: 0;
 
@@ -377,7 +377,7 @@ $success: #10b981;
             }
 
             .tipIconWrap {
-                color: #18C98B;
+                color: var(--color-primary);
                 flex-shrink: 0;
                 display: flex;
                 align-items: center;
@@ -411,7 +411,7 @@ $success: #10b981;
                 }
 
                 strong {
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
             }
 
@@ -421,7 +421,7 @@ $success: #10b981;
                 gap: 5px;
                 padding: 6px 14px;
                 border-radius: 9999px;
-                background: #18C98B;
+                background: var(--color-primary);
                 color: #040605;
                 font-weight: 700;
                 font-size: 11px;

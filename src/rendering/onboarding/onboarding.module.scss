@@ -73,7 +73,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 15px;
         font-weight: 500;
         background: none;
@@ -112,13 +112,13 @@
             transition: all 0.3s ease;
 
             &.completed {
-                border-color: #18C98B;
-                background: #18C98B;
+                border-color: var(--color-primary);
+                background: var(--color-primary);
                 box-shadow: 0 0 10px rgba(24, 201, 139, 0.35);
             }
 
             &.active {
-                border-color: #18C98B;
+                border-color: var(--color-primary);
                 box-shadow: 0 0 12px rgba(24, 201, 139, 0.5);
                 position: relative;
 
@@ -149,7 +149,7 @@
             transition: all 0.3s ease;
 
             &.activeLine {
-                background: #18C98B;
+                background: var(--color-primary);
                 box-shadow: 0 0 6px rgba(24, 201, 139, 0.4);
             }
 
@@ -165,7 +165,7 @@
 
     .stepCount {
         span {
-            color: #18C98B;
+            color: var(--color-primary);
             font-size: 15px;
             font-weight: 500;
             font-family: "Euclid-Medium", sans-serif;
@@ -240,12 +240,12 @@
             font-family: "Euclid-Medium", sans-serif;
 
             &:hover {
-                border-color: #18C98B;
+                border-color: var(--color-primary);
                 background: rgba(30, 30, 36, 1);
-                color: #18C98B;
+                color: var(--color-primary);
 
                 svg path {
-                    stroke: #18C98B;
+                    stroke: var(--color-primary);
                 }
             }
 
@@ -262,7 +262,7 @@
         gap: 8px;
         padding: 12px 36px;
         border-radius: 10px;
-        background: linear-gradient(135deg, #18C98B 0%, #059669 50%, #047857 100%);
+        background: linear-gradient(135deg, var(--color-primary) 0%, #059669 50%, #047857 100%);
         border: none;
         color: #0A0807;
         font-size: 15px;

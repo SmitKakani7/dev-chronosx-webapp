@@ -36,7 +36,7 @@
         left: 0;
         right: 0;
         height: 2.5px;
-        background: linear-gradient(90deg, transparent 0%, #18C98B 30%, #38BDF8 70%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, var(--color-primary) 30%, #38BDF8 70%, transparent 100%);
     }
 
     /* Holographic Spinner Core */
@@ -78,14 +78,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #18C98B;
+            color: var(--color-primary);
             box-shadow: 0 0 16px rgba(24, 201, 139, 0.35);
             z-index: 2;
 
             svg {
                 width: 20px;
                 height: 20px;
-                color: #18C98B;
+                color: var(--color-primary);
             }
         }
     }
@@ -140,7 +140,7 @@
 
         .fileSize {
             font-size: 11px;
-            color: #18C98B;
+            color: var(--color-primary);
             font-weight: 700;
             flex-shrink: 0;
         }
@@ -165,7 +165,7 @@
             .progressBarFill {
                 height: 100%;
                 border-radius: 9999px;
-                background: linear-gradient(90deg, #10B981 0%, #18C98B 60%, #38BDF8 100%);
+                background: linear-gradient(90deg, #10B981 0%, var(--color-primary) 60%, #38BDF8 100%);
                 box-shadow: 0 0 12px rgba(24, 201, 139, 0.6);
             }
         }
@@ -173,7 +173,7 @@
         .progressPercentText {
             font-size: 13px;
             font-weight: 800;
-            color: #18C98B;
+            color: var(--color-primary);
             min-width: 36px;
             text-align: right;
             font-family: monospace, sans-serif;
@@ -232,14 +232,14 @@
                     width: 9px;
                     height: 9px;
                     border-radius: 50%;
-                    background: #18C98B;
-                    box-shadow: 0 0 8px #18C98B;
+                    background: var(--color-primary);
+                    box-shadow: 0 0 8px var(--color-primary);
 
                     .pulseRing {
                         position: absolute;
                         inset: -4px;
                         border-radius: 50%;
-                        border: 1.5px solid #18C98B;
+                        border: 1.5px solid var(--color-primary);
                         animation: stagePulse 1.6s infinite ease-out;
                     }
                 }
@@ -281,7 +281,7 @@
         svg {
             width: 12px;
             height: 12px;
-            color: #18C98B;
+            color: var(--color-primary);
         }
     }
 }

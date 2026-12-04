@@ -66,7 +66,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #18C98B;
+            color: var(--color-primary);
             box-shadow: 0 0 20px rgba(24, 201, 139, 0.15);
             flex-shrink: 0;
 
@@ -133,7 +133,7 @@
         gap: 6px;
         background: rgba(24, 201, 139, 0.1);
         border: 1px solid rgba(24, 201, 139, 0.3);
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.8px;
@@ -232,8 +232,8 @@
         }
 
         &.activeTab {
-            background: #18C98B;
-            border-color: #18C98B;
+            background: var(--color-primary);
+            border-color: var(--color-primary);
             color: #040605;
             font-weight: 700;
             box-shadow: 0 4px 16px rgba(24, 201, 139, 0.3);
@@ -308,7 +308,7 @@
 
         span {
             font-size: 12px;
-            color: #18C98B;
+            color: var(--color-primary);
             background: rgba(24, 201, 139, 0.08);
             border: 1px solid rgba(24, 201, 139, 0.2);
             padding: 3px 8px;
@@ -395,7 +395,7 @@
         }
 
         &:focus {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 12px rgba(24, 201, 139, 0.2);
             background: #09090D;
         }
@@ -452,7 +452,7 @@
         }
 
         &.isOpen {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 14px rgba(24, 201, 139, 0.25);
             background: #09090D;
         }
@@ -469,7 +469,7 @@
         }
 
         .chevronIcon {
-            color: #18C98B;
+            color: var(--color-primary);
             transition: transform 0.22s ease;
             flex-shrink: 0;
 
@@ -519,7 +519,7 @@
             border-radius: 4px;
 
             &:hover {
-                background: #18C98B;
+                background: var(--color-primary);
             }
         }
     }
@@ -551,11 +551,11 @@
 
         &.isSelected {
             background: linear-gradient(135deg, rgba(24, 201, 139, 0.2) 0%, rgba(24, 201, 139, 0.1) 100%);
-            color: #18C98B;
+            color: var(--color-primary);
             font-weight: 700;
 
             .checkMark {
-                color: #18C98B;
+                color: var(--color-primary);
             }
         }
 

@@ -387,7 +387,7 @@
     }
 
     &.copied {
-        color: #18C98B;
+        color: var(--color-primary);
         border-color: rgba(24, 201, 139, 0.4);
         background: rgba(24, 201, 139, 0.08);
     }
@@ -440,7 +440,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 22px;
         animation: successPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     }

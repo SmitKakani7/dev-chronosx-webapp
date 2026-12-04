@@ -249,7 +249,7 @@
 .cardIcon {
   width: 28px;
   height: 28px;
-  color: #18c98b;
+  color: var(--color-primary);
   opacity: 0.95;
 }
 
@@ -275,7 +275,7 @@
   gap: 24px;
   overflow: hidden;
   text-align: center;
-  background: #18c98b;
+  background: var(--color-primary);
   color: #050505;
   text-decoration: none;
   transition: filter 0.3s ease, box-shadow 0.3s ease;
@@ -377,7 +377,7 @@
   width: 28px;
   height: 28px;
   margin-bottom: 24px;
-  color: #18c98b;
+  color: var(--color-primary);
   opacity: 0.95;
 }
 

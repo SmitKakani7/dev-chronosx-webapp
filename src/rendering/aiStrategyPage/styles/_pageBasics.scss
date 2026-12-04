@@ -70,7 +70,7 @@
 }
 
 .goldGradient {
-    color: #18C98B;
+    color: var(--color-primary);
     background: none;
     -webkit-text-fill-color: initial;
     display: inline-block;
@@ -106,7 +106,7 @@
         font-weight: 800;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 

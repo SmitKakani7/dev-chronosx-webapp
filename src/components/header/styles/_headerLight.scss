@@ -57,7 +57,7 @@
                 }
 
                 &::after {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     box-shadow: 0 0 8px rgba(24, 201, 139, 0.35);
                 }
             }
@@ -254,7 +254,7 @@
         }
 
         .activeDot {
-            background: #18C98B;
+            background: var(--color-primary);
             box-shadow: 0 0 8px rgba(24, 201, 139, 0.4);
         }
     }

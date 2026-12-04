@@ -6,10 +6,10 @@
 
             .chip {
                 background: #252529;
-                color: #18C98B;
+                color: var(--color-primary);
 
                 &:hover {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #FFF;
                 }
             }
@@ -33,7 +33,7 @@
                 color: #0D0E13;
 
                 &:hover:not(:disabled) {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #ffffff;
                 }
             }
@@ -53,7 +53,7 @@
 
                             &.attachPlusActive {
                                 background: transparent;
-                                color: #18C98B;
+                                color: var(--color-primary);
                                 box-shadow: none;
 
                                 .plusIconWrapper {
@@ -72,15 +72,15 @@
                                 color: #e2e8f0;
 
                                 svg {
-                                    color: #18C98B;
+                                    color: var(--color-primary);
                                 }
 
                                 &:hover {
                                     background: rgba(24, 201, 139, 0.15);
-                                    color: #18C98B;
+                                    color: var(--color-primary);
 
                                     svg {
-                                        color: #18C98B;
+                                        color: var(--color-primary);
                                     }
                                 }
                             }
@@ -95,7 +95,7 @@
                         color: #ffffff;
 
                         &:hover {
-                            border-color: #18C98B;
+                            border-color: var(--color-primary);
                             background: rgba(24, 201, 139, 0.1);
                             color: #ffffff;
                         }
@@ -118,16 +118,16 @@
 
                                 &:hover {
                                     background: rgba(24, 201, 139, 0.15);
-                                    color: #18C98B;
+                                    color: var(--color-primary);
                                 }
 
                                 &.activePair {
                                     background: rgba(24, 201, 139, 0.2);
-                                    color: #18C98B;
+                                    color: var(--color-primary);
                                 }
 
                                 .checkmark {
-                                    color: #18C98B;
+                                    color: var(--color-primary);
                                 }
                             }
                         }
@@ -294,7 +294,7 @@
     }
 
     .mdChartTitle {
-        color: #18C98B;
+        color: var(--color-primary);
         background: #252529;
         border-bottom-color: #2d2d34;
     }
@@ -335,10 +335,10 @@
 
                 &.selectedBox {
                     background: rgba(24, 201, 139, 0.1);
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
 
                     p {
-                        color: #18C98B;
+                        color: var(--color-primary);
                         font-weight: 600;
                     }
                 }
@@ -389,7 +389,7 @@
             border-bottom-color: rgba(255, 255, 255, 0.08);
 
             .titleGroup {
-                color: #18C98B;
+                color: var(--color-primary);
             }
 
             .imagePreviewTitle {
@@ -399,12 +399,12 @@
             .previewActionBtn {
                 background: rgba(24, 201, 139, 0.15);
                 border-color: rgba(24, 201, 139, 0.3);
-                color: #18C98B;
+                color: var(--color-primary);
 
                 &:hover {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #ffffff;
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                 }
             }
 
@@ -437,7 +437,7 @@
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 6px 16px rgba(24, 201, 139, 0.25);
         }
     }

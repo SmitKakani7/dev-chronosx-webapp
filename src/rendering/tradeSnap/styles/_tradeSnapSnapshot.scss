@@ -1,4 +1,4 @@
-$primary: #18C98B;
+$primary: var(--color-primary);
 $text: #FFFFFF;
 $muted: rgba(255, 255, 255, 0.6);
 $border: rgba(24, 201, 139, 0.35);
@@ -230,7 +230,7 @@ $success: #10b981;
 
         .analyzingProgressBarFill {
             height: 100%;
-            background: linear-gradient(90deg, #18C98B 0%, #38BDF8 50%, #18C98B 100%);
+            background: linear-gradient(90deg, var(--color-primary) 0%, #38BDF8 50%, var(--color-primary) 100%);
             background-size: 200% 100%;
             animation: shimmerProgressSweep 2s linear infinite;
             border-radius: 9999px;
@@ -249,7 +249,7 @@ $success: #10b981;
 
         .analyzingPercentNumber {
             font-weight: 800;
-            color: #18C98B;
+            color: var(--color-primary);
             font-size: 12px;
             font-family: monospace;
         }
@@ -270,7 +270,7 @@ $success: #10b981;
         left: 0;
         right: 0;
         height: 3px;
-        background: linear-gradient(90deg, transparent 0%, #18C98B 20%, #38BDF8 50%, #18C98B 80%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, var(--color-primary) 20%, #38BDF8 50%, var(--color-primary) 80%, transparent 100%);
         box-shadow: 0 0 16px #18C98B, 0 0 32px rgba(56, 189, 248, 0.85);
         animation: laserScanSweep 2.2s ease-in-out infinite alternate;
         z-index: 6;
@@ -299,7 +299,7 @@ $success: #10b981;
         position: absolute;
         width: 16px;
         height: 16px;
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         border-style: solid;
         z-index: 7;
         filter: drop-shadow(0 0 6px rgba(24, 201, 139, 0.6));

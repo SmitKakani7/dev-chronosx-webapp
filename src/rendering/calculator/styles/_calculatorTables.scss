@@ -50,7 +50,7 @@
     }
 
     .pivotRow td {
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
         background: rgba(24, 201, 139, 0.05);
     }
@@ -60,7 +60,7 @@
     }
 
     .goldenRatio td {
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
         background: rgba(24, 201, 139, 0.08);
     }
@@ -120,8 +120,8 @@
             }
 
             &.activeTab {
-                background: #18C98B;
-                border-color: #18C98B;
+                background: var(--color-primary);
+                border-color: var(--color-primary);
                 color: #040605;
                 box-shadow: 0 4px 12px rgba(24, 201, 139, 0.25);
             }
@@ -164,7 +164,7 @@
             }
 
             &:focus {
-                border-color: #18C98B;
+                border-color: var(--color-primary);
                 background: #FFFFFF;
                 box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.15);
             }
@@ -185,12 +185,12 @@
                 }
 
                 &:hover {
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                     background: #FFFFFF;
                 }
 
                 &.isOpen {
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                     background: #FFFFFF;
                     box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.15);
                 }
@@ -203,7 +203,7 @@
                 overscroll-behavior: contain;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: thin;
-                scrollbar-color: #18C98B transparent;
+                scrollbar-color: var(--color-primary) transparent;
 
                 &::-webkit-scrollbar {
                     width: 5px;
@@ -218,7 +218,7 @@
                     border-radius: 4px;
 
                     &:hover {
-                        background: #18C98B;
+                        background: var(--color-primary);
                     }
                 }
             }
@@ -251,14 +251,14 @@
                 font-weight: 600;
 
                 &:hover {
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                     color: #059669;
                     background: rgba(24, 201, 139, 0.08);
                 }
 
                 &.activeChip {
                     background: rgba(24, 201, 139, 0.18);
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                     color: #047857;
                     font-weight: 700;
                 }

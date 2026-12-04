@@ -27,7 +27,7 @@
     }
 
     &:focus {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.4), 0 0 12px rgba(24, 201, 139, 0.15);
     }
 
@@ -43,14 +43,14 @@
         }
 
         &:focus {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.35);
         }
     }
 }
 
 .selectOpen {
-    border-color: #18C98B;
+    border-color: var(--color-primary);
     box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.4), 0 0 16px rgba(24, 201, 139, 0.2);
     background: #171C19;
 
@@ -123,7 +123,7 @@
 
 .chevronRotate {
     transform: rotate(180deg);
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .customSelectMenu {
@@ -226,7 +226,7 @@
 
 .optionSelected {
     background: rgba(24, 201, 139, 0.2);
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 700;
 
     :global(html.light) & {
@@ -265,12 +265,12 @@
     border-radius: 5px;
     background: rgba(24, 201, 139, 0.12);
     border: 1px solid rgba(24, 201, 139, 0.25);
-    color: #18C98B;
+    color: var(--color-primary);
 
     &.badgeForex {
         background: rgba(24, 201, 139, 0.12);
         border-color: rgba(24, 201, 139, 0.3);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     &.badgeCrypto {
@@ -320,7 +320,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--color-primary);
     margin-left: auto;
     flex-shrink: 0;
 

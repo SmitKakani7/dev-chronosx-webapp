@@ -56,7 +56,7 @@
         border-radius: 10px;
         background: rgba(24, 201, 139, 0.12);
         border: 1px solid rgba(24, 201, 139, 0.25);
-        color: #18C98B;
+        color: var(--color-primary);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -110,7 +110,7 @@
     }
 
     &.themeActive {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         background: rgba(24, 201, 139, 0.08);
         box-shadow: 0 0 24px rgba(24, 201, 139, 0.2), inset 0 0 12px rgba(24, 201, 139, 0.08);
     }
@@ -190,8 +190,8 @@
             transition: all 0.2s ease;
 
             &.checked {
-                border-color: #18C98B;
-                background: #18C98B;
+                border-color: var(--color-primary);
+                background: var(--color-primary);
                 color: #03130C;
             }
         }
@@ -225,7 +225,7 @@
 
     &.languageActive {
         background: rgba(24, 201, 139, 0.1);
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 16px rgba(24, 201, 139, 0.2);
     }
 
@@ -272,7 +272,7 @@
     }
 
     .activeCheck {
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 800;
         font-size: 0.9rem;
     }
@@ -307,7 +307,7 @@
         min-width: 0;
 
         .rowIcon {
-            color: #18C98B;
+            color: var(--color-primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -359,7 +359,7 @@
             outline: none;
 
             &:focus {
-                border-color: #18C98B;
+                border-color: var(--color-primary);
             }
         }
     }
@@ -400,7 +400,7 @@
         height: 0;
 
         &:checked + .slider {
-            background-color: #18C98B;
+            background-color: var(--color-primary);
         }
 
         &:checked + .slider:before {
@@ -476,7 +476,7 @@
 
         &.themeActive {
             background: rgba(24, 201, 139, 0.08);
-            border-color: #18C98B;
+            border-color: var(--color-primary);
         }
 
         .themeInfoRow {
@@ -502,7 +502,7 @@
 
         &.languageActive {
             background: rgba(24, 201, 139, 0.08);
-            border-color: #18C98B;
+            border-color: var(--color-primary);
         }
 
         .langInfo {

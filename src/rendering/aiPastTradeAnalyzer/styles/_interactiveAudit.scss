@@ -87,7 +87,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #18C98B;
+    color: var(--color-primary);
     flex-shrink: 0;
     margin-top: 1px;
 }
@@ -126,7 +126,7 @@
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 0.8px;
-        color: #18C98B;
+        color: var(--color-primary);
         text-transform: uppercase;
     }
 }
@@ -149,13 +149,13 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.12);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     &.presetBtnActive {
-        background: #18C98B;
+        background: var(--color-primary);
         color: #040300;
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         box-shadow: 0 0 12px rgba(24, 201, 139, 0.4);
     }
 }
@@ -202,7 +202,7 @@
 .auditHeaderTag {
     font-size: 10px;
     font-weight: 800;
-    color: #18C98B;
+    color: var(--color-primary);
     letter-spacing: 0.8px;
     text-transform: uppercase;
     display: block;
@@ -268,7 +268,7 @@
     max-width: 380px;
 
     h4 {
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 14px;
         font-weight: 800;
         letter-spacing: 0.8px;
@@ -286,7 +286,7 @@
     width: 44px;
     height: 44px;
     border: 3px solid rgba(24, 201, 139, 0.2);
-    border-top-color: #18C98B;
+    border-top-color: var(--color-primary);
     border-radius: 50%;
     margin: 0 auto;
     animation: spin 0.8s linear infinite;
@@ -308,7 +308,7 @@
 
 .scanProgressFill {
     height: 100%;
-    background: linear-gradient(90deg, #A7F3D0 0%, #18C98B 100%);
+    background: linear-gradient(90deg, #A7F3D0 0%, var(--color-primary) 100%);
     transition: width 0.15s ease;
 }
 
@@ -446,7 +446,7 @@
 .scoreNumber {
     font-size: 20px;
     font-weight: 900;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .scoreOutOf {
@@ -459,7 +459,7 @@
     font-weight: 800;
     background: rgba(24, 201, 139, 0.15);
     border: 1px solid rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    color: var(--color-primary);
     padding: 2px 6px;
     border-radius: 4px;
     margin-left: 4px;
@@ -591,7 +591,7 @@
     border-top: 1px solid rgba(255, 255, 255, 0.08);
 
     .goldQuoteIcon {
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 20px;
         font-family: serif;
     }

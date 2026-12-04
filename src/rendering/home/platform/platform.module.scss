@@ -178,7 +178,7 @@
                 position: absolute;
                 top: 16px;
                 left: 16px;
-                background: linear-gradient(145deg, #34D399 0%, #18C98B 50%, #059669 100%);
+                background: linear-gradient(145deg, #34D399 0%, var(--color-primary) 50%, #059669 100%);
                 border-radius: 14px;
                 display: flex;
                 align-items: center;

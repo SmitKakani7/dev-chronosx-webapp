@@ -57,7 +57,7 @@
 
         &:hover {
             background: #F8FAFC;
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             color: #047857;
         }
     }
@@ -69,7 +69,7 @@
         box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 
         &:hover {
-            border-color: #18C98B;
+            border-color: var(--color-primary);
             box-shadow: 0 10px 30px rgba(24, 201, 139, 0.12);
         }
 
@@ -170,13 +170,13 @@
 
                 &:hover {
                     color: #047857;
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                 }
 
                 &.tabBtnActive {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                     font-weight: 700;
                     box-shadow: none;
                 }
@@ -216,7 +216,7 @@
                     stroke: rgba(24, 201, 139, 0.55);
                 }
 
-                text[fill="#18C98B"] {
+                text[fill="var(--color-primary)"] {
                     fill: #047857;
                     font-weight: 800;
                 }
@@ -291,7 +291,7 @@
 
             &:hover {
                 background: #F0FDF4;
-                border-color: #18C98B;
+                border-color: var(--color-primary);
             }
         }
 
@@ -328,9 +328,9 @@
                 color: #475569;
 
                 &:hover {
-                    background: #18C98B;
+                    background: var(--color-primary);
                     color: #040605;
-                    border-color: #18C98B;
+                    border-color: var(--color-primary);
                 }
             }
         }
@@ -440,7 +440,7 @@
 
         .deskActionRow {
             .openLiveDeskBtn {
-                background: #18C98B;
+                background: var(--color-primary);
                 color: #040605;
                 font-weight: 700;
             }

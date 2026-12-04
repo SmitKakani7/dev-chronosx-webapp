@@ -208,7 +208,7 @@
     border: 1px solid rgba(24, 201, 139, 0.35);
 
     .digit {
-        color: #18c98b;
+        color: var(--color-primary);
         text-shadow: 0 0 16px rgba(24, 201, 139, 0.4);
     }
 }
@@ -230,7 +230,7 @@
 .colonSeparator {
     font-size: 1.8rem;
     font-weight: 800;
-    color: #18c98b;
+    color: var(--color-primary);
     opacity: 0.75;
     margin-bottom: 24px;
     animation: colonBlink 1s infinite;
@@ -264,7 +264,7 @@
 
 .progressBarFill {
     height: 100%;
-    background: linear-gradient(90deg, #18c98b 0%, #10b981 100%);
+    background: linear-gradient(90deg, var(--color-primary) 0%, #10b981 100%);
     border-radius: 999px;
     box-shadow: 0 0 10px rgba(24, 201, 139, 0.45);
     transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -272,7 +272,7 @@
 
 .progressMeta {
     font-size: 0.76rem;
-    color: #18c98b;
+    color: var(--color-primary);
     font-weight: 600;
     white-space: nowrap;
 }

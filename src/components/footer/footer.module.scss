@@ -91,9 +91,9 @@
             top: 16px;
             left: 0;
             right: 0;
-            color: #18c98b;
+            color: var(--color-primary);
             background: none;
-            -webkit-text-fill-color: #18c98b;
+            -webkit-text-fill-color: var(--color-primary);
             z-index: 2;
             text-shadow: none;
             filter: none;
@@ -241,7 +241,7 @@
                     inset-inline-start: 0;
                     width: 24px;
                     height: 2px;
-                    background: #18c98b;
+                    background: var(--color-primary);
                     border-radius: 2px;
                 }
             }
@@ -342,7 +342,7 @@
             text-align: start;
 
             a {
-                color: #18c98b;
+                color: var(--color-primary);
                 font-weight: 500;
                 text-decoration: underline;
 
@@ -416,7 +416,7 @@
                     align-items: center;
                     justify-content: center;
                     line-height: 0;
-                    color: var(--brand-color, #18c98b);
+                    color: var(--brand-color, var(--color-primary));
                     transition: transform 0.25s ease;
 
                     svg {
@@ -479,7 +479,7 @@
                 color: #0F172A;
 
                 &::after {
-                    background: #18C98B;
+                    background: var(--color-primary);
                 }
             }
 

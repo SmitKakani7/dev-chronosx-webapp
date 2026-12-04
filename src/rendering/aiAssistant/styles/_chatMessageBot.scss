@@ -30,7 +30,7 @@
             .tagBadge {
                 background: rgba(24, 201, 139, 0.12);
                 border: 1px solid rgba(24, 201, 139, 0.28);
-                color: #18C98B;
+                color: var(--color-primary);
                 font-size: 10px;
                 font-weight: 700;
                 padding: 2px 7px;
@@ -352,11 +352,11 @@
                                 border-bottom: 1px solid rgba(24, 201, 139, 0.2);
 
                                 .analysisCenterIcon {
-                                    color: #18C98B;
+                                    color: var(--color-primary);
                                 }
 
                                 .analysisCenterTitle {
-                                    color: #18C98B;
+                                    color: var(--color-primary);
                                 }
                             }
 
@@ -365,7 +365,7 @@
                             }
 
                             h1, h2, h3, h4, h5, h6 {
-                                color: #18C98B;
+                                color: var(--color-primary);
                             }
 
                             strong, b {
@@ -382,7 +382,7 @@
 
                                 th {
                                     background: #121318;
-                                    color: #18C98B;
+                                    color: var(--color-primary);
                                     border-color: rgba(24, 201, 139, 0.15);
                                 }
 
@@ -407,16 +407,16 @@
                                     border-bottom: 1px solid rgba(24, 201, 139, 0.18);
 
                                     .inlineWidgetTitle {
-                                        color: #18C98B;
+                                        color: var(--color-primary);
                                     }
 
                                     .srToggleBtn {
                                         background: rgba(24, 201, 139, 0.1);
-                                        color: #18C98B;
+                                        color: var(--color-primary);
                                         border: 1px solid rgba(24, 201, 139, 0.3);
 
                                         &.srToggleActive {
-                                            background: #18C98B;
+                                            background: var(--color-primary);
                                             color: #000000;
                                         }
                                     }
@@ -453,7 +453,7 @@
                     h4,
                     h5,
                     h6 {
-                        color: #18C98B;
+                        color: var(--color-primary);
                         font-weight: 700;
                         margin: 14px 0 8px 0;
                         letter-spacing: -0.2px;
@@ -517,7 +517,7 @@
                     code {
                         background: rgba(24, 201, 139, 0.12);
                         border: 1px solid rgba(24, 201, 139, 0.25);
-                        color: #18C98B;
+                        color: var(--color-primary);
                         font-family: monospace;
                         font-size: 13px;
                         padding: 2px 6px;
@@ -550,7 +550,7 @@
 
                         th {
                             background: rgba(24, 201, 139, 0.16);
-                            color: #18C98B;
+                            color: var(--color-primary);
                             font-weight: 700;
                             padding: 8px 12px;
                             text-align: left;
@@ -596,7 +596,7 @@
                     }
 
                     blockquote {
-                        border-left: 3px solid #18C98B;
+                        border-left: 3px solid var(--color-primary);
                         background: rgba(24, 201, 139, 0.06);
                         color: #E2E8F0;
                         padding: 8px 14px;
@@ -605,7 +605,7 @@
                     }
 
                     a {
-                        color: #18C98B;
+                        color: var(--color-primary);
                         text-decoration: underline;
                         transition: color 0.2s ease;
 
@@ -635,12 +635,12 @@
                             font-family: var(--font-syne), "Syne", sans-serif;
                             font-size: 13px;
                             font-weight: 700;
-                            color: #18C98B;
+                            color: var(--color-primary);
                         }
 
                         .srToggleBtn {
                             background: rgba(24, 201, 139, 0.1);
-                            color: #18C98B;
+                            color: var(--color-primary);
                             border: 1px solid rgba(24, 201, 139, 0.3);
                             padding: 4px 10px;
                             border-radius: 6px;
@@ -650,7 +650,7 @@
                             transition: all 0.2s ease;
 
                             &.srToggleActive {
-                                background: #18C98B;
+                                background: var(--color-primary);
                                 color: #000000;
                             }
                         }
@@ -702,7 +702,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 13px;
         font-weight: 600;
         letter-spacing: 0.2px;

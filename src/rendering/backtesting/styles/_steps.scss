@@ -57,7 +57,7 @@
     background: rgba(20, 32, 27, 0.85);
 
     .stepNumber {
-      color: #18c98b;
+      color: var(--color-primary);
       transform: scale(1.1);
     }
   }
@@ -69,7 +69,7 @@
 
     &:hover {
       background: #FFFFFF;
-      border-color: #18c98b;
+      border-color: var(--color-primary);
       box-shadow: 0 20px 45px rgba(24, 201, 139, 0.2), 0 4px 15px rgba(15, 23, 42, 0.1);
     }
   }
@@ -111,7 +111,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #18c98b;
+  color: var(--color-primary);
 
   @media (max-width: 576px) {
     width: 38px;

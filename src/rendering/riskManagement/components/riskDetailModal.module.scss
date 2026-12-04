@@ -59,7 +59,7 @@
 
 .buyBadge {
     background: rgba(24, 201, 139, 0.15);
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .sellBadge {
@@ -111,7 +111,7 @@
     width: 26px;
     height: 26px;
     border: 3px solid rgba(24, 201, 139, 0.2);
-    border-top-color: #18C98B;
+    border-top-color: var(--color-primary);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
 }
@@ -144,7 +144,7 @@
     border: 1px solid rgba(24, 201, 139, 0.35);
 
     .verdictTag {
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 900;
     }
 }
@@ -193,7 +193,7 @@
 .scoreTag {
     font-size: 12px;
     font-weight: 700;
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .createdDate {
@@ -252,7 +252,7 @@
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #18C98B;
+    background: var(--color-primary);
     margin-top: 6px;
     flex-shrink: 0;
 }
@@ -291,11 +291,11 @@
 }
 
 .lotsValue {
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .rrValue {
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .slValue {
@@ -303,7 +303,7 @@
 }
 
 .tpValue {
-    color: #18C98B;
+    color: var(--color-primary);
 }
 
 .rawJsonSection {

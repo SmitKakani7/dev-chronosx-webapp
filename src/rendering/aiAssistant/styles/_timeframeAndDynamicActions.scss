@@ -30,7 +30,7 @@
     transition: all 0.18s ease;
 
     &:hover:not(:disabled) {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         background: rgba(24, 201, 139, 0.16);
         color: #FFFFFF;
     }
@@ -42,7 +42,7 @@
 
     .timeframeTriggerLabel {
         font-weight: 700;
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 12px;
     }
 
@@ -55,7 +55,7 @@
         svg {
             width: 12px;
             height: 12px;
-            stroke: #18C98B;
+            stroke: var(--color-primary);
         }
 
         &.rotated {
@@ -120,7 +120,7 @@
 
     &.timeframeOptionActive {
         background: rgba(24, 201, 139, 0.18);
-        color: #18C98B;
+        color: var(--color-primary);
         font-weight: 700;
     }
 
@@ -180,7 +180,7 @@
 
 .timeframePillActive,
 .timeframePill.timeframePillActive {
-    background: #18C98B;
+    background: var(--color-primary);
     color: #040605;
     font-weight: 700;
     box-shadow: 0 2px 8px rgba(24, 201, 139, 0.35);
@@ -239,7 +239,7 @@
         transform: translateY(-1px);
 
         .dynamicOptionArrow {
-            color: #18C98B;
+            color: var(--color-primary);
             opacity: 1;
             transform: translateX(2px);
         }
@@ -257,7 +257,7 @@
 }
 
 .dynamicOptionArrow {
-    color: #18C98B;
+    color: var(--color-primary);
     opacity: 0.6;
     font-size: 15px;
     font-weight: 700;
@@ -285,14 +285,14 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-shadow: 0 0 8px rgba(24, 201, 139, 0.35);
 
     .followUpSparkleDot {
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 12px;
     }
 }
@@ -314,7 +314,7 @@
 
     &:hover:not(:disabled) {
         background: linear-gradient(135deg, rgba(24, 201, 139, 0.22) 0%, rgba(18, 32, 26, 0.95) 100%);
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         color: #FFFFFF;
         box-shadow: 0 0 14px rgba(24, 201, 139, 0.35);
         transform: translateY(-2px);
@@ -571,7 +571,7 @@
     vertical-align: baseline;
     font-weight: 800;
     color: #00FFA3;
-    background: linear-gradient(135deg, #00FFA3 0%, #18C98B 45%, #38BDF8 100%);
+    background: linear-gradient(135deg, #00FFA3 0%, var(--color-primary) 45%, #38BDF8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 

@@ -164,7 +164,7 @@
         }
 
         .aiTradeText {
-            color: #18C98B;
+            color: var(--color-primary);
             font-weight: 700;
         }
     }
@@ -174,7 +174,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #18C98B;
+    color: var(--color-primary);
     font-weight: 800;
 }
 
@@ -217,7 +217,7 @@
 }
 
 .faqItemOpen {
-    border-color: #18C98B;
+    border-color: var(--color-primary);
     background: rgba(20, 17, 11, 0.95);
 }
 
@@ -241,7 +241,7 @@
 .qIcon {
     font-size: 14px;
     font-weight: 900;
-    color: #18C98B;
+    color: var(--color-primary);
     flex-shrink: 0;
 }
 
@@ -257,7 +257,7 @@
 }
 
 .faqToggleIcon {
-    color: #18C98B;
+    color: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -353,7 +353,7 @@
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 0.1em;
-        color: #18C98B;
+        color: var(--color-primary);
         text-transform: uppercase;
     }
 }
@@ -413,7 +413,7 @@
     gap: 10px;
     padding: 16px 36px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
     color: #040300;
     font-size: 14px;
     font-weight: 800;
@@ -443,7 +443,7 @@
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(24, 201, 139, 0.3);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -452,7 +452,7 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.12);
-        border-color: #18C98B;
+        border-color: var(--color-primary);
         transform: translateY(-2px);
     }
 

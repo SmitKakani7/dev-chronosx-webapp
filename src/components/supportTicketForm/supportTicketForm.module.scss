@@ -65,7 +65,7 @@
 }
 
 .required {
-    color: #18c98b;
+    color: var(--color-primary);
     margin-left: 3px;
 }
 
@@ -203,7 +203,7 @@
 }
 
 .uploadIcon {
-    color: #18c98b;
+    color: var(--color-primary);
     display: flex;
 }
 
@@ -299,7 +299,7 @@
 
     svg {
         flex-shrink: 0;
-        color: #18c98b;
+        color: var(--color-primary);
     }
 }
 
@@ -313,7 +313,7 @@
     padding: 0 24px;
     border: none;
     border-radius: 12px;
-    background: linear-gradient(135deg, #18c98b 0%, #10b981 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #10b981 100%);
     color: #040605;
     font-size: 15px;
     font-weight: 800;
@@ -387,7 +387,7 @@
 }
 
 .highlight {
-    color: #18c98b;
+    color: var(--color-primary);
     font-weight: 700;
 }
 
@@ -397,7 +397,7 @@
     border-radius: 10px;
     border: 1px solid rgba(24, 201, 139, 0.4);
     background: rgba(24, 201, 139, 0.1);
-    color: #18c98b;
+    color: var(--color-primary);
     font-size: 13.5px;
     font-weight: 800;
     cursor: pointer;

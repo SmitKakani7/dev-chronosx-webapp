@@ -249,7 +249,7 @@
                     height: 10px;
                     border-radius: 50%;
                     background: #FFFFFF;
-                    border: 2px solid #18C98B;
+                    border: 2px solid var(--color-primary);
                     box-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
                 }
             }
@@ -267,7 +267,7 @@
         .sliderStatusLabel {
             font-size: 11px;
             font-weight: 700;
-            color: #18C98B;
+            color: var(--color-primary);
             text-align: right;
         }
     }
@@ -414,7 +414,7 @@
                 width: 10px;
                 height: 10px;
                 border-radius: 50%;
-                background: #18C98B;
+                background: var(--color-primary);
                 border: 2px solid #FFFFFF;
                 box-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
             }
@@ -536,7 +536,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            color: #18C98B;
+            color: var(--color-primary);
 
             h5 {
                 margin: 0;

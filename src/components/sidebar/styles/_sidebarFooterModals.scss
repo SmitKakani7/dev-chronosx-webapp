@@ -7,7 +7,7 @@
         top: 50%;
         transform: translateY(-50%);
         background: #040D09;
-        color: #18C98B;
+        color: var(--color-primary);
         border: 1px solid rgba(24, 201, 139, 0.4);
         padding: 5px 10px;
         border-radius: 6px;
@@ -139,10 +139,10 @@
 
             &:hover {
                 background: rgba(24, 201, 139, 0.12);
-                color: #18C98B;
+                color: var(--color-primary);
 
                 svg {
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
             }
 
@@ -152,7 +152,7 @@
                 font-weight: 600;
 
                 svg {
-                    color: #18C98B;
+                    color: var(--color-primary);
                 }
             }
         }

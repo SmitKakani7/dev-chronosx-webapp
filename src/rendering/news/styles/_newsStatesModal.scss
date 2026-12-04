@@ -18,7 +18,7 @@
         width: 36px;
         height: 36px;
         border: 3px solid rgba(24, 201, 139, 0.2);
-        border-top-color: #18C98B;
+        border-top-color: var(--color-primary);
         border-radius: 50%;
         animation: spin 0.8s linear infinite;
 
@@ -66,7 +66,7 @@
         background: rgba(24, 201, 139, 0.15);
         border: 1px solid rgba(24, 201, 139, 0.3);
         border-radius: 8px;
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 13px;
         font-weight: 600;
         cursor: pointer;
@@ -97,7 +97,7 @@
         background: radial-gradient(120% 120% at 50% 0%, #2A2415 0%, #12100A 100%);
         border: 1.5px solid rgba(24, 201, 139, 0.4);
         border-radius: 12px;
-        color: #18C98B;
+        color: var(--color-primary);
         font-size: 14px;
         font-weight: 700;
         cursor: pointer;
@@ -118,7 +118,7 @@
         }
 
         &:hover:not(:disabled) {
-            background: linear-gradient(135deg, #18C98B 0%, #059669 100%);
+            background: linear-gradient(135deg, var(--color-primary) 0%, #059669 100%);
             color: #1A1200;
             transform: translateY(-2px);
             box-shadow: 0 6px 24px rgba(24, 201, 139, 0.3);
@@ -192,7 +192,7 @@
     }
 
     &::-webkit-scrollbar-thumb {
-        background: linear-gradient(180deg, #18C98B 0%, #10B981 100%);
+        background: linear-gradient(180deg, var(--color-primary) 0%, #10B981 100%);
         border-radius: 99px;
     }
 
@@ -236,8 +236,8 @@
         }
 
         &:hover {
-            border-color: #18C98B;
-            color: #18C98B;
+            border-color: var(--color-primary);
+            color: var(--color-primary);
             transform: rotate(90deg);
         }
     }
@@ -269,7 +269,7 @@
             .source {
                 font-size: 12px;
                 font-weight: 700;
-                color: #18C98B;
+                color: var(--color-primary);
                 background: rgba(24, 201, 139, 0.12);
                 border: 1px solid rgba(24, 201, 139, 0.3);
                 padding: 3px 10px;
@@ -323,7 +323,7 @@
         h4 {
             font-size: 13px;
             font-weight: 700;
-            color: #18C98B;
+            color: var(--color-primary);
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin: 0 0 10px;
@@ -514,7 +514,7 @@
 
         .externalLinkBtn {
             padding: 10px 20px;
-            background: linear-gradient(135deg, #18C98B 0%, #059669 100%);
+            background: linear-gradient(135deg, var(--color-primary) 0%, #059669 100%);
             color: #1A1200;
             font-size: 13px;
             font-weight: 700;

@@ -24,7 +24,7 @@
 .templateSelect {
     background: rgba(16, 24, 20, 0.8);
     border: 1px solid rgba(24, 201, 139, 0.25);
-    color: #18C98B;
+    color: var(--color-primary);
     font-size: 12px;
     font-weight: 600;
     border-radius: 8px;
@@ -164,7 +164,7 @@
         color: #94A3B8;
         letter-spacing: 0.05em;
         white-space: nowrap;
-        svg { color: #18C98B; }
+        svg { color: var(--color-primary); }
 
         [data-theme='light'] &,
         :global(html.light) &,
@@ -275,7 +275,7 @@
 }
 
 .customSelectChevron {
-    color: #18C98B;
+    color: var(--color-primary);
     display: flex;
     align-items: center;
     transition: transform 0.2s ease;
@@ -322,11 +322,11 @@
 
     &:hover {
         background: rgba(24, 201, 139, 0.15);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 
     &.selected {
-        background: #18C98B;
+        background: var(--color-primary);
         color: #040605;
         font-weight: 700;
     }
@@ -350,7 +350,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #18C98B;
+    color: var(--color-primary);
 
     [data-theme='light'] & {
         color: #059669;
@@ -368,7 +368,7 @@
     outline: none;
 
     &:focus {
-        border-color: #18C98B;
+        border-color: var(--color-primary);
     }
 
     [data-theme='light'] & {
@@ -427,7 +427,7 @@
 }
 
 .btnNeonRunBacktest {
-    background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
     border: none;
     color: #040605;
     font-size: 13px;
@@ -450,7 +450,7 @@
     }
 
     &:hover:not(:disabled) {
-        background: linear-gradient(135deg, #34D399 0%, #18C98B 100%);
+        background: linear-gradient(135deg, #34D399 0%, var(--color-primary) 100%);
         transform: translateY(-1px);
         box-shadow: 0 4px 18px rgba(24, 201, 139, 0.55);
         color: #022C22;
@@ -491,7 +491,7 @@
     &:hover {
         background: rgba(24, 201, 139, 0.12);
         border-color: rgba(24, 201, 139, 0.3);
-        color: #18C98B;
+        color: var(--color-primary);
     }
 }
 

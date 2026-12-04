@@ -99,7 +99,7 @@
 
   .chevronIcon {
     transition: transform 0.3s ease;
-    color: #18C98B;
+    color: var(--color-primary);
     flex-shrink: 0;
 
     &.rotated {
