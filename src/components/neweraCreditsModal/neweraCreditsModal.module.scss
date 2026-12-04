@@ -607,15 +607,15 @@
     }
 
     &.closeBtnOnLight {
-        background: transparent;
-        border: none;
+        background: rgba(var(--palette-slate-900-rgb), 0.06);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
         box-shadow: none;
         color: var(--text-on-light);
 
         &:hover {
-            background: rgba(var(--palette-black-rgb), 0.06);
+            background: rgba(var(--palette-slate-900-rgb), 0.12);
             color: var(--palette-black);
-            border: none;
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.2);
         }
     }
 

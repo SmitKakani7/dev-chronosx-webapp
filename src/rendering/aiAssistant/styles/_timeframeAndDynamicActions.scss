@@ -50,12 +50,19 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        color: var(--brand-primary);
         transition: transform 0.2s ease;
+
+        :global(html.light) &,
+        :global(html[data-theme='light']) &,
+        :global([data-theme='light']) & {
+            color: var(--palette-emerald-700);
+        }
 
         svg {
             width: 12px;
             height: 12px;
-            stroke: var(--brand-primary);
+            stroke: currentColor;
         }
 
         &.rotated {

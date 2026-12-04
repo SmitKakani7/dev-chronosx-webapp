@@ -667,7 +667,22 @@
 
         .modalHeader {
             h3 { color: var(--text-on-light); }
-            .closeBtn { color: var(--palette-slate-500); &:hover { color: var(--text-on-light); } }
+            .closeBtn {
+                background: rgba(var(--palette-slate-900-rgb), 0.06);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+                border-radius: 50%;
+                width: 32px;
+                height: 32px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--text-on-light);
+
+                &:hover {
+                    background: rgba(var(--palette-slate-900-rgb), 0.12);
+                    color: var(--palette-black);
+                }
+            }
         }
 
         p { color: var(--palette-slate-600); }

@@ -184,3 +184,26 @@
         color: var(--palette-emerald-600);
     }
 }
+
+:global(html.light) .placeholderCard,
+:global([data-theme='light']) .placeholderCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(var(--palette-emerald-500-rgb), 0.02) 50%, transparent 80%),
+        var(--palette-white);
+    box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.05);
+
+    .skeletonHeroRow {
+        border-bottom-color: rgba(var(--palette-black-rgb), 0.06);
+    }
+
+    .skeletonLine,
+    .skeletonBadge {
+        background: linear-gradient(90deg, rgba(var(--palette-slate-900-rgb), 0.05) 25%, rgba(var(--palette-slate-900-rgb), 0.1) 50%, rgba(var(--palette-slate-900-rgb), 0.05) 75%);
+        background-size: 200% 100%;
+    }
+
+    .skeletonStatItem {
+        background: var(--palette-slate-50);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
+    }
+}

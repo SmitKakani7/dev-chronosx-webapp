@@ -80,12 +80,20 @@
 
             :global(html.light) &,
             :global(html[data-theme='light']) &,
-            :global([data-theme='light']) &,
-            [data-theme='light'] & {
-                color: var(--palette-slate-500);
+            :global([data-theme='light']) & {
+                background: rgba(var(--palette-slate-900-rgb), 0.06);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+                border-radius: 50%;
+                width: 32px;
+                height: 32px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--text-on-light);
 
                 &:hover {
-                    color: var(--text-on-light);
+                    background: rgba(var(--palette-slate-900-rgb), 0.12);
+                    color: var(--palette-black);
                 }
             }
         }
@@ -140,8 +148,7 @@
 
             :global(html.light) &,
             :global(html[data-theme='light']) &,
-            :global([data-theme='light']) &,
-            [data-theme='light'] & {
+            :global([data-theme='light']) & {
                 background: var(--palette-slate-100);
                 border: 1px solid var(--palette-slate-300);
                 color: var(--text-on-light);
