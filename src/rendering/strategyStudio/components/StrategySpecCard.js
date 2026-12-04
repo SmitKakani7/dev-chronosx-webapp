@@ -51,6 +51,7 @@ export default function StrategySpecCard({
     onRunBacktest,
     busy = false,
     isFormOpen = false,
+    isLatest = true,
 }) {
     const { t, isRTL = false } = useLanguage();
     const title = strategy?.strategy_name || summary?.title || t('strategyStudio.configuredStrategy', 'Configured Strategy');
@@ -102,35 +103,39 @@ export default function StrategySpecCard({
                             <span>•</span>
                             <span className={styles.strategySpecReadyBadge}>
                                 <span className={styles.strategySpecPulseDot} />
-                                {t('strategyStudio.readyToRun', 'Ready to Run')}
+                                {isLatest
+                                    ? t('strategyStudio.readyToRun', 'Ready to Run')
+                                    : t('strategyStudio.previousVersion', 'Previous Version')}
                             </span>
                         </div>
                     </div>
                 </div>
 
-                <div className={styles.strategySpecActions}>
-                    <button
-                        type="button"
-                        className={styles.btnGhostAction}
-                        style={{ padding: '7px 14px', fontSize: '12.5px' }}
-                        onClick={() => onOpenModifyForm?.()}
-                        title={t('strategyStudio.modifyStrategyTitle', 'Open strategy modification side-by-side with chat')}
-                    >
-                        <EditPencilIcon size={14} color="currentColor" />
-                        <span>{isFormOpen ? t('strategyStudio.modifyStrategyActive', 'Modify Strategy (Active)') : t('strategyStudio.modifyStrategy', 'Modify Strategy')}</span>
-                    </button>
+                {isLatest && (
+                    <div className={styles.strategySpecActions}>
+                        <button
+                            type="button"
+                            className={styles.btnGhostAction}
+                            style={{ padding: '7px 14px', fontSize: '12.5px' }}
+                            onClick={() => onOpenModifyForm?.()}
+                            title={t('strategyStudio.modifyStrategyTitle', 'Open strategy modification side-by-side with chat')}
+                        >
+                            <EditPencilIcon size={14} color="currentColor" />
+                            <span>{isFormOpen ? t('strategyStudio.modifyStrategyActive', 'Modify Strategy (Active)') : t('strategyStudio.modifyStrategy', 'Modify Strategy')}</span>
+                        </button>
 
-                    <button
-                        type="button"
-                        className={styles.btnPrimaryAction}
-                        style={{ padding: '7px 16px', fontSize: '12.5px' }}
-                        onClick={() => onRunBacktest?.()}
-                        disabled={busy}
-                    >
-                        <RocketRunIcon size={14} color="currentColor" />
-                        <span>{t('strategyStudio.runBacktest', 'Run Backtest')}</span>
-                    </button>
-                </div>
+                        <button
+                            type="button"
+                            className={styles.btnPrimaryAction}
+                            style={{ padding: '7px 16px', fontSize: '12.5px' }}
+                            onClick={() => onRunBacktest?.()}
+                            disabled={busy}
+                        >
+                            <RocketRunIcon size={14} color="currentColor" />
+                            <span>{t('strategyStudio.runBacktest', 'Run Backtest')}</span>
+                        </button>
+                    </div>
+                )}
             </div>
 
             {/* 4-Column Key Metrics / Parameters Grid */}
@@ -236,28 +241,32 @@ export default function StrategySpecCard({
                                         </div>
                                     </div>
 
-                                    <button
-                                        type="button"
-                                        className={styles.specRuleEditBtn}
-                                        onClick={() => onOpenModifyForm?.()}
-                                        title="Edit rule parameters in form"
-                                    >
-                                        <EditPencilIcon size={11} color="currentColor" />
-                                        <span>Edit</span>
-                                    </button>
+                                    {isLatest && (
+                                        <button
+                                            type="button"
+                                            className={styles.specRuleEditBtn}
+                                            onClick={() => onOpenModifyForm?.()}
+                                            title="Edit rule parameters in form"
+                                        >
+                                            <EditPencilIcon size={11} color="currentColor" />
+                                            <span>Edit</span>
+                                        </button>
+                                    )}
                                 </div>
                             );
                         })
                     ) : (
                         <div style={{ padding: '12px', fontSize: '12px', color: '#94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                             <span>Momentum trigger configured from prompt exploration.</span>
-                            <button
-                                type="button"
-                                className={styles.specRuleEditBtn}
-                                onClick={() => onOpenModifyForm?.()}
-                            >
-                                + Add Rule
-                            </button>
+                            {isLatest && (
+                                <button
+                                    type="button"
+                                    className={styles.specRuleEditBtn}
+                                    onClick={() => onOpenModifyForm?.()}
+                                >
+                                    + Add Rule
+                                </button>
+                            )}
                         </div>
                     )}
                 </div>
@@ -310,14 +319,20 @@ export default function StrategySpecCard({
 
             {/* Bottom Utility Status Bar */}
             <div className={styles.specBottomActions}>
-                <span style={{ fontSize: '11.5px', color: '#18c98b', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                    <SparklesMiniIcon size={13} color="#18c98b" />
-                    <span>Strategy ready for backtesting simulation</span>
+                <span style={{ fontSize: '11.5px', color: isLatest ? '#18c98b' : '#94a3b8', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <SparklesMiniIcon size={13} color={isLatest ? '#18c98b' : '#94a3b8'} />
+                    <span>
+                        {isLatest
+                            ? 'Strategy ready for backtesting simulation'
+                            : 'Historical strategy snapshot from earlier turn'}
+                    </span>
                 </span>
 
-                <span style={{ fontSize: '11px', color: '#64748b' }}>
-                    Click &quot;Run Backtest&quot; to simulate performance
-                </span>
+                {isLatest && (
+                    <span style={{ fontSize: '11px', color: '#64748b' }}>
+                        Click &quot;Run Backtest&quot; to simulate performance
+                    </span>
+                )}
             </div>
         </div>
     );

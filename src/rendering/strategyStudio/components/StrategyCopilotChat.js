@@ -27,7 +27,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 import { StreamingAiBubble, CircuitStrategyDivider, DynamicThinkingLoader, InteractiveErrorBubble } from './StudioChatBubbles';
 import { categorizeChatError } from '../utils/strategyApi';
-import { tryParseBacktestStats, formatBacktestStatsToReadable } from '../utils/chatTextFormatter';
+import { tryParseBacktestStats, formatBacktestStatsToReadable, normalizeBacktestResult } from '../utils/chatTextFormatter';
 import { translateResponseText } from '@/lib/translateService';
 import Loader from '@/components/loader';
 
@@ -43,6 +43,7 @@ export default function StrategyCopilotChat({
     result = null,
     hasBacktestRun = false,
     isBacktestOpen = false,
+    activeBacktestMsgId = null,
     onSaveDraft,
     onSendMessage,
     onRetryMessage,
@@ -52,6 +53,7 @@ export default function StrategyCopilotChat({
     onOpenModifyForm,
     onOpenBacktest,
     onCloseBacktest,
+    onSelectBacktestResult,
     isEditingForm = false,
 }) {
     const { t, language = 'en' } = useLanguage();
@@ -397,6 +399,19 @@ export default function StrategyCopilotChat({
     };
 
     const isInitialStartingView = messages.length === 0;
+    const lastSpecMsgIndex = useMemo(() => {
+        let idx = -1;
+        for (let i = 0; i < messages.length; i++) {
+            if (messages[i]?.strategySnapshot) idx = i;
+        }
+        return idx;
+    }, [messages]);
+    const latestStrategySnapshot = lastSpecMsgIndex >= 0 ? messages[lastSpecMsgIndex]?.strategySnapshot : null;
+    const hasAnyInlineSpec = lastSpecMsgIndex >= 0;
+    const hasAnyInlineBacktest = useMemo(
+        () => messages.some((m) => m?.role === 'backtest'),
+        [messages]
+    );
     const isCompletedOrPostBacktest = Boolean(
         isStrategyComplete ||
         Boolean(resp?.json_fulfilled) ||
@@ -584,13 +599,86 @@ export default function StrategyCopilotChat({
                                 );
                             }
 
-                            const backtestStats = tryParseBacktestStats(msg.text);
-                            if (msg.role === 'sys' || backtestStats) {
-                                const sysText = backtestStats ? formatBacktestStatsToReadable(backtestStats) : msg.text;
+                            if (msg.role === 'backtest') {
+                                const btRes = msg.backtestResult || normalizeBacktestResult(tryParseBacktestStats(msg.text));
+                                if (!btRes) return null;
+                                const isCardOpen = Boolean(isBacktestOpen && (!activeBacktestMsgId || activeBacktestMsgId === msg.id));
                                 return (
-                                    <div key={msg.id || index} className={styles.messageRow} style={{ justifyContent: 'center' }}>
-                                        <div className={styles.msgSys}>{sysText}</div>
+                                    <div key={msg.id || index} className={styles.messageRow} style={{ marginTop: '8px' }}>
+                                        <div style={{ width: '100%' }}>
+                                            <StrategyBacktestCard
+                                                result={btRes}
+                                                isBacktestOpen={isCardOpen}
+                                                onViewDetails={() => (onSelectBacktestResult ? onSelectBacktestResult(btRes, msg.id) : onOpenBacktest?.())}
+                                                onCloseDetails={onCloseBacktest}
+                                                onToggleDetails={() => {
+                                                    if (onSelectBacktestResult) {
+                                                        onSelectBacktestResult(btRes, msg.id);
+                                                    } else if (isCardOpen) {
+                                                        onCloseBacktest?.();
+                                                    } else {
+                                                        onOpenBacktest?.();
+                                                    }
+                                                }}
+                                            />
+                                        </div>
                                     </div>
+                                );
+                            }
+
+                            const backtestStats = tryParseBacktestStats(msg.text);
+                            if (backtestStats) {
+                                const btRes = normalizeBacktestResult(backtestStats);
+                                const isCardOpen = Boolean(isBacktestOpen && (!activeBacktestMsgId || activeBacktestMsgId === msg.id));
+                                return (
+                                    <div key={msg.id || index} className={styles.messageRow} style={{ marginTop: '8px' }}>
+                                        <div style={{ width: '100%' }}>
+                                            <StrategyBacktestCard
+                                                result={btRes}
+                                                isBacktestOpen={isCardOpen}
+                                                onViewDetails={() => (onSelectBacktestResult ? onSelectBacktestResult(btRes, msg.id) : onOpenBacktest?.())}
+                                                onCloseDetails={onCloseBacktest}
+                                                onToggleDetails={() => {
+                                                    if (onSelectBacktestResult) {
+                                                        onSelectBacktestResult(btRes, msg.id);
+                                                    } else if (isCardOpen) {
+                                                        onCloseBacktest?.();
+                                                    } else {
+                                                        onOpenBacktest?.();
+                                                    }
+                                                }}
+                                            />
+                                        </div>
+                                    </div>
+                                );
+                            }
+
+                            if (msg.role === 'sys') {
+                                const sysText = msg.text;
+                                const isLatestSpec = index === lastSpecMsgIndex;
+                                return (
+                                    <React.Fragment key={msg.id || index}>
+                                        <div className={styles.messageRow} style={{ justifyContent: 'center' }}>
+                                            <div className={styles.msgSys}>{sysText}</div>
+                                        </div>
+                                        {msg.strategySnapshot && (
+                                            <div className={styles.messageRow} style={{ marginTop: '8px' }}>
+                                                <StrategySpecCard
+                                                    strategy={msg.strategySnapshot}
+                                                    summary={msg.strategySummarySnapshot || msg.summarySnapshot}
+                                                    onOpenModifyForm={() => onOpenModifyForm?.(msg.strategySnapshot)}
+                                                    onRunBacktest={() => onRunBacktest?.({
+                                                        strategy: msg.strategySnapshot,
+                                                        strategy_json: msg.strategySnapshot,
+                                                        ...(isLatestSpec ? {} : { is_historical_run: true }),
+                                                    })}
+                                                    busy={busy}
+                                                    isFormOpen={isEditingForm}
+                                                    isLatest={isLatestSpec}
+                                                />
+                                            </div>
+                                        )}
+                                    </React.Fragment>
                                 );
                             }
 
@@ -668,6 +756,23 @@ export default function StrategyCopilotChat({
                                             );
                                         })()}
                                     </div>
+                                    {!isUser && msg.strategySnapshot && (
+                                        <div className={styles.messageRow} style={{ marginTop: '8px' }}>
+                                            <StrategySpecCard
+                                                strategy={msg.strategySnapshot}
+                                                summary={msg.strategySummarySnapshot || msg.summarySnapshot}
+                                                onOpenModifyForm={() => onOpenModifyForm?.(msg.strategySnapshot)}
+                                                onRunBacktest={() => onRunBacktest?.({
+                                                    strategy: msg.strategySnapshot,
+                                                    strategy_json: msg.strategySnapshot,
+                                                    ...(index === lastSpecMsgIndex ? {} : { is_historical_run: true }),
+                                                })}
+                                                busy={busy}
+                                                isFormOpen={isEditingForm}
+                                                isLatest={index === lastSpecMsgIndex}
+                                            />
+                                        </div>
+                                    )}
                                 </React.Fragment>
                             );
                         })}
@@ -679,7 +784,7 @@ export default function StrategyCopilotChat({
                             </div>
                         )}
 
-                        {/* In-Chat Strategy Draft Specification Card with Dynamic JSON Viewer */}
+                        {/* Fallback ONLY if no chronological card exists in messages yet */}
                         {(() => {
                             const hasRunBacktestOption = Boolean(
                                 isStrategyComplete ||
@@ -689,33 +794,38 @@ export default function StrategyCopilotChat({
                                 Boolean(result) ||
                                 Boolean(hasBacktestRun)
                             );
+                            const fallbackStrat = latestAiMessage?.strategy || resp?.strategy || inputState?.strategy;
 
                             return (
                                 <>
-                                    {hasRunBacktestOption && (
+                                    {!hasAnyInlineSpec && hasRunBacktestOption && fallbackStrat && (
                                         <div className={styles.messageRow} style={{ marginTop: '8px' }}>
                                             <StrategySpecCard
-                                                strategy={latestAiMessage?.strategy || resp?.strategy || inputState?.strategy}
+                                                strategy={fallbackStrat}
                                                 summary={summary || latestAiMessage?.strategy_summary || resp?.strategy_summary}
-                                                onOpenModifyForm={onOpenModifyForm}
-                                                onRunBacktest={onRunBacktest}
+                                                onOpenModifyForm={() => onOpenModifyForm?.(fallbackStrat)}
+                                                onRunBacktest={() => onRunBacktest?.({
+                                                    strategy: fallbackStrat,
+                                                    strategy_json: fallbackStrat,
+                                                })}
                                                 busy={busy}
                                                 isFormOpen={isEditingForm}
                                             />
                                         </div>
                                     )}
 
-                                    {/* Backtest Results in Continued Chat */}
-                                    {result && (
+                                    {!hasAnyInlineBacktest && result && (
                                         <div className={styles.messageRow} style={{ marginTop: '10px' }}>
                                             <div style={{ width: '100%' }}>
                                                 <StrategyBacktestCard
                                                     result={result}
                                                     isBacktestOpen={isBacktestOpen}
-                                                    onViewDetails={onOpenBacktest}
+                                                    onViewDetails={() => (onSelectBacktestResult ? onSelectBacktestResult(result, 'fallback_bt') : onOpenBacktest?.())}
                                                     onCloseDetails={onCloseBacktest}
                                                     onToggleDetails={() => {
-                                                        if (isBacktestOpen) {
+                                                        if (onSelectBacktestResult) {
+                                                            onSelectBacktestResult(result, 'fallback_bt');
+                                                        } else if (isBacktestOpen) {
                                                             onCloseBacktest?.();
                                                         } else {
                                                             onOpenBacktest?.();
@@ -738,7 +848,7 @@ export default function StrategyCopilotChat({
                                 <button
                                     type="button"
                                     className={styles.postBacktestModifyBtn}
-                                    onClick={onOpenModifyForm}
+                                    onClick={() => onOpenModifyForm?.(latestStrategySnapshot || resp?.strategy)}
                                     title={t('strategyStudio.modifyStrategyTitle', 'Modify Strategy Parameters')}
                                 >
                                     <EditPencilIcon size={14} color="currentColor" />

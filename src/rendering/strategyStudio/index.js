@@ -71,11 +71,13 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
 
     const [isBacktestPanelOpen, setIsBacktestPanelOpen] = useState(false);
     const [isEditingForm, setIsEditingForm] = useState(false);
+    const [editingStrategy, setEditingStrategy] = useState(null);
     const [simulationLoading, setSimulationLoading] = useState(false);
     const [simulationFinishing, setSimulationFinishing] = useState(false);
     const [backtestResults, setBacktestResults] = useState(null);
     const [backtestRoundTrips, setBacktestRoundTrips] = useState([]);
     const [executedParams, setExecutedParams] = useState(null);
+    const [activeBacktestMsgId, setActiveBacktestMsgId] = useState(null);
 
     // Resizable Splitter State
     const gridRef = useRef(null);
@@ -263,11 +265,39 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
         toolbarDirtyRef.current = false;
         setIsBacktestPanelOpen(false);
         setIsEditingForm(false);
+        setEditingStrategy(null);
         setBacktestResults(null);
         setBacktestRoundTrips([]);
+        setActiveBacktestMsgId(null);
         setIsHistoryOpen(false);
         newChat();
     }, [newChat]);
+
+    const handleSelectBacktestResult = useCallback((btRes, msgId = null) => {
+        if (!btRes) return;
+        if (isBacktestPanelOpen && activeBacktestMsgId && msgId && activeBacktestMsgId === msgId) {
+            setIsBacktestPanelOpen(false);
+            return;
+        }
+        const execCap = parseFloat(btRes?.executed_payload?.inital_capital ?? capital) || 10000;
+        const execQty = parseFloat(btRes?.executed_payload?.quantity ?? quantity) || 0.01;
+        const trips = parseRoundTrips(btRes, execCap, execQty);
+        const execSym = (Array.isArray(btRes?.executed_payload?.stock_name) ? btRes.executed_payload.stock_name[0] : btRes?.executed_payload?.stock_name) || symbol;
+        const execIntv = btRes?.executed_payload?.interval || interval;
+        const nextExecParams = {
+            symbol: execSym,
+            interval: execIntv,
+            capital: execCap,
+            quantity: execQty,
+            fromDate: btRes?.executed_payload?.from_date || fromDate,
+            toDate: btRes?.executed_payload?.to_date || toDate,
+        };
+        setBacktestResults(btRes);
+        setBacktestRoundTrips(trips);
+        setExecutedParams(nextExecParams);
+        if (msgId) setActiveBacktestMsgId(msgId);
+        setIsBacktestPanelOpen(true);
+    }, [isBacktestPanelOpen, activeBacktestMsgId, capital, quantity, symbol, interval, fromDate, toDate]);
 
     // Full High-Fidelity Backtest Simulation via /interactive-run
     const handleExecuteBacktest = useCallback(async (customParams = null) => {
@@ -277,14 +307,17 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
         setBacktestResults(null);
         setBacktestRoundTrips([]);
 
-        const activeStrat = resp?.strategy || {};
+        const inlineCardStrat = customParams?.strategy || customParams?.strategy_json || null;
+        const activeStrat = inlineCardStrat || resp?.strategy || {};
         const stratId = customParams?.strategy_id || customParams?.strategyId || activeStrat?.strategy_id || activeStrat?.id || resp?.strategy_id || resp?.id;
-        const sym = customParams?.symbol || symbol || (Array.isArray(activeStrat.stock_name) ? activeStrat.stock_name[0] : activeStrat.stock_name) || 'EURUSD';
-        const intv = customParams?.interval || interval || activeStrat.interval || '30min';
-        const cap = parseFloat(customParams?.capital || capital || activeStrat.inital_capital) || 10000;
-        const qty = parseFloat(customParams?.quantity || quantity || activeStrat.quantity) || 0.01;
-        const rawFrom = customParams?.fromDate || customParams?.from_date || fromDate;
-        const rawTo = customParams?.toDate || customParams?.to_date || toDate;
+        const useInlineFields = Boolean(inlineCardStrat && !toolbarDirtyRef.current);
+        const inlinePair = Array.isArray(activeStrat.stock_name) ? activeStrat.stock_name[0] : (activeStrat.stock_name || activeStrat.symbol);
+        const sym = customParams?.symbol || (useInlineFields ? (inlinePair || symbol) : (symbol || inlinePair)) || 'EURUSD';
+        const intv = customParams?.interval || (useInlineFields ? (activeStrat.interval || activeStrat.timeframe || interval) : (interval || activeStrat.interval)) || '30min';
+        const cap = parseFloat(customParams?.capital || (useInlineFields ? (activeStrat.inital_capital || activeStrat.capital || capital) : (capital || activeStrat.inital_capital))) || 10000;
+        const qty = parseFloat(customParams?.quantity || (useInlineFields ? (activeStrat.quantity || quantity) : (quantity || activeStrat.quantity))) || 0.01;
+        const rawFrom = customParams?.fromDate || customParams?.from_date || (useInlineFields ? (activeStrat.from_date || fromDate) : fromDate);
+        const rawTo = customParams?.toDate || customParams?.to_date || (useInlineFields ? (activeStrat.to_date || toDate) : toDate);
         const normalizeIso = (val) => {
             if (!val || typeof val !== 'string') return val;
             if (val.includes('/')) {
@@ -351,8 +384,8 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
         try {
             let resData = null;
 
-            // 1. Direct Run via /interactive-run with strategy_id (backend fetches full JSON from DB metadata)
-            if (stratId) {
+            // 1. Direct Run via /interactive-run with strategy_id ONLY when no inline strategy snapshot was provided
+            if (stratId && !inlineCardStrat) {
                 const overrideParams = customParams || (toolbarDirtyRef.current ? {
                     symbol: sym,
                     stock_name: [sym],
@@ -392,6 +425,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                     strategy_id: stratId,
                     includePlot: true,
                     is_aibot: isAiBot,
+                    ...(customParams?.is_historical_run ? { is_historical_run: true } : {}),
                     strategy: {
                         ...activeStrat,
                         stock_name: [sym],
@@ -422,6 +456,9 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                 if (isCreditError(runRes) || isCreditError(runRes?.body)) {
                     handleFail(runRes?.body?.detail || runRes?.body?.message || runRes?.body?.error || runRes?.error, true);
                     return;
+                }
+                if (runRes && runRes.btMessageId) {
+                    setActiveBacktestMsgId(runRes.btMessageId);
                 }
                 if (runRes && runRes.ok && runRes.body) {
                     const body = runRes.body;
@@ -589,13 +626,16 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                         result={result}
                         hasBacktestRun={Boolean(result || simulationLoading)}
                         isBacktestOpen={isBacktestPanelOpen}
+                        activeBacktestMsgId={activeBacktestMsgId}
                         onSaveDraft={saveDraft}
                         onSendMessage={sendMessage}
                         onRetryMessage={retryMessage}
                         onRunBacktest={handleExecuteBacktest}
                         onOpenHistory={handleOpenHistoryAction}
                         onNewChat={handleNewChatAction}
-                        onOpenModifyForm={() => {
+                        onSelectBacktestResult={handleSelectBacktestResult}
+                        onOpenModifyForm={(cardStrat) => {
+                            setEditingStrategy(cardStrat || resp?.strategy || null);
                             setIsEditingForm(true);
                             setIsBacktestPanelOpen(false);
                         }}
@@ -749,16 +789,20 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                         </div>
                         <div className={styles.strategyModalBody}>
                             <StrategyModifyForm
-                                initialStrategy={resp?.strategy}
+                                initialStrategy={editingStrategy || resp?.strategy}
                                 metadata={metadata}
                                 indIndex={indIndex}
                                 formErrors={formErrors}
                                 busy={busy}
                                 onSave={async (draft) => {
                                     await saveDraft(draft);
+                                    setEditingStrategy(null);
                                     setIsEditingForm(false);
                                 }}
-                                onCancel={() => setIsEditingForm(false)}
+                                onCancel={() => {
+                                    setEditingStrategy(null);
+                                    setIsEditingForm(false);
+                                }}
                             />
                         </div>
                     </div>
@@ -773,9 +817,15 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                 loading={historyLoading}
                 currentSessionId={sessionId}
                 onSelectSession={async (sid) => {
+                    setEditingStrategy(null);
+                    setActiveBacktestMsgId(null);
                     const loadedRes = await loadSession(sid);
                     if (loadedRes?.backtestResult) {
                         setBacktestResults(loadedRes.backtestResult);
+                        setBacktestRoundTrips(parseRoundTrips(loadedRes.backtestResult, capital, quantity));
+                    } else {
+                        setBacktestResults(null);
+                        setBacktestRoundTrips([]);
                     }
                     setIsHistoryOpen(false);
                 }}
