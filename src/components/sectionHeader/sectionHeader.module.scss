@@ -35,14 +35,14 @@
     gap: 8px;
     padding: 7px 22px;
     border-radius: 999px;
-    background: rgba(24, 201, 139, 0.08);
-    border: 1px solid rgba(24, 201, 139, 0.32);
-    box-shadow: inset 0 0 10px rgba(24, 201, 139, 0.06);
+    background: rgba(var(--palette-emerald-rgb), 0.08);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.32);
+    box-shadow: inset 0 0 10px rgba(var(--palette-emerald-rgb), 0.06);
     cursor: default;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     .badgeText {
-      color: var(--color-primary);
+      color: var(--brand-primary);
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 1.8px;
@@ -57,13 +57,13 @@
     }
 
     :global(html.light) & {
-      color: #059669;
-      background: rgba(5, 150, 105, 0.1);
-      border: 1px solid rgba(5, 150, 105, 0.35);
+      color: var(--palette-emerald-600);
+      background: rgba(var(--palette-emerald-600-rgb), 0.1);
+      border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.35);
       box-shadow: none;
 
       .badgeText {
-        color: #059669;
+        color: var(--palette-emerald-600);
         font-weight: 800;
       }
     }
@@ -78,7 +78,7 @@
     font-weight: 900;
     line-height: 1.14;
     letter-spacing: -1.3px;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin: 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -103,9 +103,9 @@
     }
 
     .title1 {
-      color: #FFFFFF;
+      color: var(--text-on-dark);
       font-weight: 900;
-      -webkit-text-fill-color: #FFFFFF;
+      -webkit-text-fill-color: var(--text-on-dark);
       background: none;
       -webkit-background-clip: initial;
       background-clip: initial;
@@ -114,8 +114,8 @@
     }
 
     .title2 {
-      color: var(--color-primary);
-      background: var(--color-primary);
+      color: var(--brand-primary);
+      background: var(--brand-primary);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -127,21 +127,21 @@
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     :global(.light) & {
-      color: #0F172A;
+      color: var(--text-on-light);
       font-weight: 900;
 
       .title1 {
-        color: #0F172A;
+        color: var(--text-on-light);
         font-weight: 900;
-        -webkit-text-fill-color: #0F172A;
+        -webkit-text-fill-color: var(--text-on-light);
         background: none;
         -webkit-background-clip: initial;
         background-clip: initial;
       }
 
       .title2 {
-        color: #059669;
-        background: #059669;
+        color: var(--palette-emerald-600);
+        background: var(--palette-emerald-600);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -155,7 +155,7 @@
      DESCRIPTION PARAGRAPH
      ---------------------------------------------------- */
   .description {
-    color: #94A3B8;
+    color: var(--palette-slate-400);
     font-size: 16px;
     line-height: 1.62;
     margin: 14px 0 0 0;
@@ -170,7 +170,7 @@
     }
 
     :global(html.light) & {
-      color: #334155;
+      color: var(--palette-slate-700);
       font-weight: 500;
     }
   }

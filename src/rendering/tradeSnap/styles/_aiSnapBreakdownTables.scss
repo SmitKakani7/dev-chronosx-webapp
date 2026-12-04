@@ -18,9 +18,9 @@
 
 .tabNavBtn {
     padding: 6px 16px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--text-muted, #94A3B8);
+    background: rgba(var(--palette-white-rgb), 0.05);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+    color: var(--text-muted, var(--palette-slate-400));
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
@@ -28,13 +28,13 @@
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
     &:hover {
-        color: var(--title-color, #F8FAFC);
-        background: rgba(255, 255, 255, 0.1);
+        color: var(--title-color, var(--palette-slate-50));
+        background: rgba(var(--palette-white-rgb), 0.1);
     }
 
     &.tabNavActive {
         background: #00B074;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         border: 1px solid #00B074;
         border-radius: 9999px;
         font-weight: 600;
@@ -62,7 +62,7 @@
     th {
         text-align: left;
         padding: 10px 14px;
-        background: rgba(255, 255, 255, 0.03);
+        background: rgba(var(--palette-white-rgb), 0.03);
         color: var(--text-muted);
         font-weight: 600;
         font-size: 11px;
@@ -91,17 +91,17 @@
         font-size: 13.5px;
         font-weight: 700;
         letter-spacing: -0.2px;
-        color: #10B981;
+        color: var(--palette-emerald-500);
         font-variant-numeric: tabular-nums;
     }
 
     .pivotMainHeader {
-        color: #38BDF8;
+        color: var(--palette-blue-400);
         font-weight: 700;
     }
 
     .supportCell {
-        color: #10B981;
+        color: var(--palette-emerald-500);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         font-size: 13.5px;
         font-weight: 700;
@@ -109,7 +109,7 @@
     }
 
     .resistanceCell {
-        color: #EF4444;
+        color: var(--palette-red-500);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         font-size: 13.5px;
         font-weight: 700;
@@ -117,7 +117,7 @@
     }
 
     .pivotMainCell {
-        color: #38BDF8;
+        color: var(--palette-blue-400);
         font-weight: 700;
         font-size: 13.5px;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -139,8 +139,8 @@
     margin-top: 12px;
 
     .tabContentCard {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
     }
 
     .breakdownTable {
@@ -155,37 +155,37 @@
         }
 
         th {
-            background: #F8FAFC;
-            color: #0F172A;
-            border-bottom: 1px solid #E2E8F0;
+            background: var(--palette-slate-50);
+            color: var(--text-on-light);
+            border-bottom: 1px solid var(--palette-slate-200);
         }
 
         td {
-            background: #FFFFFF ;
-            color: #1E293B ;
-            border-bottom: 1px solid #E2E8F0 ;
+            background: var(--bg-surface-light) ;
+            color: var(--palette-slate-800) ;
+            border-bottom: 1px solid var(--palette-slate-200) ;
             page-break-inside: avoid ;
             break-inside: avoid ;
         }
 
         .tableNameCell {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .tableValCell {
-            color: #047857;
+            color: var(--palette-emerald-700);
             font-weight: 700;
             font-size: 13.5px;
         }
 
         .supportCell {
-            color: #059669;
+            color: var(--palette-emerald-600);
             font-weight: 700;
             font-size: 13.5px;
         }
 
         .resistanceCell {
-            color: #DC2626;
+            color: var(--palette-red-600);
             font-weight: 700;
             font-size: 13.5px;
         }
@@ -211,7 +211,7 @@
 .pdfSubHeading {
     font-size: 13px;
     font-weight: 800;
-    color: #047857;
+    color: var(--palette-emerald-700);
     letter-spacing: 0.3px;
     text-transform: uppercase;
     display: flex;
@@ -222,7 +222,7 @@
 
     :global(html.dark) &,
     :global([data-theme='dark']) & {
-        color: var(--color-primary);
+        color: var(--brand-primary);
     }
 }
 
@@ -261,13 +261,13 @@
 :global(.pdfExportLight),
 :global(.pdfExportContainer) {
     .indicatorPivotSection {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.12);
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+        box-shadow: 0 1px 4px rgba(var(--palette-black-rgb), 0.04);
 
         h3,
         .sectionHeaderRow h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 
@@ -276,19 +276,19 @@
     }
 
     .tabNavBtn {
-        background: #F1F5F9;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        color: #475569;
+        background: var(--palette-slate-100);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        color: var(--palette-slate-600);
         border-radius: 9999px;
 
         &:hover {
-            background: #E2E8F0;
-            color: #0F172A;
+            background: var(--palette-slate-200);
+            color: var(--text-on-light);
         }
 
         &.tabNavActive {
             background: #00B074;
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             border: 1px solid #00B074;
             border-radius: 9999px;
             box-shadow: 0 2px 8px rgba(0, 176, 116, 0.28);
@@ -296,41 +296,41 @@
     }
 
     .tabContentCard {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.12);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.12);
     }
 
     .breakdownTable {
         th {
-            background: #F8FAFC;
-            color: #0F172A;
-            border-bottom: 1px solid #E2E8F0;
+            background: var(--palette-slate-50);
+            color: var(--text-on-light);
+            border-bottom: 1px solid var(--palette-slate-200);
         }
 
         td {
-            background: #FFFFFF;
-            color: #1E293B;
-            border-bottom: 1px solid #E2E8F0;
+            background: var(--bg-surface-light);
+            color: var(--palette-slate-800);
+            border-bottom: 1px solid var(--palette-slate-200);
         }
 
         .tableNameCell {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .tableValCell {
-            color: #047857;
+            color: var(--palette-emerald-700);
             font-weight: 700;
             font-size: 13.5px;
         }
 
         .supportCell {
-            color: #059669;
+            color: var(--palette-emerald-600);
             font-weight: 700;
             font-size: 13.5px;
         }
 
         .resistanceCell {
-            color: #DC2626;
+            color: var(--palette-red-600);
             font-weight: 700;
             font-size: 13.5px;
         }

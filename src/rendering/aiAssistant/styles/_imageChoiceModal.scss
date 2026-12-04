@@ -3,7 +3,7 @@
     .imageChoiceOverlay {
         position: fixed;
         top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(0, 0, 0, 0.72);
+        background: rgba(var(--palette-black-rgb), 0.72);
         backdrop-filter: blur(6px);
         -webkit-backdrop-filter: blur(6px);
         z-index: 99999;
@@ -15,12 +15,12 @@
 
     .imageChoiceModal {
         background: #0B0E14;
-        border: 1px solid rgba(24, 201, 139, 0.3);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
         border-radius: 16px;
         max-width: 540px;
         width: 100%;
         padding: 22px;
-        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 24px rgba(24, 201, 139, 0.08);
+        box-shadow: 0 24px 64px rgba(var(--palette-black-rgb), 0.8), 0 0 24px rgba(var(--palette-emerald-rgb), 0.08);
         display: flex;
         flex-direction: column;
         gap: 16px;
@@ -33,19 +33,19 @@
         align-items: center;
         justify-content: space-between;
         padding-bottom: 12px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
 
         h4 {
             margin: 0;
             font-size: 15.5px;
             font-weight: 700;
-            color: #F1F5F9;
+            color: var(--palette-slate-100);
         }
 
         .imageChoiceCloseBtn {
             background: transparent;
             border: none;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(var(--palette-white-rgb), 0.6);
             cursor: pointer;
             padding: 6px;
             border-radius: 6px;
@@ -55,8 +55,8 @@
             transition: all 0.15s ease;
 
             &:hover {
-                color: #FFFFFF;
-                background: rgba(255, 255, 255, 0.1);
+                color: var(--text-on-dark);
+                background: rgba(var(--palette-white-rgb), 0.1);
             }
         }
     }
@@ -78,8 +78,8 @@
         justify-content: space-between;
         gap: 18px;
         padding: 20px 18px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(var(--palette-white-rgb), 0.03);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.08);
         border-radius: 14px;
         cursor: pointer;
         text-align: left;
@@ -89,13 +89,13 @@
         min-height: 145px;
 
         &:hover {
-            background: rgba(24, 201, 139, 0.07);
-            border-color: rgba(24, 201, 139, 0.45);
+            background: rgba(var(--palette-emerald-rgb), 0.07);
+            border-color: rgba(var(--palette-emerald-rgb), 0.45);
             transform: translateY(-2px);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 26px rgba(var(--palette-black-rgb), 0.35);
 
-            .imageChoiceOptionIcon { color: var(--color-primary); background: rgba(24, 201, 139, 0.16); }
-            .imageChoiceOptionArrow { color: var(--color-primary); transform: translateX(3px); }
+            .imageChoiceOptionIcon { color: var(--brand-primary); background: rgba(var(--palette-emerald-rgb), 0.16); }
+            .imageChoiceOptionArrow { color: var(--brand-primary); transform: translateX(3px); }
         }
 
         .imageChoiceOptionTopRow {
@@ -109,17 +109,17 @@
             width: 44px;
             height: 44px;
             border-radius: 10px;
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(var(--palette-white-rgb), 0.06);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--color-primary);
+            color: var(--brand-primary);
             flex-shrink: 0;
             transition: all 0.2s ease;
         }
 
         .imageChoiceOptionArrow {
-            color: rgba(255, 255, 255, 0.35);
+            color: rgba(var(--palette-white-rgb), 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -135,13 +135,13 @@
             .imageChoiceOptionTitle {
                 font-size: 14.5px;
                 font-weight: 700;
-                color: #F8FAFC;
+                color: var(--palette-slate-50);
                 line-height: 1.3;
             }
 
             .imageChoiceOptionDesc {
                 font-size: 12px;
-                color: #94A3B8;
+                color: var(--palette-slate-400);
                 line-height: 1.4;
             }
         }
@@ -150,36 +150,36 @@
     &.isLight,
     :global(.light) & {
         .imageChoiceModal {
-            background: #FFFFFF;
-            border-color: #E2E8F0;
-            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+            background: var(--bg-surface-light);
+            border-color: var(--palette-slate-200);
+            box-shadow: 0 20px 50px rgba(var(--palette-slate-900-rgb), 0.12);
         }
 
         .imageChoiceHeader {
-            border-bottom-color: #F1F5F9;
-            h4 { color: #0F172A; }
+            border-bottom-color: var(--palette-slate-100);
+            h4 { color: var(--text-on-light); }
             .imageChoiceCloseBtn {
-                color: #64748B;
-                &:hover { color: #0F172A; background: #F1F5F9; }
+                color: var(--palette-slate-500);
+                &:hover { color: var(--text-on-light); background: var(--palette-slate-100); }
             }
         }
 
         .imageChoiceOption {
-            background: #F8FAFC;
-            border-color: #E2E8F0;
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-200);
 
             &:hover {
-                background: #FFFFFF;
-                border-color: #10B981;
-                box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12);
-                .imageChoiceOptionIcon { background: rgba(16, 185, 129, 0.12); color: #10B981; }
-                .imageChoiceOptionArrow { color: #10B981; }
+                background: var(--bg-surface-light);
+                border-color: var(--palette-emerald-500);
+                box-shadow: 0 8px 24px rgba(var(--palette-emerald-500-rgb), 0.12);
+                .imageChoiceOptionIcon { background: rgba(var(--palette-emerald-500-rgb), 0.12); color: var(--palette-emerald-500); }
+                .imageChoiceOptionArrow { color: var(--palette-emerald-500); }
             }
 
-            .imageChoiceOptionIcon { background: #E2E8F0; color: #10B981; }
-            .imageChoiceOptionArrow { color: #94A3B8; }
-            .imageChoiceOptionTitle { color: #0F172A; }
-            .imageChoiceOptionDesc { color: #64748B; }
+            .imageChoiceOptionIcon { background: var(--palette-slate-200); color: var(--palette-emerald-500); }
+            .imageChoiceOptionArrow { color: var(--palette-slate-400); }
+            .imageChoiceOptionTitle { color: var(--text-on-light); }
+            .imageChoiceOptionDesc { color: var(--palette-slate-500); }
         }
     }
 }

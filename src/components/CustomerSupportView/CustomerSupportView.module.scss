@@ -5,14 +5,14 @@
 .page {
     position: relative;
     width: 100%;
-    color: #ffffff;
+    color: var(--text-on-dark);
 }
 
 .publicPage {
     min-height: 100vh;
     overflow: hidden;
     padding-top: 100px;
-    background: #040605;
+    background: var(--bg-page-dark);
 
     @include respond-to('md') {
         padding-top: 90px;
@@ -36,7 +36,7 @@
     width: 720px;
     height: 440px;
     transform: translateX(-50%);
-    background: radial-gradient(ellipse, rgba(24, 201, 139, 0.12) 0%, transparent 70%);
+    background: radial-gradient(ellipse, rgba(var(--palette-emerald-rgb), 0.12) 0%, transparent 70%);
     pointer-events: none;
     z-index: 0;
 }
@@ -58,7 +58,7 @@
     right: -160px;
     width: 480px;
     height: 480px;
-    background: radial-gradient(circle, rgba(24, 201, 139, 0.06) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.06) 0%, transparent 70%);
     pointer-events: none;
     z-index: 0;
 }
@@ -67,8 +67,8 @@
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(rgba(24, 201, 139, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(24, 201, 139, 0.03) 1px, transparent 1px);
+        linear-gradient(rgba(var(--palette-emerald-rgb), 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--palette-emerald-rgb), 0.03) 1px, transparent 1px);
     background-size: 64px 64px;
     pointer-events: none;
     z-index: 0;
@@ -140,8 +140,8 @@
     padding: 26px 24px;
     border-radius: 20px;
     background: linear-gradient(165deg, rgba(13, 22, 18, 0.95) 0%, rgba(4, 8, 6, 0.95) 100%);
-    border: 1px solid rgba(24, 201, 139, 0.22);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(24, 201, 139, 0.1);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+    box-shadow: 0 16px 40px rgba(var(--palette-black-rgb), 0.35), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.1);
     backdrop-filter: blur(16px);
     overflow: hidden;
     flex: 1;
@@ -160,7 +160,7 @@
     left: 15%;
     right: 15%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(24, 201, 139, 0.65), transparent);
+    background: linear-gradient(90deg, transparent, rgba(var(--palette-emerald-rgb), 0.65), transparent);
     pointer-events: none;
 }
 
@@ -168,14 +168,14 @@
     font-family: var(--font-plus-jakarta), sans-serif;
     font-size: 22px;
     font-weight: 800;
-    color: #ffffff;
+    color: var(--text-on-dark);
     margin: 0 0 8px;
 }
 
 .infoDescription {
     font-size: 13.5px;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.58);
+    color: rgba(var(--palette-white-rgb), 0.58);
     margin: 0 0 18px;
 }
 
@@ -201,7 +201,7 @@
         top: 29px;
         bottom: -18px;
         width: 1px;
-        background: linear-gradient(180deg, rgba(24, 201, 139, 0.45) 0%, rgba(24, 201, 139, 0.08) 100%);
+        background: linear-gradient(180deg, rgba(var(--palette-emerald-rgb), 0.45) 0%, rgba(var(--palette-emerald-rgb), 0.08) 100%);
     }
 }
 
@@ -214,14 +214,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(24, 201, 139, 0.12);
-    border: 1px solid rgba(24, 201, 139, 0.35);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    color: var(--brand-primary);
     font-size: 11.5px;
     font-weight: 800;
     font-family: var(--font-mono, monospace);
     flex-shrink: 0;
-    box-shadow: 0 0 8px rgba(24, 201, 139, 0.15);
+    box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.15);
 }
 
 .stepContent {
@@ -233,14 +233,14 @@
 .stepTitle {
     font-size: 14px;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--text-on-dark);
     margin: 0 0 3px;
 }
 
 .stepDesc {
     font-size: 12.5px;
     line-height: 1.45;
-    color: rgba(255, 255, 255, 0.52);
+    color: rgba(var(--palette-white-rgb), 0.52);
     margin: 0;
 }
 
@@ -251,8 +251,8 @@
     gap: 8px;
     padding: 7px 15px;
     border-radius: 999px;
-    background: rgba(24, 201, 139, 0.06);
-    border: 1px solid rgba(24, 201, 139, 0.22);
+    background: rgba(var(--palette-emerald-rgb), 0.06);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     width: fit-content;
     margin-top: auto;
 }
@@ -261,8 +261,8 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--color-primary);
-    box-shadow: 0 0 8px var(--color-primary);
+    background: var(--brand-primary);
+    box-shadow: 0 0 8px var(--brand-primary);
     position: relative;
     flex-shrink: 0;
 
@@ -271,7 +271,7 @@
         position: absolute;
         inset: -2px;
         border-radius: 50%;
-        background: rgba(24, 201, 139, 0.4);
+        background: rgba(var(--palette-emerald-rgb), 0.4);
         animation: pulseDeskDot 2s infinite ease-in-out;
     }
 }
@@ -290,7 +290,7 @@
 .statusText {
     font-size: 11.5px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(var(--palette-white-rgb), 0.75);
     letter-spacing: 0.2px;
 }
 
@@ -312,13 +312,13 @@
     gap: 11px;
     padding: 13px 12px;
     border-radius: 14px;
-    background: rgba(24, 201, 139, 0.04);
-    border: 1px solid rgba(24, 201, 139, 0.12);
+    background: rgba(var(--palette-emerald-rgb), 0.04);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.12);
     transition: border-color 0.25s ease, background 0.25s ease;
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.3);
-        background: rgba(24, 201, 139, 0.08);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
+        background: rgba(var(--palette-emerald-rgb), 0.08);
     }
 }
 
@@ -329,8 +329,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(24, 201, 139, 0.1);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.1);
+    color: var(--brand-primary);
     flex-shrink: 0;
 }
 
@@ -343,13 +343,13 @@
     display: block;
     font-size: 12px;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--text-on-dark);
     margin-bottom: 2px;
 }
 
 .featureDesc {
     font-size: 10.5px;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--palette-white-rgb), 0.45);
 }
 
 /* ── Right Column: Form Card ── */
@@ -364,9 +364,9 @@
     padding: 26px 24px 30px;
     border-radius: 20px;
     background: linear-gradient(165deg, rgba(13, 22, 18, 0.95) 0%, rgba(4, 8, 6, 0.95) 100%);
-    border: 1px solid rgba(24, 201, 139, 0.25);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     backdrop-filter: blur(16px);
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(24, 201, 139, 0.1);
+    box-shadow: 0 18px 45px rgba(var(--palette-black-rgb), 0.38), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.1);
     overflow: hidden;
     flex: 1;
 
@@ -384,14 +384,14 @@
     font-family: var(--font-plus-jakarta), sans-serif;
     font-size: 21px;
     font-weight: 800;
-    color: #ffffff;
+    color: var(--text-on-dark);
     margin: 0 0 5px;
 }
 
 .formSubtitle {
     font-size: 13px;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--palette-white-rgb), 0.5);
     margin: 0;
 }
 
@@ -399,13 +399,13 @@
 :global(html.light) .page,
 :global(html[data-theme='light']) .page,
 :global([data-theme='light']) .page {
-    color: #0f172a;
+    color: var(--text-on-light);
 }
 
 :global(html.light) .publicPage,
 :global(html[data-theme='light']) .publicPage,
 :global([data-theme='light']) .publicPage {
-    background: #f8fafc;
+    background: var(--palette-slate-50);
 }
 
 :global(html.light) .infoCard,
@@ -414,9 +414,9 @@
 :global(html[data-theme='light']) .formCard,
 :global([data-theme='light']) .infoCard,
 :global([data-theme='light']) .formCard {
-    background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
-    border-color: rgba(24, 201, 139, 0.2);
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    background: linear-gradient(165deg, var(--bg-surface-light) 0%, var(--palette-slate-50) 100%);
+    border-color: rgba(var(--palette-emerald-rgb), 0.2);
+    box-shadow: 0 10px 30px rgba(var(--palette-slate-900-rgb), 0.06);
 }
 
 :global(html.light) .infoTitle,
@@ -431,7 +431,7 @@
 :global([data-theme='light']) .formTitle,
 :global([data-theme='light']) .featureLabel,
 :global([data-theme='light']) .stepTitle {
-    color: #0f172a;
+    color: var(--text-on-light);
 }
 
 :global(html.light) .infoDescription,
@@ -446,65 +446,65 @@
 :global([data-theme='light']) .formSubtitle,
 :global([data-theme='light']) .featureDesc,
 :global([data-theme='light']) .stepDesc {
-    color: #475569;
+    color: var(--palette-slate-600);
 }
 
 :global(html.light) .stepNumberBadge,
 :global(html[data-theme='light']) .stepNumberBadge,
 :global([data-theme='light']) .stepNumberBadge {
-    background: rgba(16, 185, 129, 0.1);
-    border-color: rgba(16, 185, 129, 0.4);
-    color: #059669;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.12);
+    background: rgba(var(--palette-emerald-500-rgb), 0.1);
+    border-color: rgba(var(--palette-emerald-500-rgb), 0.4);
+    color: var(--palette-emerald-600);
+    box-shadow: 0 0 8px rgba(var(--palette-emerald-500-rgb), 0.12);
 }
 
 :global(html.light) .stepItem:not(:last-child)::after,
 :global(html[data-theme='light']) .stepItem:not(:last-child)::after,
 :global([data-theme='light']) .stepItem:not(:last-child)::after {
-    background: linear-gradient(180deg, rgba(16, 185, 129, 0.45) 0%, rgba(16, 185, 129, 0.08) 100%);
+    background: linear-gradient(180deg, rgba(var(--palette-emerald-500-rgb), 0.45) 0%, rgba(var(--palette-emerald-500-rgb), 0.08) 100%);
 }
 
 :global(html.light) .deskStatusPill,
 :global(html[data-theme='light']) .deskStatusPill,
 :global([data-theme='light']) .deskStatusPill {
-    background: rgba(16, 185, 129, 0.08);
-    border-color: rgba(16, 185, 129, 0.28);
+    background: rgba(var(--palette-emerald-500-rgb), 0.08);
+    border-color: rgba(var(--palette-emerald-500-rgb), 0.28);
 }
 
 :global(html.light) .statusText,
 :global(html[data-theme='light']) .statusText,
 :global([data-theme='light']) .statusText {
-    color: #065f46;
+    color: var(--palette-emerald-800);
 }
 
 :global(html.light) .statusDot,
 :global(html[data-theme='light']) .statusDot,
 :global([data-theme='light']) .statusDot {
-    background: #10b981;
-    box-shadow: 0 0 8px #10b981;
+    background: var(--palette-emerald-500);
+    box-shadow: 0 0 8px var(--palette-emerald-500);
 
     &::after {
-        background: rgba(16, 185, 129, 0.35);
+        background: rgba(var(--palette-emerald-500-rgb), 0.35);
     }
 }
 
 :global(html.light) .featureItem,
 :global(html[data-theme='light']) .featureItem,
 :global([data-theme='light']) .featureItem {
-    background: rgba(24, 201, 139, 0.03);
-    border-color: rgba(15, 23, 42, 0.08);
+    background: rgba(var(--palette-emerald-rgb), 0.03);
+    border-color: rgba(var(--palette-slate-900-rgb), 0.08);
 
     &:hover {
-        background: rgba(24, 201, 139, 0.06);
-        border-color: rgba(24, 201, 139, 0.2);
+        background: rgba(var(--palette-emerald-rgb), 0.06);
+        border-color: rgba(var(--palette-emerald-rgb), 0.2);
     }
 }
 
 :global(html.light) .featureIcon,
 :global(html[data-theme='light']) .featureIcon,
 :global([data-theme='light']) .featureIcon {
-    background: rgba(16, 185, 129, 0.1);
-    color: #059669;
+    background: rgba(var(--palette-emerald-500-rgb), 0.1);
+    color: var(--palette-emerald-600);
 }
 
 :global(html.light) .ambientGlowTop,
@@ -523,7 +523,7 @@
 :global(html[data-theme='light']) .gridOverlay,
 :global([data-theme='light']) .gridOverlay {
     background-image:
-        linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+        linear-gradient(rgba(var(--palette-slate-900-rgb), 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--palette-slate-900-rgb), 0.03) 1px, transparent 1px);
 }
 

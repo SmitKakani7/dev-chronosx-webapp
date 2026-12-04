@@ -16,7 +16,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.35);
 
     @media (max-width: 960px) {
         display: grid;
@@ -65,7 +65,7 @@
             .stepTitle {
                 font-size: 13px;
                 font-weight: 700;
-                color: rgba(255, 255, 255, 0.85);
+                color: rgba(var(--palette-white-rgb), 0.85);
             }
 
             .stepSub {
@@ -79,14 +79,14 @@
 
 
                 .stepNum {
-                    color: var(--color-primary);
+                    color: var(--brand-primary);
                 }
 
                 .pulseHalo {
                     position: absolute;
                     inset: -3px;
                     border-radius: 12px;
-                    border: 1px solid rgba(24, 201, 139, 0.4);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
                     animation: pulseHaloAnim 2s infinite;
                 }
             }
@@ -97,7 +97,7 @@
                 }
 
                 .stepSub {
-                    color: rgba(24, 201, 139, 0.8);
+                    color: rgba(var(--palette-emerald-rgb), 0.8);
                 }
             }
         }
@@ -114,7 +114,7 @@
         .connectorLine {
             width: 100%;
             height: 1px;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(24, 201, 139, 0.25) 50%, rgba(255, 255, 255, 0.05) 100%);
+            background: linear-gradient(90deg, rgba(var(--palette-white-rgb), 0.05) 0%, rgba(var(--palette-emerald-rgb), 0.25) 50%, rgba(var(--palette-white-rgb), 0.05) 100%);
         }
 
         .connectorDot {
@@ -122,8 +122,8 @@
             width: 4px;
             height: 4px;
             border-radius: 50%;
-            background: rgba(24, 201, 139, 0.5);
-            box-shadow: 0 0 6px rgba(24, 201, 139, 0.8);
+            background: rgba(var(--palette-emerald-rgb), 0.5);
+            box-shadow: 0 0 6px rgba(var(--palette-emerald-rgb), 0.8);
         }
     }
 }
@@ -143,11 +143,11 @@
 /* CENTRAL HIGH-TECH OBSIDIAN DROPZONE (BOX 1) */
 .uploadCard {
     background:
-        radial-gradient(ellipse 25% 85% at 0% 50%, rgba(24, 201, 139, 0.2) 0%, rgba(16, 185, 129, 0.06) 50%, transparent 75%),
+        radial-gradient(ellipse 25% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
         radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.12) 0%, rgba(110, 231, 183, 0.05) 50%, transparent 70%),
-        radial-gradient(ellipse 25% 85% at 100% 50%, rgba(24, 201, 139, 0.2) 0%, rgba(16, 185, 129, 0.06) 50%, transparent 75%),
+        radial-gradient(ellipse 25% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
         #121514;
-    border: 1px dashed rgba(24, 201, 139, 0.4);
+    border: 1px dashed rgba(var(--palette-emerald-rgb), 0.4);
     border-radius: 20px;
     padding: 38px 24px;
     display: flex;
@@ -160,28 +160,28 @@
     position: relative;
     cursor: pointer;
     transition: all 0.25s ease;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: 0 12px 36px rgba(var(--palette-black-rgb), 0.55), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.06);
     overflow: hidden;
 
     &:hover,
     &.activeDrag {
-        border-color: var(--color-primary);
+        border-color: var(--brand-primary);
         background:
-            radial-gradient(ellipse 30% 90% at 0% 50%, rgba(24, 201, 139, 0.28) 0%, rgba(16, 185, 129, 0.1) 50%, transparent 75%),
+            radial-gradient(ellipse 30% 90% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.28) 0%, rgba(var(--palette-emerald-500-rgb), 0.1) 50%, transparent 75%),
             radial-gradient(ellipse 55% 65% at 50% 30%, rgba(0, 242, 254, 0.18) 0%, rgba(110, 231, 183, 0.08) 50%, transparent 70%),
-            radial-gradient(ellipse 30% 90% at 100% 50%, rgba(24, 201, 139, 0.28) 0%, rgba(16, 185, 129, 0.1) 50%, transparent 75%),
+            radial-gradient(ellipse 30% 90% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.28) 0%, rgba(var(--palette-emerald-500-rgb), 0.1) 50%, transparent 75%),
             #121514;
-        box-shadow: 0 0 40px rgba(24, 201, 139, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 40px rgba(var(--palette-emerald-rgb), 0.22), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.1);
         transform: translateY(-2px);
 
         .cornerBracket {
-            border-color: var(--color-primary);
-            box-shadow: 0 0 8px rgba(24, 201, 139, 0.4);
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.4);
         }
 
         .iconPedestal .pedestalIcon {
             transform: scale(1.08) translateY(-2px);
-            box-shadow: 0 0 28px rgba(24, 201, 139, 0.4);
+            box-shadow: 0 0 28px rgba(var(--palette-emerald-rgb), 0.4);
         }
     }
 
@@ -198,7 +198,7 @@
             width: 90px;
             height: 90px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(24, 201, 139, 0.28) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.28) 0%, transparent 70%);
             filter: blur(14px);
         }
 
@@ -206,15 +206,15 @@
             width: 64px;
             height: 64px;
             border-radius: 16px;
-            background: linear-gradient(135deg, rgba(24, 201, 139, 0.16) 0%, rgba(16, 185, 129, 0.04) 100%);
-            border: 1px solid rgba(24, 201, 139, 0.35);
+            background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 100%);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--color-primary);
+            color: var(--brand-primary);
             position: relative;
             z-index: 2;
-            box-shadow: 0 0 20px rgba(24, 201, 139, 0.2);
+            box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.2);
             transition: all 0.25s ease;
 
             svg {
@@ -254,9 +254,9 @@
         justify-content: center;
 
         .chooseFileBtn {
-            background: linear-gradient(135deg, #6EE7B7 0%, var(--color-primary) 50%, #10B981 100%);
+            background: linear-gradient(135deg, var(--palette-emerald-mint) 0%, var(--brand-primary) 50%, var(--palette-emerald-500) 100%);
             border: none;
-            color: #040605;
+            color: var(--button-primary-text);
             padding: 13px 32px;
             border-radius: 10px;
             font-size: 14px;
@@ -265,7 +265,7 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 4px 20px rgba(24, 201, 139, 0.35);
+            box-shadow: 0 4px 20px rgba(var(--palette-emerald-rgb), 0.35);
             transition: all 0.2s ease;
 
             svg {
@@ -275,14 +275,14 @@
 
             &:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 6px 28px rgba(24, 201, 139, 0.55);
+                box-shadow: 0 6px 28px rgba(var(--palette-emerald-rgb), 0.55);
             }
         }
 
         .sampleDemoBtn {
-            background: rgba(24, 201, 139, 0.12);
-            border: 1px solid rgba(24, 201, 139, 0.45);
-            color: var(--color-primary);
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
+            color: var(--brand-primary);
             padding: 12px 22px;
             border-radius: 10px;
             font-size: 14px;
@@ -301,11 +301,11 @@
             }
 
             &:hover:not(:disabled) {
-                background: rgba(24, 201, 139, 0.22);
-                border-color: var(--color-primary);
-                color: #ffffff;
+                background: rgba(var(--palette-emerald-rgb), 0.22);
+                border-color: var(--brand-primary);
+                color: var(--text-on-dark);
                 transform: translateY(-2px);
-                box-shadow: 0 4px 18px rgba(24, 201, 139, 0.25);
+                box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.25);
             }
 
             &:disabled {
@@ -325,11 +325,11 @@
         color: $textDim;
 
         .sampleDivider {
-            color: rgba(255, 255, 255, 0.2);
+            color: rgba(var(--palette-white-rgb), 0.2);
         }
 
         .downloadSampleLink {
-            color: var(--color-primary);
+            color: var(--brand-primary);
             text-decoration: none;
             display: inline-flex;
             align-items: center;
@@ -337,8 +337,8 @@
             font-weight: 600;
             padding: 3px 10px;
             border-radius: 6px;
-            background: rgba(24, 201, 139, 0.08);
-            border: 1px solid rgba(24, 201, 139, 0.2);
+            background: rgba(var(--palette-emerald-rgb), 0.08);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
             transition: all 0.2s ease;
 
             svg {
@@ -348,9 +348,9 @@
             }
 
             &:hover {
-                background: rgba(24, 201, 139, 0.18);
-                color: #34D399;
-                border-color: rgba(24, 201, 139, 0.4);
+                background: rgba(var(--palette-emerald-rgb), 0.18);
+                color: var(--palette-emerald-300);
+                border-color: rgba(var(--palette-emerald-rgb), 0.4);
                 text-decoration: none;
             }
         }
@@ -370,11 +370,11 @@
         gap: 8px;
         padding: 6px 14px;
         border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.02);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: rgba(var(--palette-white-rgb), 0.02);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.05);
 
         svg {
-            color: var(--color-primary);
+            color: var(--brand-primary);
             flex-shrink: 0;
         }
     }
@@ -394,7 +394,7 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 16px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: 0 12px 36px rgba(var(--palette-black-rgb), 0.55), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.06);
     height: 100%;
 
 
@@ -408,12 +408,12 @@
             width: 42px;
             height: 42px;
             border-radius: 12px;
-            background: rgba(24, 201, 139, 0.1);
-            border: 1px solid rgba(24, 201, 139, 0.25);
+            background: rgba(var(--palette-emerald-rgb), 0.1);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--color-primary);
+            color: var(--brand-primary);
             flex-shrink: 0;
 
             svg {
@@ -451,20 +451,20 @@
             gap: 9px;
             padding: 18px;
             border-radius: 10px;
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(var(--palette-white-rgb), 0.025);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.05);
             font-size: 14px;
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(var(--palette-white-rgb), 0.85);
 
             .checkIconBox {
                 width: 20px;
                 height: 20px;
                 border-radius: 6px;
-                background: rgba(24, 201, 139, 0.12);
+                background: rgba(var(--palette-emerald-rgb), 0.12);
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: var(--color-primary);
+                color: var(--brand-primary);
                 flex-shrink: 0;
 
                 svg {
@@ -486,7 +486,7 @@
     display: flex;
     flex-direction: column;
     gap: 22px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.35);
 
     .sectionHeadingRow {
         display: flex;
@@ -514,8 +514,8 @@
         gap: 16px;
 
         .featureCard {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(var(--palette-white-rgb), 0.03);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.06);
             border-radius: 14px;
             padding: 20px;
             display: flex;
@@ -524,9 +524,9 @@
             transition: all 0.22s ease;
 
             &:hover {
-                background: rgba(255, 255, 255, 0.05);
-                border-color: rgba(24, 201, 139, 0.35);
-                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(24, 201, 139, 0.1);
+                background: rgba(var(--palette-white-rgb), 0.05);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.4), 0 0 16px rgba(var(--palette-emerald-rgb), 0.1);
                 transform: translateY(-2px);
             }
 
@@ -534,12 +534,12 @@
                 width: 42px;
                 height: 42px;
                 border-radius: 10px;
-                background: rgba(24, 201, 139, 0.1);
-                border: 1px solid rgba(24, 201, 139, 0.3);
+                background: rgba(var(--palette-emerald-rgb), 0.1);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: var(--color-primary);
+                color: var(--brand-primary);
                 flex-shrink: 0;
 
                 svg {

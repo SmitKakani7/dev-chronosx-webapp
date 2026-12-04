@@ -15,8 +15,8 @@
     justify-content: space-between;
     gap: 24px;
     padding: 24px 28px;
-    background: radial-gradient(circle at 10% 20%, rgba(24, 201, 139, 0.08) 0%, rgba(6, 12, 10, 0.95) 100%);
-    border: 1px solid rgba(24, 201, 139, 0.2);
+    background: radial-gradient(circle at 10% 20%, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(6, 12, 10, 0.95) 100%);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     border-radius: 16px;
     position: relative;
     overflow: hidden;
@@ -43,8 +43,8 @@
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background: rgba(24, 201, 139, 0.12);
-    border: 1px solid rgba(24, 201, 139, 0.3);
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -62,9 +62,9 @@
         font-weight: 800;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--color-primary);
-        background: rgba(24, 201, 139, 0.12);
-        border: 1px solid rgba(24, 201, 139, 0.3);
+        color: var(--brand-primary);
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
         padding: 3px 9px;
         border-radius: 20px;
     }
@@ -72,7 +72,7 @@
     h2 {
         font-size: 26px;
         font-weight: 800;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         margin: 0;
         letter-spacing: -0.02em;
 
@@ -83,7 +83,7 @@
 
     p {
         font-size: 14px;
-        color: #94A3B8;
+        color: var(--palette-slate-400);
         margin: 0;
         max-width: 600px;
         line-height: 1.5;
@@ -107,7 +107,7 @@
     gap: 6px;
     padding: 7px 14px;
     background: rgba(10, 18, 14, 0.9);
-    border: 1px solid rgba(24, 201, 139, 0.22);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 30px;
 
     .statPillLabel {
@@ -115,13 +115,13 @@
         font-weight: 800;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: #64748B;
+        color: var(--palette-slate-500);
     }
 
     .statPillValue {
         font-size: 13px;
         font-weight: 800;
-        color: var(--color-primary);
+        color: var(--brand-primary);
     }
 }
 
@@ -132,10 +132,10 @@
 
     .statementText {
         font-size: 13px;
-        color: #94A3B8;
+        color: var(--palette-slate-400);
 
         strong {
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-weight: 700;
         }
     }
@@ -149,7 +149,7 @@
     background: rgba(239, 68, 68, 0.1);
     border: 1px solid rgba(239, 68, 68, 0.25);
     border-radius: 8px;
-    color: #EF4444;
+    color: var(--palette-red-500);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -157,7 +157,7 @@
 
     &:hover {
         background: rgba(239, 68, 68, 0.2);
-        border-color: #EF4444;
+        border-color: var(--palette-red-500);
     }
 }
 
@@ -175,23 +175,23 @@
     gap: 6px;
     padding: 6px 14px;
     background: rgba(10, 18, 14, 0.8);
-    border: 1px solid rgba(24, 201, 139, 0.18);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
     border-radius: 24px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.5);
-        color: #FFFFFF;
+        border-color: rgba(var(--palette-emerald-rgb), 0.5);
+        color: var(--text-on-dark);
     }
 
     &.active {
-        background: rgba(24, 201, 139, 0.18);
-        border-color: var(--color-primary);
-        color: var(--color-primary);
+        background: rgba(var(--palette-emerald-rgb), 0.18);
+        border-color: var(--brand-primary);
+        color: var(--brand-primary);
     }
 }
 
@@ -208,9 +208,9 @@
 
 .gaugeCard {
     background:
-        radial-gradient(ellipse 25% 85% at 0% 50%, rgba(24, 201, 139, 0.2) 0%, rgba(16, 185, 129, 0.06) 50%, transparent 75%),
+        radial-gradient(ellipse 25% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
         radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.12) 0%, rgba(110, 231, 183, 0.05) 50%, transparent 70%),
-        radial-gradient(ellipse 25% 85% at 100% 50%, rgba(24, 201, 139, 0.2) 0%, rgba(16, 185, 129, 0.06) 50%, transparent 75%),
+        radial-gradient(ellipse 25% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
         #121514;
     border: none;
     border-radius: 20px;
@@ -220,7 +220,7 @@
     justify-content: center;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.6), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
 
     @media (max-width: 640px) {
         padding: 20px 14px;
@@ -265,23 +265,23 @@
     .gradeDisplay {
         font-size: 42px;
         font-weight: 900;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         line-height: 1;
         letter-spacing: -0.03em;
     }
 
     .scoreDisplay {
         font-size: 15px;
-        color: #94A3B8;
+        color: var(--palette-slate-400);
         font-weight: 700;
 
         strong {
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-size: 16px;
         }
 
         .scoreDenom {
-            color: #64748B;
+            color: var(--palette-slate-500);
             font-size: 13px;
         }
     }
@@ -291,14 +291,14 @@
         font-weight: 800;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: var(--color-primary);
+        color: var(--brand-primary);
         margin-top: 2px;
     }
 }
 
 .gaugeDescription {
     font-size: 13px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
     max-width: 260px;
     margin: 0;
     line-height: 1.4;
@@ -306,9 +306,9 @@
 
 .radarCard {
     background:
-        radial-gradient(ellipse 25% 85% at 0% 50%, rgba(24, 201, 139, 0.2) 0%, rgba(16, 185, 129, 0.06) 50%, transparent 75%),
+        radial-gradient(ellipse 25% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
         radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.12) 0%, rgba(110, 231, 183, 0.05) 50%, transparent 70%),
-        radial-gradient(ellipse 25% 85% at 100% 50%, rgba(24, 201, 139, 0.2) 0%, rgba(16, 185, 129, 0.06) 50%, transparent 75%),
+        radial-gradient(ellipse 25% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
         #121514;
     border: none;
     border-radius: 20px;
@@ -317,7 +317,7 @@
     flex-direction: column;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.6), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
 
     @media (max-width: 640px) {
         padding: 18px 12px;
@@ -330,7 +330,7 @@
         h3 {
             font-size: 16px;
             font-weight: 800;
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             margin: 0;
         }
     }
@@ -356,12 +356,12 @@
 
 .radarGridPolygon {
     fill: none;
-    stroke: rgba(24, 201, 139, 0.16);
+    stroke: rgba(var(--palette-emerald-rgb), 0.16);
     stroke-width: 1.2;
 }
 
 .radarAxisLine {
-    stroke: rgba(24, 201, 139, 0.14);
+    stroke: rgba(var(--palette-emerald-rgb), 0.14);
     stroke-width: 1;
     stroke-dasharray: 4 4;
 }
@@ -371,18 +371,18 @@
 }
 
 .vertexDotOuter {
-    fill: var(--color-primary);
+    fill: var(--brand-primary);
     opacity: 0.4;
 }
 
 .vertexDotInner {
-    fill: var(--color-primary);
+    fill: var(--brand-primary);
 }
 
 .radarLabel {
     font-size: 11px;
     font-weight: 700;
-    fill: #94A3B8;
+    fill: var(--palette-slate-400);
     letter-spacing: 0.02em;
 }
 
@@ -399,7 +399,7 @@
 
 .categoryCard {
     background: rgba(10, 18, 14, 0.95);
-    border: 1px solid rgba(24, 201, 139, 0.2);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     border-radius: 16px;
     padding: 22px;
     display: flex;
@@ -413,7 +413,7 @@
     }
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.4);
+        border-color: rgba(var(--palette-emerald-rgb), 0.4);
     }
 }
 
@@ -432,7 +432,7 @@
     h4 {
         font-size: 16px;
         font-weight: 800;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         margin: 0;
     }
 
@@ -444,12 +444,12 @@
         .catScoreVal {
             font-size: 18px;
             font-weight: 900;
-            color: var(--color-primary);
+            color: var(--brand-primary);
         }
 
         .catScoreDenom {
             font-size: 12px;
-            color: #64748B;
+            color: var(--palette-slate-500);
             font-weight: 700;
         }
     }
@@ -457,10 +457,10 @@
 
 .catGradeBadge {
     padding: 4px 10px;
-    background: rgba(24, 201, 139, 0.15);
-    border: 1px solid rgba(24, 201, 139, 0.35);
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     border-radius: 8px;
-    color: var(--color-primary);
+    color: var(--brand-primary);
     font-size: 14px;
     font-weight: 900;
 }
@@ -468,14 +468,14 @@
 .progressBarTrack {
     width: 100%;
     height: 6px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(var(--palette-white-rgb), 0.08);
     border-radius: 4px;
     overflow: hidden;
 }
 
 .progressBarFill {
     height: 100%;
-    background: linear-gradient(90deg, #10B981 0%, var(--color-primary) 100%);
+    background: linear-gradient(90deg, var(--palette-emerald-500) 0%, var(--brand-primary) 100%);
     border-radius: 4px;
     transition: width 0.8s ease-out;
 }
@@ -490,7 +490,7 @@
         font-weight: 800;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: #10B981;
+        color: var(--palette-emerald-500);
     }
 
     .blockLabelAmber {
@@ -498,7 +498,7 @@
         font-weight: 800;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: #F59E0B;
+        color: var(--palette-amber-500);
     }
 }
 
@@ -516,7 +516,7 @@
     align-items: flex-start;
     gap: 8px;
     font-size: 13px;
-    color: #CBD5E1;
+    color: var(--palette-slate-300);
     line-height: 1.45;
 
     svg {
@@ -541,8 +541,8 @@
 
 /* 6. Actionable Level-Up Tips */
 .tipsSectionCard {
-    background: radial-gradient(circle at 5% 50%, rgba(24, 201, 139, 0.08) 0%, rgba(10, 18, 14, 0.95) 100%);
-    border: 1px solid rgba(24, 201, 139, 0.25);
+    background: radial-gradient(circle at 5% 50%, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(10, 18, 14, 0.95) 100%);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 16px;
     padding: 24px 28px;
     display: flex;
@@ -565,8 +565,8 @@
         width: 40px;
         height: 40px;
         border-radius: 10px;
-        background: rgba(24, 201, 139, 0.15);
-        border: 1px solid rgba(24, 201, 139, 0.3);
+        background: rgba(var(--palette-emerald-rgb), 0.15);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -576,13 +576,13 @@
     h3 {
         font-size: 17px;
         font-weight: 800;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         margin: 0;
     }
 
     p {
         font-size: 13px;
-        color: #94A3B8;
+        color: var(--palette-slate-400);
         margin: 2px 0 0 0;
     }
 }
@@ -599,16 +599,16 @@
     gap: 12px;
     padding: 12px 16px;
     background: rgba(6, 12, 10, 0.6);
-    border: 1px solid rgba(24, 201, 139, 0.16);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.16);
     border-radius: 10px;
 
     .tipNumberBadge {
         width: 22px;
         height: 22px;
         border-radius: 50%;
-        background: rgba(24, 201, 139, 0.2);
-        border: 1px solid var(--color-primary);
-        color: var(--color-primary);
+        background: rgba(var(--palette-emerald-rgb), 0.2);
+        border: 1px solid var(--brand-primary);
+        color: var(--brand-primary);
         font-size: 11px;
         font-weight: 800;
         display: flex;
@@ -620,10 +620,10 @@
 
     .tipText {
         font-size: 13px;
-        color: #E2E8F0;
+        color: var(--palette-slate-200);
         margin: 0;
         line-height: 1.5;
     }
 }
 
-@import './styles/traderScorecardLight';
+@import './styles/traderScorecardLight';

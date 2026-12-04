@@ -9,7 +9,7 @@
 
 .label {
     display: block;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     font-size: 14px;
     line-height: 18px;
     padding: 0 0 8px;
@@ -26,7 +26,7 @@
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
     &:focus-within {
-        border-color: var(--color-primary);
+        border-color: var(--brand-primary);
     }
 
     &.hasError {
@@ -70,12 +70,12 @@
         padding: 0 0 0 12px;
         font-size: 15px;
         font-weight: 400;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         line-height: 24px;
         font-family: "Euclid-Regular", sans-serif;
 
         &::placeholder {
-            color: rgba(255, 255, 255, 0.35);
+            color: rgba(var(--palette-white-rgb), 0.35);
             opacity: 1;
             font-size: 15px;
             font-weight: 400;
@@ -91,9 +91,9 @@
         &:autofill:active {
             -webkit-box-shadow: 0 0 0 1000px #071a13 inset;
             box-shadow: 0 0 0 1000px #071a13 inset;
-            -webkit-text-fill-color: #FFFFFF;
-            color: #FFFFFF;
-            caret-color: var(--color-primary);
+            -webkit-text-fill-color: var(--text-on-dark);
+            color: var(--text-on-dark);
+            caret-color: var(--brand-primary);
             border-radius: 7px;
             transition: background-color 9999999s ease-in-out 0s, color 9999999s ease-in-out 0s;
         }
@@ -115,7 +115,7 @@
         border: none;
         padding: 0 10px 0 0;
         margin: 0;
-        border-right: 1px solid rgba(24, 201, 139, 0.3);
+        border-right: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
         border-radius: 0;
         height: 26px;
         cursor: pointer;
@@ -134,7 +134,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 1px 4px rgba(var(--palette-black-rgb), 0.5);
 
             img,
             svg {
@@ -162,11 +162,11 @@
         width: 320px;
         max-height: 340px;
         background: #06150f;
-        border: 1.5px solid rgba(24, 201, 139, 0.35);
+        border: 1.5px solid rgba(var(--palette-emerald-rgb), 0.35);
         border-radius: 14px;
         box-shadow:
-            0 18px 45px rgba(0, 0, 0, 0.92),
-            0 0 25px rgba(24, 201, 139, 0.18);
+            0 18px 45px rgba(var(--palette-black-rgb), 0.92),
+            0 0 25px rgba(var(--palette-emerald-rgb), 0.18);
         z-index: 1000;
         display: flex;
         flex-direction: column;
@@ -186,20 +186,20 @@
             align-items: center;
             gap: 10px;
             padding: 10px 14px;
-            background: rgba(0, 0, 0, 0.4);
-            border-bottom: 1px solid rgba(24, 201, 139, 0.15);
+            background: rgba(var(--palette-black-rgb), 0.4);
+            border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
 
             .searchInput {
                 flex: 1;
                 background: transparent;
                 border: none;
                 outline: none;
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-size: 14px;
                 font-family: "Euclid-Regular", sans-serif;
 
                 &::placeholder {
-                    color: rgba(255, 255, 255, 0.4);
+                    color: rgba(var(--palette-white-rgb), 0.4);
                     font-size: 13px;
                 }
             }
@@ -207,7 +207,7 @@
             .clearSearchBtn {
                 background: transparent;
                 border: none;
-                color: rgba(255, 255, 255, 0.45);
+                color: rgba(var(--palette-white-rgb), 0.45);
                 font-size: 12px;
                 cursor: pointer;
                 padding: 2px 4px;
@@ -216,7 +216,7 @@
                 justify-content: center;
 
                 &:hover {
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                 }
             }
         }
@@ -231,7 +231,7 @@
             padding: 6px;
             display: block;
             scrollbar-width: thin;
-            scrollbar-color: rgba(24, 201, 139, 0.65) rgba(0, 0, 0, 0.3);
+            scrollbar-color: rgba(var(--palette-emerald-rgb), 0.65) rgba(var(--palette-black-rgb), 0.3);
 
             &::-webkit-scrollbar {
                 width: 6px;
@@ -239,16 +239,16 @@
             }
 
             &::-webkit-scrollbar-track {
-                background: rgba(0, 0, 0, 0.3);
+                background: rgba(var(--palette-black-rgb), 0.3);
                 border-radius: 4px;
             }
 
             &::-webkit-scrollbar-thumb {
-                background: rgba(24, 201, 139, 0.6);
+                background: rgba(var(--palette-emerald-rgb), 0.6);
                 border-radius: 4px;
 
                 &:hover {
-                    background: var(--color-primary);
+                    background: var(--brand-primary);
                 }
             }
 
@@ -261,7 +261,7 @@
             .noResults {
                 padding: 18px 12px;
                 text-align: center;
-                color: rgba(255, 255, 255, 0.45);
+                color: rgba(var(--palette-white-rgb), 0.45);
                 font-size: 13px;
                 font-family: "Euclid-Regular", sans-serif;
             }
@@ -282,21 +282,21 @@
                 box-sizing: border-box;
 
                 &:hover {
-                    background: rgba(24, 201, 139, 0.12);
-                    border-color: rgba(24, 201, 139, 0.2);
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.2);
                 }
 
                 &.countryItemSelected {
-                    background: rgba(24, 201, 139, 0.18);
-                    border-color: rgba(24, 201, 139, 0.4);
+                    background: rgba(var(--palette-emerald-rgb), 0.18);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.4);
 
                     .countryName {
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                         font-family: "Euclid-SemiBold", sans-serif;
                     }
 
                     .callingCode {
-                        color: var(--color-primary);
+                        color: var(--brand-primary);
                         font-weight: 700;
                     }
                 }
@@ -310,7 +310,7 @@
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+                    box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.4);
 
                     img,
                     svg {
@@ -323,7 +323,7 @@
 
                 .countryName {
                     flex: 1;
-                    color: rgba(255, 255, 255, 0.85);
+                    color: rgba(var(--palette-white-rgb), 0.85);
                     font-size: 14px;
                     font-family: "Euclid-Regular", sans-serif;
                     white-space: nowrap;
@@ -332,7 +332,7 @@
                 }
 
                 .callingCode {
-                    color: rgba(24, 201, 139, 0.85);
+                    color: rgba(var(--palette-emerald-rgb), 0.85);
                     font-size: 13px;
                     font-family: "Euclid-Medium", sans-serif;
                     flex-shrink: 0;
@@ -368,7 +368,7 @@
         .customCountryPicker {
             .countryTrigger {
                 border-right: none;
-                border-left: 1px solid rgba(24, 201, 139, 0.3);
+                border-left: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
                 padding: 0 0 0 10px;
             }
 
@@ -396,14 +396,14 @@
 :global(html.light),
 :global(html[data-theme='light']) {
     .wrapper {
-        background: #F1F5F9;
+        background: var(--palette-slate-100);
         border: none;
         box-shadow: none;
 
         &:focus-within {
-            background: #E2E8F0;
+            background: var(--palette-slate-200);
             border: none;
-            box-shadow: 0 0 0 2px rgba(24, 201, 139, 0.35);
+            box-shadow: 0 0 0 2px rgba(var(--palette-emerald-rgb), 0.35);
         }
 
         &.hasError {
@@ -413,15 +413,15 @@
     }
 
     .label {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .phoneInput {
         :global(.PhoneInputInput) {
-            color: #0F172A;
+            color: var(--text-on-light);
 
             &::placeholder {
-                color: #94A3B8;
+                color: var(--palette-slate-400);
             }
 
             &:-webkit-autofill,
@@ -432,11 +432,11 @@
             &:autofill:hover,
             &:autofill:focus,
             &:autofill:active {
-                -webkit-box-shadow: 0 0 0 1000px #F1F5F9 inset;
-                box-shadow: 0 0 0 1000px #F1F5F9 inset;
-                -webkit-text-fill-color: #0F172A;
-                color: #0F172A;
-                caret-color: #059669;
+                -webkit-box-shadow: 0 0 0 1000px var(--palette-slate-100) inset;
+                box-shadow: 0 0 0 1000px var(--palette-slate-100) inset;
+                -webkit-text-fill-color: var(--text-on-light);
+                color: var(--text-on-light);
+                caret-color: var(--palette-emerald-600);
                 transition: background-color 9999999s ease-in-out 0s, color 9999999s ease-in-out 0s;
             }
         }
@@ -444,23 +444,23 @@
 
     .customCountryPicker {
         .countryTrigger {
-            border-right-color: rgba(15, 23, 42, 0.15);
+            border-right-color: rgba(var(--palette-slate-900-rgb), 0.15);
         }
 
         .countryDropdownMenu {
-            background: #FFFFFF;
-            border-color: rgba(15, 23, 42, 0.12);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            background: var(--bg-surface-light);
+            border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+            box-shadow: 0 15px 35px rgba(var(--palette-black-rgb), 0.12);
 
             .searchBox {
-                background: #F8FAFC;
-                border-bottom-color: rgba(15, 23, 42, 0.08);
+                background: var(--palette-slate-50);
+                border-bottom-color: rgba(var(--palette-slate-900-rgb), 0.08);
 
                 .searchInput {
-                    color: #0F172A;
+                    color: var(--text-on-light);
 
                     &::placeholder {
-                        color: #94A3B8;
+                        color: var(--palette-slate-400);
                     }
                 }
             }
@@ -468,20 +468,20 @@
             .countryList {
                 .countryItem {
                     &:hover {
-                        background: #F1F5F9;
+                        background: var(--palette-slate-100);
                     }
 
                     &.countryItemSelected {
-                        background: #ECFDF5;
-                        border-color: rgba(24, 201, 139, 0.3);
+                        background: var(--palette-emerald-50);
+                        border-color: rgba(var(--palette-emerald-rgb), 0.3);
 
                         .countryName {
-                            color: #0F172A;
+                            color: var(--text-on-light);
                         }
                     }
 
                     .countryName {
-                        color: #334155;
+                        color: var(--palette-slate-700);
                     }
                 }
             }

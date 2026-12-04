@@ -7,9 +7,9 @@
         display: flex;
         align-items: center;
         gap: 6px;
-        background: #ffffff;
+        background: var(--bg-surface-light);
         color: #16130e;
-        border: 1px solid #cbd5e1;
+        border: 1px solid var(--palette-slate-300);
         height: 40px;
         min-height: 40px;
         max-height: 40px;
@@ -22,9 +22,9 @@
         transition: all 0.15s ease;
 
         &:hover {
-            background: #f1f5f9;
-            color: #0f172a;
-            border-color: #94a3b8;
+            background: var(--palette-slate-100);
+            color: var(--text-on-light);
+            border-color: var(--palette-slate-400);
         }
     }
 
@@ -77,7 +77,7 @@
         transition: none;
 
         &.badgeUp {
-            color: #10b981;
+            color: var(--palette-emerald-500);
             background: transparent;
             background-color: transparent;
             border: none;
@@ -86,17 +86,17 @@
             .liveTag,
             .livePriceText,
             .livePctTag {
-                color: #10b981;
+                color: var(--palette-emerald-500);
             }
 
             svg {
-                color: #10b981;
-                stroke: #10b981;
+                color: var(--palette-emerald-500);
+                stroke: var(--palette-emerald-500);
             }
         }
 
         &.badgeDown {
-            color: #ef4444;
+            color: var(--palette-red-500);
             background: transparent;
             background-color: transparent;
             border: none;
@@ -105,12 +105,12 @@
             .liveTag,
             .livePriceText,
             .livePctTag {
-                color: #ef4444;
+                color: var(--palette-red-500);
             }
 
             svg {
-                color: #ef4444;
-                stroke: #ef4444;
+                color: var(--palette-red-500);
+                stroke: var(--palette-red-500);
             }
         }
 
@@ -178,10 +178,10 @@
         top: calc(100% + 6px);
         left: 0;
         min-width: 200px;
-        background: #040605;
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: var(--bg-page-dark);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.18);
         border-radius: 0;
-        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
+        box-shadow: 0 12px 36px rgba(var(--palette-black-rgb), 0.85);
         padding: 6px 0;
         z-index: 9999;
         display: flex;
@@ -238,7 +238,7 @@
         -webkit-overflow-scrolling: touch;
         padding: 4px 0;
         scrollbar-width: thin;
-        scrollbar-color: rgba(24, 201, 139, 0.45) transparent;
+        scrollbar-color: rgba(var(--palette-emerald-rgb), 0.45) transparent;
 
         &::-webkit-scrollbar {
             width: 6px;
@@ -249,11 +249,11 @@
         }
 
         &::-webkit-scrollbar-thumb {
-            background: rgba(24, 201, 139, 0.45);
+            background: rgba(var(--palette-emerald-rgb), 0.45);
             border-radius: 4px;
 
             &:hover {
-                background: rgba(24, 201, 139, 0.8);
+                background: rgba(var(--palette-emerald-rgb), 0.8);
             }
         }
     }
@@ -263,7 +263,7 @@
         flex-direction: column;
 
         &:not(:last-child) {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
             margin-bottom: 4px;
             padding-bottom: 4px;
         }
@@ -275,7 +275,7 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.6px;
-        color: #94a3b8;
+        color: var(--palette-slate-400);
     }
 
     .dropdownMenuItem {
@@ -286,7 +286,7 @@
         padding: 8px 14px;
         background: transparent;
         border: none;
-        color: #ffffff;
+        color: var(--text-on-dark);
         font-size: 12px;
         font-weight: 600;
         text-align: left;
@@ -294,13 +294,13 @@
         transition: background 0.15s, color 0.15s;
 
         &:hover {
-            background: rgba(24, 201, 139, 0.18);
-            color: #ffffff;
+            background: rgba(var(--palette-emerald-rgb), 0.18);
+            color: var(--text-on-dark);
         }
 
         &.activeItem {
-            background: rgba(24, 201, 139, 0.25);
-            color: var(--color-primary);
+            background: rgba(var(--palette-emerald-rgb), 0.25);
+            color: var(--brand-primary);
             font-weight: 700;
         }
     }
@@ -317,7 +317,7 @@
     }
 
     .pairCheck {
-        color: var(--color-primary);
+        color: var(--brand-primary);
         font-weight: 700;
         font-size: 12px;
     }
@@ -326,7 +326,7 @@
         display: flex;
         align-items: center;
         gap: 2px;
-        background: #f1f5f9;
+        background: var(--palette-slate-100);
         height: 40px;
         min-height: 40px;
         max-height: 40px;
@@ -356,9 +356,9 @@
     }
 
     .timeframeSelect {
-        background: #ffffff;
+        background: var(--bg-surface-light);
         color: #16130e;
-        border: 1px solid #cbd5e1;
+        border: 1px solid var(--palette-slate-300);
         height: 40px;
         min-height: 40px;
         max-height: 40px;
@@ -371,15 +371,15 @@
         outline: none;
 
         option {
-            background: #ffffff;
-            color: #0f172a;
+            background: var(--bg-surface-light);
+            color: var(--text-on-light);
         }
     }
 
     .tfBtn {
         background: transparent;
         border: none;
-        color: #64748b;
+        color: var(--palette-slate-500);
         height: 34px;
         min-height: 34px;
         max-height: 34px;
@@ -394,20 +394,20 @@
         transition: background 0.15s, color 0.15s;
 
         &:hover {
-            color: #0f172a;
-            background: rgba(0, 0, 0, 0.05);
+            color: var(--text-on-light);
+            background: rgba(var(--palette-black-rgb), 0.05);
         }
 
         &.activeTf {
-            background: var(--color-primary);
-            color: #ffffff;
+            background: var(--brand-primary);
+            color: var(--text-on-dark);
         }
     }
 
     .chartTypeSelect {
-        background: #ffffff;
+        background: var(--bg-surface-light);
         color: #16130e;
-        border: 1px solid #cbd5e1;
+        border: 1px solid var(--palette-slate-300);
         height: 40px;
         min-height: 40px;
         max-height: 40px;
@@ -420,8 +420,8 @@
         outline: none;
 
         option {
-            background: #ffffff;
-            color: #0f172a;
+            background: var(--bg-surface-light);
+            color: var(--text-on-light);
         }
     }
 }

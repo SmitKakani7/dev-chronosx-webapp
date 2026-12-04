@@ -52,9 +52,9 @@ select:-webkit-autofill:focus,
 select:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 1000px #071a13 inset;
   box-shadow: 0 0 0 1000px #071a13 inset;
-  -webkit-text-fill-color: #ffffff;
-  color: #ffffff;
-  caret-color: var(--color-primary);
+  -webkit-text-fill-color: var(--text-on-dark);
+  color: var(--text-on-dark);
+  caret-color: var(--brand-primary);
   transition: background-color 9999999s ease-in-out 0s, color 9999999s ease-in-out 0s;
 }
 
@@ -83,10 +83,10 @@ html[data-theme='light'] input:autofill,
 html[data-theme='light'] input:autofill:hover,
 html[data-theme='light'] input:autofill:focus,
 html[data-theme='light'] input:autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px #f1f5f9 inset;
-  box-shadow: 0 0 0 1000px #f1f5f9 inset;
-  -webkit-text-fill-color: #0f172a;
-  color: #0f172a;
-  caret-color: #059669;
+  -webkit-box-shadow: 0 0 0 1000px var(--palette-slate-100) inset;
+  box-shadow: 0 0 0 1000px var(--palette-slate-100) inset;
+  -webkit-text-fill-color: var(--text-on-light);
+  color: var(--text-on-light);
+  caret-color: var(--palette-emerald-600);
   transition: background-color 9999999s ease-in-out 0s, color 9999999s ease-in-out 0s;
 }

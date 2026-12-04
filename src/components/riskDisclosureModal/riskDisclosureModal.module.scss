@@ -8,7 +8,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(var(--palette-black-rgb), 0.85);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     display: flex;
@@ -24,12 +24,12 @@
 
 .modalCard {
     background: #111315;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 16px;
     width: 100%;
     max-width: 600px;
     max-height: 90vh;
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    box-shadow: 0 24px 70px rgba(var(--palette-black-rgb), 0.9), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
     padding: 24px 26px 20px 26px;
     display: flex;
     flex-direction: column;
@@ -60,18 +60,18 @@
     align-items: center;
     gap: 12px;
     padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
 
     .headerIconWrap {
         width: 38px;
         height: 38px;
         border-radius: 8px;
-        background: rgba(24, 201, 139, 0.12);
-        border: 1px solid rgba(24, 201, 139, 0.25);
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--color-primary);
+        color: var(--brand-primary);
         flex-shrink: 0;
     }
 
@@ -84,7 +84,7 @@
             margin: 0;
             font-size: 17.5px;
             font-weight: 700;
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-family: "Euclid-Bold", sans-serif;
             letter-spacing: -0.2px;
         }
@@ -109,7 +109,7 @@
     margin-top: 16px;
     margin-bottom: 16px;
     scrollbar-width: thin;
-    scrollbar-color: rgba(24, 201, 139, 0.3) rgba(255, 255, 255, 0.02);
+    scrollbar-color: rgba(var(--palette-emerald-rgb), 0.3) rgba(var(--palette-white-rgb), 0.02);
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     pointer-events: auto;
@@ -127,16 +127,16 @@
     }
 
     &::-webkit-scrollbar-track {
-        background: rgba(255, 255, 255, 0.02);
+        background: rgba(var(--palette-white-rgb), 0.02);
         border-radius: 4px;
     }
 
     &::-webkit-scrollbar-thumb {
-        background: rgba(24, 201, 139, 0.3);
+        background: rgba(var(--palette-emerald-rgb), 0.3);
         border-radius: 4px;
 
         &:hover {
-            background: rgba(24, 201, 139, 0.55);
+            background: rgba(var(--palette-emerald-rgb), 0.55);
         }
     }
 
@@ -154,7 +154,7 @@
         gap: 6px;
 
         h3 {
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-size: 14px;
             font-weight: 700;
             margin: 0;
@@ -195,14 +195,14 @@
 /* Footer Action */
 .modalActions {
     padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--palette-white-rgb), 0.08);
     display: flex;
     justify-content: flex-end;
 
     .acceptBtn {
-        background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
+        background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
         border: none;
-        color: #040605;
+        color: var(--button-primary-text);
         padding: 11px 26px;
         border-radius: 8px;
         font-size: 13.5px;
@@ -210,12 +210,12 @@
         font-family: "Euclid-Bold", sans-serif;
         cursor: pointer;
         transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 4px 18px rgba(24, 201, 139, 0.35);
+        box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.35);
 
         &:hover:not(:disabled) {
-            background: linear-gradient(135deg, #2DE0A1 0%, var(--color-primary) 100%);
+            background: linear-gradient(135deg, #2DE0A1 0%, var(--brand-primary) 100%);
             transform: translateY(-1px);
-            box-shadow: 0 6px 24px rgba(24, 201, 139, 0.5);
+            box-shadow: 0 6px 24px rgba(var(--palette-emerald-rgb), 0.5);
         }
 
         &:active:not(:disabled) {
@@ -235,80 +235,80 @@
 :global(html[data-theme='light']),
 :global([data-theme='light']) {
     .modalBackdrop {
-        background: rgba(15, 23, 42, 0.65);
+        background: rgba(var(--palette-slate-900-rgb), 0.65);
     }
 
     .modalCard {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 24px 60px rgba(var(--palette-slate-900-rgb), 0.18);
 
         .modalHeader {
-            border-bottom-color: #E2E8F0;
+            border-bottom-color: var(--palette-slate-200);
 
             .headerIconWrap {
-                background: rgba(24, 201, 139, 0.12);
-                border-color: rgba(24, 201, 139, 0.3);
-                color: #059669;
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border-color: rgba(var(--palette-emerald-rgb), 0.3);
+                color: var(--palette-emerald-600);
             }
 
             .titleWrap {
                 h2 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
                 .headerSubtitle {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
             }
         }
 
         .disclosureContent {
-            scrollbar-color: rgba(5, 150, 105, 0.35) #F1F5F9;
+            scrollbar-color: rgba(var(--palette-emerald-600-rgb), 0.35) var(--palette-slate-100);
 
             &::-webkit-scrollbar-track {
-                background: #F1F5F9;
+                background: var(--palette-slate-100);
             }
 
             &::-webkit-scrollbar-thumb {
-                background: rgba(5, 150, 105, 0.35);
+                background: rgba(var(--palette-emerald-600-rgb), 0.35);
 
                 &:hover {
-                    background: rgba(5, 150, 105, 0.6);
+                    background: rgba(var(--palette-emerald-600-rgb), 0.6);
                 }
             }
 
             .introParagraph {
-                color: #334155;
+                color: var(--palette-slate-700);
             }
 
             .sectionBlock {
                 h3 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 p {
-                    color: #334155;
+                    color: var(--palette-slate-700);
                 }
 
                 .strongText {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 .bulletList li {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
             }
         }
 
         .modalActions {
-            border-top-color: #E2E8F0;
+            border-top-color: var(--palette-slate-200);
 
             .acceptBtn {
-                background: linear-gradient(135deg, #059669 0%, #047857 100%);
-                color: #FFFFFF;
+                background: linear-gradient(135deg, var(--palette-emerald-600) 0%, var(--palette-emerald-700) 100%);
+                color: var(--text-on-dark);
 
                 &:hover:not(:disabled) {
-                    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+                    background: linear-gradient(135deg, var(--palette-emerald-500) 0%, var(--palette-emerald-600) 100%);
                 }
             }
         }

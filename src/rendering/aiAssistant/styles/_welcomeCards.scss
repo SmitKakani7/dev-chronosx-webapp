@@ -1,49 +1,49 @@
 .aiAssistant {
     :global(.dark) & {
         .chartPaneContainer {
-            background: #000000;
-            border-color: rgba(255, 255, 255, 0.1);
+            background: var(--palette-black);
+            border-color: rgba(var(--palette-white-rgb), 0.1);
             box-shadow: none;
         }
 
         .chartHeaderControls {
-            background: #040605;
-            border-bottom-color: rgba(255, 255, 255, 0.08);
+            background: var(--bg-page-dark);
+            border-bottom-color: rgba(var(--palette-white-rgb), 0.08);
         }
 
         .symbolSelectorBtn {
             background: #2a2e39;
             color: #d1d4dc;
-            border-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(var(--palette-white-rgb), 0.1);
 
             &:hover {
                 background: #363c4e;
-                color: #ffffff;
+                color: var(--text-on-dark);
             }
         }
 
         .dropdownMenuFloating {
-            background: #040605;
-            border-color: rgba(255, 255, 255, 0.18);
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
+            background: var(--bg-page-dark);
+            border-color: rgba(var(--palette-white-rgb), 0.18);
+            box-shadow: 0 12px 36px rgba(var(--palette-black-rgb), 0.85);
         }
 
         .dropdownMenuItem {
-            color: #e2e8f0;
+            color: var(--palette-slate-200);
 
             &:hover {
-                background: rgba(24, 201, 139, 0.15);
-                color: var(--color-primary);
+                background: rgba(var(--palette-emerald-rgb), 0.15);
+                color: var(--brand-primary);
             }
 
             &.activeItem {
-                background: rgba(24, 201, 139, 0.2);
-                color: var(--color-primary);
+                background: rgba(var(--palette-emerald-rgb), 0.2);
+                color: var(--brand-primary);
             }
         }
 
         .timeframeBar {
-            background: #000000;
+            background: var(--palette-black);
         }
 
         .tfBtn {
@@ -51,12 +51,12 @@
 
             &:hover {
                 color: #d1d4dc;
-                background: rgba(255, 255, 255, 0.05);
+                background: rgba(var(--palette-white-rgb), 0.05);
             }
 
             &.activeTf {
-                background: var(--color-primary);
-                color: #ffffff;
+                background: var(--brand-primary);
+                color: var(--text-on-dark);
             }
         }
 
@@ -64,48 +64,48 @@
         .timeframeSelect {
             background: #2a2e39;
             color: #d1d4dc;
-            border-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(var(--palette-white-rgb), 0.1);
 
             option {
                 background: #1e222d;
-                color: #ffffff;
+                color: var(--text-on-dark);
             }
         }
 
         .iconControlBtn {
-            background: #040605;
+            background: var(--bg-page-dark);
             color: #f3f4f6;
-            border-color: rgba(255, 255, 255, 0.4);
+            border-color: rgba(var(--palette-white-rgb), 0.4);
 
             &:hover,
             &.activeControl {
                 background: #363c4e;
-                color: #fff;
+                color: var(--text-on-dark);
             }
         }
 
         .settingsModalOverlay {
-            background: rgba(0, 0, 0, 0.65);
+            background: rgba(var(--palette-black-rgb), 0.65);
         }
 
         .settingsModalCard {
             background: #0c0e12;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+            box-shadow: 0 16px 40px rgba(var(--palette-black-rgb), 0.8);
         }
 
         .settingsHeader {
-            border-bottom-color: rgba(255, 255, 255, 0.08);
+            border-bottom-color: rgba(var(--palette-white-rgb), 0.08);
 
             h3 {
-                color: #ffffff;
+                color: var(--text-on-dark);
             }
 
             .closeBtn {
                 color: #787b86;
 
                 &:hover {
-                    color: #ffffff;
+                    color: var(--text-on-dark);
                 }
             }
         }
@@ -121,60 +121,60 @@
 
             input[type="color"] {
                 &::-webkit-color-swatch {
-                    border-color: rgba(255, 255, 255, 0.2);
+                    border-color: rgba(var(--palette-white-rgb), 0.2);
                 }
             }
         }
 
         .presetColorRow {
             button {
-                border-color: rgba(255, 255, 255, 0.15);
-                color: #ffffff;
+                border-color: rgba(var(--palette-white-rgb), 0.15);
+                color: var(--text-on-dark);
             }
         }
 
         .toggleBtn {
             background: #2a2e39;
-            border-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(var(--palette-white-rgb), 0.1);
             color: #787b86;
 
             &.activeToggle {
-                background: var(--color-primary);
-                color: #ffffff;
-                border-color: var(--color-primary);
+                background: var(--brand-primary);
+                color: var(--text-on-dark);
+                border-color: var(--brand-primary);
             }
         }
 
         .settingsFooter {
-            border-top-color: rgba(255, 255, 255, 0.08);
+            border-top-color: rgba(var(--palette-white-rgb), 0.08);
         }
 
         .resetBtn {
-            background: rgba(255, 255, 255, 0.06);
-            color: #94a3b8;
-            border-color: rgba(255, 255, 255, 0.12);
+            background: rgba(var(--palette-white-rgb), 0.06);
+            color: var(--palette-slate-400);
+            border-color: rgba(var(--palette-white-rgb), 0.12);
 
             &:hover {
-                background: rgba(255, 255, 255, 0.12);
-                color: #ffffff;
-                border-color: rgba(255, 255, 255, 0.25);
+                background: rgba(var(--palette-white-rgb), 0.12);
+                color: var(--text-on-dark);
+                border-color: rgba(var(--palette-white-rgb), 0.25);
             }
         }
 
         .doneBtn {
-            background: var(--color-primary);
+            background: var(--brand-primary);
 
             &:hover {
-                background: #10B981;
+                background: var(--palette-emerald-500);
             }
         }
 
         .livePriceOverlay {
             background: rgba(30, 34, 45, 0.85);
-            border-color: rgba(255, 255, 255, 0.08);
+            border-color: rgba(var(--palette-white-rgb), 0.08);
 
             .liveSymbol {
-                color: #ffffff;
+                color: var(--text-on-dark);
             }
 
             .livePrice {
@@ -195,17 +195,17 @@
                     background: #252529;
 
                     svg {
-                        color: var(--color-primary);
+                        color: var(--brand-primary);
                     }
                 }
 
                 .headerInfo {
                     h3 {
-                        color: #ffffff;
+                        color: var(--text-on-dark);
                     }
 
                     span {
-                        color: rgba(255, 255, 255, 0.5);
+                        color: rgba(var(--palette-white-rgb), 0.5);
                     }
                 }
 
@@ -214,7 +214,7 @@
 
             .chatBody {
                 &::-webkit-scrollbar-thumb {
-                    background: rgba(24, 201, 139, 0.3);
+                    background: rgba(var(--palette-emerald-rgb), 0.3);
                 }
 
                 .welcomeContainer {
@@ -239,8 +239,8 @@
 
                     .welcomeHeroBadge {
                         background: rgba(14, 26, 48, 0.85);
-                        border: 1px solid rgba(24, 201, 139, 0.25);
-                        box-shadow: 0 0 14px rgba(24, 201, 139, 0.06);
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                        box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.06);
                         padding: 5px 14px;
                         border-radius: 9999px;
                         display: inline-flex;
@@ -258,7 +258,7 @@
                         }
 
                         span {
-                            color: var(--color-primary);
+                            color: var(--brand-primary);
                             background: none;
                             -webkit-text-fill-color: initial;
                         }
@@ -267,7 +267,7 @@
                     .welcomeTitle {
                         font-size: 29px;
                         font-weight: 800;
-                        color: #ffffff;
+                        color: var(--text-on-dark);
                         margin: 0 0 10px;
                         letter-spacing: -0.4px;
                         line-height: 1.25;
@@ -277,10 +277,10 @@
                         :global(html.light) &,
                         :global([data-theme='light']) &,
                         :global(.isLight) & {
-                            color: #0F172A;
+                            color: var(--text-on-light);
 
                             .titleGradient {
-                                color: #059669;
+                                color: var(--palette-emerald-600);
                             }
                         }
 
@@ -290,7 +290,7 @@
                         }
 
                         .titleGradient {
-                            color: var(--color-primary);
+                            color: var(--brand-primary);
                             background: none;
                             -webkit-text-fill-color: initial;
                             filter: none;
@@ -299,7 +299,7 @@
 
                     .welcomeSubtitle {
                         font-size: 13px;
-                        color: rgba(255, 255, 255, 0.65);
+                        color: rgba(var(--palette-white-rgb), 0.65);
                         margin: 0 0 20px;
                         line-height: 1.4;
 
@@ -307,7 +307,7 @@
                         :global(html.light) &,
                         :global([data-theme='light']) &,
                         :global(.isLight) & {
-                            color: #64748B;
+                            color: var(--palette-slate-500);
                         }
 
                         @include respond-to('tab') {
@@ -355,13 +355,13 @@
                             gap: 14px;
                             width: 100%;
                             background: linear-gradient(145deg, rgba(16, 18, 24, 0.92) 0%, rgba(8, 9, 12, 0.98) 100%);
-                            border: 1px solid rgba(24, 201, 139, 0.28);
+                            border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
                             border-radius: 6px;
                             padding: 12px 16px;
                             cursor: pointer;
                             text-align: left;
                             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-                            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+                            box-shadow: 0 6px 20px rgba(var(--palette-black-rgb), 0.45), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.05);
                             position: relative;
                             overflow: hidden;
 
@@ -373,10 +373,10 @@
                                 padding: clamp(14px, 1.8vw, 22px) clamp(12px, 1.6vw, 20px);
                                 border-radius: 16px;
                                 background: rgba(18, 22, 28, 0.30);
-                                border: 1px solid rgba(255, 255, 255, 0.07);
+                                border: 1px solid rgba(var(--palette-white-rgb), 0.07);
                                 backdrop-filter: blur(16px);
                                 -webkit-backdrop-filter: blur(16px);
-                                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+                                box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.25);
                                 min-height: clamp(130px, 14vw, 155px);
                                 text-align: left;
                                 opacity: 1;
@@ -387,29 +387,29 @@
                             :global(html.light) &,
                             :global([data-theme='light']) &,
                             :global(.isLight) & {
-                                background: #FFFFFF;
-                                border: 1px solid #E2E8F0;
-                                box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+                                background: var(--bg-surface-light);
+                                border: 1px solid var(--palette-slate-200);
+                                box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.04);
 
                                 &:hover {
-                                    background: #F0FDF4;
-                                    border-color: #10B981;
-                                    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12);
+                                    background: var(--palette-emerald-100);
+                                    border-color: var(--palette-emerald-500);
+                                    box-shadow: 0 8px 24px rgba(var(--palette-emerald-500-rgb), 0.12);
                                     transform: translateY(-2px);
                                 }
 
                                 .cardMainTitle {
-                                    color: #0F172A;
+                                    color: var(--text-on-light);
                                 }
 
                                 .cardSubTitle {
-                                    color: #64748B;
+                                    color: var(--palette-slate-500);
                                 }
 
                                 .cardArrow {
-                                    background: #ECFDF5;
+                                    background: var(--palette-emerald-50);
                                     border-color: #A7F3D0;
-                                    color: #059669;
+                                    color: var(--palette-emerald-600);
                                 }
                             }
 
@@ -425,7 +425,7 @@
                                 left: -100%;
                                 width: 50%;
                                 height: 100%;
-                                background: linear-gradient(90deg, transparent, rgba(24, 201, 139, 0.1), transparent);
+                                background: linear-gradient(90deg, transparent, rgba(var(--palette-emerald-rgb), 0.1), transparent);
                                 transform: skewX(-25deg);
                                 transition: left 0.75s ease;
                                 pointer-events: none;
@@ -441,7 +441,7 @@
                                 flex-shrink: 0;
                                 background: transparent;
                                 border: none;
-                                color: var(--color-primary);
+                                color: var(--brand-primary);
                                 transition: all 0.25s ease;
 
                                 @include respond-to('tab') {
@@ -450,7 +450,7 @@
                                 }
 
                                 svg {
-                                    color: var(--color-primary);
+                                    color: var(--brand-primary);
                                     transition: all 0.25s ease;
 
                                     @include respond-to('tab') {
@@ -474,7 +474,7 @@
                                 .cardMainTitle {
                                     font-size: 14px;
                                     font-weight: 700;
-                                    color: #ffffff;
+                                    color: var(--text-on-dark);
                                     line-height: 1.25;
                                     letter-spacing: 0.15px;
                                     transition: all 0.2s ease;
@@ -487,7 +487,7 @@
 
                                 .cardSubTitle {
                                     font-size: 11px;
-                                    color: rgba(255, 255, 255, 0.65);
+                                    color: rgba(var(--palette-white-rgb), 0.65);
                                     line-height: 1.35;
                                     transition: color 0.2s ease;
 
@@ -505,9 +505,9 @@
                                 display: flex;
                                 align-items: center;
                                 justify-content: center;
-                                background: rgba(24, 201, 139, 0.06);
-                                border: 1px solid rgba(24, 201, 139, 0.2);
-                                color: rgba(24, 201, 139, 0.7);
+                                background: rgba(var(--palette-emerald-rgb), 0.06);
+                                border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+                                color: rgba(var(--palette-emerald-rgb), 0.7);
                                 flex-shrink: 0;
                                 transition: all 0.2s ease;
 
@@ -524,8 +524,8 @@
 
                             :global(html.dark) &:hover {
                                 background: linear-gradient(145deg, rgba(24, 26, 36, 0.95) 0%, rgba(14, 15, 22, 0.98) 100%);
-                                border-color: rgba(24, 201, 139, 0.7);
-                                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(24, 201, 139, 0.18), inset 0 1px 1px rgba(24, 201, 139, 0.2);
+                                border-color: rgba(var(--palette-emerald-rgb), 0.7);
+                                box-shadow: 0 8px 30px rgba(var(--palette-black-rgb), 0.6), 0 0 24px rgba(var(--palette-emerald-rgb), 0.18), inset 0 1px 1px rgba(var(--palette-emerald-rgb), 0.2);
                                 transform: translateY(-2.5px);
 
                                 &::after {
@@ -533,33 +533,33 @@
                                 }
 
                                 .cardIconWrapper {
-                                    background: linear-gradient(145deg, rgba(24, 201, 139, 0.25) 0%, rgba(24, 201, 139, 0.15) 100%);
-                                    border-color: var(--color-primary);
-                                    box-shadow: 0 0 20px rgba(24, 201, 139, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3);
-                                    color: #6EE7B7;
+                                    background: linear-gradient(145deg, rgba(var(--palette-emerald-rgb), 0.25) 0%, rgba(var(--palette-emerald-rgb), 0.15) 100%);
+                                    border-color: var(--brand-primary);
+                                    box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.4), inset 0 1px 2px rgba(var(--palette-white-rgb), 0.3);
+                                    color: var(--palette-emerald-mint);
                                     transform: scale(1.06);
 
                                     svg {
-                                        color: #6EE7B7;
-                                        filter: drop-shadow(0 0 8px rgba(24, 201, 139, 0.8));
+                                        color: var(--palette-emerald-mint);
+                                        filter: drop-shadow(0 0 8px rgba(var(--palette-emerald-rgb), 0.8));
                                         transform: scale(1.05);
                                     }
                                 }
 
                                 .cardMainTitle {
-                                    color: #6EE7B7;
-                                    text-shadow: 0 0 12px rgba(24, 201, 139, 0.3);
+                                    color: var(--palette-emerald-mint);
+                                    text-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.3);
                                 }
 
                                 .cardSubTitle {
-                                    color: rgba(255, 255, 255, 0.85);
+                                    color: rgba(var(--palette-white-rgb), 0.85);
                                 }
 
                                 .cardArrow {
-                                    background: rgba(24, 201, 139, 0.2);
-                                    border-color: var(--color-primary);
-                                    color: #6EE7B7;
-                                    box-shadow: 0 0 10px rgba(24, 201, 139, 0.3);
+                                    background: rgba(var(--palette-emerald-rgb), 0.2);
+                                    border-color: var(--brand-primary);
+                                    color: var(--palette-emerald-mint);
+                                    box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.3);
                                     transform: translateX(3px);
                                 }
                             }
@@ -571,21 +571,21 @@
 
         .messageRow {
             .pairBadge {
-                background: rgba(24, 201, 139, 0.15);
-                color: var(--color-primary);
-                border: 1px solid rgba(24, 201, 139, 0.3);
+                background: rgba(var(--palette-emerald-rgb), 0.15);
+                color: var(--brand-primary);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
             }
 
             .assistantMessage {
-                background: #000000;
-                color: #f1f5f9;
-                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+                background: var(--palette-black);
+                color: var(--palette-slate-100);
+                box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.5);
                 border-radius: 14px 14px 14px 2px;
                 padding: 12px 18px;
 
                 p,
                 li {
-                    color: #f1f5f9;
+                    color: var(--palette-slate-100);
                 }
             }
         }
@@ -595,10 +595,10 @@
             width: auto;
 
             .userMessage {
-                background: linear-gradient(135deg, rgba(24, 201, 139, 0.16) 0%, rgba(24, 201, 139, 0.08) 100%);
-                border: 1px solid rgba(24, 201, 139, 0.38);
-                color: #FFFFFF;
-                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(24, 201, 139, 0.15);
+                background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(var(--palette-emerald-rgb), 0.08) 100%);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.38);
+                color: var(--text-on-dark);
+                box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.5), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.15);
                 width: max-content;
                 max-width: 100%;
                 white-space: pre-wrap;
@@ -609,12 +609,12 @@
 
         .blogViewContainer {
             .blogTitle {
-                color: #ffffff;
+                color: var(--text-on-dark);
             }
 
             .blogTypeBadge {
-                background: rgba(24, 201, 139, 0.15);
-                color: var(--color-primary);
+                background: rgba(var(--palette-emerald-rgb), 0.15);
+                color: var(--brand-primary);
             }
 
             .blogContent {
@@ -627,12 +627,12 @@
 
                 .blogLoadingState {
                     .spinner {
-                        border-color: rgba(24, 201, 139, 0.1);
-                        border-top-color: var(--color-primary);
+                        border-color: rgba(var(--palette-emerald-rgb), 0.1);
+                        border-top-color: var(--brand-primary);
                     }
 
                     p {
-                        color: rgba(255, 255, 255, 0.5);
+                        color: rgba(var(--palette-white-rgb), 0.5);
                     }
                 }
             }

@@ -36,16 +36,16 @@
     padding: 24px;
     border-radius: 18px;
     background: rgba(14, 12, 8, 0.85);
-    border: 1px solid rgba(24, 201, 139, 0.16);
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(24, 201, 139, 0.02);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.16);
+    box-shadow: 0 6px 25px rgba(var(--palette-black-rgb), 0.5), inset 0 0 15px rgba(var(--palette-emerald-rgb), 0.02);
     backdrop-filter: blur(16px);
     cursor: pointer;
     position: relative;
     transition: all 0.3s cubic-bezier(0.2, 0, 0.38, 0.9);
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.5);
-        box-shadow: 0 12px 35px rgba(24, 201, 139, 0.15);
+        border-color: rgba(var(--palette-emerald-rgb), 0.5);
+        box-shadow: 0 12px 35px rgba(var(--palette-emerald-rgb), 0.15);
     }
 
     @include respond-to('sm') {
@@ -54,9 +54,9 @@
 }
 
 .promptCardActive {
-    border-color: var(--color-primary);
+    border-color: var(--brand-primary);
     background: rgba(22, 18, 12, 0.95);
-    box-shadow: 0 8px 30px rgba(24, 201, 139, 0.25), inset 0 0 20px rgba(24, 201, 139, 0.08);
+    box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.25), inset 0 0 20px rgba(var(--palette-emerald-rgb), 0.08);
 }
 
 .promptCardTop {
@@ -70,19 +70,19 @@
     width: 42px;
     height: 42px;
     border-radius: 10px;
-    background: rgba(24, 201, 139, 0.12);
-    border: 1px solid rgba(24, 201, 139, 0.25);
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-primary);
+    color: var(--brand-primary);
 }
 
 .promptBadge {
     padding: 3px 8px;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(var(--palette-white-rgb), 0.06);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
     font-size: 10px;
     font-weight: 700;
     color: #D1D5DB;
@@ -92,7 +92,7 @@
 .promptCategory {
     font-size: 16px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin-bottom: 10px;
 }
 
@@ -110,8 +110,8 @@
     align-items: center;
     justify-content: space-between;
     padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
-    color: var(--color-primary);
+    border-top: 1px solid rgba(var(--palette-white-rgb), 0.07);
+    color: var(--brand-primary);
     font-size: 12px;
     font-weight: 700;
 }
@@ -144,12 +144,12 @@
     padding: 10px 20px;
     border-radius: 9999px;
     background: rgba(18, 15, 10, 0.85);
-    border: 1px solid rgba(24, 201, 139, 0.28);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
     color: #D1D5DB;
     cursor: pointer;
     font-family: inherit;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 14px rgba(var(--palette-black-rgb), 0.3);
 
     @include respond-to('sm') {
         padding: 8px 14px;
@@ -157,17 +157,17 @@
     }
 
     &:hover {
-        background: rgba(24, 201, 139, 0.12);
-        border-color: rgba(24, 201, 139, 0.55);
-        color: var(--color-primary);
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border-color: rgba(var(--palette-emerald-rgb), 0.55);
+        color: var(--brand-primary);
         transform: translateY(-2px);
     }
 
     &.presetActive {
-        background: rgba(24, 201, 139, 0.18);
-        border-color: var(--color-primary);
-        color: var(--color-primary);
-        box-shadow: 0 0 16px rgba(24, 201, 139, 0.35), 0 4px 12px rgba(0, 0, 0, 0.4);
+        background: rgba(var(--palette-emerald-rgb), 0.18);
+        border-color: var(--brand-primary);
+        color: var(--brand-primary);
+        box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.35), 0 4px 12px rgba(var(--palette-black-rgb), 0.4);
     }
 
     .presetIcon {
@@ -198,24 +198,24 @@
     :global(html.light) &,
     :global(html[data-theme="light"]) &,
     :global([data-theme="light"]) & {
-        background: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        color: #334155;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-300);
+        color: var(--palette-slate-700);
+        box-shadow: 0 1px 4px rgba(var(--palette-black-rgb), 0.05);
 
         &:hover {
-            background: #F0FDF4;
-            border-color: #059669;
-            color: #047857;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
+            background: var(--palette-emerald-100);
+            border-color: var(--palette-emerald-600);
+            color: var(--palette-emerald-700);
+            box-shadow: 0 4px 14px rgba(var(--palette-emerald-500-rgb), 0.12);
         }
 
         &.presetActive {
-            background: #ECFDF5;
-            border-color: #059669;
-            color: #047857;
-            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.2);
+            background: var(--palette-emerald-50);
+            border-color: var(--palette-emerald-600);
+            color: var(--palette-emerald-700);
+            box-shadow: 0 2px 10px rgba(var(--palette-emerald-500-rgb), 0.2);
             font-weight: 800;
         }
     }
-}
+}

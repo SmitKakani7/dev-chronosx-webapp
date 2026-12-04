@@ -6,9 +6,9 @@
 .isDark .pdfExporting,
 .dark .pdfExporting,
 .aiAssistant .pdfExporting {
-    background: #FFFFFF;
-    background-color: #FFFFFF;
-    color: #0F172A;
+    background: var(--bg-surface-light);
+    background-color: var(--bg-surface-light);
+    color: var(--text-on-light);
     padding: 24px;
     border: none;
 
@@ -31,7 +31,7 @@
 
     h1, h2, h3, h4, h5, h6,
     .mdH2, .mdH3 {
-        color: #0F172A;
+        color: var(--text-on-light);
         margin-top: 18px;
         margin-bottom: 8px;
         font-weight: 700;
@@ -43,25 +43,25 @@
         background: transparent;
     }
 
-    h1 { font-size: 20px; color: #047857; border-bottom: 2px solid #047857; padding-bottom: 6px; }
-    h2 { font-size: 16px; color: #0F172A; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px; }
-    h3 { font-size: 14px; color: #0F172A; }
+    h1 { font-size: 20px; color: var(--palette-emerald-700); border-bottom: 2px solid var(--palette-emerald-700); padding-bottom: 6px; }
+    h2 { font-size: 16px; color: var(--text-on-light); border-bottom: 1px solid var(--palette-slate-200); padding-bottom: 4px; }
+    h3 { font-size: 14px; color: var(--text-on-light); }
 
     p, li, span, div, label, .mdPara {
-        color: #1E293B;
+        color: var(--palette-slate-800);
         font-size: 13px;
         line-height: 1.6;
         background: transparent;
     }
 
     strong, b {
-        color: #0F172A;
+        color: var(--text-on-light);
         font-weight: 700;
         background: transparent;
     }
 
     em, i {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .inlineReportContainer,
@@ -74,25 +74,25 @@
     .visionOverviewCard,
     .chatMarkdown,
     .reportMarkdown {
-        background: #FFFFFF;
-        background-color: #FFFFFF;
-        color: #0F172A;
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
+        color: var(--text-on-light);
         border: none;
         box-shadow: none;
     }
 
     .analysisCenterCard {
-        background: #FFFFFF;
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
         border-radius: 8px;
         padding: 16px;
         margin-bottom: 16px;
     }
 
     .analysisCenterHeader {
-        background: #F8FAFC;
-        border-bottom: 1px solid #E2E8F0;
+        background: var(--palette-slate-50);
+        border-bottom: 1px solid var(--palette-slate-200);
         padding: 8px 12px;
         margin-bottom: 14px;
         border-radius: 6px 6px 0 0;
@@ -101,34 +101,34 @@
         gap: 8px;
 
         .analysisCenterTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
             font-size: 16px;
             font-weight: 700;
         }
 
         .analysisCenterIcon {
             background: rgba(4, 120, 87, 0.1);
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
     }
 
     .chatMarkdown,
     .reportMarkdown {
         background: transparent;
-        color: #1E293B;
+        color: var(--palette-slate-800);
 
         p, li, span, div {
-            color: #1E293B;
+            color: var(--palette-slate-800);
             background: transparent;
         }
 
         h1, h2, h3, h4, h5, h6 {
-            color: #0F172A;
+            color: var(--text-on-light);
             background: transparent;
         }
 
         strong, b {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 
@@ -146,9 +146,9 @@
         break-inside: avoid;
         page-break-after: auto;
         break-after: auto;
-        background: #F8FAFC;
-        background-color: #F8FAFC;
-        border: 1px solid #E2E8F0;
+        background: var(--palette-slate-50);
+        background-color: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
         border-radius: 8px;
         padding: 16px;
         margin: 24px 0;
@@ -180,15 +180,15 @@
         }
 
         :global(.apexcharts-text) {
-            fill: #334155;
+            fill: var(--palette-slate-700);
         }
         :global(.apexcharts-gridline) {
-            stroke: #E2E8F0;
+            stroke: var(--palette-slate-200);
         }
     }
 
     .inlineWidgetTitle {
-        color: #047857;
+        color: var(--palette-emerald-700);
         font-weight: 700;
         font-size: 14px;
         background: transparent;
@@ -206,10 +206,10 @@
 
     // High contrast crisp table styling
     .mdTableWrapper, table {
-        border: 1px solid #CBD5E1;
+        border: 1px solid var(--palette-slate-300);
         border-collapse: collapse;
-        background: #FFFFFF;
-        background-color: #FFFFFF;
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
@@ -222,10 +222,10 @@
         }
 
         th {
-            background: #F1F5F9;
-            background-color: #F1F5F9;
-            color: #0F172A;
-            border: 1px solid #CBD5E1;
+            background: var(--palette-slate-100);
+            background-color: var(--palette-slate-100);
+            color: var(--text-on-light);
+            border: 1px solid var(--palette-slate-300);
             font-weight: 700;
             font-size: 12px;
             padding: 8px 10px;
@@ -233,10 +233,10 @@
         }
 
         td {
-            color: #1E293B;
-            background: #FFFFFF;
-            background-color: #FFFFFF;
-            border: 1px solid #E2E8F0;
+            color: var(--palette-slate-800);
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
+            border: 1px solid var(--palette-slate-200);
             font-size: 12px;
             padding: 7px 10px;
         }
@@ -247,8 +247,8 @@
         }
 
         tr:nth-child(even) td {
-            background: #F8FAFC;
-            background-color: #F8FAFC;
+            background: var(--palette-slate-50);
+            background-color: var(--palette-slate-50);
         }
     }
 
@@ -286,9 +286,9 @@
     }
 
     figure {
-        background: #F8FAFC;
-        background-color: #F8FAFC;
-        border: 1px solid #E2E8F0;
+        background: var(--palette-slate-50);
+        background-color: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
         border-radius: 8px;
         padding: 12px;
         margin: 16px 0;
@@ -305,7 +305,7 @@
         }
 
         figcaption {
-            color: #64748B;
+            color: var(--palette-slate-500);
             font-size: 11.5px;
             text-align: center;
             margin-top: 8px;
@@ -330,12 +330,12 @@
     }
 
     blockquote {
-        border-left: 3px solid #047857;
-        background: #F1F5F9;
-        background-color: #F1F5F9;
+        border-left: 3px solid var(--palette-emerald-700);
+        background: var(--palette-slate-100);
+        background-color: var(--palette-slate-100);
         padding: 8px 12px;
         margin: 12px 0;
-        color: #334155;
+        color: var(--palette-slate-700);
     }
 
     .reportPage {

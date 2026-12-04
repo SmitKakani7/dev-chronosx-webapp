@@ -12,9 +12,9 @@
 .skeletonPulse {
     background: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.03) 0%,
-        rgba(24, 201, 139, 0.09) 50%,
-        rgba(255, 255, 255, 0.03) 100%
+        rgba(var(--palette-white-rgb), 0.03) 0%,
+        rgba(var(--palette-emerald-rgb), 0.09) 50%,
+        rgba(var(--palette-white-rgb), 0.03) 100%
     );
     background-size: 200% 100%;
     animation: skeletonShimmer 1.8s ease-in-out infinite;
@@ -23,9 +23,9 @@
     [data-theme='light'] & {
         background: linear-gradient(
             90deg,
-            rgba(0, 0, 0, 0.04) 0%,
-            rgba(16, 185, 129, 0.12) 50%,
-            rgba(0, 0, 0, 0.04) 100%
+            rgba(var(--palette-black-rgb), 0.04) 0%,
+            rgba(var(--palette-emerald-500-rgb), 0.12) 50%,
+            rgba(var(--palette-black-rgb), 0.04) 100%
         );
         background-size: 200% 100%;
     }
@@ -45,9 +45,9 @@
 /* Skeleton Header */
 .skeletonHeader {
     background:
-        radial-gradient(ellipse 40% 70% at 100% 0%, rgba(24, 201, 139, 0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 70% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.15) 0%, transparent 70%),
         #121514;
-    border: 1px solid rgba(24, 201, 139, 0.2);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     border-radius: 8px;
     padding: 16px 20px;
     display: flex;
@@ -56,8 +56,8 @@
     gap: 16px;
 
     [data-theme='light'] & {
-        background: #FFFFFF;
-        border-color: rgba(0, 0, 0, 0.08);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-black-rgb), 0.08);
     }
 }
 
@@ -108,9 +108,9 @@
 /* Left Nav Skeleton */
 .skeletonNavCard {
     background:
-        radial-gradient(ellipse 40% 70% at 100% 0%, rgba(24, 201, 139, 0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 70% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.15) 0%, transparent 70%),
         #121514;
-    border: 1px solid rgba(24, 201, 139, 0.2);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     border-radius: 8px;
     padding: 14px;
     display: flex;
@@ -118,8 +118,8 @@
     gap: 8px;
 
     [data-theme='light'] & {
-        background: #FFFFFF;
-        border-color: rgba(0, 0, 0, 0.08);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-black-rgb), 0.08);
     }
 }
 
@@ -139,9 +139,9 @@
 
 .skeletonCard {
     background:
-        radial-gradient(ellipse 40% 70% at 100% 0%, rgba(24, 201, 139, 0.18) 0%, transparent 75%),
+        radial-gradient(ellipse 40% 70% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.18) 0%, transparent 75%),
         #121514;
-    border: 1px solid rgba(24, 201, 139, 0.22);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 8px;
     padding: 22px 24px;
     display: flex;
@@ -149,8 +149,8 @@
     gap: 16px;
 
     [data-theme='light'] & {
-        background: #FFFFFF;
-        border-color: rgba(0, 0, 0, 0.08);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-black-rgb), 0.08);
     }
 }
 
@@ -159,7 +159,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    border-bottom: 1px solid rgba(24, 201, 139, 0.12);
+    border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.12);
     padding-bottom: 14px;
 }
 
@@ -231,9 +231,9 @@
 
 .skeletonRightCard {
     background:
-        radial-gradient(ellipse 40% 70% at 100% 0%, rgba(24, 201, 139, 0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 70% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.15) 0%, transparent 70%),
         #121514;
-    border: 1px solid rgba(24, 201, 139, 0.2);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     border-radius: 8px;
     padding: 18px 20px;
     display: flex;
@@ -241,7 +241,7 @@
     gap: 14px;
 
     [data-theme='light'] & {
-        background: #FFFFFF;
-        border-color: rgba(0, 0, 0, 0.08);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-black-rgb), 0.08);
     }
 }

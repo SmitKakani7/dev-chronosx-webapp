@@ -44,7 +44,7 @@
     height: 94px;
     border-radius: 12px;
     perspective: 600px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.4);
 
     @media (max-width: 640px) {
         height: 72px;
@@ -75,7 +75,7 @@
         font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', monospace;
         font-size: 2.85rem;
         font-weight: 800;
-        color: #ffffff;
+        color: var(--text-on-dark);
         letter-spacing: -0.02em;
 
         @media (max-width: 640px) {
@@ -89,7 +89,7 @@
     top: 0;
     background: linear-gradient(180deg, #1d2735 0%, #141c26 100%);
     border-radius: 12px 12px 0 0;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
     border-bottom: none;
 
     .digit {
@@ -102,7 +102,7 @@
     top: 50%;
     background: linear-gradient(180deg, #111720 0%, #0b1017 100%);
     border-radius: 0 0 12px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-top: none;
 
     .digit {
@@ -115,7 +115,7 @@
     top: 0;
     background: linear-gradient(180deg, #1d2735 0%, #141c26 100%);
     border-radius: 12px 12px 0 0;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
     border-bottom: none;
     transform-origin: bottom center;
     animation: fallTopHalf 0.28s ease-in forwards;
@@ -130,7 +130,7 @@
     top: 50%;
     background: linear-gradient(180deg, #111720 0%, #0b1017 100%);
     border-radius: 0 0 12px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-top: none;
     transform-origin: top center;
     animation: fallBottomHalf 0.28s ease-out 0.26s forwards;
@@ -171,8 +171,8 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: rgba(0, 0, 0, 0.75);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07);
+    background: rgba(var(--palette-black-rgb), 0.75);
+    box-shadow: 0 1px 0 rgba(var(--palette-white-rgb), 0.07);
     z-index: 10;
     pointer-events: none;
 }
@@ -187,7 +187,7 @@
     background: #0c100e;
     transform: translateY(-50%);
     z-index: 12;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
     pointer-events: none;
 }
 
@@ -205,11 +205,11 @@
 
 /* Vivid Seconds Accent */
 .secondsCard {
-    border: 1px solid rgba(24, 201, 139, 0.35);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
 
     .digit {
-        color: var(--color-primary);
-        text-shadow: 0 0 16px rgba(24, 201, 139, 0.4);
+        color: var(--brand-primary);
+        text-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.4);
     }
 }
 
@@ -217,7 +217,7 @@
 .unitLabel {
     font-size: 0.72rem;
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--palette-white-rgb), 0.5);
     letter-spacing: 0.08em;
     text-transform: uppercase;
 
@@ -230,7 +230,7 @@
 .colonSeparator {
     font-size: 1.8rem;
     font-weight: 800;
-    color: var(--color-primary);
+    color: var(--brand-primary);
     opacity: 0.75;
     margin-bottom: 24px;
     animation: colonBlink 1s infinite;
@@ -257,22 +257,22 @@
 .progressBarTrack {
     flex: 1;
     height: 5px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(var(--palette-white-rgb), 0.08);
     border-radius: 999px;
     overflow: hidden;
 }
 
 .progressBarFill {
     height: 100%;
-    background: linear-gradient(90deg, var(--color-primary) 0%, #10b981 100%);
+    background: linear-gradient(90deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
     border-radius: 999px;
-    box-shadow: 0 0 10px rgba(24, 201, 139, 0.45);
+    box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.45);
     transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .progressMeta {
     font-size: 0.76rem;
-    color: var(--color-primary);
+    color: var(--brand-primary);
     font-weight: 600;
     white-space: nowrap;
 }
@@ -283,62 +283,62 @@
 :global(html.light) .clockWrapper,
 :global([data-theme='light']) .clockWrapper {
     .flipCard {
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+        box-shadow: 0 6px 18px rgba(var(--palette-slate-900-rgb), 0.1);
     }
 
     .upperCard,
     .fallingTopLeaf {
-        background: linear-gradient(180deg, #F8FAFC 0%, #EDF2F7 100%);
-        border-color: rgba(15, 23, 42, 0.12);
+        background: linear-gradient(180deg, var(--palette-slate-50) 0%, #EDF2F7 100%);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.12);
 
         .digit {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 
     .lowerCard,
     .fallingBottomLeaf {
-        background: linear-gradient(180deg, #EDF2F7 0%, #E2E8F0 100%);
-        border-color: rgba(15, 23, 42, 0.1);
+        background: linear-gradient(180deg, #EDF2F7 0%, var(--palette-slate-200) 100%);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.1);
 
         .digit {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 
     .splitLine {
-        background: rgba(15, 23, 42, 0.14);
-        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+        background: rgba(var(--palette-slate-900-rgb), 0.14);
+        box-shadow: 0 1px 0 rgba(var(--palette-white-rgb), 0.8);
     }
 
     .notchLeft,
     .notchRight {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.15);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.15);
     }
 
     .secondsCard {
-        border-color: rgba(24, 201, 139, 0.5);
+        border-color: rgba(var(--palette-emerald-rgb), 0.5);
 
         .digit {
-            color: #047857;
+            color: var(--palette-emerald-700);
             text-shadow: none;
         }
     }
 
     .unitLabel {
-        color: #64748B;
+        color: var(--palette-slate-500);
     }
 
     .colonSeparator {
-        color: #047857;
+        color: var(--palette-emerald-700);
     }
 
     .progressBarTrack {
-        background: rgba(15, 23, 42, 0.08);
+        background: rgba(var(--palette-slate-900-rgb), 0.08);
     }
 
     .progressMeta {
-        color: #047857;
+        color: var(--palette-emerald-700);
     }
 }

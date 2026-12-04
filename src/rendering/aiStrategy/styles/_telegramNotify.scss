@@ -1,6 +1,6 @@
 /* ============================================================
    TELEGRAM "NOTIFY ME" — BUTTON STYLES
-   Brand palette: Telegram blue (#2AABEE) × ChronosX green (var(--color-primary))
+   Brand palette: Telegram blue (#2AABEE) × ChronosX green (var(--brand-primary))
    ============================================================ */
 
 /* ── Notify-Me Button on strategy cards ─────────────────────── */
@@ -40,15 +40,15 @@
     }
 
     &.active {
-        background: rgba(24, 201, 139, 0.12);
-        border-color: rgba(24, 201, 139, 0.5);
-        color: var(--color-primary);
-        box-shadow: 0 0 10px rgba(24, 201, 139, 0.15);
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border-color: rgba(var(--palette-emerald-rgb), 0.5);
+        color: var(--brand-primary);
+        box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.15);
 
         &:hover:not(:disabled) {
             background: rgba(239, 68, 68, 0.12);
             border-color: rgba(239, 68, 68, 0.5);
-            color: #F87171;
+            color: var(--palette-red-400);
             box-shadow: 0 0 10px rgba(239, 68, 68, 0.15);
 
             .notifyBtnText::after {
@@ -86,9 +86,9 @@
         }
 
         &.active {
-            background: rgba(5, 150, 105, 0.1);
-            border-color: rgba(5, 150, 105, 0.4);
-            color: #059669;
+            background: rgba(var(--palette-emerald-600-rgb), 0.1);
+            border-color: rgba(var(--palette-emerald-600-rgb), 0.4);
+            color: var(--palette-emerald-600);
         }
     }
 }

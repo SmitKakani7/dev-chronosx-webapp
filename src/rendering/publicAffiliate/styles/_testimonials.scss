@@ -2,8 +2,8 @@
   padding: 90px 0;
   position: relative;
   background: rgba(6, 11, 14, 0.6);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(var(--palette-white-rgb), 0.05);
+  border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.05);
 
   @media (max-width: 992px) {
     padding: 70px 0;
@@ -16,9 +16,9 @@
   :global(html.light) &,
   :global(html[data-theme='light']) &,
   :global([data-theme='light']) & {
-    background: linear-gradient(180deg, #F1F5F9 0%, #F8FAFC 100%);
-    border-top-color: #E2E8F0;
-    border-bottom-color: #E2E8F0;
+    background: linear-gradient(180deg, var(--palette-slate-100) 0%, var(--palette-slate-50) 100%);
+    border-top-color: var(--palette-slate-200);
+    border-bottom-color: var(--palette-slate-200);
   }
 }
 
@@ -42,7 +42,7 @@
 
 .testimonialCard {
   background: rgba(13, 22, 28, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--palette-white-rgb), 0.08);
   border-radius: 20px;
   padding: 32px;
   display: flex;
@@ -60,13 +60,13 @@
   }
 
   &:hover {
-    border-color: rgba(24, 201, 139, 0.4);
+    border-color: rgba(var(--palette-emerald-rgb), 0.4);
     transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 12px 30px rgba(var(--palette-black-rgb), 0.3);
   }
 
   .ratingStars {
-    color: #F59E0B;
+    color: var(--palette-amber-500);
     font-size: 1.1rem;
     margin-bottom: 16px;
     letter-spacing: 2px;
@@ -80,7 +80,7 @@
   .quoteText {
     font-size: 0.95rem;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(var(--palette-white-rgb), 0.85);
     margin-bottom: 24px;
     font-style: italic;
 
@@ -100,8 +100,8 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--color-primary) 0%, #059669 100%);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-600) 100%);
+      color: var(--text-on-dark);
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -118,7 +118,7 @@
     .authorName {
       font-size: 1rem;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text-on-dark);
 
       @media (max-width: 576px) {
         font-size: 0.92rem;
@@ -127,7 +127,7 @@
 
     .authorRole {
       font-size: 0.82rem;
-      color: var(--color-primary);
+      color: var(--brand-primary);
 
       @media (max-width: 576px) {
         font-size: 0.78rem;
@@ -138,20 +138,20 @@
   :global(html.light) &,
   :global(html[data-theme='light']) &,
   :global([data-theme='light']) & {
-    background: #FFFFFF;
-    border-color: #E2E8F0;
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    background: var(--bg-surface-light);
+    border-color: var(--palette-slate-200);
+    box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.04);
 
     .quoteText {
-      color: #334155;
+      color: var(--palette-slate-700);
     }
 
     .authorName {
-      color: #0F172A;
+      color: var(--text-on-light);
     }
 
     .authorRole {
-      color: #059669;
+      color: var(--palette-emerald-600);
     }
   }
 }

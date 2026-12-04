@@ -8,15 +8,15 @@
         .strategyControlBar {
             .controlTitleGroup {
                 h3 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
 
             .wsStatusIndicator {
                 &.disconnected {
-                    color: #64748B;
-                    background: #F1F5F9;
-                    border-color: #CBD5E1;
+                    color: var(--palette-slate-500);
+                    background: var(--palette-slate-100);
+                    border-color: var(--palette-slate-300);
                 }
             }
         }
@@ -24,36 +24,36 @@
         .pairsGrid {
             .pairCard {
                 background:
-                    radial-gradient(ellipse 35% 85% at 0% 50%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.04) 50%, transparent 75%),
+                    radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
                     radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
-                    radial-gradient(ellipse 35% 85% at 100% 50%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.04) 50%, transparent 75%),
+                    radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
                     #f3f3f3;
-                border: 1px solid rgba(24, 201, 139, 0.2);
-                box-shadow: 0 8px 30px rgba(24, 201, 139, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+                box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
 
                 &:hover {
-                    border-color: rgba(24, 201, 139, 0.35);
-                    box-shadow: 0 12px 36px rgba(24, 201, 139, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                    box-shadow: 0 12px 36px rgba(var(--palette-emerald-rgb), 0.15), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
                     transform: translateY(-2px);
                 }
 
                 &.activeBuy {
-                    border-left: 4px solid #10B981;
+                    border-left: 4px solid var(--palette-emerald-500);
 
                     &:hover {
-                        border-color: rgba(24, 201, 139, 0.35);
-                        border-left-color: #059669;
-                        box-shadow: 0 12px 36px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                        border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                        border-left-color: var(--palette-emerald-600);
+                        box-shadow: 0 12px 36px rgba(var(--palette-emerald-500-rgb), 0.18), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
                     }
                 }
 
                 &.activeSell {
-                    border-left: 4px solid #EF4444;
+                    border-left: 4px solid var(--palette-red-500);
 
                     &:hover {
                         border-color: rgba(239, 68, 68, 0.35);
-                        border-left-color: #DC2626;
-                        box-shadow: 0 12px 36px rgba(239, 68, 68, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                        border-left-color: var(--palette-red-600);
+                        box-shadow: 0 12px 36px rgba(239, 68, 68, 0.18), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
                     }
                 }
 
@@ -66,20 +66,20 @@
 
                         .cardPairTitle {
                             .pairMainName {
-                                color: #0F172A;
+                                color: var(--text-on-light);
                             }
 
                             .pairTicker {
-                                color: #334155;
+                                color: var(--palette-slate-700);
                             }
 
                             .marketSeparator {
-                                color: #CBD5E1;
+                                color: var(--palette-slate-300);
                             }
 
                             .marketPill {
-                                background: #F1F5F9;
-                                color: #475569;
+                                background: var(--palette-slate-100);
+                                color: var(--palette-slate-600);
                             }
                         }
                     }
@@ -87,16 +87,16 @@
                     .cardHeaderRight {
                         .priceMetaBlock {
                             .pricePrimary {
-                                color: #0F172A;
+                                color: var(--text-on-light);
                             }
 
                             .changeMeta {
                                 &.changePositive {
-                                    color: #059669;
+                                    color: var(--palette-emerald-600);
                                 }
 
                                 &.changeNegative {
-                                    color: #DC2626;
+                                    color: var(--palette-red-600);
                                 }
                             }
                         }
@@ -107,19 +107,19 @@
                     .leftMetaColumn {
                         .metaItemRow {
                             .metaItemLabel {
-                                color: #475569;
+                                color: var(--palette-slate-600);
                             }
 
                             .directionBadgePill {
                                 &.buyPill {
-                                    background: #D1FAE5;
-                                    color: #059669;
+                                    background: var(--palette-emerald-light);
+                                    color: var(--palette-emerald-600);
                                     border: none;
                                 }
 
                                 &.sellPill {
                                     background: #FEE2E2;
-                                    color: #DC2626;
+                                    color: var(--palette-red-600);
                                     border: none;
                                 }
                             }
@@ -132,12 +132,12 @@
                             }
 
                             .timeTagValue {
-                                color: #0F172A;
+                                color: var(--text-on-light);
                             }
 
                             .volumeBadgePill {
-                                background: #D1FAE5;
-                                color: #059669;
+                                background: var(--palette-emerald-light);
+                                color: var(--palette-emerald-600);
                                 border: none;
                                 font-weight: 700;
                             }
@@ -151,38 +151,38 @@
                             .boxHeaderRow {
                                 .boxHeaderLeft {
                                     .rrShieldIcon {
-                                        color: #059669;
+                                        color: var(--palette-emerald-600);
                                     }
 
                                     .boxTitle {
-                                        color: #0F172A;
+                                        color: var(--text-on-light);
                                     }
                                 }
 
                                 .rrRatioValue {
-                                    color: #059669;
+                                    color: var(--palette-emerald-600);
                                 }
                             }
 
                             .rrBarContainer {
-                                background: #E2E8F0;
+                                background: var(--palette-slate-200);
 
                                 .rrRiskBar {
-                                    background: #EF4444;
+                                    background: var(--palette-red-500);
                                 }
 
                                 .rrRewardBar {
-                                    background: #10B981;
+                                    background: var(--palette-emerald-500);
                                 }
                             }
 
                             .rrLabelsRow {
                                 .rrRiskLabel {
-                                    color: #DC2626;
+                                    color: var(--palette-red-600);
                                 }
 
                                 .rrRewardLabel {
-                                    color: #059669;
+                                    color: var(--palette-emerald-600);
                                 }
                             }
                         }
@@ -191,75 +191,75 @@
                     .rightDetailsColumn {
                         .levelsCardBox {
                             background: #F4FBF7;
-                            border: 1px solid rgba(16, 185, 129, 0.2);
+                            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.2);
 
                             .boxHeaderRow {
                                 .tradeLevelsHeaderIcon {
-                                    color: #059669;
+                                    color: var(--palette-emerald-600);
                                 }
 
                                 .boxTitle {
-                                    color: #0F172A;
+                                    color: var(--text-on-light);
                                 }
                             }
 
                             .boxDivider {
-                                background: rgba(16, 185, 129, 0.18);
+                                background: rgba(var(--palette-emerald-500-rgb), 0.18);
                             }
 
                             .levelsColsRow {
                                 .levelCol {
                                     .levelColTitle {
-                                        color: #64748B;
+                                        color: var(--palette-slate-500);
                                     }
 
                                     .levelColPrice {
-                                        color: #0F172A;
+                                        color: var(--text-on-light);
                                     }
                                 }
 
                                 .levelColDivider {
-                                    background: rgba(16, 185, 129, 0.2);
+                                    background: rgba(var(--palette-emerald-500-rgb), 0.2);
                                 }
                             }
                         }
 
                         .marketContextCardBox {
                             background: #F4FBF7;
-                            border: 1px solid rgba(16, 185, 129, 0.2);
+                            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.2);
 
                             .boxHeaderRow {
                                 .contextHeaderIcon {
-                                    color: #059669;
+                                    color: var(--palette-emerald-600);
                                 }
 
                                 .boxTitle {
-                                    color: #0F172A;
+                                    color: var(--text-on-light);
                                 }
                             }
 
                             .boxDivider {
-                                background: rgba(16, 185, 129, 0.18);
+                                background: rgba(var(--palette-emerald-500-rgb), 0.18);
                             }
 
                             .contextBadgesRow {
                                 .contextCategoryBadge {
                                     background: #EEF2F6;
-                                    border-color: #E2E8F0;
-                                    color: #475569;
+                                    border-color: var(--palette-slate-200);
+                                    color: var(--palette-slate-600);
                                 }
 
                                 .contextTrendBadge {
                                     &.uptrendBadge {
-                                        background: #D1FAE5;
-                                        border-color: rgba(16, 185, 129, 0.3);
-                                        color: #059669;
+                                        background: var(--palette-emerald-light);
+                                        border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+                                        color: var(--palette-emerald-600);
                                     }
 
                                     &.downtrendBadge {
                                         background: #FEE2E2;
                                         border-color: rgba(239, 68, 68, 0.3);
-                                        color: #DC2626;
+                                        color: var(--palette-red-600);
                                     }
                                 }
                             }
@@ -268,13 +268,13 @@
                 }
 
                 .pairCardFooter {
-                    border-top-color: #F1F5F9;
+                    border-top-color: var(--palette-slate-100);
 
                     .tagsContainerRow {
 
                         .footerTagIcon,
                         .tagsHeadingLabel {
-                            color: #64748B;
+                            color: var(--palette-slate-500);
                         }
 
                         .tagsPillsGroup {
@@ -293,16 +293,16 @@
 
                     .cardFooterActions {
                         .viewTradeDetailBtn {
-                            color: #FFFFFF;
-                            background: #059669;
-                            border: 1px solid #059669;
+                            color: var(--text-on-dark);
+                            background: var(--palette-emerald-600);
+                            border: 1px solid var(--palette-emerald-600);
                             border-radius: 8px;
                             font-weight: 700;
 
                             &:hover {
-                                background: #047857;
-                                border-color: #047857;
-                                box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
+                                background: var(--palette-emerald-700);
+                                border-color: var(--palette-emerald-700);
+                                box-shadow: 0 4px 14px rgba(var(--palette-emerald-600-rgb), 0.3);
                             }
                         }
                     }
@@ -310,23 +310,23 @@
             }
 
             .emptySetupsState {
-                background: #FFFFFF;
-                border: 1px dashed #CBD5E1;
-                box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
-                color: #64748B;
+                background: var(--bg-surface-light);
+                border: 1px dashed var(--palette-slate-300);
+                box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+                color: var(--palette-slate-500);
 
                 .emptyIconWrapper {
-                    background: rgba(16, 185, 129, 0.1);
-                    border-color: rgba(16, 185, 129, 0.3);
-                    color: #059669;
+                    background: rgba(var(--palette-emerald-500-rgb), 0.1);
+                    border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+                    color: var(--palette-emerald-600);
                 }
 
                 h4 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 p {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
             }
         }

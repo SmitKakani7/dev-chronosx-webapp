@@ -3,13 +3,13 @@
 @use 'tokens/tokens.scss' as *;
 
 // ChronosX Signature Header Color
-$header-gradient: var(--color-primary);
+$header-gradient: var(--brand-primary);
 
 @mixin header-gradient-text {
-  color: var(--color-primary);
-  background: var(--color-primary);
+  color: var(--brand-primary);
+  background: var(--brand-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   display: inline;
-}
+}

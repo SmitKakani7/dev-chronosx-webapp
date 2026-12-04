@@ -2,8 +2,8 @@
   padding: 90px 0;
   position: relative;
   background: rgba(6, 11, 14, 0.65);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(var(--palette-white-rgb), 0.05);
+  border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.05);
 
   @media (max-width: 992px) {
     padding: 70px 0;
@@ -16,9 +16,9 @@
   :global(html.light) &,
   :global(html[data-theme='light']) &,
   :global([data-theme='light']) & {
-    background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
-    border-top-color: #E2E8F0;
-    border-bottom-color: #E2E8F0;
+    background: linear-gradient(180deg, var(--palette-slate-50) 0%, var(--palette-slate-100) 100%);
+    border-top-color: var(--palette-slate-200);
+    border-bottom-color: var(--palette-slate-200);
   }
 }
 
@@ -43,7 +43,7 @@
 
 .whyJoinCard {
   background: rgba(13, 22, 28, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--palette-white-rgb), 0.08);
   border-radius: 18px;
   padding: 28px;
   transition: all 0.3s ease;
@@ -54,18 +54,18 @@
   }
 
   &:hover {
-    border-color: rgba(24, 201, 139, 0.4);
+    border-color: rgba(var(--palette-emerald-rgb), 0.4);
     transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 12px 30px rgba(var(--palette-black-rgb), 0.3);
   }
 
   .cardIcon {
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: rgba(24, 201, 139, 0.12);
-    border: 1px solid rgba(24, 201, 139, 0.25);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    color: var(--brand-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -81,7 +81,7 @@
   .cardTitle {
     font-size: 1.15rem;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin-bottom: 10px;
 
     @media (max-width: 576px) {
@@ -93,7 +93,7 @@
   .cardDesc {
     font-size: 0.9rem;
     line-height: 1.55;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(var(--palette-white-rgb), 0.65);
     margin: 0;
 
     @media (max-width: 576px) {
@@ -104,16 +104,16 @@
   :global(html.light) &,
   :global(html[data-theme='light']) &,
   :global([data-theme='light']) & {
-    background: #FFFFFF;
-    border-color: #E2E8F0;
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    background: var(--bg-surface-light);
+    border-color: var(--palette-slate-200);
+    box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.04);
 
     .cardTitle {
-      color: #0F172A;
+      color: var(--text-on-light);
     }
 
     .cardDesc {
-      color: #64748B;
+      color: var(--palette-slate-500);
     }
   }
 }

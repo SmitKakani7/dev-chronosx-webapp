@@ -24,9 +24,9 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #94A3B8;
+    background: rgba(var(--palette-white-rgb), 0.05);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+    color: var(--palette-slate-400);
     font-size: 12.5px;
     font-weight: 600;
     padding: 8px 14px;
@@ -35,9 +35,9 @@
     transition: all 0.2s ease;
 
     &:hover:not(:disabled) {
-        background: rgba(255, 255, 255, 0.1);
-        color: #FFFFFF;
-        border-color: rgba(24, 201, 139, 0.4);
+        background: rgba(var(--palette-white-rgb), 0.1);
+        color: var(--text-on-dark);
+        border-color: rgba(var(--palette-emerald-rgb), 0.4);
     }
 
     &:disabled {
@@ -46,13 +46,13 @@
     }
 
     :global(html.light) & {
-        background: #F1F5F9;
-        border-color: #E2E8F0;
-        color: #475569;
+        background: var(--palette-slate-100);
+        border-color: var(--palette-slate-200);
+        color: var(--palette-slate-600);
 
         &:hover:not(:disabled) {
-            background: #E2E8F0;
-            color: #0F172A;
+            background: var(--palette-slate-200);
+            color: var(--text-on-light);
         }
     }
 }
@@ -70,7 +70,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
     color: #04100A;
     font-size: 13px;
     font-weight: 700;
@@ -78,12 +78,12 @@
     border-radius: 9px;
     border: none;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(24, 201, 139, 0.35);
+    box-shadow: 0 4px 14px rgba(var(--palette-emerald-rgb), 0.35);
     transition: all 0.2s ease;
 
     &:hover {
         transform: translateY(-1px);
-        box-shadow: 0 6px 20px rgba(24, 201, 139, 0.45);
+        box-shadow: 0 6px 20px rgba(var(--palette-emerald-rgb), 0.45);
     }
 
     @media (max-width: 640px) {
@@ -113,14 +113,14 @@
 
 .skeletonBox {
     height: 74px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(var(--palette-white-rgb), 0.03);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.05);
     border-radius: 12px;
     animation: pulseSkeleton 1.5s ease-in-out infinite;
 
     :global(html.light) & {
-        background: #F1F5F9;
-        border-color: #E2E8F0;
+        background: var(--palette-slate-100);
+        border-color: var(--palette-slate-200);
     }
 }
 
@@ -133,7 +133,7 @@
 .botCardSkeleton {
     height: 220px;
     background: #0C100E;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.06);
     border-radius: 14px;
     padding: 20px;
     display: flex;
@@ -141,19 +141,19 @@
     gap: 14px;
 
     :global(html.light) & {
-        background: #FFFFFF;
-        border-color: #E2E8F0;
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
     }
 }
 
 .skeletonLine {
     height: 14px;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(var(--palette-white-rgb), 0.05);
     border-radius: 6px;
     animation: pulseSkeleton 1.5s ease-in-out infinite;
 
     :global(html.light) & {
-        background: #E2E8F0;
+        background: var(--palette-slate-200);
     }
 }
 
@@ -183,23 +183,23 @@
 .emptyTitle {
     font-size: 24px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin: 0 0 8px 0;
     letter-spacing: -0.4px;
 
     :global(html.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 }
 
 .emptySubtitle {
     font-size: 14px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
     line-height: 1.5;
     margin: 0;
 
     :global(html.light) & {
-        color: #64748B;
+        color: var(--palette-slate-500);
     }
 }
 
@@ -207,8 +207,8 @@
 .libraryBanner {
     width: 100%;
     max-width: 1320px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(var(--palette-white-rgb), 0.03);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 14px;
     padding: 16px 24px;
     display: flex;
@@ -217,8 +217,8 @@
     gap: 16px;
 
     :global(html.light) & {
-        background: #F8FAFC;
-        border-color: rgba(0, 0, 0, 0.08);
+        background: var(--palette-slate-50);
+        border-color: rgba(var(--palette-black-rgb), 0.08);
     }
 }
 
@@ -231,8 +231,8 @@
         width: 40px;
         height: 40px;
         border-radius: 10px;
-        background: rgba(24, 201, 139, 0.1);
-        border: 1px solid rgba(24, 201, 139, 0.25);
+        background: rgba(var(--palette-emerald-rgb), 0.1);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -242,29 +242,29 @@
     h4 {
         font-size: 14px;
         font-weight: 700;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         margin: 0 0 2px 0;
 
         :global(html.light) & {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 
     p {
         font-size: 12px;
-        color: #94A3B8;
+        color: var(--palette-slate-400);
         margin: 0;
 
         :global(html.light) & {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
     }
 }
 
 .libraryLinkBtn {
     background: transparent;
-    border: 1px solid rgba(24, 201, 139, 0.35);
-    color: var(--color-primary);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    color: var(--brand-primary);
     font-size: 12.5px;
     font-weight: 600;
     padding: 8px 16px;
@@ -274,8 +274,8 @@
     transition: all 0.2s ease;
 
     &:hover {
-        background: rgba(24, 201, 139, 0.1);
-        border-color: var(--color-primary);
+        background: rgba(var(--palette-emerald-rgb), 0.1);
+        border-color: var(--brand-primary);
     }
 }
 
@@ -303,7 +303,7 @@
 
 .statBox {
     background: #0C100E;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.06);
     border-radius: 12px;
     padding: 16px 20px;
     display: flex;
@@ -312,8 +312,8 @@
     min-width: 0;
 
     :global(html.light) & {
-        background: #FFFFFF;
-        border-color: rgba(0, 0, 0, 0.08);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-black-rgb), 0.08);
     }
 
     @media (max-width: 768px) {
@@ -329,7 +329,7 @@
 .statLabel {
     font-size: 11px;
     font-weight: 700;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
     letter-spacing: 0.5px;
     word-break: break-word;
 
@@ -346,11 +346,11 @@
 .statVal {
     font-size: 22px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     word-break: break-word;
 
     :global(html.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     @media (max-width: 768px) {
@@ -363,15 +363,15 @@
 }
 
 .activeColor {
-    color: var(--color-primary);
+    color: var(--brand-primary);
 }
 
 .posColor {
-    color: #10B981;
+    color: var(--palette-emerald-500);
 }
 
 .negColor {
-    color: #EF4444;
+    color: var(--palette-red-500);
 }
 
 .controlRow {
@@ -391,8 +391,8 @@
 
 .filterPill {
     background: #0C100E;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    color: #94A3B8;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.06);
+    color: var(--palette-slate-400);
     font-size: 12px;
     font-weight: 600;
     padding: 7px 14px;
@@ -401,25 +401,25 @@
     transition: all 0.2s ease;
 
     &:hover {
-        color: #FFFFFF;
+        color: var(--text-on-dark);
     }
 
     :global(html.light) &,
     :global([data-theme='light']) &,
     [data-theme='light'] & {
-        background: #F8FAFC;
-        border-color: rgba(0, 0, 0, 0.08);
-        color: #64748B;
+        background: var(--palette-slate-50);
+        border-color: rgba(var(--palette-black-rgb), 0.08);
+        color: var(--palette-slate-500);
 
         &:hover {
-            color: #0F172A;
-            background: #F1F5F9;
+            color: var(--text-on-light);
+            background: var(--palette-slate-100);
         }
 
         &.activePill {
-            background: #059669;
-            border-color: #059669;
-            color: #FFFFFF;
+            background: var(--palette-emerald-600);
+            border-color: var(--palette-emerald-600);
+            color: var(--text-on-dark);
             font-weight: 700;
         }
     }
@@ -427,16 +427,16 @@
 
 .activePill,
 .filterPill.activePill {
-    background: rgba(24, 201, 139, 0.12);
-    border-color: rgba(24, 201, 139, 0.3);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border-color: rgba(var(--palette-emerald-rgb), 0.3);
+    color: var(--brand-primary);
 
     :global(html.light) &,
     :global([data-theme='light']) &,
     [data-theme='light'] & {
-        background: #059669;
-        border-color: #059669;
-        color: #FFFFFF;
+        background: var(--palette-emerald-600);
+        border-color: var(--palette-emerald-600);
+        color: var(--text-on-dark);
         font-weight: 700;
     }
 }
@@ -444,12 +444,12 @@
 .filterDivider {
     width: 1px;
     height: 20px;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(var(--palette-white-rgb), 0.12);
     margin: 0 4px;
 
     :global(html.light) &,
     [data-theme='light'] & {
-        background: rgba(0, 0, 0, 0.12);
+        background: rgba(var(--palette-black-rgb), 0.12);
     }
 }
 
@@ -486,11 +486,11 @@
     align-items: center;
     gap: 8px;
     background: #0C100E;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 8px;
     padding: 8px 14px;
     min-width: 300px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
 
     @media (max-width: 640px) {
         min-width: 100%;
@@ -501,21 +501,21 @@
         background: transparent;
         border: none;
         outline: none;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         font-size: 13px;
         width: 100%;
 
         &::placeholder {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         :global(html.light) & {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 
     :global(html.light) & {
-        background: #FFFFFF;
-        border-color: rgba(0, 0, 0, 0.08);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-black-rgb), 0.08);
     }
 }

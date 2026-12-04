@@ -1,13 +1,13 @@
 
-$primary: var(--color-primary);
-$primaryDark: #10B981;
-$bgDark: #040605;
+$primary: var(--brand-primary);
+$primaryDark: var(--palette-emerald-500);
+$bgDark: var(--palette-page-dark);
 $cardDark: #040D09;
-$border: rgba(24, 201, 139, 0.35);
-$borderSubtle: rgba(24, 201, 139, 0.18);$text: #FFFFFF;
-$textMuted: rgba(255, 255, 255, 0.65);
-$success: #34D399;
-$danger: #F87171;
+$border: rgba(var(--palette-emerald-rgb), 0.35);
+$borderSubtle: rgba(var(--palette-emerald-rgb), 0.18);$text: var(--palette-white);
+$textMuted: rgba(var(--palette-white-rgb), 0.65);
+$success: var(--palette-emerald-300);
+$danger: var(--palette-red-400);
 
 .modernDashboard {
     display: flex;
@@ -33,24 +33,24 @@ $danger: #F87171;
    ============================================================ */
 .marketBarometer {
     background: 
-        radial-gradient(ellipse 25% 85% at 0% 50%, rgba(24, 201, 139, 0.2) 0%, rgba(16, 185, 129, 0.06) 50%, transparent 75%),
+        radial-gradient(ellipse 25% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
         radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.12) 0%, rgba(110, 231, 183, 0.05) 50%, transparent 70%),
-        radial-gradient(ellipse 25% 85% at 100% 50%, rgba(24, 201, 139, 0.2) 0%, rgba(16, 185, 129, 0.06) 50%, transparent 75%),
+        radial-gradient(ellipse 25% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
         #121514;
     border-radius: 20px;
     padding: 12px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.6), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
     flex-wrap: wrap;
     gap: 12px;
 
     :global(html.light) &,
     :global([data-theme='light']) & {
-        background: #FFFFFF;
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
-        border: 1px solid rgba(24, 201, 139, 0.25);
+        background: var(--bg-surface-light);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.08);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     }
 
     .barometerLeft {
@@ -63,11 +63,11 @@ $danger: #F87171;
             display: flex;
             align-items: center;
             gap: 7px;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            background: rgba(var(--palette-emerald-500-rgb), 0.12);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
             padding: 4px 10px;
             border-radius: 6px;
-            color: #34D399;
+            color: var(--palette-emerald-300);
             font-size: 11px;
             letter-spacing: 0.5px;
 
@@ -75,14 +75,14 @@ $danger: #F87171;
                 width: 6px;
                 height: 6px;
                 border-radius: 50%;
-                background: #34D399;
-                box-shadow: 0 0 8px #34D399;
+                background: var(--palette-emerald-300);
+                box-shadow: 0 0 8px var(--palette-emerald-300);
                 animation: pulseGlow 1.5s infinite;
             }
         }
 
         .barometerDivider {
-            color: rgba(24, 201, 139, 0.3);
+            color: rgba(var(--palette-emerald-rgb), 0.3);
             font-size: 13px;
 
             @include respond-to('sm') {
@@ -97,7 +97,7 @@ $danger: #F87171;
             font-size: 12px;
 
             .baroLabel {
-                color: rgba(255, 255, 255, 0.55);
+                color: rgba(var(--palette-white-rgb), 0.55);
             }
 
             .baroValueGreen {
@@ -106,7 +106,7 @@ $danger: #F87171;
             }
 
             .baroValueGold {
-                color: var(--color-primary);
+                color: var(--brand-primary);
                 font-weight: 700;
             }
         }
@@ -122,7 +122,7 @@ $danger: #F87171;
             gap: 6px;
             background: rgba(239, 68, 68, 0.12);
             border: 1px solid rgba(239, 68, 68, 0.3);
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(var(--palette-white-rgb), 0.85);
             font-size: 11.5px;
             padding: 4px 10px;
             border-radius: 6px;
@@ -131,13 +131,13 @@ $danger: #F87171;
                 width: 6px;
                 height: 6px;
                 border-radius: 50%;
-                background: #EF4444;
-                box-shadow: 0 0 6px #EF4444;
+                background: var(--palette-red-500);
+                box-shadow: 0 0 6px var(--palette-red-500);
                 animation: pulseGlow 1.5s infinite;
             }
 
             strong {
-                color: #F87171;
+                color: var(--palette-red-400);
             }
         }
     }

@@ -9,7 +9,7 @@
     min-height: 48px;
     height: 48px;
     background: #141816;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.12);
     border-radius: 12px;
     padding: 12px 16px;
     display: flex;
@@ -22,49 +22,49 @@
     box-sizing: border-box;
 
     &:hover:not(:disabled) {
-        border-color: rgba(24, 201, 139, 0.4);
+        border-color: rgba(var(--palette-emerald-rgb), 0.4);
         background: #171C19;
     }
 
     &:focus {
-        border-color: var(--color-primary);
-        box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.4), 0 0 12px rgba(24, 201, 139, 0.15);
+        border-color: var(--brand-primary);
+        box-shadow: 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.4), 0 0 12px rgba(var(--palette-emerald-rgb), 0.15);
     }
 
     :global(html.light) & {
-        background: #F8FAFC;
-        border-color: #CBD5E1;
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-300);
         border-radius: 12px;
-        color: #0F172A;
+        color: var(--text-on-light);
 
         &:hover:not(:disabled) {
-            background: #F1F5F9;
-            border-color: #94A3B8;
+            background: var(--palette-slate-100);
+            border-color: var(--palette-slate-400);
         }
 
         &:focus {
-            border-color: var(--color-primary);
-            box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.35);
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.35);
         }
     }
 }
 
 .selectOpen {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 1px rgba(24, 201, 139, 0.4), 0 0 16px rgba(24, 201, 139, 0.2);
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.4), 0 0 16px rgba(var(--palette-emerald-rgb), 0.2);
     background: #171C19;
 
     :global(html.light) & {
-        background: #FFFFFF;
+        background: var(--bg-surface-light);
     }
 }
 
 .selectError {
-    border-color: #EF4444;
+    border-color: var(--palette-red-500);
     box-shadow: 0 0 0 1.5px rgba(239, 68, 68, 0.45);
 
     :global(html.light) & {
-        border-color: #EF4444;
+        border-color: var(--palette-red-500);
         box-shadow: 0 0 0 1.5px rgba(239, 68, 68, 0.35);
     }
 }
@@ -81,7 +81,7 @@
 .customSelectValue {
     font-size: 14px;
     font-weight: 600;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     text-align: left;
     white-space: nowrap;
     overflow: hidden;
@@ -91,20 +91,20 @@
     gap: 8px;
 
     :global(html.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 }
 
 .customSelectPlaceholder {
     font-size: 14px;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(var(--palette-white-rgb), 0.4);
     text-align: left;
     display: flex;
     align-items: center;
     gap: 8px;
 
     :global(html.light) & {
-        color: #94A3B8;
+        color: var(--palette-slate-400);
     }
 }
 
@@ -112,18 +112,18 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(var(--palette-white-rgb), 0.55);
     transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     flex-shrink: 0;
 
     :global(html.light) & {
-        color: #64748B;
+        color: var(--palette-slate-500);
     }
 }
 
 .chevronRotate {
     transform: rotate(180deg);
-    color: var(--color-primary);
+    color: var(--brand-primary);
 }
 
 .customSelectMenu {
@@ -133,16 +133,16 @@
     right: 0;
     z-index: 120;
     background: #111613;
-    border: 1px solid rgba(24, 201, 139, 0.35);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     border-radius: 12px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75), 0 0 20px rgba(24, 201, 139, 0.1);
+    box-shadow: 0 16px 36px rgba(var(--palette-black-rgb), 0.75), 0 0 20px rgba(var(--palette-emerald-rgb), 0.1);
     max-height: 280px;
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    scrollbar-color: rgba(24, 201, 139, 0.45) rgba(0, 0, 0, 0.2);
+    scrollbar-color: rgba(var(--palette-emerald-rgb), 0.45) rgba(var(--palette-black-rgb), 0.2);
     padding: 6px;
     display: flex;
     flex-direction: column;
@@ -153,33 +153,33 @@
         width: 6px;
     }
     &::-webkit-scrollbar-track {
-        background: rgba(0, 0, 0, 0.2);
+        background: rgba(var(--palette-black-rgb), 0.2);
         border-radius: 6px;
     }
     &::-webkit-scrollbar-thumb {
-        background: rgba(24, 201, 139, 0.45);
+        background: rgba(var(--palette-emerald-rgb), 0.45);
         border-radius: 6px;
         transition: background 0.2s ease;
 
         &:hover {
-            background: rgba(24, 201, 139, 0.75);
+            background: rgba(var(--palette-emerald-rgb), 0.75);
         }
     }
 
     :global(html.light) & {
-        background: #FFFFFF;
-        border-color: #CBD5E1;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-        scrollbar-color: #94A3B8 rgba(241, 245, 249, 0.8);
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-300);
+        box-shadow: 0 12px 30px rgba(var(--palette-black-rgb), 0.12);
+        scrollbar-color: var(--palette-slate-400) rgba(241, 245, 249, 0.8);
 
         &::-webkit-scrollbar-track {
             background: rgba(241, 245, 249, 0.8);
         }
         &::-webkit-scrollbar-thumb {
-            background: #94A3B8;
+            background: var(--palette-slate-400);
 
             &:hover {
-                background: #64748B;
+                background: var(--palette-slate-500);
             }
         }
     }
@@ -204,34 +204,34 @@
     padding: 10px 14px;
     border-radius: 8px;
     cursor: pointer;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(var(--palette-white-rgb), 0.85);
     font-size: 13.5px;
     font-weight: 500;
     transition: all 0.15s ease;
 
     &:hover {
-        background: rgba(24, 201, 139, 0.12);
-        color: #FFFFFF;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        color: var(--text-on-dark);
     }
 
     :global(html.light) & {
-        color: #334155;
+        color: var(--palette-slate-700);
 
         &:hover {
-            background: rgba(24, 201, 139, 0.1);
-            color: #047857;
+            background: rgba(var(--palette-emerald-rgb), 0.1);
+            color: var(--palette-emerald-700);
         }
     }
 }
 
 .optionSelected {
-    background: rgba(24, 201, 139, 0.2);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.2);
+    color: var(--brand-primary);
     font-weight: 700;
 
     :global(html.light) & {
-        background: rgba(24, 201, 139, 0.15);
-        color: #047857;
+        background: rgba(var(--palette-emerald-rgb), 0.15);
+        color: var(--palette-emerald-700);
     }
 }
 
@@ -263,20 +263,20 @@
     letter-spacing: 0.5px;
     padding: 2px 7px;
     border-radius: 5px;
-    background: rgba(24, 201, 139, 0.12);
-    border: 1px solid rgba(24, 201, 139, 0.25);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    color: var(--brand-primary);
 
     &.badgeForex {
-        background: rgba(24, 201, 139, 0.12);
-        border-color: rgba(24, 201, 139, 0.3);
-        color: var(--color-primary);
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
+        color: var(--brand-primary);
     }
 
     &.badgeCrypto {
         background: rgba(245, 158, 11, 0.12);
         border-color: rgba(245, 158, 11, 0.3);
-        color: #F59E0B;
+        color: var(--palette-amber-500);
     }
 
     &.badgeCommodities {
@@ -288,13 +288,13 @@
     &.badgeIndices {
         background: rgba(56, 189, 248, 0.12);
         border-color: rgba(56, 189, 248, 0.3);
-        color: #38BDF8;
+        color: var(--palette-blue-400);
     }
 
     :global(html.light) & {
-        background: #F0FDF4;
-        border-color: rgba(5, 150, 105, 0.25);
-        color: #047857;
+        background: var(--palette-emerald-100);
+        border-color: rgba(var(--palette-emerald-600-rgb), 0.25);
+        color: var(--palette-emerald-700);
 
         &.badgeCrypto {
             background: #FEF3C7;
@@ -320,12 +320,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-primary);
+    color: var(--brand-primary);
     margin-left: auto;
     flex-shrink: 0;
 
     :global(html.light) & {
-        color: #047857;
+        color: var(--palette-emerald-700);
     }
 }
 
@@ -334,9 +334,9 @@
     padding: 16px;
     text-align: center;
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(var(--palette-white-rgb), 0.4);
 
     :global(html.light) & {
-        color: #94A3B8;
+        color: var(--palette-slate-400);
     }
 }

@@ -2,8 +2,8 @@
   padding: 90px 0;
   position: relative;
   background: rgba(11, 19, 25, 0.45);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(var(--palette-white-rgb), 0.06);
+  border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
   backdrop-filter: blur(8px);
 
   @media (max-width: 992px) {
@@ -17,9 +17,9 @@
   :global(html.light) &,
   :global(html[data-theme='light']) &,
   :global([data-theme='light']) & {
-    background: #FFFFFF;
-    border-top-color: #E2E8F0;
-    border-bottom-color: #E2E8F0;
+    background: var(--bg-surface-light);
+    border-top-color: var(--palette-slate-200);
+    border-bottom-color: var(--palette-slate-200);
   }
 }
 
@@ -43,7 +43,7 @@
 
 .stepCard {
   background: rgba(13, 22, 28, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--palette-white-rgb), 0.08);
   border-radius: 20px;
   padding: 36px 30px;
   display: flex;
@@ -60,15 +60,15 @@
   }
 
   &:hover {
-    border-color: rgba(24, 201, 139, 0.5);
+    border-color: rgba(var(--palette-emerald-rgb), 0.5);
     transform: translateY(-6px);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 16px 40px rgba(var(--palette-black-rgb), 0.35);
   }
 
   .stepNumBadge {
     font-size: 0.85rem;
     font-weight: 800;
-    color: var(--color-primary);
+    color: var(--brand-primary);
     letter-spacing: 1px;
     margin-bottom: 16px;
 
@@ -81,7 +81,7 @@
   .stepTitle {
     font-size: 1.35rem;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin-bottom: 10px;
 
     @media (max-width: 576px) {
@@ -93,7 +93,7 @@
   .stepDesc {
     font-size: 0.95rem;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.68);
+    color: rgba(var(--palette-white-rgb), 0.68);
     margin: 0;
 
     @media (max-width: 576px) {
@@ -105,16 +105,16 @@
   :global(html.light) &,
   :global(html[data-theme='light']) &,
   :global([data-theme='light']) & {
-    background: #F8FAFC;
-    border-color: #E2E8F0;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+    background: var(--palette-slate-50);
+    border-color: var(--palette-slate-200);
+    box-shadow: 0 10px 25px rgba(var(--palette-slate-900-rgb), 0.04);
 
     .stepTitle {
-      color: #0F172A;
+      color: var(--text-on-light);
     }
 
     .stepDesc {
-      color: #64748B;
+      color: var(--palette-slate-500);
     }
   }
 }

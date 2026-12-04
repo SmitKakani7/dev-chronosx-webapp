@@ -19,15 +19,15 @@
   gap: 8px;
   padding: 6px 16px;
   border-radius: 99px;
-  background: rgba(24, 201, 139, 0.1);
-  border: 1px solid rgba(24, 201, 139, 0.3);
-  color: var(--color-primary);
+  background: rgba(var(--palette-emerald-rgb), 0.1);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+  color: var(--brand-primary);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   margin-bottom: 24px;
-  box-shadow: 0 0 20px rgba(24, 201, 139, 0.15);
+  box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.15);
 
   @media (max-width: 576px) {
     font-size: 0.74rem;
@@ -40,15 +40,15 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--color-primary);
-    box-shadow: 0 0 8px var(--color-primary);
+    background: var(--brand-primary);
+    box-shadow: 0 0 8px var(--brand-primary);
     animation: pulse 2s infinite;
   }
 
   :global(html.light) & {
-    background: rgba(24, 201, 139, 0.12);
-    border-color: rgba(24, 201, 139, 0.4);
-    color: #059669;
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border-color: rgba(var(--palette-emerald-rgb), 0.4);
+    color: var(--palette-emerald-600);
   }
 }
 
@@ -65,18 +65,18 @@
   }
 
   .highlight {
-    color: var(--color-primary);
-    background: var(--color-primary);
+    color: var(--brand-primary);
+    background: var(--brand-primary);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline;
   }
 
   :global(html.light) & {
-    color: #0F172A;
+    color: var(--text-on-light);
     .highlight {
-      color: #059669;
-      background: #059669;
+      color: var(--palette-emerald-600);
+      background: var(--palette-emerald-600);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       display: inline;
@@ -89,7 +89,7 @@
   margin: 0 auto 40px;
   font-size: 1.125rem;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--palette-white-rgb), 0.72);
 
   @media (max-width: 768px) {
     font-size: 1.02rem;
@@ -104,7 +104,7 @@
   }
 
   :global(html.light) & {
-    color: #475569;
+    color: var(--palette-slate-600);
   }
 }
 
@@ -134,15 +134,15 @@
   gap: 10px;
   padding: 16px 36px;
   border-radius: 9999px;
-  background: var(--color-primary);
-  color: #040605;
+  background: var(--brand-primary);
+  color: var(--button-primary-text);
   font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  border: 1px solid var(--color-primary);
+  border: 1px solid var(--brand-primary);
   cursor: pointer;
-  box-shadow: 0 8px 25px rgba(24, 201, 139, 0.35);
+  box-shadow: 0 8px 25px rgba(var(--palette-emerald-rgb), 0.35);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   @media (max-width: 576px) {
@@ -153,11 +153,11 @@
   }
 
   &:hover {
-    background: #15b77e;
-    border-color: #15b77e;
-    color: #040605;
+    background: var(--button-primary-hover);
+    border-color: var(--button-primary-hover);
+    color: var(--button-primary-text);
     transform: translateY(-2px);
-    box-shadow: 0 12px 35px rgba(24, 201, 139, 0.5);
+    box-shadow: 0 12px 35px rgba(var(--palette-emerald-rgb), 0.5);
   }
 }
 
@@ -168,9 +168,9 @@
   gap: 10px;
   padding: 15px 32px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(24, 201, 139, 0.4);
-  color: var(--color-primary);
+  background: rgba(var(--palette-white-rgb), 0.05);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+  color: var(--brand-primary);
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -187,22 +187,22 @@
   }
 
   &:hover {
-    background: rgba(24, 201, 139, 0.15);
-    border-color: var(--color-primary);
-    color: #FFFFFF;
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    border-color: var(--brand-primary);
+    color: var(--text-on-dark);
     transform: translateY(-2px);
   }
 
   :global(html.light) & {
-    background: #FFFFFF;
-    border-color: rgba(5, 150, 105, 0.35);
-    color: #059669;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    background: var(--bg-surface-light);
+    border-color: rgba(var(--palette-emerald-600-rgb), 0.35);
+    color: var(--palette-emerald-600);
+    box-shadow: 0 4px 15px rgba(var(--palette-black-rgb), 0.05);
 
     &:hover {
-      background: #F0FDF4;
-      border-color: #059669;
-      color: #059669;
+      background: var(--palette-emerald-100);
+      border-color: var(--palette-emerald-600);
+      color: var(--palette-emerald-600);
     }
   }
 }
@@ -228,7 +228,7 @@
 .highlightCard {
   background: rgba(13, 22, 28, 0.65);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--palette-white-rgb), 0.08);
   border-radius: 16px;
   padding: 24px;
   text-align: left;
@@ -239,16 +239,16 @@
   }
 
   &:hover {
-    border-color: rgba(24, 201, 139, 0.4);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-color: rgba(var(--palette-emerald-rgb), 0.4);
+    box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.3);
   }
 
   .iconBox {
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background: rgba(24, 201, 139, 0.1);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.1);
+    color: var(--brand-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -265,7 +265,7 @@
     font-size: 1.1rem;
     font-weight: 700;
     margin-bottom: 8px;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
 
     @media (max-width: 576px) {
       font-size: 0.98rem;
@@ -275,7 +275,7 @@
   .cardDesc {
     font-size: 0.9rem;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(var(--palette-white-rgb), 0.65);
     margin: 0;
 
     @media (max-width: 576px) {
@@ -284,16 +284,16 @@
   }
 
   :global(html.light) & {
-    background: #FFFFFF;
-    border-color: #E2E8F0;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+    background: var(--bg-surface-light);
+    border-color: var(--palette-slate-200);
+    box-shadow: 0 10px 25px rgba(var(--palette-slate-900-rgb), 0.05);
 
     .cardTitle {
-      color: #0F172A;
+      color: var(--text-on-light);
     }
 
     .cardDesc {
-      color: #64748B;
+      color: var(--palette-slate-500);
     }
   }
 }

@@ -17,27 +17,27 @@
     .titleArea {
       h1 {
         margin: 0 0 4px;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         font-size: 26px;
         font-weight: 700;
         font-family: "Euclid-Bold", sans-serif;
         letter-spacing: 0.2px;
 
         :global(html.light) & {
-          color: #0F172A;
+          color: var(--text-on-light);
         }
       }
 
       p {
         margin: 0;
-        color: rgba(255, 255, 255, 0.65);
+        color: rgba(var(--palette-white-rgb), 0.65);
         font-size: 14px;
         font-family: "Euclid-Regular", sans-serif;
         line-height: 1.5;
         max-width: 760px;
 
         :global(html.light) & {
-          color: #475569;
+          color: var(--palette-slate-600);
         }
       }
     }
@@ -46,11 +46,11 @@
   .widgetCard {
     width: 100%;
     background: #0D0E13;
-    border: 1px solid rgba(24, 201, 139, 0.3);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     border-radius: 16px;
     padding: 16px;
     overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 32px rgba(var(--palette-black-rgb), 0.5);
     position: relative;
     color-scheme: dark;
 
@@ -75,7 +75,7 @@
       border-radius: 16px;
 
       &.loaderLight {
-        background: #FFFFFF;
+        background: var(--bg-surface-light);
       }
 
       &.loaderHidden {
@@ -90,7 +90,7 @@
         height: 140px;
         border-radius: 50%;
         pointer-events: none;
-        background: radial-gradient(circle, rgba(24, 201, 139, 0.16) 0%, rgba(24, 201, 139, 0) 70%);
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(var(--palette-emerald-rgb), 0) 70%);
         animation: pulseAura 2.4s ease-in-out infinite;
       }
 
@@ -107,8 +107,8 @@
         position: absolute;
         inset: -4px;
         border-radius: 50%;
-        border: 1.5px solid rgba(24, 201, 139, 0.12);
-        border-top-color: rgba(24, 201, 139, 0.55);
+        border: 1.5px solid rgba(var(--palette-emerald-rgb), 0.12);
+        border-top-color: rgba(var(--palette-emerald-rgb), 0.55);
         animation: spinLoader 2.2s linear infinite reverse;
       }
 
@@ -116,10 +116,10 @@
         position: absolute;
         inset: 2px;
         border-radius: 50%;
-        border: 2.5px solid rgba(24, 201, 139, 0.14);
-        border-top-color: var(--color-primary);
+        border: 2.5px solid rgba(var(--palette-emerald-rgb), 0.14);
+        border-top-color: var(--brand-primary);
         border-right-color: #00e5a3;
-        box-shadow: 0 0 14px rgba(24, 201, 139, 0.35);
+        box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.35);
         animation: spinLoader 0.95s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
       }
 
@@ -127,7 +127,7 @@
         position: absolute;
         inset: 10px;
         border-radius: 50%;
-        border: 1px dashed rgba(24, 201, 139, 0.3);
+        border: 1px dashed rgba(var(--palette-emerald-rgb), 0.3);
         animation: spinLoader 4s linear infinite;
       }
 
@@ -135,8 +135,8 @@
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: var(--color-primary);
-        box-shadow: 0 0 10px #18c98b, 0 0 20px rgba(24, 201, 139, 0.6);
+        background: var(--brand-primary);
+        box-shadow: 0 0 10px var(--brand-primary), 0 0 20px rgba(var(--palette-emerald-rgb), 0.6);
         animation: pulseCoreDot 1.4s ease-in-out infinite alternate;
       }
 
@@ -154,7 +154,7 @@
         font-size: 13px;
         font-weight: 600;
         letter-spacing: 0.3px;
-        color: #f1f5f9;
+        color: var(--palette-slate-100);
         display: flex;
         align-items: center;
         gap: 4px;
@@ -171,7 +171,7 @@
           width: 3px;
           height: 3px;
           border-radius: 50%;
-          background: var(--color-primary);
+          background: var(--brand-primary);
           display: inline-block;
           animation: bounceDots 1.4s infinite ease-in-out both;
 
@@ -182,14 +182,14 @@
 
       .loaderSubtext {
         font-size: 11px;
-        color: rgba(255, 255, 255, 0.45);
+        color: rgba(var(--palette-white-rgb), 0.45);
         font-weight: 400;
         letter-spacing: 0.2px;
       }
 
       &.loaderLight {
-        .loaderText { color: #1e293b; }
-        .loaderSubtext { color: #64748b; }
+        .loaderText { color: var(--palette-slate-800); }
+        .loaderSubtext { color: var(--palette-slate-500); }
       }
     }
 
@@ -217,9 +217,9 @@
 
     :global(html.light) &,
     :global(html[data-theme='light']) & {
-      background: #FFFFFF;
-      border-color: rgba(15, 23, 42, 0.1);
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+      background: var(--bg-surface-light);
+      border-color: rgba(var(--palette-slate-900-rgb), 0.1);
+      box-shadow: 0 4px 20px -2px rgba(var(--palette-black-rgb), 0.05);
       color-scheme: light;
 
       :global(.tradingview-widget-container) {

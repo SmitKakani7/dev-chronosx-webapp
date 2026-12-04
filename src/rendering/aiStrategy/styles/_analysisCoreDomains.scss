@@ -8,7 +8,7 @@
         padding: 24px 0;
         margin-bottom: 0;
         box-shadow: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
 
         &:last-child {
             border-bottom: none;
@@ -19,7 +19,7 @@
             align-items: center;
             justify-content: space-between;
             padding-bottom: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
 
             .domainTitleGroup {
                 display: flex;
@@ -30,18 +30,18 @@
                     width: 30px;
                     height: 30px;
                     border-radius: 8px;
-                    background: rgba(16, 185, 129, 0.1);
-                    border: 1px solid rgba(16, 185, 129, 0.25);
+                    background: rgba(var(--palette-emerald-500-rgb), 0.1);
+                    border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    color: var(--color-primary);
+                    color: var(--brand-primary);
                     flex-shrink: 0;
                 }
 
                 .domainMainTitle {
                     margin: 0;
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                     font-size: 14px;
                     font-weight: 700;
                     letter-spacing: 0.5px;
@@ -50,7 +50,7 @@
 
                 .domainSubtitle {
                     font-size: 11px;
-                    color: #94A3B8;
+                    color: var(--palette-slate-400);
                     display: block;
                     margin-top: 2px;
                 }
@@ -109,7 +109,7 @@
 
             >div:nth-child(1),
             >div:nth-child(2) {
-                border-right: 1px solid rgba(255, 255, 255, 0.08);
+                border-right: 1px solid rgba(var(--palette-white-rgb), 0.08);
                 padding-right: 24px;
             }
 
@@ -128,7 +128,7 @@
                 gap: 20px;
 
                 >div:nth-child(1) {
-                    border-right: 1px solid rgba(255, 255, 255, 0.08);
+                    border-right: 1px solid rgba(var(--palette-white-rgb), 0.08);
                     padding-right: 20px;
                 }
 
@@ -139,7 +139,7 @@
 
                 >div:nth-child(3) {
                     grid-column: 1 / -1;
-                    border-top: 1px solid rgba(255, 255, 255, 0.08);
+                    border-top: 1px solid rgba(var(--palette-white-rgb), 0.08);
                     padding-top: 18px;
                 }
             }
@@ -152,7 +152,7 @@
                 >div:nth-child(2) {
                     border-right: none;
                     padding-right: 0;
-                    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
                     padding-bottom: 20px;
                 }
 
@@ -171,8 +171,8 @@
             width: 100%;
 
             .visualSliderBlock {
-                background: rgba(255, 255, 255, 0.02);
-                border: 1px solid rgba(255, 255, 255, 0.05);
+                background: rgba(var(--palette-white-rgb), 0.02);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.05);
                 border-radius: 8px;
                 padding: 10px 12px;
                 display: flex;
@@ -187,13 +187,13 @@
                     .sliderName {
                         font-size: 12px;
                         font-weight: 700;
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                     }
 
                     .sliderValueText {
                         font-size: 12px;
                         font-weight: 700;
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                         font-family: monospace;
                     }
 
@@ -207,7 +207,7 @@
                     position: relative;
                     height: 5px;
                     border-radius: 3px;
-                    background: linear-gradient(90deg, #38BDF8 0%, #38BDF8 30%, #EAB308 50%, #EF4444 70%, #EF4444 100%);
+                    background: linear-gradient(90deg, var(--palette-blue-400) 0%, var(--palette-blue-400) 30%, #EAB308 50%, var(--palette-red-500) 70%, var(--palette-red-500) 100%);
                     margin: 4px 0;
 
                     .rsiNeedlePin {
@@ -216,8 +216,8 @@
                         width: 11px;
                         height: 11px;
                         border-radius: 50%;
-                        background: #FFFFFF;
-                        box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+                        background: var(--bg-surface-light);
+                        box-shadow: 0 0 6px rgba(var(--palette-black-rgb), 0.6);
                         transform: translateX(-50%);
                     }
                 }
@@ -229,7 +229,7 @@
                     span {
                         position: absolute;
                         font-size: 9.5px;
-                        color: #94A3B8;
+                        color: var(--palette-slate-400);
                         transform: translateX(-50%);
                         font-family: monospace;
                     }
@@ -238,7 +238,7 @@
                 .macdTrack {
                     position: relative;
                     height: 5px;
-                    background: rgba(255, 255, 255, 0.08);
+                    background: rgba(var(--palette-white-rgb), 0.08);
                     border-radius: 3px;
                     margin: 4px 0;
 
@@ -248,7 +248,7 @@
                         top: -2px;
                         bottom: -2px;
                         width: 1.5px;
-                        background: rgba(255, 255, 255, 0.4);
+                        background: rgba(var(--palette-white-rgb), 0.4);
                     }
 
                     .macdBarFill {
@@ -262,7 +262,7 @@
                     display: flex;
                     justify-content: space-between;
                     font-size: 10px;
-                    color: #94A3B8;
+                    color: var(--palette-slate-400);
                     font-family: monospace;
                 }
 
@@ -274,20 +274,20 @@
 
                     .stochLabel {
                         width: 60px;
-                        color: #94A3B8;
+                        color: var(--palette-slate-400);
                         font-size: 10.5px;
                     }
 
                     .stochBarTrack {
                         flex: 1;
                         height: 4px;
-                        background: rgba(255, 255, 255, 0.08);
+                        background: rgba(var(--palette-white-rgb), 0.08);
                         border-radius: 2px;
                         overflow: hidden;
 
                         .stochBarFill {
                             height: 100%;
-                            background: var(--color-primary);
+                            background: var(--brand-primary);
                             border-radius: 2px;
                         }
                     }
@@ -297,7 +297,7 @@
                         text-align: right;
                         font-family: monospace;
                         font-size: 11px;
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                         font-weight: 700;
                     }
                 }
@@ -311,8 +311,8 @@
             width: 100%;
 
             .structureScoreCard {
-                background: rgba(255, 255, 255, 0.02);
-                border: 1px solid rgba(255, 255, 255, 0.05);
+                background: rgba(var(--palette-white-rgb), 0.02);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.05);
                 border-radius: 10px;
                 padding: 16px 14px;
                 display: flex;
@@ -327,13 +327,13 @@
                     .structCardHeading {
                         font-size: 13px;
                         font-weight: 700;
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                     }
 
                     .structCardFraction {
                         font-size: 14px;
                         font-weight: 700;
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                         font-family: monospace;
                     }
                 }
@@ -341,7 +341,7 @@
                 .structProgressTrack {
                     width: 100%;
                     height: 7px;
-                    background: rgba(255, 255, 255, 0.07);
+                    background: rgba(var(--palette-white-rgb), 0.07);
                     border-radius: 4px;
                     overflow: hidden;
 
@@ -361,13 +361,13 @@
                         font-size: 10.5px;
                         font-weight: 800;
                         letter-spacing: 0.5px;
-                        color: #38BDF8;
+                        color: var(--palette-blue-400);
                     }
 
                     .structPctText {
                         font-size: 12px;
                         font-weight: 700;
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                         font-family: monospace;
                     }
                 }
@@ -422,8 +422,8 @@
                     width: 7px;
                     height: 7px;
                     border-radius: 50%;
-                    background: var(--color-primary);
-                    box-shadow: 0 0 8px rgba(24, 201, 139, 0.8);
+                    background: var(--brand-primary);
+                    box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.8);
                     flex-shrink: 0;
                 }
 
@@ -431,7 +431,7 @@
                     font-size: 13px;
                     font-weight: 800;
                     letter-spacing: 0.8px;
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                     font-family: "Euclid-Bold", "Inter", sans-serif;
                     text-transform: uppercase;
                 }
@@ -439,9 +439,9 @@
                 .evidenceVerifiedBadge {
                     font-size: 10px;
                     font-weight: 700;
-                    color: var(--color-primary);
-                    background: rgba(24, 201, 139, 0.12);
-                    border: 1px solid rgba(24, 201, 139, 0.25);
+                    color: var(--brand-primary);
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
                     padding: 2px 7px;
                     border-radius: 4px;
                     letter-spacing: 0.5px;
@@ -468,7 +468,7 @@
                     gap: 8px;
                     font-size: 13px;
                     line-height: 1.55;
-                    color: rgba(255, 255, 255, 0.82);
+                    color: rgba(var(--palette-white-rgb), 0.82);
                     font-family: "Euclid-Regular", "Inter", sans-serif;
 
                     &::marker {

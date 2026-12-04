@@ -16,15 +16,15 @@
       }
 
       .intelCard {
-        background: radial-gradient(circle at 85% 15%, rgba(24, 201, 139, 0.07) 0%, transparent 65%), #0A0D15;
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: radial-gradient(circle at 85% 15%, rgba(var(--palette-emerald-rgb), 0.07) 0%, transparent 65%), #0A0D15;
+        border: 1px solid rgba(var(--palette-white-rgb), 0.08);
         border-radius: 16px;
         padding: 16px 18px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         gap: 14px;
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        box-shadow: 0 16px 36px rgba(var(--palette-black-rgb), 0.7), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.05);
         transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         cursor: default;
         width: 100%;
@@ -37,9 +37,9 @@
         :global(html[data-theme='light']) &,
         :global([data-theme='light']) &,
         :global(.light) & {
-          background: #FFFFFF;
-          border: 1px solid #E2E8F0;
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+          background: var(--bg-surface-light);
+          border: 1px solid var(--palette-slate-200);
+          box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.04);
         }
 
         @include respond-to("sm") {
@@ -51,17 +51,17 @@
         /* Score Card Active Hover State (Emerald Glow) */
         &.cardActiveScore {
           transform: translateY(-2px);
-          border-color: rgba(16, 185, 129, 0.5);
-          box-shadow: 0 22px 52px rgba(0, 0, 0, 0.88), 0 0 26px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(16, 185, 129, 0.35);
-          background: radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 65%), #0C101A;
+          border-color: rgba(var(--palette-emerald-500-rgb), 0.5);
+          box-shadow: 0 22px 52px rgba(var(--palette-black-rgb), 0.88), 0 0 26px rgba(var(--palette-emerald-500-rgb), 0.22), inset 0 1px 0 rgba(var(--palette-emerald-500-rgb), 0.35);
+          background: radial-gradient(circle at 85% 15%, rgba(var(--palette-emerald-500-rgb), 0.12) 0%, transparent 65%), #0C101A;
         }
 
         /* Rank Card Active Hover State (Gold Glow) */
         &.cardActiveRank {
           transform: translateY(-2px);
-          border-color: rgba(24, 201, 139, 0.5);
-          box-shadow: 0 22px 52px rgba(0, 0, 0, 0.88), 0 0 26px rgba(24, 201, 139, 0.24), inset 0 1px 0 rgba(24, 201, 139, 0.35);
-          background: radial-gradient(circle at 85% 15%, rgba(24, 201, 139, 0.12) 0%, transparent 65%), #0C101A;
+          border-color: rgba(var(--palette-emerald-rgb), 0.5);
+          box-shadow: 0 22px 52px rgba(var(--palette-black-rgb), 0.88), 0 0 26px rgba(var(--palette-emerald-rgb), 0.24), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.35);
+          background: radial-gradient(circle at 85% 15%, rgba(var(--palette-emerald-rgb), 0.12) 0%, transparent 65%), #0C101A;
         }
 
         /* Dimmed State when the other card is hovered */
@@ -90,19 +90,19 @@
               width: 30px;
               height: 30px;
               border-radius: 8px;
-              background: rgba(16, 185, 129, 0.15);
-              border: 1px solid rgba(16, 185, 129, 0.35);
+              background: rgba(var(--palette-emerald-500-rgb), 0.15);
+              border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
               display: flex;
               align-items: center;
               justify-content: center;
-              box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+              box-shadow: 0 0 12px rgba(var(--palette-emerald-500-rgb), 0.25);
               flex-shrink: 0;
-              color: #34D399;
+              color: var(--palette-emerald-300);
 
               svg {
                 width: 15px;
                 height: 15px;
-                color: #34D399;
+                color: var(--palette-emerald-300);
               }
             }
 
@@ -110,24 +110,24 @@
               width: 30px;
               height: 30px;
               border-radius: 8px;
-              background: rgba(24, 201, 139, 0.15);
-              border: 1px solid rgba(24, 201, 139, 0.4);
+              background: rgba(var(--palette-emerald-rgb), 0.15);
+              border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
               display: flex;
               align-items: center;
               justify-content: center;
-              box-shadow: 0 0 12px rgba(24, 201, 139, 0.25);
+              box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.25);
               flex-shrink: 0;
-              color: #6EE7B7;
+              color: var(--palette-emerald-mint);
 
               svg {
                 width: 15px;
                 height: 15px;
-                color: #6EE7B7;
+                color: var(--palette-emerald-mint);
               }
             }
 
             .cardTitle {
-              color: #FFFFFF;
+              color: var(--text-on-dark);
               font-size: 13px;
               font-weight: 700;
               margin: 0;
@@ -137,12 +137,12 @@
               :global(html[data-theme='light']) &,
               :global([data-theme='light']) &,
               :global(.light) & {
-                color: #0F172A;
+                color: var(--text-on-light);
               }
             }
 
             .cardSub {
-              color: #64748B;
+              color: var(--palette-slate-500);
               font-size: 10.5px;
               margin: 0;
             }
@@ -152,9 +152,9 @@
             font-family: monospace, sans-serif;
             font-size: 10.5px;
             font-weight: 800;
-            color: #34D399;
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: var(--palette-emerald-300);
+            background: rgba(var(--palette-emerald-500-rgb), 0.14);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
             padding: 2px 7px;
             border-radius: 5px;
           }
@@ -163,9 +163,9 @@
             font-family: monospace, sans-serif;
             font-size: 10.5px;
             font-weight: 800;
-            color: #6EE7B7;
-            background: rgba(24, 201, 139, 0.14);
-            border: 1px solid rgba(24, 201, 139, 0.4);
+            color: var(--palette-emerald-mint);
+            background: rgba(var(--palette-emerald-rgb), 0.14);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
             padding: 2px 7px;
             border-radius: 5px;
           }
@@ -191,7 +191,7 @@
               font-family: var(--font-anton), 'Euclid', -apple-system, sans-serif;
               font-size: 21px;
               font-weight: 400;
-              color: var(--cockpit-headline-color, #FFFFFF);
+              color: var(--cockpit-headline-color, var(--text-on-dark));
               line-height: 1.15;
               letter-spacing: 0.5px;
               display: inline-block;
@@ -201,7 +201,7 @@
               :global(html[data-theme='light']) &,
               :global([data-theme='light']) &,
               :global(.light) & {
-                color: #0F172A;
+                color: var(--text-on-light);
               }
 
               @include respond-to("sm") {
@@ -209,7 +209,7 @@
               }
 
               &.scoreActiveText {
-                color: #34D399;
+                color: var(--palette-emerald-300);
                 text-shadow: 0 0 16px rgba(52, 211, 153, 0.65);
                 transform: scale(1.02);
 
@@ -217,7 +217,7 @@
                 :global(html[data-theme='light']) &,
                 :global([data-theme='light']) &,
                 :global(.light) & {
-                  color: #059669;
+                  color: var(--palette-emerald-600);
                   text-shadow: none;
                 }
               }
@@ -227,7 +227,7 @@
               font-family: monospace, sans-serif;
               font-size: 11px;
               font-weight: 700;
-              color: #34D399;
+              color: var(--palette-emerald-300);
               letter-spacing: 0.4px;
               white-space: nowrap;
 
@@ -235,7 +235,7 @@
               :global(html[data-theme='light']) &,
               :global([data-theme='light']) &,
               :global(.light) & {
-                color: #047857;
+                color: var(--palette-emerald-700);
               }
 
               @include respond-to("sm") {
@@ -246,7 +246,7 @@
 
           .structureDetailText {
             font-size: 11px;
-            color: var(--cockpit-detail-color, #94A3B8);
+            color: var(--cockpit-detail-color, var(--palette-slate-400));
             font-family: var(--font-inter), 'Euclid', -apple-system, sans-serif;
             line-height: 1.4;
             margin: 0;
@@ -256,7 +256,7 @@
             :global(html[data-theme='light']) &,
             :global([data-theme='light']) &,
             :global(.light) & {
-              color: #475569;
+              color: var(--palette-slate-600);
             }
 
             @include respond-to("sm") {
@@ -278,16 +278,16 @@
             font-family: monospace, sans-serif;
             font-size: 8.5px;
             font-weight: 700;
-            color: #475569;
+            color: var(--palette-slate-600);
 
             .rangeCenterText {
-              color: #334155;
+              color: var(--palette-slate-700);
             }
           }
 
           .sliderTrack {
             height: 7px;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(var(--palette-white-rgb), 0.08);
             border-radius: 6px;
             position: relative;
             overflow: visible;
@@ -305,9 +305,9 @@
                 width: 14px;
                 height: 14px;
                 border-radius: 50%;
-                background: #FFFFFF;
-                border: 2.5px solid #10B981;
-                box-shadow: 0 0 10px #34D399;
+                background: var(--bg-surface-light);
+                border: 2.5px solid var(--palette-emerald-500);
+                box-shadow: 0 0 10px var(--palette-emerald-300);
               }
             }
           }
@@ -333,7 +333,7 @@
               font-family: var(--font-anton), 'Euclid', -apple-system, sans-serif;
               font-size: 21px;
               font-weight: 400;
-              color: var(--cockpit-orderflow-color, #6EE7B7);
+              color: var(--cockpit-orderflow-color, var(--palette-emerald-mint));
               line-height: 1.15;
               letter-spacing: 0.5px;
               display: inline-block;
@@ -343,7 +343,7 @@
               :global(html[data-theme='light']) &,
               :global([data-theme='light']) &,
               :global(.light) & {
-                color: #047857;
+                color: var(--palette-emerald-700);
               }
 
               @include respond-to("sm") {
@@ -359,7 +359,7 @@
                 :global(html[data-theme='light']) &,
                 :global([data-theme='light']) &,
                 :global(.light) & {
-                  color: #047857;
+                  color: var(--palette-emerald-700);
                   text-shadow: none;
                 }
               }
@@ -369,7 +369,7 @@
               font-family: monospace, sans-serif;
               font-size: 11px;
               font-weight: 700;
-              color: #6EE7B7;
+              color: var(--palette-emerald-mint);
               letter-spacing: 0.4px;
               white-space: nowrap;
 
@@ -377,7 +377,7 @@
               :global(html[data-theme='light']) &,
               :global([data-theme='light']) &,
               :global(.light) & {
-                color: #047857;
+                color: var(--palette-emerald-700);
               }
 
               @include respond-to("sm") {
@@ -388,7 +388,7 @@
 
           .orderFlowDetailText {
             font-size: 11px;
-            color: var(--cockpit-detail-color, #94A3B8);
+            color: var(--cockpit-detail-color, var(--palette-slate-400));
             font-family: var(--font-inter), 'Euclid', -apple-system, sans-serif;
             line-height: 1.4;
             margin: 0;
@@ -398,7 +398,7 @@
             :global(html[data-theme='light']) &,
             :global([data-theme='light']) &,
             :global(.light) & {
-              color: #475569;
+              color: var(--palette-slate-600);
             }
 
             @include respond-to("sm") {
@@ -422,12 +422,12 @@
 
             .sparklineIdleGroup {
               .sparklineIdlePath {
-                stroke: rgba(24, 201, 139, 0.45);
+                stroke: rgba(var(--palette-emerald-rgb), 0.45);
                 transition: stroke 0.3s ease;
               }
 
               .sparklineIdleDot {
-                fill: var(--color-primary);
+                fill: var(--brand-primary);
                 transition: fill 0.3s ease;
               }
             }
@@ -462,10 +462,10 @@
         flex-direction: column;
         gap: 6px;
         background: rgba(10, 13, 21, 0.85);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.08);
         border-radius: 12px;
         padding: 12px 14px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        box-shadow: inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
         transition: all 0.25s ease;
         width: 100%;
         min-width: 0;
@@ -476,7 +476,7 @@
         }
 
         &:hover {
-          border-color: rgba(24, 201, 139, 0.25);
+          border-color: rgba(var(--palette-emerald-rgb), 0.25);
           background: rgba(14, 18, 28, 0.95);
         }
 
@@ -491,7 +491,7 @@
             font-family: monospace, sans-serif;
             font-size: 9.5px;
             font-weight: 800;
-            color: #64748B;
+            color: var(--palette-slate-500);
             letter-spacing: 0.5px;
             white-space: nowrap;
           }
@@ -500,9 +500,9 @@
             font-family: monospace, sans-serif;
             font-size: 8.5px;
             font-weight: 800;
-            color: #6EE7B7;
-            background: rgba(24, 201, 139, 0.15);
-            border: 1px solid rgba(24, 201, 139, 0.35);
+            color: var(--palette-emerald-mint);
+            background: rgba(var(--palette-emerald-rgb), 0.15);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
             padding: 1px 5px;
             border-radius: 4px;
             letter-spacing: 0.3px;
@@ -513,9 +513,9 @@
             font-family: monospace, sans-serif;
             font-size: 8.5px;
             font-weight: 800;
-            color: #34D399;
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: var(--palette-emerald-300);
+            background: rgba(var(--palette-emerald-500-rgb), 0.15);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
             padding: 1px 5px;
             border-radius: 4px;
             letter-spacing: 0.3px;
@@ -525,7 +525,7 @@
           .metaBadgeLive {
             font-size: 8.5px;
             font-weight: 800;
-            color: #38BDF8;
+            color: var(--palette-blue-400);
             background: rgba(56, 189, 248, 0.15);
             border: 1px solid rgba(56, 189, 248, 0.35);
             padding: 1px 5px;
@@ -539,7 +539,7 @@
           font-family: var(--font-inter), 'Euclid', -apple-system, sans-serif;
           font-size: 15px;
           font-weight: 700;
-          color: var(--cockpit-headline-color, #FFFFFF);
+          color: var(--cockpit-headline-color, var(--text-on-dark));
           letter-spacing: -0.2px;
           white-space: nowrap;
           margin-top: 1px;
@@ -550,7 +550,7 @@
           :global(html[data-theme='light']) &,
           :global([data-theme='light']) &,
           :global(.light) & {
-            color: #0F172A;
+            color: var(--text-on-light);
           }
 
           @include respond-to("sm") {
@@ -561,7 +561,7 @@
         .metaSub {
           font-family: monospace, sans-serif;
           font-size: 9.5px;
-          color: #64748B;
+          color: var(--palette-slate-500);
           letter-spacing: 0.2px;
           white-space: nowrap;
         }
@@ -573,7 +573,7 @@
           font-family: var(--font-inter), 'Euclid', -apple-system, sans-serif;
           font-size: 15px;
           font-weight: 700;
-          color: #34D399;
+          color: var(--palette-emerald-300);
           letter-spacing: -0.2px;
           white-space: nowrap;
           margin-top: 1px;
@@ -586,8 +586,8 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: #34D399;
-            box-shadow: 0 0 8px #34D399;
+            background: var(--palette-emerald-300);
+            box-shadow: 0 0 8px var(--palette-emerald-300);
             animation: pulseDot 1.4s infinite;
           }
         }
@@ -598,12 +598,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(var(--palette-white-rgb), 0.06);
       padding-top: 10px;
       font-family: monospace, sans-serif;
       font-size: 9.5px;
       font-weight: 700;
-      color: #64748B;
+      color: var(--palette-slate-500);
       letter-spacing: 0.4px;
 
       @include respond-to("sm") {
@@ -621,14 +621,14 @@
           width: 5px;
           height: 5px;
           border-radius: 50%;
-          background: #10B981;
-          box-shadow: 0 0 6px #10B981;
+          background: var(--palette-emerald-500);
+          box-shadow: 0 0 6px var(--palette-emerald-500);
           animation: pulseDot 1.4s infinite;
         }
       }
 
       .footerRight {
-        color: #475569;
+        color: var(--palette-slate-600);
       }
     }
   }
@@ -662,40 +662,40 @@
   :global(html.light) &,
   :global(html[data-theme='light']) &,
   :global([data-theme='light']) & {
-    background: #F8FAFC;
+    background: var(--palette-slate-50);
 
     .intelCard {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-      color: #0F172A;
+      background: var(--bg-surface-light);
+      border: 1px solid var(--palette-slate-200);
+      box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.04);
+      color: var(--text-on-light);
     }
 
     .intelCard {
       &.cardActiveScore,
       &.cardActiveRank {
-        background: #FFFFFF;
-        border-color: rgba(16, 185, 129, 0.45);
-        box-shadow: 0 8px 26px rgba(16, 185, 129, 0.12);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-emerald-500-rgb), 0.45);
+        box-shadow: 0 8px 26px rgba(var(--palette-emerald-500-rgb), 0.12);
       }
 
       .sliderTrack {
-        background: #E2E8F0;
+        background: var(--palette-slate-200);
       }
 
       .sparklineIdleGroup {
         .sparklineIdlePath {
-          stroke: rgba(16, 185, 129, 0.65);
+          stroke: rgba(var(--palette-emerald-500-rgb), 0.65);
         }
 
         .sparklineIdleDot {
-          fill: #059669;
+          fill: var(--palette-emerald-600);
         }
       }
     }
     .cockpitFooterBar {
-      border-top-color: #E2E8F0;
-      color: #64748B;
+      border-top-color: var(--palette-slate-200);
+      color: var(--palette-slate-500);
     }
   }
 }

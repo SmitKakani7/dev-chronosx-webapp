@@ -203,19 +203,19 @@
             :global(.dark) & {
                 .visionSummaryCard {
                     background: linear-gradient(145deg, rgba(18, 16, 11, 0.95) 0%, rgba(8, 8, 8, 0.98) 100%);
-                    border: 1px solid rgba(24, 201, 139, 0.3);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
                     border-radius: 12px;
                     padding: 14px 18px;
-                    color: #E2E8F0;
-                    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+                    color: var(--palette-slate-200);
+                    box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.6);
                 }
 
                 .visionOverviewCard {
                     background: #111318;
-                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
                     border-radius: 10px;
                     padding: 12px 16px;
-                    color: #CBD5E1;
+                    color: var(--palette-slate-300);
                 }
 
                 .visionWarningCard {
@@ -223,79 +223,79 @@
                     border: 1px solid rgba(14, 165, 233, 0.35);
                     border-radius: 8px;
                     padding: 10px 14px;
-                    color: #38BDF8;
+                    color: var(--palette-blue-400);
                 }
 
                 .visionAccordionCard {
                     background: #080808;
-                    border: 1px solid rgba(24, 201, 139, 0.22);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
 
                     &.visionAccordionOpen {
-                        border-color: rgba(24, 201, 139, 0.4);
-                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+                        border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                        box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.6);
                     }
 
                     .visionAccordionHeader {
                         background: transparent;
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
 
                         &:hover {
-                            background: rgba(255, 255, 255, 0.02);
+                            background: rgba(var(--palette-white-rgb), 0.02);
                         }
 
                         .visionSectionIcon,
                         .visionSectionTitle {
-                            color: var(--color-primary);
+                            color: var(--brand-primary);
                         }
 
                         .visionChevron {
-                            color: rgba(255, 255, 255, 0.5);
+                            color: rgba(var(--palette-white-rgb), 0.5);
 
                             &.visionChevronOpen {
-                                color: var(--color-primary);
+                                color: var(--brand-primary);
                             }
                         }
                     }
 
                     .visionAccordionCollapseInner {
-                        border-top: 1px solid rgba(255, 255, 255, 0.05);
+                        border-top: 1px solid rgba(var(--palette-white-rgb), 0.05);
 
                         .visionAccordionBody {
-                            color: #CBD5E1;
+                            color: var(--palette-slate-300);
 
                             .visionObservationText,
                             .visionDescText,
                             .visionPatternText,
                             .visionSummaryText,
                             .visionZoneText {
-                                color: #CBD5E1;
-                                strong { color: #FFFFFF; }
+                                color: var(--palette-slate-300);
+                                strong { color: var(--text-on-dark); }
                             }
 
                             .visionObservationText {
-                                color: var(--color-primary);
+                                color: var(--brand-primary);
                                 strong { color: #7DD3FC; }
                             }
 
                             .visionSwingGrid .visionSwingBox {
-                                background: rgba(0, 0, 0, 0.4);
-                                border: 1px solid rgba(255, 255, 255, 0.06);
-                                .visionSwingLabel { color: rgba(255, 255, 255, 0.6); }
+                                background: rgba(var(--palette-black-rgb), 0.4);
+                                border: 1px solid rgba(var(--palette-white-rgb), 0.06);
+                                .visionSwingLabel { color: rgba(var(--palette-white-rgb), 0.6); }
                             }
 
                             .visionLevelsGroup {
-                                .visionGroupTitleGreen { color: #10B981; }
-                                .visionGroupTitleRed { color: #EF4444; }
+                                .visionGroupTitleGreen { color: var(--palette-emerald-500); }
+                                .visionGroupTitleRed { color: var(--palette-red-500); }
                             }
 
                             .visionLevelCardGreen,
                             .visionZoneCardGreen,
                             .visionActionCardGreen {
-                                background: rgba(16, 185, 129, 0.06);
-                                border: 1px solid rgba(16, 185, 129, 0.25);
+                                background: rgba(var(--palette-emerald-500-rgb), 0.06);
+                                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);
                                 .visionLevelInfo, .visionZoneText, .visionActionText {
-                                    color: #E2E8F0;
-                                    strong { color: #FFFFFF; }
+                                    color: var(--palette-slate-200);
+                                    strong { color: var(--text-on-dark); }
                                 }
                             }
 
@@ -305,19 +305,19 @@
                                 background: rgba(239, 68, 68, 0.06);
                                 border: 1px solid rgba(239, 68, 68, 0.25);
                                 .visionLevelInfo, .visionZoneText, .visionActionText {
-                                    color: #E2E8F0;
-                                    strong { color: #FFFFFF; }
+                                    color: var(--palette-slate-200);
+                                    strong { color: var(--text-on-dark); }
                                 }
                             }
 
                             .visionZoneCard {
-                                background: rgba(24, 201, 139, 0.04);
-                                border: 1px solid rgba(24, 201, 139, 0.2);
+                                background: rgba(var(--palette-emerald-rgb), 0.04);
+                                border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
                             }
 
                             .visionFieldBlock {
-                                background: rgba(255, 255, 255, 0.03);
-                                border: 1px solid rgba(255, 255, 255, 0.08);
+                                background: rgba(var(--palette-white-rgb), 0.03);
+                                border: 1px solid rgba(var(--palette-white-rgb), 0.08);
                             }
                         }
                     }
@@ -332,23 +332,23 @@
             :global(.light) &,
             :global(body.light-theme) & {
                 .visionSummaryCard {
-                    background: #FFFFFF;
-                    border: 1px solid #E2E8F0;
-                    color: #1E293B;
-                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--palette-slate-800);
+                    box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
 
                     .chatMarkdown {
-                        color: #1E293B;
-                        p, li, span { color: #1E293B; }
-                        strong { color: #0F172A; }
+                        color: var(--palette-slate-800);
+                        p, li, span { color: var(--palette-slate-800); }
+                        strong { color: var(--text-on-light); }
                     }
                 }
 
                 .visionOverviewCard {
-                    background: #F8FAFC;
-                    border: 1px solid #E2E8F0;
-                    color: #334155;
-                    .visionOverviewText, .chatMarkdown, p, span { color: #334155; }
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--palette-slate-700);
+                    .visionOverviewText, .chatMarkdown, p, span { color: var(--palette-slate-700); }
                 }
 
                 .visionWarningCard {
@@ -358,35 +358,35 @@
                 }
 
                 .visionAccordionCard {
-                    background: #FFFFFF;
-                    border: 1px solid #E2E8F0;
-                    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
+                    box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
 
                     &.visionAccordionOpen {
-                        border-color: #10B981;
-                        box-shadow: 0 4px 16px rgba(16, 185, 129, 0.08);
+                        border-color: var(--palette-emerald-500);
+                        box-shadow: 0 4px 16px rgba(var(--palette-emerald-500-rgb), 0.08);
                     }
 
                     .visionAccordionHeader {
-                        background: #FFFFFF;
-                        color: #0F172A;
+                        background: var(--bg-surface-light);
+                        color: var(--text-on-light);
 
-                        &:hover { background: #F8FAFC; }
-                        .visionSectionIcon { color: #059669; }
-                        .visionSectionTitle { color: #0F172A; }
+                        &:hover { background: var(--palette-slate-50); }
+                        .visionSectionIcon { color: var(--palette-emerald-600); }
+                        .visionSectionTitle { color: var(--text-on-light); }
 
                         .visionChevron {
-                            color: #64748B;
-                            &.visionChevronOpen { color: #059669; }
+                            color: var(--palette-slate-500);
+                            &.visionChevronOpen { color: var(--palette-emerald-600); }
                         }
                     }
 
                     .visionAccordionCollapseInner {
-                        border-top: 1px solid #F1F5F9;
+                        border-top: 1px solid var(--palette-slate-100);
 
                         .visionAccordionBody {
-                            background: #FFFFFF;
-                            color: #334155;
+                            background: var(--bg-surface-light);
+                            color: var(--palette-slate-700);
 
                             // Content text styles across all accordion sections
                             .visionObservationText,
@@ -394,8 +394,8 @@
                             .visionPatternText,
                             .visionSummaryText,
                             .visionZoneText {
-                                color: #334155;
-                                strong { color: #0F172A; }
+                                color: var(--palette-slate-700);
+                                strong { color: var(--text-on-light); }
                             }
 
                             .visionObservationText {
@@ -404,37 +404,37 @@
                             }
 
                             .visionPatternText {
-                                color: #059669;
-                                strong { color: #047857; }
+                                color: var(--palette-emerald-600);
+                                strong { color: var(--palette-emerald-700); }
                             }
 
                             .visionSwingGrid .visionSwingBox {
-                                background: #F8FAFC;
-                                border: 1px solid #E2E8F0;
-                                .visionSwingLabel { color: #475569; font-weight: 600; }
+                                background: var(--palette-slate-50);
+                                border: 1px solid var(--palette-slate-200);
+                                .visionSwingLabel { color: var(--palette-slate-600); font-weight: 600; }
                             }
 
                             .visionLevelsGroup {
-                                .visionGroupTitleGreen { color: #059669; }
-                                .visionGroupTitleRed { color: #DC2626; }
+                                .visionGroupTitleGreen { color: var(--palette-emerald-600); }
+                                .visionGroupTitleRed { color: var(--palette-red-600); }
                             }
 
                             // Applies to ALL cards (Support, Session, Candlestick, Chart Patterns)
                             .visionLevelCardGreen,
                             .visionZoneCardGreen,
                             .visionActionCardGreen {
-                                background: #F0FDF4;
+                                background: var(--palette-emerald-100);
                                 border: 1px solid #BBF7D0;
 
                                 .visionLevelInfo,
                                 .visionZoneText,
                                 .visionActionText {
-                                    color: #334155;
-                                    strong { color: #0F172A; }
+                                    color: var(--palette-slate-700);
+                                    strong { color: var(--text-on-light); }
                                 }
 
-                                .visionActionTitleGreen { color: #059669; }
-                                .visionActionSub { color: #64748B; }
+                                .visionActionTitleGreen { color: var(--palette-emerald-600); }
+                                .visionActionSub { color: var(--palette-slate-500); }
                             }
 
                             .visionLevelCardRed,
@@ -446,40 +446,40 @@
                                 .visionLevelInfo,
                                 .visionZoneText,
                                 .visionActionText {
-                                    color: #334155;
-                                    strong { color: #0F172A; }
+                                    color: var(--palette-slate-700);
+                                    strong { color: var(--text-on-light); }
                                 }
 
-                                .visionActionTitleRed { color: #DC2626; }
+                                .visionActionTitleRed { color: var(--palette-red-600); }
                             }
 
                             .visionZoneCard {
-                                background: #F8FAFC;
-                                border: 1px solid #E2E8F0;
-                                color: #334155;
+                                background: var(--palette-slate-50);
+                                border: 1px solid var(--palette-slate-200);
+                                color: var(--palette-slate-700);
                             }
 
                             .visionCountBadge {
-                                background: #F1F5F9;
-                                color: #475569;
-                                border: 1px solid #E2E8F0;
+                                background: var(--palette-slate-100);
+                                color: var(--palette-slate-600);
+                                border: 1px solid var(--palette-slate-200);
                             }
 
                             .visionFieldKey,
                             .visionBlockHeading {
-                                color: #0F172A;
+                                color: var(--text-on-light);
                                 font-weight: 600;
                             }
 
                             .visionFieldValue,
                             .visionBlockContent,
                             .visionList li {
-                                color: #334155;
+                                color: var(--palette-slate-700);
                             }
 
                             .visionFieldBlock {
-                                background: #F8FAFC;
-                                border: 1px solid #E2E8F0;
+                                background: var(--palette-slate-50);
+                                border: 1px solid var(--palette-slate-200);
                             }
                         }
                     }
@@ -537,26 +537,26 @@
             :global(.dark) & {
                 .clarificationOptionBtn {
                     background: linear-gradient(145deg, rgba(18, 16, 11, 0.9) 0%, rgba(8, 8, 8, 0.95) 100%);
-                    border: 1px solid rgba(24, 201, 139, 0.3);
-                    color: #FFFFFF;
-                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                    color: var(--text-on-dark);
+                    box-shadow: 0 4px 12px rgba(var(--palette-black-rgb), 0.5);
 
                     &:hover {
-                        border-color: var(--color-primary);
+                        border-color: var(--brand-primary);
                         background: linear-gradient(145deg, rgba(28, 23, 14, 0.95) 0%, rgba(14, 12, 8, 0.98) 100%);
                         transform: translateY(-2px);
-                        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7), 0 0 16px rgba(24, 201, 139, 0.15);
+                        box-shadow: 0 6px 18px rgba(var(--palette-black-rgb), 0.7), 0 0 16px rgba(var(--palette-emerald-rgb), 0.15);
                     }
 
                     .clarificationOptionIcon {
-                        color: var(--color-primary);
-                        background: rgba(24, 201, 139, 0.12);
-                        border: 1px solid rgba(24, 201, 139, 0.25);
+                        color: var(--brand-primary);
+                        background: rgba(var(--palette-emerald-rgb), 0.12);
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
                     }
 
                     .clarificationOptionText {
-                        .clarificationOptionLabel { color: #FFFFFF; }
-                        .clarificationOptionSub { color: rgba(255, 255, 255, 0.5); }
+                        .clarificationOptionLabel { color: var(--text-on-dark); }
+                        .clarificationOptionSub { color: rgba(var(--palette-white-rgb), 0.5); }
                     }
                 }
             }
@@ -566,26 +566,26 @@
             :global(.light) &,
             :global(body.light-theme) & {
                 .clarificationOptionBtn {
-                    background: #FFFFFF;
-                    border: 1px solid #E2E8F0;
-                    color: #0F172A;
-                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--text-on-light);
+                    box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
 
                     &:hover {
-                        border-color: #10B981;
-                        background: #F8FAFC;
-                        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
+                        border-color: var(--palette-emerald-500);
+                        background: var(--palette-slate-50);
+                        box-shadow: 0 4px 14px rgba(var(--palette-emerald-500-rgb), 0.12);
                     }
 
                     .clarificationOptionIcon {
-                        background: rgba(16, 185, 129, 0.1);
-                        border-color: rgba(16, 185, 129, 0.25);
-                        color: #059669;
+                        background: rgba(var(--palette-emerald-500-rgb), 0.1);
+                        border-color: rgba(var(--palette-emerald-500-rgb), 0.25);
+                        color: var(--palette-emerald-600);
                     }
 
                     .clarificationOptionText {
-                        .clarificationOptionLabel { color: #0F172A; }
-                        .clarificationOptionSub { color: #64748B; }
+                        .clarificationOptionLabel { color: var(--text-on-light); }
+                        .clarificationOptionSub { color: var(--palette-slate-500); }
                     }
                 }
             }

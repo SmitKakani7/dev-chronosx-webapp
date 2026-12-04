@@ -6,8 +6,8 @@
   z-index: 3;
   padding: 100px 0;
   background: rgba(8, 14, 11, 0.65);
-  border-top: 1px solid rgba(24, 201, 139, 0.12);
-  border-bottom: 1px solid rgba(24, 201, 139, 0.12);
+  border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.12);
+  border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.12);
 
   @include respond-to("tab") {
     padding: 60px 0;
@@ -18,9 +18,9 @@
   }
 
   :global(html.light) & {
-    background: #F1F5F9;
-    border-top-color: rgba(24, 201, 139, 0.2);
-    border-bottom-color: rgba(24, 201, 139, 0.2);
+    background: var(--palette-slate-100);
+    border-top-color: rgba(var(--palette-emerald-rgb), 0.2);
+    border-bottom-color: rgba(var(--palette-emerald-rgb), 0.2);
   }
 }
 
@@ -39,7 +39,7 @@
 
 .modeCard {
   background: rgba(15, 23, 20, 0.65);
-  border: 1px solid rgba(24, 201, 139, 0.18);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
   border-radius: 20px;
   padding: 36px 30px;
   position: relative;
@@ -55,26 +55,26 @@
 
   &:hover {
     transform: translateY(-5px);
-    border-color: rgba(24, 201, 139, 0.45);
-    box-shadow: 0 16px 45px rgba(24, 201, 139, 0.18);
+    border-color: rgba(var(--palette-emerald-rgb), 0.45);
+    box-shadow: 0 16px 45px rgba(var(--palette-emerald-rgb), 0.18);
     background: rgba(20, 32, 27, 0.85);
 
     .modeIconBox {
       transform: scale(1.1);
-      background: rgba(24, 201, 139, 0.25);
-      border-color: rgba(24, 201, 139, 0.5);
+      background: rgba(var(--palette-emerald-rgb), 0.25);
+      border-color: rgba(var(--palette-emerald-rgb), 0.5);
     }
   }
 
   :global(html.light) & {
-    background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
-    border-color: rgba(24, 201, 139, 0.3);
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07), 0 2px 8px rgba(24, 201, 139, 0.08);
+    background: linear-gradient(135deg, var(--bg-surface-light) 0%, var(--palette-slate-50) 100%);
+    border-color: rgba(var(--palette-emerald-rgb), 0.3);
+    box-shadow: 0 10px 30px rgba(var(--palette-slate-900-rgb), 0.07), 0 2px 8px rgba(var(--palette-emerald-rgb), 0.08);
 
     &:hover {
-      background: #FFFFFF;
-      border-color: var(--color-primary);
-      box-shadow: 0 20px 45px rgba(24, 201, 139, 0.2), 0 4px 15px rgba(15, 23, 42, 0.1);
+      background: var(--bg-surface-light);
+      border-color: var(--brand-primary);
+      box-shadow: 0 20px 45px rgba(var(--palette-emerald-rgb), 0.2), 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.1);
     }
   }
 }
@@ -94,12 +94,12 @@
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: rgba(24, 201, 139, 0.12);
-  border: 1px solid rgba(24, 201, 139, 0.25);
+  background: rgba(var(--palette-emerald-rgb), 0.12);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-primary);
+  color: var(--brand-primary);
   transition: all 0.3s ease;
 
   @media (max-width: 576px) {
@@ -108,8 +108,8 @@
   }
 
   :global(html.light) & {
-    background: rgba(24, 201, 139, 0.12);
-    border-color: rgba(24, 201, 139, 0.35);
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border-color: rgba(var(--palette-emerald-rgb), 0.35);
     color: #0D9488;
   }
 }
@@ -140,7 +140,7 @@
 .modeTitle {
   font-size: 22px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-on-dark);
   margin-bottom: 10px;
 
   @media (max-width: 576px) {
@@ -148,14 +148,14 @@
   }
 
   :global(html.light) & {
-    color: #0F172A;
+    color: var(--text-on-light);
   }
 }
 
 .modeDesc {
   font-size: 15px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(var(--palette-white-rgb), 0.65);
 
   @media (max-width: 576px) {
     font-size: 13.5px;
@@ -163,6 +163,6 @@
   }
 
   :global(html.light) & {
-    color: #475569;
+    color: var(--palette-slate-600);
   }
 }

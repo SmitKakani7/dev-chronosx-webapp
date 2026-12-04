@@ -18,9 +18,9 @@
 
 .faqBadge {
     display: inline-block;
-    background: rgba(24, 201, 139, 0.12);
-    border: 1px solid rgba(24, 201, 139, 0.35);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    color: var(--brand-primary);
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.8px;
@@ -30,7 +30,7 @@
 }
 
 .faqTitle {
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     font-size: 32px;
     font-weight: 800;
     font-family: var(--font-plus-jakarta), sans-serif;
@@ -42,7 +42,7 @@
 }
 
 .faqSubtitle {
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(var(--palette-white-rgb), 0.65);
     font-size: 15px;
     max-width: 620px;
     margin: 0 auto;
@@ -60,19 +60,19 @@
 
 .faqCard {
     background: linear-gradient(160deg, #0D1612 0%, #040806 100%);
-    border: 1px solid rgba(24, 201, 139, 0.22);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 14px;
     overflow: hidden;
     transition: all 0.3s ease;
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.45);
+        border-color: rgba(var(--palette-emerald-rgb), 0.45);
     }
 
     &.faqCardOpen {
-        border-color: rgba(24, 201, 139, 0.6);
+        border-color: rgba(var(--palette-emerald-rgb), 0.6);
         background: linear-gradient(160deg, #0F1C16 0%, #060B08 100%);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 0 0 20px rgba(24, 201, 139, 0.08);
+        box-shadow: 0 8px 25px rgba(var(--palette-black-rgb), 0.5), 0 0 20px rgba(var(--palette-emerald-rgb), 0.08);
     }
 }
 
@@ -91,7 +91,7 @@
 }
 
 .faqQuestionText {
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     font-size: 16px;
     font-weight: 700;
     font-family: var(--font-plus-jakarta), sans-serif;
@@ -103,7 +103,7 @@
 }
 
 .faqChevron {
-    color: var(--color-primary);
+    color: var(--brand-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -121,12 +121,12 @@
 
 .faqAnswerContent {
     padding: 0 22px 20px 22px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid rgba(var(--palette-white-rgb), 0.06);
     margin-top: 4px;
     padding-top: 14px;
 
     p {
-        color: rgba(255, 255, 255, 0.72);
+        color: rgba(var(--palette-white-rgb), 0.72);
         font-size: 14px;
         line-height: 1.7;
         margin: 0;
@@ -136,4 +136,4 @@
         }
     }
 }
-
+

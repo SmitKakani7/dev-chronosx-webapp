@@ -28,7 +28,7 @@
 
 .timelineStepCard {
     background: rgba(13, 14, 19, 0.7);
-    border: 1px solid rgba(24, 201, 139, 0.22);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 14px;
     padding: 24px;
     backdrop-filter: blur(10px);
@@ -38,22 +38,22 @@
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
     &:hover {
-        border-color: var(--color-primary);
+        border-color: var(--brand-primary);
         transform: translateY(-4px);
-        box-shadow: 0 16px 36px rgba(24, 201, 139, 0.15);
+        box-shadow: 0 16px 36px rgba(var(--palette-emerald-rgb), 0.15);
     }
 
     :global(html.light) &,
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     :global(.light) & {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.1);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.1);
+        box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.03);
 
         &:hover {
-            border-color: var(--color-primary);
-            box-shadow: 0 12px 30px rgba(24, 201, 139, 0.12);
+            border-color: var(--brand-primary);
+            box-shadow: 0 12px 30px rgba(var(--palette-emerald-rgb), 0.12);
         }
     }
 }
@@ -68,13 +68,13 @@
         font-size: 32px;
         font-weight: 800;
         letter-spacing: -0.5px;
-        color: var(--color-primary);
+        color: var(--brand-primary);
         line-height: 1;
     }
 
     .stepIconWrap {
         border-radius: 10px;    
-        color: var(--color-primary);
+        color: var(--brand-primary);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -84,10 +84,10 @@
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 1px;
-        color: var(--color-primary);
+        color: var(--brand-primary);
         padding: 3px 8px;
         border-radius: 4px;
-        background: rgba(24, 201, 139, 0.1);
+        background: rgba(var(--palette-emerald-rgb), 0.1);
     }
 
     :global(html.light) &,
@@ -95,16 +95,16 @@
     :global([data-theme='light']) &,
     :global(.light) & {
         .stepNum {
-            color: #059669;
+            color: var(--palette-emerald-600);
         }
 
         .stepIconWrap {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
 
         .stepBadge {
-            color: #047857;
-            background: #F0FDF4;
+            color: var(--palette-emerald-700);
+            background: var(--palette-emerald-100);
         }
     }
 }
@@ -112,21 +112,21 @@
 .stepTitle {
     font-size: 18px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin-bottom: 8px;
 
     :global(html.light) &,
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     :global(.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 }
 
 .stepDesc {
     font-size: 13.5px;
     line-height: 1.55;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(var(--palette-white-rgb), 0.65);
     margin-bottom: 16px;
     flex-grow: 1;
 
@@ -134,23 +134,23 @@
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     :global(.light) & {
-        color: #64748B;
+        color: var(--palette-slate-500);
     }
 }
 
 .stepOutcomeTag {
     font-size: 12px;
     font-weight: 600;
-    color: var(--color-primary);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--brand-primary);
+    border-top: 1px solid rgba(var(--palette-white-rgb), 0.08);
     padding-top: 12px;
 
     :global(html.light) &,
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     :global(.light) & {
-        color: #047857;
-        border-color: rgba(15, 23, 42, 0.08);
+        color: var(--palette-emerald-700);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.08);
     }
 }
 
@@ -177,12 +177,12 @@
 .faqItem {
     border-radius: 12px;
     background: rgba(13, 14, 19, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     overflow: hidden;
     transition: all 0.25s ease;
 
     &.faqOpen {
-        border-color: rgba(24, 201, 139, 0.4);
+        border-color: rgba(var(--palette-emerald-rgb), 0.4);
         background: rgba(13, 14, 19, 0.85);
     }
 
@@ -190,12 +190,12 @@
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     :global(.light) & {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.1);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.1);
 
         &.faqOpen {
-            border-color: var(--color-primary);
-            box-shadow: 0 4px 16px rgba(24, 201, 139, 0.08);
+            border-color: var(--brand-primary);
+            box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.08);
         }
     }
 }
@@ -211,21 +211,21 @@
     border: none;
     cursor: pointer;
     text-align: left;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     font-size: 16px;
     font-weight: 700;
     transition: color 0.2s ease;
 
     &:hover {
-        color: var(--color-primary);
+        color: var(--brand-primary);
     }
 
     .faqToggleIcon {
         width: 24px;
         height: 24px;
         border-radius: 50%;
-        background: rgba(24, 201, 139, 0.12);
-        color: var(--color-primary);
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        color: var(--brand-primary);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -239,22 +239,22 @@
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     :global(.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
 
         &:hover {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
 
         .faqToggleIcon {
-            color: #047857;
-            background: #F0FDF4;
+            color: var(--palette-emerald-700);
+            background: var(--palette-emerald-100);
         }
     }
 }
 
 .faqAnswerBox {
     padding: 0 24px 20px 24px;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(var(--palette-white-rgb), 0.7);
     font-size: 14.5px;
     line-height: 1.65;
 
@@ -262,6 +262,6 @@
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) &,
     :global(.light) & {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 }

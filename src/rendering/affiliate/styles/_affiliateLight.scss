@@ -1,13 +1,13 @@
-$primary: var(--color-primary);
-$primaryDark: #10B981;
-$bgDark: #040605;
+$primary: var(--brand-primary);
+$primaryDark: var(--palette-emerald-500);
+$bgDark: var(--palette-page-dark);
 $cardDark: #040D09;
-$border: rgba(24, 201, 139, 0.35);
-$borderSubtle: rgba(24, 201, 139, 0.18);
-$text: #FFFFFF;
-$textMuted: rgba(255, 255, 255, 0.65);
-$amber: #F59E0B;
-$danger: #F87171;
+$border: rgba(var(--palette-emerald-rgb), 0.35);
+$borderSubtle: rgba(var(--palette-emerald-rgb), 0.18);
+$text: var(--palette-white);
+$textMuted: rgba(var(--palette-white-rgb), 0.65);
+$amber: var(--palette-amber-500);
+$danger: var(--palette-red-400);
 
 /* Light Mode Overrides */
 :global(html.light) .affiliatePage,
@@ -15,56 +15,56 @@ $danger: #F87171;
 :global([data-theme='light']) .affiliatePage {
     .kpiGrid .kpiCard {
         background: #f3f3f3;
-        border-color: rgba(24, 201, 139, 0.3);
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.05);
 
         .kpiTop .kpiLabel {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
         .kpiValue {
-            color: #0F172A;
+            color: var(--text-on-light);
 
             .unitText {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
         .kpiSub {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         &.highlightCard {
-            background: linear-gradient(180deg, rgba(24, 201, 139, 0.12) 0%, #FFFFFF 100%);
+            background: linear-gradient(180deg, rgba(var(--palette-emerald-rgb), 0.12) 0%, var(--bg-surface-light) 100%);
         }
     }
     .tabNavContainer .tabNavRow {
-        background: #F1F5F9;
-        border-color: rgba(24, 201, 139, 0.25);
+        background: var(--palette-slate-100);
+        border-color: rgba(var(--palette-emerald-rgb), 0.25);
 
         .tabItem {
-            color: #475569;
+            color: var(--palette-slate-600);
 
             .countBadge {
-                background: rgba(15, 23, 42, 0.08);
-                color: #0F172A;
-                border-color: rgba(15, 23, 42, 0.15);
+                background: rgba(var(--palette-slate-900-rgb), 0.08);
+                color: var(--text-on-light);
+                border-color: rgba(var(--palette-slate-900-rgb), 0.15);
             }
 
             &:hover {
-                color: #10B981;
-                background: rgba(255, 255, 255, 0.6);
+                color: var(--palette-emerald-500);
+                background: rgba(var(--palette-white-rgb), 0.6);
             }
 
             &.tabActive {
-                background: #FFFFFF;
-                color: #047857;
+                background: var(--bg-surface-light);
+                color: var(--palette-emerald-700);
                 font-weight: 700;
-                border-color: rgba(24, 201, 139, 0.4);
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.05);
 
                 .countBadge {
-                    background: #10B981;
-                    color: #FFFFFF;
-                    border-color: #10B981;
+                    background: var(--palette-emerald-500);
+                    color: var(--text-on-dark);
+                    border-color: var(--palette-emerald-500);
                 }
             }
         }
@@ -72,31 +72,31 @@ $danger: #F87171;
     .overviewGrid .tierBoxCard,
     .overviewGrid .shareBoxCard,
     .marketingKitGrid .marketingPitchCard {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 4px 24px rgba(var(--palette-slate-900-rgb), 0.06);
 
         h3,
         h4 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         p {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
         .tierHeader {
             .rateInfoLeft {
                 .rateLabel {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
                 .rateBigValue {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
             }
             .nextSlabNotice {
-                background: rgba(16, 185, 129, 0.1);
-                border: 1px solid rgba(16, 185, 129, 0.3);
-                color: #047857;
+                background: rgba(var(--palette-emerald-500-rgb), 0.1);
+                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
+                color: var(--palette-emerald-700);
             }
         }
         .eligibilityBanner {
@@ -104,7 +104,7 @@ $danger: #F87171;
             border: 1px solid rgba(245, 158, 11, 0.35);
 
             .eligibilityTop {
-                color: #0F172A;
+                color: var(--text-on-light);
 
                 .eligibilityHeldBadge {
                     background: rgba(245, 158, 11, 0.2);
@@ -112,62 +112,62 @@ $danger: #F87171;
                 }
             }
             .progressBarTrack {
-                background: #E2E8F0;
+                background: var(--palette-slate-200);
             }
             .eligibilityNote {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
         }
         .slabSection {
             .slabSectionHeader {
                 span {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
             .slabTableWrap {
-                background: #F8FAFC;
-                border: 1px solid #E2E8F0;
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
 
                 .slabTable {
                     th {
-                        color: #64748B;
-                        border-bottom: 1px solid #E2E8F0;
+                        color: var(--palette-slate-500);
+                        border-bottom: 1px solid var(--palette-slate-200);
                     }
 
                     td {
-                        color: #0F172A;
-                        border-bottom: 1px solid #F1F5F9;
+                        color: var(--text-on-light);
+                        border-bottom: 1px solid var(--palette-slate-100);
                     }
                     .activeSlabRow {
-                        background: rgba(24, 201, 139, 0.08);
+                        background: rgba(var(--palette-emerald-rgb), 0.08);
                     }
                     .currentSlabBadge {
-                        background: #10B981;
-                        color: #FFFFFF;
+                        background: var(--palette-emerald-500);
+                        color: var(--text-on-dark);
                     }
                     .inactiveSlabText {
-                        color: #64748B;
+                        color: var(--palette-slate-500);
                     }
                 }
             }
         }
     }
     .overviewGrid .faqCard {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 4px 24px rgba(var(--palette-slate-900-rgb), 0.06);
 
         h4 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
         .faqGrid {
             .faqItem {
                 strong {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 p {
-                    color: #475569;
+                    color: var(--palette-slate-600);
                 }
             }
         }
@@ -178,73 +178,73 @@ $danger: #F87171;
         .codeRow {
             .codeGroup {
                 .codeLabel {
-                    color: #475569;
+                    color: var(--palette-slate-600);
                 }
                 .codeBadge {
-                    background: rgba(24, 201, 139, 0.1);
-                    border: 1px solid rgba(24, 201, 139, 0.35);
-                    color: #047857;
+                    background: rgba(var(--palette-emerald-rgb), 0.1);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                    color: var(--palette-emerald-700);
                 }
                 .miniCopyBtn {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
 
                     &:hover {
-                        color: #10B981;
+                        color: var(--palette-emerald-500);
                     }
                 }
             }
             .qrBtn {
-                background: #F8FAFC;
-                border: 1px solid #CBD5E1;
-                color: #334155;
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-300);
+                color: var(--palette-slate-700);
 
                 svg {
-                    stroke: #334155;
+                    stroke: var(--palette-slate-700);
                 }
 
                 &:hover {
-                    background: rgba(24, 201, 139, 0.08);
-                    border-color: #10B981;
-                    color: #047857;
+                    background: rgba(var(--palette-emerald-rgb), 0.08);
+                    border-color: var(--palette-emerald-500);
+                    color: var(--palette-emerald-700);
 
                     svg {
-                        stroke: #047857;
+                        stroke: var(--palette-emerald-700);
                     }
                 }
             }
         }
         .linkBox {
-            background: #F8FAFC;
-            border-color: rgba(24, 201, 139, 0.3);
+            background: var(--palette-slate-50);
+            border-color: rgba(var(--palette-emerald-rgb), 0.3);
 
             .linkInput {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
         }
         .socialShareSection {
-            border-top: 1px solid #E2E8F0;
+            border-top: 1px solid var(--palette-slate-200);
         }
         .socialTitle {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
         .socialButtonsRow {
             .socialBtnX {
-                background: #FFFFFF;
-                border: 1px solid #CBD5E1;
-                color: #0F172A;
-                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+                background: var(--bg-surface-light);
+                border: 1px solid var(--palette-slate-300);
+                color: var(--text-on-light);
+                box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
 
                 svg {
-                    fill: #0F172A;
+                    fill: var(--text-on-light);
                 }
 
                 &:hover {
-                    background: #0F172A;
-                    border-color: #0F172A;
-                    color: #FFFFFF;
+                    background: var(--palette-slate-900);
+                    border-color: var(--palette-slate-900);
+                    color: var(--text-on-dark);
 
                     svg {
-                        fill: #FFFFFF;
+                        fill: var(--text-on-dark);
                     }
                 }
             }
@@ -255,7 +255,7 @@ $danger: #F87171;
 
                 &:hover {
                     background: #0284C7;
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                     border-color: #0284C7;
                 }
             }
@@ -266,7 +266,7 @@ $danger: #F87171;
 
                 &:hover {
                     background: #16A34A;
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                     border-color: #16A34A;
                 }
             }
@@ -277,7 +277,7 @@ $danger: #F87171;
 
                 &:hover {
                     background: #0A66C2;
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                     border-color: #0A66C2;
                 }
             }
@@ -286,124 +286,124 @@ $danger: #F87171;
 
     /* Tables in Light Mode */
     .tableWrapperCard {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 4px 24px rgba(var(--palette-slate-900-rgb), 0.06);
 
         .tableToolbar {
             .tableTitleGroup {
                 h3 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 p {
-                    color: #475569;
+                    color: var(--palette-slate-600);
                 }
             }
             .searchBar {
                 input {
-                    background: #F8FAFC;
-                    border: 1px solid #CBD5E1;
-                    color: #0F172A;
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-300);
+                    color: var(--text-on-light);
                     box-shadow: none;
 
                     &::placeholder {
-                        color: #94A3B8;
+                        color: var(--palette-slate-400);
                     }
 
                     &:focus {
-                        background: #FFFFFF;
-                        border-color: #10B981;
-                        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+                        background: var(--bg-surface-light);
+                        border-color: var(--palette-emerald-500);
+                        box-shadow: 0 0 0 3px rgba(var(--palette-emerald-500-rgb), 0.15);
                     }
                 }
             }
             .secondaryWithdrawBtn {
-                background: rgba(24, 201, 139, 0.12);
-                border: 1px solid rgba(24, 201, 139, 0.3);
-                color: #047857;
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                color: var(--palette-emerald-700);
 
                 &:hover {
-                    background: #10B981;
-                    color: #FFFFFF;
+                    background: var(--palette-emerald-500);
+                    color: var(--text-on-dark);
                 }
             }
         }
         .customTable {
             th {
-                background: #F8FAFC;
-                color: #334155;
+                background: var(--palette-slate-50);
+                color: var(--palette-slate-700);
                 font-weight: 700;
-                border-bottom: 1px solid #E2E8F0;
+                border-bottom: 1px solid var(--palette-slate-200);
             }
 
             td {
-                color: #1E293B;
-                border-bottom: 1px solid #F1F5F9;
+                color: var(--palette-slate-800);
+                border-bottom: 1px solid var(--palette-slate-100);
 
                 .dateCol {
-                    color: #334155;
+                    color: var(--palette-slate-700);
                 }
                 .timeSub {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
                 .traderCol {
-                    color: #0F172A;
+                    color: var(--text-on-light);
 
                     strong {
-                        color: #0F172A;
+                        color: var(--text-on-light);
                     }
                 }
                 .tierPill {
-                    background: rgba(24, 201, 139, 0.12);
-                    border: 1px solid rgba(24, 201, 139, 0.25);
-                    color: #047857;
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                    color: var(--palette-emerald-700);
                 }
                 .commissionVal {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
                 .withdrawAmountVal {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                     font-weight: 700;
                 }
                 .monoId {
-                    color: #475569;
+                    color: var(--palette-slate-600);
                 }
                 .assetBadge {
-                    background: #F1F5F9;
-                    border: 1px solid #CBD5E1;
-                    color: #0F172A;
+                    background: var(--palette-slate-100);
+                    border: 1px solid var(--palette-slate-300);
+                    color: var(--text-on-light);
                 }
                 .networkSub {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
                 .addressBox {
-                    color: #334155;
+                    color: var(--palette-slate-700);
 
                     .miniCopyIconBtn {
-                        color: #64748B;
+                        color: var(--palette-slate-500);
 
                         &:hover {
-                            color: #10B981;
+                            color: var(--palette-emerald-500);
                         }
                     }
                 }
                 .txLink {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
 
                     &:hover {
-                        color: #065F46;
+                        color: var(--palette-emerald-800);
                     }
                 }
                 .pendingTxText {
-                    color: #D97706;
+                    color: var(--palette-amber-600);
                 }
                 .statusBadge {
                     &.statusCredited,
                     &.statusApproved {
-                        background: rgba(24, 201, 139, 0.12);
-                        border: 1px solid rgba(24, 201, 139, 0.35);
-                        color: #047857;
+                        background: rgba(var(--palette-emerald-rgb), 0.12);
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                        color: var(--palette-emerald-700);
                     }
 
                     &.statusPending {
@@ -415,12 +415,12 @@ $danger: #F87171;
                     &.statusRejected {
                         background: rgba(248, 113, 113, 0.12);
                         border: 1px solid rgba(248, 113, 113, 0.35);
-                        color: #DC2626;
+                        color: var(--palette-red-600);
                     }
                 }
 
                 &.emptyTableRow {
-                    color: #475569;
+                    color: var(--palette-slate-600);
                     font-size: 13.5px;
                     font-weight: 500;
                     font-style: italic;
@@ -429,7 +429,7 @@ $danger: #F87171;
             }
             .emptyTableRow,
             td.emptyTableRow {
-                color: #475569;
+                color: var(--palette-slate-600);
                 font-size: 13.5px;
                 font-weight: 500;
                 font-style: italic;
@@ -438,89 +438,89 @@ $danger: #F87171;
         }
     }
     .marketingKitGrid .marketingPitchCard {
-        background: #FFFFFF;
-        border-color: rgba(24, 201, 139, 0.3);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
 
         .pitchText,
         .pitchBody {
-            background: #F8FAFC;
-            border-color: #E2E8F0;
-            color: #334155;
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-200);
+            color: var(--palette-slate-700);
         }
         .copyPitchBtn,
         .copyTemplateBtn {
-            background: rgba(24, 201, 139, 0.12);
-            color: #10B981;
-            border-color: rgba(24, 201, 139, 0.35);
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            color: var(--palette-emerald-500);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
 
             &:hover {
-                background: #10B981;
-                color: #FFFFFF;
+                background: var(--palette-emerald-500);
+                color: var(--text-on-dark);
             }
         }
         .pitchFooter {
-            border-color: #F1F5F9;
+            border-color: var(--palette-slate-100);
 
             .channelTag {
-                background: rgba(24, 201, 139, 0.1);
-                color: #10B981;
-                border-color: rgba(24, 201, 139, 0.25);
+                background: rgba(var(--palette-emerald-rgb), 0.1);
+                color: var(--palette-emerald-500);
+                border-color: rgba(var(--palette-emerald-rgb), 0.25);
             }
             .pitchLength {
-                background: #F1F5F9;
-                color: #64748B;
-                border-color: #E2E8F0;
+                background: var(--palette-slate-100);
+                color: var(--palette-slate-500);
+                border-color: var(--palette-slate-200);
             }
         }
     }
 
     /* Withdrawal Modal in Light Mode */
     .modalOverlay {
-        background: rgba(15, 23, 42, 0.6);
+        background: rgba(var(--palette-slate-900-rgb), 0.6);
         backdrop-filter: blur(8px);
 
         .modalCard,
         .qrModalCard {
-            background: #FFFFFF;
-            border: 1px solid rgba(24, 201, 139, 0.35);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.18);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            box-shadow: 0 25px 50px -12px rgba(var(--palette-black-rgb), 0.18);
 
             .modalHeader {
-                border-bottom: 1px solid #F1F5F9;
+                border-bottom: 1px solid var(--palette-slate-100);
 
                 h3 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
                 .modalTitleGroup {
                     h3 {
-                        color: #0F172A;
+                        color: var(--text-on-light);
                     }
 
                     p {
-                        color: #64748B;
+                        color: var(--palette-slate-500);
                     }
                 }
                 .modalCloseBtn {
-                    background: #F1F5F9;
-                    border: 1px solid #E2E8F0;
-                    color: #64748B;
+                    background: var(--palette-slate-100);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--palette-slate-500);
 
                     &:hover {
-                        background: #E2E8F0;
-                        color: #0F172A;
+                        background: var(--palette-slate-200);
+                        color: var(--text-on-light);
                     }
                 }
             }
             .modalForm {
                 .modalBalanceBox {
-                    background: rgba(24, 201, 139, 0.08);
-                    border: 1px solid rgba(24, 201, 139, 0.25);
+                    background: rgba(var(--palette-emerald-rgb), 0.08);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
 
                     .balanceLabel {
-                        color: #475569;
+                        color: var(--palette-slate-600);
                     }
                     .balanceAmount {
-                        color: #059669;
+                        color: var(--palette-emerald-600);
                     }
                 }
                 .zeroBalanceAlert {
@@ -529,39 +529,39 @@ $danger: #F87171;
                     color: #92400E;
 
                     svg {
-                        color: #D97706;
+                        color: var(--palette-amber-600);
                     }
                 }
                 .formGroup {
                     label {
-                        color: #1E293B;
+                        color: var(--palette-slate-800);
                     }
                     .amountLabelRow .minLimitText {
-                        color: #D97706;
+                        color: var(--palette-amber-600);
                     }
                     .assetSelector {
                         .assetOption {
-                            background: #F8FAFC;
-                            border: 1px solid #E2E8F0;
-                            color: #1E293B;
+                            background: var(--palette-slate-50);
+                            border: 1px solid var(--palette-slate-200);
+                            color: var(--palette-slate-800);
 
                             .coinCircle {
-                                background: rgba(24, 201, 139, 0.12);
-                                color: #059669;
+                                background: rgba(var(--palette-emerald-rgb), 0.12);
+                                color: var(--palette-emerald-600);
                             }
 
                             &:hover {
-                                background: #F1F5F9;
-                                border-color: rgba(24, 201, 139, 0.4);
+                                background: var(--palette-slate-100);
+                                border-color: rgba(var(--palette-emerald-rgb), 0.4);
                             }
 
                             &.assetActive {
-                                background: rgba(24, 201, 139, 0.12);
-                                border-color: var(--color-primary);
-                                color: #059669;
+                                background: rgba(var(--palette-emerald-rgb), 0.12);
+                                border-color: var(--brand-primary);
+                                color: var(--palette-emerald-600);
 
                                 .coinCircle {
-                                    background: var(--color-primary);
+                                    background: var(--brand-primary);
                                     color: #040300;
                                 }
                             }
@@ -569,136 +569,136 @@ $danger: #F87171;
                     }
                     .networkGrid {
                         .netBtn {
-                            background: #F8FAFC;
-                            border: 1px solid #E2E8F0;
+                            background: var(--palette-slate-50);
+                            border: 1px solid var(--palette-slate-200);
 
                             .netName {
-                                color: #1E293B;
+                                color: var(--palette-slate-800);
                             }
                             .netSpeed {
-                                color: #64748B;
+                                color: var(--palette-slate-500);
                             }
 
                             &:hover {
-                                background: #F1F5F9;
-                                border-color: rgba(24, 201, 139, 0.4);
+                                background: var(--palette-slate-100);
+                                border-color: rgba(var(--palette-emerald-rgb), 0.4);
                             }
 
                             &.netActive {
-                                background: rgba(24, 201, 139, 0.12);
-                                border-color: var(--color-primary);
+                                background: rgba(var(--palette-emerald-rgb), 0.12);
+                                border-color: var(--brand-primary);
 
                                 .netName {
-                                    color: #059669;
+                                    color: var(--palette-emerald-600);
                                 }
                                 .netSpeed {
-                                    color: #047857;
+                                    color: var(--palette-emerald-700);
                                 }
                             }
                         }
                     }
                     .inputWithAction {
                         input {
-                            background: #FFFFFF;
-                            border: 1px solid #CBD5E1;
-                            color: #0F172A;
+                            background: var(--bg-surface-light);
+                            border: 1px solid var(--palette-slate-300);
+                            color: var(--text-on-light);
 
                             &::placeholder {
-                                color: #94A3B8;
+                                color: var(--palette-slate-400);
                             }
 
                             &:focus {
-                                border-color: var(--color-primary);
-                                box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.15);
+                                border-color: var(--brand-primary);
+                                box-shadow: 0 0 0 3px rgba(var(--palette-emerald-rgb), 0.15);
                             }
                         }
                         .inlinePasteBtn,
                         .inlineMaxBtn {
-                            background: rgba(24, 201, 139, 0.12);
-                            border: 1px solid rgba(24, 201, 139, 0.4);
-                            color: #059669;
+                            background: rgba(var(--palette-emerald-rgb), 0.12);
+                            border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+                            color: var(--palette-emerald-600);
 
                             &:hover {
-                                background: var(--color-primary);
+                                background: var(--brand-primary);
                                 color: #040300;
                             }
                         }
                     }
                 }
                 .feeBreakdown {
-                    background: #F8FAFC;
-                    border: 1px solid #E2E8F0;
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
 
                     .feeRow {
-                        color: #64748B;
+                        color: var(--palette-slate-500);
 
                         .feeFree {
-                            color: #059669;
+                            color: var(--palette-emerald-600);
                         }
 
                         &.totalRow {
-                            border-top-color: #E2E8F0;
-                            color: #0F172A;
+                            border-top-color: var(--palette-slate-200);
+                            color: var(--text-on-light);
 
                             strong {
-                                color: #059669;
+                                color: var(--palette-emerald-600);
                             }
                         }
                     }
                 }
             }
             .qrCodeBox {
-                background: #F8FAFC;
-                border: 1px solid #E2E8F0;
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
             }
             .qrDetails .qrDetailRow {
-                color: #64748B;
+                color: var(--palette-slate-500);
 
                 strong {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
         }
         .qrModalCard {
-            background: #FFFFFF;
-            border: 1px solid rgba(24, 201, 139, 0.35);
-            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            box-shadow: 0 20px 50px rgba(var(--palette-slate-900-rgb), 0.15);
 
             .modalHeader {
-                border-bottom: 1px solid #F1F5F9;
+                border-bottom: 1px solid var(--palette-slate-100);
 
                 h3 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
                 .modalCloseBtn {
-                    background: #F1F5F9;
-                    border: 1px solid #E2E8F0;
-                    color: #64748B;
+                    background: var(--palette-slate-100);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--palette-slate-500);
 
                     &:hover {
-                        background: #E2E8F0;
-                        color: #0F172A;
+                        background: var(--palette-slate-200);
+                        color: var(--text-on-light);
                     }
                 }
             }
             .qrBox {
-                background: #FFFFFF;
-                border: 1px solid rgba(24, 201, 139, 0.25);
-                box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.03), 0 4px 16px rgba(15, 23, 42, 0.04);
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                box-shadow: inset 0 2px 6px rgba(var(--palette-slate-900-rgb), 0.03), 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.04);
                 padding: 16px;
                 border-radius: 14px;
 
                 .qrImage {
-                    background: #FFFFFF;
-                    border: 1px solid #E2E8F0;
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
                     border-radius: 12px;
                     padding: 8px;
-                    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+                    box-shadow: 0 2px 10px rgba(var(--palette-black-rgb), 0.04);
                 }
                 .qrCodeText {
-                    background: rgba(24, 201, 139, 0.1);
-                    border: 1px solid rgba(24, 201, 139, 0.35);
-                    color: #047857;
+                    background: rgba(var(--palette-emerald-rgb), 0.1);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                    color: var(--palette-emerald-700);
                     padding: 6px 14px;
                     border-radius: 8px;
                     font-weight: 700;
@@ -708,9 +708,9 @@ $danger: #F87171;
                 }
             }
             .modalSubmitBtn {
-                background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
+                background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
                 color: #040300;
-                box-shadow: 0 4px 16px rgba(24, 201, 139, 0.25);
+                box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.25);
                 border-radius: 10px;
                 font-weight: 700;
 
@@ -721,16 +721,16 @@ $danger: #F87171;
                 }
 
                 &:hover {
-                    box-shadow: 0 6px 22px rgba(24, 201, 139, 0.4);
+                    box-shadow: 0 6px 22px rgba(var(--palette-emerald-rgb), 0.4);
                 }
             }
         }
     }
     .skeletonPulse {
         background: linear-gradient(90deg,
-                rgba(15, 23, 42, 0.06) 0%,
-                rgba(24, 201, 139, 0.18) 50%,
-                rgba(15, 23, 42, 0.06) 100%);
+                rgba(var(--palette-slate-900-rgb), 0.06) 0%,
+                rgba(var(--palette-emerald-rgb), 0.18) 50%,
+                rgba(var(--palette-slate-900-rgb), 0.06) 100%);
         background-size: 200% 100%;
     }
 }

@@ -16,8 +16,8 @@
         }
 
         .drawerCard {
-            background: rgba(4, 6, 5, 0.98);
-            border: 1px solid rgba(24, 201, 139, 0.4);
+            background: rgba(var(--palette-page-dark-rgb), 0.98);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
             border-radius: 16px;
             padding: 16px;
             margin-top: 8px;
@@ -25,7 +25,7 @@
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             backdrop-filter: blur(28px);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(24, 201, 139, 0.12);
+            box-shadow: 0 16px 40px rgba(var(--palette-black-rgb), 0.9), 0 0 25px rgba(var(--palette-emerald-rgb), 0.12);
 
             .drawerNavList {
                 list-style: none;
@@ -42,28 +42,28 @@
                     padding: 12px 16px;
                     border-radius: 12px;
                     text-decoration: none;
-                    color: rgba(255, 255, 255, 0.8);
+                    color: rgba(var(--palette-white-rgb), 0.8);
                     font-family: "Euclid-SemiBold", sans-serif;
                     font-size: 15px;
                     font-weight: 600;
                     transition: all 0.2s ease;
-                    background: rgba(255, 255, 255, 0.02);
+                    background: rgba(var(--palette-white-rgb), 0.02);
                     width: 100%;
                     border: none;
                     cursor: pointer;
 
                     &:hover,
                     &.drawerLinkActive {
-                        background: rgba(24, 201, 139, 0.15);
-                        color: var(--color-primary);
+                        background: rgba(var(--palette-emerald-rgb), 0.15);
+                        color: var(--brand-primary);
                     }
 
                     .activeDot {
                         width: 7px;
                         height: 7px;
                         border-radius: 50%;
-                        background: var(--color-primary);
-                        box-shadow: 0 0 8px var(--color-primary);
+                        background: var(--brand-primary);
+                        box-shadow: 0 0 8px var(--brand-primary);
                     }
                 }
 
@@ -71,11 +71,11 @@
                     .mobileDropdownTrigger {
                         .mobileChevron {
                             transition: transform 0.25s ease;
-                            color: rgba(255, 255, 255, 0.6);
+                            color: rgba(var(--palette-white-rgb), 0.6);
 
                             &.mobileChevronOpen {
                                 transform: rotate(180deg);
-                                color: var(--color-primary);
+                                color: var(--brand-primary);
                             }
                         }
                     }
@@ -100,19 +100,19 @@
                             padding: 10px 14px;
                             border-radius: 10px;
                             text-decoration: none;
-                            background: rgba(24, 201, 139, 0.06);
-                            border: 1px solid rgba(24, 201, 139, 0.2);
+                            background: rgba(var(--palette-emerald-rgb), 0.06);
+                            border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
                             transition: opacity 0.2s ease, filter 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 
                             &:hover {
                                 opacity: 1;
                                 filter: none;
-                                background: rgba(24, 201, 139, 0.15);
-                                border-color: var(--color-primary);
+                                background: rgba(var(--palette-emerald-rgb), 0.15);
+                                border-color: var(--brand-primary);
                             }
 
                             .subIconWrap {
-                                color: #FFFFFF;
+                                color: var(--text-on-dark);
                                 display: flex;
                                 align-items: center;
                                 justify-content: center;
@@ -129,9 +129,9 @@
                             }
 
                             &:hover .subIconWrap {
-                                color: var(--color-primary);
+                                color: var(--brand-primary);
                                 transform: scale(1.1);
-                                filter: drop-shadow(0 0 6px rgba(24, 201, 139, 0.6));
+                                filter: drop-shadow(0 0 6px rgba(var(--palette-emerald-rgb), 0.6));
                             }
 
                             .subContent {
@@ -146,7 +146,7 @@
                                     gap: 8px;
 
                                     .subTitle {
-                                        color: #FFFFFF;
+                                        color: var(--text-on-dark);
                                         font-size: 14px;
                                         font-family: "Euclid-SemiBold", sans-serif;
                                         font-weight: 600;
@@ -159,16 +159,16 @@
                                         letter-spacing: 0.6px;
                                         padding: 2px 6px;
                                         border-radius: 99px;
-                                        background: rgba(24, 201, 139, 0.15);
-                                        color: var(--color-primary);
-                                        border: 1px solid rgba(24, 201, 139, 0.35);
+                                        background: rgba(var(--palette-emerald-rgb), 0.15);
+                                        color: var(--brand-primary);
+                                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
                                         white-space: nowrap;
 
                                         &.comingSoonBadge {
-                                            background: rgba(24, 201, 139, 0.12);
-                                            border: 1px solid rgba(24, 201, 139, 0.5);
-                                            color: #6EE7B7;
-                                            box-shadow: 0 0 10px rgba(24, 201, 139, 0.2);
+                                            background: rgba(var(--palette-emerald-rgb), 0.12);
+                                            border: 1px solid rgba(var(--palette-emerald-rgb), 0.5);
+                                            color: var(--palette-emerald-mint);
+                                            box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.2);
                                             font-size: 8.5px;
                                             padding: 2px 7px;
                                         }
@@ -176,7 +176,7 @@
                                 }
 
                                 .subDesc {
-                                    color: rgba(255, 255, 255, 0.55);
+                                    color: rgba(var(--palette-white-rgb), 0.55);
                                     font-size: 11px;
                                     font-family: "Euclid-Regular", sans-serif;
                                     margin-top: 1px;
@@ -189,7 +189,7 @@
 
             .drawerDivider {
                 height: 1px;
-                background: rgba(24, 201, 139, 0.2);
+                background: rgba(var(--palette-emerald-rgb), 0.2);
                 margin: 16px 0;
             }
 

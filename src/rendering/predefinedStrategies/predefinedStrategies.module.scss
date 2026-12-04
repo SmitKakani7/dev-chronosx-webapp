@@ -16,7 +16,7 @@
         flex-wrap: wrap;
         gap: 16px;
         background: #101915;
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.08);
         border-radius: 14px;
         padding: 14px 18px;
 
@@ -29,12 +29,12 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(var(--palette-white-rgb), 0.04);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.08);
             border-radius: 10px;
             padding: 8px 14px;
             min-width: 260px;
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(var(--palette-white-rgb), 0.5);
             transition: all 0.2s ease;
 
             @include respond-to('sm') {
@@ -43,21 +43,21 @@
             }
 
             &:focus-within {
-                border-color: rgba(24, 201, 139, 0.45);
-                background: rgba(24, 201, 139, 0.04);
-                color: var(--color-primary);
+                border-color: rgba(var(--palette-emerald-rgb), 0.45);
+                background: rgba(var(--palette-emerald-rgb), 0.04);
+                color: var(--brand-primary);
             }
 
             input {
                 background: transparent;
                 border: none;
                 outline: none;
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-size: 13px;
                 width: 100%;
 
                 &::placeholder {
-                    color: rgba(255, 255, 255, 0.4);
+                    color: rgba(var(--palette-white-rgb), 0.4);
                 }
             }
         }
@@ -69,25 +69,25 @@
             flex-wrap: wrap;
 
             .filterBtn {
-                background: rgba(255, 255, 255, 0.04);
-                border: 1px solid rgba(255, 255, 255, 0.08);
+                background: rgba(var(--palette-white-rgb), 0.04);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.08);
                 border-radius: 8px;
                 padding: 7px 14px;
                 font-size: 12.5px;
                 font-weight: 500;
-                color: rgba(255, 255, 255, 0.65);
+                color: rgba(var(--palette-white-rgb), 0.65);
                 cursor: pointer;
                 transition: all 0.2s ease;
 
                 &:hover {
-                    color: #FFFFFF;
-                    background: rgba(255, 255, 255, 0.08);
+                    color: var(--text-on-dark);
+                    background: rgba(var(--palette-white-rgb), 0.08);
                 }
 
                 &.filterBtnActive {
-                    background: rgba(24, 201, 139, 0.15);
-                    border-color: rgba(24, 201, 139, 0.45);
-                    color: var(--color-primary);
+                    background: rgba(var(--palette-emerald-rgb), 0.15);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.45);
+                    color: var(--brand-primary);
                     font-weight: 600;
                 }
             }
@@ -112,8 +112,8 @@
     .skeletonCard {
         min-height: 290px;
         border-radius: 16px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(var(--palette-white-rgb), 0.03);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.06);
         animation: pulseSkeleton 1.5s infinite ease-in-out;
     }
 
@@ -125,7 +125,7 @@
         padding: 60px 20px;
         text-align: center;
         background: #101915;
-        border: 1px dashed rgba(255, 255, 255, 0.12);
+        border: 1px dashed rgba(var(--palette-white-rgb), 0.12);
         border-radius: 16px;
         gap: 12px;
 
@@ -133,24 +133,24 @@
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(var(--palette-white-rgb), 0.05);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: rgba(255, 255, 255, 0.4);
+            color: rgba(var(--palette-white-rgb), 0.4);
             margin-bottom: 4px;
         }
 
         h4 {
             font-size: 16px;
             font-weight: 600;
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             margin: 0;
         }
 
         p {
             font-size: 13px;
-            color: rgba(255, 255, 255, 0.55);
+            color: rgba(var(--palette-white-rgb), 0.55);
             margin: 0;
             max-width: 400px;
         }
@@ -169,64 +169,64 @@
 :global([data-theme="light"]) {
     .predefinedStrategiesPage {
         .controlsBar {
-            background: #FFFFFF;
-            border-color: #E2E8F0;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            background: var(--bg-surface-light);
+            border-color: var(--palette-slate-200);
+            box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
 
             .searchBox {
-                background: #F8FAFC;
-                border-color: #E2E8F0;
-                color: #64748B;
+                background: var(--palette-slate-50);
+                border-color: var(--palette-slate-200);
+                color: var(--palette-slate-500);
 
                 input {
-                    color: #0F172A;
+                    color: var(--text-on-light);
 
                     &::placeholder {
-                        color: #94A3B8;
+                        color: var(--palette-slate-400);
                     }
                 }
             }
 
             .filterPills {
                 .filterBtn {
-                    background: #F8FAFC;
-                    border-color: #E2E8F0;
-                    color: #64748B;
+                    background: var(--palette-slate-50);
+                    border-color: var(--palette-slate-200);
+                    color: var(--palette-slate-500);
 
                     &:hover {
-                        color: #0F172A;
-                        background: #F1F5F9;
+                        color: var(--text-on-light);
+                        background: var(--palette-slate-100);
                     }
 
                     &.filterBtnActive {
                         background: #EBFDF5;
-                        border-color: var(--color-primary);
-                        color: #10B981;
+                        border-color: var(--brand-primary);
+                        color: var(--palette-emerald-500);
                     }
                 }
             }
         }
 
         .skeletonCard {
-            background: #F8FAFC;
-            border-color: #E2E8F0;
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-200);
         }
 
         .emptyState {
-            background: #FFFFFF;
-            border-color: #E2E8F0;
+            background: var(--bg-surface-light);
+            border-color: var(--palette-slate-200);
 
             .emptyIcon {
-                background: #F1F5F9;
-                color: #64748B;
+                background: var(--palette-slate-100);
+                color: var(--palette-slate-500);
             }
 
             h4 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             p {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
     }

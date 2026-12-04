@@ -1,208 +1,208 @@
 /* Light Theme overrides */
 :global(html.light) .loginpage,
 :global(html[data-theme='light']) .loginpage {
-    background: #F8FAFC;
+    background: var(--palette-slate-50);
 
     .splitAuthCard {
-        background: #FFFFFF;
+        background: var(--bg-surface-light);
         border: none;
-        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 20px 45px rgba(var(--palette-slate-900-rgb), 0.06);
     }
 
     .leftStepperPanel {
-        background: radial-gradient(circle at 50% 8%, rgba(24, 201, 139, 0.18) 0%, rgba(16, 185, 129, 0.07) 35%, #F0FDF4 75%), #F0FDF4;
+        background: radial-gradient(circle at 50% 8%, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(var(--palette-emerald-500-rgb), 0.07) 35%, var(--palette-emerald-100) 75%), var(--palette-emerald-100);
         border: none;
         box-shadow: none;
 
         .auroraGlow {
-            background: radial-gradient(circle, rgba(24, 201, 139, 0.28) 0%, rgba(16, 185, 129, 0.1) 45%, transparent 75%);
+            background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.28) 0%, rgba(var(--palette-emerald-500-rgb), 0.1) 45%, transparent 75%);
             opacity: 0.6;
         }
 
         .leftTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
 
             .highlightText {
-                color: #059669;
-                background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+                color: var(--palette-emerald-600);
+                background: linear-gradient(135deg, var(--palette-emerald-600) 0%, var(--palette-emerald-500) 100%);
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
             }
         }
 
         .leftSubtitle {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
 
         .featurePillList {
             .featurePill {
-                background: rgba(255, 255, 255, 0.75);
-                border: 1px solid rgba(15, 23, 42, 0.08);
-                box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+                background: rgba(var(--palette-white-rgb), 0.75);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+                box-shadow: 0 2px 6px rgba(var(--palette-slate-900-rgb), 0.03);
 
                 .featureIconBox {
-                    background: #FFFFFF;
-                    border: 1px solid rgba(24, 201, 139, 0.25);
-                    color: #059669;
+                    background: var(--bg-surface-light);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                    color: var(--palette-emerald-600);
                 }
 
                 .featurePillText {
-                    color: #1E293B;
+                    color: var(--palette-slate-800);
                     font-weight: 600;
                 }
 
                 .featurePillDesc {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
 
                 .featureBadge {
-                    background: rgba(24, 201, 139, 0.08);
-                    border-color: rgba(24, 201, 139, 0.25);
-                    color: #059669;
+                    background: rgba(var(--palette-emerald-rgb), 0.08);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.25);
+                    color: var(--palette-emerald-600);
                 }
 
                 &:hover,
                 &.activePill {
-                    background: #064E3B;
-                    border: 1.5px solid #10B981;
-                    box-shadow: 0 10px 25px rgba(6, 78, 59, 0.4), 0 2px 8px rgba(16, 185, 129, 0.2);
+                    background: var(--palette-emerald-900);
+                    border: 1.5px solid var(--palette-emerald-500);
+                    box-shadow: 0 10px 25px rgba(6, 78, 59, 0.4), 0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.2);
                     transform: translateY(-2px) scale(1.015);
 
                     .featureIconBox {
-                        background: #FFFFFF;
-                        border-color: #FFFFFF;
-                        color: #047857;
-                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                        background: var(--bg-surface-light);
+                        border-color: var(--palette-white);
+                        color: var(--palette-emerald-700);
+                        box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.15);
                     }
 
                     .featurePillText {
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                         font-weight: 700;
                     }
 
                     .featurePillDesc {
-                        color: #D1FAE5;
+                        color: var(--palette-emerald-light);
                     }
 
                     .featureBadge {
-                        background: #10B981;
-                        border-color: #10B981;
-                        color: #064E3B;
+                        background: var(--palette-emerald-500);
+                        border-color: var(--palette-emerald-500);
+                        color: var(--palette-emerald-900);
                     }
                 }
             }
         }
 
         .leftFooterNotice {
-            color: #059669;
+            color: var(--palette-emerald-600);
 
             svg {
-                color: #059669;
+                color: var(--palette-emerald-600);
             }
         }
     }
 
     .rightFormPanel {
-        background: #FFFFFF;
+        background: var(--bg-surface-light);
 
         .formTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .formSubtitle {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         // Auth input fields light grey background like design
         :global(.inputWrapper),
         [class*="inputWrapper"] {
-            background: #F1F5F9;
+            background: var(--palette-slate-100);
             border: 1px solid transparent;
             border-radius: 10px;
 
             &:focus-within {
-                background: #F1F5F9;
-                border-color: #10B981;
-                box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+                background: var(--palette-slate-100);
+                border-color: var(--palette-emerald-500);
+                box-shadow: 0 0 0 2px rgba(var(--palette-emerald-500-rgb), 0.2);
             }
 
             input {
                 background: transparent;
                 background-color: transparent;
-                color: #0F172A;
+                color: var(--text-on-light);
 
                 &::placeholder {
-                    color: #94A3B8;
+                    color: var(--palette-slate-400);
                 }
             }
 
             :global(.iconLeft),
             [class*="iconLeft"] {
-                color: #059669;
+                color: var(--palette-emerald-600);
             }
 
             :global(.eyeBtn),
             [class*="eyeBtn"] {
-                color: #059669;
+                color: var(--palette-emerald-600);
 
                 &:hover {
-                    color: #10B981;
+                    color: var(--palette-emerald-500);
                 }
             }
         }
 
         .forgotRow a {
-            color: #059669;
+            color: var(--palette-emerald-600);
 
             &:hover {
-                color: #10B981;
+                color: var(--palette-emerald-500);
             }
         }
 
         .orDivider {
-            color: #94A3B8;
+            color: var(--palette-slate-400);
 
             &::before,
             &::after {
-                border-bottom-color: rgba(15, 23, 42, 0.1);
+                border-bottom-color: rgba(var(--palette-slate-900-rgb), 0.1);
             }
         }
 
         .submitBtn {
-            background: #0F172A;
-            color: #FFFFFF;
-            border-color: #0F172A;
+            background: var(--palette-slate-900);
+            color: var(--text-on-dark);
+            border-color: var(--palette-slate-900);
 
             &:hover:not(:disabled) {
-                background: var(--color-primary);
+                background: var(--brand-primary);
                 color: #020403;
-                border-color: var(--color-primary);
+                border-color: var(--brand-primary);
             }
         }
 
         .skipBtn {
-            background: #F1F5F9;
-            border: 1px solid #CBD5E1;
-            color: #0F172A;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+            background: var(--palette-slate-100);
+            border: 1px solid var(--palette-slate-300);
+            color: var(--text-on-light);
+            box-shadow: 0 2px 8px rgba(var(--palette-slate-900-rgb), 0.08);
 
             &:hover:not(:disabled) {
-                background: rgba(5, 150, 105, 0.1);
-                color: #059669;
-                border-color: rgba(5, 150, 105, 0.4);
-                box-shadow: 0 0 16px rgba(5, 150, 105, 0.2);
+                background: rgba(var(--palette-emerald-600-rgb), 0.1);
+                color: var(--palette-emerald-600);
+                border-color: rgba(var(--palette-emerald-600-rgb), 0.4);
+                box-shadow: 0 0 16px rgba(var(--palette-emerald-600-rgb), 0.2);
             }
         }
 
 
         .accountBottomLink p {
-            color: #64748B;
+            color: var(--palette-slate-500);
 
             a {
-                color: #0F172A;
+                color: var(--text-on-light);
 
                 &:hover {
-                    color: var(--color-primary);
+                    color: var(--brand-primary);
                 }
             }
         }

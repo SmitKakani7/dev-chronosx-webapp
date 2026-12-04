@@ -23,7 +23,7 @@
     width: 100%;
     padding: 14px 10px 16px;
     background: #080a0e;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.05);
     border-radius: 12px;
     box-sizing: border-box;
 
@@ -64,7 +64,7 @@
 .clusterGaugeTitle {
     font-size: 11px;
     font-weight: 700;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -72,7 +72,7 @@
 .clusterGaugeTitleMain {
     font-size: 13px;
     font-weight: 800;
-    color: #f1f5f9;
+    color: var(--palette-slate-100);
     text-transform: uppercase;
     letter-spacing: 0.6px;
 }
@@ -90,7 +90,7 @@
 
 .specItem {
     background: #080a0e;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.05);
     border-radius: 8px;
     padding: 8px 10px;
     display: flex;
@@ -100,26 +100,26 @@
 
 .specLabel {
     font-size: 10.5px;
-    color: #64748b;
+    color: var(--palette-slate-500);
     font-weight: 500;
 }
 
 .specVal {
     font-size: 12px;
     font-weight: 700;
-    color: #e2e8f0;
+    color: var(--palette-slate-200);
 }
 
 .specValHighlight {
     font-size: 12px;
     font-weight: 800;
-    color: var(--color-primary);
+    color: var(--brand-primary);
 }
 
 .specValDanger {
     font-size: 12px;
     font-weight: 800;
-    color: #ef4444;
+    color: var(--palette-red-500);
 }
 
 .warningsList {
@@ -135,7 +135,7 @@
         width: 4px;
     }
     &::-webkit-scrollbar-track {
-        background: rgba(255, 255, 255, 0.02);
+        background: rgba(var(--palette-white-rgb), 0.02);
     }
     &::-webkit-scrollbar-thumb {
         background: rgba(245, 158, 11, 0.25);
@@ -163,8 +163,8 @@
     font-size: 12px;
     line-height: 1.4;
     color: #86efac;
-    background: rgba(24, 201, 139, 0.08);
-    border: 1px solid rgba(24, 201, 139, 0.2);
+    background: rgba(var(--palette-emerald-rgb), 0.08);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     border-radius: 6px;
     padding: 8px 10px;
 }
@@ -173,29 +173,29 @@
 :global(html.light),
 :global([data-theme='light']) {
     .speedometerCluster {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
     }
 
     .specItem {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
     }
 
     .clusterGaugeTitle {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .clusterGaugeTitleMain {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .specLabel {
-        color: #94a3b8;
+        color: var(--palette-slate-400);
     }
 
     .specVal {
-        color: #1e293b;
+        color: var(--palette-slate-800);
     }
 
     .warningItem {
@@ -205,8 +205,8 @@
     }
 
     .noWarningItem {
-        background: rgba(24, 201, 139, 0.1);
-        border-color: rgba(24, 201, 139, 0.3);
-        color: #047857;
+        background: rgba(var(--palette-emerald-rgb), 0.1);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
+        color: var(--palette-emerald-700);
     }
 }

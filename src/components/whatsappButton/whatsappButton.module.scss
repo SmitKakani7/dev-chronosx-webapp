@@ -17,7 +17,7 @@
     height: 60px;
     border-radius: 50%;
     background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-    color: #ffffff;
+    color: var(--text-on-dark);
     box-shadow: 0 4px 16px rgba(18, 140, 126, 0.4);
     cursor: pointer;
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
@@ -77,21 +77,21 @@
     position: absolute;
     right: 100%;
     white-space: nowrap;
-    background: rgba(15, 23, 42, 0.95);
+    background: rgba(var(--palette-slate-900-rgb), 0.95);
     /* Sleek slate dark background */
-    color: #ffffff;
+    color: var(--text-on-dark);
     padding: 8px 14px;
     border-radius: 8px;
     font-size: 14px;
     font-weight: 500;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(var(--palette-black-rgb), 0.15);
     visibility: hidden;
     opacity: 0;
     transform: translateX(0);
     transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     pointer-events: none;
     z-index: 10;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
 
     &::after {
         content: '';
@@ -101,7 +101,7 @@
         margin-top: -5px;
         border-width: 5px;
         border-style: solid;
-        border-color: transparent transparent transparent rgba(15, 23, 42, 0.95);
+        border-color: transparent transparent transparent rgba(var(--palette-slate-900-rgb), 0.95);
     }
 }
 

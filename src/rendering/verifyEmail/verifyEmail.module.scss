@@ -24,7 +24,7 @@
         width: 700px;
         height: 380px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(24, 201, 139, 0.2) 0%, rgba(24, 201, 139, 0.08) 45%, transparent 70%);
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-rgb), 0.08) 45%, transparent 70%);
         filter: blur(75px);
         pointer-events: none;
         z-index: 1;
@@ -37,7 +37,7 @@
         width: 500px;
         height: 350px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.04) 40%, transparent 70%);
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 40%, transparent 70%);
         filter: blur(80px);
         pointer-events: none;
         z-index: 1;
@@ -47,11 +47,11 @@
         position: absolute;
         inset: 0;
         background-image:
-            linear-gradient(to right, rgba(24, 201, 139, 0.025) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(24, 201, 139, 0.025) 1px, transparent 1px);
+            linear-gradient(to right, rgba(var(--palette-emerald-rgb), 0.025) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(var(--palette-emerald-rgb), 0.025) 1px, transparent 1px);
         background-size: 40px 40px;
-        mask-image: radial-gradient(ellipse at 50% 50%, #000 40%, transparent 80%);
-        -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 40%, transparent 80%);
+        mask-image: radial-gradient(ellipse at 50% 50%, var(--palette-black) 40%, transparent 80%);
+        -webkit-mask-image: radial-gradient(ellipse at 50% 50%, var(--palette-black) 40%, transparent 80%);
         pointer-events: none;
         z-index: 1;
     }
@@ -66,13 +66,13 @@
 
     .authCard {
         background: linear-gradient(180deg, rgba(16, 14, 10, 0.92) 0%, rgba(8, 7, 5, 0.98) 100%);
-        border: 1px solid rgba(24, 201, 139, 0.35);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
         border-radius: 24px;
         padding: 40px 36px;
         box-shadow:
-            0 25px 60px rgba(0, 0, 0, 0.85),
-            0 0 35px rgba(24, 201, 139, 0.08),
-            inset 0 1px 0 rgba(24, 201, 139, 0.25);
+            0 25px 60px rgba(var(--palette-black-rgb), 0.85),
+            0 0 35px rgba(var(--palette-emerald-rgb), 0.08),
+            inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.25);
         backdrop-filter: blur(24px);
         -webkit-backdrop-filter: blur(24px);
         position: relative;
@@ -100,7 +100,7 @@
 
                 &:hover {
                     transform: scale(1.04);
-                    filter: drop-shadow(0 0 16px rgba(24, 201, 139, 0.4));
+                    filter: drop-shadow(0 0 16px rgba(var(--palette-emerald-rgb), 0.4));
                 }
 
                 .logoImg {
@@ -120,16 +120,16 @@
             width: 64px;
             height: 64px;
             border-radius: 50%;
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(16, 185, 129, 0.4);
-            color: #10B981;
+            background: rgba(var(--palette-emerald-500-rgb), 0.15);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
+            color: var(--palette-emerald-500);
             font-size: 28px;
             font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 20px;
-            box-shadow: 0 0 25px rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 25px rgba(var(--palette-emerald-500-rgb), 0.2);
         }
 
         .errorIcon {
@@ -138,7 +138,7 @@
             border-radius: 50%;
             background: rgba(239, 68, 68, 0.15);
             border: 1px solid rgba(239, 68, 68, 0.4);
-            color: #EF4444;
+            color: var(--palette-red-500);
             font-size: 28px;
             font-weight: 700;
             display: flex;
@@ -166,7 +166,7 @@
             }
 
             p {
-                color: rgba(255, 255, 255, 0.75);
+                color: rgba(var(--palette-white-rgb), 0.75);
                 font-size: 15px;
                 font-weight: 400;
                 line-height: 1.55;
@@ -186,19 +186,19 @@
             justify-content: center;
             padding: 13px 32px;
             border-radius: 12px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
             color: #040300;
             font-family: "Euclid-SemiBold", sans-serif;
             font-size: 15px;
             text-decoration: none;
             font-weight: 600;
-            box-shadow: 0 4px 20px rgba(24, 201, 139, 0.25);
+            box-shadow: 0 4px 20px rgba(var(--palette-emerald-rgb), 0.25);
             transition: all 0.25s ease;
 
             &:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 6px 25px rgba(24, 201, 139, 0.4);
-                background: linear-gradient(135deg, #6EE7B7 0%, var(--color-primary) 100%);
+                box-shadow: 0 6px 25px rgba(var(--palette-emerald-rgb), 0.4);
+                background: linear-gradient(135deg, var(--palette-emerald-mint) 0%, var(--brand-primary) 100%);
             }
         }
     }
@@ -208,18 +208,18 @@
 :global(html.light) .authCard,
 :global(html[data-theme='light']) .authCard,
 :global([data-theme='light']) .authCard {
-    background: #FFFFFF;
+    background: var(--bg-surface-light);
     border: none;
-    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 20px 50px -10px rgba(var(--palette-black-rgb), 0.08);
 
     .text h2 {
-        color: var(--color-primary);
+        color: var(--brand-primary);
         background: none;
         -webkit-background-clip: unset;
         -webkit-text-fill-color: initial;
     }
 
     .text p {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 }

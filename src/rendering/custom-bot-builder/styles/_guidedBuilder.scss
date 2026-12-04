@@ -2,8 +2,8 @@
   padding: 90px 0;
   position: relative;
   background: rgba(6, 11, 14, 0.65);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(var(--palette-white-rgb), 0.05);
+  border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.05);
 
   @media (max-width: 992px) {
     padding: 70px 0;
@@ -14,19 +14,19 @@
   }
 
   :global(html.light) & {
-    background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
-    border-top-color: #E2E8F0;
-    border-bottom-color: #E2E8F0;
+    background: linear-gradient(180deg, var(--palette-slate-50) 0%, var(--palette-slate-100) 100%);
+    border-top-color: var(--palette-slate-200);
+    border-bottom-color: var(--palette-slate-200);
   }
 }
 
 .guidedWizardContainer {
   background: rgba(11, 19, 25, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(var(--palette-white-rgb), 0.09);
   border-radius: 28px;
   padding: 44px;
   backdrop-filter: blur(16px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 20px 50px rgba(var(--palette-black-rgb), 0.45);
   margin-top: 52px;
 
   @media (max-width: 992px) {
@@ -42,9 +42,9 @@
   }
 
   :global(html.light) & {
-    background: #FFFFFF;
-    border-color: #E2E8F0;
-    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+    background: var(--bg-surface-light);
+    border-color: var(--palette-slate-200);
+    box-shadow: 0 20px 40px rgba(var(--palette-slate-900-rgb), 0.06);
   }
 }
 
@@ -74,12 +74,12 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(var(--palette-white-rgb), 0.1);
     transform: translateY(-50%);
     z-index: 1;
 
     :global(html.light) & {
-      background: #E2E8F0;
+      background: var(--palette-slate-200);
     }
   }
 
@@ -113,9 +113,9 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.05);
-      border: 2px solid rgba(255, 255, 255, 0.2);
-      color: rgba(255, 255, 255, 0.6);
+      background: rgba(var(--palette-white-rgb), 0.05);
+      border: 2px solid rgba(var(--palette-white-rgb), 0.2);
+      color: rgba(var(--palette-white-rgb), 0.6);
       font-size: 0.9rem;
       font-weight: 700;
       display: flex;
@@ -127,52 +127,52 @@
     .nodeLabel {
       font-size: 0.85rem;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(var(--palette-white-rgb), 0.65);
       white-space: nowrap;
     }
 
     &.activeNode {
       .nodeCircle {
-        background: var(--color-primary);
-        border-color: var(--color-primary);
-        color: #FFFFFF;
-        box-shadow: 0 0 18px rgba(24, 201, 139, 0.45);
+        background: var(--brand-primary);
+        border-color: var(--brand-primary);
+        color: var(--text-on-dark);
+        box-shadow: 0 0 18px rgba(var(--palette-emerald-rgb), 0.45);
       }
       .nodeLabel {
-        color: var(--color-primary);
+        color: var(--brand-primary);
         font-weight: 700;
       }
     }
 
     &.completedNode {
       .nodeCircle {
-        background: rgba(24, 201, 139, 0.2);
-        border-color: var(--color-primary);
-        color: var(--color-primary);
+        background: rgba(var(--palette-emerald-rgb), 0.2);
+        border-color: var(--brand-primary);
+        color: var(--brand-primary);
       }
     }
 
     :global(html.light) & {
-      background: #FFFFFF;
+      background: var(--bg-surface-light);
 
       .nodeCircle {
-        background: #F1F5F9;
-        border-color: #CBD5E1;
-        color: #64748B;
+        background: var(--palette-slate-100);
+        border-color: var(--palette-slate-300);
+        color: var(--palette-slate-500);
       }
 
       .nodeLabel {
-        color: #64748B;
+        color: var(--palette-slate-500);
       }
 
       &.activeNode {
         .nodeCircle {
-          background: #059669;
-          border-color: #059669;
-          color: #FFFFFF;
+          background: var(--palette-emerald-600);
+          border-color: var(--palette-emerald-600);
+          color: var(--text-on-dark);
         }
         .nodeLabel {
-          color: #059669;
+          color: var(--palette-emerald-600);
         }
       }
     }
@@ -181,7 +181,7 @@
 
 .wizardFormCard {
   background: rgba(6, 11, 14, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--palette-white-rgb), 0.08);
   border-radius: 20px;
   padding: 36px;
   margin-bottom: 44px;
@@ -199,7 +199,7 @@
   .stepHeaderTitle {
     font-size: 1.35rem;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin-bottom: 8px;
 
     @media (max-width: 576px) {
@@ -209,7 +209,7 @@
 
   .stepHeaderSub {
     font-size: 0.94rem;
-    color: rgba(255, 255, 255, 0.68);
+    color: rgba(var(--palette-white-rgb), 0.68);
     margin-bottom: 30px;
 
     @media (max-width: 576px) {
@@ -241,15 +241,15 @@
     label {
       font-size: 0.88rem;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(var(--palette-white-rgb), 0.88);
     }
 
     input, select, textarea {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(var(--palette-white-rgb), 0.05);
+      border: 1px solid rgba(var(--palette-white-rgb), 0.12);
       border-radius: 12px;
       padding: 14px 18px;
-      color: #FFFFFF;
+      color: var(--text-on-dark);
       font-size: 0.92rem;
       outline: none;
 
@@ -259,32 +259,32 @@
       }
 
       &:focus {
-        border-color: var(--color-primary);
+        border-color: var(--brand-primary);
       }
     }
   }
 
   :global(html.light) & {
-    background: #F8FAFC;
-    border-color: #E2E8F0;
+    background: var(--palette-slate-50);
+    border-color: var(--palette-slate-200);
 
     .stepHeaderTitle {
-      color: #0F172A;
+      color: var(--text-on-light);
     }
 
     .stepHeaderSub {
-      color: #64748B;
+      color: var(--palette-slate-500);
     }
 
     .formGroup {
       label {
-        color: #334155;
+        color: var(--palette-slate-700);
       }
 
       input, select, textarea {
-        background: #FFFFFF;
-        border-color: #CBD5E1;
-        color: #0F172A;
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-300);
+        color: var(--text-on-light);
       }
     }
   }
@@ -321,7 +321,7 @@
 
 .guidedFeatureCard {
   background: rgba(13, 22, 28, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--palette-white-rgb), 0.08);
   border-radius: 16px;
   padding: 26px;
   transition: border-color 0.25s ease;
@@ -332,16 +332,16 @@
   }
 
   &:hover {
-    border-color: rgba(24, 201, 139, 0.35);
+    border-color: rgba(var(--palette-emerald-rgb), 0.35);
   }
 
   .cardIcon {
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: rgba(24, 201, 139, 0.14);
-    border: 1px solid rgba(24, 201, 139, 0.25);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.14);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    color: var(--brand-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -357,7 +357,7 @@
   .cardTitle {
     font-size: 1.05rem;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin-bottom: 8px;
 
     @media (max-width: 576px) {
@@ -368,7 +368,7 @@
   .cardDesc {
     font-size: 0.88rem;
     line-height: 1.52;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(var(--palette-white-rgb), 0.65);
     margin: 0;
 
     @media (max-width: 576px) {
@@ -377,16 +377,16 @@
   }
 
   :global(html.light) & {
-    background: #FFFFFF;
-    border-color: #E2E8F0;
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    background: var(--bg-surface-light);
+    border-color: var(--palette-slate-200);
+    box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.04);
 
     .cardTitle {
-      color: #0F172A;
+      color: var(--text-on-light);
     }
 
     .cardDesc {
-      color: #64748B;
+      color: var(--palette-slate-500);
     }
   }
 }

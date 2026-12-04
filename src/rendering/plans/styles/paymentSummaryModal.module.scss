@@ -3,7 +3,7 @@
 .modalBackdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(var(--palette-black-rgb), 0.85);
     backdrop-filter: blur(12px);
     z-index: 99999;
     display: flex;
@@ -14,14 +14,14 @@
 
 .modalCard {
     background: #090e0c;
-    border: 1px solid rgba(24, 201, 139, 0.3);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     border-radius: 20px;
     width: 100%;
     max-width: 520px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(24, 201, 139, 0.1);
+    box-shadow: 0 25px 60px rgba(var(--palette-black-rgb), 0.65), 0 0 40px rgba(var(--palette-emerald-rgb), 0.1);
     position: relative;
     overflow: hidden;
-    color: #f1f5f9;
+    color: var(--palette-slate-100);
 }
 
 .modalHeader {
@@ -29,7 +29,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 20px 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
 }
 
 .modalTitleGroup {
@@ -41,8 +41,8 @@
         width: 34px;
         height: 34px;
         border-radius: 8px;
-        background: rgba(24, 201, 139, 0.12);
-        color: var(--color-primary);
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        color: var(--brand-primary);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -52,14 +52,14 @@
         font-size: 1.15rem;
         font-weight: 700;
         margin: 0;
-        color: #ffffff;
+        color: var(--text-on-dark);
     }
 }
 
 .closeBtn {
     background: transparent;
     border: none;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(var(--palette-white-rgb), 0.6);
     cursor: pointer;
     padding: 6px;
     border-radius: 6px;
@@ -69,8 +69,8 @@
     transition: all 0.2s;
 
     &:hover {
-        color: #f8fafc;
-        background: rgba(255, 255, 255, 0.08);
+        color: var(--palette-slate-50);
+        background: rgba(var(--palette-white-rgb), 0.08);
     }
 }
 
@@ -84,8 +84,8 @@
 }
 
 .planOverviewCard {
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(var(--palette-white-rgb), 0.035);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 14px;
     padding: 16px 18px;
     display: flex;
@@ -96,13 +96,13 @@
         h4 {
             font-size: 1.1rem;
             font-weight: 700;
-            color: #f8fafc;
+            color: var(--palette-slate-50);
             margin: 0 0 4px 0;
         }
 
         p {
             font-size: 0.78rem;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(var(--palette-white-rgb), 0.6);
             margin: 0;
         }
     }
@@ -113,12 +113,12 @@
         .priceMain {
             font-size: 1.4rem;
             font-weight: 800;
-            color: var(--color-primary);
+            color: var(--brand-primary);
         }
 
         .validitySub {
             font-size: 0.72rem;
-            color: rgba(255, 255, 255, 0.45);
+            color: rgba(var(--palette-white-rgb), 0.45);
         }
     }
 }
@@ -127,8 +127,8 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(var(--palette-white-rgb), 0.025);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.05);
     border-radius: 12px;
     padding: 16px;
 
@@ -136,23 +136,23 @@
         display: flex;
         justify-content: space-between;
         font-size: 0.84rem;
-        color: rgba(255, 255, 255, 0.6);
+        color: rgba(var(--palette-white-rgb), 0.6);
 
         &.discountRow {
-            color: var(--color-primary);
+            color: var(--brand-primary);
             font-weight: 600;
         }
 
         &.totalRow {
             font-size: 1.15rem;
             font-weight: 800;
-            color: #f8fafc;
+            color: var(--palette-slate-50);
             padding-top: 10px;
             margin-top: 4px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(var(--palette-white-rgb), 0.08);
 
             .totalAmount {
-                color: var(--color-primary);
+                color: var(--brand-primary);
             }
         }
     }
@@ -162,16 +162,16 @@
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    background: rgba(24, 201, 139, 0.06);
-    border: 1px solid rgba(24, 201, 139, 0.2);
+    background: rgba(var(--palette-emerald-rgb), 0.06);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     border-radius: 10px;
     padding: 10px 14px;
     font-size: 0.75rem;
-    color: #cbd5e1;
+    color: var(--palette-slate-300);
     line-height: 1.4;
 
     svg {
-        color: var(--color-primary);
+        color: var(--brand-primary);
         flex-shrink: 0;
         margin-top: 2px;
     }
@@ -179,15 +179,15 @@
 
 .modalFooter {
     padding: 16px 24px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--palette-white-rgb), 0.08);
     display: flex;
     justify-content: flex-end;
     gap: 12px;
 
     .cancelBtn {
         background: transparent;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        color: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.15);
+        color: rgba(var(--palette-white-rgb), 0.6);
         font-weight: 600;
         font-size: 0.84rem;
         padding: 10px 18px;
@@ -195,13 +195,13 @@
         cursor: pointer;
 
         &:hover {
-            color: #f8fafc;
-            border-color: rgba(255, 255, 255, 0.3);
+            color: var(--palette-slate-50);
+            border-color: rgba(var(--palette-white-rgb), 0.3);
         }
     }
 
     .checkoutBtn {
-        background: linear-gradient(135deg, var(--color-primary) 0%, #10b981 100%);
+        background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
         border: none;
         color: #03130c;
         font-weight: 800;
@@ -215,7 +215,7 @@
         transition: all 0.2s;
 
         &:hover:not(:disabled) {
-            box-shadow: 0 8px 24px rgba(24, 201, 139, 0.35);
+            box-shadow: 0 8px 24px rgba(var(--palette-emerald-rgb), 0.35);
             transform: translateY(-1px);
         }
 
@@ -231,100 +231,100 @@
 /* ========================================================================= */
 :global(html.light) .modalCard,
 :global([data-theme='light']) .modalCard {
-    background: #FFFFFF;
-    border: 1px solid rgba(24, 201, 139, 0.35);
-    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.15);
-    color: #0F172A;
+    background: var(--bg-surface-light);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    box-shadow: 0 20px 60px rgba(var(--palette-slate-900-rgb), 0.15);
+    color: var(--text-on-light);
 
     .modalHeader {
-        border-bottom-color: rgba(15, 23, 42, 0.08);
+        border-bottom-color: rgba(var(--palette-slate-900-rgb), 0.08);
 
         h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 
     .closeBtn {
-        background: #F1F5F9;
-        border: 1px solid rgba(15, 23, 42, 0.12);
-        color: #0F172A;
+        background: var(--palette-slate-100);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+        color: var(--text-on-light);
 
         &:hover {
-            background: #E2E8F0;
-            color: #000000;
-            border-color: rgba(15, 23, 42, 0.25);
+            background: var(--palette-slate-200);
+            color: var(--palette-black);
+            border-color: rgba(var(--palette-slate-900-rgb), 0.25);
         }
 
         svg {
-            stroke: #0F172A;
-            color: #0F172A;
+            stroke: var(--text-on-light);
+            color: var(--text-on-light);
         }
     }
 
     .planOverviewCard {
-        background: #F8FAFC;
-        border-color: rgba(24, 201, 139, 0.25);
+        background: var(--palette-slate-50);
+        border-color: rgba(var(--palette-emerald-rgb), 0.25);
 
         .planDetails {
             h4 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             p {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
 
         .planPriceCol {
             .priceMain {
-                color: #047857;
+                color: var(--palette-emerald-700);
             }
 
             .validitySub {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
     }
 
     .summaryTable {
-        background: #F8FAFC;
-        border-color: rgba(15, 23, 42, 0.08);
+        background: var(--palette-slate-50);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.08);
 
         .summaryRow {
-            color: #475569;
+            color: var(--palette-slate-600);
 
             &.discountRow {
-                color: #047857;
+                color: var(--palette-emerald-700);
             }
 
             &.totalRow {
-                color: #0F172A;
-                border-top-color: rgba(15, 23, 42, 0.1);
+                color: var(--text-on-light);
+                border-top-color: rgba(var(--palette-slate-900-rgb), 0.1);
 
                 .totalAmount {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
             }
         }
     }
 
     .safeguardBanner {
-        background: rgba(24, 201, 139, 0.08);
-        border-color: rgba(24, 201, 139, 0.25);
-        color: #334155;
+        background: rgba(var(--palette-emerald-rgb), 0.08);
+        border-color: rgba(var(--palette-emerald-rgb), 0.25);
+        color: var(--palette-slate-700);
     }
 
     .modalFooter {
-        border-top-color: rgba(15, 23, 42, 0.08);
+        border-top-color: rgba(var(--palette-slate-900-rgb), 0.08);
 
         .cancelBtn {
-            background: #F1F5F9;
-            border-color: rgba(15, 23, 42, 0.15);
-            color: #334155;
+            background: var(--palette-slate-100);
+            border-color: rgba(var(--palette-slate-900-rgb), 0.15);
+            color: var(--palette-slate-700);
 
             &:hover {
-                background: #E2E8F0;
-                color: #0F172A;
+                background: var(--palette-slate-200);
+                color: var(--text-on-light);
             }
         }
     }

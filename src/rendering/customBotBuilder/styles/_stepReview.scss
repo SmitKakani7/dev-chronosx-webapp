@@ -11,13 +11,13 @@
 
 .reviewCard {
     background: #0C100E;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 16px;
     padding: 20px 22px;
 
     :global(html.light) & {
-        background: #FFFFFF;
-        border-color: #E2E8F0;
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
     }
 }
 
@@ -26,11 +26,11 @@
     align-items: center;
     justify-content: space-between;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
     margin-bottom: 14px;
 
     :global(html.light) & {
-        border-bottom-color: #F1F5F9;
+        border-bottom-color: var(--palette-slate-100);
     }
 }
 
@@ -42,11 +42,11 @@
     h4 {
         font-size: 14.5px;
         font-weight: 700;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         margin: 0;
 
         :global(html.light) & {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 }
@@ -55,8 +55,8 @@
     width: 22px;
     height: 22px;
     border-radius: 6px;
-    background: rgba(24, 201, 139, 0.15);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    color: var(--brand-primary);
     font-size: 11px;
     font-weight: 700;
     display: flex;
@@ -67,7 +67,7 @@
 .editStepLink {
     background: none;
     border: none;
-    color: var(--color-primary);
+    color: var(--brand-primary);
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
@@ -92,7 +92,7 @@
 
 .reviewLabel {
     font-size: 11px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
     text-transform: uppercase;
     letter-spacing: 0.4px;
 }
@@ -100,19 +100,19 @@
 .reviewValHighlight {
     font-size: 14.5px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
 
     :global(html.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 }
 
 .reviewValText {
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(var(--palette-white-rgb), 0.7);
 
     :global(html.light) & {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 }
 
@@ -123,9 +123,9 @@
 }
 
 .badgePair {
-    background: rgba(24, 201, 139, 0.15);
-    border: 1px solid rgba(24, 201, 139, 0.35);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    color: var(--brand-primary);
     font-size: 11.5px;
     font-weight: 700;
     padding: 4px 10px;
@@ -133,16 +133,16 @@
 }
 
 .badgeTimeframe {
-    background: rgba(255, 255, 255, 0.08);
-    color: #FFFFFF;
+    background: rgba(var(--palette-white-rgb), 0.08);
+    color: var(--text-on-dark);
     font-size: 11.5px;
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 8px;
 
     :global(html.light) & {
-        background: #E2E8F0;
-        color: #0F172A;
+        background: var(--palette-slate-200);
+        color: var(--text-on-light);
     }
 }
 
@@ -158,10 +158,10 @@
     gap: 10px;
     padding: 8px 12px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(var(--palette-white-rgb), 0.03);
 
     :global(html.light) & {
-        background: #F8FAFC;
+        background: var(--palette-slate-50);
     }
 }
 
@@ -169,8 +169,8 @@
     width: 18px;
     height: 18px;
     border-radius: 6px;
-    background: rgba(24, 201, 139, 0.15);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    color: var(--brand-primary);
     font-size: 10px;
     font-weight: 700;
     display: flex;
@@ -186,16 +186,16 @@
 .condPillName {
     font-size: 12.5px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
 
     :global(html.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 }
 
 .condPillRule {
     font-size: 11.5px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
 }
 
 .reviewMetricsGrid {
@@ -205,22 +205,22 @@
 }
 
 .metricBlockGreen {
-    background: rgba(24, 201, 139, 0.08);
-    border: 1px solid rgba(24, 201, 139, 0.25);
+    background: rgba(var(--palette-emerald-rgb), 0.08);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 12px;
     padding: 10px 14px;
 
     .metricLabel {
         display: block;
         font-size: 11px;
-        color: #94A3B8;
+        color: var(--palette-slate-400);
     }
 
     .metricValue {
         display: block;
         font-size: 14px;
         font-weight: 700;
-        color: var(--color-primary);
+        color: var(--brand-primary);
         margin-top: 2px;
     }
 }
@@ -234,14 +234,14 @@
     .metricLabel {
         display: block;
         font-size: 11px;
-        color: #94A3B8;
+        color: var(--palette-slate-400);
     }
 
     .metricValue {
         display: block;
         font-size: 14px;
         font-weight: 700;
-        color: #F87171;
+        color: var(--palette-red-400);
         margin-top: 2px;
     }
 }
@@ -257,17 +257,17 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #64748B;
+    background: var(--palette-slate-500);
 
     &[data-active="true"] {
-        background: var(--color-primary);
-        box-shadow: 0 0 6px var(--color-primary);
+        background: var(--brand-primary);
+        box-shadow: 0 0 6px var(--brand-primary);
     }
 }
 
 .trailingStatusText {
     font-size: 12px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
 }
 
 .riskSummaryGrid {
@@ -277,31 +277,31 @@
 }
 
 .riskSumItem {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(var(--palette-white-rgb), 0.03);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 12px;
     padding: 8px 12px;
 
     :global(html.light) & {
-        background: #F8FAFC;
-        border-color: #E2E8F0;
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
     }
 }
 
 .riskSumLabel {
     display: block;
     font-size: 11px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
 }
 
 .riskSumVal {
     display: block;
     font-size: 13px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
 
     :global(html.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 }
 
@@ -312,13 +312,13 @@
     justify-content: space-between;
     gap: 20px;
     padding: 18px 24px;
-    background: linear-gradient(135deg, rgba(24, 201, 139, 0.12) 0%, rgba(0, 242, 254, 0.08) 100%);
-    border: 1px solid rgba(24, 201, 139, 0.35);
+    background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(0, 242, 254, 0.08) 100%);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     border-radius: 16px;
     margin-top: 6px;
 
     :global(html.light) & {
-        background: linear-gradient(135deg, rgba(24, 201, 139, 0.1) 0%, rgba(0, 242, 254, 0.06) 100%);
+        background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.1) 0%, rgba(0, 242, 254, 0.06) 100%);
     }
 
     @media (max-width: 860px) {
@@ -337,30 +337,30 @@
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: rgba(24, 201, 139, 0.15);
-    border: 1px solid rgba(24, 201, 139, 0.35);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    color: var(--brand-primary);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 0 12px rgba(24, 201, 139, 0.25);
+    box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.25);
 }
 
 .simTitle {
     font-size: 14.5px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin: 0 0 2px 0;
 
     :global(html.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 }
 
 .simSub {
     font-size: 12px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
     margin: 0;
 }
 
@@ -383,29 +383,29 @@
 
 .simStatLabel {
     font-size: 11px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
 }
 
 .simStatVal {
     font-size: 14px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
 
     :global(html.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 }
 
 .simStatValGreen {
     font-size: 14px;
     font-weight: 700;
-    color: var(--color-primary);
+    color: var(--brand-primary);
 }
 
 .simStatValRed {
     font-size: 14px;
     font-weight: 700;
-    color: #F87171;
+    color: var(--palette-red-400);
 }
 
 .reviewActionsRow {
@@ -428,26 +428,26 @@
     gap: 8px;
     padding: 13px 22px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #FFFFFF;
+    background: rgba(var(--palette-white-rgb), 0.06);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.15);
+    color: var(--text-on-dark);
     font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:hover {
-        background: rgba(255, 255, 255, 0.12);
-        border-color: var(--color-primary);
+        background: rgba(var(--palette-white-rgb), 0.12);
+        border-color: var(--brand-primary);
     }
 
     :global(html.light) & {
-        background: #F1F5F9;
-        border-color: #CBD5E1;
-        color: #0F172A;
+        background: var(--palette-slate-100);
+        border-color: var(--palette-slate-300);
+        color: var(--text-on-light);
 
         &:hover {
-            background: #E2E8F0;
+            background: var(--palette-slate-200);
         }
     }
 
@@ -464,18 +464,18 @@
     gap: 8px;
     padding: 13px 24px;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--color-primary) 0%, #10B981 100%);
-    color: #040605;
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
+    color: var(--button-primary-text);
     font-size: 14px;
     font-weight: 700;
     border: none;
     cursor: pointer;
-    box-shadow: 0 4px 18px rgba(24, 201, 139, 0.4);
+    box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.4);
     transition: all 0.2s ease;
 
     &:hover {
         transform: translateY(-1px);
-        box-shadow: 0 6px 24px rgba(24, 201, 139, 0.55);
+        box-shadow: 0 6px 24px rgba(var(--palette-emerald-rgb), 0.55);
     }
 
     @media (max-width: 600px) {
@@ -489,22 +489,22 @@
     gap: 6px;
     padding: 8px 14px;
     border-radius: 8px;
-    background: rgba(24, 201, 139, 0.15);
-    border: 1px solid rgba(24, 201, 139, 0.35);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    color: var(--brand-primary);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:hover {
-        background: rgba(24, 201, 139, 0.25);
+        background: rgba(var(--palette-emerald-rgb), 0.25);
     }
 }
 
 .jsonInspectCard {
     background: #0C100E;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 16px;
     padding: 18px 22px;
     display: flex;
@@ -512,8 +512,8 @@
     gap: 12px;
 
     :global(html.light) & {
-        background: #FFFFFF;
-        border-color: #E2E8F0;
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
     }
 }
 
@@ -534,10 +534,10 @@
         margin: 0;
         font-size: 14px;
         font-weight: 700;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
 
         :global(html.light) & {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 }
@@ -545,9 +545,9 @@
 .jsonBadgeValid {
     padding: 3px 8px;
     border-radius: 6px;
-    background: rgba(24, 201, 139, 0.15);
-    border: 1px solid rgba(24, 201, 139, 0.3);
-    color: var(--color-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+    color: var(--brand-primary);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.3px;
@@ -558,16 +558,16 @@
     border-radius: 6px;
     background: rgba(248, 113, 113, 0.15);
     border: 1px solid rgba(248, 113, 113, 0.3);
-    color: #F87171;
+    color: var(--palette-red-400);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.3px;
 }
 
 .jsonToggleBtn {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #94A3B8;
+    background: rgba(var(--palette-white-rgb), 0.06);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.12);
+    color: var(--palette-slate-400);
     padding: 5px 12px;
     border-radius: 8px;
     font-size: 12px;
@@ -579,18 +579,18 @@
     transition: all 0.2s ease;
 
     &:hover {
-        background: rgba(255, 255, 255, 0.1);
-        color: #FFFFFF;
+        background: rgba(var(--palette-white-rgb), 0.1);
+        color: var(--text-on-dark);
     }
 
     :global(html.light) & {
-        background: #F1F5F9;
-        border-color: #E2E8F0;
-        color: #475569;
+        background: var(--palette-slate-100);
+        border-color: var(--palette-slate-200);
+        color: var(--palette-slate-600);
 
         &:hover {
-            color: #0F172A;
-            background: #E2E8F0;
+            color: var(--text-on-light);
+            background: var(--palette-slate-200);
         }
     }
 }
@@ -599,12 +599,12 @@
     position: relative;
     border-radius: 12px;
     background: #060908;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     overflow: hidden;
 
     :global(html.light) & {
-        background: #F8FAFC;
-        border-color: #E2E8F0;
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
     }
 }
 
@@ -613,22 +613,22 @@
     align-items: center;
     justify-content: space-between;
     padding: 8px 14px;
-    background: rgba(255, 255, 255, 0.03);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(var(--palette-white-rgb), 0.03);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
     font-size: 11px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
 
     :global(html.light) & {
-        background: #F1F5F9;
-        border-bottom-color: #E2E8F0;
-        color: #64748B;
+        background: var(--palette-slate-100);
+        border-bottom-color: var(--palette-slate-200);
+        color: var(--palette-slate-500);
     }
 }
 
 .copyCodeBtn {
     background: none;
     border: none;
-    color: var(--color-primary);
+    color: var(--brand-primary);
     font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
@@ -647,7 +647,7 @@
     font-family: 'JetBrains Mono', 'Fira Code', monospace;
     font-size: 12px;
     line-height: 1.6;
-    color: #38BDF8;
+    color: var(--palette-blue-400);
 
     :global(html.light) & {
         color: #0284C7;

@@ -9,9 +9,9 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: rgba(24, 201, 139, 0.12);
+    background: rgba(var(--palette-emerald-rgb), 0.12);
     border: none;
-    color: var(--color-primary);
+    color: var(--brand-primary);
     font-size: 14px;
     font-weight: 600;
     font-family: "Euclid-SemiBold", sans-serif;
@@ -25,7 +25,7 @@
     svg {
         width: 16px;
         height: 16px;
-        color: var(--color-primary);
+        color: var(--brand-primary);
         stroke: currentColor;
         transition: transform 0.25s ease, color 0.25s ease;
     }
@@ -35,13 +35,13 @@
     }
 
     &:hover {
-        background: rgba(24, 201, 139, 0.22);
-        color: var(--color-primary);
+        background: rgba(var(--palette-emerald-rgb), 0.22);
+        color: var(--brand-primary);
         border: none;
-        box-shadow: 0 0 16px rgba(24, 201, 139, 0.2);
+        box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.2);
 
         svg {
-            color: var(--color-primary);
+            color: var(--brand-primary);
             transform: rotate(-15deg);
         }
     }
@@ -53,19 +53,19 @@
     :global(html.light) &,
     :global(html[data-theme='light']) &,
     :global([data-theme='light']) & {
-        background: rgba(24, 201, 139, 0.12);
+        background: rgba(var(--palette-emerald-rgb), 0.12);
         border: none;
-        color: #047857;
+        color: var(--palette-emerald-700);
         box-shadow: none;
 
         svg {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
 
         &:hover {
-            background: rgba(24, 201, 139, 0.22);
+            background: rgba(var(--palette-emerald-rgb), 0.22);
             border: none;
-            color: #065f46;
+            color: var(--palette-emerald-800);
         }
     }
 }

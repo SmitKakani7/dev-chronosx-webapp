@@ -20,35 +20,35 @@
                 gap: 5px;
                 background: rgba(245, 158, 11, 0.15);
                 border: 1px solid rgba(245, 158, 11, 0.4);
-                color: #F59E0B;
+                color: var(--palette-amber-500);
                 font-size: 10px;
                 font-weight: 700;
                 padding: 2px 7px;
                 border-radius: 999px;
                 letter-spacing: 0.3px;
                 text-transform: uppercase;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+                box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.25);
             }
 
             .queuedPulseDot {
                 width: 6px;
                 height: 6px;
                 border-radius: 50%;
-                background-color: #F59E0B;
+                background-color: var(--palette-amber-500);
                 box-shadow: 0 0 6px rgba(245, 158, 11, 0.9);
                 animation: queuePulseAnim 1.4s ease-in-out infinite;
             }
 
             .userMessage {
-                background: linear-gradient(135deg, rgba(24, 201, 139, 0.16) 0%, rgba(24, 201, 139, 0.08) 100%);
-                border: 1px solid rgba(24, 201, 139, 0.38);
-                color: #FFFFFF;
+                background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(var(--palette-emerald-rgb), 0.08) 100%);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.38);
+                color: var(--text-on-dark);
                 border-radius: 14px 14px 2px 14px;
                 padding: 10px 20px;
                 font-size: 14px;
                 font-weight: 550;
                 line-height: 1.5;
-                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(24, 201, 139, 0.15);
+                box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.5), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.15);
                 width: max-content;
                 max-width: 100%;
                 white-space: pre-wrap;
@@ -59,8 +59,8 @@
                 &.userMessageQueued {
                     opacity: 0.9;
                     border-color: rgba(245, 158, 11, 0.5);
-                    background: linear-gradient(135deg, rgba(24, 201, 139, 0.14) 0%, rgba(245, 158, 11, 0.08) 100%);
-                    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(245, 158, 11, 0.18);
+                    background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.14) 0%, rgba(245, 158, 11, 0.08) 100%);
+                    box-shadow: 0 4px 14px rgba(var(--palette-black-rgb), 0.4), inset 0 1px 0 rgba(245, 158, 11, 0.18);
                 }
 
                 .userMsgAttachment {
@@ -69,13 +69,13 @@
                     overflow: hidden;
                     max-width: 380px;
                     cursor: pointer;
-                    border: 1px solid rgba(24, 201, 139, 0.3);
-                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                    box-shadow: 0 4px 12px rgba(var(--palette-black-rgb), 0.4);
                     transition: transform 0.2s ease, border-color 0.2s ease;
 
                     &:hover {
                         transform: scale(1.02);
-                        border-color: var(--color-primary);
+                        border-color: var(--brand-primary);
                     }
 
                     img {
@@ -98,7 +98,7 @@
 
             .analyzingStatusText {
                 font-size: 13px;
-                color: #94A3B8;
+                color: var(--palette-slate-400);
                 font-family: var(--font-plus-jakarta), sans-serif;
                 font-weight: 500;
                 letter-spacing: 0.2px;
@@ -108,7 +108,7 @@
             .queueCountIndicator {
                 font-size: 12px;
                 font-weight: 600;
-                color: #F59E0B;
+                color: var(--palette-amber-500);
                 background: rgba(245, 158, 11, 0.12);
                 border: 1px solid rgba(245, 158, 11, 0.3);
                 border-radius: 12px;
@@ -127,7 +127,7 @@
             span {
                 width: 7px;
                 height: 7px;
-                background-color: var(--color-primary);
+                background-color: var(--brand-primary);
                 border-radius: 50%;
                 display: inline-block;
                 animation: dotPulse 1.4s infinite ease-in-out both;
@@ -144,14 +144,14 @@
 
         .typewriterCursor {
             display: inline-block;
-            color: var(--color-primary);
+            color: var(--brand-primary);
             font-size: 0.85em;
             margin-left: 2px;
             vertical-align: baseline;
             font-weight: 700;
             line-height: 1;
             animation: blinkTypewriter 0.65s infinite ease-in-out;
-            text-shadow: 0 0 8px rgba(24, 201, 139, 0.8);
+            text-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.8);
         }
 
         // Blog Output formatting
@@ -170,8 +170,8 @@
 
             .blogTypeBadge {
                 align-self: flex-start;
-                background: rgba(24, 201, 139, 0.1);
-                color: var(--color-primary);
+                background: rgba(var(--palette-emerald-rgb), 0.1);
+                color: var(--brand-primary);
                 font-size: 11px;
                 font-weight: 600;
                 padding: 4px 8px;
@@ -214,9 +214,9 @@
                     .spinner {
                         width: 32px;
                         height: 32px;
-                        border: 3px solid rgba(24, 201, 139, 0.1);
+                        border: 3px solid rgba(var(--palette-emerald-rgb), 0.1);
                         border-radius: 50%;
-                        border-top-color: var(--color-primary);
+                        border-top-color: var(--brand-primary);
                         animation: spin 1s ease-in-out infinite;
                     }
 

@@ -6,25 +6,25 @@
 html.light input:not([type="checkbox"]):not([type="radio"]):not([class*="input"]):not([class*="Input"]),
 html.light select,
 html.light textarea {
-  background-color: #FFFFFF;
-  color: #0F172A;
-  border-color: rgba(15, 23, 42, 0.15);
+  background-color: var(--bg-surface-light);
+  color: var(--text-on-light);
+  border-color: rgba(var(--palette-slate-900-rgb), 0.15);
 }
 
 html.light input::placeholder,
 html.light textarea::placeholder {
-  color: #94A3B8;
+  color: var(--palette-slate-400);
 }
 
 html.light select option {
-  background-color: #FFFFFF;
-  color: #0F172A;
+  background-color: var(--bg-surface-light);
+  color: var(--text-on-light);
 }
 
 /* Light Mode Input Wrapper Neutral Light Grey Style */
 html.light [class*="inputWrapper"],
 html[data-theme='light'] [class*="inputWrapper"] {
-  background-color: #F1F5F9;
+  background-color: var(--palette-slate-100);
   border-radius: 10px;
 }
 
@@ -32,7 +32,7 @@ html.light [class*="inputWrapper"] input,
 html[data-theme='light'] [class*="inputWrapper"] input {
   background: transparent;
   background-color: transparent;
-  color: #0F172A;
+  color: var(--text-on-light);
 }
 
 /* Custom Pointer / Futuristic Cursor Global Rules */
@@ -79,22 +79,22 @@ html[data-theme='light'] [class*="inputWrapper"] input {
   padding: 0;
   margin: 0;
   cursor: pointer;
-  color: #94A3B8;
+  color: var(--palette-slate-400);
   transition: all 0.15s ease;
 }
 
 .apexcharts-toolbar button:hover,
 .apexcharts-toolbar > [class*="-icon"]:hover,
 .apexcharts-toolbar > div:not(.apexcharts-menu):hover {
-  background: rgba(24, 201, 139, 0.16);
-  color: var(--color-primary);
+  background: rgba(var(--palette-emerald-rgb), 0.16);
+  color: var(--brand-primary);
 }
 
 .apexcharts-toolbar button.apexcharts-selected,
 .apexcharts-toolbar > [class*="-icon"].apexcharts-selected,
 .apexcharts-toolbar > div:not(.apexcharts-menu).apexcharts-selected {
-  background: rgba(24, 201, 139, 0.25);
-  color: var(--color-primary);
+  background: rgba(var(--palette-emerald-rgb), 0.25);
+  color: var(--brand-primary);
 }
 
 .apexcharts-toolbar svg,
@@ -123,7 +123,7 @@ html[data-theme="light"] .apexcharts-toolbar > div:not(.apexcharts-menu),
 .light .apexcharts-toolbar button,
 .light .apexcharts-toolbar > [class*="-icon"],
 .light .apexcharts-toolbar > div:not(.apexcharts-menu) {
-  color: #475569;
+  color: var(--palette-slate-600);
 }
 
 html.light .apexcharts-toolbar button:hover,
@@ -135,8 +135,8 @@ html[data-theme="light"] .apexcharts-toolbar > div:not(.apexcharts-menu):hover,
 .light .apexcharts-toolbar button:hover,
 .light .apexcharts-toolbar > [class*="-icon"]:hover,
 .light .apexcharts-toolbar > div:not(.apexcharts-menu):hover {
-  background: rgba(5, 150, 105, 0.12);
-  color: #059669;
+  background: rgba(var(--palette-emerald-600-rgb), 0.12);
+  color: var(--palette-emerald-600);
 }
 
 html.light .apexcharts-toolbar button.apexcharts-selected,
@@ -148,8 +148,8 @@ html[data-theme="light"] .apexcharts-toolbar > div:not(.apexcharts-menu).apexcha
 .light .apexcharts-toolbar button.apexcharts-selected,
 .light .apexcharts-toolbar > [class*="-icon"].apexcharts-selected,
 .light .apexcharts-toolbar > div:not(.apexcharts-menu).apexcharts-selected {
-  background: rgba(5, 150, 105, 0.2);
-  color: #059669;
+  background: rgba(var(--palette-emerald-600-rgb), 0.2);
+  color: var(--palette-emerald-600);
 }
 
 /* ApexCharts Dropdown Menu Vertical Stacking */
@@ -167,11 +167,11 @@ html[data-theme="light"] .apexcharts-toolbar > div:not(.apexcharts-menu).apexcha
   height: auto;
   max-height: none;
   background: #0D1424;
-  border: 1px solid rgba(24, 201, 139, 0.35);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
   border-radius: 8px;
   padding: 6px 0;
   margin: 0;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 16px rgba(24, 201, 139, 0.15);
+  box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.7), 0 0 16px rgba(var(--palette-emerald-rgb), 0.15);
   z-index: 99999;
   opacity: 0;
   pointer-events: none;
@@ -198,7 +198,7 @@ html[data-theme="light"] .apexcharts-toolbar > div:not(.apexcharts-menu).apexcha
   box-sizing: border-box;
   text-align: left;
   white-space: nowrap;
-  color: #FFFFFF;
+  color: var(--text-on-dark);
   font-size: 12px;
   font-weight: 600;
   font-family: inherit;
@@ -214,8 +214,8 @@ html[data-theme="light"] .apexcharts-toolbar > div:not(.apexcharts-menu).apexcha
 .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item:hover,
 .apexcharts-menu .apexcharts-menu-item:hover,
 .apexcharts-menu-item:hover {
-  background: rgba(24, 201, 139, 0.18);
-  color: var(--color-primary);
+  background: rgba(var(--palette-emerald-rgb), 0.18);
+  color: var(--brand-primary);
 }
 
 /* Light Theme: ApexCharts Menu */
@@ -225,9 +225,9 @@ html[data-theme="light"] .apexcharts-toolbar .apexcharts-menu,
 html[data-theme="light"] .apexcharts-menu,
 .light .apexcharts-toolbar .apexcharts-menu,
 .light .apexcharts-menu {
-  background: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  background: var(--bg-surface-light);
+  border: 1px solid rgba(var(--palette-black-rgb), 0.15);
+  box-shadow: 0 10px 25px rgba(var(--palette-black-rgb), 0.12);
 }
 
 html.light .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item,
@@ -236,7 +236,7 @@ html[data-theme="light"] .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-i
 html[data-theme="light"] .apexcharts-menu-item,
 .light .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item,
 .light .apexcharts-menu-item {
-  color: #0F172A;
+  color: var(--text-on-light);
 }
 
 html.light .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item:hover,
@@ -245,8 +245,8 @@ html[data-theme="light"] .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-i
 html[data-theme="light"] .apexcharts-menu-item:hover,
 .light .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item:hover,
 .light .apexcharts-menu-item:hover {
-  background: #ECFDF5;
-  color: #059669;
+  background: var(--palette-emerald-50);
+  color: var(--palette-emerald-600);
 }
 
 /* ============================================================
@@ -258,8 +258,8 @@ html[data-theme="light"] .apexcharts-menu-item:hover,
 .text-gradient,
 .title-gradient,
 .gradientText {
-  color: var(--color-primary);
-  background: var(--color-primary);
+  color: var(--brand-primary);
+  background: var(--brand-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -276,8 +276,8 @@ html.light .gradientText,
 [data-theme='light'] .text-gradient,
 [data-theme='light'] .title-gradient,
 [data-theme='light'] .gradientText {
-  color: #059669;
-  background: #059669;
+  color: var(--palette-emerald-600);
+  background: var(--palette-emerald-600);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

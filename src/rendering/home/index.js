@@ -30,8 +30,8 @@ export default function HomePage() {
                 <BrokersSection />  
                 <PlainEnglishTrading />
                 <MetricsSection />
-                <BeforeAfterComparison />
                 <AiCockpit isHero={false} showHeader={true} />
+                <BeforeAfterComparison />
                 <AiAnalyst />
                 <HowitWorks />
                 <MarketIntelligence />

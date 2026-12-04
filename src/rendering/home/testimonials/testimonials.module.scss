@@ -7,19 +7,19 @@
   position: relative;
   text-align: center;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 50%, #040c09 0%, #020605 60%, #020202 100%);
+  background: radial-gradient(ellipse at 50% 50%, #040c09 0%, var(--palette-page-darker) 60%, #020202 100%);
 
   :global(html.light) &,
   :global(html[data-theme="light"]) &,
   :global([data-theme="light"]) & {
-    background: linear-gradient(180deg, #F0FDF4 0%, #E8F9F1 50%, #F0FDF4 100%);
-    border-top: 1px solid rgba(24, 201, 139, 0.18);
-    border-bottom: 1px solid rgba(24, 201, 139, 0.18);
+    background: linear-gradient(180deg, var(--palette-emerald-100) 0%, #E8F9F1 50%, var(--palette-emerald-100) 100%);
+    border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+    border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
 
     .card {
-      background: #FFFFFF;
-      border: 1px solid rgba(24, 201, 139, 0.28);
-      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+      background: var(--bg-surface-light);
+      border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+      box-shadow: 0 4px 20px rgba(var(--palette-emerald-500-rgb), 0.08), 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
 
       &::before {
         display: none;
@@ -31,28 +31,28 @@
 
       &:hover {
         transform: translateY(-6px);
-        border-color: #10B981;
-        box-shadow: 0 14px 34px rgba(16, 185, 129, 0.18), 0 2px 6px rgba(0, 0, 0, 0.04);
+        border-color: var(--palette-emerald-500);
+        box-shadow: 0 14px 34px rgba(var(--palette-emerald-500-rgb), 0.18), 0 2px 6px rgba(var(--palette-black-rgb), 0.04);
       }
 
       .quote {
-        color: #334155;
+        color: var(--palette-slate-700);
       }
 
       .author {
         .avatar {
-          background: linear-gradient(145deg, #34D399 0%, #059669 100%);
-          color: #FFFFFF;
-          box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+          background: linear-gradient(145deg, var(--palette-emerald-300) 0%, var(--palette-emerald-600) 100%);
+          color: var(--text-on-dark);
+          box-shadow: 0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.25);
         }
 
         .authorInfo {
           h4 {
-            color: #0F172A;
+            color: var(--text-on-light);
           }
 
           span {
-            color: #64748B;
+            color: var(--palette-slate-500);
           }
         }
       }
@@ -76,7 +76,7 @@
     width: 100%;
     max-width: 1200px;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.25) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.25) 50%, transparent 100%);
     z-index: 5;
     pointer-events: none;
   }
@@ -106,11 +106,11 @@
       font-weight: 800;
       line-height: 1.12;
       letter-spacing: -1.2px;
-      color: #FFFFFF;
+      color: var(--text-on-dark);
       margin: 0 0 16px 0;
 
       span {
-        color: var(--color-primary);
+        color: var(--brand-primary);
         background: none;
         -webkit-text-fill-color: initial;
         display: inline;
@@ -160,14 +160,14 @@
     bottom: 0;
     left: 0;
     width: 140px;
-    background: linear-gradient(to right, #000000 0%, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.4) 65%, transparent 100%);
+    background: linear-gradient(to right, var(--palette-black) 0%, rgba(var(--palette-black-rgb), 0.95) 20%, rgba(var(--palette-black-rgb), 0.4) 65%, transparent 100%);
     z-index: 10;
     pointer-events: none;
 
     :global(html.light) &,
     :global(html[data-theme="light"]) &,
     :global([data-theme="light"]) & {
-      background: linear-gradient(to right, #F0FDF4 0%, rgba(240, 253, 244, 0.95) 25%, rgba(240, 253, 244, 0.4) 70%, transparent 100%);
+      background: linear-gradient(to right, var(--palette-emerald-100) 0%, rgba(240, 253, 244, 0.95) 25%, rgba(240, 253, 244, 0.4) 70%, transparent 100%);
     }
 
     @include respond-to("sm") {
@@ -181,14 +181,14 @@
     bottom: 0;
     right: 0;
     width: 140px;
-    background: linear-gradient(to left, #000000 0%, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.4) 65%, transparent 100%);
+    background: linear-gradient(to left, var(--palette-black) 0%, rgba(var(--palette-black-rgb), 0.95) 20%, rgba(var(--palette-black-rgb), 0.4) 65%, transparent 100%);
     z-index: 10;
     pointer-events: none;
 
     :global(html.light) &,
     :global(html[data-theme="light"]) &,
     :global([data-theme="light"]) & {
-      background: linear-gradient(to left, #F0FDF4 0%, rgba(240, 253, 244, 0.95) 25%, rgba(240, 253, 244, 0.4) 70%, transparent 100%);
+      background: linear-gradient(to left, var(--palette-emerald-100) 0%, rgba(240, 253, 244, 0.95) 25%, rgba(240, 253, 244, 0.4) 70%, transparent 100%);
     }
 
     @include respond-to("sm") {
@@ -252,7 +252,7 @@
       transition: background .35s, opacity .35s;
       position: absolute;
       inset: 0;
-      -webkit-mask-image: linear-gradient(#fff 0 0), linear-gradient(#fff 0 0);
+      -webkit-mask-image: linear-gradient(var(--palette-white) 0 0), linear-gradient(var(--palette-white) 0 0);
       -webkit-mask-position: 0 0, 0 0;
       -webkit-mask-size: auto, auto;
       -webkit-mask-repeat: repeat, repeat;
@@ -270,8 +270,8 @@
       inset: 0;
       border-radius: 18px;
       padding: 1.5px;
-      background: linear-gradient(0deg, var(--color-primary) 0%, rgba(110, 231, 183, 0.6) 30%, rgba(24, 201, 139, 0.15) 60%, transparent 100%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      background: linear-gradient(0deg, var(--brand-primary) 0%, rgba(110, 231, 183, 0.6) 30%, rgba(var(--palette-emerald-rgb), 0.15) 60%, transparent 100%);
+      -webkit-mask: linear-gradient(var(--palette-white) 0 0) content-box, linear-gradient(var(--palette-white) 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
@@ -282,7 +282,7 @@
 
     &:hover {
       transform: translateY(-6px);
-      box-shadow: 0 16px 40px -10px rgba(24, 201, 139, 0.25), inset 0 -4px 15px rgba(24, 201, 139, 0.1);
+      box-shadow: 0 16px 40px -10px rgba(var(--palette-emerald-rgb), 0.25), inset 0 -4px 15px rgba(var(--palette-emerald-rgb), 0.1);
 
       &::before {
         opacity: 0.25;
@@ -325,8 +325,8 @@
         width: 38px;
         height: 38px;
         border-radius: 50%;
-        background: linear-gradient(145deg, #6EE7B7 0%, var(--color-primary) 100%);
-        color: #040605;
+        background: linear-gradient(145deg, var(--palette-emerald-mint) 0%, var(--brand-primary) 100%);
+        color: var(--button-primary-text);
         font-size: 13px;
         font-weight: 800;
         display: flex;
@@ -334,7 +334,7 @@
         justify-content: center;
         flex-shrink: 0;
         @include font-bold;
-        box-shadow: 0 2px 8px rgba(24, 201, 139, 0.3);
+        box-shadow: 0 2px 8px rgba(var(--palette-emerald-rgb), 0.3);
       }
 
       .authorInfo {
@@ -342,7 +342,7 @@
         flex-direction: column;
 
         h4 {
-          color: #ffffff;
+          color: var(--text-on-dark);
           font-size: 15px;
           font-weight: 700;
           margin: 0 0 2px 0;

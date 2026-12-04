@@ -1,16 +1,16 @@
-$primary: var(--color-primary);
-$text: #FFFFFF;
-$muted: rgba(255, 255, 255, 0.6);
-$border: rgba(24, 201, 139, 0.35);
+$primary: var(--brand-primary);
+$text: var(--palette-white);
+$muted: rgba(var(--palette-white-rgb), 0.6);
+$border: rgba(var(--palette-emerald-rgb), 0.35);
 $danger: #FF5757;
-$success: #10b981;
+$success: var(--palette-emerald-500);
 
 .tradeSnap {
     .guidePanel {
-        border: 1px solid rgba(24, 201, 139, 0.25);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
         border-radius: 14px;
         background: #0D0E13;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(24, 201, 139, 0.03);
+        box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.6), 0 0 20px rgba(var(--palette-emerald-rgb), 0.03);
         padding: 16px 18px;
         display: flex;
         flex-direction: column;
@@ -52,11 +52,11 @@ $success: #10b981;
                 gap: 5px;
                 padding: 2px 8px;
                 border-radius: 9999px;
-                background: rgba(24, 201, 139, 0.12);
-                border: 1px solid rgba(24, 201, 139, 0.35);
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
                 font-size: 10px;
                 font-weight: 700;
-                color: var(--color-primary);
+                color: var(--brand-primary);
                 font-family: monospace;
                 letter-spacing: 0.5px;
 
@@ -71,7 +71,7 @@ $success: #10b981;
                 align-items: center;
                 gap: 5px;
                 font-size: 10.5px;
-                color: rgba(255, 255, 255, 0.5);
+                color: rgba(var(--palette-white-rgb), 0.5);
                 font-family: "Euclid-Regular", sans-serif;
             }
 
@@ -79,7 +79,7 @@ $success: #10b981;
             .guideMainTitle {
                 font-size: 15.5px;
                 font-weight: 700;
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 margin: 0;
                 font-family: "Euclid-Bold", sans-serif;
                 letter-spacing: -0.2px;
@@ -96,7 +96,7 @@ $success: #10b981;
             .guideSub,
             .guideSubtitle {
                 font-size: 11.5px;
-                color: rgba(255, 255, 255, 0.6);
+                color: rgba(var(--palette-white-rgb), 0.6);
                 margin: 0;
                 line-height: 1.35;
                 font-family: "Euclid-Regular", sans-serif;
@@ -127,8 +127,8 @@ $success: #10b981;
             gap: 10px;
             padding: 8px 12px;
             border-radius: 9px;
-            background: rgba(24, 201, 139, 0.03);
-            border: 1px solid rgba(24, 201, 139, 0.15);
+            background: rgba(var(--palette-emerald-rgb), 0.03);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
             transition: border-color 0.2s ease, background-color 0.2s ease;
 
             @media (min-width: 1400px) {
@@ -142,8 +142,8 @@ $success: #10b981;
             }
 
             &:hover {
-                background: rgba(24, 201, 139, 0.06);
-                border-color: rgba(24, 201, 139, 0.3);
+                background: rgba(var(--palette-emerald-rgb), 0.06);
+                border-color: rgba(var(--palette-emerald-rgb), 0.3);
             }
 
             .stepNumberCol {
@@ -157,12 +157,12 @@ $success: #10b981;
                 width: 30px;
                 height: 30px;
                 border-radius: 7px;
-                background: rgba(24, 201, 139, 0.12);
-                border: 1px solid rgba(24, 201, 139, 0.3);
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: var(--color-primary);
+                color: var(--brand-primary);
                 flex-shrink: 0;
 
                 @media (min-width: 1400px) {
@@ -196,7 +196,7 @@ $success: #10b981;
                 width: 2px;
                 flex: 1;
                 min-height: 8px;
-                background: rgba(24, 201, 139, 0.2);
+                background: rgba(var(--palette-emerald-rgb), 0.2);
             }
 
             .stepContentCol {
@@ -214,7 +214,7 @@ $success: #10b981;
             .stepTitle {
                 font-size: 13px;
                 font-weight: 700;
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 margin: 0;
                 font-family: "Euclid-Bold", sans-serif;
 
@@ -230,9 +230,9 @@ $success: #10b981;
             .stepBadge {
                 font-size: 9.5px;
                 font-weight: 800;
-                color: var(--color-primary);
-                background: rgba(24, 201, 139, 0.12);
-                border: 1px solid rgba(24, 201, 139, 0.3);
+                color: var(--brand-primary);
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
                 border-radius: 4px;
                 padding: 1px 5px;
                 font-family: monospace;
@@ -246,7 +246,7 @@ $success: #10b981;
 
             .stepDesc {
                 font-size: 11px;
-                color: rgba(255, 255, 255, 0.6);
+                color: rgba(var(--palette-white-rgb), 0.6);
                 margin: 2px 0 5px 0;
                 line-height: 1.3;
                 font-family: "Euclid-Regular", sans-serif;
@@ -272,9 +272,9 @@ $success: #10b981;
 
             .stepTagItem {
                 font-size: 10px;
-                color: rgba(255, 255, 255, 0.75);
-                background: rgba(255, 255, 255, 0.05);
-                border: 1px solid rgba(255, 255, 255, 0.1);
+                color: rgba(var(--palette-white-rgb), 0.75);
+                background: rgba(var(--palette-white-rgb), 0.05);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.1);
                 border-radius: 4px;
                 padding: 1px 6px;
                 font-family: "Euclid-Medium", sans-serif;
@@ -306,8 +306,8 @@ $success: #10b981;
             gap: 6px;
             padding: 6px 8px;
             border-radius: 7px;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(24, 201, 139, 0.12);
+            background: rgba(var(--palette-white-rgb), 0.02);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.12);
 
             @media (min-width: 1400px) {
                 padding: 8px 11px;
@@ -319,7 +319,7 @@ $success: #10b981;
                 width: 5px;
                 height: 5px;
                 border-radius: 50%;
-                background: var(--color-primary);
+                background: var(--brand-primary);
                 margin-top: 4px;
                 flex-shrink: 0;
 
@@ -339,7 +339,7 @@ $success: #10b981;
             .featureName {
                 font-size: 11px;
                 font-weight: 600;
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-family: "Euclid-SemiBold", sans-serif;
 
                 @media (min-width: 1400px) {
@@ -349,7 +349,7 @@ $success: #10b981;
 
             .featureSub {
                 font-size: 9.5px;
-                color: rgba(255, 255, 255, 0.5);
+                color: rgba(var(--palette-white-rgb), 0.5);
                 line-height: 1.25;
                 font-family: "Euclid-Regular", sans-serif;
 
@@ -366,8 +366,8 @@ $success: #10b981;
             gap: 8px;
             padding: 8px 10px;
             border-radius: 8px;
-            background: rgba(24, 201, 139, 0.08);
-            border: 1px solid rgba(24, 201, 139, 0.25);
+            background: rgba(var(--palette-emerald-rgb), 0.08);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
             flex-wrap: wrap;
 
             @media (min-width: 1400px) {
@@ -377,7 +377,7 @@ $success: #10b981;
             }
 
             .tipIconWrap {
-                color: var(--color-primary);
+                color: var(--brand-primary);
                 flex-shrink: 0;
                 display: flex;
                 align-items: center;
@@ -401,7 +401,7 @@ $success: #10b981;
             .tipText {
                 margin: 0;
                 font-size: 10.5px;
-                color: rgba(255, 255, 255, 0.75);
+                color: rgba(var(--palette-white-rgb), 0.75);
                 line-height: 1.35;
                 font-family: "Euclid-Regular", sans-serif;
 
@@ -411,7 +411,7 @@ $success: #10b981;
                 }
 
                 strong {
-                    color: var(--color-primary);
+                    color: var(--brand-primary);
                 }
             }
 
@@ -421,8 +421,8 @@ $success: #10b981;
                 gap: 5px;
                 padding: 6px 14px;
                 border-radius: 9999px;
-                background: var(--color-primary);
-                color: #040605;
+                background: var(--brand-primary);
+                color: var(--button-primary-text);
                 font-weight: 700;
                 font-size: 11px;
                 font-family: "Euclid-Bold", sans-serif;
@@ -437,9 +437,9 @@ $success: #10b981;
                 }
 
                 &:hover {
-                    background: #15b77e;
+                    background: var(--button-primary-hover);
                     transform: translateY(-1px);
-                    box-shadow: 0 4px 12px rgba(24, 201, 139, 0.4);
+                    box-shadow: 0 4px 12px rgba(var(--palette-emerald-rgb), 0.4);
                 }
 
                 svg {
@@ -462,100 +462,100 @@ $success: #10b981;
 :global(.light) .tradeSnap {
     .panel,
     .resultsPanel {
-        background: #FFFFFF;
-        border-color: rgba(5, 150, 105, 0.25);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06), 0 0 20px rgba(5, 150, 105, 0.05);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-emerald-600-rgb), 0.25);
+        box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.06), 0 0 20px rgba(var(--palette-emerald-600-rgb), 0.05);
     }
 
     .panelHeader,
     .resultsHeader {
-        background: #F8FAFC;
-        border-bottom-color: rgba(5, 150, 105, 0.15);
+        background: var(--palette-slate-50);
+        border-bottom-color: rgba(var(--palette-emerald-600-rgb), 0.15);
 
         h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
 
             svg {
-                color: #059669;
+                color: var(--palette-emerald-600);
             }
         }
     }
 
     .autoCapture {
         label {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
 
         select {
-            background: #FFFFFF;
-            border: 1px solid #CBD5E1;
-            color: #0F172A;
+            background: var(--bg-surface-light);
+            border: 1px solid var(--palette-slate-300);
+            color: var(--text-on-light);
 
             option {
-                background: #FFFFFF;
-                color: #0F172A;
+                background: var(--bg-surface-light);
+                color: var(--text-on-light);
             }
         }
     }
 
     .panelActions {
-        background: #F8FAFC;
-        border-top: 1px solid rgba(5, 150, 105, 0.15);
+        background: var(--palette-slate-50);
+        border-top: 1px solid rgba(var(--palette-emerald-600-rgb), 0.15);
     }
 
     .videoFrame,
     .snapshotWrapper {
-        background: #F8FAFC;
-        border-color: rgba(5, 150, 105, 0.15);
+        background: var(--palette-slate-50);
+        border-color: rgba(var(--palette-emerald-600-rgb), 0.15);
     }
 
     .videoPlaceholder {
-        background: radial-gradient(circle at center, rgba(16, 185, 129, 0.08) 0%, #F1F5F9 75%);
-        color: #334155;
+        background: radial-gradient(circle at center, rgba(var(--palette-emerald-500-rgb), 0.08) 0%, var(--palette-slate-100) 75%);
+        color: var(--palette-slate-700);
 
         h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         p {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         .placeholderIcon {
-            color: #059669;
-            filter: drop-shadow(0 4px 12px rgba(5, 150, 105, 0.25));
+            color: var(--palette-emerald-600);
+            filter: drop-shadow(0 4px 12px rgba(var(--palette-emerald-600-rgb), 0.25));
         }
     }
 
     .snapshotEmpty {
-        background: radial-gradient(circle at center, rgba(16, 185, 129, 0.08) 0%, #F1F5F9 75%);
-        color: #334155;
+        background: radial-gradient(circle at center, rgba(var(--palette-emerald-500-rgb), 0.08) 0%, var(--palette-slate-100) 75%);
+        color: var(--palette-slate-700);
 
         h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         p {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         .emptyIcon {
-            color: #059669;
-            filter: drop-shadow(0 4px 12px rgba(5, 150, 105, 0.25));
+            color: var(--palette-emerald-600);
+            filter: drop-shadow(0 4px 12px rgba(var(--palette-emerald-600-rgb), 0.25));
         }
     }
 
     .snapshotHeader {
-        background: #FFFFFF;
-        border-bottom-color: rgba(5, 150, 105, 0.15);
-        color: #0F172A;
+        background: var(--bg-surface-light);
+        border-bottom-color: rgba(var(--palette-emerald-600-rgb), 0.15);
+        color: var(--text-on-light);
 
         h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
 
             svg {
-                color: #059669;
-                stroke: #059669;
+                color: var(--palette-emerald-600);
+                stroke: var(--palette-emerald-600);
             }
         }
     }
@@ -567,163 +567,163 @@ $success: #10b981;
         &:disabled:has(.analyzingTextWrap) {
             opacity: 1;
             cursor: wait;
-            background: #ECFDF5;
-            border: 1px solid rgba(16, 185, 129, 0.4);
-            color: #047857;
-            box-shadow: 0 1px 4px rgba(16, 185, 129, 0.15);
+            background: var(--palette-emerald-50);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
+            color: var(--palette-emerald-700);
+            box-shadow: 0 1px 4px rgba(var(--palette-emerald-500-rgb), 0.15);
 
             .analyzingTextWrap {
-                color: #047857;
+                color: var(--palette-emerald-700);
                 font-weight: 700;
             }
 
             .pulseDot {
-                background: #10B981;
-                box-shadow: 0 0 6px #10B981;
+                background: var(--palette-emerald-500);
+                box-shadow: 0 0 6px var(--palette-emerald-500);
             }
         }
     }
 
     .btnSecondary {
-        background: #F1F5F9;
-        border-color: #CBD5E1;
-        color: #334155;
+        background: var(--palette-slate-100);
+        border-color: var(--palette-slate-300);
+        color: var(--palette-slate-700);
 
         &:hover {
-            background: #E2E8F0;
-            color: #0F172A;
+            background: var(--palette-slate-200);
+            color: var(--text-on-light);
         }
     }
 
     .btnGhost {
-        color: #64748B;
+        color: var(--palette-slate-500);
 
         &:hover {
-            background: #F1F5F9;
-            color: #0F172A;
+            background: var(--palette-slate-100);
+            color: var(--text-on-light);
         }
     }
 
     .guideMainTitle,
     .guideTitle {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .guideSubtitle,
     .guideSub {
-        color: #64748B;
+        color: var(--palette-slate-500);
     }
 
     .guidePanel {
-        background: #FFFFFF;
-        border-color: rgba(5, 150, 105, 0.25);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06), 0 0 20px rgba(5, 150, 105, 0.05);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-emerald-600-rgb), 0.25);
+        box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.06), 0 0 20px rgba(var(--palette-emerald-600-rgb), 0.05);
 
         .guideEngineBadge {
-            background: #ECFDF5;
-            border-color: rgba(16, 185, 129, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-50);
+            border-color: rgba(var(--palette-emerald-500-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .guideTitle,
         .guideMainTitle,
         h3.guideMainTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .guideSub,
         .guideSubtitle,
         p.guideSubtitle {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         .guideLivePill {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         .guideStepCard {
-            background: #F8FAFC;
-            border-color: rgba(5, 150, 105, 0.15);
+            background: var(--palette-slate-50);
+            border-color: rgba(var(--palette-emerald-600-rgb), 0.15);
 
             &:hover {
-                background: #F0FDF4;
-                border-color: rgba(5, 150, 105, 0.35);
+                background: var(--palette-emerald-100);
+                border-color: rgba(var(--palette-emerald-600-rgb), 0.35);
             }
 
             .stepIconBox {
-                background: #ECFDF5;
-                border-color: rgba(16, 185, 129, 0.3);
-                color: #047857;
+                background: var(--palette-emerald-50);
+                border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+                color: var(--palette-emerald-700);
             }
 
             .stepConnectorLine {
-                background: rgba(16, 185, 129, 0.25);
+                background: rgba(var(--palette-emerald-500-rgb), 0.25);
             }
 
             .stepTitle {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             .stepBadge {
-                color: #047857;
-                background: #ECFDF5;
-                border-color: rgba(16, 185, 129, 0.3);
+                color: var(--palette-emerald-700);
+                background: var(--palette-emerald-50);
+                border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
             }
 
             .stepDesc {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
 
             .stepTagItem {
-                background: #FFFFFF;
-                border-color: #E2E8F0;
-                color: #475569;
+                background: var(--bg-surface-light);
+                border-color: var(--palette-slate-200);
+                color: var(--palette-slate-600);
             }
         }
 
         .guideFeatureCard {
-            background: #F8FAFC;
-            border-color: rgba(5, 150, 105, 0.12);
+            background: var(--palette-slate-50);
+            border-color: rgba(var(--palette-emerald-600-rgb), 0.12);
 
             .featureBullet {
-                background: #059669;
+                background: var(--palette-emerald-600);
             }
 
             .featureName {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             .featureSub {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
 
         .guideFooterCallout {
-            background: #F0FDF4;
-            border-color: rgba(5, 150, 105, 0.25);
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-600-rgb), 0.25);
 
             .tipIconWrap {
-                color: #059669;
+                color: var(--palette-emerald-600);
 
                 svg {
-                    stroke: #059669;
+                    stroke: var(--palette-emerald-600);
                 }
             }
 
             .tipText {
-                color: #475569;
+                color: var(--palette-slate-600);
 
                 strong {
-                    color: #059669;
+                    color: var(--palette-emerald-600);
                 }
             }
 
             .guideQuickStartBtn {
-                background: #059669;
-                color: #FFFFFF;
+                background: var(--palette-emerald-600);
+                color: var(--text-on-dark);
 
                 &:hover {
-                    background: #047857;
+                    background: var(--palette-emerald-700);
                 }
             }
         }

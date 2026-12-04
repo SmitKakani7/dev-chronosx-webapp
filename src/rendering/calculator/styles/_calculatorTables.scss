@@ -16,9 +16,9 @@
     th {
         text-align: left;
         padding: 8px 12px;
-        color: rgba(255, 255, 255, 0.5);
+        color: rgba(var(--palette-white-rgb), 0.5);
         font-weight: 600;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.1);
         font-size: 11px;
         text-transform: uppercase;
 
@@ -30,8 +30,8 @@
 
     td {
         padding: 10px 12px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-        color: #FFFFFF;
+        border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.04);
+        color: var(--text-on-dark);
         font-family: monospace;
 
         @include respond-to('sm') {
@@ -41,7 +41,7 @@
         &:first-child {
             font-family: inherit;
             font-weight: 600;
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(var(--palette-white-rgb), 0.85);
         }
     }
 
@@ -50,54 +50,54 @@
     }
 
     .pivotRow td {
-        color: var(--color-primary);
+        color: var(--brand-primary);
         font-weight: 700;
-        background: rgba(24, 201, 139, 0.05);
+        background: rgba(var(--palette-emerald-rgb), 0.05);
     }
 
     .supportRow td {
-        color: #34D399;
+        color: var(--palette-emerald-300);
     }
 
     .goldenRatio td {
-        color: var(--color-primary);
+        color: var(--brand-primary);
         font-weight: 700;
-        background: rgba(24, 201, 139, 0.08);
+        background: rgba(var(--palette-emerald-rgb), 0.08);
     }
 }
 
 :global(html.light) .calculatorContainer,
 :global([data-theme='light']) .calculatorContainer {
-    color: #0F172A;
+    color: var(--text-on-light);
 
     .heroHeader {
-        border-bottom-color: rgba(24, 201, 139, 0.2);
+        border-bottom-color: rgba(var(--palette-emerald-rgb), 0.2);
 
         .titleWrap {
             .calcIconBadge {
-                background: #FFFFFF;
-                border-color: rgba(24, 201, 139, 0.35);
-                box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+                background: var(--bg-surface-light);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                box-shadow: 0 4px 14px rgba(var(--palette-slate-900-rgb), 0.06);
             }
 
             h1 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             p {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
         }
     }
 
     .tabBarWrapper {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.1);
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.1);
+        box-shadow: 0 2px 10px rgba(var(--palette-black-rgb), 0.03);
 
         @include respond-to('tab') {
-            background: #F1F5F9;
-            border-color: rgba(15, 23, 42, 0.1);
+            background: var(--palette-slate-100);
+            border-color: rgba(var(--palette-slate-900-rgb), 0.1);
             border-radius: 14px;
         }
 
@@ -106,104 +106,104 @@
         }
 
         .tabBtn {
-            color: #64748B;
+            color: var(--palette-slate-500);
 
             @include respond-to('tab') {
-                background: #FFFFFF;
-                border: 1px solid rgba(15, 23, 42, 0.08);
-                color: #334155;
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+                color: var(--palette-slate-700);
             }
 
             &:hover {
-                color: #0F172A;
-                background: #F1F5F9;
+                color: var(--text-on-light);
+                background: var(--palette-slate-100);
             }
 
             &.activeTab {
-                background: var(--color-primary);
-                border-color: var(--color-primary);
-                color: #040605;
-                box-shadow: 0 4px 12px rgba(24, 201, 139, 0.25);
+                background: var(--brand-primary);
+                border-color: var(--brand-primary);
+                color: var(--button-primary-text);
+                box-shadow: 0 4px 12px rgba(var(--palette-emerald-rgb), 0.25);
             }
         }
     }
 
     .formCard,
     .resultsCard {
-        background: #FFFFFF;
-        border-color: rgba(15, 23, 42, 0.09);
-        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.09);
+        box-shadow: 0 8px 30px rgba(var(--palette-slate-900-rgb), 0.05);
 
         .cardHeader h2,
         .resultHeader h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .cardHeader span {
-            background: rgba(24, 201, 139, 0.12);
-            border-color: rgba(24, 201, 139, 0.3);
-            color: #059669;
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border-color: rgba(var(--palette-emerald-rgb), 0.3);
+            color: var(--palette-emerald-600);
         }
 
         .inputGroup label {
-            color: #1E293B;
+            color: var(--palette-slate-800);
 
             .hint {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
 
         .inputGroup input,
         .inputGroup select {
-            background: #F8FAFC;
-            border-color: #CBD5E1;
-            color: #0F172A;
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-300);
+            color: var(--text-on-light);
 
             &::placeholder {
-                color: #94A3B8;
+                color: var(--palette-slate-400);
             }
 
             &:focus {
-                border-color: var(--color-primary);
-                background: #FFFFFF;
-                box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.15);
+                border-color: var(--brand-primary);
+                background: var(--bg-surface-light);
+                box-shadow: 0 0 0 3px rgba(var(--palette-emerald-rgb), 0.15);
             }
         }
 
         .customDropdown {
             .dropdownTrigger {
-                background: #F8FAFC;
-                border-color: #CBD5E1;
-                color: #0F172A;
+                background: var(--palette-slate-50);
+                border-color: var(--palette-slate-300);
+                color: var(--text-on-light);
 
                 .selectedLabel {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 .chevronIcon {
-                    color: #059669;
+                    color: var(--palette-emerald-600);
                 }
 
                 &:hover {
-                    border-color: var(--color-primary);
-                    background: #FFFFFF;
+                    border-color: var(--brand-primary);
+                    background: var(--bg-surface-light);
                 }
 
                 &.isOpen {
-                    border-color: var(--color-primary);
-                    background: #FFFFFF;
-                    box-shadow: 0 0 0 3px rgba(24, 201, 139, 0.15);
+                    border-color: var(--brand-primary);
+                    background: var(--bg-surface-light);
+                    box-shadow: 0 0 0 3px rgba(var(--palette-emerald-rgb), 0.15);
                 }
             }
 
             .dropdownMenu {
-                background: #FFFFFF;
-                border: 1.5px solid rgba(24, 201, 139, 0.4);
-                box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14), 0 0 16px rgba(24, 201, 139, 0.08);
+                background: var(--bg-surface-light);
+                border: 1.5px solid rgba(var(--palette-emerald-rgb), 0.4);
+                box-shadow: 0 12px 36px rgba(var(--palette-slate-900-rgb), 0.14), 0 0 16px rgba(var(--palette-emerald-rgb), 0.08);
                 overscroll-behavior: contain;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: thin;
-                scrollbar-color: var(--color-primary) transparent;
+                scrollbar-color: var(--brand-primary) transparent;
 
                 &::-webkit-scrollbar {
                     width: 5px;
@@ -214,30 +214,30 @@
                 }
 
                 &::-webkit-scrollbar-thumb {
-                    background: rgba(24, 201, 139, 0.5);
+                    background: rgba(var(--palette-emerald-rgb), 0.5);
                     border-radius: 4px;
 
                     &:hover {
-                        background: var(--color-primary);
+                        background: var(--brand-primary);
                     }
                 }
             }
 
             .dropdownItem {
-                color: #334155;
+                color: var(--palette-slate-700);
                 background: transparent;
 
                 &:hover {
-                    background: #F1F5F9;
-                    color: #0F172A;
+                    background: var(--palette-slate-100);
+                    color: var(--text-on-light);
                 }
 
                 &.isSelected {
-                    background: rgba(24, 201, 139, 0.12);
-                    color: #059669;
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    color: var(--palette-emerald-600);
 
                     .checkMark {
-                        color: #059669;
+                        color: var(--palette-emerald-600);
                     }
                 }
             }
@@ -245,77 +245,77 @@
 
         .quickChips {
             .chipBtn {
-                background: #F8FAFC;
-                border-color: #CBD5E1;
-                color: #334155;
+                background: var(--palette-slate-50);
+                border-color: var(--palette-slate-300);
+                color: var(--palette-slate-700);
                 font-weight: 600;
 
                 &:hover {
-                    border-color: var(--color-primary);
-                    color: #059669;
-                    background: rgba(24, 201, 139, 0.08);
+                    border-color: var(--brand-primary);
+                    color: var(--palette-emerald-600);
+                    background: rgba(var(--palette-emerald-rgb), 0.08);
                 }
 
                 &.activeChip {
-                    background: rgba(24, 201, 139, 0.18);
-                    border-color: var(--color-primary);
-                    color: #047857;
+                    background: rgba(var(--palette-emerald-rgb), 0.18);
+                    border-color: var(--brand-primary);
+                    color: var(--palette-emerald-700);
                     font-weight: 700;
                 }
             }
         }
 
         .toggleSwitchRow {
-            background: #F1F5F9;
-            border-color: #CBD5E1;
+            background: var(--palette-slate-100);
+            border-color: var(--palette-slate-300);
 
             .switchBtn {
-                color: #64748B;
+                color: var(--palette-slate-500);
 
                 &.buyActive {
                     background: rgba(0, 230, 118, 0.18);
-                    color: #059669;
+                    color: var(--palette-emerald-600);
                     border-color: rgba(0, 230, 118, 0.4);
                 }
 
                 &.sellActive {
                     background: rgba(255, 82, 82, 0.18);
-                    color: #DC2626;
+                    color: var(--palette-red-600);
                     border-color: rgba(255, 82, 82, 0.4);
                 }
 
                 &.goldActive {
-                    background: rgba(24, 201, 139, 0.18);
-                    color: #059669;
-                    border-color: rgba(24, 201, 139, 0.4);
+                    background: rgba(var(--palette-emerald-rgb), 0.18);
+                    color: var(--palette-emerald-600);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.4);
                 }
             }
         }
 
         .resultHeader {
-            border-bottom-color: rgba(15, 23, 42, 0.08);
+            border-bottom-color: rgba(var(--palette-slate-900-rgb), 0.08);
 
             .copyBtn {
-                background: rgba(24, 201, 139, 0.12);
-                border: 1px solid rgba(24, 201, 139, 0.4);
-                color: #047857;
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+                color: var(--palette-emerald-700);
                 font-weight: 700;
                 display: inline-flex;
                 align-items: center;
                 gap: 6px;
 
                 svg {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
 
                 &:hover {
-                    background: #10B981;
-                    border-color: #10B981;
-                    color: #FFFFFF;
-                    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
+                    background: var(--palette-emerald-500);
+                    border-color: var(--palette-emerald-500);
+                    color: var(--text-on-dark);
+                    box-shadow: 0 2px 10px rgba(var(--palette-emerald-500-rgb), 0.25);
 
                     svg {
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                     }
                 }
             }
@@ -323,54 +323,54 @@
 
         .breakdownList {
             .breakdownItem {
-                background: #F8FAFC;
-                border-color: #E2E8F0;
+                background: var(--palette-slate-50);
+                border-color: var(--palette-slate-200);
 
                 span:first-child {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
 
                 span:last-child {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
         }
 
         .formulaNote {
-            border-top-color: #E2E8F0;
-            color: #64748B;
+            border-top-color: var(--palette-slate-200);
+            color: var(--palette-slate-500);
 
             strong {
-                color: #1E293B;
+                color: var(--palette-slate-800);
             }
         }
 
         .levelsTable {
-            background: #F8FAFC;
-            border-color: #E2E8F0;
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-200);
 
             th {
-                background: #F1F5F9;
-                color: #475569;
-                border-bottom-color: #E2E8F0;
+                background: var(--palette-slate-100);
+                color: var(--palette-slate-600);
+                border-bottom-color: var(--palette-slate-200);
             }
 
             td {
-                color: #0F172A;
-                border-bottom-color: #E2E8F0;
+                color: var(--text-on-light);
+                border-bottom-color: var(--palette-slate-200);
 
                 &:first-child {
-                    color: #1E293B;
+                    color: var(--palette-slate-800);
                 }
             }
 
             .resistanceRow td {
-                color: #DC2626;
+                color: var(--palette-red-600);
             }
 
             .pivotRow td {
-                color: #059669;
-                background: rgba(24, 201, 139, 0.08);
+                color: var(--palette-emerald-600);
+                background: rgba(var(--palette-emerald-rgb), 0.08);
             }
 
             .supportRow td {
@@ -378,8 +378,8 @@
             }
 
             .goldenRatio td {
-                color: #059669;
-                background: rgba(24, 201, 139, 0.12);
+                color: var(--palette-emerald-600);
+                background: rgba(var(--palette-emerald-rgb), 0.12);
             }
         }
     }

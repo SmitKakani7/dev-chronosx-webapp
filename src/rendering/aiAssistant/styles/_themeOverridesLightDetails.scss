@@ -5,18 +5,18 @@
 :global(html[data-theme="light"]) .aiAssistant,
 .aiAssistant.isLight {
     .visionSwingLabel {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .visionPatternText {
-        color: #059669;
+        color: var(--palette-emerald-600);
     }
 
     .visionLevelCardGreen,
     .visionZoneCardGreen,
     .visionActionCardGreen {
-        background: #f0fdf4;
-        border-color: rgba(16, 185, 129, 0.35);
+        background: var(--palette-emerald-100);
+        border-color: rgba(var(--palette-emerald-500-rgb), 0.35);
     }
 
     .visionLevelCardRed,
@@ -28,73 +28,73 @@
 
     .visionLevelInfo,
     .visionZoneText {
-        color: #1e293b;
+        color: var(--palette-slate-800);
 
         strong {
-            color: #0f172a;
+            color: var(--text-on-light);
         }
     }
 
     .visionActionTitleGreen {
-        color: #059669;
+        color: var(--palette-emerald-600);
     }
 
     .visionActionTitleRed {
-        color: #dc2626;
+        color: var(--palette-red-600);
     }
 
     .visionActionSub {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .visionCountBadge {
-        background: #f1f5f9;
-        color: #475569;
-        border-color: #cbd5e1;
+        background: var(--palette-slate-100);
+        color: var(--palette-slate-600);
+        border-color: var(--palette-slate-300);
     }
 
     .visionFieldKey,
     .visionBlockHeading {
-        color: #059669;
+        color: var(--palette-emerald-600);
     }
 
     .visionFieldBlock {
-        background: #f8fafc;
-        border-color: #e2e8f0;
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
     }
 
     .visionList li {
-        color: #1e293b;
+        color: var(--palette-slate-800);
     }
 
     /* Chat Input Bar & Chips */
     .chipsRow {
         .chip {
-            background: #f1f5f9;
-            color: #059669;
-            border: 1px solid #e2e8f0;
+            background: var(--palette-slate-100);
+            color: var(--palette-emerald-600);
+            border: 1px solid var(--palette-slate-200);
 
             &:hover {
-                background: #10b981;
-                color: #ffffff;
-                border-color: #10b981;
+                background: var(--palette-emerald-500);
+                color: var(--text-on-dark);
+                border-color: var(--palette-emerald-500);
             }
         }
     }
 
     .inputArea {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-300);
+        box-shadow: 0 4px 12px rgba(var(--palette-slate-900-rgb), 0.04);
 
         &:focus-within {
-            border-color: #94a3b8;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            border-color: var(--palette-slate-400);
+            box-shadow: 0 4px 14px rgba(var(--palette-slate-900-rgb), 0.06);
         }
 
         .textarea,
         textarea {
-            color: #0f172a;
+            color: var(--text-on-light);
             outline: none;
             box-shadow: none;
             border: none;
@@ -106,7 +106,7 @@
             }
 
             &::placeholder {
-                color: #94a3b8;
+                color: var(--palette-slate-400);
             }
 
             &::-webkit-scrollbar {
@@ -128,51 +128,51 @@
         }
 
         .actionBtn {
-            color: #64748b;
+            color: var(--palette-slate-500);
 
             &:hover {
-                background: #f1f5f9;
-                color: #0f172a;
+                background: var(--palette-slate-100);
+                color: var(--text-on-light);
             }
         }
 
         .voiceBtn {
-            background: #F8FAFC;
-            border-color: #E2E8F0;
-            color: #64748B;
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-200);
+            color: var(--palette-slate-500);
 
             svg {
-                stroke: #64748B;
+                stroke: var(--palette-slate-500);
             }
 
             &:hover {
-                background: #F0FDF4;
-                border-color: rgba(16, 185, 129, 0.4);
-                color: #047857;
+                background: var(--palette-emerald-100);
+                border-color: rgba(var(--palette-emerald-500-rgb), 0.4);
+                color: var(--palette-emerald-700);
 
                 svg {
-                    stroke: #047857;
+                    stroke: var(--palette-emerald-700);
                 }
             }
 
             &.voiceBtnActive {
                 background: #FEF2F2;
-                border-color: #EF4444;
-                color: #DC2626;
+                border-color: var(--palette-red-500);
+                color: var(--palette-red-600);
                 box-shadow: 0 0 16px rgba(239, 68, 68, 0.25);
 
                 svg {
-                    stroke: #DC2626;
+                    stroke: var(--palette-red-600);
                 }
             }
         }
 
         .sendBtn {
-            background: #10b981;
-            color: #ffffff;
+            background: var(--palette-emerald-500);
+            color: var(--text-on-dark);
 
             &:hover {
-                background: #059669;
+                background: var(--palette-emerald-600);
             }
         }
 
@@ -180,42 +180,42 @@
             .attachDropdownContainer {
                 .attachPlusBtn {
                     background: transparent;
-                    color: #64748b;
+                    color: var(--palette-slate-500);
 
                     &:hover,
                     &.attachPlusActive {
-                        color: #10b981;
+                        color: var(--palette-emerald-500);
                         background: transparent;
                     }
                 }
 
                 .attachFloatingMenu,
                 .attachDropdownMenu {
-                    background: #ffffff;
-                    border: 1px solid #e2e8f0;
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
                     border-radius: 10px;
-                    box-shadow: 0 12px 36px -4px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.06);
+                    box-shadow: 0 12px 36px -4px rgba(var(--palette-slate-900-rgb), 0.12), 0 4px 12px rgba(var(--palette-slate-900-rgb), 0.06);
 
                     .attachMenuItem {
                         background: transparent;
-                        color: #1e293b;
+                        color: var(--palette-slate-800);
 
                         svg {
-                            color: #10b981;
+                            color: var(--palette-emerald-500);
                         }
 
                         &:hover {
-                            background: #f0fdf4;
-                            color: #059669;
+                            background: var(--palette-emerald-100);
+                            color: var(--palette-emerald-600);
 
                             svg {
-                                color: #059669;
+                                color: var(--palette-emerald-600);
                             }
                         }
 
                         &.attachMenuItemActive {
-                            background: #ecfdf5;
-                            color: #059669;
+                            background: var(--palette-emerald-50);
+                            color: var(--palette-emerald-600);
                         }
                     }
                 }
@@ -223,13 +223,13 @@
 
             .dropdownContainer {
                 .dropdownTrigger {
-                    background: #ffffff;
-                    border: 1px solid #cbd5e1;
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-300);
                     border-radius: 8px;
                     height: 32px;
                     padding: 0 10px;
-                    color: #0f172a;
-                    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+                    color: var(--text-on-light);
+                    box-shadow: 0 1px 3px rgba(var(--palette-slate-900-rgb), 0.05);
                     display: inline-flex;
                     align-items: center;
                     gap: 6px;
@@ -237,72 +237,72 @@
                     transition: all 0.15s ease;
 
                     span {
-                        color: #0f172a;
+                        color: var(--text-on-light);
                         font-weight: 600;
                         font-size: 12.5px;
                     }
 
                     .chevron {
-                        color: #64748b;
+                        color: var(--palette-slate-500);
                         display: flex;
                         align-items: center;
 
                         svg {
-                            color: #64748b;
+                            color: var(--palette-slate-500);
                             width: 12px;
                             height: 12px;
                         }
                     }
 
                     &:hover {
-                        background: #f8fafc;
-                        border-color: #10b981;
-                        color: #059669;
+                        background: var(--palette-slate-50);
+                        border-color: var(--palette-emerald-500);
+                        color: var(--palette-emerald-600);
 
                         span {
-                            color: #059669;
+                            color: var(--palette-emerald-600);
                         }
 
                         .chevron {
-                            color: #059669;
+                            color: var(--palette-emerald-600);
 
                             svg {
-                                color: #059669;
+                                color: var(--palette-emerald-600);
                             }
                         }
                     }
                 }
 
                 .dropdownMenu {
-                    background: #ffffff;
-                    border: 1px solid #e2e8f0;
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
                     border-radius: 10px;
-                    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.12);
+                    box-shadow: 0 14px 40px rgba(var(--palette-slate-900-rgb), 0.12);
 
                     .dropdownHeader {
-                        background: #f8fafc;
-                        color: #64748b;
-                        border-bottom: 1px solid #f1f5f9;
+                        background: var(--palette-slate-50);
+                        color: var(--palette-slate-500);
+                        border-bottom: 1px solid var(--palette-slate-100);
                     }
 
                     .dropdownList {
                         .dropdownItem {
-                            color: #334155;
+                            color: var(--palette-slate-700);
                             font-weight: 500;
 
                             &:hover {
-                                background: #f0fdf4;
-                                color: #059669;
+                                background: var(--palette-emerald-100);
+                                color: var(--palette-emerald-600);
                             }
 
                             &.activePair {
-                                background: #ecfdf5;
-                                color: #059669;
+                                background: var(--palette-emerald-50);
+                                color: var(--palette-emerald-600);
                                 font-weight: 700;
                             }
 
                             .checkmark {
-                                color: #059669;
+                                color: var(--palette-emerald-600);
                             }
                         }
                     }
@@ -311,128 +311,128 @@
         }
 
         .compactAttachmentCard {
-            background: #f8fafc;
-            border-color: #cbd5e1;
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-300);
         }
     }
 
     /* Right Panel: Chart Pane & Header Controls */
     .chartPaneContainer {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
         border-radius: 14px;
         overflow: hidden;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.04);
     }
 
     .chartHeaderControls {
-        background: #ffffff;
-        border-bottom: 1px solid #e2e8f0;
-        color: #0f172a;
+        background: var(--bg-surface-light);
+        border-bottom: 1px solid var(--palette-slate-200);
+        color: var(--text-on-light);
     }
 
     .symbolSelectorBtn {
-        background: #ffffff;
-        color: #0f172a;
-        border: 1px solid #cbd5e1;
+        background: var(--bg-surface-light);
+        color: var(--text-on-light);
+        border: 1px solid var(--palette-slate-300);
 
         &:hover {
-            background: #f1f5f9;
-            border-color: #94a3b8;
+            background: var(--palette-slate-100);
+            border-color: var(--palette-slate-400);
         }
     }
 
     .timeframeBar {
-        background: #f1f5f9;
-        border: 1px solid #e2e8f0;
+        background: var(--palette-slate-100);
+        border: 1px solid var(--palette-slate-200);
 
         .tfBtn {
-            color: #64748b;
+            color: var(--palette-slate-500);
 
             &:hover {
-                color: #0f172a;
-                background: #e2e8f0;
+                color: var(--text-on-light);
+                background: var(--palette-slate-200);
             }
 
             &.activeTf {
-                background: #10b981;
-                color: #ffffff;
+                background: var(--palette-emerald-500);
+                color: var(--text-on-dark);
             }
         }
     }
 
     .chartTypeSelect,
     .timeframeSelect {
-        background: #ffffff;
-        color: #0f172a;
-        border: 1px solid #cbd5e1;
+        background: var(--bg-surface-light);
+        color: var(--text-on-light);
+        border: 1px solid var(--palette-slate-300);
 
         option {
-            background: #ffffff;
-            color: #0f172a;
+            background: var(--bg-surface-light);
+            color: var(--text-on-light);
         }
     }
 
     .iconControlBtn,
     .headerIconButton {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        color: #475569;
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
+        color: var(--palette-slate-600);
 
         &:hover,
         &.activeControl {
-            background: #e2e8f0;
-            color: #0f172a;
+            background: var(--palette-slate-200);
+            color: var(--text-on-light);
         }
     }
 
     .dropdownMenuFloating,
     .tickerSearchDropdownMenu {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.15);
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-300);
+        box-shadow: 0 12px 32px rgba(var(--palette-slate-900-rgb), 0.15);
 
         .categoryHeader {
-            color: #94a3b8;
+            color: var(--palette-slate-400);
         }
 
         .categorySection:not(:last-child) {
-            border-bottom-color: #f1f5f9;
+            border-bottom-color: var(--palette-slate-100);
         }
 
         .dropdownMenuItem {
-            color: #334155;
+            color: var(--palette-slate-700);
 
             &:hover {
-                background: #f0fdf4;
-                color: #059669;
+                background: var(--palette-emerald-100);
+                color: var(--palette-emerald-600);
             }
 
             &.activeItem {
-                background: #ecfdf5;
-                color: #059669;
+                background: var(--palette-emerald-50);
+                color: var(--palette-emerald-600);
             }
         }
     }
 
     .insideChartControlPill {
-        background: rgba(255, 255, 255, 0.96);
-        border: 1px solid #cbd5e1;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+        background: rgba(var(--palette-white-rgb), 0.96);
+        border: 1px solid var(--palette-slate-300);
+        box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.1);
 
         .pillSymbolBtn,
         .pillTimeframeBtn,
         .pillChartTypeBtn,
         .pillIconBtn {
-            color: #0f172a;
+            color: var(--text-on-light);
 
             &:hover {
-                background: #f1f5f9;
+                background: var(--palette-slate-100);
             }
         }
 
         .pillDivider {
-            background: #e2e8f0;
+            background: var(--palette-slate-200);
         }
     }
 
@@ -440,108 +440,108 @@
     .indicatorsModalCard,
     .settingsModalCard,
     .imagePreviewCard {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
-        color: #0f172a;
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-300);
+        box-shadow: 0 20px 50px rgba(var(--palette-slate-900-rgb), 0.16);
+        color: var(--text-on-light);
 
         h3, h4 {
-            color: #0f172a;
+            color: var(--text-on-light);
         }
 
         .settingsHeader,
         .settingsFooter {
-            border-color: #e2e8f0;
+            border-color: var(--palette-slate-200);
         }
 
         .closeBtn {
-            color: #64748b;
+            color: var(--palette-slate-500);
 
             &:hover {
-                color: #0f172a;
+                color: var(--text-on-light);
             }
         }
 
         .settingRow {
-            color: #334155;
+            color: var(--palette-slate-700);
         }
 
         .toggleBtn {
-            background: #f1f5f9;
-            border-color: #cbd5e1;
-            color: #475569;
+            background: var(--palette-slate-100);
+            border-color: var(--palette-slate-300);
+            color: var(--palette-slate-600);
 
             &.activeToggle {
-                background: #10b981;
-                color: #ffffff;
-                border-color: #10b981;
+                background: var(--palette-emerald-500);
+                color: var(--text-on-dark);
+                border-color: var(--palette-emerald-500);
             }
         }
 
         .resetBtn,
         .modalCancelBtn {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            color: #475569;
+            background: var(--bg-surface-light);
+            border: 1px solid var(--palette-slate-300);
+            color: var(--palette-slate-600);
 
             &:hover {
-                background: #f1f5f9;
-                color: #0f172a;
+                background: var(--palette-slate-100);
+                color: var(--text-on-light);
             }
         }
 
         .doneBtn {
-            background: #10b981;
-            color: #ffffff;
+            background: var(--palette-emerald-500);
+            color: var(--text-on-dark);
 
             &:hover {
-                background: #059669;
+                background: var(--palette-emerald-600);
             }
         }
     }
 
     .historyModalContent {
-        background: #ffffff;
+        background: var(--bg-surface-light);
 
         .allMessage {
-            background: #ffffff;
+            background: var(--bg-surface-light);
 
             .noHistory {
-                color: #94a3b8;
+                color: var(--palette-slate-400);
             }
 
             .messageBox {
-                background: #f8fafc;
-                border: 1px solid #e2e8f0;
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
 
                 p {
-                    color: #0f172a;
+                    color: var(--text-on-light);
                 }
 
                 .icon {
-                    color: #94a3b8;
+                    color: var(--palette-slate-400);
 
                     &:hover {
-                        color: #ef4444;
+                        color: var(--palette-red-500);
                         background: #fee2e2;
                     }
                 }
 
                 &:hover {
-                    background: #f0fdf4;
-                    border-color: #10b981;
+                    background: var(--palette-emerald-100);
+                    border-color: var(--palette-emerald-500);
                 }
 
                 &.selectedBox {
-                    background: #ecfdf5;
-                    border-color: #10b981;
+                    background: var(--palette-emerald-50);
+                    border-color: var(--palette-emerald-500);
                 }
             }
         }
     }
 
     .modalText {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 }
 
@@ -551,59 +551,59 @@
 :global(.light),
 :global(body.light-theme) {
     .historyModalContent {
-        background: #ffffff;
+        background: var(--bg-surface-light);
 
         .allMessage {
-            background: #ffffff;
-            border-top: 1px solid #e2e8f0;
+            background: var(--bg-surface-light);
+            border-top: 1px solid var(--palette-slate-200);
 
             &::-webkit-scrollbar-track {
-                background: #f1f5f9;
+                background: var(--palette-slate-100);
             }
 
             &::-webkit-scrollbar-thumb {
-                background: #cbd5e1;
+                background: var(--palette-slate-300);
 
                 &:hover {
-                    background: #94a3b8;
+                    background: var(--palette-slate-400);
                 }
             }
 
             .noHistory {
-                color: #94a3b8;
+                color: var(--palette-slate-400);
             }
 
             .messageBox {
-                background: #f8fafc;
-                border: 1px solid #e2e8f0;
-                box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
+                box-shadow: 0 1px 3px rgba(var(--palette-slate-900-rgb), 0.04);
 
                 p {
-                    color: #0f172a;
+                    color: var(--text-on-light);
                 }
 
                 .icon {
-                    color: #94a3b8;
+                    color: var(--palette-slate-400);
 
                     &:hover {
-                        color: #ef4444;
+                        color: var(--palette-red-500);
                         background: #fee2e2;
                     }
                 }
 
                 &:hover {
-                    background: #f0fdf4;
-                    border-color: #10b981;
+                    background: var(--palette-emerald-100);
+                    border-color: var(--palette-emerald-500);
                     transform: translateY(-1px);
-                    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.12);
+                    box-shadow: 0 4px 12px rgba(var(--palette-emerald-500-rgb), 0.12);
                 }
 
                 &.selectedBox {
-                    background: #ecfdf5;
-                    border-color: #10b981;
+                    background: var(--palette-emerald-50);
+                    border-color: var(--palette-emerald-500);
 
                     p {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                         font-weight: 600;
                     }
                 }
@@ -612,26 +612,26 @@
     }
 
     .modalText {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .modalCancelBtn {
-        background: #f1f5f9;
-        border: 1px solid #cbd5e1;
-        color: #475569;
+        background: var(--palette-slate-100);
+        border: 1px solid var(--palette-slate-300);
+        color: var(--palette-slate-600);
 
         &:hover {
-            background: #e2e8f0;
-            color: #0f172a;
+            background: var(--palette-slate-200);
+            color: var(--text-on-light);
         }
     }
 
     .modalDeleteBtn {
-        background: #ef4444;
-        color: #ffffff;
+        background: var(--palette-red-500);
+        color: var(--text-on-dark);
 
         &:hover {
-            background: #dc2626;
+            background: var(--palette-red-600);
             box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
         }
     }
