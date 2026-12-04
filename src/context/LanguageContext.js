@@ -230,7 +230,7 @@ export const LanguageProvider = ({ children, initialLanguage = 'en' }) => {
   }), [language, dir, isRTL, setLanguage, toggleLanguage, t, tDynamic]);
 
   return (
-    <LanguageContext.Provider value={{ language, dir, isRTL, isPending: false, setLanguage, toggleLanguage, t, tDynamic }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

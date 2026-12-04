@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import SectionHeader from '@/components/sectionHeader';
 import CommonSectionHeader from '@/components/CommonSectionHeader';
@@ -90,7 +90,7 @@ const faqs = [
     },
     {
         q: "Which financial markets and instruments can I analyze?",
-        a: "ChronosX supports real-time MT5 algorithmic analysis across 6 major pairs and commodities: XAU/USD, EUR/USD, GBP/USD, GBP/JPY, EUR/JPY, and USD/CAD."
+        a: "ChronosX supports real-time algorithmic analysis across 6 major pairs and commodities: XAU/USD, EUR/USD, GBP/USD, GBP/JPY, EUR/JPY, and USD/CAD."
     },
     {
         q: "What payment methods are supported for checkout?",
@@ -618,7 +618,7 @@ export default function SubscriptionPlansView() {
                         badge={t('plans.ctaBadge', 'UNLIMITED INSTITUTIONAL POTENTIAL')}
                         title1={t('plans.ctaTitle1', 'Upgrade Your Trading Desk with')}
                         title2={t('plans.ctaTitle2', 'Next-Gen AI Intelligence')}
-                        description={t('plans.ctaDesc', 'Get higher compute limits, custom MT5 indicators, real-time chart OCR scans, and dedicated quant support.')}
+                        description={t('plans.ctaDesc', 'Get higher compute limits, custom indicators, real-time chart OCR scans, and dedicated quant support.')}
                         primaryBtnText={t('plans.ctaBtn', 'CHOOSE YOUR PLAN')}
                         primaryBtnAction={() => {
                             window.scrollTo({ top: 300, behavior: 'smooth' });

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
@@ -236,7 +236,7 @@ export default function AiCockpit({ isHero = false, showHeader = true }) {
                     </span>
                   </div>
                   <span className={styles.metaVal}>
-                    {t('homeSections.aiCockpit.col2Val', 'Direct MT5 Routing')}
+                    {t('homeSections.aiCockpit.col2Val', 'Direct Routing')}
                   </span>
                   <span className={styles.metaSub}>
                     {t('homeSections.aiCockpit.col2Sub', 'Raw 0.0 Pip Spread · Ultra-Low Latency')}

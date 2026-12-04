@@ -9,6 +9,23 @@ import {
 } from './StudioIcons';
 import { useSpeechToText } from '@/hooks/useSpeechToText';
 import { getToolCreditCost } from '@/lib/toolCredits';
+import { useLanguage } from '@/context/LanguageContext';
+
+const SPEECH_LANG_MAP = {
+    en: 'en-US',
+    ar: 'ar-SA',
+    ary: 'ar-MA',
+    es: 'es-ES',
+    ru: 'ru-RU',
+    zh: 'zh-CN',
+    vi: 'vi-VN',
+    id: 'id-ID',
+    fil: 'fil-PH',
+    hi: 'hi-IN',
+    gu: 'gu-IN',
+    hinglish: 'en-IN',
+    gujlish: 'en-IN',
+};
 
 export default function StudioComposerCard({
     isExploreMode = false,
@@ -23,8 +40,11 @@ export default function StudioComposerCard({
     activeSuggestionIndex = 0,
     setActiveSuggestionIndex,
     onKeyDown,
-    t
+    t,
+    chatLanguageCode,
 }) {
+    const { language = 'en' } = useLanguage();
+    const speechLang = SPEECH_LANG_MAP[chatLanguageCode] || SPEECH_LANG_MAP[language] || 'en-US';
     const containerRef = useRef(null);
     const textareaRef = useRef(null);
     const baseInputRef = useRef('');
@@ -40,8 +60,12 @@ export default function StudioComposerCard({
     }, []);
 
     const hasText = Boolean(input && input.trim());
+    const inputValueRef = useRef(input);
+    inputValueRef.current = input;
+    const isListeningRef = useRef(false);
 
     const { isListening, toggleListening, stopListening } = useSpeechToText({
+        lang: speechLang,
         onStart: () => {
             setIsExpanded(true);
             baseInputRef.current = input ? `${input.trim()} ` : '';
@@ -58,6 +82,7 @@ export default function StudioComposerCard({
             }
         }
     });
+    isListeningRef.current = isListening;
 
     const handleExpand = () => {
         setIsExpanded(true);
@@ -101,9 +126,9 @@ export default function StudioComposerCard({
         if (input && input.trim()) {
             if (!isExpanded) setIsExpanded(true);
         }
-    }, [input]);
+    }, [input, isExpanded]);
 
-    // Outside click & escape handling
+    // Outside click & escape handling (mounted once using refs to avoid per-keystroke listener churn)
     useEffect(() => {
         const handlePointerDownOutside = (e) => {
             if (!containerRef.current) return;
@@ -114,7 +139,7 @@ export default function StudioComposerCard({
                 return;
             }
 
-            if ((!input || !input.trim()) && !isListening) {
+            if ((!inputValueRef.current || !inputValueRef.current.trim()) && !isListeningRef.current) {
                 setIsExpanded(false);
                 if (textareaRef.current) {
                     textareaRef.current.blur();
@@ -124,7 +149,7 @@ export default function StudioComposerCard({
 
         const handleGlobalKeyDown = (e) => {
             if (e.key === 'Escape') {
-                if ((!input || !input.trim()) && !isListening) {
+                if ((!inputValueRef.current || !inputValueRef.current.trim()) && !isListeningRef.current) {
                     setIsExpanded(false);
                     if (textareaRef.current) textareaRef.current.blur();
                 }
@@ -140,7 +165,7 @@ export default function StudioComposerCard({
             document.removeEventListener('touchstart', handlePointerDownOutside);
             window.removeEventListener('keydown', handleGlobalKeyDown);
         };
-    }, [input, isListening]);
+    }, []);
 
     const handleInternalKeyDown = (e) => {
         if (onKeyDown) {
@@ -168,6 +193,7 @@ export default function StudioComposerCard({
         : `${styles.typedSuggestionDropdown} ${styles.typedSuggestionDropdownAbove}`;
 
     return (
+        <>
         <div className={styles.tzHeroComposerWrap}>
             <div
                 ref={containerRef}
@@ -197,7 +223,7 @@ export default function StudioComposerCard({
                         e.stopPropagation();
                         handleExpand();
                     }}
-                    aria-label="Open prompt input"
+                    aria-label={t ? t('strategyStudio.openPromptInput', 'Open prompt input') : 'Open prompt input'}
                     tabIndex={isExpanded ? -1 : 0}
                 >
                     <div className={styles.collapsedContent}>
@@ -236,7 +262,7 @@ export default function StudioComposerCard({
                             <span>ChronosX AI</span>
                             {creditCost > 0 && (
                                 <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap', marginLeft: '8px' }}>
-                                    {creditCost} Credits / Usage
+                                    {creditCost} Credits
                                 </span>
                             )}
                         </div>
@@ -298,15 +324,15 @@ export default function StudioComposerCard({
                         isListening
                             ? (t ? t('aiAssistant.stopListening', 'Stop Voice Input') : 'Stop Voice Input')
                             : hasText
-                                ? 'Send prompt'
+                                ? (t ? t('strategyStudio.sendPrompt', 'Send prompt') : 'Send prompt')
                                 : (t ? t('aiAssistant.voiceInput', 'Voice Input') : 'Voice Input')
                     }
                     title={
                         isListening
-                            ? 'Listening... Click to stop'
+                            ? (t ? t('strategyStudio.listeningClickToStop', 'Listening... Click to stop') : 'Listening... Click to stop')
                             : hasText
-                                ? 'Send Message'
-                                : 'Click to speak'
+                                ? (t ? t('strategyStudio.sendMessage', 'Send Message') : 'Send Message')
+                                : (t ? t('strategyStudio.clickToSpeak', 'Click to speak') : 'Click to speak')
                     }
                 >
                     <span className={styles.iconStack}>
@@ -369,5 +395,11 @@ export default function StudioComposerCard({
                 </div>
             )}
         </div>
+        {creditCost > 0 && (
+            <p style={{ margin: '10px 0 0', textAlign: 'center', fontSize: '12px', color: 'rgba(255, 255, 255, 0.55)' }}>
+                Note: Creating a strategy and running a backtest simulation deducts {creditCost} credits from your balance.
+            </p>
+        )}
+        </>
     );
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 // Top Feature Highlights Data (4 Value Badges)
 export const VALUE_BADGES = [
@@ -311,7 +311,7 @@ export const FAQS = [
     },
     {
         question: "Is the chart data refreshed in real time?",
-        answer: "Yes. The Live Analysis Feed connects directly to high-speed MT5 price feeds via WebSocket to stream zero-delay candlestick ticks and indicator adjustments."
+        answer: "Yes. The Live Analysis Feed connects directly to high-speed price feeds via WebSocket to stream zero-delay candlestick ticks and indicator adjustments."
     },
     {
         question: "Can I use this for commodities and indices?",

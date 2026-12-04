@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import CommonSectionHeader from '@/components/CommonSectionHeader';
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
@@ -137,7 +137,7 @@ export default function AiStrategy({ initialTab = 'live' }) {
         console.log(`[WebSocket Strategy] ${isSystem ? 'SYSTEM: ' : ''}${message}`);
     };
 
-    // Connection & Message Management for Strategy Tab (Unified MT5 Live WebSocket)
+    // Connection & Message Management for Strategy Tab (Unified Live WebSocket)
     useEffect(() => {
         if (activeTab !== 'strategy') return;
 
@@ -147,9 +147,9 @@ export default function AiStrategy({ initialTab = 'live' }) {
         const unsubStatus = unifiedSocket.subscribeStatus((status) => {
             setWsStatus(status);
             if (status === 'connected') {
-                addStrategyLog('Connected successfully to Unified MT5 Live WebSocket!', true);
+                addStrategyLog('Connected successfully to Unified Live WebSocket!', true);
             } else if (status === 'connecting') {
-                addStrategyLog('Connecting to Unified MT5 Live WebSocket...', true);
+                addStrategyLog('Connecting to Unified Live WebSocket...', true);
             } else {
                 addStrategyLog('Connection lost. Reconnecting in 3 seconds...', true);
             }

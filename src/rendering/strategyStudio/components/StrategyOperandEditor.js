@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import CustomSelect from './CustomSelect';
 
@@ -11,55 +11,58 @@ const FALLBACK_SPECS = {
     high: { params: [], hint: 'Bar high price' },
     low: { params: [], hint: 'Bar low price' },
     volume: { params: [], hint: 'Bar volume' },
+    constant: {
+        params: [{ name: 'value', label: 'value', type: 'float', default: 50, min: -1000000, max: 1000000 }],
+        hint: 'a fixed level such as 30, 70, 0 or 100',
+    },
     number: {
-        params: [{ name: 'value', label: 'Value', type: 'float', default: 0 }],
+        params: [{ name: 'value', label: 'value', type: 'float', default: 0, min: -1000000, max: 1000000 }],
         hint: 'Constant number value',
     },
     sma: {
-        params: [{ name: 'timeperiod', label: 'Period', type: 'int', default: 14, min: 1 }],
+        params: [{ name: 'length', label: 'length', type: 'int', default: 14, min: 1, max: 1000 }],
         hint: 'Simple Moving Average',
     },
     ema: {
-        params: [{ name: 'timeperiod', label: 'Period', type: 'int', default: 14, min: 1 }],
+        params: [{ name: 'length', label: 'length', type: 'int', default: 14, min: 1, max: 1000 }],
         hint: 'Exponential Moving Average',
     },
     wma: {
-        params: [{ name: 'timeperiod', label: 'Period', type: 'int', default: 14, min: 1 }],
+        params: [{ name: 'length', label: 'length', type: 'int', default: 14, min: 1, max: 1000 }],
         hint: 'Weighted Moving Average',
     },
     dema: {
-        params: [{ name: 'timeperiod', label: 'Period', type: 'int', default: 14, min: 1 }],
+        params: [{ name: 'length', label: 'length', type: 'int', default: 14, min: 1, max: 1000 }],
         hint: 'Double Exponential Moving Average',
     },
     rsi: {
-        params: [{ name: 'timeperiod', label: 'Period', type: 'int', default: 14, min: 1, max: 100 }],
-        hint: 'Relative Strength Index',
+        params: [{ name: 'length', label: 'length', type: 'int', default: 14, min: 1, max: 1000 }],
+        hint: 'range 0..100',
     },
     atr: {
-        params: [{ name: 'timeperiod', label: 'Period', type: 'int', default: 14, min: 1 }],
+        params: [{ name: 'length', label: 'length', type: 'int', default: 14, min: 1, max: 1000 }],
         hint: 'Average True Range',
     },
     macd: {
         params: [
-            { name: 'fastperiod', label: 'Fast Period', type: 'int', default: 12, min: 1 },
-            { name: 'slowperiod', label: 'Slow Period', type: 'int', default: 26, min: 1 },
-            { name: 'signalperiod', label: 'Signal Period', type: 'int', default: 9, min: 1 },
+            { name: 'fast', label: 'fast', type: 'int', default: 12, min: 1, max: 1000 },
+            { name: 'slow', label: 'slow', type: 'int', default: 26, min: 1, max: 1000 },
+            { name: 'signal', label: 'signal', type: 'int', default: 9, min: 1, max: 1000 },
         ],
         hint: 'MACD line',
     },
     bbands: {
         params: [
-            { name: 'timeperiod', label: 'Period', type: 'int', default: 20, min: 1 },
-            { name: 'nbdevup', label: 'Std Dev Up', type: 'float', default: 2 },
-            { name: 'nbdevdn', label: 'Std Dev Down', type: 'float', default: 2 },
+            { name: 'length', label: 'length', type: 'int', default: 20, min: 1, max: 1000 },
+            { name: 'std', label: 'std', type: 'float', default: 2, min: 0.1, max: 10 },
         ],
         hint: 'Bollinger Bands',
     },
     stoch: {
         params: [
-            { name: 'fastk_period', label: '%K Period', type: 'int', default: 14, min: 1 },
-            { name: 'slowk_period', label: 'Slow %K', type: 'int', default: 3, min: 1 },
-            { name: 'slowd_period', label: 'Slow %D', type: 'int', default: 3, min: 1 },
+            { name: 'k', label: 'k', type: 'int', default: 14, min: 1, max: 1000 },
+            { name: 'd', label: 'd', type: 'int', default: 3, min: 1, max: 1000 },
+            { name: 'smooth_k', label: 'smooth k', type: 'int', default: 3, min: 1, max: 1000 },
         ],
         hint: 'Stochastic Oscillator',
     },
@@ -118,9 +121,15 @@ export default function StrategyOperandEditor({
     indIndex = {},
     onChange,
 }) {
+    const [rawInputs, setRawInputs] = useState({});
+    const currentName = operand?.name || 'close';
+
+    useEffect(() => {
+        setRawInputs({});
+    }, [currentName]);
+
     if (!operand) return null;
 
-    const currentName = operand.name || 'close';
     const spec = indIndex[currentName] || FALLBACK_SPECS[currentName] || { params: [], hint: '' };
     const currentParams = operand.parameters || {};
 
@@ -141,28 +150,53 @@ export default function StrategyOperandEditor({
         ];
     }
 
-    const handleIndicatorChange = (e) => {
-        const nextName = e.target.value;
-        const nextSpec = indIndex[nextName] || FALLBACK_SPECS[nextName];
-        const nextParams = getDefaultParamsForIndicator(nextSpec);
+    const handleParamChange = (pSpec, rawValue) => {
+        const { name: pName, type: pType, default: pDefault } = pSpec;
+        if (pType === 'select') {
+            const val = /^-?\d+$/.test(rawValue) ? parseInt(rawValue, 10) : rawValue;
+            onChange({
+                ...operand,
+                parameters: {
+                    ...currentParams,
+                    [pName]: val,
+                },
+            });
+            return;
+        }
+
+        setRawInputs((prev) => ({ ...prev, [pName]: rawValue }));
+        if (rawValue === '' || rawValue === '-' || rawValue.endsWith('.')) {
+            return;
+        }
+
+        const parsed = pType === 'int' ? parseInt(rawValue, 10) : parseFloat(rawValue);
+        if (isNaN(parsed) || !isFinite(parsed)) return;
+
         onChange({
             ...operand,
-            name: nextName,
-            parameters: nextParams,
+            parameters: {
+                ...currentParams,
+                [pName]: parsed,
+            },
         });
     };
 
-    const handleParamChange = (pName, pType, pDefault, rawValue) => {
-        let val = rawValue;
-        if (pType === 'int') {
-            val = parseInt(rawValue, 10);
-            if (isNaN(val)) val = pDefault ?? 0;
-        } else if (pType === 'float') {
-            val = parseFloat(rawValue);
-            if (isNaN(val)) val = pDefault ?? 0;
-        } else if (pType === 'select') {
-            val = /^-?\d+$/.test(rawValue) ? parseInt(rawValue, 10) : rawValue;
+    const handleParamBlur = (pSpec) => {
+        const { name: pName, type: pType, default: pDefault, min, max } = pSpec;
+        const raw = rawInputs[pName];
+        setRawInputs((prev) => {
+            const next = { ...prev };
+            delete next[pName];
+            return next;
+        });
+
+        let val = raw !== undefined ? (pType === 'int' ? parseInt(raw, 10) : parseFloat(raw)) : currentParams[pName];
+        if (val === undefined || val === null || isNaN(val) || !isFinite(val)) {
+            val = pDefault ?? 0;
         }
+        if (pType === 'int') val = Math.round(val);
+        if (min !== undefined && val < min) val = min;
+        if (max !== undefined && val > max) val = max;
 
         onChange({
             ...operand,
@@ -213,7 +247,7 @@ export default function StrategyOperandEditor({
                                     <CustomSelect
                                         value={val ?? ''}
                                         onChange={(selectedVal) =>
-                                            handleParamChange(p.name, p.type, p.default, selectedVal)
+                                            handleParamChange(p, selectedVal)
                                         }
                                         options={options}
                                         width="120px"
@@ -223,18 +257,35 @@ export default function StrategyOperandEditor({
                         }
 
                         const step = p.type === 'int' ? '1' : 'any';
+                        const displayVal = rawInputs[p.name] !== undefined ? rawInputs[p.name] : (val ?? '');
+                        const numVal = Number(displayVal);
+                        const hasRange = p.min !== undefined || p.max !== undefined;
+                        const rangeLabel = hasRange
+                            ? ` (${p.min ?? ''}..${p.max ?? ''})`
+                            : '';
+                        const outOfRange = displayVal !== '' && !isNaN(numVal) && (
+                            (p.min !== undefined && numVal < p.min) ||
+                            (p.max !== undefined && numVal > p.max)
+                        );
                         return (
                             <label key={p.name}>
-                                <span>{p.label || p.name}</span>
+                                <span>
+                                    {p.label || p.name}
+                                    {rangeLabel && (
+                                        <small style={{ color: outOfRange ? '#ef4444' : '#94a3b8', fontWeight: 400 }}>
+                                            {rangeLabel}
+                                        </small>
+                                    )}
+                                </span>
                                 <input
                                     type="number"
-                                    step="any"
+                                    step={step}
                                     min={p.min}
                                     max={p.max}
-                                    value={val ?? ''}
-                                    onChange={(e) =>
-                                        handleParamChange(p.name, p.type, p.default, e.target.value)
-                                    }
+                                    value={displayVal}
+                                    style={outOfRange ? { borderColor: '#ef4444' } : undefined}
+                                    onChange={(e) => handleParamChange(p, e.target.value)}
+                                    onBlur={() => handleParamBlur(p)}
                                 />
                             </label>
                         );
@@ -251,7 +302,7 @@ export default function StrategyOperandEditor({
                                 onChange={(e) => {
                                     const raw = e.target.value;
                                     const isNum = typeof currentParams[k] === 'number' || !isNaN(Number(raw));
-                                    handleParamChange(k, isNum ? 'float' : 'string', 0, raw);
+                                    handleParamChange({ name: k, type: isNum ? 'float' : 'string', default: 0 }, raw);
                                 }}
                             />
                         </label>

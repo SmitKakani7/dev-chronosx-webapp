@@ -620,3 +620,7 @@
         }
     }
 }
+
+:global(html.light) .radialVignette {
+    background: radial-gradient(circle at 50% 50%, transparent 65%, rgba(248, 250, 252, 0.92) 100%) !important;
+}

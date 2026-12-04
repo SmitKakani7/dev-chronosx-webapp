@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
@@ -45,7 +45,7 @@ export default function RiskDisclosure() {
 
                     <section>
                         <h2>{t('riskDisclosure.sec6Title', '6. Third-Party Integrations and Broker Disclaimer')}</h2>
-                        <p>{t('riskDisclosure.sec6Content', 'ChronosX does not operate as a broker, custodian, fund manager, or exchange. ChronosX does not hold customer funds, accept deposits, or execute financial transactions. Any connectivity with third-party brokers, MT5 bridges, or liquidity providers is facilitated solely at the user\'s discretion. Users are responsible for evaluating the regulatory compliance, solvency, and security of any broker they select.')}</p>
+                        <p>{t('riskDisclosure.sec6Content', 'ChronosX does not operate as a broker, custodian, fund manager, or exchange. ChronosX does not hold customer funds, accept deposits, or execute financial transactions. Any connectivity with third-party brokers, bridges, or liquidity providers is facilitated solely at the user\'s discretion. Users are responsible for evaluating the regulatory compliance, solvency, and security of any broker they select.')}</p>
                     </section>
 
                     <section>

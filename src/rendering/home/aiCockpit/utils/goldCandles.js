@@ -1,4 +1,4 @@
-import { parseCandleTimestamp } from '@/lib/chartStore';
+﻿import { parseCandleTimestamp } from '@/lib/chartStore';
 
 /**
  * Authentic Gold (XAUUSD) Candlestick generator & fetcher.
@@ -51,7 +51,7 @@ export function generateFallbackGoldCandles(count = 60, basePrice = 4308.18) {
 }
 
 /**
- * Fetch real historical candles from Next.js internal API or MT5 backend, with graceful realistic fallback.
+ * Fetch real historical candles from Next.js internal API or backend, with graceful realistic fallback.
  */
 export async function fetchGoldCandles(count = 60, fallbackBase = 4308.18) {
   // 1. Try internal Next.js API route first (Supabase backed)

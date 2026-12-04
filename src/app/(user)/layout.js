@@ -15,6 +15,7 @@ import { useBrokerNotifications } from '@/hooks/useBrokerNotifications';
 import { supabase } from '@/lib/supabaseClient';
 import { fetchVisibleTabNames, checkPermissionInSet } from '@/lib/useTabPermission';
 import PhoneNumberModal from '@/components/phoneNumberModal';
+import FeatureVisitTracker from '@/components/featureVisitTracker';
 import './layout.scss';
 
 const safeDynamic = (importFn) =>
@@ -499,6 +500,7 @@ const layout = ({ children }) => {
 
     return (
         <AuthGuard>
+            <FeatureVisitTracker />
             <SubscriptionProvider>
                 <ToolStateProvider>
                     <div className={`user-layout ${effectiveCollapsed ? 'collapsed' : ''}`}>

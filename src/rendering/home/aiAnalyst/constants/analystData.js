@@ -1,4 +1,4 @@
-export const tabPresets = {
+﻿export const tabPresets = {
   chat: {
     user: "Analyze top intraday breakout setups with institutional volume surges.",
     time: "10:24 AM",
@@ -23,7 +23,7 @@ export const tabPresets = {
     pills: ["XAU/USD Breakout", "Volume Surge", "H1 Order Block", "Liquidity Map"]
   },
   chart: {
-    user: "Generate MT5 automated strategy parameters & optimal R:R for EUR/USD.",
+    user: "Generate automated strategy parameters & optimal R:R for EUR/USD.",
     time: "10:26 AM",
     intro: "MetaTrader 5 Confluence & Execution Parameters:",
     bullets: [
@@ -41,9 +41,9 @@ export const tabPresets = {
       rr: "1 : 2.96",
       yTicks: ["1.0925", "1.0845", "1.0818"],
       xTicks: ["10:15", "10:30", "10:45", "11:00", "11:15", "11:30"],
-      telemetry: "ADX 34.2 Momentum · MT5 Bridge Synced · Zero Lag Signal"
+      telemetry: "ADX 34.2 Momentum · Bridge Synced · Zero Lag Signal"
     },
-    pills: ["EUR/USD Confluence", "MT5 Execution", "London Killzone", "Dynamic SL/TP"]
+    pills: ["EUR/USD Confluence", "Execution", "London Killzone", "Dynamic SL/TP"]
   },
   sliders: {
     user: "Scan watchlist for active Fair Value Gaps (FVG) and liquidity sweeps.",

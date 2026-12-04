@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
@@ -30,7 +30,7 @@ export default function LiveChatDemoSection({
                     badge={t('aiChat.demoBadge', 'LIVE INTERACTIVE SIMULATION')}
                     title1={t('aiChat.demoTitle1', 'EXPERIENCE THE')}
                     title2={t('aiChat.demoTitle2', 'INTELLIGENT TRADING COPILOT')}
-                    description={t('aiChat.demoSubtitle', 'Select institutional prompt presets below to observe real-time MT5 tick analysis and execution calculations.')}
+                    description={t('aiChat.demoSubtitle', 'Select institutional prompt presets below to observe real-time tick analysis and execution calculations.')}
                     align="center"
                 />
 
@@ -65,7 +65,7 @@ export default function LiveChatDemoSection({
                         </div>
                         <div className={`${styles.terminalTitle} ${styles.terminalBrand}`}>
                             <span className={styles.terminalLiveDot} />
-                            <span>CHRONOSX QUANT DESK // MT5 LIVE STREAM ({selectedPrompt.demoData.pair})</span>
+                            <span>CHRONOSX QUANT DESK // LIVE STREAM ({selectedPrompt.demoData.pair})</span>
                         </div>
                         <div className={`${styles.terminalStatus} ${styles.terminalLiveIndicator}`}>STATUS: READY</div>
                     </div>
@@ -135,7 +135,7 @@ export default function LiveChatDemoSection({
                                                 <span />
                                                 <span />
                                             </div>
-                                            <p>{t('aiChat.demo.analyzingTicks', 'Analyzing live MT5 tick streams & computing optimal parameters...')}</p>
+                                            <p>{t('aiChat.demo.analyzingTicks', 'Analyzing live tick streams & computing optimal parameters...')}</p>
                                         </motion.div>
                                     ) : (
                                         <motion.div

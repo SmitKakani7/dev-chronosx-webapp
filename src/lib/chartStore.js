@@ -118,7 +118,7 @@ export async function fetchChartCandlesOnce(symbol, timeframe = '15m', strategyI
     return fetchPromise;
 }
 
-// 2. Shared Singleton WebSocket Manager (Powered by Unified MT5 Live WebSocket)
+// 2. Shared Singleton WebSocket Manager (Powered by Unified Live WebSocket)
 export function subscribeLiveCandles(symbol, timeframe, onCandleUpdate) {
     return unifiedSocket.subscribeCandles(onCandleUpdate, symbol, timeframe);
 }

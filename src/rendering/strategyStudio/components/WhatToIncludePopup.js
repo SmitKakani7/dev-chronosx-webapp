@@ -3,13 +3,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import { CloseXIcon, SparklesMiniIcon, ChevronRightMiniIcon, ChevronDownIcon } from './StudioIcons';
+import { useLanguage } from '@/context/LanguageContext';
 
 export const WHAT_TO_INCLUDE_STEPS = [
     {
         id: 'asset_symbol',
         category: 'Asset / Symbol',
         shortLabel: 'Asset',
-        question: 'Which MT5 pair or metal do you trade?',
+        question: 'Which pair or metal do you trade?',
         strategyKey: 'stock_name',
         options: [
             { label: '+ Gold (XAUUSD)', text: 'Trade Gold (XAUUSD)', value: 'XAUUSD', mapping: { stock_name: ['XAUUSD'] } },
@@ -175,7 +176,7 @@ export const WHAT_TO_INCLUDE_STEPS = [
         id: 'lot_sizing',
         category: 'Lot Sizing',
         shortLabel: 'Lot Sizing',
-        question: 'What MT5 volume / lot size per trade?',
+        question: 'What volume / lot size per trade?',
         strategyKey: 'quantity',
         options: [
             {
@@ -211,6 +212,7 @@ export default function WhatToIncludePopup({
     onClose,
     onAppendText
 }) {
+    const { t, isRTL = false } = useLanguage();
     const [currentStepIndex, setCurrentStepIndex] = useState(0);
     const [selectedLabels, setSelectedLabels] = useState(() => new Set());
     const popupRef = useRef(null);
@@ -257,19 +259,19 @@ export default function WhatToIncludePopup({
     };
 
     return (
-        <div ref={popupRef} className={styles.whatToIncludePopup}>
+        <div ref={popupRef} className={styles.whatToIncludePopup} dir={isRTL ? 'rtl' : undefined}>
             {/* Header */}
             <div className={styles.wtiHeader}>
                 <div className={styles.wtiHeaderLeft}>
                     <SparklesMiniIcon size={15} color="#18C98B" />
-                    <span className={styles.wtiHeaderTitle}>What to include</span>
+                    <span className={styles.wtiHeaderTitle}>{t('strategyStudio.whatToInclude', 'What to include')}</span>
                 </div>
                 <div className={styles.wtiHeaderRight}>
                     <button
                         type="button"
                         className={styles.wtiCloseBtn}
                         onClick={onClose}
-                        title="Close"
+                        title={t('topbar.cancel', 'Close')}
                     >
                         <CloseXIcon size={14} />
                     </button>
@@ -357,7 +359,7 @@ export default function WhatToIncludePopup({
                         disabled={currentStepIndex === 0}
                         onClick={() => setCurrentStepIndex((prev) => Math.max(0, prev - 1))}
                     >
-                        <ChevronDownIcon size={12} color="currentColor" style={{marginRight: '4px', verticalAlign: 'middle', transform: 'rotate(-90deg)'}} /> Back
+                        <ChevronDownIcon size={12} color="currentColor" style={{marginRight: '4px', verticalAlign: 'middle', transform: 'rotate(-90deg)'}} /> {t('strategyStudio.back', 'Back')}
                     </button>
 
                     {currentStepIndex < totalSteps - 1 ? (
@@ -366,7 +368,7 @@ export default function WhatToIncludePopup({
                             className={styles.wtiNavBtn}
                             onClick={() => setCurrentStepIndex((prev) => prev + 1)}
                         >
-                            Skip <ChevronRightMiniIcon size={12} color="currentColor" style={{marginLeft: '4px', verticalAlign: 'middle'}} />
+                            {t('strategyStudio.skip', 'Skip')} <ChevronRightMiniIcon size={12} color="currentColor" style={{marginLeft: '4px', verticalAlign: 'middle'}} />
                         </button>
                     ) : (
                         <button
@@ -374,7 +376,7 @@ export default function WhatToIncludePopup({
                             className={`${styles.wtiNavBtn} ${styles.wtiDoneBtn}`}
                             onClick={onClose}
                         >
-                            <ChevronRightMiniIcon size={12} color="#ffffff" style={{marginRight: '4px', verticalAlign: 'middle'}} /> Done
+                            <ChevronRightMiniIcon size={12} color="#ffffff" style={{marginRight: '4px', verticalAlign: 'middle'}} /> {t('strategyStudio.done', 'Done')}
                         </button>
                     )}
                 </div>

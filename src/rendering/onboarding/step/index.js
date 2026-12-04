@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import React, { useState, useMemo } from 'react';
 import classNames from 'classnames';
 import styles from './step.module.scss';
@@ -65,7 +65,7 @@ const getExperienceOptions = (t) => [
         badge: t('onboarding.step1.professional.badge', 'INSTITUTIONAL'),
         title: t('onboarding.step1.professional.title', 'Professional'),
         desc: t('onboarding.step1.professional.desc', 'Prop firm funded or full-time market participant focused on algorithmic precision.'),
-        tag: t('onboarding.step1.professional.tag', 'MT5 Sub-ms Sync'),
+        tag: t('onboarding.step1.professional.tag', 'Sub-ms Sync'),
         icon: TrophyIcon,
     },
 ];

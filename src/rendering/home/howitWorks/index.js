@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState, useEffect, useMemo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -62,7 +62,7 @@ export default function HowitWorks() {
           <div className={styles.left}>
             <SectionHeader
               align="left"
-              badge={t('homeSections.howItWorks.badge', 'MT5 BROKER INTEGRATION')}
+              badge={t('homeSections.howItWorks.badge', 'BROKER INTEGRATION')}
               title1={t('homeSections.howItWorks.title1', 'Trade Your Edge.')}
               title2={t('homeSections.howItWorks.title2', 'Earn Credits. Never Pay for AI.')}
               description={t('homeSections.howItWorks.description', 'Every trade you execute automatically refills your CX credits—giving you unlimited access to institutional market scans, signals, and strategy playbooks for free.')}
@@ -147,18 +147,18 @@ export default function HowitWorks() {
                       <div className={styles.sim}>
                         <div className={styles.simHead}>
                           <span className={styles.numTag}>02</span>
-                          <span className={styles.simTitle}>{t('homeSections.howItWorks.linkTopBrokers', 'Link MT5 Broker Account')}</span>
+                          <span className={styles.simTitle}>{t('homeSections.howItWorks.linkTopBrokers', 'Link Broker Account')}</span>
                           <span className={styles.statusGreen}>● {t('homeSections.howItWorks.bridgeSynced', 'BRIDGE SYNCED')}</span>
                         </div>
                         <div className={styles.brokerRow}>
                           <div className={styles.brokerLogo}>TB</div>
                           <div>
                             <h4>TOP BROKERS</h4>
-                            <p>{t('homeSections.howItWorks.server', 'Server: MT5-LiveBridge01')}</p>
+                            <p>{t('homeSections.howItWorks.server', 'Server:-LiveBridge01')}</p>
                           </div>
                         </div>
                         <div className={styles.mt5Row}>
-                          <span>{t('homeSections.howItWorks.mt5Id', 'MT5 ID:')}</span>
+                          <span>{t('homeSections.howItWorks.mt5Id', 'ID:')}</span>
                           <strong>12849021 ({t('homeSections.howItWorks.authenticated', 'Authenticated')})</strong>
                           <span>🔒</span>
                         </div>
@@ -166,7 +166,7 @@ export default function HowitWorks() {
                           <span className={styles.star}>✦</span>
                           <div>
                             <strong>{t('homeSections.howItWorks.creditsUnlocked', '+50 CX Credits UNLOCKED')}</strong>
-                            <p>{t('homeSections.howItWorks.autoRefill', 'Direct MT5 Bridge Sync · Auto-Refill on Completed Trades')}</p>
+                            <p>{t('homeSections.howItWorks.autoRefill', 'Direct Bridge Sync · Auto-Refill on Completed Trades')}</p>
                           </div>
                         </div>
                       </div>
@@ -224,7 +224,7 @@ export default function HowitWorks() {
                         <div className={styles.meta}>
                           <div className={styles.metaRow}>
                             <span>{t('homeSections.howItWorks.tradeExecution', 'Trade Execution:')}</span>
-                            <strong className={styles.green}>{t('homeSections.howItWorks.verifiedBroker', 'Verified on Top Brokers MT5')}</strong>
+                            <strong className={styles.green}>{t('homeSections.howItWorks.verifiedBroker', 'Verified on Top Brokers')}</strong>
                           </div>
                           <div className={styles.metaRow}>
                             <span>{t('homeSections.howItWorks.creditTopUp', 'Credit Top-Up:')}</span>

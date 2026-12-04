@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import styles from '../tradeAnalysis.module.scss';
@@ -117,7 +117,7 @@ export default function UploadSection({
                     </div>
 
                     <div className={styles.uploadHeadingGroup}>
-                        <h2>{t('tradeAnalysis.dropzoneTitle', 'Upload MT5 Trading Statement')}</h2>
+                        <h2>{t('tradeAnalysis.dropzoneTitle', 'Upload Trading Statement')}</h2>
                         <p>{t('tradeAnalysis.dropzoneSubtitle', 'Drag & drop your trading statement (CSV or XLSX) or click to browse files')}</p>
                     </div>
 
@@ -156,7 +156,7 @@ export default function UploadSection({
                             download="Demo Report.xlsx"
                             className={styles.downloadSampleLink}
                             onClick={(e) => e.stopPropagation()}
-                            title={t('tradeAnalysis.downloadSampleTitle', 'Download sample MT5 statement file')}
+                            title={t('tradeAnalysis.downloadSampleTitle', 'Download sample statement file')}
                         >
                             <DownloadIcon />
                             <span>{t('tradeAnalysis.downloadSampleText', 'Download Sample (.xlsx)')}</span>

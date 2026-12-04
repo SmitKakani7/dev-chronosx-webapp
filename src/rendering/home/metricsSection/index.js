@@ -142,7 +142,7 @@ export default function MetricsSection() {
             >
               <div className={styles.tileBody}>
                 <div className={styles.bigNumber}>
-                  <CountUp to={1000} duration={2.0} />
+                  <CountUp to={100} duration={2.0} />
                   <span className={styles.suffixGreen}>+</span>
                 </div>
                 <div className={styles.tileLabel}>{t('homeSections.metrics.tile1Label', 'Market Pairs Scanned')}</div>

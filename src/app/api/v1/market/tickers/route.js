@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+﻿import { NextResponse } from 'next/server';
 import { serverFetch } from '@/lib/serverFetch';
 
 // In-memory cache for 2 seconds (near real-time)
@@ -77,7 +77,7 @@ export async function GET(request) {
                 if (!item || !item.s || !Array.isArray(item.d)) return;
                 const rawSymbol = item.s;
                 const cleanKey = rawSymbol.split(':').pop().toUpperCase();
-                // Never allow 3rd party scanner to overwrite MT5 Gold quotes
+                // Never allow 3rd party scanner to overwrite Gold quotes
                 if (cleanKey === 'XAUUSD' || cleanKey === 'GOLD') return;
 
                 const [close, changePct, score] = item.d;
@@ -130,7 +130,7 @@ export async function GET(request) {
         processItems(forexRes?.data);
         processItems(cfdRes?.data);
 
-        // Overlay authoritative MT5 quotes from backend (strictly enforces MT5 terminal pricing)
+        // Overlay authoritative quotes from backend (strictly enforces terminal pricing)
         const candidateBases = Array.from(new Set([
             (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, ''),
             (process.env.BACKEND_URL || '').replace(/\/+$/, ''),
@@ -181,7 +181,7 @@ export async function GET(request) {
                                 }
                             }
                         });
-                        break; // Successfully loaded MT5 quotes
+                        break; // Successfully loaded quotes
                     }
                 }
             } catch (_) {}

@@ -97,7 +97,7 @@ export default function HeroBannerSection({ scrollToAudit }) {
                     >
                         <button
                             type="button"
-                            onClick={scrollToAudit}
+                            onClick={() => authNavigate(router, '/trade-audit')}
                             className={styles.heroPrimaryBtn}
                         >
                             <span>{t('tradeAudit.startAnalyzingNow', 'START ANALYZING NOW')}</span>

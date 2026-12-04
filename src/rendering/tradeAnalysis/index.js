@@ -3,6 +3,7 @@
 import CommonSectionHeader from '@/components/CommonSectionHeader';
 import React, { useRef, useMemo, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { trackFeatureVisit } from '@/lib/featureTracking';
 import styles from './tradeAnalysis.module.scss';
 import TraderScorecard from './TraderScorecard';
 import {
@@ -46,10 +47,15 @@ export default function TradeAnalysis() {
         filterSide,
         setFilterSide,
         handleFilesSelected,
-        handleAnalyzeIndividualTrade,
+        handleAnalyzeIndividualTrade: rawHandleAnalyzeIndividualTrade,
         handleLoadSampleDemo,
         resetAnalysis
     } = useTradeAnalysisStore();
+
+    const handleAnalyzeIndividualTrade = (...args) => {
+        trackFeatureVisit('ai_past_trade_analyzer', 'use');
+        return rawHandleAnalyzeIndividualTrade(...args);
+    };
 
     // Coordinate modal scroll with Lenis and document body
     useEffect(() => {
@@ -329,7 +335,7 @@ export default function TradeAnalysis() {
                     </svg>
                 }
                 title={t('tradeAnalysis.title', 'AI Past Trade Analyzer')}
-                subtitle={t('tradeAnalysis.subtitle', 'Upload your broker statement (MT5, CSV) to reveal execution leaks, win-rate edge, and psychological biases.')}
+                subtitle={t('tradeAnalysis.subtitle', 'Upload your broker statement (Platform, CSV) to reveal execution leaks, win-rate edge, and psychological biases.')}
                 isCard={true}
             />
 

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import styles from '../tradeSnap.module.scss';
 import { PlayIcon } from '@/icons/tradeSnapIcons';
@@ -12,8 +12,8 @@ export default function TradeSnapGuidePanel({ onStartSharing, t: parentT }) {
         {
             num: '01',
             title: t('tradeSnap.guideStep1Title', 'Open Your Chart'),
-            desc: t('tradeSnap.guideStep1Desc', 'Launch TradingView, MT4/MT5, Binance, or any brokerage chart on your screen.'),
-            tags: ['TradingView', 'MT4 / MT5', 'Binance', 'cTrader'],
+            desc: t('tradeSnap.guideStep1Desc', 'Launch TradingView, Broker, Binance, or any brokerage chart on your screen.'),
+            tags: ['TradingView', 'MT4 /', 'Binance', 'cTrader'],
             icon: (
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />

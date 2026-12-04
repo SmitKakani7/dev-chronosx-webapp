@@ -5,6 +5,7 @@ import HistoryButton from '@/components/historyButton';
 import { toast } from '@/components/toast';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
+import { trackFeatureVisit } from '@/lib/featureTracking';
 import TradingViewChartPane, { PAIR_GROUPS, ALL_PAIRS, SYMBOL_DATABASE, normalizeSymbol } from './TradingViewChartPane';
 import ImagePreviewModal from './ImagePreviewModal';
 import ChatMessageList from './components/ChatMessageList';
@@ -75,7 +76,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         setChatWidthPercent,
         handleCreateNew,
         handleSelectChat,
-        handleSendChatMessage,
+        handleSendChatMessage: rawHandleSendChatMessage,
         handleSwitchPairAndResume,
         handleRetryMessage,
         handleConfirmDelete,
@@ -85,6 +86,11 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         thinkMode,
         setThinkMode
     } = useAiAssistantStore();
+
+    const handleSendChatMessage = (...args) => {
+        trackFeatureVisit('ai_market_assistant', 'use');
+        return rawHandleSendChatMessage(...args);
+    };
 
     const [showChart, setShowChart] = useState(true);
     const [isDragging, setIsDragging] = useState(false);
@@ -620,7 +626,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                 style={showChart && !isMobile && (typeof window === 'undefined' || window.innerWidth > 1024) ? {
                     gridTemplateColumns: `minmax(320px, ${chatWidthPercent}%) 10px minmax(360px, 1fr)`,
                     transition: isDragging ? 'none' : 'grid-template-columns 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
-                } : (!showChart ? { gridTemplateColumns: '1fr' } : undefined)}
+                } : { gridTemplateColumns: '1fr' }}
             >
                 {/* Center / Left Panel: Chatbot conversation view */}
                 <div className={styles.chatSingleBody} data-lenis-prevent="true">

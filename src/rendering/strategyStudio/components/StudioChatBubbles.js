@@ -11,8 +11,10 @@ import {
 } from './StudioIcons';
 import { renderFormattedMarkdown } from '../utils/markdownRenderer';
 import { useStreamingText } from '../utils/streamingRenderer';
+import { useLanguage } from '@/context/LanguageContext';
 
 export function StreamingAiBubble({ text, shouldStream, onStreamComplete, onStreamProgress }) {
+    const { t } = useLanguage();
     const { displayedText, isStreaming, skipToEnd } = useStreamingText(text, {
         msPerChar: 14,
         enabled: Boolean(shouldStream),
@@ -28,7 +30,7 @@ export function StreamingAiBubble({ text, shouldStream, onStreamComplete, onStre
             className={`${styles.bubble} ${styles.aiBubble}`}
             onClick={isClickable ? skipToEnd : undefined}
             style={{ cursor: isClickable ? 'pointer' : 'default' }}
-            title={isClickable ? 'Click to reveal immediately' : undefined}
+            title={isClickable ? t('strategyStudio.clickToReveal', 'Click to reveal immediately') : undefined}
         >
             {renderFormattedMarkdown(activeText)}
         </div>
@@ -36,6 +38,7 @@ export function StreamingAiBubble({ text, shouldStream, onStreamComplete, onStre
 }
 
 export function CircuitStrategyDivider() {
+    const { t } = useLanguage();
     return (
         <div className={styles.circuitStrategyDivider}>
             <div className={styles.circuitLineLeft}>
@@ -52,7 +55,7 @@ export function CircuitStrategyDivider() {
                 </svg>
             </div>
             <div className={styles.circuitBadge}>
-                <span>Strategy</span>
+                <span>{t('strategyStudio.strategyBtn', 'Strategy')}</span>
             </div>
             <div className={styles.circuitLineRight}>
                 <svg className={styles.circuitSvg} viewBox="0 0 160 18" fill="none">

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -30,7 +30,7 @@ const EXPERIENCE_MAP = {
         title: 'Professional',
         badge: 'INSTITUTIONAL',
         desc: 'Prop firm funded or full-time market participant focused on algorithmic precision.',
-        tag: 'MT5 Sub-ms Sync'
+        tag: 'Sub-ms Sync'
     }
 };
 
