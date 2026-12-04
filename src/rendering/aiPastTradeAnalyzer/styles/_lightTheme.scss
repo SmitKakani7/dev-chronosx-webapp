@@ -152,7 +152,17 @@
             }
 
             .cockpitTelemetryBadge {
+                background: rgba(var(--palette-emerald-600-rgb), 0.1);
+                border-color: rgba(var(--palette-emerald-600-rgb), 0.22);
                 color: var(--palette-emerald-700);
+
+                strong {
+                    color: var(--palette-emerald-700);
+                }
+
+                .telemetryDivider {
+                    color: rgba(var(--palette-slate-900-rgb), 0.25);
+                }
             }
         }
 

@@ -248,6 +248,13 @@
     }
 }
 
+:global(html.light) .loadingGrid .skeletonCard,
+:global([data-theme='light']) .loadingGrid .skeletonCard {
+    background: var(--bg-surface-light);
+    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+    box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+}
+
 @keyframes cardShimmer {
     0% {
         opacity: 0.4;

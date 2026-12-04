@@ -97,28 +97,28 @@
 
     :global(html.light) & {
         button {
-            background: var(--brand-primary);
-            color: var(--button-primary-text);
-            border: 1px solid var(--brand-primary);
-            box-shadow: 0 2px 8px rgba(var(--palette-emerald-rgb), 0.2);
+            background: var(--palette-emerald-600);
+            color: var(--text-on-dark);
+            border: 1px solid var(--palette-emerald-600);
+            box-shadow: 0 2px 8px rgba(var(--palette-emerald-600-rgb), 0.25);
 
             .btnText {
-                color: var(--button-primary-text);
+                color: var(--text-on-dark);
             }
 
             .iconWrapper img {
-                filter: brightness(0);
+                filter: brightness(0) invert(1);
             }
 
             .iconWrapper svg {
-                color: var(--button-primary-text);
+                color: var(--text-on-dark);
                 stroke: currentColor;
             }
 
             &:hover {
-                background: var(--button-primary-hover);
-                border-color: var(--button-primary-hover);
-                box-shadow: 0 4px 12px rgba(var(--palette-emerald-rgb), 0.3);
+                background: var(--palette-emerald-700);
+                border-color: var(--palette-emerald-700);
+                box-shadow: 0 4px 12px rgba(var(--palette-emerald-600-rgb), 0.35);
             }
         }
     }

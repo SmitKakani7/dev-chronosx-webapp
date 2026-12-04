@@ -518,6 +518,10 @@
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
         box-shadow: 0 8px 30px rgba(var(--palette-slate-900-rgb), 0.05);
 
+        thead {
+            background: var(--palette-slate-100);
+        }
+
         th {
             background: var(--palette-slate-100);
             color: var(--palette-slate-700);
@@ -532,8 +536,9 @@
             color: var(--palette-slate-700);
         }
 
+        thead th.thAiTrade,
         .thAiTrade {
-            background: rgba(var(--palette-emerald-rgb), 0.12);
+            background: var(--palette-emerald-50);
             color: var(--palette-emerald-700);
         }
 

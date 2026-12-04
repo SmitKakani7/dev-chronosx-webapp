@@ -692,8 +692,8 @@
     }
 }
 
-:global(html.light) .confirmBox,
-:global([data-theme='light']) .confirmBox {
+:global(html.light) .confirmOverlay .confirmBox,
+:global([data-theme='light']) .confirmOverlay .confirmBox {
     background: var(--bg-surface-light);
     border-color: rgba(var(--palette-slate-900-rgb), 0.1);
     box-shadow: 0 20px 50px -10px rgba(var(--palette-black-rgb), 0.1);
@@ -706,7 +706,7 @@
         color: var(--palette-slate-600);
     }
 
-    .cancelBtn {
+    .confirmActions .cancelBtn {
         background: var(--palette-slate-100);
         border-color: rgba(var(--palette-slate-900-rgb), 0.15);
         color: var(--text-on-light);
