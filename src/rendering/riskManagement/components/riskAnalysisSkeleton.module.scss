@@ -30,6 +30,26 @@
     background-size: 200% 100%;
 }
 
+:global(html.light) .heroSkeleton,
+:global([data-theme='light']) .heroSkeleton,
+:global(html.light) .cardSkeleton,
+:global([data-theme='light']) .cardSkeleton {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.08);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+:global(html.light) .heroAdvisoryBox,
+:global([data-theme='light']) .heroAdvisoryBox {
+    background: rgba(241, 245, 249, 0.8);
+    border-color: rgba(15, 23, 42, 0.06);
+}
+
+:global(html.light) .heroGaugeArc,
+:global([data-theme='light']) .heroGaugeArc {
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
 .skeletonHeaderBar {
     display: flex;
     align-items: center;

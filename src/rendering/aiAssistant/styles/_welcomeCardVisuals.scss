@@ -193,8 +193,8 @@
         cursor: pointer;
 
         &:first-child {
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.22) 0%, rgba(24, 201, 139, 0.16) 55%, rgba(9, 14, 20, 0.92) 100%);
-            border-color: rgba(139, 92, 246, 0.35);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.38) 0%, rgba(24, 201, 139, 0.28) 55%, rgba(9, 14, 20, 0.92) 100%) !important;
+            border-color: rgba(139, 92, 246, 0.5) !important;
         }
 
         .cardBgIcon {
