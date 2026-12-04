@@ -5,9 +5,9 @@
 .footer {
     padding: 30px 0 40px 0;
     position: relative;
-    background: #040605;
+    background: var(--bg-page-dark);
     overflow: hidden;
-    border-top: 1px solid rgba(24, 201, 139, 0.15);
+    border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
 
     @include respond-to("md") {
         padding: 24px 0 36px 0;
@@ -73,15 +73,15 @@
 
         // Base Layer: Clean, Shadowless Light Tone Text (No Shadow)
         .baseLayer {
-            color: rgba(255, 255, 255, 0.16);
+            color: rgba(var(--palette-white-rgb), 0.16);
             position: relative;
             z-index: 1;
             text-shadow: none;
             background: none;
 
             :global(html.light) & {
-                color: rgba(15, 23, 42, 0.08);
-                -webkit-text-fill-color: rgba(15, 23, 42, 0.08);
+                color: rgba(var(--palette-slate-900-rgb), 0.08);
+                -webkit-text-fill-color: rgba(var(--palette-slate-900-rgb), 0.08);
             }
         }
 
@@ -91,9 +91,9 @@
             top: 16px;
             left: 0;
             right: 0;
-            color: #18c98b;
+            color: var(--brand-primary);
             background: none;
-            -webkit-text-fill-color: #18c98b;
+            -webkit-text-fill-color: var(--brand-primary);
             z-index: 2;
             text-shadow: none;
             filter: none;
@@ -112,8 +112,8 @@
                 top: 10px;
                 // Mobile & Tablet: Auto Infinite Green Shine Sweep Animation
                 opacity: 1;
-                -webkit-mask-image: linear-gradient(115deg, transparent 20%, rgba(0, 0, 0, 1) 50%, transparent 80%);
-                mask-image: linear-gradient(115deg, transparent 20%, rgba(0, 0, 0, 1) 50%, transparent 80%);
+                -webkit-mask-image: linear-gradient(115deg, transparent 20%, rgba(var(--palette-black-rgb), 1) 50%, transparent 80%);
+                mask-image: linear-gradient(115deg, transparent 20%, rgba(var(--palette-black-rgb), 1) 50%, transparent 80%);
                 -webkit-mask-size: 250% 100%;
                 mask-size: 250% 100%;
                 animation: autoSweepMobile 3.6s ease-in-out infinite alternate;
@@ -195,9 +195,9 @@
                 gap: 8px;
                 padding: 5px 12px;
                 border-radius: 99px;
-                background: rgba(16, 185, 129, 0.1);
-                border: 1px solid rgba(16, 185, 129, 0.3);
-                color: #10B981;
+                background: rgba(var(--palette-emerald-500-rgb), 0.1);
+                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
+                color: var(--palette-emerald-500);
                 font-size: 12px;
                 font-weight: 700;
                 letter-spacing: 0.4px;
@@ -211,8 +211,8 @@
                 width: 6px;
                 height: 6px;
                 border-radius: 50%;
-                background: #10B981;
-                box-shadow: 0 0 8px #10B981;
+                background: var(--palette-emerald-500);
+                box-shadow: 0 0 8px var(--palette-emerald-500);
                 flex-shrink: 0;
             }
         }
@@ -224,7 +224,7 @@
             text-align: start;
 
             h4 {
-                color: #6EE7B7;
+                color: var(--palette-emerald-mint);
                 font-size: 14px;
                 font-weight: 800;
                 letter-spacing: 1.2px;
@@ -241,7 +241,7 @@
                     inset-inline-start: 0;
                     width: 24px;
                     height: 2px;
-                    background: #18c98b;
+                    background: var(--brand-primary);
                     border-radius: 2px;
                 }
             }
@@ -266,7 +266,7 @@
                         @include font-normal;
 
                         &:hover {
-                            color: #6EE7B7;
+                            color: var(--palette-emerald-mint);
                             transform: translateX(4px);
 
                             :global(html[dir="rtl"]) & {
@@ -330,7 +330,7 @@
                 transition: color 0.2s ease;
 
                 &:hover {
-                    color: #6EE7B7;
+                    color: var(--palette-emerald-mint);
                 }
             }
         }
@@ -342,12 +342,12 @@
             text-align: start;
 
             a {
-                color: #18c98b;
+                color: var(--brand-primary);
                 font-weight: 500;
                 text-decoration: underline;
 
                 &:hover {
-                    color: #6EE7B7;
+                    color: var(--palette-emerald-mint);
                 }
             }
         }
@@ -356,7 +356,7 @@
     .divider {
         width: 100%;
         height: 1px;
-        background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.35) 50%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.35) 50%, transparent 100%);
         margin-bottom: 28px;
     }
 
@@ -397,17 +397,17 @@
                 transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
                 text-decoration: none;
                 flex-shrink: 0;
-                --x-color: #FFFFFF;
+                --x-color: var(--palette-white);
 
                 :global(html.light) &,
                 :global(html[data-theme="light"]) &,
                 :global([data-theme="light"]) & {
-                    background: rgba(24, 201, 139, 0.16);
+                    background: rgba(var(--palette-emerald-rgb), 0.16);
                     --x-color: #0F1419;
 
                     &:hover {
-                        background: rgba(24, 201, 139, 0.28);
-                        box-shadow: 0 4px 12px rgba(24, 201, 139, 0.22);
+                        background: rgba(var(--palette-emerald-rgb), 0.28);
+                        box-shadow: 0 4px 12px rgba(var(--palette-emerald-rgb), 0.22);
                     }
                 }
 
@@ -416,7 +416,7 @@
                     align-items: center;
                     justify-content: center;
                     line-height: 0;
-                    color: var(--brand-color, #18c98b);
+                    color: var(--brand-color, var(--brand-primary));
                     transition: transform 0.25s ease;
 
                     svg {
@@ -425,16 +425,16 @@
 
                     :global(.cx-yt-play),
                     :global([data-social="youtube"]) path:last-child {
-                        fill: #FFFFFF;
+                        fill: var(--text-on-dark);
                     }
                 }
 
                 &:hover {
                     border: none;
                     outline: none;
-                    box-shadow: 0 0 16px var(--brand-glow, rgba(24, 201, 139, 0.4));
+                    box-shadow: 0 0 16px var(--brand-glow, rgba(var(--palette-emerald-rgb), 0.4));
                     transform: translateY(-2px);
-                    background: var(--brand-hover-bg, rgba(255, 255, 255, 0.08));
+                    background: var(--brand-hover-bg, rgba(var(--palette-white-rgb), 0.08));
 
                     .socialIcon {
                         transform: scale(1.14);
@@ -447,86 +447,86 @@
     :global(html.light) &,
     :global(html[data-theme="light"]) &,
     :global([data-theme="light"]) & {
-        background: #F8FAFC;
+        background: var(--palette-slate-50);
         border-top: none;
         border: none;
 
         .brandCol {
             .brandDesc {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
 
             .statusBadge {
-                background: #ECFDF5;
-                border: 1px solid rgba(16, 185, 129, 0.4);
-                color: #047857;
+                background: var(--palette-emerald-50);
+                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
+                color: var(--palette-emerald-700);
                 font-weight: 700;
-                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.12);
+                box-shadow: 0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.12);
 
                 span {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
             }
 
             .statusDot {
-                background: #10B981;
-                box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+                background: var(--palette-emerald-500);
+                box-shadow: 0 0 6px rgba(var(--palette-emerald-500-rgb), 0.6);
             }
         }
 
         .navCol {
             h4 {
-                color: #0F172A;
+                color: var(--text-on-light);
 
                 &::after {
-                    background: #18C98B;
+                    background: var(--brand-primary);
                 }
             }
 
             ul li a {
-                color: #475569;
+                color: var(--palette-slate-600);
 
                 &:hover {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
             }
         }
 
         .disclaimerSection {
             .companyRegLine {
-                color: #64748B;
+                color: var(--palette-slate-500);
 
                 strong {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
 
             p {
-                color: #64748B;
+                color: var(--palette-slate-500);
 
                 a {
-                    color: #475569;
+                    color: var(--palette-slate-600);
 
                     &:hover {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                     }
                 }
             }
 
             .fullDisclaimerLink a {
-                color: #047857;
+                color: var(--palette-emerald-700);
             }
         }
 
         .divider {
-            background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.25) 50%, transparent 100%);
+            background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.25) 50%, transparent 100%);
         }
 
         .bottomSection {
             border: none;
 
             p {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
     }

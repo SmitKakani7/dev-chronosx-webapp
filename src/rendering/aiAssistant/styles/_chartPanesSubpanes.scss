@@ -35,7 +35,7 @@
 
     .tfBadgeTag {
         background: rgba(56, 189, 248, 0.12);
-        color: #38bdf8;
+        color: var(--palette-blue-400);
         border: 1px solid rgba(56, 189, 248, 0.3);
     }
 }
@@ -60,16 +60,16 @@
 .indicatorsDropdownMenu {
     min-width: 210px;
     padding: 8px 0;
-    background: #000000;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+    background: var(--palette-black);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.18);
+    box-shadow: 0 16px 40px rgba(var(--palette-black-rgb), 0.85);
 
     .dropdownCategoryHeader {
         padding: 6px 12px 4px;
         font-size: 0.72rem;
         font-weight: 700;
         letter-spacing: 0.06em;
-        color: #94a3b8;
+        color: var(--palette-slate-400);
         text-transform: uppercase;
     }
 
@@ -82,7 +82,7 @@
         transition: background 0.15s ease;
 
         &:hover {
-            background: rgba(24, 201, 139, 0.18);
+            background: rgba(var(--palette-emerald-rgb), 0.18);
         }
 
         input[type="checkbox"] {
@@ -92,7 +92,7 @@
             width: 15px;
             height: 15px;
             background: transparent;
-            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            border: 1.5px solid rgba(var(--palette-white-rgb), 0.5);
             border-radius: 3px;
             cursor: pointer;
             outline: none;
@@ -107,19 +107,19 @@
             transition: all 0.15s ease;
 
             &:hover {
-                border-color: rgba(255, 255, 255, 0.9);
+                border-color: rgba(var(--palette-white-rgb), 0.9);
             }
 
             &:checked {
-                background: #18C98B;
-                border-color: #18C98B;
+                background: var(--brand-primary);
+                border-color: var(--brand-primary);
 
                 &::after {
                     content: '';
                     position: absolute;
                     width: 4px;
                     height: 8px;
-                    border: solid #ffffff;
+                    border: solid var(--palette-white);
                     border-width: 0 2px 2px 0;
                     transform: rotate(45deg) translate(-1px, -1px);
                 }
@@ -128,7 +128,7 @@
 
         .indicatorLabel {
             font-size: 0.85rem;
-            color: #ffffff;
+            color: var(--text-on-dark);
             font-weight: 600;
         }
     }
@@ -144,7 +144,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: #040605;
+    background: var(--bg-page-dark);
 }
 
 .mainChartContainer {
@@ -168,14 +168,14 @@
     overflow-x: hidden;
     display: flex;
     flex-direction: column;
-    background: #FFFFFF;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    background: var(--bg-surface-light);
+    border-top: 1px solid rgba(var(--palette-black-rgb), 0.08);
     box-shadow: none;
 
     :global(html.dark) & {
-        background: #040605;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+        background: var(--bg-page-dark);
+        border-top: 1px solid rgba(var(--palette-white-rgb), 0.08);
+        box-shadow: inset 0 2px 8px rgba(var(--palette-black-rgb), 0.3);
     }
 
     /* Hide TradingView attribution logo/watermark */
@@ -199,14 +199,14 @@
     height: clamp(80px, 13.5vh, 110px);
     min-height: 75px;
     flex: 1 0 auto;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid rgba(var(--palette-black-rgb), 0.06);
 
     &:last-child {
         border-bottom: none;
     }
 
     :global(html.dark) & {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.05);
     }
 }
 
@@ -229,7 +229,7 @@
     text-transform: uppercase;
 
     :global(html.dark) & {
-        color: #94a3b8;
+        color: var(--palette-slate-400);
     }
 }
 
@@ -240,19 +240,19 @@
     gap: 4px;
 
     .indicatorActionBtn {
-        color: #64748b;
+        color: var(--palette-slate-500);
 
         &:hover {
-            background: rgba(0, 0, 0, 0.06);
-            color: #18C98B;
+            background: rgba(var(--palette-black-rgb), 0.06);
+            color: var(--brand-primary);
         }
 
         :global(html.dark) & {
-            color: #94a3b8;
+            color: var(--palette-slate-400);
 
             &:hover {
-                background: rgba(255, 255, 255, 0.12);
-                color: #18C98B;
+                background: rgba(var(--palette-white-rgb), 0.12);
+                color: var(--brand-primary);
             }
         }
     }
@@ -279,21 +279,21 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(0, 0, 0, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(var(--palette-black-rgb), 0.85);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.16);
     padding: 3px 8px;
     border-radius: 4px;
     font-size: 12px;
     font-weight: 600;
-    color: #e2e8f0;
+    color: var(--palette-slate-200);
     backdrop-filter: blur(8px);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 4px 14px rgba(var(--palette-black-rgb), 0.5);
     user-select: none;
     transition: all 0.15s ease;
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.5);
-        background: #040605;
+        border-color: rgba(var(--palette-emerald-rgb), 0.5);
+        background: var(--bg-page-dark);
     }
 }
 
@@ -306,7 +306,7 @@
 
 .indicatorWidgetTitle {
     letter-spacing: 0.2px;
-    color: #f1f5f9;
+    color: var(--palette-slate-100);
     font-size: 12px;
 }
 
@@ -318,19 +318,19 @@
     height: 20px;
     background: transparent;
     border: none;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     border-radius: 3px;
     cursor: pointer;
     padding: 0;
     transition: all 0.15s ease;
 
     &:hover {
-        background: rgba(255, 255, 255, 0.12);
-        color: #18C98B;
+        background: rgba(var(--palette-white-rgb), 0.12);
+        color: var(--brand-primary);
     }
 
     &.dimmed {
-        color: #64748b;
+        color: var(--palette-slate-500);
         opacity: 0.6;
     }
 

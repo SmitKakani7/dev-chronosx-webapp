@@ -1,10 +1,10 @@
-$primary: #18C98B;
-$primaryDark: #10B981;
-$bgDark: #040605;
+$primary: var(--brand-primary);
+$primaryDark: var(--palette-emerald-500);
+$bgDark: var(--palette-page-dark);
 $cardDark: #040D09;
-$border: rgba(24, 201, 139, 0.35);
-$text: #FFFFFF;
-$textMuted: rgba(255, 255, 255, 0.65);
-$success: #10b981;
-$danger: #ef4444;
+$border: rgba(var(--palette-emerald-rgb), 0.35);
+$text: var(--palette-white);
+$textMuted: rgba(var(--palette-white-rgb), 0.65);
+$success: var(--palette-emerald-500);
+$danger: var(--palette-red-500);
 

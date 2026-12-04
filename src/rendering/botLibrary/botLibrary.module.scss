@@ -30,8 +30,8 @@
 
 .catBtn {
     background: #0C100E;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #94A3B8;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+    color: var(--palette-slate-400);
     font-size: 12.5px;
     font-weight: 600;
     padding: 7px 14px;
@@ -41,21 +41,21 @@
     transition: all 0.2s ease;
 
     &:hover {
-        color: #FFFFFF;
-        border-color: rgba(24, 201, 139, 0.3);
+        color: var(--text-on-dark);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
     }
 
     :global(html.light) & {
-        background: #FFFFFF;
-        border-color: rgba(0, 0, 0, 0.08);
-        color: #64748B;
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-black-rgb), 0.08);
+        color: var(--palette-slate-500);
     }
 }
 
 .catActive {
-    background: rgba(24, 201, 139, 0.12);
-    border-color: rgba(24, 201, 139, 0.35);
-    color: #18C98B;
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+    color: var(--brand-primary);
 }
 
 .searchBox {
@@ -63,32 +63,32 @@
     align-items: center;
     gap: 8px;
     background: #0C100E;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 8px;
     padding: 8px 14px;
     min-width: 280px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
 
     input {
         background: transparent;
         border: none;
         outline: none;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         font-size: 13px;
         width: 100%;
 
         &::placeholder {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         :global(html.light) & {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
     }
 
     :global(html.light) & {
-        background: #FFFFFF;
-        border-color: rgba(0, 0, 0, 0.08);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-black-rgb), 0.08);
     }
 }
 
@@ -100,7 +100,7 @@
 
 .templateCard {
     background: #0C100E;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 16px;
     padding: 22px;
     display: flex;
@@ -108,21 +108,21 @@
     justify-content: space-between;
     gap: 16px;
     transition: all 0.25s ease;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.35);
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.4);
+        border-color: rgba(var(--palette-emerald-rgb), 0.4);
         transform: translateY(-2px);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.5);
     }
 
     :global(html.light) & {
-        background: #FFFFFF;
-        border-color: rgba(0, 0, 0, 0.08);
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-black-rgb), 0.08);
+        box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.05);
 
         &:hover {
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+            box-shadow: 0 8px 24px rgba(var(--palette-slate-900-rgb), 0.1);
         }
     }
 }
@@ -143,8 +143,8 @@
 .symbolTag {
     font-size: 11px;
     font-weight: 700;
-    color: #18C98B;
-    background: rgba(24, 201, 139, 0.1);
+    color: var(--brand-primary);
+    background: rgba(var(--palette-emerald-rgb), 0.1);
     padding: 2px 7px;
     border-radius: 4px;
 }
@@ -152,8 +152,8 @@
 .timeframeTag {
     font-size: 10px;
     font-weight: 600;
-    color: #94A3B8;
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--palette-slate-400);
+    background: rgba(var(--palette-white-rgb), 0.05);
     padding: 2px 6px;
     border-radius: 4px;
 }
@@ -171,23 +171,23 @@
 .tplName {
     font-size: 16.5px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin: 0;
 
     :global(html.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 }
 
 .tplDesc {
     font-size: 12.5px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
     line-height: 1.5;
     margin: 0;
     min-height: 38px;
 
     :global(html.light) & {
-        color: #64748B;
+        color: var(--palette-slate-500);
     }
 }
 
@@ -195,7 +195,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(var(--palette-white-rgb), 0.02);
     border-radius: 10px;
     padding: 12px 14px;
 }
@@ -208,22 +208,22 @@
 
 .mLabel {
     font-size: 10px;
-    color: #94A3B8;
+    color: var(--palette-slate-400);
     font-weight: 600;
 }
 
 .mVal {
     font-size: 13.5px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
 
     :global(html.light) & {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 }
 
 .winRateColor {
-    color: #18C98B;
+    color: var(--brand-primary);
 }
 
 .cardActions {
@@ -238,7 +238,7 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    background: linear-gradient(135deg, #18C98B 0%, #10B981 100%);
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
     color: #04100A;
     font-size: 12.5px;
     font-weight: 700;
@@ -246,18 +246,18 @@
     border-radius: 8px;
     border: none;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(24, 201, 139, 0.25);
+    box-shadow: 0 4px 12px rgba(var(--palette-emerald-rgb), 0.25);
     transition: all 0.2s ease;
 
     &:hover {
-        box-shadow: 0 6px 16px rgba(24, 201, 139, 0.4);
+        box-shadow: 0 6px 16px rgba(var(--palette-emerald-rgb), 0.4);
     }
 }
 
 .backtestBtn {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #CBD5E1;
+    background: rgba(var(--palette-white-rgb), 0.05);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+    color: var(--palette-slate-300);
     font-size: 12px;
     font-weight: 600;
     padding: 9px 14px;
@@ -266,8 +266,8 @@
     transition: all 0.2s ease;
 
     &:hover {
-        background: rgba(255, 255, 255, 0.1);
-        color: #FFFFFF;
+        background: rgba(var(--palette-white-rgb), 0.1);
+        color: var(--text-on-dark);
     }
 }
 

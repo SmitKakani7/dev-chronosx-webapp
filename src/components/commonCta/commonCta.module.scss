@@ -6,15 +6,15 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    background: #020605;
+    background: var(--palette-page-darker);
 
     .bannerCardFull {
         position: relative;
         width: 100%;
         padding: 95px 0 90px 0;
-        background: radial-gradient(120% 120% at 50% 0%, #061A13 0%, #040E0B 55%, #020605 100%);
-        border-top: 1px solid rgba(24, 201, 139, 0.35);
-        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(24, 201, 139, 0.35);
+        background: radial-gradient(120% 120% at 50% 0%, #061A13 0%, #040E0B 55%, var(--palette-page-darker) 100%);
+        border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+        box-shadow: 0 30px 90px rgba(var(--palette-black-rgb), 0.95), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.35);
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -38,7 +38,7 @@
             width: 100%;
             max-width: 1200px;
             height: 1px;
-            background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.85) 50%, transparent 100%);
+            background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.85) 50%, transparent 100%);
             z-index: 2;
         }
 
@@ -76,9 +76,9 @@
                 margin-top: 10px;
 
                 .ctaPrimaryBtn {
-                    background: #18C98B;
-                    color: #040605;
-                    border: 1px solid #18C98B;
+                    background: var(--brand-primary);
+                    color: var(--button-primary-text);
+                    border: 1px solid var(--brand-primary);
                     padding: 15px 36px;
                     border-radius: 9999px;
                     font-size: 14px;
@@ -88,7 +88,7 @@
                     display: inline-flex;
                     align-items: center;
                     gap: 12px;
-                    box-shadow: 0 4px 18px rgba(24, 201, 139, 0.35);
+                    box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.35);
                     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
                     text-transform: uppercase;
                     font-family: var(--font-plus-jakarta), sans-serif;
@@ -98,10 +98,10 @@
                     }
 
                     &:hover {
-                        background: #15b77e;
-                        border-color: #15b77e;
+                        background: var(--button-primary-hover);
+                        border-color: var(--button-primary-hover);
                         transform: translateY(-2px);
-                        box-shadow: 0 8px 24px rgba(24, 201, 139, 0.5);
+                        box-shadow: 0 8px 24px rgba(var(--palette-emerald-rgb), 0.5);
 
                         svg {
                             transform: translateX(4px);
@@ -120,9 +120,9 @@
                     gap: 8px;
                     padding: 14px 28px;
                     border-radius: 9999px;
-                    background: rgba(255, 255, 255, 0.05);
-                    border: 1px solid rgba(24, 201, 139, 0.3);
-                    color: #18C98B;
+                    background: rgba(var(--palette-white-rgb), 0.05);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                    color: var(--brand-primary);
                     font-size: 14px;
                     font-weight: 700;
                     letter-spacing: 0.04em;
@@ -133,8 +133,8 @@
                     font-family: var(--font-plus-jakarta), sans-serif;
 
                     &:hover {
-                        background: rgba(24, 201, 139, 0.12);
-                        border-color: #18C98B;
+                        background: rgba(var(--palette-emerald-rgb), 0.12);
+                        border-color: var(--brand-primary);
                         transform: translateY(-2px);
                     }
                 }
@@ -159,17 +159,17 @@
 :global(html.light) .commonCtaSection,
 :global(html[data-theme='light']) .commonCtaSection,
 :global([data-theme='light']) .commonCtaSection {
-    background: #F8FAFC;
+    background: var(--palette-slate-50);
 
     .bannerCardFull {
-        background: radial-gradient(120% 120% at 50% 0%, #F0FDF4 0%, #F8FAFC 55%, #FFFFFF 100%);
-        border-top: 1px solid rgba(24, 201, 139, 0.4);
-        border-bottom: 1px solid rgba(24, 201, 139, 0.15);
-        box-shadow: 0 20px 60px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(24, 201, 139, 0.4);
+        background: radial-gradient(120% 120% at 50% 0%, var(--palette-emerald-100) 0%, var(--palette-slate-50) 55%, var(--bg-surface-light) 100%);
+        border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+        border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
+        box-shadow: 0 20px 60px rgba(var(--palette-slate-900-rgb), 0.05), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.4);
 
         .cardShimmerTop {
             display: block;
-            background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.85) 50%, transparent 100%);
+            background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.85) 50%, transparent 100%);
         }
 
         .pointerGlow {
@@ -178,28 +178,28 @@
         }
 
         .ctaPrimaryBtn {
-            background: #18C98B;
-            color: #040605;
-            border-color: #18C98B;
-            box-shadow: 0 4px 18px rgba(24, 201, 139, 0.25);
+            background: var(--brand-primary);
+            color: var(--button-primary-text);
+            border-color: var(--brand-primary);
+            box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.25);
 
             &:hover {
-                background: #15B77E;
-                border-color: #15B77E;
-                box-shadow: 0 8px 24px rgba(24, 201, 139, 0.4);
+                background: var(--button-primary-hover);
+                border-color: var(--button-primary-hover);
+                box-shadow: 0 8px 24px rgba(var(--palette-emerald-rgb), 0.4);
             }
         }
 
         .ctaSecondaryBtn {
-            background: #FFFFFF;
-            border: 1px solid rgba(5, 150, 105, 0.35);
-            color: #059669;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.35);
+            color: var(--palette-emerald-600);
+            box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.02);
 
             &:hover {
-                background: #F0FDF4;
-                border-color: #059669;
-                color: #059669;
+                background: var(--palette-emerald-100);
+                border-color: var(--palette-emerald-600);
+                color: var(--palette-emerald-600);
             }
         }
     }

@@ -6,53 +6,53 @@
   padding: 100px 0 100px 0;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 10%, #040d0a 0%, #020605 60%, #000000 100%);
+  background: radial-gradient(ellipse at 50% 10%, #040d0a 0%, var(--palette-page-darker) 60%, var(--palette-black) 100%);
 
   :global(html.light) &,
   :global(html[data-theme='light']) &,
   :global([data-theme='light']) & {
-    background: #FFFFFF;
-    border-bottom: 1px solid rgba(24, 201, 139, 0.15);
+    background: var(--bg-surface-light);
+    border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
 
     .bentoCard,
     .rightContent .bentoGrid .bentoCard {
-      background: #FFFFFF;
-      border: 1px solid rgba(24, 201, 139, 0.28);
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      background: var(--bg-surface-light);
+      border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+      box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.06);
 
       &:hover {
-        background: #F0FDF4;
-        border-color: #18C98B;
-        box-shadow: 0 8px 25px rgba(24, 201, 139, 0.16);
+        background: var(--palette-emerald-100);
+        border-color: var(--brand-primary);
+        box-shadow: 0 8px 25px rgba(var(--palette-emerald-rgb), 0.16);
 
         .bentoTitle {
-          color: #059669;
+          color: var(--palette-emerald-600);
         }
       }
 
       .iconBox {
-        background: #ECFDF5;
-        border: 1px solid rgba(24, 201, 139, 0.35);
-        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
+        background: var(--palette-emerald-50);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+        box-shadow: 0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.08);
       }
 
       .bentoTitle {
-        color: #0F172A;
+        color: var(--text-on-light);
         font-weight: 800;
         font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), sans-serif;
         transition: color 0.25s ease;
       }
 
       .bentoDesc {
-        color: #475569;
+        color: var(--palette-slate-600);
         font-weight: 500;
         font-size: 13px;
       }
 
       .statPill {
-        background: rgba(5, 150, 105, 0.1);
-        border: 1px solid rgba(5, 150, 105, 0.35);
-        color: #059669;
+        background: rgba(var(--palette-emerald-600-rgb), 0.1);
+        border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.35);
+        color: var(--palette-emerald-600);
         font-weight: 800;
         padding: 3px 8px;
         border-radius: 6px;
@@ -61,14 +61,14 @@
 
     .trustBanner,
     .rightContent .trustBanner {
-      background: #FFFFFF;
-      border: 1px solid rgba(24, 201, 139, 0.3);
-      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
+      background: var(--bg-surface-light);
+      border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+      box-shadow: 0 4px 24px rgba(var(--palette-slate-900-rgb), 0.05);
 
       .verifiedTag {
-        color: #059669;
-        background: rgba(5, 150, 105, 0.1);
-        border: 1px solid rgba(5, 150, 105, 0.35);
+        color: var(--palette-emerald-600);
+        background: rgba(var(--palette-emerald-600-rgb), 0.1);
+        border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.35);
         border-radius: 999px;
         padding: 3px 10px;
         display: inline-block;
@@ -77,43 +77,43 @@
       }
 
       h4 {
-        color: #0F172A;
+        color: var(--text-on-light);
         font-weight: 800;
         font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), sans-serif;
       }
 
       p {
-        color: #475569;
+        color: var(--palette-slate-600);
         font-weight: 500;
         line-height: 1.55;
 
         strong {
-          color: #0F172A;
+          color: var(--text-on-light);
           font-weight: 700;
         }
       }
 
       .shieldVisual {
         .constellationLines {
-          stroke: #059669;
+          stroke: var(--palette-emerald-600);
           stroke-opacity: 0.45;
         }
 
         .constellationDots circle {
-          fill: #10B981;
+          fill: var(--palette-emerald-500);
         }
 
         .shieldBody {
-          fill: #ECFDF5;
-          stroke: #059669;
+          fill: var(--palette-emerald-50);
+          stroke: var(--palette-emerald-600);
         }
 
         .shieldCheck {
-          stroke: #047857;
+          stroke: var(--palette-emerald-700);
         }
 
         .shieldGlowGroup {
-          filter: drop-shadow(0 2px 8px rgba(16, 185, 129, 0.25));
+          filter: drop-shadow(0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.25));
         }
       }
     }
@@ -136,7 +136,7 @@
     width: 100%;
     max-width: 1200px;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.25) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.25) 50%, transparent 100%);
     z-index: 5;
     pointer-events: none;
   }
@@ -180,11 +180,11 @@
       font-weight: 800;
       line-height: 1.14;
       letter-spacing: -1.2px;
-      color: #FFFFFF;
+      color: var(--text-on-dark);
       margin: 0 0 18px 0;
 
       span {
-        color: #18c98b;
+        color: var(--brand-primary);
         background: none;
         -webkit-text-fill-color: initial;
       }
@@ -203,7 +203,7 @@
     .titleDivider {
       width: 48px;
       height: 2px;
-      background: linear-gradient(90deg, #18c98b 0%, rgba(24, 201, 139, 0.2) 100%);
+      background: linear-gradient(90deg, var(--brand-primary) 0%, rgba(var(--palette-emerald-rgb), 0.2) 100%);
       margin-bottom: 20px;
     }
 
@@ -216,7 +216,7 @@
       @include font-normal;
 
       span {
-        color: #18c98b;
+        color: var(--brand-primary);
         font-weight: 600;
       }
     }
@@ -238,8 +238,8 @@
       }
 
       .bentoCard {
-        background: #040605;
-        border: 1px solid rgba(255, 255, 255, 0.09);
+        background: var(--bg-page-dark);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.09);
         border-radius: 16px;
         padding: 22px 20px;
         display: flex;
@@ -247,12 +247,12 @@
         justify-content: space-between;
         text-align: left;
         transition: all 0.3s ease;
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        box-shadow: 0 15px 40px rgba(var(--palette-black-rgb), 0.8), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.05);
 
         &:hover {
           background: #040907;
-          border-color: rgba(24, 201, 139, 0.4);
-          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95), 0 0 25px rgba(24, 201, 139, 0.15);
+          border-color: rgba(var(--palette-emerald-rgb), 0.4);
+          box-shadow: 0 20px 50px rgba(var(--palette-black-rgb), 0.95), 0 0 25px rgba(var(--palette-emerald-rgb), 0.15);
         }
 
         .bentoCardTop {
@@ -265,8 +265,8 @@
             width: 48px;
             height: 48px;
             border-radius: 12px;
-            background: rgba(24, 201, 139, 0.08);
-            border: 1px solid rgba(24, 201, 139, 0.2);
+            background: rgba(var(--palette-emerald-rgb), 0.08);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -283,9 +283,9 @@
             font-size: 9.5px;
             font-weight: 800;
             letter-spacing: 0.6px;
-            color: #6EE7B7;
-            background: rgba(24, 201, 139, 0.12);
-            border: 1px solid rgba(24, 201, 139, 0.25);
+            color: var(--palette-emerald-mint);
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
             border-radius: 4px;
             padding: 2px 7px;
             font-family: system-ui, monospace;
@@ -296,12 +296,12 @@
           font-family: var(--font-syne), "Syne", sans-serif;
           font-size: 16px;
           font-weight: 800;
-          color: #FFFFFF;
+          color: var(--text-on-dark);
           margin: 0 0 8px 0;
         }
 
         .bentoDesc {
-          color: rgba(255, 255, 255, 0.62);
+          color: rgba(var(--palette-white-rgb), 0.62);
           font-size: 13px;
           line-height: 1.55;
           margin: 0;
@@ -313,13 +313,13 @@
     /* Bottom Trust Vault Banner */
     .trustBanner {
       border-radius: 16px;
-      border: 1px solid rgba(24, 201, 139, 0.3);
+      border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
       padding: 18px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       text-align: left;
-      box-shadow: inset 0 0 20px rgba(24, 201, 139, 0.08), 0 10px 30px rgba(0, 0, 0, 0.6);
+      box-shadow: inset 0 0 20px rgba(var(--palette-emerald-rgb), 0.08), 0 10px 30px rgba(var(--palette-black-rgb), 0.6);
 
       @include respond-to("sm") {
         padding: 14px 16px;
@@ -335,7 +335,7 @@
           font-size: 9.5px;
           font-weight: 800;
           letter-spacing: 1.5px;
-          color: #6EE7B7;
+          color: var(--palette-emerald-mint);
           text-transform: uppercase;
           margin-bottom: 4px;
         }
@@ -344,13 +344,13 @@
           font-family: var(--font-syne), "Syne", sans-serif;
           font-size: 15px;
           font-weight: 800;
-          color: #FFFFFF;
+          color: var(--text-on-dark);
           margin: 0 0 4px 0;
           letter-spacing: 0.5px;
         }
 
         p {
-          color: rgba(255, 255, 255, 0.65);
+          color: rgba(var(--palette-white-rgb), 0.65);
           font-size: 12px;
           line-height: 1.45;
           margin: 0;
@@ -372,20 +372,20 @@
           display: block;
 
           .constellationLines {
-            stroke: #18c98b;
+            stroke: var(--brand-primary);
           }
 
           .constellationDots circle {
-            fill: #6EE7B7;
+            fill: var(--palette-emerald-mint);
           }
 
           .shieldBody {
             fill: #040b08;
-            stroke: #6EE7B7;
+            stroke: var(--palette-emerald-mint);
           }
 
           .shieldCheck {
-            stroke: #6EE7B7;
+            stroke: var(--palette-emerald-mint);
           }
 
           .shieldGlowGroup {

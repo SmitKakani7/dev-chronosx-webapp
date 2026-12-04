@@ -8,89 +8,89 @@
   overflow: hidden;
 
   :global(html.light) & {
-    background: #F8FAFC;
-    border-bottom: 1px solid rgba(24, 201, 139, 0.15);
+    background: var(--palette-slate-50);
+    border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
 
     .comparisonCard {
-      background: #FFFFFF;
-      border: 1px solid rgba(24, 201, 139, 0.22);
-      box-shadow: 0 10px 40px rgba(15, 23, 42, 0.06);
+      background: var(--bg-surface-light);
+      border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+      box-shadow: 0 10px 40px rgba(var(--palette-slate-900-rgb), 0.06);
     }
 
     .layerBefore,
     .layerAfter {
-      background: #FFFFFF;
+      background: var(--bg-surface-light);
     }
 
     .badgeBefore {
-      background: #F1F5F9;
-      border: 1px solid #E2E8F0;
-      color: #0F172A;
+      background: var(--palette-slate-100);
+      border: 1px solid var(--palette-slate-200);
+      color: var(--text-on-light);
     }
 
     .badgeAfter {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(5, 150, 105, 0.4);
-      color: #047857;
+      background: rgba(var(--palette-emerald-500-rgb), 0.12);
+      border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.4);
+      color: var(--palette-emerald-700);
       box-shadow: none;
     }
 
     .mtfHudOverlay {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid #CBD5E1;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      background: rgba(var(--palette-white-rgb), 0.96);
+      border: 1px solid var(--palette-slate-300);
+      box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.08);
 
       .hudTableHeader {
-        color: #64748B;
-        border-bottom-color: #E2E8F0;
+        color: var(--palette-slate-500);
+        border-bottom-color: var(--palette-slate-200);
       }
 
       .hudTableRow {
-        color: #0F172A;
+        color: var(--text-on-light);
 
         .tfBadge {
-          color: #047857;
+          color: var(--palette-emerald-700);
         }
 
         .valGreen {
-          color: #047857;
+          color: var(--palette-emerald-700);
         }
 
         .valWhite {
-          color: #0F172A;
+          color: var(--text-on-light);
         }
       }
 
       .backtestTable {
-        background: #F8FAFC;
-        border-color: #E2E8F0;
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
 
         .btHeader {
-          color: #047857;
+          color: var(--palette-emerald-700);
         }
 
         .btGrid {
           .btLabel {
-            color: #64748B;
+            color: var(--palette-slate-500);
           }
 
           .btVal {
-            color: #047857;
+            color: var(--palette-emerald-700);
           }
         }
       }
 
       .trendStrengthBox {
         .tsHeader {
-          color: #64748B;
+          color: var(--palette-slate-500);
 
           .tsLabel {
-            color: #047857;
+            color: var(--palette-emerald-700);
           }
         }
 
         .tsMeterBar {
-          background: #E2E8F0;
+          background: var(--palette-slate-200);
 
           .tsMeterFill {
             box-shadow: none;
@@ -98,18 +98,18 @@
         }
 
         .tsScore {
-          color: #047857;
+          color: var(--palette-emerald-700);
         }
       }
     }
 
     .dragBadgePill {
-      background: #F1F5F9;
-      border: 1px solid #E2E8F0;
+      background: var(--palette-slate-100);
+      border: 1px solid var(--palette-slate-200);
       box-shadow: none;
 
       span {
-        color: #047857;
+        color: var(--palette-emerald-700);
       }
     }
 
@@ -117,7 +117,7 @@
       box-shadow: none;
 
       .sliderHandle {
-        box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+        box-shadow: 0 2px 10px rgba(var(--palette-emerald-500-rgb), 0.3);
       }
     }
   }
@@ -139,7 +139,7 @@
     width: 100%;
     max-width: 1200px;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.25) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.25) 50%, transparent 100%);
     z-index: 5;
     pointer-events: none;
   }
@@ -168,11 +168,11 @@
       font-weight: 800;
       line-height: 1.12;
       letter-spacing: -1.2px;
-      color: #FFFFFF;
+      color: var(--text-on-dark);
       margin: 0;
 
       span {
-        color: #18c98b;
+        color: var(--brand-primary);
         background: none;
         -webkit-text-fill-color: initial;
         display: inline;
@@ -208,9 +208,9 @@
     width: 100%;
     height: 520px;
     background: #070604;
-    border: 1px solid rgba(24, 201, 139, 0.32);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.32);
     border-radius: 24px;
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.95), 0 0 45px rgba(24, 201, 139, 0.12), inset 0 0 0 1px rgba(24, 201, 139, 0.1);
+    box-shadow: 0 28px 80px rgba(var(--palette-black-rgb), 0.95), 0 0 45px rgba(var(--palette-emerald-rgb), 0.12), inset 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.1);
     overflow: hidden;
     user-select: none;
     touch-action: none;
@@ -240,9 +240,9 @@
       font-size: 11px;
       @include font-bold;
       letter-spacing: 1px;
-      color: #E2E8F0;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--palette-slate-200);
+      background: rgba(var(--palette-white-rgb), 0.08);
+      border: 1px solid rgba(var(--palette-white-rgb), 0.14);
       padding: 5px 14px;
       border-radius: 20px;
       z-index: 5;
@@ -269,14 +269,14 @@
       font-size: 11px;
       @include font-bold;
       letter-spacing: 1px;
-      color: #6EE7B7;
-      background: linear-gradient(135deg, rgba(24, 201, 139, 0.25) 0%, rgba(20, 16, 8, 0.9) 100%);
-      border: 1px solid rgba(24, 201, 139, 0.45);
+      color: var(--palette-emerald-mint);
+      background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.25) 0%, rgba(20, 16, 8, 0.9) 100%);
+      border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
       padding: 5px 14px;
       border-radius: 20px;
       z-index: 5;
       backdrop-filter: blur(8px);
-      box-shadow: 0 0 16px rgba(24, 201, 139, 0.25);
+      box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.25);
     }
   }
 
@@ -294,7 +294,7 @@
     right: 18px;
     width: 225px;
     background: rgba(8, 6, 4, 0.92);
-    border: 1px solid rgba(24, 201, 139, 0.25);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 12px;
     padding: 10px 12px;
     display: flex;
@@ -302,7 +302,7 @@
     gap: 8px;
     z-index: 6;
     backdrop-filter: blur(12px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.8);
 
     @include respond-to("sm") {
       display: none;
@@ -320,9 +320,9 @@
         font-family: monospace, sans-serif;
         font-size: 8.5px;
         @include font-bold;
-        color: #64748B;
+        color: var(--palette-slate-500);
         padding-bottom: 3px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
       }
 
       .hudTableRow {
@@ -331,28 +331,28 @@
         align-items: center;
         font-family: monospace, sans-serif;
         font-size: 9px;
-        color: #CBD5E1;
+        color: var(--palette-slate-300);
         padding: 1px 0;
 
         .tfBadge {
-          color: #6EE7B7;
+          color: var(--palette-emerald-mint);
           @include font-bold;
         }
 
         .valGreen {
-          color: #34D399;
+          color: var(--palette-emerald-300);
           @include font-bold;
           text-align: right;
         }
 
         .valRed {
-          color: #F87171;
+          color: var(--palette-red-400);
           @include font-bold;
           text-align: right;
         }
 
         .valWhite {
-          color: #FFFFFF;
+          color: var(--text-on-dark);
           @include font-bold;
           text-align: right;
         }
@@ -361,8 +361,8 @@
 
     /* Backtest Win Rate Table */
     .backtestTable {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(var(--palette-white-rgb), 0.03);
+      border: 1px solid rgba(var(--palette-white-rgb), 0.06);
       border-radius: 6px;
       padding: 6px 8px;
       display: flex;
@@ -373,7 +373,7 @@
         font-family: monospace, sans-serif;
         font-size: 8.5px;
         @include font-bold;
-        color: #18c98b;
+        color: var(--brand-primary);
         text-align: center;
       }
 
@@ -386,7 +386,7 @@
           display: block;
           font-family: monospace, sans-serif;
           font-size: 8px;
-          color: #64748B;
+          color: var(--palette-slate-500);
         }
 
         .btVal {
@@ -394,7 +394,7 @@
           font-family: monospace, sans-serif;
           font-size: 9.5px;
           @include font-bold;
-          color: #34D399;
+          color: var(--palette-emerald-300);
         }
       }
     }
@@ -410,10 +410,10 @@
         justify-content: space-between;
         font-family: monospace, sans-serif;
         font-size: 8px;
-        color: #64748B;
+        color: var(--palette-slate-500);
 
         .tsLabel {
-          color: #38BDF8;
+          color: var(--palette-blue-400);
           @include font-bold;
         }
       }
@@ -421,13 +421,13 @@
       .tsMeterBar {
         width: 100%;
         height: 5px;
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(var(--palette-white-rgb), 0.08);
         border-radius: 3px;
         overflow: hidden;
 
         .tsMeterFill {
           height: 100%;
-          background: linear-gradient(90deg, #38BDF8 0%, #34D399 100%);
+          background: linear-gradient(90deg, var(--palette-blue-400) 0%, var(--palette-emerald-300) 100%);
           box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
         }
       }
@@ -436,7 +436,7 @@
         font-family: monospace, sans-serif;
         font-size: 8.5px;
         @include font-bold;
-        color: #38BDF8;
+        color: var(--palette-blue-400);
         text-align: right;
       }
     }
@@ -448,8 +448,8 @@
     top: 0;
     bottom: 0;
     width: 2.5px;
-    background: linear-gradient(180deg, #6EE7B7 0%, #18c98b 50%, #6EE7B7 100%);
-    box-shadow: 0 0 16px rgba(24, 201, 139, 0.9), 0 0 30px rgba(24, 201, 139, 0.6);
+    background: linear-gradient(180deg, var(--palette-emerald-mint) 0%, var(--brand-primary) 50%, var(--palette-emerald-mint) 100%);
+    box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.9), 0 0 30px rgba(var(--palette-emerald-rgb), 0.6);
     z-index: 10;
     pointer-events: none;
     will-change: left;
@@ -463,13 +463,13 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: radial-gradient(circle, #6EE7B7 0%, #18c98b 100%);
-      border: 2px solid #FFFFFF;
+      background: radial-gradient(circle, var(--palette-emerald-mint) 0%, var(--brand-primary) 100%);
+      border: 2px solid var(--palette-white);
       color: #0E0A04;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 20px rgba(24, 201, 139, 0.8), 0 6px 16px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.8), 0 6px 16px rgba(var(--palette-black-rgb), 0.6);
       transition: transform 0.2s ease;
 
       &:hover {
@@ -485,19 +485,19 @@
     left: 50%;
     transform: translateX(-50%);
     background: rgba(14, 11, 7, 0.92);
-    border: 1px solid rgba(24, 201, 139, 0.45);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
     padding: 6px 18px;
     border-radius: 20px;
     z-index: 9;
     pointer-events: none;
     backdrop-filter: blur(10px);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 4px 18px rgba(var(--palette-black-rgb), 0.7);
 
     span {
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 11px;
       font-weight: 700;
-      color: #6EE7B7;
+      color: var(--palette-emerald-mint);
       letter-spacing: 0.6px;
       text-transform: uppercase;
     }

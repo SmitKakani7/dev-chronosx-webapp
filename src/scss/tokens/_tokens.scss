@@ -3,22 +3,22 @@
 // ==========================================
 
 // --- Brand & Primary Colors ---
-$color-brand-primary: #18C98B;
-$color-brand-hover: #10B981;
-$color-brand-active: #059669;
-$color-brand-dark: #064E3B;
-$color-brand-light: #D1FAE5;
-$color-brand-subtle: rgba(24, 201, 139, 0.12);
-$color-brand-border: rgba(24, 201, 139, 0.28);
-$color-brand-glow: 0 0 20px rgba(24, 201, 139, 0.25);
+$color-brand-primary: var(--brand-primary);
+$color-brand-hover: var(--palette-emerald-500);
+$color-brand-active: var(--palette-emerald-600);
+$color-brand-dark: var(--palette-emerald-900);
+$color-brand-light: var(--palette-emerald-light);
+$color-brand-subtle: rgba(var(--palette-emerald-rgb), 0.12);
+$color-brand-border: rgba(var(--palette-emerald-rgb), 0.28);
+$color-brand-glow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.25);
 
 // --- Semantic Accent Colors ---
-$color-accent-blue: #3B82F6;
-$color-accent-purple: #8B5CF6;
-$color-accent-amber: #F59E0B;
-$color-accent-danger: #EF4444;
-$color-accent-danger-dark: #991B1B;
-$color-accent-success: #10B981;
+$color-accent-blue: var(--palette-blue-500);
+$color-accent-purple: var(--palette-purple-500);
+$color-accent-amber: var(--palette-amber-500);
+$color-accent-danger: var(--palette-red-500);
+$color-accent-danger-dark: var(--palette-red-800);
+$color-accent-success: var(--palette-emerald-500);
 
 // --- Dark Theme Surfaces & Backgrounds ---
 $bg-dark-base: #070B12;
@@ -26,29 +26,29 @@ $bg-dark-surface: #0E1626;
 $bg-dark-card: #131C2E;
 $bg-dark-card-hover: #19253B;
 $bg-dark-glass: rgba(14, 22, 38, 0.7);
-$border-dark-subtle: rgba(255, 255, 255, 0.08);
-$border-dark-medium: rgba(255, 255, 255, 0.14);
+$border-dark-subtle: rgba(var(--palette-white-rgb), 0.08);
+$border-dark-medium: rgba(var(--palette-white-rgb), 0.14);
 
 // --- Dark Theme Text ---
-$text-dark-primary: #F8FAFC;
-$text-dark-secondary: #CBD5E1;
-$text-dark-muted: #94A3B8;
-$text-dark-disabled: #64748B;
+$text-dark-primary: var(--palette-slate-50);
+$text-dark-secondary: var(--palette-slate-300);
+$text-dark-muted: var(--palette-slate-400);
+$text-dark-disabled: var(--palette-slate-500);
 
 // --- Light Theme Surfaces & Backgrounds ---
-$bg-light-base: #F8FAFC;
-$bg-light-surface: #FFFFFF;
-$bg-light-card: #FFFFFF;
-$bg-light-card-hover: #F1F5F9;
-$bg-light-glass: rgba(255, 255, 255, 0.85);
-$border-light-subtle: #E2E8F0;
-$border-light-medium: #CBD5E1;
+$bg-light-base: var(--palette-slate-50);
+$bg-light-surface: var(--palette-white);
+$bg-light-card: var(--palette-white);
+$bg-light-card-hover: var(--palette-slate-100);
+$bg-light-glass: rgba(var(--palette-white-rgb), 0.85);
+$border-light-subtle: var(--palette-slate-200);
+$border-light-medium: var(--palette-slate-300);
 
 // --- Light Theme Text ---
-$text-light-primary: #0F172A;
-$text-light-secondary: #334155;
-$text-light-muted: #64748B;
-$text-light-disabled: #94A3B8;
+$text-light-primary: var(--palette-slate-900);
+$text-light-secondary: var(--palette-slate-700);
+$text-light-muted: var(--palette-slate-500);
+$text-light-disabled: var(--palette-slate-400);
 
 // --- Radii & Transitions ---
 $radius-xs: 4px;

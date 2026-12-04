@@ -1,5 +1,5 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
     getStoredUserId,
@@ -11,13 +11,36 @@ import {
 } from '@/lib/authSession';
 import { toast } from '@/components/toast';
 
+function hasActiveSession() {
+    if (typeof window === 'undefined') return false;
+    const hasCookie = document.cookie.split(';').some((c) => c.trim().startsWith('auth_token='));
+    const user = getStoredUser();
+    const uid = getStoredUserId() || user?.id || '';
+    const token = localStorage.getItem('token') || localStorage.getItem('access_token');
+    return Boolean(hasCookie || uid || user?.email || token);
+}
+
 export default function AuthGuard({ children }) {
     const router = useRouter();
+    const [authorized, setAuthorized] = useState(false);
 
     useEffect(() => {
-        const handleUnauthorized = () => {
+        const redirectToLogin = () => {
             const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
             router.replace('/login' + (currentPath && currentPath !== '/' ? `?redirect=${encodeURIComponent(currentPath)}` : ''));
+        };
+
+        if (!hasActiveSession()) {
+            setAuthorized(false);
+            redirectToLogin();
+            return;
+        }
+
+        setAuthorized(true);
+
+        const handleUnauthorized = () => {
+            setAuthorized(false);
+            redirectToLogin();
         };
         window.addEventListener('auth:unauthorized', handleUnauthorized);
 
@@ -74,6 +97,10 @@ export default function AuthGuard({ children }) {
 
         return () => window.removeEventListener('auth:unauthorized', handleUnauthorized);
     }, [router]);
+
+    if (!authorized) {
+        return null;
+    }
 
     return children;
 }

@@ -20,7 +20,7 @@
     position: relative;
     z-index: 1;
     flex-shrink: 0;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.4);
     border: 1.5px solid #080A09;
     background: #080A09;
     box-sizing: border-box;
@@ -35,19 +35,19 @@
     &.flagDiscOverlap {
         margin-left: -7px;
         z-index: 2;
-        box-shadow: -1px 0 3px rgba(0, 0, 0, 0.45);
+        box-shadow: -1px 0 3px rgba(var(--palette-black-rgb), 0.45);
     }
 }
 
 :global(html.light) .flagDisc,
 :global([data-theme='light']) .flagDisc,
 :global(.lightTheme) .flagDisc {
-    border-color: #FFFFFF;
-    background: #FFFFFF;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    border-color: var(--palette-white);
+    background: var(--bg-surface-light);
+    box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.15);
 
     &.flagDiscOverlap {
-        box-shadow: -1px 0 3px rgba(0, 0, 0, 0.15);
+        box-shadow: -1px 0 3px rgba(var(--palette-black-rgb), 0.15);
     }
 }
 

@@ -6,7 +6,7 @@
   z-index: 1;
   background: radial-gradient(
     800px circle at var(--mouse-x, 50%) var(--mouse-y, 45%),
-    rgba(24, 201, 139, 0.14) 0%,
+    rgba(var(--palette-emerald-rgb), 0.14) 0%,
     rgba(0, 242, 254, 0.05) 35%,
     transparent 70%
   );
@@ -20,7 +20,7 @@
   :global(html[data-theme="light"]) & {
     background: radial-gradient(
       750px circle at var(--mouse-x, 50%) var(--mouse-y, 45%),
-      rgba(16, 185, 129, 0.18) 0%,
+      rgba(var(--palette-emerald-500-rgb), 0.18) 0%,
       rgba(6, 182, 212, 0.1) 40%,
       transparent 65%
     );
@@ -40,7 +40,7 @@
   inset: 0;
   pointer-events: none;
   background-image: radial-gradient(
-    rgba(24, 201, 139, 0.15) 1px,
+    rgba(var(--palette-emerald-rgb), 0.15) 1px,
     transparent 1px
   );
   background-size: 36px 36px;
@@ -58,7 +58,7 @@
   :global([data-theme="light"]) &,
   :global(html[data-theme="light"]) & {
     background-image: radial-gradient(
-      rgba(5, 150, 105, 0.26) 1.2px,
+      rgba(var(--palette-emerald-600-rgb), 0.26) 1.2px,
       transparent 1.2px
     );
     opacity: 0.65;
@@ -121,7 +121,7 @@
   height: 65%;
   background: radial-gradient(
     circle,
-    rgba(24, 201, 139, 0.22) 0%,
+    rgba(var(--palette-emerald-rgb), 0.22) 0%,
     rgba(0, 242, 254, 0.07) 50%,
     transparent 70%
   );
@@ -135,7 +135,7 @@
   .isLightModeWaves & {
     background: radial-gradient(
       circle,
-      rgba(16, 185, 129, 0.55) 0%,
+      rgba(var(--palette-emerald-500-rgb), 0.55) 0%,
       rgba(6, 182, 212, 0.35) 45%,
       transparent 70%
     );
@@ -150,8 +150,8 @@
   height: 70%;
   background: radial-gradient(
     circle,
-    rgba(16, 185, 129, 0.25) 0%,
-    rgba(24, 201, 139, 0.1) 45%,
+    rgba(var(--palette-emerald-500-rgb), 0.25) 0%,
+    rgba(var(--palette-emerald-rgb), 0.1) 45%,
     transparent 75%
   );
   filter: blur(28px); /* Reduced from 55px */
@@ -164,8 +164,8 @@
   .isLightModeWaves & {
     background: radial-gradient(
       circle,
-      rgba(16, 185, 129, 0.55) 0%,
-      rgba(24, 201, 139, 0.35) 45%,
+      rgba(var(--palette-emerald-500-rgb), 0.55) 0%,
+      rgba(var(--palette-emerald-rgb), 0.35) 45%,
       transparent 75%
     );
     filter: blur(24px); /* Reduced from 36px */
@@ -179,7 +179,7 @@
   height: 65%;
   background: radial-gradient(
     circle,
-    rgba(24, 201, 139, 0.22) 0%,
+    rgba(var(--palette-emerald-rgb), 0.22) 0%,
     rgba(6, 182, 212, 0.08) 50%,
     transparent 70%
   );
@@ -194,7 +194,7 @@
     background: radial-gradient(
       circle,
       rgba(6, 182, 212, 0.5) 0%,
-      rgba(16, 185, 129, 0.35) 50%,
+      rgba(var(--palette-emerald-500-rgb), 0.35) 50%,
       transparent 70%
     );
     filter: blur(24px); /* Reduced from 36px */
@@ -208,7 +208,7 @@
   height: 60%;
   background: radial-gradient(
     circle,
-    rgba(24, 201, 139, 0.12) 0%,
+    rgba(var(--palette-emerald-rgb), 0.12) 0%,
     transparent 65%
   );
   filter: blur(25px); /* Reduced from 50px */
@@ -221,7 +221,7 @@
   .isLightModeWaves & {
     background: radial-gradient(
       circle,
-      rgba(16, 185, 129, 0.4) 0%,
+      rgba(var(--palette-emerald-500-rgb), 0.4) 0%,
       rgba(6, 182, 212, 0.25) 45%,
       transparent 65%
     );

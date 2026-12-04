@@ -1,21 +1,21 @@
 /* Specific Light Mode Rules for Header (Pure Selectors) */
 :global(html.light) .headerAlignment {
-    background: rgba(255, 255, 255, 0.88);
-    border-color: rgba(15, 23, 42, 0.08);
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.06);
+    background: rgba(var(--palette-white-rgb), 0.88);
+    border-color: rgba(var(--palette-slate-900-rgb), 0.08);
+    box-shadow: 0 4px 20px -2px rgba(var(--palette-black-rgb), 0.06);
 
     &.alignmentScrolled {
-        background: rgba(255, 255, 255, 0.95);
-        border-color: rgba(15, 23, 42, 0.12);
-        box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.08);
+        background: rgba(var(--palette-white-rgb), 0.95);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+        box-shadow: 0 10px 30px -4px rgba(var(--palette-black-rgb), 0.08);
     }
 
     @media (max-width: 1220px) {
-        background: #FFFFFF;
-        border-bottom-color: rgba(15, 23, 42, 0.1);
+        background: var(--bg-surface-light);
+        border-bottom-color: rgba(var(--palette-slate-900-rgb), 0.1);
 
         &.alignmentScrolled {
-            background: #FFFFFF;
+            background: var(--bg-surface-light);
         }
     }
 
@@ -32,10 +32,10 @@
             .dropdownTrigger {
                 background: transparent;
                 background-color: transparent;
-                color: #0F172A;
+                color: var(--text-on-light);
 
                 .chevron {
-                    color: #475569;
+                    color: var(--palette-slate-600);
                 }
             }
 
@@ -49,16 +49,16 @@
                 .dropdownTrigger {
                     background: transparent;
                     background-color: transparent;
-                    color: #047857;
+                    color: var(--palette-emerald-700);
 
                     .chevron {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                     }
                 }
 
                 &::after {
-                    background: #18C98B;
-                    box-shadow: 0 0 8px rgba(24, 201, 139, 0.35);
+                    background: var(--brand-primary);
+                    box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.35);
                 }
             }
         }
@@ -77,17 +77,17 @@
     border-radius: 20px;
 
     .dropdownCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(15, 23, 42, 0.09);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.09);
         border-radius: 20px;
-        box-shadow: 0 20px 45px -8px rgba(15, 23, 42, 0.12), 0 4px 16px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 20px 45px -8px rgba(var(--palette-slate-900-rgb), 0.12), 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.04);
         backdrop-filter: blur(28px);
         -webkit-backdrop-filter: blur(28px);
         overflow: hidden;
 
         .dropdownHeaderTag {
-            color: #047857;
-            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            color: var(--palette-emerald-700);
+            border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
             font-weight: 800;
         }
 
@@ -107,16 +107,16 @@
                 &:hover {
                     opacity: 1;
                     filter: none;
-                    background: #059669;
-                    border-color: #059669;
-                    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.28);
+                    background: var(--palette-emerald-600);
+                    border-color: var(--palette-emerald-600);
+                    box-shadow: 0 8px 24px rgba(var(--palette-emerald-600-rgb), 0.28);
                     transform: none;
 
                     .itemIconBox {
                         background: transparent;
                         border: none;
                         border-color: transparent;
-                        color: #FFFFFF;
+                        color: var(--text-on-dark);
                         transform: scale(1.08);
                         filter: none;
                     }
@@ -124,24 +124,24 @@
                     .itemContent {
                         .itemTitleRow {
                             .itemTitle {
-                                color: #FFFFFF;
+                                color: var(--text-on-dark);
                             }
 
                             .itemBadge {
-                                background: #FFFFFF;
-                                border-color: #FFFFFF;
-                                color: #047857;
+                                background: var(--bg-surface-light);
+                                border-color: var(--palette-white);
+                                color: var(--palette-emerald-700);
 
                                 &.comingSoonBadge {
-                                    background: #FFFFFF;
-                                    border-color: #FFFFFF;
-                                    color: #047857;
+                                    background: var(--bg-surface-light);
+                                    border-color: var(--palette-white);
+                                    color: var(--palette-emerald-700);
                                 }
                             }
                         }
 
                         .itemDesc {
-                            color: rgba(255, 255, 255, 0.92);
+                            color: rgba(var(--palette-white-rgb), 0.92);
                         }
                     }
                 }
@@ -150,35 +150,35 @@
                     background: transparent;
                     border: none;
                     border-color: transparent;
-                    color: #0F172A;
+                    color: var(--text-on-light);
                     transition: all 0.2s ease;
                 }
 
                 .itemContent {
                     .itemTitleRow {
                         .itemTitle {
-                            color: #0F172A;
+                            color: var(--text-on-light);
                             font-weight: 700;
                             transition: color 0.2s ease;
                         }
 
                         .itemBadge {
-                            background: #ECFDF5;
+                            background: var(--palette-emerald-50);
                             border-color: #A7F3D0;
-                            color: #047857;
+                            color: var(--palette-emerald-700);
                             transition: all 0.2s ease;
 
                             &.comingSoonBadge {
-                                background: #ECFDF5;
+                                background: var(--palette-emerald-50);
                                 border-color: #A7F3D0;
-                                color: #047857;
+                                color: var(--palette-emerald-700);
                                 box-shadow: none;
                             }
                         }
                     }
 
                     .itemDesc {
-                        color: #475569;
+                        color: var(--palette-slate-600);
                         transition: color 0.2s ease;
                     }
                 }
@@ -186,12 +186,12 @@
         }
 
         .dropdownFooter {
-            border-top: 1px solid rgba(15, 23, 42, 0.08);
-            color: #64748B;
+            border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+            color: var(--palette-slate-500);
 
             .footerGlowDot {
-                background: #10B981;
-                box-shadow: 0 0 6px #10B981;
+                background: var(--palette-emerald-500);
+                box-shadow: 0 0 6px var(--palette-emerald-500);
             }
         }
     }
@@ -203,10 +203,10 @@
     box-shadow: none;
 
     .drawerCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.3);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
         border-radius: 16px;
-        box-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.04);
+        box-shadow: 0 16px 40px -4px rgba(var(--palette-black-rgb), 0.1), 0 4px 12px rgba(var(--palette-black-rgb), 0.04);
         backdrop-filter: blur(20px);
     }
 
@@ -222,40 +222,40 @@
         background: transparent;
         border: none;
         box-shadow: none;
-        color: #0F172A;
+        color: var(--text-on-light);
 
         span {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .mobileChevron {
-            color: #64748B;
-            stroke: #64748B;
+            color: var(--palette-slate-500);
+            stroke: var(--palette-slate-500);
 
             &.mobileChevronOpen {
-                color: #047857;
-                stroke: #047857;
+                color: var(--palette-emerald-700);
+                stroke: var(--palette-emerald-700);
             }
         }
 
         &:hover,
         &.drawerLinkActive {
-            background: rgba(24, 201, 139, 0.08);
-            color: #047857;
+            background: rgba(var(--palette-emerald-rgb), 0.08);
+            color: var(--palette-emerald-700);
 
             span {
-                color: #047857;
+                color: var(--palette-emerald-700);
             }
 
             .mobileChevron {
-                color: #047857;
-                stroke: #047857;
+                color: var(--palette-emerald-700);
+                stroke: var(--palette-emerald-700);
             }
         }
 
         .activeDot {
-            background: #18C98B;
-            box-shadow: 0 0 8px rgba(24, 201, 139, 0.4);
+            background: var(--brand-primary);
+            box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.4);
         }
     }
 
@@ -265,10 +265,10 @@
 
         .mobileDropdownTrigger {
             .mobileChevron {
-                color: #64748B;
+                color: var(--palette-slate-500);
 
                 &.mobileChevronOpen {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
             }
         }
@@ -281,17 +281,17 @@
         box-shadow: none;
 
         .mobileSubLink {
-            background: #F8FAFC;
-            border: 1px solid rgba(15, 23, 42, 0.06);
+            background: var(--palette-slate-50);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
             box-shadow: none;
 
             &:hover {
-                background: #059669;
-                border-color: #059669;
+                background: var(--palette-emerald-600);
+                border-color: var(--palette-emerald-600);
 
                 .subIconWrap {
                     background: transparent;
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                     border: none;
                     border-color: transparent;
                     transform: scale(1.08);
@@ -300,18 +300,18 @@
                 .subContent {
                     .subTitleRow {
                         .subTitle {
-                            color: #FFFFFF;
+                            color: var(--text-on-dark);
                         }
 
                         .subBadge {
-                            background: #FFFFFF;
-                            border-color: #FFFFFF;
-                            color: #047857;
+                            background: var(--bg-surface-light);
+                            border-color: var(--palette-white);
+                            color: var(--palette-emerald-700);
                         }
                     }
 
                     .subDesc {
-                        color: rgba(255, 255, 255, 0.92);
+                        color: rgba(var(--palette-white-rgb), 0.92);
                     }
                 }
             }
@@ -320,39 +320,39 @@
                 background: transparent;
                 border: none;
                 border-color: transparent;
-                color: #0F172A;
+                color: var(--text-on-light);
                 transition: all 0.2s ease;
             }
 
             .subContent {
                 .subTitleRow {
                     .subTitle {
-                        color: #0F172A;
+                        color: var(--text-on-light);
                     }
 
                     .subBadge {
-                        background: rgba(24, 201, 139, 0.12);
-                        border: 1px solid rgba(24, 201, 139, 0.3);
-                        color: #047857;
+                        background: rgba(var(--palette-emerald-rgb), 0.12);
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                        color: var(--palette-emerald-700);
 
                         &.comingSoonBadge {
-                            background: rgba(24, 201, 139, 0.1);
-                            border-color: rgba(24, 201, 139, 0.25);
-                            color: #047857;
+                            background: rgba(var(--palette-emerald-rgb), 0.1);
+                            border-color: rgba(var(--palette-emerald-rgb), 0.25);
+                            color: var(--palette-emerald-700);
                             box-shadow: none;
                         }
                     }
                 }
 
                 .subDesc {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
             }
         }
     }
 
     .drawerDivider {
-        background: rgba(15, 23, 42, 0.08);
+        background: rgba(var(--palette-slate-900-rgb), 0.08);
         border: none;
         height: 1px;
         margin: 14px 0;

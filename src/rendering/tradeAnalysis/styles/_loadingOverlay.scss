@@ -16,12 +16,12 @@
 
 .loadingOverlayCard {
     background: linear-gradient(180deg, rgba(14, 20, 26, 0.97) 0%, rgba(8, 12, 16, 0.99) 100%);
-    border: 1px solid rgba(24, 201, 139, 0.28);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
     border-radius: 22px;
     padding: 34px 30px 28px;
     max-width: 500px;
     width: 100%;
-    box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.85), 0 0 35px rgba(24, 201, 139, 0.12);
+    box-shadow: 0 25px 60px -10px rgba(var(--palette-black-rgb), 0.85), 0 0 35px rgba(var(--palette-emerald-rgb), 0.12);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -36,7 +36,7 @@
         left: 0;
         right: 0;
         height: 2.5px;
-        background: linear-gradient(90deg, transparent 0%, #18C98B 30%, #38BDF8 70%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, var(--brand-primary) 30%, var(--palette-blue-400) 70%, transparent 100%);
     }
 
     /* Holographic Spinner Core */
@@ -53,7 +53,7 @@
             position: absolute;
             inset: 6px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(24, 201, 139, 0.3) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.3) 0%, transparent 70%);
             filter: blur(10px);
         }
 
@@ -73,19 +73,19 @@
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: linear-gradient(135deg, rgba(24, 201, 139, 0.2) 0%, rgba(56, 189, 248, 0.12) 100%);
-            border: 1px solid rgba(24, 201, 139, 0.45);
+            background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(56, 189, 248, 0.12) 100%);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #18C98B;
-            box-shadow: 0 0 16px rgba(24, 201, 139, 0.35);
+            color: var(--brand-primary);
+            box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.35);
             z-index: 2;
 
             svg {
                 width: 20px;
                 height: 20px;
-                color: #18C98B;
+                color: var(--brand-primary);
             }
         }
     }
@@ -95,7 +95,7 @@
         h3 {
             font-size: 19px;
             font-weight: 700;
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             margin: 0 0 6px 0;
             letter-spacing: -0.02em;
             font-family: 'Inter', -apple-system, sans-serif;
@@ -103,7 +103,7 @@
 
         p {
             font-size: 13px;
-            color: #94A3B8;
+            color: var(--palette-slate-400);
             margin: 0;
             line-height: 1.5;
             max-width: 400px;
@@ -117,8 +117,8 @@
         gap: 8px;
         padding: 6px 14px;
         border-radius: 9999px;
-        background: rgba(24, 201, 139, 0.08);
-        border: 1px solid rgba(24, 201, 139, 0.25);
+        background: rgba(var(--palette-emerald-rgb), 0.08);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
         max-width: 100%;
 
         .fileIconWrap {
@@ -131,7 +131,7 @@
         .fileName {
             font-size: 12px;
             font-weight: 600;
-            color: #E2E8F0;
+            color: var(--palette-slate-200);
             max-width: 240px;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -140,7 +140,7 @@
 
         .fileSize {
             font-size: 11px;
-            color: #18C98B;
+            color: var(--brand-primary);
             font-weight: 700;
             flex-shrink: 0;
         }
@@ -158,22 +158,22 @@
             flex: 1;
             height: 6px;
             border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(var(--palette-white-rgb), 0.08);
             overflow: hidden;
             position: relative;
 
             .progressBarFill {
                 height: 100%;
                 border-radius: 9999px;
-                background: linear-gradient(90deg, #10B981 0%, #18C98B 60%, #38BDF8 100%);
-                box-shadow: 0 0 12px rgba(24, 201, 139, 0.6);
+                background: linear-gradient(90deg, var(--palette-emerald-500) 0%, var(--brand-primary) 60%, var(--palette-blue-400) 100%);
+                box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.6);
             }
         }
 
         .progressPercentText {
             font-size: 13px;
             font-weight: 800;
-            color: #18C98B;
+            color: var(--brand-primary);
             min-width: 36px;
             text-align: right;
             font-family: monospace, sans-serif;
@@ -186,8 +186,8 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
-        background: rgba(255, 255, 255, 0.02);
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(var(--palette-white-rgb), 0.02);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.06);
         border-radius: 14px;
         padding: 14px 16px;
         text-align: left;
@@ -220,8 +220,8 @@
                     width: 16px;
                     height: 16px;
                     border-radius: 50%;
-                    background: rgba(16, 185, 129, 0.2);
-                    border: 1px solid rgba(16, 185, 129, 0.5);
+                    background: rgba(var(--palette-emerald-500-rgb), 0.2);
+                    border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.5);
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -232,14 +232,14 @@
                     width: 9px;
                     height: 9px;
                     border-radius: 50%;
-                    background: #18C98B;
-                    box-shadow: 0 0 8px #18C98B;
+                    background: var(--brand-primary);
+                    box-shadow: 0 0 8px var(--brand-primary);
 
                     .pulseRing {
                         position: absolute;
                         inset: -4px;
                         border-radius: 50%;
-                        border: 1.5px solid #18C98B;
+                        border: 1.5px solid var(--brand-primary);
                         animation: stagePulse 1.6s infinite ease-out;
                     }
                 }
@@ -248,7 +248,7 @@
                     width: 6px;
                     height: 6px;
                     border-radius: 50%;
-                    background: rgba(255, 255, 255, 0.25);
+                    background: rgba(var(--palette-white-rgb), 0.25);
                 }
             }
 
@@ -256,13 +256,13 @@
                 .stageTitle {
                     font-size: 12px;
                     font-weight: 600;
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                     line-height: 1.35;
                 }
 
                 .stageSub {
                     font-size: 11px;
-                    color: #94A3B8;
+                    color: var(--palette-slate-400);
                     margin-top: 2px;
                     line-height: 1.3;
                 }
@@ -276,12 +276,12 @@
         align-items: center;
         gap: 7px;
         font-size: 11px;
-        color: rgba(255, 255, 255, 0.5);
+        color: rgba(var(--palette-white-rgb), 0.5);
 
         svg {
             width: 12px;
             height: 12px;
-            color: #18C98B;
+            color: var(--brand-primary);
         }
     }
 }

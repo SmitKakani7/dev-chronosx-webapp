@@ -3,17 +3,17 @@
 :global(html.light) &,
 :global([data-theme="light"]) & {
     background: 
-        radial-gradient(ellipse 35% 85% at 0% 50%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.04) 50%, transparent 75%),
+        radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
         radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
-        radial-gradient(ellipse 35% 85% at 100% 50%, rgba(24, 201, 139, 0.12) 0%, rgba(16, 185, 129, 0.04) 50%, transparent 75%),
+        radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
         #f3f3f3;
-    border: 1px solid rgba(24, 201, 139, 0.2);
-    box-shadow: 0 8px 30px rgba(24, 201, 139, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    color: #0F172A;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+    box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+    color: var(--text-on-light);
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.45);
-        box-shadow: 0 12px 32px rgba(24, 201, 139, 0.18), 0 4px 20px rgba(0, 0, 0, 0.08);
+        border-color: rgba(var(--palette-emerald-rgb), 0.45);
+        box-shadow: 0 12px 32px rgba(var(--palette-emerald-rgb), 0.18), 0 4px 20px rgba(var(--palette-black-rgb), 0.08);
         transform: translateY(-2px);
     }
 
@@ -27,23 +27,23 @@
             }
 
             &.rankSilver {
-                background: #F1F5F9;
-                border: 1px solid #CBD5E1;
-                color: #64748B;
+                background: var(--palette-slate-100);
+                border: 1px solid var(--palette-slate-300);
+                color: var(--palette-slate-500);
                 border-radius: 50%;
             }
 
             &.rankOther {
-                background: #F8FAFC;
-                border: 1px solid #E2E8F0;
-                color: #64748B;
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
+                color: var(--palette-slate-500);
                 border-radius: 50%;
             }
         }
 
         .titleAndBadges {
             .strategyTitle {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             .badgesRow {
@@ -80,9 +80,9 @@
                 }
 
                 .traderCountTag {
-                    background: #F1F5F9;
-                    border: 1px solid #E2E8F0;
-                    color: #475569;
+                    background: var(--palette-slate-100);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--palette-slate-600);
                     border-radius: 9999px;
                     font-weight: 500;
                     font-size: 11.5px;
@@ -90,16 +90,16 @@
                 }
 
                 .activeCountTag {
-                    background: #F1F5F9;
-                    border: 1px solid #E2E8F0;
-                    color: #475569;
+                    background: var(--palette-slate-100);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--palette-slate-600);
                     border-radius: 9999px;
                     font-weight: 500;
                     font-size: 11.5px;
                     padding: 2px 10px;
 
                     svg {
-                        color: #475569;
+                        color: var(--palette-slate-600);
                     }
                 }
             }
@@ -117,12 +117,12 @@
             }
 
             &.pipsNegative {
-                color: #EF4444;
+                color: var(--palette-red-500);
             }
         }
 
         .winRateSubtitle {
-            color: #475569;
+            color: var(--palette-slate-600);
             font-size: 12.5px;
             font-weight: 500;
             margin-top: 3px;
@@ -145,7 +145,7 @@
     }
 
     .description {
-        color: #475569;
+        color: var(--palette-slate-600);
         font-size: 13px;
         line-height: 1.5;
     }
@@ -156,8 +156,8 @@
         .statBox {
             border-radius: 12px;
             padding: 12px 6px;
-            background: #F8FAFC;
-            border: 1px solid rgba(0, 0, 0, 0.04);
+            background: var(--palette-slate-50);
+            border: 1px solid rgba(var(--palette-black-rgb), 0.04);
             transition: all 0.2s ease;
 
             .statIcon {
@@ -165,13 +165,13 @@
             }
 
             .statValue {
-                color: #0F172A;
+                color: var(--text-on-light);
                 font-size: 19px;
                 font-weight: 700;
             }
 
             .statLabel {
-                color: #64748B;
+                color: var(--palette-slate-500);
                 font-size: 11.5px;
                 font-weight: 500;
             }
@@ -212,7 +212,7 @@
                 }
 
                 .statValue {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
 
@@ -226,15 +226,15 @@
                 }
 
                 .statValue {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
         }
     }
 
     .walkForwardSection {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
         border-radius: 12px;
         padding: 12px 14px;
         margin-bottom: 18px;
@@ -248,12 +248,12 @@
             font-weight: 700;
             letter-spacing: 0.6px;
             text-transform: uppercase;
-            color: #64748B;
+            color: var(--palette-slate-500);
 
             .walkForwardPeriod {
                 font-size: 11px;
                 font-weight: 500;
-                color: #94A3B8;
+                color: var(--palette-slate-400);
                 text-transform: none;
             }
         }
@@ -272,7 +272,7 @@
             font-weight: 500;
 
             .periodName {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
 
             .periodPnl {
@@ -299,29 +299,29 @@
             margin-bottom: 8px;
 
             .winRateLabel {
-                color: #475569;
+                color: var(--palette-slate-600);
                 font-size: 13px;
                 font-weight: 500;
             }
 
             .winRatePct {
-                color: #0F172A;
+                color: var(--text-on-light);
                 font-size: 13px;
                 font-weight: 700;
             }
         }
 
         .progressTrack {
-            background: #E2E8F0;
-            border: 1px solid #CBD5E1;
+            background: var(--palette-slate-200);
+            border: 1px solid var(--palette-slate-300);
             height: 8px;
             border-radius: 999px;
             overflow: hidden;
         }
 
         .progressFill {
-            background: linear-gradient(90deg, #10B981 0%, #00F2FE 100%);
-            box-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
+            background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00F2FE 100%);
+            box-shadow: 0 0 10px rgba(var(--palette-emerald-500-rgb), 0.35);
             height: 100%;
             border-radius: 999px;
             transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -354,7 +354,7 @@
             gap: 9px;
             padding: 11px 20px;
             border-radius: 999px;
-            background: linear-gradient(90deg, #10B981 0%, #00F2FE 100%);
+            background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00F2FE 100%);
             color: #051814;
             -webkit-text-fill-color: #051814;
             font-size: 13.5px;

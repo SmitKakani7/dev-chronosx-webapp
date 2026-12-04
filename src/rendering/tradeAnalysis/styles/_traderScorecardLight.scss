@@ -10,15 +10,15 @@
     .categoryCard,
     .tipsSectionCard,
     .statementRow {
-        background: #FFFFFF;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
     }
 
     .badgeIconBox {
-        background: rgba(24, 201, 139, 0.12);
-        border: 1px solid rgba(24, 201, 139, 0.3);
-        color: #047857;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+        color: var(--palette-emerald-700);
     }
 
     .headerTitleRow h2,
@@ -28,7 +28,7 @@
     .gaugeInnerContent .gradeDisplay,
     .gaugeInnerContent .scoreDisplay strong,
     .statementLeft .statementText strong {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .titleInfo p,
@@ -36,62 +36,62 @@
     .periodLabel,
     .gaugeDescription,
     .tipsHeader p {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .titleInfo .badgePill {
-        background: rgba(24, 201, 139, 0.12);
-        border-color: rgba(24, 201, 139, 0.35);
-        color: #047857;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border-color: rgba(var(--palette-emerald-rgb), 0.35);
+        color: var(--palette-emerald-700);
     }
 
     .statPill {
-        background: #F8FAFC;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        background: var(--palette-slate-50);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 1px 2px rgba(var(--palette-slate-900-rgb), 0.03);
 
         .statPillLabel {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         .statPillValue {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
     }
 
     .periodBtn {
-        background: #F8FAFC;
-        border: 1px solid rgba(15, 23, 42, 0.1);
-        color: #64748B;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        background: var(--palette-slate-50);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+        color: var(--palette-slate-500);
+        box-shadow: 0 1px 2px rgba(var(--palette-slate-900-rgb), 0.03);
 
         &:hover {
-            background: #F1F5F9;
-            color: #0F172A;
-            border-color: rgba(24, 201, 139, 0.4);
+            background: var(--palette-slate-100);
+            color: var(--text-on-light);
+            border-color: rgba(var(--palette-emerald-rgb), 0.4);
         }
 
         &.active {
-            background: rgba(24, 201, 139, 0.14);
-            border-color: rgba(24, 201, 139, 0.45);
-            color: #047857;
+            background: rgba(var(--palette-emerald-rgb), 0.14);
+            border-color: rgba(var(--palette-emerald-rgb), 0.45);
+            color: var(--palette-emerald-700);
             font-weight: 700;
         }
     }
 
     .catGradeBadge {
-        background: rgba(24, 201, 139, 0.12);
-        border: 1px solid rgba(24, 201, 139, 0.35);
-        color: #047857;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+        color: var(--palette-emerald-700);
     }
 
     .catTitleCol .catScoreRow {
         .catScoreVal {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
 
         .catScoreDenom {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
     }
 
@@ -104,39 +104,39 @@
     }
 
     .tipsHeader .tipsIconCircle {
-        background: rgba(24, 201, 139, 0.12);
-        border: 1px solid rgba(24, 201, 139, 0.3);
-        color: #047857;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+        color: var(--palette-emerald-700);
     }
 
     .tipCardItem {
-        background: #F8FAFC;
-        border: 1px solid rgba(15, 23, 42, 0.06);
+        background: var(--palette-slate-50);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
 
         .tipNumberBadge {
-            background: rgba(24, 201, 139, 0.15);
-            border-color: #18C98B;
-            color: #047857;
+            background: rgba(var(--palette-emerald-rgb), 0.15);
+            border-color: var(--brand-primary);
+            color: var(--palette-emerald-700);
         }
 
         .tipText {
-            color: #334155;
+            color: var(--palette-slate-700);
         }
     }
 
     .radarGridPolygon {
-        stroke: rgba(15, 23, 42, 0.1);
+        stroke: rgba(var(--palette-slate-900-rgb), 0.1);
     }
 
     .radarAxisLine {
-        stroke: rgba(15, 23, 42, 0.12);
+        stroke: rgba(var(--palette-slate-900-rgb), 0.12);
     }
 
     .radarLabel {
-        fill: #64748B;
+        fill: var(--palette-slate-500);
     }
 
     .progressBarTrack {
-        background: #E2E8F0;
+        background: var(--palette-slate-200);
     }
 }

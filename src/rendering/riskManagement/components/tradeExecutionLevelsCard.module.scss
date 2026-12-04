@@ -8,7 +8,7 @@
 .ladderWrap {
     width: 100%;
     background: #080a0e;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.05);
     border-radius: 12px;
     padding: 12px;
     box-sizing: border-box;
@@ -34,7 +34,7 @@
 
 .footerItem {
     background: #080a0e;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.05);
     border-radius: 10px;
     padding: 9px 12px;
     display: flex;
@@ -44,14 +44,14 @@
 
 .fLabel {
     font-size: 11px;
-    color: #94a3b8;
+    color: var(--palette-slate-400);
     font-weight: 500;
 }
 
 .fValue {
     font-size: 13.5px;
     font-weight: 700;
-    color: #f1f5f9;
+    color: var(--palette-slate-100);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -60,12 +60,12 @@
 .fValueHighlight {
     font-size: 13.5px;
     font-weight: 800;
-    color: #18C98B;
+    color: var(--brand-primary);
 }
 
 .unit {
     font-size: 11px;
-    color: #64748b;
+    color: var(--palette-slate-500);
     font-weight: 600;
 }
 
@@ -74,58 +74,58 @@
     font-weight: 800;
     padding: 1px 6px;
     border-radius: 4px;
-    background: rgba(24, 201, 139, 0.15);
-    color: #18C98B;
-    border: 1px solid rgba(24, 201, 139, 0.3);
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    color: var(--brand-primary);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
 }
 
 .entryLine {
-    stroke: #ffffff;
+    stroke: var(--text-on-dark);
 }
 
 .entryDot {
-    fill: #ffffff;
+    fill: var(--text-on-dark);
 }
 
 .entryText {
-    fill: #f1f5f9;
+    fill: var(--palette-slate-100);
 }
 
 /* Light Mode Overrides */
 :global(html.light),
 :global([data-theme='light']) {
     .ladderWrap {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
     }
 
     .footerItem {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
     }
 
     .fLabel {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .fValue {
-        color: #0f172a;
+        color: var(--text-on-light);
     }
 
     .unit {
-        color: #64748b;
+        color: var(--palette-slate-500);
     }
 
     .entryLine {
-        stroke: #0f172a;
+        stroke: var(--text-on-light);
     }
 
     .entryDot {
-        fill: #0f172a;
+        fill: var(--text-on-light);
     }
 
     .entryText {
-        fill: #0f172a;
+        fill: var(--text-on-light);
     }
 
     .statusPill {

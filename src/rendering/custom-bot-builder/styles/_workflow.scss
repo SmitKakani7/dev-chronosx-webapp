@@ -2,8 +2,8 @@
   padding: 90px 0;
   position: relative;
   background: rgba(11, 20, 26, 0.5);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(var(--palette-white-rgb), 0.05);
+  border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.05);
 
   @media (max-width: 992px) {
     padding: 70px 0;
@@ -14,9 +14,9 @@
   }
 
   :global(html.light) & {
-    background: #FFFFFF;
-    border-top-color: #E2E8F0;
-    border-bottom-color: #E2E8F0;
+    background: var(--bg-surface-light);
+    border-top-color: var(--palette-slate-200);
+    border-bottom-color: var(--palette-slate-200);
   }
 }
 
@@ -47,7 +47,7 @@
 
 .workflowStepCard {
   background: rgba(13, 22, 28, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--palette-white-rgb), 0.08);
   border-radius: 20px;
   padding: 28px 22px;
   display: flex;
@@ -61,15 +61,15 @@
   }
 
   &:hover {
-    border-color: rgba(24, 201, 139, 0.4);
+    border-color: rgba(var(--palette-emerald-rgb), 0.4);
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 12px 30px rgba(var(--palette-black-rgb), 0.3);
   }
 
   .stepNumBadge {
     font-size: 0.82rem;
     font-weight: 800;
-    color: #18C98B;
+    color: var(--brand-primary);
     letter-spacing: 1px;
     margin-bottom: 14px;
 
@@ -82,7 +82,7 @@
   .stepTitle {
     font-size: 1.2rem;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin-bottom: 8px;
 
     @media (max-width: 576px) {
@@ -93,7 +93,7 @@
   .stepDesc {
     font-size: 0.9rem;
     line-height: 1.55;
-    color: rgba(255, 255, 255, 0.68);
+    color: rgba(var(--palette-white-rgb), 0.68);
     margin: 0;
 
     @media (max-width: 576px) {
@@ -102,16 +102,16 @@
   }
 
   :global(html.light) & {
-    background: #F8FAFC;
-    border-color: #E2E8F0;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+    background: var(--palette-slate-50);
+    border-color: var(--palette-slate-200);
+    box-shadow: 0 10px 25px rgba(var(--palette-slate-900-rgb), 0.04);
 
     .stepTitle {
-      color: #0F172A;
+      color: var(--text-on-light);
     }
 
     .stepDesc {
-      color: #64748B;
+      color: var(--palette-slate-500);
     }
   }
 }

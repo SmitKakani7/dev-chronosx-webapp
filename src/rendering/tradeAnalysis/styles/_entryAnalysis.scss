@@ -3,13 +3,13 @@
    ============================================================ */
 .entryAnalysisCard {
     background: linear-gradient(180deg, rgba(14, 20, 27, 0.95) 0%, rgba(9, 13, 18, 0.98) 100%);
-    border: 1px solid rgba(24, 201, 139, 0.22);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 20px;
     padding: 26px 30px;
     display: flex;
     flex-direction: column;
     gap: 22px;
-    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7), 0 0 30px -5px rgba(24, 201, 139, 0.08);
+    box-shadow: 0 20px 50px -10px rgba(var(--palette-black-rgb), 0.7), 0 0 30px -5px rgba(var(--palette-emerald-rgb), 0.08);
 
     @include respond-to('sm') {
         padding: 16px 14px;
@@ -26,7 +26,7 @@
         left: 0;
         right: 0;
         height: 2px;
-        background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.5) 25%, rgba(6, 182, 212, 0.8) 50%, rgba(24, 201, 139, 0.5) 75%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.5) 25%, rgba(6, 182, 212, 0.8) 50%, rgba(var(--palette-emerald-rgb), 0.5) 75%, transparent 100%);
     }
 
     .entryCardHeader {
@@ -45,19 +45,19 @@
                 width: 48px;
                 height: 48px;
                 border-radius: 12px;
-                background: linear-gradient(135deg, rgba(24, 201, 139, 0.15) 0%, rgba(6, 182, 212, 0.08) 100%);
-                border: 1px solid rgba(24, 201, 139, 0.35);
-                box-shadow: 0 0 18px rgba(24, 201, 139, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+                background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.15) 0%, rgba(6, 182, 212, 0.08) 100%);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                box-shadow: 0 0 18px rgba(var(--palette-emerald-rgb), 0.18), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.12);
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: #18C98B;
+                color: var(--brand-primary);
                 flex-shrink: 0;
 
                 svg {
                     width: 22px;
                     height: 22px;
-                    stroke: #18C98B;
+                    stroke: var(--brand-primary);
                 }
             }
 
@@ -70,7 +70,7 @@
                 h3 {
                     font-size: 19px;
                     font-weight: 700;
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                     margin: 0;
                     letter-spacing: -0.02em;
                     font-family: 'Inter', -apple-system, sans-serif;
@@ -97,16 +97,16 @@
                     }
 
                     &.qualityStrong {
-                        background: rgba(16, 185, 129, 0.12);
-                        border: 1px solid rgba(16, 185, 129, 0.45);
-                        color: #10B981;
-                        box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+                        background: rgba(var(--palette-emerald-500-rgb), 0.12);
+                        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.45);
+                        color: var(--palette-emerald-500);
+                        box-shadow: 0 0 14px rgba(var(--palette-emerald-500-rgb), 0.25);
                     }
 
                     &.qualityModerate {
                         background: rgba(14, 165, 233, 0.12);
                         border: 1px solid rgba(14, 165, 233, 0.45);
-                        color: #38BDF8;
+                        color: var(--palette-blue-400);
                         box-shadow: 0 0 14px rgba(14, 165, 233, 0.25);
                     }
                 }
@@ -114,7 +114,7 @@
 
             .entrySub {
                 font-size: 13px;
-                color: #94A3B8;
+                color: var(--palette-slate-400);
                 margin: 4px 0 0 0;
                 line-height: 1.5;
             }
@@ -141,8 +141,8 @@
         }
 
         .entryKpiCard {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.01) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: linear-gradient(180deg, rgba(var(--palette-white-rgb), 0.035) 0%, rgba(var(--palette-white-rgb), 0.01) 100%);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.08);
             border-radius: 14px;
             padding: 15px 14px 13px;
             display: flex;
@@ -160,10 +160,10 @@
             }
 
             &:hover {
-                background: linear-gradient(180deg, rgba(24, 201, 139, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-                border-color: rgba(24, 201, 139, 0.35);
+                background: linear-gradient(180deg, rgba(var(--palette-emerald-rgb), 0.06) 0%, rgba(var(--palette-white-rgb), 0.02) 100%);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
                 transform: translateY(-2px);
-                box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.5), 0 0 16px rgba(24, 201, 139, 0.08);
+                box-shadow: 0 8px 24px -4px rgba(var(--palette-black-rgb), 0.5), 0 0 16px rgba(var(--palette-emerald-rgb), 0.08);
             }
 
             .kpiTop {
@@ -175,25 +175,25 @@
                     width: 22px;
                     height: 22px;
                     border-radius: 6px;
-                    background: rgba(24, 201, 139, 0.1);
-                    border: 1px solid rgba(24, 201, 139, 0.25);
+                    background: rgba(var(--palette-emerald-rgb), 0.1);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    color: #18C98B;
+                    color: var(--brand-primary);
                     flex-shrink: 0;
 
                     svg {
                         width: 12px;
                         height: 12px;
-                        stroke: #18C98B;
+                        stroke: var(--brand-primary);
                     }
                 }
 
                 .kpiLabel {
                     font-size: 10px;
                     font-weight: 700;
-                    color: #94A3B8;
+                    color: var(--palette-slate-400);
                     text-transform: uppercase;
                     letter-spacing: 0.05em;
                     line-height: 1.25;
@@ -203,28 +203,28 @@
             .kpiValue {
                 font-size: 20px;
                 font-weight: 800;
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 letter-spacing: -0.02em;
                 margin: 2px 0;
                 font-family: 'Inter', sans-serif;
 
                 &.greenText {
-                    color: #10B981;
+                    color: var(--palette-emerald-500);
                 }
 
                 &.amberText {
-                    color: #38BDF8;
+                    color: var(--palette-blue-400);
                 }
 
                 &.redText {
-                    color: #EF4444;
+                    color: var(--palette-red-500);
                 }
             }
 
             .kpiValueHighlight {
                 font-size: 14px;
                 font-weight: 700;
-                color: #10B981;
+                color: var(--palette-emerald-500);
                 letter-spacing: -0.01em;
                 white-space: nowrap;
                 margin: 4px 0;
@@ -232,7 +232,7 @@
 
             .kpiSub {
                 font-size: 11px;
-                color: #64748B;
+                color: var(--palette-slate-500);
                 line-height: 1.35;
                 margin-top: auto;
                 font-weight: 500;
@@ -252,8 +252,8 @@
 
         .setupConditionBox,
         .volatilityBox {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.008) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            background: linear-gradient(180deg, rgba(var(--palette-white-rgb), 0.025) 0%, rgba(var(--palette-white-rgb), 0.008) 100%);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.09);
             border-radius: 14px;
             padding: 20px 22px;
             display: flex;
@@ -267,8 +267,8 @@
             }
 
             &:hover {
-                border-color: rgba(24, 201, 139, 0.3);
-                background: rgba(255, 255, 255, 0.035);
+                border-color: rgba(var(--palette-emerald-rgb), 0.3);
+                background: rgba(var(--palette-white-rgb), 0.035);
             }
 
             .boxTag {
@@ -279,11 +279,11 @@
                 font-weight: 700;
                 letter-spacing: 0.08em;
                 text-transform: uppercase;
-                color: #18C98B;
+                color: var(--brand-primary);
                 padding: 4px 10px;
                 border-radius: 6px;
-                background: rgba(24, 201, 139, 0.1);
-                border: 1px solid rgba(24, 201, 139, 0.25);
+                background: rgba(var(--palette-emerald-rgb), 0.1);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
                 width: fit-content;
                 margin-bottom: 2px;
 
@@ -291,15 +291,15 @@
                     width: 5px;
                     height: 5px;
                     border-radius: 50%;
-                    background: #18C98B;
-                    box-shadow: 0 0 6px #18C98B;
+                    background: var(--brand-primary);
+                    box-shadow: 0 0 6px var(--brand-primary);
                 }
             }
 
             h4 {
                 font-size: 16px;
                 font-weight: 700;
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 margin: 0;
                 line-height: 1.45;
                 letter-spacing: -0.01em;
@@ -308,7 +308,7 @@
             p,
             .volatilityText {
                 font-size: 13px;
-                color: #94A3B8;
+                color: var(--palette-slate-400);
                 line-height: 1.6;
                 margin: 0;
             }
@@ -320,13 +320,13 @@
                 margin-top: 6px;
                 padding: 12px 14px;
                 border-radius: 10px;
-                background: rgba(24, 201, 139, 0.04);
-                border: 1px solid rgba(24, 201, 139, 0.15);
+                background: rgba(var(--palette-emerald-rgb), 0.04);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
 
                 .newsLabel {
                     font-size: 11px;
                     font-weight: 800;
-                    color: #18C98B;
+                    color: var(--brand-primary);
                     text-transform: uppercase;
                     letter-spacing: 0.08em;
                     flex-shrink: 0;
@@ -334,7 +334,7 @@
 
                 .newsEvents {
                     font-size: 13px;
-                    color: #E2E8F0;
+                    color: var(--palette-slate-200);
                     line-height: 1.5;
                     font-weight: 500;
                 }
@@ -353,8 +353,8 @@
         }
 
         .entryColBox {
-            background: linear-gradient(180deg, rgba(16, 185, 129, 0.035) 0%, rgba(255, 255, 255, 0.008) 100%);
-            border: 1px solid rgba(16, 185, 129, 0.2);
+            background: linear-gradient(180deg, rgba(var(--palette-emerald-500-rgb), 0.035) 0%, rgba(var(--palette-white-rgb), 0.008) 100%);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.2);
             border-radius: 14px;
             padding: 20px 22px;
             display: flex;
@@ -362,7 +362,7 @@
             gap: 14px;
 
             &.riskColBox {
-                background: linear-gradient(180deg, rgba(56, 189, 248, 0.035) 0%, rgba(255, 255, 255, 0.008) 100%);
+                background: linear-gradient(180deg, rgba(56, 189, 248, 0.035) 0%, rgba(var(--palette-white-rgb), 0.008) 100%);
                 border: 1px solid rgba(56, 189, 248, 0.2);
             }
 
@@ -375,25 +375,25 @@
                     width: 28px;
                     height: 28px;
                     border-radius: 8px;
-                    background: rgba(16, 185, 129, 0.12);
-                    border: 1px solid rgba(16, 185, 129, 0.3);
+                    background: rgba(var(--palette-emerald-500-rgb), 0.12);
+                    border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    color: #10B981;
+                    color: var(--palette-emerald-500);
                     flex-shrink: 0;
 
                     &.riskHeaderIconWrap {
                         background: rgba(56, 189, 248, 0.12);
                         border-color: rgba(56, 189, 248, 0.3);
-                        color: #38BDF8;
+                        color: var(--palette-blue-400);
                     }
                 }
 
                 h4 {
                     font-size: 15px;
                     font-weight: 700;
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                     margin: 0;
                     letter-spacing: -0.01em;
                 }
@@ -410,15 +410,15 @@
                     align-items: flex-start;
                     gap: 11px;
                     font-size: 13px;
-                    color: #E2E8F0;
+                    color: var(--palette-slate-200);
                     line-height: 1.55;
 
                     .checkBulletBadge {
                         width: 18px;
                         height: 18px;
                         border-radius: 50%;
-                        background: rgba(16, 185, 129, 0.15);
-                        border: 1px solid rgba(16, 185, 129, 0.4);
+                        background: rgba(var(--palette-emerald-500-rgb), 0.15);
+                        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
                         display: flex;
                         align-items: center;
                         justify-content: center;
@@ -481,16 +481,16 @@
 
     &:hover {
         background: $primaryGold;
-        color: #000000;
+        color: var(--palette-black);
         transform: translateY(-1px);
         box-shadow: 0 4px 12px rgba(244, 209, 122, 0.3);
     }
 }
 
 .rowAnalyzeBtn {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #FFFFFF;
+    background: rgba(var(--palette-white-rgb), 0.05);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.12);
+    color: var(--text-on-dark);
     border-radius: 6px;
     padding: 5px 10px;
     font-size: 12px;
@@ -522,11 +522,11 @@
 }
 
 .profitCell {
-    color: #10B981;
+    color: var(--palette-emerald-500);
     font-weight: 700;
 }
 
 .symbolCell {
     font-weight: 700;
 }
-
+

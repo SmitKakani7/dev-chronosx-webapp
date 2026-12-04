@@ -157,24 +157,24 @@
 // ----------------------------------------------------------------------------
 .bullish {
     .candleBody {
-        background: linear-gradient(180deg, #2DD4BF 0%, #10B981 50%, #059669 100%);
-        box-shadow: 0 0 10px rgba(16, 185, 129, 0.55), 0 0 18px rgba(16, 185, 129, 0.22);
+        background: linear-gradient(180deg, #2DD4BF 0%, var(--palette-emerald-500) 50%, var(--palette-emerald-600) 100%);
+        box-shadow: 0 0 10px rgba(var(--palette-emerald-500-rgb), 0.55), 0 0 18px rgba(var(--palette-emerald-500-rgb), 0.22);
     }
     .wickUpper,
     .wickLower {
-        background-color: #10B981;
-        box-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+        background-color: var(--palette-emerald-500);
+        box-shadow: 0 0 5px rgba(var(--palette-emerald-500-rgb), 0.5);
     }
 }
 
 .bearish {
     .candleBody {
-        background: linear-gradient(180deg, #F87171 0%, #EF4444 50%, #DC2626 100%);
+        background: linear-gradient(180deg, var(--palette-red-400) 0%, var(--palette-red-500) 50%, var(--palette-red-600) 100%);
         box-shadow: 0 0 10px rgba(239, 68, 68, 0.55), 0 0 18px rgba(239, 68, 68, 0.22);
     }
     .wickUpper,
     .wickLower {
-        background-color: #EF4444;
+        background-color: var(--palette-red-500);
         box-shadow: 0 0 5px rgba(239, 68, 68, 0.5);
     }
 }
@@ -191,24 +191,24 @@
 [data-theme='light'] .loaderWrapper {
     .bullish {
         .candleBody {
-            background: linear-gradient(180deg, #10B981 0%, #059669 60%, #047857 100%);
-            box-shadow: 0 1px 4px rgba(5, 150, 105, 0.45), 0 0 8px rgba(16, 185, 129, 0.25);
+            background: linear-gradient(180deg, var(--palette-emerald-500) 0%, var(--palette-emerald-600) 60%, var(--palette-emerald-700) 100%);
+            box-shadow: 0 1px 4px rgba(var(--palette-emerald-600-rgb), 0.45), 0 0 8px rgba(var(--palette-emerald-500-rgb), 0.25);
         }
         .wickUpper,
         .wickLower {
-            background-color: #059669;
+            background-color: var(--palette-emerald-600);
             box-shadow: none;
         }
     }
 
     .bearish {
         .candleBody {
-            background: linear-gradient(180deg, #EF4444 0%, #DC2626 60%, #B91C1C 100%);
+            background: linear-gradient(180deg, var(--palette-red-500) 0%, var(--palette-red-600) 60%, #B91C1C 100%);
             box-shadow: 0 1px 4px rgba(220, 38, 38, 0.45), 0 0 8px rgba(239, 68, 68, 0.25);
         }
         .wickUpper,
         .wickLower {
-            background-color: #DC2626;
+            background-color: var(--palette-red-600);
             box-shadow: none;
         }
     }
@@ -285,12 +285,12 @@
 .loaderText {
     font-size: 13px;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(var(--palette-white-rgb), 0.72);
     letter-spacing: 0.25px;
 
     :global(html.light) &,
     :global(body.light) &,
     :global([data-theme='light']) & {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 }

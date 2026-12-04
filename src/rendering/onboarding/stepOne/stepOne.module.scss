@@ -31,9 +31,9 @@
         gap: 8px;
         padding: 4px 10px;
         border-radius: 4px;
-        background: rgba(24, 201, 139, 0.08);
-        border: 1px solid rgba(24, 201, 139, 0.25);
-        color: #18C98B;
+        background: rgba(var(--palette-emerald-rgb), 0.08);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        color: var(--brand-primary);
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.8px;
@@ -44,24 +44,24 @@
             width: 6px;
             height: 6px;
             border-radius: 2px;
-            background: #18C98B;
-            box-shadow: 0 0 6px #18C98B;
+            background: var(--brand-primary);
+            box-shadow: 0 0 6px var(--brand-primary);
         }
 
         :global(html.light) &,
         :global(html[data-theme='light']) &,
         :global([data-theme='light']) &,
         :global(.light) & {
-            background: rgba(16, 185, 129, 0.1);
-            border-color: rgba(16, 185, 129, 0.3);
-            color: #059669;
+            background: rgba(var(--palette-emerald-500-rgb), 0.1);
+            border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+            color: var(--palette-emerald-600);
         }
     }
 
     .mainTitle {
         font-size: 34px;
         font-weight: 700;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         line-height: 1.15;
         margin: 0 0 10px 0;
         font-family: "Euclid-Bold", sans-serif;
@@ -71,7 +71,7 @@
         :global(html[data-theme='light']) &,
         :global([data-theme='light']) &,
         :global(.light) & {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         @include respond-to('lg') {
@@ -83,8 +83,8 @@
         }
 
         .accentText {
-            color: #18c98b;
-            background: #18c98b;
+            color: var(--brand-primary);
+            background: var(--brand-primary);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: inline;
@@ -93,8 +93,8 @@
             :global(html[data-theme='light']) &,
             :global([data-theme='light']) &,
             :global(.light) & {
-                color: #059669;
-                background: #059669;
+                color: var(--palette-emerald-600);
+                background: var(--palette-emerald-600);
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
             }
@@ -102,7 +102,7 @@
     }
 
     .subtitle {
-        color: rgba(255, 255, 255, 0.65);
+        color: rgba(var(--palette-white-rgb), 0.65);
         font-size: 14.5px;
         line-height: 1.5;
         margin: 0;
@@ -112,7 +112,7 @@
         :global(html[data-theme='light']) &,
         :global([data-theme='light']) &,
         :global(.light) & {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
 
         @include respond-to('sm') {
@@ -148,51 +148,51 @@
         padding: 18px 18px;
         border-radius: 8px;
         background: linear-gradient(180deg, rgba(12, 17, 21, 0.9) 0%, rgba(6, 10, 12, 0.96) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.1);
         cursor: pointer;
         transition: all 0.2s ease;
         user-select: none;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.35);
 
         :global(html.light) &,
         :global(html[data-theme='light']) &,
         :global([data-theme='light']) &,
         :global(.light) & {
-            background: #FFFFFF;
-            border: 1px solid rgba(15, 23, 42, 0.1);
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+            box-shadow: 0 4px 18px rgba(var(--palette-black-rgb), 0.05);
 
             &:hover {
-                border-color: rgba(24, 201, 139, 0.5);
-                background: #FFFFFF;
-                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 12px rgba(24, 201, 139, 0.1);
+                border-color: rgba(var(--palette-emerald-rgb), 0.5);
+                background: var(--bg-surface-light);
+                box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.08), 0 0 12px rgba(var(--palette-emerald-rgb), 0.1);
             }
 
             &.selected {
-                border-color: #10B981;
-                background: rgba(24, 201, 139, 0.06);
-                box-shadow: 0 0 20px rgba(24, 201, 139, 0.18), inset 0 0 12px rgba(24, 201, 139, 0.03);
+                border-color: var(--palette-emerald-500);
+                background: rgba(var(--palette-emerald-rgb), 0.06);
+                box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.18), inset 0 0 12px rgba(var(--palette-emerald-rgb), 0.03);
             }
 
             .cardHeaderRow {
                 .iconBox {
-                    background: rgba(24, 201, 139, 0.1);
-                    border-color: rgba(24, 201, 139, 0.3);
+                    background: rgba(var(--palette-emerald-rgb), 0.1);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.3);
                 }
 
                 .badgeAndCheckbox {
                     .timeframeBadge {
-                        color: #475569;
-                        background: #F1F5F9;
-                        border-color: rgba(15, 23, 42, 0.08);
+                        color: var(--palette-slate-600);
+                        background: var(--palette-slate-100);
+                        border-color: rgba(var(--palette-slate-900-rgb), 0.08);
                     }
 
                     .checkbox {
-                        border-color: rgba(15, 23, 42, 0.25);
+                        border-color: rgba(var(--palette-slate-900-rgb), 0.25);
 
                         &.checked {
-                            border-color: #10B981;
-                            background: #10B981;
+                            border-color: var(--palette-emerald-500);
+                            background: var(--palette-emerald-500);
                         }
                     }
                 }
@@ -200,38 +200,38 @@
 
             .cardBody {
                 .optionLabel {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 .optionDesc {
-                    color: #475569;
+                    color: var(--palette-slate-600);
                 }
             }
 
             &.selected .cardHeaderRow .iconBox {
-                background: rgba(24, 201, 139, 0.2);
-                border-color: #10B981;
+                background: rgba(var(--palette-emerald-rgb), 0.2);
+                border-color: var(--palette-emerald-500);
             }
 
             &.selected .cardHeaderRow .badgeAndCheckbox .timeframeBadge {
-                color: #059669;
-                border-color: rgba(16, 185, 129, 0.35);
-                background: rgba(16, 185, 129, 0.1);
+                color: var(--palette-emerald-600);
+                border-color: rgba(var(--palette-emerald-500-rgb), 0.35);
+                background: rgba(var(--palette-emerald-500-rgb), 0.1);
             }
         }
 
 
         &:hover {
-            border-color: rgba(24, 201, 139, 0.45);
+            border-color: rgba(var(--palette-emerald-rgb), 0.45);
             background: linear-gradient(180deg, rgba(16, 23, 28, 0.95) 0%, rgba(8, 14, 17, 0.98) 100%);
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 12px rgba(24, 201, 139, 0.08);
+            box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.5), 0 0 12px rgba(var(--palette-emerald-rgb), 0.08);
         }
 
         &.selected {
-            border-color: #18C98B;
-            background: linear-gradient(180deg, rgba(24, 201, 139, 0.09) 0%, rgba(6, 12, 10, 0.96) 100%);
-            box-shadow: 0 0 20px rgba(24, 201, 139, 0.18), inset 0 0 12px rgba(24, 201, 139, 0.03);
+            border-color: var(--brand-primary);
+            background: linear-gradient(180deg, rgba(var(--palette-emerald-rgb), 0.09) 0%, rgba(6, 12, 10, 0.96) 100%);
+            box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.18), inset 0 0 12px rgba(var(--palette-emerald-rgb), 0.03);
         }
 
         .cardHeaderRow {
@@ -244,8 +244,8 @@
                 width: 36px;
                 height: 36px;
                 border-radius: 6px;
-                background: rgba(24, 201, 139, 0.1);
-                border: 1px solid rgba(24, 201, 139, 0.25);
+                background: rgba(var(--palette-emerald-rgb), 0.1);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -265,19 +265,19 @@
                 .timeframeBadge {
                     font-size: 9.5px;
                     font-weight: 700;
-                    color: rgba(255, 255, 255, 0.6);
-                    background: rgba(255, 255, 255, 0.05);
+                    color: rgba(var(--palette-white-rgb), 0.6);
+                    background: rgba(var(--palette-white-rgb), 0.05);
                     padding: 2.5px 6px;
                     border-radius: 4px;
                     letter-spacing: 0.5px;
-                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
                 }
 
                 .checkbox {
                     width: 18px;
                     height: 18px;
                     border-radius: 4px;
-                    border: 1.5px solid rgba(255, 255, 255, 0.25);
+                    border: 1.5px solid rgba(var(--palette-white-rgb), 0.25);
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -285,9 +285,9 @@
                     transition: all 0.2s ease;
 
                     &.checked {
-                        border-color: #18C98B;
-                        background: #18C98B;
-                        box-shadow: 0 0 8px rgba(24, 201, 139, 0.5);
+                        border-color: var(--brand-primary);
+                        background: var(--brand-primary);
+                        box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.5);
                     }
                 }
             }
@@ -295,7 +295,7 @@
 
         .cardBody {
             .optionLabel {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-size: 16px;
                 font-weight: 700;
                 margin: 0 0 5px 0;
@@ -303,7 +303,7 @@
             }
 
             .optionDesc {
-                color: rgba(255, 255, 255, 0.65);
+                color: rgba(var(--palette-white-rgb), 0.65);
                 font-size: 13px;
                 line-height: 1.45;
                 margin: 0;
@@ -312,15 +312,15 @@
         }
 
         &.selected .cardHeaderRow .iconBox {
-            background: rgba(24, 201, 139, 0.2);
-            border-color: #18C98B;
-            box-shadow: 0 0 10px rgba(24, 201, 139, 0.25);
+            background: rgba(var(--palette-emerald-rgb), 0.2);
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.25);
         }
 
         &.selected .cardHeaderRow .badgeAndCheckbox .timeframeBadge {
-            color: #18C98B;
-            border-color: rgba(24, 201, 139, 0.3);
-            background: rgba(24, 201, 139, 0.1);
+            color: var(--brand-primary);
+            border-color: rgba(var(--palette-emerald-rgb), 0.3);
+            background: rgba(var(--palette-emerald-rgb), 0.1);
         }
     }
 }

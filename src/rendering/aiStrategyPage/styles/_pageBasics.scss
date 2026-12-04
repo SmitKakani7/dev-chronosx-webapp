@@ -3,15 +3,15 @@
 /* ========================================================================= */
 .pageWrapper {
     position: relative;
-    background-color: #040605;
-    color: #FFFFFF;
+    background-color: var(--bg-page-dark);
+    color: var(--text-on-dark);
     overflow: hidden;
     min-height: 100vh;
     font-family: inherit;
 
     :global(html.light) & {
-        background-color: #F8FAFC;
-        color: #0F172A;
+        background-color: var(--palette-slate-50);
+        color: var(--text-on-light);
     }
 }
 
@@ -22,7 +22,7 @@
     transform: translateX(-50%);
     width: 950px;
     height: 620px;
-    background: radial-gradient(circle, rgba(24, 201, 139, 0.15) 0%, rgba(24, 201, 139, 0.05) 50%, transparent 75%);
+    background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.15) 0%, rgba(var(--palette-emerald-rgb), 0.05) 50%, transparent 75%);
     pointer-events: none;
     z-index: 0;
     filter: blur(80px);
@@ -35,7 +35,7 @@
     transform: translate(-50%, -50%);
     width: 1000px;
     height: 700px;
-    background: radial-gradient(circle, rgba(24, 201, 139, 0.08) 0%, rgba(16, 185, 129, 0.04) 40%, transparent 70%);
+    background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 40%, transparent 70%);
     pointer-events: none;
     z-index: 0;
     filter: blur(100px);
@@ -48,7 +48,7 @@
     transform: translateX(-50%);
     width: 800px;
     height: 500px;
-    background: radial-gradient(circle, rgba(24, 201, 139, 0.12) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.12) 0%, transparent 70%);
     pointer-events: none;
     z-index: 0;
     filter: blur(90px);
@@ -58,8 +58,8 @@
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        linear-gradient(to right, rgba(var(--palette-white-rgb), 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(var(--palette-white-rgb), 0.02) 1px, transparent 1px);
     background-size: 48px 48px;
     pointer-events: none;
     z-index: 0;
@@ -70,7 +70,7 @@
 }
 
 .goldGradient {
-    color: #18C98B;
+    color: var(--brand-primary);
     background: none;
     -webkit-text-fill-color: initial;
     display: inline-block;
@@ -97,8 +97,8 @@
     gap: 6px;
     padding: 6px 14px;
     border-radius: 9999px;
-    background: rgba(24, 201, 139, 0.08);
-    border: 1px solid rgba(24, 201, 139, 0.25);
+    background: rgba(var(--palette-emerald-rgb), 0.08);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     margin-bottom: 16px;
 
     span {
@@ -106,7 +106,7 @@
         font-weight: 800;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        color: #18C98B;
+        color: var(--brand-primary);
     }
 }
 
@@ -115,7 +115,7 @@
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.18;
-    color: #FFFFFF;
+    color: var(--text-on-dark);
     margin-bottom: 14px;
     text-transform: uppercase;
 

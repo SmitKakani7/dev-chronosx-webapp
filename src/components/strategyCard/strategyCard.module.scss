@@ -10,13 +10,13 @@
 
     // Dark Mode (Default) — ChronosX Signature Emerald Green Accents
     background: #0D1411;
-    border: 1px solid rgba(24, 201, 139, 0.2);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 20px rgba(24, 201, 139, 0.04);
-    color: #FFFFFF;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+    box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.45), 0 0 20px rgba(var(--palette-emerald-rgb), 0.04);
+    color: var(--text-on-dark);
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.45);
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(24, 201, 139, 0.1);
+        border-color: rgba(var(--palette-emerald-rgb), 0.45);
+        box-shadow: 0 14px 36px rgba(var(--palette-black-rgb), 0.6), 0 0 24px rgba(var(--palette-emerald-rgb), 0.1);
         transform: translateY(-2px);
     }
 
@@ -51,20 +51,20 @@
 
         &.rankGold {
             background: rgba(245, 158, 11, 0.15);
-            color: #F59E0B;
+            color: var(--palette-amber-500);
             border: 1px solid rgba(245, 158, 11, 0.35);
         }
 
         &.rankSilver {
             background: rgba(148, 163, 184, 0.15);
-            color: #94A3B8;
+            color: var(--palette-slate-400);
             border: 1px solid rgba(148, 163, 184, 0.3);
         }
 
         &.rankOther {
-            background: rgba(255, 255, 255, 0.06);
-            color: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(var(--palette-white-rgb), 0.06);
+            color: rgba(var(--palette-white-rgb), 0.7);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.12);
         }
     }
 
@@ -78,7 +78,7 @@
             font-size: 17px;
             font-weight: 700;
             margin: 0;
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             letter-spacing: -0.2px;
             white-space: nowrap;
             overflow: hidden;
@@ -100,7 +100,7 @@
 
                 &.tagInstitutional {
                     background: rgba(245, 158, 11, 0.12);
-                    color: #F59E0B;
+                    color: var(--palette-amber-500);
                     border: 1px solid rgba(245, 158, 11, 0.25);
                 }
 
@@ -111,9 +111,9 @@
                 }
 
                 &.tagBreakout {
-                    background: rgba(24, 201, 139, 0.12);
-                    color: #18C98B;
-                    border: 1px solid rgba(24, 201, 139, 0.25);
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    color: var(--brand-primary);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
                 }
 
                 &.tagMomentum {
@@ -128,9 +128,9 @@
                 font-weight: 500;
                 padding: 2px 10px;
                 border-radius: 9999px;
-                background: rgba(255, 255, 255, 0.06);
-                color: rgba(255, 255, 255, 0.7);
-                border: 1px solid rgba(255, 255, 255, 0.1);
+                background: rgba(var(--palette-white-rgb), 0.06);
+                color: rgba(var(--palette-white-rgb), 0.7);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.1);
             }
 
             .activeCountTag {
@@ -138,9 +138,9 @@
                 font-weight: 500;
                 padding: 2px 10px;
                 border-radius: 9999px;
-                background: rgba(24, 201, 139, 0.12);
-                color: #18C98B;
-                border: 1px solid rgba(24, 201, 139, 0.28);
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                color: var(--brand-primary);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
                 display: flex;
                 align-items: center;
                 gap: 4px;
@@ -156,23 +156,23 @@
     .totalPips {
         font-size: 20px;
         font-weight: 700;
-        color: #18C98B;
+        color: var(--brand-primary);
         letter-spacing: -0.3px;
         display: block;
 
         &.pipsPositive {
-            color: #18C98B;
+            color: var(--brand-primary);
         }
 
         &.pipsNegative {
-            color: #EF4444;
+            color: var(--palette-red-500);
         }
     }
 
     .winRateSubtitle {
         font-size: 12.5px;
         font-weight: 500;
-        color: rgba(255, 255, 255, 0.6);
+        color: rgba(var(--palette-white-rgb), 0.6);
         margin-top: 3px;
     }
 }
@@ -184,17 +184,17 @@
     gap: 16px;
     font-size: 13px;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(var(--palette-white-rgb), 0.7);
     margin-bottom: 10px;
 
     .riskBadge {
         display: flex;
         align-items: center;
         gap: 6px;
-        color: #18C98B;
+        color: var(--brand-primary);
 
         svg {
-            color: #18C98B;
+            color: var(--brand-primary);
         }
     }
 
@@ -202,10 +202,10 @@
         display: flex;
         align-items: center;
         gap: 6px;
-        color: rgba(255, 255, 255, 0.7);
+        color: rgba(var(--palette-white-rgb), 0.7);
 
         svg {
-            color: #18C98B;
+            color: var(--brand-primary);
         }
     }
 }
@@ -214,7 +214,7 @@
 .description {
     font-size: 13px;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(var(--palette-white-rgb), 0.65);
     margin: 0 0 16px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -238,20 +238,20 @@
         padding: 12px 6px;
         border-radius: 12px;
         background: #111A16;
-        border: 1px solid rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.07);
         text-align: center;
         transition: all 0.2s ease;
 
         &.statBoxWin {
-            background: rgba(24, 201, 139, 0.09);
-            border-color: rgba(24, 201, 139, 0.25);
+            background: rgba(var(--palette-emerald-rgb), 0.09);
+            border-color: rgba(var(--palette-emerald-rgb), 0.25);
 
             .statIcon {
-                color: #18C98B;
+                color: var(--brand-primary);
             }
 
             .statValue {
-                color: #18C98B;
+                color: var(--brand-primary);
             }
         }
 
@@ -260,36 +260,36 @@
             border-color: rgba(239, 68, 68, 0.25);
 
             .statIcon {
-                color: #EF4444;
+                color: var(--palette-red-500);
             }
 
             .statValue {
-                color: #EF4444;
+                color: var(--palette-red-500);
             }
         }
 
         &.statBoxPips {
-            background: rgba(24, 201, 139, 0.04);
-            border-color: rgba(24, 201, 139, 0.15);
+            background: rgba(var(--palette-emerald-rgb), 0.04);
+            border-color: rgba(var(--palette-emerald-rgb), 0.15);
 
             .statIcon {
-                color: #18C98B;
+                color: var(--brand-primary);
             }
         }
 
         &.statBoxConf {
-            background: rgba(255, 255, 255, 0.03);
-            border-color: rgba(255, 255, 255, 0.08);
+            background: rgba(var(--palette-white-rgb), 0.03);
+            border-color: rgba(var(--palette-white-rgb), 0.08);
 
             .statIcon {
-                color: #18C98B;
+                color: var(--brand-primary);
             }
         }
 
         .statIcon {
             font-size: 14px;
             margin-bottom: 4px;
-            color: #18C98B;
+            color: var(--brand-primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -298,14 +298,14 @@
         .statValue {
             font-size: 19px;
             font-weight: 700;
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             line-height: 1.2;
         }
 
         .statLabel {
             font-size: 11.5px;
             font-weight: 500;
-            color: rgba(255, 255, 255, 0.55);
+            color: rgba(var(--palette-white-rgb), 0.55);
             margin-top: 3px;
         }
     }
@@ -313,8 +313,8 @@
 
 // 4.5 Walk-Forward Tests Section
 .walkForwardSection {
-    background: rgba(0, 0, 0, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(var(--palette-black-rgb), 0.28);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 12px;
     padding: 12px 14px;
     margin-bottom: 18px;
@@ -328,12 +328,12 @@
         font-weight: 700;
         letter-spacing: 0.6px;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.6);
+        color: rgba(var(--palette-white-rgb), 0.6);
 
         .walkForwardPeriod {
             font-size: 11px;
             font-weight: 500;
-            color: rgba(255, 255, 255, 0.4);
+            color: rgba(var(--palette-white-rgb), 0.4);
             text-transform: none;
         }
     }
@@ -352,16 +352,16 @@
         font-weight: 500;
 
         .periodName {
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(var(--palette-white-rgb), 0.8);
         }
 
         .periodPnl {
-            color: #18C98B;
+            color: var(--brand-primary);
             font-weight: 700;
             font-family: inherit;
 
             .periodReturn {
-                color: #10B981;
+                color: var(--palette-emerald-500);
                 font-size: 11.5px;
                 font-weight: 500;
             }
@@ -382,21 +382,21 @@
         .winRateLabel {
             font-size: 13px;
             font-weight: 500;
-            color: rgba(255, 255, 255, 0.75);
+            color: rgba(var(--palette-white-rgb), 0.75);
         }
 
         .winRatePct {
             font-size: 13px;
             font-weight: 700;
-            color: #FFFFFF;
+            color: var(--text-on-dark);
         }
     }
 
     .progressTrack {
         width: 100%;
         height: 8px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(var(--palette-white-rgb), 0.08);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.1);
         border-radius: 999px;
         overflow: hidden;
     }
@@ -404,8 +404,8 @@
     .progressFill {
         height: 100%;
         border-radius: 999px;
-        background: linear-gradient(90deg, #10B981, #18C98B);
-        box-shadow: 0 0 10px rgba(24, 201, 139, 0.4);
+        background: linear-gradient(90deg, var(--palette-emerald-500), var(--brand-primary));
+        box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.4);
         transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 }
@@ -432,7 +432,7 @@
         gap: 9px;
         padding: 11px 20px;
         border-radius: 999px;
-        background: linear-gradient(90deg, #10B981 0%, #00F2FE 100%);
+        background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00F2FE 100%);
         color: #051814;
         font-size: 13.5px;
         font-weight: 600;

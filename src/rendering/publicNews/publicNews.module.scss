@@ -4,14 +4,14 @@
 .publicNewsWrapper {
     padding: 130px 24px 80px;
     min-height: 85vh;
-    background: #040605;
-    color: #FFFFFF;
+    background: var(--bg-page-dark);
+    color: var(--text-on-dark);
     position: relative;
     overflow: hidden;
 
     :global(html.light) & {
-        background: #F8FAFC;
-        color: #0F172A;
+        background: var(--palette-slate-50);
+        color: var(--text-on-light);
     }
 
     @include respond-to('md') {
@@ -30,7 +30,7 @@
         transform: translateX(-50%);
         width: 800px;
         height: 380px;
-        background: radial-gradient(circle, rgba(24, 201, 139, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(var(--palette-black-rgb), 0) 70%);
         pointer-events: none;
         z-index: 0;
     }
@@ -43,7 +43,7 @@
     }
 
     :global(html.light) & {
-        background: #F8FAFC;
-        color: #0F172A;
+        background: var(--palette-slate-50);
+        color: var(--text-on-light);
     }
 }

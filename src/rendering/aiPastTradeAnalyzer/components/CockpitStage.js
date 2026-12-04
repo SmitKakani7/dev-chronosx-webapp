@@ -80,7 +80,6 @@ export default function CockpitStage({ selectedTrade, onSelectPreset }) {
                             height={480}
                             priority
                             className={styles.brainImg}
-                            style={{ filter: 'hue-rotate(105deg) saturate(1.25)' }}
                         />
                         <div className={styles.hologramLaser} />
                         <div className={styles.hologramVignette} />

@@ -4,48 +4,48 @@
 :global(html.light) .aiStrategyWrapper,
 :global(html[data-theme='light']) .aiStrategyWrapper,
 :global([data-theme='light']) .aiStrategyWrapper {
-    color: #0F172A;
+    color: var(--text-on-light);
 
     .header {
         .titleArea {
             h2 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
             p {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
         }
     }
 
     .strategyDropdownContainer {
-        background: #FFFFFF;
-        border-color: rgba(24, 201, 139, 0.3);
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
+        box-shadow: 0 2px 10px rgba(var(--palette-slate-900-rgb), 0.06);
 
         .dropdownLabel {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         .customSelectWrapper {
             .customSelectOptions,
             .customDropdownMenu {
-                background: #FFFFFF;
-                border-color: rgba(24, 201, 139, 0.25);
-                box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+                background: var(--bg-surface-light);
+                border-color: rgba(var(--palette-emerald-rgb), 0.25);
+                box-shadow: 0 10px 25px rgba(var(--palette-slate-900-rgb), 0.12);
 
                 .customOption,
                 .customDropdownItem {
-                    color: #1E293B;
+                    color: var(--palette-slate-800);
 
                     &:hover {
-                        background: rgba(24, 201, 139, 0.08);
-                        color: #047857;
+                        background: rgba(var(--palette-emerald-rgb), 0.08);
+                        color: var(--palette-emerald-700);
                     }
 
                     &.selectedOption,
                     &.itemSelected {
-                        background: rgba(24, 201, 139, 0.14);
-                        color: #047857;
+                        background: rgba(var(--palette-emerald-rgb), 0.14);
+                        color: var(--palette-emerald-700);
                     }
                 }
             }
@@ -53,27 +53,27 @@
     }
 
     .strategyCategoryFilterBar {
-        background: #FFFFFF;
-        border-color: rgba(24, 201, 139, 0.25);
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.05);
 
         .filterTitleGroup {
-            color: #0F172A;
+            color: var(--text-on-light);
 
             .filterIcon {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
         }
 
         .categoryPill {
-            background: #F8FAFC;
-            color: #475569;
-            border-color: rgba(24, 201, 139, 0.2);
+            background: var(--palette-slate-50);
+            color: var(--palette-slate-600);
+            border-color: rgba(var(--palette-emerald-rgb), 0.2);
 
             &:hover {
-                background: rgba(24, 201, 139, 0.1);
-                color: #047857;
-                border-color: #18C98B;
+                background: rgba(var(--palette-emerald-rgb), 0.1);
+                color: var(--palette-emerald-700);
+                border-color: var(--brand-primary);
             }
 
             &.activeCategoryPill {
@@ -83,7 +83,7 @@
                 box-shadow: 0 2px 10px rgba(0, 229, 163, 0.35);
 
                 &:hover {
-                    background: #18C98B;
+                    background: var(--brand-primary);
                     color: #041811;
                 }
             }
@@ -93,73 +93,73 @@
     .watchlistPanel,
     .chartPanel,
     .analysisPanel {
-        background: #FFFFFF;
-        border-color: rgba(24, 201, 139, 0.25);
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.06);
 
         .watchlistHeader h3,
         .analysisHeader h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .watchlistControls {
             .searchBox {
-                background: #F1F5F9;
-                border-color: rgba(24, 201, 139, 0.3);
+                background: var(--palette-slate-100);
+                border-color: rgba(var(--palette-emerald-rgb), 0.3);
 
                 input {
-                    color: #0F172A;
+                    color: var(--text-on-light);
 
                     &::placeholder {
-                        color: #94A3B8;
+                        color: var(--palette-slate-400);
                     }
                 }
             }
         }
 
         .watchlistCard {
-            background: #F8FAFC;
-            border-color: rgba(24, 201, 139, 0.18);
+            background: var(--palette-slate-50);
+            border-color: rgba(var(--palette-emerald-rgb), 0.18);
 
             &:hover,
             &.activeCard {
-                background: rgba(24, 201, 139, 0.08);
-                border-color: #18C98B;
+                background: rgba(var(--palette-emerald-rgb), 0.08);
+                border-color: var(--brand-primary);
             }
 
             .symbolText {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             .priceText {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
         }
 
         .watchlistHeader {
             h3 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             .watchlistCount {
-                background: #ECFDF5;
-                border: 1px solid rgba(16, 185, 129, 0.3);
-                color: #059669;
+                background: var(--palette-emerald-50);
+                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
+                color: var(--palette-emerald-600);
             }
         }
 
         .watchlistSearchContainer {
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            background: var(--palette-slate-50);
+            border: 1px solid var(--palette-slate-200);
 
             &:focus-within {
-                border-color: #10B981;
-                background: #FFFFFF;
-                box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
+                border-color: var(--palette-emerald-500);
+                background: var(--bg-surface-light);
+                box-shadow: 0 0 0 2px rgba(var(--palette-emerald-500-rgb), 0.15);
             }
 
             .searchIcon {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
 
             .watchlistSearchInput {
@@ -168,48 +168,48 @@
                 border: none;
                 box-shadow: none;
                 outline: none;
-                color: #0F172A;
+                color: var(--text-on-light);
 
                 &::placeholder {
-                    color: #94A3B8;
+                    color: var(--palette-slate-400);
                     background: transparent;
                     background-color: transparent;
                 }
             }
 
             .searchClearBtn {
-                color: #94A3B8;
+                color: var(--palette-slate-400);
 
                 &:hover {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
         }
 
         .quoteColumnHeader {
-            border-bottom: 1px solid #F1F5F9;
+            border-bottom: 1px solid var(--palette-slate-100);
 
             .colHeaderLeft span,
             .colHeaderRight span,
             .colHeaderBid,
             .colHeaderAsk {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
 
         .watchlistItemsList {
             &::-webkit-scrollbar-thumb {
-                background: rgba(16, 185, 129, 0.25);
+                background: rgba(var(--palette-emerald-500-rgb), 0.25);
             }
         }
 
         .quoteWatchlistItem {
-            background: #F8FAFC;
-            border: 1px solid #F1F5F9;
+            background: var(--palette-slate-50);
+            border: 1px solid var(--palette-slate-100);
             border-left: 3px solid transparent;
 
             &.rowBullish {
-                background: #F0FDF4;
+                background: var(--palette-emerald-100);
                 border-color: #DCFCE7;
 
                 &:hover {
@@ -218,7 +218,7 @@
 
                 &.quoteActiveItem {
                     background: #DCFCE7;
-                    border-left: 3px solid #10B981;
+                    border-left: 3px solid var(--palette-emerald-500);
                     border-color: #86EFAC;
                 }
             }
@@ -233,153 +233,153 @@
 
                 &.quoteActiveItem {
                     background: #FEE2E2;
-                    border-left: 3px solid #EF4444;
+                    border-left: 3px solid var(--palette-red-500);
                     border-color: #FCA5A5;
                 }
             }
 
             &.rowNeutral {
-                background: #F8FAFC;
-                border-color: #E2E8F0;
+                background: var(--palette-slate-50);
+                border-color: var(--palette-slate-200);
 
                 &:hover {
-                    background: #F1F5F9;
+                    background: var(--palette-slate-100);
                 }
 
                 &.quoteActiveItem {
-                    background: #ECFDF5;
-                    border-left: 3px solid #10B981;
+                    background: var(--palette-emerald-50);
+                    border-left: 3px solid var(--palette-emerald-500);
                     border-color: #A7F3D0;
                 }
             }
 
             .quoteItemLeft {
                 .quoteSymbolName {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 .quoteChangePct {
                     &.pctUp {
-                        color: #059669;
+                        color: var(--palette-emerald-600);
                     }
 
                     &.pctDown {
-                        color: #DC2626;
+                        color: var(--palette-red-600);
                     }
 
                     &.pctRef {
-                        color: #64748B;
+                        color: var(--palette-slate-500);
                     }
                 }
             }
 
             .quoteItemRight {
                 .quoteBidPrice {
-                    color: #DC2626;
+                    color: var(--palette-red-600);
                 }
 
                 .quoteAskPrice {
-                    color: #059669;
+                    color: var(--palette-emerald-600);
                 }
             }
 
             &.quoteActiveItem {
                 .quoteItemLeft .quoteSymbolName {
-                    color: #059669;
+                    color: var(--palette-emerald-600);
                 }
             }
         }
 
         .watchlistSkeletonItem {
-            background: #F8FAFC;
-            border-left: 3px solid #E2E8F0;
+            background: var(--palette-slate-50);
+            border-left: 3px solid var(--palette-slate-200);
 
             &.quoteActiveItem {
-                border-left: 3px solid #10B981;
-                background: #F0FDF4;
+                border-left: 3px solid var(--palette-emerald-500);
+                background: var(--palette-emerald-100);
             }
 
             .skeletonPulse {
                 background: linear-gradient(
                     90deg,
-                    rgba(0, 0, 0, 0.04) 25%,
-                    rgba(0, 0, 0, 0.09) 50%,
-                    rgba(0, 0, 0, 0.04) 75%
+                    rgba(var(--palette-black-rgb), 0.04) 25%,
+                    rgba(var(--palette-black-rgb), 0.09) 50%,
+                    rgba(var(--palette-black-rgb), 0.04) 75%
                 );
                 background-size: 200% 100%;
             }
         }
 
         .noPairsFound {
-            color: #94A3B8;
+            color: var(--palette-slate-400);
         }
 
         .timeframeRow {
             .tfBtn {
-                background: #F1F5F9;
-                border-color: rgba(24, 201, 139, 0.2);
-                color: #475569;
+                background: var(--palette-slate-100);
+                border-color: rgba(var(--palette-emerald-rgb), 0.2);
+                color: var(--palette-slate-600);
 
                 &:hover {
-                    background: rgba(24, 201, 139, 0.1);
-                    color: #047857;
+                    background: rgba(var(--palette-emerald-rgb), 0.1);
+                    color: var(--palette-emerald-700);
                 }
 
                 &.activeTf {
-                    background: #18C98B;
-                    color: #040605;
+                    background: var(--brand-primary);
+                    color: var(--button-primary-text);
                 }
             }
         }
 
         .chartPanelHeader {
-            background: #FFFFFF;
-            border-bottom: 1px solid #E2E8F0;
+            background: var(--bg-surface-light);
+            border-bottom: 1px solid var(--palette-slate-200);
 
             .chartTitleArea h3,
             .symbolTitle h3 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             .chartTimeframeBadge,
             .badgeTf {
-                background: #ECFDF5;
-                border: 1px solid rgba(16, 185, 129, 0.3);
-                color: #059669;
+                background: var(--palette-emerald-50);
+                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
+                color: var(--palette-emerald-600);
             }
 
             .ohlcItem {
                 .ohlcLabel {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
 
                 .ohlcValue {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
             }
         }
 
         .chartCanvasContainer {
-            background: #FFFFFF;
+            background: var(--bg-surface-light);
         }
 
         .chartLegendContainer {
-            background: #F8FAFC;
-            border-top: 1px solid #E2E8F0;
+            background: var(--palette-slate-50);
+            border-top: 1px solid var(--palette-slate-200);
 
             .chartLegend {
                 .legendItem {
-                    color: #475569;
+                    color: var(--palette-slate-600);
                     font-weight: 600;
 
                     &:hover {
-                        background: #F1F5F9;
-                        color: #0F172A;
+                        background: var(--palette-slate-100);
+                        color: var(--text-on-light);
                     }
 
                     &.legendDisabled {
                         opacity: 0.35;
-                        color: #94A3B8;
+                        color: var(--palette-slate-400);
                     }
                 }
             }

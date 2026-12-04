@@ -8,7 +8,7 @@
 
     .label {
         display: block;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         font-size: 14px;
         line-height: 18px;
         padding: 0 0 8px;
@@ -22,7 +22,7 @@
         justify-content: space-between;
         width: 100%;
         background: #071a13;
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.08);
         border-radius: 8px;
         height: 52px;
         padding: 0 14px 0 14px;
@@ -34,8 +34,8 @@
         &:focus,
         &.open {
             outline: none;
-            border-color: #18C98B;
-            box-shadow: 0 0 0 1px #18C98B;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 1px var(--brand-primary);
         }
 
         &.hasError {
@@ -64,7 +64,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 1px 4px rgba(var(--palette-black-rgb), 0.4);
 
             svg {
                 width: 100%;
@@ -80,7 +80,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #18C98B;
+            color: var(--brand-primary);
             flex-shrink: 0;
 
             svg {
@@ -91,26 +91,26 @@
 
         .selectedValue {
             font-size: 15px;
-            color: #FFFFFF;
+            color: var(--text-on-dark);
             font-family: "Euclid-Regular", sans-serif;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
 
             &.placeholder {
-                color: rgba(255, 255, 255, 0.35);
+                color: rgba(var(--palette-white-rgb), 0.35);
             }
         }
 
         .chevron {
-            color: rgba(255, 255, 255, 0.45);
+            color: rgba(var(--palette-white-rgb), 0.45);
             transition: transform 0.2s ease;
             flex-shrink: 0;
             margin-left: 8px;
 
             &.rotate {
                 transform: rotate(180deg);
-                color: #18C98B;
+                color: var(--brand-primary);
             }
         }
     }
@@ -121,9 +121,9 @@
         left: 0;
         right: 0;
         background: #0D1612;
-        border: 1px solid rgba(24, 201, 139, 0.25);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
         border-radius: 10px;
-        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+        box-shadow: 0 14px 40px rgba(var(--palette-black-rgb), 0.7), 0 0 0 1px rgba(var(--palette-white-rgb), 0.05);
         z-index: 100;
         overflow: hidden;
         display: flex;
@@ -132,7 +132,7 @@
 
         .searchBox {
             padding: 8px 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
             position: relative;
             display: flex;
             align-items: center;
@@ -141,26 +141,26 @@
             svg {
                 position: absolute;
                 left: 20px;
-                color: #18C98B;
+                color: var(--brand-primary);
                 pointer-events: none;
             }
 
             input {
                 width: 100%;
-                background: rgba(255, 255, 255, 0.05);
-                border: 1px solid rgba(255, 255, 255, 0.1);
+                background: rgba(var(--palette-white-rgb), 0.05);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.1);
                 border-radius: 6px;
                 padding: 7px 28px 7px 32px;
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-size: 13px;
                 outline: none;
 
                 &:focus {
-                    border-color: #18C98B;
+                    border-color: var(--brand-primary);
                 }
 
                 &::placeholder {
-                    color: rgba(255, 255, 255, 0.35);
+                    color: rgba(var(--palette-white-rgb), 0.35);
                 }
             }
 
@@ -169,14 +169,14 @@
                 right: 20px;
                 background: transparent;
                 border: none;
-                color: rgba(255, 255, 255, 0.4);
+                color: rgba(var(--palette-white-rgb), 0.4);
                 cursor: pointer;
                 font-size: 12px;
                 padding: 4px;
                 line-height: 1;
 
                 &:hover {
-                    color: #FFFFFF;
+                    color: var(--text-on-dark);
                 }
             }
         }
@@ -190,7 +190,7 @@
             overscroll-behavior: contain;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: thin;
-            scrollbar-color: rgba(24, 201, 139, 0.35) transparent;
+            scrollbar-color: rgba(var(--palette-emerald-rgb), 0.35) transparent;
 
             &::-webkit-scrollbar {
                 width: 6px;
@@ -199,11 +199,11 @@
                 background: transparent;
             }
             &::-webkit-scrollbar-thumb {
-                background: rgba(24, 201, 139, 0.35);
+                background: rgba(var(--palette-emerald-rgb), 0.35);
                 border-radius: 4px;
 
                 &:hover {
-                    background: rgba(24, 201, 139, 0.6);
+                    background: rgba(var(--palette-emerald-rgb), 0.6);
                 }
             }
         }
@@ -211,7 +211,7 @@
         .option {
             padding: 8px 12px;
             font-size: 13.5px;
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(var(--palette-white-rgb), 0.85);
             border-radius: 6px;
             cursor: pointer;
             display: flex;
@@ -220,13 +220,13 @@
             transition: background 0.15s ease, color 0.15s ease;
 
             &:hover {
-                background: rgba(24, 201, 139, 0.12);
-                color: #FFFFFF;
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                color: var(--text-on-dark);
             }
 
             &.selected {
-                background: rgba(24, 201, 139, 0.18);
-                color: #18C98B;
+                background: rgba(var(--palette-emerald-rgb), 0.18);
+                color: var(--brand-primary);
                 font-family: "Euclid-SemiBold", sans-serif;
             }
 
@@ -239,7 +239,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+                box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.4);
 
                 svg {
                     width: 100%;
@@ -261,7 +261,7 @@
             padding: 24px 16px;
             text-align: center;
             font-size: 13.5px;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(var(--palette-white-rgb), 0.6);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -283,108 +283,108 @@
     :global(html.light) &,
     [data-theme="light"] & {
         .label {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .trigger {
-            background: #F1F5F9;
+            background: var(--palette-slate-100);
             border: 1px solid transparent;
             border-radius: 10px;
 
             .selectedValue {
-                color: #0F172A;
+                color: var(--text-on-light);
 
                 &.placeholder {
-                    color: #94A3B8;
+                    color: var(--palette-slate-400);
                 }
             }
 
             .chevron {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
 
             .defaultIcon {
-                color: #059669;
+                color: var(--palette-emerald-600);
             }
 
             &:focus,
             &.open {
-                background: #F1F5F9;
-                border-color: #10B981;
-                box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+                background: var(--palette-slate-100);
+                border-color: var(--palette-emerald-500);
+                box-shadow: 0 0 0 2px rgba(var(--palette-emerald-500-rgb), 0.2);
 
                 .chevron {
-                    color: #059669;
+                    color: var(--palette-emerald-600);
                 }
             }
         }
 
         .dropdown {
-            background: #FFFFFF;
-            border: 1px solid rgba(15, 23, 42, 0.08);
-            box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+            box-shadow: 0 14px 35px rgba(var(--palette-slate-900-rgb), 0.12);
 
             .searchBox {
-                border-bottom-color: #E2E8F0;
+                border-bottom-color: var(--palette-slate-200);
 
                 svg {
-                    color: #059669;
+                    color: var(--palette-emerald-600);
                 }
 
                 input {
-                    background: #F8FAFC;
-                    border-color: #E2E8F0;
-                    color: #0F172A;
+                    background: var(--palette-slate-50);
+                    border-color: var(--palette-slate-200);
+                    color: var(--text-on-light);
 
                     &:focus {
-                        border-color: #059669;
+                        border-color: var(--palette-emerald-600);
                     }
 
                     &::placeholder {
-                        color: #94A3B8;
+                        color: var(--palette-slate-400);
                     }
                 }
 
                 .clearSearchBtn {
-                    color: #94A3B8;
+                    color: var(--palette-slate-400);
 
                     &:hover {
-                        color: #0F172A;
+                        color: var(--text-on-light);
                     }
                 }
             }
 
             .list {
-                scrollbar-color: #CBD5E1 transparent;
+                scrollbar-color: var(--palette-slate-300) transparent;
 
                 &::-webkit-scrollbar-thumb {
-                    background: #CBD5E1;
+                    background: var(--palette-slate-300);
 
                     &:hover {
-                        background: #94A3B8;
+                        background: var(--palette-slate-400);
                     }
                 }
             }
 
             .option {
-                color: #1E293B;
+                color: var(--palette-slate-800);
 
                 &:hover {
-                    background: #F1F5F9;
-                    color: #0F172A;
+                    background: var(--palette-slate-100);
+                    color: var(--text-on-light);
                 }
 
                 &.selected {
-                    background: #ECFDF5;
-                    color: #059669;
+                    background: var(--palette-emerald-50);
+                    color: var(--palette-emerald-600);
                 }
             }
 
             .noResults {
-                color: #64748B;
+                color: var(--palette-slate-500);
 
                 svg {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
             }
         }

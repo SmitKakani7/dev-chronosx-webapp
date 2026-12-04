@@ -6,95 +6,95 @@
 :global([data-theme='light']) .container {
     /* 5. AI ENTRY QUALITY ANALYSIS */
     .entryAnalysisCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
 
         .entryCardHeader .entryHeaderLeft {
             .entryIconBadge {
-                background: rgba(24, 201, 139, 0.12);
-                border: 1px solid rgba(24, 201, 139, 0.3);
-                color: #047857;
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                color: var(--palette-emerald-700);
                 svg {
-                    stroke: #047857;
+                    stroke: var(--palette-emerald-700);
                 }
             }
             .titleWithBadge h3 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
             .entrySub {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
 
         .entryKpiGrid .entryKpiCard {
-            background: #F8FAFC;
-            border: 1px solid rgba(15, 23, 42, 0.06);
+            background: var(--palette-slate-50);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
 
             &:hover {
-                background: #F1F5F9;
-                border-color: rgba(24, 201, 139, 0.35);
+                background: var(--palette-slate-100);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
             }
 
             .kpiTop {
                 .kpiIconWrap {
-                    background: rgba(24, 201, 139, 0.12);
-                    color: #047857;
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    color: var(--palette-emerald-700);
                     svg {
-                        stroke: #047857;
+                        stroke: var(--palette-emerald-700);
                     }
                 }
                 .kpiLabel {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
             }
 
             .kpiValue {
-                color: #0F172A;
-                &.greenText { color: #047857; }
+                color: var(--text-on-light);
+                &.greenText { color: var(--palette-emerald-700); }
                 &.amberText { color: #0284C7; }
-                &.redText { color: #DC2626; }
+                &.redText { color: var(--palette-red-600); }
             }
 
             .kpiValueHighlight {
-                color: #047857;
+                color: var(--palette-emerald-700);
             }
 
             .kpiSub {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
 
         .entryContextRow {
             .setupConditionBox,
             .volatilityBox {
-                background: #F8FAFC;
-                border: 1px solid rgba(15, 23, 42, 0.06);
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
 
                 .boxTag {
-                    background: rgba(24, 201, 139, 0.12);
-                    border: 1px solid rgba(24, 201, 139, 0.3);
-                    color: #047857;
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                    color: var(--palette-emerald-700);
                 }
 
                 h4 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 p,
                 .volatilityText {
-                    color: #475569;
+                    color: var(--palette-slate-600);
                 }
 
                 .newsTagRow {
-                    background: #F1F5F9;
-                    border: 1px solid #E2E8F0;
+                    background: var(--palette-slate-100);
+                    border: 1px solid var(--palette-slate-200);
 
                     .newsLabel {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                     }
                     .newsEvents {
-                        color: #1E293B;
+                        color: var(--palette-slate-800);
                     }
                 }
             }
@@ -102,8 +102,8 @@
 
         .entryStrengthsRisksGrid {
             .entryColBox {
-                background: #F0FDF4;
-                border: 1px solid rgba(16, 185, 129, 0.25);
+                background: var(--palette-emerald-100);
+                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);
 
                 &.riskColBox {
                     background: #F0F9FF;
@@ -111,7 +111,7 @@
                 }
 
                 .entryColHeader h4 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 .entryItemsList {
@@ -127,91 +127,91 @@
     }
 
     .tableAnalyzeBtn {
-        background: #F1F5F9;
-        border: 1px solid #E2E8F0;
-        color: #047857;
+        background: var(--palette-slate-100);
+        border: 1px solid var(--palette-slate-200);
+        color: var(--palette-emerald-700);
 
         &:hover {
-            background: #18C98B;
-            color: #FFFFFF;
+            background: var(--brand-primary);
+            color: var(--text-on-dark);
         }
     }
 
     .rowAnalyzeBtn {
-        background: #F1F5F9;
-        border: 1px solid #E2E8F0;
-        color: #0F172A;
+        background: var(--palette-slate-100);
+        border: 1px solid var(--palette-slate-200);
+        color: var(--text-on-light);
 
         svg {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
 
         &:hover:not(:disabled) {
-            background: rgba(24, 201, 139, 0.14);
-            border-color: rgba(24, 201, 139, 0.4);
-            color: #047857;
+            background: rgba(var(--palette-emerald-rgb), 0.14);
+            border-color: rgba(var(--palette-emerald-rgb), 0.4);
+            color: var(--palette-emerald-700);
         }
     }
 
     /* 6. SIDEBAR STATS COLUMN */
     .sidebarColumn {
-        background: #FFFFFF;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
 
         .overviewCard {
             .cardHeaderRow h3 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             .overviewGrid .overviewStatItem {
-                background: #F8FAFC;
-                border: 1px solid rgba(15, 23, 42, 0.06);
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
 
                 &:hover {
-                    background: #F1F5F9;
-                    border-color: rgba(24, 201, 139, 0.35);
+                    background: var(--palette-slate-100);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
                 }
 
                 span.statLabel {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
                 span.statVal {
-                    color: #0F172A;
-                    &.green { color: #047857; }
-                    &.red { color: #DC2626; }
-                    &.gold { color: #047857; }
+                    color: var(--text-on-light);
+                    &.green { color: var(--palette-emerald-700); }
+                    &.red { color: var(--palette-red-600); }
+                    &.gold { color: var(--palette-emerald-700); }
                 }
             }
         }
 
         .basicStatsCard {
-            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
             .tableSectionHeader h3 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             table {
                 thead tr th {
-                    color: #64748B;
-                    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+                    color: var(--palette-slate-500);
+                    border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
                 }
                 tbody tr {
-                    border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+                    border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.05);
                     &:hover {
-                        background: #F8FAFC;
+                        background: var(--palette-slate-50);
                     }
                     td {
-                        color: #334155;
+                        color: var(--palette-slate-700);
                         &:first-child {
-                            color: #0F172A;
+                            color: var(--text-on-light);
                         }
                         &:last-child {
-                            color: #0F172A;
+                            color: var(--text-on-light);
                         }
-                        &.greenText { color: #047857; }
-                        &.redText { color: #DC2626; }
+                        &.greenText { color: var(--palette-emerald-700); }
+                        &.redText { color: var(--palette-red-600); }
                     }
                 }
             }
@@ -219,11 +219,11 @@
     }
 
     .reportTakeawayBox {
-        background: #F0FDF4;
-        border: 1px solid rgba(16, 185, 129, 0.3);
+        background: var(--palette-emerald-100);
+        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
 
         strong {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
         p {
             color: #166534;
@@ -234,201 +234,201 @@
 /* 7. LOADING OVERLAY (PORTAL & MODAL) */
 :global(html.light) .loadingOverlayBackdrop,
 :global([data-theme='light']) .loadingOverlayBackdrop {
-    background: rgba(15, 23, 42, 0.45);
+    background: rgba(var(--palette-slate-900-rgb), 0.45);
 }
 
 :global(html.light) .loadingOverlayCard,
 :global([data-theme='light']) .loadingOverlayCard {
-    background: #FFFFFF;
-    border: 1px solid rgba(15, 23, 42, 0.12);
-    box-shadow: 0 25px 60px -10px rgba(15, 23, 42, 0.2), 0 0 35px rgba(24, 201, 139, 0.12);
+    background: var(--bg-surface-light);
+    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+    box-shadow: 0 25px 60px -10px rgba(var(--palette-slate-900-rgb), 0.2), 0 0 35px rgba(var(--palette-emerald-rgb), 0.12);
 
     .loadingHeaderArea {
         h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
         p {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
     }
 
     .activeFilePill {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
 
         .fileName {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
         .fileSize {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
     }
 
     .progressBarWrapper {
         .progressBarTrack {
-            background: #E2E8F0;
+            background: var(--palette-slate-200);
         }
         .progressPercentText {
-            color: #047857;
+            color: var(--palette-emerald-700);
         }
     }
 
     .stagesList {
-        background: #F8FAFC;
-        border: 1px solid rgba(15, 23, 42, 0.08);
+        background: var(--palette-slate-50);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
         .stageRow {
             .stageContent {
                 .stageTitle {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
                 .stageSub {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
             }
             .stageIndicator .stagePendingDot {
-                background: #CBD5E1;
+                background: var(--palette-slate-300);
             }
         }
     }
 
     .loadingSecurityNotice {
-        color: #64748B;
+        color: var(--palette-slate-500);
     }
 }
 
 /* 8. AUDIT & HISTORY MODALS */
 :global(html.light) .modalBackdrop,
 :global([data-theme='light']) .modalBackdrop {
-    background: rgba(15, 23, 42, 0.5);
+    background: rgba(var(--palette-slate-900-rgb), 0.5);
 }
 
 :global(html.light) .tradeAuditModalContainer,
 :global([data-theme='light']) .tradeAuditModalContainer,
 :global(html.light) .historyModalContainer,
 :global([data-theme='light']) .historyModalContainer {
-    background: #FFFFFF;
-    border: 1px solid rgba(15, 23, 42, 0.12);
-    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18);
+    background: var(--bg-surface-light);
+    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+    box-shadow: 0 24px 64px rgba(var(--palette-slate-900-rgb), 0.18);
 
     .modalHeader {
-        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+        border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
         .modalHeaderTitleGroup {
             .sparkleIconBox {
-                background: rgba(24, 201, 139, 0.12);
-                border: 1px solid rgba(24, 201, 139, 0.3);
-                color: #047857;
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                color: var(--palette-emerald-700);
             }
             h3 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
             .modalSub {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
 
         h3 {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .closeBtn {
-            background: #F1F5F9;
-            border: 1px solid #E2E8F0;
-            color: #64748B;
+            background: var(--palette-slate-100);
+            border: 1px solid var(--palette-slate-200);
+            color: var(--palette-slate-500);
 
             &:hover {
-                background: #E2E8F0;
-                color: #0F172A;
+                background: var(--palette-slate-200);
+                color: var(--text-on-light);
             }
         }
     }
 
     .tradeModalBody {
         .tradeDetailsBanner {
-            background: #F8FAFC;
-            border: 1px solid rgba(15, 23, 42, 0.08);
+            background: var(--palette-slate-50);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
             .detailItem {
                 .detailLabel {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
                 .detailValue,
                 .detailValueBold {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
                 .detailValueGreen {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
                 .detailValueRed {
-                    color: #DC2626;
+                    color: var(--palette-red-600);
                 }
             }
         }
 
         .modalTabRow {
-            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
             .modalTabBtn {
-                color: #64748B;
+                color: var(--palette-slate-500);
 
                 &:hover {
-                    color: #0F172A;
-                    background: #F1F5F9;
+                    color: var(--text-on-light);
+                    background: var(--palette-slate-100);
                 }
 
                 &.active {
-                    color: #047857;
-                    background: rgba(24, 201, 139, 0.12);
-                    border-color: rgba(24, 201, 139, 0.35);
+                    color: var(--palette-emerald-700);
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
                 }
             }
         }
 
         .auditResultContent {
             .auditScoreCard {
-                background: linear-gradient(135deg, rgba(24, 201, 139, 0.1) 0%, rgba(16, 185, 129, 0.04) 100%);
-                border: 1px solid rgba(24, 201, 139, 0.3);
+                background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.1) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 100%);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
 
                 .scoreCircle {
-                    background: #FFFFFF;
-                    border-color: #18C98B;
+                    background: var(--bg-surface-light);
+                    border-color: var(--brand-primary);
 
                     .scoreNum {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                     }
                     .scoreMax {
-                        color: #64748B;
+                        color: var(--palette-slate-500);
                     }
                 }
 
                 .scoreText {
                     .scoreTitleRow h4 {
-                        color: #0F172A;
+                        color: var(--text-on-light);
                     }
                     .scoreTitleRow .auditApiBadge {
-                        color: #047857;
-                        background: rgba(16, 185, 129, 0.12);
-                        border-color: rgba(16, 185, 129, 0.3);
+                        color: var(--palette-emerald-700);
+                        background: rgba(var(--palette-emerald-500-rgb), 0.12);
+                        border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
                     }
                     p {
-                        color: #334155;
+                        color: var(--palette-slate-700);
                     }
                 }
             }
 
             .subScoresMatrixGrid .subScoreCard {
-                background: #F8FAFC;
-                border: 1px solid rgba(15, 23, 42, 0.08);
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
                 .subScoreLabel {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
                 .subScoreValueBox {
-                    .scoreGreen { color: #047857; }
+                    .scoreGreen { color: var(--palette-emerald-700); }
                     .scoreAmber { color: #0284C7; }
-                    .scoreRed { color: #DC2626; }
-                    .subScoreDenom { color: #94A3B8; }
+                    .scoreRed { color: var(--palette-red-600); }
+                    .subScoreDenom { color: var(--palette-slate-400); }
                 }
             }
 
@@ -437,58 +437,58 @@
             .recommendationsBox,
             .suggestionsBox,
             .diagnosticDetailsBox {
-                background: #F8FAFC;
-                border: 1px solid rgba(15, 23, 42, 0.08);
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
                 .boxTitleRow h4 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 .macroAssessmentText {
-                    color: #334155;
+                    color: var(--palette-slate-700);
                 }
 
                 .regimeRow {
                     .regimeTag,
                     .sentimentTag {
-                        background: #FFFFFF;
-                        border: 1px solid rgba(15, 23, 42, 0.1);
-                        color: #334155;
+                        background: var(--bg-surface-light);
+                        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+                        color: var(--palette-slate-700);
                     }
                 }
 
                 .economicEventsStack .eventRowItem {
-                    background: #FFFFFF;
-                    border: 1px solid rgba(15, 23, 42, 0.08);
+                    background: var(--bg-surface-light);
+                    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
                     .eventName {
-                        color: #0F172A;
+                        color: var(--text-on-light);
                     }
                 }
 
                 .auditList {
                     .auditItemBad {
-                        color: #991B1B;
-                        span { color: #DC2626; }
+                        color: var(--palette-red-800);
+                        span { color: var(--palette-red-600); }
                     }
                     .auditItemGood {
                         color: #166534;
-                        span { color: #059669; }
+                        span { color: var(--palette-emerald-600); }
                     }
                     .auditItemSuggestion {
-                        color: #1E293B;
+                        color: var(--palette-slate-800);
                     }
                 }
 
                 .diagnosticGrid .diagCard {
-                    background: #FFFFFF;
-                    border: 1px solid rgba(15, 23, 42, 0.08);
+                    background: var(--bg-surface-light);
+                    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
                     h5 {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                     }
                     p {
-                        color: #334155;
+                        color: var(--palette-slate-700);
                     }
                 }
             }

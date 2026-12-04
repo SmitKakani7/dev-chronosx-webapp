@@ -4,39 +4,39 @@
 :global(html.light) .analyzerWrapper,
 :global(html.light) .pageWrapper,
 :global(html.light) .mainWrapper {
-    background: #F8FAFC;
-    color: #0F172A;
+    background: var(--palette-slate-50);
+    color: var(--text-on-light);
 
     .sectionDivider {
         display: block;
         width: 100%;
         height: 1px;
-        background: linear-gradient(90deg, transparent 0%, rgba(24, 201, 139, 0.35) 50%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.35) 50%, transparent 100%);
         margin: 40px 0;
     }
 
     /* Section Headings */
     .sectionTitle {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .sectionSubtitle {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .sectionBadge {
-        background: rgba(24, 201, 139, 0.12);
-        border: 1px solid rgba(24, 201, 139, 0.3);
-        color: #047857;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+        color: var(--palette-emerald-700);
     }
 
     /* 1. Hero Section */
     .gridOverlay {
         background-image:
-            linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
-        mask-image: radial-gradient(ellipse at 50% 35%, #000 70%, transparent 95%);
-        -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 70%, transparent 95%);
+            linear-gradient(to right, rgba(var(--palette-slate-900-rgb), 0.08) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(var(--palette-slate-900-rgb), 0.08) 1px, transparent 1px);
+        mask-image: radial-gradient(ellipse at 50% 35%, var(--palette-black) 70%, transparent 95%);
+        -webkit-mask-image: radial-gradient(ellipse at 50% 35%, var(--palette-black) 70%, transparent 95%);
         opacity: 0.08;
     }
 
@@ -55,12 +55,12 @@
     /* Top Live Status Pill (Screenshot Fix) */
     .statusPillRow {
         .statusPill {
-            background: #FFFFFF;
-            border: 1px solid rgba(24, 201, 139, 0.45);
-            box-shadow: 0 4px 18px rgba(24, 201, 139, 0.12);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
+            box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.12);
 
             .pillTag {
-                color: #047857;
+                color: var(--palette-emerald-700);
                 font-weight: 800;
                 background: transparent;
                 background-color: transparent;
@@ -70,11 +70,11 @@
             }
 
             .pillDivider {
-                color: rgba(15, 23, 42, 0.25);
+                color: rgba(var(--palette-slate-900-rgb), 0.25);
             }
 
             .pillText {
-                color: #0F172A;
+                color: var(--text-on-light);
                 font-weight: 600;
                 background: transparent;
                 background-color: transparent;
@@ -84,83 +84,93 @@
             }
 
             .pillBadge {
-                background: #F0FDF4;
-                border: 1px solid rgba(24, 201, 139, 0.35);
-                color: #047857;
+                background: var(--palette-emerald-100);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                color: var(--palette-emerald-700);
                 font-weight: 700;
             }
         }
     }
 
     .heroMainTitle {
-        color: #0F172A;
+        color: var(--text-on-light);
     }
 
     .heroTagline {
-        color: #18C98B;
+        color: var(--brand-primary);
     }
 
     .heroDesc {
-        color: #475569;
+        color: var(--palette-slate-600);
     }
 
     .heroSecondaryBtn {
-        background: #FFFFFF;
-        border: 1px solid rgba(15, 23, 42, 0.15);
-        color: #0F172A;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.15);
+        color: var(--text-on-light);
+        box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
 
         &:hover {
-            background: #F8FAFC;
-            border-color: #18C98B;
-            color: #047857;
+            background: var(--palette-slate-50);
+            border-color: var(--brand-primary);
+            color: var(--palette-emerald-700);
         }
     }
 
     /* 2. Hero Interactive Diagnostics Cockpit Frame */
     .cockpitFrame {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.28);
-        box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 15px 45px rgba(var(--palette-slate-900-rgb), 0.08);
 
         .cockpitNavHeader {
-            background: #F8FAFC;
-            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            background: var(--palette-slate-50);
+            border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
             .cockpitTitleText {
-                color: #0F172A;
+                color: var(--text-on-light);
                 font-weight: 700;
             }
 
             .cockpitTabBtn {
-                background: #FFFFFF;
-                border: 1px solid rgba(15, 23, 42, 0.12);
-                color: #475569;
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+                color: var(--palette-slate-600);
 
                 &:hover {
-                    color: #047857;
-                    border-color: #18C98B;
+                    color: var(--palette-emerald-700);
+                    border-color: var(--brand-primary);
                 }
 
                 &.cockpitTabBtnActive {
-                    background: #18C98B;
-                    color: #040605;
-                    border-color: #18C98B;
+                    background: var(--brand-primary);
+                    color: var(--button-primary-text);
+                    border-color: var(--brand-primary);
                     font-weight: 700;
                     box-shadow: none;
                 }
             }
 
             .cockpitTelemetryBadge {
-                color: #047857;
+                background: rgba(var(--palette-emerald-600-rgb), 0.1);
+                border-color: rgba(var(--palette-emerald-600-rgb), 0.22);
+                color: var(--palette-emerald-700);
+
+                strong {
+                    color: var(--palette-emerald-700);
+                }
+
+                .telemetryDivider {
+                    color: rgba(var(--palette-slate-900-rgb), 0.25);
+                }
             }
         }
 
         .cockpitCol1,
         .cockpitCol2,
         .cockpitCol3 {
-            background: #FFFFFF;
-            border-color: rgba(15, 23, 42, 0.08);
+            background: var(--bg-surface-light);
+            border-color: rgba(var(--palette-slate-900-rgb), 0.08);
         }
 
         .metricBox,
@@ -168,56 +178,56 @@
         .auditBox,
         .scoreMeterCard,
         .telemetryCard {
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            background: var(--palette-slate-50);
+            border: 1px solid var(--palette-slate-200);
 
             .metricLabel,
             .meterLabel,
             .telemetryLabel {
-                color: #64748B;
+                color: var(--palette-slate-500);
                 font-weight: 700;
             }
 
             .metricVal,
             .scoreBig,
             .rrVal {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             .scoreMax {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
 
             .scoreStatusPill {
-                background: rgba(24, 201, 139, 0.14);
-                color: #047857;
-                border: 1px solid rgba(24, 201, 139, 0.3);
+                background: rgba(var(--palette-emerald-rgb), 0.14);
+                color: var(--palette-emerald-700);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
             }
 
             h4, h5 {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             p {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
         }
 
         .hologramCenterCol {
             background: #FAFAFA;
-            border-left: 1px solid rgba(15, 23, 42, 0.08);
-            border-right: 1px solid rgba(15, 23, 42, 0.08);
+            border-left: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+            border-right: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
         }
 
         .diagnosticColRight {
-            background: #FFFFFF;
+            background: var(--bg-surface-light);
 
             .diagBadge {
-                color: #047857;
+                color: var(--palette-emerald-700);
             }
 
             .verdictText {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             .mistakeHighlightBox {
@@ -225,24 +235,24 @@
                 border: 1px solid rgba(239, 68, 68, 0.25);
 
                 h5 {
-                    color: #DC2626;
+                    color: var(--palette-red-600);
                 }
 
                 p {
-                    color: #475569;
+                    color: var(--palette-slate-600);
                 }
             }
 
             .improveHighlightBox {
-                background: #F0FDF4;
-                border: 1px solid rgba(24, 201, 139, 0.25);
+                background: var(--palette-emerald-100);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
 
                 h5 {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                 }
 
                 p {
-                    color: #475569;
+                    color: var(--palette-slate-600);
                 }
             }
         }
@@ -251,28 +261,28 @@
     /* 3. 3 Bento Pillar Cards Below Cockpit */
     .heroBentoRow {
         .heroBentoCard {
-            background: #FFFFFF;
-            border: 1px solid rgba(24, 201, 139, 0.25);
-            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+            box-shadow: 0 6px 20px rgba(var(--palette-slate-900-rgb), 0.05);
 
             &:hover {
-                border-color: #18C98B;
-                box-shadow: 0 10px 30px rgba(24, 201, 139, 0.12);
+                border-color: var(--brand-primary);
+                box-shadow: 0 10px 30px rgba(var(--palette-emerald-rgb), 0.12);
             }
 
             .bentoIcon {
-                background: #F0FDF4;
-                border: 1px solid rgba(24, 201, 139, 0.35);
-                color: #047857;
+                background: var(--palette-emerald-100);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                color: var(--palette-emerald-700);
             }
 
             .bentoContent {
                 h4 {
-                    color: #0F172A;
+                    color: var(--text-on-light);
                 }
 
                 p {
-                    color: #64748B;
+                    color: var(--palette-slate-500);
                 }
             }
         }
@@ -280,81 +290,81 @@
 
     /* 4. 3-Step Process Cards */
     .stepCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.22);
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
 
         .stepNumBadge {
-            background: #F0FDF4;
-            border: 1px solid rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .stepTag {
             background: transparent;
             background-color: transparent;
-            color: #64748B;
+            color: var(--palette-slate-500);
             border: none;
             box-shadow: none;
         }
 
         .stepIconBox,
         .stepIconWrap {
-            background: #F0FDF4;
-            border-color: rgba(24, 201, 139, 0.35);
-            color: #047857;
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
         }
 
         .stepTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .stepDesc {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
     }
 
     .stepConnector {
-        color: #18C98B;
+        color: var(--brand-primary);
     }
 
     /* 5. Section 3: WHAT YOU'LL GET & INTERACTIVE LIVE AUDIT RESULT (Screenshot Fix) */
     .auditSection {
         .columnTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .columnSubtitle {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
 
         /* 6 Pillar Cards on the Left (Screenshot Fix) */
         .pillarsList {
             .pillarItem {
-                background: #FFFFFF;
-                border: 1px solid rgba(24, 201, 139, 0.25);
-                box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.04);
 
                 &:hover {
-                    background: #F8FAFC;
-                    border-color: #18C98B;
-                    box-shadow: 0 6px 20px rgba(24, 201, 139, 0.12);
+                    background: var(--palette-slate-50);
+                    border-color: var(--brand-primary);
+                    box-shadow: 0 6px 20px rgba(var(--palette-emerald-rgb), 0.12);
                 }
 
                 .itemIcon {
-                    background: #F0FDF4;
-                    border: 1px solid rgba(24, 201, 139, 0.35);
-                    color: #047857;
+                    background: var(--palette-emerald-100);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                    color: var(--palette-emerald-700);
                 }
 
                 .itemBody {
                     h4 {
-                        color: #0F172A;
+                        color: var(--text-on-light);
                         font-weight: 700;
                     }
 
                     p {
-                        color: #475569;
+                        color: var(--palette-slate-600);
                     }
                 }
             }
@@ -364,26 +374,26 @@
         .auditResultCol {
             .presetTabsWrap {
                 .presetLabel {
-                    color: #047857;
+                    color: var(--palette-emerald-700);
                     font-weight: 800;
                 }
 
                 .presetBtn {
-                    background: #FFFFFF;
-                    border: 1px solid rgba(15, 23, 42, 0.12);
-                    color: #475569;
+                    background: var(--bg-surface-light);
+                    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+                    color: var(--palette-slate-600);
 
                     &:hover {
-                        color: #047857;
-                        border-color: #18C98B;
-                        background: #F8FAFC;
+                        color: var(--palette-emerald-700);
+                        border-color: var(--brand-primary);
+                        background: var(--palette-slate-50);
                     }
 
                     &.presetBtnActive {
-                        background: #18C98B;
-                        color: #040605;
+                        background: var(--brand-primary);
+                        color: var(--button-primary-text);
                         font-weight: 700;
-                        border-color: #18C98B;
+                        border-color: var(--brand-primary);
                         box-shadow: none;
                     }
                 }
@@ -391,58 +401,58 @@
 
             /* Main Audit Glass Card (Screenshot Fix) */
             .auditCard {
-                background: #FFFFFF;
-                border: 1px solid rgba(24, 201, 139, 0.3);
-                box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                box-shadow: 0 15px 45px rgba(var(--palette-slate-900-rgb), 0.08);
 
                 .auditCardHeader {
-                    border-bottom: 1px solid #F1F5F9;
+                    border-bottom: 1px solid var(--palette-slate-100);
 
                     .auditHeaderTag {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                     }
 
                     .auditPairTitle {
-                        color: #0F172A;
+                        color: var(--text-on-light);
 
                         .tfBadge {
-                            background: #F1F5F9;
-                            border: 1px solid #E2E8F0;
-                            color: #475569;
+                            background: var(--palette-slate-100);
+                            border: 1px solid var(--palette-slate-200);
+                            color: var(--palette-slate-600);
                         }
                     }
 
                     .liveIndicator {
-                        background: #F0FDF4;
-                        border-color: rgba(24, 201, 139, 0.35);
-                        color: #047857;
+                        background: var(--palette-emerald-100);
+                        border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                        color: var(--palette-emerald-700);
                     }
                 }
 
                 /* Candlestick Chart Simulation Canvas (Screenshot Fix) */
                 .chartVisualStage {
                     background: #FAFAFA;
-                    border: 1px solid rgba(15, 23, 42, 0.08);
+                    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
 
                     .candlestickSvg {
-                        line[stroke="rgba(255,255,255,0.06)"] {
-                            stroke: rgba(15, 23, 42, 0.08);
+                        line[stroke="rgba(var(--palette-white-rgb),0.06)"] {
+                            stroke: rgba(var(--palette-slate-900-rgb), 0.08);
                         }
 
-                        line[stroke="#10B981"] {
-                            stroke: #059669;
+                        line[stroke="var(--palette-emerald-500)"] {
+                            stroke: var(--palette-emerald-600);
                         }
 
-                        rect[fill="#10B981"] {
-                            fill: #059669;
+                        rect[fill="var(--palette-emerald-500)"] {
+                            fill: var(--palette-emerald-600);
                         }
 
-                        line[stroke="#EF4444"] {
-                            stroke: #DC2626;
+                        line[stroke="var(--palette-red-500)"] {
+                            stroke: var(--palette-red-600);
                         }
 
-                        rect[fill="#EF4444"] {
-                            fill: #DC2626;
+                        rect[fill="var(--palette-red-500)"] {
+                            fill: var(--palette-red-600);
                         }
 
                         rect[fill="rgba(239, 68, 68, 0.12)"] {
@@ -450,18 +460,18 @@
                             stroke: rgba(239, 68, 68, 0.4);
                         }
 
-                        text[fill="#EF4444"] {
-                            fill: #DC2626;
+                        text[fill="var(--palette-red-500)"] {
+                            fill: var(--palette-red-600);
                             font-weight: 800;
                         }
 
-                        rect[fill="rgba(16, 185, 129, 0.12)"] {
-                            fill: rgba(24, 201, 139, 0.08);
-                            stroke: rgba(24, 201, 139, 0.45);
+                        rect[fill="rgba(var(--palette-emerald-500-rgb), 0.12)"] {
+                            fill: rgba(var(--palette-emerald-rgb), 0.08);
+                            stroke: rgba(var(--palette-emerald-rgb), 0.45);
                         }
 
-                        text[fill="#10B981"] {
-                            fill: #047857;
+                        text[fill="var(--palette-emerald-500)"] {
+                            fill: var(--palette-emerald-700);
                             font-weight: 800;
                         }
                     }
@@ -469,46 +479,46 @@
 
                 /* Quantitative Score & Metrics Bar (Screenshot Fix) */
                 .metricsBar {
-                    background: #F8FAFC;
-                    border: 1px solid #E2E8F0;
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
 
                     .metricLabel {
-                        color: #64748B;
+                        color: var(--palette-slate-500);
                         font-weight: 700;
                     }
 
                     .lossResult {
-                        color: #DC2626;
+                        color: var(--palette-red-600);
                         font-weight: 800;
                     }
 
                     .winResult {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                         font-weight: 800;
                     }
 
                     .metricVal {
-                        color: #0F172A;
+                        color: var(--text-on-light);
                         font-weight: 800;
                     }
 
                     .scoreNumber {
-                        color: #047857;
+                        color: var(--palette-emerald-700);
                         font-weight: 900;
                     }
 
                     .scoreOutOf {
-                        color: #64748B;
+                        color: var(--palette-slate-500);
                     }
 
                     .scoreTag {
-                        background: rgba(24, 201, 139, 0.14);
-                        color: #047857;
-                        border: 1px solid rgba(24, 201, 139, 0.3);
+                        background: rgba(var(--palette-emerald-rgb), 0.14);
+                        color: var(--palette-emerald-700);
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
                     }
 
                     .metricDivider {
-                        background: #E2E8F0;
+                        background: var(--palette-slate-200);
                     }
                 }
 
@@ -519,26 +529,26 @@
                         border: 1px solid rgba(239, 68, 68, 0.25);
 
                         .bentoHeader h4 {
-                            color: #DC2626;
+                            color: var(--palette-red-600);
                             font-weight: 800;
                         }
 
                         .bentoList li {
-                            color: #334155;
+                            color: var(--palette-slate-700);
                         }
                     }
 
                     .bentoCardImprove {
-                        background: #F0FDF4;
-                        border: 1px solid rgba(24, 201, 139, 0.25);
+                        background: var(--palette-emerald-100);
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
 
                         .bentoHeader h4 {
-                            color: #047857;
+                            color: var(--palette-emerald-700);
                             font-weight: 800;
                         }
 
                         .bentoList li {
-                            color: #334155;
+                            color: var(--palette-slate-700);
                         }
                     }
                 }
@@ -548,26 +558,26 @@
 
     /* 6. Comparison Table */
     .tableCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.28);
-        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 8px 30px rgba(var(--palette-slate-900-rgb), 0.05);
 
         th {
-            background: #F1F5F9;
-            color: #475569;
+            background: var(--palette-slate-100);
+            color: var(--palette-slate-600);
         }
 
         td {
-            color: #1E293B;
-            border-bottom-color: #F1F5F9;
+            color: var(--palette-slate-800);
+            border-bottom-color: var(--palette-slate-100);
         }
 
         .genericText {
-            color: #64748B;
+            color: var(--palette-slate-500);
         }
 
         .chronosText {
-            color: #047857;
+            color: var(--palette-emerald-700);
             font-weight: 700;
         }
     }
@@ -575,52 +585,52 @@
     /* 7. FAQs */
     .faqItem,
     .faqItemOpen {
-        background: #FFFFFF;
-        background-color: #FFFFFF;
-        border: 1px solid rgba(24, 201, 139, 0.28);
-        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.03);
 
         .faqQuestionBtn {
-            color: #0F172A;
+            color: var(--text-on-light);
             background: transparent;
         }
 
         .qText {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .faqAnswerWrapper {
-            background: #FFFFFF;
-            background-color: #FFFFFF;
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
         }
 
         .faqAnswerContent {
-            border-top: 1px solid #F1F5F9;
-            background: #FFFFFF;
-            background-color: #FFFFFF;
+            border-top: 1px solid var(--palette-slate-100);
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
 
             p {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
         }
     }
 
     /* 8. CTA Card */
     .ctaCard {
-        background: #FFFFFF;
-        border-color: rgba(24, 201, 139, 0.28);
-        box-shadow: 0 10px 40px rgba(15, 23, 42, 0.06);
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 10px 40px rgba(var(--palette-slate-900-rgb), 0.06);
 
         .ctaTitle {
-            color: #0F172A;
+            color: var(--text-on-light);
         }
 
         .ctaSubtitle {
-            color: #475569;
+            color: var(--palette-slate-600);
         }
     }
 }
 
 :global(html.light) .radialVignette {
-    background: radial-gradient(circle at 50% 50%, transparent 65%, rgba(248, 250, 252, 0.92) 100%) !important;
+    background: radial-gradient(circle at 50% 50%, transparent 65%, rgba(248, 250, 252, 0.92) 100%);
 }

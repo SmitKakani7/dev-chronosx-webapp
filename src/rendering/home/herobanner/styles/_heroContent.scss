@@ -29,23 +29,23 @@
                 gap: 8px;
                 padding: 6px 20px;
                 border-radius: 999px;
-                background: rgba(24, 201, 139, 0.08);
-                border: 1px solid rgba(24, 201, 139, 0.28);
-                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+                background: rgba(var(--palette-emerald-rgb), 0.08);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+                box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.4);
                 backdrop-filter: blur(14px);
                 -webkit-backdrop-filter: blur(14px);
                 cursor: pointer;
                 transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
                 &:hover {
-                    background: rgba(24, 201, 139, 0.16);
-                    border-color: rgba(24, 201, 139, 0.48);
-                    box-shadow: 0 0 20px rgba(24, 201, 139, 0.25);
+                    background: rgba(var(--palette-emerald-rgb), 0.16);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.48);
+                    box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.25);
                     transform: translateY(-1px);
                 }
 
                 .badgeText {
-                    color: rgba(255, 255, 255, 0.92);
+                    color: rgba(var(--palette-white-rgb), 0.92);
                     font-size: 14px;
                     font-family: var(--font-plus-jakarta), sans-serif;
                     font-weight: 500;
@@ -69,7 +69,7 @@
         line-height: 1.14;
         font-weight: 900;
         letter-spacing: -0.02em;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         margin: 0 0 20px 0;
         text-align: center;
         text-transform: uppercase;
@@ -90,8 +90,8 @@
             flex-wrap: wrap;
 
             .gradientText {
-                color: #18c98b;
-                background: #18c98b;
+                color: var(--brand-primary);
+                background: var(--brand-primary);
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
                 display: inline;
@@ -155,7 +155,7 @@
 
     // Centered Hero Description
     .heroDesc {
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         font-family: "Euclid-Regular", sans-serif;
         font-size: 16px;
         line-height: 1.6;
@@ -225,29 +225,29 @@
         .cornerTL {
             top: 0;
             left: 0;
-            border-top: 1.5px solid rgba(255, 255, 255, 0.65);
-            border-left: 1.5px solid rgba(255, 255, 255, 0.65);
+            border-top: 1.5px solid rgba(var(--palette-white-rgb), 0.65);
+            border-left: 1.5px solid rgba(var(--palette-white-rgb), 0.65);
         }
 
         .cornerTR {
             top: 0;
             right: 0;
-            border-top: 1.5px solid rgba(255, 255, 255, 0.65);
-            border-right: 1.5px solid rgba(255, 255, 255, 0.65);
+            border-top: 1.5px solid rgba(var(--palette-white-rgb), 0.65);
+            border-right: 1.5px solid rgba(var(--palette-white-rgb), 0.65);
         }
 
         .cornerBL {
             bottom: 0;
             left: 0;
-            border-bottom: 1.5px solid rgba(255, 255, 255, 0.65);
-            border-left: 1.5px solid rgba(255, 255, 255, 0.65);
+            border-bottom: 1.5px solid rgba(var(--palette-white-rgb), 0.65);
+            border-left: 1.5px solid rgba(var(--palette-white-rgb), 0.65);
         }
 
         .cornerBR {
             bottom: 0;
             right: 0;
-            border-bottom: 1.5px solid rgba(255, 255, 255, 0.65);
-            border-right: 1.5px solid rgba(255, 255, 255, 0.65);
+            border-bottom: 1.5px solid rgba(var(--palette-white-rgb), 0.65);
+            border-right: 1.5px solid rgba(var(--palette-white-rgb), 0.65);
         }
 
         .avatarsGroup {
@@ -289,7 +289,7 @@
             }
 
             .trustHighlight {
-                color: #FFFFFF;
+                color: var(--text-on-dark);
                 font-family: var(--font-inter, sans-serif);
                 font-size: 13px;
                 font-weight: 500;
@@ -298,7 +298,7 @@
             }
 
             .trustSub {
-                color: rgba(255, 255, 255, 0.68);
+                color: rgba(var(--palette-white-rgb), 0.68);
                 font-family: var(--font-inter, sans-serif);
                 font-size: 12px;
                 font-weight: 400;
@@ -369,7 +369,7 @@
         position: relative;
         overflow: hidden;
         background: rgba(12, 19, 15, 0.88);
-        border: 1px solid rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.09);
         border-radius: 14px;
         padding: 18px 20px;
         backdrop-filter: blur(16px);
@@ -378,7 +378,7 @@
         align-items: center;
         gap: 16px;
         cursor: pointer;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.5);
         transform: translateZ(0);
         backface-visibility: hidden;
         -webkit-backface-visibility: hidden;
@@ -397,9 +397,9 @@
             height: 100%;
             background: linear-gradient(90deg,
                     transparent 0%,
-                    rgba(24, 201, 139, 0.05) 30%,
+                    rgba(var(--palette-emerald-rgb), 0.05) 30%,
                     rgba(110, 231, 183, 0.22) 50%,
-                    rgba(255, 255, 255, 0.2) 60%,
+                    rgba(var(--palette-white-rgb), 0.2) 60%,
                     transparent 100%);
             transform: skewX(-24deg);
             pointer-events: none;
@@ -428,14 +428,14 @@
         width: 100%;
 
         &:hover {
-            border-color: rgba(24, 201, 139, 0.5);
+            border-color: rgba(var(--palette-emerald-rgb), 0.5);
             background: rgba(16, 25, 20, 0.95);
-            box-shadow: 0 16px 40px rgba(24, 201, 139, 0.18), 0 0 0 1px rgba(24, 201, 139, 0.28);
+            box-shadow: 0 16px 40px rgba(var(--palette-emerald-rgb), 0.18), 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.28);
             transform: translateY(-5px) translateZ(0);
 
             .cardIconBox {
-                background: rgba(24, 201, 139, 0.18);
-                border-color: rgba(24, 201, 139, 0.55);
+                background: rgba(var(--palette-emerald-rgb), 0.18);
+                border-color: rgba(var(--palette-emerald-rgb), 0.55);
             }
         }
     }
@@ -445,20 +445,20 @@
         width: 100%;
         transform: translateZ(0);
         background: rgba(14, 22, 18, 0.94);
-        border-color: rgba(255, 255, 255, 0.14);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        border-color: rgba(var(--palette-white-rgb), 0.14);
+        box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.5);
         backface-visibility: hidden;
         -webkit-backface-visibility: hidden;
 
         &:hover {
-            border-color: rgba(24, 201, 139, 0.55);
+            border-color: rgba(var(--palette-emerald-rgb), 0.55);
             background: rgba(18, 28, 23, 0.98);
-            box-shadow: 0 16px 40px rgba(24, 201, 139, 0.22), 0 0 0 1px rgba(24, 201, 139, 0.3);
+            box-shadow: 0 16px 40px rgba(var(--palette-emerald-rgb), 0.22), 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.3);
             transform: translateY(-5px) translateZ(0);
 
             .cardIconBox {
-                background: rgba(24, 201, 139, 0.18);
-                border-color: rgba(24, 201, 139, 0.55);
+                background: rgba(var(--palette-emerald-rgb), 0.18);
+                border-color: rgba(var(--palette-emerald-rgb), 0.55);
             }
         }
 
@@ -475,8 +475,8 @@
         width: 48px;
         height: 48px;
         border-radius: 12px;
-        background: rgba(24, 201, 139, 0.08);
-        border: 1px solid rgba(24, 201, 139, 0.22);
+        background: rgba(var(--palette-emerald-rgb), 0.08);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -491,9 +491,9 @@
     }
 
     .cardSvgIcon {
-        color: #18C98B;
+        color: var(--brand-primary);
         flex-shrink: 0;
-        filter: drop-shadow(0 0 8px rgba(24, 201, 139, 0.45));
+        filter: drop-shadow(0 0 8px rgba(var(--palette-emerald-rgb), 0.45));
     }
 
     .cardTextCol {
@@ -519,7 +519,7 @@
     .cardTitle {
         font-size: 15px;
         font-weight: 700;
-        color: #FFFFFF;
+        color: var(--text-on-dark);
         line-height: 1.25;
         font-family: var(--font-inter, sans-serif);
         letter-spacing: 0.1px;
@@ -532,9 +532,9 @@
     .cardMiniBadge {
         font-size: 9.5px;
         font-weight: 700;
-        color: #18C98B;
-        background: rgba(24, 201, 139, 0.12);
-        border: 1px solid rgba(24, 201, 139, 0.28);
+        color: var(--brand-primary);
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
         padding: 2px 7px;
         border-radius: 4px;
         letter-spacing: 0.6px;
@@ -542,7 +542,7 @@
         line-height: 1.2;
         text-transform: uppercase;
         white-space: nowrap;
-        box-shadow: 0 0 8px rgba(24, 201, 139, 0.15);
+        box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.15);
         transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 
         @include respond-to("sm") {
@@ -554,7 +554,7 @@
     .cardDesc {
         font-size: 12px;
         line-height: 1.45;
-        color: #94A3B8;
+        color: var(--palette-slate-400);
         font-weight: 400;
         font-family: var(--font-inter, sans-serif);
 
@@ -583,64 +583,64 @@
 
         .titleCandleIcon {
             background: transparent;
-            filter: drop-shadow(0 0 6px rgba(24, 201, 139, 0.4));
+            filter: drop-shadow(0 0 6px rgba(var(--palette-emerald-rgb), 0.4));
         }
 
         .featureCard {
-            background: rgba(255, 255, 255, 0.4);
+            background: rgba(var(--palette-white-rgb), 0.4);
             backdrop-filter: blur(16px) saturate(180%);
             -webkit-backdrop-filter: blur(16px) saturate(180%);
-            border: 1px solid rgba(24, 201, 139, 0.25);
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+            box-shadow: 0 10px 30px rgba(var(--palette-slate-900-rgb), 0.05), 0 0 0 1px rgba(var(--palette-white-rgb), 0.6) inset;
 
             .cardTitle {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             .cardDesc {
-                color: #475569;
+                color: var(--palette-slate-600);
             }
 
             .cardMiniBadge {
-                background: rgba(24, 201, 139, 0.14);
-                border-color: rgba(24, 201, 139, 0.35);
-                color: #059669;
+                background: rgba(var(--palette-emerald-rgb), 0.14);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                color: var(--palette-emerald-600);
             }
 
             .cardIconBox {
-                background: rgba(24, 201, 139, 0.1);
-                border-color: rgba(24, 201, 139, 0.3);
+                background: rgba(var(--palette-emerald-rgb), 0.1);
+                border-color: rgba(var(--palette-emerald-rgb), 0.3);
                 backdrop-filter: blur(8px);
                 -webkit-backdrop-filter: blur(8px);
             }
 
             &:hover {
-                background: rgba(255, 255, 255, 0.72);
-                border-color: #18C98B;
-                box-shadow: 0 14px 36px rgba(24, 201, 139, 0.18), 0 0 0 1px rgba(24, 201, 139, 0.3) inset;
+                background: rgba(var(--palette-white-rgb), 0.72);
+                border-color: var(--brand-primary);
+                box-shadow: 0 14px 36px rgba(var(--palette-emerald-rgb), 0.18), 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.3) inset;
             }
 
             &::after {
                 background: linear-gradient(90deg,
                         transparent 0%,
-                        rgba(24, 201, 139, 0.08) 30%,
+                        rgba(var(--palette-emerald-rgb), 0.08) 30%,
                         rgba(52, 211, 153, 0.25) 50%,
-                        rgba(255, 255, 255, 0.75) 60%,
+                        rgba(var(--palette-white-rgb), 0.75) 60%,
                         transparent 100%);
             }
 
             &.cardTilted {
-                background: rgba(255, 255, 255, 0.5);
+                background: rgba(var(--palette-white-rgb), 0.5);
                 backdrop-filter: blur(18px) saturate(180%);
                 -webkit-backdrop-filter: blur(18px) saturate(180%);
-                border: 1px solid rgba(24, 201, 139, 0.35);
-                box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07), 0 0 0 1px rgba(24, 201, 139, 0.15);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                box-shadow: 0 14px 36px rgba(var(--palette-slate-900-rgb), 0.07), 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.15);
                 transform: rotate(-3.5deg) translateZ(0);
 
                 &:hover {
-                    background: rgba(255, 255, 255, 0.8);
-                    border-color: #18C98B;
-                    box-shadow: 0 18px 46px rgba(24, 201, 139, 0.22);
+                    background: rgba(var(--palette-white-rgb), 0.8);
+                    border-color: var(--brand-primary);
+                    box-shadow: 0 18px 46px rgba(var(--palette-emerald-rgb), 0.22);
                     transform: rotate(-3.5deg) translateY(-5px) translateZ(0);
                 }
 
@@ -663,22 +663,22 @@
         }
 
         .trustBadge {
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(24, 201, 139, 0.3);
+            background: rgba(var(--palette-white-rgb), 0.9);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
 
             .cornerTL,
             .cornerTR,
             .cornerBL,
             .cornerBR {
-                border-color: rgba(15, 23, 42, 0.4);
+                border-color: rgba(var(--palette-slate-900-rgb), 0.4);
             }
 
             .trustHighlight {
-                color: #0F172A;
+                color: var(--text-on-light);
             }
 
             .trustSub {
-                color: #64748B;
+                color: var(--palette-slate-500);
             }
         }
     }
