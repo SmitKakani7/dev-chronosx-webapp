@@ -92,6 +92,13 @@ export const parseCreationType = (item) => {
             return 'ai';
         }
     }
+    if (item.is_aibot === true || item.isAiBot === true || item.session_id) {
+        return 'ai';
+    }
+    const descStr = String(item.description || '').toLowerCase();
+    if (descStr.includes('ai strategy advisor') || descStr.includes('generated via ai') || descStr.includes('ai copilot')) {
+        return 'ai';
+    }
     const typeStr = String(item.type || item.strategy_type || item.category || '').toLowerCase();
     if (typeStr.includes('custom') || typeStr.includes('manual')) {
         return 'manual';

@@ -15,9 +15,11 @@ export default function CustomSelect({
     searchable = false,
 }) {
     const [isOpen, setIsOpen] = useState(false);
+    const [openUpward, setOpenUpward] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const dropdownRef = useRef(null);
     const menuRef = useRef(null);
+    const searchInputRef = useRef(null);
 
     // Normalize flat options
     const normalizedOptions = useMemo(() => {
@@ -82,6 +84,25 @@ export default function CustomSelect({
     };
 
     const hasSearch = searchable || (groups && groups.length > 0) || normalizedOptions.length > 10;
+
+    useEffect(() => {
+        if (isOpen && hasSearch && searchInputRef.current) {
+            searchInputRef.current.focus({ preventScroll: true });
+        }
+    }, [isOpen, hasSearch]);
+
+    const handleToggle = () => {
+        setIsOpen((prev) => {
+            const next = !prev;
+            if (next && dropdownRef.current) {
+                const rect = dropdownRef.current.getBoundingClientRect();
+                const spaceBelow = window.innerHeight - rect.bottom;
+                const spaceAbove = rect.top;
+                setOpenUpward(spaceBelow < 250 && spaceAbove > spaceBelow);
+            }
+            return next;
+        });
+    };
     const lowerSearch = searchTerm.trim().toLowerCase();
 
     // Filtered items when searching
@@ -119,7 +140,7 @@ export default function CustomSelect({
             <button
                 type="button"
                 className={`${styles.customSelectTrigger} ${isOpen ? styles.open : ''}`}
-                onClick={() => setIsOpen((prev) => !prev)}
+                onClick={handleToggle}
                 aria-haspopup="listbox"
                 aria-expanded={isOpen}
             >
@@ -134,20 +155,20 @@ export default function CustomSelect({
             {isOpen && (
                 <div
                     ref={menuRef}
-                    className={`${styles.customSelectMenu} ${align === 'right' ? styles.alignRight : ''}`}
+                    className={`${styles.customSelectMenu} ${align === 'right' ? styles.alignRight : ''} ${openUpward ? styles.openUpward : ''}`}
                     onWheel={handleMenuWheel}
                     role="listbox"
                     tabIndex={-1}
                 >
                     {hasSearch && (
                         <input
+                            ref={searchInputRef}
                             type="text"
                             className={styles.customSelectSearch}
                             placeholder="Search..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             onClick={(e) => e.stopPropagation()}
-                            autoFocus
                         />
                     )}
 

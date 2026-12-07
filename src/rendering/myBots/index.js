@@ -267,6 +267,8 @@ export default function MyBots() {
                     quantity: stratQuantity,
                     from_date: stratFromDate,
                     to_date: stratToDate,
+                    is_aibot: bot?.creationType === 'ai',
+                    creation_type: bot?.creationType || 'manual',
                     raw_strategy: rawStrat,
                     entry_conditions: resolvedConds
                 }));

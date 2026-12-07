@@ -12,7 +12,7 @@ const FEATURE_CARDS = [
     id: 'chat',
     colStart: 1,
     rowStart: 1,
-    text: 'Chat naturally in English, Hindi, Hinglish, Gujarati, Arabic, Spanish, and more — AI turns your idea into structured rules.',
+    text: 'Chat naturally in English, Hindi, Gujarati, Arabic, Spanish, and more — AI turns your idea into structured rules.',
   },
   {
     id: 'agents',

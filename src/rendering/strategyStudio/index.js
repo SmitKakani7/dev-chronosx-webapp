@@ -4,6 +4,7 @@ import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 import { usePathname } from 'next/navigation';
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import styles from './styles/strategyStudio.module.scss';
 import BackgroundCyberWaves from './components/BackgroundCyberWaves';
 import StrategyCopilotChat from './components/StrategyCopilotChat';
@@ -757,9 +758,10 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
             </div>
 
             {/* ── MODAL POPUP: Strategy Modification Form (Centered Dialog Overlay) ── */}
-            {isEditingForm && (
+            {isEditingForm && typeof document !== 'undefined' && createPortal(
                 <div
                     className={styles.strategyModalOverlay}
+                    data-lenis-prevent="true"
                     onClick={(e) => {
                         if (e.target === e.currentTarget) setIsEditingForm(false);
                     }}
@@ -787,13 +789,14 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                                 <CloseXIcon size={14} />
                             </button>
                         </div>
-                        <div className={styles.strategyModalBody}>
+                        <div className={styles.strategyModalBody} data-lenis-prevent="true">
                             <StrategyModifyForm
                                 initialStrategy={editingStrategy || resp?.strategy}
                                 metadata={metadata}
                                 indIndex={indIndex}
                                 formErrors={formErrors}
                                 busy={busy}
+                                hideTitle={true}
                                 onSave={async (draft) => {
                                     await saveDraft(draft);
                                     setEditingStrategy(null);
@@ -806,7 +809,8 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                             />
                         </div>
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
 
             {/* Chat History Slide-over Drawer */}

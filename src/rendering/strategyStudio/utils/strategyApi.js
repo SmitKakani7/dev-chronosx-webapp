@@ -290,6 +290,7 @@ export const strategyStudioApi = {
                 strategy_json: strat,
                 include_plot: payload?.include_plot ?? true,
                 is_aibot: isAi,
+                ...(isAi && !payload?.creation_type ? { creation_type: 'ai' } : {}),
                 ...(currentUserId ? { user_id: currentUserId } : {}),
                 ...payload,
             };
@@ -494,6 +495,7 @@ export const interactiveCopilotApi = {
             strategy_json: strat,
             include_plot: includePlot ?? true,
             is_aibot: isAi,
+            ...(isAi && !extra?.creation_type ? { creation_type: 'ai' } : {}),
             user_id: currentUserId,
             ...extra,
         };
