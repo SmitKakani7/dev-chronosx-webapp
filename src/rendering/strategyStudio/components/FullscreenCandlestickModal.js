@@ -250,20 +250,41 @@ export default function FullscreenCandlestickModal({
         // Draw candles + trade arrows
         const bodyW = Math.max(1.5, Math.min(14, stepX * 0.68));
         const drawArrow = (cx, cy, dirUp, color) => {
-            const sz = Math.max(4, Math.min(7, stepX * 0.45 + 3));
+            const headW = Math.max(6, Math.min(10, stepX * 0.55 + 5));
+            const headH = Math.max(6, Math.min(9, stepX * 0.5 + 5.5));
+            const stemH = Math.max(5, Math.min(8, stepX * 0.35 + 4.5));
+            const tipY = cy;
+
+            ctx.save();
             ctx.fillStyle = color;
+            ctx.strokeStyle = isDark ? '#040a07' : '#ffffff';
+            ctx.lineWidth = 1.5;
+            ctx.lineJoin = 'round';
+
             ctx.beginPath();
             if (dirUp) {
-                ctx.moveTo(cx, cy);
-                ctx.lineTo(cx - sz * 0.75, cy + sz * 1.15);
-                ctx.lineTo(cx + sz * 0.75, cy + sz * 1.15);
+                const baseY = tipY + headH;
+                ctx.moveTo(cx, tipY);
+                ctx.lineTo(cx + headW * 0.6, baseY);
+                ctx.lineTo(cx + headW * 0.22, baseY);
+                ctx.lineTo(cx + headW * 0.22, baseY + stemH);
+                ctx.lineTo(cx - headW * 0.22, baseY + stemH);
+                ctx.lineTo(cx - headW * 0.22, baseY);
+                ctx.lineTo(cx - headW * 0.6, baseY);
             } else {
-                ctx.moveTo(cx, cy);
-                ctx.lineTo(cx - sz * 0.75, cy - sz * 1.15);
-                ctx.lineTo(cx + sz * 0.75, cy - sz * 1.15);
+                const baseY = tipY - headH;
+                ctx.moveTo(cx, tipY);
+                ctx.lineTo(cx + headW * 0.6, baseY);
+                ctx.lineTo(cx + headW * 0.22, baseY);
+                ctx.lineTo(cx + headW * 0.22, baseY - stemH);
+                ctx.lineTo(cx - headW * 0.22, baseY - stemH);
+                ctx.lineTo(cx - headW * 0.22, baseY);
+                ctx.lineTo(cx - headW * 0.6, baseY);
             }
             ctx.closePath();
+            ctx.stroke();
             ctx.fill();
+            ctx.restore();
         };
 
         for (let i = 0; i < count; i++) {
@@ -298,16 +319,16 @@ export default function FullscreenCandlestickModal({
                 if (bucket) {
                     if (bucket.hasEntry) {
                         if (bucket.entryShort) {
-                            drawArrow(xCenter, Math.max(padTop + 10, yHigh - 4), false, '#10B981');
+                            drawArrow(xCenter, Math.max(padTop + 18, yHigh - 7), false, '#10B981');
                         } else {
-                            drawArrow(xCenter, Math.min(padTop + plotH - 10, yLow + 4), true, '#10B981');
+                            drawArrow(xCenter, Math.min(padTop + plotH - 18, yLow + 7), true, '#10B981');
                         }
                     }
                     if (bucket.hasExit) {
                         if (bucket.exitShort) {
-                            drawArrow(xCenter, Math.min(padTop + plotH - 10, yLow + 4), true, '#EF4444');
+                            drawArrow(xCenter, Math.min(padTop + plotH - 18, yLow + 7), true, '#EF4444');
                         } else {
-                            drawArrow(xCenter, Math.max(padTop + 10, yHigh - 4), false, '#EF4444');
+                            drawArrow(xCenter, Math.max(padTop + 18, yHigh - 7), false, '#EF4444');
                         }
                     }
                 }

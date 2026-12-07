@@ -348,7 +348,7 @@ export default function BacktestCandlestickChart({
         return buildAnnotations({
             visibleCandles: renderedCandles,
             tradeMap: tradeCandleMap,
-            maxMarkers: 60
+            maxMarkers: 500
         });
     }, [renderedCandles, tradeCandleMap]);
 
