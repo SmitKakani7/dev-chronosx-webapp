@@ -319,37 +319,53 @@ export default function StrategyCopilotChat({
         };
     }, [rawLatestAiMsg, resp, ctaButtons]);
 
-    const isStrategyComplete = Boolean(
-        resp?.json_fulfilled === true ||
-        String(resp?.json_fulfilled) === 'true' ||
-        resp?.complete === true ||
-        String(resp?.complete) === 'true' ||
-        resp?.ready_for_backtest === true ||
-        resp?.asking_for === 'none' ||
-        latestAiMessage?.json_fulfilled === true ||
-        String(latestAiMessage?.json_fulfilled) === 'true' ||
-        latestAiMessage?.complete === true ||
-        String(latestAiMessage?.complete) === 'true' ||
-        latestAiMessage?.ready_for_backtest === true ||
-        latestAiMessage?.asking_for === 'none' ||
-        Boolean(result) ||
-        (
-            (resp?.strategy || latestAiMessage?.strategy) &&
-            Boolean((resp?.strategy?.stock_name || latestAiMessage?.strategy?.stock_name)?.[0]) &&
-            Boolean(resp?.strategy?.interval || latestAiMessage?.strategy?.interval) &&
-            Boolean(resp?.strategy?.from_date || latestAiMessage?.strategy?.from_date) &&
-            Boolean(resp?.strategy?.to_date || latestAiMessage?.strategy?.to_date) &&
-            ((resp?.strategy?.entry_conditions?.rules?.length || 0) > 0 || (latestAiMessage?.strategy?.entry_conditions?.rules?.length || 0) > 0) &&
-            (
-                (resp?.strategy?.exit_conditions?.target != null) ||
-                (resp?.strategy?.exit_conditions?.stoploss != null) ||
-                ((resp?.strategy?.exit_conditions?.rules?.length || 0) > 0) ||
-                (latestAiMessage?.strategy?.exit_conditions?.target != null) ||
-                (latestAiMessage?.strategy?.exit_conditions?.stoploss != null) ||
-                ((latestAiMessage?.strategy?.exit_conditions?.rules?.length || 0) > 0)
-            )
-        )
+    const activeAskingFor = String(resp?.asking_for ?? latestAiMessage?.asking_for ?? '').toLowerCase();
+    const isActivelyCollectingOrConfirming = Boolean(
+        activeAskingFor &&
+        activeAskingFor !== 'none' &&
+        resp?.json_fulfilled !== true &&
+        String(resp?.json_fulfilled) !== 'true' &&
+        resp?.complete !== true &&
+        String(resp?.complete) !== 'true' &&
+        latestAiMessage?.json_fulfilled !== true &&
+        String(latestAiMessage?.json_fulfilled) !== 'true' &&
+        latestAiMessage?.complete !== true &&
+        String(latestAiMessage?.complete) !== 'true'
     );
+
+    const isStrategyComplete = isActivelyCollectingOrConfirming
+        ? false
+        : Boolean(
+            resp?.json_fulfilled === true ||
+            String(resp?.json_fulfilled) === 'true' ||
+            resp?.complete === true ||
+            String(resp?.complete) === 'true' ||
+            resp?.ready_for_backtest === true ||
+            resp?.asking_for === 'none' ||
+            latestAiMessage?.json_fulfilled === true ||
+            String(latestAiMessage?.json_fulfilled) === 'true' ||
+            latestAiMessage?.complete === true ||
+            String(latestAiMessage?.complete) === 'true' ||
+            latestAiMessage?.ready_for_backtest === true ||
+            latestAiMessage?.asking_for === 'none' ||
+            Boolean(result) ||
+            (
+                (resp?.strategy || latestAiMessage?.strategy) &&
+                Boolean((resp?.strategy?.stock_name || latestAiMessage?.strategy?.stock_name)?.[0]) &&
+                Boolean(resp?.strategy?.interval || latestAiMessage?.strategy?.interval) &&
+                Boolean(resp?.strategy?.from_date || latestAiMessage?.strategy?.from_date) &&
+                Boolean(resp?.strategy?.to_date || latestAiMessage?.strategy?.to_date) &&
+                ((resp?.strategy?.entry_conditions?.rules?.length || 0) > 0 || (latestAiMessage?.strategy?.entry_conditions?.rules?.length || 0) > 0) &&
+                (
+                    (resp?.strategy?.exit_conditions?.target != null) ||
+                    (resp?.strategy?.exit_conditions?.stoploss != null) ||
+                    ((resp?.strategy?.exit_conditions?.rules?.length || 0) > 0) ||
+                    (latestAiMessage?.strategy?.exit_conditions?.target != null) ||
+                    (latestAiMessage?.strategy?.exit_conditions?.stoploss != null) ||
+                    ((latestAiMessage?.strategy?.exit_conditions?.rules?.length || 0) > 0)
+                )
+            )
+        );
 
     const latestAiMsgKey = latestAiMsgIndex >= 0
         ? `msg_${latestAiMsgIndex}_${(messages[latestAiMsgIndex].text || '').slice(0, 15)}`
@@ -412,14 +428,16 @@ export default function StrategyCopilotChat({
         () => messages.some((m) => m?.role === 'backtest'),
         [messages]
     );
-    const isCompletedOrPostBacktest = Boolean(
-        isStrategyComplete ||
-        Boolean(resp?.json_fulfilled) ||
-        Boolean(latestAiMessage?.json_fulfilled) ||
-        Boolean(latestAiMessage?.ready_for_backtest) ||
-        Boolean(result) ||
-        Boolean(hasBacktestRun)
-    );
+    const isCompletedOrPostBacktest = isActivelyCollectingOrConfirming
+        ? false
+        : Boolean(
+            isStrategyComplete ||
+            Boolean(resp?.json_fulfilled) ||
+            Boolean(latestAiMessage?.json_fulfilled) ||
+            Boolean(latestAiMessage?.ready_for_backtest) ||
+            Boolean(result) ||
+            Boolean(hasBacktestRun)
+        );
     const canUseBackendPlaceholder = Boolean(
         inputState?.placeholder &&
         (language === 'en' || latestAiMessage?.language_code === language || (latestAiMessage?.language_code && latestAiMessage.language_code !== 'en'))
