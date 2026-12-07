@@ -2,15 +2,31 @@
 
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import dynamic from 'next/dynamic';
 import styles from '../styles/strategyStudio.module.scss';
-import ChartSkeletonLoader from './ChartSkeletonLoader';
-import { renderCandleTooltip } from '../utils/candlestickUtils';
+import { formatCategoryDate } from '../utils/candlestickUtils';
 
-const ReactApexChart = dynamic(() => import('react-apexcharts'), {
-    ssr: false,
-    loading: () => <ChartSkeletonLoader type="candlestick" />
-});
+// O(log N) binary search for nearest candle index within [firstTs - tol, lastTs + tol]
+function findCandleIndexInRange(candles, targetTs, toleranceMs) {
+    const n = candles.length;
+    if (n === 0 || !targetTs) return -1;
+    if (targetTs < candles[0].ts - toleranceMs || targetTs > candles[n - 1].ts + toleranceMs) {
+        return -1;
+    }
+    let lo = 0;
+    let hi = n - 1;
+    while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        const t = candles[mid].ts;
+        if (t === targetTs) return mid;
+        if (t < targetTs) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    const idxA = Math.min(n - 1, Math.max(0, lo));
+    const idxB = Math.min(n - 1, Math.max(0, hi));
+    const diffA = Math.abs(candles[idxA].ts - targetTs);
+    const diffB = Math.abs(candles[idxB].ts - targetTs);
+    return diffA <= diffB ? idxA : idxB;
+}
 
 export default function FullscreenCandlestickModal({
     isOpen,
@@ -27,279 +43,465 @@ export default function FullscreenCandlestickModal({
     slPips,
     quoteCurr,
     candleData = [],
-    renderedCandles = [],
-    range,
-    onRangeChange,
-    annotations,
-    yaxisBounds,
     isDark,
     isGold,
     isJpy,
-    parsedTrips,
-    tradeCandleMap,
-    effectiveIntervalMs,
+    parsedTrips = [],
+    effectiveIntervalMs = 15 * 60 * 1000,
     showMarkers = true,
     onToggleMarkers,
-    theme,
 }) {
+    const canvasRef = useRef(null);
     const stageRef = useRef(null);
-    const isDraggingRef = useRef(false);
-    const startXRef = useRef(0);
-    const startRangeRef = useRef(range);
+    const [range, setRange] = useState({ start: 0, end: 1500 });
     const rangeRef = useRef(range);
     rangeRef.current = range;
-    const candleDataRef = useRef(candleData);
-    candleDataRef.current = candleData;
-    const [isPanning, setIsPanning] = useState(false);
-    const [chartHeight, setChartHeight] = useState(600);
 
-    // Compute dynamic chart height from viewport
+    const hoverIdxRef = useRef(-1);
+    const hoverPosRef = useRef(null);
+    const [hoverInfo, setHoverInfo] = useState(null);
+    const isDraggingRef = useRef(false);
+    const dragStartXRef = useRef(0);
+    const dragStartRangeRef = useRef({ start: 0, end: 1500 });
+    const [isPanning, setIsPanning] = useState(false);
+
+    const priceDecimals = isGold || isJpy ? 2 : 5;
+
+    // Reset range when modal opens or candleData changes
     useEffect(() => {
-        if (!isOpen) return;
-        const updateHeight = () => {
-            setChartHeight(Math.max(360, window.innerHeight - 170));
+        if (isOpen && candleData.length > 0) {
+            const next = { start: 0, end: candleData.length };
+            setRange(next);
+            rangeRef.current = next;
+        }
+    }, [isOpen, candleData]);
+
+    // Map all in-range trades to candle indices in O(M log N); max 1 entry & 1 exit arrow per bar (no vertical stacking)
+    const { barTradesMap, mappedTradeCount } = useMemo(() => {
+        const map = new Map();
+        if (!candleData || candleData.length === 0 || !parsedTrips || parsedTrips.length === 0) {
+            return { barTradesMap: map, mappedTradeCount: 0 };
+        }
+        const tol = Math.max(effectiveIntervalMs * 1.5, 60 * 1000);
+        let mapped = 0;
+
+        const addToBar = (idx, info) => {
+            let bucket = map.get(idx);
+            if (!bucket) {
+                bucket = { hasEntry: false, hasExit: false, entryShort: false, exitShort: false, items: [] };
+                map.set(idx, bucket);
+            }
+            bucket.items.push(info);
+            if (info.kind === 'ENTRY') {
+                bucket.hasEntry = true;
+                bucket.entryShort = info.side === 'SHORT';
+            } else {
+                bucket.hasExit = true;
+                bucket.exitShort = info.isShort;
+            }
         };
-        updateHeight();
-        window.addEventListener('resize', updateHeight);
-        return () => window.removeEventListener('resize', updateHeight);
-    }, [isOpen]);
+
+        for (let i = 0; i < parsedTrips.length; i++) {
+            const tr = parsedTrips[i];
+            const isShort = String(tr.side || '').toUpperCase().includes('SELL') || String(tr.side || '').toUpperCase().includes('SHORT');
+            let anyMapped = false;
+
+            if (tr.entryTs) {
+                const idx = findCandleIndexInRange(candleData, tr.entryTs, tol);
+                if (idx >= 0) {
+                    anyMapped = true;
+                    addToBar(idx, {
+                        kind: 'ENTRY',
+                        index: tr.index,
+                        side: isShort ? 'SHORT' : 'LONG',
+                        price: tr.entryPrice,
+                    });
+                }
+            }
+            if (tr.exitTs) {
+                const idx = findCandleIndexInRange(candleData, tr.exitTs, tol);
+                if (idx >= 0) {
+                    anyMapped = true;
+                    addToBar(idx, {
+                        kind: 'EXIT',
+                        index: tr.index,
+                        isShort,
+                        pnl: Number(tr.pnlNum || 0),
+                        isWin: Number(tr.pnlNum || 0) >= 0,
+                        price: tr.exitPrice,
+                    });
+                }
+            }
+            if (anyMapped) mapped++;
+        }
+
+        return { barTradesMap: map, mappedTradeCount: mapped };
+    }, [candleData, parsedTrips, effectiveIntervalMs]);
 
     // Close on Escape
     useEffect(() => {
         if (!isOpen) return;
-        const handleKey = (e) => {
+        const onKey = (e) => {
             if (e.key === 'Escape') onClose();
         };
-        window.addEventListener('keydown', handleKey);
-        return () => window.removeEventListener('keydown', handleKey);
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
     }, [isOpen, onClose]);
 
-    // Direct wheel zoom + horizontal pan inside fullscreen stage
+    // Smooth rAF range setter
+    const rafRef = useRef(null);
+    const drawChartRef = useRef(null);
+
+    const applyRange = useCallback((next) => {
+        rangeRef.current = next;
+        setRange(next);
+    }, []);
+
+    // Draw custom HTML5 Canvas candlestick chart (O(visibleBars))
+    const drawChart = useCallback(() => {
+        const canvas = canvasRef.current;
+        const stage = stageRef.current;
+        if (!canvas || !stage || !candleData || candleData.length === 0) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        const width = stage.clientWidth;
+        const height = stage.clientHeight;
+        if (width <= 0 || height <= 0) return;
+
+        if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+        }
+
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const padLeft = 12;
+        const padRight = 74;
+        const padTop = 18;
+        const padBottom = 30;
+        const plotW = Math.max(10, width - padLeft - padRight);
+        const plotH = Math.max(10, height - padTop - padBottom);
+
+        // Background
+        ctx.fillStyle = isDark ? '#07100c' : '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+
+        const s = Math.max(0, Math.min(candleData.length - 1, rangeRef.current.start));
+        const e = Math.max(s + 1, Math.min(candleData.length, rangeRef.current.end));
+        const count = e - s;
+
+        let minP = Infinity;
+        let maxP = -Infinity;
+        for (let i = s; i < e; i++) {
+            const y = candleData[i].y;
+            if (y[1] > maxP) maxP = y[1];
+            if (y[2] < minP) minP = y[2];
+        }
+        if (!isFinite(minP) || !isFinite(maxP) || maxP <= minP) {
+            minP = 0;
+            maxP = 1;
+        }
+        const span = maxP - minP;
+        minP -= span * 0.08;
+        maxP += span * 0.08;
+        const pSpan = maxP - minP;
+        const priceToY = (p) => padTop + ((maxP - p) / pSpan) * plotH;
+
+        // Horizontal grid & Y-axis labels
+        const gridRows = 6;
+        ctx.lineWidth = 1;
+        ctx.font = '600 10.5px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        for (let r = 0; r <= gridRows; r++) {
+            const yPos = Math.round(padTop + (plotH * r) / gridRows) + 0.5;
+            ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.06)';
+            ctx.beginPath();
+            ctx.moveTo(padLeft, yPos);
+            ctx.lineTo(padLeft + plotW, yPos);
+            ctx.stroke();
+
+            const priceVal = maxP - (pSpan * r) / gridRows;
+            ctx.fillStyle = isDark ? '#94A3B8' : '#475569';
+            ctx.fillText(priceVal.toFixed(priceDecimals), padLeft + plotW + 8, yPos);
+        }
+
+        // X-axis vertical grid & labels
+        const stepX = plotW / count;
+        const labelTarget = Math.max(4, Math.floor(plotW / 120));
+        const labelStep = Math.max(1, Math.ceil(count / labelTarget));
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (let i = 0; i < count; i += labelStep) {
+            const xCenter = padLeft + (i + 0.5) * stepX;
+            ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(0, 0, 0, 0.04)';
+            ctx.beginPath();
+            ctx.moveTo(xCenter, padTop);
+            ctx.lineTo(xCenter, padTop + plotH);
+            ctx.stroke();
+
+            const c = candleData[s + i];
+            const lbl = c?.ts ? formatCategoryDate(c.ts) : (c?.dateLabel || '');
+            ctx.fillStyle = isDark ? '#94A3B8' : '#475569';
+            ctx.fillText(lbl, xCenter, padTop + plotH + 8);
+        }
+
+        // Draw candles + trade arrows
+        const bodyW = Math.max(1.5, Math.min(14, stepX * 0.68));
+        const drawArrow = (cx, cy, dirUp, color) => {
+            const sz = Math.max(4, Math.min(7, stepX * 0.45 + 3));
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            if (dirUp) {
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(cx - sz * 0.75, cy + sz * 1.15);
+                ctx.lineTo(cx + sz * 0.75, cy + sz * 1.15);
+            } else {
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(cx - sz * 0.75, cy - sz * 1.15);
+                ctx.lineTo(cx + sz * 0.75, cy - sz * 1.15);
+            }
+            ctx.closePath();
+            ctx.fill();
+        };
+
+        for (let i = 0; i < count; i++) {
+            const barIdx = s + i;
+            const [open, high, low, close] = candleData[barIdx].y;
+            const xCenter = padLeft + (i + 0.5) * stepX;
+            const isUp = close >= open;
+            const color = isUp ? '#10B981' : '#EF4444';
+
+            const yHigh = priceToY(high);
+            const yLow = priceToY(low);
+            const yOpen = priceToY(open);
+            const yClose = priceToY(close);
+
+            // Wick
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(Math.round(xCenter) + 0.5, yHigh);
+            ctx.lineTo(Math.round(xCenter) + 0.5, yLow);
+            ctx.stroke();
+
+            // Body
+            const topY = Math.min(yOpen, yClose);
+            const bodyH = Math.max(1.2, Math.abs(yClose - yOpen));
+            ctx.fillStyle = color;
+            ctx.fillRect(xCenter - bodyW / 2, topY, bodyW, bodyH);
+
+            // Entry/Exit arrows (at most 1 entry + 1 exit per bar — never stacks)
+            if (showMarkers) {
+                const bucket = barTradesMap.get(barIdx);
+                if (bucket) {
+                    if (bucket.hasEntry) {
+                        if (bucket.entryShort) {
+                            drawArrow(xCenter, Math.max(padTop + 10, yHigh - 4), false, '#10B981');
+                        } else {
+                            drawArrow(xCenter, Math.min(padTop + plotH - 10, yLow + 4), true, '#10B981');
+                        }
+                    }
+                    if (bucket.hasExit) {
+                        if (bucket.exitShort) {
+                            drawArrow(xCenter, Math.min(padTop + plotH - 10, yLow + 4), true, '#EF4444');
+                        } else {
+                            drawArrow(xCenter, Math.max(padTop + 10, yHigh - 4), false, '#EF4444');
+                        }
+                    }
+                }
+            }
+        }
+
+        // Crosshair
+        const hIdx = hoverIdxRef.current;
+        const hPos = hoverPosRef.current;
+        if (hIdx >= s && hIdx < e && hPos) {
+            const xCenter = padLeft + (hIdx - s + 0.5) * stepX;
+            const yClamped = Math.max(padTop, Math.min(padTop + plotH, hPos.y));
+            ctx.save();
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = 'rgba(24, 201, 139, 0.55)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(xCenter, padTop);
+            ctx.lineTo(xCenter, padTop + plotH);
+            ctx.moveTo(padLeft, yClamped);
+            ctx.lineTo(padLeft + plotW, yClamped);
+            ctx.stroke();
+            ctx.restore();
+
+            // Right price tag
+            const hoverPrice = maxP - ((yClamped - padTop) / plotH) * pSpan;
+            ctx.fillStyle = '#18C98B';
+            ctx.fillRect(padLeft + plotW + 2, yClamped - 9, padRight - 6, 18);
+            ctx.fillStyle = '#03130d';
+            ctx.font = '700 10.5px sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(hoverPrice.toFixed(priceDecimals), padLeft + plotW + 7, yClamped);
+        }
+    }, [candleData, isDark, priceDecimals, showMarkers, barTradesMap]);
+
+    drawChartRef.current = drawChart;
+
     useEffect(() => {
         if (!isOpen) return;
-        const el = stageRef.current;
-        if (!el) return;
+        if (rafRef.current) cancelAnimationFrame(rafRef.current);
+        rafRef.current = requestAnimationFrame(() => drawChartRef.current?.());
+        return () => {
+            if (rafRef.current) cancelAnimationFrame(rafRef.current);
+        };
+    }, [isOpen, range, drawChart]);
 
-        const handleWheel = (e) => {
-            const data = candleDataRef.current;
-            if (!data || data.length <= 10) return;
+    // ResizeObserver for crisp canvas redraw
+    useEffect(() => {
+        if (!isOpen || !stageRef.current) return;
+        const ro = new ResizeObserver(() => {
+            drawChartRef.current?.();
+        });
+        ro.observe(stageRef.current);
+        return () => ro.disconnect();
+    }, [isOpen]);
+
+    // Mouse wheel zoom & horizontal trackpad pan
+    useEffect(() => {
+        if (!isOpen) return;
+        const stage = stageRef.current;
+        if (!stage) return;
+
+        const onWheel = (e) => {
+            const total = candleData.length;
+            if (total <= 12) return;
             e.preventDefault();
             e.stopPropagation();
 
-            const total = data.length;
             const cur = rangeRef.current;
             const curLen = cur.end - cur.start;
 
             if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
-                const shift = Math.round(e.deltaX > 0 ? Math.max(1, curLen * 0.06) : -Math.max(1, curLen * 0.06));
-                let newStart = Math.max(0, Math.min(total - curLen, cur.start + shift));
-                onRangeChange({ start: newStart, end: newStart + curLen });
+                const shift = Math.round(e.deltaX > 0 ? Math.max(1, curLen * 0.05) : -Math.max(1, curLen * 0.05));
+                const ns = Math.max(0, Math.min(total - curLen, cur.start + shift));
+                applyRange({ start: ns, end: ns + curLen });
                 return;
             }
 
-            const rect = el.getBoundingClientRect();
-            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const rect = stage.getBoundingClientRect();
+            const plotW = Math.max(10, rect.width - 86);
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left - 12) / plotW));
             const zoomFactor = e.deltaY < 0 ? 0.8 : 1.25;
-            const MIN_CANDLES = 12;
-            let newLen = Math.max(MIN_CANDLES, Math.min(total, Math.round(curLen * zoomFactor)));
+            const newLen = Math.max(15, Math.min(total, Math.round(curLen * zoomFactor)));
             if (newLen === curLen) return;
 
-            const anchorIdx = cur.start + ratio * curLen;
-            let newStart = Math.round(anchorIdx - ratio * newLen);
-            let newEnd = newStart + newLen;
-            if (newStart < 0) {
-                newStart = 0;
-                newEnd = Math.min(total, newLen);
+            const anchor = cur.start + ratio * curLen;
+            let ns = Math.round(anchor - ratio * newLen);
+            let ne = ns + newLen;
+            if (ns < 0) {
+                ns = 0;
+                ne = Math.min(total, newLen);
             }
-            if (newEnd > total) {
-                newEnd = total;
-                newStart = Math.max(0, total - newLen);
+            if (ne > total) {
+                ne = total;
+                ns = Math.max(0, total - newLen);
             }
-            onRangeChange({ start: newStart, end: newEnd });
+            applyRange({ start: ns, end: ne });
         };
 
-        el.addEventListener('wheel', handleWheel, { passive: false });
-        return () => el.removeEventListener('wheel', handleWheel);
-    }, [isOpen, onRangeChange]);
+        stage.addEventListener('wheel', onWheel, { passive: false });
+        return () => stage.removeEventListener('wheel', onWheel);
+    }, [isOpen, candleData.length, applyRange]);
 
-    // Drag-to-pan in fullscreen stage
+    // Drag-to-pan & crosshair hover
     useEffect(() => {
         if (!isOpen) return;
         const onMove = (e) => {
-            if (!isDraggingRef.current || !stageRef.current) return;
-            const data = candleDataRef.current;
-            if (!data || data.length === 0) return;
-            const dx = e.clientX - startXRef.current;
-            const curLen = startRangeRef.current.end - startRangeRef.current.start;
-            const rect = stageRef.current.getBoundingClientRect();
-            const candlePx = Math.max(1, rect.width / curLen);
-            const shift = Math.round(-dx / candlePx);
-            let newStart = Math.max(0, Math.min(data.length - curLen, startRangeRef.current.start + shift));
-            onRangeChange({ start: newStart, end: newStart + curLen });
+            const stage = stageRef.current;
+            if (!stage || candleData.length === 0) return;
+            const rect = stage.getBoundingClientRect();
+
+            if (isDraggingRef.current) {
+                const dx = e.clientX - dragStartXRef.current;
+                const curLen = dragStartRangeRef.current.end - dragStartRangeRef.current.start;
+                const plotW = Math.max(10, rect.width - 86);
+                const shift = Math.round(-dx / Math.max(1, plotW / curLen));
+                const ns = Math.max(0, Math.min(candleData.length - curLen, dragStartRangeRef.current.start + shift));
+                applyRange({ start: ns, end: ns + curLen });
+                return;
+            }
+
+            if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                const cur = rangeRef.current;
+                const count = Math.max(1, cur.end - cur.start);
+                const plotW = Math.max(10, rect.width - 86);
+                const relX = e.clientX - rect.left - 12;
+                const localIdx = Math.floor((relX / plotW) * count);
+                const barIdx = Math.max(cur.start, Math.min(cur.end - 1, cur.start + localIdx));
+                hoverIdxRef.current = barIdx;
+                hoverPosRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+                const bar = candleData[barIdx];
+                if (bar) {
+                    const bucket = barTradesMap.get(barIdx);
+                    setHoverInfo({
+                        open: bar.y[0],
+                        high: bar.y[1],
+                        low: bar.y[2],
+                        close: bar.y[3],
+                        date: bar.ts ? formatCategoryDate(bar.ts) : bar.dateLabel,
+                        trades: bucket ? bucket.items : [],
+                    });
+                }
+                drawChartRef.current?.();
+            }
         };
+
         const onUp = () => {
             if (isDraggingRef.current) {
                 isDraggingRef.current = false;
                 setIsPanning(false);
             }
         };
+
         window.addEventListener('mousemove', onMove);
         window.addEventListener('mouseup', onUp);
         return () => {
             window.removeEventListener('mousemove', onMove);
             window.removeEventListener('mouseup', onUp);
         };
-    }, [isOpen, onRangeChange]);
+    }, [isOpen, candleData, barTradesMap, applyRange]);
 
     const handleZoom = useCallback((factor) => {
         const total = candleData.length;
-        if (total <= 12) return;
-        const curLen = range.end - range.start;
-        const newLen = Math.max(12, Math.min(total, Math.round(curLen * factor)));
-        const center = range.start + curLen / 2;
-        let newStart = Math.round(center - newLen / 2);
-        let newEnd = newStart + newLen;
-        if (newStart < 0) {
-            newStart = 0;
-            newEnd = Math.min(total, newLen);
+        if (total <= 15) return;
+        const cur = rangeRef.current;
+        const curLen = cur.end - cur.start;
+        const newLen = Math.max(15, Math.min(total, Math.round(curLen * factor)));
+        const center = cur.start + curLen / 2;
+        let ns = Math.round(center - newLen / 2);
+        let ne = ns + newLen;
+        if (ns < 0) {
+            ns = 0;
+            ne = Math.min(total, newLen);
         }
-        if (newEnd > total) {
-            newEnd = total;
-            newStart = Math.max(0, total - newLen);
+        if (ne > total) {
+            ne = total;
+            ns = Math.max(0, total - newLen);
         }
-        onRangeChange({ start: newStart, end: newEnd });
-    }, [candleData.length, range, onRangeChange]);
+        applyRange({ start: ns, end: ne });
+    }, [candleData.length, applyRange]);
 
     const handlePanStep = useCallback((dir) => {
         const total = candleData.length;
-        const curLen = range.end - range.start;
-        const step = Math.max(2, Math.round(curLen * 0.2)) * dir;
-        let newStart = Math.max(0, Math.min(total - curLen, range.start + step));
-        onRangeChange({ start: newStart, end: newStart + curLen });
-    }, [candleData.length, range, onRangeChange]);
+        const cur = rangeRef.current;
+        const curLen = cur.end - cur.start;
+        const step = Math.max(3, Math.round(curLen * 0.2)) * dir;
+        const ns = Math.max(0, Math.min(total - curLen, cur.start + step));
+        applyRange({ start: ns, end: ns + curLen });
+    }, [candleData.length, applyRange]);
 
     const handleReset = useCallback(() => {
-        onRangeChange({ start: 0, end: candleData.length || 10000 });
-    }, [candleData.length, onRangeChange]);
-
-    const chartOptions = useMemo(() => ({
-        chart: {
-            type: 'candlestick',
-            height: chartHeight,
-            background: 'transparent',
-            autoScaleYaxis: false,
-            zoom: { enabled: false },
-            toolbar: {
-                show: true,
-                tools: {
-                    download: true,
-                    selection: false,
-                    zoom: false,
-                    zoomin: false,
-                    zoomout: false,
-                    pan: false,
-                    reset: false,
-                },
-            },
-            animations: { enabled: false },
-        },
-        legend: { show: false },
-        theme: { mode: isDark ? 'dark' : 'light' },
-        plotOptions: {
-            candlestick: {
-                colors: { upward: '#10B981', downward: '#EF4444' },
-                wick: { useFillColor: true },
-            },
-        },
-        xaxis: {
-            type: 'category',
-            tickPlacement: 'on',
-            tickAmount: 12,
-            crosshairs: {
-                show: true,
-                width: 1,
-                position: 'back',
-                opacity: 0.85,
-                stroke: {
-                    color: isDark ? 'rgba(24, 201, 139, 0.45)' : 'rgba(0, 0, 0, 0.3)',
-                    width: 1,
-                    dashArray: 3,
-                },
-            },
-            labels: {
-                rotate: 0,
-                hideOverlappingLabels: true,
-                showDuplicates: false,
-                style: {
-                    colors: isDark ? '#94A3B8' : '#334155',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                },
-                formatter: (val, timestamp, opts) => {
-                    if (!val) return '';
-                    const total = renderedCandles.length;
-                    if (total <= 14) return val;
-                    const step = Math.max(1, Math.floor(total / 12));
-                    const idx = opts?.i != null ? opts.i : -1;
-                    if (idx >= 0 && idx % step !== 0 && idx !== total - 1) return '';
-                    return val;
-                },
-            },
-            axisBorder: { show: true, color: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)' },
-            axisTicks: { show: false },
-        },
-        yaxis: {
-            min: yaxisBounds.min,
-            max: yaxisBounds.max,
-            forceNiceScale: false,
-            decimalsInFloat: isGold || isJpy || (yaxisBounds.min && yaxisBounds.min >= 100) ? 2 : 5,
-            tooltip: { enabled: true },
-            crosshairs: {
-                show: true,
-                position: 'back',
-                stroke: {
-                    color: isDark ? 'rgba(24, 201, 139, 0.45)' : 'rgba(0, 0, 0, 0.3)',
-                    width: 1,
-                    dashArray: 3,
-                },
-            },
-            labels: {
-                style: {
-                    colors: isDark ? '#94A3B8' : '#334155',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                },
-                formatter: (val) => {
-                    if (typeof val !== 'number' || isNaN(val)) return '';
-                    return val >= 100 ? val.toFixed(2) : val.toFixed(5);
-                },
-            },
-        },
-        grid: {
-            borderColor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.06)',
-            strokeDashArray: 3,
-            xaxis: { lines: { show: false } },
-            yaxis: { lines: { show: true } },
-        },
-        annotations: showMarkers ? annotations : { xaxis: [], yaxis: [], points: [] },
-        tooltip: {
-            theme: isDark ? 'dark' : 'light',
-            custom: function ({ seriesIndex, dataPointIndex, w }) {
-                return renderCandleTooltip({
-                    seriesIndex,
-                    dataPointIndex,
-                    w,
-                    isDark,
-                    visibleCandles: renderedCandles,
-                    tradeMap: tradeCandleMap,
-                    parsedTrips,
-                    intervalMs: effectiveIntervalMs,
-                });
-            },
-        },
-    }), [chartHeight, isDark, renderedCandles, annotations, showMarkers, tradeCandleMap, parsedTrips, effectiveIntervalMs, yaxisBounds, isGold, isJpy]);
-
-    const series = useMemo(() => [{ name: `${symbol} Price`, data: renderedCandles }], [symbol, renderedCandles]);
+        applyRange({ start: 0, end: candleData.length });
+    }, [candleData.length, applyRange]);
 
     if (!isOpen || typeof document === 'undefined') return null;
 
@@ -326,7 +528,7 @@ export default function FullscreenCandlestickModal({
 
                     <div className={styles.fullscreenControlsBar}>
                         <span className={styles.fullscreenBarCount}>
-                            {visibleCount} / {candleData.length} bars
+                            {mappedTradeCount > 0 ? `${mappedTradeCount} / ${parsedTrips.length} trades · ` : ''}{visibleCount} / {candleData.length} bars
                         </span>
                         <button type="button" className={styles.chartCtrlBtn} onClick={() => handlePanStep(-1)} title="Pan Left">
                             ←
@@ -340,14 +542,14 @@ export default function FullscreenCandlestickModal({
                         <button type="button" className={styles.chartCtrlBtn} onClick={() => handleZoom(1.33)} title="Zoom Out">
                             −
                         </button>
-                        <button type="button" className={styles.chartCtrlBtn} onClick={handleReset} title="Reset Zoom">
+                        <button type="button" className={styles.chartCtrlBtn} onClick={handleReset} title="Reset View">
                             Reset
                         </button>
                         <button
                             type="button"
                             className={`${styles.chartCtrlBtn} ${showMarkers ? styles.chartCtrlBtnActive : ''}`}
                             onClick={onToggleMarkers}
-                            title="Toggle Entry/Exit Markers"
+                            title="Toggle Entry/Exit Arrows"
                         >
                             Markers: {showMarkers ? 'On' : 'Off'}
                         </button>
@@ -360,21 +562,53 @@ export default function FullscreenCandlestickModal({
                 <div
                     ref={stageRef}
                     className={`${styles.fullscreenChartStage} ${isPanning ? styles.isPanning : ''}`}
+                    style={{ position: 'relative', padding: 0 }}
                     onMouseDown={(e) => {
                         if (e.button !== 0 || candleData.length === 0) return;
                         isDraggingRef.current = true;
-                        startXRef.current = e.clientX;
-                        startRangeRef.current = { ...rangeRef.current };
+                        dragStartXRef.current = e.clientX;
+                        dragStartRangeRef.current = { ...rangeRef.current };
                         setIsPanning(true);
                     }}
+                    onMouseLeave={() => {
+                        hoverIdxRef.current = -1;
+                        hoverPosRef.current = null;
+                        setHoverInfo(null);
+                        drawChartRef.current?.();
+                    }}
                 >
-                    <ReactApexChart
-                        key={`fs_${symbol}_${interval}_${theme}_${chartHeight}`}
-                        options={chartOptions}
-                        series={series}
-                        type="candlestick"
-                        height={chartHeight}
-                    />
+                    {hoverInfo && (
+                        <div
+                            style={{
+                                position: 'absolute',
+                                top: '10px',
+                                left: '14px',
+                                zIndex: 10,
+                                pointerEvents: 'none',
+                                background: isDark ? 'rgba(7, 16, 12, 0.88)' : 'rgba(255, 255, 255, 0.92)',
+                                border: '1px solid rgba(24, 201, 139, 0.28)',
+                                borderRadius: '6px',
+                                padding: '5px 10px',
+                                fontSize: '11.5px',
+                                color: isDark ? '#e2e8f0' : '#0f172a',
+                                display: 'flex',
+                                flexWrap: 'wrap',
+                                gap: '10px',
+                            }}
+                        >
+                            {hoverInfo.date && <span style={{ color: '#94A3B8' }}>{hoverInfo.date}</span>}
+                            <span>O <b>{hoverInfo.open.toFixed(priceDecimals)}</b></span>
+                            <span>H <b>{hoverInfo.high.toFixed(priceDecimals)}</b></span>
+                            <span>L <b>{hoverInfo.low.toFixed(priceDecimals)}</b></span>
+                            <span>C <b>{hoverInfo.close.toFixed(priceDecimals)}</b></span>
+                            {hoverInfo.trades.slice(0, 4).map((tr, idx) => (
+                                <span key={idx} style={{ color: tr.kind === 'ENTRY' ? '#10B981' : (tr.isWin ? '#10B981' : '#EF4444'), fontWeight: 700 }}>
+                                    #{tr.index} {tr.kind === 'ENTRY' ? tr.side : `EXIT (${tr.pnl >= 0 ? '+' : ''}$${tr.pnl.toFixed(2)})`}
+                                </span>
+                            ))}
+                        </div>
+                    )}
+                    <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
                 </div>
             </div>
         </div>,

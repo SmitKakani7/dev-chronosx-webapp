@@ -544,5 +544,54 @@ export const interactiveCopilotApi = {
 
 export { categorizeChatError } from '@/components/interactiveError';
 
+export async function downloadMql({ sessionId, strategyId, strategy, isHistorical = false }) {
+    const sanitizedStrategy = strategy
+        ? {
+              ...strategy,
+              strategy_name:
+                  strategy.strategy_name ||
+                  strategy.name ||
+                  (Array.isArray(strategy.stock_name) && strategy.stock_name[0]
+                      ? `${strategy.stock_name[0]} Strategy`
+                      : 'ChronosX Strategy'),
+          }
+        : null;
+
+    const res = await fetch(`${getApiBase()}/download-mql`, {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({
+            session_id: sessionId || null,
+            strategy_id: strategyId || null,
+            strategy: sanitizedStrategy,
+            is_historical: Boolean(isHistorical),
+            format: 'json',
+        }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+        const detailMsg = typeof data.detail === 'string' ? data.detail : data.detail?.message;
+        const err = new Error(data.message || detailMsg || 'Failed to download MQL5 code');
+        err.status = res.status;
+        err.code = data.error || data.detail?.error || data.detail?.error_code;
+        err.requiredCredits = data.required_credits;
+        err.availableCredits = data.available_credits;
+        throw err;
+    }
+    return data;
+}
+
+export function triggerMq5FileDownload(mqlCode, filename = 'Strategy_EA.mq5') {
+    const blob = new Blob([mqlCode], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename.endsWith('.mq5') ? filename : `${filename}.mq5`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+}
+
 
 

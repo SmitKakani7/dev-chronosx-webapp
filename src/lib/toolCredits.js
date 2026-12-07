@@ -56,7 +56,12 @@ export async function fetchToolCreditSettings(force = false) {
         return cachedSettingsMap;
     }
 
-    const keys = ROUTE_CREDIT_CONFIG.map((c) => c.settingKey);
+    const keys = [
+        ...ROUTE_CREDIT_CONFIG.map((c) => c.settingKey),
+        'mql_download_credits',
+        'mql5_download_credits',
+        'download_mql_credits',
+    ];
     const map = new Map();
 
     try {
@@ -91,6 +96,16 @@ export async function getToolCreditCost(pathname) {
     const settingsMap = await fetchToolCreditSettings();
     if (settingsMap.has(config.settingKey)) {
         return settingsMap.get(config.settingKey);
+    }
+    return null;
+}
+
+export async function getMqlDownloadCredits(force = false) {
+    const settingsMap = await fetchToolCreditSettings(force);
+    for (const key of ['mql_download_credits', 'mql5_download_credits', 'download_mql_credits']) {
+        if (settingsMap.has(key)) {
+            return settingsMap.get(key);
+        }
     }
     return null;
 }

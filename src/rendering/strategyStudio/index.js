@@ -4,7 +4,6 @@ import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 import { usePathname } from 'next/navigation';
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { createPortal } from 'react-dom';
 import styles from './styles/strategyStudio.module.scss';
 import BackgroundCyberWaves from './components/BackgroundCyberWaves';
 import StrategyCopilotChat from './components/StrategyCopilotChat';
@@ -12,8 +11,7 @@ import ChatHistoryDrawer from './components/ChatHistoryDrawer';
 import StudioToolbar from './components/StudioToolbar';
 import SimulationProgressLoader from './components/SimulationProgressLoader';
 import BacktestResultsView from './components/BacktestResultsView';
-import StrategyModifyForm from './components/StrategyModifyForm';
-import { EditPencilIcon, CloseXIcon } from './components/StudioIcons';
+import StrategyModifyModal from './components/StrategyModifyModal';
 import useStrategyCopilot from './hooks/useStrategyCopilot';
 import { strategyStudioApi } from './utils/strategyApi';
 import { parseRoundTrips } from './utils/backtestEngine';
@@ -616,6 +614,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
             >
                 <div className={styles.activeChat}>
                     <StrategyCopilotChat
+                        sessionId={sessionId}
                         messages={messages}
                         inputState={resp?.input}
                         ctaButtons={resp?.cta_buttons}
@@ -647,35 +646,11 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                         }}
                         onOpenBacktest={() => {
                             setIsBacktestPanelOpen(true);
-                            saveStudioSession({
-                                sessionId,
-                                results: backtestResults || result,
-                                roundTrips: backtestRoundTrips,
-                                executedParams,
-                                isBacktestPanelOpen: true,
-                                symbol,
-                                interval,
-                                capital,
-                                quantity,
-                                fromDate,
-                                toDate
-                            });
+                            saveStudioSession({ sessionId, results: backtestResults || result, roundTrips: backtestRoundTrips, executedParams, isBacktestPanelOpen: true, symbol, interval, capital, quantity, fromDate, toDate });
                         }}
                         onCloseBacktest={() => {
                             setIsBacktestPanelOpen(false);
-                            saveStudioSession({
-                                sessionId,
-                                results: backtestResults || result,
-                                roundTrips: backtestRoundTrips,
-                                executedParams,
-                                isBacktestPanelOpen: false,
-                                symbol,
-                                interval,
-                                capital,
-                                quantity,
-                                fromDate,
-                                toDate
-                            });
+                            saveStudioSession({ sessionId, results: backtestResults || result, roundTrips: backtestRoundTrips, executedParams, isBacktestPanelOpen: false, symbol, interval, capital, quantity, fromDate, toDate });
                         }}
                         isEditingForm={isEditingForm}
                     />
@@ -716,19 +691,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                             loading={simulationLoading}
                             onClose={() => {
                                 setIsBacktestPanelOpen(false);
-                                saveStudioSession({
-                                    sessionId,
-                                    results: backtestResults,
-                                    roundTrips: backtestRoundTrips,
-                                    executedParams,
-                                    isBacktestPanelOpen: false,
-                                    symbol,
-                                    interval,
-                                    capital,
-                                    quantity,
-                                    fromDate,
-                                    toDate
-                                });
+                                saveStudioSession({ sessionId, results: backtestResults, roundTrips: backtestRoundTrips, executedParams, isBacktestPanelOpen: false, symbol, interval, capital, quantity, fromDate, toDate });
                             }}
                         />
 
@@ -763,60 +726,24 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
             </div>
 
             {/* ── MODAL POPUP: Strategy Modification Form (Centered Dialog Overlay) ── */}
-            {isEditingForm && typeof document !== 'undefined' && createPortal(
-                <div
-                    className={styles.strategyModalOverlay}
-                    data-lenis-prevent="true"
-                    onClick={(e) => {
-                        if (e.target === e.currentTarget) setIsEditingForm(false);
-                    }}
-                >
-                    <div className={styles.strategyModalDialog}>
-                        <div className={styles.strategyModalHeader}>
-                            <div className={styles.sidePanelHeaderLeft}>
-                                <div className={styles.headerIconWrap}>
-                                    <EditPencilIcon size={16} color="#18c98b" />
-                                </div>
-                                <div>
-                                    <div className={styles.title}>Modify Strategy</div>
-                                    <div className={styles.statusPillSmall}>
-                                        <span className={styles.statusDot} />
-                                        <span>{resp?.strategy?.strategy_name || 'Dynamic Strategy Configuration'}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <button
-                                type="button"
-                                className={styles.sidePanelCloseBtn}
-                                onClick={() => setIsEditingForm(false)}
-                                title="Close strategy form"
-                            >
-                                <CloseXIcon size={14} />
-                            </button>
-                        </div>
-                        <div className={styles.strategyModalBody} data-lenis-prevent="true">
-                            <StrategyModifyForm
-                                initialStrategy={editingStrategy || resp?.strategy}
-                                metadata={metadata}
-                                indIndex={indIndex}
-                                formErrors={formErrors}
-                                busy={busy}
-                                hideTitle={true}
-                                onSave={async (draft) => {
-                                    await saveDraft(draft);
-                                    setEditingStrategy(null);
-                                    setIsEditingForm(false);
-                                }}
-                                onCancel={() => {
-                                    setEditingStrategy(null);
-                                    setIsEditingForm(false);
-                                }}
-                            />
-                        </div>
-                    </div>
-                </div>,
-                document.body
-            )}
+            <StrategyModifyModal
+                isOpen={isEditingForm}
+                strategy={editingStrategy || resp?.strategy}
+                strategyTitle={resp?.strategy?.strategy_name}
+                metadata={metadata}
+                indIndex={indIndex}
+                formErrors={formErrors}
+                busy={busy}
+                onClose={() => {
+                    setEditingStrategy(null);
+                    setIsEditingForm(false);
+                }}
+                onSave={async (draft) => {
+                    await saveDraft(draft);
+                    setEditingStrategy(null);
+                    setIsEditingForm(false);
+                }}
+            />
 
             {/* Chat History Slide-over Drawer */}
             <ChatHistoryDrawer
