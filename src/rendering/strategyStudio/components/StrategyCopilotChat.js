@@ -381,6 +381,9 @@ export default function StrategyCopilotChat({
     const handleSend = (textToSend, extra = {}) => {
         const trimmed = (typeof textToSend === 'string' ? textToSend : inputValue || '').trim();
         if (!trimmed || busy) return;
+        if (isBacktestOpen) {
+            onCloseBacktest?.();
+        }
         onSendMessage(trimmed, extra);
         setInputValue('');
     };
@@ -438,14 +441,18 @@ export default function StrategyCopilotChat({
             Boolean(result) ||
             Boolean(hasBacktestRun)
         );
+    const backendPlaceholder = String(inputState?.placeholder || '').trim();
+    const isRunBacktestPlaceholder = /^run\s*backtest$/i.test(backendPlaceholder);
     const canUseBackendPlaceholder = Boolean(
-        inputState?.placeholder &&
+        backendPlaceholder &&
+        !isRunBacktestPlaceholder &&
+        !isCompletedOrPostBacktest &&
         (language === 'en' || latestAiMessage?.language_code === language || (latestAiMessage?.language_code && latestAiMessage.language_code !== 'en'))
     );
     const placeholderText = canUseBackendPlaceholder
-        ? inputState.placeholder
+        ? backendPlaceholder
         : isCompletedOrPostBacktest
-            ? t('strategyStudio.postCompletePlaceholder', 'Update your strategy (e.g. SL 800 pts, add ADX filter, switch to 15min) or ask a question...')
+            ? t('strategyStudio.postCompletePlaceholder', 'Modify strategy or ask anything...')
             : t('strategyStudio.inputPlaceholder', 'What would you like to explore?');
     const summary = resp?.strategy_summary;
     const isReady = resp?.stage === 'review';

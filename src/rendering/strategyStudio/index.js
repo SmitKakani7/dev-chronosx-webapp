@@ -629,7 +629,12 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                         isBacktestOpen={isBacktestPanelOpen}
                         activeBacktestMsgId={activeBacktestMsgId}
                         onSaveDraft={saveDraft}
-                        onSendMessage={sendMessage}
+                        onSendMessage={(text, extra) => {
+                            if (isBacktestPanelOpen) {
+                                setIsBacktestPanelOpen(false);
+                            }
+                            return sendMessage(text, extra);
+                        }}
                         onRetryMessage={retryMessage}
                         onRunBacktest={handleExecuteBacktest}
                         onOpenHistory={handleOpenHistoryAction}
