@@ -14,18 +14,21 @@ import {
     SparklesMiniIcon,
 } from './StudioIcons';
 
-function formatIndicator(ind) {
+import { collectStrategyTimeframes } from '../utils/strategyFormValidation';
+
+function formatIndicator(ind, fallbackTf = null) {
     if (!ind) return '—';
     if (typeof ind === 'string' || typeof ind === 'number') return String(ind);
     if (ind.value !== undefined) return `Value: ${ind.value}`;
     const name = (ind.name || 'Indicator').toUpperCase();
+    const tf = ind.timeframe && ind.timeframe !== fallbackTf ? ind.timeframe : '';
     if (ind.parameters && Object.keys(ind.parameters).length > 0) {
         const paramStr = Object.entries(ind.parameters)
             .map(([k, v]) => `${k}: ${v}`)
             .join(', ');
-        return { name, paramStr };
+        return { name, paramStr, tf };
     }
-    return { name, paramStr: '' };
+    return { name, paramStr: '', tf };
 }
 
 function formatOperator(op) {
@@ -57,6 +60,8 @@ export default function StrategySpecCard({
     const title = strategy?.strategy_name || summary?.title || t('strategyStudio.configuredStrategy', 'Configured Strategy');
     const symbol = (Array.isArray(strategy?.stock_name) ? strategy.stock_name[0] : strategy?.stock_name) || summary?.market?.pair || 'XAUUSD';
     const timeframe = strategy?.interval || strategy?.timeframe || summary?.market?.timeframe || '15min';
+    const allUsedTfs = useMemo(() => collectStrategyTimeframes(strategy), [strategy]);
+    const isMultiTf = allUsedTfs.length > 1;
     const capital = strategy?.inital_capital || strategy?.capital || 10000;
     const quantity = strategy?.quantity || 0.01;
     const sizingMode = strategy?.sizing_mode || 'lots';
@@ -99,7 +104,7 @@ export default function StrategySpecCard({
                         <div className={styles.strategySpecMeta}>
                             <span>{symbol}</span>
                             <span>•</span>
-                            <span>{timeframe}</span>
+                            <span>{isMultiTf ? `MTF (${allUsedTfs.join(' / ')})` : timeframe}</span>
                             <span>•</span>
                             <span className={styles.strategySpecReadyBadge}>
                                 <span className={styles.strategySpecPulseDot} />
@@ -160,8 +165,11 @@ export default function StrategySpecCard({
                         <span className={styles.specMetricLabel}>{t('strategyStudio.timeframeLabel', 'Timeframe')}</span>
                         <ClockIntervalIcon size={13} color="#18c98b" />
                     </div>
-                    <div className={styles.specMetricValue}>{timeframe}</div>
+                    <div className={styles.specMetricValue}>
+                        {isMultiTf ? allUsedTfs.join(' + ') : timeframe}
+                    </div>
                     <div className={styles.specMetricSub}>
+                        {isMultiTf && <span style={{ color: '#18c98b', fontWeight: 600 }}>Multi-TF • </span>}
                         <span>{t('strategyStudio.window', 'Window')}: {windowStart}–{windowEnd}</span>
                     </div>
                 </div>
@@ -212,15 +220,24 @@ export default function StrategySpecCard({
                 <div className={styles.specRulesList}>
                     {rules.length > 0 ? (
                         rules.map((r, i) => {
-                            const ind1 = formatIndicator(r.indicator1);
-                            const ind2 = formatIndicator(r.indicator2);
+                            const ruleTf = r.timeframe || entryConditions.timeframe || timeframe;
+                            const ind1 = formatIndicator(r.indicator1, ruleTf);
+                            const ind2 = formatIndicator(r.indicator2, ruleTf);
                             const opText = formatOperator(r.operator);
 
                             return (
                                 <div key={i} className={styles.specRuleFlowCard}>
                                     <div className={styles.specRuleFlowLeft}>
+                                        {ruleTf && (
+                                            <span style={{ fontSize: '10px', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(24,201,139,0.14)', color: '#18c98b' }}>
+                                                {ruleTf}
+                                            </span>
+                                        )}
                                         {/* Left Indicator */}
                                         <div className={styles.specIndicatorPill}>
+                                            {typeof ind1 === 'object' && ind1.tf && (
+                                                <span style={{ fontSize: '10px', color: '#18c98b', fontWeight: 700 }}>[{ind1.tf}]</span>
+                                            )}
                                             <span>{typeof ind1 === 'string' ? ind1 : ind1.name}</span>
                                             {typeof ind1 === 'object' && ind1.paramStr && (
                                                 <span className={styles.paramSub}>({ind1.paramStr})</span>
@@ -234,6 +251,9 @@ export default function StrategySpecCard({
 
                                         {/* Right Indicator / Value */}
                                         <div className={styles.specIndicatorPill}>
+                                            {typeof ind2 === 'object' && ind2.tf && (
+                                                <span style={{ fontSize: '10px', color: '#18c98b', fontWeight: 700 }}>[{ind2.tf}]</span>
+                                            )}
                                             <span>{typeof ind2 === 'string' ? ind2 : ind2.name}</span>
                                             {typeof ind2 === 'object' && ind2.paramStr && (
                                                 <span className={styles.paramSub}>({ind2.paramStr})</span>

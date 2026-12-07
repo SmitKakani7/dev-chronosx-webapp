@@ -79,7 +79,11 @@ export default function StrategyLiveCard({
                 <div className={styles.kvKey}>Pair</div>
                 <div className={styles.kvVal}>{summary.market?.pair || '—'}</div>
                 <div className={styles.kvKey}>Timeframe</div>
-                <div className={styles.kvVal}>{summary.market?.timeframe || '—'}</div>
+                <div className={styles.kvVal}>
+                    {summary.market?.is_multi_timeframe && summary.market?.timeframes_used?.length > 1
+                        ? `MTF (${summary.market.timeframes_used.join(' / ')})`
+                        : (summary.market?.timeframe || '—')}
+                </div>
                 <div className={styles.kvKey}>Period</div>
                 <div className={styles.kvVal}>{summary.market?.period || '—'}</div>
                 <div className={styles.kvKey}>Direction</div>

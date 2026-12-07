@@ -24,12 +24,19 @@ const strategyCanonicalSignature = (s) => {
         quantity: Number(s.quantity ?? 0.01),
         inital_capital: Number(s.inital_capital ?? s.capital ?? 10000),
         entry_conditions: {
+            timeframe: ent.timeframe || ent.interval || null,
             condition_type: ent.condition_type || 'all',
             entry_start_time: ent.entry_start_time || '00:00',
             entry_end_time: ent.entry_end_time || '23:59',
-            rules: Array.isArray(ent.rules) ? ent.rules : [],
+            rules: Array.isArray(ent.rules) ? ent.rules.map((r) => ({
+                ...r,
+                timeframe: r?.timeframe || r?.interval || null,
+                indicator1: r?.indicator1 ? { ...r.indicator1, timeframe: r.indicator1.timeframe || null } : r?.indicator1,
+                indicator2: r?.indicator2 ? { ...r.indicator2, timeframe: r.indicator2.timeframe || null } : r?.indicator2,
+            })) : [],
         },
         exit_conditions: {
+            timeframe: ex.timeframe || ex.interval || null,
             target: ex.target ?? null,
             target_type: ex.target_type || 'points',
             stoploss: ex.stoploss ?? null,
@@ -37,7 +44,12 @@ const strategyCanonicalSignature = (s) => {
             atr_length: ex.atr_length ?? 14,
             trailing_stoploss: Boolean(ex.trailing_stoploss),
             condition_type: ex.condition_type || 'any',
-            rules: Array.isArray(ex.rules) ? ex.rules : [],
+            rules: Array.isArray(ex.rules) ? ex.rules.map((r) => ({
+                ...r,
+                timeframe: r?.timeframe || r?.interval || null,
+                indicator1: r?.indicator1 ? { ...r.indicator1, timeframe: r.indicator1.timeframe || null } : r?.indicator1,
+                indicator2: r?.indicator2 ? { ...r.indicator2, timeframe: r.indicator2.timeframe || null } : r?.indicator2,
+            })) : [],
         },
     });
 };
