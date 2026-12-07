@@ -235,9 +235,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    background: rgba(14, 26, 20, 0.5);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(14, 26, 20, 0.92);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
     color: var(--text-on-dark);
     font-size: 12px;
@@ -300,6 +298,12 @@
     gap: 2px;
     max-height: 240px;
     overflow-y: auto;
+    overscroll-behavior: contain;
+
+    &.openUpward {
+        top: auto;
+        bottom: calc(100% + 5px);
+    }
 
     [data-theme='light'] & {
         background: var(--bg-surface-light);

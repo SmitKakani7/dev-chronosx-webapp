@@ -223,8 +223,12 @@ export default function WhatToIncludePopup({
 
         const handleClickOutside = (e) => {
             if (popupRef.current && !popupRef.current.contains(e.target)) {
-                // If user clicked the toggle chip button in parent, let toggle handler manage it
-                if (e.target.closest && e.target.closest(`.${styles.categoryChipsRow}`)) {
+                // If user clicked the toggle chip button or the prompt composer, keep popup open
+                if (
+                    e.target.closest &&
+                    (e.target.closest(`.${styles.categoryChipsRow}`) ||
+                        e.target.closest(`.${styles.tzHeroComposerWrap}`))
+                ) {
                     return;
                 }
                 onClose();

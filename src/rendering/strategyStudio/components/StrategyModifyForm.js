@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import StrategyRulesEditor from './StrategyRulesEditor';
 import CustomSelect from './CustomSelect';
@@ -24,11 +24,13 @@ export default function StrategyModifyForm({
     indIndex = {},
     formErrors = [],
     busy = false,
+    hideTitle = false,
     onSave,
     onCancel,
 }) {
     const [dateError, setDateError] = useState('');
     const [localErrors, setLocalErrors] = useState([]);
+    const lastInitKeyRef = useRef(null);
     const [draft, setDraft] = useState(() => {
         const base = structuredClone(initialStrategy || {});
         if (!base.entry_conditions) {
@@ -56,6 +58,9 @@ export default function StrategyModifyForm({
 
     useEffect(() => {
         if (initialStrategy && Object.keys(initialStrategy).length > 0) {
+            const nextKey = JSON.stringify(initialStrategy);
+            if (lastInitKeyRef.current === nextKey) return;
+            lastInitKeyRef.current = nextKey;
             const base = structuredClone(initialStrategy);
             if (!base.entry_conditions) {
                 base.entry_conditions = {
@@ -317,9 +322,11 @@ export default function StrategyModifyForm({
 
     return (
         <form className={styles.copilotCard} onSubmit={handleSubmit} noValidate>
-            <div className={styles.cardHeaderRow}>
-                <h2 className={styles.cardTitle}>Modify Strategy</h2>
-            </div>
+            {!hideTitle && (
+                <div className={styles.cardHeaderRow}>
+                    <h2 className={styles.cardTitle}>Modify Strategy</h2>
+                </div>
+            )}
 
             {/* General & Market Parameters */}
             <div className={styles.formGrid}>

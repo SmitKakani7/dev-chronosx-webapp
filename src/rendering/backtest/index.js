@@ -191,6 +191,12 @@ export default function BacktestPage() {
         const intv = stratMeta.interval || interval;
         const fromD = stratMeta.fromDate || fromDate;
         const toD = stratMeta.toDate || toDate;
+        const isAi = Boolean(
+            stratMeta?.is_aibot ??
+            stratMeta?.isAiBot ??
+            stratMeta?.rawStrategy?.is_aibot ??
+            (stratMeta?.creation_type === 'ai' || stratMeta?.rawStrategy?.creation_type === 'ai')
+        );
         let resolvedConds = stratMeta.entry_conditions || resolveCanonicalEntryConditions(stratMeta.rawStrategy || activeStrategyInfo?.rawStrategy);
 
         // Pre-emptively sanitize the strategy record in the database if it originates from user strategies
@@ -212,7 +218,7 @@ export default function BacktestPage() {
                 inital_capital: cap,
                 capital: cap,
                 quantity: qty,
-                is_aibot: false,
+                is_aibot: isAi,
                 ...(resolvedConds ? { entry_conditions: resolvedConds } : {})
             });
 

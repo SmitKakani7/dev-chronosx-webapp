@@ -61,7 +61,7 @@ export default function StrategyCopilotChat({
 
     const [inputValue, setInputValue] = useState('');
     const [isStrategyMenuOpen, setIsStrategyMenuOpen] = useState(false);
-    const [isWhatToIncludeOpen, setIsWhatToIncludeOpen] = useState(false);
+    const [isWhatToIncludeOpen, setIsWhatToIncludeOpen] = useState(true);
     const [isOptionBoxDismissed, setIsOptionBoxDismissed] = useState(false);
     const [user, setUser] = useState(null);
     const [messageTranslations, setMessageTranslations] = useState({});
