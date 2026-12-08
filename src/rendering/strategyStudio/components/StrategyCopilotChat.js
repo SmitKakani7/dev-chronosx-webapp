@@ -415,7 +415,13 @@ export default function StrategyCopilotChat({
     const lastSpecMsgIndex = useMemo(() => {
         let idx = -1;
         for (let i = 0; i < messages.length; i++) {
-            if (messages[i]?.strategySnapshot) idx = i;
+            const m = messages[i];
+            if (!m?.strategySnapshot) continue;
+            if (m.role === 'user' || m.role === 'backtest' || m.role === 'error' || m.errorType) continue;
+            if (m.role === 'sys' && /error|failed to fetch|credit|unreachable|unavailable/i.test(m.text)) continue;
+            if (m.isThinking || (typeof m.text === 'string' && m.text.trim().toLowerCase().startsWith('thinking'))) continue;
+            if (tryParseBacktestStats(m.text)) continue;
+            idx = i;
         }
         return idx;
     }, [messages]);

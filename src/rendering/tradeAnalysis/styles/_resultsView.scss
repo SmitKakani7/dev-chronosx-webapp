@@ -213,6 +213,7 @@
         max-height: 540px;
         overflow-y: auto;
         overflow-x: auto;
+        overscroll-behavior: contain;
         -webkit-overflow-scrolling: touch;
         border-radius: 8px;
 

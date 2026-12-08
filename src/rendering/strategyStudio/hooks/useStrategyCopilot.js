@@ -359,7 +359,7 @@ export default function useStrategyCopilot() {
                         let lastSnapIdx = -1;
                         let lastBtIdx = -1;
                         for (let i = 0; i < prev.length; i++) {
-                            if (prev[i]?.strategySnapshot) lastSnapIdx = i;
+                            if (prev[i]?.strategySnapshot && prev[i]?.role !== 'backtest') lastSnapIdx = i;
                             if (prev[i]?.role === 'backtest') lastBtIdx = i;
                         }
                         const unchangedSinceLastBox =

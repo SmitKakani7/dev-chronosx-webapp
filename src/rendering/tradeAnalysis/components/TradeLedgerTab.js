@@ -17,7 +17,7 @@ export default function TradeLedgerTab({
             <div className={styles.tableSectionHeader}>
                 <h3>{t('tradeAnalysis.ledgerTitle', 'Normalized Trades Ledger')} ({filteredTrades.length})</h3>
             </div>
-            <div className={styles.tableScrollWrapper}>
+            <div className={styles.tableScrollWrapper} data-lenis-prevent="true">
                 <table>
                 <thead>
                     <tr>
