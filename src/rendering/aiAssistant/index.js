@@ -84,7 +84,9 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         setHighlightPairSelector,
         hasUserPickedTimeframe,
         thinkMode,
-        setThinkMode
+        setThinkMode,
+        toggleResearchActivityExpanded,
+        hideResearchActivity,
     } = useAiAssistantStore();
 
     const handleSendChatMessage = (...args) => {
@@ -93,6 +95,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
     };
 
     const [showChart, setShowChart] = useState(true);
+    const [chartTimeframe, setChartTimeframe] = useState('15m');
     const [isDragging, setIsDragging] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
 
@@ -538,10 +541,15 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
     const handleOptionClick = useCallback((optionLabel, isDeep = false, analysisType = undefined, extra = {}) => {
         if (pendingRequest) return;
         setChatInput(optionLabel);
+        const explicitTf = extra?.is_mtf
+            ? undefined
+            : (extra?.timeframe || (hasUserPickedTimeframe ? selectedTimeframe : undefined));
         setTimeout(() => handleSendChatMessage(optionLabel, undefined, undefined, {
-            timeframe: extra?.timeframe || (hasUserPickedTimeframe ? selectedTimeframe : undefined),
+            timeframe: explicitTf,
             isDeepAnalysis: isDeep,
-            analysisType: analysisType || (isDeep ? 'deep' : undefined)
+            analysisType: analysisType || (isDeep ? 'deep' : undefined),
+            clarificationAction: extra?.action || undefined,
+            isMtf: extra?.is_mtf || undefined,
         }), 50);
     }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe, hasUserPickedTimeframe]);
 
@@ -702,6 +710,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             handleFollowUpClick={handleFollowUpClick}
                             handleSwitchPairAndResume={handleSwitchPairAndResume}
                             handleRetryMessage={handleRetryMessage}
+                            onToggleResearchActivity={toggleResearchActivityExpanded}
+                            onHideResearchActivity={hideResearchActivity}
                             showChart={showChart}
                             inputBar={chatInputBarElement}
                         />
@@ -732,8 +742,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                         <TradingViewChartPane
                             ref={chartPaneRef}
                             symbol={selectedPair}
-                            timeframe={selectedTimeframe || '15m'}
-                            onTimeframeChange={setSelectedTimeframe}
+                            timeframe={chartTimeframe}
+                            onTimeframeChange={setChartTimeframe}
                             onSymbolChange={(newSymbol) => {
                                 if (!newSymbol || isMarketOverviewOrNoPair(newSymbol)) {
                                     setSelectedPair('XAU/USD');

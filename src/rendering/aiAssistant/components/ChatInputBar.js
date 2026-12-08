@@ -435,7 +435,7 @@ export default function ChatInputBar({
                             selected={selectedTimeframe}
                             hasUserPicked={hasUserPickedTimeframe}
                             onSelect={(tf) => setSelectedTimeframe && setSelectedTimeframe(tf, true)}
-                            onResetAuto={() => setSelectedTimeframe && setSelectedTimeframe('15m', false)}
+                            onResetAuto={() => setSelectedTimeframe && setSelectedTimeframe(null, false)}
                             disabled={pendingRequest}
                             options={analysisOptions?.timeframes || DR_TIMEFRAMES}
                         />

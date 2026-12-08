@@ -73,6 +73,8 @@ export const parseAssistantResponse = (raw) => {
     let symbols = payload?.symbols || envelope?.symbols || [];
     let llm_usage = payload?.llm_usage || payload?.llmUsage || chatItem?.llm_usage || envelope?.llm_usage || null;
     let technical_ui = payload?.technical_ui || payload?.technicalUi || payload?.response?.technical_ui || chatItem?.technical_ui || chatItem?.metadata?.technical_ui || envelope?.technical_ui || envelope?.metadata?.technical_ui || null;
+    let analysis_sections = payload?.analysis_sections || payload?.response?.analysis_sections || chatItem?.analysis_sections || chatItem?.metadata?.analysis_sections || envelope?.analysis_sections || envelope?.metadata?.analysis_sections || null;
+    const exactRawText = (payload && typeof payload === 'object' && typeof payload.text === 'string') ? payload.text : null;
 
     if (parsed.jsonData && typeof parsed.jsonData === 'object') {
         const isVision = Boolean(
@@ -119,6 +121,7 @@ export const parseAssistantResponse = (raw) => {
         if (!llm_usage) llm_usage = parsed.jsonData.llm_usage || parsed.jsonData.llmUsage;
         if (!query_type) query_type = parsed.jsonData.query_type || parsed.jsonData.queryType;
         if (!technical_ui) technical_ui = parsed.jsonData.technical_ui || parsed.jsonData.technicalUi;
+        if (!analysis_sections) analysis_sections = parsed.jsonData.analysis_sections;
     }
 
     if (!detected_pair) {
@@ -251,6 +254,8 @@ export const parseAssistantResponse = (raw) => {
         chat_mode: (payload && typeof payload === 'object' && payload.chat_mode) || envelope?.chat_mode || 'normal_chat',
         deep_research_type: (payload && typeof payload === 'object' && payload.deep_research_type) || envelope?.deep_research_type || null,
         technical_ui,
+        analysis_sections,
+        raw_text: exactRawText,
         analysis_period: (payload && typeof payload === 'object' && payload.analysis_period) || envelope?.analysis_period || null,
         timeframe: (payload && typeof payload === 'object' && payload.timeframe) || envelope?.timeframe || null,
         instrument: (payload && typeof payload === 'object' && payload.instrument) || envelope?.instrument || null,
@@ -325,6 +330,8 @@ export const buildAssistantMessage = (parsed) => {
         chat_mode: parsed.chat_mode || 'normal_chat',
         deep_research_type: parsed.deep_research_type || null,
         technical_ui: parsed.technical_ui || null,
+        analysis_sections: parsed.analysis_sections || null,
+        raw_text: parsed.raw_text || null,
         analysis_period: parsed.analysis_period || null,
         timeframe: parsed.timeframe || null,
         instrument: parsed.instrument || null,

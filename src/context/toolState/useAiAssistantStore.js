@@ -12,6 +12,7 @@ import { categorizeChatError } from '@/components/interactiveError';
 import { CHAT_MODES, DEEP_RESEARCH_ENGINES } from '@/rendering/aiAssistant/types/chatContracts';
 import { fetchAnalysisOptions, getCachedAnalysisOptions } from '@/rendering/aiAssistant/services/analysisOptionsService';
 import { executeChatTurn } from '@/rendering/aiAssistant/services/chatExecutionService';
+import { useDeepResearchPolling } from '@/rendering/aiAssistant/hooks/useDeepResearchPolling';
 import {
     extractChatId,
     isLastMessageClarification,
@@ -110,11 +111,13 @@ export function useCreateAiAssistantStore() {
         setHighlightPairSelector(false);
     }, []);
 
-    const setSelectedTimeframeWithRef = useCallback((tf, isUserAction = true) => {
-        selectedTimeframeRef.current = tf;
-        setSelectedTimeframe(tf);
-        hasUserPickedTimeframeRef.current = Boolean(isUserAction);
-        setHasUserPickedTimeframe(Boolean(isUserAction));
+    const setSelectedTimeframeWithRef = useCallback((tf, isUserAction = false) => {
+        const isExplicit = Boolean(tf && isUserAction);
+        const nextTf = isExplicit ? tf : null;
+        selectedTimeframeRef.current = nextTf;
+        setSelectedTimeframe(nextTf);
+        hasUserPickedTimeframeRef.current = isExplicit;
+        setHasUserPickedTimeframe(isExplicit);
     }, []);
 
     const setThinkModeWithRef = useCallback((val) => {
@@ -123,12 +126,7 @@ export function useCreateAiAssistantStore() {
         setThinkMode(next);
     }, []);
 
-    // Hydrate options discovery from GET /api/v1/analysis/options
-    useEffect(() => {
-        fetchAnalysisOptions().then((opts) => {
-            if (opts) setAnalysisOptions(opts);
-        });
-    }, []);
+    useEffect(() => { fetchAnalysisOptions().then((opts) => { if (opts) setAnalysisOptions(opts); }); }, []);
 
     const toggleAnalysisMode = useCallback((mode) => {
         setActiveAnalysisModes((prev) => {
@@ -211,6 +209,11 @@ export function useCreateAiAssistantStore() {
         }
     }, [userId, fetchChatHistory]);
 
+    const { startDeepResearchJob, toggleResearchActivityExpanded, hideResearchActivity } = useDeepResearchPolling({
+        userId, currentConversationIdRef, setCurrentConversationId, setChatMessages,
+        fetchChatHistory, refreshCreditsFromServer, setHighlightPairSelector,
+    });
+
     const handleCreateNew = useCallback(() => {
         activeRequestIdRef.current = null;
         messageQueueRef.current = [];
@@ -230,7 +233,7 @@ export function useCreateAiAssistantStore() {
         setHighlightPairSelector(false);
         setChatMessages([]);
         setChatInput('');
-        setSelectedTimeframeWithRef('15m');
+        setSelectedTimeframeWithRef(null, false);
         setSelectedTermWithRef('Short Term');
         setChatModeWithRef(CHAT_MODES.NORMAL);
         setDeepResearchEngineWithRef(DEEP_RESEARCH_ENGINES.TECHNICAL);
@@ -386,6 +389,8 @@ export function useCreateAiAssistantStore() {
                             msg.chat_mode = parsedObj.chat_mode || m.chat_mode || msg.chat_mode || 'normal_chat';
                             msg.deep_research_type = parsedObj.deep_research_type || m.deep_research_type || msg.deep_research_type || null;
                             msg.technical_ui = msg.technical_ui || parsedObj.technical_ui || respObj?.technical_ui || m.technical_ui || m.metadata?.technical_ui || null;
+                            msg.analysis_sections = msg.analysis_sections || parsedObj.analysis_sections || respObj?.analysis_sections || m.analysis_sections || m.metadata?.analysis_sections || null;
+                            msg.raw_text = msg.raw_text || respObj?.text || parsedObj?.text || null;
                             msg.live_indicators = msg.live_indicators || parsedObj.live_indicators || respObj?.live_indicators || m.live_indicators || m.metadata?.live_indicators || null;
                             msg.patterns_detected = msg.patterns_detected || parsedObj.patterns_detected || respObj?.patterns_detected || m.patterns_detected || m.metadata?.patterns_detected || null;
                             msg.widgets = msg.widgets || parsedObj.widgets || respObj?.widgets || m.widgets || m.metadata?.widgets || null;
@@ -487,6 +492,7 @@ export function useCreateAiAssistantStore() {
                 fetchChatHistory,
                 refreshCreditsFromServer,
                 setHighlightPairSelector,
+                startDeepResearchJob,
             });
         } catch (err) {
             const isRequestStale = !activeRequestIdRef.current || activeRequestIdRef.current !== requestId;
@@ -741,10 +747,6 @@ export function useCreateAiAssistantStore() {
         setChatMessages,
         chatInput,
         setChatInput,
-        selectedPair,
-        setSelectedPair,
-        selectedTimeframe,
-        setSelectedTimeframe,
         dropdownOpen,
         setDropdownOpen,
         attachDropdownOpen,
@@ -800,6 +802,8 @@ export function useCreateAiAssistantStore() {
         setHighlightPairSelector,
         hasUserPickedTimeframe,
         thinkMode,
-        setThinkMode: setThinkModeWithRef
+        setThinkMode: setThinkModeWithRef,
+        toggleResearchActivityExpanded,
+        hideResearchActivity,
     };
 }

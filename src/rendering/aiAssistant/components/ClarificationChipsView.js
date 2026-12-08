@@ -152,7 +152,14 @@ export default function ClarificationChipsView({
             return;
         }
         const msgToSend = getSubmissionToken(opt);
-        onSendChipText && onSendChipText(msgToSend);
+        const extra = { action: opt.action || null };
+        if (opt.is_mtf || opt.action === 'enable_mtf') {
+            extra.is_mtf = true;
+        } else if (opt.timeframe) {
+            extra.timeframe = opt.timeframe;
+            extra.is_default = Boolean(opt.is_default || opt.action === 'select_default');
+        }
+        onSendChipText && onSendChipText(msgToSend, extra);
     };
 
     const submitMultiSelection = () => {

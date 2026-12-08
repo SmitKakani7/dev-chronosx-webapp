@@ -365,7 +365,7 @@
                             position: relative;
                             overflow: hidden;
 
-                            &.cardHorizontal {
+                            &.cardHorizontal:not(.deepCard) {
                                 display: flex;
                                 flex-direction: column;
                                 align-items: flex-start;

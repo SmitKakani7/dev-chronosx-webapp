@@ -82,6 +82,7 @@ export function buildChatRequestPayload(params) {
         isDeepAnalysis = false,
         thinkMode = false,
         userId = null,
+        background = false,
     } = params;
 
     const basePayload = {
@@ -134,6 +135,7 @@ export function buildChatRequestPayload(params) {
         think_mode: true,
         ui_timeframe_explicit: shouldSendTimeframe,
         ui_period_explicit: Boolean(horizonFields.ui_period_explicit),
+        ...(background ? { background: true, stream: false } : {}),
         ...(shouldSendTimeframe ? { timeframe: normalizeDrTimeframe(timeframe) } : {}),
         ...horizonFields,
     };

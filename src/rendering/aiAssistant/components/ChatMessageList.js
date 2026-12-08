@@ -36,20 +36,10 @@ import Loader from '@/components/loader';
 import { isMarketOverviewOrNoPair } from '@/context/toolState/aiAssistantStoreHelpers';
 import ResponseMetadataBadges from './ResponseMetadataBadges';
 import TechnicalAnalysisPanel from './TechnicalAnalysisPanel';
+import ResearchActivityPanel from './ResearchActivityPanel';
+import { AssistantAnswerMarkdown } from './CollapsibleAnalysisSection';
+import { normalizeResearchProgress } from '../utils/researchActivityHelpers';
 import styles from '../aiAssistant.module.scss';
-
-const isTechnicalStageActive = (stage) => {
-    if (!stage) return false;
-    if (typeof stage === 'string') {
-        const lower = stage.toLowerCase();
-        return lower.includes('indicator') || lower.includes('technical');
-    }
-    if (typeof stage === 'object') {
-        const text = `${stage.stage || ''} ${stage.detail || ''}`.toLowerCase();
-        return text.includes('indicator') || text.includes('technical');
-    }
-    return false;
-};
 
 const ChatMessageList = React.memo(function ChatMessageList({
     chatMessages,
@@ -73,6 +63,8 @@ const ChatMessageList = React.memo(function ChatMessageList({
     handleFollowUpClick,
     handleSwitchPairAndResume,
     handleRetryMessage,
+    onToggleResearchActivity,
+    onHideResearchActivity,
     showChart = true,
     inputBar = null
 }) {
@@ -397,13 +389,50 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 intentCategory={msg.intent_category}
                                                 dataFreshness={msg.data_freshness}
                                                 dataConflicts={msg.data_conflicts}
-                                                streamingStage={msg.streamingStage}
-                                                isStreaming={Boolean(msg.isStreaming)}
+                                                streamingStage={
+                                                    msg.researchActivity
+                                                        ? (msg.researchActivity.hidden && msg.isStreaming
+                                                            ? { detail: normalizeResearchProgress(msg.researchActivity.progress).activityLabel }
+                                                            : null)
+                                                        : msg.streamingStage
+                                                }
+                                                isStreaming={
+                                                    msg.researchActivity
+                                                        ? Boolean(msg.researchActivity.hidden && msg.isStreaming)
+                                                        : Boolean(msg.isStreaming)
+                                                }
                                                 t={t}
                                             />
 
-                                            {/* Collapsible Thinking / Thought Duration Drawer */}
-                                            <ThinkingDrawer msg={msg} />
+                                            {/* Deep Research Activity Panel (in-place updates while running, collapsible above final report) */}
+                                            {msg.researchActivity && !msg.researchActivity.hidden && (
+                                                <ResearchActivityPanel
+                                                    researchActivity={msg.researchActivity}
+                                                    onToggleExpand={(nextExpanded) =>
+                                                        onToggleResearchActivity && onToggleResearchActivity(msg.job_id || msg.researchActivity?.jobId, msg.id, nextExpanded)
+                                                    }
+                                                    onHideActivity={() =>
+                                                        onHideResearchActivity && onHideResearchActivity(msg.job_id || msg.researchActivity?.jobId, msg.id)
+                                                    }
+                                                    onRetry={handleRetryMessage}
+                                                    isRetrying={pendingRequest}
+                                                />
+                                            )}
+
+                                            {/* Live cumulative partial_text preview while background job is running */}
+                                            {msg.researchActivity && msg.isStreaming && typeof msg.partial_text === 'string' && msg.partial_text.trim().length > 0 && (
+                                                <div className={styles.chatMarkdown}>
+                                                    <RenderMarkdownWithWidgets
+                                                        content={msg.partial_text}
+                                                        visualData={msg.visualData}
+                                                        defaultSymbol={msg.detected_pair || selectedPair}
+                                                        isStreaming={true}
+                                                    />
+                                                </div>
+                                            )}
+
+                                            {/* Collapsible Thinking / Thought Duration Drawer (omitted for background research turns) */}
+                                            {!msg.researchActivity && <ThinkingDrawer msg={msg} />}
 
                                             {/* 1. Disclaimer Banner & Tap Prompt Box if present on message */}
                                             {(disclaimerHeader || tapPrompt) && (
@@ -556,22 +585,18 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                     </div>
                                                                 </div>
                                                             )}
-                                                            {/* Technical Analysis Speedometer Gauges & Market Panel */}
-                                                            {(msg.technical_ui || (msg.isStreaming && (msg.deep_research_type === 'technical' || isTechnicalStageActive(msg.streamingStage)))) && (
-                                                                <TechnicalAnalysisPanel
-                                                                    technicalUi={msg.technical_ui}
-                                                                    isStreaming={Boolean(msg.isStreaming)}
-                                                                    instrument={msg.detected_pair || msg.pair || selectedPair || ''}
-                                                                    timeframe={msg.timeframe || selectedTimeframe || '15m'}
-                                                                />
-                                                            )}
-
-                                                            <RenderMarkdownWithWidgets
+                                                            <AssistantAnswerMarkdown
                                                                 content={finalRenderableContent || cleanedDisplayContent || displayContent}
+                                                                rawText={msg.raw_text}
+                                                                analysisSections={msg.analysis_sections}
+                                                                isStreaming={Boolean(msg.isStreaming)}
+                                                                isNewlyGenerated={Boolean(msg.isNewlyGenerated)}
+                                                                isTranslated={Boolean(currentTranslation?.isTranslated)}
                                                                 visualData={msg.visualData}
                                                                 defaultSymbol={msg.detected_pair || selectedPair}
-                                                                isStreaming={Boolean(msg.isNewlyGenerated)}
+                                                                msgKey={currentMsgKey}
                                                                 onComplete={() => { msg.isNewlyGenerated = false; }}
+                                                                t={t}
                                                             />
                                                         </>
                                                     )}
@@ -703,6 +728,16 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
                                                 return null;
                                             })()}
+
+                                            {/* 17. Technical Analysis Speedometer Gauges & Market Panel (very bottom after completed answer & actions) */}
+                                            {!msg.isStreaming && msg.technical_ui && (
+                                                <TechnicalAnalysisPanel
+                                                    technicalUi={msg.technical_ui}
+                                                    isStreaming={false}
+                                                    instrument={msg.detected_pair || msg.pair || selectedPair || ''}
+                                                    timeframe={msg.timeframe || selectedTimeframe || '15m'}
+                                                />
+                                            )}
                                         </div>
                                     );
                                 })()}
