@@ -23,6 +23,7 @@ export default function BacktestResultsView({
     loading = false
 }) {
     const isLoading = loading || !results;
+    const effectiveInterval = results?.execution_interval || results?.executed_payload?.interval || interval;
 
     if (isLoading) {
         return (
@@ -66,7 +67,7 @@ export default function BacktestResultsView({
                     results={null}
                     roundTrips={[]}
                     symbol={symbol}
-                    interval={interval}
+                    interval={effectiveInterval}
                     quantity={quantity}
                     capital={initialCapital}
                 />
@@ -404,7 +405,7 @@ export default function BacktestResultsView({
                 results={results}
                 roundTrips={roundTrips}
                 symbol={symbol}
-                interval={interval}
+                interval={effectiveInterval}
                 quantity={quantity}
                 capital={initialCapital}
             />

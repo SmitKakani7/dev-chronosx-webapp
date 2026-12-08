@@ -14,18 +14,21 @@ import {
     SparklesMiniIcon,
 } from './StudioIcons';
 
-function formatIndicator(ind) {
+import { collectStrategyTimeframes } from '../utils/strategyFormValidation';
+
+function formatIndicator(ind, fallbackTf = null) {
     if (!ind) return '—';
     if (typeof ind === 'string' || typeof ind === 'number') return String(ind);
     if (ind.value !== undefined) return `Value: ${ind.value}`;
     const name = (ind.name || 'Indicator').toUpperCase();
+    const tf = ind.timeframe && ind.timeframe !== fallbackTf ? ind.timeframe : '';
     if (ind.parameters && Object.keys(ind.parameters).length > 0) {
         const paramStr = Object.entries(ind.parameters)
             .map(([k, v]) => `${k}: ${v}`)
             .join(', ');
-        return { name, paramStr };
+        return { name, paramStr, tf };
     }
-    return { name, paramStr: '' };
+    return { name, paramStr: '', tf };
 }
 
 function formatOperator(op) {
@@ -51,11 +54,14 @@ export default function StrategySpecCard({
     onRunBacktest,
     busy = false,
     isFormOpen = false,
+    isLatest = true,
 }) {
     const { t, isRTL = false } = useLanguage();
     const title = strategy?.strategy_name || summary?.title || t('strategyStudio.configuredStrategy', 'Configured Strategy');
     const symbol = (Array.isArray(strategy?.stock_name) ? strategy.stock_name[0] : strategy?.stock_name) || summary?.market?.pair || 'XAUUSD';
     const timeframe = strategy?.interval || strategy?.timeframe || summary?.market?.timeframe || '15min';
+    const allUsedTfs = useMemo(() => collectStrategyTimeframes(strategy), [strategy]);
+    const isMultiTf = allUsedTfs.length > 1;
     const capital = strategy?.inital_capital || strategy?.capital || 10000;
     const quantity = strategy?.quantity || 0.01;
     const sizingMode = strategy?.sizing_mode || 'lots';
@@ -98,39 +104,43 @@ export default function StrategySpecCard({
                         <div className={styles.strategySpecMeta}>
                             <span>{symbol}</span>
                             <span>•</span>
-                            <span>{timeframe}</span>
+                            <span>{isMultiTf ? `MTF (${allUsedTfs.join(' / ')})` : timeframe}</span>
                             <span>•</span>
                             <span className={styles.strategySpecReadyBadge}>
                                 <span className={styles.strategySpecPulseDot} />
-                                {t('strategyStudio.readyToRun', 'Ready to Run')}
+                                {isLatest
+                                    ? t('strategyStudio.readyToRun', 'Ready to Run')
+                                    : t('strategyStudio.previousVersion', 'Previous Version')}
                             </span>
                         </div>
                     </div>
                 </div>
 
-                <div className={styles.strategySpecActions}>
-                    <button
-                        type="button"
-                        className={styles.btnGhostAction}
-                        style={{ padding: '7px 14px', fontSize: '12.5px' }}
-                        onClick={() => onOpenModifyForm?.()}
-                        title={t('strategyStudio.modifyStrategyTitle', 'Open strategy modification side-by-side with chat')}
-                    >
-                        <EditPencilIcon size={14} color="currentColor" />
-                        <span>{isFormOpen ? t('strategyStudio.modifyStrategyActive', 'Modify Strategy (Active)') : t('strategyStudio.modifyStrategy', 'Modify Strategy')}</span>
-                    </button>
+                {isLatest && (
+                    <div className={styles.strategySpecActions}>
+                        <button
+                            type="button"
+                            className={styles.btnGhostAction}
+                            style={{ padding: '7px 14px', fontSize: '12.5px' }}
+                            onClick={() => onOpenModifyForm?.()}
+                            title={t('strategyStudio.modifyStrategyTitle', 'Open strategy modification side-by-side with chat')}
+                        >
+                            <EditPencilIcon size={14} color="currentColor" />
+                            <span>{isFormOpen ? t('strategyStudio.modifyStrategyActive', 'Modify Strategy (Active)') : t('strategyStudio.modifyStrategy', 'Modify Strategy')}</span>
+                        </button>
 
-                    <button
-                        type="button"
-                        className={styles.btnPrimaryAction}
-                        style={{ padding: '7px 16px', fontSize: '12.5px' }}
-                        onClick={() => onRunBacktest?.()}
-                        disabled={busy}
-                    >
-                        <RocketRunIcon size={14} color="currentColor" />
-                        <span>{t('strategyStudio.runBacktest', 'Run Backtest')}</span>
-                    </button>
-                </div>
+                        <button
+                            type="button"
+                            className={styles.btnPrimaryAction}
+                            style={{ padding: '7px 16px', fontSize: '12.5px' }}
+                            onClick={() => onRunBacktest?.()}
+                            disabled={busy}
+                        >
+                            <RocketRunIcon size={14} color="currentColor" />
+                            <span>{t('strategyStudio.runBacktest', 'Run Backtest')}</span>
+                        </button>
+                    </div>
+                )}
             </div>
 
             {/* 4-Column Key Metrics / Parameters Grid */}
@@ -155,8 +165,11 @@ export default function StrategySpecCard({
                         <span className={styles.specMetricLabel}>{t('strategyStudio.timeframeLabel', 'Timeframe')}</span>
                         <ClockIntervalIcon size={13} color="#18c98b" />
                     </div>
-                    <div className={styles.specMetricValue}>{timeframe}</div>
+                    <div className={styles.specMetricValue}>
+                        {isMultiTf ? allUsedTfs.join(' + ') : timeframe}
+                    </div>
                     <div className={styles.specMetricSub}>
+                        {isMultiTf && <span style={{ color: '#18c98b', fontWeight: 600 }}>Multi-TF • </span>}
                         <span>{t('strategyStudio.window', 'Window')}: {windowStart}–{windowEnd}</span>
                     </div>
                 </div>
@@ -207,15 +220,24 @@ export default function StrategySpecCard({
                 <div className={styles.specRulesList}>
                     {rules.length > 0 ? (
                         rules.map((r, i) => {
-                            const ind1 = formatIndicator(r.indicator1);
-                            const ind2 = formatIndicator(r.indicator2);
+                            const ruleTf = r.timeframe || entryConditions.timeframe || timeframe;
+                            const ind1 = formatIndicator(r.indicator1, ruleTf);
+                            const ind2 = formatIndicator(r.indicator2, ruleTf);
                             const opText = formatOperator(r.operator);
 
                             return (
                                 <div key={i} className={styles.specRuleFlowCard}>
                                     <div className={styles.specRuleFlowLeft}>
+                                        {ruleTf && (
+                                            <span style={{ fontSize: '10px', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(24,201,139,0.14)', color: '#18c98b' }}>
+                                                {ruleTf}
+                                            </span>
+                                        )}
                                         {/* Left Indicator */}
                                         <div className={styles.specIndicatorPill}>
+                                            {typeof ind1 === 'object' && ind1.tf && (
+                                                <span style={{ fontSize: '10px', color: '#18c98b', fontWeight: 700 }}>[{ind1.tf}]</span>
+                                            )}
                                             <span>{typeof ind1 === 'string' ? ind1 : ind1.name}</span>
                                             {typeof ind1 === 'object' && ind1.paramStr && (
                                                 <span className={styles.paramSub}>({ind1.paramStr})</span>
@@ -229,6 +251,9 @@ export default function StrategySpecCard({
 
                                         {/* Right Indicator / Value */}
                                         <div className={styles.specIndicatorPill}>
+                                            {typeof ind2 === 'object' && ind2.tf && (
+                                                <span style={{ fontSize: '10px', color: '#18c98b', fontWeight: 700 }}>[{ind2.tf}]</span>
+                                            )}
                                             <span>{typeof ind2 === 'string' ? ind2 : ind2.name}</span>
                                             {typeof ind2 === 'object' && ind2.paramStr && (
                                                 <span className={styles.paramSub}>({ind2.paramStr})</span>
@@ -236,28 +261,32 @@ export default function StrategySpecCard({
                                         </div>
                                     </div>
 
-                                    <button
-                                        type="button"
-                                        className={styles.specRuleEditBtn}
-                                        onClick={() => onOpenModifyForm?.()}
-                                        title="Edit rule parameters in form"
-                                    >
-                                        <EditPencilIcon size={11} color="currentColor" />
-                                        <span>Edit</span>
-                                    </button>
+                                    {isLatest && (
+                                        <button
+                                            type="button"
+                                            className={styles.specRuleEditBtn}
+                                            onClick={() => onOpenModifyForm?.()}
+                                            title="Edit rule parameters in form"
+                                        >
+                                            <EditPencilIcon size={11} color="currentColor" />
+                                            <span>Edit</span>
+                                        </button>
+                                    )}
                                 </div>
                             );
                         })
                     ) : (
                         <div style={{ padding: '12px', fontSize: '12px', color: '#94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                             <span>Momentum trigger configured from prompt exploration.</span>
-                            <button
-                                type="button"
-                                className={styles.specRuleEditBtn}
-                                onClick={() => onOpenModifyForm?.()}
-                            >
-                                + Add Rule
-                            </button>
+                            {isLatest && (
+                                <button
+                                    type="button"
+                                    className={styles.specRuleEditBtn}
+                                    onClick={() => onOpenModifyForm?.()}
+                                >
+                                    + Add Rule
+                                </button>
+                            )}
                         </div>
                     )}
                 </div>
@@ -310,14 +339,20 @@ export default function StrategySpecCard({
 
             {/* Bottom Utility Status Bar */}
             <div className={styles.specBottomActions}>
-                <span style={{ fontSize: '11.5px', color: '#18c98b', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                    <SparklesMiniIcon size={13} color="#18c98b" />
-                    <span>Strategy ready for backtesting simulation</span>
+                <span style={{ fontSize: '11.5px', color: isLatest ? '#18c98b' : '#94a3b8', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <SparklesMiniIcon size={13} color={isLatest ? '#18c98b' : '#94a3b8'} />
+                    <span>
+                        {isLatest
+                            ? 'Strategy ready for backtesting simulation'
+                            : 'Historical strategy snapshot from earlier turn'}
+                    </span>
                 </span>
 
-                <span style={{ fontSize: '11px', color: '#64748b' }}>
-                    Click &quot;Run Backtest&quot; to simulate performance
-                </span>
+                {isLatest && (
+                    <span style={{ fontSize: '11px', color: '#64748b' }}>
+                        Click &quot;Run Backtest&quot; to simulate performance
+                    </span>
+                )}
             </div>
         </div>
     );

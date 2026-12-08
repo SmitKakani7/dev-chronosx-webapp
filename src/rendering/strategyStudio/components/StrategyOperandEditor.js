@@ -119,6 +119,8 @@ export default function StrategyOperandEditor({
     operand,
     indicatorGroups = [],
     indIndex = {},
+    timeframes = [],
+    defaultTimeframe = '15min',
     onChange,
 }) {
     const [rawInputs, setRawInputs] = useState({});
@@ -211,25 +213,57 @@ export default function StrategyOperandEditor({
     const specParamNames = (spec.params || []).map((p) => p.name);
     const extraParamKeys = Object.keys(currentParams).filter((k) => !specParamNames.includes(k));
 
+    const isConstant = ['constant', 'number', 'val', 'value'].includes(currentName);
+    const effectiveTf = operand.timeframe || defaultTimeframe || '15min';
+    const baseTfList = timeframes?.length > 0
+        ? timeframes
+        : ['5min', '15min', '30min', '1hour', '4hour', '1day'];
+    const tfOptions = baseTfList.map((tf) => ({ value: tf, label: tf }));
+    if (effectiveTf && !baseTfList.includes(effectiveTf)) {
+        tfOptions.unshift({ value: effectiveTf, label: effectiveTf });
+    }
+
     return (
         <div className={styles.operandWrap}>
-            {/* Grouped Indicator Select */}
-            <div style={{ marginBottom: '8px' }}>
-                <CustomSelect
-                    value={currentName}
-                    onChange={(val) => {
-                        const nextSpec = indIndex[val] || FALLBACK_SPECS[val];
-                        const nextParams = getDefaultParamsForIndicator(nextSpec);
-                        onChange({
-                            ...operand,
-                            name: val,
-                            parameters: nextParams,
-                        });
-                    }}
-                    groups={effectiveGroups}
-                    searchable={true}
-                    width="100%"
-                />
+            {/* Grouped Indicator Select + Timeframe */}
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '8px' }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                    <CustomSelect
+                        value={currentName}
+                        onChange={(val) => {
+                            const nextSpec = indIndex[val] || FALLBACK_SPECS[val];
+                            const nextParams = getDefaultParamsForIndicator(nextSpec);
+                            const nextOp = {
+                                ...operand,
+                                name: val,
+                                parameters: nextParams,
+                            };
+                            if (['constant', 'number', 'val', 'value'].includes(val)) {
+                                delete nextOp.timeframe;
+                            }
+                            onChange(nextOp);
+                        }}
+                        groups={effectiveGroups}
+                        searchable={true}
+                        width="100%"
+                    />
+                </div>
+                {!isConstant && (
+                    <div style={{ width: '110px', flexShrink: 0 }} title="Indicator timeframe">
+                        <CustomSelect
+                            value={effectiveTf}
+                            onChange={(val) => {
+                                const nextOp = { ...operand };
+                                if (val && val !== defaultTimeframe) nextOp.timeframe = val;
+                                else delete nextOp.timeframe;
+                                onChange(nextOp);
+                            }}
+                            options={tfOptions}
+                            align="right"
+                            width="100%"
+                        />
+                    </div>
+                )}
             </div>
 
             {/* Dynamic Params Based on Indicator Spec */}

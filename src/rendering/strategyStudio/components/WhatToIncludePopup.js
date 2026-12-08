@@ -32,7 +32,8 @@ export const WHAT_TO_INCLUDE_STEPS = [
             { label: '+ 15min (Intraday)', text: '15min chart timeframe', value: '15min', mapping: { interval: '15min' } },
             { label: '+ 30min (Short Swing)', text: '30min chart timeframe', value: '30min', mapping: { interval: '30min' } },
             { label: '+ 1hour (Trend Swing)', text: '1hour chart timeframe', value: '1hour', mapping: { interval: '1hour' } },
-            { label: '+ 4hour (Positional)', text: '4hour chart timeframe', value: '4hour', mapping: { interval: '4hour' } }
+            { label: '+ 4hour (Positional)', text: '4hour chart timeframe', value: '4hour', mapping: { interval: '4hour' } },
+            { label: '+ Multi-Timeframe (1hour + 15min)', text: 'Multi-timeframe (1hour trend + 15min entry)', value: 'Multi-timeframe (1hour trend + 15min entry)', mapping: { interval: '15min' } }
         ]
     },
     {
@@ -222,8 +223,12 @@ export default function WhatToIncludePopup({
 
         const handleClickOutside = (e) => {
             if (popupRef.current && !popupRef.current.contains(e.target)) {
-                // If user clicked the toggle chip button in parent, let toggle handler manage it
-                if (e.target.closest && e.target.closest(`.${styles.categoryChipsRow}`)) {
+                // If user clicked the toggle chip button or the prompt composer, keep popup open
+                if (
+                    e.target.closest &&
+                    (e.target.closest(`.${styles.categoryChipsRow}`) ||
+                        e.target.closest(`.${styles.tzHeroComposerWrap}`))
+                ) {
                     return;
                 }
                 onClose();

@@ -10,6 +10,67 @@ import { tryParseBacktestStats, formatBacktestStatsToReadable, normalizeBacktest
 const generateSessionId = () =>
     'sess_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
+const strategyCanonicalSignature = (s) => {
+    if (!s || typeof s !== 'object') return '';
+    const pair = Array.isArray(s.stock_name) ? s.stock_name[0] : (s.stock_name || s.symbol || '');
+    const ent = s.entry_conditions || {};
+    const ex = s.exit_conditions || {};
+    return JSON.stringify({
+        stock_name: pair ? [String(pair).toUpperCase()] : [],
+        interval: s.interval || s.timeframe || null,
+        from_date: s.from_date || null,
+        to_date: s.to_date || null,
+        entry_type: s.entry_type ?? null,
+        quantity: Number(s.quantity ?? 0.01),
+        inital_capital: Number(s.inital_capital ?? s.capital ?? 10000),
+        entry_conditions: {
+            timeframe: ent.timeframe || ent.interval || null,
+            condition_type: ent.condition_type || 'all',
+            entry_start_time: ent.entry_start_time || '00:00',
+            entry_end_time: ent.entry_end_time || '23:59',
+            rules: Array.isArray(ent.rules) ? ent.rules.map((r) => ({
+                ...r,
+                timeframe: r?.timeframe || r?.interval || null,
+                indicator1: r?.indicator1 ? { ...r.indicator1, timeframe: r.indicator1.timeframe || null } : r?.indicator1,
+                indicator2: r?.indicator2 ? { ...r.indicator2, timeframe: r.indicator2.timeframe || null } : r?.indicator2,
+            })) : [],
+        },
+        exit_conditions: {
+            timeframe: ex.timeframe || ex.interval || null,
+            target: ex.target ?? null,
+            target_type: ex.target_type || 'points',
+            stoploss: ex.stoploss ?? null,
+            stoploss_type: ex.stoploss_type || 'points',
+            atr_length: ex.atr_length ?? 14,
+            trailing_stoploss: Boolean(ex.trailing_stoploss),
+            condition_type: ex.condition_type || 'any',
+            rules: Array.isArray(ex.rules) ? ex.rules.map((r) => ({
+                ...r,
+                timeframe: r?.timeframe || r?.interval || null,
+                indicator1: r?.indicator1 ? { ...r.indicator1, timeframe: r.indicator1.timeframe || null } : r?.indicator1,
+                indicator2: r?.indicator2 ? { ...r.indicator2, timeframe: r.indicator2.timeframe || null } : r?.indicator2,
+            })) : [],
+        },
+    });
+};
+
+const areStrategiesEqual = (a, b) => Boolean(a && b) && strategyCanonicalSignature(a) === strategyCanonicalSignature(b);
+
+const hasCompleteStrategySpec = (s) => Boolean(
+    s &&
+    (Array.isArray(s.stock_name) ? s.stock_name[0] : (s.stock_name || s.symbol)) &&
+    (s.interval || s.timeframe) &&
+    s.from_date &&
+    s.to_date &&
+    Array.isArray(s.entry_conditions?.rules) &&
+    s.entry_conditions.rules.length > 0 &&
+    (
+        s.exit_conditions?.target != null ||
+        s.exit_conditions?.stoploss != null ||
+        (s.exit_conditions?.rules?.length || 0) > 0
+    )
+);
+
 export default function useStrategyCopilot() {
     const { language = 'en' } = useLanguage();
     const [sessionId, setSessionId] = useState(generateSessionId);
@@ -52,19 +113,48 @@ export default function useStrategyCopilot() {
             if (parsed.length > 0) rawButtons = parsed;
         }
 
+        const rIsComplete = Boolean(
+            r?.json_fulfilled === true ||
+            String(r?.json_fulfilled) === 'true' ||
+            r?.complete === true ||
+            String(r?.complete) === 'true' ||
+            r?.ready_for_backtest === true ||
+            r?.asking_for === 'none'
+        );
+
         if (withMessage && (replyText || rawButtons.length > 0)) {
-            setMessages((prev) => [
-                ...prev,
-                {
-                    id: 'ai_' + Date.now() + Math.random(),
-                    role: 'ai',
-                    text: replyText,
-                    cta_buttons: rawButtons,
-                    options: rawButtons,
-                    buttons: rawButtons,
-                    ...(typeof r === 'object' ? r : {})
-                },
-            ]);
+            setMessages((prev) => {
+                let lastSnap = null;
+                for (let i = prev.length - 1; i >= 0; i--) {
+                    if (prev[i]?.strategySnapshot) {
+                        lastSnap = prev[i].strategySnapshot;
+                        break;
+                    }
+                }
+                const shouldAttachSnapshot = Boolean(
+                    rIsComplete &&
+                    hasCompleteStrategySpec(r?.strategy) &&
+                    (!lastSnap || !areStrategiesEqual(r.strategy, lastSnap))
+                );
+                return [
+                    ...prev,
+                    {
+                        id: 'ai_' + Date.now() + Math.random(),
+                        role: 'ai',
+                        text: replyText,
+                        cta_buttons: rawButtons,
+                        options: rawButtons,
+                        buttons: rawButtons,
+                        ...(typeof r === 'object' ? r : {}),
+                        ...(shouldAttachSnapshot
+                            ? {
+                                strategySnapshot: r.strategy,
+                                strategySummarySnapshot: r.strategy_summary,
+                            }
+                            : {}),
+                    },
+                ];
+            });
         }
     }, []);
 
@@ -263,14 +353,36 @@ export default function useStrategyCopilot() {
                     setMode('view');
                     setFormErrors([]);
                     applyResponse(body.data, false);
-                    setMessages((prev) => [
-                        ...prev,
-                        {
-                            id: 'sys_' + Date.now(),
-                            role: 'sys',
-                            text: 'Strategy updated and saved from the form.',
-                        },
-                    ]);
+                    const savedStrat = body.data?.strategy || strategyData;
+                    const savedSummary = body.data?.strategy_summary;
+                    setMessages((prev) => {
+                        let lastSnapIdx = -1;
+                        let lastBtIdx = -1;
+                        for (let i = 0; i < prev.length; i++) {
+                            if (prev[i]?.strategySnapshot) lastSnapIdx = i;
+                            if (prev[i]?.role === 'backtest') lastBtIdx = i;
+                        }
+                        const unchangedSinceLastBox =
+                            lastSnapIdx >= 0 &&
+                            areStrategiesEqual(prev[lastSnapIdx].strategySnapshot, savedStrat);
+                        const shouldAttach =
+                            hasCompleteStrategySpec(savedStrat) &&
+                            (!unchangedSinceLastBox || lastBtIdx > lastSnapIdx);
+                        return [
+                            ...prev,
+                            {
+                                id: 'sys_' + Date.now(),
+                                role: 'sys',
+                                text: 'Strategy updated and saved from the form.',
+                                ...(shouldAttach
+                                    ? {
+                                        strategySnapshot: savedStrat,
+                                        strategySummarySnapshot: savedSummary,
+                                    }
+                                    : {}),
+                            },
+                        ];
+                    });
                     return { success: true };
                 } else {
                     const errs =
@@ -292,12 +404,13 @@ export default function useStrategyCopilot() {
 
     // Run Backtest
     const runBacktest = useCallback(
-        async ({ includePlot = true, strategy: customStrat, strategy_json: customJson, strategy_id: customStratId, strategyId, userId, is_aibot = false, isAiBot = false } = {}) => {
+        async ({ includePlot = true, strategy: customStrat, strategy_json: customJson, strategy_id: customStratId, strategyId, userId, is_aibot = false, isAiBot = false, is_historical_run = false, isHistoricalRun = false } = {}) => {
             setBusy(true);
             try {
                 const stratToRun = customJson || customStrat || resp?.strategy || {};
                 const effectiveStratId = customStratId || strategyId || stratToRun?.strategy_id || stratToRun?.id || resp?.strategy_id || resp?.id;
                 const isAi = Boolean(is_aibot || isAiBot);
+                const isHist = Boolean(is_historical_run || isHistoricalRun);
                 const { ok, body } = await interactiveCopilotApi.run({
                     sessionId,
                     strategy_id: effectiveStratId,
@@ -306,6 +419,7 @@ export default function useStrategyCopilot() {
                     strategy_json: stratToRun,
                     userId,
                     is_aibot: isAi,
+                    ...(isHist ? { is_historical_run: true } : {}),
                 });
                 setBusy(false);
                 setResult(body);
@@ -320,6 +434,7 @@ export default function useStrategyCopilot() {
                     refreshCreditsFromServer();
                 }
 
+                const btId = 'bt_' + Date.now() + Math.random().toString(36).slice(2, 6);
                 if (ok && body?.success) {
                     const total = body.total_trades ?? 0;
                     const winRate = Number(body.win_rate ?? 0).toFixed(2);
@@ -327,35 +442,41 @@ export default function useStrategyCopilot() {
                     setMessages((prev) => [
                         ...prev,
                         {
-                            id: 'sys_' + Date.now(),
-                            role: 'sys',
+                            id: btId,
+                            role: 'backtest',
                             text: `Backtest finished: ${total} trades, win rate ${winRate}%, PnL $${pnl}.`,
+                            backtestResult: body,
+                            strategySnapshot: stratToRun,
                         },
                     ]);
                 } else {
-                    const errMsg = body?.error || body?.message || 'Backtest execution failed';
                     setMessages((prev) => [
                         ...prev,
                         {
-                            id: 'sys_' + Date.now(),
-                            role: 'sys',
-                            text: `Backtest error: ${errMsg}`,
+                            id: btId,
+                            role: 'backtest',
+                            text: body?.error || body?.message || 'Backtest execution failed',
+                            backtestResult: body || { success: false, error: 'Backtest execution failed' },
+                            strategySnapshot: stratToRun,
                         },
                     ]);
                 }
-                return { ok, body };
+                return { ok, body, btMessageId: btId };
             } catch (err) {
                 setBusy(false);
-                setResult({ success: false, error: err.message });
+                const errRes = { success: false, error: err.message };
+                setResult(errRes);
+                const btId = 'bt_' + Date.now() + Math.random().toString(36).slice(2, 6);
                 setMessages((prev) => [
                     ...prev,
                     {
-                        id: 'sys_' + Date.now(),
-                        role: 'sys',
+                        id: btId,
+                        role: 'backtest',
                         text: `Backtest network error: ${err.message}`,
+                        backtestResult: errRes,
                     },
                 ]);
-                return { ok: false, error: err.message };
+                return { ok: false, error: err.message, btMessageId: btId };
             }
         },
         [sessionId, resp]
@@ -431,68 +552,123 @@ export default function useStrategyCopilot() {
                 let extractedBacktest = sData.result || sData.backtest_results || sData.backtest || body.result || null;
 
                 if (Array.isArray(rawMsgs) && rawMsgs.length > 0) {
+                    let lastHistSnap = null;
                     normalized = rawMsgs.map((m, idx) => {
                         let rawText = typeof m.content === 'string'
                             ? m.content
                             : (m.text || m.message || m.reply || (m.content ? JSON.stringify(m.content) : ''));
-                        let isSys = m.role === 'sys' || m.role === 'system';
-                        const backtestStats = tryParseBacktestStats(rawText);
+                        const isSys = m.role === 'sys' || m.role === 'system';
+                        const backtestStats = m.backtest_result || tryParseBacktestStats(rawText);
                         if (backtestStats) {
-                            rawText = formatBacktestStatsToReadable(backtestStats);
-                            isSys = true;
-                            if (!extractedBacktest) {
-                                extractedBacktest = backtestStats;
-                            }
+                            const normBt = normalizeBacktestResult(backtestStats);
+                            extractedBacktest = normBt;
+                            return {
+                                id: m.id || `hist_bt_${idx}_${Date.now()}`,
+                                role: 'backtest',
+                                text: formatBacktestStatsToReadable(backtestStats),
+                                backtestResult: normBt,
+                                fromHistory: true,
+                            };
                         }
 
+                        const roleNorm = (m.role === 'user' || m.role === 'human') ? 'user' : (isSys ? 'sys' : 'ai');
                         let rawButtons = m.cta_buttons || m.options || m.buttons || [];
-                        if ((!Array.isArray(rawButtons) || rawButtons.length === 0) && rawText) {
+                        if ((!Array.isArray(rawButtons) || rawButtons.length === 0) && rawText && roleNorm === 'ai') {
                             const parsed = parseButtonsFromText(rawText);
                             if (parsed.length > 0) rawButtons = parsed;
                         }
+                        const candStrat = m.strategy || m.strategy_snapshot || null;
+                        let snapFields = {};
+                        if (hasCompleteStrategySpec(candStrat) && (!lastHistSnap || !areStrategiesEqual(candStrat, lastHistSnap))) {
+                            lastHistSnap = candStrat;
+                            snapFields = {
+                                strategySnapshot: candStrat,
+                                strategySummarySnapshot: m.strategy_summary || m.summary_snapshot || null,
+                            };
+                        }
                         return {
                             id: m.id || `hist_${idx}_${Date.now()}`,
-                            role: (m.role === 'user' || m.role === 'human') ? 'user' : (isSys ? 'sys' : 'ai'),
+                            role: roleNorm,
                             text: rawText,
                             cta_buttons: Array.isArray(rawButtons) ? rawButtons : [],
                             options: Array.isArray(rawButtons) ? rawButtons : [],
                             buttons: Array.isArray(rawButtons) ? rawButtons : [],
                             language_code: sData.language_code || body.language_code || undefined,
                             fromHistory: true,
+                            ...snapFields,
                         };
                     });
                 } else if (sData.reply || body.reply) {
-                    let fallbackText = sData.reply || body.reply;
-                    let isSys = false;
+                    const fallbackText = sData.reply || body.reply;
                     const backtestStats = tryParseBacktestStats(fallbackText);
                     if (backtestStats) {
-                        fallbackText = formatBacktestStatsToReadable(backtestStats);
-                        isSys = true;
-                        if (!extractedBacktest) {
-                            extractedBacktest = backtestStats;
+                        const normBt = normalizeBacktestResult(backtestStats);
+                        extractedBacktest = normBt;
+                        normalized.push({
+                            id: `hist_0_${Date.now()}`,
+                            role: 'backtest',
+                            text: formatBacktestStatsToReadable(backtestStats),
+                            backtestResult: normBt,
+                            fromHistory: true,
+                        });
+                    } else {
+                        let rawButtons = sData.cta_buttons || sData.options || body.cta_buttons || body.options || [];
+                        if ((!Array.isArray(rawButtons) || rawButtons.length === 0) && fallbackText) {
+                            const parsed = parseButtonsFromText(fallbackText);
+                            if (parsed.length > 0) rawButtons = parsed;
+                        }
+                        normalized.push({
+                            id: `hist_0_${Date.now()}`,
+                            role: 'ai',
+                            text: fallbackText,
+                            cta_buttons: Array.isArray(rawButtons) ? rawButtons : [],
+                            options: Array.isArray(rawButtons) ? rawButtons : [],
+                            buttons: Array.isArray(rawButtons) ? rawButtons : [],
+                            fromHistory: true,
+                        });
+                    }
+                }
+
+                const finalBacktest = extractedBacktest ? normalizeBacktestResult(extractedBacktest) : null;
+                const sessionStrat = sData.draft || sData.strategy || null;
+                const sessionComplete = Boolean(
+                    sData.complete ||
+                    sData.json_fulfilled ||
+                    sData.ready_for_backtest ||
+                    sData.asking_for === 'none' ||
+                    finalBacktest
+                );
+                if (sessionComplete && hasCompleteStrategySpec(sessionStrat) && !normalized.some((m) => m.strategySnapshot)) {
+                    const firstBtIdx = normalized.findIndex((m) => m.role === 'backtest');
+                    let targetAiIdx = -1;
+                    const limit = firstBtIdx >= 0 ? firstBtIdx : normalized.length;
+                    for (let i = limit - 1; i >= 0; i--) {
+                        if (normalized[i].role === 'ai') {
+                            targetAiIdx = i;
+                            break;
                         }
                     }
-                    let rawButtons = sData.cta_buttons || sData.options || body.cta_buttons || body.options || [];
-                    if ((!Array.isArray(rawButtons) || rawButtons.length === 0) && fallbackText) {
-                        const parsed = parseButtonsFromText(fallbackText);
-                        if (parsed.length > 0) rawButtons = parsed;
+                    if (targetAiIdx >= 0) {
+                        normalized[targetAiIdx] = {
+                            ...normalized[targetAiIdx],
+                            strategySnapshot: sessionStrat,
+                            strategySummarySnapshot: sData.strategy_summary || sData.blueprint || null,
+                        };
                     }
+                }
+                if (finalBacktest && !normalized.some((m) => m.role === 'backtest')) {
                     normalized.push({
-                        id: `hist_0_${Date.now()}`,
-                        role: isSys ? 'sys' : 'ai',
-                        text: fallbackText,
-                        cta_buttons: Array.isArray(rawButtons) ? rawButtons : [],
-                        options: Array.isArray(rawButtons) ? rawButtons : [],
-                        buttons: Array.isArray(rawButtons) ? rawButtons : [],
+                        id: `hist_bt_tail_${Date.now()}`,
+                        role: 'backtest',
+                        backtestResult: finalBacktest,
                         fromHistory: true,
                     });
                 }
 
                 setMessages(normalized);
-                const finalBacktest = extractedBacktest ? normalizeBacktestResult(extractedBacktest) : null;
                 setResult(finalBacktest);
-                if (sData.draft || sData.strategy) {
-                    setEditDraft(sData.draft || sData.strategy);
+                if (sessionStrat) {
+                    setEditDraft(sessionStrat);
                 }
                 return { ok, body, backtestResult: finalBacktest };
             }

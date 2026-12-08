@@ -17,10 +17,16 @@ export default function StrategyRulesEditor({
     operators = [],
     indicatorGroups = [],
     indIndex = {},
+    timeframes = [],
+    baseTimeframe = '15min',
     onChange,
 }) {
     const cond = conditions || { condition_type: isExit ? 'any' : 'all', rules: [] };
     const rules = cond.rules || [];
+    const defaultTf = cond.timeframe || baseTimeframe || '15min';
+    const baseTfList = timeframes?.length > 0
+        ? timeframes
+        : ['5min', '15min', '30min', '1hour', '4hour', '1day'];
 
     // Ensure condition_type options always include the current value
     const condTypeOpts = [...conditionTypes];
@@ -154,13 +160,17 @@ export default function StrategyRulesEditor({
             )}
 
             {/* List of Rules */}
-            {rules.map((rule, idx) => (
+            {rules.map((rule, idx) => {
+                const ruleEffectiveTf = rule.timeframe || defaultTf;
+
+                return (
                 <div key={idx} className={styles.ruleEditBox}>
                     <div
                         style={{
                             display: 'flex',
                             justifyContent: 'space-between',
                             alignItems: 'center',
+                            gap: '8px',
                             marginBottom: '8px',
                         }}
                     >
@@ -181,6 +191,8 @@ export default function StrategyRulesEditor({
                         operand={rule.indicator1}
                         indicatorGroups={indicatorGroups}
                         indIndex={indIndex}
+                        timeframes={baseTfList}
+                        defaultTimeframe={ruleEffectiveTf}
                         onChange={(nextInd1) =>
                             handleUpdateRule(idx, { ...rule, indicator1: nextInd1 })
                         }
@@ -206,12 +218,15 @@ export default function StrategyRulesEditor({
                         operand={rule.indicator2}
                         indicatorGroups={indicatorGroups}
                         indIndex={indIndex}
+                        timeframes={baseTfList}
+                        defaultTimeframe={ruleEffectiveTf}
                         onChange={(nextInd2) =>
                             handleUpdateRule(idx, { ...rule, indicator2: nextInd2 })
                         }
                     />
                 </div>
-            ))}
+                );
+            })}
 
             {/* Empty state for rules */}
             {rules.length === 0 && !isExit && (

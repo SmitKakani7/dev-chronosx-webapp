@@ -1,139 +1,22 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import StrategyRulesEditor from './StrategyRulesEditor';
 import CustomSelect from './CustomSelect';
 import { UploadFileIcon } from './StudioIcons';
-
-// Date helpers to enforce max 1-year range
-function addOneYear(dateStr) {
-    if (!dateStr) return '';
-    const parts = dateStr.split('-');
-    if (parts.length !== 3) return '';
-    const y = parseInt(parts[0], 10);
-    const m = parseInt(parts[1], 10);
-    const d = parseInt(parts[2], 10);
-    if (!y || !m || !d) return '';
-    const targetDay = (m === 2 && d === 29) ? 28 : d;
-    const nextYear = y + 1;
-    return `${nextYear}-${String(m).padStart(2, '0')}-${String(targetDay).padStart(2, '0')}`;
-}
-
-function subtractOneYear(dateStr) {
-    if (!dateStr) return '';
-    const parts = dateStr.split('-');
-    if (parts.length !== 3) return '';
-    const y = parseInt(parts[0], 10);
-    const m = parseInt(parts[1], 10);
-    const d = parseInt(parts[2], 10);
-    if (!y || !m || !d) return '';
-    const targetDay = (m === 2 && d === 29) ? 28 : d;
-    const prevYear = y - 1;
-    return `${prevYear}-${String(m).padStart(2, '0')}-${String(targetDay).padStart(2, '0')}`;
-}
-
-function getDaysDiff(fromStr, toStr) {
-    if (!fromStr || !toStr) return 0;
-    const [y1, m1, d1] = fromStr.split('-').map(Number);
-    const [y2, m2, d2] = toStr.split('-').map(Number);
-    if (!y1 || !m1 || !d1 || !y2 || !m2 || !d2) return 0;
-    const from = Date.UTC(y1, m1 - 1, d1);
-    const to = Date.UTC(y2, m2 - 1, d2);
-    return (to - from) / (1000 * 60 * 60 * 24);
-}
-
-const DEFAULT_BOUNDED_OSCILLATORS = {
-    rsi: [0, 100], stoch: [0, 100], stoch_d: [0, 100], mfi: [0, 100], adx: [0, 100],
-    willr: [-100, 0], cmo: [-100, 100], bop: [-1, 1], ebsw: [-1, 1],
-};
-
-function getTodayIso() {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
-}
-
-function minDateStr(a, b) {
-    if (!a) return b || undefined;
-    if (!b) return a || undefined;
-    return a <= b ? a : b;
-}
-
-function maxDateStr(a, b) {
-    if (!a) return b || undefined;
-    if (!b) return a || undefined;
-    return a >= b ? a : b;
-}
-
-function validateExitSafeguard(rawVal, unit, label, isStoploss, limits) {
-    if (rawVal === '' || rawVal === null || rawVal === undefined) return { value: null };
-    const n = Number(rawVal);
-    if (!isFinite(n) || n <= 0) {
-        return { error: `${label} must be greater than 0 (or leave blank to turn off).` };
-    }
-    const minVal = unit === 'atr' ? (limits.exit_atr_min ?? 0.1) : (limits.exit_value_min ?? 0.01);
-    const maxMap = isStoploss
-        ? (limits.exit_stoploss_max_by_type || { points: 100000, pips: 100000, dollar: 100000, percent: 100, atr: 100 })
-        : (limits.exit_target_max_by_type || { points: 100000, pips: 100000, dollar: 100000, percent: 1000, atr: 100 });
-    const maxVal = maxMap[unit] ?? 100000;
-    if (n < minVal || n > maxVal) {
-        return { error: `${label} for unit '${unit}' must be between ${minVal} and ${maxVal}.` };
-    }
-    return { value: n };
-}
-
-function validateRuleOperands(rules, sectionLabel, indIndex, boundedMap) {
-    const errs = [];
-    (rules || []).forEach((rule, idx) => {
-        const prefix = `${sectionLabel} Rule ${idx + 1}`;
-        const ops = [rule?.indicator1, rule?.indicator2];
-        ops.forEach((op, opIdx) => {
-            if (!op) return;
-            const spec = indIndex[op.name];
-            const params = op.parameters || {};
-            (spec?.params || []).forEach((p) => {
-                if (p.type === 'select') return;
-                const val = params[p.name] ?? p.default;
-                const num = Number(val);
-                if (val === '' || val === null || val === undefined || !isFinite(num)) {
-                    errs.push(`${prefix}: ${op.name}.${p.name} must be a valid number.`);
-                    return;
-                }
-                if (p.type === 'int' && Math.abs(num - Math.round(num)) > 1e-9) {
-                    errs.push(`${prefix}: ${op.name}.${p.name} must be a whole number.`);
-                }
-                if (p.min !== undefined && num < p.min) {
-                    errs.push(`${prefix}: ${op.name}.${p.name} must be >= ${p.min}.`);
-                }
-                if (p.max !== undefined && num > p.max) {
-                    errs.push(`${prefix}: ${op.name}.${p.name} must be <= ${p.max}.`);
-                }
-            });
-            if (op.name === 'constant' && spec?.params?.length === 0) {
-                const cNum = Number(params.value);
-                if (!isFinite(cNum) || cNum < -1000000 || cNum > 1000000) {
-                    errs.push(`${prefix}: fixed value must be between -1000000 and 1000000.`);
-                }
-            }
-            if (opIdx === 1) {
-                const [left, right] = ops;
-                const osc = left?.name === 'constant' ? right : (right?.name === 'constant' ? left : null);
-                const cst = left?.name === 'constant' ? left : (right?.name === 'constant' ? right : null);
-                const bounds = osc && boundedMap[osc.name];
-                if (bounds && cst) {
-                    const cVal = Number(cst.parameters?.value);
-                    if (isFinite(cVal) && (cVal < bounds[0] || cVal > bounds[1])) {
-                        errs.push(`${prefix}: fixed value ${cVal} is outside ${osc.name} range (${bounds[0]}..${bounds[1]}).`);
-                    }
-                }
-            }
-        });
-    });
-    return errs;
-}
+import {
+    DEFAULT_BOUNDED_OSCILLATORS,
+    addOneYear,
+    subtractOneYear,
+    getDaysDiff,
+    getTodayIso,
+    minDateStr,
+    maxDateStr,
+    validateExitSafeguard,
+    validateRuleOperands,
+    collectStrategyTimeframes,
+} from '../utils/strategyFormValidation';
 
 export default function StrategyModifyForm({
     initialStrategy,
@@ -141,11 +24,13 @@ export default function StrategyModifyForm({
     indIndex = {},
     formErrors = [],
     busy = false,
+    hideTitle = false,
     onSave,
     onCancel,
 }) {
     const [dateError, setDateError] = useState('');
     const [localErrors, setLocalErrors] = useState([]);
+    const lastInitKeyRef = useRef(null);
     const [draft, setDraft] = useState(() => {
         const base = structuredClone(initialStrategy || {});
         if (!base.entry_conditions) {
@@ -173,6 +58,9 @@ export default function StrategyModifyForm({
 
     useEffect(() => {
         if (initialStrategy && Object.keys(initialStrategy).length > 0) {
+            const nextKey = JSON.stringify(initialStrategy);
+            if (lastInitKeyRef.current === nextKey) return;
+            lastInitKeyRef.current = nextKey;
             const base = structuredClone(initialStrategy);
             if (!base.entry_conditions) {
                 base.entry_conditions = {
@@ -406,8 +294,8 @@ export default function StrategyModifyForm({
             errs.push(`ATR Length must be a whole number between ${minAtrLen} and ${maxAtrLen}.`);
         }
 
-        errs.push(...validateRuleOperands(draft.entry_conditions?.rules, 'Entry', indIndex, boundedOscillators));
-        errs.push(...validateRuleOperands(draft.exit_conditions?.rules, 'Exit', indIndex, boundedOscillators));
+        errs.push(...validateRuleOperands(draft.entry_conditions?.rules, 'Entry', indIndex, boundedOscillators, draft.entry_conditions?.timeframe, currentTf || '15min'));
+        errs.push(...validateRuleOperands(draft.exit_conditions?.rules, 'Exit', indIndex, boundedOscillators, draft.exit_conditions?.timeframe, currentTf || '15min'));
 
         if (errs.length > 0) {
             setDateError(errs.find((msg) => msg.includes('Date')) || '');
@@ -434,9 +322,11 @@ export default function StrategyModifyForm({
 
     return (
         <form className={styles.copilotCard} onSubmit={handleSubmit} noValidate>
-            <div className={styles.cardHeaderRow}>
-                <h2 className={styles.cardTitle}>Modify Strategy</h2>
-            </div>
+            {!hideTitle && (
+                <div className={styles.cardHeaderRow}>
+                    <h2 className={styles.cardTitle}>Modify Strategy</h2>
+                </div>
+            )}
 
             {/* General & Market Parameters */}
             <div className={styles.formGrid}>
@@ -464,7 +354,14 @@ export default function StrategyModifyForm({
                 </div>
 
                 <div className={styles.formField}>
-                    <label>Timeframe</label>
+                    <label>
+                        Base Timeframe
+                        {collectStrategyTimeframes(draft).length > 1 && (
+                            <small style={{ color: '#18c98b', fontWeight: 500, marginLeft: '6px' }}>
+                                (MTF: {collectStrategyTimeframes(draft).join(', ')})
+                            </small>
+                        )}
+                    </label>
                     <CustomSelect
                         value={currentTf}
                         onChange={(val) => handleFieldChange('interval', val || null)}
@@ -591,6 +488,8 @@ export default function StrategyModifyForm({
                 operators={m.operators}
                 indicatorGroups={m.indicator_groups}
                 indIndex={indIndex}
+                timeframes={m.timeframes}
+                baseTimeframe={currentTf || '15min'}
                 onChange={handleEntryChange}
             />
 
@@ -700,6 +599,8 @@ export default function StrategyModifyForm({
                 operators={m.operators}
                 indicatorGroups={m.indicator_groups}
                 indIndex={indIndex}
+                timeframes={m.timeframes}
+                baseTimeframe={currentTf || '15min'}
                 onChange={handleExitChange}
             />
 

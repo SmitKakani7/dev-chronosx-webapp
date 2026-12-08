@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import styles from '../styles/strategyStudio.module.scss';
 import { useTheme } from '@/context/ThemeContext';
 import ChartSkeletonLoader from './ChartSkeletonLoader';
+import FullscreenCandlestickModal from './FullscreenCandlestickModal';
 import {
     parseTimestamp,
     formatCategoryDate,
@@ -48,6 +49,8 @@ export default function BacktestCandlestickChart({
     const startXRef = useRef(0);
     const startRangeRef = useRef({ start: 0, end: 10000 });
     const [isPanning, setIsPanning] = useState(false);
+    const [isFullscreen, setIsFullscreen] = useState(false);
+    const [showMarkers, setShowMarkers] = useState(true);
 
     useEffect(() => {
         setMounted(true);
@@ -345,7 +348,7 @@ export default function BacktestCandlestickChart({
         return buildAnnotations({
             visibleCandles: renderedCandles,
             tradeMap: tradeCandleMap,
-            maxMarkers: null
+            maxMarkers: 500
         });
     }, [renderedCandles, tradeCandleMap]);
 
@@ -469,7 +472,7 @@ export default function BacktestCandlestickChart({
                 }
             }
         },
-        annotations: annotations,
+        annotations: showMarkers ? annotations : { xaxis: [], yaxis: [], points: [] },
         tooltip: {
             theme: isDark ? 'dark' : 'light',
             custom: function ({ seriesIndex, dataPointIndex, w }) {
@@ -485,7 +488,7 @@ export default function BacktestCandlestickChart({
                 });
             }
         }
-    }), [isDark, renderedCandles, annotations, tradeCandleMap, parsedTrips, effectiveIntervalMs, yaxisBounds, isGold, isJpy]);
+    }), [isDark, renderedCandles, annotations, showMarkers, tradeCandleMap, parsedTrips, effectiveIntervalMs, yaxisBounds, isGold, isJpy]);
 
     const series = useMemo(() => [
         {
@@ -560,6 +563,20 @@ export default function BacktestCandlestickChart({
                 <div className={styles.sizingItem}>
                     P&L: <strong>{quoteCurr}</strong>
                 </div>
+                <button
+                    type="button"
+                    className={styles.chartExpandCornerBtn}
+                    onClick={() => setIsFullscreen(true)}
+                    title="Open Fullscreen Chart"
+                    aria-label="Open Fullscreen Chart"
+                >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="15 3 21 3 21 9" />
+                        <polyline points="9 21 3 21 3 15" />
+                        <line x1="21" y1="3" x2="14" y2="10" />
+                        <line x1="3" y1="21" x2="10" y2="14" />
+                    </svg>
+                </button>
             </div>
 
             {/* Candlestick Chart Header */}
@@ -596,6 +613,36 @@ export default function BacktestCandlestickChart({
                     />
                 )}
             </div>
+            <FullscreenCandlestickModal
+                isOpen={isFullscreen}
+                onClose={() => setIsFullscreen(false)}
+                symbol={symbol}
+                interval={interval}
+                quantity={quantity}
+                positionUnits={positionUnits}
+                unitLabel={unitLabel}
+                leverage={leverage}
+                tpPts={tpPts}
+                tpPips={tpPips}
+                slPts={slPts}
+                slPips={slPips}
+                quoteCurr={quoteCurr}
+                candleData={candleData}
+                renderedCandles={renderedCandles}
+                range={range}
+                onRangeChange={updateRangeSmooth}
+                annotations={annotations}
+                yaxisBounds={yaxisBounds}
+                isDark={isDark}
+                isGold={isGold}
+                isJpy={isJpy}
+                parsedTrips={parsedTrips}
+                tradeCandleMap={tradeCandleMap}
+                effectiveIntervalMs={effectiveIntervalMs}
+                showMarkers={showMarkers}
+                onToggleMarkers={() => setShowMarkers((prev) => !prev)}
+                theme={theme}
+            />
         </div>
     );
 }
