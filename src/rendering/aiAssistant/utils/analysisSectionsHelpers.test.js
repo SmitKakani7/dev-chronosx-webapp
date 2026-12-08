@@ -37,6 +37,7 @@ const validSections = [
         kind: 'heading',
         title: 'Participation',
         summary: 'Buying participation has eased into the retest.',
+        summary_markdown: '**Buying participation** has eased into the retest.',
     },
 ];
 
@@ -54,6 +55,7 @@ assert.strictEqual(segments[1].title, 'Price action');
 assert.ok(segments[1].markdown.includes('Multiple tests of that level'));
 assert.strictEqual(segments[2].type, 'section');
 assert.strictEqual(segments[2].title, 'Participation');
+assert.strictEqual(segments[2].summaryMarkdown, '**Buying participation** has eased into the retest.');
 assert.ok(segments[2].markdown.includes('[1]: https://example.com/source'));
 assert.strictEqual(segments[3].type, 'markdown');
 assert.ok(segments[3].content.includes('Closing note after sections.'));

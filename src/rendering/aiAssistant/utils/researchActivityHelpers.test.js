@@ -64,10 +64,10 @@ assert.strictEqual(partial.sourcesReadDisplayedCount, 3);
 assert.strictEqual(partial.verifiedSourceCount, 1);
 assert.strictEqual(partial.progressPct, 55);
 
-// 7. activity_source mapping, research_context, active_sources, sources_found, recent_activity
+// 7. research_context, active_sources, sources_found, recent_activity (without provider badges)
 const rich = normalizeResearchProgress({
     sub_stage: 'streaming_answer',
-    activity_label: 'Gemini is writing your answer…',
+    activity_label: 'Writing your answer…',
     activity_source: 'gemini',
     research_context: {
         instruments: ['USD/CAD'],
@@ -81,9 +81,10 @@ const rich = normalizeResearchProgress({
         id: `step_${i}`,
         activity_label: `Step ${i}`,
         activity_source: i % 2 === 0 ? 'mt5' : 'backend',
+        sources: i === 14 ? ['https://www.ecb.europa.eu/stats'] : [],
     })),
 });
-assert.strictEqual(rich.activitySourceLabel, 'Gemini');
+assert.strictEqual(rich.activitySourceLabel, undefined);
 assert.deepStrictEqual(rich.researchContext.instruments, ['USD/CAD']);
 assert.deepStrictEqual(rich.researchContext.timeframes, ['D1', 'H1']);
 assert.strictEqual(rich.researchContext.analysisPeriod, 'short term');
@@ -91,7 +92,7 @@ assert.strictEqual(rich.activeSourceCount, 1);
 assert.strictEqual(rich.sourcesFoundCount, 1);
 assert.strictEqual(rich.recentActivity.length, 12);
 assert.strictEqual(rich.recentActivity[0].label, 'Step 3');
-assert.strictEqual(rich.recentActivity[0].sourceLabel, null); // backend omitted
-assert.strictEqual(rich.recentActivity[1].sourceLabel, 'MT5');
+assert.strictEqual(rich.recentActivity[0].sourceLabel, undefined);
+assert.strictEqual(rich.recentActivity[11].sourceGroups[0].domain, 'ecb.europa.eu');
 
 console.log('All Deep Research frontend helper & payload tests passed!');

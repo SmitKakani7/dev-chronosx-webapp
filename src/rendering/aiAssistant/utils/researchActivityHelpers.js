@@ -31,12 +31,6 @@ const STAGE_LABEL_MAP = {
     completed: 'Answer ready',
 };
 
-const ACTIVITY_SOURCE_MAP = {
-    gemini: 'Gemini',
-    mt5: 'MT5',
-    parallel: 'Parallel AI',
-};
-
 /**
  * Validate that a URL uses http: or https: protocol.
  * @param {string} rawUrl
@@ -67,17 +61,6 @@ export function extractDomainLabel(url) {
     } catch {
         return '';
     }
-}
-
-/**
- * Map progress.activity_source to a user-facing badge label, omitting backend/unknown values.
- * @param {string|null|undefined} source
- * @returns {string|null}
- */
-export function resolveActivitySourceLabel(source) {
-    if (typeof source !== 'string' || !source.trim()) return null;
-    const key = source.trim().toLowerCase();
-    return ACTIVITY_SOURCE_MAP[key] || null;
 }
 
 /**
@@ -192,16 +175,18 @@ function normalizeRecentActivity(items) {
         .map((entry, idx) => {
             if (typeof entry === 'string') {
                 const text = entry.trim();
-                return text ? { id: `ra_${idx}`, label: text, sourceLabel: null } : null;
+                return text ? { id: `ra_${idx}`, label: text, sourceGroups: [] } : null;
             }
             if (entry && typeof entry === 'object') {
                 const text = String(entry.activity_label || entry.label || entry.message || '').trim();
                 if (!text) return null;
+                const rawLinks = entry.sources || entry.active_sources || entry.links || entry.urls || [];
+                const grouped = dedupeAndGroupSources(rawLinks);
                 return {
                     id: entry.id || `ra_${idx}`,
                     label: text,
-                    sourceLabel: resolveActivitySourceLabel(entry.activity_source),
                     subStage: typeof entry.sub_stage === 'string' ? entry.sub_stage : null,
+                    sourceGroups: grouped.groups,
                 };
             }
             return null;
@@ -221,7 +206,6 @@ export function normalizeResearchProgress(progress) {
             subStage: null,
             activityLabel: 'Starting research…',
             stageLabel: 'Starting research…',
-            activitySourceLabel: null,
             researchContext: null,
             recentActivity: [],
             activeSourceGroups: [],
@@ -246,7 +230,6 @@ export function normalizeResearchProgress(progress) {
         : null;
     const stageLabel = resolveStageLabel(subStage, rawActivityLabel);
     const activityLabel = rawActivityLabel || stageLabel;
-    const activitySourceLabel = resolveActivitySourceLabel(progress.activity_source);
     const researchContext = normalizeResearchContext(progress.research_context);
     const recentActivity = normalizeRecentActivity(progress.recent_activity);
 
@@ -271,7 +254,6 @@ export function normalizeResearchProgress(progress) {
         subStage,
         activityLabel,
         stageLabel,
-        activitySourceLabel,
         researchContext,
         recentActivity,
         activeSourceGroups: active.groups,

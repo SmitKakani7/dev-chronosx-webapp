@@ -623,7 +623,6 @@ export function useCreateAiAssistantStore() {
         let responseFormat = undefined;
         if (currentMode === 'deep') responseFormat = 'deep_analysis';
         else if (currentMode === 'short') responseFormat = 'short';
-        else if (activeAttachment) responseFormat = 'deep_analysis';
 
         const queueItem = {
             msgId,

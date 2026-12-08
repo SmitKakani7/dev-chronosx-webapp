@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import styles from '../aiAssistant.module.scss';
 
 const HORIZON_CHIPS = [
@@ -42,6 +42,15 @@ export default function ClarificationChipsView({
 }) {
     const [selectedItems, setSelectedItems] = useState([]);
     const [multiToggleOn, setMultiToggleOn] = useState(false);
+    const [customTfOpen, setCustomTfOpen] = useState(false);
+    const [customTfValue, setCustomTfValue] = useState('');
+
+    useEffect(() => {
+        setSelectedItems([]);
+        setMultiToggleOn(false);
+        setCustomTfOpen(false);
+        setCustomTfValue('');
+    }, [msg?.id, msg?.time, msg?.content]);
 
     if (!msg) return null;
 
@@ -134,26 +143,51 @@ export default function ClarificationChipsView({
         return opt.value || opt.label;
     };
 
+    const expandPresetTokens = (token) => {
+        const raw = String(token || '').trim();
+        if (!raw) return [];
+        if (/,|\band\b/i.test(raw)) {
+            return raw
+                .split(/,|\band\b/i)
+                .map((part) => part.trim())
+                .filter(Boolean);
+        }
+        return [raw];
+    };
+
     const toggleMultiItem = (opt) => {
         if (disabled) return;
         const token = getSubmissionToken(opt);
+        const tokens = expandPresetTokens(token);
         setSelectedItems((prev) => {
-            if (prev.includes(token)) return prev.filter((item) => item !== token);
-            if (prev.length >= maxSelections) return [...prev.slice(1), token];
-            return [...prev, token];
+            if (tokens.length === 1 && prev.includes(tokens[0])) {
+                return prev.filter((item) => item !== tokens[0]);
+            }
+            const merged = [...prev];
+            for (const tkn of tokens) {
+                if (!merged.includes(tkn)) {
+                    merged.push(tkn);
+                }
+            }
+            return merged.slice(-maxSelections);
         });
     };
 
     const submitSingleOption = (opt) => {
         if (disabled) return;
+        if (opt.action === 'open_custom_timeframe_selector') {
+            setCustomTfOpen((prev) => !prev);
+            return;
+        }
         if (opt.pair && (opt.action === 'switch_pair' || missingSlots.includes('instrument') || qType === 'pair_mismatch_clarification')) {
             const msgToSend = opt.action === 'switch_pair' ? (opt.value || 'done') : (opt.value || opt.pair);
             onSwitchPair && onSwitchPair(opt.pair, msgToSend);
             return;
         }
-        const msgToSend = getSubmissionToken(opt);
+        const isEnableMtf = opt.action === 'enable_mtf' || opt.is_mtf;
+        const msgToSend = isEnableMtf ? (opt.value || 'Multiple timeframes') : getSubmissionToken(opt);
         const extra = { action: opt.action || null };
-        if (opt.is_mtf || opt.action === 'enable_mtf') {
+        if (isEnableMtf) {
             extra.is_mtf = true;
         } else if (opt.timeframe) {
             extra.timeframe = opt.timeframe;
@@ -162,12 +196,24 @@ export default function ClarificationChipsView({
         onSendChipText && onSendChipText(msgToSend, extra);
     };
 
+    const submitCustomTimeframe = (e) => {
+        if (e) e.preventDefault();
+        const trimmed = customTfValue.trim();
+        if (disabled || !trimmed) return;
+        setCustomTfOpen(false);
+        setCustomTfValue('');
+        onSendChipText && onSendChipText(trimmed, {
+            timeframe: trimmed,
+            action: 'open_custom_timeframe_selector',
+        });
+    };
+
     const submitMultiSelection = () => {
         if (disabled || selectedItems.length < minSelections) return;
         const joined = formatJoinedValues(selectedItems);
         setSelectedItems([]);
         setMultiToggleOn(false);
-        onSendChipText && onSendChipText(joined);
+        onSendChipText && onSendChipText(joined, { is_mtf: true });
     };
 
     return (
@@ -208,7 +254,7 @@ export default function ClarificationChipsView({
                             type="button"
                             disabled={disabled}
                             onClick={() => {
-                                if (isMultiActive && !isMtfBadge) {
+                                if (isMultiActive && !isMtfBadge && opt.action !== 'open_custom_timeframe_selector' && !/,|\band\b/i.test(token)) {
                                     toggleMultiItem(opt);
                                 } else {
                                     submitSingleOption(opt);
@@ -229,6 +275,46 @@ export default function ClarificationChipsView({
                     );
                 })}
             </div>
+
+            {customTfOpen && (
+                <form className={styles.clarificationChipsRow} style={{ marginTop: 8 }} onSubmit={submitCustomTimeframe}>
+                    <input
+                        type="text"
+                        value={customTfValue}
+                        onChange={(e) => setCustomTfValue(e.target.value)}
+                        placeholder="Enter interval (e.g. 20m, H2)"
+                        aria-label="Custom timeframe"
+                        disabled={disabled}
+                        style={{
+                            padding: '5px 10px',
+                            borderRadius: 7,
+                            border: '1px solid rgba(148, 163, 184, 0.35)',
+                            background: 'rgba(15, 23, 42, 0.65)',
+                            color: '#F1F5F9',
+                            fontSize: 12,
+                            minWidth: 150,
+                        }}
+                    />
+                    <button
+                        type="submit"
+                        disabled={disabled || !customTfValue.trim()}
+                        className={styles.clarificationSendBtn}
+                    >
+                        Apply
+                    </button>
+                    <button
+                        type="button"
+                        disabled={disabled}
+                        onClick={() => {
+                            setCustomTfOpen(false);
+                            setCustomTfValue('');
+                        }}
+                        className={styles.clarificationMoreBtn}
+                    >
+                        Cancel
+                    </button>
+                </form>
+            )}
 
             {isMultiActive && selectedItems.length > 0 && (
                 <div className={styles.clarificationChipsRow} style={{ marginTop: 8 }}>

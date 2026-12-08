@@ -111,11 +111,6 @@ export default function ResearchActivityPanel({
                         >
                             {statusBadgeText}
                         </span>
-                        {normalized.activitySourceLabel && isRunning && (
-                            <span className={styles.researchSourceBadge}>
-                                {normalized.activitySourceLabel}
-                            </span>
-                        )}
                     </span>
                     <svg
                         width="14"
@@ -263,10 +258,10 @@ export default function ResearchActivityPanel({
                             <ul className={styles.researchRecentList}>
                                 {normalized.recentActivity.map((item) => (
                                     <li key={item.id} className={styles.researchRecentItem}>
-                                        {item.sourceLabel && (
-                                            <span className={styles.researchRecentSource}>{item.sourceLabel}</span>
-                                        )}
                                         <span>{item.label}</span>
+                                        {item.sourceGroups?.length > 0 && (
+                                            <SourceLinksList groups={item.sourceGroups} />
+                                        )}
                                     </li>
                                 ))}
                             </ul>

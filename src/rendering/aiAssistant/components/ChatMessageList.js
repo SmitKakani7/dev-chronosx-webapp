@@ -266,9 +266,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                     }
 
                                     const isVisionAnalysis = Boolean(
-                                        msg.response_format === 'vision_analysis' ||
-                                        msg.chat_type === 'With_Image' ||
-                                        (sections && typeof sections === 'object' && (
+                                        sections && typeof sections === 'object' && (
                                             sections.overall_trend ||
                                             sections.market_structure ||
                                             sections.support_and_resistance ||
@@ -281,7 +279,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                             sections.chart_patterns ||
                                             sections.chart_sections ||
                                             (sections.is_valid_chart !== undefined && sections.overall_summary)
-                                        ))
+                                        )
                                     );
 
                                     const baseDisplayContent = contentText || (typeof msg.content === 'string' && msg.content.trim().startsWith('{') ? formatTechnicalProse(msg.content, msg.detected_pair || selectedPair) : (msg.content || msg.fullReport || ''));
@@ -369,6 +367,12 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
                                     // PDF Report download is removed from chat as requested
                                     const hasPdfReport = false;
+                                    const hasMarkdownPlatformNotice = Boolean(
+                                        finalRenderableContent &&
+                                        /^>\s*\*{0,2}(?:Risk Notice|Disclaimer|Platform Notice)/im.test(finalRenderableContent)
+                                    );
+                                    const showDisclaimerHeader = Boolean(disclaimerHeader && !hasMarkdownPlatformNotice);
+                                    const showDisclaimerFooter = Boolean(disclaimerFooter && !hasMarkdownPlatformNotice);
 
                                     return (
                                         <div dir={isCurrentRTL ? 'rtl' : undefined} style={isCurrentRTL ? { textAlign: 'right' } : undefined}>
@@ -434,14 +438,14 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                             {/* Collapsible Thinking / Thought Duration Drawer (omitted for background research turns) */}
                                             {!msg.researchActivity && <ThinkingDrawer msg={msg} />}
 
-                                            {/* 1. Disclaimer Banner & Tap Prompt Box if present on message */}
-                                            {(disclaimerHeader || tapPrompt) && (
+                                            {/* 1. Disclaimer Banner & Tap Prompt Box if present on message (skip duplicate if Markdown already has notice) */}
+                                            {(showDisclaimerHeader || tapPrompt) && (
                                                 <div className={styles.visionWarningCard} style={{ marginBottom: 12 }}>
                                                     <span className={styles.visionWarningIcon}>
                                                         <WarningIcon size={16} />
                                                     </span>
                                                     <div className={styles.chatMarkdown} style={{ width: '100%' }}>
-                                                        {disclaimerHeader && (
+                                                        {showDisclaimerHeader && (
                                                             <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
                                                                 {(() => {
                                                                     let cleanH = stripEmojis(disclaimerHeader || '').replace(/^[>\s]+/, '').trim();
@@ -455,7 +459,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                         {tapPrompt && (
                                                             <div
                                                                 className={styles.tapPromptCallout}
-                                                                style={disclaimerHeader ? { marginTop: 8, paddingTop: 8 } : undefined}
+                                                                style={showDisclaimerHeader ? { marginTop: 8, paddingTop: 8 } : undefined}
                                                             >
                                                                 <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
                                                                     {tapPrompt}
@@ -648,8 +652,8 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
 
 
-                                            {/* 13. Disclaimer Footer */}
-                                            {disclaimerFooter && (
+                                            {/* 13. Disclaimer Footer (skip duplicate if Markdown already has platform notice) */}
+                                            {showDisclaimerFooter && (
                                                 <div className={styles.visionOverviewCard} style={{ marginTop: 12, fontSize: '11.5px', fontStyle: 'italic' }}>
                                                     <div className={styles.chatMarkdown}>
                                                         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
@@ -685,7 +689,17 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </div>
                                             )}
 
-                                            {/* 16. Universal CTA Panel / Follow-Up Questions */}
+                                            {/* 16. Technical Analysis Speedometer Gauges & Market Panel (below report & controls, above follow-ups) */}
+                                            {!msg.isStreaming && msg.technical_ui && (
+                                                <TechnicalAnalysisPanel
+                                                    technicalUi={msg.technical_ui}
+                                                    isStreaming={false}
+                                                    instrument={msg.detected_pair || msg.pair || selectedPair || ''}
+                                                    timeframe={msg.timeframe || selectedTimeframe || '15m'}
+                                                />
+                                            )}
+
+                                            {/* 17. Universal CTA Panel / Follow-Up Questions (sibling action row after meters) */}
                                             {(() => {
                                                 const ctaButtons = resolveCtaButtons(msg);
                                                 const isClarificationTurn = Boolean(
@@ -728,16 +742,6 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
                                                 return null;
                                             })()}
-
-                                            {/* 17. Technical Analysis Speedometer Gauges & Market Panel (very bottom after completed answer & actions) */}
-                                            {!msg.isStreaming && msg.technical_ui && (
-                                                <TechnicalAnalysisPanel
-                                                    technicalUi={msg.technical_ui}
-                                                    isStreaming={false}
-                                                    instrument={msg.detected_pair || msg.pair || selectedPair || ''}
-                                                    timeframe={msg.timeframe || selectedTimeframe || '15m'}
-                                                />
-                                            )}
                                         </div>
                                     );
                                 })()}

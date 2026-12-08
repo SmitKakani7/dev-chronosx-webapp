@@ -138,5 +138,7 @@ export function buildChatRequestPayload(params) {
         ...(background ? { background: true, stream: false } : {}),
         ...(shouldSendTimeframe ? { timeframe: normalizeDrTimeframe(timeframe) } : {}),
         ...horizonFields,
+        ...(imageBase64 ? { image_base64: imageBase64 } : {}),
+        ...(imageUrl ? { image_url: imageUrl } : {}),
     };
 }

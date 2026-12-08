@@ -12,6 +12,7 @@ import styles from '../aiAssistant.module.scss';
 export default function CollapsibleAnalysisSection({
     title,
     summary,
+    summaryMarkdown,
     markdown,
     visualData,
     defaultSymbol,
@@ -22,6 +23,7 @@ export default function CollapsibleAnalysisSection({
 
     const viewLabel = t ? t('aiAssistant.viewDetails', 'View details') : 'View details';
     const hideLabel = t ? t('aiAssistant.hideDetails', 'Hide details') : 'Hide details';
+    const previewMarkdown = summaryMarkdown || summary || '';
 
     return (
         <div className={styles.analysisSectionDisclosure}>
@@ -30,7 +32,14 @@ export default function CollapsibleAnalysisSection({
                     <div className={styles.analysisSectionPreviewHeader}>
                         <span className={styles.analysisSectionTitle}>{title}</span>
                     </div>
-                    <p className={styles.analysisSectionSummary}>{summary}</p>
+                    <div className={`${styles.analysisSectionSummary} ${styles.chatMarkdown}`}>
+                        <RenderMarkdownWithWidgets
+                            content={previewMarkdown}
+                            visualData={visualData}
+                            defaultSymbol={defaultSymbol}
+                            isStreaming={false}
+                        />
+                    </div>
                     <button
                         type="button"
                         className={styles.analysisSectionToggleBtn}
@@ -124,6 +133,7 @@ export function AssistantAnswerMarkdown({
                     key={`${msgKey}_${seg.key}`}
                     title={seg.title}
                     summary={seg.summary}
+                    summaryMarkdown={seg.summaryMarkdown}
                     markdown={seg.markdown}
                     visualData={visualData}
                     defaultSymbol={defaultSymbol}

@@ -8,15 +8,18 @@ export const parseAssistantResponse = (raw) => {
         envelope = envelope[envelope.length - 1];
     }
 
-    // Check if envelope has chats array (With_Image / structured response format)
+    // Prefer standard response object first; use legacy data.chats[].response only as fallback
+    const standardPayload = envelope?.response ?? envelope?.message ?? envelope?.answer ?? null;
     let chatItem = null;
-    if (envelope && Array.isArray(envelope.chats) && envelope.chats.length > 0) {
-        chatItem = envelope.chats[envelope.chats.length - 1]; // latest chat item
-    } else if (raw && Array.isArray(raw.chats) && raw.chats.length > 0) {
-        chatItem = raw.chats[raw.chats.length - 1];
+    if (!standardPayload) {
+        if (envelope && Array.isArray(envelope.chats) && envelope.chats.length > 0) {
+            chatItem = envelope.chats[envelope.chats.length - 1];
+        } else if (raw && Array.isArray(raw.chats) && raw.chats.length > 0) {
+            chatItem = raw.chats[raw.chats.length - 1];
+        }
     }
 
-    let payload = chatItem ? (chatItem.response || chatItem) : (envelope?.response ?? envelope?.message ?? envelope?.answer ?? envelope);
+    let payload = standardPayload ?? (chatItem ? (chatItem.response || chatItem) : envelope);
     const imageUrl = chatItem?.image_url || envelope?.image_url || null;
     const chatType = chatItem?.chat_type || envelope?.chat_type || null;
 
@@ -169,10 +172,6 @@ export const parseAssistantResponse = (raw) => {
             risk_reward_ratio: chart_sections.risk_reward || "1:2.0",
             rationale: chart_sections.rationale || chart_sections.overall_summary || ""
         };
-    }
-
-    if (chatType === 'With_Image' && !response_format) {
-        response_format = 'vision_analysis';
     }
 
     if (fullReport && !response_format) {

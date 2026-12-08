@@ -109,7 +109,9 @@ export default function ResponseMetadataBadges({
                     <span className={styles.drBadgeText}>
                         Deep Research • {deepResearchType ? deepResearchType.toUpperCase() : 'TECHNICAL'}
                         {instrument ? ` • ${instrument}` : ''}
-                        {timeframe ? ` • ${timeframe}` : (analysisPeriod ? ` • ${analysisPeriod.replace('_', ' ').toUpperCase()}` : '')}
+                        {Array.isArray(analyzedTimeframes) && analyzedTimeframes.length > 0
+                            ? ` • ${analyzedTimeframes.join(', ')}`
+                            : (timeframe ? ` • ${timeframe}` : (analysisPeriod ? ` • ${analysisPeriod.replace('_', ' ').toUpperCase()}` : ''))}
                     </span>
                 </div>
             )}

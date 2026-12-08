@@ -168,8 +168,12 @@ export async function executeChatTurn({
     const isDeepResearchBackground = activeMode === CHAT_MODES.DEEP_RESEARCH;
 
     let imageBase64 = null;
-    if (activeMode === CHAT_MODES.NORMAL && item.activeAttachment?.url && item.activeAttachment.url.startsWith('data:image/')) {
-        imageBase64 = item.activeAttachment.url;
+    let imageUrl = null;
+    const attachmentUrl = item.activeAttachment?.url || '';
+    if (typeof attachmentUrl === 'string' && attachmentUrl.startsWith('data:image/')) {
+        imageBase64 = attachmentUrl;
+    } else if (typeof attachmentUrl === 'string' && /^https?:\/\//i.test(attachmentUrl)) {
+        imageUrl = attachmentUrl;
     }
 
     let payloadMessage = (item.userMsgText || '').trim();
@@ -190,6 +194,7 @@ export async function executeChatTurn({
         analysisPeriod: activeTerm,
         analysisPeriods: item.analysisPeriods || null,
         imageBase64,
+        imageUrl,
         responseFormat: item.responseFormat || null,
         isDeepAnalysis: item.isDeepAnalysis || false,
         thinkMode: activeThinkMode,

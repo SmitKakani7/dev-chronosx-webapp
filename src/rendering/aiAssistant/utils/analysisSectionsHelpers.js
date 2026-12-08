@@ -56,7 +56,10 @@ export function validateAnalysisSections(text, sections) {
 
         const title = typeof sec.title === 'string' ? sec.title.trim() : '';
         const summary = typeof sec.summary === 'string' ? sec.summary.trim() : '';
-        if (!title || !summary) return null;
+        const summaryMarkdown = typeof sec.summary_markdown === 'string' && sec.summary_markdown.trim()
+            ? sec.summary_markdown.trim()
+            : summary;
+        if (!title || !summaryMarkdown) return null;
 
         const startLine = sec.start_line;
         const endLine = sec.end_line;
@@ -73,7 +76,8 @@ export function validateAnalysisSections(text, sections) {
             end_line: endLine,
             kind,
             title,
-            summary,
+            summary: summary || summaryMarkdown,
+            summary_markdown: summaryMarkdown,
             rawSlice: sliceText,
         });
         prevEndLine = endLine;
@@ -123,6 +127,7 @@ export function buildAnalysisSegments(text, sections) {
             kind: sec.kind,
             title: sec.title,
             summary: sec.summary,
+            summaryMarkdown: sec.summary_markdown,
             markdown: sectionContent,
         });
 
