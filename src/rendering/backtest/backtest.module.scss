@@ -68,6 +68,13 @@
   flex-direction: column;
   overflow-y: auto;
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+
+  @media (max-width: 768px) {
+    overflow-x: hidden;
+    touch-action: pan-y;
+  }
 }
 
 /* ── Contextual Top Navigation & Strategy Header Bar ── */
