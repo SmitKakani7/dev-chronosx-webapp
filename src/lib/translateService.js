@@ -19,6 +19,9 @@ const GOOGLE_LANG_MAP = {
     vi: 'vi',
     id: 'id',
     fil: 'tl',
+    th: 'th',
+    ms: 'ms',
+    km: 'km',
 };
 
 /**

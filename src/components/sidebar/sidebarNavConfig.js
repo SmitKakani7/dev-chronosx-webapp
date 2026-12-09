@@ -89,7 +89,7 @@ export const getNavSections = (t) => [
   }
 ];
 
-export const SUPPORTED_LOCALES = ['en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil', 'arabic', 'spanish', 'russian', 'chinese', 'vietnamese', 'indonesian', 'filipino', 'darija'];
+export const SUPPORTED_LOCALES = ['en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil', 'th', 'ms', 'km', 'arabic', 'spanish', 'russian', 'chinese', 'vietnamese', 'indonesian', 'filipino', 'thai', 'malay', 'khmer', 'darija'];
 
 export function stripLocalePrefix(path) {
   if (!path) return '/';

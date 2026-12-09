@@ -390,7 +390,7 @@ export default function Header() {
         if (!pathname) return false;
         // Strip locale prefix for comparison
         const pathParts = pathname.split('/').filter(Boolean);
-        const locales = ['en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil', 'arabic', 'spanish', 'russian', 'chinese', 'vietnamese', 'indonesian', 'filipino', 'darija'];
+        const locales = ['en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil', 'th', 'ms', 'km', 'arabic', 'spanish', 'russian', 'chinese', 'vietnamese', 'indonesian', 'filipino', 'thai', 'malay', 'khmer', 'darija'];
         const strippedPath = pathParts.length > 0 && locales.includes(pathParts[0].toLowerCase())
             ? '/' + pathParts.slice(1).join('/')
             : pathname;

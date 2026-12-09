@@ -199,6 +199,9 @@ export default async function RootLayout({ children }) {
                   vi: 'vi', vietnamese: 'vi',
                   id: 'id', indonesian: 'id',
                   fil: 'fil', filipino: 'fil', tagalog: 'fil', ph: 'fil',
+                  th: 'th', thai: 'th',
+                  ms: 'ms', malay: 'ms', melayu: 'ms',
+                  km: 'km', khmer: 'km', cambodian: 'km',
                   en: 'en', english: 'en'
                 };
                 var matched = aliases[queryMatch] || aliases[pathSeg];

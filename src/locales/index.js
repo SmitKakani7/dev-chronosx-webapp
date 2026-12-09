@@ -7,6 +7,9 @@ import zh from './zh.json';
 import vi from './vi.json';
 import id from './id.json';
 import fil from './fil.json';
+import th from './th.json';
+import ms from './ms.json';
+import km from './km.json';
 
 /**
  * In-memory cache for all supported language dictionaries.
@@ -22,10 +25,13 @@ export const translations = {
   vi,
   id,
   fil,
+  th,
+  ms,
+  km,
 };
 
 /** All supported locale codes */
-export const SUPPORTED_LOCALES = ['en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil'];
+export const SUPPORTED_LOCALES = ['en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil', 'th', 'ms', 'km'];
 
 /** RTL locale codes */
 export const RTL_LOCALES = ['ar', 'ary'];
@@ -56,6 +62,14 @@ export const LANGUAGE_ALIASES = {
   filipino: 'fil',
   tagalog: 'fil',
   ph: 'fil',
+  th: 'th',
+  thai: 'th',
+  ms: 'ms',
+  malay: 'ms',
+  melayu: 'ms',
+  km: 'km',
+  khmer: 'km',
+  cambodian: 'km',
 };
 
 /**
@@ -85,6 +99,9 @@ const localeLoaders = {
   vi: () => import('./vi.json'),
   id: () => import('./id.json'),
   fil: () => import('./fil.json'),
+  th: () => import('./th.json'),
+  ms: () => import('./ms.json'),
+  km: () => import('./km.json'),
 };
 
 export async function loadLocaleData(lang) {

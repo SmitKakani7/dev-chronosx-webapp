@@ -137,7 +137,7 @@ export default function TradeSnapResultsPanel({
                                 className={styles.analysesListContainer}
                             >
                                 {allAnalyses.map((analysis, analysisIndex) => {
-                                    const dateLocale = activeLang === 'zh' ? 'zh-CN' : activeLang === 'ru' ? 'ru-RU' : activeLang === 'es' ? 'es-ES' : activeLang === 'ar' || activeLang === 'ary' ? 'ar-EG' : activeLang === 'vi' ? 'vi-VN' : activeLang === 'id' ? 'id-ID' : activeLang === 'fil' ? 'fil-PH' : 'en-US';
+                                    const dateLocale = activeLang === 'zh' ? 'zh-CN' : activeLang === 'ru' ? 'ru-RU' : activeLang === 'es' ? 'es-ES' : activeLang === 'ar' || activeLang === 'ary' ? 'ar-EG' : activeLang === 'vi' ? 'vi-VN' : activeLang === 'id' ? 'id-ID' : activeLang === 'fil' ? 'fil-PH' : activeLang === 'th' ? 'th-TH' : activeLang === 'ms' ? 'ms-MY' : activeLang === 'km' ? 'km-KH' : 'en-US';
                                     const formatted = new Date(analysis.timestamp).toLocaleString(dateLocale, {
                                         year: 'numeric',
                                         month: 'short',

@@ -54,9 +54,9 @@ function getActiveLocalePrefix() {
         const segments = window.location.pathname.split('/').filter(Boolean);
         const first = segments[0]?.toLowerCase();
         const known = [
-            'en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil',
+            'en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil', 'th', 'ms', 'km',
             'arabic', 'spanish', 'russian', 'chinese', 'vietnamese',
-            'indonesian', 'filipino', 'darija', 'english'
+            'indonesian', 'filipino', 'thai', 'malay', 'khmer', 'darija', 'english'
         ];
         if (first && known.includes(first)) {
             return `/${first}`;
