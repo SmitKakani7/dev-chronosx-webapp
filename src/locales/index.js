@@ -144,8 +144,8 @@ function resolveKey(dict, key) {
  */
 function interpolate(template, variables) {
   if (!template || typeof template !== 'string' || !variables) return template;
-  return template.replace(/\{\{(\w+)\}\}/g, (match, varName) => {
-    return variables[varName] !== undefined ? String(variables[varName]) : match;
+  return template.replace(/\{\{\s*(\w+)\s*\}\}/g, (match, varName) => {
+    return variables[varName] !== undefined && variables[varName] !== null ? String(variables[varName]) : match;
   });
 }
 
@@ -159,7 +159,18 @@ function interpolate(template, variables) {
  * @returns {string}
  */
 export const getTranslation = (lang, key, fallback = '', variables = null) => {
-  if (!key) return fallback;
+  let resolvedFallback = fallback;
+  let resolvedVars = variables;
+  if (fallback && typeof fallback === 'object' && !Array.isArray(fallback)) {
+    resolvedVars = fallback;
+    resolvedFallback = '';
+  }
+
+  if (!key) {
+    return resolvedVars && typeof resolvedFallback === 'string'
+      ? interpolate(resolvedFallback, resolvedVars)
+      : resolvedFallback;
+  }
 
   // 1. Try the selected language if loaded
   const currentDict = translations[lang];
@@ -172,12 +183,12 @@ export const getTranslation = (lang, key, fallback = '', variables = null) => {
 
   // 3. Final fallback
   if (result === undefined || result === null || result === '') {
-    return fallback || key;
+    result = resolvedFallback || key;
   }
 
   // 4. Apply interpolation if variables provided
-  if (variables && typeof result === 'string') {
-    return interpolate(result, variables);
+  if (resolvedVars && typeof result === 'string') {
+    return interpolate(result, resolvedVars);
   }
 
   return result;
