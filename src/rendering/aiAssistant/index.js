@@ -85,8 +85,6 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         hasUserPickedTimeframe,
         thinkMode,
         setThinkMode,
-        toggleResearchActivityExpanded,
-        hideResearchActivity,
     } = useAiAssistantStore();
 
     const handleSendChatMessage = (...args) => {
@@ -710,8 +708,6 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             handleFollowUpClick={handleFollowUpClick}
                             handleSwitchPairAndResume={handleSwitchPairAndResume}
                             handleRetryMessage={handleRetryMessage}
-                            onToggleResearchActivity={toggleResearchActivityExpanded}
-                            onHideResearchActivity={hideResearchActivity}
                             showChart={showChart}
                             inputBar={chatInputBarElement}
                         />

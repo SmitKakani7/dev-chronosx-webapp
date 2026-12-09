@@ -10,9 +10,8 @@ import { ALL_PAIRS, normalizeSymbol } from '@/rendering/aiAssistant/TradingViewC
 import { parseAssistantResponse, buildAssistantMessage, parseHistoryAnswer } from '@/rendering/aiAssistant/utils/chatResponseParser';
 import { categorizeChatError } from '@/components/interactiveError';
 import { CHAT_MODES, DEEP_RESEARCH_ENGINES } from '@/rendering/aiAssistant/types/chatContracts';
-import { fetchAnalysisOptions, getCachedAnalysisOptions } from '@/rendering/aiAssistant/services/analysisOptionsService';
+import { getCachedAnalysisOptions } from '@/rendering/aiAssistant/services/analysisOptionsService';
 import { executeChatTurn } from '@/rendering/aiAssistant/services/chatExecutionService';
-import { useDeepResearchPolling } from '@/rendering/aiAssistant/hooks/useDeepResearchPolling';
 import {
     extractChatId,
     isLastMessageClarification,
@@ -126,8 +125,6 @@ export function useCreateAiAssistantStore() {
         setThinkMode(next);
     }, []);
 
-    useEffect(() => { fetchAnalysisOptions().then((opts) => { if (opts) setAnalysisOptions(opts); }); }, []);
-
     const toggleAnalysisMode = useCallback((mode) => {
         setActiveAnalysisModes((prev) => {
             const arr = Array.isArray(prev) ? prev : (prev ? [prev] : []);
@@ -208,11 +205,6 @@ export function useCreateAiAssistantStore() {
             fetchChatHistory(userId);
         }
     }, [userId, fetchChatHistory]);
-
-    const { startDeepResearchJob, toggleResearchActivityExpanded, hideResearchActivity } = useDeepResearchPolling({
-        userId, currentConversationIdRef, setCurrentConversationId, setChatMessages,
-        fetchChatHistory, refreshCreditsFromServer, setHighlightPairSelector,
-    });
 
     const handleCreateNew = useCallback(() => {
         activeRequestIdRef.current = null;
@@ -492,7 +484,6 @@ export function useCreateAiAssistantStore() {
                 fetchChatHistory,
                 refreshCreditsFromServer,
                 setHighlightPairSelector,
-                startDeepResearchJob,
             });
         } catch (err) {
             const isRequestStale = !activeRequestIdRef.current || activeRequestIdRef.current !== requestId;
@@ -802,7 +793,5 @@ export function useCreateAiAssistantStore() {
         hasUserPickedTimeframe,
         thinkMode,
         setThinkMode: setThinkModeWithRef,
-        toggleResearchActivityExpanded,
-        hideResearchActivity,
     };
 }

@@ -4,7 +4,6 @@ import { extractChatId } from '@/context/toolState/aiAssistantStoreHelpers';
 import { categorizeChatError } from '@/components/interactiveError';
 import { buildChatRequestPayload } from './chatPayloadBuilder';
 import { streamChatRequest } from './chatStreamClient';
-import { submitDeepResearchJob } from './deepResearchJobService';
 import { CHAT_MODES, DEEP_RESEARCH_ENGINES } from '../types/chatContracts';
 
 const CLARIFICATION_QUERY_TYPES = new Set([
@@ -156,7 +155,6 @@ export async function executeChatTurn({
     fetchChatHistory,
     refreshCreditsFromServer,
     setHighlightPairSelector,
-    startDeepResearchJob,
 }) {
     const activeMode = item.chatMode || chatMode || CHAT_MODES.NORMAL;
     const activeDrType = item.deepResearchEngine || deepResearchEngine || DEEP_RESEARCH_ENGINES.TECHNICAL;
@@ -165,7 +163,6 @@ export async function executeChatTurn({
     const timeframeTouched = Boolean(item.timeframe || hasUserPickedTimeframe);
     const activeTf = item.timeframe || (hasUserPickedTimeframe ? selectedTimeframe : null);
     const activeThinkMode = activeMode === CHAT_MODES.DEEP_RESEARCH ? true : Boolean(item.thinkMode ?? thinkMode);
-    const isDeepResearchBackground = activeMode === CHAT_MODES.DEEP_RESEARCH;
 
     let imageBase64 = null;
     let imageUrl = null;
@@ -185,8 +182,8 @@ export async function executeChatTurn({
         message: payloadMessage,
         id: activeConvId,
         chatMode: activeMode,
-        stream: !isDeepResearchBackground,
-        background: isDeepResearchBackground,
+        stream: true,
+        background: false,
         pair: activePair,
         timeframe: activeTf,
         timeframeTouched,
@@ -220,18 +217,6 @@ export async function executeChatTurn({
             deep_research_type: isTechnicalQuery ? 'technical' : undefined,
             user_prompt: item.userMsgText,
             time: new Date().toISOString(),
-            ...(isDeepResearchBackground
-                ? {
-                    researchActivity: {
-                        jobId: null,
-                        status: 'submitting',
-                        progress: null,
-                        hidden: false,
-                        userExpandedChoice: null,
-                        error: null,
-                    },
-                }
-                : {}),
         },
     ]);
 
@@ -303,62 +288,7 @@ export async function executeChatTurn({
     };
 
     try {
-        // 1. Deep Research background job routing (checked by outgoing chat_mode === "deep_research")
-        if (payload.chat_mode === CHAT_MODES.DEEP_RESEARCH) {
-            const submission = await submitDeepResearchJob(payload);
-            if (isStale()) return submission;
-
-            if (submission.statusCode === 202) {
-                const { jobId, statusUrl, streamUrl, data } = submission;
-                const initialProgress = data?.progress ?? null;
-                setChatMessages((prev) =>
-                    prev.map((m) =>
-                        m.id === assistantPlaceholderId
-                            ? {
-                                ...m,
-                                job_id: jobId,
-                                status_url: statusUrl,
-                                stream_url: streamUrl || null,
-                                researchActivity: {
-                                    jobId,
-                                    status: 'running',
-                                    progress: initialProgress,
-                                    hidden: false,
-                                    userExpandedChoice: null,
-                                    error: null,
-                                },
-                            }
-                            : m
-                    )
-                );
-
-                if (typeof startDeepResearchJob === 'function') {
-                    startDeepResearchJob({
-                        jobId,
-                        statusUrl,
-                        streamUrl: streamUrl || null,
-                        userMsgId: item.msgId,
-                        assistantMsgId: assistantPlaceholderId,
-                        conversationId: activeConvId || null,
-                        userId: activeUid || null,
-                        userMsgText: item.userMsgText,
-                        pair: activePair,
-                        timeframe: activeTf,
-                        chatMode: activeMode,
-                        deepResearchEngine: activeDrType,
-                        activeThinkMode,
-                        retryPayload: item,
-                    });
-                }
-                return submission;
-            }
-
-            // 200 OK immediate clarification or synchronous fallback
-            applyDoneData(submission.data);
-            return submission.data;
-        }
-
-        // 2. Normal Chat SSE streaming path
+        // SSE streaming / JSON path for both Normal Chat and Deep Research
         let thinkingStartedAt = null;
         const result = await streamChatRequest(payload, {
             onTechnicalUi: (techUi) => {
