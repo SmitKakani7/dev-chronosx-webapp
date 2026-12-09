@@ -2,18 +2,12 @@
 
 import React, { useRef, useEffect, useState, useMemo, useCallback } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
-import StudioComposerCard from './StudioComposerCard';
+import StrategyExploreHome from './StrategyExploreHome';
+import StrategyChatComposerBar from './StrategyChatComposerBar';
 import {
     ClockIntervalIcon,
-    CpuChipIcon,
     SparklesMiniIcon,
-    CloseXIcon,
-    EditPencilIcon,
-    RocketRunIcon,
-    InfoCircleIcon,
-    PlusIcon,
 } from './StudioIcons';
-import InteractiveQuestionWizard from './InteractiveQuestionWizard';
 import { getDynamicStepInfo, EXPLORE_TAGLINES } from '../utils/chatUiHelpers';
 import { getStoredUser, getStoredUserId, hydrateUserFromProfile } from '@/lib/authSession';
 import { useLanguage } from '@/context/LanguageContext';
@@ -22,7 +16,6 @@ import { renderFormattedMarkdown } from '../utils/markdownRenderer';
 import { useStreamingText } from '../utils/streamingRenderer';
 import StrategyBacktestCard from './StrategyBacktestCard';
 import StrategySpecCard from './StrategySpecCard';
-import WhatToIncludePopup from './WhatToIncludePopup';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 import { StreamingAiBubble, CircuitStrategyDivider, DynamicThinkingLoader, InteractiveErrorBubble } from './StudioChatBubbles';
@@ -32,6 +25,7 @@ import { translateResponseText } from '@/lib/translateService';
 import Loader from '@/components/loader';
 
 export default function StrategyCopilotChat({
+    sessionId = null,
     messages = [],
     inputState,
     ctaButtons = [],
@@ -381,6 +375,9 @@ export default function StrategyCopilotChat({
     const handleSend = (textToSend, extra = {}) => {
         const trimmed = (typeof textToSend === 'string' ? textToSend : inputValue || '').trim();
         if (!trimmed || busy) return;
+        if (isBacktestOpen) {
+            onCloseBacktest?.();
+        }
         onSendMessage(trimmed, extra);
         setInputValue('');
     };
@@ -418,7 +415,13 @@ export default function StrategyCopilotChat({
     const lastSpecMsgIndex = useMemo(() => {
         let idx = -1;
         for (let i = 0; i < messages.length; i++) {
-            if (messages[i]?.strategySnapshot) idx = i;
+            const m = messages[i];
+            if (!m?.strategySnapshot) continue;
+            if (m.role === 'user' || m.role === 'backtest' || m.role === 'error' || m.errorType) continue;
+            if (m.role === 'sys' && /error|failed to fetch|credit|unreachable|unavailable/i.test(m.text)) continue;
+            if (m.isThinking || (typeof m.text === 'string' && m.text.trim().toLowerCase().startsWith('thinking'))) continue;
+            if (tryParseBacktestStats(m.text)) continue;
+            idx = i;
         }
         return idx;
     }, [messages]);
@@ -438,14 +441,18 @@ export default function StrategyCopilotChat({
             Boolean(result) ||
             Boolean(hasBacktestRun)
         );
+    const backendPlaceholder = String(inputState?.placeholder || '').trim();
+    const isRunBacktestPlaceholder = /^run\s*backtest$/i.test(backendPlaceholder);
     const canUseBackendPlaceholder = Boolean(
-        inputState?.placeholder &&
+        backendPlaceholder &&
+        !isRunBacktestPlaceholder &&
+        !isCompletedOrPostBacktest &&
         (language === 'en' || latestAiMessage?.language_code === language || (latestAiMessage?.language_code && latestAiMessage.language_code !== 'en'))
     );
     const placeholderText = canUseBackendPlaceholder
-        ? inputState.placeholder
+        ? backendPlaceholder
         : isCompletedOrPostBacktest
-            ? t('strategyStudio.postCompletePlaceholder', 'Update your strategy (e.g. SL 800 pts, add ADX filter, switch to 15min) or ask a question...')
+            ? t('strategyStudio.postCompletePlaceholder', 'Modify strategy or ask anything...')
             : t('strategyStudio.inputPlaceholder', 'What would you like to explore?');
     const summary = resp?.strategy_summary;
     const isReady = resp?.stage === 'review';
@@ -483,111 +490,30 @@ export default function StrategyCopilotChat({
             </div>
 
             {isInitialStartingView ? (
-                /* ── INITIAL EXPLORE HOME SCREEN (EXACT PREVIOUS LOOK) ── */
-                <div className={styles.studioHomeWrapper}>
-                    <div className={`${styles.exploreHeroArea} ${(isWhatToIncludeOpen || isStrategyMenuOpen) ? styles.exploreHeroAreaWithPopup : ''}`}>
-                        {/* Rotating Tagline Header */}
-                        <div className={styles.rotatingTaglineWrap}>
-                            <div className={`${styles.taglineText} ${taglineFading ? styles.taglineFadeOut : styles.taglineFadeIn}`}>
-                                {t(`strategyStudio.tagline${taglineIndex}`, EXPLORE_TAGLINES[taglineIndex])}
-                            </div>
-                        </div>
-
-                        {/* Greeting Hero */}
-                        <h1 className={styles.greetingTitleLarge}>
-                            {dynamicGreeting}
-                        </h1>
-                        <div className={styles.greetingSubName}>
-                            {userName}
-                        </div>
-
-                        {/* Centered Explore Input Card */}
-                        <StudioComposerCard
-                            isExploreMode={true}
-                            input={inputValue}
-                            setInput={setInputValue}
-                            placeholder={placeholderText}
-                            onSend={handleSend}
-                            loading={busy}
-                            onNewChat={null}
-                            typedSuggestions={typedSuggestions}
-                            showTypedSuggestions={showTypedSuggestions}
-                            activeSuggestionIndex={activeSuggestionIndex}
-                            setActiveSuggestionIndex={setActiveSuggestionIndex}
-                            onKeyDown={handleKeyDown}
-                            t={t}
-                        />
-
-                        {/* Category Chips Underneath Input Card */}
-                        <div className={styles.categoryChipsRow}>
-                            <button
-                                type="button"
-                                className={`${styles.categoryChipBtn} ${isWhatToIncludeOpen ? styles.activeChip : ''}`}
-                                onClick={() => {
-                                    setIsWhatToIncludeOpen((prev) => !prev);
-                                    setIsStrategyMenuOpen(false);
-                                }}
-                            >
-                                <SparklesMiniIcon size={13} color="#18C98B" />
-                                <span>{t('strategyStudio.whatToInclude', 'What to include')}</span>
-                            </button>
-                            <button
-                                type="button"
-                                className={`${styles.categoryChipBtn} ${isStrategyMenuOpen ? styles.activeChip : ''}`}
-                                onClick={() => {
-                                    setIsStrategyMenuOpen((prev) => !prev);
-                                    setIsWhatToIncludeOpen(false);
-                                }}
-                            >
-                                <CpuChipIcon size={13} color="#18C98B" />
-                                <span>{t('strategyStudio.strategyBtn', 'Strategy')}</span>
-                            </button>
-                        </div>
-
-                        {/* What to Include Question & Suggestion Popup */}
-                        <WhatToIncludePopup
-                            isOpen={isWhatToIncludeOpen}
-                            onClose={() => setIsWhatToIncludeOpen(false)}
-                            onAppendText={handleAppendPromptText}
-                        />
-
-                        {/* Strategy Options Popup */}
-                        {isStrategyMenuOpen && (
-                            <div ref={strategyMenuRef} className={styles.strategyMenuPopup}>
-                                <div className={styles.popupHeader}>
-                                    <div className={styles.popupHeaderTitle}>
-                                        <CpuChipIcon size={15} color="#18C98B" />
-                                        <span>{t('strategyStudio.strategyBtn', 'Strategy')}</span>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        className={styles.popupCloseBtn}
-                                        onClick={() => setIsStrategyMenuOpen(false)}
-                                        title={t('topbar.cancel', 'Close')}
-                                    >
-                                        <CloseXIcon size={14} />
-                                    </button>
-                                </div>
-                                <div className={styles.popupOptionsList}>
-                                    {dynamicOptions.map((opt, optIdx) => (
-                                        <button
-                                            key={optIdx}
-                                            type="button"
-                                            className={styles.popupOptionItem}
-                                            onClick={() => {
-                                                setIsStrategyMenuOpen(false);
-                                                setInputValue(opt);
-                                            }}
-                                        >
-                                            <SparklesMiniIcon size={14} color="#18C98B" />
-                                            <span>{opt}</span>
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                </div>
+                <StrategyExploreHome
+                    t={t}
+                    taglineIndex={taglineIndex}
+                    taglineFading={taglineFading}
+                    dynamicGreeting={dynamicGreeting}
+                    userName={userName}
+                    inputValue={inputValue}
+                    setInputValue={setInputValue}
+                    placeholderText={placeholderText}
+                    onSend={handleSend}
+                    busy={busy}
+                    typedSuggestions={typedSuggestions}
+                    showTypedSuggestions={showTypedSuggestions}
+                    activeSuggestionIndex={activeSuggestionIndex}
+                    setActiveSuggestionIndex={setActiveSuggestionIndex}
+                    onKeyDown={handleKeyDown}
+                    isWhatToIncludeOpen={isWhatToIncludeOpen}
+                    setIsWhatToIncludeOpen={setIsWhatToIncludeOpen}
+                    isStrategyMenuOpen={isStrategyMenuOpen}
+                    setIsStrategyMenuOpen={setIsStrategyMenuOpen}
+                    onAppendPromptText={handleAppendPromptText}
+                    strategyMenuRef={strategyMenuRef}
+                    dynamicOptions={dynamicOptions}
+                />
             ) : (
                 /* ── ACTIVE CONVERSATION CHAT VIEW ── */
                 <div className={styles.activeChatInnerContainer}>
@@ -617,8 +543,11 @@ export default function StrategyCopilotChat({
                                 );
                             }
 
-                            if (msg.role === 'backtest') {
-                                const btRes = msg.backtestResult || normalizeBacktestResult(tryParseBacktestStats(msg.text));
+                            const backtestStats = msg.role === 'backtest' ? null : tryParseBacktestStats(msg.text);
+                            if (msg.role === 'backtest' || backtestStats) {
+                                const btRes = msg.role === 'backtest'
+                                    ? (msg.backtestResult || normalizeBacktestResult(tryParseBacktestStats(msg.text)))
+                                    : normalizeBacktestResult(backtestStats);
                                 if (!btRes) return null;
                                 const isCardOpen = Boolean(isBacktestOpen && (!activeBacktestMsgId || activeBacktestMsgId === msg.id));
                                 return (
@@ -626,33 +555,8 @@ export default function StrategyCopilotChat({
                                         <div style={{ width: '100%' }}>
                                             <StrategyBacktestCard
                                                 result={btRes}
-                                                isBacktestOpen={isCardOpen}
-                                                onViewDetails={() => (onSelectBacktestResult ? onSelectBacktestResult(btRes, msg.id) : onOpenBacktest?.())}
-                                                onCloseDetails={onCloseBacktest}
-                                                onToggleDetails={() => {
-                                                    if (onSelectBacktestResult) {
-                                                        onSelectBacktestResult(btRes, msg.id);
-                                                    } else if (isCardOpen) {
-                                                        onCloseBacktest?.();
-                                                    } else {
-                                                        onOpenBacktest?.();
-                                                    }
-                                                }}
-                                            />
-                                        </div>
-                                    </div>
-                                );
-                            }
-
-                            const backtestStats = tryParseBacktestStats(msg.text);
-                            if (backtestStats) {
-                                const btRes = normalizeBacktestResult(backtestStats);
-                                const isCardOpen = Boolean(isBacktestOpen && (!activeBacktestMsgId || activeBacktestMsgId === msg.id));
-                                return (
-                                    <div key={msg.id || index} className={styles.messageRow} style={{ marginTop: '8px' }}>
-                                        <div style={{ width: '100%' }}>
-                                            <StrategyBacktestCard
-                                                result={btRes}
+                                                sessionId={sessionId}
+                                                strategy={msg.strategySnapshot || latestStrategySnapshot || resp?.strategy}
                                                 isBacktestOpen={isCardOpen}
                                                 onViewDetails={() => (onSelectBacktestResult ? onSelectBacktestResult(btRes, msg.id) : onOpenBacktest?.())}
                                                 onCloseDetails={onCloseBacktest}
@@ -684,6 +588,8 @@ export default function StrategyCopilotChat({
                                                 <StrategySpecCard
                                                     strategy={msg.strategySnapshot}
                                                     summary={msg.strategySummarySnapshot || msg.summarySnapshot}
+                                                    sessionId={sessionId}
+                                                    isHistorical={!isLatestSpec}
                                                     onOpenModifyForm={() => onOpenModifyForm?.(msg.strategySnapshot)}
                                                     onRunBacktest={() => onRunBacktest?.({
                                                         strategy: msg.strategySnapshot,
@@ -779,6 +685,8 @@ export default function StrategyCopilotChat({
                                             <StrategySpecCard
                                                 strategy={msg.strategySnapshot}
                                                 summary={msg.strategySummarySnapshot || msg.summarySnapshot}
+                                                sessionId={sessionId}
+                                                isHistorical={index !== lastSpecMsgIndex}
                                                 onOpenModifyForm={() => onOpenModifyForm?.(msg.strategySnapshot)}
                                                 onRunBacktest={() => onRunBacktest?.({
                                                     strategy: msg.strategySnapshot,
@@ -821,6 +729,8 @@ export default function StrategyCopilotChat({
                                             <StrategySpecCard
                                                 strategy={fallbackStrat}
                                                 summary={summary || latestAiMessage?.strategy_summary || resp?.strategy_summary}
+                                                sessionId={sessionId}
+                                                isHistorical={false}
                                                 onOpenModifyForm={() => onOpenModifyForm?.(fallbackStrat)}
                                                 onRunBacktest={() => onRunBacktest?.({
                                                     strategy: fallbackStrat,
@@ -837,6 +747,8 @@ export default function StrategyCopilotChat({
                                             <div style={{ width: '100%' }}>
                                                 <StrategyBacktestCard
                                                     result={result}
+                                                    sessionId={sessionId}
+                                                    strategy={fallbackStrat}
                                                     isBacktestOpen={isBacktestOpen}
                                                     onViewDetails={() => (onSelectBacktestResult ? onSelectBacktestResult(result, 'fallback_bt') : onOpenBacktest?.())}
                                                     onCloseDetails={onCloseBacktest}
@@ -859,86 +771,30 @@ export default function StrategyCopilotChat({
 
                     </div>
 
-                    {/* ── BOTTOM DOCKED COMPOSER BAR WITH INTERACTIVE QUESTION WIZARD & CONTINUOUS EDIT CHAT ── */}
-                    <div className={styles.bottomChatInputBar}>
-                        {isCompletedOrPostBacktest ? (
-                            <div className={styles.postBacktestActionsBar}>
-                                <button
-                                    type="button"
-                                    className={styles.postBacktestModifyBtn}
-                                    onClick={() => onOpenModifyForm?.(latestStrategySnapshot || resp?.strategy)}
-                                    title={t('strategyStudio.modifyStrategyTitle', 'Modify Strategy Parameters')}
-                                >
-                                    <EditPencilIcon size={14} color="currentColor" />
-                                    <span>{t('strategyStudio.modifyStrategy', 'Modify Strategy')}</span>
-                                </button>
-                                <button
-                                    type="button"
-                                    className={styles.postBacktestNewChatBtn}
-                                    onClick={onNewChat}
-                                    title={t('strategyStudio.startNewChatTitle', 'Start a New Chat')}
-                                >
-                                    <PlusIcon size={14} color="currentColor" />
-                                    <span>{t('strategyStudio.newChat', 'New Chat')}</span>
-                                </button>
-                            </div>
-                        ) : (
-                            <>
-                                {/* Re-open Options Pill if user dismissed it but options are available */}
-                                {isOptionBoxDismissed && !busy && !isStrategyComplete && Array.isArray(latestAiMessage?.options) && latestAiMessage.options.length > 0 && (
-                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px 16px', marginBottom: '6px' }}>
-                                        <button
-                                            type="button"
-                                            onClick={() => setIsOptionBoxDismissed(false)}
-                                            style={{
-                                                background: 'rgba(24, 201, 139, 0.12)',
-                                                border: '1px solid rgba(24, 201, 139, 0.35)',
-                                                color: '#18C98B',
-                                                borderRadius: '16px',
-                                                padding: '4px 14px',
-                                                fontSize: '12px',
-                                                fontWeight: 500,
-                                                cursor: 'pointer',
-                                                display: 'flex',
-                                                alignItems: 'center',
-                                                gap: '6px',
-                                            }}
-                                        >
-                                            <SparklesMiniIcon size={12} color="#18C98B" />
-                                            <span>{t('strategyStudio.showOptions', 'Show Options')} ({latestAiMessage.options.length})</span>
-                                        </button>
-                                    </div>
-                                )}
-                                {!isOptionBoxDismissed && !busy && isLatestAiStreamCompleted && !isStrategyComplete && (
-                                    <InteractiveQuestionWizard
-                                        latestAiMessage={latestAiMessage}
-                                        messages={messages}
-                                        onComplete={(summaryText, qaList) => {
-                                            handleSend(summaryText, { qaList });
-                                        }}
-                                        onDismiss={() => setIsOptionBoxDismissed(true)}
-                                        loading={busy}
-                                    />
-                                )}
-                            </>
-                        )}
-                        <StudioComposerCard
-                            isExploreMode={false}
-                            input={inputValue}
-                            setInput={setInputValue}
-                            placeholder={placeholderText}
-                            onSend={handleSend}
-                            loading={busy}
-                            onNewChat={onNewChat}
-                            typedSuggestions={typedSuggestions}
-                            showTypedSuggestions={showTypedSuggestions}
-                            activeSuggestionIndex={activeSuggestionIndex}
-                            setActiveSuggestionIndex={setActiveSuggestionIndex}
-                            onKeyDown={handleKeyDown}
-                            t={t}
-                            chatLanguageCode={latestAiMessage?.language_code}
-                        />
-                    </div>
+                    <StrategyChatComposerBar
+                        t={t}
+                        isCompletedOrPostBacktest={isCompletedOrPostBacktest}
+                        onOpenModifyForm={onOpenModifyForm}
+                        latestStrategySnapshot={latestStrategySnapshot}
+                        respStrategy={resp?.strategy}
+                        onNewChat={onNewChat}
+                        isOptionBoxDismissed={isOptionBoxDismissed}
+                        setIsOptionBoxDismissed={setIsOptionBoxDismissed}
+                        busy={busy}
+                        isStrategyComplete={isStrategyComplete}
+                        latestAiMessage={latestAiMessage}
+                        isLatestAiStreamCompleted={isLatestAiStreamCompleted}
+                        messages={messages}
+                        handleSend={handleSend}
+                        inputValue={inputValue}
+                        setInputValue={setInputValue}
+                        placeholderText={placeholderText}
+                        typedSuggestions={typedSuggestions}
+                        showTypedSuggestions={showTypedSuggestions}
+                        activeSuggestionIndex={activeSuggestionIndex}
+                        setActiveSuggestionIndex={setActiveSuggestionIndex}
+                        handleKeyDown={handleKeyDown}
+                    />
                 </div>
             )}
         </div>

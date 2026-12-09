@@ -672,7 +672,7 @@ export default function BacktestPage() {
                     />
 
                     {/* Main Content Area */}
-                    <div ref={resultsRef} className={styles.contentArea}>
+                    <div ref={resultsRef} className={styles.contentArea} data-lenis-prevent="true">
                         {simulationLoading ? (
                             <div className={studioStyles.loadingOverlay}>
                                 <SimulationProgressLoader

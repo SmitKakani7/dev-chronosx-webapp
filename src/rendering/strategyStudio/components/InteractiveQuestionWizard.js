@@ -573,16 +573,16 @@ export default function InteractiveQuestionWizard({
     const handleOptionClick = (choice, cIdx, dispLabel = '') => {
         if (isSubmittingRef.current || loading) return;
         setSelectedOptionIndex(cIdx);
-        if (isTimeframeStep && multiSelectedTfs.length > 0) {
-            toggleMultiTf(choice, dispLabel);
-            return;
-        }
         const isCustom = Boolean(
             choice.is_custom ||
             choice.value === 'custom' ||
             choice.label?.toLowerCase().trim() === 'custom' ||
             choice.label?.toLowerCase().startsWith('custom')
         );
+        if (isTimeframeStep && !isCustom) {
+            toggleMultiTf(choice, dispLabel);
+            return;
+        }
 
         if (isCustom) {
             setTimeout(() => {
@@ -622,6 +622,9 @@ export default function InteractiveQuestionWizard({
             } else if (selectedOption) {
                 if (isCustomSelected) {
                     inputRef.current?.focus();
+                } else if (isTimeframeStep) {
+                    const dispLabel = localizedQ?.options?.[selectedOptionIndex]?.label || selectedOption.label;
+                    toggleMultiTf(selectedOption, dispLabel);
                 } else {
                     isSubmittingRef.current = true;
                     const dispLabel = localizedQ?.options?.[selectedOptionIndex]?.label || selectedOption.label;
@@ -695,7 +698,7 @@ export default function InteractiveQuestionWizard({
                     {displayQuestionDesc}
                     {isTimeframeStep && (
                         <span style={{ display: 'inline-block', marginLeft: displayQuestionDesc ? '8px' : 0, fontSize: '11px', fontWeight: 600, color: '#18C98B' }}>
-                            • Multi-Timeframe Supported (click 1 or check multiple)
+                            • Multi-Timeframe Supported (select 1 or more, then click Continue)
                         </span>
                     )}
                 </div>

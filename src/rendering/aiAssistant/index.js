@@ -94,17 +94,18 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
 
-    // Stop Lenis on AI Assistant so native panel scrolling works smoothly
+    // Keep page scrolling active on mobile while the chart is in the page flow.
     useEffect(() => {
-        if (typeof window !== 'undefined' && window.lenis) {
+        if (typeof window === 'undefined' || !window.lenis) return;
+
+        if (isMobile && showChart) {
+            window.lenis.start();
+        } else {
             window.lenis.stop();
-            return () => {
-                if (typeof window !== 'undefined' && window.lenis) {
-                    window.lenis.start();
-                }
-            };
         }
-    }, []);
+
+        return () => window.lenis.start();
+    }, [isMobile, showChart]);
 
     // Dynamically toggle chart layout classes on body and children-wrapper for seamless mobile scrolling
     useEffect(() => {

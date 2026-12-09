@@ -57,16 +57,19 @@ export default function TradeAnalysis() {
         return rawHandleAnalyzeIndividualTrade(...args);
     };
 
-    // Coordinate modal scroll with Lenis and document body
+    // Coordinate modal scroll with Lenis and document body without breaking sticky sidebar
     useEffect(() => {
         if (singleTradeModalData || showHistoryModal) {
-            const originalOverflow = document.body.style.overflow;
-            document.body.style.overflow = 'hidden';
+            const originalBodyOverflow = document.body.style.overflow;
+            const originalHtmlOverflow = document.documentElement.style.overflow;
+            document.body.style.overflow = 'clip';
+            document.documentElement.style.overflow = 'clip';
             if (typeof window !== 'undefined' && window.lenis) {
                 window.lenis.stop();
             }
             return () => {
-                document.body.style.overflow = originalOverflow;
+                document.body.style.overflow = originalBodyOverflow;
+                document.documentElement.style.overflow = originalHtmlOverflow;
                 if (typeof window !== 'undefined' && window.lenis) {
                     window.lenis.start();
                 }

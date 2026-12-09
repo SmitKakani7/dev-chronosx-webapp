@@ -163,7 +163,9 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    overflow-x: auto;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
     -webkit-overflow-scrolling: touch;
 
     @include respond-to('sm') {
@@ -210,9 +212,13 @@
     }
 
     .tableScrollWrapper {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         max-height: 540px;
         overflow-y: auto;
         overflow-x: auto;
+        overscroll-behavior: contain;
         -webkit-overflow-scrolling: touch;
         border-radius: 8px;
 
@@ -445,6 +451,10 @@
         padding: 4px;
         gap: 4px;
         border-radius: 10px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
     }
 
     .tabBtn {
