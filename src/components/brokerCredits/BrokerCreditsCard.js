@@ -5,6 +5,7 @@ import Loader from '@/components/loader';
 import { useBrokerCredits } from '@/hooks/useBrokerCredits';
 import { formatLotCreditCopy } from '@/services/brokerCreditsService';
 import BrokerRequestsHistory from './BrokerRequestsHistory';
+import FifoLotSummary from './FifoLotSummary';
 import styles from './brokerCredits.module.scss';
 
 function formatThreshold(val) {
@@ -36,6 +37,7 @@ export default function BrokerCreditsCard({
         error,
         lastNotice,
         apiSyncResult,
+        fifoResult,
         brokerRequests,
         allRequests,
         latestRejectedForStage,
@@ -60,6 +62,23 @@ export default function BrokerCreditsCard({
         e?.preventDefault?.();
         submitManualRequest();
     };
+
+    // FIFO only: jump straight to Step 3 (lot claim) without linking / welcome / deposit
+    const handleDirectLotClaim = (e) => {
+        e?.preventDefault?.();
+        submitManualRequest({ directLot: true });
+    };
+
+    const renderDirectLotButton = () => (isFifo ? (
+        <button
+            type="button"
+            className={styles.secondaryBtn}
+            onClick={handleDirectLotClaim}
+            disabled={submitting || !email.trim() || !email.includes('@')}
+        >
+            Claim lot credits now
+        </button>
+    ) : null);
 
     const handleApiSubmit = (e) => {
         e?.preventDefault?.();
@@ -146,6 +165,7 @@ export default function BrokerCreditsCard({
                                 {submitting && <span className={styles.spinner} />}
                                 <span>{submitting ? 'Submitting...' : 'Link Account'}</span>
                             </button>
+                            {renderDirectLotButton()}
                             {effectiveRegisterUrl && (
                                 <a
                                     href={effectiveRegisterUrl}
@@ -228,6 +248,7 @@ export default function BrokerCreditsCard({
                                 {submitting && <span className={styles.spinner} />}
                                 <span>{submitting ? 'Submitting...' : 'Claim deposit credit'}</span>
                             </button>
+                            {renderDirectLotButton()}
                         </div>
                     </div>
                 );
@@ -509,6 +530,8 @@ export default function BrokerCreditsCard({
                     )}
 
                     {isApiBroker ? renderApiBrokerPanel() : renderManualStage()}
+
+                    {isFifo && <FifoLotSummary result={fifoResult} />}
 
                     {lastNotice && (
                         <div className={`${styles.alertBox} ${styles.noticeBox}`} role="status">

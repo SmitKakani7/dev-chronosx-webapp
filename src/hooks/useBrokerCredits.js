@@ -60,6 +60,8 @@ export function useBrokerCredits({
     const [error, setError] = useState('');
     const [lastNotice, setLastNotice] = useState('');
     const [apiSyncResult, setApiSyncResult] = useState(null);
+    // Latest FIFO /check/lot summary (account_count, total_lots, accounts, ...)
+    const [fifoResult, setFifoResult] = useState(null);
 
     const submittingRef = useRef(false);
     const mountedRef = useRef(true);
@@ -164,6 +166,7 @@ export function useBrokerCredits({
         setError('');
         setLastNotice('');
         setApiSyncResult(null);
+        setFifoResult(null);
 
         fetchBrokerCreditSettings().then((s) => {
             if (mountedRef.current && s) setSettings(s);
@@ -200,10 +203,12 @@ export function useBrokerCredits({
     const submitManualRequest = useCallback(async ({
         emailOverride,
         accountNumberOverride,
+        directLot = false,
     } = {}) => {
         if (submittingRef.current || !brokerName) return null;
 
-        const currentStage = status?.stage || 'account_not_linked';
+        // direct_lot jumps straight to Step 3 (lot) — skip link-stage account validation
+        const currentStage = directLot ? 'lot' : (status?.stage || 'account_not_linked');
         const targetEmail = String(emailOverride ?? email ?? '').trim().toLowerCase();
         const targetAccount = String(accountNumberOverride ?? accountNumber ?? status?.account_number ?? '').trim();
 
@@ -233,9 +238,13 @@ export function useBrokerCredits({
                 email: targetEmail,
                 account_number: (!isFifo && currentStage === 'account_not_linked') ? targetAccount : (targetAccount || null),
                 request_type: null,
+                direct_lot: Boolean(directLot),
             });
 
             const payload = res?.data || res || {};
+            if (isFifo && mountedRef.current && (payload?.accounts || payload?.account_count !== undefined || payload?.total_lots !== undefined)) {
+                setFifoResult(payload);
+            }
             const msg = res?.message || payload?.message || '';
             const reqStatus = payload?.status;
             const creditsAwarded = Number(payload?.credits_awarded || 0);
@@ -428,6 +437,7 @@ export function useBrokerCredits({
         setError,
         lastNotice,
         apiSyncResult,
+        fifoResult,
         brokerRequests,
         allRequests,
         latestRejectedForStage,

@@ -95,7 +95,7 @@ export const brokerCreditsApi = {
      * POST /api/v1/broker/link-account
      * Leave request_type as null (recommended) so backend selects the next step.
      */
-    async submitRequest({ broker_name, email, account_number = null, request_type = null }) {
+    async submitRequest({ broker_name, email, account_number = null, request_type = null, direct_lot = false }) {
         const cleanName = resolveBrokerName(broker_name);
         if (!cleanName) {
             throw new Error('Please select a broker first.');
@@ -110,6 +110,7 @@ export const brokerCreditsApi = {
             email: cleanEmail,
             account_number: cleanAccount,
             request_type: request_type ?? null,
+            direct_lot: Boolean(direct_lot),
         };
 
         return apiRequest('/broker/link-account', {
