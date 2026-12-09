@@ -7,6 +7,7 @@ import SectionHeader from '@/components/sectionHeader';
 import WhiteLabelCustomSelect from './WhiteLabelCustomSelect';
 import { toast } from '@/components/toast';
 import { supabase } from '@/lib/supabaseClient';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from '../whiteLabel.module.scss';
 
 // Error Alert Icon for form validations
@@ -23,75 +24,75 @@ function ErrorAlertIcon() {
 }
 
 const BUSINESS_TYPES = [
-    'Forex Broker',
-    'Prop Trading Firm',
-    'Fintech Company',
-    'Trading Platform',
-    'Investment / Financial Technology Company',
-    'Trading Community',
-    'Other'
+    { value: 'Forex Broker', key: 'whiteLabel.inquiryForm.business_forexBroker', fallback: 'Forex Broker' },
+    { value: 'Prop Trading Firm', key: 'whiteLabel.inquiryForm.business_propTradingFirm', fallback: 'Prop Trading Firm' },
+    { value: 'Fintech Company', key: 'whiteLabel.inquiryForm.business_fintechCompany', fallback: 'Fintech Company' },
+    { value: 'Trading Platform', key: 'whiteLabel.inquiryForm.business_tradingPlatform', fallback: 'Trading Platform' },
+    { value: 'Investment / Financial Technology Company', key: 'whiteLabel.inquiryForm.business_investmentFinancialTechnologyCompany', fallback: 'Investment / Financial Technology Company' },
+    { value: 'Trading Community', key: 'whiteLabel.inquiryForm.business_tradingCommunity', fallback: 'Trading Community' },
+    { value: 'Other', key: 'whiteLabel.inquiryForm.business_other', fallback: 'Other' }
 ];
 
 const ACTIVE_USERS_OPTIONS = [
-    'Pre-launch',
-    'Under 1,000',
-    '1,000 – 10,000',
-    '10,000 – 50,000',
-    '50,000+',
-    'Not applicable'
+    { value: 'Pre-launch', key: 'whiteLabel.inquiryForm.users_preLaunch', fallback: 'Pre-launch' },
+    { value: 'Under 1,000', key: 'whiteLabel.inquiryForm.users_under1000', fallback: 'Under 1,000' },
+    { value: '1,000 – 10,000', key: 'whiteLabel.inquiryForm.users_100010000', fallback: '1,000 – 10,000' },
+    { value: '10,000 – 50,000', key: 'whiteLabel.inquiryForm.users_1000050000', fallback: '10,000 – 50,000' },
+    { value: '50,000+', key: 'whiteLabel.inquiryForm.users_50000', fallback: '50,000+' },
+    { value: 'Not applicable', key: 'whiteLabel.inquiryForm.users_notApplicable', fallback: 'Not applicable' }
 ];
 
 const CAPABILITIES_OPTIONS = [
-    'AI Chart Scanner',
-    'AI Market Assistant',
-    'AI Trading Signals',
-    'AI Past Trade Analyzer',
-    'Strategy Builder',
-    'Custom Bot Builder',
-    'Backtesting',
-    'Economic Calendar',
-    'Forex Calculator',
-    'Integration',
-    'Custom AI Features',
-    'Other'
+    { value: 'AI Chart Scanner', key: 'whiteLabel.inquiryForm.cap_aiChartScanner', fallback: 'AI Chart Scanner' },
+    { value: 'AI Market Assistant', key: 'whiteLabel.inquiryForm.cap_aiMarketAssistant', fallback: 'AI Market Assistant' },
+    { value: 'AI Trading Signals', key: 'whiteLabel.inquiryForm.cap_aiTradingSignals', fallback: 'AI Trading Signals' },
+    { value: 'AI Past Trade Analyzer', key: 'whiteLabel.inquiryForm.cap_aiPastTradeAnalyzer', fallback: 'AI Past Trade Analyzer' },
+    { value: 'Strategy Builder', key: 'whiteLabel.inquiryForm.cap_strategyBuilder', fallback: 'Strategy Builder' },
+    { value: 'Custom Bot Builder', key: 'whiteLabel.inquiryForm.cap_customBotBuilder', fallback: 'Custom Bot Builder' },
+    { value: 'Backtesting', key: 'whiteLabel.inquiryForm.cap_backtesting', fallback: 'Backtesting' },
+    { value: 'Economic Calendar', key: 'whiteLabel.inquiryForm.cap_economicCalendar', fallback: 'Economic Calendar' },
+    { value: 'Forex Calculator', key: 'whiteLabel.inquiryForm.cap_forexCalculator', fallback: 'Forex Calculator' },
+    { value: 'Integration', key: 'whiteLabel.inquiryForm.cap_integration', fallback: 'Integration' },
+    { value: 'Custom AI Features', key: 'whiteLabel.inquiryForm.cap_customAiFeatures', fallback: 'Custom AI Features' },
+    { value: 'Other', key: 'whiteLabel.inquiryForm.cap_other', fallback: 'Other' }
 ];
 
 const COUNTRIES = [
-    'United Arab Emirates',
-    'United States',
-    'United Kingdom',
-    'Singapore',
-    'Switzerland',
-    'Germany',
-    'France',
-    'Australia',
-    'Canada',
-    'India',
-    'Saudi Arabia',
-    'Qatar',
-    'Kuwait',
-    'Bahrain',
-    'Oman',
-    'South Africa',
-    'Nigeria',
-    'Egypt',
-    'Turkey',
-    'Malaysia',
-    'Indonesia',
-    'Thailand',
-    'Vietnam',
-    'Philippines',
-    'Japan',
-    'South Korea',
-    'Hong Kong',
-    'Netherlands',
-    'Sweden',
-    'Norway',
-    'Spain',
-    'Italy',
-    'Brazil',
-    'Mexico',
-    'Other'
+    { value: 'United Arab Emirates', key: 'whiteLabel.inquiryForm.country_unitedArabEmirates', fallback: 'United Arab Emirates' },
+    { value: 'United States', key: 'whiteLabel.inquiryForm.country_unitedStates', fallback: 'United States' },
+    { value: 'United Kingdom', key: 'whiteLabel.inquiryForm.country_unitedKingdom', fallback: 'United Kingdom' },
+    { value: 'Singapore', key: 'whiteLabel.inquiryForm.country_singapore', fallback: 'Singapore' },
+    { value: 'Switzerland', key: 'whiteLabel.inquiryForm.country_switzerland', fallback: 'Switzerland' },
+    { value: 'Germany', key: 'whiteLabel.inquiryForm.country_germany', fallback: 'Germany' },
+    { value: 'France', key: 'whiteLabel.inquiryForm.country_france', fallback: 'France' },
+    { value: 'Australia', key: 'whiteLabel.inquiryForm.country_australia', fallback: 'Australia' },
+    { value: 'Canada', key: 'whiteLabel.inquiryForm.country_canada', fallback: 'Canada' },
+    { value: 'India', key: 'whiteLabel.inquiryForm.country_india', fallback: 'India' },
+    { value: 'Saudi Arabia', key: 'whiteLabel.inquiryForm.country_saudiArabia', fallback: 'Saudi Arabia' },
+    { value: 'Qatar', key: 'whiteLabel.inquiryForm.country_qatar', fallback: 'Qatar' },
+    { value: 'Kuwait', key: 'whiteLabel.inquiryForm.country_kuwait', fallback: 'Kuwait' },
+    { value: 'Bahrain', key: 'whiteLabel.inquiryForm.country_bahrain', fallback: 'Bahrain' },
+    { value: 'Oman', key: 'whiteLabel.inquiryForm.country_oman', fallback: 'Oman' },
+    { value: 'South Africa', key: 'whiteLabel.inquiryForm.country_southAfrica', fallback: 'South Africa' },
+    { value: 'Nigeria', key: 'whiteLabel.inquiryForm.country_nigeria', fallback: 'Nigeria' },
+    { value: 'Egypt', key: 'whiteLabel.inquiryForm.country_egypt', fallback: 'Egypt' },
+    { value: 'Turkey', key: 'whiteLabel.inquiryForm.country_turkey', fallback: 'Turkey' },
+    { value: 'Malaysia', key: 'whiteLabel.inquiryForm.country_malaysia', fallback: 'Malaysia' },
+    { value: 'Indonesia', key: 'whiteLabel.inquiryForm.country_indonesia', fallback: 'Indonesia' },
+    { value: 'Thailand', key: 'whiteLabel.inquiryForm.country_thailand', fallback: 'Thailand' },
+    { value: 'Vietnam', key: 'whiteLabel.inquiryForm.country_vietnam', fallback: 'Vietnam' },
+    { value: 'Philippines', key: 'whiteLabel.inquiryForm.country_philippines', fallback: 'Philippines' },
+    { value: 'Japan', key: 'whiteLabel.inquiryForm.country_japan', fallback: 'Japan' },
+    { value: 'South Korea', key: 'whiteLabel.inquiryForm.country_southKorea', fallback: 'South Korea' },
+    { value: 'Hong Kong', key: 'whiteLabel.inquiryForm.country_hongKong', fallback: 'Hong Kong' },
+    { value: 'Netherlands', key: 'whiteLabel.inquiryForm.country_netherlands', fallback: 'Netherlands' },
+    { value: 'Sweden', key: 'whiteLabel.inquiryForm.country_sweden', fallback: 'Sweden' },
+    { value: 'Norway', key: 'whiteLabel.inquiryForm.country_norway', fallback: 'Norway' },
+    { value: 'Spain', key: 'whiteLabel.inquiryForm.country_spain', fallback: 'Spain' },
+    { value: 'Italy', key: 'whiteLabel.inquiryForm.country_italy', fallback: 'Italy' },
+    { value: 'Brazil', key: 'whiteLabel.inquiryForm.country_brazil', fallback: 'Brazil' },
+    { value: 'Mexico', key: 'whiteLabel.inquiryForm.country_mexico', fallback: 'Mexico' },
+    { value: 'Other', key: 'whiteLabel.inquiryForm.country_other', fallback: 'Other' }
 ];
 
 const INITIAL_FORM_STATE = {
@@ -108,6 +109,8 @@ const INITIAL_FORM_STATE = {
 };
 
 export default function WhiteLabelInquiryForm() {
+    const { t } = useLanguage();
+    const toOptions = (list) => list.map((o) => ({ value: o.value, label: t(o.key, o.fallback) }));
     const [formData, setFormData] = useState(INITIAL_FORM_STATE);
     const [errors, setErrors] = useState({});
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -138,28 +141,28 @@ export default function WhiteLabelInquiryForm() {
         const newErrors = {};
 
         if (!formData.fullName.trim()) {
-            newErrors.fullName = 'Full name is required';
+            newErrors.fullName = t('whiteLabel.inquiryForm.fullNameRequired', 'Full name is required');
         }
         if (!formData.companyName.trim()) {
-            newErrors.companyName = 'Business / Company name is required';
+            newErrors.companyName = t('whiteLabel.inquiryForm.companyRequired', 'Business / Company name is required');
         }
         if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-            newErrors.email = 'Valid corporate email is required';
+            newErrors.email = t('whiteLabel.inquiryForm.emailRequired', 'Valid corporate email is required');
         }
         if (!formData.phone.trim() || formData.phone.trim().length < 4) {
-            newErrors.phone = 'Valid Phone / WhatsApp number is required';
+            newErrors.phone = t('whiteLabel.inquiryForm.phoneRequired', 'Valid Phone / WhatsApp number is required');
         }
         if (!formData.country.trim()) {
-            newErrors.country = 'Please select a country';
+            newErrors.country = t('whiteLabel.inquiryForm.countryRequired', 'Please select a country');
         }
         if (!formData.businessType) {
-            newErrors.businessType = 'Please select your type of business';
+            newErrors.businessType = t('whiteLabel.inquiryForm.businessTypeRequired', 'Please select your type of business');
         }
         if (!formData.activeUsers) {
-            newErrors.activeUsers = 'Please select your active users range';
+            newErrors.activeUsers = t('whiteLabel.inquiryForm.activeUsersRequired', 'Please select your active users range');
         }
         if (!formData.capabilities || formData.capabilities.length === 0) {
-            newErrors.capabilities = 'Please select at least one capability of interest';
+            newErrors.capabilities = t('whiteLabel.inquiryForm.capabilitiesRequired', 'Please select at least one capability of interest');
         }
 
         setErrors(newErrors);
@@ -170,7 +173,7 @@ export default function WhiteLabelInquiryForm() {
         e.preventDefault();
 
         if (!validateForm()) {
-            toast.error('Please fill in all required fields marked in red.');
+            toast.error(t('whiteLabel.inquiryForm.fillRequired', 'Please fill in all required fields marked in red.'));
             return;
         }
 
@@ -251,16 +254,16 @@ export default function WhiteLabelInquiryForm() {
             }
 
             if (!submitted) {
-                throw new Error('Failed to record inquiry in database. Please check your network or try again.');
+                throw new Error(t('whiteLabel.inquiryForm.recordFailed', 'Failed to record inquiry in database. Please check your network or try again.'));
             }
 
             setIsSubmitting(false);
             setIsSubmitted(true);
-            toast.success('Your white-label inquiry has been submitted! Our team will contact you shortly.');
+            toast.success(t('whiteLabel.inquiryForm.submitted', 'Your white-label inquiry has been submitted! Our team will contact you shortly.'));
         } catch (err) {
             console.error('White-label inquiry error:', err);
             setIsSubmitting(false);
-            toast.error(err?.message || 'Failed to submit inquiry. Please try again or email support@chronosx.com');
+            toast.error(err?.message || t('whiteLabel.inquiryForm.submitFailed', 'Failed to submit inquiry. Please try again or email support@chronosx.com'));
         }
     };
 
@@ -275,9 +278,9 @@ export default function WhiteLabelInquiryForm() {
             <div className={styles.inquiryContainer}>
                 {/* Section Header outside the card */}
                 <SectionHeader
-                    badge="Enterprise Partnership"
-                    title="Deploy Your White-Label Platform"
-                    description="Tell us about your business requirements and target capabilities. Our institutional solutions team will assemble a tailored platform architecture and schedule a private demonstration."
+                    badge={t('whiteLabel.inquiryForm.badge', 'Enterprise Partnership')}
+                    title={t('whiteLabel.inquiryForm.title', 'Deploy Your White-Label Platform')}
+                    description={t('whiteLabel.inquiryForm.description', 'Tell us about your business requirements and target capabilities. Our institutional solutions team will assemble a tailored platform architecture and schedule a private demonstration.')}
                     align="center"
                 />
 
@@ -290,7 +293,7 @@ export default function WhiteLabelInquiryForm() {
                             <div className={styles.inquiryVisualImageWrapper}>
                                 <Image
                                     src="/assets/images/white-label-showcase.jpg"
-                                    alt="Institutional White-Label Platform Architecture"
+                                    alt={t('whiteLabel.inquiryForm.imageAlt', 'Institutional White-Label Platform Architecture')}
                                     fill
                                     sizes="(max-width: 1024px) 100vw, 30vw"
                                     priority
@@ -316,7 +319,7 @@ export default function WhiteLabelInquiryForm() {
                                 <div className={styles.formGridFourCols}>
                                     <div className={styles.formGroup}>
                                         <label className={styles.formLabel}>
-                                            Full Name <span className={styles.requiredStar}>*</span>
+                                            {t('whiteLabel.inquiryForm.lblFullName', 'Full Name')} <span className={styles.requiredStar}>*</span>
                                         </label>
                                         <div className={styles.inputWrapper}>
                                             <span className={styles.fieldIcon}>
@@ -328,7 +331,7 @@ export default function WhiteLabelInquiryForm() {
                                             <input
                                                 type="text"
                                                 name="fullName"
-                                                placeholder="e.g. Alex Henderson"
+                                                placeholder={t('whiteLabel.inquiryForm.phName', 'e.g. Alex Henderson')}
                                                 value={formData.fullName}
                                                 onChange={handleInputChange}
                                                 className={`${styles.textInput} ${styles.withIcon} ${errors.fullName ? styles.inputError : ''}`}
@@ -344,7 +347,7 @@ export default function WhiteLabelInquiryForm() {
 
                                     <div className={styles.formGroup}>
                                         <label className={styles.formLabel}>
-                                            Business / Company Name <span className={styles.requiredStar}>*</span>
+                                            {t('whiteLabel.inquiryForm.lblCompany', 'Business / Company Name')} <span className={styles.requiredStar}>*</span>
                                         </label>
                                         <div className={styles.inputWrapper}>
                                             <span className={styles.fieldIcon}>
@@ -356,7 +359,7 @@ export default function WhiteLabelInquiryForm() {
                                             <input
                                                 type="text"
                                                 name="companyName"
-                                                placeholder="e.g. Apex Global Markets LLC"
+                                                placeholder={t('whiteLabel.inquiryForm.phCompany', 'e.g. Apex Global Markets LLC')}
                                                 value={formData.companyName}
                                                 onChange={handleInputChange}
                                                 className={`${styles.textInput} ${styles.withIcon} ${errors.companyName ? styles.inputError : ''}`}
@@ -372,7 +375,7 @@ export default function WhiteLabelInquiryForm() {
 
                                     <div className={styles.formGroup}>
                                         <label className={styles.formLabel}>
-                                            Work Email <span className={styles.requiredStar}>*</span>
+                                            {t('whiteLabel.inquiryForm.lblEmail', 'Work Email')} <span className={styles.requiredStar}>*</span>
                                         </label>
                                         <div className={styles.inputWrapper}>
                                             <span className={styles.fieldIcon}>
@@ -403,7 +406,7 @@ export default function WhiteLabelInquiryForm() {
 
                                     <div className={styles.formGroup}>
                                         <label className={styles.formLabel}>
-                                            Phone / WhatsApp Number <span className={styles.requiredStar}>*</span>
+                                            {t('whiteLabel.inquiryForm.lblPhone', 'Phone / WhatsApp Number')} <span className={styles.requiredStar}>*</span>
                                         </label>
                                         <div className={styles.inputWrapper}>
                                             <span className={styles.fieldIcon}>
@@ -433,14 +436,14 @@ export default function WhiteLabelInquiryForm() {
                                 <div className={styles.formGridFourCols}>
                                     <div className={styles.formGroup}>
                                         <label className={styles.formLabel}>
-                                            Country <span className={styles.requiredStar}>*</span>
+                                            {t('whiteLabel.inquiryForm.lblCountry', 'Country')} <span className={styles.requiredStar}>*</span>
                                         </label>
                                         <WhiteLabelCustomSelect
                                             name="country"
                                             value={formData.country}
                                             onChange={handleInputChange}
-                                            options={COUNTRIES}
-                                            placeholder="Select Country..."
+                                            options={toOptions(COUNTRIES)}
+                                            placeholder={t('whiteLabel.inquiryForm.phCountry', 'Select Country...')}
                                             hasError={!!errors.country}
                                             icon={
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -460,14 +463,14 @@ export default function WhiteLabelInquiryForm() {
 
                                     <div className={styles.formGroup}>
                                         <label className={styles.formLabel}>
-                                            Type of Business <span className={styles.requiredStar}>*</span>
+                                            {t('whiteLabel.inquiryForm.lblBusinessType', 'Type of Business')} <span className={styles.requiredStar}>*</span>
                                         </label>
                                         <WhiteLabelCustomSelect
                                             name="businessType"
                                             value={formData.businessType}
                                             onChange={handleInputChange}
-                                            options={BUSINESS_TYPES}
-                                            placeholder="Select Type..."
+                                            options={toOptions(BUSINESS_TYPES)}
+                                            placeholder={t('whiteLabel.inquiryForm.phType', 'Select Type...')}
                                             hasError={!!errors.businessType}
                                             icon={
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -485,14 +488,14 @@ export default function WhiteLabelInquiryForm() {
 
                                     <div className={styles.formGroup}>
                                         <label className={styles.formLabel}>
-                                            Active Users <span className={styles.requiredStar}>*</span>
+                                            {t('whiteLabel.inquiryForm.lblActiveUsers', 'Active Users')} <span className={styles.requiredStar}>*</span>
                                         </label>
                                         <WhiteLabelCustomSelect
                                             name="activeUsers"
                                             value={formData.activeUsers}
                                             onChange={handleInputChange}
-                                            options={ACTIVE_USERS_OPTIONS}
-                                            placeholder="Select User Base..."
+                                            options={toOptions(ACTIVE_USERS_OPTIONS)}
+                                            placeholder={t('whiteLabel.inquiryForm.phUsers', 'Select User Base...')}
                                             hasError={!!errors.activeUsers}
                                             icon={
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -513,7 +516,7 @@ export default function WhiteLabelInquiryForm() {
 
                                     <div className={styles.formGroup}>
                                         <label className={styles.formLabel}>
-                                            Company Website <span className={styles.optionalTag}>(optional)</span>
+                                            {t('whiteLabel.inquiryForm.lblWebsite', 'Company Website')} <span className={styles.optionalTag}>{t('whiteLabel.inquiryForm.optional', '(optional)')}</span>
                                         </label>
                                         <div className={styles.inputWrapper}>
                                             <span className={styles.fieldIcon}>
@@ -539,11 +542,11 @@ export default function WhiteLabelInquiryForm() {
                                 <div className={styles.bottomSplitRow}>
                                     <div className={styles.messageColumnGroup}>
                                         <label className={styles.formLabel}>
-                                            Message <span className={styles.optionalTag}>(optional details or timeline)</span>
+                                            {t('whiteLabel.inquiryForm.lblMessage', 'Message')} <span className={styles.optionalTag}>{t('whiteLabel.inquiryForm.optionalDetails', '(optional details or timeline)')}</span>
                                         </label>
                                         <textarea
                                             name="message"
-                                            placeholder="Describe your current platform setup, timeline, or specific customization requirements..."
+                                            placeholder={t('whiteLabel.inquiryForm.phMessage', 'Describe your current platform setup, timeline, or specific customization requirements...')}
                                             value={formData.message}
                                             onChange={handleInputChange}
                                             className={styles.messageTextarea}
@@ -553,15 +556,16 @@ export default function WhiteLabelInquiryForm() {
                                     <div className={styles.inquiryCapabilitiesSection}>
                                         <div className={styles.inquiryCapabilitiesHeader}>
                                             <label className={styles.formLabel}>
-                                                Which capabilities are you interested in? <span className={styles.requiredStar}>*</span>
+                                                {t('whiteLabel.inquiryForm.lblCapabilities', 'Which capabilities are you interested in?')} <span className={styles.requiredStar}>*</span>
                                             </label>
                                             <span className={styles.inquiryCapabilitiesCounter}>
-                                                {formData.capabilities.length} selected
+                                                {t('whiteLabel.inquiryForm.selectedCount', '{{count}} selected', { count: formData.capabilities.length })}
                                             </span>
                                         </div>
 
                                         <div className={styles.inquiryCapabilitiesGrid}>
-                                            {CAPABILITIES_OPTIONS.map(cap => {
+                                            {CAPABILITIES_OPTIONS.map(capOpt => {
+                                                const cap = capOpt.value;
                                                 const isChecked = formData.capabilities.includes(cap);
                                                 return (
                                                     <div
@@ -576,7 +580,7 @@ export default function WhiteLabelInquiryForm() {
                                                                 </svg>
                                                             )}
                                                         </span>
-                                                        <span className={styles.capabilityLabel}>{cap}</span>
+                                                        <span className={styles.capabilityLabel}>{t(capOpt.key, capOpt.fallback)}</span>
                                                     </div>
                                                 );
                                             })}
@@ -601,11 +605,11 @@ export default function WhiteLabelInquiryForm() {
                                         {isSubmitting ? (
                                             <>
                                                 <span className={styles.submitSpinner} />
-                                                <span>Submitting Inquiry...</span>
+                                                <span>{t('whiteLabel.inquiryForm.submitting', 'Submitting Inquiry...')}</span>
                                             </>
                                         ) : (
                                             <>
-                                                <span>Submit White-Label Inquiry</span>
+                                                <span>{t('whiteLabel.inquiryForm.submit', 'Submit White-Label Inquiry')}</span>
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                                     <line x1="22" y1="2" x2="11" y2="13" />
                                                     <polygon points="22 2 15 22 11 13 2 9 22 2" />
@@ -619,7 +623,7 @@ export default function WhiteLabelInquiryForm() {
                                             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                                             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                                         </svg>
-                                        <span>Confidential data privacy guaranteed.</span>
+                                        <span>{t('whiteLabel.inquiryForm.privacy', 'Confidential data privacy guaranteed.')}</span>
                                     </div>
                                 </div>
                             </motion.form>
@@ -639,9 +643,9 @@ export default function WhiteLabelInquiryForm() {
                                     </svg>
                                 </div>
 
-                                <h3 className={styles.successHeading}>Inquiry Received Successfully!</h3>
+                                <h3 className={styles.successHeading}>{t('whiteLabel.inquiryForm.successHeading', 'Inquiry Received Successfully!')}</h3>
                                 <p className={styles.successMessage}>
-                                    Thank you, <strong>{formData.fullName}</strong> from <strong>{formData.companyName}</strong>. Our institutional solutions director will reach out to you via WhatsApp/Phone at <strong>{formData.phone}</strong> within 24 hours to schedule your platform demonstration.
+                                    {t('whiteLabel.inquiryForm.successMessage', 'Thank you, {{name}} from {{company}}. Our institutional solutions director will reach out to you via WhatsApp/Phone at {{phone}} within 24 hours to schedule your platform demonstration.', { name: formData.fullName, company: formData.companyName, phone: formData.phone })}
                                 </p>
 
                                 <button
@@ -649,7 +653,7 @@ export default function WhiteLabelInquiryForm() {
                                     onClick={handleReset}
                                     className={styles.resetFormBtn}
                                 >
-                                    Submit Another Inquiry
+                                    {t('whiteLabel.inquiryForm.another', 'Submit Another Inquiry')}
                                 </button>
                             </motion.div>
                         )}

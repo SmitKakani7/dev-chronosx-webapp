@@ -2,6 +2,8 @@
 
 import React from 'react';
 import styles from './verdictHeroBanner.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
+import { useServerText } from '@/lib/i18n';
 
 /* ── Formats Dynamic Advisory Line with Inline Badge Pills (matches reference) ── */
 function renderHighlightedSummary(text) {
@@ -53,6 +55,7 @@ function renderHighlightedSummary(text) {
 
 /* ── Semicircle Speedometer for Banner Corner (Centered with Hover Zoom & Value) ── */
 function BannerSpeedometer({ score = 80, maxScore = 100 }) {
+    const { t } = useLanguage();
     const [isHovered, setIsHovered] = React.useState(false);
     const [animatedScore, setAnimatedScore] = React.useState(0);
 
@@ -130,7 +133,7 @@ function BannerSpeedometer({ score = 80, maxScore = 100 }) {
 
     const scoreRatio = score / validMax;
     const scoreColor = scoreRatio >= 0.75 ? '#18C98B' : scoreRatio >= 0.5 ? '#38bdf8' : '#f59e0b';
-    const riskLabel = scoreRatio >= 0.75 ? 'LOW RISK' : scoreRatio >= 0.5 ? 'MODERATE' : 'HIGH HAZARD';
+    const riskLabel = scoreRatio >= 0.75 ? t('riskManagement.verdictHeroBanner.lowRisk', 'LOW RISK') : scoreRatio >= 0.5 ? t('riskManagement.verdictHeroBanner.moderate', 'MODERATE') : t('riskManagement.verdictHeroBanner.highHazard', 'HIGH HAZARD');
     const isTripleDigit = String(score).length >= 3;
     const slashX = CX + (isTripleDigit ? 33 : 26);
 
@@ -172,14 +175,24 @@ function BannerSpeedometer({ score = 80, maxScore = 100 }) {
             <div className={styles.speedoBottomLabel}>
                 {isHovered ? (
                     <span className={styles.speedoHoverReadout} style={{ color: scoreColor }}>
-                        AUDIT: {score}/{validMax} • {riskLabel}
+                        {t('riskManagement.verdictHeroBanner.auditReadout', 'AUDIT: {{score}}/{{max}}', { score, max: validMax })} • {riskLabel}
                     </span>
                 ) : (
-                    'PORTFOLIO HEALTH'
+                    t('riskManagement.verdictHeroBanner.portfolioHealth', 'PORTFOLIO HEALTH')
                 )}
             </div>
         </div>
     );
+}
+
+function ServerText({ text }) {
+    const shown = useServerText(text);
+    return <>{shown}</>;
+}
+
+function AdvisoryLine({ text, isServer }) {
+    const shown = useServerText(isServer ? text : '');
+    return <>{renderHighlightedSummary(isServer ? shown : text)}</>;
 }
 
 export default function VerdictHeroBanner({
@@ -191,6 +204,7 @@ export default function VerdictHeroBanner({
     calculationResult,
     symbol = 'XAU/USD'
 }) {
+    const { t } = useLanguage();
     if (!verdict) return null;
 
     const decision = verdict.decision || 'WAIT';
@@ -199,8 +213,8 @@ export default function VerdictHeroBanner({
 
     const config = {
         ENTER_NOW: {
-            title: 'TRADE AUDIT: APPROVED',
-            subtitle: 'Risk metrics aligned with institutional safety parameters.',
+            title: t('riskManagement.verdictHeroBanner.approvedTitle', 'TRADE AUDIT: APPROVED'),
+            subtitle: t('riskManagement.verdictHeroBanner.approvedSubtitle', 'Risk metrics aligned with institutional safety parameters.'),
             icon: (
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
@@ -209,8 +223,8 @@ export default function VerdictHeroBanner({
             )
         },
         WAIT: {
-            title: 'TRADE AUDIT: CAUTION ADVISED',
-            subtitle: 'Market conditions or impending economic release suggest waiting.',
+            title: t('riskManagement.verdictHeroBanner.cautionTitle', 'TRADE AUDIT: CAUTION ADVISED'),
+            subtitle: t('riskManagement.verdictHeroBanner.cautionSubtitle', 'Market conditions or impending economic release suggest waiting.'),
             icon: (
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10" />
@@ -219,8 +233,8 @@ export default function VerdictHeroBanner({
             )
         },
         AVOID: {
-            title: 'TRADE AUDIT: HIGH HAZARD REJECTED',
-            subtitle: 'Trade setup violates safe volatility or counter-trend guidelines.',
+            title: t('riskManagement.verdictHeroBanner.rejectedTitle', 'TRADE AUDIT: HIGH HAZARD REJECTED'),
+            subtitle: t('riskManagement.verdictHeroBanner.rejectedSubtitle', 'Trade setup violates safe volatility or counter-trend guidelines.'),
             icon: (
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10" />
@@ -251,8 +265,10 @@ export default function VerdictHeroBanner({
     const rr = accountHealth?.average_risk_reward || (calculationResult?.risk_reward ? `1 : ${calculationResult.risk_reward}` : '1 : 2.2');
 
     let dynamicLine = aiAdvisor?.summary_banner;
+    let lineIsServer = true;
     if (!dynamicLine || !dynamicLine.includes('safety score')) {
-        dynamicLine = `Your ${formattedSymbol} ${calculationResult?.direction || 'BUY'} setup displays a favorable ${rr} risk-to-reward ratio with a high safety score of ${healthScore}/${healthMax} (${riskStatus}). Volatility parameters align with institutional thresholds.`;
+        lineIsServer = false;
+        dynamicLine = t('riskManagement.verdictHeroBanner.dynamicLine', 'Your {{symbol}} {{direction}} setup displays a favorable {{rr}} risk-to-reward ratio with a high safety score of {{score}}/{{max}} ({{status}}). Volatility parameters align with institutional thresholds.', { symbol: formattedSymbol, direction: calculationResult?.direction || 'BUY', rr, score: healthScore, max: healthMax, status: riskStatus });
     }
 
     return (
@@ -265,7 +281,7 @@ export default function VerdictHeroBanner({
                         <div>
                             <div className={styles.badgeRow}>
                                 <span className={styles.confidenceBadge}>
-                                    {confidence} CONFIDENCE
+                                    {t('riskManagement.verdictHeroBanner.confidence', '{{level}} CONFIDENCE', { level: confidence })}
                                 </span>
                                 {responseTimeMs ? (
                                     <span className={styles.latencyBadge}>
@@ -283,7 +299,7 @@ export default function VerdictHeroBanner({
                             {reasons.map((reason, idx) => (
                                 <div key={idx} className={styles.reasonItem}>
                                     <span className={styles.bulletDot} />
-                                    <span>{reason}</span>
+                                    <span><ServerText text={reason} /></span>
                                 </div>
                             ))}
                         </div>
@@ -305,13 +321,13 @@ export default function VerdictHeroBanner({
                                     <line x1="16.95" y1="7.05" x2="19.07" y2="4.93" />
                                 </svg>
                             </span>
-                            <span className={styles.advisoryTitle}>AI PRE-TRADE ADVISORY</span>
+                            <span className={styles.advisoryTitle}>{t('riskManagement.verdictHeroBanner.advisoryTitle', 'AI PRE-TRADE ADVISORY')}</span>
                         </div>
                         <div className={styles.resilienceDesc}>
-                            {renderHighlightedSummary(dynamicLine)}
+                            <AdvisoryLine text={dynamicLine} isServer={lineIsServer} />
                         </div>
                         {accountHealth?.last_updated && (
-                            <div className={styles.lastUpdated}>Updated: {accountHealth.last_updated}</div>
+                            <div className={styles.lastUpdated}>{t('riskManagement.verdictHeroBanner.updated', 'Updated: {{value}}', { value: accountHealth.last_updated })}</div>
                         )}
                     </div>
                 </div>

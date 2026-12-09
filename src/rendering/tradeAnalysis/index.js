@@ -168,7 +168,7 @@ export default function TradeAnalysis() {
 
     const maxConsecutiveWins = summary.max_consecutive_wins ?? (winningCount === totalTradesCount ? totalTradesCount : winningCount);
     const maxConsecutiveLosses = summary.max_consecutive_losses ?? 0;
-    const avgHoldingTime = summary.average_holding_time || entryAnalysis?.avg_trade_duration || 'Intraday';
+    const avgHoldingTime = summary.average_holding_time || entryAnalysis?.avg_trade_duration || t('tradeAnalysis.index.intraday', 'Intraday');
 
     // Dynamic generated markdown narrative report
     const dynamicReportMarkdown = useMemo(() => {

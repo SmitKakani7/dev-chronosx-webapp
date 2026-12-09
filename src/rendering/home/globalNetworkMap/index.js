@@ -40,7 +40,7 @@ export default function GlobalNetworkMap() {
             <div className={styles.globeMapBg}>
               <img
                 src={GlobeMapImage}
-                alt="Global Network Map Base"
+                alt={t('homeSections.globalNetworkMap.mapAlt', 'Global Network Map Base')}
                 className={styles.mapImg}
                 loading="eager"
                 decoding="async"

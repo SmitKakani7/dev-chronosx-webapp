@@ -123,7 +123,7 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
                         const sig = item.signal || {};
                         const isBuy = (sig.direction || 'BUY').toUpperCase() === 'BUY';
                         const strategyName = selectedStrategy?.name || item.strategy_name || 'EMA Pullback';
-                        const volumeStrength = sig.confluence?.volume_strength || sig.volume_strength || 'MODERATE';
+                        const volumeStrength = sig.confluence?.volume_strength || sig.volume_strength || t('aiStrategy.strategyExecutionView.moderate', 'MODERATE');
                         const riskReward = sig.risk_reward || '1:3.0';
                         const rrData = parseRiskReward(riskReward);
 
@@ -146,9 +146,9 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
 
                         const tags = Array.isArray(sig.tags) && sig.tags.length > 0
                             ? sig.tags
-                            : [strategyName, isBuy ? 'UPTREND' : 'DOWNTREND'];
+                            : [strategyName, isBuy ? t('aiStrategy.strategyExecutionView.uptrendCaps', 'UPTREND') : t('aiStrategy.strategyExecutionView.downtrendCaps', 'DOWNTREND')];
 
-                        const timeTag = sig.time_ago || sig.status_label || 'Live Trigger';
+                        const timeTag = sig.time_ago || sig.status_label || t('aiStrategy.strategyExecutionView.liveTrigger', 'Live Trigger');
 
                         // Format pair display name e.g. "Gold/USD"
                         const rawFullName = meta.fullName || item.display_name || item.symbol || 'Pair';
@@ -228,8 +228,8 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
                                                 <div className={styles.rrRewardBar} style={{ width: `${rrData.rewardPercent}%` }} />
                                             </div>
                                             <div className={styles.rrLabelsRow}>
-                                                <span className={styles.rrRiskLabel}>Risk ({rrData.riskRatio})</span>
-                                                <span className={styles.rrRewardLabel}>Reward ({rrData.rewardRatio})</span>
+                                                <span className={styles.rrRiskLabel}>{t('aiStrategy.strategyExecutionView.risk', 'Risk')} ({rrData.riskRatio})</span>
+                                                <span className={styles.rrRewardLabel}>{t('aiStrategy.strategyExecutionView.reward', 'Reward')} ({rrData.rewardRatio})</span>
                                             </div>
                                         </div>
                                     </div>
@@ -347,7 +347,7 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
                                             type="button"
                                             className={styles.viewTradeDetailBtn}
                                             onClick={() => handleViewDetail(item)}
-                                            title={`View detailed chart and execution for ${meta.short}`}
+                                            title={t('aiStrategy.strategyExecutionView.viewDetailTitle', 'View detailed chart and execution for {{symbol}}', { symbol: meta.short })}
                                         >
                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                                                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />

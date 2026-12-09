@@ -5,6 +5,7 @@ import styles from '../calculator.module.scss';
 import { PAIRS_CONFIG, CURRENCIES, RATES_TO_USD } from '../config';
 import CustomDropdown from './CustomDropdown';
 import { useLanguage } from '@/context/LanguageContext';
+import { formatNumber } from '@/lib/i18n';
 
 export default function PipCalculator({ onCopy, copied }) {
     const { t } = useLanguage();
@@ -77,7 +78,7 @@ export default function PipCalculator({ onCopy, copied }) {
                     <div className={styles.inputGroup}>
                         <label>
                             {t('calculator.tradeSizeLots', 'Trade Size (Lots)')}
-                            <span className={styles.hint}>{pipLots} Lot = {(parseFloat(pipLots || 0) * (PAIRS_CONFIG[pipPair]?.contractSize || 100000)).toLocaleString()} units</span>
+                            <span className={styles.hint}>{t('calculator.pipCalculator.lotUnits', '{{lots}} Lot = {{units}} units', { lots: pipLots, units: formatNumber(parseFloat(pipLots || 0) * (PAIRS_CONFIG[pipPair]?.contractSize || 100000)) })}</span>
                         </label>
                         <input
                             type="number"
@@ -85,7 +86,7 @@ export default function PipCalculator({ onCopy, copied }) {
                             min="0.01"
                             value={pipLots}
                             onChange={(e) => setPipLots(e.target.value)}
-                            placeholder="e.g. 1.0"
+                            placeholder={t('calculator.pipCalculator.placeholderLots', 'e.g. 1.0')}
                         />
                         <div className={styles.quickChips}>
                             {['0.01', '0.10', '0.50', '1.0', '5.0'].map((l) => (
@@ -95,7 +96,7 @@ export default function PipCalculator({ onCopy, copied }) {
                                     className={`${styles.chipBtn} ${pipLots === l ? styles.activeChip : ''}`}
                                     onClick={() => setPipLots(l)}
                                 >
-                                    {l} Lot
+                                    {t('calculator.pipCalculator.chipLot', '{{n}} Lot', { n: l })}
                                 </button>
                             ))}
                         </div>
@@ -109,7 +110,7 @@ export default function PipCalculator({ onCopy, copied }) {
                             min="1"
                             value={pipAmount}
                             onChange={(e) => setPipAmount(e.target.value)}
-                            placeholder="e.g. 10"
+                            placeholder={t('calculator.pipCalculator.placeholderPips', 'e.g. 10')}
                         />
                         <div className={styles.quickChips}>
                             {['10', '20', '50', '100'].map((p) => (
@@ -119,7 +120,7 @@ export default function PipCalculator({ onCopy, copied }) {
                                     className={`${styles.chipBtn} ${pipAmount === p ? styles.activeChip : ''}`}
                                     onClick={() => setPipAmount(p)}
                                 >
-                                    {p} Pips
+                                    {t('calculator.pipCalculator.chipPips', '{{n}} Pips', { n: p })}
                                 </button>
                             ))}
                         </div>
@@ -128,14 +129,14 @@ export default function PipCalculator({ onCopy, copied }) {
                     <div className={`${styles.inputGroup} ${styles.fullWidth}`}>
                         <label>
                             {t('calculator.pipSizeStandard', 'Pip Size Standard')}
-                            <span className={styles.hint}>Auto-detected: {PAIRS_CONFIG[pipPair]?.pipSize}</span>
+                            <span className={styles.hint}>{t('calculator.pipCalculator.autoDetected', 'Auto-detected: {{size}}', { size: PAIRS_CONFIG[pipPair]?.pipSize })}</span>
                         </label>
                         <input
                             type="number"
                             step="0.0001"
                             value={customPipSize || PAIRS_CONFIG[pipPair]?.pipSize || '0.0001'}
                             onChange={(e) => setCustomPipSize(e.target.value)}
-                            placeholder="e.g. 0.0001"
+                            placeholder={t('calculator.pipCalculator.placeholderPipSize', 'e.g. 0.0001')}
                         />
                     </div>
                 </div>
@@ -172,19 +173,19 @@ export default function PipCalculator({ onCopy, copied }) {
                     </div>
 
                     <div className={styles.primaryResultBlock}>
-                        <div className={styles.resultLabel}>{t('calculator.totalPipValue', 'Total Pip Value')} ({pipAmount} Pips)</div>
+                        <div className={styles.resultLabel}>{t('calculator.pipCalculator.totalForPips', 'Total Pip Value ({{n}} Pips)', { n: pipAmount })}</div>
                         <div className={styles.resultValue}>
-                            {pipCurrency} {pipResult.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            {pipCurrency} {formatNumber(pipResult.total, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
                         <div className={styles.resultSubtext}>
-                            1 Pip = {pipCurrency} {pipResult.onePip.toFixed(2)}
+                            {t('calculator.pipCalculator.onePip', '1 Pip = {{currency}} {{value}}', { currency: pipCurrency, value: pipResult.onePip.toFixed(2) })}
                         </div>
                     </div>
 
                     <div className={styles.breakdownList}>
                         <div className={styles.breakdownItem}>
                             <span>{t('calculator.positionVolume', 'Position Volume')}</span>
-                            <span>{pipResult.units.toLocaleString()} Units</span>
+                            <span>{t('calculator.pipCalculator.unitsCount', '{{n}} Units', { n: formatNumber(pipResult.units) })}</span>
                         </div>
                         <div className={styles.breakdownItem}>
                             <span>{t('calculator.singlePipValue', 'Single Pip Value')}</span>

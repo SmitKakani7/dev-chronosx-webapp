@@ -28,6 +28,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 
 import { getHeroFeatures } from '@/lib/authHeroFeatures';
+import { localizeServerText } from '@/lib/i18n';
 
 const DarkLogo = '/assets/logo/logo.png';
 const LightLogo = '/assets/logo/darklogo.png';
@@ -126,7 +127,7 @@ const Login = () => {
 
                     if (status.exists && !status.is_active) {
                         clearAuthSession();
-                        toast.error('Your account is inactive. Please contact admin.');
+                        toast.error(t('auth.loginIndex.accountInactive', 'Your account is inactive. Please contact admin.'));
                         return;
                     }
 
@@ -196,7 +197,7 @@ const Login = () => {
 
             if (status.exists && !status.is_active) {
                 clearAuthSession();
-                toast.error('Your account is inactive. Please contact admin.');
+                toast.error(t('auth.loginIndex.accountInactive', 'Your account is inactive. Please contact admin.'));
                 return;
             }
 
@@ -246,15 +247,21 @@ const Login = () => {
                 return;
             }
 
-            let msg = rawMsg || 'Something went wrong. Please try again.';
+            let msg = rawMsg || t('auth.loginIndex.somethingWrong', 'Something went wrong. Please try again.');
+            let msgIsServer = Boolean(rawMsg);
             if (
                 lowerMsg.includes('account is not active') ||
                 lowerMsg.includes('account is inactive') ||
                 lowerMsg.includes('account not active')
             ) {
-                msg = 'Account is not active. Please contact admin.';
+                msg = t('auth.loginIndex.accountNotActive', 'Account is not active. Please contact admin.');
+                msgIsServer = false;
             }
-            toast.error(msg);
+            if (msgIsServer) {
+                localizeServerText(msg).then((m) => toast.error(m));
+            } else {
+                toast.error(msg);
+            }
         } finally {
             setLoading(false);
         }
@@ -264,18 +271,18 @@ const Login = () => {
         if (e) e.preventDefault();
 
         if (!phoneNumber) {
-            setPhoneError('Phone number is required.');
+            setPhoneError(t('auth.loginIndex.phoneRequired', 'Phone number is required.'));
             return;
         }
 
         if (!isValidPhoneNumber(phoneNumber)) {
-            setPhoneError('Please enter a valid phone number with country code.');
+            setPhoneError(t('auth.loginIndex.phoneInvalid', 'Please enter a valid phone number with country code.'));
             return;
         }
 
         const activeUid = pendingPhoneUserId || getStoredUserId();
         if (!activeUid) {
-            toast.error('Session expired. Please log in again.');
+            toast.error(t('auth.loginIndex.sessionExpired', 'Session expired. Please log in again.'));
             clearAuthSession();
             setPendingPhoneUserId('');
             return;
@@ -348,19 +355,32 @@ const Login = () => {
                 window.dispatchEvent(new CustomEvent('user:updated'));
             }
 
-            toast.success(apiRes?.message || 'Phone number verified and saved!');
+            if (apiRes?.message) {
+                localizeServerText(apiRes.message).then((m) => toast.success(m));
+            } else {
+                toast.success(t('auth.loginIndex.phoneVerified', 'Phone number verified and saved!'));
+            }
             window.location.assign(resolvePostAuthTarget());
         } catch (err) {
             console.error('Failed to save phone number after verification:', err);
             const msg = String(err.message || '');
-            let userFriendlyMsg = 'Failed to save phone number.';
+            let userFriendlyMsg = t('auth.loginIndex.phoneSaveFailed', 'Failed to save phone number.');
+            let friendlyIsServer = false;
             if (msg.includes('unique constraint') || msg.includes('duplicate key') || msg.includes('already exists') || msg.includes('already in use')) {
-                userFriendlyMsg = 'This phone number is already in use.';
+                userFriendlyMsg = t('auth.loginIndex.phoneInUse', 'This phone number is already in use.');
             } else if (msg) {
                 userFriendlyMsg = msg;
+                friendlyIsServer = true;
             }
-            setPhoneError(userFriendlyMsg);
-            toast.error(userFriendlyMsg);
+            if (friendlyIsServer) {
+                localizeServerText(userFriendlyMsg).then((m) => {
+                    setPhoneError(m);
+                    toast.error(m);
+                });
+            } else {
+                setPhoneError(userFriendlyMsg);
+                toast.error(userFriendlyMsg);
+            }
         } finally {
             setSavingPhone(false);
             setShowOtpModal(false);
@@ -391,7 +411,7 @@ const Login = () => {
                             {/* Center/Bottom Info Stack */}
                             <div className={styles.leftMainBlock}>
                                 {/* Brand Logo */}
-                                <Link href="/" className={styles.brandHeaderLink} title="ChronosX Home">
+                                <Link href="/" className={styles.brandHeaderLink} title={t('auth.loginIndex.homeTitle', 'ChronosX Home')}>
                                     <img src={Logo} alt="ChronosX" className={styles.leftLogoImg} />
                                 </Link>
 
@@ -444,7 +464,7 @@ const Login = () => {
                         <div className={styles.formInnerContainer}>
                             {/* Mobile Brand Logo (Visible only on mobile/tablet) */}
                             <div className={styles.mobileLogoWrapper}>
-                                <Link href="/" className={styles.mobileLogoLink} title="ChronosX Home">
+                                <Link href="/" className={styles.mobileLogoLink} title={t('auth.loginIndex.homeTitle', 'ChronosX Home')}>
                                     <img src={Logo} alt="ChronosX" className={styles.mobileLogoImg} />
                                 </Link>
                             </div>

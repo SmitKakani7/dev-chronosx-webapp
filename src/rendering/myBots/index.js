@@ -8,6 +8,7 @@ import { MyBotsIcon } from '@/icons/sidebarIcons';
 import { useLanguage } from '@/context/LanguageContext';
 import { toast } from '@/components/toast';
 import { getStoredUserId } from '@/lib/authSession';
+import { tr } from '@/lib/i18n';
 
 import DeleteBotModal from './components/DeleteBotModal';
 import StrategyDetailModal from './components/StrategyDetailModal';
@@ -124,7 +125,7 @@ export default function MyBots() {
                         localCustomBots = saved.map((item, idx) => ({
                             id: item.id || `local_custom_${idx}`,
                             strategyId: item.strategyId || item.id,
-                            name: item.name || 'Custom Algo Bot',
+                            name: item.name || tr('myBots.index.defaultBotName', 'Custom Algo Bot'),
                             symbol: item.symbol || 'EUR/USD',
                             timeframe: item.timeframe || '1h',
                             type: item.type || 'Custom Bot',
@@ -135,7 +136,7 @@ export default function MyBots() {
                             riskReward: item.riskReward || '1:2.0',
                             lots: item.lotSize || item.lots || 0.1,
                             pattern: item.pattern || 'Technical Rules',
-                            description: item.description || 'Custom user created algorithmic bot.',
+                            description: item.description || tr('myBots.index.defaultBotDesc', 'Custom user created algorithmic bot.'),
                             createdAt: item.createdAt || new Date().toISOString(),
                             creationType: 'manual',
                             creation_type: 'manual',
@@ -176,7 +177,7 @@ export default function MyBots() {
         const updated = bots.map((b) => {
             if (b.id === botId) {
                 const newStatus = b.status === 'active' ? 'paused' : 'active';
-                toast.success(`Bot "${b.name}" is now ${newStatus.toUpperCase()}`);
+                toast.success(t('myBots.index.botStatusChanged', 'Bot "{{name}}" is now {{status}}', { name: b.name, status: newStatus === 'active' ? t('myBots.index.statusLive', 'LIVE') : t('myBots.index.statusPaused', 'PAUSED') }));
                 return { ...b, status: newStatus };
             }
             return b;
@@ -219,7 +220,7 @@ export default function MyBots() {
 
         const updated = bots.filter((b) => b.id !== botId);
         saveBots(updated);
-        toast.success(`Strategy "${botName}" deleted`);
+        toast.success(t('myBots.index.strategyDeleted', 'Strategy "{{name}}" deleted', { name: botName }));
         setIsDeleting(false);
         setBotToDelete(null);
     };
@@ -401,8 +402,10 @@ export default function MyBots() {
                             <h3 className={styles.noResultsTitle}>{t('myBots.noResultsTitle', 'No Matching Strategies Found')}</h3>
                             <p className={styles.noResultsDesc}>
                                 {searchQuery
-                                    ? <>No trading strategies matched your search &ldquo;<strong>{searchQuery}</strong>&rdquo;{filterCreationType !== 'all' ? ` in ${filterCreationType === 'ai' ? t('myBots.filterAi', 'AI Bots') : t('myBots.filterManual', 'Manual / Custom Bots')}` : ''}.</>
-                                    : <>No trading strategies found in &ldquo;<strong>{filterCreationType === 'ai' ? t('myBots.filterAi', 'AI Bots') : t('myBots.filterManual', 'Manual / Custom Bots')}</strong>&rdquo;.</>
+                                    ? (filterCreationType !== 'all'
+                                        ? t('myBots.index.noMatchSearchInFilter', 'No trading strategies matched your search “{{query}}” in {{filter}}.', { query: searchQuery, filter: filterCreationType === 'ai' ? t('myBots.filterAi', 'AI Bots') : t('myBots.filterManual', 'Manual / Custom Bots') })
+                                        : t('myBots.index.noMatchSearch', 'No trading strategies matched your search “{{query}}”.', { query: searchQuery }))
+                                    : t('myBots.index.noneInFilter', 'No trading strategies found in “{{filter}}”.', { filter: filterCreationType === 'ai' ? t('myBots.filterAi', 'AI Bots') : t('myBots.filterManual', 'Manual / Custom Bots') })
                                 }
                             </p>
                             <div className={styles.noResultsActions}>
@@ -453,6 +456,7 @@ export default function MyBots() {
 }
 
 function BacktestCreditNote() {
+    const { t } = useLanguage();
     const [credits, setCredits] = React.useState(null);
     React.useEffect(() => {
         let active = true;
@@ -483,7 +487,7 @@ function BacktestCreditNote() {
                 <line x1="12" y1="16" x2="12" y2="12" />
                 <line x1="12" y1="8" x2="12.01" y2="8" />
             </svg>
-            <span>Note: Each backtest deducts <strong>{credits} Credits</strong>.</span>
+            <span>{t('myBots.index.backtestNote', 'Note: Each backtest deducts {{credits}} Credits.', { credits })}</span>
         </div>
     );
 }

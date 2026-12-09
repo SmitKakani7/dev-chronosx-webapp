@@ -171,8 +171,8 @@ export default function StrategyDropdown({ strategies: propStrategies = [], sele
 
     const selectedStrategy = strategies.find(st => (st.id || st.strategy_id) === selectedId);
     const selectedLabel = selectedStrategy 
-        ? (selectedStrategy.name || selectedStrategy.title || selectedStrategy.description || `Strategy ${selectedStrategy.id}`)
-        : (loading ? 'Loading strategies...' : 'No Strategies Available');
+        ? (selectedStrategy.name || selectedStrategy.title || selectedStrategy.description || t('aiStrategy.strategyDropdown.strategyId', 'Strategy {{id}}', { id: selectedStrategy.id }))
+        : (loading ? t('aiStrategy.strategyDropdown.loading', 'Loading strategies...') : t('aiStrategy.strategyDropdown.noneAvailable', 'No Strategies Available'));
 
     return (
         <div className={styles.strategyDropdownContainer} ref={dropdownRef}>
@@ -193,7 +193,7 @@ export default function StrategyDropdown({ strategies: propStrategies = [], sele
                     <div className={styles.customDropdownMenu}>
                         {strategies.map((st) => {
                             const optionId = st.id || st.strategy_id;
-                            const optionLabel = st.name || st.title || st.description || `Strategy ${st.id}`;
+                            const optionLabel = st.name || st.title || st.description || t('aiStrategy.strategyDropdown.strategyId', 'Strategy {{id}}', { id: st.id });
                             const isSelected = optionId === selectedId;
                             
                             return (

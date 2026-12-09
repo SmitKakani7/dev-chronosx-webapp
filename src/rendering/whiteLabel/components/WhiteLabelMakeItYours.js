@@ -9,8 +9,8 @@ import styles from '../whiteLabel.module.scss';
 
 const CUSTOMIZATION_POINTS = [
     {
-        title: 'Your Logo & Visual Identity',
-        desc: 'Place your brand identity at the absolute center of the user experience. Adapt the interface around your brand colors, typography, and dark/light design systems.',
+        titleKey: 'whiteLabel.makeItYours.point1Title', title: 'Your Logo & Visual Identity',
+        descKey: 'whiteLabel.makeItYours.point1Desc', desc: 'Place your brand identity at the absolute center of the user experience. Adapt the interface around your brand colors, typography, and dark/light design systems.',
         icon: (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="10" />
@@ -21,8 +21,8 @@ const CUSTOMIZATION_POINTS = [
         )
     },
     {
-        title: 'Custom Domain & Ecosystem',
-        desc: 'Seamlessly host on your own domain (e.g. app.yourbrand.com) and position the platform as part of your existing website, application, and customer journey.',
+        titleKey: 'whiteLabel.makeItYours.point2Title', title: 'Custom Domain & Ecosystem',
+        descKey: 'whiteLabel.makeItYours.point2Desc', desc: 'Seamlessly host on your own domain (e.g. app.yourbrand.com) and position the platform as part of your existing website, application, and customer journey.',
         icon: (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="10" />
@@ -32,8 +32,8 @@ const CUSTOMIZATION_POINTS = [
         )
     },
     {
-        title: 'Flexible Feature Configuration',
-        desc: 'Structure platform modules around your business model. Enable or disable AI Chart Vision, Market Copilot, Past Trade Audit, or Backtesting as desired.',
+        titleKey: 'whiteLabel.makeItYours.point3Title', title: 'Flexible Feature Configuration',
+        descKey: 'whiteLabel.makeItYours.point3Desc', desc: 'Structure platform modules around your business model. Enable or disable AI Chart Vision, Market Copilot, Past Trade Audit, or Backtesting as desired.',
         icon: (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M12 20h9" />
@@ -42,8 +42,8 @@ const CUSTOMIZATION_POINTS = [
         )
     },
     {
-        title: 'Direct Customer Relationships',
-        desc: 'Retain 100% ownership of your customer data, signups, user credentials, and engagement metrics within your private enterprise database.',
+        titleKey: 'whiteLabel.makeItYours.point4Title', title: 'Direct Customer Relationships',
+        descKey: 'whiteLabel.makeItYours.point4Desc', desc: 'Retain 100% ownership of your customer data, signups, user credentials, and engagement metrics within your private enterprise database.',
         icon: (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
@@ -61,7 +61,7 @@ export default function WhiteLabelMakeItYours() {
                 {/* Centered Section Header */}
                 <SectionHeader
                     badge={t('whiteLabel.makeItYoursBadge', 'Your Brand, Your Platform')}
-                    title="Make the Experience Yours."
+                    title={t('whiteLabel.makeItYours.title', 'Make the Experience Yours.')}
                     description={t('whiteLabel.makeItYoursSubtitle', "Your users shouldn't feel like they're using someone else's product. The experience should belong completely to your brand.")}
                     align="center"
                     className={styles.makeItYoursHeader}
@@ -83,8 +83,8 @@ export default function WhiteLabelMakeItYours() {
                                         {point.icon}
                                     </div>
                                     <div className={styles.pointContent}>
-                                        <h4>{point.title}</h4>
-                                        <p>{point.desc}</p>
+                                        <h4>{t(point.titleKey, point.title)}</h4>
+                                        <p>{t(point.descKey, point.desc)}</p>
                                     </div>
                                 </div>
                             ))}

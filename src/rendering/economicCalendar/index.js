@@ -95,7 +95,7 @@ export default function EconomicCalendar() {
     <section className={styles.economicCalendar}>
       <CommonSectionHeader
         as="h1"
-        badge="MACROECONOMIC EVENT RADAR"
+        badge={t('economicCalendar.index.badge', 'MACROECONOMIC EVENT RADAR')}
         badgeIcon={
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -124,7 +124,7 @@ export default function EconomicCalendar() {
           </div>
           <div className={styles.loaderMeta}>
             <span className={styles.loaderText}>
-              Loading Economic Calendar
+              {t('economicCalendar.index.loading', 'Loading Economic Calendar')}
               <span className={styles.loaderDots}>
                 <span />
                 <span />
@@ -132,7 +132,7 @@ export default function EconomicCalendar() {
               </span>
             </span>
             <span className={styles.loaderSubtext}>
-              Synchronizing global macroeconomic releases
+              {t('economicCalendar.index.syncing', 'Synchronizing global macroeconomic releases')}
             </span>
           </div>
         </div>
@@ -141,7 +141,7 @@ export default function EconomicCalendar() {
           <div className="tradingview-widget-container__widget" />
           <div className="tradingview-widget-copyright" style={{ display: 'none' }}>
             <a href="https://www.tradingview.com/economic-calendar/" rel="noopener nofollow" target="_blank">
-              Economic Calendar by TradingView
+              {t('economicCalendar.index.byTradingView', 'Economic Calendar by TradingView')}
             </a>
           </div>
         </div>

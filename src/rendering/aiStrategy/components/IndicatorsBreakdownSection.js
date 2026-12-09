@@ -40,7 +40,7 @@ export default function IndicatorsBreakdownSection({
                             borderColor: isBullish ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'
                         }}
                     >
-                        {trendAnalysis.direction || 'Neutral'}
+                        {trendAnalysis.direction || t('aiStrategy.indicatorsBreakdownSection.neutral', 'Neutral')}
                     </span>
                 </div>
 
@@ -49,8 +49,8 @@ export default function IndicatorsBreakdownSection({
                     <div className={styles.trendRowHeader}>
                         <TrendBoxIcon isBullish={isBullish} />
                         <div className={styles.trendHeaderText}>
-                            <h4>{trendAnalysis.direction || 'Neutral'} Trend</h4>
-                            <span>{trendAnalysis.strength || 'Consistent technical alignment'}</span>
+                            <h4>{t('aiStrategy.indicatorsBreakdownSection.directionTrend', '{{direction}} Trend', { direction: trendAnalysis.direction || t('aiStrategy.indicatorsBreakdownSection.neutral', 'Neutral') })}</h4>
+                            <span>{trendAnalysis.strength || t('aiStrategy.indicatorsBreakdownSection.consistentAlignment', 'Consistent technical alignment')}</span>
                         </div>
                     </div>
 
@@ -66,7 +66,7 @@ export default function IndicatorsBreakdownSection({
                                     className={styles.positionTxt}
                                     style={{ color: trendAnalysis.ema_20?.position === 'Above' ? '#10b981' : '#ef4444' }}
                                 >
-                                    {trendAnalysis.ema_20?.position || 'Below'}
+                                    {trendAnalysis.ema_20?.position || t('aiStrategy.indicatorsBreakdownSection.below', 'Below')}
                                 </span>
                                 <TrendArrowIcon direction={trendAnalysis.ema_20?.position} />
                             </div>
@@ -82,7 +82,7 @@ export default function IndicatorsBreakdownSection({
                                     className={styles.positionTxt}
                                     style={{ color: trendAnalysis.ema_50?.position === 'Above' ? '#10b981' : '#ef4444' }}
                                 >
-                                    {trendAnalysis.ema_50?.position || 'Below'}
+                                    {trendAnalysis.ema_50?.position || t('aiStrategy.indicatorsBreakdownSection.below', 'Below')}
                                 </span>
                                 <TrendArrowIcon direction={trendAnalysis.ema_50?.position} />
                             </div>
@@ -98,7 +98,7 @@ export default function IndicatorsBreakdownSection({
                                     className={styles.positionTxt}
                                     style={{ color: trendAnalysis.supertrend?.direction === 'BULLISH' ? '#10b981' : '#ef4444' }}
                                 >
-                                    {trendAnalysis.supertrend?.direction === 'BULLISH' ? 'Above' : 'Below'}
+                                    {trendAnalysis.supertrend?.direction === 'BULLISH' ? t('aiStrategy.indicatorsBreakdownSection.above', 'Above') : t('aiStrategy.indicatorsBreakdownSection.below', 'Below')}
                                 </span>
                                 <TrendArrowIcon direction={trendAnalysis.supertrend?.direction === 'BULLISH' ? 'Above' : 'Below'} />
                             </div>
@@ -108,7 +108,7 @@ export default function IndicatorsBreakdownSection({
                     {/* Trend Confidence Visual Progress */}
                     <div className={styles.trendConfidenceContainer}>
                         <div className={styles.confidenceTexts}>
-                            <span>Trend Confidence</span>
+                            <span>{t('aiStrategy.indicatorsBreakdownSection.trendConfidence', 'Trend Confidence')}</span>
                             <strong>{trendAnalysis.trend_confidence || '75%'}</strong>
                         </div>
                         <div className={styles.confidenceTrack}>
@@ -147,7 +147,7 @@ export default function IndicatorsBreakdownSection({
                             <div className={styles.rsiNameWithStatus}>
                                 <span className={styles.sliderName}>RSI (14)</span>
                                 <span className={styles.sliderStatusLabel}>
-                                    {momentum.rsi?.value < 30 ? 'Oversold (<30)' : momentum.rsi?.value > 70 ? 'Overbought (>70)' : 'Neutral Dynamic'}
+                                    {momentum.rsi?.value < 30 ? t('aiStrategy.indicatorsBreakdownSection.oversold', 'Oversold (<30)') : momentum.rsi?.value > 70 ? t('aiStrategy.indicatorsBreakdownSection.overbought', 'Overbought (>70)') : t('aiStrategy.indicatorsBreakdownSection.neutralDynamic', 'Neutral Dynamic')}
                                 </span>
                             </div>
                             <span className={styles.sliderValTxt}>{formatValue(momentum.rsi?.value) || '50.0'}</span>
@@ -176,7 +176,7 @@ export default function IndicatorsBreakdownSection({
                                     className={styles.macdLabelValue}
                                     style={{ color: getScoreColor(momentum.macd.direction) }}
                                 >
-                                    {momentum.macd.direction || 'Neutral'}
+                                    {momentum.macd.direction || t('aiStrategy.indicatorsBreakdownSection.neutral', 'Neutral')}
                                 </span>
                             </div>
 
@@ -195,9 +195,9 @@ export default function IndicatorsBreakdownSection({
                                 )}
                             </div>
                             <div className={styles.macdSubDetailsRow}>
-                                <span>Line: <strong>{formatValue(momentum.macd.line)}</strong></span>
-                                <span>Signal: <strong>{formatValue(momentum.macd.signal)}</strong></span>
-                                <span>Hist: <strong>{formatValue(momentum.macd.histogram)}</strong></span>
+                                <span>{t('aiStrategy.indicatorsBreakdownSection.line', 'Line')}: <strong>{formatValue(momentum.macd.line)}</strong></span>
+                                <span>{t('aiStrategy.indicatorsBreakdownSection.signal', 'Signal')}: <strong>{formatValue(momentum.macd.signal)}</strong></span>
+                                <span>{t('aiStrategy.indicatorsBreakdownSection.hist', 'Hist')}: <strong>{formatValue(momentum.macd.histogram)}</strong></span>
                             </div>
                         </div>
                     )}

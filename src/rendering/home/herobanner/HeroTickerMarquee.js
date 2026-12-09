@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useLanguage } from '@/context/LanguageContext';
 import { navigateFeature } from '@/lib/authRedirect';
 import { useLiveTickerPrices } from '@/lib/useLiveTickerPrices';
 import styles from './herobanner.module.scss';
@@ -135,6 +136,16 @@ const SparklineMini = React.memo(function SparklineMini({ isUp }) {
 });
 
 const TickerCard = React.memo(function TickerCard({ item, flashDir, onClick }) {
+  const { t } = useLanguage();
+  const signalMap = {
+    'BULLISH': t('homeSections.favoriteCoins.signals.bullish', 'BULLISH'),
+    'BEARISH': t('homeSections.favoriteCoins.signals.bearish', 'BEARISH'),
+    'STRONG BUY': t('homeSections.favoriteCoins.signals.strongBuy', 'STRONG BUY'),
+    'CONFLUENCE': t('homeSections.favoriteCoins.signals.confluence', 'CONFLUENCE'),
+    'MOMENTUM': t('homeSections.favoriteCoins.signals.momentum', 'MOMENTUM'),
+    'BREAKOUT': t('homeSections.favoriteCoins.signals.breakout', 'BREAKOUT'),
+    'STABLE': t('homeSections.favoriteCoins.signals.stable', 'STABLE'),
+  };
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -163,7 +174,7 @@ const TickerCard = React.memo(function TickerCard({ item, flashDir, onClick }) {
         <div className={styles.tickerCardTop}>
           <span className={styles.tickerCardName}>{item.name}</span>
           <span className={styles.tickerCardSymbol}>{item.symbol}</span>
-          <span className={styles.tickerSignalPill}>{item.signal}</span>
+          <span className={styles.tickerSignalPill}>{signalMap[item.signal] || item.signal}</span>
         </div>
         <div className={styles.tickerCardBottom}>
           <span className={`${styles.tickerPrice} ${flashDir === 'up' ? styles.flashUp : flashDir === 'down' ? styles.flashDown : ''}`}>
@@ -180,6 +191,7 @@ const TickerCard = React.memo(function TickerCard({ item, flashDir, onClick }) {
 });
 
 export default React.memo(function HeroTickerMarquee() {
+  const { t } = useLanguage();
   const router = useRouter();
   const { assets: liveAssets, flashMap } = useLiveTickerPrices(TICKER_ASSETS);
 
@@ -188,7 +200,7 @@ export default React.memo(function HeroTickerMarquee() {
   }, [router]);
 
   return (
-    <div className={styles.heroMarqueeWrapper} aria-label="Live Market Assets Ticker" dir="ltr">
+    <div className={styles.heroMarqueeWrapper} aria-label={t('homeSections.heroTickerMarquee.ariaLabel', 'Live Market Assets Ticker')} dir="ltr">
       <div className={styles.marqueeTrackWrapper} dir="ltr">
         <div className={styles.heroMarqueeTrack} dir="ltr">
           {/* First loop group */}

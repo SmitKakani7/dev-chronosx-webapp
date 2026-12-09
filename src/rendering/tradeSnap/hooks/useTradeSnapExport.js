@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import { toast } from '@/components/toast';
+import { tr, formatDate } from '@/lib/i18n';
 
 export function useTradeSnapExport() {
     const [isExporting, setIsExporting] = useState(false);
@@ -9,7 +10,7 @@ export function useTradeSnapExport() {
     const exportToPdf = useCallback(async (element, symbol = 'MARKET', timeframe = 'M15') => {
         if (isExporting) return;
         if (!element) {
-            toast.error('Unable to find report to download.');
+            toast.error(tr('tradeSnap.useTradeSnapExport.noReport', 'Unable to find report to download.'));
             return;
         }
 
@@ -18,7 +19,8 @@ export function useTradeSnapExport() {
             const cleanSymbol = String(symbol || 'MARKET').replace(/[^A-Z0-9]/gi, '').toUpperCase() || 'CHART_SCAN';
             const cleanTf = String(timeframe || 'M15').replace(/[^A-Z0-9]/gi, '').toUpperCase();
             const dateStr = new Date().toISOString().split('T')[0];
-            toast(`Generating PDF report for ${cleanSymbol}...`);
+            toast(tr('tradeSnap.useTradeSnapExport.generating', 'Generating PDF report for {{symbol}}...', { symbol: cleanSymbol }));
+            const dateDisplay = formatDate(new Date());
 
             // Dynamically import html2pdf and logo
             const html2pdf = (await import('html2pdf.js')).default;
@@ -69,14 +71,14 @@ export function useTradeSnapExport() {
                                 brandedHeader.innerHTML = `
                                     <div>
                                         <img src="${logoDataUrl || '/assets/logo/darklogo.png'}" alt="ChronosX" style="height: 28px; width: auto; max-width: 150px; object-fit: contain; display: block; margin-bottom: 4px;" />
-                                        <div style="font-size: 14px; font-weight: 800; color: #0F172A; margin: 0;">AI Neural Chart Vision & Pattern Scan</div>
-                                        <div style="font-size: 10px; color: #64748B; margin-top: 2px;">Instrument: <strong style="color: #0F172A;">${cleanSymbol}</strong> (${cleanTf}) • Generated: ${dateStr}</div>
+                                        <div style="font-size: 14px; font-weight: 800; color: #0F172A; margin: 0;">${tr('tradeSnap.useTradeSnapExport.reportTitle', 'AI Neural Chart Vision & Pattern Scan')}</div>
+                                        <div style="font-size: 10px; color: #64748B; margin-top: 2px;">${tr('tradeSnap.useTradeSnapExport.instrument', 'Instrument:')} <strong style="color: #0F172A;">${cleanSymbol}</strong> (${cleanTf}) • ${tr('tradeSnap.useTradeSnapExport.generated', 'Generated:')} ${dateDisplay}</div>
                                     </div>
                                     <div style="text-align: right;">
                                         <div style="background: #F0FDF4; border: 1px solid #10B981; color: #047857; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block;">
-                                            CHART SCAN AUDIT
+                                            ${tr('tradeSnap.useTradeSnapExport.chartScanAudit', 'CHART SCAN AUDIT')}
                                         </div>
-                                        <div style="font-size: 8px; color: #94A3B8; margin-top: 3px; font-weight: 600;">CONFIDENTIAL REPORT</div>
+                                        <div style="font-size: 8px; color: #94A3B8; margin-top: 3px; font-weight: 600;">${tr('tradeSnap.useTradeSnapExport.confidential', 'CONFIDENTIAL REPORT')}</div>
                                     </div>
                                 `;
                                 target.insertBefore(brandedHeader, target.firstChild);
@@ -297,10 +299,10 @@ export function useTradeSnapExport() {
             };
 
             await html2pdf().set(opt).from(element).save();
-            toast.success('AI Chart Scan Report downloaded successfully!');
+            toast.success(tr('tradeSnap.useTradeSnapExport.downloaded', 'AI Chart Scan Report downloaded successfully!'));
         } catch (err) {
             console.error('PDF export failed:', err);
-            toast.error('Failed to generate PDF. Please try again.');
+            toast.error(tr('tradeSnap.useTradeSnapExport.failed', 'Failed to generate PDF. Please try again.'));
         } finally {
             setIsExporting(false);
         }

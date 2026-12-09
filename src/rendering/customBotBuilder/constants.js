@@ -8,14 +8,21 @@ export const getSteps = (t) => [
 
 export const STEPS = getSteps(null);
 
-export const TRADING_PAIRS = [
-    { value: 'XAU/USD', label: 'XAU/USD (Gold)', category: 'Commodities' },
-    { value: 'EUR/USD', label: 'EUR/USD', category: 'Forex' },
-    { value: 'GBP/USD', label: 'GBP/USD', category: 'Forex' },
-    { value: 'GBP/JPY', label: 'GBP/JPY', category: 'Forex' },
-    { value: 'EUR/JPY', label: 'EUR/JPY', category: 'Forex' },
-    { value: 'USD/CAD', label: 'USD/CAD', category: 'Forex' }
-];
+// `category` stays a logic value (used for badge styling); `categoryLabel` is the display text.
+export const getTradingPairs = (t) => {
+    const tt = t || ((_key, fallback) => fallback);
+    const forex = tt('botBuilder.categories.forex', 'Forex');
+    return [
+        { value: 'XAU/USD', label: tt('botBuilder.pairs.xauusd', 'XAU/USD (Gold)'), category: 'Commodities', categoryLabel: tt('botBuilder.categories.commodities', 'Commodities') },
+        { value: 'EUR/USD', label: 'EUR/USD', category: 'Forex', categoryLabel: forex },
+        { value: 'GBP/USD', label: 'GBP/USD', category: 'Forex', categoryLabel: forex },
+        { value: 'GBP/JPY', label: 'GBP/JPY', category: 'Forex', categoryLabel: forex },
+        { value: 'EUR/JPY', label: 'EUR/JPY', category: 'Forex', categoryLabel: forex },
+        { value: 'USD/CAD', label: 'USD/CAD', category: 'Forex', categoryLabel: forex }
+    ];
+};
+
+export const TRADING_PAIRS = getTradingPairs(null);
 
 export const getTimeframes = (t) => [
     { value: '5m', label: t ? t('botBuilder.timeframes.m5', '5 Minutes (M5)') : '5 Minutes (M5)' },
@@ -27,6 +34,7 @@ export const getTimeframes = (t) => [
 export const TIMEFRAMES = getTimeframes(null);
 
 import { DEFAULT_INDICATOR_DEFINITIONS } from '@/lib/indicatorsData';
+import { tr } from '@/lib/i18n';
 
 export const INDICATOR_DEFINITIONS = DEFAULT_INDICATOR_DEFINITIONS;
 
@@ -79,10 +87,10 @@ export function getConditionParams(indicatorKey = 'ema_crossover', condition = '
         const defaults = getNextEmaDefaults(existingConditions, excludeIndex, true);
         return {
             fields: [
-                { key: 'fastPeriod', label: 'EMA Period', type: 'number', default: defaults.fastPeriod, min: 1, max: 1000, step: 1 }
+                { key: 'fastPeriod', label: tr('botBuilder.params.emaPeriod', 'EMA Period'), type: 'number', default: defaults.fastPeriod, min: 1, max: 1000, step: 1 }
             ],
             defaultParams: defaults,
-            paramLabels: { fastPeriod: 'EMA Period' }
+            paramLabels: { fastPeriod: tr('botBuilder.params.emaPeriod', 'EMA Period') }
         };
     }
 
@@ -90,13 +98,13 @@ export function getConditionParams(indicatorKey = 'ema_crossover', condition = '
         const defaults = getNextEmaDefaults(existingConditions, excludeIndex, false);
         return {
             fields: [
-                { key: 'fastPeriod', label: 'Fast Period', type: 'number', default: defaults.fastPeriod, min: 1, max: 500, step: 1 },
-                { key: 'slowPeriod', label: 'Slow Period', type: 'number', default: defaults.slowPeriod, min: 2, max: 1000, step: 1 }
+                { key: 'fastPeriod', label: tr('botBuilder.params.fastPeriod', 'Fast Period'), type: 'number', default: defaults.fastPeriod, min: 1, max: 500, step: 1 },
+                { key: 'slowPeriod', label: tr('botBuilder.params.slowPeriod', 'Slow Period'), type: 'number', default: defaults.slowPeriod, min: 2, max: 1000, step: 1 }
             ],
             defaultParams: defaults,
             paramLabels: {
-                fastPeriod: 'Fast Period',
-                slowPeriod: 'Slow Period'
+                fastPeriod: tr('botBuilder.params.fastPeriod', 'Fast Period'),
+                slowPeriod: tr('botBuilder.params.slowPeriod', 'Slow Period')
             }
         };
     }

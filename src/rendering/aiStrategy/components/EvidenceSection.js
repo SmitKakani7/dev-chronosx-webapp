@@ -1,13 +1,16 @@
 ﻿'use client';
 
 import React from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from '../aiStrategy.module.scss';
 import { CircleCheckIcon, getScoreColor, IndicatorIcon } from '@/icons/analysisIcons';
 
 export default function EvidenceSection({
     evidence = {},
-    title = 'EVIDENCE'
+    title
 }) {
+    const { t } = useLanguage();
+    title = title || t('aiStrategy.evidenceSection.title', 'EVIDENCE');
     // Filter out volume from evidence cards as requested
     const validEntries = Object.entries(evidence).filter(([key, data]) => {
         if (key === 'volume') return false;
@@ -28,7 +31,7 @@ export default function EvidenceSection({
                 </div>
                 <span className={styles.evidenceVerifiedBadge}>
                     <span className={styles.verifiedDot} />
-                    Quantitative Validation
+                    {t('aiStrategy.evidenceSection.quantValidation', 'Quantitative Validation')}
                 </span>
             </div>
 
@@ -42,7 +45,7 @@ export default function EvidenceSection({
                             <div className={styles.evidenceCardHeader}>
                                 <div className={styles.evidenceTypeGroup}>
                                     <IndicatorIcon type={key} />
-                                    <span className={styles.evidenceTypeTitle}>{key.toUpperCase()} EVIDENCE</span>
+                                    <span className={styles.evidenceTypeTitle}>{t('aiStrategy.evidenceSection.typeEvidence', '{{type}} EVIDENCE', { type: key.toUpperCase() })}</span>
                                 </div>
                                 <span
                                     className={styles.evidenceActionPill}

@@ -9,6 +9,7 @@ import { getStoredUserId } from '@/lib/authSession';
 import { toast } from '@/components/toast';
 import { notifyCreditsUpdated } from '@/lib/credits';
 import { useLanguage } from '@/context/LanguageContext';
+import { localizeServerText } from '@/lib/i18n';
 import { MonitorIcon } from '@/icons/tradeSnapIcons';
 import TradeSnapMobileNotice from './components/TradeSnapMobileNotice';
 import TradeSnapScannerPanel from './components/TradeSnapScannerPanel';
@@ -19,16 +20,6 @@ import TradeSnapGuidePanel from './components/TradeSnapGuidePanel';
 import useTradeSnapHistory from './hooks/useTradeSnapHistory';
 import { useTradeSnapStore } from '@/context/toolState';
 
-const AUTO_CAPTURE_OPTIONS = [
-    { value: '', label: 'Off' },
-    { value: '1', label: 'Every 1 min' },
-    { value: '5', label: 'Every 5 min' },
-    { value: '30', label: 'Every 30 min' },
-    { value: '60', label: 'Every 1 hour' },
-    { value: '90', label: 'Every 1.5 hour' },
-    { value: '120', label: 'Every 2 hour' },
-];
-
 function getUserId() {
     return getStoredUserId();
 }
@@ -36,6 +27,15 @@ function getUserId() {
 export default function TradeSnap() {
     const { t } = useLanguage();
     const [error, setError] = useState(null);
+    const autoCaptureOptions = [
+        { value: '', label: t('tradeSnap.index.autoOff', 'Off') },
+        { value: '1', label: t('tradeSnap.index.every1Min', 'Every 1 min') },
+        { value: '5', label: t('tradeSnap.index.every5Min', 'Every 5 min') },
+        { value: '30', label: t('tradeSnap.index.every30Min', 'Every 30 min') },
+        { value: '60', label: t('tradeSnap.index.every1Hour', 'Every 1 hour') },
+        { value: '90', label: t('tradeSnap.index.every15Hour', 'Every 1.5 hour') },
+        { value: '120', label: t('tradeSnap.index.every2Hour', 'Every 2 hour') },
+    ];
 
     const {
         isSharing,
@@ -106,7 +106,7 @@ export default function TradeSnap() {
     useEffect(() => {
         if (error) {
             toast.dismiss();
-            toast.error(error);
+            localizeServerText(error).then((m) => toast.error(m));
             setError(null);
         }
     }, [error]);
@@ -139,7 +139,7 @@ export default function TradeSnap() {
 
             if (!isScreenShareSupported || !navigator.mediaDevices?.getDisplayMedia) {
                 toast.dismiss();
-                throw new Error('Screen sharing is not supported on mobile devices or in Safari on iOS. Please use desktop Chrome, Edge, or Safari on Mac.');
+                throw new Error(t('tradeSnap.index.screenShareUnsupported', 'Screen sharing is not supported on mobile devices or in Safari on iOS. Please use desktop Chrome, Edge, or Safari on Mac.'));
             }
             let mediaStream;
             try {
@@ -168,14 +168,14 @@ export default function TradeSnap() {
             setTimeout(() => window.focus(), 100);
         } catch (err) {
             if (err?.name === 'NotAllowedError') {
-                setError('Screen sharing permission was denied.');
+                setError(t('tradeSnap.index.permissionDenied', 'Screen sharing permission was denied.'));
             } else if (err?.name === 'NotFoundError') {
-                setError('No screen sharing source was selected.');
+                setError(t('tradeSnap.index.noSourceSelected', 'No screen sharing source was selected.'));
             } else {
-                setError(err?.message || 'Failed to start screen sharing');
+                setError(err?.message || t('tradeSnap.index.startFailed', 'Failed to start screen sharing'));
             }
         }
-    }, [stopScreenShare, isScreenShareSupported, setAutoCaptureInterval, setNextScreenshotEndTime, setStream, setIsSharing]);
+    }, [stopScreenShare, isScreenShareSupported, setAutoCaptureInterval, setNextScreenshotEndTime, setStream, setIsSharing, t]);
 
     useEffect(() => {
         if (videoRef.current && stream) {
@@ -231,7 +231,7 @@ export default function TradeSnap() {
     const captureScreenshot = useCallback(async () => {
         const image = await captureFromVideo(videoRef.current);
         if (!image) {
-            setError('Unable to capture screenshot');
+            setError(t('tradeSnap.index.captureFailed', 'Unable to capture screenshot'));
             return;
         }
         setCapturedImage(image);
@@ -303,7 +303,7 @@ export default function TradeSnap() {
                     t('tradeSnap.analysisReadyNotification', 'AI Chart analysis complete! Trade setup generated.')
                 );
                 toast.success(t('tradeSnap.analysisSuccessToast', 'AI Chart analysis complete! Trade setup generated.'));
-                toast.success('15 credits have been deducted from your account.');
+                toast.success(t('tradeSnap.index.creditsDeducted', '{{count}} credits have been deducted from your account.', { count: 15 }));
                 if (typeof window !== 'undefined') {
                     try { sessionStorage.removeItem('chronosx_tradesnap_active_job'); } catch (_) {}
                 }
@@ -314,7 +314,7 @@ export default function TradeSnap() {
             }
 
             if (err?.message?.includes('timed out') || err?.name === 'AbortError') {
-                const timeoutMsg = err?.message || 'Analysis timed out after 75s. The server is under high load. Please retry.';
+                const timeoutMsg = err?.message || t('tradeSnap.index.timedOut', 'Analysis timed out after 75s. The server is under high load. Please retry.');
                 setAnalysisError(timeoutMsg);
                 setError(timeoutMsg);
                 return;
@@ -328,7 +328,7 @@ export default function TradeSnap() {
                 return;
             }
             if (err?.status === 401 || err?.message?.toLowerCase().includes('session expired') || err?.message?.toLowerCase().includes('log in')) {
-                const authMsg = err?.message || 'Session expired. Please log in again.';
+                const authMsg = err?.message || t('tradeSnap.index.sessionExpired', 'Session expired. Please log in again.');
                 setAnalysisError(authMsg);
                 setError(authMsg);
                 return;
@@ -443,7 +443,7 @@ export default function TradeSnap() {
                         videoRef={videoRef}
                         autoCaptureInterval={autoCaptureInterval}
                         setAutoCaptureInterval={setAutoCaptureInterval}
-                        autoCaptureOptions={AUTO_CAPTURE_OPTIONS}
+                        autoCaptureOptions={autoCaptureOptions}
                         nextScreenshotEndTime={nextScreenshotEndTime}
                         stopScreenShare={stopScreenShare}
                         handleScreenshot={handleScreenshot}

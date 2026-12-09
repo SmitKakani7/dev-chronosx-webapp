@@ -4,6 +4,8 @@ import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { createPortal } from 'react-dom';
 import styles from '../styles/strategyStudio.module.scss';
 import { formatCategoryDate } from '../utils/candlestickUtils';
+import { useLanguage } from '@/context/LanguageContext';
+import { formatNumber } from '@/lib/i18n';
 
 // O(log N) binary search for nearest candle index within [firstTs - tol, lastTs + tol]
 function findCandleIndexInRange(candles, targetTs, toleranceMs) {
@@ -51,6 +53,7 @@ export default function FullscreenCandlestickModal({
     showMarkers = true,
     onToggleMarkers,
 }) {
+    const { t: tx } = useLanguage();
     const canvasRef = useRef(null);
     const stageRef = useRef(null);
     const [range, setRange] = useState({ start: 0, end: 1500 });
@@ -541,40 +544,40 @@ export default function FullscreenCandlestickModal({
                     <div className={styles.fullscreenChartTitleRow}>
                         <span className={styles.badgeSymbolSmall}>{symbol}</span>
                         <span className={styles.fullscreenIntervalBadge}>{interval}</span>
-                        <h3>Market Data &amp; Executions</h3>
+                        <h3>{tx('strategyStudio.fullscreenCandlestickModal.marketData', 'Market Data & Executions')}</h3>
                         <span className={styles.fullscreenMetaText}>
-                            {quantity} Lots ({positionUnits.toLocaleString(undefined, { maximumFractionDigits: 2 })} {unitLabel}) · Lev {leverage}x · TP {tpPts} pts ({tpPips} pips) · SL {slPts} pts ({slPips} pips) · P&amp;L: {quoteCurr}
+                            {tx('strategyStudio.fullscreenCandlestickModal.metaSummary', '{{qty}} Lots ({{units}} {{unit}}) · Lev {{lev}}x · TP {{tpPts}} pts ({{tpPips}} pips) · SL {{slPts}} pts ({{slPips}} pips) · P&L: {{quote}}', { qty: quantity, units: formatNumber(positionUnits, { maximumFractionDigits: 2 }), unit: unitLabel, lev: leverage, tpPts, tpPips, slPts, slPips, quote: quoteCurr })}
                         </span>
                     </div>
 
                     <div className={styles.fullscreenControlsBar}>
                         <span className={styles.fullscreenBarCount}>
-                            {mappedTradeCount > 0 ? `${mappedTradeCount} / ${parsedTrips.length} trades · ` : ''}{visibleCount} / {candleData.length} bars
+                            {mappedTradeCount > 0 ? tx('strategyStudio.fullscreenCandlestickModal.tradesCount', '{{mapped}} / {{total}} trades · ', { mapped: mappedTradeCount, total: parsedTrips.length }) : ''}{tx('strategyStudio.fullscreenCandlestickModal.barsCount', '{{visible}} / {{total}} bars', { visible: visibleCount, total: candleData.length })}
                         </span>
-                        <button type="button" className={styles.chartCtrlBtn} onClick={() => handlePanStep(-1)} title="Pan Left">
+                        <button type="button" className={styles.chartCtrlBtn} onClick={() => handlePanStep(-1)} title={tx('strategyStudio.fullscreenCandlestickModal.panLeft', 'Pan Left')}>
                             ←
                         </button>
-                        <button type="button" className={styles.chartCtrlBtn} onClick={() => handlePanStep(1)} title="Pan Right">
+                        <button type="button" className={styles.chartCtrlBtn} onClick={() => handlePanStep(1)} title={tx('strategyStudio.fullscreenCandlestickModal.panRight', 'Pan Right')}>
                             →
                         </button>
-                        <button type="button" className={styles.chartCtrlBtn} onClick={() => handleZoom(0.75)} title="Zoom In">
+                        <button type="button" className={styles.chartCtrlBtn} onClick={() => handleZoom(0.75)} title={tx('strategyStudio.fullscreenCandlestickModal.zoomIn', 'Zoom In')}>
                             +
                         </button>
-                        <button type="button" className={styles.chartCtrlBtn} onClick={() => handleZoom(1.33)} title="Zoom Out">
+                        <button type="button" className={styles.chartCtrlBtn} onClick={() => handleZoom(1.33)} title={tx('strategyStudio.fullscreenCandlestickModal.zoomOut', 'Zoom Out')}>
                             −
                         </button>
-                        <button type="button" className={styles.chartCtrlBtn} onClick={handleReset} title="Reset View">
-                            Reset
+                        <button type="button" className={styles.chartCtrlBtn} onClick={handleReset} title={tx('strategyStudio.fullscreenCandlestickModal.resetView', 'Reset View')}>
+                            {tx('strategyStudio.fullscreenCandlestickModal.reset', 'Reset')}
                         </button>
                         <button
                             type="button"
                             className={`${styles.chartCtrlBtn} ${showMarkers ? styles.chartCtrlBtnActive : ''}`}
                             onClick={onToggleMarkers}
-                            title="Toggle Entry/Exit Arrows"
+                            title={tx('strategyStudio.fullscreenCandlestickModal.toggleArrows', 'Toggle Entry/Exit Arrows')}
                         >
-                            Markers: {showMarkers ? 'On' : 'Off'}
+                            {tx('strategyStudio.fullscreenCandlestickModal.markers', 'Markers: {{state}}', { state: showMarkers ? tx('strategyStudio.fullscreenCandlestickModal.on', 'On') : tx('strategyStudio.fullscreenCandlestickModal.off', 'Off') })}
                         </button>
-                        <button type="button" className={styles.fullscreenCloseBtn} onClick={onClose} title="Close Fullscreen (Esc)">
+                        <button type="button" className={styles.fullscreenCloseBtn} onClick={onClose} title={tx('strategyStudio.fullscreenCandlestickModal.closeFullscreen', 'Close Fullscreen (Esc)')}>
                             ✕
                         </button>
                     </div>
@@ -624,7 +627,7 @@ export default function FullscreenCandlestickModal({
                             <span>C <b>{hoverInfo.close.toFixed(priceDecimals)}</b></span>
                             {hoverInfo.trades.slice(0, 4).map((tr, idx) => (
                                 <span key={idx} style={{ color: tr.kind === 'ENTRY' ? '#10B981' : (tr.isWin ? '#10B981' : '#EF4444'), fontWeight: 700 }}>
-                                    #{tr.index} {tr.kind === 'ENTRY' ? tr.side : `EXIT (${tr.pnl >= 0 ? '+' : ''}$${tr.pnl.toFixed(2)})`}
+                                    #{tr.index} {tr.kind === 'ENTRY' ? (tr.side === 'LONG' ? tx('strategyStudio.fullscreenCandlestickModal.long', 'LONG') : tx('strategyStudio.fullscreenCandlestickModal.short', 'SHORT')) : tx('strategyStudio.fullscreenCandlestickModal.exitPnl', 'EXIT ({{pnl}})', { pnl: `${tr.pnl >= 0 ? '+' : ''}$${tr.pnl.toFixed(2)}` })}
                                 </span>
                             ))}
                         </div>

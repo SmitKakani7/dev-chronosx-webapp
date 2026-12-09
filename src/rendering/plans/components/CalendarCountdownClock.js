@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import styles from '../styles/calendarCountdownClock.module.scss';
 import { useLanguage } from '@/context/LanguageContext';
+import { formatDate } from '@/lib/i18n';
 
 /**
  * Single Flip Card with 3D Half-Height Falling Calendar Leaf Animation
@@ -125,14 +126,14 @@ export default function CalendarCountdownClock({ subscription }) {
 
     const formattedEndDate = useMemo(() => {
         try {
-            return targetDate.toLocaleDateString('en-US', {
+            return formatDate(targetDate, {
                 weekday: 'short',
                 month: 'short',
                 day: 'numeric',
                 year: 'numeric',
             });
         } catch (_) {
-            return 'Oct 9, 2026';
+            return formatDate(new Date(2026, 9, 9), { month: 'short', day: 'numeric', year: 'numeric' });
         }
     }, [targetDate]);
 
@@ -173,7 +174,7 @@ export default function CalendarCountdownClock({ subscription }) {
                     />
                 </div>
                 <span className={styles.progressMeta}>
-                    {progressPercent}% remaining
+                    {t('plans.calendarCountdownClock.remaining', '{{percent}}% remaining', { percent: progressPercent })}
                 </span>
             </div>
         </div>

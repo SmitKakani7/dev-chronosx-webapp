@@ -2,15 +2,24 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import DownIcon from '@/icons/downIcon';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from '../aiAssistant.module.scss';
 
 export const TERMS = ['Short Term', 'Mid Term', 'Long Term'];
+
+const TERM_LABELS = {
+    'Short Term': { key: 'aiAssistant.termSelector.shortTerm', fallback: 'Short Term' },
+    'Mid Term': { key: 'aiAssistant.termSelector.midTerm', fallback: 'Mid Term' },
+    'Long Term': { key: 'aiAssistant.termSelector.longTerm', fallback: 'Long Term' }
+};
 
 export default function TermSelector({
     selected = 'Short Term',
     onSelect,
     disabled = false
 }) {
+    const { t } = useLanguage();
+    const termLabel = (term) => (TERM_LABELS[term] ? t(TERM_LABELS[term].key, TERM_LABELS[term].fallback) : term);
     const [open, setOpen] = useState(false);
     const dropdownRef = useRef(null);
 
@@ -37,11 +46,11 @@ export default function TermSelector({
                 className={styles.timeframeDropdownTrigger}
                 onClick={() => !disabled && setOpen(!open)}
                 disabled={disabled}
-                title={`Selected Horizon: ${selected}`}
-                aria-label="Select term horizon"
+                title={t('aiAssistant.termSelector.selectedHorizon', 'Selected Horizon: {{term}}', { term: termLabel(selected) })}
+                aria-label={t('aiAssistant.termSelector.selectTermHorizon', 'Select term horizon')}
                 style={{ minWidth: '95px' }}
             >
-                <span className={styles.timeframeTriggerLabel}>{selected}</span>
+                <span className={styles.timeframeTriggerLabel}>{termLabel(selected)}</span>
                 <span className={`${styles.timeframeChevron} ${open ? styles.rotated : ''}`}>
                     <DownIcon />
                 </span>
@@ -61,7 +70,7 @@ export default function TermSelector({
                                     setOpen(false);
                                 }}
                             >
-                                {term}
+                                {termLabel(term)}
                             </button>
                         );
                     })}

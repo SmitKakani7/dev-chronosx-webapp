@@ -4,19 +4,21 @@ import React from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import styles from './riskAnalysisSkeleton.module.scss';
 import HistoryButton from '@/components/historyButton';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function RiskAnalysisSkeleton({ onToggleHistory }) {
+    const { t } = useLanguage();
     return (
         <div className={commonStyles.fullResultsView}>
             {/* Header Bar */}
             <div className={commonStyles.resultsHeaderBar}>
                 <div className={styles.loadingBadge}>
                     <div className={styles.spinner} />
-                    <span>Running Deep Institutional Risk Audit...</span>
+                    <span>{t('riskManagement.riskAnalysisSkeleton.running', 'Running Deep Institutional Risk Audit...')}</span>
                 </div>
                 {onToggleHistory && (
                     <HistoryButton
-                        text="History"
+                        text={t('riskManagement.riskAnalysisSkeleton.history', 'History')}
                         onClick={onToggleHistory}
                     />
                 )}

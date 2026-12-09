@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
 function CheckmarkSvg() {
     return (
@@ -25,6 +26,7 @@ export default function ReadyToProceedCard({
     onModifyStrategy,
     generatingStrategy
 }) {
+    const { t } = useLanguage();
     const defaultName = initialStrategyName || draft?.strategy_name || draft?.suggested_strategy_name || draft?.name || computeDynamicStrategyName(draft) || 'Algorithmic Strategy';
     const [strategyName, setStrategyName] = useState(defaultName);
     const [hasUserEdited, setHasUserEdited] = useState(false);
@@ -55,9 +57,9 @@ export default function ReadyToProceedCard({
     }, [generatingStrategy]);
 
     const getStatusMessage = () => {
-        if (generationStage === 1) return 'Starting strategy generation...';
-        if (generationStage === 2) return 'Synthesizing algorithmic indicators & risk model...';
-        return 'Compiling algorithmic strategy rules...';
+        if (generationStage === 1) return t('strategyStudio.readyToProceedCard.statusStarting', 'Starting strategy generation...');
+        if (generationStage === 2) return t('strategyStudio.readyToProceedCard.statusSynthesizing', 'Synthesizing algorithmic indicators & risk model...');
+        return t('strategyStudio.readyToProceedCard.statusCompiling', 'Compiling algorithmic strategy rules...');
     };
 
     if (generatingStrategy) {
@@ -79,7 +81,7 @@ export default function ReadyToProceedCard({
                                 <CheckmarkSvg />
                             </div>
                         </div>
-                        <span className={styles.stepperLabel}>Starting</span>
+                        <span className={styles.stepperLabel}>{t('strategyStudio.readyToProceedCard.starting', 'Starting')}</span>
                     </div>
 
                     {/* Connector Line 1 */}
@@ -98,7 +100,7 @@ export default function ReadyToProceedCard({
                                 <div className={styles.stepperIdleDot} />
                             )}
                         </div>
-                        <span className={styles.stepperLabel}>Progressing</span>
+                        <span className={styles.stepperLabel}>{t('strategyStudio.readyToProceedCard.progressing', 'Progressing')}</span>
                     </div>
 
                     {/* Connector Line 2 */}
@@ -113,7 +115,7 @@ export default function ReadyToProceedCard({
                                 <div className={styles.stepperIdleDot} />
                             )}
                         </div>
-                        <span className={styles.stepperLabel}>Completing</span>
+                        <span className={styles.stepperLabel}>{t('strategyStudio.readyToProceedCard.completing', 'Completing')}</span>
                     </div>
                 </div>
 
@@ -128,11 +130,11 @@ export default function ReadyToProceedCard({
 
     return (
         <div className={styles.readyToProceedCard}>
-            <h3 className={styles.readyCardTitle}>Ready to proceed?</h3>
+            <h3 className={styles.readyCardTitle}>{t('strategyStudio.readyToProceedCard.readyToProceed', 'Ready to proceed?')}</h3>
 
             {/* Editable Strategy Name */}
             <div className={styles.strategyNameGroup}>
-                <label className={styles.strategyNameLabel}>STRATEGY NAME</label>
+                <label className={styles.strategyNameLabel}>{t('strategyStudio.readyToProceedCard.strategyName', 'STRATEGY NAME')}</label>
                 <input
                     type="text"
                     className={styles.strategyNameInput}
@@ -141,7 +143,7 @@ export default function ReadyToProceedCard({
                         setStrategyName(e.target.value);
                         setHasUserEdited(true);
                     }}
-                    placeholder="Strategy name (e.g. EUR/USD Momentum Scalping)"
+                    placeholder={t('strategyStudio.readyToProceedCard.namePlaceholder', 'Strategy name (e.g. EUR/USD Momentum Scalping)')}
                 />
             </div>
 
@@ -156,7 +158,7 @@ export default function ReadyToProceedCard({
                     }}
                     disabled={generatingStrategy}
                 >
-                    <span>Create Strategy</span>
+                    <span>{t('strategyStudio.readyToProceedCard.createStrategy', 'Create Strategy')}</span>
                 </button>
             </div>
         </div>

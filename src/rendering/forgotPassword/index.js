@@ -11,6 +11,7 @@ import { validateForgotPassword, validateResetPassword } from '@/lib/validation'
 import { toast } from '@/components/toast';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
+import { localizeServerText } from '@/lib/i18n';
 
 const DarkLogo = '/assets/logo/logo.png';
 const LightLogo = '/assets/logo/darklogo.png';
@@ -65,11 +66,19 @@ const ForgotPassword = () => {
         setLoading(true);
         try {
             const res = await authApi.forgotPassword(email);
-            toast.success(res?.message || 'Verification code sent to your email.');
+            if (res?.message) {
+                localizeServerText(res.message).then((m) => toast.success(m));
+            } else {
+                toast.success(t('auth.forgotPasswordIndex.codeSent', 'Verification code sent to your email.'));
+            }
             setStep('otp');
         } catch (err) {
             toast.dismiss();
-            toast.error(typeof err.message === 'string' ? err.message : 'Something went wrong. Please try again.');
+            if (typeof err.message === 'string') {
+                localizeServerText(err.message).then((m) => toast.error(m));
+            } else {
+                toast.error(t('auth.forgotPasswordIndex.somethingWrong', 'Something went wrong. Please try again.'));
+            }
         } finally {
             setLoading(false);
         }
@@ -102,10 +111,18 @@ const ForgotPassword = () => {
                 otp: verifiedOtp,
                 new_password: passwordForm.new_password
             });
-            toast.success(res?.message || 'Password reset successfully! You can now log in.');
+            if (res?.message) {
+                localizeServerText(res.message).then((m) => toast.success(m));
+            } else {
+                toast.success(t('auth.forgotPasswordIndex.resetSuccess', 'Password reset successfully! You can now log in.'));
+            }
             router.push('/login');
         } catch (err) {
-            toast.error(typeof err.message === 'string' ? err.message : 'Failed to reset password. Please try again.');
+            if (typeof err.message === 'string') {
+                localizeServerText(err.message).then((m) => toast.error(m));
+            } else {
+                toast.error(t('auth.forgotPasswordIndex.resetFailed', 'Failed to reset password. Please try again.'));
+            }
         } finally {
             setLoading(false);
         }
@@ -123,7 +140,7 @@ const ForgotPassword = () => {
                     <EmailOtpVerification
                         email={email}
                         title={t('auth.resetPasswordOtpTitle', 'Reset Password Code')}
-                        subtitle={t('auth.resetPasswordOtpDesc', `Enter the 6-digit verification code sent to ${email} to reset your password.`)}
+                        subtitle={t('auth.resetPasswordOtpDesc', 'Enter the 6-digit verification code sent to {{email}} to reset your password.', { email })}
                         onSuccess={handleOtpSuccess}
                         onBack={() => setStep('email')}
                         backText={t('auth.backToEmail', 'Change Email')}
@@ -132,8 +149,8 @@ const ForgotPassword = () => {
                 ) : (
                     <div className={styles.authCard}>
                         <div className={styles.logoWrapper}>
-                            <Link href="/" className={styles.logoLink} title="ChronosX Home">
-                                <img src={Logo} alt="ChronosX Logo" className={styles.logoImg} />
+                            <Link href="/" className={styles.logoLink} title={t('auth.forgotPasswordIndex.homeTitle', 'ChronosX Home')}>
+                                <img src={Logo} alt={t('auth.forgotPasswordIndex.logoAlt', 'ChronosX Logo')} className={styles.logoImg} />
                             </Link>
                         </div>
 

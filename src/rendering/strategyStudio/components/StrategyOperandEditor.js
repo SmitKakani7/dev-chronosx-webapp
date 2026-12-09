@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import CustomSelect from './CustomSelect';
+import { useLanguage } from '@/context/LanguageContext';
 
 // Fallback parameter specs for common indicators when metadata index is loading
 const FALLBACK_SPECS = {
@@ -68,43 +69,45 @@ const FALLBACK_SPECS = {
     },
 };
 
-const DEFAULT_INDICATOR_GROUPS = [
-    {
-        group: 'Price',
-        indicators: [
-            { name: 'close', label: 'Close Price' },
-            { name: 'open', label: 'Open Price' },
-            { name: 'high', label: 'High Price' },
-            { name: 'low', label: 'Low Price' },
-            { name: 'volume', label: 'Volume' },
-            { name: 'number', label: 'Constant Number' },
-        ],
-    },
-    {
-        group: 'Moving Averages & Trend',
-        indicators: [
-            { name: 'sma', label: 'SMA (Simple Moving Average)' },
-            { name: 'ema', label: 'EMA (Exponential Moving Average)' },
-            { name: 'wma', label: 'WMA (Weighted Moving Average)' },
-            { name: 'dema', label: 'DEMA (Double Exponential Moving Average)' },
-            { name: 'macd', label: 'MACD' },
-        ],
-    },
-    {
-        group: 'Momentum & Oscillators',
-        indicators: [
-            { name: 'rsi', label: 'RSI (Relative Strength Index)' },
-            { name: 'stoch', label: 'Stochastic Oscillator' },
-        ],
-    },
-    {
-        group: 'Volatility & Bands',
-        indicators: [
-            { name: 'atr', label: 'ATR (Average True Range)' },
-            { name: 'bbands', label: 'Bollinger Bands' },
-        ],
-    },
-];
+function buildDefaultIndicatorGroups(t) {
+    return [
+        {
+            group: t('strategyStudio.strategyOperandEditor.group_price', 'Price'),
+            indicators: [
+                { name: 'close', label: t('strategyStudio.strategyOperandEditor.ind_close', 'Close Price') },
+                { name: 'open', label: t('strategyStudio.strategyOperandEditor.ind_open', 'Open Price') },
+                { name: 'high', label: t('strategyStudio.strategyOperandEditor.ind_high', 'High Price') },
+                { name: 'low', label: t('strategyStudio.strategyOperandEditor.ind_low', 'Low Price') },
+                { name: 'volume', label: t('strategyStudio.strategyOperandEditor.ind_volume', 'Volume') },
+                { name: 'number', label: t('strategyStudio.strategyOperandEditor.ind_number', 'Constant Number') },
+            ],
+        },
+        {
+            group: t('strategyStudio.strategyOperandEditor.group_trend', 'Moving Averages & Trend'),
+            indicators: [
+                { name: 'sma', label: t('strategyStudio.strategyOperandEditor.ind_sma', 'SMA (Simple Moving Average)') },
+                { name: 'ema', label: t('strategyStudio.strategyOperandEditor.ind_ema', 'EMA (Exponential Moving Average)') },
+                { name: 'wma', label: t('strategyStudio.strategyOperandEditor.ind_wma', 'WMA (Weighted Moving Average)') },
+                { name: 'dema', label: t('strategyStudio.strategyOperandEditor.ind_dema', 'DEMA (Double Exponential Moving Average)') },
+                { name: 'macd', label: t('strategyStudio.strategyOperandEditor.ind_macd', 'MACD') },
+            ],
+        },
+        {
+            group: t('strategyStudio.strategyOperandEditor.group_momentum', 'Momentum & Oscillators'),
+            indicators: [
+                { name: 'rsi', label: t('strategyStudio.strategyOperandEditor.ind_rsi', 'RSI (Relative Strength Index)') },
+                { name: 'stoch', label: t('strategyStudio.strategyOperandEditor.ind_stoch', 'Stochastic Oscillator') },
+            ],
+        },
+        {
+            group: t('strategyStudio.strategyOperandEditor.group_volatility', 'Volatility & Bands'),
+            indicators: [
+                { name: 'atr', label: t('strategyStudio.strategyOperandEditor.ind_atr', 'ATR (Average True Range)') },
+                { name: 'bbands', label: t('strategyStudio.strategyOperandEditor.ind_bbands', 'Bollinger Bands') },
+            ],
+        },
+    ];
+}
 
 export function getDefaultParamsForIndicator(indicatorSpec) {
     const params = {};
@@ -123,6 +126,25 @@ export default function StrategyOperandEditor({
     defaultTimeframe = '15min',
     onChange,
 }) {
+    const { t } = useLanguage();
+    const hintMap = {
+        'Bar close price': t('strategyStudio.strategyOperandEditor.hint_0', 'Bar close price'),
+        'Bar open price': t('strategyStudio.strategyOperandEditor.hint_1', 'Bar open price'),
+        'Bar high price': t('strategyStudio.strategyOperandEditor.hint_2', 'Bar high price'),
+        'Bar low price': t('strategyStudio.strategyOperandEditor.hint_3', 'Bar low price'),
+        'Bar volume': t('strategyStudio.strategyOperandEditor.hint_4', 'Bar volume'),
+        'a fixed level such as 30, 70, 0 or 100': t('strategyStudio.strategyOperandEditor.hint_5', 'a fixed level such as 30, 70, 0 or 100'),
+        'Constant number value': t('strategyStudio.strategyOperandEditor.hint_6', 'Constant number value'),
+        'Simple Moving Average': t('strategyStudio.strategyOperandEditor.hint_7', 'Simple Moving Average'),
+        'Exponential Moving Average': t('strategyStudio.strategyOperandEditor.hint_8', 'Exponential Moving Average'),
+        'Weighted Moving Average': t('strategyStudio.strategyOperandEditor.hint_9', 'Weighted Moving Average'),
+        'Double Exponential Moving Average': t('strategyStudio.strategyOperandEditor.hint_10', 'Double Exponential Moving Average'),
+        'range 0..100': t('strategyStudio.strategyOperandEditor.hint_11', 'range 0..100'),
+        'Average True Range': t('strategyStudio.strategyOperandEditor.hint_12', 'Average True Range'),
+        'MACD line': t('strategyStudio.strategyOperandEditor.hint_13', 'MACD line'),
+        'Bollinger Bands': t('strategyStudio.strategyOperandEditor.hint_14', 'Bollinger Bands'),
+        'Stochastic Oscillator': t('strategyStudio.strategyOperandEditor.hint_15', 'Stochastic Oscillator'),
+    };
     const [rawInputs, setRawInputs] = useState({});
     const currentName = operand?.name || 'close';
 
@@ -138,14 +160,14 @@ export default function StrategyOperandEditor({
     // Build effective groups (from metadata or default catalog)
     let effectiveGroups = indicatorGroups && indicatorGroups.length > 0
         ? indicatorGroups
-        : DEFAULT_INDICATOR_GROUPS;
+        : buildDefaultIndicatorGroups(t);
 
     // Ensure the current indicator is present in the options
     const allKnownNames = effectiveGroups.flatMap((g) => (g.indicators || []).map((i) => i.name));
     if (!allKnownNames.includes(currentName)) {
         effectiveGroups = [
             {
-                group: 'Current Selection',
+                group: t('strategyStudio.strategyOperandEditor.currentSelection', 'Current Selection'),
                 indicators: [{ name: currentName, label: currentName.toUpperCase() }],
             },
             ...effectiveGroups,
@@ -249,7 +271,7 @@ export default function StrategyOperandEditor({
                     />
                 </div>
                 {!isConstant && (
-                    <div style={{ width: '110px', flexShrink: 0 }} title="Indicator timeframe">
+                    <div style={{ width: '110px', flexShrink: 0 }} title={t('strategyStudio.strategyOperandEditor.indicatorTimeframe', 'Indicator timeframe')}>
                         <CustomSelect
                             value={effectiveTf}
                             onChange={(val) => {
@@ -344,7 +366,7 @@ export default function StrategyOperandEditor({
                 </div>
             )}
 
-            {spec.hint ? <div className={styles.fieldHint}>{spec.hint}</div> : null}
+            {spec.hint ? <div className={styles.fieldHint}>{hintMap[spec.hint] || spec.hint}</div> : null}
         </div>
     );
 }

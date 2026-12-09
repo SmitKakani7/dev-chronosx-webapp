@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import { useLanguage } from '@/context/LanguageContext';
+import { formatDateTime } from '@/lib/i18n';
 
 export const TrashBinIcon = ({ size = 15, color = 'currentColor' }) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -46,7 +47,7 @@ const formatTimestamp = (dateStr) => {
     try {
         const d = new Date(dateStr);
         if (isNaN(d.getTime())) return dateStr;
-        return d.toLocaleDateString(undefined, {
+        return formatDateTime(d, {
             month: 'short',
             day: 'numeric',
             hour: '2-digit',
@@ -115,7 +116,7 @@ export default function ChatHistoryDrawer({
                                 onNewChat();
                                 onClose();
                             }}
-                            title="Start New Chat"
+                            title={t('strategyStudio.chatHistoryDrawer.startNewChat', 'Start New Chat')}
                         >
                             <PlusMiniIcon size={13} />
                             <span>{t('strategyStudio.newChat', 'New Chat')}</span>
@@ -124,7 +125,7 @@ export default function ChatHistoryDrawer({
                             type="button"
                             className={styles.historyCloseBtn}
                             onClick={onClose}
-                            title="Close"
+                            title={t('strategyStudio.chatHistoryDrawer.close', 'Close')}
                         >
                             <CloseDrawerIcon size={18} />
                         </button>
@@ -196,7 +197,7 @@ export default function ChatHistoryDrawer({
                             {filteredList.map((item) => {
                                 const sessionId = item.session_id || item.id;
                                 const isActive = currentSessionId && currentSessionId === sessionId;
-                                const title = item.title || item.name || 'Strategy Conversation';
+                                const title = item.title || item.name || t('strategyStudio.chatHistoryDrawer.strategyConversation', 'Strategy Conversation');
                                 const timeStr = formatTimestamp(item.updated_at || item.created_at);
 
                                 return (

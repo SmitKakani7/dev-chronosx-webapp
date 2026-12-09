@@ -4,6 +4,8 @@ import React, { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import dynamic from 'next/dynamic';
 import styles from '../styles/strategyStudio.module.scss';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
+import { formatNumber } from '@/lib/i18n';
 import ChartSkeletonLoader from './ChartSkeletonLoader';
 import FullscreenCandlestickModal from './FullscreenCandlestickModal';
 import {
@@ -30,6 +32,7 @@ export default function BacktestCandlestickChart({
     capital = 10000
 }) {
     const { theme } = useTheme();
+    const { t } = useLanguage();
     const isDark = theme !== 'light';
     const [mounted, setMounted] = useState(false);
 
@@ -492,10 +495,10 @@ export default function BacktestCandlestickChart({
 
     const series = useMemo(() => [
         {
-            name: `${symbol} Price`,
+            name: t('strategyStudio.backtestCandlestickChart.seriesPrice', '{{symbol}} Price', { symbol }),
             data: renderedCandles
         }
-    ], [symbol, renderedCandles]);
+    ], [symbol, renderedCandles, t]);
 
     // Compute Position Sizing Metrics dynamically
     const assumptions = results?.stats?.backtest_assumptions || {};
@@ -535,40 +538,40 @@ export default function BacktestCandlestickChart({
             <div className={styles.positionSizingRibbon}>
                 <div className={styles.sizingTag}>
                     <span className={styles.sizingDot} />
-                    <span>POSITION SIZING</span>
+                    <span>{t('strategyStudio.backtestCandlestickChart.positionSizing', 'POSITION SIZING')}</span>
                 </div>
                 <div className={styles.sizingItem}>
                     <span className={styles.badgeSymbolSmall}>{symbol}</span>
                 </div>
                 <div className={styles.sizingItem}>
-                    <strong>{quantity} Lots</strong> ({positionUnits.toLocaleString(undefined, { maximumFractionDigits: 2 })} {unitLabel})
+                    <strong>{t('strategyStudio.backtestCandlestickChart.lots', '{{n}} Lots', { n: quantity })}</strong> ({formatNumber(positionUnits, { maximumFractionDigits: 2 })} {unitLabel})
                 </div>
                 <div className={styles.sizingDivider} />
                 <div className={styles.sizingItem}>
-                    1 Lot = {lotUnits.toLocaleString()} {unitLabel}
+                    {t('strategyStudio.backtestCandlestickChart.oneLotEquals', '1 Lot =')} {formatNumber(lotUnits)} {unitLabel}
                 </div>
                 <div className={styles.sizingDivider} />
                 <div className={styles.sizingItem}>
-                    Lev: <strong style={{ color: '#10B981' }}>{leverage}x</strong>
+                    {t('strategyStudio.backtestCandlestickChart.lev', 'Lev:')} <strong style={{ color: '#10B981' }}>{leverage}x</strong>
                 </div>
                 <div className={styles.sizingDivider} />
                 <div className={styles.sizingItem}>
-                    TP: <strong style={{ color: '#10B981' }}>{tpPts} pts ({tpPips} pips)</strong>
+                    {t('strategyStudio.backtestCandlestickChart.tp', 'TP:')} <strong style={{ color: '#10B981' }}>{t('strategyStudio.backtestCandlestickChart.ptsPips', '{{pts}} pts ({{pips}} pips)', { pts: tpPts, pips: tpPips })}</strong>
                 </div>
                 <div className={styles.sizingDivider} />
                 <div className={styles.sizingItem}>
-                    SL: <strong style={{ color: '#EF4444' }}>{slPts} pts ({slPips} pips)</strong>
+                    {t('strategyStudio.backtestCandlestickChart.sl', 'SL:')} <strong style={{ color: '#EF4444' }}>{t('strategyStudio.backtestCandlestickChart.ptsPips', '{{pts}} pts ({{pips}} pips)', { pts: slPts, pips: slPips })}</strong>
                 </div>
                 <div className={styles.sizingDivider} />
                 <div className={styles.sizingItem}>
-                    P&L: <strong>{quoteCurr}</strong>
+                    {t('strategyStudio.backtestCandlestickChart.pnl', 'P&L:')} <strong>{quoteCurr}</strong>
                 </div>
                 <button
                     type="button"
                     className={styles.chartExpandCornerBtn}
                     onClick={() => setIsFullscreen(true)}
-                    title="Open Fullscreen Chart"
-                    aria-label="Open Fullscreen Chart"
+                    title={t('strategyStudio.backtestCandlestickChart.openFullscreen', 'Open Fullscreen Chart')}
+                    aria-label={t('strategyStudio.backtestCandlestickChart.openFullscreen', 'Open Fullscreen Chart')}
                 >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="15 3 21 3 21 9" />
@@ -583,8 +586,8 @@ export default function BacktestCandlestickChart({
             <div className={styles.chartCardHeaderRow}>
                 <div className={styles.chartTitleGroup}>
                     <div className={styles.liveIndicatorPulse} />
-                    <h3>Market Data & Executions</h3>
-                    <span className={styles.chartSubBadge}>Candlestick Chart with Entry/Exit Markers</span>
+                    <h3>{t('strategyStudio.backtestCandlestickChart.marketData', 'Market Data & Executions')}</h3>
+                    <span className={styles.chartSubBadge}>{t('strategyStudio.backtestCandlestickChart.chartSubtitle', 'Candlestick Chart with Entry/Exit Markers')}</span>
                 </div>
             </div>
 

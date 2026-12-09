@@ -2,7 +2,8 @@
 
 import React from 'react';
 import styles from '../customBotBuilder.module.scss';
-import { TRADING_PAIRS, TIMEFRAMES } from '../constants';
+import { getTradingPairs, getTimeframes } from '../constants';
+import { useLanguage } from '@/context/LanguageContext';
 import CustomSelect from './CustomSelect';
 
 function ErrorAlertIcon() {
@@ -18,8 +19,11 @@ function ErrorAlertIcon() {
 }
 
 export default function StepBasics({ data, errors = {}, onChange }) {
+    const { t } = useLanguage();
+    const TRADING_PAIRS = getTradingPairs(t);
+    const TIMEFRAMES = getTimeframes(t);
     const selectedPair = TRADING_PAIRS.find(p => p.value === data.tradingPair);
-    const selectedTimeframe = TIMEFRAMES.find(t => t.value === data.timeframe);
+    const selectedTimeframe = TIMEFRAMES.find(tf => tf.value === data.timeframe);
 
     return (
         <div className={styles.stepContentWrapper}>
@@ -27,13 +31,13 @@ export default function StepBasics({ data, errors = {}, onChange }) {
                 {/* Bot Name */}
                 <div className={styles.formGroup}>
                     <label className={styles.formLabel}>
-                        Bot Name <span className={styles.requiredStar}>*</span>
+                        {t('botBuilder.stepBasics.botName', 'Bot Name')} <span className={styles.requiredStar}>*</span>
                     </label>
                     <input
                         type="text"
                         maxLength={50}
                         className={`${styles.textInput} ${errors.botName ? styles.inputError : ''}`}
-                        placeholder="e.g. BTC Momentum Scalper"
+                        placeholder={t('botBuilder.stepBasics.botNamePlaceholder', 'e.g. BTC Momentum Scalper')}
                         value={data.botName}
                         onChange={(e) => onChange('botName', e.target.value)}
                     />
@@ -47,12 +51,12 @@ export default function StepBasics({ data, errors = {}, onChange }) {
 
                 {/* Description (Optional) */}
                 <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Description</label>
+                    <label className={styles.formLabel}>{t('botBuilder.stepBasics.description', 'Description')}</label>
                     <textarea
                         className={styles.textareaInput}
                         rows={3}
                         maxLength={300}
-                        placeholder="Describe your strategy logic, execution rules, or purpose (optional)..."
+                        placeholder={t('botBuilder.stepBasics.descriptionPlaceholder', 'Describe your strategy logic, execution rules, or purpose (optional)...')}
                         value={data.description}
                         onChange={(e) => onChange('description', e.target.value)}
                     />
@@ -62,13 +66,13 @@ export default function StepBasics({ data, errors = {}, onChange }) {
                 <div className={styles.gridTwoCols}>
                     <div className={styles.formGroup}>
                         <label className={styles.formLabel}>
-                            Trading Pair <span className={styles.requiredStar}>*</span>
+                            {t('botBuilder.stepBasics.tradingPair', 'Trading Pair')} <span className={styles.requiredStar}>*</span>
                         </label>
                         <CustomSelect
                             value={data.tradingPair}
                             onChange={(val) => onChange('tradingPair', val)}
                             options={TRADING_PAIRS}
-                            placeholder="Select Trading Pair..."
+                            placeholder={t('botBuilder.stepBasics.selectTradingPair', 'Select Trading Pair...')}
                             hasError={Boolean(errors.tradingPair)}
                         />
                         {errors.tradingPair && (
@@ -81,13 +85,13 @@ export default function StepBasics({ data, errors = {}, onChange }) {
 
                     <div className={styles.formGroup}>
                         <label className={styles.formLabel}>
-                            Timeframe <span className={styles.requiredStar}>*</span>
+                            {t('botBuilder.stepBasics.timeframe', 'Timeframe')} <span className={styles.requiredStar}>*</span>
                         </label>
                         <CustomSelect
                             value={data.timeframe}
                             onChange={(val) => onChange('timeframe', val)}
                             options={TIMEFRAMES}
-                            placeholder="Select Timeframe..."
+                            placeholder={t('botBuilder.stepBasics.selectTimeframe', 'Select Timeframe...')}
                             hasError={Boolean(errors.timeframe)}
                         />
                         {errors.timeframe && (
@@ -107,7 +111,7 @@ export default function StepBasics({ data, errors = {}, onChange }) {
                             <span className={styles.highlightBadgeMuted}>{selectedTimeframe.value.toUpperCase()}</span>
                         </div>
                         <span className={styles.marketSummaryText}>
-                            Your bot will monitor and execute trades on {selectedPair.label} using {selectedTimeframe.label} candles.
+                            {t('botBuilder.stepBasics.summary', 'Your bot will monitor and execute trades on {{pair}} using {{timeframe}} candles.', { pair: selectedPair.label, timeframe: selectedTimeframe.label })}
                         </span>
                     </div>
                 )}

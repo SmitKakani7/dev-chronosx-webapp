@@ -41,9 +41,9 @@ export default function TrendSection({
     }
 
     const defaultEvidence = [
-        'Price trading above EMA 20 and EMA 50 indicating dominant bullish bias',
-        'SuperTrend (10, 3) prints green baseline support',
-        'Bullish alignment across all fast and slow moving averages',
+        t('aiStrategy.trendSection.defaultEvidence1', 'Price trading above EMA 20 and EMA 50 indicating dominant bullish bias'),
+        t('aiStrategy.trendSection.defaultEvidence2', 'SuperTrend (10, 3) prints green baseline support'),
+        t('aiStrategy.trendSection.defaultEvidence3', 'Bullish alignment across all fast and slow moving averages'),
     ];
 
     const evidenceList = Array.isArray(evidence) && evidence.length > 0 ? evidence : defaultEvidence;
@@ -69,8 +69,8 @@ export default function TrendSection({
                         <IndicatorIcon type="trend" />
                     </div>
                     <div>
-                        <h4 className={styles.domainMainTitle}>TREND ANALYSIS & EVIDENCE</h4>
-                        <span className={styles.domainSubtitle}>Directional moving averages & macro trend confluence</span>
+                        <h4 className={styles.domainMainTitle}>{t('aiStrategy.trendSection.title', 'TREND ANALYSIS & EVIDENCE')}</h4>
+                        <span className={styles.domainSubtitle}>{t('aiStrategy.trendSection.subtitle', 'Directional moving averages & macro trend confluence')}</span>
                     </div>
                 </div>
                 <div
@@ -111,7 +111,7 @@ export default function TrendSection({
                                         color: chip.action?.toLowerCase().includes('bull') ? '#18C98B' : '#EF4444',
                                     }}
                                 >
-                                    {chip.action || 'Bullish'}
+                                    {chip.action || t('aiStrategy.trendSection.bullish', 'Bullish')}
                                 </span>
                             </div>
                         ))}

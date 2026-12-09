@@ -165,6 +165,7 @@ function CategoryRadarChart({ data }) {
  * Circular Glowing Score Donut Gauge
  */
 function OverallScoreGauge({ score = 78.5, grade = 'B+', tier = 'ADVANCED', description }) {
+    const { t } = useLanguage();
     const radius = 80;
     const strokeWidth = 12;
     const circumference = 2 * Math.PI * radius;
@@ -226,7 +227,7 @@ function OverallScoreGauge({ score = 78.5, grade = 'B+', tier = 'ADVANCED', desc
             </div>
 
             <p className={styles.gaugeDescription}>
-                {description || 'Your overall trading grade across all four categories.'}
+                {description || t('tradeAnalysis.overallGradeDesc', 'Your overall trading grade across all four categories.')}
             </p>
         </div>
     );
@@ -389,7 +390,7 @@ export default function TraderScorecard({
                     <OverallScoreGauge
                         score={scorecard.overall_score}
                         grade={scorecard.grade}
-                        tier={scorecard.tier}
+                        tier={translateText(scorecard.tier)}
                         description={scorecard.description}
                     />
                 </div>
@@ -422,7 +423,7 @@ export default function TraderScorecard({
                             {/* Top Card Row */}
                             <div className={styles.catCardTop}>
                                 <div className={styles.catTitleCol}>
-                                    <h4>{cat.label}</h4>
+                                    <h4>{translateText(cat.label)}</h4>
                                     <div className={styles.catScoreRow}>
                                         <span className={styles.catScoreVal}>
                                             {typeof cat.score === 'number' ? (Number.isInteger(cat.score) ? cat.score : cat.score.toFixed(1)) : cat.score}

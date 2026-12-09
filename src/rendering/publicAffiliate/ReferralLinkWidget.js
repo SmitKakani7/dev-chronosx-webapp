@@ -19,7 +19,7 @@ export default function ReferralLinkWidget() {
 
   const handleSocialShare = (platform) => {
     const encodedUrl = encodeURIComponent(referralLink);
-    const text = encodeURIComponent("Join ChronosX - The Next-Gen AI Trading Platform!");
+    const text = encodeURIComponent(t('publicAffiliate.referralLinkWidget.shareText', 'Join ChronosX - The Next-Gen AI Trading Platform!'));
     let url = "";
 
     if (platform === 'x') url = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${text}`;
@@ -35,8 +35,8 @@ export default function ReferralLinkWidget() {
       <div className="container">
         <SectionHeader
           badge={t('publicAffiliate.referralLinkBadge', 'YOUR REFERRAL LINK')}
-          title1="One-Click Instant"
-          title2="Social Sharing"
+          title1={t('publicAffiliate.referralLinkWidget.title1', 'One-Click Instant')}
+          title2={t('publicAffiliate.referralLinkWidget.title2', 'Social Sharing')}
           description={t('publicAffiliate.referralLinkSubtitle', 'Share your unique referral link across social media, trading communities, websites, and direct channels. Make it easy to share ChronosX wherever your audience is active.')}
         />
 
@@ -45,25 +45,25 @@ export default function ReferralLinkWidget() {
           <div className={styles.linkDisplayBox}>
             <div className={styles.linkText}>{referralLink}</div>
             <button className={styles.copyBtn} onClick={handleCopy}>
-              {copied ? 'COPIED! ✓' : 'COPY LINK'}
+              {copied ? t('publicAffiliate.referralLinkWidget.copied', 'COPIED! ✓') : t('publicAffiliate.referralLinkWidget.copyLink', 'COPY LINK')}
             </button>
           </div>
 
           {/* Code & QR Actions Row */}
           <div className={styles.widgetActionsRow}>
             <div className={styles.codeText}>
-              Referral Code: <strong>YOUR-CODE</strong>
+              {t('publicAffiliate.referralLinkWidget.referralCode', 'Referral Code:')} <strong>{t('publicAffiliate.referralLinkWidget.codePlaceholder', 'YOUR-CODE')}</strong>
             </div>
 
             <button
               className={`${styles.heroSecondaryBtn} ${styles.qrTriggerBtn}`}
               onClick={() => setShowQrModal(true)}
             >
-              SHOW QR CODE
+              {t('publicAffiliate.referralLinkWidget.showQr', 'SHOW QR CODE')}
             </button>
 
             <div className={styles.socialShareGroup}>
-              <span className={styles.shareLabel}>Share On:</span>
+              <span className={styles.shareLabel}>{t('publicAffiliate.referralLinkWidget.shareOn', 'Share On:')}</span>
               <button className={styles.sociallinks} onClick={() => handleSocialShare('x')}>𝕏 (Twitter)</button>
               <button className={styles.sociallinks} onClick={() => handleSocialShare('telegram')}>Telegram</button>
               <button className={styles.sociallinks} onClick={() => handleSocialShare('whatsapp')}>WhatsApp</button>
@@ -90,8 +90,8 @@ export default function ReferralLinkWidget() {
               className={styles.qrModalContent}
               onClick={(e) => e.stopPropagation()}
             >
-              <h3 className={styles.qrModalTitle}>Your Referral QR Code</h3>
-              <p className={styles.qrModalDesc}>Scan with smartphone camera to join ChronosX</p>
+              <h3 className={styles.qrModalTitle}>{t('publicAffiliate.referralLinkWidget.qrTitle', 'Your Referral QR Code')}</h3>
+              <p className={styles.qrModalDesc}>{t('publicAffiliate.referralLinkWidget.qrDesc', 'Scan with smartphone camera to join ChronosX')}</p>
 
               <div className={styles.qrCodeWrapper}>
                 <svg width="180" height="180" viewBox="0 0 100 100" fill="#060B0E">
@@ -104,7 +104,7 @@ export default function ReferralLinkWidget() {
                   className={`${styles.heroPrimaryBtn} ${styles.qrModalCloseBtn}`}
                   onClick={() => setShowQrModal(false)}
                 >
-                  CLOSE
+                  {t('publicAffiliate.referralLinkWidget.close', 'CLOSE')}
                 </button>
               </div>
             </motion.div>

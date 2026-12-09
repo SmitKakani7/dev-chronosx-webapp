@@ -1,8 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import styles from '../aiAnalyst.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function DedicatedChartRenderer({ chartData }) {
+  const { t } = useLanguage();
   if (!chartData) return null;
   const { chartType, yTicks, xTicks } = chartData;
 
@@ -44,7 +46,7 @@ export default function DedicatedChartRenderer({ chartData }) {
             {yTicks?.[0] || "2,768.0"}
           </text>
           <rect x="390" y="14" width="62" height="15" rx="3" fill="rgba(16, 185, 129, 0.15)" stroke="rgba(16, 185, 129, 0.5)" />
-          <text x="421" y="25" fill="#10B981" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">TP TARGET</text>
+          <text x="421" y="25" fill="#10B981" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">{t('aiAnalyst.dedicatedChartRenderer.tpTarget', 'TP TARGET')}</text>
 
           {/* Mid Entry Level Line & Label */}
           <line x1="52" y1="64" x2="385" y2="64" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.8" />
@@ -52,7 +54,7 @@ export default function DedicatedChartRenderer({ chartData }) {
             {yTicks?.[1] || "2,748.5"}
           </text>
           <rect x="390" y="56" width="62" height="15" rx="3" fill="rgba(56, 189, 248, 0.15)" stroke="rgba(56, 189, 248, 0.5)" />
-          <text x="421" y="67" fill="#38BDF8" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">ENTRY</text>
+          <text x="421" y="67" fill="#38BDF8" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">{t('aiAnalyst.dedicatedChartRenderer.entry', 'ENTRY')}</text>
 
           {/* Bottom SL Level Line & Label */}
           <line x1="52" y1="106" x2="385" y2="106" stroke="#EF4444" strokeWidth="1" strokeDasharray="3 3" opacity="0.65" />
@@ -60,17 +62,17 @@ export default function DedicatedChartRenderer({ chartData }) {
             {yTicks?.[2] || "2,741.0"}
           </text>
           <rect x="390" y="98" width="62" height="15" rx="3" fill="rgba(239, 68, 68, 0.15)" stroke="rgba(239, 68, 68, 0.5)" />
-          <text x="421" y="109" fill="#EF4444" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">STOP LOSS</text>
+          <text x="421" y="109" fill="#EF4444" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">{t('aiAnalyst.dedicatedChartRenderer.stopLoss', 'STOP LOSS')}</text>
 
           {/* 2. X-AXIS TIMESTAMPS (BOTTOM 124 to 142) */}
           <line x1="52" y1="124" x2="450" y2="124" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-          {(xTicks || ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00"]).map((t, idx) => {
+          {(xTicks || ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00"]).map((tick, idx) => {
             const xPos = 65 + idx * 58;
             return (
               <g key={idx}>
                 <line x1={xPos} y1="124" x2={xPos} y2="128" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
                 <text x={xPos} y="137" fill="#64748B" fontSize="7.5" fontWeight="500" textAnchor="middle" fontFamily="sans-serif">
-                  {t}
+                  {tick}
                 </text>
               </g>
             );
@@ -84,7 +86,7 @@ export default function DedicatedChartRenderer({ chartData }) {
               {/* Order Block Breakout Shaded Zone */}
               <rect x="180" y="44" width="140" height="24" rx="4" fill="url(#fvgZoneGrad)" stroke="rgba(16, 185, 129, 0.35)" strokeDasharray="2 2" />
               <text x="186" y="38" fill="#10B981" fontSize="7.5" fontWeight="700" letterSpacing="0.4">
-                H1 ORDER BLOCK BREAKOUT ($2,748)
+                {t('aiAnalyst.dedicatedChartRenderer.h1OrderBlock', 'H1 ORDER BLOCK BREAKOUT ($2,748)')}
               </text>
 
               {/* Candlesticks Sequence */}
@@ -110,7 +112,7 @@ export default function DedicatedChartRenderer({ chartData }) {
               {[12, 14, 10, 18, 26, 38, 48, 52, 62].map((vh, vi) => (
                 <rect key={vi} x={66 + vi * 33} y={124 - vh * 0.35} width="10" height={vh * 0.35} fill={vi >= 5 ? '#10B981' : 'rgba(255,255,255,0.15)'} opacity={vi >= 5 ? 0.85 : 0.3} rx="1" />
               ))}
-              <text x="350" y="112" fill="#10B981" fontSize="7" fontWeight="700">+2.8x VOL</text>
+              <text x="350" y="112" fill="#10B981" fontSize="7" fontWeight="700">{t('aiAnalyst.dedicatedChartRenderer.volSurge', '+2.8x VOL')}</text>
             </g>
           )}
 
@@ -127,7 +129,7 @@ export default function DedicatedChartRenderer({ chartData }) {
                 opacity="0.85"
               />
               <text x="60" y="44" fill="#38BDF8" fontSize="7.5" fontWeight="700">
-                DYNAMIC 50 EMA SUPPORT (1.0845)
+                {t('aiAnalyst.dedicatedChartRenderer.dynamicEma', 'DYNAMIC 50 EMA SUPPORT (1.0845)')}
               </text>
 
               {/* Candles hitting EMA floor and bouncing */}
@@ -157,7 +159,7 @@ export default function DedicatedChartRenderer({ chartData }) {
               {/* Shaded FVG Retest Box */}
               <rect x="150" y="58" width="130" height="32" rx="4" fill="url(#fvgZoneGrad)" stroke="rgba(16, 185, 129, 0.4)" strokeDasharray="3 3" />
               <text x="156" y="52" fill="#10B981" fontSize="7.5" fontWeight="700">
-                4H FAIR VALUE GAP (1.2980)
+                {t('aiAnalyst.dedicatedChartRenderer.fairValueGap', '4H FAIR VALUE GAP (1.2980)')}
               </text>
 
               {/* Candles filling FVG and expanding */}
@@ -205,7 +207,7 @@ export default function DedicatedChartRenderer({ chartData }) {
               <circle cx="340" cy="22" r="4.5" fill="#10B981" className={styles.beaconCircle} />
 
               <text x="65" y="44" fill="#10B981" fontSize="8" fontWeight="700">
-                +24.8% NET PNL GROWTH (50 TRADES AUDITED)
+                {t('aiAnalyst.dedicatedChartRenderer.netPnl', '+24.8% NET PNL GROWTH (50 TRADES AUDITED)')}
               </text>
             </g>
           )}

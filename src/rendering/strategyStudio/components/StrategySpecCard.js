@@ -3,6 +3,7 @@
 import React, { useMemo } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import { useLanguage } from '@/context/LanguageContext';
+import { tr, formatNumber } from '@/lib/i18n';
 import {
     CpuChipIcon,
     EditPencilIcon,
@@ -19,7 +20,7 @@ import { collectStrategyTimeframes } from '../utils/strategyFormValidation';
 function formatIndicator(ind, fallbackTf = null) {
     if (!ind) return '—';
     if (typeof ind === 'string' || typeof ind === 'number') return String(ind);
-    if (ind.value !== undefined) return `Value: ${ind.value}`;
+    if (ind.value !== undefined) return tr('strategyStudio.strategySpecCard.valueN', 'Value: {{v}}', { v: ind.value });
     const name = (ind.name || 'Indicator').toUpperCase();
     const tf = ind.timeframe && ind.timeframe !== fallbackTf ? ind.timeframe : '';
     if (ind.parameters && Object.keys(ind.parameters).length > 0) {
@@ -32,17 +33,17 @@ function formatIndicator(ind, fallbackTf = null) {
 }
 
 function formatOperator(op) {
-    if (!op) return 'MATCHES';
+    if (!op) return tr('strategyStudio.strategySpecCard.matches', 'MATCHES');
     const clean = String(op).toLowerCase().trim();
     const map = {
-        crossover: 'Crosses Above',
-        crossunder: 'Crosses Below',
-        '>': 'Greater Than (>)',
-        '<': 'Less Than (<)',
-        '>=': 'Greater / Equal (>=)',
-        '<=': 'Less / Equal (<=)',
-        '==': 'Equals (==)',
-        '!=': 'Not Equal (!=)',
+        crossover: tr('strategyStudio.strategySpecCard.opCrossAbove', 'Crosses Above'),
+        crossunder: tr('strategyStudio.strategySpecCard.opCrossBelow', 'Crosses Below'),
+        '>': tr('strategyStudio.strategySpecCard.opGt', 'Greater Than (>)'),
+        '<': tr('strategyStudio.strategySpecCard.opLt', 'Less Than (<)'),
+        '>=': tr('strategyStudio.strategySpecCard.opGte', 'Greater / Equal (>=)'),
+        '<=': tr('strategyStudio.strategySpecCard.opLte', 'Less / Equal (<=)'),
+        '==': tr('strategyStudio.strategySpecCard.opEq', 'Equals (==)'),
+        '!=': tr('strategyStudio.strategySpecCard.opNeq', 'Not Equal (!=)'),
     };
     return map[clean] || op.toUpperCase();
 }
@@ -104,7 +105,7 @@ export default function StrategySpecCard({
                         <div className={styles.strategySpecMeta}>
                             <span>{symbol}</span>
                             <span>•</span>
-                            <span>{isMultiTf ? `MTF (${allUsedTfs.join(' / ')})` : timeframe}</span>
+                            <span>{isMultiTf ? t('strategyStudio.strategySpecCard.mtf', 'MTF ({{tfs}})', { tfs: allUsedTfs.join(' / ') }) : timeframe}</span>
                             <span>•</span>
                             <span className={styles.strategySpecReadyBadge}>
                                 <span className={styles.strategySpecPulseDot} />
@@ -169,7 +170,7 @@ export default function StrategySpecCard({
                         {isMultiTf ? allUsedTfs.join(' + ') : timeframe}
                     </div>
                     <div className={styles.specMetricSub}>
-                        {isMultiTf && <span style={{ color: '#18c98b', fontWeight: 600 }}>Multi-TF • </span>}
+                        {isMultiTf && <span style={{ color: '#18c98b', fontWeight: 600 }}>{t('strategyStudio.strategySpecCard.multiTf', 'Multi-TF •')} </span>}
                         <span>{t('strategyStudio.window', 'Window')}: {windowStart}–{windowEnd}</span>
                     </div>
                 </div>
@@ -181,7 +182,7 @@ export default function StrategySpecCard({
                         <CoinsCapitalIcon size={13} color="#18c98b" />
                     </div>
                     <div className={styles.specMetricValue}>
-                        ${Number(capital).toLocaleString()}
+                        ${formatNumber(Number(capital))}
                     </div>
                     <div className={styles.specMetricSub}>
                         <span>{quantity} {sizingMode}</span>
@@ -266,10 +267,10 @@ export default function StrategySpecCard({
                                             type="button"
                                             className={styles.specRuleEditBtn}
                                             onClick={() => onOpenModifyForm?.()}
-                                            title="Edit rule parameters in form"
+                                            title={t('strategyStudio.strategySpecCard.editRuleTitle', 'Edit rule parameters in form')}
                                         >
                                             <EditPencilIcon size={11} color="currentColor" />
-                                            <span>Edit</span>
+                                            <span>{t('strategyStudio.strategySpecCard.edit', 'Edit')}</span>
                                         </button>
                                     )}
                                 </div>
@@ -277,14 +278,14 @@ export default function StrategySpecCard({
                         })
                     ) : (
                         <div style={{ padding: '12px', fontSize: '12px', color: '#94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                            <span>Momentum trigger configured from prompt exploration.</span>
+                            <span>{t('strategyStudio.strategySpecCard.momentumTrigger', 'Momentum trigger configured from prompt exploration.')}</span>
                             {isLatest && (
                                 <button
                                     type="button"
                                     className={styles.specRuleEditBtn}
                                     onClick={() => onOpenModifyForm?.()}
                                 >
-                                    + Add Rule
+                                    {t('strategyStudio.strategySpecCard.addRule', '+ Add Rule')}
                                 </button>
                             )}
                         </div>
@@ -299,17 +300,17 @@ export default function StrategySpecCard({
                     <div className={styles.specRiskHeader}>
                         <div className={styles.specRiskTitle}>
                             <ShieldCheckIcon size={14} color="#f59e0b" />
-                            <span>Stop Loss Protection</span>
+                            <span>{t('strategyStudio.strategySpecCard.stopLossProtection', 'Stop Loss Protection')}</span>
                         </div>
                         <span style={{ fontSize: '10.5px', color: '#f59e0b', fontWeight: 700, textTransform: 'uppercase' }}>
-                            Risk Limit
+                            {t('strategyStudio.strategySpecCard.riskLimit', 'Risk Limit')}
                         </span>
                     </div>
                     <div className={styles.specRiskValue}>
                         {stoploss} {stoplossType}
                     </div>
                     <div className={styles.specRiskDesc}>
-                        {trailingSl ? 'Dynamic trailing stop loss active' : 'Fixed stop loss protection per trade'}
+                        {trailingSl ? t('strategyStudio.strategySpecCard.trailingActive', 'Dynamic trailing stop loss active') : t('strategyStudio.strategySpecCard.fixedStop', 'Fixed stop loss protection per trade')}
                     </div>
                 </div>
 
@@ -318,10 +319,10 @@ export default function StrategySpecCard({
                     <div className={styles.specRiskHeader}>
                         <div className={styles.specRiskTitle}>
                             <RocketRunIcon size={14} color="#18c98b" />
-                            <span>Take Profit Target</span>
+                            <span>{t('strategyStudio.strategySpecCard.takeProfitTarget', 'Take Profit Target')}</span>
                         </div>
                         <span style={{ fontSize: '10.5px', color: '#18c98b', fontWeight: 700, textTransform: 'uppercase' }}>
-                            Target Exit
+                            {t('strategyStudio.strategySpecCard.targetExit', 'Target Exit')}
                         </span>
                     </div>
                     <div className={styles.specRiskValue}>
@@ -329,9 +330,9 @@ export default function StrategySpecCard({
                     </div>
                     <div className={styles.specRiskDesc}>
                         {stoploss && target && !isNaN(Number(target)) && !isNaN(Number(stoploss)) && Number(stoploss) > 0 ? (
-                            <span>Expected Reward-to-Risk: 1 : {(Number(target) / Number(stoploss)).toFixed(1)} R:R</span>
+                            <span>{t('strategyStudio.strategySpecCard.rewardToRisk', 'Expected Reward-to-Risk: 1 : {{r}} R:R', { r: (Number(target) / Number(stoploss)).toFixed(1) })}</span>
                         ) : (
-                            <span>Automated take-profit objective</span>
+                            <span>{t('strategyStudio.strategySpecCard.autoTp', 'Automated take-profit objective')}</span>
                         )}
                     </div>
                 </div>
@@ -343,14 +344,14 @@ export default function StrategySpecCard({
                     <SparklesMiniIcon size={13} color={isLatest ? '#18c98b' : '#94a3b8'} />
                     <span>
                         {isLatest
-                            ? 'Strategy ready for backtesting simulation'
-                            : 'Historical strategy snapshot from earlier turn'}
+                            ? t('strategyStudio.strategySpecCard.readyForBacktest', 'Strategy ready for backtesting simulation')
+                            : t('strategyStudio.strategySpecCard.historicalSnapshot', 'Historical strategy snapshot from earlier turn')}
                     </span>
                 </span>
 
                 {isLatest && (
                     <span style={{ fontSize: '11px', color: '#64748b' }}>
-                        Click &quot;Run Backtest&quot; to simulate performance
+                        {t('strategyStudio.strategySpecCard.clickRun', 'Click "Run Backtest" to simulate performance')}
                     </span>
                 )}
             </div>

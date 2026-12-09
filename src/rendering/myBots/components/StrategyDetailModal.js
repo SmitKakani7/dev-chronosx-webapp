@@ -2,10 +2,11 @@
 
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { getMyBotsText } from '../utils/myBotsTranslations';
 import styles from '../myBots.module.scss';
 
 export default function StrategyDetailModal({ strategy, onClose, onSimulate, onRunBacktest }) {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
 
     if (!strategy) return null;
 
@@ -18,15 +19,15 @@ export default function StrategyDetailModal({ strategy, onClose, onSimulate, onR
                             <span className={styles.symbolBadge}>{strategy.symbol}</span>
                             <span className={styles.timeframeBadge}>{strategy.timeframe}</span>
                             <span className={`${styles.directionBadge} ${strategy.direction?.toLowerCase() === 'short' ? styles.shortBadge : styles.longBadge}`}>
-                                {strategy.direction}
+                                {getMyBotsText(strategy.direction, language)}
                             </span>
                             <span className={`${styles.creationTypeBadge} ${strategy.creationType === 'ai' ? styles.creationBadgeAi : styles.creationBadgeManual}`}>
                                 {strategy.creationType === 'ai' ? t('myBots.filterAi', 'AI Bots') : t('myBots.filterManual', 'Manual / Custom Bots')}
                             </span>
                         </div>
-                        <h3 className={styles.modalStratTitle}>{strategy.name}</h3>
+                        <h3 className={styles.modalStratTitle}>{getMyBotsText(strategy.name, language)}</h3>
                     </div>
-                    <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Close">
+                    <button type="button" className={styles.closeBtn} onClick={onClose} aria-label={t('myBots.strategyDetailModal.close', 'Close')}>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <line x1="18" y1="6" x2="6" y2="18" />
                             <line x1="6" y1="6" x2="18" y2="18" />
@@ -38,7 +39,7 @@ export default function StrategyDetailModal({ strategy, onClose, onSimulate, onR
                     {strategy.description && (
                         <div className={styles.detailBlock}>
                             <span className={styles.detailLabel}>{t('myBots.rationale', 'RATIONALE & ARCHETYPE')}</span>
-                            <p className={styles.detailText}>{strategy.description}</p>
+                            <p className={styles.detailText}>{getMyBotsText(strategy.description, language)}</p>
                         </div>
                     )}
 

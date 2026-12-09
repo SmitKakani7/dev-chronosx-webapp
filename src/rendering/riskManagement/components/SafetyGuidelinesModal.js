@@ -3,53 +3,54 @@
 import React from 'react';
 import { useTheme } from '@/context/ThemeContext';
 import styles from './riskDetailModal.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
-const GUIDELINES = [
+const getGuidelines = (t) => [
     {
         num: '01',
-        title: 'Strict Loss Budgeting (1% – 2% Max Risk)',
-        desc: 'Never risk more than 1% to 2% of total account balance on a single trade. Position size must always be calculated backwards from your stop-loss distance.',
-        tag: 'CAPITAL PRESERVATION',
+        title: t('riskManagement.safetyGuidelinesModal.g01Title', 'Strict Loss Budgeting (1% – 2% Max Risk)'),
+        desc: t('riskManagement.safetyGuidelinesModal.g01Desc', 'Never risk more than 1% to 2% of total account balance on a single trade. Position size must always be calculated backwards from your stop-loss distance.'),
+        tag: t('riskManagement.safetyGuidelinesModal.g01Tag', 'CAPITAL PRESERVATION'),
         tagColor: 'rgba(24, 201, 139, 0.15)',
         textColor: '#10b981'
     },
     {
         num: '02',
-        title: '1.5x ATR Volatility Noise Buffer',
-        desc: 'Place Stop Loss beyond 1.5x of the 14-period Average True Range (ATR). Tighter stop losses get swept by institutional liquidity sweeps and spread widening.',
-        tag: 'STOP-HUNT DEFENSE',
+        title: t('riskManagement.safetyGuidelinesModal.g02Title', '1.5x ATR Volatility Noise Buffer'),
+        desc: t('riskManagement.safetyGuidelinesModal.g02Desc', 'Place Stop Loss beyond 1.5x of the 14-period Average True Range (ATR). Tighter stop losses get swept by institutional liquidity sweeps and spread widening.'),
+        tag: t('riskManagement.safetyGuidelinesModal.g02Tag', 'STOP-HUNT DEFENSE'),
         tagColor: 'rgba(245, 158, 11, 0.15)',
         textColor: '#f59e0b'
     },
     {
         num: '03',
-        title: 'Multi-Timeframe Trend Alignment',
-        desc: 'Always verify alignment with key EMAs (20 EMA & 50 EMA). Avoid taking counter-trend reversals unless confirmed by institutional divergence and exhausted momentum.',
-        tag: 'ORDER FLOW SYNC',
+        title: t('riskManagement.safetyGuidelinesModal.g03Title', 'Multi-Timeframe Trend Alignment'),
+        desc: t('riskManagement.safetyGuidelinesModal.g03Desc', 'Always verify alignment with key EMAs (20 EMA & 50 EMA). Avoid taking counter-trend reversals unless confirmed by institutional divergence and exhausted momentum.'),
+        tag: t('riskManagement.safetyGuidelinesModal.g03Tag', 'ORDER FLOW SYNC'),
         tagColor: 'rgba(56, 189, 248, 0.15)',
         textColor: '#0284c7'
     },
     {
         num: '04',
-        title: 'Red-Folder Economic Event Blackout',
-        desc: 'Do not open market orders within 30 minutes before or after high-impact news (CPI, NFP, FOMC, Rate Decisions). Slippage during spikes destroys statistical edge.',
-        tag: 'HIGH IMPACT NEWS',
+        title: t('riskManagement.safetyGuidelinesModal.g04Title', 'Red-Folder Economic Event Blackout'),
+        desc: t('riskManagement.safetyGuidelinesModal.g04Desc', 'Do not open market orders within 30 minutes before or after high-impact news (CPI, NFP, FOMC, Rate Decisions). Slippage during spikes destroys statistical edge.'),
+        tag: t('riskManagement.safetyGuidelinesModal.g04Tag', 'HIGH IMPACT NEWS'),
         tagColor: 'rgba(239, 68, 68, 0.15)',
         textColor: '#ef4444'
     },
     {
         num: '05',
-        title: 'Minimum 1:1.5 Risk-to-Reward Ratio',
-        desc: 'Every setup must offer at least $1.50 in targeted gain for every $1.00 at risk. Positive expectancy protects long-term equity growth across normal win rates.',
-        tag: 'ASYMMETRIC EDGE',
+        title: t('riskManagement.safetyGuidelinesModal.g05Title', 'Minimum 1:1.5 Risk-to-Reward Ratio'),
+        desc: t('riskManagement.safetyGuidelinesModal.g05Desc', 'Every setup must offer at least $1.50 in targeted gain for every $1.00 at risk. Positive expectancy protects long-term equity growth across normal win rates.'),
+        tag: t('riskManagement.safetyGuidelinesModal.g05Tag', 'ASYMMETRIC EDGE'),
         tagColor: 'rgba(168, 85, 247, 0.15)',
         textColor: '#a855f7'
     },
     {
         num: '06',
-        title: 'Broker Lot Step Precision',
-        desc: 'Position sizing must always floor to broker lot steps (0.01 lot). Never round up lot sizes as it will silently exceed your pre-calculated dollar loss limit.',
-        tag: 'EXECUTION AUDIT',
+        title: t('riskManagement.safetyGuidelinesModal.g06Title', 'Broker Lot Step Precision'),
+        desc: t('riskManagement.safetyGuidelinesModal.g06Desc', 'Position sizing must always floor to broker lot steps (0.01 lot). Never round up lot sizes as it will silently exceed your pre-calculated dollar loss limit.'),
+        tag: t('riskManagement.safetyGuidelinesModal.g06Tag', 'EXECUTION AUDIT'),
         tagColor: 'rgba(24, 201, 139, 0.15)',
         textColor: '#10b981'
     }
@@ -57,6 +58,7 @@ const GUIDELINES = [
 
 export default function SafetyGuidelinesModal({ isOpen, onClose }) {
     const { theme } = useTheme();
+    const { t } = useLanguage();
     const isDark = theme !== 'light';
 
     if (!isOpen) return null;
@@ -105,17 +107,17 @@ export default function SafetyGuidelinesModal({ isOpen, onClose }) {
                         </div>
                         <div>
                             <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: isDark ? '#f8fafc' : '#0f172a' }}>
-                                Institutional Safety Guidelines
+                                {t('riskManagement.safetyGuidelinesModal.title', 'Institutional Safety Guidelines')}
                             </h3>
                             <p style={{ margin: 0, fontSize: 12, color: isDark ? '#94a3b8' : '#64748b', marginTop: 2 }}>
-                                Pre-trade rules enforced by the Institutional Risk Engine
+                                {t('riskManagement.safetyGuidelinesModal.subtitle', 'Pre-trade rules enforced by the Institutional Risk Engine')}
                             </p>
                         </div>
                     </div>
                     <button
                         className={styles.closeBtn}
                         onClick={onClose}
-                        aria-label="Close"
+                        aria-label={t('riskManagement.safetyGuidelinesModal.close', 'Close')}
                         style={{
                             background: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f1f5f9',
                             border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #e2e8f0',
@@ -138,7 +140,7 @@ export default function SafetyGuidelinesModal({ isOpen, onClose }) {
 
                 {/* Body */}
                 <div style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 12, overflowY: 'auto', maxHeight: '70vh' }}>
-                    {GUIDELINES.map((item) => (
+                    {getGuidelines(t).map((item) => (
                         <div
                             key={item.num}
                             style={{
@@ -213,7 +215,7 @@ export default function SafetyGuidelinesModal({ isOpen, onClose }) {
                             boxShadow: '0 2px 10px rgba(24, 201, 139, 0.3)'
                         }}
                     >
-                        Got It
+                        {t('riskManagement.safetyGuidelinesModal.gotIt', 'Got It')}
                     </button>
                 </div>
             </div>

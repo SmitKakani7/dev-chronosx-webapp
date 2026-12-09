@@ -6,6 +6,7 @@ import styles from './riskInputForm.module.scss';
 import InstrumentSelectDropdown from './InstrumentSelectDropdown';
 import HistoryButton from '@/components/historyButton';
 import { getToolCreditCost } from '@/lib/toolCredits';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function RiskInputForm({
     instruments = [],
@@ -19,6 +20,7 @@ export default function RiskInputForm({
     onToggleHistory,
     onValuesChange,
 }) {
+    const { t } = useLanguage();
     const [creditCost, setCreditCost] = useState(null);
 
     useEffect(() => {
@@ -142,12 +144,12 @@ export default function RiskInputForm({
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                     </svg>
-                    Trade Parameters
+                    {t('riskManagement.riskInputForm.title', 'Trade Parameters')}
                 </h3>
                 <div className={styles.headerRightActions}>
                     {onToggleHistory && (
                         <HistoryButton
-                            text="History"
+                            text={t('riskManagement.riskInputForm.history', 'History')}
                             onClick={onToggleHistory}
                         />
                     )}
@@ -157,7 +159,7 @@ export default function RiskInputForm({
             <form onSubmit={handleSubmit} className={styles.form}>
                 {/* Symbol Selection */}
                 <div className={styles.fieldGroup}>
-                    <label className={styles.fieldLabel}>Asset / Instrument</label>
+                    <label className={styles.fieldLabel}>{t('riskManagement.riskInputForm.assetInstrument', 'Asset / Instrument')}</label>
                     <InstrumentSelectDropdown
                         selectedSymbol={selectedSymbol}
                         onSelectSymbol={onSymbolChange}
@@ -168,7 +170,7 @@ export default function RiskInputForm({
 
                 {/* Direction Toggle */}
                 <div className={styles.fieldGroup}>
-                    <label className={styles.fieldLabel}>Trade Direction</label>
+                    <label className={styles.fieldLabel}>{t('riskManagement.riskInputForm.tradeDirection', 'Trade Direction')}</label>
                     <div className={styles.directionToggle}>
                         <button
                             type="button"
@@ -176,7 +178,7 @@ export default function RiskInputForm({
                             onClick={() => setDirection('BUY')}
                         >
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="18 15 12 9 6 15" /></svg>
-                            BUY / LONG
+                            {t('riskManagement.riskInputForm.buyLong', 'BUY / LONG')}
                         </button>
                         <button
                             type="button"
@@ -184,14 +186,14 @@ export default function RiskInputForm({
                             onClick={() => setDirection('SELL')}
                         >
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9" /></svg>
-                            SELL / SHORT
+                            {t('riskManagement.riskInputForm.sellShort', 'SELL / SHORT')}
                         </button>
                     </div>
                 </div>
 
                 {/* Account Balance */}
                 <div className={styles.fieldGroup}>
-                    <label className={styles.fieldLabel}>Account Balance ($ USD)</label>
+                    <label className={styles.fieldLabel}>{t('riskManagement.riskInputForm.accountBalance', 'Account Balance ($ USD)')}</label>
                     <div className={styles.inputWithIcon}>
                         <span className={styles.inputPrefix}>$</span>
                         <input
@@ -211,7 +213,7 @@ export default function RiskInputForm({
                 {/* Risk Percentage */}
                 <div className={styles.fieldGroup}>
                     <div className={styles.labelRow}>
-                        <label className={styles.fieldLabel}>Risk Per Trade (%)</label>
+                        <label className={styles.fieldLabel}>{t('riskManagement.riskInputForm.riskPerTrade', 'Risk Per Trade (%)')}</label>
                         <span className={styles.riskBadge}>{riskPercent}%</span>
                     </div>
                     <div className={styles.presetsRow}>
@@ -243,14 +245,14 @@ export default function RiskInputForm({
                 {/* Entry Price */}
                 <div className={styles.fieldGroup}>
                     <div className={styles.labelRow}>
-                        <label className={styles.fieldLabel}>Entry Price</label>
+                        <label className={styles.fieldLabel}>{t('riskManagement.riskInputForm.entryPrice', 'Entry Price')}</label>
                         {livePrice && (
                             <button
                                 type="button"
                                 className={styles.useLiveBtn}
                                 onClick={handleUseLivePrice}
                             >
-                                Live: ${Number(livePrice).toFixed(2)}
+                                {t('riskManagement.riskInputForm.live', 'Live: ${{price}}', { price: Number(livePrice).toFixed(2) })}
                             </button>
                         )}
                     </div>
@@ -260,7 +262,7 @@ export default function RiskInputForm({
                         maxLength={14}
                         className={styles.textInput}
                         value={entryPrice}
-                        placeholder={livePrice ? String(livePrice) : 'Enter entry level'}
+                        placeholder={livePrice ? String(livePrice) : t('riskManagement.riskInputForm.entryPlaceholder', 'Enter entry level')}
                         onKeyDown={(e) => blockInvalidKeys(e, true)}
                         onChange={handleEntryPriceChange}
                         required
@@ -270,7 +272,7 @@ export default function RiskInputForm({
                 {/* Stop Loss & Take Profit in Pips */}
                 <div className={styles.twoColRow}>
                     <div className={styles.fieldGroup}>
-                        <label className={styles.fieldLabel}>Stop Loss (Pips)</label>
+                        <label className={styles.fieldLabel}>{t('riskManagement.riskInputForm.stopLossPips', 'Stop Loss (Pips)')}</label>
                         <input
                             type="text"
                             inputMode="numeric"
@@ -284,7 +286,7 @@ export default function RiskInputForm({
                         />
                     </div>
                     <div className={styles.fieldGroup}>
-                        <label className={styles.fieldLabel}>Take Profit (Pips)</label>
+                        <label className={styles.fieldLabel}>{t('riskManagement.riskInputForm.takeProfitPips', 'Take Profit (Pips)')}</label>
                         <input
                             type="text"
                             inputMode="numeric"
@@ -308,14 +310,16 @@ export default function RiskInputForm({
                     {loading ? (
                         <>
                             <span className={styles.btnSpinner} />
-                            Analyzing Telemetry & AI Gates...
+                            {t('riskManagement.riskInputForm.analyzing', 'Analyzing Telemetry & AI Gates...')}
                         </>
                     ) : (
                         <>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                             </svg>
-                            Run AI Risk Audit{creditCost > 0 ? ` (${creditCost} Credits)` : ''}
+                            {creditCost > 0
+                                ? t('riskManagement.riskInputForm.runAuditWithCredits', 'Run AI Risk Audit ({{cost}} Credits)', { cost: creditCost })
+                                : t('riskManagement.riskInputForm.runAudit', 'Run AI Risk Audit')}
                         </>
                     )}
                 </button>

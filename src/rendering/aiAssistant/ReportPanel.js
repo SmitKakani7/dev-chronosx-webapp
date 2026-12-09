@@ -8,6 +8,8 @@ import rehypeRaw from 'rehype-raw';
 import styles from './aiAssistant.module.scss';
 import { ATR } from 'technicalindicators';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
+import { tr } from '@/lib/i18n';
 import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
 import RenderMarkdownWithWidgets from './components/MarkdownWidgetRenderer';
 import { getPdfLogoDataUrl } from '@/lib/pdfLogoHelper';
@@ -30,9 +32,9 @@ const RIGHT = 8;
 
 const strengthStars = (score) => {
     if (typeof score === 'string') return score;
-    if (score >= 8) return 'Strong';
-    if (score >= 4) return 'Medium';
-    return 'Weak';
+    if (score >= 8) return tr('aiAssistant.reportPanel.strong', 'Strong');
+    if (score >= 4) return tr('aiAssistant.reportPanel.medium', 'Medium');
+    return tr('aiAssistant.reportPanel.weak', 'Weak');
 };
 
 const normalizeBackendLevels = (levels) => {
@@ -136,6 +138,7 @@ const calculateSupportResistance = (candles) => {
 };
 
 const PriceChart = ({ data, symbol = 'Asset', theme = 'dark' }) => {
+    const { t } = useLanguage();
     const [showSR, setShowSR] = useState(true);
     const ohlc = data?.ohlc_data?.ohlc_1h || [];
     const isDark = theme !== 'light';
@@ -150,7 +153,7 @@ const PriceChart = ({ data, symbol = 'Asset', theme = 'dark' }) => {
     const resistanceLevels = backendResistance !== null ? backendResistance : calculateSupportResistance(ohlc).resistance;
 
     const series = [{
-        name: 'Candles',
+        name: t('aiAssistant.reportPanel.candles', 'Candles'),
         data: (Array.isArray(ohlc) ? ohlc : []).map((d) => ({
             x: new Date(d.timestamp || (d.time ? (typeof d.time === 'number' ? (d.time > 1e11 ? d.time : d.time * 1000) : d.time) : Date.now())),
             y: [parseFloat(d.open || 0), parseFloat(d.high || 0), parseFloat(d.low || 0), parseFloat(d.close || 0)]
@@ -176,7 +179,7 @@ const PriceChart = ({ data, symbol = 'Asset', theme = 'dark' }) => {
             animations: { enabled: false, dynamicAnimation: { enabled: false } }
         },
         title: {
-            text: `${symbol} Price Action`,
+            text: t('aiAssistant.reportPanel.priceAction', '{{symbol}} Price Action', { symbol }),
             align: 'left', margin: 10, offsetX: 10,
             style: { color: '#18C98B', fontSize: '16px', fontWeight: 700 }
         },
@@ -216,7 +219,7 @@ const PriceChart = ({ data, symbol = 'Asset', theme = 'dark' }) => {
                         <line x1="3" y1="6" x2="21" y2="6" />
                         <line x1="3" y1="18" x2="21" y2="18" />
                     </svg>
-                    S/R Levels
+                    {t('aiAssistant.reportPanel.srLevels', 'S/R Levels')}
                 </button>
             </div>
             <Chart options={options} series={series} type="candlestick" height={380} width="100%" />
@@ -225,11 +228,12 @@ const PriceChart = ({ data, symbol = 'Asset', theme = 'dark' }) => {
 };
 
 const SentimentRadar = ({ indicators, theme = 'dark' }) => {
+    const { t } = useLanguage();
     const data = indicators?.voting_scores || indicators?.['4H']?.voting_scores || {};
     const normalize = (val) => (val + 10) * 5;
 
     const series = [{
-        name: 'Market Sentiment',
+        name: t('aiAssistant.reportPanel.marketSentiment', 'Market Sentiment'),
         data: [
             normalize(data.trend_score || 0),
             normalize(data.momentum_score || 0),
@@ -241,7 +245,12 @@ const SentimentRadar = ({ indicators, theme = 'dark' }) => {
     const options = {
         chart: { type: 'radar', toolbar: { show: false }, animations: { enabled: false } },
         theme: { mode: 'dark' },
-        labels: ['Trend', 'Momentum', 'Volatility', 'Overall'],
+        labels: [
+            t('aiAssistant.reportPanel.trend', 'Trend'),
+            t('aiAssistant.reportPanel.momentum', 'Momentum'),
+            t('aiAssistant.reportPanel.volatility', 'Volatility'),
+            t('aiAssistant.reportPanel.overall', 'Overall')
+        ],
         yaxis: { show: false, min: 0, max: 100 },
         fill: {
             opacity: 0.45, type: 'gradient',
@@ -290,6 +299,7 @@ const ReportPanel = ({ fullReport, visualData, symbol, isLoading, scrollToTopSig
     const scrollRef = useRef(null);
     const reportRef = useRef(null);
     const { theme } = useTheme();
+    const { t } = useLanguage();
 
     useEffect(() => {
         if (scrollRef.current) scrollRef.current.scrollTop = 0;
@@ -313,18 +323,18 @@ const ReportPanel = ({ fullReport, visualData, symbol, isLoading, scrollToTopSig
                 {forceLight && (
                     <div style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '2px solid #E2E8F0', paddingBottom: '10px' }}>
                         <img src={getPdfLogoDataUrl(false) || "/assets/logo/darklogo.png"} alt="ChronosX" style={{ height: '28px', width: 'auto', maxHeight: '28px', objectFit: 'contain' }} />
-                        <span style={{ fontSize: '10px', color: '#64748B', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.5px' }}>ChronosX AI Intelligence Report</span>
+                        <span style={{ fontSize: '10px', color: '#64748B', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{t('aiAssistant.reportPanel.aiIntelligenceReport', 'ChronosX AI Intelligence Report')}</span>
                     </div>
                 )}
-                <h3>{fullReport ? 'Analysis Center' : 'No Report Selected'}</h3>
+                <h3>{fullReport ? t('aiAssistant.reportPanel.analysisCenter', 'Analysis Center') : t('aiAssistant.reportPanel.noReportSelected', 'No Report Selected')}</h3>
                 {isLoading ? (
-                    <div className={styles.reportLoading}>Analyzing market data...</div>
+                    <div className={styles.reportLoading}>{t('aiAssistant.reportPanel.analyzing', 'Analyzing market data...')}</div>
                 ) : fullReport ? (
                     <div className={styles.reportContent} ref={reportRef}>{renderContent()}</div>
                 ) : (
                     <div className={styles.reportEmpty}>
-                        <p className={styles.reportEmptyTitle}>Ready for Analysis</p>
-                        <p>Select a report from your chat or start a new conversation to generate a market thesis.</p>
+                        <p className={styles.reportEmptyTitle}>{t('aiAssistant.reportPanel.readyForAnalysis', 'Ready for Analysis')}</p>
+                        <p>{t('aiAssistant.reportPanel.selectReport', 'Select a report from your chat or start a new conversation to generate a market thesis.')}</p>
                     </div>
                 )}
                 {onDownload && (
@@ -335,7 +345,7 @@ const ReportPanel = ({ fullReport, visualData, symbol, isLoading, scrollToTopSig
                                 <polyline points="7 10 12 15 17 10"></polyline>
                                 <line x1="12" y1="15" x2="12" y2="3"></line>
                             </svg>
-                            Download Report
+                            {t('aiAssistant.reportPanel.downloadReport', 'Download Report')}
                         </button>
                     </div>
                 )}
@@ -346,8 +356,8 @@ const ReportPanel = ({ fullReport, visualData, symbol, isLoading, scrollToTopSig
     return (
         <div className={styles.reportPanel}>
             <div className={styles.reportPanelHeader}>
-                <h3>{fullReport ? 'Analysis Center' : 'No Report Selected'}</h3>
-                {fullReport && onDownload && <button type="button" className={styles.reportDownloadBtn} onClick={() => onDownload && onDownload(reportRef.current)}>Download Document</button>}
+                <h3>{fullReport ? t('aiAssistant.reportPanel.analysisCenter', 'Analysis Center') : t('aiAssistant.reportPanel.noReportSelected', 'No Report Selected')}</h3>
+                {fullReport && onDownload && <button type="button" className={styles.reportDownloadBtn} onClick={() => onDownload && onDownload(reportRef.current)}>{t('aiAssistant.reportPanel.downloadDocument', 'Download Document')}</button>}
             </div>
             <div 
                 className={styles.reportPanelBody} 
@@ -356,13 +366,13 @@ const ReportPanel = ({ fullReport, visualData, symbol, isLoading, scrollToTopSig
                 onWheel={(e) => e.stopPropagation()}
             >
                 {isLoading ? (
-                    <div className={styles.reportLoading}>Analyzing market data...</div>
+                    <div className={styles.reportLoading}>{t('aiAssistant.reportPanel.analyzing', 'Analyzing market data...')}</div>
                 ) : fullReport ? (
                     <div className={styles.reportContent} ref={reportRef}>{renderContent()}</div>
                 ) : (
                     <div className={styles.reportEmpty}>
-                        <p className={styles.reportEmptyTitle}>Ready for Analysis</p>
-                        <p>Select a report from your chat or start a new conversation to generate a market thesis.</p>
+                        <p className={styles.reportEmptyTitle}>{t('aiAssistant.reportPanel.readyForAnalysis', 'Ready for Analysis')}</p>
+                        <p>{t('aiAssistant.reportPanel.selectReport', 'Select a report from your chat or start a new conversation to generate a market thesis.')}</p>
                     </div>
                 )}
             </div>

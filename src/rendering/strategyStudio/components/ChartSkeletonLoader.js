@@ -3,6 +3,7 @@
 import React from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import Loader from '@/components/loader';
+import { useLanguage } from '@/context/LanguageContext';
 import { ChartTrendIcon, AreaChartIcon, PieChartIcon, LightningIcon } from './StudioIcons';
 
 /**
@@ -14,6 +15,7 @@ export default function ChartSkeletonLoader({
     interval = '15min',
     label = ''
 }) {
+    const { t } = useLanguage();
     if (type === 'candlestick') {
         return (
             <div className={styles.candlestickLoaderStage}>
@@ -34,10 +36,10 @@ export default function ChartSkeletonLoader({
                     <Loader size="md" />
                     <div className={styles.chartLoaderLabel}>
                         <ChartTrendIcon size={14} color="#18C98B" />
-                        <span>{label || `Rendering ${symbol} (${interval}) Candlesticks...`}</span>
+                        <span>{label || t('strategyStudio.chartSkeletonLoader.renderingCandles', 'Rendering {{symbol}} ({{interval}}) Candlesticks...', { symbol, interval })}</span>
                     </div>
                     <div className={styles.chartLoaderSub}>
-                        Synchronizing trade entry and exit milestones
+                        {t('strategyStudio.chartSkeletonLoader.syncMilestones', 'Synchronizing trade entry and exit milestones')}
                     </div>
                 </div>
             </div>
@@ -69,10 +71,10 @@ export default function ChartSkeletonLoader({
                     <Loader size="md" />
                     <div className={styles.chartLoaderLabel}>
                         <AreaChartIcon size={14} color="#18C98B" />
-                        <span>{label || 'Compiling Equity Progression Curve...'}</span>
+                        <span>{label || t('strategyStudio.chartSkeletonLoader.compilingEquity', 'Compiling Equity Progression Curve...')}</span>
                     </div>
                     <div className={styles.chartLoaderSub}>
-                        Calculating cumulative account balance across executions
+                        {t('strategyStudio.chartSkeletonLoader.calcBalance', 'Calculating cumulative account balance across executions')}
                     </div>
                 </div>
             </div>
@@ -89,7 +91,7 @@ export default function ChartSkeletonLoader({
                         <circle className={styles.segmentLoss} cx="50" cy="50" r="38" />
                     </svg>
                     <div className={styles.donutCenterValue}>
-                        <span className={styles.donutValTitle}>ANALYZING</span>
+                        <span className={styles.donutValTitle}>{t('strategyStudio.chartSkeletonLoader.analyzing', 'ANALYZING')}</span>
                         <span className={styles.donutValNumber}>...</span>
                     </div>
                 </div>
@@ -97,10 +99,10 @@ export default function ChartSkeletonLoader({
                 <div className={styles.chartLoaderTextWrap}>
                     <div className={`${styles.chartLoaderLabel} ${styles.chartLoaderCentered}`}>
                         <PieChartIcon size={14} color="#18C98B" />
-                        <span>{label || 'Aggregating Trade Outcomes...'}</span>
+                        <span>{label || t('strategyStudio.chartSkeletonLoader.aggregating', 'Aggregating Trade Outcomes...')}</span>
                     </div>
                     <div className={`${styles.chartLoaderSub} ${styles.chartLoaderSubMargin}`}>
-                        Measuring win/loss ratios and risk factor
+                        {t('strategyStudio.chartSkeletonLoader.measuring', 'Measuring win/loss ratios and risk factor')}
                     </div>
                 </div>
             </div>
@@ -111,7 +113,7 @@ export default function ChartSkeletonLoader({
         <div className={styles.chartLoaderContainer}>
             <Loader size="md" />
             <div className={`${styles.chartLoaderLabel} ${styles.chartLoaderMarginTop12}`}>
-                <span>Loading Chart Data...</span>
+                <span>{t('strategyStudio.chartSkeletonLoader.loadingChart', 'Loading Chart Data...')}</span>
             </div>
         </div>
     );

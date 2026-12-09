@@ -3,8 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import styles from './scoreFactorCard.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function ScoreFactorCard({ data, calculationResult, verdict, scoreData }) {
+    const { t } = useLanguage();
     const [hoveredIndex, setHoveredIndex] = useState(null);
     const [animProgress, setAnimProgress] = useState(0);
 
@@ -45,9 +47,9 @@ export default function ScoreFactorCard({ data, calculationResult, verdict, scor
     const entryMax = Number(breakdown.entry_quality_max ?? data?.entry_quality_max ?? 10);
 
     const factors = [
-        { label: 'Risk to Reward', value: rrScore, max: rrMax, color: '#18C98B' }, // Emerald
-        { label: 'News Impact', value: newsScore, max: newsMax, color: '#2dd4bf' }, // Teal
-        { label: 'Entry Quality', value: entryScore, max: entryMax, color: '#38bdf8' }, // Sky
+        { label: t('riskManagement.scoreFactorCard.riskToReward', 'Risk to Reward'), value: rrScore, max: rrMax, color: '#18C98B' }, // Emerald
+        { label: t('riskManagement.scoreFactorCard.newsImpact', 'News Impact'), value: newsScore, max: newsMax, color: '#2dd4bf' }, // Teal
+        { label: t('riskManagement.scoreFactorCard.entryQuality', 'Entry Quality'), value: entryScore, max: entryMax, color: '#38bdf8' }, // Sky
     ];
 
     useEffect(() => {
@@ -80,10 +82,10 @@ export default function ScoreFactorCard({ data, calculationResult, verdict, scor
                         <path d="M12 2a10 10 0 0 1 10 10" />
                         <path d="M12 6a6 6 0 0 1 6 6" />
                     </svg>
-                    Score Factor Breakdown
+                    {t('riskManagement.scoreFactorCard.title', 'Score Factor Breakdown')}
                 </h3>
                 <span className={`${commonStyles.headerBadge} ${commonStyles.badgeGood}`}>
-                    OPTIMAL
+                    {t('riskManagement.scoreFactorCard.optimal', 'OPTIMAL')}
                 </span>
             </div>
 
@@ -144,7 +146,7 @@ export default function ScoreFactorCard({ data, calculationResult, verdict, scor
                                 {factors[hoveredIndex].value}
                             </span>
                             <span className={styles.hoverSubLabel}>
-                                PTS
+                                {t('riskManagement.scoreFactorCard.pts', 'PTS')}
                             </span>
                         </div>
                     )}
@@ -169,7 +171,7 @@ export default function ScoreFactorCard({ data, calculationResult, verdict, scor
                                 </div>
                                 <div className={styles.factorRight}>
                                     <span className={styles.factorPts}>
-                                        {item.value} / {item.max} pts
+                                        {t('riskManagement.scoreFactorCard.factorPts', '{{value}} / {{max}} pts', { value: item.value, max: item.max })}
                                     </span>
                                     <span className={styles.factorPctBadge} style={{ color: item.color }}>
                                         {pct}%

@@ -10,6 +10,7 @@ import {
     clearOnboardingInSession
 } from '@/lib/authSession';
 import { toast } from '@/components/toast';
+import { tr } from '@/lib/i18n';
 
 function hasActiveSession() {
     if (typeof window === 'undefined') return false;
@@ -56,7 +57,7 @@ export default function AuthGuard({ children }) {
                     // User inactive
                     if (status.exists && !status.is_active) {
                         clearAuthSession();
-                        toast.error('Your account is inactive. Please contact admin.');
+                        toast.error(tr('authGuard.accountInactive', 'Your account is inactive. Please contact admin.'));
                         router.replace('/login');
                         return;
                     }

@@ -4,9 +4,15 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from './tradeSnap.module.scss';
 import { ClockIcon, ChartIcon, EyeIcon } from '@/icons/tradeSnapIcons';
+import { tr, useServerText } from '@/lib/i18n';
+
+function ServerText({ text }) {
+    const shown = useServerText(text);
+    return <>{shown}</>;
+}
 
 function formatSymbol(symbol) {
-    if (!symbol) return 'Unknown';
+    if (!symbol) return tr('tradeSnap.analysisResultItem.unknown', 'Unknown');
     return String(symbol).split(' - ')[0].split(' LTD')[0];
 }
 
@@ -28,6 +34,18 @@ function formatTradeCall(tradeCall) {
     if (!tradeCall) return '—';
     const raw = String(tradeCall).trim();
     if (!raw) return '—';
+
+    const known = {
+        buy: tr('tradeSnap.analysisResultItem.callBuy', 'Buy'),
+        sell: tr('tradeSnap.analysisResultItem.callSell', 'Sell'),
+        'future buy': tr('tradeSnap.analysisResultItem.callFutureBuy', 'Future Buy'),
+        'future sell': tr('tradeSnap.analysisResultItem.callFutureSell', 'Future Sell'),
+        'no trade': tr('tradeSnap.analysisResultItem.callNoTrade', 'No Trade'),
+        neutral: tr('tradeSnap.analysisResultItem.callNeutral', 'Neutral'),
+        hold: tr('tradeSnap.analysisResultItem.callHold', 'Hold'),
+    };
+    const normalized = raw.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').toLowerCase();
+    if (known[normalized]) return known[normalized];
 
     return raw
         .replace(/[_-]+/g, ' ')
@@ -79,8 +97,8 @@ export default function AnalysisResultItem({
                     <div
                         className={`${styles.signalPill} ${isBuy ? styles.signalBuy : isSell ? styles.signalSell : styles.signalNeutral}`}
                     >
-                        {isBuy && <img src="/assets/images/bull.png" alt="Bull" className={styles.miniSignalImg} />}
-                        {isSell && <img src="/assets/images/bear.png" alt="Bear" className={styles.miniSignalImg} />}
+                        {isBuy && <img src="/assets/images/bull.png" alt={t('tradeSnap.analysisResultItem.bull', 'Bull')} className={styles.miniSignalImg} />}
+                        {isSell && <img src="/assets/images/bear.png" alt={t('tradeSnap.analysisResultItem.bear', 'Bear')} className={styles.miniSignalImg} />}
                         {isNoTrade && <ChartIcon />}
                         <span>{formatTradeCall(trade?.trade_call || trade?.signal_type || 'No Trade')}</span>
                     </div>
@@ -161,8 +179,8 @@ export default function AnalysisResultItem({
                             <span className={styles.noTradeDot} />
                             <span>
                                 {trade.rationale
-                                    ? (trade.rationale.length > 130 ? `${trade.rationale.substring(0, 130)}...` : trade.rationale)
-                                    : 'Market structure consolidation. No high-conviction directional setup detected.'}
+                                    ? <ServerText text={trade.rationale.length > 130 ? `${trade.rationale.substring(0, 130)}...` : trade.rationale} />
+                                    : t('tradeSnap.analysisResultItem.noTradeDefault', 'Market structure consolidation. No high-conviction directional setup detected.')}
                             </span>
                         </div>
                         {hasSr && (
@@ -205,7 +223,7 @@ export default function AnalysisResultItem({
                             onDelete();
                         }}
                         title={t('common.delete', 'Delete Analysis')}
-                        aria-label="Delete Analysis"
+                        aria-label={t('tradeSnap.analysisResultItem.deleteAnalysis', 'Delete Analysis')}
                     >
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <polyline points="3 6 5 6 21 6" />

@@ -1,4 +1,5 @@
 import { toast } from '@/components/toast';
+import { tr } from '@/lib/i18n';
 
 export function useChartExport({
     chartRef,
@@ -16,7 +17,7 @@ export function useChartExport({
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        toast('Chart downloaded as ' + activeSymbolClean + '_chart.png');
+        toast(tr('aiAssistant.useChartExport.downloaded', 'Chart downloaded as {{name}}_chart.png', { name: activeSymbolClean }));
         if (setCameraDropdownOpen) setCameraDropdownOpen(false);
     };
 
@@ -29,10 +30,10 @@ export function useChartExport({
                 await navigator.clipboard.write([
                     new ClipboardItem({ 'image/png': blob }),
                 ]);
-                toast('Chart screenshot copied to clipboard!');
+                toast(tr('aiAssistant.useChartExport.copied', 'Chart screenshot copied to clipboard!'));
             } catch (err) {
                 console.error('Copy screenshot error:', err);
-                toast('Could not copy image to clipboard.');
+                toast(tr('aiAssistant.useChartExport.copyFailed', 'Could not copy image to clipboard.'));
             }
         });
         if (setCameraDropdownOpen) setCameraDropdownOpen(false);
@@ -48,9 +49,9 @@ export function useChartExport({
                 url: dataUrl,
                 type: 'image/png',
             });
-            toast('Chart screenshot attached to chat message!');
+            toast(tr('aiAssistant.useChartExport.attached', 'Chart screenshot attached to chat message!'));
         } else {
-            toast('Chart screenshot captured!');
+            toast(tr('aiAssistant.useChartExport.captured', 'Chart screenshot captured!'));
         }
         if (setCameraDropdownOpen) setCameraDropdownOpen(false);
     };

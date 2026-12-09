@@ -24,6 +24,7 @@ import { ReferralsTab } from './components/ReferralsTab';
 import { OverviewTab } from './components/OverviewTab';
 import { useAffiliateWebSocket } from './hooks/useAffiliateWebSocket';
 import Loader from '@/components/loader';
+import { localizeServerText, useServerText, formatNumber } from '@/lib/i18n';
 
 export default function AffiliatePage() {
     const { t } = useLanguage();
@@ -38,6 +39,7 @@ export default function AffiliatePage() {
     const [showQrModal, setShowQrModal] = useState(false);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const shownError = useServerText(error);
 
     // Dashboard State
     const [stats, setStats] = useState(null);
@@ -104,7 +106,7 @@ export default function AffiliatePage() {
                 setStats(res.data);
                 setError(null);
             } else if (res?.status === 'error') {
-                setError(res?.message || 'Failed to refresh dashboard');
+                setError(res?.message || t('affiliate.page.refreshDashboardFailed', 'Failed to refresh dashboard'));
             }
         } catch (e) {
             console.warn('Error refreshing dashboard:', e);
@@ -192,7 +194,7 @@ export default function AffiliatePage() {
                         setStats(dashRes.data);
                         setError(null);
                     } else if (dashRes?.status === 'error') {
-                        setError(dashRes?.message || 'Failed to load affiliate dashboard');
+                        setError(dashRes?.message || t('affiliate.page.loadDashboardFailed', 'Failed to load affiliate dashboard'));
                     }
                     if (commRes?.data) {
                         setCommissionHistory(commRes.data);
@@ -219,7 +221,7 @@ export default function AffiliatePage() {
         if (typeof navigator !== 'undefined') {
             navigator.clipboard.writeText(referralCode);
             setCopiedCode(true);
-            toast.success('Referral code copied to clipboard!');
+            toast.success(t('affiliate.page.codeCopied', 'Referral code copied to clipboard!'));
             setTimeout(() => setCopiedCode(false), 2000);
         }
     };
@@ -228,24 +230,24 @@ export default function AffiliatePage() {
         if (typeof navigator !== 'undefined') {
             navigator.clipboard.writeText(referralUrl);
             setCopiedLink(true);
-            toast.success('Referral link copied to clipboard!');
+            toast.success(t('affiliate.page.linkCopied', 'Referral link copied to clipboard!'));
             setTimeout(() => setCopiedLink(false), 2000);
         }
     };
 
     // Social Sharing Triggers
     const shareToTwitter = () => {
-        const text = encodeURIComponent('Join me on ChronosX — the AI trading cockpit for multi-timeframe chart detection & quantitative algorithmic execution. Sign up with my link for exclusive perks:');
+        const text = encodeURIComponent(t('affiliate.page.shareTwitterText', 'Join me on ChronosX — the AI trading cockpit for multi-timeframe chart detection & quantitative algorithmic execution. Sign up with my link for exclusive perks:'));
         window.open(`https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(referralUrl)}`, '_blank');
     };
 
     const shareToTelegram = () => {
-        const text = encodeURIComponent('Elevate your trading with ChronosX AI Desk. Instant vision pattern detection & automated bot strategies.');
+        const text = encodeURIComponent(t('affiliate.page.shareTelegramText', 'Elevate your trading with ChronosX AI Desk. Instant vision pattern detection & automated bot strategies.'));
         window.open(`https://t.me/share/url?url=${encodeURIComponent(referralUrl)}&text=${text}`, '_blank');
     };
 
     const shareToWhatsApp = () => {
-        const text = encodeURIComponent(`Check out ChronosX AI Trading Assistant: ${referralUrl}`);
+        const text = encodeURIComponent(t('affiliate.page.shareWhatsAppText', 'Check out ChronosX AI Trading Assistant: {{url}}', { url: referralUrl }));
         window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
     };
 
@@ -260,24 +262,24 @@ export default function AffiliatePage() {
         const minAmount = Number(stats?.min_withdrawal_amount ?? stats?.current_tier?.min_withdrawal ?? 50);
 
         if (Number(stats.withdrawable_balance || 0) < minAmount) {
-            toast.error(`Minimum withdrawal amount is $${minAmount}.00 USDT/USDC.`);
+            toast.error(t('affiliate.page.minWithdrawal', 'Minimum withdrawal amount is ${{min}}.00 USDT/USDC.', { min: minAmount }));
             return;
         }
 
         if (isNaN(numAmount) || numAmount < minAmount) {
-            toast.error(`Minimum withdrawal amount is $${minAmount}.00 USDT/USDC.`);
+            toast.error(t('affiliate.page.minWithdrawal', 'Minimum withdrawal amount is ${{min}}.00 USDT/USDC.', { min: minAmount }));
             return;
         }
 
         if (numAmount > Number(stats.withdrawable_balance || 0)) {
-            toast.error(`Requested amount ($${numAmount.toFixed(2)}) exceeds withdrawable balance ($${Number(stats.withdrawable_balance).toFixed(2)}).`);
+            toast.error(t('affiliate.page.exceedsBalance', 'Requested amount (${{amount}}) exceeds withdrawable balance (${{balance}}).', { amount: numAmount.toFixed(2), balance: Number(stats.withdrawable_balance).toFixed(2) }));
             return;
         }
 
         // Client-side address validation
         const valRes = validateWalletAddress(withdrawForm.network, withdrawForm.wallet_address);
         if (!valRes.valid) {
-            toast.error(valRes.message);
+            localizeServerText(valRes.message).then((m) => toast.error(m));
             return;
         }
 
@@ -313,13 +315,13 @@ export default function AffiliatePage() {
 
             setWithdrawalsList(prev => [newRecord, ...prev]);
 
-            toast.success(res?.message || 'Withdrawal request submitted! Your balance has been locked for settlement.');
+            localizeServerText(res?.message || t('affiliate.page.withdrawalSubmitted', 'Withdrawal request submitted! Your balance has been locked for settlement.')).then((m) => toast.success(m));
             setShowWithdrawModal(false);
             setWithdrawForm(prev => ({ ...prev, amount: '', wallet_address: '' }));
             refreshWithdrawals();
         } catch (err) {
-            const errorMsg = err?.detail || err?.message || 'Failed to submit withdrawal request.';
-            toast.error(errorMsg);
+            const errorMsg = err?.detail || err?.message || t('affiliate.page.withdrawalFailed', 'Failed to submit withdrawal request.');
+            localizeServerText(errorMsg).then((m) => toast.error(m));
         } finally {
             setWithdrawing(false);
         }
@@ -339,12 +341,12 @@ export default function AffiliatePage() {
 
     const safeCurrency = (val) => {
         const num = Number(val);
-        return isNaN(num) ? '0.00' : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return isNaN(num) ? '0.00' : formatNumber(num, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     };
 
     const safeNumber = (val) => {
         const num = Number(val);
-        return isNaN(num) ? '0' : num.toLocaleString('en-US');
+        return isNaN(num) ? '0' : formatNumber(num);
     };
 
     const activeRate = stats?.commission_eligible ? Number(stats?.active_commission_rate || 0) : 0;
@@ -365,7 +367,7 @@ export default function AffiliatePage() {
             <div className={styles.affiliateLoadingWrapper}>
                 <div className={styles.affiliateErrorBox}>
                     <h3>{t('affiliate.errorTitle', 'Unable to load affiliate data')}</h3>
-                    <p>{error}</p>
+                    <p>{shownError}</p>
                     <button type="button" onClick={refreshAll} className={styles.retryBtn}>
                         {t('affiliate.retry', 'Retry')}
                     </button>
@@ -485,7 +487,7 @@ export default function AffiliatePage() {
                         }}
                         role="button"
                         tabIndex={0}
-                        title="View Referrals"
+                        title={t('affiliate.page.viewReferrals', 'View Referrals')}
                     >
                         <div className={styles.kpiTop}>
                             <span className={styles.kpiLabel}>{t('affiliate.networkReferrals', 'Total Referrals')}</span>

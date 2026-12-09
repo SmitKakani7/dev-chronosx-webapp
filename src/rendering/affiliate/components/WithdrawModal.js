@@ -4,6 +4,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeContext';
 import { WalletCryptoIcon, CloseIcon } from './AffiliateIcons';
 import { validateWalletAddress } from '@/services/affiliateService';
+import { useServerText } from '@/lib/i18n';
+
+function ServerMessage({ text }) {
+    const shown = useServerText(text);
+    return <>{shown}</>;
+}
 
 export function WithdrawModal({
     showWithdrawModal,
@@ -88,7 +94,7 @@ export function WithdrawModal({
                                             onClick={() => setWithdrawForm(f => ({ ...f, asset }))}
                                         >
                                             <span className={styles.coinCircle}>{asset}</span>
-                                            <span>{asset} ({asset === 'USDT' ? 'Tether' : 'USD Coin'})</span>
+                                            <span>{asset} ({asset === 'USDT' ? t('affiliate.withdrawModal.tether', 'Tether') : t('affiliate.withdrawModal.usdCoin', 'USD Coin')})</span>
                                         </button>
                                     ))}
                                 </div>
@@ -99,10 +105,10 @@ export function WithdrawModal({
                                 <label>{t('affiliate.selectNetwork', 'Select Network')}</label>
                                 <div className={styles.networkGrid}>
                                     {[
-                                        { id: 'TRC20', name: 'Tron (TRC20)', speed: '~2 mins' },
-                                        { id: 'BEP20', name: 'BNB Smart Chain (BEP20)', speed: '~1 min' },
-                                        { id: 'SOLANA', name: 'Solana (SPL)', speed: '< 30s' },
-                                        { id: 'ERC20', name: 'Ethereum (ERC20)', speed: '~5 mins' },
+                                        { id: 'TRC20', name: 'Tron (TRC20)', speed: t('affiliate.withdrawModal.speed2min', '~2 mins') },
+                                        { id: 'BEP20', name: 'BNB Smart Chain (BEP20)', speed: t('affiliate.withdrawModal.speed1min', '~1 min') },
+                                        { id: 'SOLANA', name: 'Solana (SPL)', speed: t('affiliate.withdrawModal.speed30s', '< 30s') },
+                                        { id: 'ERC20', name: 'Ethereum (ERC20)', speed: t('affiliate.withdrawModal.speed5min', '~5 mins') },
                                     ].map((net) => (
                                         <button
                                             type="button"
@@ -143,7 +149,7 @@ export function WithdrawModal({
                                 </div>
                                 {addressValidation && !addressValidation.valid && (
                                     <span style={{ color: '#F87171', fontSize: '11.5px', marginTop: '4px', display: 'block' }}>
-                                        {addressValidation.message}
+                                        <ServerMessage text={addressValidation.message} />
                                     </span>
                                 )}
                             </div>
@@ -248,7 +254,7 @@ export function QrModal({
                         <div className={styles.qrBox}>
                             <img
                                 src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(referralUrl)}&color=${qrColor}&bgcolor=${qrBgColor}&margin=10`}
-                                alt="Referral QR Code"
+                                alt={t('affiliate.withdrawModal.qrAlt', 'Referral QR Code')}
                                 className={styles.qrImage}
                             />
                             <span className={styles.qrCodeText}>{t('affiliate.codePrefix', 'Code:')} <span className={styles.qrCodeValue}>{referralCode}</span></span>

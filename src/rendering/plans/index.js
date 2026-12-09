@@ -13,6 +13,7 @@ import { getStoredUser, getStoredUserId } from '@/lib/authSession';
 import { refreshCreditsFromServer } from '@/lib/credits';
 import { useLanguage } from '@/context/LanguageContext';
 import { toast } from '@/components/toast';
+import { localizeServerText, formatNumber } from '@/lib/i18n';
 import CommonCta from '@/components/commonCta';
 import { useTabPermission } from '@/lib/useTabPermission';
 
@@ -79,22 +80,22 @@ const ChevronDownIcon = () => (
     </svg>
 );
 
-const faqs = [
+const getFaqs = (t) => [
     {
-        q: "How do ChronosX CX Credits work?",
-        a: "Credits power high-compute neural model inferences on the ChronosX platform. For example, an automated Chart Pattern Vision Scan consumes 10 credits, a deep Conversational Market Query consumes 15 credits, and an in-depth AI Past Trade Audit consumes 50 credits. Credits refresh automatically with your active subscription."
+        q: t('plans.index.faq1Q', 'How do ChronosX CX Credits work?'),
+        a: t('plans.index.faq1A', 'Credits power high-compute neural model inferences on the ChronosX platform. For example, an automated Chart Pattern Vision Scan consumes 10 credits, a deep Conversational Market Query consumes 15 credits, and an in-depth AI Past Trade Audit consumes 50 credits. Credits refresh automatically with your active subscription.')
     },
     {
-        q: "Can I upgrade or renew my plan at any time?",
-        a: "Yes. You can upgrade to a higher tier anytime. Unused credits from your previous cycle roll over into your new tier allocation, and your priority execution bandwidth is immediately upgraded."
+        q: t('plans.index.faq2Q', 'Can I upgrade or renew my plan at any time?'),
+        a: t('plans.index.faq2A', 'Yes. You can upgrade to a higher tier anytime. Unused credits from your previous cycle roll over into your new tier allocation, and your priority execution bandwidth is immediately upgraded.')
     },
     {
-        q: "Which financial markets and instruments can I analyze?",
-        a: "ChronosX supports real-time algorithmic analysis across 6 major pairs and commodities: XAU/USD, EUR/USD, GBP/USD, GBP/JPY, EUR/JPY, and USD/CAD."
+        q: t('plans.index.faq3Q', 'Which financial markets and instruments can I analyze?'),
+        a: t('plans.index.faq3A', 'ChronosX supports real-time algorithmic analysis across 6 major pairs and commodities: XAU/USD, EUR/USD, GBP/USD, GBP/JPY, EUR/JPY, and USD/CAD.')
     },
     {
-        q: "What payment methods are supported for checkout?",
-        a: "We support instant decentralized deposits (USDT, USDC, SOL, BTC) as well as international card gateways. All transactions are securely processed with 256-bit institutional encryption and immediate autonomous activation."
+        q: t('plans.index.faq4Q', 'What payment methods are supported for checkout?'),
+        a: t('plans.index.faq4A', 'We support instant decentralized deposits (USDT, USDC, SOL, BTC) as well as international card gateways. All transactions are securely processed with 256-bit institutional encryption and immediate autonomous activation.')
     }
 ];
 
@@ -104,6 +105,7 @@ export default function SubscriptionPlansView() {
     const isDashboard = Boolean(pathname?.includes('subscription-plans'));
     const isOutside = !isDashboard;
     const { t, language } = useLanguage();
+    const faqs = getFaqs(t);
     const hasPlansPermission = useTabPermission('Subscription Plans');
 
     useEffect(() => {
@@ -236,7 +238,7 @@ export default function SubscriptionPlansView() {
             const eligibility = await subscriptionApi.checkEligibility(plan.id);
             if (eligibility) {
                 if (eligibility.allowed === false) {
-                    toast.error(eligibility.message || 'You cannot select this plan at this time.');
+                    localizeServerText(eligibility.message || t('plans.index.cannotSelect', 'You cannot select this plan at this time.')).then((m) => toast.error(m));
                     return;
                 }
                 if (eligibility.action_type) {
@@ -282,7 +284,7 @@ export default function SubscriptionPlansView() {
                 toast.success(t('plans.upgradeSuccess', 'Subscription activated successfully!'));
             }
         } catch (err) {
-            toast.error(err?.message || t('common.somethingWentWrong', 'Failed to initialize payment session.'));
+            localizeServerText(err?.message || t('common.somethingWentWrong', 'Failed to initialize payment session.')).then((m) => toast.error(m));
             throw err;
         } finally {
             setSubmittingPlanId(null);
@@ -382,7 +384,7 @@ export default function SubscriptionPlansView() {
                                 : plan.badge;
 
                             if (!badgeText && isBestValue) {
-                                badgeText = isFilipino ? 'PINAKAMAHUSAY NA HALAGA' : isArabic ? 'الأكثر شعبية' : 'MOST POPULAR';
+                                badgeText = isFilipino ? 'PINAKAMAHUSAY NA HALAGA' : isArabic ? 'الأكثر شعبية' : t('plans.index.mostPopular', 'MOST POPULAR');
                             }
 
                             if (!badgeText && defaultPlan.badge) {
@@ -451,12 +453,12 @@ export default function SubscriptionPlansView() {
                                             <div className={styles.tierCategoryGroup}>
                                                 <HexGiftBoxIcon />
                                                 <span className={styles.tierCategory}>
-                                                    {plan.tier_category || plan.category || plan.tier || (isFree ? 'FREE TIER' : isFeatured ? 'QUANT TIER' : isPremium ? 'INSTITUTIONAL TIER' : isBasic ? 'STARTER TIER' : `${(name || '').toUpperCase()} TIER`)}
+                                                    {plan.tier_category || plan.category || plan.tier || (isFree ? t('plans.index.freeTier', 'FREE TIER') : isFeatured ? t('plans.index.quantTier', 'QUANT TIER') : isPremium ? t('plans.index.institutionalTier', 'INSTITUTIONAL TIER') : isBasic ? t('plans.index.starterTier', 'STARTER TIER') : t('plans.index.namedTier', '{{name}} TIER', { name: (name || '').toUpperCase() }))}
                                                 </span>
                                             </div>
                                             {(plan.credits || plan.credits_label) && (
                                                 <span className={styles.creditsTag}>
-                                                    {plan.credits ? `${plan.credits.toLocaleString()} CX Credits` : plan.credits_label}
+                                                    {plan.credits ? t('plans.index.cxCredits', '{{count}} CX Credits', { count: formatNumber(plan.credits) }) : plan.credits_label}
                                                 </span>
                                             )}
                                         </div>
@@ -473,18 +475,18 @@ export default function SubscriptionPlansView() {
                                                     </span>
                                                 ) : null}
                                                 {isFree ? (
-                                                    <span className={styles.amount}>Free</span>
+                                                    <span className={styles.amount}>{t('plans.index.free', 'Free')}</span>
                                                 ) : (
                                                     <>
                                                         <span className={styles.currency}>{plan.currency || '$'}</span>
                                                         <span className={styles.amount}>{plan.price}</span>
                                                     </>
                                                 )}
-                                                <span className={styles.validityLabel}>/ {validity.replace(/^Free For /i, 'Valid ').replace(/^مجاناً لمدة /i, 'صالح لمدة ')}</span>
+                                                <span className={styles.validityLabel}>/ {validity.replace(/^Free For /i, t('plans.index.validPrefix', 'Valid') + ' ').replace(/^مجاناً لمدة /i, 'صالح لمدة ')}</span>
                                             </div>
                                             {plan.originalPrice && Number(plan.originalPrice) > Number(plan.price) ? (
                                                 <div className={styles.savingsBadge}>
-                                                    Save ${(Number(plan.originalPrice) - Number(plan.price))} on this tier
+                                                    {t('plans.index.savings', 'Save ${{amount}} on this tier', { amount: Number(plan.originalPrice) - Number(plan.price) })}
                                                 </div>
                                             ) : null}
                                         </div>
@@ -505,7 +507,7 @@ export default function SubscriptionPlansView() {
                                         </button>
 
                                         <p className={styles.subCtaNote}>
-                                            {plan.subCtaText || (isFree ? 'No credit card required' : 'Instant activation')}
+                                            {plan.subCtaText || (isFree ? t('plans.index.noCard', 'No credit card required') : t('plans.index.instantActivation', 'Instant activation'))}
                                         </p>
                                     </div>
 
@@ -514,7 +516,7 @@ export default function SubscriptionPlansView() {
                                         <div className={styles.featuresLeftContent}>
                                             <div className={styles.featuresHeader}>
                                                 <span className={styles.headerAccentBar} />
-                                                <span>{plan.featuresHeader || 'WHAT YOU RECEIVE:'}</span>
+                                                <span>{plan.featuresHeader || t('plans.index.whatYouReceive', 'WHAT YOU RECEIVE:')}</span>
                                             </div>
                                             <ul className={styles.featuresList}>
                                                 {featuresList.map((feat, idx) => (
@@ -543,24 +545,24 @@ export default function SubscriptionPlansView() {
                     <div className={styles.trustItem}>
                         <div className={styles.trustIcon}><ShieldCheckIcon /></div>
                         <div>
-                            <h4>Instant Autonomous Activation</h4>
-                            <p>Immediate credit provisioning & access</p>
+                            <h4>{t('plans.index.trustActivationTitle', 'Instant Autonomous Activation')}</h4>
+                            <p>{t('plans.index.trustActivationDesc', 'Immediate credit provisioning & access')}</p>
                         </div>
                     </div>
                     <div className={styles.trustDivider} />
                     <div className={styles.trustItem}>
                         <div className={styles.trustIcon}><LockIcon /></div>
                         <div>
-                            <h4>256-Bit Encrypted Payments</h4>
-                            <p>Decentralized & secure gateways</p>
+                            <h4>{t('plans.index.trustEncryptedTitle', '256-Bit Encrypted Payments')}</h4>
+                            <p>{t('plans.index.trustEncryptedDesc', 'Decentralized & secure gateways')}</p>
                         </div>
                     </div>
                     <div className={styles.trustDivider} />
                     <div className={styles.trustItem}>
                         <div className={styles.trustIcon}><CpuIcon /></div>
                         <div>
-                            <h4>Sub-Second Neural Inference</h4>
-                            <p>High-availability GPU cloud infrastructure</p>
+                            <h4>{t('plans.index.trustInferenceTitle', 'Sub-Second Neural Inference')}</h4>
+                            <p>{t('plans.index.trustInferenceDesc', 'High-availability GPU cloud infrastructure')}</p>
                         </div>
                     </div>
                 </motion.div>

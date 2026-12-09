@@ -13,6 +13,12 @@ import { useTheme } from '@/context/ThemeContext';
 import Button from '@/components/button';
 import { supabase } from '@/lib/supabaseClient';
 import { getPdfLogoDataUrl } from '@/lib/pdfLogoHelper';
+import { localizeServerText, useServerText } from '@/lib/i18n';
+
+function ServerText({ text }) {
+    const shown = useServerText(text);
+    return <>{shown}</>;
+}
 
 const LineImage = '/assets/images/line.png';
 const DarkLogo = '/assets/logo/logo.png';
@@ -170,7 +176,7 @@ export default function FirebasePhoneModal({
                 msg = t('auth.quotaExceeded', 'SMS quota exceeded for Firebase project. Please try again later.');
             }
             setError(msg);
-            toast.error(msg);
+            localizeServerText(msg).then((m) => toast.error(m));
             // Move to OTP step so user has the option to Skip for now rather than being stuck
             setStep('otp');
         } finally {
@@ -234,7 +240,7 @@ export default function FirebasePhoneModal({
             console.error('Verify Firebase OTP error:', err);
             const msg = err.message || t('auth.invalidCodeError', 'Invalid SMS verification code. Please try again.');
             setError(msg);
-            toast.error(msg);
+            localizeServerText(msg).then((m) => toast.error(m));
         } finally {
             setLoading(false);
         }
@@ -421,7 +427,7 @@ export default function FirebasePhoneModal({
                             </div>
                         )}
 
-                        {error && <div className={styles.errorBanner}>{error}</div>}
+                        {error && <div className={styles.errorBanner}><ServerText text={error} /></div>}
 
                         <div className={styles.actionBtnWrapper}>
                             <Button
@@ -479,7 +485,7 @@ export default function FirebasePhoneModal({
                             ))}
                         </div>
 
-                        {error && <div className={styles.errorBanner}>{error}</div>}
+                        {error && <div className={styles.errorBanner}><ServerText text={error} /></div>}
 
                         <div className={styles.actionBtnWrapper}>
                             <Button

@@ -2,9 +2,11 @@
 import React from 'react';
 import styles from '../aiSnapDashboard.module.scss';
 import { ActivityIcon, TrendingUpIcon, TrendingDownIcon } from '@/icons/aiSnapIcons';
+import { useLanguage } from '@/context/LanguageContext';
 import { getTradeSnapText } from '../utils/tradeSnapTranslations';
 
 export default function LiveIndicatorsGrid({ liveIndicators, marketAssessment, activeLang = 'en' }) {
+    const { t } = useLanguage();
     const rsi = liveIndicators?.rsi || { period: 14, label: 'Neutral', value: 38.73 };
     const macd = liveIndicators?.macd || { label: 'Bearish', value: -0.0021 };
     const atr = liveIndicators?.atr || { period: 14, label: 'Low Volatility', value: 0.0045 };
@@ -22,11 +24,11 @@ export default function LiveIndicatorsGrid({ liveIndicators, marketAssessment, a
             <div className={styles.sectionHeaderRow}>
                 <div className={styles.sectionTitleWrap}>
                     <ActivityIcon size={18} className={styles.sectionTitleIcon} />
-                    <h3>{getTradeSnapText('Live Indicators & Market Assessment', activeLang)}</h3>
+                    <h3>{t('tradeSnap.liveIndicatorsGrid.liveIndicatorsMarketAssessment', 'Live Indicators & Market Assessment')}</h3>
                 </div>
                 {marketAssessment?.strength && (
                     <span className={styles.strengthBadge}>
-                        {getTradeSnapText('Market Strength:', activeLang)} <strong>{getTradeSnapText(marketAssessment.strength, activeLang)}</strong> ({getTradeSnapText(marketAssessment.momentum || 'Normal', activeLang)} {getTradeSnapText('Momentum', activeLang)})
+                        {t('tradeSnap.liveIndicatorsGrid.marketStrength', 'Market Strength:')} <strong>{getTradeSnapText(marketAssessment.strength, activeLang)}</strong> ({(marketAssessment.momentum ? getTradeSnapText(marketAssessment.momentum, activeLang) : t('tradeSnap.liveIndicatorsGrid.normal', 'Normal'))} {t('tradeSnap.liveIndicatorsGrid.momentum', 'Momentum')})
                     </span>
                 )}
             </div>
@@ -41,19 +43,19 @@ export default function LiveIndicatorsGrid({ liveIndicators, marketAssessment, a
                         </span>
                     </div>
                     <div className={styles.indicatorValue}>{rsi.value}</div>
-                    <div className={styles.indicatorSubLabel}>{getTradeSnapText('Relative Strength Index', activeLang)}</div>
+                    <div className={styles.indicatorSubLabel}>{t('tradeSnap.liveIndicatorsGrid.relativeStrengthIndex', 'Relative Strength Index')}</div>
                 </div>
 
                 {/* MACD Card */}
                 <div className={styles.indicatorCard}>
                     <div className={styles.indicatorCardTop}>
-                        <span className={styles.indicatorName}>MACD Histogram</span>
+                        <span className={styles.indicatorName}>{t('tradeSnap.liveIndicatorsGrid.macdHistogram', 'MACD Histogram')}</span>
                         <span className={`${styles.statusBadge} ${getIndicatorBadgeStyle(macd.label)}`}>
                             {getTradeSnapText(macd.label, activeLang)}
                         </span>
                     </div>
                     <div className={styles.indicatorValue}>{macd.value}</div>
-                    <div className={styles.indicatorSubLabel}>{getTradeSnapText('Signal Line Histogram Crossover', activeLang)}</div>
+                    <div className={styles.indicatorSubLabel}>{t('tradeSnap.liveIndicatorsGrid.signalLineHistogramCrossover', 'Signal Line Histogram Crossover')}</div>
                 </div>
 
                 {/* ATR Card */}
@@ -65,7 +67,7 @@ export default function LiveIndicatorsGrid({ liveIndicators, marketAssessment, a
                         </span>
                     </div>
                     <div className={styles.indicatorValue}>{atr.value}</div>
-                    <div className={styles.indicatorSubLabel}>{getTradeSnapText('Average True Range Volatility', activeLang)}</div>
+                    <div className={styles.indicatorSubLabel}>{t('tradeSnap.liveIndicatorsGrid.averageTrueRangeVolatility', 'Average True Range Volatility')}</div>
                 </div>
 
                 {/* EMA Card */}
@@ -77,7 +79,7 @@ export default function LiveIndicatorsGrid({ liveIndicators, marketAssessment, a
                         </span>
                     </div>
                     <div className={styles.indicatorValue}>{ema.value}</div>
-                    <div className={styles.indicatorSubLabel}>{getTradeSnapText('Exponential Moving Average', activeLang)}</div>
+                    <div className={styles.indicatorSubLabel}>{t('tradeSnap.liveIndicatorsGrid.exponentialMovingAverage', 'Exponential Moving Average')}</div>
                 </div>
             </div>
         </div>

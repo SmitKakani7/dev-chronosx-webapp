@@ -38,7 +38,7 @@ export default function AiTrade() {
                 if (prev >= 100) {
                     clearInterval(interval);
                     setIsScanning(false);
-                    toast.success(`OCR Scan Complete for ${preset.pair}!`);
+                    toast.success(t('aiTrade.index.ocrComplete', 'OCR Scan Complete for {{pair}}!', { pair: preset.pair }));
                     return 100;
                 }
                 return prev + 25;
@@ -58,7 +58,7 @@ export default function AiTrade() {
                     if (prev >= 100) {
                         clearInterval(interval);
                         setIsScanning(false);
-                        toast.success(`Vision AI analyzed: ${file.name}`);
+                        toast.success(t('aiTrade.index.visionAnalyzed', 'Vision AI analyzed: {{file}}', { file: file.name }));
                         return 100;
                     }
                     return prev + 20;
@@ -68,21 +68,21 @@ export default function AiTrade() {
     };
 
     const handleCopyPlan = () => {
-        const text = `[AI TRADE ANALYSIS RESULT]
+        const text = `[${t('aiTrade.index.copyTitle', 'AI TRADE ANALYSIS RESULT')}]
 ==================================================
-Ticker: ${selectedPreset.pair} | Timeframe: ${selectedPreset.timeframe} | Signal Confidence: ${selectedPreset.confidence}
-Decision: ${selectedPreset.decision}
-Entry Zone: ${selectedPreset.entryZone}
-Stop Loss: ${selectedPreset.stopLoss}
-Target 1 (TP1): ${selectedPreset.tp1}
-Target 2 (TP2): ${selectedPreset.tp2}
-Target 3 (TP3): ${selectedPreset.tp3}
-Risk-to-Reward Ratio: ${selectedPreset.rrr}
-Trade Rationale: ${selectedPreset.rationale}
+${t('aiTrade.index.copyTicker', 'Ticker:')} ${selectedPreset.pair} | ${t('aiTrade.index.copyTimeframe', 'Timeframe:')} ${selectedPreset.timeframe} | ${t('aiTrade.index.copyConfidence', 'Signal Confidence:')} ${selectedPreset.confidence}
+${t('aiTrade.index.copyDecision', 'Decision:')} ${selectedPreset.decision}
+${t('aiTrade.index.copyEntryZone', 'Entry Zone:')} ${selectedPreset.entryZone}
+${t('aiTrade.index.copyStopLoss', 'Stop Loss:')} ${selectedPreset.stopLoss}
+${t('aiTrade.index.copyTp1', 'Target 1 (TP1):')} ${selectedPreset.tp1}
+${t('aiTrade.index.copyTp2', 'Target 2 (TP2):')} ${selectedPreset.tp2}
+${t('aiTrade.index.copyTp3', 'Target 3 (TP3):')} ${selectedPreset.tp3}
+${t('aiTrade.index.copyRrr', 'Risk-to-Reward Ratio:')} ${selectedPreset.rrr}
+${t('aiTrade.index.copyRationale', 'Trade Rationale:')} ${selectedPreset.rationale}
 ==================================================`;
 
         navigator.clipboard.writeText(text);
-        toast.success('AI Trade Setup copied to clipboard!');
+        toast.success(t('aiTrade.index.copied', 'AI Trade Setup copied to clipboard!'));
     };
 
     const scrollToDemo = () => {

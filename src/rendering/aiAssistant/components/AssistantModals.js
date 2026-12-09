@@ -90,7 +90,7 @@ export default function AssistantModals({
                                     type="button"
                                     className={styles.historyCloseBtn}
                                     onClick={() => setHistoryModalOpen(false)}
-                                    title="Close"
+                                    title={t('aiAssistant.assistantModals.close', 'Close')}
                                 >
                                     <CloseDrawerIcon size={18} />
                                 </button>

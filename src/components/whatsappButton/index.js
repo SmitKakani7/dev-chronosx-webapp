@@ -92,7 +92,7 @@ export default function WhatsappButton() {
                 className={styles.whatsappBtn}
                 aria-label={t('components.whatsapp.chatOnWhatsapp', 'Chat on WhatsApp')}
             >
-                <div className={styles.tooltip}>Chat with us</div>
+                <div className={styles.tooltip}>{t('components.whatsapp.chatWithUs', 'Chat with us')}</div>
                 <div className={styles.pulseRing}></div>
                 <svg
                     xmlns="http://www.w3.org/2000/svg"

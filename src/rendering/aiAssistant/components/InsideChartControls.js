@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 import SymbolIcon from '@/icons/symbolIcon';
 import TickerSearchDropdown from '@/components/TickerSearchDropdown';
 import { TIMEFRAMES, CHART_TYPES } from '../constants/chartConstants';
@@ -28,13 +29,13 @@ export default function InsideChartControls({
     chartType,
     setChartType,
     setChartTypeDropdownOpen,
-    t,
     indicatorsModalOpen,
     closeAllDropdowns,
     setIndicatorsModalOpen,
     settingsOpen,
     openSettingsModal
 }) {
+    const { t } = useLanguage();
     return (
         <div
             className={styles.insideChartControlPill}
@@ -75,7 +76,7 @@ export default function InsideChartControls({
                     type="button"
                     className={styles.pillTimeframeBtn}
                     onClick={toggleTimeframeDropdown}
-                    title="Timeframe"
+                    title={t('aiAssistant.insideChartControls.timeframe', 'Timeframe')}
                 >
                     <span className={styles.pillTimeframeLabel}>{currentTimeframe}</span>
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -117,7 +118,7 @@ export default function InsideChartControls({
                     type="button"
                     className={styles.pillChartTypeBtn}
                     onClick={toggleChartTypeDropdown}
-                    title="Chart Type"
+                    title={t('aiAssistant.insideChartControls.chartType', 'Chart Type')}
                 >
                     {renderChartTypeIcon(chartType)}
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -172,12 +173,12 @@ export default function InsideChartControls({
                         closeAllDropdowns();
                         setIndicatorsModalOpen(true);
                     }}
-                    title={t ? t('aiAssistant.indicatorsModalTitle', 'Indicators, Metrics & Strategies') : 'Indicators, Metrics & Strategies'}
+                    title={t('aiAssistant.indicatorsModalTitle', 'Indicators, Metrics & Strategies')}
                 >
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                     </svg>
-                    <span className={styles.pillTimeframeLabel}>{t ? t('aiAssistant.indicatorsTab', 'Indicators') : 'Indicators'}</span>
+                    <span className={styles.pillTimeframeLabel}>{t('aiAssistant.indicatorsTab', 'Indicators')}</span>
                 </button>
             </div>
 
@@ -187,7 +188,7 @@ export default function InsideChartControls({
             <button
                 type="button"
                 className={`${styles.pillIconBtn} ${settingsOpen ? styles.activeControl : ''}`}
-                title={t ? t('aiAssistant.chartSettings', 'Chart Settings') : 'Chart Settings'}
+                title={t('aiAssistant.chartSettings', 'Chart Settings')}
                 onClick={openSettingsModal}
             >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

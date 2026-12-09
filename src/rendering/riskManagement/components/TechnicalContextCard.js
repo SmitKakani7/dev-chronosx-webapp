@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import styles from './technicalContextCard.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function TechnicalContextCard({ data, calculationResult, symbol }) {
+    const { t } = useLanguage();
     const [animProgress, setAnimProgress] = useState(0);
     // Direction & live price
     const direction = (calculationResult?.direction || 'BUY').toUpperCase();
@@ -36,7 +38,7 @@ export default function TechnicalContextCard({ data, calculationResult, symbol }
             ? Math.min(68, Math.max(42, 44 + rawRr * 4.2))
             : Math.min(58, Math.max(32, 56 - rawRr * 4.2)));
 
-    const rsiStatus = data?.rsi_status || (rsi > 70 ? 'Overbought' : rsi < 30 ? 'Oversold' : 'Neutral');
+    const rsiStatus = data?.rsi_status || (rsi > 70 ? t('riskManagement.technicalContextCard.overbought', 'Overbought') : rsi < 30 ? t('riskManagement.technicalContextCard.oversold', 'Oversold') : t('riskManagement.technicalContextCard.neutral', 'Neutral'));
     const clampedRsi = Math.min(Math.max(rsi, 2), 98);
 
     // Dynamic EMAs: realistically anchored around entry price with proper precision
@@ -86,16 +88,16 @@ export default function TechnicalContextCard({ data, calculationResult, symbol }
                         </svg>
                     </div>
                     <h3 className={styles.cardTitle}>
-                        Technical &amp; Market Context Snapshot
+                        {t('riskManagement.technicalContextCard.title', 'Technical & Market Context Snapshot')}
                     </h3>
                 </div>
 
                 <div className={styles.headerRight}>
                     <span className={styles.contextBadge}>
-                        TREND: {trend}
+                        {t('riskManagement.technicalContextCard.trend', 'TREND: {{value}}', { value: String(trend).toUpperCase() === 'BULLISH' ? t('riskManagement.technicalContextCard.bullish', 'BULLISH') : String(trend).toUpperCase() === 'BEARISH' ? t('riskManagement.technicalContextCard.bearish', 'BEARISH') : trend })}
                     </span>
                     <span className={styles.contextBadge}>
-                        ADX: {adx}
+                        {t('riskManagement.technicalContextCard.adx', 'ADX: {{value}}', { value: adx })}
                     </span>
                 </div>
             </div>
@@ -105,17 +107,17 @@ export default function TechnicalContextCard({ data, calculationResult, symbol }
                 {/* RSI Status Labels Row */}
                     <div className={styles.rsiStatusRow}>
                         <div className={styles.rsiCurrent}>
-                            RSI (14 Momentum) Current: <strong>{rsi}</strong>
+                            {t('riskManagement.technicalContextCard.rsiCurrent', 'RSI (14 Momentum) Current:')} <strong>{rsi}</strong>
                         </div>
                         <div className={styles.rsiNeutralRange}>
-                            Neutral (30–70)
+                            {t('riskManagement.technicalContextCard.neutralRange', 'Neutral (30–70)')}
                         </div>
                         <div className={styles.rsiOverboughtInfo}>
                             <span className={styles.neutralPct}>
                                 {rsi}% ({rsiStatus})
                             </span>
                             <span className={styles.overboughtTag}>
-                                Overbought (&gt;70)
+                                {t('riskManagement.technicalContextCard.overboughtRange', 'Overbought (>70)')}
                             </span>
                         </div>
                     </div>
@@ -142,7 +144,7 @@ export default function TechnicalContextCard({ data, calculationResult, symbol }
                     {/* Key Moving Averages Row */}
                     <div className={styles.maRow}>
                         <div className={styles.maLabel}>
-                            KEY MOVING AVERAGES
+                            {t('riskManagement.technicalContextCard.keyMovingAverages', 'KEY MOVING AVERAGES')}
                         </div>
                         <div className={styles.maPillsGroup}>
                             <div className={styles.emaPill}>

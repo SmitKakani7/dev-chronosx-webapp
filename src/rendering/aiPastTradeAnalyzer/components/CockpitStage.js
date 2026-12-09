@@ -3,11 +3,13 @@
 import React from 'react';
 import Image from 'next/image';
 import { SAMPLE_TRADES } from '../constants/sampleTrades';
+import { localizeSampleTrade } from '../constants/sampleTradesCopy';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from '../aiPastTradeAnalyzer.module.scss';
 
 export default function CockpitStage({ selectedTrade, onSelectPreset }) {
     const { t } = useLanguage();
+    const shownTrade = localizeSampleTrade(selectedTrade, t);
 
     return (
         <div className={styles.cockpitFrame}>
@@ -48,7 +50,7 @@ export default function CockpitStage({ selectedTrade, onSelectPreset }) {
                     <div className={styles.telemetryCard}>
                         <span className={styles.telemetryLabel}>{t('aiPastTradeAnalyzer.cockpit.tradeOutcome', 'TRADE OUTCOME')}</span>
                         <div className={selectedTrade.result.includes('WIN') ? styles.winBig : styles.lossBig}>
-                            {selectedTrade.result}
+                            {shownTrade.result}
                         </div>
                         <div className={styles.lossPct}>{selectedTrade.percent}</div>
                     </div>
@@ -60,7 +62,7 @@ export default function CockpitStage({ selectedTrade, onSelectPreset }) {
                             <span className={styles.scoreMax}>/ 100</span>
                         </div>
                         <div className={styles.scoreStatusPill}>
-                            {selectedTrade.score >= 70 ? 'Grade: Solid' : 'Grade: Needs Improvement'}
+                            {selectedTrade.score >= 70 ? t('aiPastTradeAnalyzer.cockpit.gradeSolid', 'Grade: Solid') : t('aiPastTradeAnalyzer.cockpit.gradeNeedsImprovement', 'Grade: Needs Improvement')}
                         </div>
                     </div>
 
@@ -75,7 +77,7 @@ export default function CockpitStage({ selectedTrade, onSelectPreset }) {
                     <div className={styles.hologramVisualWrap}>
                         <Image
                             src="/assets/images/ai-past-trade-analyzer/brain-pedestal.jpg"
-                            alt="AI Holographic Trade Pedestal"
+                            alt={t('aiPastTradeAnalyzer.cockpit.pedestalAlt', 'AI Holographic Trade Pedestal')}
                             width={480}
                             height={480}
                             priority
@@ -104,7 +106,7 @@ export default function CockpitStage({ selectedTrade, onSelectPreset }) {
                     </div>
 
                     <p className={styles.verdictText}>
-                        “{selectedTrade.verdict}”
+                        “{shownTrade.verdict}”
                     </p>
 
                     {/* Primary Mistake Item */}
@@ -113,7 +115,7 @@ export default function CockpitStage({ selectedTrade, onSelectPreset }) {
                             <span className={styles.boxDotRed}>✕</span>
                             <h5>{t('aiPastTradeAnalyzer.cockpit.primaryFlaw', 'PRIMARY EXECUTION FLAW')}</h5>
                         </div>
-                        <p>{selectedTrade.mistakes[0]}</p>
+                        <p>{shownTrade.mistakes[0]}</p>
                     </div>
 
                     {/* Primary Improvement Item */}
@@ -122,7 +124,7 @@ export default function CockpitStage({ selectedTrade, onSelectPreset }) {
                             <span className={styles.boxDotGreen}>✓</span>
                             <h5>{t('aiPastTradeAnalyzer.cockpit.actionableFix', 'ACTIONABLE FIX')}</h5>
                         </div>
-                        <p>{selectedTrade.improvements[0]}</p>
+                        <p>{shownTrade.improvements[0]}</p>
                     </div>
                 </div>
             </div>

@@ -38,7 +38,7 @@ export default function MyBotCard({
                     type="button"
                     className={`${styles.statusToggle} ${bot.status === 'active' ? styles.statusActive : styles.statusPaused}`}
                     onClick={() => onToggleStatus(bot.id)}
-                    title="Toggle live / paused"
+                    title={t('myBots.myBotCard.toggleStatus', 'Toggle live / paused')}
                 >
                     {bot.status === 'active' ? t('myBots.live', '● LIVE') : t('myBots.paused', '○ PAUSED')}
                 </button>
@@ -129,7 +129,7 @@ export default function MyBotCard({
                     type="button"
                     className={styles.detailsActionBtn}
                     onClick={() => onSelectDetail(bot)}
-                    title="View Full Rules"
+                    title={t('myBots.myBotCard.viewRules', 'View Full Rules')}
                 >
                     <span>{t('myBots.rules', 'Rules')}</span>
                 </button>
@@ -137,7 +137,7 @@ export default function MyBotCard({
                     type="button"
                     className={styles.deleteAction}
                     onClick={() => onSelectDelete(bot)}
-                    title="Delete Strategy"
+                    title={t('myBots.myBotCard.deleteStrategy', 'Delete Strategy')}
                 >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <polyline points="3 6 5 6 21 6" />

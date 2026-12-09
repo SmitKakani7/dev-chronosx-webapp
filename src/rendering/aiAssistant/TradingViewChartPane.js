@@ -498,7 +498,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
                 symbol: chartSymbol,
                 timeframe: currentTimeframe
             });
-            toast.success('Chart snapshot attached to chat!');
+            toast.success(t('aiAssistant.tradingViewChartPane.snapshotAttached', 'Chart snapshot attached to chat!'));
         }
         setCameraDropdownOpen(false);
     };
@@ -511,7 +511,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
             link.download = `${brand}_${activeSymbolClean}_${currentTimeframe}.png`;
             link.href = snap;
             link.click();
-            toast.success('Chart downloaded successfully!');
+            toast.success(t('aiAssistant.tradingViewChartPane.chartDownloaded', 'Chart downloaded successfully!'));
         }
         setCameraDropdownOpen(false);
     };
@@ -523,7 +523,7 @@ const TradingViewChartPane = forwardRef(function TradingViewChartPane(
                 const res = await fetch(snap);
                 const blob = await res.blob();
                 await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-                toast.success('Chart screenshot copied to clipboard!');
+                toast.success(t('aiAssistant.tradingViewChartPane.screenshotCopied', 'Chart screenshot copied to clipboard!'));
             } catch (_) {}
         }
         setCameraDropdownOpen(false);

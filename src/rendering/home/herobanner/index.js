@@ -152,7 +152,7 @@ export default function Herobanner() {
                   <img
                     key={img}
                     src={`/assets/images/${img}.png`}
-                    alt="Trader User"
+                    alt={t('homeSections.hero.traderAlt', 'Trader User')}
                     className={styles.avatarItem}
                     loading="lazy"
                     decoding="async"

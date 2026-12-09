@@ -4,6 +4,8 @@ import React, { useMemo, useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import styles from '../styles/strategyStudio.module.scss';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
+import { tr, formatDate, formatNumber } from '@/lib/i18n';
 import { AreaChartIcon, PieChartIcon } from './StudioIcons';
 import ChartSkeletonLoader from './ChartSkeletonLoader';
 
@@ -13,20 +15,20 @@ const ReactApexChart = dynamic(() => import('react-apexcharts'), {
 });
 
 const formatShortDate = (dateStr) => {
-    if (!dateStr || dateStr === 'Start') return 'Start';
+    if (!dateStr || dateStr === 'Start') return tr('strategyStudio.backtestCharts.start', 'Start');
     try {
         const d = new Date(dateStr);
         if (isNaN(d.getTime())) {
             // If date string is like "2026-08-04", try manual parse
             const parts = dateStr.split('-');
             if (parts.length === 3) {
-                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
                 const monthIdx = parseInt(parts[1], 10) - 1;
-                return `${months[monthIdx] || parts[1]} ${parseInt(parts[2], 10)}`;
+                const monthLabel = monthIdx >= 0 && monthIdx < 12 ? formatDate(new Date(2000, monthIdx, 1), { month: 'short' }) : parts[1];
+                return `${monthLabel} ${parseInt(parts[2], 10)}`;
             }
             return dateStr;
         }
-        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        return formatDate(d, { month: 'short', day: 'numeric' });
     } catch {
         return dateStr;
     }
@@ -42,6 +44,7 @@ export default function BacktestCharts({
     totalTrades = 0
 }) {
     const { theme } = useTheme();
+    const { t, language } = useLanguage();
     const isDark = theme !== 'light';
     const [mounted, setMounted] = useState(false);
 
@@ -119,10 +122,10 @@ export default function BacktestCharts({
 
         return {
             rawDates: ['Start', 'End'],
-            labels: ['Start', 'Current'],
+            labels: [tr('strategyStudio.backtestCharts.start', 'Start'), tr('strategyStudio.backtestCharts.current', 'Current')],
             balances: [initialCapital, finalBalance]
         };
-    }, [roundTrips, initialCapital, results, totalPnL]);
+    }, [roundTrips, initialCapital, results, totalPnL, language]);
 
     const isProfitable = equityData.balances[equityData.balances.length - 1] >= initialCapital;
     const primaryColor = isProfitable ? '#18C98B' : '#F43F5E';
@@ -180,7 +183,7 @@ export default function BacktestCharts({
             tickAmount: 5,
             labels: {
                 style: { colors: isDark ? '#94A3B8' : '#334155', fontSize: '10px', fontWeight: 600 },
-                formatter: (val) => `$${Number(val).toLocaleString(undefined, { maximumFractionDigits: 0 })}`
+                formatter: (val) => `$${formatNumber(Number(val), { maximumFractionDigits: 0 })}`
             }
         },
         grid: {
@@ -192,18 +195,18 @@ export default function BacktestCharts({
             x: {
                 formatter: (val, opts) => {
                     const raw = equityData.rawDates[opts?.dataPointIndex];
-                    return raw ? `Date: ${raw}` : `Point: ${val}`;
+                    return raw ? t('strategyStudio.backtestCharts.dateTooltip', 'Date: {{date}}', { date: raw }) : t('strategyStudio.backtestCharts.pointTooltip', 'Point: {{val}}', { val });
                 }
             },
             y: {
-                formatter: (val) => `$${Number(val).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                formatter: (val) => `$${formatNumber(Number(val), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
             }
         }
     };
 
     const equitySeries = [
         {
-            name: 'Portfolio Balance',
+            name: t('strategyStudio.backtestCharts.portfolioBalance', 'Portfolio Balance'),
             data: equityData.balances
         }
     ];
@@ -219,7 +222,7 @@ export default function BacktestCharts({
             background: 'transparent',
             animations: { enabled: false }
         },
-        labels: ['Winning Trades', 'Losing Trades'],
+        labels: [t('strategyStudio.backtestCharts.winningTrades', 'Winning Trades'), t('strategyStudio.backtestCharts.losingTrades', 'Losing Trades')],
         colors: ['#18C98B', '#FF4D6D'],
         stroke: {
             show: false,
@@ -250,7 +253,7 @@ export default function BacktestCharts({
                         },
                         total: {
                             show: true,
-                            label: 'TOTAL TRADES',
+                            label: t('strategyStudio.backtestCharts.totalTrades', 'TOTAL TRADES'),
                             color: isDark ? '#94A3B8' : '#334155',
                             fontSize: '10px',
                             fontWeight: 700,
@@ -286,7 +289,7 @@ export default function BacktestCharts({
         tooltip: {
             theme: isDark ? 'dark' : 'light',
             y: {
-                formatter: (val) => `${val} trades (${totalTrades > 0 ? ((val / totalTrades) * 100).toFixed(1) : 0}%)`
+                formatter: (val) => t('strategyStudio.backtestCharts.tradesTooltip', '{{val}} trades ({{pct}}%)', { val, pct: totalTrades > 0 ? ((val / totalTrades) * 100).toFixed(1) : 0 })
             }
         },
         states: {
@@ -305,8 +308,8 @@ export default function BacktestCharts({
         <div className={styles.chartsGrid}>
             <div className={styles.chartCard}>
                 <div className={styles.chartHeader}>
-                    <h3><AreaChartIcon size={15} color="#18C98B" /> Cumulative Equity Curve ($)</h3>
-                    <span className={styles.chartSubBadge}>Portfolio Progression</span>
+                    <h3><AreaChartIcon size={15} color="#18C98B" /> {t('strategyStudio.backtestCharts.equityCurve', 'Cumulative Equity Curve ($)')}</h3>
+                    <span className={styles.chartSubBadge}>{t('strategyStudio.backtestCharts.portfolioProgression', 'Portfolio Progression')}</span>
                 </div>
                 <div style={{ minHeight: '240px' }}>
                     {!mounted || !equityData || equityData.balances.length === 0 ? (
@@ -325,8 +328,8 @@ export default function BacktestCharts({
 
             <div className={styles.chartCard}>
                 <div className={styles.chartHeader}>
-                    <h3><PieChartIcon size={15} color="#18C98B" /> Trade Outcome Distribution</h3>
-                    <span className={styles.chartSubBadge}>Win Rate: {winPercent}%</span>
+                    <h3><PieChartIcon size={15} color="#18C98B" /> {t('strategyStudio.backtestCharts.outcomeDistribution', 'Trade Outcome Distribution')}</h3>
+                    <span className={styles.chartSubBadge}>{t('strategyStudio.backtestCharts.winRate', 'Win Rate: {{pct}}%', { pct: winPercent })}</span>
                 </div>
                 <div style={{ minHeight: '250px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     {!mounted || totalTrades === 0 ? (

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { authNavigate } from '@/lib/authRedirect';
 import SectionHeader from '@/components/sectionHeader';
 import styles from './backtesting.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
 const GearIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -33,34 +34,36 @@ const RefreshIcon = () => (
   </svg>
 );
 
-const STEPS = [
+const getSteps = (t) => [
   {
     num: "01",
     icon: <GearIcon />,
-    title: "Set Your Parameters",
-    desc: "Choose the symbol, timeframe, historical date range, capital, and select the strategy or bot you want to test."
+    title: t('backtesting.fourStepProcess.setYourParameters', 'Set Your Parameters'),
+    desc: t('backtesting.fourStepProcess.chooseTheSymbolTimeframe', 'Choose the symbol, timeframe, historical date range, capital, and select the strategy or bot you want to test.')
   },
   {
     num: "02",
     icon: <PlayIcon />,
-    title: "Run the Backtest",
-    desc: "ChronosX processes historical market data and simulates your strategy based on the configured rules and conditions."
+    title: t('backtesting.fourStepProcess.runTheBacktest', 'Run the Backtest'),
+    desc: t('backtesting.fourStepProcess.chronosxProcessesHistoricalMarket', 'ChronosX processes historical market data and simulates your strategy based on the configured rules and conditions.')
   },
   {
     num: "03",
     icon: <ChartPieIcon />,
-    title: "Analyze Results",
-    desc: "Review performance metrics, equity curves, drawdown, trade statistics, and individual trades in detail."
+    title: t('backtesting.fourStepProcess.analyzeResults', 'Analyze Results'),
+    desc: t('backtesting.fourStepProcess.reviewPerformanceMetricsEquity', 'Review performance metrics, equity curves, drawdown, trade statistics, and individual trades in detail.')
   },
   {
     num: "04",
     icon: <RefreshIcon />,
-    title: "Refine & Improve",
-    desc: "Adjust your settings, test again, compare results, and continuously refine your strategy."
+    title: t('backtesting.fourStepProcess.refineImprove', 'Refine & Improve'),
+    desc: t('backtesting.fourStepProcess.adjustYourSettingsTest', 'Adjust your settings, test again, compare results, and continuously refine your strategy.')
   }
 ];
 
 export default function FourStepProcess({ onCtaClick }) {
+  const { t } = useLanguage();
+  const STEPS = getSteps(t);
   const router = useRouter();
 
   const handleStartNow = () => {
@@ -76,10 +79,10 @@ export default function FourStepProcess({ onCtaClick }) {
       <div className="container">
         {/* Header */}
         <SectionHeader
-          badge="WORKFLOW PROCESS"
-          title1="Backtesting Made Simple"
-          title2="in 4 Steps"
-          description="Get started in minutes and turn your trading ideas into data-backed strategies."
+          badge={t('backtesting.fourStepProcess.workflowProcess', 'WORKFLOW PROCESS')}
+          title1={t('backtesting.fourStepProcess.backtestingMadeSimple', 'Backtesting Made Simple')}
+          title2={t('backtesting.fourStepProcess.in4Steps', 'in 4 Steps')}
+          description={t('backtesting.fourStepProcess.getStartedInMinutes', 'Get started in minutes and turn your trading ideas into data-backed strategies.')}
         />
 
         {/* Steps Grid */}
@@ -119,7 +122,7 @@ export default function FourStepProcess({ onCtaClick }) {
             className={styles.primaryCtaBtn}
             onClick={handleStartNow}
           >
-            <span>START NOW</span>
+            <span>{t('backtesting.fourStepProcess.startNow', 'START NOW')}</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />

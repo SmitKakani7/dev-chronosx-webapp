@@ -65,7 +65,7 @@ export default function ReportSuccessBanner({
                         className={styles.downloadReportBtn}
                         onClick={onDownloadReport}
                         disabled={isExporting}
-                        title="Download Complete Statement Audit Report (PDF)"
+                        title={t('tradeAnalysis.reportSuccessBanner.downloadTitle', 'Download Complete Statement Audit Report (PDF)')}
                     >
                         <DownloadIcon />
                         <span>{isExporting ? t('tradeAnalysis.exportingPdf', 'Generating PDF...') : t('tradeAnalysis.downloadReport', 'Download Report')}</span>
@@ -74,7 +74,7 @@ export default function ReportSuccessBanner({
             </div>
 
             <div className={styles.bannerGraphicRight}>
-                <img src="/assets/images/brain.png" alt="AI Brain Analysis" className={styles.brainImg} />
+                <img src="/assets/images/brain.png" alt={t('tradeAnalysis.reportSuccessBanner.brainAlt', 'AI Brain Analysis')} className={styles.brainImg} />
             </div>
         </div>
     );

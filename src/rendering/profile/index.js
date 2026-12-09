@@ -12,6 +12,7 @@ import { isValidPhoneNumber } from 'react-phone-number-input';
 import { profileApi, dashboardApi } from '@/lib/api';
 import { CREDITS_UPDATED_EVENT } from '@/lib/credits';
 import { useLanguage } from '@/context/LanguageContext';
+import { formatDate, localizeServerText } from '@/lib/i18n';
 
 import ProfileSidebarNav from './components/ProfileSidebarNav';
 import ProfileDetailsTab from './components/ProfileDetailsTab';
@@ -157,7 +158,7 @@ export default function Profile() {
             try {
                 const d = new Date(user.created_at);
                 if (!isNaN(d.getTime())) {
-                    setUserCreatedAt(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }));
+                    setUserCreatedAt(formatDate(d, { month: 'short', day: 'numeric', year: 'numeric' }));
                 }
             } catch (_) {}
         }
@@ -227,7 +228,7 @@ export default function Profile() {
                         if (data.created_at) {
                             const d = new Date(data.created_at);
                             if (!isNaN(d.getTime())) {
-                                setUserCreatedAt(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }));
+                                setUserCreatedAt(formatDate(d, { month: 'short', day: 'numeric', year: 'numeric' }));
                             }
                         }
                         if (data.phone_number) setInitialPhone(data.phone_number);
@@ -432,9 +433,9 @@ export default function Profile() {
             setIsEditing(false);
             window.dispatchEvent(new Event('user:updated'));
 
-            toast.success(apiRes?.message || 'Profile updated successfully.');
+            if (apiRes?.message) { localizeServerText(apiRes.message).then((m) => toast.success(m)); } else { toast.success(t('profile.index.updated', 'Profile updated successfully.')); }
         } catch (err) {
-            toast.error(err.message || 'Failed to update profile.');
+            if (err.message) { localizeServerText(err.message).then((m) => toast.error(m)); } else { toast.error(t('profile.index.updateFailed', 'Failed to update profile.')); }
         } finally {
             setSaving(false);
             setShowOtpModal(false);

@@ -8,6 +8,12 @@ import { useLanguage } from '@/context/LanguageContext';
 import AiSnapDashboard from './AiSnapDashboard';
 import { useTradeSnapExport } from '../hooks/useTradeSnapExport';
 import styles from '../tradeSnap.module.scss';
+import { formatDateTime, useServerText } from '@/lib/i18n';
+
+function ServerText({ text }) {
+    const shown = useServerText(text);
+    return <>{shown}</>;
+}
 
 export default function TradeSnapResultsPanel({
     isAnalyzing,
@@ -76,7 +82,7 @@ export default function TradeSnapResultsPanel({
                                         className={styles.headerDownloadBtn}
                                         onClick={handleDownloadPdf}
                                         disabled={isExporting}
-                                        title="Download Complete AI Analysis Report (PDF)"
+                                        title={t('tradeSnap.tradeSnapResultsPanel.downloadTitle', 'Download Complete AI Analysis Report (PDF)')}
                                     >
                                         <DownloadIcon size={14} />
                                         <span>{isExporting ? t('tradeSnap.exporting', 'Exporting...') : t('tradeSnap.downloadPdf', 'Download PDF')}</span>
@@ -107,8 +113,8 @@ export default function TradeSnapResultsPanel({
                                     </svg>
                                 </div>
                                 <div className={styles.errorDetails}>
-                                    <h4>Analysis Incomplete</h4>
-                                    <p>{typeof error === 'string' ? error : 'Unable to complete AI chart scan. Please ensure the chart image is clearly visible.'}</p>
+                                    <h4>{t('tradeSnap.tradeSnapResultsPanel.analysisIncomplete', 'Analysis Incomplete')}</h4>
+                                    <p>{typeof error === 'string' ? <ServerText text={error} /> : t('tradeSnap.tradeSnapResultsPanel.scanFailed', 'Unable to complete AI chart scan. Please ensure the chart image is clearly visible.')}</p>
                                 </div>
                                 {retryAnalysis && (
                                     <button
@@ -120,7 +126,7 @@ export default function TradeSnapResultsPanel({
                                             <polyline points="23 4 23 10 17 10" />
                                             <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
                                         </svg>
-                                        <span>Retry Analysis</span>
+                                        <span>{t('tradeSnap.tradeSnapResultsPanel.retryAnalysis', 'Retry Analysis')}</span>
                                     </button>
                                 )}
                             </motion.div>
@@ -137,8 +143,7 @@ export default function TradeSnapResultsPanel({
                                 className={styles.analysesListContainer}
                             >
                                 {allAnalyses.map((analysis, analysisIndex) => {
-                                    const dateLocale = activeLang === 'zh' ? 'zh-CN' : activeLang === 'ru' ? 'ru-RU' : activeLang === 'es' ? 'es-ES' : activeLang === 'ar' || activeLang === 'ary' ? 'ar-EG' : activeLang === 'vi' ? 'vi-VN' : activeLang === 'id' ? 'id-ID' : activeLang === 'fil' ? 'fil-PH' : activeLang === 'th' ? 'th-TH' : activeLang === 'ms' ? 'ms-MY' : activeLang === 'km' ? 'km-KH' : 'en-US';
-                                    const formatted = new Date(analysis.timestamp).toLocaleString(dateLocale, {
+                                    const formatted = formatDateTime(new Date(analysis.timestamp), {
                                         year: 'numeric',
                                         month: 'short',
                                         day: 'numeric',
@@ -179,11 +184,11 @@ export default function TradeSnapResultsPanel({
                                     <line x1="7" y1="12" x2="17" y2="12" />
                                 </svg>
                             </div>
-                            <h4>{isAnalyzing ? 'Scanning in Progress…' : 'No Active Analysis'}</h4>
+                            <h4>{isAnalyzing ? t('tradeSnap.tradeSnapResultsPanel.scanning', 'Scanning in Progress…') : t('tradeSnap.tradeSnapResultsPanel.noActiveAnalysis', 'No Active Analysis')}</h4>
                             <p>
                                 {isAnalyzing
-                                    ? 'The AI Quant Engine is currently analyzing your chart snapshot above.'
-                                    : 'Capture a chart screenshot or upload an image and click Analyze to run the neural quant engine.'}
+                                    ? t('tradeSnap.tradeSnapResultsPanel.analyzingDesc', 'The AI Quant Engine is currently analyzing your chart snapshot above.')
+                                    : t('tradeSnap.tradeSnapResultsPanel.emptyDesc', 'Capture a chart screenshot or upload an image and click Analyze to run the neural quant engine.')}
                             </p>
                         </div>
                     )}

@@ -1,5 +1,5 @@
 ﻿"use client";
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './aiAnalyst.module.scss';
@@ -10,17 +10,23 @@ import { useLanguage } from '@/context/LanguageContext';
 import { authNavigate } from '@/lib/authRedirect';
 import StreamingWords from './components/StreamingWords';
 import DedicatedChartRenderer from './components/DedicatedChartRenderer';
-import { tabPresets, tabKeys, featurePoints } from './constants/analystData';
+import { tabKeys } from './constants/analystData';
+import { getTabPresets, getFeaturePoints } from './constants/analystPresets';
+import { formatTime } from '@/lib/i18n';
 export default function AiAnalyst() {
   const router = useRouter();
   const { theme } = useTheme();
   const { t } = useLanguage();
+  const tabPresets = useMemo(() => getTabPresets(t), [t]);
+  const featurePoints = useMemo(() => getFeaturePoints(t), [t]);
+  const presetsRef = useRef(tabPresets);
+  presetsRef.current = tabPresets;
   const terminalLogo = theme === 'light' ? '/assets/logo/darklogo.png' : '/assets/logo/logo.png';
   const [activeSidebarTab, setActiveSidebarTab] = useState('chat');
   const [messages, setMessages] = useState([]);
   const [isThinking, setIsThinking] = useState(false);
   const [userInput, setUserInput] = useState('');
-  const [activePill, setActivePill] = useState('XAU/USD Breakout');
+  const [activePill, setActivePill] = useState(() => getTabPresets(t).chat.pills[0]);
   const [userInteractedUntil, setUserInteractedUntil] = useState(0);
   const chatBodyRef = useRef(null);
 
@@ -33,7 +39,7 @@ export default function AiAnalyst() {
 
   // Initialize with initial tab preset
   useEffect(() => {
-    const preset = tabPresets.chat;
+    const preset = presetsRef.current.chat;
     setMessages([
       { role: 'user', text: preset.user, time: preset.time },
       {
@@ -58,7 +64,7 @@ export default function AiAnalyst() {
       setActiveSidebarTab((currTab) => {
         const nextIdx = (tabKeys.indexOf(currTab) + 1) % tabKeys.length;
         const nextKey = tabKeys[nextIdx];
-        const preset = tabPresets[nextKey];
+        const preset = presetsRef.current[nextKey];
         setActivePill(preset.pills[0]);
 
         // 1. Post user question
@@ -118,8 +124,8 @@ export default function AiAnalyst() {
   const handleQuickPrompt = (pillText) => {
     setUserInteractedUntil(Date.now() + 15000);
     setActivePill(pillText);
-    const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    setMessages((prev) => [...prev, { role: 'user', text: `Explain live confluence for: ${pillText}`, time: timeNow }]);
+    const timeNow = formatTime(new Date(), { hour: '2-digit', minute: '2-digit' });
+    setMessages((prev) => [...prev, { role: 'user', text: t('homeSections.aiAnalyst.explainConfluence', 'Explain live confluence for: {{pill}}', { pill: pillText }), time: timeNow }]);
     setIsThinking(true);
 
     setTimeout(() => {
@@ -130,7 +136,7 @@ export default function AiAnalyst() {
         {
           role: 'bot',
           time: timeNow,
-          intro: `Real-time structural breakdown for ${pillText}:`,
+          intro: t('homeSections.aiAnalyst.structuralBreakdown', 'Real-time structural breakdown for {{pill}}:', { pill: pillText }),
           bullets: activeTabObj.bullets,
           chartData: activeTabObj.chartData,
           pills: activeTabObj.pills
@@ -150,7 +156,7 @@ export default function AiAnalyst() {
   };
 
   return (
-    <section className={styles.aiAnalystSection} aria-label="ChronosX AI Market Assistant Section">
+    <section className={styles.aiAnalystSection} aria-label={t('homeSections.aiAnalyst.sectionAria', 'ChronosX AI Market Assistant Section')}>
       <div className="container">
         <div className={styles.mainGrid}>
           
@@ -165,7 +171,7 @@ export default function AiAnalyst() {
             <div className={styles.terminalContainer}>
               
               {/* Left Sidebar Navigation Dock */}
-              <aside className={styles.sidebarDock} aria-label="Market Assistant Mode Switcher">
+              <aside className={styles.sidebarDock} aria-label={t('homeSections.aiAnalyst.modeSwitcher', 'Market Assistant Mode Switcher')}>
                 <div className={styles.sidebarTopGroup}>
                   
                   {/* 1. Chat Tab (Breakout Setup) */}
@@ -175,8 +181,8 @@ export default function AiAnalyst() {
                       type="button"
                       onClick={() => handleTabClick('chat')}
                       className={`${styles.dockIconBtn} ${activeSidebarTab === 'chat' ? styles.activeDockBtn : ''}`}
-                      title="AI Market Assistant (XAU/USD Breakout)"
-                      aria-label="AI Market Assistant"
+                      title={t('homeSections.aiAnalyst.tabChatTitle', 'AI Market Assistant (XAU/USD Breakout)')}
+                      aria-label={t('homeSections.aiAnalyst.tabChatAria', 'AI Market Assistant')}
                     >
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
@@ -191,8 +197,8 @@ export default function AiAnalyst() {
                       type="button"
                       onClick={() => handleTabClick('chart')}
                       className={`${styles.dockIconBtn} ${activeSidebarTab === 'chart' ? styles.activeDockBtn : ''}`}
-                      title="Strategy Confluence (EUR/USD)"
-                      aria-label="Strategy Confluence"
+                      title={t('homeSections.aiAnalyst.tabChartTitle', 'Strategy Confluence (EUR/USD)')}
+                      aria-label={t('homeSections.aiAnalyst.tabChartAria', 'Strategy Confluence')}
                     >
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M3 3v18h18"/>
@@ -208,8 +214,8 @@ export default function AiAnalyst() {
                       type="button"
                       onClick={() => handleTabClick('sliders')}
                       className={`${styles.dockIconBtn} ${activeSidebarTab === 'sliders' ? styles.activeDockBtn : ''}`}
-                      title="Real-Time FVG Scanner (GBP/USD)"
-                      aria-label="Real-Time FVG Scanner"
+                      title={t('homeSections.aiAnalyst.tabSlidersTitle', 'Real-Time FVG Scanner (GBP/USD)')}
+                      aria-label={t('homeSections.aiAnalyst.tabSlidersAria', 'Real-Time FVG Scanner')}
                     >
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="4" y1="21" x2="4" y2="14"/>
@@ -232,8 +238,8 @@ export default function AiAnalyst() {
                       type="button"
                       onClick={() => handleTabClick('report')}
                       className={`${styles.dockIconBtn} ${activeSidebarTab === 'report' ? styles.activeDockBtn : ''}`}
-                      title="AI Past Trade Performance Audit"
-                      aria-label="AI Past Trade Performance Audit"
+                      title={t('homeSections.aiAnalyst.tabReportTitle', 'AI Past Trade Performance Audit')}
+                      aria-label={t('homeSections.aiAnalyst.tabReportAria', 'AI Past Trade Performance Audit')}
                     >
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -249,7 +255,7 @@ export default function AiAnalyst() {
 
                 {/* Bottom Settings Icon */}
                 <div className={styles.sidebarBottomGroup}>
-                  <button type="button" className={styles.dockIconBtn} title="Terminal Settings" aria-label="Settings">
+                  <button type="button" className={styles.dockIconBtn} title={t('homeSections.aiAnalyst.terminalSettings', 'Terminal Settings')} aria-label={t('homeSections.aiAnalyst.settings', 'Settings')}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <circle cx="12" cy="12" r="3"/>
                       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -418,7 +424,7 @@ export default function AiAnalyst() {
 
                 {/* Bottom Interactive Chat Input Bar */}
                 <form onSubmit={handleSendMessage} className={styles.chatInputContainer}>
-                  <button type="button" className={styles.attachmentBtn} aria-label="Attach File">
+                  <button type="button" className={styles.attachmentBtn} aria-label={t('homeSections.aiAnalyst.attachFile', 'Attach File')}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
                     </svg>
@@ -432,7 +438,7 @@ export default function AiAnalyst() {
                     className={styles.terminalInput}
                   />
 
-                  <button type="button" className={styles.micBtn} aria-label="Voice Input">
+                  <button type="button" className={styles.micBtn} aria-label={t('homeSections.aiAnalyst.voiceInput', 'Voice Input')}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
                       <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
@@ -441,7 +447,7 @@ export default function AiAnalyst() {
                     </svg>
                   </button>
 
-                  <button type="submit" onClick={handleSendMessage} className={styles.terminalSendBtn} aria-label="Send">
+                  <button type="submit" onClick={handleSendMessage} className={styles.terminalSendBtn} aria-label={t('homeSections.aiAnalyst.send', 'Send')}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#040605" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="22" y1="2" x2="11" y2="13"/>
                       <polygon points="22 2 15 22 11 13 2 9 22 2"/>
@@ -473,13 +479,12 @@ export default function AiAnalyst() {
             {/* Feature List Points */}
             <div className={styles.featureList}>
               {featurePoints.map((item, index) => {
-                const pointNum = index + 1;
                 return (
                   <div key={index} className={styles.featureItem}>
                     <div className={styles.numBadge}>{item.num}</div>
                     <div className={styles.featureContent}>
-                      <h3>{t(`homeSections.aiAnalyst.point${pointNum}Title`, item.title)}</h3>
-                      <p>{t(`homeSections.aiAnalyst.point${pointNum}Desc`, item.desc)}</p>
+                      <h3>{item.title}</h3>
+                      <p>{item.desc}</p>
                     </div>
                   </div>
                 );

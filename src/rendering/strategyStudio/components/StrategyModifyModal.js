@@ -3,6 +3,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import styles from '../styles/strategyStudio.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 import StrategyModifyForm from './StrategyModifyForm';
 import { EditPencilIcon, CloseXIcon } from './StudioIcons';
 
@@ -20,6 +21,7 @@ export default function StrategyModifyModal({
     onClose,
     onSave,
 }) {
+    const { t } = useLanguage();
     if (!isOpen || typeof document === 'undefined') return null;
 
     return createPortal(
@@ -37,10 +39,10 @@ export default function StrategyModifyModal({
                             <EditPencilIcon size={16} color="#18c98b" />
                         </div>
                         <div>
-                            <div className={styles.title}>Modify Strategy</div>
+                            <div className={styles.title}>{t('strategyStudio.strategyModifyModal.modifyStrategy', 'Modify Strategy')}</div>
                             <div className={styles.statusPillSmall}>
                                 <span className={styles.statusDot} />
-                                <span>{strategyTitle || 'Dynamic Strategy Configuration'}</span>
+                                <span>{strategyTitle || t('strategyStudio.strategyModifyModal.dynamicConfig', 'Dynamic Strategy Configuration')}</span>
                             </div>
                         </div>
                     </div>
@@ -48,7 +50,7 @@ export default function StrategyModifyModal({
                         type="button"
                         className={styles.sidePanelCloseBtn}
                         onClick={onClose}
-                        title="Close strategy form"
+                        title={t('strategyStudio.strategyModifyModal.closeForm', 'Close strategy form')}
                     >
                         <CloseXIcon size={14} />
                     </button>

@@ -45,7 +45,7 @@ export default function MyBotsEmptyState({
                         <div className={styles.botIllustrationBg}>
                             <img
                                 src="/assets/images/botai.png"
-                                alt="AI Bot Builder"
+                                alt={t('myBots.myBotsEmptyState.aiBuilderAlt', 'AI Bot Builder')}
                                 className={styles.IllustrationImg}
                             />
                         </div>
@@ -95,7 +95,7 @@ export default function MyBotsEmptyState({
                         <div className={styles.botIllustrationBg}>
                             <img
                                 src="/assets/images/botcutom.png"
-                                alt="Custom Bot Builder"
+                                alt={t('myBots.myBotsEmptyState.customBuilderAlt', 'Custom Bot Builder')}
                                 className={styles.IllustrationImg}
                             />
                         </div>

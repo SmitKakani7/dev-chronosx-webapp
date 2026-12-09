@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, memo } from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { toTradingViewSymbol, toTradingViewInterval } from './tradingViewSymbols';
 import styles from './tradingView.module.scss';
 
@@ -19,6 +20,7 @@ function TradingViewChartComponent({
     className = '',
     style = {}
 }) {
+    const { t } = useLanguage();
     const containerRef = useRef(null);
     const lastConfigKeyRef = useRef('');
     const [isLoading, setIsLoading] = useState(true);
@@ -206,7 +208,7 @@ function TradingViewChartComponent({
         };
     }, []);
 
-    const displaySymbolClean = symbol ? symbol.replace('/', '').replace('OANDA:', '') : 'Chart';
+    const displaySymbolClean = symbol ? symbol.replace('/', '').replace('OANDA:', '') : t('tradingViewChart.chart', 'Chart');
     const displayIntervalClean = interval ? String(interval).toUpperCase() : '15M';
 
     return (
@@ -234,7 +236,7 @@ function TradingViewChartComponent({
                         <span>{displayIntervalClean}</span>
                     </div>
                     <span className={styles.loaderText}>
-                        Loading Real-Time Chart
+                        {t('tradingViewChart.loadingChart', 'Loading Real-Time Chart')}
                         <span className={styles.loaderDots}>
                             <span />
                             <span />
@@ -242,7 +244,7 @@ function TradingViewChartComponent({
                         </span>
                     </span>
                     <span className={styles.loaderSubtext}>
-                        Synchronizing live market feed
+                        {t('tradingViewChart.syncingFeed', 'Synchronizing live market feed')}
                     </span>
                 </div>
             </div>

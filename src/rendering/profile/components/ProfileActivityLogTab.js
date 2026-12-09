@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { formatDate, formatTime } from '@/lib/i18n';
 import styles from '../profile.module.scss';
 
 function formatLoginEntry(entry, idx, total, t) {
@@ -21,13 +22,13 @@ function formatLoginEntry(entry, idx, total, t) {
     let timeStr = '';
 
     if (timestamp && !isNaN(timestamp.getTime())) {
-        dateStr = timestamp.toLocaleDateString('en-US', {
+        dateStr = formatDate(timestamp, {
             weekday: 'short',
             month: 'short',
             day: 'numeric',
             year: 'numeric'
         });
-        timeStr = timestamp.toLocaleTimeString('en-US', {
+        timeStr = formatTime(timestamp, {
             hour: '2-digit',
             minute: '2-digit',
             second: '2-digit',

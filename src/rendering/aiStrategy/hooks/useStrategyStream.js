@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { tr } from '@/lib/i18n';
 import { unifiedSocket, getWsEndpointUrl } from '@/lib/unifiedSocket';
 
 // Pair Metadata Registry
@@ -61,7 +62,7 @@ export const normalizePairInfo = (rawSymbol = '', rawDisplayName = '') => {
     }
 
     return {
-        fullName: raw || 'Forex Pair',
+        fullName: raw || tr('aiStrategy.useStrategyStream.forexPair', 'Forex Pair'),
         short: raw || 'PAIR',
         market: 'Forex',
     };
@@ -145,7 +146,7 @@ export const normalizeSetupItem = (item) => {
     const slDisplay = formatDisplayValue(sig.sl_display || sl, meta.short);
     const tpDisplay = formatDisplayValue(sig.tp_display || tp, meta.short);
 
-    const timeAgo = sig.time_ago || sig.status_label || (sig.timestamp ? `${Math.max(1, Math.round((Date.now()/1000 - sig.timestamp)/60))}m ago` : 'Live Trigger');
+    const timeAgo = sig.time_ago || sig.status_label || (sig.timestamp ? tr('aiStrategy.useStrategyStream.minutesAgo', '{{n}}m ago', { n: Math.max(1, Math.round((Date.now()/1000 - sig.timestamp)/60)) }) : tr('aiStrategy.useStrategyStream.liveTrigger', 'Live Trigger'));
     const riskReward = sig.risk_reward || sig.rr || sig.confluence?.risk_reward || '1:3.0';
     const volumeStrength = sig.confluence?.volume_strength || sig.volume_strength || (sig.indicators?.rvol ? (sig.indicators.rvol >= 1.2 ? 'STRONG' : 'MODERATE') : 'MODERATE');
     const tags = Array.isArray(sig.tags) && sig.tags.length > 0
@@ -180,7 +181,7 @@ export const normalizeSetupItem = (item) => {
             rr: sig.rr || `R:R ${String(riskReward).replace('1:', '')}`,
             confluence: {
                 volume_strength: volumeStrength,
-                risk_reward: sig.confluence?.risk_reward || `Risk Reward: ${riskReward}`,
+                risk_reward: sig.confluence?.risk_reward || tr('aiStrategy.useStrategyStream.riskRewardValue', 'Risk Reward: {{value}}', { value: riskReward }),
                 risk_level: sig.confluence?.risk_level || 'LOW',
             },
             indicators: sig.indicators || { rsi: 60, rvol: 1.2 },
@@ -241,7 +242,7 @@ export function createSetupFromRealCandles(symbol, candleData) {
             sl_display: formatDisplayValue(sl, meta.short),
             tp,
             tp_display: formatDisplayValue(tp, meta.short),
-            time_ago: 'Live Trigger',
+            time_ago: tr('aiStrategy.useStrategyStream.liveTrigger', 'Live Trigger'),
             risk_reward: '1:3.0',
             rr: '1:3.0',
             confluence: {
@@ -413,7 +414,7 @@ export function useStrategyStream() {
                     tp: numTp,
                     risk_reward: stratObj.risk_reward || '1:3.0',
                     status: stratObj.status || 'ACTIVE',
-                    time_ago: 'Live Trigger',
+                    time_ago: tr('aiStrategy.useStrategyStream.liveTrigger', 'Live Trigger'),
                     confluence: {
                         volume_strength: 'MODERATE',
                         risk_reward: stratObj.risk_reward || '1:3.0',

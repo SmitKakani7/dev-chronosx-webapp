@@ -3,6 +3,7 @@
 import { useState, useCallback } from 'react';
 import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 import { downloadMql, triggerMq5FileDownload } from '../utils/strategyApi';
+import { tr, localizeServerText } from '@/lib/i18n';
 
 /**
  * Shared hook for downloading MQL5 (.mq5) Expert Advisor code with credit and error handling.
@@ -26,7 +27,7 @@ export function useMqlDownload({ sessionId = null, strategyId = null, strategy =
                 isHistorical,
             });
             if (!data?.mql_code) {
-                throw new Error('MQL5 code was not returned by the server');
+                throw new Error(tr('strategyStudio.useMqlDownload.noCode', 'MQL5 code was not returned by the server'));
             }
             triggerMq5FileDownload(data.mql_code, data.filename || 'Strategy_EA.mq5');
             refreshCreditsFromServer();
@@ -36,10 +37,14 @@ export function useMqlDownload({ sessionId = null, strategyId = null, strategy =
                 if (err?.requiredCredits != null && !Number.isNaN(Number(err.requiredCredits))) {
                     setRequiredCreditsOverride(Number(err.requiredCredits));
                 }
-                setMqlError(err?.message || 'Insufficient credits to download MQL5 code.');
+                const insufficientMsg = err?.message || tr('strategyStudio.useMqlDownload.insufficientCredits', 'Insufficient credits to download MQL5 code.');
+                setMqlError(insufficientMsg);
+                if (err?.message) localizeServerText(insufficientMsg).then(setMqlError);
                 openCreditsModal();
             } else {
-                setMqlError(err?.message || 'Failed to download MQL5 code');
+                const failMsg = err?.message || tr('strategyStudio.useMqlDownload.failed', 'Failed to download MQL5 code');
+                setMqlError(failMsg);
+                if (err?.message) localizeServerText(failMsg).then(setMqlError);
             }
         } finally {
             setDownloadingMql(false);

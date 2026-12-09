@@ -35,7 +35,10 @@ const GOOGLE_LANG_MAP = {
     zh: 'zh-CN',
     vi: 'vi',
     id: 'id',
-    fil: 'tl', // Filipino / Tagalog
+    fil: 'tl', // Filipino / Tagalog
+    th: 'th',
+    ms: 'ms',
+    km: 'km',
 };
 
 async function translateChunk(text, targetLang, sourceLang = 'auto') {

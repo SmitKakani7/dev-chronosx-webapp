@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from '../aiAssistant.module.scss';
 import SymbolIcon from '@/icons/symbolIcon';
 import { AVAILABLE_STUDIES } from '../constants/tradingViewStudies';
@@ -34,9 +35,9 @@ export default function ChartHeaderControls({
     activeStudies = [],
     onToggleStudy,
     onClearStudies,
-    t,
     isLight: isLightProp
 }) {
+    const { t } = useLanguage();
     const { theme } = useTheme();
     const isLight = isLightProp !== undefined ? isLightProp : theme === 'light';
     const [pairOpen, setPairOpen] = useState(false);
@@ -319,12 +320,12 @@ export default function ChartHeaderControls({
                             fontWeight: 600,
                             cursor: 'pointer'
                         }}
-                        title="Add or remove indicators"
+                        title={t('aiAssistant.chartHeaderControls.addOrRemoveIndicators', 'Add or remove indicators')}
                     >
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                         </svg>
-                        <span>Indicators</span>
+                        <span>{t('aiAssistant.chartHeaderControls.indicators', 'Indicators')}</span>
                         {activeStudies.length > 0 && (
                             <span style={{
                                 background: isLight ? '#059669' : '#18C98B',
@@ -358,7 +359,7 @@ export default function ChartHeaderControls({
                     <button
                         type="button"
                         className={styles.iconControlBtn}
-                        title={t ? t('aiAssistant.cameraActions', 'Camera Screenshot Actions') : 'Camera Screenshot Actions'}
+                        title={t('aiAssistant.cameraActions', 'Camera Screenshot Actions')}
                         onClick={(e) => {
                             setPairOpen(false);
                             setIndicatorsOpen(false);
@@ -407,7 +408,7 @@ export default function ChartHeaderControls({
                                 style={isLight ? { color: '#0F172A' } : {}}
                                 onClick={attachChartToChat}
                             >
-                                <span>{t ? t('aiAssistant.attachToChat', 'Attach to Chat') : 'Attach to Chat'}</span>
+                                <span>{t('aiAssistant.attachToChat', 'Attach to Chat')}</span>
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                     <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
                                 </svg>
@@ -418,7 +419,7 @@ export default function ChartHeaderControls({
                                 style={isLight ? { color: '#0F172A' } : {}}
                                 onClick={downloadChartImage}
                             >
-                                <span>{t ? t('aiAssistant.downloadImage', 'Download Image') : 'Download Image'}</span>
+                                <span>{t('aiAssistant.downloadImage', 'Download Image')}</span>
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                                     <polyline points="7 10 12 15 17 10" />
@@ -431,7 +432,7 @@ export default function ChartHeaderControls({
                                 style={isLight ? { color: '#0F172A' } : {}}
                                 onClick={copyChartImageToClipboard}
                             >
-                                <span>{t ? t('aiAssistant.copyImage', 'Copy Image') : 'Copy Image'}</span>
+                                <span>{t('aiAssistant.copyImage', 'Copy Image')}</span>
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />

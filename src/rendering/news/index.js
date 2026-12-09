@@ -5,6 +5,12 @@ import React, { useState, useEffect, useCallback } from 'react';
 import styles from './news.module.scss';
 import Loader from '@/components/loader';
 import { useLanguage } from '@/context/LanguageContext';
+import { useServerText } from '@/lib/i18n';
+
+function ServerText({ text }) {
+    const shown = useServerText(text);
+    return <>{shown}</>;
+}
 
 const DEFAULT_API_URL = 'https://fxnews-b.aistocksagent.com/api/news';
 
@@ -122,11 +128,11 @@ export default function MarketNews() {
         try {
             const diff = Date.now() - new Date(dateStr).getTime();
             const mins = Math.floor(diff / 60000);
-            if (mins < 1) return 'Just now';
-            if (mins < 60) return `${mins}m ago`;
+            if (mins < 1) return t('news.index.justNow', 'Just now');
+            if (mins < 60) return t('news.index.minsAgo', '{{n}}m ago', { n: mins });
             const hours = Math.floor(mins / 60);
-            if (hours < 24) return `${hours}h ago`;
-            return `${Math.floor(hours / 24)}d ago`;
+            if (hours < 24) return t('news.index.hoursAgo', '{{n}}h ago', { n: hours });
+            return t('news.index.daysAgo', '{{n}}d ago', { n: Math.floor(hours / 24) });
         } catch {
             return '';
         }
@@ -204,11 +210,11 @@ export default function MarketNews() {
 
                 <div className={styles.categoryPills}>
                     {[
-                        { id: 'ALL', label: 'All Catalysts' },
-                        { id: 'HIGH_IMPACT', label: 'High Impact (Score 3-5)' },
-                        { id: 'FOREX', label: 'Forex Markets' },
-                        { id: 'CRYPTO', label: 'Digital Assets & Web3' },
-                        { id: 'EQUITIES', label: 'Global Equities' },
+                        { id: 'ALL', key: 'news.index.catAll', label: 'All Catalysts' },
+                        { id: 'HIGH_IMPACT', key: 'news.index.catHighImpact', label: 'High Impact (Score 3-5)' },
+                        { id: 'FOREX', key: 'news.index.catForex', label: 'Forex Markets' },
+                        { id: 'CRYPTO', key: 'news.index.catCrypto', label: 'Digital Assets & Web3' },
+                        { id: 'EQUITIES', key: 'news.index.catEquities', label: 'Global Equities' },
                     ].map(cat => (
                         <button
                             key={cat.id}
@@ -216,7 +222,7 @@ export default function MarketNews() {
                             className={`${styles.catBtn} ${selectedCategory === cat.id ? styles.activeCat : ''}`}
                             onClick={() => setSelectedCategory(cat.id)}
                         >
-                            {cat.label}
+                            {t(cat.key, cat.label)}
                         </button>
                     ))}
                 </div>
@@ -235,10 +241,10 @@ export default function MarketNews() {
                         <line x1="12" y1="8" x2="12" y2="12" />
                         <line x1="12" y1="16" x2="12.01" y2="16" />
                     </svg>
-                    <h3>No market events match your filters</h3>
+                    <h3>{t('news.index.noMatch', 'No market events match your filters')}</h3>
                     <p>{t('news.tryClearing', 'Try clearing search keywords or enabling all categories.')}</p>
                     <button type="button" onClick={() => { setSearchQuery(''); setSelectedCategory('ALL'); }}>
-                        Reset Filters
+                        {t('news.index.resetFilters', 'Reset Filters')}
                     </button>
                 </div>
             ) : (
@@ -257,21 +263,21 @@ export default function MarketNews() {
                                 <article key={item.id} className={styles.newsCard}>
                                     <div>
                                         <div className={styles.cardTopRow}>
-                                            <span className={styles.sourceBadge}>{item.source || 'Intelligence Desk'}</span>
+                                            <span className={styles.sourceBadge}>{item.source || t('news.index.intelligenceDesk', 'Intelligence Desk')}</span>
                                             <div className={styles.metaRight}>
                                                 <span className={styles.timeAgo}>{formatTimeAgo(item.published || item.created_at)}</span>
                                                 {item.impact_score && (
                                                     <span className={`${styles.impactBadge} ${impactClass}`}>
-                                                        Impact {item.impact_score}/5
+                                                        {t('news.index.impact', 'Impact {{score}}/5', { score: item.impact_score })}
                                                     </span>
                                                 )}
                                             </div>
                                         </div>
 
-                                        <h3 className={styles.cardTitle}>{item.title}</h3>
+                                        <h3 className={styles.cardTitle}><ServerText text={item.title} /></h3>
 
                                         <p className={styles.cardDesc}>
-                                            {item.description ? item.description.replace(/&nbsp;/g, ' ') : (item.impact_summary || '')}
+                                            <ServerText text={item.description ? item.description.replace(/&nbsp;/g, ' ') : (item.impact_summary || '')} />
                                         </p>
 
                                         {/* Tickers & Bias Row */}
@@ -281,7 +287,7 @@ export default function MarketNews() {
                                             ))}
                                             {item.usd_bias && (
                                                 <span className={`${styles.biasTag} ${usdDirection === 'bullish' ? styles.bullish : usdDirection === 'bearish' ? styles.bearish : styles.neutral}`}>
-                                                    USD: {item.usd_bias}
+                                                    {t('news.index.usdBias', 'USD: {{bias}}', { bias: item.usd_bias })}
                                                 </span>
                                             )}
                                             {item.market_mode && (
@@ -349,7 +355,7 @@ export default function MarketNews() {
                             </button>
                         )}
                         <span className={styles.countText}>
-                            Showing {filteredNews.length} of {totalCount} market events
+                            {t('news.index.showing', 'Showing {{shown}} of {{total}} market events', { shown: filteredNews.length, total: totalCount })}
                         </span>
                     </div>
                 </>
@@ -372,10 +378,10 @@ export default function MarketNews() {
                                 <span className={styles.source}>{selectedNews.source}</span>
                                 <span className={styles.time}>{formatTimeAgo(selectedNews.published || selectedNews.created_at)}</span>
                                 {selectedNews.impact_score && (
-                                    <span className={styles.source}>Impact {selectedNews.impact_score}/5</span>
+                                    <span className={styles.source}>{t('news.index.impact', 'Impact {{score}}/5', { score: selectedNews.impact_score })}</span>
                                 )}
                             </div>
-                            <h2>{selectedNews.title}</h2>
+                            <h2><ServerText text={selectedNews.title} /></h2>
                         </div>
 
                         {/* Executive Summary */}
@@ -385,9 +391,9 @@ export default function MarketNews() {
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                         <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                                     </svg>
-                                    <span>AI Executive Macro Breakdown</span>
+                                    <span>{t('news.index.execBreakdown', 'AI Executive Macro Breakdown')}</span>
                                 </h4>
-                                <p>{selectedNews.analysis_data.executive_summary}</p>
+                                <p><ServerText text={selectedNews.analysis_data.executive_summary} /></p>
                             </div>
                         )}
 
@@ -398,7 +404,7 @@ export default function MarketNews() {
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                                     </svg>
-                                    <span>Actionable Asset Setups</span>
+                                    <span>{t('news.index.assetSetups', 'Actionable Asset Setups')}</span>
                                 </h4>
 
                                 <div className={styles.suggestionsGrid}>
@@ -406,9 +412,9 @@ export default function MarketNews() {
                                         <div key={`buy-${idx}`} className={`${styles.suggestionCard} ${styles.buy}`}>
                                             <div className={styles.sugHeader}>
                                                 <span className={styles.asset}>{s.asset}</span>
-                                                <span className={`${styles.direction} ${styles.bullish}`}>BUY / {s.direction}</span>
+                                                <span className={`${styles.direction} ${styles.bullish}`}>{t('news.index.buy', 'BUY')} / {s.direction}</span>
                                             </div>
-                                            <p className={styles.reasoning}>{s.reasoning}</p>
+                                            <p className={styles.reasoning}><ServerText text={s.reasoning} /></p>
                                         </div>
                                     ))}
 
@@ -416,9 +422,9 @@ export default function MarketNews() {
                                         <div key={`sell-${idx}`} className={`${styles.suggestionCard} ${styles.sell}`}>
                                             <div className={styles.sugHeader}>
                                                 <span className={styles.asset}>{s.asset}</span>
-                                                <span className={`${styles.direction} ${styles.bearish}`}>SELL / {s.direction}</span>
+                                                <span className={`${styles.direction} ${styles.bearish}`}>{t('news.index.sell', 'SELL')} / {s.direction}</span>
                                             </div>
-                                            <p className={styles.reasoning}>{s.reasoning}</p>
+                                            <p className={styles.reasoning}><ServerText text={s.reasoning} /></p>
                                         </div>
                                     ))}
 
@@ -426,9 +432,9 @@ export default function MarketNews() {
                                         <div key={`watch-${idx}`} className={`${styles.suggestionCard} ${styles.watch}`}>
                                             <div className={styles.sugHeader}>
                                                 <span className={styles.asset}>{s.asset}</span>
-                                                <span className={`${styles.direction} ${styles.neutral}`}>WATCH / {s.direction}</span>
+                                                <span className={`${styles.direction} ${styles.neutral}`}>{t('news.index.watch', 'WATCH')} / {s.direction}</span>
                                             </div>
-                                            <p className={styles.reasoning}>{s.reasoning}</p>
+                                            <p className={styles.reasoning}><ServerText text={s.reasoning} /></p>
                                         </div>
                                     ))}
                                 </div>
@@ -442,26 +448,26 @@ export default function MarketNews() {
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                         <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                                     </svg>
-                                    <span>Scenario Modeling & Risk Triggers</span>
+                                    <span>{t('news.index.scenarioModeling', 'Scenario Modeling & Risk Triggers')}</span>
                                 </h4>
 
                                 <div className={styles.scenariosBox}>
                                     {selectedNews.analysis_data.scenario_analysis.if_event_strengthens && (
                                         <div className={styles.scenarioItem}>
                                             <strong>{t('news.ifStrengthens', '[+] If Event Strengthens:')}</strong>
-                                            <span>{selectedNews.analysis_data.scenario_analysis.if_event_strengthens}</span>
+                                            <span><ServerText text={selectedNews.analysis_data.scenario_analysis.if_event_strengthens} /></span>
                                         </div>
                                     )}
                                     {selectedNews.analysis_data.scenario_analysis.if_event_fades && (
                                         <div className={styles.scenarioItem}>
                                             <strong>{t('news.ifFades', '[-] If Event Fades:')}</strong>
-                                            <span>{selectedNews.analysis_data.scenario_analysis.if_event_fades}</span>
+                                            <span><ServerText text={selectedNews.analysis_data.scenario_analysis.if_event_fades} /></span>
                                         </div>
                                     )}
                                     {selectedNews.analysis_data.scenario_analysis.invalidation_trigger && (
                                         <div className={styles.scenarioItem}>
-                                            <strong style={{ color: '#F87171' }}>[!] Invalidation Trigger:</strong>
-                                            <span>{selectedNews.analysis_data.scenario_analysis.invalidation_trigger}</span>
+                                            <strong style={{ color: '#F87171' }}>{t('news.index.invalidation', '[!] Invalidation Trigger:')}</strong>
+                                            <span><ServerText text={selectedNews.analysis_data.scenario_analysis.invalidation_trigger} /></span>
                                         </div>
                                     )}
                                 </div>
@@ -481,10 +487,10 @@ export default function MarketNews() {
                                         <line x1="16" y1="13" x2="8" y2="13" />
                                         <line x1="16" y1="17" x2="8" y2="17" />
                                     </svg>
-                                    <span>Market Event Summary</span>
+                                    <span>{t('news.index.eventSummary', 'Market Event Summary')}</span>
                                 </h4>
                                 <p className={styles.fallbackArticleText}>
-                                    {selectedNews.description ? selectedNews.description.replace(/&nbsp;/g, ' ') : (selectedNews.impact_summary || selectedNews.summary || "Full real-time financial market coverage is available directly from the original publisher below.")}
+                                    {selectedNews.description ? <ServerText text={selectedNews.description.replace(/&nbsp;/g, ' ')} /> : (selectedNews.impact_summary || selectedNews.summary ? <ServerText text={selectedNews.impact_summary || selectedNews.summary} /> : t('news.index.fullCoverage', 'Full real-time financial market coverage is available directly from the original publisher below.'))}
                                 </p>
                             </div>
                         )}
@@ -497,7 +503,7 @@ export default function MarketNews() {
                                     rel="noopener noreferrer"
                                     className={styles.externalLinkBtn}
                                 >
-                                    <span>Read Full Article on {selectedNews.source}</span>
+                                    <span>{t('news.index.readFull', 'Read Full Article on {{source}}', { source: selectedNews.source })}</span>
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                                         <polyline points="15 3 21 3 21 9" />

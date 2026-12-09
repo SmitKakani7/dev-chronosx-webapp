@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import QRCode from 'qrcode';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 import Loader from '@/components/loader';
 import styles from '../aiStrategy.module.scss';
 
@@ -72,8 +73,16 @@ function ExternalLinkIcon({ size = 12 }) {
     );
 }
 
+/* Render `<b>text</b>` markers in a translated string as <strong> */
+function renderBold(text) {
+    return String(text).split(/(<b>.*?<\/b>)/g).map((part, i) =>
+        part.startsWith('<b>') ? <strong key={i}>{part.slice(3, -4)}</strong> : part
+    );
+}
+
 /* ── OTP Copy Button ─────────────────────────────────────────────────────── */
 function OtpCopyButton({ code }) {
+    const { t } = useLanguage();
     const [copied, setCopied] = useState(false);
 
     const handleCopy = useCallback(async () => {
@@ -92,13 +101,14 @@ function OtpCopyButton({ code }) {
             className={`${styles.otpCopyBtn}${copied ? ` ${styles.copied}` : ''}`}
             onClick={handleCopy}
         >
-            {copied ? '✓ Copied' : 'Copy'}
+            {copied ? t('aiStrategy.telegramConnectModal.copied', '✓ Copied') : t('aiStrategy.telegramConnectModal.copy', 'Copy')}
         </button>
     );
 }
 
 /* ── Countdown from expires_in_seconds ───────────────────────────────────── */
 function ExpiresCountdown({ expiresInSeconds, isLight = false }) {
+    const { t } = useLanguage();
     const [remaining, setRemaining] = useState(expiresInSeconds ?? 600);
 
     useEffect(() => {
@@ -123,7 +133,7 @@ function ExpiresCountdown({ expiresInSeconds, isLight = false }) {
 
     return (
         <p className={styles.expiresRow}>
-            This link expires in <strong style={{ color: remaining < 60 ? '#F87171' : defaultColor }}>{m}:{s}</strong>
+            {t('aiStrategy.telegramConnectModal.linkExpiresIn', 'This link expires in')} <strong style={{ color: remaining < 60 ? '#F87171' : defaultColor }}>{m}:{s}</strong>
         </p>
     );
 }
@@ -141,6 +151,7 @@ export default function TelegramConnectModal({
     channelUrl,     // public community channel link
     onDisconnect,
 }) {
+    const { t } = useLanguage();
     const [mounted, setMounted] = useState(false);
     const [connectMethod, setConnectMethod] = useState('qr'); // 'qr' | 'link'
     const [qrDataUrl, setQrDataUrl] = useState('');
@@ -247,7 +258,7 @@ export default function TelegramConnectModal({
                 onClick={e => e.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
-                aria-label="Connect Telegram"
+                aria-label={t('aiStrategy.telegramConnectModal.connectTelegram', 'Connect Telegram')}
             >
                 {/* ── Header ── */}
                 <div className={styles.modalHeader}>
@@ -256,15 +267,15 @@ export default function TelegramConnectModal({
                             <TelegramIcon size={22} />
                         </div>
                         <div className={styles.modalTitleGroup}>
-                            <h3>Connect Telegram</h3>
-                            <p>Receive personal signal alerts in your DMs</p>
+                            <h3>{t('aiStrategy.telegramConnectModal.connectTelegram', 'Connect Telegram')}</h3>
+                            <p>{t('aiStrategy.telegramConnectModal.receiveAlerts', 'Receive personal signal alerts in your DMs')}</p>
                         </div>
                     </div>
                     <button
                         type="button"
                         className={styles.modalCloseBtn}
                         onClick={onClose}
-                        aria-label="Close"
+                        aria-label={t('aiStrategy.telegramConnectModal.close', 'Close')}
                     >
                         <CloseIcon />
                     </button>
@@ -278,15 +289,15 @@ export default function TelegramConnectModal({
                         <div className={styles.connectedIcon}>
                             <CheckCircleIcon />
                         </div>
-                        <h4>Telegram Connected!</h4>
-                        <p>Your account is linked. Personal signal alerts are active.</p>
+                        <h4>{t('aiStrategy.telegramConnectModal.connected', 'Telegram Connected!')}</h4>
+                        <p>{t('aiStrategy.telegramConnectModal.accountLinked', 'Your account is linked. Personal signal alerts are active.')}</p>
                         {onDisconnect && (
                             <button
                                 type="button"
                                 className={styles.disconnectLink}
                                 onClick={onDisconnect}
                             >
-                                Disconnect Telegram
+                                {t('aiStrategy.telegramConnectModal.disconnect', 'Disconnect Telegram')}
                             </button>
                         )}
                     </div>
@@ -294,7 +305,7 @@ export default function TelegramConnectModal({
                     /* ── Loading ── */
                     <div className={styles.modalLoadingWrap}>
                         <Loader size="md" />
-                        <p>Generating your personal connection link…</p>
+                        <p>{t('aiStrategy.telegramConnectModal.generating', 'Generating your personal connection link…')}</p>
                     </div>
                 ) : modalError ? (
                     /* ── Error ── */
@@ -307,7 +318,7 @@ export default function TelegramConnectModal({
                             <div className={styles.symbolBadgeRow}>
                                 <div className={styles.pendingSymbolBadge}>
                                     <BellIcon size={13} />
-                                    <span className={styles.symbolLabel}>Alerts for:</span>
+                                    <span className={styles.symbolLabel}>{t('aiStrategy.telegramConnectModal.alertsFor', 'Alerts for:')}</span>
                                     <strong>{symbol}</strong>
                                 </div>
                             </div>
@@ -322,7 +333,7 @@ export default function TelegramConnectModal({
                                     onClick={() => setConnectMethod('qr')}
                                 >
                                     <QrCodeIcon size={14} />
-                                    Scan QR Code
+                                    {t('aiStrategy.telegramConnectModal.scanQr', 'Scan QR Code')}
                                 </button>
                                 <button
                                     type="button"
@@ -330,7 +341,7 @@ export default function TelegramConnectModal({
                                     onClick={() => setConnectMethod('link')}
                                 >
                                     <TelegramIcon size={14} />
-                                    Direct Link
+                                    {t('aiStrategy.telegramConnectModal.directLink', 'Direct Link')}
                                 </button>
                             </div>
                         )}
@@ -342,7 +353,7 @@ export default function TelegramConnectModal({
                                     {qrDataUrl ? (
                                         <img
                                             src={qrDataUrl}
-                                            alt="Scan QR code to connect Telegram"
+                                            alt={t('aiStrategy.telegramConnectModal.qrAlt', 'Scan QR code to connect Telegram')}
                                             className={styles.qrImage}
                                         />
                                     ) : (
@@ -362,7 +373,7 @@ export default function TelegramConnectModal({
                                     </div>
                                 </div>
                                 <p className={styles.qrHintText}>
-                                    Point your phone camera or Telegram scanner at this QR code to connect <strong>instantly</strong>.
+                                    {renderBold(t('aiStrategy.telegramConnectModal.qrHint', 'Point your phone camera or Telegram scanner at this QR code to connect <b>instantly</b>.'))}
                                 </p>
                             </div>
                         ) : null}
@@ -373,19 +384,19 @@ export default function TelegramConnectModal({
                                 <div className={styles.stepRow}>
                                     <span className={styles.stepNum}>1</span>
                                     <p className={styles.stepText}>
-                                        Tap <strong>Open in Telegram</strong> below. Your browser will launch the ChronosX bot.
+                                        {renderBold(t('aiStrategy.telegramConnectModal.step1', 'Tap <b>Open in Telegram</b> below. Your browser will launch the ChronosX bot.'))}
                                     </p>
                                 </div>
                                 <div className={styles.stepRow}>
                                     <span className={styles.stepNum}>2</span>
                                     <p className={styles.stepText}>
-                                        Press <strong>START</strong> inside Telegram to instantly link your account.
+                                        {renderBold(t('aiStrategy.telegramConnectModal.step2', 'Press <b>START</b> inside Telegram to instantly link your account.'))}
                                     </p>
                                 </div>
                                 <div className={styles.stepRow}>
                                     <span className={styles.stepNum}>3</span>
                                     <p className={styles.stepText}>
-                                        This page will automatically update once the bot confirms your connection.
+                                        {t('aiStrategy.telegramConnectModal.step3', 'This page will automatically update once the bot confirms your connection.')}
                                     </p>
                                 </div>
                             </div>
@@ -401,7 +412,7 @@ export default function TelegramConnectModal({
                                 id="tg-deep-link-btn"
                             >
                                 <TelegramIcon size={18} />
-                                Open in Telegram
+                                {t('aiStrategy.telegramConnectModal.openInTelegram', 'Open in Telegram')}
                                 <ExternalLinkIcon size={13} />
                             </a>
                         ) : null}
@@ -410,7 +421,7 @@ export default function TelegramConnectModal({
                         {otpCode ? (
                             <div className={styles.otpSection}>
                                 <p className={styles.otpLabel}>
-                                    Can&apos;t use the link? Send this code to the bot manually:
+                                    {t('aiStrategy.telegramConnectModal.cantUseLink', 'Can\'t use the link? Send this code to the bot manually:')}
                                 </p>
                                 <div className={styles.otpCodeRow}>
                                     <div className={styles.otpCode}>
@@ -429,7 +440,7 @@ export default function TelegramConnectModal({
                         {/* Polling indicator */}
                         <div className={styles.pollingRow}>
                             <span className={styles.pollingDot} />
-                            Waiting for Telegram confirmation…
+                            {t('aiStrategy.telegramConnectModal.waiting', 'Waiting for Telegram confirmation…')}
                         </div>
                     </>
                 )}
@@ -440,7 +451,7 @@ export default function TelegramConnectModal({
                         <div className={styles.modalDivider} />
                         <div className={styles.channelCtaStrip}>
                             <p className={styles.channelCtaText}>
-                                <strong>Join the public channel</strong> to see every signal broadcast in real-time.
+                                {renderBold(t('aiStrategy.telegramConnectModal.joinChannelText', '<b>Join the public channel</b> to see every signal broadcast in real-time.'))}
                             </p>
                             <a
                                 href={channelUrl}
@@ -449,7 +460,7 @@ export default function TelegramConnectModal({
                                 className={styles.channelCtaLink}
                             >
                                 <TelegramIcon size={12} />
-                                Join Channel
+                                {t('aiStrategy.telegramConnectModal.joinChannel', 'Join Channel')}
                             </a>
                         </div>
                     </>

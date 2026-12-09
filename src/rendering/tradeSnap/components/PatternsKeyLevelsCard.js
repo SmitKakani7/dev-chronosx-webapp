@@ -4,9 +4,11 @@ import { motion } from 'framer-motion';
 import styles from '../aiSnapDashboard.module.scss';
 import { CopyIcon, BellIcon, FlameIcon } from '@/icons/aiSnapIcons';
 import { toast } from '@/components/toast';
+import { useLanguage } from '@/context/LanguageContext';
 import { getTradeSnapText } from '../utils/tradeSnapTranslations';
 
 export default function PatternsKeyLevelsCard({ patternsDetected, activeLang = 'en' }) {
+    const { t } = useLanguage();
     const [copiedLevel, setCopiedLevel] = useState(null);
 
     const supportLevels = (patternsDetected?.support_levels && patternsDetected.support_levels.length > 0)
@@ -18,22 +20,24 @@ export default function PatternsKeyLevelsCard({ patternsDetected, activeLang = '
     const chartPatterns = (patternsDetected?.chart_patterns && patternsDetected.chart_patterns.length > 0)
         ? patternsDetected.chart_patterns
         : [
-            { name: "Bull Flag / Accumulation Breakout", confidence: 65 }
+            { name: t('tradeSnap.patternsKeyLevelsCard.defaultPattern', 'Bull Flag / Accumulation Breakout'), confidence: 65 }
         ];
 
     const handleCopy = (level, type, index) => {
         navigator.clipboard.writeText(level);
         const key = `${type}-${index}`;
         setCopiedLevel(key);
-        toast.success(`Copied ${type} level: ${level}`);
+        toast.success(type === 'Support'
+            ? t('tradeSnap.patternsKeyLevelsCard.copiedSupport', 'Copied Support level: {{level}}', { level })
+            : t('tradeSnap.patternsKeyLevelsCard.copiedResistance', 'Copied Resistance level: {{level}}', { level }));
         setTimeout(() => setCopiedLevel(null), 2000);
     };
 
     return (
         <div className={styles.patternsKeyLevelsCard}>
             <div className={styles.cardHeaderRow}>
-                <h3>{getTradeSnapText('Patterns & Key Levels Diagnosis', activeLang)}</h3>
-                <span className={styles.patternCountBadge}>{chartPatterns.length} {getTradeSnapText('Patterns Detected', activeLang)}</span>
+                <h3>{t('tradeSnap.patternsKeyLevelsCard.patternsKeyLevelsDiagnosis', 'Patterns & Key Levels Diagnosis')}</h3>
+                <span className={styles.patternCountBadge}>{t('tradeSnap.patternsKeyLevelsCard.patternsDetectedCount', '{{count}} Patterns Detected', { count: chartPatterns.length })}</span>
             </div>
 
             <div className={styles.patternsLevelsGrid}>
@@ -43,7 +47,7 @@ export default function PatternsKeyLevelsCard({ patternsDetected, activeLang = '
                     <div className={styles.levelGroup}>
                         <div className={styles.levelGroupHeader}>
                             <span className={styles.supportDot} />
-                            <span>{getTradeSnapText('SUPPORT LEVELS (S1, S2, S3)', activeLang)}</span>
+                            <span>{t('tradeSnap.patternsKeyLevelsCard.supportLevelsS1S2S3', 'SUPPORT LEVELS (S1, S2, S3)')}</span>
                         </div>
                         <div className={styles.pillsList}>
                             {supportLevels.map((lvl, i) => (
@@ -54,7 +58,7 @@ export default function PatternsKeyLevelsCard({ patternsDetected, activeLang = '
                                         type="button"
                                         className={styles.pillCopyBtn}
                                         onClick={() => handleCopy(lvl, 'Support', i)}
-                                        title="Copy Support Level"
+                                        title={t('tradeSnap.patternsKeyLevelsCard.copySupportLevel', 'Copy Support Level')}
                                     >
                                         <CopyIcon size={13} />
                                     </button>
@@ -67,7 +71,7 @@ export default function PatternsKeyLevelsCard({ patternsDetected, activeLang = '
                     <div className={styles.levelGroup}>
                         <div className={styles.levelGroupHeader}>
                             <span className={styles.resistanceDot} />
-                            <span>{getTradeSnapText('RESISTANCE LEVELS (R1, R2, R3)', activeLang)}</span>
+                            <span>{t('tradeSnap.patternsKeyLevelsCard.resistanceLevelsR1R2R3', 'RESISTANCE LEVELS (R1, R2, R3)')}</span>
                         </div>
                         <div className={styles.pillsList}>
                             {resistanceLevels.map((lvl, i) => (
@@ -78,7 +82,7 @@ export default function PatternsKeyLevelsCard({ patternsDetected, activeLang = '
                                         type="button"
                                         className={styles.pillCopyBtn}
                                         onClick={() => handleCopy(lvl, 'Resistance', i)}
-                                        title="Copy Resistance Level"
+                                        title={t('tradeSnap.patternsKeyLevelsCard.copyResistanceLevel', 'Copy Resistance Level')}
                                     >
                                         <CopyIcon size={13} />
                                     </button>
@@ -92,7 +96,7 @@ export default function PatternsKeyLevelsCard({ patternsDetected, activeLang = '
                 <div className={styles.patternsColumn}>
                     <div className={styles.levelGroupHeader}>
                         <FlameIcon size={15} className={styles.flameIcon} />
-                        <span>{getTradeSnapText('CHART PATTERN MATCHES', activeLang)}</span>
+                        <span>{t('tradeSnap.patternsKeyLevelsCard.chartPatternMatches', 'CHART PATTERN MATCHES')}</span>
                     </div>
 
                     <div className={styles.patternsList}>
@@ -102,7 +106,7 @@ export default function PatternsKeyLevelsCard({ patternsDetected, activeLang = '
                                 <div key={i} className={styles.patternItemCard}>
                                     <div className={styles.patternItemHeader}>
                                         <span className={styles.patternName}>{getTradeSnapText(pat.name, activeLang)}</span>
-                                        <strong className={styles.patternConfVal}>{conf}% {getTradeSnapText('Match', activeLang)}</strong>
+                                        <strong className={styles.patternConfVal}>{t('tradeSnap.patternsKeyLevelsCard.matchPercent', '{{conf}}% Match', { conf })}</strong>
                                     </div>
                                     <div className={styles.patternTrack}>
                                         <motion.div

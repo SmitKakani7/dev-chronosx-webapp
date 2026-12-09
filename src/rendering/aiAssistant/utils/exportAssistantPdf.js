@@ -1,4 +1,5 @@
 import { toast } from '@/components/toast';
+import { tr, formatTime } from '@/lib/i18n';
 import { renderRadarSvgHtml, renderCandlestickSvgHtml } from './pdfChartGenerators';
 import {
     renderRiskNoticePdf,
@@ -23,7 +24,7 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
     if (!msg) return;
 
     try {
-        toast('Generating institutional white-theme PDF report...');
+        toast(tr('aiAssistant.exportAssistantPdf.generating', 'Generating institutional white-theme PDF report...'));
 
         // Dynamically import html2pdf and logo helper
         const html2pdf = (await import('html2pdf.js')).default;
@@ -63,7 +64,7 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
 
         const cleanPair = String(pair).replace(/[^A-Za-z0-9]/g, '').toUpperCase() || 'XAUUSD';
         const dateStr = new Date().toISOString().split('T')[0];
-        const timeStr = new Date().toLocaleTimeString();
+        const timeStr = formatTime(new Date(), {});
 
         // Helper: format markdown inline
         function parseInline(text) {
@@ -223,7 +224,7 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
         const sections = msg.chart_sections;
 
         // Build main content
-        const reportType = isVisionAnalysis ? 'Technical Vision & Price Action Audit' : 'AI Copilot Market Advisory';
+        const reportType = isVisionAnalysis ? tr('aiAssistant.exportAssistantPdf.reportTypeVision', 'Technical Vision & Price Action Audit') : tr('aiAssistant.exportAssistantPdf.reportTypeAdvisory', 'AI Copilot Market Advisory');
         const contentText = msg.fullReport || msg.content || '';
         const riskNoticeHtml = renderRiskNoticePdf(msg.disclaimer_header, parseInline);
         const overviewStripHtml = renderOverviewStripPdf(msg.analysis_results, msg.market_assessment, msg.detected_pair || pair, msg.detected_timeframe);
@@ -244,8 +245,8 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
                 ${executiveSummaryHtml || ((sections.overall_summary || msg.textSummary) ? `
                 <div class="pdfBlock" style="background: #F0FDF4; border: 1.5px solid #10B981; border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                        <span style="font-size: 11px; font-weight: 800; color: #065F46; text-transform: uppercase; letter-spacing: 0.3px;">Executive Analysis Summary</span>
-                        <span style="background: #10B981; color: #FFFFFF; font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 3px;">VERIFIED</span>
+                        <span style="font-size: 11px; font-weight: 800; color: #065F46; text-transform: uppercase; letter-spacing: 0.3px;">${tr('aiAssistant.exportAssistantPdf.executiveAnalysisSummary', 'Executive Analysis Summary')}</span>
+                        <span style="background: #10B981; color: #FFFFFF; font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 3px;">${tr('aiAssistant.exportAssistantPdf.verified', 'VERIFIED')}</span>
                     </div>
                     <div style="font-size: 10.5px; color: #064E3B; line-height: 1.55;">${parseInline(sections.overall_summary || msg.textSummary)}</div>
                 </div>
@@ -253,26 +254,26 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
 
                 <!-- FLOWABLE SECTION CARDS (FLAT ROWS FOR ACCURATE PDF PAGINATION) -->
                 <div class="pdfVisionRow" style="display: flex; gap: 8px; width: 100%; margin-bottom: 6px; page-break-inside: avoid; break-inside: avoid;">
-                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard('Overall Trend', 'overall_trend', sections.overall_trend, parseInline)}</div>
-                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard('Market Structure', 'market_structure', sections.market_structure, parseInline)}</div>
+                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard(tr('aiAssistant.exportAssistantPdf.sectionOverallTrend', 'Overall Trend'), 'overall_trend', sections.overall_trend, parseInline)}</div>
+                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard(tr('aiAssistant.exportAssistantPdf.sectionMarketStructure', 'Market Structure'), 'market_structure', sections.market_structure, parseInline)}</div>
                 </div>
                 <div class="pdfVisionRow" style="display: flex; gap: 8px; width: 100%; margin-bottom: 6px; page-break-inside: avoid; break-inside: avoid;">
-                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard('Support & Resistance', 'support_and_resistance', sections.support_and_resistance, parseInline)}</div>
-                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard('Supply & Demand Zones', 'supply_and_demand_zones', sections.supply_and_demand_zones, parseInline)}</div>
+                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard(tr('aiAssistant.exportAssistantPdf.sectionSupportResistance', 'Support & Resistance'), 'support_and_resistance', sections.support_and_resistance, parseInline)}</div>
+                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard(tr('aiAssistant.exportAssistantPdf.sectionSupplyDemandZones', 'Supply & Demand Zones'), 'supply_and_demand_zones', sections.supply_and_demand_zones, parseInline)}</div>
                 </div>
                 <div class="pdfVisionRow" style="width: 100%; margin-bottom: 6px; page-break-inside: avoid; break-inside: avoid;">
-                    ${renderVisionSectionCard('Trader Actionable Zones (Trade Plan)', 'trader_actionable_zones', sections.trader_actionable_zones, parseInline)}
+                    ${renderVisionSectionCard(tr('aiAssistant.exportAssistantPdf.sectionTraderActionableZonesTradePlan', 'Trader Actionable Zones (Trade Plan)'), 'trader_actionable_zones', sections.trader_actionable_zones, parseInline)}
                 </div>
                 <div class="pdfVisionRow" style="display: flex; gap: 8px; width: 100%; margin-bottom: 6px; page-break-inside: avoid; break-inside: avoid;">
-                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard('Volatility & Price Behavior', 'volatility_and_price_behavior', sections.volatility_and_price_behavior, parseInline)}</div>
-                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard('Session Behavior', 'session_behavior', sections.session_behavior, parseInline)}</div>
+                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard(tr('aiAssistant.exportAssistantPdf.sectionVolatilityPriceBehavior', 'Volatility & Price Behavior'), 'volatility_and_price_behavior', sections.volatility_and_price_behavior, parseInline)}</div>
+                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard(tr('aiAssistant.exportAssistantPdf.sectionSessionBehavior', 'Session Behavior'), 'session_behavior', sections.session_behavior, parseInline)}</div>
                 </div>
                 <div class="pdfVisionRow" style="display: flex; gap: 8px; width: 100%; margin-bottom: 6px; page-break-inside: avoid; break-inside: avoid;">
-                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard('Market Mood & Sentiment', 'market_mood', sections.market_mood, parseInline)}</div>
-                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard('Candlestick Behavior', 'candlestick_behavior', sections.candlestick_behavior, parseInline)}</div>
+                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard(tr('aiAssistant.exportAssistantPdf.sectionMarketMoodSentiment', 'Market Mood & Sentiment'), 'market_mood', sections.market_mood, parseInline)}</div>
+                    <div style="flex: 1 1 0; min-width: 0; width: calc(50% - 4px); box-sizing: border-box;">${renderVisionSectionCard(tr('aiAssistant.exportAssistantPdf.sectionCandlestickBehavior', 'Candlestick Behavior'), 'candlestick_behavior', sections.candlestick_behavior, parseInline)}</div>
                 </div>
                 <div class="pdfVisionRow" style="width: 100%; margin-bottom: 6px; page-break-inside: avoid; break-inside: avoid;">
-                    ${renderVisionSectionCard('Chart Patterns & Structural Formations', 'chart_patterns', sections.chart_patterns, parseInline)}
+                    ${renderVisionSectionCard(tr('aiAssistant.exportAssistantPdf.sectionChartPatternsStructuralFormations', 'Chart Patterns & Structural Formations'), 'chart_patterns', sections.chart_patterns, parseInline)}
                 </div>
                 ${tradeDecisionHtml}
                 ${liveIndicatorsHtml}
@@ -349,14 +350,14 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
                     </div>
                     <div style="font-size: 15px; font-weight: 900; color: #0F172A; margin: 0; letter-spacing: -0.3px;">${reportType}</div>
                     <div style="font-size: 9.5px; color: #64748B; margin-top: 2px;">
-                        Instrument: <strong style="color: #0F172A;">${pair}</strong> • Audit Date: <strong style="color: #0F172A;">${dateStr} ${timeStr}</strong>
+                        ${tr('aiAssistant.exportAssistantPdf.instrument', 'Instrument:')} <strong style="color: #0F172A;">${pair}</strong> • ${tr('aiAssistant.exportAssistantPdf.auditDate', 'Audit Date:')} <strong style="color: #0F172A;">${dateStr} ${timeStr}</strong>
                     </div>
                 </div>
                 <div style="text-align: right;">
                     <div style="background: #F0FDF4; border: 1px solid #10B981; color: #047857; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block;">
-                        INSTITUTIONAL GRADE
+                        ${tr('aiAssistant.exportAssistantPdf.institutionalGrade', 'INSTITUTIONAL GRADE')}
                     </div>
-                    <div style="font-size: 8px; color: #94A3B8; margin-top: 3px; font-weight: 600;">CONFIDENTIAL AUDIT</div>
+                    <div style="font-size: 8px; color: #94A3B8; margin-top: 3px; font-weight: 600;">${tr('aiAssistant.exportAssistantPdf.confidentialAudit', 'CONFIDENTIAL AUDIT')}</div>
                 </div>
             </div>
 
@@ -365,8 +366,8 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
 
             <!-- FOOTER -->
             <div class="pdfBlock" style="border-top: 1px solid #E2E8F0; padding-top: 8px; margin-top: 10px; display: flex; justify-content: space-between; font-size: 8px; color: #94A3B8; page-break-inside: avoid; break-inside: avoid; width: 100%;">
-                <span>ChronosX Quantitative AI Engine • Execution Reference Only</span>
-                <span>Institutional Audit • Continuous Stream</span>
+                <span>${tr('aiAssistant.exportAssistantPdf.footerEngine', 'ChronosX Quantitative AI Engine • Execution Reference Only')}</span>
+                <span>${tr('aiAssistant.exportAssistantPdf.footerAudit', 'Institutional Audit • Continuous Stream')}</span>
             </div>
         `;
 
@@ -391,9 +392,9 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
         };
 
         await html2pdf().set(opt).from(exportContainer).save();
-        toast.success('AI Assistant PDF report downloaded successfully!');
+        toast.success(tr('aiAssistant.exportAssistantPdf.downloaded', 'AI Assistant PDF report downloaded successfully!'));
     } catch (err) {
         console.error('Failed to export AI assistant PDF:', err);
-        toast.error('Failed to generate PDF report. Please try again.');
+        toast.error(tr('aiAssistant.exportAssistantPdf.failed', 'Failed to generate PDF report. Please try again.'));
     }
 }

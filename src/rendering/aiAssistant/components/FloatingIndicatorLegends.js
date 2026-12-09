@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { EyeIcon, EyeOffIcon, GearIcon, TrashIcon } from '@/icons/chartControlIcons';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from '../aiAssistant.module.scss';
 
 export default function FloatingIndicatorLegends({
@@ -15,6 +16,7 @@ export default function FloatingIndicatorLegends({
     toggleIndicatorVisibility,
     removeIndicator
 }) {
+    const { t } = useLanguage();
     if (movingAverages.length === 0 && !activeIndicators.bollinger && !activeIndicators.pivot) {
         return null;
     }
@@ -32,7 +34,7 @@ export default function FloatingIndicatorLegends({
                         type="button"
                         className={`${styles.indicatorActionBtn} ${!ma.visible ? styles.dimmed : ''}`}
                         onClick={() => toggleMAVisibility(ma.id)}
-                        title={ma.visible ? "Hide" : "Show"}
+                        title={ma.visible ? t('aiAssistant.floatingIndicatorLegends.hide', 'Hide') : t('aiAssistant.floatingIndicatorLegends.show', 'Show')}
                     >
                         {ma.visible ? <EyeIcon /> : <EyeOffIcon />}
                     </button>
@@ -40,7 +42,7 @@ export default function FloatingIndicatorLegends({
                         type="button"
                         className={styles.indicatorActionBtn}
                         onClick={() => openIndicatorSettings(ma.id)}
-                        title="Settings"
+                        title={t('aiAssistant.floatingIndicatorLegends.settings', 'Settings')}
                     >
                         <GearIcon />
                     </button>
@@ -48,7 +50,7 @@ export default function FloatingIndicatorLegends({
                         type="button"
                         className={`${styles.indicatorActionBtn} ${styles.trashBtn}`}
                         onClick={() => removeMovingAverage(ma.id)}
-                        title="Remove"
+                        title={t('aiAssistant.floatingIndicatorLegends.remove', 'Remove')}
                     >
                         <TrashIcon />
                     </button>
@@ -63,7 +65,7 @@ export default function FloatingIndicatorLegends({
                         type="button"
                         className={`${styles.indicatorActionBtn} ${!indicatorVisibility.bollinger ? styles.dimmed : ''}`}
                         onClick={() => toggleIndicatorVisibility('bollinger')}
-                        title={indicatorVisibility.bollinger ? "Hide" : "Show"}
+                        title={indicatorVisibility.bollinger ? t('aiAssistant.floatingIndicatorLegends.hide', 'Hide') : t('aiAssistant.floatingIndicatorLegends.show', 'Show')}
                     >
                         {indicatorVisibility.bollinger ? <EyeIcon /> : <EyeOffIcon />}
                     </button>
@@ -71,7 +73,7 @@ export default function FloatingIndicatorLegends({
                         type="button"
                         className={styles.indicatorActionBtn}
                         onClick={() => openIndicatorSettings('bollinger')}
-                        title="Settings"
+                        title={t('aiAssistant.floatingIndicatorLegends.settings', 'Settings')}
                     >
                         <GearIcon />
                     </button>
@@ -79,7 +81,7 @@ export default function FloatingIndicatorLegends({
                         type="button"
                         className={`${styles.indicatorActionBtn} ${styles.trashBtn}`}
                         onClick={() => removeIndicator('bollinger')}
-                        title="Remove"
+                        title={t('aiAssistant.floatingIndicatorLegends.remove', 'Remove')}
                     >
                         <TrashIcon />
                     </button>
@@ -94,7 +96,7 @@ export default function FloatingIndicatorLegends({
                         type="button"
                         className={`${styles.indicatorActionBtn} ${!indicatorVisibility.pivot ? styles.dimmed : ''}`}
                         onClick={() => toggleIndicatorVisibility('pivot')}
-                        title={indicatorVisibility.pivot ? "Hide" : "Show"}
+                        title={indicatorVisibility.pivot ? t('aiAssistant.floatingIndicatorLegends.hide', 'Hide') : t('aiAssistant.floatingIndicatorLegends.show', 'Show')}
                     >
                         {indicatorVisibility.pivot ? <EyeIcon /> : <EyeOffIcon />}
                     </button>
@@ -102,7 +104,7 @@ export default function FloatingIndicatorLegends({
                         type="button"
                         className={styles.indicatorActionBtn}
                         onClick={() => openIndicatorSettings('pivot')}
-                        title="Settings"
+                        title={t('aiAssistant.floatingIndicatorLegends.settings', 'Settings')}
                     >
                         <GearIcon />
                     </button>
@@ -110,7 +112,7 @@ export default function FloatingIndicatorLegends({
                         type="button"
                         className={`${styles.indicatorActionBtn} ${styles.trashBtn}`}
                         onClick={() => removeIndicator('pivot')}
-                        title="Remove"
+                        title={t('aiAssistant.floatingIndicatorLegends.remove', 'Remove')}
                     >
                         <TrashIcon />
                     </button>

@@ -2,6 +2,8 @@
 
 import React, { useState, useMemo } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
+import { formatNumber } from '@/lib/i18n';
 
 const formatPrice = (val) => {
     if (val === undefined || val === null || isNaN(Number(val))) return '—';
@@ -18,7 +20,7 @@ const formatPnL = (val) => {
 
 const formatBalance = (val) => {
     if (val === undefined || val === null || isNaN(Number(val))) return '$10,000.00';
-    return `$${Number(val).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    return `$${formatNumber(Number(val), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 };
 
 export default function TradesTable({
@@ -27,6 +29,13 @@ export default function TradesTable({
     wins = 0,
     losses = 0
 }) {
+    const { t: tx } = useLanguage();
+    const triggerLabel = (trig) => {
+        if (trig === 'TARGET') return tx('strategyStudio.tradesTable.trigTarget', 'TARGET');
+        if (trig === 'STOPLOSS') return tx('strategyStudio.tradesTable.trigStoploss', 'STOPLOSS');
+        if (trig === 'TRAILING') return tx('strategyStudio.tradesTable.trigTrailing', 'TRAILING');
+        return trig;
+    };
     const [filter, setFilter] = useState('all');
     const [visibleCount, setVisibleCount] = useState(100);
 
@@ -63,28 +72,28 @@ export default function TradesTable({
     return (
         <div className={styles.tableCard}>
             <div className={styles.tableHeader}>
-                <h3>Detailed Trades Execution Log ({displayTotal})</h3>
+                <h3>{tx('strategyStudio.tradesTable.title', 'Detailed Trades Execution Log ({{n}})', { n: displayTotal })}</h3>
                 <div className={styles.filterPills}>
                     <button
                         type="button"
                         className={`${styles.filterBtn} ${filter === 'all' ? styles.active : ''}`}
                         onClick={() => setFilter('all')}
                     >
-                        All Trades ({displayTotal})
+                        {tx('strategyStudio.tradesTable.allTrades', 'All Trades ({{n}})', { n: displayTotal })}
                     </button>
                     <button
                         type="button"
                         className={`${styles.filterBtn} ${filter === 'win' ? styles.active : ''}`}
                         onClick={() => setFilter('win')}
                     >
-                        Wins ({displayWins})
+                        {tx('strategyStudio.tradesTable.wins', 'Wins ({{n}})', { n: displayWins })}
                     </button>
                     <button
                         type="button"
                         className={`${styles.filterBtn} ${filter === 'loss' ? styles.active : ''}`}
                         onClick={() => setFilter('loss')}
                     >
-                        Losses ({displayLosses})
+                        {tx('strategyStudio.tradesTable.losses', 'Losses ({{n}})', { n: displayLosses })}
                     </button>
                 </div>
             </div>
@@ -94,14 +103,14 @@ export default function TradesTable({
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Entry Date</th>
-                            <th>Entry Price</th>
-                            <th>Exit Date</th>
-                            <th>Exit Price</th>
-                            <th>Side</th>
-                            <th>Trigger</th>
-                            <th>Trade P&L</th>
-                            <th>Balance</th>
+                            <th>{tx('strategyStudio.tradesTable.entryDate', 'Entry Date')}</th>
+                            <th>{tx('strategyStudio.tradesTable.entryPrice', 'Entry Price')}</th>
+                            <th>{tx('strategyStudio.tradesTable.exitDate', 'Exit Date')}</th>
+                            <th>{tx('strategyStudio.tradesTable.exitPrice', 'Exit Price')}</th>
+                            <th>{tx('strategyStudio.tradesTable.side', 'Side')}</th>
+                            <th>{tx('strategyStudio.tradesTable.trigger', 'Trigger')}</th>
+                            <th>{tx('strategyStudio.tradesTable.tradePnl', 'Trade P&L')}</th>
+                            <th>{tx('strategyStudio.tradesTable.balance', 'Balance')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -111,10 +120,10 @@ export default function TradesTable({
                                     <div className={styles.emptyTradesContent}>
                                         {displayTotal > 0 ? (
                                             <span>
-                                                Backend Engine Execution: <strong>{displayTotal}</strong> aggregate trades computed ({displayWins} wins / {displayLosses} losses).
+                                                {tx('strategyStudio.tradesTable.backendExecution', 'Backend Engine Execution:')} <strong>{displayTotal}</strong> {tx('strategyStudio.tradesTable.aggregateComputed', 'aggregate trades computed ({{w}} wins / {{l}} losses).', { w: displayWins, l: displayLosses })}
                                             </span>
                                         ) : (
-                                            <span>No trade signals generated for this backtest dataset.</span>
+                                            <span>{tx('strategyStudio.tradesTable.noSignals', 'No trade signals generated for this backtest dataset.')}</span>
                                         )}
                                     </div>
                                 </td>
@@ -141,12 +150,12 @@ export default function TradesTable({
                                         <td>{formatPrice(t?.exitPrice)}</td>
                                         <td>
                                             <span className={isBuy ? styles.badgeBuy : styles.badgeSell}>
-                                                {side}
+                                                {isBuy ? tx('strategyStudio.tradesTable.buy', 'BUY') : side === 'SELL' ? tx('strategyStudio.tradesTable.sell', 'SELL') : side}
                                             </span>
                                         </td>
                                         <td>
                                             <span className={`${styles.badgeTrigger} ${triggerClass}`}>
-                                                {trigger}
+                                                {triggerLabel(trigger)}
                                             </span>
                                         </td>
                                         <td className={isWin ? styles.pnlWin : styles.pnlLoss}>
@@ -169,7 +178,7 @@ export default function TradesTable({
                         className={styles.filterBtn}
                         onClick={() => setVisibleCount(prev => prev + 100)}
                     >
-                        Load More Trades ({visibleCount} of {filteredTrades.length})
+                        {tx('strategyStudio.tradesTable.loadMore', 'Load More Trades ({{shown}} of {{total}})', { shown: visibleCount, total: filteredTrades.length })}
                     </button>
                 </div>
             )}

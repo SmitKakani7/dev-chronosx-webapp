@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Phone } from './AffiliateIcons';
+import { formatDate, formatTime } from '@/lib/i18n';
 
 /**
  * Recursive Referee Row Component
@@ -66,7 +67,7 @@ export function RefereeRow({
                         </div>
                     ) : (
                         <div className={styles.treeCell}>
-                            <span className={styles.treeBranchConnector} title={`Level ${depth} Referral`}>
+                            <span className={styles.treeBranchConnector} title={t('affiliate.refereeRow.levelReferral', 'Level {{depth}} Referral', { depth })}>
                                 <svg width="14" height="20" viewBox="0 0 16 24" fill="none">
                                     <path
                                         d={isLast ? 'M 3 0 L 3 12 Q 3 15 7 15 L 14 15' : 'M 3 0 L 3 24 M 3 12 Q 3 15 7 15 L 14 15'}
@@ -108,9 +109,9 @@ export function RefereeRow({
                 <td className={styles.dateCol}>
                     {joinedDate ? (
                         <>
-                            {joinedDate.toLocaleDateString()}
+                            {formatDate(joinedDate)}
                             <span className={styles.timeSub}>
-                                {joinedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                {formatTime(joinedDate, { hour: '2-digit', minute: '2-digit' })}
                             </span>
                         </>
                     ) : (
@@ -121,11 +122,11 @@ export function RefereeRow({
                     {referee.purchased_plan ? (
                         <div style={{ display: 'inline-flex', flexDirection: 'column', gap: '3px' }}>
                             <span className={planBadgeClass}>
-                                {referee.plan_name || 'Plan'} {referee.plan_status ? `• ${referee.plan_status}` : ''}
+                                {referee.plan_name || t('affiliate.refereeRow.plan', 'Plan')} {referee.plan_status ? `• ${referee.plan_status}` : ''}
                             </span>
                             {referee.plan_purchased_at && (
                                 <span className={styles.timeSub} style={{ fontSize: '11px', margin: 0 }}>
-                                    {new Date(referee.plan_purchased_at).toLocaleDateString()}
+                                    {formatDate(new Date(referee.plan_purchased_at))}
                                 </span>
                             )}
                         </div>
@@ -140,7 +141,7 @@ export function RefereeRow({
                         <span
                             className={`${styles.referralCountBadge} ${!hasSub ? styles.countZero : ''}`}
                             style={hasSub ? { cursor: 'pointer', background: 'rgba(24, 201, 139, 0.2)', borderColor: '#18C98B' } : undefined}
-                            title={hasSub ? (isExpanded ? 'Collapse sub-referrals' : 'View sub-referrals') : undefined}
+                            title={hasSub ? (isExpanded ? t('affiliate.refereeRow.collapseSub', 'Collapse sub-referrals') : t('affiliate.refereeRow.viewSub', 'View sub-referrals')) : undefined}
                         >
                             {refCount}
                         </span>
@@ -152,7 +153,7 @@ export function RefereeRow({
                                     toggleExpand(userId);
                                 }}
                                 className={styles.nestedChevronBtn}
-                                title={isExpanded ? 'Collapse sub-referrals' : 'View sub-referrals'}
+                                title={isExpanded ? t('affiliate.refereeRow.collapseSub', 'Collapse sub-referrals') : t('affiliate.refereeRow.viewSub', 'View sub-referrals')}
                             >
                                 <svg
                                     width="14"
@@ -192,7 +193,7 @@ export function RefereeRow({
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                         <polyline points="9 18 15 12 9 6" />
                                     </svg>
-                                    <span>{fullName}&apos;s Direct Referrals ({refCount})</span>
+                                    <span>{t('affiliate.refereeRow.directReferrals', '{{name}}\'s Direct Referrals ({{count}})', { name: fullName, count: refCount })}</span>
                                 </span>
                             </div>
 

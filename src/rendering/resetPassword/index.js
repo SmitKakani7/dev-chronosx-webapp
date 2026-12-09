@@ -10,6 +10,7 @@ import { validateResetPassword } from '@/lib/validation';
 import { toast } from '@/components/toast';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
+import { localizeServerText } from '@/lib/i18n';
 
 const DarkLogo = '/assets/logo/logo.png';
 const LightLogo = '/assets/logo/darklogo.png';
@@ -63,7 +64,7 @@ const ResetPassword = () => {
         if (loading) return;
 
         if (!token) {
-            toast.error('Reset token is missing or invalid.');
+            toast.error(t('auth.resetPassword.tokenMissing', 'Reset token is missing or invalid.'));
             return;
         }
 
@@ -78,7 +79,7 @@ const ResetPassword = () => {
             await authApi.resetPassword(token, form.new_password);
             setDone(true);
         } catch (err) {
-            toast.error(typeof err.message === 'string' ? err.message : 'Something went wrong. Please try again.');
+            if (typeof err.message === 'string') { localizeServerText(err.message).then((m) => toast.error(m)); } else { toast.error(t('auth.resetPassword.genericError', 'Something went wrong. Please try again.')); }
         } finally {
             setLoading(false);
         }
@@ -95,8 +96,8 @@ const ResetPassword = () => {
                 <div className={styles.authCard}>
                     {/* Redesigned Logo */}
                     <div className={styles.logoWrapper}>
-                        <Link href="/" className={styles.logoLink} title="ChronosX Home">
-                            <img src={Logo} alt="ChronosX Logo" className={styles.logoImg} />
+                        <Link href="/" className={styles.logoLink} title={t('auth.resetPassword.homeTitle', 'ChronosX Home')}>
+                            <img src={Logo} alt={t('auth.resetPassword.logoAlt', 'ChronosX Logo')} className={styles.logoImg} />
                         </Link>
                     </div>
 

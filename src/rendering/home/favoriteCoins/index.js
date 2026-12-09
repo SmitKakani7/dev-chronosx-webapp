@@ -17,6 +17,7 @@ const ArrowRightIcon = () => (
 
 // TradingView Symbol Logo Component with Fallback
 function TradingViewLogo({ logoUrl, name, color, fallbackChar }) {
+  const { t } = useLanguage();
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -24,7 +25,7 @@ function TradingViewLogo({ logoUrl, name, color, fallbackChar }) {
       {!imgError && logoUrl ? (
         <img
           src={logoUrl}
-          alt={`${name} TradingView Symbol`}
+          alt={t('homeSections.favoriteCoins.symbolAlt', '{{name}} TradingView Symbol', { name })}
           className={styles.logoImg}
           onError={() => setImgError(true)}
         />
@@ -272,7 +273,7 @@ export default function FavoriteCoins() {
   });
 
   return (
-    <section className={styles.favoriteCoinsSection} aria-label="TradingView Verified Asset Markets">
+    <section className={styles.favoriteCoinsSection} aria-label={t('homeSections.favoriteCoins.ariaLabel', 'TradingView Verified Asset Markets')}>
       <div className="container">
         {/* Section Header */}
         <SectionHeader

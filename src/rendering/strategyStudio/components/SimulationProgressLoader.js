@@ -2,30 +2,31 @@
 
 import React, { useState, useEffect } from 'react';
 import styles from '../styles/simulationProgressLoader.module.scss';
-
-const SIMULATION_STEPS = [
-    {
-        id: 1,
-        title: 'Market Dataset & Historical Feed',
-        desc: 'Streaming high-precision OHLC candles & tick price history'
-    },
-    {
-        id: 2,
-        title: 'Indicator Signals & Rule Engine',
-        desc: 'Evaluating technical indicators, breakout conditions & rules'
-    },
-    {
-        id: 3,
-        title: 'Execution Simulation & Metrics',
-        desc: 'Simulating position round-trips, win-rate & equity curve'
-    }
-];
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function SimulationProgressLoader({
     symbol = 'XAUUSD',
     interval = '15min',
     isCompleting = false
 }) {
+    const { t } = useLanguage();
+    const SIMULATION_STEPS = [
+        {
+            id: 1,
+            title: t('strategyStudio.simulationProgressLoader.step1Title', 'Market Dataset & Historical Feed'),
+            desc: t('strategyStudio.simulationProgressLoader.step1Desc', 'Streaming high-precision OHLC candles & tick price history')
+        },
+        {
+            id: 2,
+            title: t('strategyStudio.simulationProgressLoader.step2Title', 'Indicator Signals & Rule Engine'),
+            desc: t('strategyStudio.simulationProgressLoader.step2Desc', 'Evaluating technical indicators, breakout conditions & rules')
+        },
+        {
+            id: 3,
+            title: t('strategyStudio.simulationProgressLoader.step3Title', 'Execution Simulation & Metrics'),
+            desc: t('strategyStudio.simulationProgressLoader.step3Desc', 'Simulating position round-trips, win-rate & equity curve')
+        }
+    ];
     const [currentStepIndex, setCurrentStepIndex] = useState(0); // 0, 1, 2, 3 (3 = all complete)
     const [progress, setProgress] = useState(18);
 
@@ -69,16 +70,16 @@ export default function SimulationProgressLoader({
             <div className={styles.stepperHeader}>
                 <div className={styles.stepperBadge}>
                     <span className={styles.stepperLiveDot} />
-                    <span>{isCompleting ? 'VERIFICATION COMPLETE' : 'SIMULATION ENGINE'}</span>
+                    <span>{isCompleting ? t('strategyStudio.simulationProgressLoader.verificationComplete', 'VERIFICATION COMPLETE') : t('strategyStudio.simulationProgressLoader.simulationEngine', 'SIMULATION ENGINE')}</span>
                 </div>
                 <h3 className={styles.stepperMainTitle}>
-                    {isCompleting ? 'Backtest Simulation Verified' : 'Executing Strategy Backtest'}
+                    {isCompleting ? t('strategyStudio.simulationProgressLoader.backtestVerified', 'Backtest Simulation Verified') : t('strategyStudio.simulationProgressLoader.executingBacktest', 'Executing Strategy Backtest')}
                 </h3>
                 <p className={styles.stepperSubTitle}>
                     {isCompleting ? (
-                        <>Simulation verified • Rendering performance analytics for <strong>{symbol}</strong></>
+                        <>{t('strategyStudio.simulationProgressLoader.verifiedRendering', 'Simulation verified • Rendering performance analytics for')} <strong>{symbol}</strong></>
                     ) : (
-                        <>Running multi-period quantitative simulation on <strong>{symbol}</strong> ({interval})</>
+                        <>{t('strategyStudio.simulationProgressLoader.runningSimulation', 'Running multi-period quantitative simulation on')} <strong>{symbol}</strong> ({interval})</>
                     )}
                 </p>
             </div>
@@ -116,7 +117,7 @@ export default function SimulationProgressLoader({
                                     <div className={styles.stepTitleRow}>
                                         <h4 className={styles.stepItemTitle}>{step.title}</h4>
                                         <span className={styles.stepNumberPrefix}>
-                                            {isCompleted ? '✓ VERIFIED' : `STEP 0${step.id}`}
+                                            {isCompleted ? t('strategyStudio.simulationProgressLoader.verified', '✓ VERIFIED') : t('strategyStudio.simulationProgressLoader.stepN', 'STEP {{n}}', { n: `0${step.id}` })}
                                         </span>
                                     </div>
                                     <p className={styles.stepItemDesc}>{step.desc}</p>
@@ -144,13 +145,13 @@ export default function SimulationProgressLoader({
                 <div className={styles.stepperProgressMeta}>
                     <span className={styles.metaLeft}>
                         {isCompleting ? (
-                            <>Status: <strong>Verified (100%)</strong></>
+                            <>{t('strategyStudio.simulationProgressLoader.status', 'Status:')} <strong>{t('strategyStudio.simulationProgressLoader.verified100', 'Verified (100%)')}</strong></>
                         ) : (
-                            <>Step <strong>{Math.min(3, currentStepIndex + 1)} of 3</strong> ({progress}%)</>
+                            <>{t('strategyStudio.simulationProgressLoader.stepWord', 'Step')} <strong>{t('strategyStudio.simulationProgressLoader.nOf3', '{{n}} of 3', { n: Math.min(3, currentStepIndex + 1) })}</strong> ({progress}%)</>
                         )}
                     </span>
                     <span className={styles.metaRight}>
-                        Market: <strong>{symbol}</strong> • TF: <strong>{interval}</strong>
+                        {t('strategyStudio.simulationProgressLoader.market', 'Market:')} <strong>{symbol}</strong> • {t('strategyStudio.simulationProgressLoader.tf', 'TF:')} <strong>{interval}</strong>
                     </span>
                 </div>
             </div>

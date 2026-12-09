@@ -150,11 +150,11 @@ export default function ChatInputBar({
             return (!rawWait || rawWait === 'aiAssistant.waitingResponse') ? 'Please wait for response to complete...' : rawWait;
         }
         if (activeAnalysisMode === 'deep') {
-            const raw = t('aiAssistant.deepPlaceholder', `Ask for deep technical structure, key levels, trade setup for ${selectedPair || 'market'}...`);
+            const raw = t('aiAssistant.deepPlaceholder', 'Ask for deep technical structure, key levels, trade setup for {{pair}}...', { pair: selectedPair || t('aiAssistant.chatInputBar.market', 'market') });
             if (!raw || raw === 'aiAssistant.deepPlaceholder') {
-                return `Ask for deep technical structure, key levels, trade setup for ${selectedPair || 'market'}...`;
+                return t('aiAssistant.deepPlaceholder', 'Ask for deep technical structure, key levels, trade setup for {{pair}}...', { pair: selectedPair || t('aiAssistant.chatInputBar.market', 'market') });
             }
-            return raw.replace('{pair}', selectedPair || 'market');
+            return raw.replace('{pair}', selectedPair || t('aiAssistant.chatInputBar.market', 'market'));
         }
         if (activeAnalysisMode === 'news') {
             const raw = t('aiAssistant.newsPlaceholder', 'Ask about economic events, catalysts, news sentiment...');

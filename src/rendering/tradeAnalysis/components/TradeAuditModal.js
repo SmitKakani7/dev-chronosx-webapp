@@ -27,7 +27,7 @@ export default function TradeAuditModal({
     setSingleTradeActiveTab,
     onClose
 }) {
-    const { language = 'en' } = useLanguage();
+    const { t, language = 'en' } = useLanguage();
     const [translatedReport, setTranslatedReport] = useState('');
     const [isTranslatingReport, setIsTranslatingReport] = useState(false);
     if (!singleTradeModalData) return null;
@@ -46,7 +46,7 @@ export default function TradeAuditModal({
         ? scores.overall_score
         : (res.score !== undefined ? (res.score > 10 ? res.score / 10 : res.score) : (Number(tDetails.pnl) >= 0 ? 8.5 : 4.5));
     const scoreOutOf10 = Number(rawScore).toFixed(1);
-    const ratingLabel = scores.rating_label || res.quality || res.quality_rating || (Number(tDetails.pnl) >= 0 ? 'High Quality Momentum Entry' : 'Early Noise / Breakout Risk');
+    const ratingLabel = scores.rating_label || res.quality || res.quality_rating || (Number(tDetails.pnl) >= 0 ? t('tradeAnalysis.tradeAuditModal.highQualityEntry', 'High Quality Momentum Entry') : t('tradeAnalysis.tradeAuditModal.earlyNoiseRisk', 'Early Noise / Breakout Risk'));
     const tradePnl = tDetails.pnl !== undefined ? Number(tDetails.pnl) : Number(singleTradeModalData.trade.pnl || 0);
 
     useEffect(() => {
@@ -89,8 +89,8 @@ export default function TradeAuditModal({
                             <SparklesIcon />
                         </div>
                         <div>
-                            <h3>Trade AI Analysis</h3>
-                            <span className={styles.modalSub}>Deep neural trade audit & execution evaluation</span>
+                            <h3>{t('tradeAnalysis.tradeAuditModal.title', 'Trade AI Analysis')}</h3>
+                            <span className={styles.modalSub}>{t('tradeAnalysis.tradeAuditModal.subtitle', 'Deep neural trade audit & execution evaluation')}</span>
                         </div>
                     </div>
                     <button type="button" className={styles.closeBtn} onClick={onClose}>
@@ -102,29 +102,29 @@ export default function TradeAuditModal({
                     {/* Top Trade Badge Row */}
                     <div className={styles.tradeDetailsBanner}>
                         <div className={styles.detailItem}>
-                            <span className={styles.detailLabel}>Symbol</span>
+                            <span className={styles.detailLabel}>{t('tradeAnalysis.tradeAuditModal.symbol', 'Symbol')}</span>
                             <span className={styles.detailValueBold}>{tDetails.symbol || singleTradeModalData.trade.symbol}</span>
                         </div>
                         <div className={styles.detailItem}>
-                            <span className={styles.detailLabel}>Side</span>
+                            <span className={styles.detailLabel}>{t('tradeAnalysis.tradeAuditModal.side', 'Side')}</span>
                             <span className={(tDetails.side || singleTradeModalData.trade.side || '').toUpperCase() === 'BUY' ? styles.greenPill : styles.redPill}>
                                 {tDetails.side || singleTradeModalData.trade.side || 'BUY'}
                             </span>
                         </div>
                         <div className={styles.detailItem}>
-                            <span className={styles.detailLabel}>Volume</span>
-                            <span className={styles.detailValue}>{tDetails.quantity ?? singleTradeModalData.trade.quantity ?? '0.10'} Lots</span>
+                            <span className={styles.detailLabel}>{t('tradeAnalysis.tradeAuditModal.volume', 'Volume')}</span>
+                            <span className={styles.detailValue}>{tDetails.quantity ?? singleTradeModalData.trade.quantity ?? '0.10'} {t('tradeAnalysis.tradeAuditModal.lots', 'Lots')}</span>
                         </div>
                         <div className={styles.detailItem}>
-                            <span className={styles.detailLabel}>Entry Price</span>
+                            <span className={styles.detailLabel}>{t('tradeAnalysis.tradeAuditModal.entryPrice', 'Entry Price')}</span>
                             <span className={styles.detailValue}>{tDetails.entry_price || singleTradeModalData.trade.entry_price || '—'}</span>
                         </div>
                         <div className={styles.detailItem}>
-                            <span className={styles.detailLabel}>Exit Price</span>
+                            <span className={styles.detailLabel}>{t('tradeAnalysis.tradeAuditModal.exitPrice', 'Exit Price')}</span>
                             <span className={styles.detailValue}>{tDetails.exit_price || singleTradeModalData.trade.exit_price || '—'}</span>
                         </div>
                         <div className={styles.detailItem}>
-                            <span className={styles.detailLabel}>Net PnL</span>
+                            <span className={styles.detailLabel}>{t('tradeAnalysis.tradeAuditModal.netPnl', 'Net PnL')}</span>
                             <span className={tradePnl >= 0 ? styles.detailValueGreen : styles.detailValueRed}>
                                 {formatCurrency(tradePnl)}
                             </span>
@@ -139,7 +139,7 @@ export default function TradeAuditModal({
                             onClick={() => setSingleTradeActiveTab('summary')}
                         >
                             <SparklesIcon />
-                            <span>Executive Diagnostics</span>
+                            <span>{t('tradeAnalysis.tradeAuditModal.executiveDiagnostics', 'Executive Diagnostics')}</span>
                         </button>
                         <button
                             type="button"
@@ -147,7 +147,7 @@ export default function TradeAuditModal({
                             onClick={() => setSingleTradeActiveTab('deepdive')}
                         >
                             <FileIcon />
-                            <span>Full Narrative Report</span>
+                            <span>{t('tradeAnalysis.tradeAuditModal.fullNarrativeReport', 'Full Narrative Report')}</span>
                         </button>
                     </div>
 
@@ -162,9 +162,9 @@ export default function TradeAuditModal({
                                 <div className={styles.scoreText}>
                                     <div className={styles.scoreTitleRow}>
                                         <h4>{ratingLabel}</h4>
-                                        <span className={styles.auditApiBadge}>API VERIFIED</span>
+                                        <span className={styles.auditApiBadge}>{t('tradeAnalysis.tradeAuditModal.apiVerified', 'API VERIFIED')}</span>
                                     </div>
-                                    <p>{res.assessment || evaluation.trade_setup || res.message || 'Deep algorithmic trade evaluation completed.'}</p>
+                                    <p>{res.assessment || evaluation.trade_setup || res.message || t('tradeAnalysis.tradeAuditModal.evalCompleted', 'Deep algorithmic trade evaluation completed.')}</p>
                                 </div>
                             </div>
 
@@ -173,7 +173,7 @@ export default function TradeAuditModal({
                                 <div className={styles.subScoresMatrixGrid}>
                                     {scores.entry_score !== undefined && (
                                         <div className={styles.subScoreCard}>
-                                            <span className={styles.subScoreLabel}>Entry Score</span>
+                                            <span className={styles.subScoreLabel}>{t('tradeAnalysis.tradeAuditModal.entryScore', 'Entry Score')}</span>
                                             <div className={styles.subScoreValueBox}>
                                                 <span className={Number(scores.entry_score) >= 7 ? styles.scoreGreen : (Number(scores.entry_score) >= 4 ? styles.scoreAmber : styles.scoreRed)}>
                                                     {scores.entry_score}
@@ -184,7 +184,7 @@ export default function TradeAuditModal({
                                     )}
                                     {scores.exit_score !== undefined && (
                                         <div className={styles.subScoreCard}>
-                                            <span className={styles.subScoreLabel}>Exit Discipline</span>
+                                            <span className={styles.subScoreLabel}>{t('tradeAnalysis.tradeAuditModal.exitDiscipline', 'Exit Discipline')}</span>
                                             <div className={styles.subScoreValueBox}>
                                                 <span className={Number(scores.exit_score) >= 7 ? styles.scoreGreen : (Number(scores.exit_score) >= 4 ? styles.scoreAmber : styles.scoreRed)}>
                                                     {scores.exit_score}
@@ -195,7 +195,7 @@ export default function TradeAuditModal({
                                     )}
                                     {scores.risk_management_score !== undefined && (
                                         <div className={styles.subScoreCard}>
-                                            <span className={styles.subScoreLabel}>Risk Management</span>
+                                            <span className={styles.subScoreLabel}>{t('tradeAnalysis.tradeAuditModal.riskManagement', 'Risk Management')}</span>
                                             <div className={styles.subScoreValueBox}>
                                                 <span className={Number(scores.risk_management_score) >= 7 ? styles.scoreGreen : (Number(scores.risk_management_score) >= 4 ? styles.scoreAmber : styles.scoreRed)}>
                                                     {scores.risk_management_score}
@@ -206,7 +206,7 @@ export default function TradeAuditModal({
                                     )}
                                     {scores.position_sizing_score !== undefined && (
                                         <div className={styles.subScoreCard}>
-                                            <span className={styles.subScoreLabel}>Position Sizing</span>
+                                            <span className={styles.subScoreLabel}>{t('tradeAnalysis.tradeAuditModal.positionSizing', 'Position Sizing')}</span>
                                             <div className={styles.subScoreValueBox}>
                                                 <span className={Number(scores.position_sizing_score) >= 7 ? styles.scoreGreen : (Number(scores.risk_management_score) >= 4 ? styles.scoreAmber : styles.scoreRed)}>
                                                     {scores.position_sizing_score}
@@ -223,7 +223,7 @@ export default function TradeAuditModal({
                                 <div className={styles.macroContextCard}>
                                     <div className={styles.boxTitleRow}>
                                         <GlobeIcon />
-                                        <h4>Historical Market & Macro Context</h4>
+                                        <h4>{t('tradeAnalysis.tradeAuditModal.macroContext', 'Historical Market & Macro Context')}</h4>
                                         {histContext.news_risk_rating && (
                                             <span className={`${styles.newsRiskBadge} ${String(histContext.news_risk_rating).toLowerCase().includes('high') ? styles.riskHigh : styles.riskLow}`}>
                                                 {histContext.news_risk_rating}
@@ -232,8 +232,8 @@ export default function TradeAuditModal({
                                     </div>
                                     {histContext.market_regime && (
                                         <div className={styles.regimeRow}>
-                                            <span className={styles.regimeTag}>Regime: {histContext.market_regime}</span>
-                                            {histContext.macro_sentiment && <span className={styles.sentimentTag}>Sentiment: {histContext.macro_sentiment}</span>}
+                                            <span className={styles.regimeTag}>{t('tradeAnalysis.tradeAuditModal.regime', 'Regime: {{value}}', { value: histContext.market_regime })}</span>
+                                            {histContext.macro_sentiment && <span className={styles.sentimentTag}>{t('tradeAnalysis.tradeAuditModal.sentiment', 'Sentiment: {{value}}', { value: histContext.macro_sentiment })}</span>}
                                         </div>
                                     )}
                                     {histContext.news_influence_assessment && (
@@ -241,12 +241,12 @@ export default function TradeAuditModal({
                                     )}
                                     {Array.isArray(histContext.economic_events) && histContext.economic_events.length > 0 && (
                                         <div className={styles.economicEventsStack}>
-                                            <span className={styles.eventStackLabel}>High-Impact Economic Releases:</span>
+                                            <span className={styles.eventStackLabel}>{t('tradeAnalysis.tradeAuditModal.highImpactReleases', 'High-Impact Economic Releases:')}</span>
                                             {histContext.economic_events.map((ev, eIdx) => (
                                                 <div key={eIdx} className={styles.eventRowItem}>
-                                                    <span className={styles.eventBadge}>[{ev.impact || 'HIGH'}] {ev.country || ''}</span>
+                                                    <span className={styles.eventBadge}>[{ev.impact || t('tradeAnalysis.tradeAuditModal.impactHigh', 'HIGH')}] {ev.country || ''}</span>
                                                     <span className={styles.eventName}>{ev.event_name}</span>
-                                                    <span className={styles.eventValues}>Actual: <strong>{ev.actual || '—'}</strong> (Est: {ev.estimate || '—'})</span>
+                                                    <span className={styles.eventValues}>{t('tradeAnalysis.tradeAuditModal.actual', 'Actual:')} <strong>{ev.actual || '—'}</strong> ({t('tradeAnalysis.tradeAuditModal.est', 'Est:')} {ev.estimate || '—'})</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -259,7 +259,7 @@ export default function TradeAuditModal({
                                 <div className={styles.recommendationsBox}>
                                     <div className={styles.boxTitleRow}>
                                         <SuccessCircleIcon />
-                                        <h4>What You Did Well (Strengths)</h4>
+                                        <h4>{t('tradeAnalysis.tradeAuditModal.whatYouDidWell', 'What You Did Well (Strengths)')}</h4>
                                     </div>
                                     <div className={styles.auditList}>
                                         {goodPoints.map((r, idx) => (
@@ -277,7 +277,7 @@ export default function TradeAuditModal({
                                 <div className={styles.mistakesBox}>
                                     <div className={styles.boxTitleRow}>
                                         <DangerCircleIcon />
-                                        <h4>Areas for Improvement (Mistakes & Vulnerabilities)</h4>
+                                        <h4>{t('tradeAnalysis.tradeAuditModal.areasForImprovement', 'Areas for Improvement (Mistakes & Vulnerabilities)')}</h4>
                                     </div>
                                     <div className={styles.auditList}>
                                         {badPoints.map((m, idx) => (
@@ -295,7 +295,7 @@ export default function TradeAuditModal({
                                 <div className={styles.suggestionsBox}>
                                     <div className={styles.boxTitleRow}>
                                         <SparklesIcon />
-                                        <h4>Actionable Strategy & Risk Suggestions</h4>
+                                        <h4>{t('tradeAnalysis.tradeAuditModal.actionableSuggestions', 'Actionable Strategy & Risk Suggestions')}</h4>
                                     </div>
                                     <div className={styles.auditList}>
                                         {suggestions.map((s, sIdx) => (
@@ -313,30 +313,30 @@ export default function TradeAuditModal({
                                 <div className={styles.diagnosticDetailsBox}>
                                     <div className={styles.boxTitleRow}>
                                         <TargetIcon />
-                                        <h4>Diagnostic Execution Breakdown</h4>
+                                        <h4>{t('tradeAnalysis.tradeAuditModal.diagnosticBreakdown', 'Diagnostic Execution Breakdown')}</h4>
                                     </div>
                                     <div className={styles.diagnosticGrid}>
                                         {evaluation.trade_setup && (
                                             <div className={styles.diagCard}>
-                                                <h5>Trade Setup & Structure</h5>
+                                                <h5>{t('tradeAnalysis.tradeAuditModal.tradeSetup', 'Trade Setup & Structure')}</h5>
                                                 <p>{evaluation.trade_setup}</p>
                                             </div>
                                         )}
                                         {evaluation.entry_analysis && (
                                             <div className={styles.diagCard}>
-                                                <h5>Entry Timing & Triggers</h5>
+                                                <h5>{t('tradeAnalysis.tradeAuditModal.entryTiming', 'Entry Timing & Triggers')}</h5>
                                                 <p>{evaluation.entry_analysis}</p>
                                             </div>
                                         )}
                                         {evaluation.exit_analysis && (
                                             <div className={styles.diagCard}>
-                                                <h5>Exit Discipline & Targets</h5>
+                                                <h5>{t('tradeAnalysis.tradeAuditModal.exitTargets', 'Exit Discipline & Targets')}</h5>
                                                 <p>{evaluation.exit_analysis}</p>
                                             </div>
                                         )}
                                         {evaluation.risk_management && (
                                             <div className={styles.diagCard}>
-                                                <h5>Risk Management & Stop Loss</h5>
+                                                <h5>{t('tradeAnalysis.tradeAuditModal.riskStopLoss', 'Risk Management & Stop Loss')}</h5>
                                                 <p>{evaluation.risk_management}</p>
                                             </div>
                                         )}
@@ -360,11 +360,11 @@ export default function TradeAuditModal({
                                         className={styles.copyBtn}
                                         onClick={() => {
                                             navigator.clipboard.writeText(activeReport);
-                                            toast.success('Trade audit report copied!');
+                                            toast.success(t('tradeAnalysis.tradeAuditModal.copied', 'Trade audit report copied!'));
                                         }}
                                     >
                                         <CopyIcon />
-                                        <span>Copy Markdown Report</span>
+                                        <span>{t('tradeAnalysis.tradeAuditModal.copyMarkdown', 'Copy Markdown Report')}</span>
                                     </button>
                                 </div>
                                 <div className={styles.markdownReportWrapper} dir={isRTL ? 'rtl' : undefined} style={isRTL ? { textAlign: 'right' } : undefined}>
@@ -372,7 +372,7 @@ export default function TradeAuditModal({
                                         <div className={styles.reportTranslatingSkeleton}>
                                             <div className={styles.translatingLoaderHeader}>
                                                 <Loader size="sm" />
-                                                <span>Translating trade audit report...</span>
+                                                <span>{t('tradeAnalysis.tradeAuditModal.translating', 'Translating trade audit report...')}</span>
                                             </div>
                                             <div className={styles.skeletonShimmerLines}>
                                                 <div className={styles.skeletonLine} style={{ width: '45%', height: 18, marginBottom: 14 }} />
@@ -402,7 +402,7 @@ export default function TradeAuditModal({
                                                 li: ({ node, ...props }) => <li className={styles.reportLi} {...props} />,
                                             }}
                                         >
-                                            {activeReport || 'Detailed report generated.'}
+                                            {activeReport || t('tradeAnalysis.tradeAuditModal.reportGenerated', 'Detailed report generated.')}
                                         </ReactMarkdown>
                                     )}
                                 </div>

@@ -3,12 +3,13 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
 import styles from './backtesting.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
-const STRATEGIES = [
-  { id: 'ai-trend', name: 'AI Neural Trend Master (Pre-Built Bot)', winRate: '68.2%', returnVal: '+24.38%', factor: '2.41', drawdown: '-5.8%', trades: '482' },
-  { id: 'rsi-macd', name: 'RSI + MACD Momentum Crossover', winRate: '64.5%', returnVal: '+19.82%', factor: '2.15', drawdown: '-7.2%', trades: '364' },
-  { id: 'breakout', name: 'Volatile Breakout & Scalper Bot', winRate: '71.0%', returnVal: '+31.45%', factor: '2.85', drawdown: '-4.9%', trades: '620' },
-  { id: 'custom-mean', name: 'Custom Mean Reversion Quant', winRate: '62.8%', returnVal: '+16.70%', factor: '1.92', drawdown: '-6.4%', trades: '295' }
+const getStrategies = (t) => [
+  { id: 'ai-trend', name: t('backtesting.interactiveSimulator.aiNeuralTrendMaster', 'AI Neural Trend Master (Pre-Built Bot)'), winRate: '68.2%', returnVal: '+24.38%', factor: '2.41', drawdown: '-5.8%', trades: '482' },
+  { id: 'rsi-macd', name: t('backtesting.interactiveSimulator.rsiMacdMomentumCrossover', 'RSI + MACD Momentum Crossover'), winRate: '64.5%', returnVal: '+19.82%', factor: '2.15', drawdown: '-7.2%', trades: '364' },
+  { id: 'breakout', name: t('backtesting.interactiveSimulator.volatileBreakoutScalperBot', 'Volatile Breakout & Scalper Bot'), winRate: '71.0%', returnVal: '+31.45%', factor: '2.85', drawdown: '-4.9%', trades: '620' },
+  { id: 'custom-mean', name: t('backtesting.interactiveSimulator.customMeanReversionQuant', 'Custom Mean Reversion Quant'), winRate: '62.8%', returnVal: '+16.70%', factor: '1.92', drawdown: '-6.4%', trades: '295' }
 ];
 
 const SYMBOLS = ['XAU/USD', 'EUR/USD', 'GBP/USD', 'GBP/JPY', 'EUR/JPY', 'USD/CAD'];
@@ -16,6 +17,14 @@ const TIMEFRAMES = ['5m', '15m', '1H', '4H', '1D'];
 const DATES = ['Last 6 Months', 'Last 1 Year', 'Last 3 Years', 'Custom Range'];
 
 export default function InteractiveSimulator({ refProp }) {
+  const { t } = useLanguage();
+  const STRATEGIES = getStrategies(t);
+  const dateLabels = {
+    'Last 6 Months': t('backtesting.interactiveSimulator.last6Months', 'Last 6 Months'),
+    'Last 1 Year': t('backtesting.interactiveSimulator.last1Year', 'Last 1 Year'),
+    'Last 3 Years': t('backtesting.interactiveSimulator.last3Years', 'Last 3 Years'),
+    'Custom Range': t('backtesting.interactiveSimulator.customRange', 'Custom Range'),
+  };
   const [selectedSymbol, setSelectedSymbol] = useState('XAU/USD');
   const [selectedTimeframe, setSelectedTimeframe] = useState('1H');
   const [selectedStrategy, setSelectedStrategy] = useState(STRATEGIES[0].id);
@@ -45,10 +54,10 @@ export default function InteractiveSimulator({ refProp }) {
       <div className="container">
         {/* Section Header */}
         <SectionHeader
-          badge="LIVE backtest Simulation"
-          title1="Simulate Strategies with"
-          title2="Verified Tick Market Data"
-          description="Select your symbol, timeframe, trading bot logic, and historical date range to test performance before live execution."
+          badge={t('backtesting.interactiveSimulator.liveBacktestSimulation', 'LIVE backtest Simulation')}
+          title1={t('backtesting.interactiveSimulator.simulateStrategiesWith', 'Simulate Strategies with')}
+          title2={t('backtesting.interactiveSimulator.verifiedTickMarketData', 'Verified Tick Market Data')}
+          description={t('backtesting.interactiveSimulator.selectYourSymbolTimeframe', 'Select your symbol, timeframe, trading bot logic, and historical date range to test performance before live execution.')}
         />
 
         <motion.div
@@ -63,12 +72,12 @@ export default function InteractiveSimulator({ refProp }) {
             <div className={styles.simTitleGroup}>
               <span className={styles.simLiveTag}>
                 <span className={styles.simDot} />
-                LIVE SIMULATOR PLAYGROUND
+                {t('backtesting.interactiveSimulator.liveSimulatorPlayground', 'LIVE SIMULATOR PLAYGROUND')}
               </span>
-              <h2 className={styles.simTitle}>Backtest Engine Terminal</h2>
+              <h2 className={styles.simTitle}>{t('backtesting.interactiveSimulator.backtestEngineTerminal', 'Backtest Engine Terminal')}</h2>
             </div>
             <span style={{ fontSize: '13px', opacity: 0.7 }}>
-              Historical Data: <strong style={{ color: '#18c98b' }}>Verified Tick Feed</strong>
+              {t('backtesting.interactiveSimulator.historicalData', 'Historical Data:')} <strong style={{ color: '#18c98b' }}>{t('backtesting.interactiveSimulator.verifiedTickFeed', 'Verified Tick Feed')}</strong>
             </span>
           </div>
 
@@ -76,7 +85,7 @@ export default function InteractiveSimulator({ refProp }) {
           <div className={styles.simControlsRow}>
             {/* Symbol */}
             <div className={styles.controlField}>
-              <label className={styles.controlLabel}>Symbol / Asset</label>
+              <label className={styles.controlLabel}>{t('backtesting.interactiveSimulator.symbolAsset', 'Symbol / Asset')}</label>
               <select
                 value={selectedSymbol}
                 onChange={(e) => setSelectedSymbol(e.target.value)}
@@ -88,7 +97,7 @@ export default function InteractiveSimulator({ refProp }) {
 
             {/* Timeframe */}
             <div className={styles.controlField}>
-              <label className={styles.controlLabel}>Timeframe</label>
+              <label className={styles.controlLabel}>{t('backtesting.interactiveSimulator.timeframe', 'Timeframe')}</label>
               <select
                 value={selectedTimeframe}
                 onChange={(e) => setSelectedTimeframe(e.target.value)}
@@ -100,7 +109,7 @@ export default function InteractiveSimulator({ refProp }) {
 
             {/* Strategy / Bot */}
             <div className={styles.controlField}>
-              <label className={styles.controlLabel}>Strategy / Trading Bot</label>
+              <label className={styles.controlLabel}>{t('backtesting.interactiveSimulator.strategyTradingBot', 'Strategy / Trading Bot')}</label>
               <select
                 value={selectedStrategy}
                 onChange={(e) => setSelectedStrategy(e.target.value)}
@@ -112,13 +121,13 @@ export default function InteractiveSimulator({ refProp }) {
 
             {/* Historical Range */}
             <div className={styles.controlField}>
-              <label className={styles.controlLabel}>Historical Date Range</label>
+              <label className={styles.controlLabel}>{t('backtesting.interactiveSimulator.historicalDateRange', 'Historical Date Range')}</label>
               <select
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
                 className={styles.controlSelect}
               >
-                {DATES.map(d => <option key={d} value={d}>{d}</option>)}
+                {DATES.map(d => <option key={d} value={d}>{dateLabels[d] || d}</option>)}
               </select>
             </div>
           </div>
@@ -129,14 +138,14 @@ export default function InteractiveSimulator({ refProp }) {
             <div className={styles.chartCard}>
               <div className={styles.chartHeader}>
                 <div>
-                  <h3 className={styles.chartTitle}>Simulated Equity Growth Curve</h3>
+                  <h3 className={styles.chartTitle}>{t('backtesting.interactiveSimulator.simulatedEquityGrowthCurve', 'Simulated Equity Growth Curve')}</h3>
                   <span style={{ fontSize: '12px', opacity: 0.65 }}>
-                    {selectedSymbol} • {selectedTimeframe} • {selectedDate}
+                    {selectedSymbol} • {selectedTimeframe} • {dateLabels[selectedDate] || selectedDate}
                   </span>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <span className={styles.equityValue}>{currentStrat.returnVal}</span>
-                  <div style={{ fontSize: '12px', color: '#18c98b', fontWeight: 600 }}>Total Growth</div>
+                  <div style={{ fontSize: '12px', color: '#18c98b', fontWeight: 600 }}>{t('backtesting.interactiveSimulator.totalGrowth', 'Total Growth')}</div>
                 </div>
               </div>
 
@@ -183,23 +192,23 @@ export default function InteractiveSimulator({ refProp }) {
             {/* Right: Key Performance Metrics List */}
             <div className={styles.metricsListCard}>
               <div className={styles.metricTile}>
-                <span className={styles.metricTileLabel}>Win Rate</span>
+                <span className={styles.metricTileLabel}>{t('backtesting.interactiveSimulator.winRate', 'Win Rate')}</span>
                 <span className={`${styles.metricTileValue} ${styles.positive}`}>{currentStrat.winRate}</span>
               </div>
               <div className={styles.metricTile}>
-                <span className={styles.metricTileLabel}>Total Return</span>
+                <span className={styles.metricTileLabel}>{t('backtesting.interactiveSimulator.totalReturn', 'Total Return')}</span>
                 <span className={`${styles.metricTileValue} ${styles.positive}`}>{currentStrat.returnVal}</span>
               </div>
               <div className={styles.metricTile}>
-                <span className={styles.metricTileLabel}>Profit Factor</span>
+                <span className={styles.metricTileLabel}>{t('backtesting.interactiveSimulator.profitFactor', 'Profit Factor')}</span>
                 <span className={styles.metricTileValue}>{currentStrat.factor}</span>
               </div>
               <div className={styles.metricTile}>
-                <span className={styles.metricTileLabel}>Max Drawdown</span>
+                <span className={styles.metricTileLabel}>{t('backtesting.interactiveSimulator.maxDrawdown', 'Max Drawdown')}</span>
                 <span className={styles.metricTileValue} style={{ color: '#EF4444' }}>{currentStrat.drawdown}</span>
               </div>
               <div className={styles.metricTile}>
-                <span className={styles.metricTileLabel}>Total Trades</span>
+                <span className={styles.metricTileLabel}>{t('backtesting.interactiveSimulator.totalTrades', 'Total Trades')}</span>
                 <span className={styles.metricTileValue}>{currentStrat.trades}</span>
               </div>
             </div>

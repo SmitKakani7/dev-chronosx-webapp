@@ -34,7 +34,7 @@ export default function AccessDeniedScreen() {
             >
                 {/* Brand Logo */}
                 <Link href="/" className={styles.logoLink} title="ChronosX">
-                    <img src={logoSrc} alt="ChronosX Logo" className={styles.logoImg} />
+                    <img src={logoSrc} alt={t('accessDenied.logoAlt', 'ChronosX Logo')} className={styles.logoImg} />
                 </Link>
 
                 {/* Status Badge */}

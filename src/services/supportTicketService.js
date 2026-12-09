@@ -2,6 +2,8 @@
  * Technical Support Tickets — POST /api/v1/support/tickets (multipart/form-data)
  */
 
+import { tr } from '@/lib/i18n';
+
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'];
 
@@ -29,20 +31,20 @@ export async function createSupportTicket(payload) {
     const description = String(payload?.description || '').trim();
     const image = payload?.image || null;
 
-    if (!name) throw new Error('Full name is required.');
-    if (!email || !email.includes('@')) throw new Error('A valid email address is required.');
-    if (!contactNo || contactNo.length < 4) throw new Error('A valid contact number is required.');
+    if (!name) throw new Error(tr('support.supportTicketService.nameRequired', 'Full name is required.'));
+    if (!email || !email.includes('@')) throw new Error(tr('support.supportTicketService.emailRequired', 'A valid email address is required.'));
+    if (!contactNo || contactNo.length < 4) throw new Error(tr('support.supportTicketService.contactRequired', 'A valid contact number is required.'));
     if (!description || description.length < 10) {
-        throw new Error('Please describe the issue in at least 10 characters.');
+        throw new Error(tr('support.supportTicketService.descMin', 'Please describe the issue in at least 10 characters.'));
     }
 
     if (image) {
-        if (!(image instanceof File)) throw new Error('Invalid attachment file.');
+        if (!(image instanceof File)) throw new Error(tr('support.supportTicketService.invalidAttachment', 'Invalid attachment file.'));
         if (!ALLOWED_IMAGE_TYPES.includes(image.type)) {
-            throw new Error('Attachment must be a JPEG, PNG, WebP, or GIF image.');
+            throw new Error(tr('support.supportTicketService.attachmentType', 'Attachment must be a JPEG, PNG, WebP, or GIF image.'));
         }
         if (image.size > MAX_IMAGE_BYTES) {
-            throw new Error('Attachment must be 5 MB or smaller.');
+            throw new Error(tr('support.supportTicketService.attachmentSize', 'Attachment must be 5 MB or smaller.'));
         }
     }
 
@@ -74,13 +76,13 @@ export async function createSupportTicket(payload) {
         });
     } catch (netErr) {
         console.error('Support ticket network error:', netErr);
-        throw new Error('Could not reach the support desk. Please check your connection and try again.');
+        throw new Error(tr('support.supportTicketService.network', 'Could not reach the support desk. Please check your connection and try again.'));
     }
 
     const data = await res.json().catch(() => ({}));
 
     if (!res.ok) {
-        const err = new Error(parseApiError(data, 'Failed to submit support ticket.'));
+        const err = new Error(parseApiError(data, tr('support.supportTicketService.submitFailed', 'Failed to submit support ticket.')));
         err.status = res.status;
         err.raw = data;
         throw err;

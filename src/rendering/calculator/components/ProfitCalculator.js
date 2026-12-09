@@ -5,6 +5,7 @@ import styles from '../calculator.module.scss';
 import { PAIRS_CONFIG, CURRENCIES, RATES_TO_USD } from '../config';
 import CustomDropdown from './CustomDropdown';
 import { useLanguage } from '@/context/LanguageContext';
+import { formatNumber } from '@/lib/i18n';
 
 export default function ProfitCalculator({ onCopy, copied }) {
     const { t } = useLanguage();
@@ -117,7 +118,7 @@ export default function ProfitCalculator({ onCopy, copied }) {
                             step="0.01"
                             value={profitLots}
                             onChange={(e) => setProfitLots(e.target.value)}
-                            placeholder="e.g. 1.0"
+                            placeholder={t('calculator.profitCalculator.placeholderLots', 'e.g. 1.0')}
                         />
                     </div>
 
@@ -128,7 +129,7 @@ export default function ProfitCalculator({ onCopy, copied }) {
                             step="0.0001"
                             value={profitOpenPrice}
                             onChange={(e) => setProfitOpenPrice(e.target.value)}
-                            placeholder="e.g. 1.0850"
+                            placeholder={t('calculator.profitCalculator.placeholderOpen', 'e.g. 1.0850')}
                         />
                     </div>
 
@@ -139,7 +140,7 @@ export default function ProfitCalculator({ onCopy, copied }) {
                             step="0.0001"
                             value={profitClosePrice}
                             onChange={(e) => setProfitClosePrice(e.target.value)}
-                            placeholder="e.g. 1.0900"
+                            placeholder={t('calculator.profitCalculator.placeholderClose', 'e.g. 1.0900')}
                         />
                     </div>
 
@@ -153,7 +154,7 @@ export default function ProfitCalculator({ onCopy, copied }) {
                             step="0.0001"
                             value={profitStopLoss}
                             onChange={(e) => setProfitStopLoss(e.target.value)}
-                            placeholder="e.g. 1.0820"
+                            placeholder={t('calculator.profitCalculator.placeholderSl', 'e.g. 1.0820')}
                         />
                     </div>
                 </div>
@@ -192,17 +193,17 @@ export default function ProfitCalculator({ onCopy, copied }) {
                     <div className={styles.primaryResultBlock}>
                         <div className={styles.resultLabel}>{t('calculator.expectedNetReturn', 'Expected Net Return')}</div>
                         <div className={`${styles.resultValue} ${profitResult.isProfit ? styles.positive : styles.negative}`}>
-                            {profitResult.isProfit ? '+' : ''}{profitCurrency} {profitResult.profit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            {profitResult.isProfit ? '+' : ''}{profitCurrency} {formatNumber(profitResult.profit, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
                         <div className={styles.resultSubtext}>
-                            {profitResult.isProfit ? 'Gain: ' : 'Loss: '}{profitResult.pips >= 0 ? '+' : ''}{profitResult.pips.toFixed(1)} Pips
+                            {profitResult.isProfit ? t('calculator.profitCalculator.gainPips', 'Gain: {{pips}} Pips', { pips: `${profitResult.pips >= 0 ? '+' : ''}${profitResult.pips.toFixed(1)}` }) : t('calculator.profitCalculator.lossPips', 'Loss: {{pips}} Pips', { pips: `${profitResult.pips >= 0 ? '+' : ''}${profitResult.pips.toFixed(1)}` })}
                         </div>
                     </div>
 
                     <div className={styles.breakdownList}>
                         <div className={styles.breakdownItem}>
                             <span>{t('calculator.pipsMoved', 'Pips Moved')}</span>
-                            <span>{profitResult.pips >= 0 ? '+' : ''}{profitResult.pips.toFixed(1)} Pips</span>
+                            <span>{t('calculator.profitCalculator.pipsValue', '{{pips}} Pips', { pips: `${profitResult.pips >= 0 ? '+' : ''}${profitResult.pips.toFixed(1)}` })}</span>
                         </div>
                         {profitResult.riskRewardRatio && (
                             <div className={styles.breakdownItem}>

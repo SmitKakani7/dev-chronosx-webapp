@@ -1,4 +1,5 @@
 'use client';
+import { useServerText } from '@/lib/i18n';
 import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -59,13 +60,14 @@ export default function VerifyEmail() {
                 setStatus(STATUS.SUCCESS);
             })
             .catch((err) => {
-                const message = typeof err.message === 'string' ? err.message : 'Verification failed.';
+                const message = typeof err.message === 'string' ? err.message : t('auth.verifyEmail.verificationFailedDefault', 'Verification failed.');
                 setErrorMsg(message);
                 setStatus(STATUS.ERROR);
             });
     }, [token]);
 
     const isAlreadyUsedOrExpired = Boolean(errorMsg) && /invalid|expired|already/i.test(errorMsg);
+    const shownErrorMsg = useServerText(errorMsg);
 
     if (status === STATUS.OTP) {
         return (
@@ -153,7 +155,7 @@ export default function VerifyEmail() {
                                 <>
                                     <div className={styles.errorIcon} aria-hidden="true">✕</div>
                                     <h2>{t('auth.verificationFailedHeader', 'Verification failed')}</h2>
-                                    <p>{errorMsg}</p>
+                                    <p>{shownErrorMsg}</p>
                                     <button
                                         type="button"
                                         className={styles.cta}

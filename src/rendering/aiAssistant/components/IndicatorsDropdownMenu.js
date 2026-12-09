@@ -1,8 +1,17 @@
 'use client';
 
 import React, { useState, useMemo, memo } from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from '../aiAssistant.module.scss';
 import { STUDY_CATEGORIES, TRADINGVIEW_STUDIES } from '../constants/tradingViewStudies';
+
+const CATEGORY_LABELS = {
+    all: { key: 'aiAssistant.indicatorsDropdownMenu.catAll', fallback: 'All' },
+    trend: { key: 'aiAssistant.indicatorsDropdownMenu.catTrend', fallback: 'Trend' },
+    momentum: { key: 'aiAssistant.indicatorsDropdownMenu.catMomentum', fallback: 'Momentum' },
+    volatility: { key: 'aiAssistant.indicatorsDropdownMenu.catVolatility', fallback: 'Volatility' },
+    volume: { key: 'aiAssistant.indicatorsDropdownMenu.catVolume', fallback: 'Volume' }
+};
 
 function IndicatorsDropdownMenuComponent({
     isOpen,
@@ -11,6 +20,7 @@ function IndicatorsDropdownMenuComponent({
     onToggleStudy,
     onClearStudies
 }) {
+    const { t } = useLanguage();
     const [indicatorSearch, setIndicatorSearch] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('all');
 
@@ -71,7 +81,7 @@ function IndicatorsDropdownMenuComponent({
                             letterSpacing: '0.5px'
                         }}
                     >
-                        Indicators
+                        {t('aiAssistant.indicatorsDropdownMenu.indicators', 'Indicators')}
                     </span>
                     <span
                         style={{
@@ -100,7 +110,7 @@ function IndicatorsDropdownMenuComponent({
                             padding: 0
                         }}
                     >
-                        Clear all ({activeStudies.length})
+                        {t('aiAssistant.indicatorsDropdownMenu.clearAll', 'Clear all ({{count}})', { count: activeStudies.length })}
                     </button>
                 )}
             </div>
@@ -131,7 +141,7 @@ function IndicatorsDropdownMenuComponent({
                     type="text"
                     value={indicatorSearch}
                     onChange={(e) => setIndicatorSearch(e.target.value)}
-                    placeholder="Search 35+ indicators..."
+                    placeholder={t('aiAssistant.indicatorsDropdownMenu.searchPlaceholder', 'Search 35+ indicators...')}
                     style={{
                         width: '100%',
                         padding: '6px 26px 6px 26px',
@@ -158,7 +168,7 @@ function IndicatorsDropdownMenuComponent({
                             cursor: 'pointer',
                             padding: 0
                         }}
-                        title="Clear search"
+                        title={t('aiAssistant.indicatorsDropdownMenu.clearSearch', 'Clear search')}
                     >
                         ×
                     </button>
@@ -204,7 +214,7 @@ function IndicatorsDropdownMenuComponent({
                                 transition: 'all 0.15s ease'
                             }}
                         >
-                            {cat.label}
+                            {t(CATEGORY_LABELS[cat.id]?.key || '', CATEGORY_LABELS[cat.id]?.fallback || cat.label)}
                         </button>
                     );
                 })}
@@ -241,7 +251,7 @@ function IndicatorsDropdownMenuComponent({
                             color: isLight ? '#94A3B8' : 'rgba(255,255,255,0.4)'
                         }}
                     >
-                        No indicators found matching &quot;{indicatorSearch}&quot;
+                        {t('aiAssistant.indicatorsDropdownMenu.noMatch', 'No indicators found matching "{{query}}"', { query: indicatorSearch })}
                     </div>
                 ) : (
                     filteredStudies.map((study) => {

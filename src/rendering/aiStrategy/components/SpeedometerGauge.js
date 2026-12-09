@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useId } from 'react';
 import styles from '../aiStrategy.module.scss';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function SpeedometerGauge({
     score = 50,
@@ -16,6 +17,7 @@ export default function SpeedometerGauge({
     tightViewBox = false
 }) {
     const { theme } = useTheme();
+    const { t } = useLanguage();
     const isDark = theme !== 'light';
 
     const trackColor = isDark ? '#1F242C' : '#E2E8F0';
@@ -218,7 +220,7 @@ export default function SpeedometerGauge({
                                     fill={activeZone === 'strong_bearish' ? '#EF4444' : defaultTextColor}
                                     letterSpacing="0.2px"
                                 >
-                                    Strong Bearish
+                                    {t('aiStrategy.speedometerGauge.strongBearish', 'Strong Bearish')}
                                 </text>
 
                                 <text
@@ -229,7 +231,7 @@ export default function SpeedometerGauge({
                                     fontWeight={activeZone === 'bearish' ? '800' : '700'}
                                     fill={activeZone === 'bearish' ? '#EF4444' : defaultTextColor}
                                 >
-                                    Bearish
+                                    {t('aiStrategy.speedometerGauge.bearish', 'Bearish')}
                                 </text>
 
                                 <text
@@ -240,7 +242,7 @@ export default function SpeedometerGauge({
                                     fontWeight={activeZone === 'neutral' ? '800' : '700'}
                                     fill={activeZone === 'neutral' ? '#EAB308' : defaultTextColor}
                                 >
-                                    Neutral
+                                    {t('aiStrategy.speedometerGauge.neutral', 'Neutral')}
                                 </text>
 
                                 <text
@@ -251,7 +253,7 @@ export default function SpeedometerGauge({
                                     fontWeight={activeZone === 'bullish' ? '800' : '700'}
                                     fill={activeZone === 'bullish' ? '#18C98B' : defaultTextColor}
                                 >
-                                    Bullish
+                                    {t('aiStrategy.speedometerGauge.bullish', 'Bullish')}
                                 </text>
 
                                 <text
@@ -264,7 +266,7 @@ export default function SpeedometerGauge({
                                     fill={activeZone === 'strong_bullish' ? '#18C98B' : defaultTextColor}
                                     letterSpacing="0.2px"
                                 >
-                                    Strong Bullish
+                                    {t('aiStrategy.speedometerGauge.strongBullish', 'Strong Bullish')}
                                 </text>
                             </>
                         )
@@ -357,7 +359,16 @@ export default function SpeedometerGauge({
                         letterSpacing="0.8px"
                         fontFamily="'Euclid-Bold', 'Inter', sans-serif"
                     >
-                        {statusText || activeName}
+                        {statusText || ({
+                            'STRONG BEARISH': t('aiStrategy.speedometerGauge.strongBearishCaps', 'STRONG BEARISH'),
+                            'BEARISH': t('aiStrategy.speedometerGauge.bearishCaps', 'BEARISH'),
+                            'STRONG BULLISH': t('aiStrategy.speedometerGauge.strongBullishCaps', 'STRONG BULLISH'),
+                            'BULLISH': t('aiStrategy.speedometerGauge.bullishCaps', 'BULLISH'),
+                            'MODERATE RISK': t('aiStrategy.speedometerGauge.moderateRisk', 'MODERATE RISK'),
+                            'HIGH RISK': t('aiStrategy.speedometerGauge.highRisk', 'HIGH RISK'),
+                            'LOW RISK': t('aiStrategy.speedometerGauge.lowRisk', 'LOW RISK'),
+                            'NEUTRAL': t('aiStrategy.speedometerGauge.neutralCaps', 'NEUTRAL'),
+                        }[activeName] || activeName)}
                     </text>
 
                     {/* Numeric Score readout (e.g. 75/100) */}
@@ -382,7 +393,7 @@ export default function SpeedometerGauge({
                             letterSpacing="0.5px"
                             fontFamily="'Euclid-Bold', 'Inter', sans-serif"
                         >
-                            <tspan fill={defaultTextColor}>CONFIDENCE: </tspan>
+                            <tspan fill={defaultTextColor}>{t('aiStrategy.speedometerGauge.confidence', 'CONFIDENCE')}: </tspan>
                             <tspan fill={activeColor} fontWeight="800">{confidence}</tspan>
                         </text>
                     )}

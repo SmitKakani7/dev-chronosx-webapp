@@ -13,16 +13,17 @@ import {
 } from '../utils/tradingAnalysisMapper';
 import { tradingAnalysisApi } from '@/lib/tradingAnalysisApi';
 import { toast } from '@/components/toast';
+import { localizeServerText } from '@/lib/i18n';
 import AiAssessmentCard from './AiAssessmentCard';
 import ProfileCustomSelect from './ProfileCustomSelect';
 import { TradingViewPairIcon, SessionIcon } from './TradingViewPairIcon';
 
 const STEPS = [
-    { id: 1, title: 'Trader Identity', label: 'Identity' },
-    { id: 2, title: 'Capital Allocation', label: 'Capital' },
-    { id: 3, title: 'Risk Profile', label: 'Risk' },
-    { id: 4, title: 'Financial Goals', label: 'Goals' },
-    { id: 5, title: 'Markets & Sessions', label: 'Markets' },
+    { id: 1, titleCopy: { key: 'profile.tradingProfileModal.stepIdentityTitle', fallback: 'Trader Identity' }, labelCopy: { key: 'profile.tradingProfileModal.stepIdentity', fallback: 'Identity' } },
+    { id: 2, titleCopy: { key: 'profile.tradingProfileModal.stepCapitalTitle', fallback: 'Capital Allocation' }, labelCopy: { key: 'profile.tradingProfileModal.stepCapital', fallback: 'Capital' } },
+    { id: 3, titleCopy: { key: 'profile.tradingProfileModal.stepRiskTitle', fallback: 'Risk Profile' }, labelCopy: { key: 'profile.tradingProfileModal.stepRisk', fallback: 'Risk' } },
+    { id: 4, titleCopy: { key: 'profile.tradingProfileModal.stepGoalsTitle', fallback: 'Financial Goals' }, labelCopy: { key: 'profile.tradingProfileModal.stepGoals', fallback: 'Goals' } },
+    { id: 5, titleCopy: { key: 'profile.tradingProfileModal.stepMarketsTitle', fallback: 'Markets & Sessions' }, labelCopy: { key: 'profile.tradingProfileModal.stepMarkets', fallback: 'Markets' } },
 ];
 
 export default function TradingProfileModal({
@@ -141,13 +142,13 @@ export default function TradingProfileModal({
         }
         if (currentStep === 1) {
             if (!form.personal.full_name?.trim()) {
-                toast.error('Please enter your full name');
+                toast.error(t('profile.tradingProfileModal.fullNameRequired', 'Please enter your full name'));
                 return;
             }
         }
         if (currentStep === 2) {
             if (!form.investment.total_investment_capital || Number(form.investment.total_investment_capital) <= 0) {
-                toast.error('Please enter a valid investment capital amount');
+                toast.error(t('profile.tradingProfileModal.capitalRequired', 'Please enter a valid investment capital amount'));
                 return;
             }
         }
@@ -206,7 +207,7 @@ export default function TradingProfileModal({
         try {
             const res = await tradingAnalysisApi.saveAndAnalyzeTradingProfile(payload);
             if (res.status === 'success' || res.success || res.data) {
-                toast.success('AI Trading Profile Analysis generated successfully!');
+                toast.success(t('profile.tradingProfileModal.analysisSuccess', 'AI Trading Profile Analysis generated successfully!'));
                 const updatedData = res.data || res;
                 if (onSuccess) {
                     onSuccess(updatedData);
@@ -216,10 +217,10 @@ export default function TradingProfileModal({
                     onClose();
                 }
             } else {
-                toast.error(res.message || 'Failed to save profile analysis');
+                if (res.message) { localizeServerText(res.message).then((m) => toast.error(m)); } else { toast.error(t('profile.tradingProfileModal.saveFailed', 'Failed to save profile analysis')); }
             }
         } catch (err) {
-            toast.error(err.message || 'Error communicating with backend');
+            if (err.message) { localizeServerText(err.message).then((m) => toast.error(m)); } else { toast.error(t('profile.tradingProfileModal.backendError', 'Error communicating with backend')); }
         } finally {
             setSubmitting(false);
         }
@@ -240,8 +241,8 @@ export default function TradingProfileModal({
                             </svg>
                         </div>
                         <div>
-                            <h3>Trading Profile & AI Strategy Analysis</h3>
-                            <p>Calibrate your personal risk metrics, capital parameters, and trading objectives.</p>
+                            <h3>{t('profile.tradingProfileModal.title', 'Trading Profile & AI Strategy Analysis')}</h3>
+                            <p>{t('profile.tradingProfileModal.subtitle', 'Calibrate your personal risk metrics, capital parameters, and trading objectives.')}</p>
                         </div>
                     </div>
                     <button
@@ -249,7 +250,7 @@ export default function TradingProfileModal({
                         className={styles.modalCloseBtn}
                         onClick={handleCloseModal}
                         disabled={submitting}
-                        aria-label="Close modal"
+                        aria-label={t('profile.tradingProfileModal.closeModal', 'Close modal')}
                     >
                         ✕
                     </button>
@@ -272,7 +273,7 @@ export default function TradingProfileModal({
                                             }
                                         }}
                                         disabled={step.id > currentStep || submitting}
-                                        title={`Step ${step.id}: ${step.title}`}
+                                        title={t('profile.tradingProfileModal.stepTitle', 'Step {{n}}: {{title}}', { n: step.id, title: t(step.titleCopy.key, step.titleCopy.fallback) })}
                                     >
                                         <span className={styles.stepCircle}>
                                             {isCompleted ? (
@@ -283,7 +284,7 @@ export default function TradingProfileModal({
                                                 step.id
                                             )}
                                         </span>
-                                        <span className={styles.stepLabel}>{step.label}</span>
+                                        <span className={styles.stepLabel}>{t(step.labelCopy.key, step.labelCopy.fallback)}</span>
                                     </button>
                                     {idx < STEPS.length - 1 && (
                                         <div className={`${styles.stepLine} ${step.id < currentStep ? styles.completed : ''}`} />
@@ -310,14 +311,14 @@ export default function TradingProfileModal({
                                 className={styles.btnCancel}
                                 onClick={() => setViewMode('form')}
                             >
-                                ← Edit Parameters
+                                {t('profile.tradingProfileModal.editParameters', '← Edit Parameters')}
                             </button>
                             <button
                                 type="button"
                                 className={styles.btnAnalyzeSubmit}
                                 onClick={handleCloseModal}
                             >
-                                <span>Done & View on Profile</span>
+                                <span>{t('profile.tradingProfileModal.doneViewProfile', 'Done & View on Profile')}</span>
                             </button>
                         </div>
                     </>
@@ -328,18 +329,18 @@ export default function TradingProfileModal({
                         {currentStep === 1 && (
                             <div className={styles.stepFormWrap}>
                                 <div className={styles.fieldGroup}>
-                                    <label>Full Name</label>
+                                    <label>{t('profile.tradingProfileModal.fullName', 'Full Name')}</label>
                                     <input
                                         type="text"
                                         value={form.personal.full_name}
                                         onChange={(e) => handleTextChange('personal', 'full_name', e.target.value)}
-                                        placeholder="e.g. Alex Morgan"
+                                        placeholder={t('profile.tradingProfileModal.fullNamePlaceholder', 'e.g. Alex Morgan')}
                                         required
                                     />
                                 </div>
                                 <div className={`${styles.inputsGrid2} ${styles.gridTopGap4}`}>
                                     <div className={styles.fieldGroup}>
-                                        <label>Experience Level</label>
+                                        <label>{t('profile.tradingProfileModal.experienceLevel', 'Experience Level')}</label>
                                         <ProfileCustomSelect
                                             value={form.personal.experience_level}
                                             onChange={(val) => handleTextChange('personal', 'experience_level', val)}
@@ -347,7 +348,7 @@ export default function TradingProfileModal({
                                         />
                                     </div>
                                     <div className={styles.fieldGroup}>
-                                        <label>Primary Trading Style</label>
+                                        <label>{t('profile.tradingProfileModal.tradingStyle', 'Primary Trading Style')}</label>
                                         <ProfileCustomSelect
                                             value={form.personal.trading_style}
                                             onChange={(val) => handleTextChange('personal', 'trading_style', val)}
@@ -363,7 +364,7 @@ export default function TradingProfileModal({
                             <div className={styles.stepFormWrap}>
                                 <div className={styles.inputsGrid2}>
                                     <div className={styles.fieldGroup}>
-                                        <label>Total Trading Capital ($ USD)</label>
+                                        <label>{t('profile.tradingProfileModal.totalCapital', 'Total Trading Capital ($ USD)')}</label>
                                         <input
                                             type="number"
                                             min="100"
@@ -375,7 +376,7 @@ export default function TradingProfileModal({
                                         />
                                     </div>
                                     <div className={styles.fieldGroup}>
-                                        <label>Monthly Top-Up / Deposit ($ USD)</label>
+                                        <label>{t('profile.tradingProfileModal.monthlyTopUp', 'Monthly Top-Up / Deposit ($ USD)')}</label>
                                         <input
                                             type="number"
                                             min="0"
@@ -393,7 +394,7 @@ export default function TradingProfileModal({
                         {currentStep === 3 && (
                             <div className={styles.stepFormWrap}>
                                 <div className={styles.fieldGroup}>
-                                    <label>Risk Tolerance</label>
+                                    <label>{t('profile.tradingProfileModal.riskTolerance', 'Risk Tolerance')}</label>
                                     <ProfileCustomSelect
                                         value={form.risk.risk_tolerance}
                                         onChange={(val) => handleTextChange('risk', 'risk_tolerance', val)}
@@ -402,7 +403,7 @@ export default function TradingProfileModal({
                                 </div>
                                 <div className={`${styles.inputsGrid2} ${styles.gridTopGap4}`}>
                                     <div className={styles.fieldGroup}>
-                                        <label>Max Acceptable Drawdown</label>
+                                        <label>{t('profile.tradingProfileModal.maxDrawdown', 'Max Acceptable Drawdown')}</label>
                                         <input
                                             type="text"
                                             value={form.risk.max_acceptable_drawdown}
@@ -411,7 +412,7 @@ export default function TradingProfileModal({
                                         />
                                     </div>
                                     <div className={styles.fieldGroup}>
-                                        <label>Max Risk Per Trade</label>
+                                        <label>{t('profile.tradingProfileModal.maxRiskPerTrade', 'Max Risk Per Trade')}</label>
                                         <input
                                             type="text"
                                             value={form.risk.max_risk_per_trade}
@@ -428,7 +429,7 @@ export default function TradingProfileModal({
                             <div className={styles.stepFormWrap}>
                                 <div className={styles.inputsGrid2}>
                                     <div className={styles.fieldGroup}>
-                                        <label>Primary Objective</label>
+                                        <label>{t('profile.tradingProfileModal.primaryObjective', 'Primary Objective')}</label>
                                         <ProfileCustomSelect
                                             value={form.goals.primary_goal}
                                             onChange={(val) => handleTextChange('goals', 'primary_goal', val)}
@@ -436,7 +437,7 @@ export default function TradingProfileModal({
                                         />
                                     </div>
                                     <div className={styles.fieldGroup}>
-                                        <label>Monthly Return Target</label>
+                                        <label>{t('profile.tradingProfileModal.monthlyReturnTarget', 'Monthly Return Target')}</label>
                                         <input
                                             type="text"
                                             value={form.goals.monthly_return_target}
@@ -447,7 +448,7 @@ export default function TradingProfileModal({
                                 </div>
                                 <div className={`${styles.inputsGrid2} ${styles.gridTopGap4}`}>
                                     <div className={styles.fieldGroup}>
-                                        <label>Profit Goal ($ USD)</label>
+                                        <label>{t('profile.tradingProfileModal.profitGoal', 'Profit Goal ($ USD)')}</label>
                                         <input
                                             type="number"
                                             min="500"
@@ -459,7 +460,7 @@ export default function TradingProfileModal({
                                         />
                                     </div>
                                     <div className={styles.fieldGroup}>
-                                        <label>Horizon (Months)</label>
+                                        <label>{t('profile.tradingProfileModal.horizon', 'Horizon (Months)')}</label>
                                         <input
                                             type="number"
                                             min="1"
@@ -472,12 +473,12 @@ export default function TradingProfileModal({
                                     </div>
                                 </div>
                                 <div className={`${styles.fieldGroup} ${styles.gridTopGap4}`}>
-                                    <label>Custom Strategy Mission</label>
+                                    <label>{t('profile.tradingProfileModal.customMission', 'Custom Strategy Mission')}</label>
                                     <input
                                         type="text"
                                         value={form.goals.describe_goals}
                                         onChange={(e) => handleTextChange('goals', 'describe_goals', e.target.value)}
-                                        placeholder="e.g. Build disciplined capital compounding on liquid majors"
+                                        placeholder={t('profile.tradingProfileModal.missionPlaceholder', 'e.g. Build disciplined capital compounding on liquid majors')}
                                     />
                                 </div>
                             </div>
@@ -487,7 +488,7 @@ export default function TradingProfileModal({
                         {currentStep === 5 && (
                             <div className={styles.stepFormWrap}>
                                 <div className={styles.fieldGroup}>
-                                    <label>Preferred Currency Pairs & Commodities</label>
+                                    <label>{t('profile.tradingProfileModal.preferredPairs', 'Preferred Currency Pairs & Commodities')}</label>
                                     <div className={styles.chipsWrap}>
                                         {AVAILABLE_PAIRS.map((pairObj) => {
                                             const pairId = pairObj.id || pairObj;
@@ -514,7 +515,7 @@ export default function TradingProfileModal({
                                     </div>
                                 </div>
                                 <div className={`${styles.fieldGroup} ${styles.fieldGroupTopGap10}`}>
-                                    <label>Active Trading Sessions</label>
+                                    <label>{t('profile.tradingProfileModal.activeSessions', 'Active Trading Sessions')}</label>
                                     <div className={styles.chipsWrap}>
                                         {AVAILABLE_SESSIONS.map((sessObj) => {
                                             const sessId = sessObj.id || sessObj;
@@ -556,7 +557,7 @@ export default function TradingProfileModal({
                                     onClick={handleCloseModal}
                                     disabled={submitting}
                                 >
-                                    Cancel
+                                    {t('profile.tradingProfileModal.cancel', 'Cancel')}
                                 </button>
                                 {currentStep > 1 && (
                                     <button
@@ -565,14 +566,14 @@ export default function TradingProfileModal({
                                         onClick={handlePrevStep}
                                         disabled={submitting}
                                     >
-                                        ← Back
+                                        {t('profile.tradingProfileModal.back', '← Back')}
                                     </button>
                                 )}
                             </div>
 
                             {currentStep < 5 ? (
                                 <button type="button" className={styles.btnAnalyzeSubmit} onClick={handleNextStep}>
-                                    <span>Next Step →</span>
+                                    <span>{t('profile.tradingProfileModal.nextStep', 'Next Step →')}</span>
                                 </button>
                             ) : (
                                 <button
@@ -584,7 +585,7 @@ export default function TradingProfileModal({
                                     {submitting ? (
                                         <>
                                             <span className={styles.livePulseDot} />
-                                            <span>Generating AI Analysis...</span>
+                                            <span>{t('profile.tradingProfileModal.generating', 'Generating AI Analysis...')}</span>
                                         </>
                                     ) : (
                                         <>
@@ -593,7 +594,7 @@ export default function TradingProfileModal({
                                                 <path d="M19 16L20.2 19.3L23.5 20.5L20.2 21.7L19 25L17.8 21.7L14.5 20.5L17.8 19.3L19 16Z" opacity="0.85" />
                                                 <path d="M5 2L5.8 4.2L8 5L5.8 5.8L5 8L4.2 5.8L2 5L4.2 4.2L5 2Z" opacity="0.85" />
                                             </svg>
-                                            <span>Generate AI Profile Analysis</span>
+                                            <span>{t('profile.tradingProfileModal.generate', 'Generate AI Profile Analysis')}</span>
                                         </>
                                     )}
                                 </button>

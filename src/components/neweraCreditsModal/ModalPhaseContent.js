@@ -6,11 +6,17 @@ import BrokerRequestsHistory from '@/components/brokerCredits/BrokerRequestsHist
 import { formatLotCreditCopy } from '@/services/brokerCreditsService';
 import { renderWithBoldPlaceholders } from './modalHelpers';
 import styles from './neweraCreditsModal.module.scss';
+import { useServerText } from '@/lib/i18n';
 
 /**
  * Renders Phase 1 (Link/Welcome), Phase 2 (Deposit), Phase 3 (Lots),
  * and the compact request history drawer inside NeweraCreditsModal.
  */
+function ServerText({ text }) {
+    const shown = useServerText(text);
+    return <>{shown}</>;
+}
+
 export default function ModalPhaseContent({
     t,
     brokerName,
@@ -85,7 +91,7 @@ export default function ModalPhaseContent({
                             <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                             <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
-                        <span>{welcomeReceived ? `Link ${brokerName} Account` : t('neweraModal.welcomeBonus', 'Welcome Bonus')}</span>
+                        <span>{welcomeReceived ? t('neweraModal.modalPhaseContent.linkBrokerAccount', 'Link {{broker}} Account', { broker: brokerName }) : t('neweraModal.welcomeBonus', 'Welcome Bonus')}</span>
                     </h2>
 
                     <div className={styles.welcomeText}>
@@ -94,8 +100,8 @@ export default function ModalPhaseContent({
 
                     {latestRejectedForStage && (
                         <div className={styles.rejectedBanner} role="alert">
-                            <strong>Previous request rejected:</strong>{' '}
-                            {latestRejectedForStage.rejected_reason || 'Please check your details and submit again.'}
+                            <strong>{t('neweraModal.modalPhaseContent.prevRejected', 'Previous request rejected:')}</strong>{' '}
+                            {latestRejectedForStage.rejected_reason ? <ServerText text={latestRejectedForStage.rejected_reason} /> : t('neweraModal.modalPhaseContent.checkDetails', 'Please check your details and submit again.')}
                         </div>
                     )}
 
@@ -138,13 +144,13 @@ export default function ModalPhaseContent({
                                 <div className={styles.linkForm}>
                                     <span className={styles.pendingBadge}>
                                         <span className={`${styles.pulseDot} ${styles.amberDot}`} />
-                                        Verification in progress
+                                        {t('neweraModal.modalPhaseContent.verificationInProgress', 'Verification in progress')}
                                     </span>
                                     <div className={styles.inputWrapper}>
                                         <Input
                                             type="text"
                                             name="account_number"
-                                            value={linkedAccount || accountNumber || 'Submitted'}
+                                            value={linkedAccount || accountNumber || t('neweraModal.modalPhaseContent.submitted', 'Submitted')}
                                             onChange={() => { }}
                                             disabled
                                         />
@@ -158,7 +164,7 @@ export default function ModalPhaseContent({
                                                 type="text"
                                                 inputMode="numeric"
                                                 pattern="[0-9]+"
-                                                placeholder="Account Number (e.g. 778899)"
+                                                placeholder={t('neweraModal.modalPhaseContent.accountNumberPlaceholder', 'Account Number (e.g. 778899)')}
                                                 name="account_number"
                                                 value={accountNumber}
                                                 onKeyDown={(e) => {
@@ -186,7 +192,7 @@ export default function ModalPhaseContent({
                                             disabled
                                         />
                                     </div>
-                                    {error && <p className={styles.error} role="alert">{error}</p>}
+                                    {error && <p className={styles.error} role="alert"><ServerText text={error} /></p>}
                                     <button
                                         type="submit"
                                         className={styles.submitBtn}
@@ -227,7 +233,7 @@ export default function ModalPhaseContent({
                     <div className={styles.autoStatusCard}>
                         {((!isFifo && linkedAccount) || email) && (
                             <div className={styles.accountInfoBadge}>
-                                {!isFifo && linkedAccount && <span>Account: #{linkedAccount}</span>}
+                                {!isFifo && linkedAccount && <span>{t('neweraModal.modalPhaseContent.accountNumberLabel', 'Account: #{{account}}', { account: linkedAccount })}</span>}
                                 {!isFifo && linkedAccount && email && <span>•</span>}
                                 {email && (
                                     <>
@@ -244,41 +250,41 @@ export default function ModalPhaseContent({
                         <p className={styles.statusMessage}>
                             {thresholdText && depositCreditsVal ? (
                                 (isApi || isFifo) ? (
-                                    <>Deposit <strong>{thresholdText}</strong> into your <strong>{brokerName}</strong> trading account to receive <strong>{depositCreditsVal}</strong> additional credits.</>
+                                    <>{t('neweraModal.modalPhaseContent.depositForCredits', 'Deposit {{amount}} into your {{broker}} trading account to receive {{credits}} additional credits.', { amount: thresholdText, broker: brokerName, credits: depositCreditsVal })}</>
                                 ) : (
-                                    <>Deposit at least <strong>{thresholdText}</strong> into your <strong>{brokerName}</strong> account to receive <strong>{depositCreditsVal}</strong> deposit credits.</>
+                                    <>{t('neweraModal.modalPhaseContent.depositAtLeastForCredits', 'Deposit at least {{amount}} into your {{broker}} account to receive {{credits}} deposit credits.', { amount: thresholdText, broker: brokerName, credits: depositCreditsVal })}</>
                                 )
                             ) : thresholdText ? (
-                                <>Deposit at least <strong>{thresholdText}</strong> into your <strong>{brokerName}</strong> account first, then claim your deposit credit.</>
+                                <>{t('neweraModal.modalPhaseContent.depositAtLeastFirst', 'Deposit at least {{amount}} into your {{broker}} account first, then claim your deposit credit.', { amount: thresholdText, broker: brokerName })}</>
                             ) : (
-                                <>Make a qualifying deposit into your <strong>{brokerName}</strong> account first, then claim your deposit credit.</>
+                                <>{t('neweraModal.modalPhaseContent.makeDepositFirst', 'Make a qualifying deposit into your {{broker}} account first, then claim your deposit credit.', { broker: brokerName })}</>
                             )}
                         </p>
 
                         {latestRejectedForStage && (
                             <div className={styles.rejectedBanner} role="alert">
-                                <strong>Previous deposit request rejected:</strong>{' '}
-                                {latestRejectedForStage.rejected_reason || 'Please verify your deposit and try again.'}
+                                <strong>{t('neweraModal.modalPhaseContent.prevDepositRejected', 'Previous deposit request rejected:')}</strong>{' '}
+                                {latestRejectedForStage.rejected_reason ? <ServerText text={latestRejectedForStage.rejected_reason} /> : t('neweraModal.modalPhaseContent.verifyDeposit', 'Please verify your deposit and try again.')}
                             </div>
                         )}
 
-                        {error && <p className={styles.error} role="alert">{error}</p>}
+                        {error && <p className={styles.error} role="alert"><ServerText text={error} /></p>}
 
                         <div className={styles.statusIndicator}>
                             {!isApi && !isFifo && stage === 'deposit_pending' ? (
                                 <>
                                     <div className={`${styles.pulseDot} ${styles.amberDot}`} />
-                                    <span>Deposit verification in progress</span>
+                                    <span>{t('neweraModal.modalPhaseContent.depositVerificationInProgress', 'Deposit verification in progress')}</span>
                                 </>
                             ) : submitting ? (
                                 <>
                                     <div className={styles.pulseDot} />
                                     <span>
                                         {isApi
-                                            ? `Syncing credits from ${brokerName}...`
+                                            ? t('neweraModal.modalPhaseContent.syncingCredits', 'Syncing credits from {{broker}}...', { broker: brokerName })
                                             : isFifo
-                                            ? `Verifying deposit from ${brokerName}...`
-                                            : 'Submitting deposit request...'}
+                                            ? t('neweraModal.modalPhaseContent.verifyingDeposit', 'Verifying deposit from {{broker}}...', { broker: brokerName })
+                                            : t('neweraModal.modalPhaseContent.submittingDeposit', 'Submitting deposit request...')}
                                     </span>
                                 </>
                             ) : (
@@ -289,14 +295,14 @@ export default function ModalPhaseContent({
                                             <polyline points="22 4 12 14.01 9 11.01" />
                                         </svg>
                                     )}
-                                    <span>{lastNotice || ((isApi || isFifo) ? t('neweraModal.checkedJustNow', 'Checked just now.') : 'Ready to verify your deposit.')}</span>
+                                    <span>{lastNotice ? <ServerText text={lastNotice} /> : ((isApi || isFifo) ? t('neweraModal.checkedJustNow', 'Checked just now.') : t('neweraModal.modalPhaseContent.readyVerifyDeposit', 'Ready to verify your deposit.'))}</span>
                                     <button
                                         type="button"
                                         className={styles.recheckBtn}
                                         onClick={handlePhase2Or3Action}
                                         disabled={submitting}
                                     >
-                                        {isApi ? 'Sync Credits' : isFifo ? t('neweraModal.checkAgainBtn', 'Check Again') : 'Claim deposit credit'}
+                                        {isApi ? t('neweraModal.modalPhaseContent.syncCredits', 'Sync Credits') : isFifo ? t('neweraModal.checkAgainBtn', 'Check Again') : t('neweraModal.modalPhaseContent.claimDepositCredit', 'Claim deposit credit')}
                                     </button>
                                 </>
                             )}
@@ -319,7 +325,7 @@ export default function ModalPhaseContent({
                     <div className={styles.autoStatusCard}>
                         {((!isFifo && linkedAccount) || email) && (
                             <div className={styles.accountInfoBadge}>
-                                {!isFifo && linkedAccount && <span>Account: #{linkedAccount}</span>}
+                                {!isFifo && linkedAccount && <span>{t('neweraModal.modalPhaseContent.accountNumberLabel', 'Account: #{{account}}', { account: linkedAccount })}</span>}
                                 {!isFifo && linkedAccount && email && <span>•</span>}
                                 {email && (
                                     <>
@@ -335,11 +341,11 @@ export default function ModalPhaseContent({
 
                         <p className={styles.statusMessage}>
                             {stage === 'lot_broker_inactive' ? (
-                                <>Lot credits are only available on the active broker.</>
+                                <>{t('neweraModal.modalPhaseContent.lotOnlyActive', 'Lot credits are only available on the active broker.')}</>
                             ) : stage === 'waiting' ? (
-                                <>Use your remaining <strong>{availableCredits ?? 0}</strong> credits to unlock lot credits.</>
+                                <>{t('neweraModal.modalPhaseContent.useRemaining', 'Use your remaining {{credits}} credits to unlock lot credits.', { credits: availableCredits ?? 0 })}</>
                             ) : (
-                                formatLotCreditCopy(settings, brokerName, isFifo)
+                                <ServerText text={formatLotCreditCopy(settings, brokerName, isFifo)} />
                             )}
                         </p>
 
@@ -347,7 +353,7 @@ export default function ModalPhaseContent({
                             <div className={styles.inputWrapper}>
                                 <Input
                                     type="email"
-                                    placeholder={t('neweraModal.enterEmailPlaceholder', 'Enter FIFO Account Email')}
+                                    placeholder={t('neweraModal.enterFifoEmailPlaceholder', 'Enter FIFO Account Email')}
                                     name="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
@@ -359,34 +365,34 @@ export default function ModalPhaseContent({
 
                         {latestRejectedForStage && (
                             <div className={styles.rejectedBanner} role="alert">
-                                <strong>Previous lot request rejected:</strong>{' '}
-                                {latestRejectedForStage.rejected_reason || 'Please check your closed lots and submit again.'}
+                                <strong>{t('neweraModal.modalPhaseContent.prevLotRejected', 'Previous lot request rejected:')}</strong>{' '}
+                                {latestRejectedForStage.rejected_reason ? <ServerText text={latestRejectedForStage.rejected_reason} /> : t('neweraModal.modalPhaseContent.checkLots', 'Please check your closed lots and submit again.')}
                             </div>
                         )}
 
-                        {error && <p className={styles.error} role="alert">{error}</p>}
+                        {error && <p className={styles.error} role="alert"><ServerText text={error} /></p>}
 
                         {stage !== 'lot_broker_inactive' && (
                             <div className={styles.statusIndicator}>
                                 {!isApi && !isFifo && stage === 'lot_pending' ? (
                                     <>
                                         <div className={`${styles.pulseDot} ${styles.amberDot}`} />
-                                        <span>Lot verification in progress</span>
+                                        <span>{t('neweraModal.modalPhaseContent.lotVerificationInProgress', 'Lot verification in progress')}</span>
                                         <button type="button" className={styles.recheckBtn} disabled>
-                                            Claim lot credits
+                                            {t('neweraModal.modalPhaseContent.claimLotCredits', 'Claim lot credits')}
                                         </button>
                                     </>
                                 ) : stage === 'waiting' ? (
                                     <>
-                                        <span>Remaining credits: {availableCredits ?? 0}</span>
+                                        <span>{t('neweraModal.modalPhaseContent.remainingCredits', 'Remaining credits: {{credits}}', { credits: availableCredits ?? 0 })}</span>
                                         <button type="button" className={styles.recheckBtn} disabled>
-                                            Claim lot credits
+                                            {t('neweraModal.modalPhaseContent.claimLotCredits', 'Claim lot credits')}
                                         </button>
                                     </>
                                 ) : submitting ? (
                                     <>
                                         <div className={styles.pulseDot} />
-                                        <span>{isApi ? 'Syncing trading volume...' : isFifo ? 'Verifying closed lots...' : 'Submitting lot request...'}</span>
+                                        <span>{isApi ? t('neweraModal.modalPhaseContent.syncingVolume', 'Syncing trading volume...') : isFifo ? t('neweraModal.modalPhaseContent.verifyingLots', 'Verifying closed lots...') : t('neweraModal.modalPhaseContent.submittingLot', 'Submitting lot request...')}</span>
                                     </>
                                 ) : (
                                     <>
@@ -396,14 +402,14 @@ export default function ModalPhaseContent({
                                                 <polyline points="22 4 12 14.01 9 11.01" />
                                             </svg>
                                         )}
-                                        <span>{lastNotice || ((isApi || isFifo) ? t('neweraModal.checkedJustNow', 'Checked just now.') : 'Ready to claim closed lot credits.')}</span>
+                                        <span>{lastNotice ? <ServerText text={lastNotice} /> : ((isApi || isFifo) ? t('neweraModal.checkedJustNow', 'Checked just now.') : t('neweraModal.modalPhaseContent.readyClaimLot', 'Ready to claim closed lot credits.'))}</span>
                                         <button
                                             type="button"
                                             className={styles.recheckBtn}
                                             onClick={handlePhase2Or3Action}
                                             disabled={submitting || (isFifo && (!email.trim() || !email.includes('@')))}
                                         >
-                                            {isApi ? 'Sync Credits' : isFifo ? t('neweraModal.checkAgainBtn', 'Check Again') : 'Claim lot credits'}
+                                            {isApi ? t('neweraModal.modalPhaseContent.syncCredits', 'Sync Credits') : isFifo ? t('neweraModal.checkAgainBtn', 'Check Again') : t('neweraModal.modalPhaseContent.claimLotCredits', 'Claim lot credits')}
                                         </button>
                                     </>
                                 )}
@@ -422,8 +428,8 @@ export default function ModalPhaseContent({
                         onClick={() => setShowHistory((prev) => !prev)}
                     >
                         {showHistory
-                            ? 'Hide request history'
-                            : `View my credit requests (${allRequests.length})`}
+                            ? t('neweraModal.modalPhaseContent.hideHistory', 'Hide request history')
+                            : t('neweraModal.modalPhaseContent.viewRequests', 'View my credit requests ({{count}})', { count: allRequests.length })}
                     </button>
                     {showHistory && (
                         <BrokerRequestsHistory

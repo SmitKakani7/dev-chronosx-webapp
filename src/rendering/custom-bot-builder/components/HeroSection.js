@@ -3,6 +3,7 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import { authNavigate } from '@/lib/authRedirect';
 import { motion } from 'framer-motion';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from '../customBotBuilder.module.scss';
 
 const BotSparklesIcon = () => (
@@ -26,25 +27,27 @@ const ChartBacktestIcon = () => (
   </svg>
 );
 
-const HIGHLIGHTS = [
+const getHighlights = (t) => [
   {
     icon: <BotSparklesIcon />,
-    title: "AI-Assisted Creation",
-    desc: "Describe your trading idea in natural language and let AI help build your bot."
+    title: t('customBotBuilder.heroSection.aiAssistedCreation', 'AI-Assisted Creation'),
+    desc: t('customBotBuilder.heroSection.describeYourTradingIdea', 'Describe your trading idea in natural language and let AI help build your bot.')
   },
   {
     icon: <SlidersRuleIcon />,
-    title: "Custom Rules",
-    desc: "Define your own entry, exit, and risk-management conditions."
+    title: t('customBotBuilder.heroSection.customRules', 'Custom Rules'),
+    desc: t('customBotBuilder.heroSection.defineYourOwnEntry', 'Define your own entry, exit, and risk-management conditions.')
   },
   {
     icon: <ChartBacktestIcon />,
-    title: "Backtesting Ready",
-    desc: "Send your completed bot directly into historical backtesting."
+    title: t('customBotBuilder.heroSection.backtestingReady', 'Backtesting Ready'),
+    desc: t('customBotBuilder.heroSection.sendYourCompletedBot', 'Send your completed bot directly into historical backtesting.')
   }
 ];
 
 export default function HeroSection({ onStartClick, onCustomClick }) {
+  const { t } = useLanguage();
+  const HIGHLIGHTS = getHighlights(t);
   const router = useRouter();
   return (
     <section className={styles.heroSection}>
@@ -52,24 +55,24 @@ export default function HeroSection({ onStartClick, onCustomClick }) {
         {/* Top Tag Badge */}
         <div className={styles.heroBadge}>
           <span className={styles.pulseDot} />
-          AI TRADING BOT BUILDER
+          {t('customBotBuilder.heroSection.aiTradingBotBuilder', 'AI TRADING BOT BUILDER')}
         </div>
 
         {/* Hero Title */}
         <h1 className={styles.heroTitle}>
-          Build Your Strategy. <br />
-          <span className={styles.highlight}>Automate Your Edge.</span>
+          {t('customBotBuilder.heroSection.buildYourStrategy', 'Build Your Strategy.')} <br />
+          <span className={styles.highlight}>{t('customBotBuilder.heroSection.automateYourEdge', 'Automate Your Edge.')}</span>
         </h1>
 
         {/* Hero Subtext */}
         <p className={styles.heroSubtext}>
-          Turn your trading ideas into configurable algorithmic bots with ChronosX. Choose an AI-powered workflow to describe your strategy in plain English, or build every rule manually with the Custom Bot Builder.
+          {t('customBotBuilder.heroSection.turnYourTradingIdeas', 'Turn your trading ideas into configurable algorithmic bots with ChronosX. Choose an AI-powered workflow to describe your strategy in plain English, or build every rule manually with the Custom Bot Builder.')}
         </p>
 
         {/* Hero CTAs */}
         <div className={styles.heroCtaGroup}>
           <button className={styles.heroPrimaryBtn} onClick={() => authNavigate(router, '/bot-builder')}>
-            CREATE YOUR BOT
+            {t('customBotBuilder.heroSection.createYourBot', 'CREATE YOUR BOT')}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />

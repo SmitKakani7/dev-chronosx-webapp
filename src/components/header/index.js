@@ -421,13 +421,13 @@ export default function Header() {
                 <div className={`${styles.headerAlignment} ${scrolled ? styles.alignmentScrolled : ''}`}>
                     {/* Brand Logo */}
                     <div className={styles.logo}>
-                        <Link href="/" aria-label="ChronosX Home">
-                            <img src={activeLogo} alt="ChronosX Logo" />
+                        <Link href="/" aria-label={t('header.chronosxHome', 'ChronosX Home')}>
+                            <img src={activeLogo} alt={t('header.chronosxLogo', 'ChronosX Logo')} />
                         </Link>
                     </div>
 
                     {/* Desktop Navigation */}
-                    <nav className={styles.menu} aria-label="Main Navigation">
+                    <nav className={styles.menu} aria-label={t('header.mainNavigation', 'Main Navigation')}>
                         <ul>
                             {navItems.map((item) => {
                                 const active = isLinkActive(item);
@@ -537,7 +537,7 @@ export default function Header() {
                         type="button"
                         className={`${styles.hamburgerBtn} ${mobileMenuOpen ? styles.hamburgerActive : ''}`}
                         onClick={() => setMobileMenuOpen(prev => !prev)}
-                        aria-label="Toggle navigation menu"
+                        aria-label={t('header.toggleNavigationMenu', 'Toggle navigation menu')}
                         aria-expanded={mobileMenuOpen}
                     >
                         <span className={styles.line} />

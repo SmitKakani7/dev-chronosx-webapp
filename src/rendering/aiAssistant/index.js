@@ -169,11 +169,11 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
     const validateImageFile = (file) => {
         if (!file) return false;
         if (!file.type || !file.type.startsWith('image/')) {
-            toast('Strictly image files allowed (PNG, JPG, WebP)');
+            toast(t('aiAssistant.index.imageFilesOnly', 'Strictly image files allowed (PNG, JPG, WebP)'));
             return false;
         }
         if (file.size > MAX_IMAGE_SIZE_BYTES) {
-            toast(`Image size must be less than ${MAX_IMAGE_SIZE_MB}MB`);
+            toast(t('aiAssistant.index.imageTooLarge', 'Image size must be less than {{size}}MB', { size: MAX_IMAGE_SIZE_MB }));
             return false;
         }
         return true;
@@ -244,7 +244,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
             const optimizedUrl = await compressImageDataUrl(rawUrl);
             setAttachmentDraft({
                 url: optimizedUrl,
-                name: file.name || 'Image Attachment',
+                name: file.name || t('aiAssistant.index.imageAttachment', 'Image Attachment'),
                 type: file.type || 'image/jpeg'
             });
             setSelectedPair('Market Overview');
@@ -294,7 +294,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                 const optimizedUrl = await compressImageDataUrl(rawUrl);
                 setAttachmentDraft({
                     url: optimizedUrl,
-                    name: file.name || 'Image Attachment',
+                    name: file.name || t('aiAssistant.index.imageAttachment', 'Image Attachment'),
                     type: file.type || 'image/jpeg'
                 });
                 setSelectedPair('Market Overview');
@@ -554,7 +554,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         setConfirmDeleteOpen(false);
     };
 
-    const getQuestionText = (item) => item.title || item.name || item.first_question || item.question || item.message || item.input_data || 'Untitled Conversation';
+    const getQuestionText = (item) => item.title || item.name || item.first_question || item.question || item.message || item.input_data || t('aiAssistant.index.untitledConversation', 'Untitled Conversation');
 
     const chatInputBarElement = (
         <ChatInputBar
@@ -618,7 +618,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                                     className={`${styles.chartHeaderBtn} ${showChart ? styles.chartHeaderBtnActive : styles.chartHeaderBtnInactive}`}
                                     onClick={() => setShowChart((prev) => !prev)}
                                     title={showChart ? t('aiAssistant.hideChart', 'Hide Chart (ON)') : t('aiAssistant.showChart', 'Show Chart (OFF)')}
-                                    aria-label="Toggle Chart On/Off"
+                                    aria-label={t('aiAssistant.index.toggleChart', 'Toggle Chart On/Off')}
                                 >
                                     <span className={`${styles.chartPillSwitch} ${showChart ? styles.chartPillSwitchOn : styles.chartPillSwitchOff}`}>
                                         <span className={styles.chartPillLabel}>{t('aiAssistant.chart', 'Chart')}</span>
@@ -691,7 +691,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                     <div
                         className={`${styles.resizerSplitter} ${isDragging ? styles.resizerActive : ''}`}
                         onMouseDown={handleMouseDown}
-                        title="Drag to resize panels"
+                        title={t('aiAssistant.index.dragToResize', 'Drag to resize panels')}
                     >
                         <div className={styles.resizerLine} />
                     </div>

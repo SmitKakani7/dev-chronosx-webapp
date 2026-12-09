@@ -9,17 +9,45 @@ import {
     getTodayDateStr
 } from '@/utils/dateRangeUtils';
 
-const MONTH_NAMES = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
+const getMonthNames = (t) => [
+    t('components.customDatePicker.month0', 'January'),
+    t('components.customDatePicker.month1', 'February'),
+    t('components.customDatePicker.month2', 'March'),
+    t('components.customDatePicker.month3', 'April'),
+    t('components.customDatePicker.month4', 'May'),
+    t('components.customDatePicker.month5', 'June'),
+    t('components.customDatePicker.month6', 'July'),
+    t('components.customDatePicker.month7', 'August'),
+    t('components.customDatePicker.month8', 'September'),
+    t('components.customDatePicker.month9', 'October'),
+    t('components.customDatePicker.month10', 'November'),
+    t('components.customDatePicker.month11', 'December')
 ];
 
-const MONTH_SHORT = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+const getMonthShort = (t) => [
+    t('components.customDatePicker.monthShort0', 'Jan'),
+    t('components.customDatePicker.monthShort1', 'Feb'),
+    t('components.customDatePicker.monthShort2', 'Mar'),
+    t('components.customDatePicker.monthShort3', 'Apr'),
+    t('components.customDatePicker.monthShort4', 'May'),
+    t('components.customDatePicker.monthShort5', 'Jun'),
+    t('components.customDatePicker.monthShort6', 'Jul'),
+    t('components.customDatePicker.monthShort7', 'Aug'),
+    t('components.customDatePicker.monthShort8', 'Sep'),
+    t('components.customDatePicker.monthShort9', 'Oct'),
+    t('components.customDatePicker.monthShort10', 'Nov'),
+    t('components.customDatePicker.monthShort11', 'Dec')
 ];
 
-const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const getWeekdays = (t) => [
+    t('components.customDatePicker.weekday0', 'Su'),
+    t('components.customDatePicker.weekday1', 'Mo'),
+    t('components.customDatePicker.weekday2', 'Tu'),
+    t('components.customDatePicker.weekday3', 'We'),
+    t('components.customDatePicker.weekday4', 'Th'),
+    t('components.customDatePicker.weekday5', 'Fr'),
+    t('components.customDatePicker.weekday6', 'Sa')
+];
 
 export default function CustomDatePicker({
 
@@ -27,12 +55,15 @@ export default function CustomDatePicker({
     onChange,
     min = '',
     max = '',
-    placeholder = 'Select Date',
+    placeholder,
     width = '135px',
     align = 'left',
     disabled = false
 }) {
     const { t } = useLanguage();
+    const MONTH_NAMES = getMonthNames(t);
+    const MONTH_SHORT = getMonthShort(t);
+    const WEEKDAYS = getWeekdays(t);
     const [isOpen, setIsOpen] = useState(false);
     const [viewMode, setViewMode] = useState('days'); // 'days' | 'monthsYears'
     const containerRef = useRef(null);
@@ -205,7 +236,7 @@ export default function CustomDatePicker({
                 disabled={disabled}
             >
                 <span className={displayValue ? styles.datePickerValue : styles.datePickerPlaceholder}>
-                    {displayValue || placeholder}
+                    {displayValue || placeholder || t('components.customDatePicker.selectDate', 'Select Date')}
                 </span>
 
                 <span className={styles.calendarIconWrap}>
@@ -350,7 +381,7 @@ export default function CustomDatePicker({
                             className={styles.presetBtn}
                             onClick={handleSelectToday}
                         >
-                            Today
+                            {t('components.customDatePicker.today', 'Today')}
                         </button>
                         <button
                             type="button"
@@ -360,7 +391,7 @@ export default function CustomDatePicker({
                                 setViewMode('days');
                             }}
                         >
-                            Close
+                            {t('components.customDatePicker.close', 'Close')}
                         </button>
                     </div>
                 </div>

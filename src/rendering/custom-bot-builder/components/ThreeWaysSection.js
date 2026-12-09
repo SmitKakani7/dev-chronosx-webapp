@@ -3,6 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
 import styles from '../customBotBuilder.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
 const AiSparkIcon = () => (
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -25,50 +26,52 @@ const SettingsWizardIcon = () => (
   </svg>
 );
 
-const WAYS = [
+const getWays = (t) => [
   {
     id: "ai-builder",
     icon: <AiSparkIcon />,
-    title: "AI BOT BUILDER",
-    tagline: "Describe your strategy. Let AI structure it.",
-    desc: "Explain your trading idea in plain English and let ChronosX help transform it into an algorithmic strategy.",
+    title: t('customBotBuilder.threeWaysSection.aiBotBuilder', 'AI BOT BUILDER'),
+    tagline: t('customBotBuilder.threeWaysSection.describeYourStrategyLet', 'Describe your strategy. Let AI structure it.'),
+    desc: t('customBotBuilder.threeWaysSection.explainYourTradingIdea', 'Explain your trading idea in plain English and let ChronosX help transform it into an algorithmic strategy.'),
     highlights: [
-      "Convert natural-language strategy ideas into structured trading rules",
-      "Define indicators, entry conditions and exits with AI assistance",
-      "Tune parameters through an interactive workflow",
-      "Backtest your generated strategy before deployment"
+      t('customBotBuilder.threeWaysSection.convertNaturalLanguageStrategy', 'Convert natural-language strategy ideas into structured trading rules'),
+      t('customBotBuilder.threeWaysSection.defineIndicatorsEntryConditions', 'Define indicators, entry conditions and exits with AI assistance'),
+      t('customBotBuilder.threeWaysSection.tuneParametersThroughAn', 'Tune parameters through an interactive workflow'),
+      t('customBotBuilder.threeWaysSection.backtestYourGeneratedStrategy', 'Backtest your generated strategy before deployment')
     ],
-    cta: "BUILD WITH AI",
+    cta: t('customBotBuilder.threeWaysSection.buildWithAi', 'BUILD WITH AI'),
     illustration: "/assets/images/botai.png",
     cardClass: "aiCard"
   },
   {
     id: "custom-builder",
     icon: <SettingsWizardIcon />,
-    title: "CUSTOM BOT BUILDER",
-    tagline: "Build every rule exactly the way you want.",
-    desc: "Create your bot step-by-step using structured inputs for indicators, conditions, execution rules and risk management.",
+    title: t('customBotBuilder.threeWaysSection.customBotBuilder', 'CUSTOM BOT BUILDER'),
+    tagline: t('customBotBuilder.threeWaysSection.buildEveryRuleExactly', 'Build every rule exactly the way you want.'),
+    desc: t('customBotBuilder.threeWaysSection.createYourBotStep', 'Create your bot step-by-step using structured inputs for indicators, conditions, execution rules and risk management.'),
     highlights: [
-      "Configure technical indicators and trigger conditions",
-      "Set entry, take-profit and stop-loss rules",
-      "Define position sizing and risk parameters",
-      "Build deterministic execution logic without writing code"
+      t('customBotBuilder.threeWaysSection.configureTechnicalIndicatorsAnd', 'Configure technical indicators and trigger conditions'),
+      t('customBotBuilder.threeWaysSection.setEntryTakeProfit', 'Set entry, take-profit and stop-loss rules'),
+      t('customBotBuilder.threeWaysSection.definePositionSizingAnd', 'Define position sizing and risk parameters'),
+      t('customBotBuilder.threeWaysSection.buildDeterministicExecutionLogic', 'Build deterministic execution logic without writing code')
     ],
-    cta: "BUILD CUSTOM BOT",
+    cta: t('customBotBuilder.threeWaysSection.buildCustomBot', 'BUILD CUSTOM BOT'),
     illustration: "/assets/images/botcutom.png",
     cardClass: "customCard"
   }
 ];
 
 export default function ThreeWaysSection({ onSelectWay }) {
+  const { t } = useLanguage();
+  const WAYS = getWays(t);
   return (
     <section className={styles.threeWaysSection}>
       <div className="container">
         <SectionHeader
-          badge="TWO WAYS TO BUILD"
-          title1="Your Strategy. Your Rules."
-          title2="Your Bot."
-          description="Whether you have a strategy in your head or already know every entry and exit condition, ChronosX gives you two ways to turn it into a trading bot."
+          badge={t('customBotBuilder.threeWaysSection.twoWaysToBuild', 'TWO WAYS TO BUILD')}
+          title1={t('customBotBuilder.threeWaysSection.yourStrategyYourRules', 'Your Strategy. Your Rules.')}
+          title2={t('customBotBuilder.threeWaysSection.yourBot', 'Your Bot.')}
+          description={t('customBotBuilder.threeWaysSection.whetherYouHaveA', 'Whether you have a strategy in your head or already know every entry and exit condition, ChronosX gives you two ways to turn it into a trading bot.')}
         />
 
         <div className={styles.twoCardsGrid}>
@@ -106,7 +109,7 @@ export default function ThreeWaysSection({ onSelectWay }) {
                 <div className={styles.botTagline}>{way.tagline}</div>
                 <p className={styles.botDescription}>{way.desc}</p>
 
-                <div className={styles.highlightsHeader}>Highlights</div>
+                <div className={styles.highlightsHeader}>{t('customBotBuilder.threeWaysSection.highlights', 'Highlights')}</div>
                 <div className={styles.featureList}>
                   {way.highlights.map((h, hIdx) => (
                     <div key={hIdx} className={styles.botList}>

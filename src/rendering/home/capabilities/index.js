@@ -8,6 +8,15 @@ import { navigateFeature } from '@/lib/authRedirect';
 import styles from './capabilities.module.scss';
 import SectionHeader from '@/components/sectionHeader';
 
+const HERO_CANDLES = [
+  { cx: 28, y1: 84, y2: 124, y: 92, h: 24, color: '#EF4444', delay: 0.02, origin: '28px 116px' },
+  { cx: 64, y1: 74, y2: 114, y: 82, h: 22, color: '#EF4444', delay: 0.08, origin: '64px 104px' },
+  { cx: 100, y1: 58, y2: 98, y: 66, h: 24, color: '#34D399', delay: 0.14, origin: '100px 90px' },
+  { cx: 136, y1: 44, y2: 84, y: 52, h: 24, color: '#34D399', delay: 0.2, origin: '136px 76px' },
+  { cx: 172, y1: 30, y2: 70, y: 38, h: 24, color: '#34D399', delay: 0.26, origin: '172px 62px' },
+  { cx: 208, y1: 14, y2: 54, y: 22, h: 24, color: '#34D399', delay: 0.32, origin: '208px 46px' },
+];
+
 export default function Capabilities() {
   const { t } = useLanguage();
   const { theme } = useTheme();
@@ -69,14 +78,14 @@ export default function Capabilities() {
               <div className={styles.cardRightAnim}>
                 <div className={`${styles.widgetBox} ${hoveredIndex === 0 ? styles.widgetActive : ''}`}>
                   <div className={styles.widgetTopRow}>
-                    <span className={styles.tickerText}>XAU/USD · 1H</span>
-                    <span className={styles.proTag}>BUY/SELL · PRO</span>
+                    <span className={styles.tickerText}>{t('homeSections.capabilities.tickerText', 'XAU/USD · 1H')}</span>
+                    <span className={styles.proTag}>{t('homeSections.capabilities.buySellPro', 'BUY/SELL · PRO')}</span>
                   </div>
 
                   <div className={styles.candlestickArea}>
                     {/* Floating BUY Badge */}
                     <div className={`${styles.buyBadge} ${hoveredIndex === 0 ? styles.buyBadgeActive : ''}`}>
-                      BUY · 0.94
+                      {t('homeSections.capabilities.buyBadge', 'BUY · 0.94')}
                       <span className={styles.beaconDot}></span>
                     </div>
 
@@ -95,101 +104,23 @@ export default function Capabilities() {
                             filter="drop-shadow(0 0 10px rgba(24, 201, 139, 0.95))"
                           />
 
-                          <g className={styles.growingCandle}>
-                            <line x1="28" y1="84" x2="28" y2="124" stroke="#EF4444" strokeWidth="1.5" />
-                            <motion.rect
-                              x="22"
-                              y="92"
-                              width="12"
-                              height="24"
-                              fill="#EF4444"
-                              rx="2"
-                              initial={{ scaleY: 0.3 }}
-                              animate={{ scaleY: 1 }}
-                              transition={{ duration: 0.35, delay: 0.02 }}
-                              style={{ transformOrigin: "28px 116px" }}
-                            />
-                          </g>
-
-                          <g className={styles.growingCandle}>
-                            <line x1="64" y1="74" x2="64" y2="114" stroke="#EF4444" strokeWidth="1.5" />
-                            <motion.rect
-                              x="58"
-                              y="82"
-                              width="12"
-                              height="22"
-                              fill="#EF4444"
-                              rx="2"
-                              initial={{ scaleY: 0.3 }}
-                              animate={{ scaleY: 1 }}
-                              transition={{ duration: 0.35, delay: 0.08 }}
-                              style={{ transformOrigin: "64px 104px" }}
-                            />
-                          </g>
-
-                          <g className={styles.growingCandle}>
-                            <line x1="100" y1="58" x2="100" y2="98" stroke="#34D399" strokeWidth="1.5" />
-                            <motion.rect
-                              x="94"
-                              y="66"
-                              width="12"
-                              height="24"
-                              fill="#34D399"
-                              rx="2"
-                              initial={{ scaleY: 0.3 }}
-                              animate={{ scaleY: 1 }}
-                              transition={{ duration: 0.35, delay: 0.14 }}
-                              style={{ transformOrigin: "100px 90px" }}
-                            />
-                          </g>
-
-                          <g className={styles.growingCandle}>
-                            <line x1="136" y1="44" x2="136" y2="84" stroke="#34D399" strokeWidth="1.5" />
-                            <motion.rect
-                              x="130"
-                              y="52"
-                              width="12"
-                              height="24"
-                              fill="#34D399"
-                              rx="2"
-                              initial={{ scaleY: 0.3 }}
-                              animate={{ scaleY: 1 }}
-                              transition={{ duration: 0.35, delay: 0.2 }}
-                              style={{ transformOrigin: "136px 76px" }}
-                            />
-                          </g>
-
-                          <g className={styles.growingCandle}>
-                            <line x1="172" y1="30" x2="172" y2="70" stroke="#34D399" strokeWidth="1.5" />
-                            <motion.rect
-                              x="166"
-                              y="38"
-                              width="12"
-                              height="24"
-                              fill="#34D399"
-                              rx="2"
-                              initial={{ scaleY: 0.3 }}
-                              animate={{ scaleY: 1 }}
-                              transition={{ duration: 0.35, delay: 0.26 }}
-                              style={{ transformOrigin: "172px 62px" }}
-                            />
-                          </g>
-
-                          <g className={styles.growingCandle}>
-                            <line x1="208" y1="14" x2="208" y2="54" stroke="#34D399" strokeWidth="1.5" />
-                            <motion.rect
-                              x="202"
-                              y="22"
-                              width="12"
-                              height="24"
-                              fill="#34D399"
-                              rx="2"
-                              initial={{ scaleY: 0.3 }}
-                              animate={{ scaleY: 1 }}
-                              transition={{ duration: 0.35, delay: 0.32 }}
-                              style={{ transformOrigin: "208px 46px" }}
-                            />
-                          </g>
+                          {HERO_CANDLES.map((c) => (
+                            <g key={c.cx} className={styles.growingCandle}>
+                              <line x1={c.cx} y1={c.y1} x2={c.cx} y2={c.y2} stroke={c.color} strokeWidth="1.5" />
+                              <motion.rect
+                                x={c.cx - 6}
+                                y={c.y}
+                                width="12"
+                                height={c.h}
+                                fill={c.color}
+                                rx="2"
+                                initial={{ scaleY: 0.3 }}
+                                animate={{ scaleY: 1 }}
+                                transition={{ duration: 0.35, delay: c.delay }}
+                                style={{ transformOrigin: c.origin }}
+                              />
+                            </g>
+                          ))}
 
                           <circle cx="208" cy="24" r="5" fill="#6EE7B7" />
                           <circle cx="208" cy="24" r="2.5" fill="#FFFFFF" />
@@ -209,7 +140,7 @@ export default function Capabilities() {
                     </svg>
 
                     <div className={styles.widgetFooterMeta}>
-                      0 REPAINT · 0 LAG · ALL TFS
+                      {t('homeSections.capabilities.noRepaint', '0 REPAINT · 0 LAG · ALL TFS')}
                     </div>
                   </div>
                 </div>
@@ -330,8 +261,8 @@ export default function Capabilities() {
               <div className={styles.cardRightAnim}>
                 <div className={`${styles.widgetBox} ${hoveredIndex === 2 ? styles.widgetActive : ''}`}>
                   <div className={styles.widgetTopRow}>
-                    <span className={styles.equityLabel}>BOT LOGIC · AUTOMATED</span>
-                    <span className={styles.sampleBadge}>ACTIVE</span>
+                    <span className={styles.equityLabel}>{t('homeSections.capabilities.botLogic', 'BOT LOGIC · AUTOMATED')}</span>
+                    <span className={styles.sampleBadge}>{t('homeSections.capabilities.active', 'ACTIVE')}</span>
                   </div>
 
                   <div className={styles.equityArea}>
@@ -418,7 +349,7 @@ export default function Capabilities() {
                       transition={{ duration: 0.35, delay: 0.2 }}
                     >
                       <div className={`${styles.statPill} ${hoveredIndex === 2 ? styles.statPillActive : ''}`}>
-                        <span className={styles.statTitle}>WIN</span>
+                        <span className={styles.statTitle}>{t('homeSections.capabilities.win', 'WIN')}</span>
                         <span className={styles.statNum}>68%</span>
                       </div>
                       <div className={`${styles.statPill} ${hoveredIndex === 2 ? styles.statPillActive : ''}`}>
@@ -426,7 +357,7 @@ export default function Capabilities() {
                         <span className={styles.statNum}>2.14</span>
                       </div>
                       <div className={`${styles.statPill} ${hoveredIndex === 2 ? styles.statPillActive : ''}`}>
-                        <span className={styles.statTitle}>MODE</span>
+                        <span className={styles.statTitle}>{t('homeSections.capabilities.mode', 'MODE')}</span>
                         <span className={styles.statNum}>24/7</span>
                       </div>
                     </motion.div>
@@ -474,7 +405,7 @@ export default function Capabilities() {
                 <div className={`${styles.widgetBox} ${hoveredIndex === 3 ? styles.widgetActive : ''}`}>
                   <div className={styles.widgetTopRow}>
                     <span className={styles.resLabel}>{t('homeSections.capabilities.resistanceBreak', 'RESISTANCE BREAK')}</span>
-                    <span className={`${styles.momText} ${hoveredIndex === 3 ? styles.momActive : ''}`}>MOM 0.86</span>
+                    <span className={`${styles.momText} ${hoveredIndex === 3 ? styles.momActive : ''}`}>{t('homeSections.capabilities.mom', 'MOM 0.86')}</span>
                   </div>
 
                   <div className={styles.breakoutArea}>
@@ -611,8 +542,8 @@ export default function Capabilities() {
               <div className={styles.cardRightAnim}>
                 <div className={`${styles.widgetBox} ${hoveredIndex === 4 ? styles.widgetActive : ''}`}>
                   <div className={styles.widgetTopRow}>
-                    <span className={styles.equityLabel}>PRE-TRADE AUDIT · 14-ATR</span>
-                    <span className={styles.sampleBadge}>SCORE 86</span>
+                    <span className={styles.equityLabel}>{t('homeSections.capabilities.preTradeAudit', 'PRE-TRADE AUDIT · 14-ATR')}</span>
+                    <span className={styles.sampleBadge}>{t('homeSections.capabilities.score', 'SCORE 86')}</span>
                   </div>
 
                   <div className={styles.equityArea} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -669,8 +600,8 @@ export default function Capabilities() {
                       })}
 
                       {/* Low / High labels */}
-                      <text x="16" y="122" fill="#18c98b" fontSize="9.5" fontWeight="700">LOW</text>
-                      <text x="196" y="122" fill="#ef4444" fontSize="9.5" fontWeight="700">HIGH</text>
+                      <text x="16" y="122" fill="#18c98b" fontSize="9.5" fontWeight="700">{t('homeSections.capabilities.low', 'LOW')}</text>
+                      <text x="196" y="122" fill="#ef4444" fontSize="9.5" fontWeight="700">{t('homeSections.capabilities.high', 'HIGH')}</text>
 
                       {/* Needle pivoted at exact (120, 102) */}
                       <g transform="translate(120, 102)">
@@ -733,7 +664,7 @@ export default function Capabilities() {
                 <div className={`${styles.widgetBox} ${hoveredIndex === 5 ? styles.widgetActive : ''}`}>
                   <div className={styles.widgetTopRow}>
                     <span className={styles.equityLabel}>{t('homeSections.capabilities.equityCurve', 'EQUITY CURVE · ILLUSTRATIVE')}</span>
-                    <span className={styles.sampleBadge}>SAMPLE</span>
+                    <span className={styles.sampleBadge}>{t('homeSections.capabilities.sample', 'SAMPLE')}</span>
                   </div>
 
                   <div className={styles.equityArea}>

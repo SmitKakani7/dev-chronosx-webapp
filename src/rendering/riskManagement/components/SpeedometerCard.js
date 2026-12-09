@@ -3,12 +3,14 @@
 import React from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import styles from './cards.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
 /* ─────────────────────────────────────────────────────────────────────
    Big Semicircle Speedometer  — green→sky gradient, flat bottom
    Matches "Customers Volume" reference image orientation
    ────────────────────────────────────────────────────────────────── */
 function BigSpeedometer({ score, maxScore = 100 }) {
+    const { t } = useLanguage();
     const TOTAL  = 32;    // spoke count — matches reference segment count
     const ARC    = 180;   // 180° = perfect semicircle, flat at bottom
     const START  = 270;   // my coord system: 270° = LEFT side
@@ -93,7 +95,7 @@ function BigSpeedometer({ score, maxScore = 100 }) {
                 fontFamily="inherit"
                 style={{ textTransform: 'uppercase', letterSpacing: '0.12em' }}
             >
-                PORTFOLIO HEALTH
+                {t('riskManagement.speedometerCard.portfolioHealth', 'PORTFOLIO HEALTH')}
             </text>
         </svg>
     );
@@ -103,12 +105,13 @@ function BigSpeedometer({ score, maxScore = 100 }) {
    Score Factor Progress Bar
    ────────────────────────────────────────────────────────────────── */
 function ScoreBar({ label, value, max }) {
+    const { t } = useLanguage();
     const pct = Math.min(100, Math.round((value / max) * 100));
     return (
         <div className={styles.scoreBarItem}>
             <div className={styles.scoreBarHeader}>
                 <span className={styles.scoreBarLabel}>{label}</span>
-                <span className={styles.scoreBarValue}>{value} / {max} pts</span>
+                <span className={styles.scoreBarValue}>{t('riskManagement.speedometerCard.pts', '{{value}} / {{max}} pts', { value, max })}</span>
             </div>
             <div className={styles.scoreBarTrack}>
                 <div className={styles.scoreBarFill} style={{ width: `${pct}%` }} />
@@ -121,6 +124,7 @@ function ScoreBar({ label, value, max }) {
    Main Speedometer Card
    ────────────────────────────────────────────────────────────────── */
 export default function SpeedometerCard({ data }) {
+    const { t } = useLanguage();
     if (!data) return null;
 
     const score    = Number(data.health_score ?? data.safety_score ?? data.score ?? 80);
@@ -152,10 +156,10 @@ export default function SpeedometerCard({ data }) {
                         <circle cx="12" cy="12" r="10"/>
                         <polyline points="12 6 12 12 16 14"/>
                     </svg>
-                    Portfolio Score
+                    {t('riskManagement.speedometerCard.portfolioScore', 'Portfolio Score')}
                 </h3>
                 <span className={`${commonStyles.headerBadge} ${getStatusBadge()}`}>
-                    {status}
+                    {status === 'HEALTHY' ? t('riskManagement.speedometerCard.healthy', 'HEALTHY') : status === 'MODERATE' ? t('riskManagement.speedometerCard.moderate', 'MODERATE') : status === 'CRITICAL' ? t('riskManagement.speedometerCard.critical', 'CRITICAL') : status}
                 </span>
             </div>
 
@@ -166,15 +170,15 @@ export default function SpeedometerCard({ data }) {
 
             {/* Score Factor Breakdown */}
             <div className={styles.scoreBreakdownBlock}>
-                <div className={styles.scoreBreakdownTitle}>SCORE FACTOR BREAKDOWN</div>
-                <ScoreBar label="Risk to Reward" value={rrScore}    max={rrMax}   />
-                <ScoreBar label="News Impact"    value={newsScore}   max={newsMax}  />
-                <ScoreBar label="Entry Quality"  value={entryScore}  max={entryMax} />
+                <div className={styles.scoreBreakdownTitle}>{t('riskManagement.speedometerCard.scoreFactorBreakdown', 'SCORE FACTOR BREAKDOWN')}</div>
+                <ScoreBar label={t('riskManagement.speedometerCard.riskToReward', 'Risk to Reward')} value={rrScore}    max={rrMax}   />
+                <ScoreBar label={t('riskManagement.speedometerCard.newsImpact', 'News Impact')}    value={newsScore}   max={newsMax}  />
+                <ScoreBar label={t('riskManagement.speedometerCard.entryQuality', 'Entry Quality')}  value={entryScore}  max={entryMax} />
             </div>
 
             {data.last_updated && (
                 <div className={styles.lastUpdated} style={{ marginTop: 4 }}>
-                    Updated: {data.last_updated}
+                    {t('riskManagement.speedometerCard.updated', 'Updated: {{value}}', { value: data.last_updated })}
                 </div>
             )}
         </div>

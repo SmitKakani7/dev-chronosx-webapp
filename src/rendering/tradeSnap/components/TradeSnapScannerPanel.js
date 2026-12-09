@@ -55,7 +55,7 @@ export default function TradeSnapScannerPanel({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginLeft: 'auto' }}>
                     {creditCost > 0 && (
                         <span style={{ fontSize: '12px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 10px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
-                            {creditCost} Credits / Usage
+                            {t('tradeSnap.tradeSnapScannerPanel.creditsPerUsage', '{{count}} Credits / Usage', { count: creditCost })}
                         </span>
                     )}
                     {isSharing && (
@@ -95,7 +95,7 @@ export default function TradeSnapScannerPanel({
                     <>
                         <button type="button" className={styles.btnDanger} onClick={stopScreenShare}>
                             <StopIcon />
-                            Stop Sharing
+                            {t('tradeSnap.tradeSnapScannerPanel.stopSharing', 'Stop Sharing')}
                         </button>
                         {autoCaptureInterval ? (
                             <NextScreenshotTimer

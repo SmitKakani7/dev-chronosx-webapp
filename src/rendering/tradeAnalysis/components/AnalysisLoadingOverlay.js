@@ -3,16 +3,18 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import styles from '../tradeAnalysis.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 import { SparklesIcon, LockIcon } from '@/icons/tradeAnalysisIcons';
 
 const STAGES = [
-    { label: 'Reading Statement & Normalizing Format', sub: 'Parsing broker CSV / PDF ledger structures' },
-    { label: 'Neural Trade Extraction', sub: 'Mapping tickets, fill prices, lot sizing & commissions' },
-    { label: 'Behavioral & Psychological Audit', sub: 'Scanning for FOMO impulses, revenge re-entries & tilt' },
-    { label: 'Synthesizing Executive Scorecard', sub: 'Computing win-rate, R:R edge & category grading' }
+    { labelKey: 'tradeAnalysis.analysisLoadingOverlay.stage1Label', label: 'Reading Statement & Normalizing Format', subKey: 'tradeAnalysis.analysisLoadingOverlay.stage1Sub', sub: 'Parsing broker CSV / PDF ledger structures' },
+    { labelKey: 'tradeAnalysis.analysisLoadingOverlay.stage2Label', label: 'Neural Trade Extraction', subKey: 'tradeAnalysis.analysisLoadingOverlay.stage2Sub', sub: 'Mapping tickets, fill prices, lot sizing & commissions' },
+    { labelKey: 'tradeAnalysis.analysisLoadingOverlay.stage3Label', label: 'Behavioral & Psychological Audit', subKey: 'tradeAnalysis.analysisLoadingOverlay.stage3Sub', sub: 'Scanning for FOMO impulses, revenge re-entries & tilt' },
+    { labelKey: 'tradeAnalysis.analysisLoadingOverlay.stage4Label', label: 'Synthesizing Executive Scorecard', subKey: 'tradeAnalysis.analysisLoadingOverlay.stage4Sub', sub: 'Computing win-rate, R:R edge & category grading' }
 ];
 
 export default function AnalysisLoadingOverlay({ file }) {
+    const { t } = useLanguage();
     const [currentStage, setCurrentStage] = useState(0);
     const [progress, setProgress] = useState(14);
 
@@ -45,7 +47,7 @@ export default function AnalysisLoadingOverlay({ file }) {
         ? file.size >= 1024 * 1024
             ? `${(file.size / (1024 * 1024)).toFixed(2)} MB`
             : `${(file.size / 1024).toFixed(1)} KB`
-        : 'Broker Export';
+        : t('tradeAnalysis.analysisLoadingOverlay.brokerExport', 'Broker Export');
 
     return (
         <motion.div
@@ -120,8 +122,8 @@ export default function AnalysisLoadingOverlay({ file }) {
 
                 {/* Main Header */}
                 <div className={styles.loadingHeaderArea}>
-                    <h3>AI Deep Audit in Progress</h3>
-                    <p>Extracting trading metrics, execution timing & psychological behavioral patterns.</p>
+                    <h3>{t('tradeAnalysis.analysisLoadingOverlay.title', 'AI Deep Audit in Progress')}</h3>
+                    <p>{t('tradeAnalysis.analysisLoadingOverlay.subtitle', 'Extracting trading metrics, execution timing & psychological behavioral patterns.')}</p>
                 </div>
 
                 {/* Active File Chip */}
@@ -174,8 +176,8 @@ export default function AnalysisLoadingOverlay({ file }) {
                                     )}
                                 </div>
                                 <div className={styles.stageContent}>
-                                    <div className={styles.stageTitle}>{stage.label}</div>
-                                    <div className={styles.stageSub}>{stage.sub}</div>
+                                    <div className={styles.stageTitle}>{t(stage.labelKey, stage.label)}</div>
+                                    <div className={styles.stageSub}>{t(stage.subKey, stage.sub)}</div>
                                 </div>
                             </div>
                         );
@@ -185,7 +187,7 @@ export default function AnalysisLoadingOverlay({ file }) {
                 {/* Security Footer Notice */}
                 <div className={styles.loadingSecurityNotice}>
                     <LockIcon />
-                    <span>256-Bit Encrypted Client-Side Execution • Secure & Confidential</span>
+                    <span>{t('tradeAnalysis.analysisLoadingOverlay.securityNotice', '256-Bit Encrypted Client-Side Execution • Secure & Confidential')}</span>
                 </div>
             </motion.div>
         </motion.div>

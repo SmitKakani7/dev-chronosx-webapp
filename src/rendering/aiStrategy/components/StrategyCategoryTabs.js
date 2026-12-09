@@ -53,7 +53,7 @@ export default function StrategyCategoryTabs({
     };
 
     return (
-        <div className={styles.strategyCategoryFilterBar} role="toolbar" aria-label="Strategy Category Filter">
+        <div className={styles.strategyCategoryFilterBar} role="toolbar" aria-label={t('aiStrategy.strategyCategoryTabs.ariaLabel', 'Strategy Category Filter')}>
             {/* Filter by Category Header */}
             <div className={styles.filterTitleGroup}>
                 <svg
