@@ -179,6 +179,11 @@ export default function ClarificationChipsView({
             setCustomTfOpen((prev) => !prev);
             return;
         }
+        if (opt.domain && !opt.pair && !opt.timeframe) {
+            // Analysis-domain action: label for display, full value as message, domain for routing
+            onSendChipText && onSendChipText(opt.value || opt.label, { domain: opt.domain, instrument: msg.instrument || msg.detected_pair || null });
+            return;
+        }
         if (opt.pair && (opt.action === 'switch_pair' || missingSlots.includes('instrument') || qType === 'pair_mismatch_clarification')) {
             const msgToSend = opt.action === 'switch_pair' ? (opt.value || 'done') : (opt.value || opt.pair);
             onSwitchPair && onSwitchPair(opt.pair, msgToSend);
@@ -250,11 +255,11 @@ export default function ClarificationChipsView({
 
                     return (
                         <button
-                            key={`${token}-${idx}`}
+                            key={`${opt.domain || ''}-${token}-${idx}`}
                             type="button"
                             disabled={disabled}
                             onClick={() => {
-                                if (isMultiActive && !isMtfBadge && opt.action !== 'open_custom_timeframe_selector' && !/,|\band\b/i.test(token)) {
+                                if (isMultiActive && !opt.domain && !isMtfBadge && opt.action !== 'open_custom_timeframe_selector' && !/,|\band\b/i.test(token)) {
                                     toggleMultiItem(opt);
                                 } else {
                                     submitSingleOption(opt);

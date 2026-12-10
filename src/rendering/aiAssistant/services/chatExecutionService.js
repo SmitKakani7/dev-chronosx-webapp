@@ -5,6 +5,7 @@ import { categorizeChatError } from '@/components/interactiveError';
 import { appendSingleErrorMessage } from '../utils/chatErrorMessages';
 import { buildChatRequestPayload } from './chatPayloadBuilder';
 import { streamChatRequest } from './chatStreamClient';
+import { submitDeepResearchJob } from './deepResearchJobService';
 import { CHAT_MODES, DEEP_RESEARCH_ENGINES } from '../types/chatContracts';
 import { resolveAttachmentTransportFields } from '../utils/chartAttachmentHelpers';
 
@@ -166,6 +167,7 @@ export async function executeChatTurn({
     fetchChatHistory,
     refreshCreditsFromServer,
     setHighlightPairSelector,
+    startDeepResearchJob,
 }) {
     const activeMode = item.chatMode || chatMode || CHAT_MODES.NORMAL;
     const activeDrType = item.deepResearchEngine || deepResearchEngine || DEEP_RESEARCH_ENGINES.TECHNICAL;
@@ -174,6 +176,8 @@ export async function executeChatTurn({
     const timeframeTouched = Boolean(item.timeframe || hasUserPickedTimeframe);
     const activeTf = item.timeframe || (hasUserPickedTimeframe ? selectedTimeframe : null);
     const activeThinkMode = activeMode === CHAT_MODES.DEEP_RESEARCH ? true : Boolean(item.thinkMode ?? thinkMode);
+    // Background Deep Research runs as a job (POST 202 -> job stream). Normal Chat / Think Mode keep direct SSE.
+    const isDeepResearchBackground = activeMode === CHAT_MODES.DEEP_RESEARCH && typeof startDeepResearchJob === 'function';
 
     const attachmentTransport = resolveAttachmentTransportFields(item.activeAttachment);
     if (attachmentTransport.hasAttachment && !attachmentTransport.ready) {
@@ -205,12 +209,13 @@ export async function executeChatTurn({
         message: payloadMessage,
         id: activeConvId,
         chatMode: activeMode,
-        stream: true,
-        background: false,
+        stream: !isDeepResearchBackground,
+        background: isDeepResearchBackground,
         pair: activePair,
         timeframe: hasAttachment ? null : activeTf,
         timeframeTouched: hasAttachment ? false : timeframeTouched,
         deepResearchType: activeDrType,
+        deepResearchTypeOverride: item.deepResearchTypeOverride || null,
         analysisPeriod: hasAttachment ? null : activeTerm,
         analysisPeriods: hasAttachment ? null : (item.analysisPeriods || null),
         imageBase64,
@@ -242,6 +247,9 @@ export async function executeChatTurn({
             deep_research_type: isTechnicalQuery ? 'technical' : undefined,
             user_prompt: item.userMsgText,
             time: new Date().toISOString(),
+            ...(isDeepResearchBackground
+                ? { researchActivity: { jobId: null, status: 'submitting', progress: null, hidden: false, userExpandedChoice: null, error: null } }
+                : {}),
         },
     ]);
 
@@ -313,7 +321,23 @@ export async function executeChatTurn({
     };
 
     try {
-        // SSE streaming / JSON path for both Normal Chat and Deep Research
+        if (isDeepResearchBackground) {
+            return await submitBackgroundDeepResearch({
+                payload, item, isStale, assistantPlaceholderId, setChatMessages, applyDoneData, startDeepResearchJob,
+                jobContext: {
+                    conversationId: activeConvId || null,
+                    userId: activeUid || null,
+                    pair: activePair,
+                    timeframe: activeTf,
+                    chatMode: activeMode,
+                    deepResearchEngine: activeDrType,
+                    activeThinkMode,
+                    hasAttachment,
+                },
+            });
+        }
+
+        // Direct SSE streaming / JSON path (Normal Chat, Think Mode)
         let thinkingStartedAt = null;
         const result = await streamChatRequest(payload, {
             onTechnicalUi: (techUi) => {
@@ -374,4 +398,55 @@ export async function executeChatTurn({
     } finally {
         setLiveStreamingStatus(null);
     }
+}
+
+/**
+ * Submit one background Deep Research job (never retried automatically) and hand it to the job tracker.
+ * HTTP 202 -> attach job_id + URLs to the pending assistant row and open the job stream.
+ * HTTP 200 -> regular final reply (e.g. clarification): use the normal completion handler.
+ * Non-2xx throws and is shown by the caller's error handler.
+ */
+async function submitBackgroundDeepResearch({
+    payload, item, isStale, assistantPlaceholderId, setChatMessages, applyDoneData, startDeepResearchJob, jobContext,
+}) {
+    const submission = await submitDeepResearchJob(payload);
+    if (isStale()) return submission;
+
+    if (submission.statusCode !== 202) {
+        applyDoneData(submission.data);
+        return submission.data;
+    }
+
+    const { jobId, statusUrl, streamUrl, data, retryAfterMs } = submission;
+    setChatMessages((prev) => prev.map((m) => (
+        m.id === assistantPlaceholderId
+            ? {
+                ...m,
+                job_id: jobId,
+                status_url: statusUrl,
+                stream_url: streamUrl || null,
+                researchActivity: {
+                    ...(m.researchActivity || {}),
+                    jobId,
+                    status: 'running',
+                    progress: data?.progress ?? null,
+                    error: null,
+                },
+            }
+            : m
+    )));
+
+    startDeepResearchJob({
+        ...jobContext,
+        jobId,
+        statusUrl,
+        streamUrl: streamUrl || null,
+        retryAfterMs: retryAfterMs || null,
+        userMsgId: item.msgId,
+        assistantMsgId: assistantPlaceholderId,
+        userMsgText: item.userMsgText,
+        retryPayload: item,
+        createdAt: new Date().toISOString(),
+    });
+    return submission;
 }

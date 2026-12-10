@@ -1,5 +1,6 @@
 import { BASE_URL, getAuthHeaders, tryRefreshToken, clearAuthAndRedirect } from '@/lib/apiClient';
 import { notifyCreditsUpdated, openCreditsModal } from '@/lib/credits';
+import { readSseResponse } from '../utils/sseParser';
 
 const REQUEST_TIMEOUT_MS = 120000;
 const STORAGE_KEY_PREFIX = 'chronosx_dr_jobs_';
@@ -115,15 +116,18 @@ export async function submitDeepResearchJob(payload, externalSignal = null) {
 
         if (res.status === 202) {
             const data = await res.json();
-            const jobId = data?.job_id || data?.jobId || data?.id;
-            const statusUrl = data?.status_url || data?.statusUrl || (jobId ? `/api/v1/chat/jobs/${jobId}` : '');
-            const streamUrl = data?.stream_url || data?.streamUrl || null;
+            const jobId = data?.job_id || data?.jobId;
             if (!jobId) {
                 const err = new Error('Background job accepted without a job ID.');
                 err.status = 500;
                 throw err;
             }
-            return { statusCode: 202, data, jobId: String(jobId), statusUrl, streamUrl };
+            // Prefer URLs from the 202 body; Location / Retry-After headers may be hidden by CORS
+            const defaults = buildDefaultJobUrls(jobId);
+            const statusUrl = data?.status_url || data?.statusUrl || res.headers.get('Location') || defaults.statusUrl;
+            const streamUrl = data?.stream_url || data?.streamUrl || defaults.streamUrl;
+            const retryAfterMs = parseRetryAfterMs(res);
+            return { statusCode: 202, data, jobId: String(jobId), statusUrl, streamUrl, retryAfterMs };
         }
 
         if (res.status === 200) {
@@ -170,60 +174,111 @@ export async function submitDeepResearchJob(payload, externalSignal = null) {
 }
 
 /**
- * Poll a Deep Research job status endpoint once with auth refresh on 401 and 404 detection.
+ * Only attach the bearer token to URLs on the configured backend origin or the app's same-origin API proxy.
+ * @param {string} url
+ * @returns {boolean}
+ */
+export function isTrustedJobUrl(url) {
+    if (!url) return false;
+    try {
+        const pageOrigin = typeof window !== 'undefined' ? window.location.origin : undefined;
+        const target = new URL(url, pageOrigin);
+        const allowed = new Set();
+        const backendOrigin = getBackendOrigin();
+        if (backendOrigin) allowed.add(new URL(backendOrigin, pageOrigin).origin);
+        if (pageOrigin) allowed.add(pageOrigin);
+        return allowed.has(target.origin);
+    } catch {
+        return false;
+    }
+}
+
+/** Build the default job URLs when the 202 body omitted them. */
+export function buildDefaultJobUrls(jobId) {
+    const id = encodeURIComponent(String(jobId || ''));
+    return {
+        statusUrl: `/api/v1/deep-research/jobs/${id}`,
+        streamUrl: `/api/v1/deep-research/jobs/${id}/stream`,
+    };
+}
+
+function parseRetryAfterMs(res) {
+    const raw = res?.headers?.get?.('Retry-After');
+    if (!raw) return null;
+    const secs = Number(raw);
+    if (Number.isFinite(secs) && secs >= 0) return Math.min(secs * 1000, 60000);
+    const dateMs = Date.parse(raw);
+    if (Number.isFinite(dateMs)) return Math.max(0, Math.min(dateMs - Date.now(), 60000));
+    return null;
+}
+
+/**
+ * Authenticated GET for job URLs with one token refresh on 401/403.
+ * Returns the final Response, or a marker object for auth failure / untrusted URL.
+ */
+async function authedJobGet(url, accept, signal) {
+    const resolvedUrl = resolveJobStatusUrl(url);
+    if (!resolvedUrl) return { notFound: true };
+    if (!isTrustedJobUrl(resolvedUrl)) {
+        const err = new Error('Refusing to send credentials to an untrusted job URL.');
+        err.status = 0;
+        err.untrusted = true;
+        throw err;
+    }
+
+    const headers = {
+        accept,
+        'ngrok-skip-browser-warning': 'true',
+        ...getAuthHeaders(),
+    };
+    const init = { method: 'GET', headers, signal, cache: 'no-store' };
+
+    let res = await fetch(resolvedUrl, init);
+    if (res.status === 401 || res.status === 403) {
+        const freshToken = await tryRefreshToken();
+        if (!freshToken) {
+            if (res.status === 401) clearAuthAndRedirect();
+            return { authFailed: true, status: res.status };
+        }
+        headers.Authorization = `Bearer ${freshToken}`;
+        res = await fetch(resolvedUrl, init);
+        if (res.status === 401 || res.status === 403) {
+            return { authFailed: true, status: res.status };
+        }
+    }
+    return { res };
+}
+
+function buildHttpError(res, errData, fallback) {
+    const err = new Error(extractErrorMessage(errData, fallback));
+    err.status = res.status;
+    err.data = errData;
+    err.retryAfterMs = parseRetryAfterMs(res);
+    return err;
+}
+
+/**
+ * Read the latest Deep Research job snapshot once (recovery, reload, or polling fallback).
+ * A research failure arrives as HTTP 200 with status: "failed" in the body.
  *
  * @param {string} statusUrl
  * @param {AbortSignal|null} externalSignal
  * @returns {Promise<{ ok: boolean, notFound?: boolean, authFailed?: boolean, data?: Object }>}
+ * @throws Error with `.status` and `.retryAfterMs` on 429 / 5xx / network failures
  */
 export async function fetchDeepResearchJobStatus(statusUrl, externalSignal = null) {
-    const resolvedUrl = resolveJobStatusUrl(statusUrl);
-    if (!resolvedUrl) {
-        return { ok: false, notFound: true };
-    }
-
-    const headers = {
-        accept: 'application/json',
-        'ngrok-skip-browser-warning': 'true',
-        ...getAuthHeaders(),
-    };
-
     const { signal, cleanup } = buildCombinedSignal(externalSignal);
-
     try {
-        let res = await fetch(resolvedUrl, {
-            method: 'GET',
-            headers,
-            signal,
-        });
+        const out = await authedJobGet(statusUrl, 'application/json', signal);
+        if (out.notFound) return { ok: false, notFound: true };
+        if (out.authFailed) return { ok: false, authFailed: true, status: out.status };
 
-        if (res.status === 401) {
-            const freshToken = await tryRefreshToken();
-            if (freshToken) {
-                headers.Authorization = `Bearer ${freshToken}`;
-                res = await fetch(resolvedUrl, {
-                    method: 'GET',
-                    headers,
-                    signal,
-                });
-            } else {
-                clearAuthAndRedirect();
-                return { ok: false, authFailed: true };
-            }
-        }
-
-        if (res.status === 404) {
-            return { ok: false, notFound: true };
-        }
-
+        const { res } = out;
+        if (res.status === 404) return { ok: false, notFound: true };
         if (!res.ok) {
             const errData = await res.json().catch(() => ({}));
-            const err = new Error(extractErrorMessage(errData, `Status poll failed (${res.status})`));
-            err.status = res.status;
-            err.data = errData;
-            throw err;
+            throw buildHttpError(res, errData, `Status check failed (${res.status})`);
         }
-
         const data = await res.json();
         return { ok: true, data };
     } finally {
@@ -232,104 +287,81 @@ export async function fetchDeepResearchJobStatus(statusUrl, externalSignal = nul
 }
 
 /**
- * Subscribe to a Deep Research job SSE stream (GET stream_url with Accept: text/event-stream).
- * Ignores comment keepalives, parses `event: job` snapshots, and imposes no fixed 120s deadline.
+ * Subscribe to a Deep Research job SSE stream (GET stream_url, Accept: text/event-stream).
+ * Every `event: job` carries a complete snapshot. No fixed request deadline is applied:
+ * research jobs can run for minutes; liveness is tracked through onActivity (bytes + keepalives).
+ *
+ * Resolves with:
+ *  - { ok: true, ended: true }               body ended (caller decides whether the job is terminal)
+ *  - { ok: false, interrupted: true, ... }   server sent `event: error` (status lookup / transport problem)
+ *  - { ok: false, notFound | authFailed }    terminal transport outcomes
+ * Throws on network errors, non-2xx (with .retryAfterMs), or a non-SSE content type.
  *
  * @param {string} streamUrl
  * @param {Object} options
- * @param {Function} options.onJobSnapshot - (snapshotObj) => void
- * @param {AbortSignal|null} options.signal
- * @returns {Promise<{ ok: boolean, notFound?: boolean, authFailed?: boolean, ended?: boolean }>}
+ * @param {(snapshot: Object) => void} options.onJobSnapshot
+ * @param {() => void} [options.onActivity] - called for every received chunk or keepalive
+ * @param {AbortSignal|null} [options.signal]
  */
-export async function subscribeDeepResearchJobStream(streamUrl, { onJobSnapshot, signal = null } = {}) {
-    const resolvedUrl = resolveJobStatusUrl(streamUrl);
-    if (!resolvedUrl) {
-        return { ok: false, notFound: true };
-    }
+export async function subscribeDeepResearchJobStream(streamUrl, { onJobSnapshot, onActivity, signal = null } = {}) {
+    const out = await authedJobGet(streamUrl, 'text/event-stream', signal);
+    if (out.notFound) return { ok: false, notFound: true };
+    if (out.authFailed) return { ok: false, authFailed: true, status: out.status };
 
-    const headers = {
-        accept: 'text/event-stream',
-        'ngrok-skip-browser-warning': 'true',
-        ...getAuthHeaders(),
-    };
-
-    let res = await fetch(resolvedUrl, {
-        method: 'GET',
-        headers,
-        signal,
-    });
-
-    if (res.status === 401) {
-        const freshToken = await tryRefreshToken();
-        if (freshToken) {
-            headers.Authorization = `Bearer ${freshToken}`;
-            res = await fetch(resolvedUrl, {
-                method: 'GET',
-                headers,
-                signal,
-            });
-        } else {
-            clearAuthAndRedirect();
-            return { ok: false, authFailed: true };
-        }
-    }
-
-    if (res.status === 404) {
-        return { ok: false, notFound: true };
-    }
-
+    const { res } = out;
+    if (res.status === 404) return { ok: false, notFound: true };
     if (!res.ok || !res.body) {
-        const err = new Error(`Job stream connection failed (${res.status})`);
+        const errData = await res.json().catch(() => ({}));
+        throw buildHttpError(res, errData, `Job stream connection failed (${res.status})`);
+    }
+
+    const contentType = (res.headers.get('content-type') || '').toLowerCase();
+    if (!contentType.startsWith('text/event-stream')) {
+        try {
+            await res.body.cancel();
+        } catch {
+            /* ignore */
+        }
+        const err = new Error(`Unexpected job stream content type: ${contentType || 'none'}`);
         err.status = res.status;
+        err.badContentType = true;
         throw err;
     }
 
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder('utf-8');
-    let buffer = '';
+    let interruption = null;
+    const activity = () => {
+        if (typeof onActivity === 'function') onActivity();
+    };
 
-    while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        buffer += decoder.decode(value, { stream: true });
-        const blocks = buffer.split(/\r?\n\r?\n/);
-        buffer = blocks.pop() || '';
-
-        for (const block of blocks) {
-            const lines = block.split(/\r?\n/);
-            let eventName = 'message';
-            let dataStr = '';
-
-            for (const line of lines) {
-                if (!line || line.startsWith(':')) {
-                    // Ignore SSE comment keepalives and empty lines
-                    continue;
-                }
-                if (line.startsWith('event:')) {
-                    eventName = line.slice(6).trim();
-                } else if (line.startsWith('data:')) {
-                    dataStr += (dataStr ? '\n' : '') + line.slice(5).trim();
-                }
-            }
-
-            if (!dataStr) continue;
-
-            let parsedData = null;
+    await readSseResponse(res, {
+        onBytes: activity,
+        onComment: activity,
+        onEvent: ({ event, data }) => {
+            if (interruption) return;
+            let parsed = null;
             try {
-                parsedData = JSON.parse(dataStr);
+                parsed = JSON.parse(data);
             } catch {
-                continue;
+                return;
             }
+            if (!parsed || typeof parsed !== 'object') return;
 
-            if (eventName === 'job' || (eventName === 'message' && parsedData && typeof parsedData === 'object' && ('status' in parsedData || 'progress' in parsedData || 'job_id' in parsedData))) {
-                if (typeof onJobSnapshot === 'function') {
-                    onJobSnapshot(parsedData);
-                }
+            if (event === 'error') {
+                interruption = {
+                    statusCode: parsed.status_code ?? null,
+                    error: parsed.error || parsed.message || 'Job stream interrupted.',
+                };
+                return;
             }
-        }
+            if (event === 'job' && typeof onJobSnapshot === 'function') {
+                onJobSnapshot(parsed);
+            }
+        },
+    });
+
+    if (interruption) {
+        return { ok: false, interrupted: true, ...interruption };
     }
-
     return { ok: true, ended: true };
 }
 

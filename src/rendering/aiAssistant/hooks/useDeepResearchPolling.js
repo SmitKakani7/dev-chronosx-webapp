@@ -14,12 +14,21 @@ import {
     finalizeCompletedTurnSideEffects,
 } from '../services/chatExecutionService';
 import { extractChatId } from '@/context/toolState/aiAssistantStoreHelpers';
+import { categorizeChatError } from '@/components/interactiveError';
+import { appendSingleErrorMessage } from '../utils/chatErrorMessages';
+import {
+    DEFAULT_POLL_INTERVAL_MS,
+    MAX_STREAM_FAILURES_BEFORE_POLLING,
+    isTerminalCompleted,
+    isTerminalFailed,
+    snapshotMatchesJob,
+    getBackoffDelay,
+    getReconnectDelay,
+    buildRunningJobPatch,
+} from '../utils/deepResearchJobState';
 
-const NORMAL_POLL_INTERVAL_MS = 3000;
-const BACKOFF_SCHEDULE_MS = [3000, 6000, 12000, 24000, 30000];
-
-const TERMINAL_COMPLETED = new Set(['completed', 'complete', 'done', 'succeeded', 'success']);
-const TERMINAL_FAILED = new Set(['failed', 'error', 'cancelled', 'canceled', 'expired']);
+const NOT_FOUND_MESSAGE = 'Progress for this research could not be recovered. The job may have expired or is no longer available.';
+const SESSION_MESSAGE = 'Your session has expired. Please sign in again to see this research result.';
 
 function isMessageMatch(msg, job) {
     if (!msg || msg.role !== 'assistant') return false;
@@ -29,9 +38,12 @@ function isMessageMatch(msg, job) {
 }
 
 /**
- * Per-job Deep Research state machine: subscribes to SSE stream_url when available,
- * falls back to status_url polling with backoff, persists pending jobs in sessionStorage,
- * and cleans up on unmount or logout.
+ * Per-job Deep Research state machine.
+ *
+ * One live transport per job: the SSE stream_url is primary. When it ends or fails before a
+ * terminal snapshot, the old reader is aborted, status_url is read once, and the stream is
+ * reopened (or status polling takes over after repeated stream failures). Both GETs feed
+ * the same snapshot reducer, and a terminal row never changes again.
  */
 export function useDeepResearchPolling({
     userId,
@@ -46,9 +58,16 @@ export function useDeepResearchPolling({
     const appliedTerminalJobsRef = useRef(new Set());
     const isMountedRef = useRef(true);
 
-    const stopJobSubscription = useCallback((jobId) => {
-        const entry = activeJobsRef.current.get(String(jobId));
+    const getEntry = (jobId) => activeJobsRef.current.get(String(jobId));
+    const isLive = (jobId) =>
+        isMountedRef.current &&
+        activeJobsRef.current.has(String(jobId)) &&
+        !appliedTerminalJobsRef.current.has(String(jobId));
+
+    /** Abort the current reader / request and clear the pending timer, keeping the entry. */
+    const stopTransport = useCallback((entry) => {
         if (!entry) return;
+        entry.generation += 1;
         if (entry.timerId) {
             clearTimeout(entry.timerId);
             entry.timerId = null;
@@ -56,19 +75,25 @@ export function useDeepResearchPolling({
         if (entry.abortController) {
             try {
                 entry.abortController.abort();
-            } catch {}
+            } catch {
+                /* ignore */
+            }
             entry.abortController = null;
         }
-        activeJobsRef.current.delete(String(jobId));
     }, []);
+
+    const stopJobSubscription = useCallback((jobId) => {
+        const entry = getEntry(jobId);
+        if (!entry) return;
+        stopTransport(entry);
+        activeJobsRef.current.delete(String(jobId));
+    }, [stopTransport]);
 
     const abortAllPolling = useCallback((clearStorage = false) => {
         for (const jobId of Array.from(activeJobsRef.current.keys())) {
             stopJobSubscription(jobId);
         }
-        if (clearStorage) {
-            clearPendingDeepResearchJobs();
-        }
+        if (clearStorage) clearPendingDeepResearchJobs();
     }, [stopJobSubscription]);
 
     const updateJobMessage = useCallback((job, updater) => {
@@ -77,6 +102,8 @@ export function useDeepResearchPolling({
             let changed = false;
             const next = prev.map((m) => {
                 if (!isMessageMatch(m, job)) return m;
+                // A terminal row stays terminal: never revert it with a late running snapshot
+                if (m.researchActivity?.status === 'completed' || m.researchActivity?.status === 'failed') return m;
                 changed = true;
                 return updater(m);
             });
@@ -93,7 +120,8 @@ export function useDeepResearchPolling({
         removePendingDeepResearchJob(job.userId || userId, jobId);
 
         const resultData = payload?.result || payload;
-        const progress = payload?.progress ?? payload?.result?.progress ?? null;
+        const progress = payload?.progress ?? null;
+        const thinkingText = typeof payload?.thinking_text === 'string' ? payload.thinking_text : undefined;
         const { resolvedQueryType, patch } = buildCompletedAssistantMessagePatch(
             resultData,
             {},
@@ -101,26 +129,30 @@ export function useDeepResearchPolling({
                 activeMode: job.chatMode,
                 activeDrType: job.deepResearchEngine,
                 activeThinkMode: job.activeThinkMode,
+                hasAttachment: Boolean(job.hasAttachment),
             }
         );
 
-        updateJobMessage(job, (existing) => {
-            const prevActivity = existing.researchActivity || {};
-            const finalProgress = progress || prevActivity.progress || null;
-            return {
-                ...existing,
-                ...patch,
-                partial_text: null,
-                job_id: jobId,
-                researchActivity: {
-                    ...prevActivity,
-                    jobId,
-                    status: 'completed',
-                    progress: finalProgress,
-                    error: null,
-                },
-            };
-        });
+        if (isMountedRef.current) {
+            setChatMessages((prev) => prev.map((existing) => {
+                if (!isMessageMatch(existing, job)) return existing;
+                const prevActivity = existing.researchActivity || {};
+                return {
+                    ...existing,
+                    ...patch,
+                    partial_text: null,
+                    job_id: jobId,
+                    researchActivity: {
+                        ...prevActivity,
+                        jobId,
+                        status: 'completed',
+                        progress: progress || prevActivity.progress || null,
+                        ...(thinkingText !== undefined ? { thinkingText } : {}),
+                        error: null,
+                    },
+                };
+            }));
+        }
 
         const respConvId = resultData?.id || resultData?.response?.id || extractChatId(resultData);
         const viewingConvId = currentConversationIdRef?.current;
@@ -132,6 +164,7 @@ export function useDeepResearchPolling({
             )
         );
 
+        // Credits are reconciled exactly once here (result.available_credits / credits_used)
         finalizeCompletedTurnSideEffects(resultData, resolvedQueryType, {
             activeUid: job.userId || userId,
             currentConversationIdRef: shouldUpdateConvId ? currentConversationIdRef : null,
@@ -143,7 +176,7 @@ export function useDeepResearchPolling({
     }, [
         userId,
         stopJobSubscription,
-        updateJobMessage,
+        setChatMessages,
         currentConversationIdRef,
         setCurrentConversationId,
         fetchChatHistory,
@@ -151,242 +184,250 @@ export function useDeepResearchPolling({
         setHighlightPairSelector,
     ]);
 
-    const applyTerminalFailed = useCallback((job, errorMessage, progress = null, isNotFound = false) => {
+    /**
+     * Terminal failure: clear provisional text and replace the turn with ONE error card.
+     * Credits are left unchanged (a failed job with zero credits_used never alters the balance).
+     */
+    const applyTerminalFailed = useCallback((job, { message, errorCode = null, statusCode = 0, keepPending = false } = {}) => {
         const jobId = String(job.jobId);
         if (appliedTerminalJobsRef.current.has(jobId)) return;
         appliedTerminalJobsRef.current.add(jobId);
 
         stopJobSubscription(jobId);
-        removePendingDeepResearchJob(job.userId || userId, jobId);
+        if (!keepPending) removePendingDeepResearchJob(job.userId || userId, jobId);
 
-        const messageText = errorMessage || (isNotFound
-            ? 'This research job is no longer available.'
-            : 'Deep Research failed to complete. You can retry to start a new job.');
+        const text = message || 'Deep Research failed to complete. You can retry to start a new job.';
+        const errorDetail = categorizeChatError({ message: text, error_code: errorCode }, statusCode);
 
-        updateJobMessage(job, (existing) => {
-            const prevActivity = existing.researchActivity || {};
-            return {
-                ...existing,
-                isStreaming: false,
-                isThinking: false,
-                streamingStage: null,
+        if (!isMountedRef.current) return;
+        setChatMessages((prev) => {
+            const row = prev.find((m) => isMessageMatch(m, job));
+            if (!row) return prev;
+            return appendSingleErrorMessage(prev, {
+                id: `err_${jobId}`,
+                role: 'error',
+                isError: true,
+                ...errorDetail,
+                message: text,
+                rawError: text,
+                error_code: errorCode || errorDetail.error_code || null,
                 job_id: jobId,
-                researchActivity: {
-                    ...prevActivity,
-                    jobId,
-                    status: 'failed',
-                    progress: progress || prevActivity.progress || null,
-                    error: messageText,
-                    isNotFound,
-                    retryPayload: job.retryPayload || existing.researchActivity?.retryPayload || null,
-                },
-            };
+                user_prompt: job.userMsgText,
+                retryPayload: job.retryPayload || null,
+            }, row.id);
         });
-    }, [userId, stopJobSubscription, updateJobMessage]);
+    }, [userId, stopJobSubscription, setChatMessages]);
 
-    /**
-     * Unified job-state reducer used by both SSE `event: job` and `status_url` polling.
-     * Returns true if the snapshot was terminal.
-     */
+    const handleNotFound = useCallback((job) => {
+        applyTerminalFailed(job, { message: NOT_FOUND_MESSAGE, errorCode: 'JOB_NOT_FOUND', statusCode: 404 });
+        // The turn may already be saved: refresh history so a completed answer can be reopened
+        const uid = job.userId || userId;
+        if (job.conversationId && uid && fetchChatHistory) {
+            fetchChatHistory(uid).catch(() => {});
+        }
+    }, [applyTerminalFailed, userId, fetchChatHistory]);
+
+    const handleAuthFailure = useCallback((job, status) => {
+        // The server job keeps running; keep its record so it can be recovered after sign-in
+        applyTerminalFailed(job, { message: SESSION_MESSAGE, errorCode: 'SESSION_EXPIRED', statusCode: status || 401, keepPending: true });
+        appliedTerminalJobsRef.current.delete(String(job.jobId));
+        if (status === 401) abortAllPolling(true);
+    }, [applyTerminalFailed, abortAllPolling]);
+
+    /** Unified reducer for SSE `event: job` and status_url snapshots. Returns true when terminal. */
     const applyJobSnapshot = useCallback((job, snapshot) => {
         if (!snapshot || typeof snapshot !== 'object') return false;
-        const data = snapshot;
-        const rawStatus = String(data.status || 'running').toLowerCase();
-        const progress = data.progress ?? null;
-        const partialText = typeof data.partial_text === 'string' ? data.partial_text : undefined;
+        if (!snapshotMatchesJob(snapshot, job.jobId)) return false;
+        if (appliedTerminalJobsRef.current.has(String(job.jobId))) return true;
 
-        if (TERMINAL_COMPLETED.has(rawStatus)) {
-            applyTerminalCompleted(job, data);
+        if (isTerminalCompleted(snapshot.status)) {
+            applyTerminalCompleted(job, snapshot);
+            return true;
+        }
+        if (isTerminalFailed(snapshot.status)) {
+            const raw = snapshot.message || snapshot.error || snapshot.detail;
+            applyTerminalFailed(job, {
+                message: typeof raw === 'string' ? raw : 'Deep Research job failed.',
+                errorCode: snapshot.error_code || null,
+            });
             return true;
         }
 
-        if (TERMINAL_FAILED.has(rawStatus)) {
-            const errMsg = data.error || data.message || data.detail || 'Deep Research job failed.';
-            applyTerminalFailed(job, typeof errMsg === 'string' ? errMsg : 'Deep Research job failed.', progress, false);
-            return true;
-        }
-
-        updateJobMessage(job, (existing) => ({
-            ...existing,
-            isStreaming: true,
-            job_id: String(job.jobId),
-            ...(partialText !== undefined ? { partial_text: partialText } : {}),
-            researchActivity: {
-                ...(existing.researchActivity || {}),
-                jobId: String(job.jobId),
-                status: 'running',
-                progress: progress !== null ? progress : (existing.researchActivity?.progress ?? null),
-                error: null,
-            },
-        }));
-
+        updateJobMessage(job, (existing) => buildRunningJobPatch(existing, snapshot, job.jobId));
         return false;
     }, [applyTerminalCompleted, applyTerminalFailed, updateJobMessage]);
 
-    const scheduleNextPoll = useCallback((job, delayMs) => {
-        if (!isMountedRef.current) return;
-        const entry = activeJobsRef.current.get(String(job.jobId));
-        if (!entry) return;
+    const markReconnecting = useCallback((job) => {
+        updateJobMessage(job, (existing) => ({
+            ...existing,
+            researchActivity: { ...(existing.researchActivity || {}), jobId: String(job.jobId), status: 'reconnecting' },
+        }));
+    }, [updateJobMessage]);
 
-        entry.timerId = setTimeout(async () => {
-            if (!isMountedRef.current || !activeJobsRef.current.has(String(job.jobId))) return;
+    // Transport functions reference each other; route calls through refs to keep identities stable.
+    const openStreamRef = useRef(null);
+    const checkStatusRef = useRef(null);
 
-            const controller = new AbortController();
-            entry.abortController = controller;
+    const schedule = useCallback((job, delayMs, fn) => {
+        const entry = getEntry(job.jobId);
+        if (!entry || !isLive(job.jobId)) return;
+        if (entry.timerId) clearTimeout(entry.timerId);
+        entry.timerId = setTimeout(() => {
+            entry.timerId = null;
+            if (isLive(job.jobId)) fn(job);
+        }, Math.max(0, delayMs));
+    }, []);
 
-            try {
-                const res = await fetchDeepResearchJobStatus(job.statusUrl, controller.signal);
+    /**
+     * One status read. Terminal -> settle. Running -> reopen the stream, or keep polling once
+     * streaming has failed repeatedly. Transient errors back off (honouring Retry-After).
+     */
+    const checkStatus = useCallback(async (job) => {
+        const entry = getEntry(job.jobId);
+        if (!entry || !isLive(job.jobId) || entry.statusInFlight) return;
 
-                if (!isMountedRef.current || !activeJobsRef.current.has(String(job.jobId))) return;
-
-                if (res.authFailed) {
-                    abortAllPolling(true);
-                    return;
-                }
-
-                if (res.notFound) {
-                    applyTerminalFailed(job, 'This research job is no longer available.', null, true);
-                    return;
-                }
-
-                entry.errorCount = 0;
-                const isTerminal = applyJobSnapshot(job, res.data || {});
-                if (!isTerminal) {
-                    scheduleNextPoll(job, NORMAL_POLL_INTERVAL_MS);
-                }
-            } catch {
-                if (controller.signal.aborted || !isMountedRef.current) return;
-                if (!activeJobsRef.current.has(String(job.jobId))) return;
-
-                const idx = Math.min(entry.errorCount, BACKOFF_SCHEDULE_MS.length - 1);
-                const nextDelay = BACKOFF_SCHEDULE_MS[idx];
-                entry.errorCount += 1;
-
-                updateJobMessage(job, (existing) => ({
-                    ...existing,
-                    researchActivity: {
-                        ...(existing.researchActivity || {}),
-                        jobId: String(job.jobId),
-                        status: 'reconnecting',
-                    },
-                }));
-
-                scheduleNextPoll(job, nextDelay);
-            }
-        }, delayMs);
-    }, [abortAllPolling, applyJobSnapshot, applyTerminalFailed, updateJobMessage]);
-
-    const startStreamWithPollingFallback = useCallback(async (job) => {
-        const jobId = String(job.jobId);
-        const entry = activeJobsRef.current.get(jobId);
-        if (!entry || !isMountedRef.current) return;
-
-        if (!job.streamUrl) {
-            scheduleNextPoll(job, entry.immediate ? 0 : NORMAL_POLL_INTERVAL_MS);
-            return;
-        }
-
+        stopTransport(entry);
+        const generation = entry.generation;
         const controller = new AbortController();
         entry.abortController = controller;
-        let sawTerminal = false;
+        entry.statusInFlight = true;
+
+        try {
+            const res = await fetchDeepResearchJobStatus(job.statusUrl, controller.signal);
+            if (entry.generation !== generation || !isLive(job.jobId)) return;
+
+            if (res.authFailed) return handleAuthFailure(job, res.status);
+            if (res.notFound) return handleNotFound(job);
+
+            entry.errorCount = 0;
+            if (applyJobSnapshot(job, res.data || {})) return;
+
+            const usePolling = !job.streamUrl || entry.streamFailures >= MAX_STREAM_FAILURES_BEFORE_POLLING;
+            if (usePolling) {
+                schedule(job, entry.retryAfterMs || DEFAULT_POLL_INTERVAL_MS, checkStatusRef.current);
+            } else {
+                schedule(job, getReconnectDelay(entry.streamFailures), openStreamRef.current);
+            }
+        } catch (err) {
+            if (controller.signal.aborted || entry.generation !== generation || !isLive(job.jobId)) return;
+            entry.errorCount += 1;
+            markReconnecting(job);
+            schedule(job, getBackoffDelay(entry.errorCount, err?.retryAfterMs), checkStatusRef.current);
+        } finally {
+            entry.statusInFlight = false;
+        }
+    }, [stopTransport, applyJobSnapshot, handleAuthFailure, handleNotFound, markReconnecting, schedule]);
+
+    const openStream = useCallback(async (job) => {
+        const jobId = String(job.jobId);
+        const entry = getEntry(jobId);
+        if (!entry || !isLive(jobId)) return;
+        if (!job.streamUrl) return checkStatusRef.current(job);
+
+        stopTransport(entry);
+        const generation = entry.generation;
+        const controller = new AbortController();
+        entry.abortController = controller;
+        let receivedSnapshot = false;
 
         try {
             const res = await subscribeDeepResearchJobStream(job.streamUrl, {
                 signal: controller.signal,
+                onActivity: () => {
+                    if (entry.generation === generation) entry.lastActivityAt = Date.now();
+                },
                 onJobSnapshot: (snapshot) => {
-                    if (!isMountedRef.current || !activeJobsRef.current.has(jobId)) return;
+                    // Ignore callbacks from a replaced or aborted connection
+                    if (entry.generation !== generation || !isLive(jobId)) return;
+                    receivedSnapshot = true;
+                    entry.streamFailures = 0;
                     entry.errorCount = 0;
-                    if (applyJobSnapshot(job, snapshot)) {
-                        sawTerminal = true;
-                    }
+                    applyJobSnapshot(job, snapshot);
                 },
             });
 
-            if (controller.signal.aborted || !isMountedRef.current) return;
+            if (entry.generation !== generation || !isLive(jobId)) return;
+            if (res.authFailed) return handleAuthFailure(job, res.status);
+            if (res.notFound) return handleNotFound(job);
 
-            if (res.authFailed) {
-                abortAllPolling(true);
-                return;
-            }
-            if (res.notFound) {
-                applyTerminalFailed(job, 'This research job is no longer available.', null, true);
-                return;
-            }
-            if (!sawTerminal && !appliedTerminalJobsRef.current.has(jobId) && activeJobsRef.current.has(jobId)) {
-                // Stream ended before a terminal snapshot -> fall back to status_url polling
-                scheduleNextPoll(job, 0);
-            }
-        } catch {
-            if (controller.signal.aborted || !isMountedRef.current) return;
-            if (!sawTerminal && !appliedTerminalJobsRef.current.has(jobId) && activeJobsRef.current.has(jobId)) {
-                // Stream failed -> fall back to status_url polling with reconnecting state
-                updateJobMessage(job, (existing) => ({
-                    ...existing,
-                    researchActivity: {
-                        ...(existing.researchActivity || {}),
-                        jobId,
-                        status: 'reconnecting',
-                    },
-                }));
-                scheduleNextPoll(job, NORMAL_POLL_INTERVAL_MS);
+            // EOF or `event: error` before a terminal snapshot: recover through the status endpoint
+            if (!receivedSnapshot || res.interrupted) entry.streamFailures += 1;
+            entry.abortController = null;
+            checkStatusRef.current(job);
+        } catch (err) {
+            if (controller.signal.aborted || entry.generation !== generation || !isLive(jobId)) return;
+            entry.streamFailures += 1;
+            entry.retryAfterMs = err?.retryAfterMs || null;
+            entry.abortController = null;
+            markReconnecting(job);
+            if (err?.status === 429 || err?.status === 503) {
+                entry.errorCount += 1;
+                schedule(job, getBackoffDelay(entry.errorCount, err?.retryAfterMs), checkStatusRef.current);
+            } else {
+                checkStatusRef.current(job);
             }
         }
-    }, [abortAllPolling, applyJobSnapshot, applyTerminalFailed, scheduleNextPoll, updateJobMessage]);
+    }, [stopTransport, applyJobSnapshot, handleAuthFailure, handleNotFound, markReconnecting, schedule]);
 
-    const startDeepResearchJob = useCallback((job, { immediate = false } = {}) => {
+    openStreamRef.current = openStream;
+    checkStatusRef.current = checkStatus;
+
+    /**
+     * Begin tracking a job. Fresh jobs open the stream immediately (it starts with the current
+     * snapshot); resumed jobs read status first so an already-finished job settles at once.
+     */
+    const startDeepResearchJob = useCallback((job, { immediate = false, resume = false } = {}) => {
         if (!job?.jobId || !job?.statusUrl) return;
         const jobId = String(job.jobId);
-        if (appliedTerminalJobsRef.current.has(jobId)) return;
-        if (activeJobsRef.current.has(jobId)) return;
+        if (appliedTerminalJobsRef.current.has(jobId) || activeJobsRef.current.has(jobId)) return;
 
         const uid = job.userId || userId;
         const normalizedJob = { ...job, jobId, userId: uid };
         if (uid) {
-            savePendingDeepResearchJob(uid, normalizedJob);
+            // Persist only what recovery needs: no tokens, no chart image bytes (storage quota)
+            const { retryPayload, ...persistable } = normalizedJob;
+            savePendingDeepResearchJob(uid, {
+                ...persistable,
+                retryPayload: retryPayload ? { ...retryPayload, activeAttachment: null } : null,
+            });
         }
 
         activeJobsRef.current.set(jobId, {
             job: normalizedJob,
+            generation: 0,
             timerId: null,
             abortController: null,
+            statusInFlight: false,
             errorCount: 0,
-            immediate,
+            streamFailures: 0,
+            retryAfterMs: job.retryAfterMs || null,
+            lastActivityAt: Date.now(),
         });
 
-        startStreamWithPollingFallback(normalizedJob);
-    }, [userId, startStreamWithPollingFallback]);
+        if (resume || immediate) {
+            checkStatusRef.current(normalizedJob);
+        } else {
+            openStreamRef.current(normalizedJob);
+        }
+    }, [userId]);
 
     const toggleResearchActivityExpanded = useCallback((jobId, assistantMsgId, nextExpanded) => {
-        setChatMessages((prev) =>
-            prev.map((m) => {
-                if (!isMessageMatch(m, { jobId, assistantMsgId })) return m;
-                return {
-                    ...m,
-                    researchActivity: {
-                        ...(m.researchActivity || {}),
-                        userExpandedChoice: Boolean(nextExpanded),
-                    },
-                };
-            })
-        );
+        setChatMessages((prev) => prev.map((m) => (
+            isMessageMatch(m, { jobId, assistantMsgId })
+                ? { ...m, researchActivity: { ...(m.researchActivity || {}), userExpandedChoice: Boolean(nextExpanded) } }
+                : m
+        )));
     }, [setChatMessages]);
 
     const hideResearchActivity = useCallback((jobId, assistantMsgId) => {
-        setChatMessages((prev) =>
-            prev.map((m) => {
-                if (!isMessageMatch(m, { jobId, assistantMsgId })) return m;
-                return {
-                    ...m,
-                    researchActivity: {
-                        ...(m.researchActivity || {}),
-                        hidden: true,
-                    },
-                };
-            })
-        );
+        setChatMessages((prev) => prev.map((m) => (
+            isMessageMatch(m, { jobId, assistantMsgId })
+                ? { ...m, researchActivity: { ...(m.researchActivity || {}), hidden: true } }
+                : m
+        )));
     }, [setChatMessages]);
 
-    // Resume pending jobs from user-scoped sessionStorage after refresh in the same tab
+    // Resume pending jobs from user-scoped sessionStorage after a reload in the same tab
     useEffect(() => {
         if (!userId) return;
         const persisted = loadPendingDeepResearchJobs(userId);
@@ -400,10 +441,7 @@ export function useDeepResearchPolling({
                 const belongsToView =
                     (!viewingConvId && !job.conversationId) ||
                     (viewingConvId && job.conversationId && String(viewingConvId) === String(job.conversationId));
-                if (!belongsToView) continue;
-
-                const alreadyHasMsg = prev.some((m) => isMessageMatch(m, job));
-                if (alreadyHasMsg) continue;
+                if (!belongsToView || prev.some((m) => isMessageMatch(m, job))) continue;
 
                 if (job.userMsgText && !prev.some((m) => m.id === job.userMsgId)) {
                     additions.push({
@@ -448,12 +486,12 @@ export function useDeepResearchPolling({
 
         for (const job of persisted) {
             if (!appliedTerminalJobsRef.current.has(String(job.jobId))) {
-                startDeepResearchJob(job, { immediate: true });
+                startDeepResearchJob(job, { resume: true });
             }
         }
     }, [userId, currentConversationIdRef, setChatMessages, startDeepResearchJob]);
 
-    // Abort outstanding GETs on unmount or logout
+    // Detach readers and timers on unmount or logout; the server job keeps running
     useEffect(() => {
         isMountedRef.current = true;
         const handleLogout = () => abortAllPolling(true);

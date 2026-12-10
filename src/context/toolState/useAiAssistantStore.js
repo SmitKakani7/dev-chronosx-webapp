@@ -13,6 +13,7 @@ import { appendSingleErrorMessage, isChatErrorMessage } from '@/rendering/aiAssi
 import { CHAT_MODES, DEEP_RESEARCH_ENGINES } from '@/rendering/aiAssistant/types/chatContracts';
 import { getCachedAnalysisOptions } from '@/rendering/aiAssistant/services/analysisOptionsService';
 import { executeChatTurn } from '@/rendering/aiAssistant/services/chatExecutionService';
+import { useDeepResearchPolling } from '@/rendering/aiAssistant/hooks/useDeepResearchPolling';
 import { resolveAttachmentTransportFields } from '@/rendering/aiAssistant/utils/chartAttachmentHelpers';
 import {
     extractChatId,
@@ -21,12 +22,7 @@ import {
     isMarketOverviewOrNoPair
 } from './aiAssistantStoreHelpers';
 
-export {
-    extractChatId,
-    isLastMessageClarification,
-    detectExplicitTargetPair,
-    isMarketOverviewOrNoPair
-};
+export { extractChatId, isLastMessageClarification, detectExplicitTargetPair, isMarketOverviewOrNoPair };
 
 export function useCreateAiAssistantStore() {
     const [userId, setUserId] = useState(null);
@@ -207,6 +203,10 @@ export function useCreateAiAssistantStore() {
             fetchChatHistory(userId);
         }
     }, [userId, fetchChatHistory]);
+
+    const { startDeepResearchJob, toggleResearchActivityExpanded, hideResearchActivity } = useDeepResearchPolling({
+        userId, currentConversationIdRef, setCurrentConversationId, setChatMessages, fetchChatHistory, refreshCreditsFromServer, setHighlightPairSelector,
+    });
 
     const handleCreateNew = useCallback(() => {
         activeRequestIdRef.current = null;
@@ -466,7 +466,7 @@ export function useCreateAiAssistantStore() {
             const targetEngine = nextItem.deepResearchEngine || deepResearchEngineRef.current || deepResearchEngine;
             const targetTerm = nextItem.selectedTerm || null;
             const targetPair = nextItem.selectedPair || nextItem.cleanPair || selectedPairRef.current || selectedPair;
-            const targetTf = nextItem.timeframe || (hasUserPickedTimeframeRef.current ? (selectedTimeframeRef.current || selectedTimeframe) : null);
+            const targetTf = nextItem.omitTimeframe ? null : (nextItem.timeframe || (hasUserPickedTimeframeRef.current ? (selectedTimeframeRef.current || selectedTimeframe) : null));
 
             await executeChatTurn({
                 item: nextItem,
@@ -475,7 +475,7 @@ export function useCreateAiAssistantStore() {
                 selectedTerm: targetTerm,
                 selectedPair: targetPair,
                 selectedTimeframe: targetTf,
-                hasUserPickedTimeframe: Boolean(nextItem.timeframe || hasUserPickedTimeframeRef.current),
+                hasUserPickedTimeframe: nextItem.omitTimeframe ? false : Boolean(nextItem.timeframe || hasUserPickedTimeframeRef.current),
                 thinkMode: nextItem.thinkMode ?? thinkModeRef.current,
                 activeUid,
                 activeConvId,
@@ -488,6 +488,7 @@ export function useCreateAiAssistantStore() {
                 fetchChatHistory,
                 refreshCreditsFromServer,
                 setHighlightPairSelector,
+                startDeepResearchJob,
             });
         } catch (err) {
             const isRequestStale = !activeRequestIdRef.current || activeRequestIdRef.current !== requestId;
@@ -535,7 +536,8 @@ export function useCreateAiAssistantStore() {
         const text = (isObjectCall ? customText.message : (customText !== undefined ? customText : chatInput) || '').trim();
         const activeAttachment = isObjectCall ? (customText.attachment || null) : (customAttachment !== undefined ? customAttachment : attachmentDraft);
         const currentMode = isObjectCall ? (customText.mode || (customText.isDeepAnalysis ? 'deep' : null)) : (customMode !== undefined ? customMode : activeAnalysisMode);
-        const explicitTf = (isObjectCall ? customText.timeframe : extraOptions?.timeframe) || (hasUserPickedTimeframeRef.current ? (selectedTimeframeRef.current || selectedTimeframe) : null);
+        const omitTimeframe = Boolean(extraOptions?.omitTimeframe); // CTA turns: send a timeframe only if explicitly picked for that turn
+        const explicitTf = (isObjectCall ? customText.timeframe : extraOptions?.timeframe) || (!omitTimeframe && hasUserPickedTimeframeRef.current ? (selectedTimeframeRef.current || selectedTimeframe) : null);
         const explicitDeep = isObjectCall ? Boolean(customText.isDeepAnalysis) : Boolean(extraOptions?.isDeepAnalysis || currentMode === 'deep');
         const explicitAnalysisType = isObjectCall ? customText.analysisType : (extraOptions?.analysisType || (explicitDeep ? 'deep' : undefined));
 
@@ -640,7 +642,8 @@ export function useCreateAiAssistantStore() {
             activeAttachment: activeAttachment ? { ...activeAttachment } : null,
             currentMode,
             responseFormat,
-            thinkMode: thinkModeRef.current
+            thinkMode: thinkModeRef.current,
+            deepResearchTypeOverride: extraOptions?.deepResearchType || null, omitTimeframe: omitTimeframe && !effectiveTf,
         };
 
         messageQueueRef.current = [queueItem];
@@ -798,5 +801,6 @@ export function useCreateAiAssistantStore() {
         hasUserPickedTimeframe,
         thinkMode,
         setThinkMode: setThinkModeWithRef,
+        toggleResearchActivityExpanded, hideResearchActivity,
     };
 }

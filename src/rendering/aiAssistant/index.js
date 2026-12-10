@@ -83,6 +83,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         hasUserPickedTimeframe,
         thinkMode,
         setThinkMode,
+        toggleResearchActivityExpanded,
+        hideResearchActivity,
     } = useAiAssistantStore();
 
     const handleSendChatMessage = (...args) => {
@@ -419,6 +421,17 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
     const handleOptionClick = useCallback((optionLabel, isDeep = false, analysisType = undefined, extra = {}) => {
         if (pendingRequest) return;
         setChatInput(optionLabel);
+        if (extra?.domain) {
+            // Report CTA (e.g. Technical / Fundamental after a Combined report): new Deep Research turn in the
+            // same conversation, routed by domain, on the report's instrument, with no inherited timeframe.
+            setTimeout(() => handleSendChatMessage(optionLabel, undefined, 'deep', {
+                isDeepAnalysis: true,
+                deepResearchType: extra.domain,
+                pair: extra.instrument || undefined,
+                omitTimeframe: true,
+            }), 50);
+            return;
+        }
         const explicitTf = extra?.is_mtf
             ? undefined
             : (extra?.timeframe || (hasUserPickedTimeframe ? selectedTimeframe : undefined));
@@ -588,6 +601,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             handleFollowUpClick={handleFollowUpClick}
                             handleSwitchPairAndResume={handleSwitchPairAndResume}
                             handleRetryMessage={handleRetryMessage}
+                            onToggleResearchActivity={toggleResearchActivityExpanded}
+                            onHideResearchActivity={hideResearchActivity}
                             showChart={showChart}
                             inputBar={chatInputBarElement}
                         />

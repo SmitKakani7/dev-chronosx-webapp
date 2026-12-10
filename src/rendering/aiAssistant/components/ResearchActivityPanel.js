@@ -180,6 +180,11 @@ export default function ResearchActivityPanel({
                         )}
                     </div>
 
+                    {/* Cumulative activity summary (thinking_text), kept separate from the answer Markdown */}
+                    {typeof researchActivity.thinkingText === 'string' && researchActivity.thinkingText.trim() && (
+                        <p className={styles.researchThinkingSummary}>{researchActivity.thinkingText.trim()}</p>
+                    )}
+
                     {ctx && (
                         <div className={styles.researchContextStrip}>
                             {ctx.instruments.length > 0 && (

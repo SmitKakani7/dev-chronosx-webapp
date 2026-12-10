@@ -84,6 +84,7 @@ export function buildChatRequestPayload(params) {
         thinkMode = false,
         userId = null,
         background = false,
+        deepResearchTypeOverride = null,
     } = params;
 
     const basePayload = {
@@ -137,9 +138,16 @@ export function buildChatRequestPayload(params) {
         };
     }
 
+    // Single-domain override (e.g. a report CTA). "combined"/"auto" are never sent: the API rejects "combined".
+    const drOverride = String(deepResearchTypeOverride || '').trim().toLowerCase();
+    const drTypeField = drOverride && drOverride !== 'combined' && drOverride !== 'auto'
+        ? { deep_research_type: drOverride }
+        : {};
+
     // Deep Research Mode
     return {
         ...basePayload,
+        ...drTypeField,
         chat_mode: CHAT_MODES.DEEP_RESEARCH,
         think_mode: true,
         background: Boolean(background),

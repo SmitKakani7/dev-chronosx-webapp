@@ -462,13 +462,17 @@ export default function ChatInputBar({
                                 <path d="M10 22h4" />
                                 <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z" />
                             </svg>
-                            <span>{isDr ? 'Think (Auto)' : 'Think'}</span>
+                            <span className={styles.thinkToggleLabel}>{isDr ? 'Think (Auto)' : 'Think'}</span>
                         </button>
                     )}
 
                     {/* Active Analysis Mode Badges (Multi-tag support) */}
                     {modes.map((mode) => (
-                        <div key={mode} className={`${styles.activeModeTab} ${styles[`mode_${mode}`]}`}>
+                        <div
+                            key={mode}
+                            className={`${styles.activeModeTab} ${styles[`mode_${mode}`]}`}
+                            title={mode === 'deep' ? t('aiAssistant.deepAnalysis', 'Deep Analysis') : (mode === 'news' || mode === 'fundamental') ? t('aiAssistant.macroNewsTab', 'Fundamental & Macro') : t('aiAssistant.chartVision', 'Chart Vision')}
+                        >
                             <span className={styles.activeModeIcon}>
                                 {mode === 'deep' && <BrainIcon size={14} />}
                                 {(mode === 'news' || mode === 'fundamental') && (
@@ -520,8 +524,8 @@ export default function ChatInputBar({
                 {/* Right Input Controls: Credit cost + Voice button + Send button */}
                 <div className={styles.rightInputControls}>
                     {creditCost > 0 && (
-                        <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
-                            {creditCost} Credits / Usage
+                        <span className={styles.creditCostBadge} style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
+                            {creditCost} Credits<span className={styles.creditCostSuffix}> / Usage</span>
                         </span>
                     )}
                     {chatInput && chatInput.length > 0 && (
