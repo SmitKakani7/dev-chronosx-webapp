@@ -462,7 +462,7 @@ export default function ChatInputBar({
                                 <path d="M10 22h4" />
                                 <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z" />
                             </svg>
-                            <span className={styles.thinkToggleLabel}>{isDr ? 'Think (Auto)' : 'Think'}</span>
+                            <span className={styles.thinkToggleLabel}>Think</span>
                         </button>
                     )}
 

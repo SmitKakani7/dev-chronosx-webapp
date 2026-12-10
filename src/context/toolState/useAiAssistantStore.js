@@ -613,14 +613,8 @@ export function useCreateAiAssistantStore() {
         setChatInput('');
         setAttachmentDraft(null);
 
-        // Keep deep analysis active across turns unless user removes it via the cross button
-        if (isDeepSelected) {
-            setActiveAnalysisModes(['deep']);
-            setActiveAnalysisMode('deep');
-            setChatMode(CHAT_MODES.DEEP_RESEARCH);
-        } else {
-            clearAnalysisModes();
-        }
+        // Clear active analysis modes after send so Deep Analysis is only active when manually selected
+        clearAnalysisModes();
 
         let responseFormat = undefined;
         if (!hasReadyAttachment) {
