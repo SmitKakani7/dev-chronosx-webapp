@@ -35,7 +35,7 @@ export default function EmailOtpVerification({
     const [loading, setLoading] = useState(false);
     const [resending, setResending] = useState(false);
     const [error, setError] = useState('');
-    const [timer, setTimer] = useState(60);
+    const [timer, setTimer] = useState(300);
 
     const inputRefs = useRef([]);
 
@@ -46,7 +46,7 @@ export default function EmailOtpVerification({
         }
     }, []);
 
-    // 60-second countdown timer for resend
+    // 5-minute (300-second) countdown timer for resend
     useEffect(() => {
         if (timer <= 0) return;
         const interval = setInterval(() => {
@@ -163,7 +163,7 @@ export default function EmailOtpVerification({
             const res = await authApi.resendOtp(email);
             const msg = res?.message || t('auth.otpResentSuccess', 'A fresh verification code has been sent to your email.');
             toast.success(msg);
-            setTimer(60);
+            setTimer(300);
             setOtpValues(['', '', '', '', '', '']);
             if (inputRefs.current[0]) {
                 inputRefs.current[0].focus();
