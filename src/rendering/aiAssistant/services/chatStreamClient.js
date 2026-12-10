@@ -75,7 +75,7 @@ export async function streamChatRequest(payload, callbacks = {}, signal = null) 
             }
         }
 
-        // Handle Errors (402, 422, 500, etc.)
+        // Handle Errors (402, 413, 415, 422, 500, etc.)
         if (!res.ok) {
             const errData = await res.json().catch(() => ({}));
             let errorMsg = 'Failed to generate response.';
@@ -88,6 +88,10 @@ export async function streamChatRequest(payload, callbacks = {}, signal = null) 
                 errorMsg = errData.detail.message;
             } else if (errData?.message) {
                 errorMsg = errData.message;
+            } else if (res.status === 413) {
+                errorMsg = 'Uploaded chart image exceeds the maximum request size (HTTP 413). Please use a smaller image under 5 MB.';
+            } else if (res.status === 415) {
+                errorMsg = 'Unsupported image format (HTTP 415). Please upload a static PNG, JPEG, or WebP screenshot.';
             }
 
             if (res.status === 402 || errData?.detail?.error_code === 'INSUFFICIENT_CREDITS') {
@@ -98,6 +102,7 @@ export async function streamChatRequest(payload, callbacks = {}, signal = null) 
             const errorObj = new Error(errorMsg);
             errorObj.status = res.status;
             errorObj.data = errData;
+            errorObj.error_code = errData?.detail?.code || errData?.detail?.error_code || errData?.error_code || errData?.code || null;
             onError(errorObj);
             throw errorObj;
         }

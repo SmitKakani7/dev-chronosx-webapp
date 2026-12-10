@@ -1,4 +1,4 @@
-import { CHAT_MODES, DEEP_RESEARCH_ENGINES } from '../types/chatContracts';
+import { CHAT_MODES, DEEP_RESEARCH_ENGINES } from '../types/chatContracts.js';
 
 /**
  * Format pair selector value for backend: "XAUUSD", "EURUSD", ..., or "ALL".
@@ -78,6 +78,7 @@ export function buildChatRequestPayload(params) {
         analysisPeriods = null,
         imageBase64 = null,
         imageUrl = null,
+        hasImageAttachment = false,
         responseFormat = null,
         isDeepAnalysis = false,
         thinkMode = false,
@@ -99,16 +100,24 @@ export function buildChatRequestPayload(params) {
         basePayload.user_id = userId;
     }
 
-    const shouldSendTimeframe = Boolean(timeframeTouched && timeframe);
+    const hasImage = Boolean(hasImageAttachment || imageBase64 || imageUrl);
+    const imageField = {
+        ...(hasImage ? { has_image_attachment: true } : {}),
+        ...(imageBase64 ? { image_base64: imageBase64 } : (imageUrl ? { image_url: imageUrl } : {})),
+    };
 
-    // Optional horizon picked in UI — OMIT completely unless explicitly chosen in clarification
+    const shouldSendTimeframe = !hasImage && Boolean(timeframeTouched && timeframe);
+
+    // Optional horizon picked in UI — OMIT completely unless explicitly chosen in clarification (and never on chart turns)
     const horizonFields = {};
-    if (Array.isArray(analysisPeriods) && analysisPeriods.length > 0) {
-        horizonFields.analysis_periods = analysisPeriods.slice(0, 3).map(normalizeAnalysisPeriod);
-        horizonFields.ui_period_explicit = true;
-    } else if (analysisPeriod) {
-        horizonFields.analysis_period = normalizeAnalysisPeriod(analysisPeriod);
-        horizonFields.ui_period_explicit = true;
+    if (!hasImage) {
+        if (Array.isArray(analysisPeriods) && analysisPeriods.length > 0) {
+            horizonFields.analysis_periods = analysisPeriods.slice(0, 3).map(normalizeAnalysisPeriod);
+            horizonFields.ui_period_explicit = true;
+        } else if (analysisPeriod) {
+            horizonFields.analysis_period = normalizeAnalysisPeriod(analysisPeriod);
+            horizonFields.ui_period_explicit = true;
+        }
     }
 
     // Normal Chat Mode
@@ -117,14 +126,14 @@ export function buildChatRequestPayload(params) {
             ...basePayload,
             chat_mode: CHAT_MODES.NORMAL,
             think_mode: Boolean(thinkMode),
+            background: Boolean(background),
             ui_timeframe_explicit: shouldSendTimeframe,
             ui_period_explicit: Boolean(horizonFields.ui_period_explicit),
             ...(shouldSendTimeframe ? { timeframe } : {}),
             ...horizonFields,
-            ...(imageBase64 ? { image_base64: imageBase64 } : {}),
-            ...(imageUrl ? { image_url: imageUrl } : {}),
-            ...(responseFormat ? { response_format: responseFormat } : {}),
-            ...(isDeepAnalysis ? { is_deep_analysis: true } : {}),
+            ...imageField,
+            ...(!hasImage && responseFormat ? { response_format: responseFormat } : {}),
+            ...(!hasImage && isDeepAnalysis ? { is_deep_analysis: true } : {}),
         };
     }
 
@@ -133,12 +142,12 @@ export function buildChatRequestPayload(params) {
         ...basePayload,
         chat_mode: CHAT_MODES.DEEP_RESEARCH,
         think_mode: true,
+        background: Boolean(background),
         ui_timeframe_explicit: shouldSendTimeframe,
         ui_period_explicit: Boolean(horizonFields.ui_period_explicit),
-        ...(background ? { background: true, stream: false } : {}),
+        ...(background ? { stream: false } : {}),
         ...(shouldSendTimeframe ? { timeframe: normalizeDrTimeframe(timeframe) } : {}),
         ...horizonFields,
-        ...(imageBase64 ? { image_base64: imageBase64 } : {}),
-        ...(imageUrl ? { image_url: imageUrl } : {}),
+        ...imageField,
     };
 }

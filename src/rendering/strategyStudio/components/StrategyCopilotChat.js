@@ -527,6 +527,8 @@ export default function StrategyCopilotChat({
                             const shouldStream = isLatestAi && !hasCompleted && !msg.fromHistory;
 
                             if (msg.role === 'error' || msg.errorType || (msg.role === 'sys' && /error|failed to fetch|credit|unreachable|unavailable/i.test(msg.text))) {
+                                // Show only ONE error card: skip if a later error exists
+                                if (messages.slice(index + 1).some((m) => m.role === 'error' || m.errorType)) return null;
                                 const errorData = msg.errorType ? msg : {
                                     ...msg,
                                     ...categorizeChatError(msg.text, 0),

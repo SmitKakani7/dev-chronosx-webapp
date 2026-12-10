@@ -521,9 +521,9 @@ export function adaptHtmlTheme(rawText = '') {
 const SIGNED_OR_DECIMAL_RE = /(^|[\s([>:|])(([+-](?:US\$|\$|€|£|¥)?\d[\d,]*(?:\.\d+)?(?:\s*(?:%|bps|pips))?)|((?:US\$|\$|€|£|¥)\d[\d,]*(?:\.\d+)?|\d[\d,]*\.\d+(?:\s*(?:%|bps|pips))?|0(?:\.0+)?%))(?=[\s.,;:!?)}\]]|$)/g;
 
 function getNumericToneStyle(token) {
-    if (token.startsWith('+')) return { color: '#22c55e', fontWeight: 600, fontVariantNumeric: 'tabular-nums' };
+    if (token.startsWith('+')) return { color: '#16A34A', fontWeight: 600, fontVariantNumeric: 'tabular-nums' };
     if (token.startsWith('-')) return { color: '#ef4444', fontWeight: 600, fontVariantNumeric: 'tabular-nums' };
-    return { color: '#e2e8f0', fontWeight: 500, fontVariantNumeric: 'tabular-nums' };
+    return { color: 'inherit', fontWeight: 600, fontVariantNumeric: 'tabular-nums' };
 }
 
 function decorateFinancialText(text) {
@@ -579,7 +579,7 @@ const customMarkdownComponents = {
         <em dir="auto" className="bidi-auto" {...props}>{renderColoredChildren(children)}</em>
     ),
     blockquote: ({ children, ...props }) => (
-        <blockquote dir="auto" className="bidi-auto" style={{ borderLeft: '3px solid #64748B', paddingLeft: '12px', color: '#CBD5E1' }} {...props}>
+        <blockquote dir="auto" className="bidi-auto" style={{ borderLeft: '3px solid #64748B', paddingLeft: '12px' }} {...props}>
             {renderColoredChildren(children)}
         </blockquote>
     ),

@@ -414,6 +414,12 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+
+    :global(html.light) &,
+    [data-theme='light'] & {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
+    }
 }
 
 .analysisSectionPreviewHeader {
@@ -429,6 +435,11 @@
     font-weight: 600;
     line-height: 1.35;
     overflow-wrap: anywhere;
+
+    :global(html.light) &,
+    [data-theme='light'] & {
+        color: #0F172A;
+    }
 }
 
 .analysisSectionSummary {
@@ -437,6 +448,11 @@
     font-size: 12.5px;
     line-height: 1.48;
     overflow-wrap: anywhere;
+
+    :global(html.light) &,
+    [data-theme='light'] & {
+        color: #475569;
+    }
 }
 
 .analysisSectionToggleBtn {
@@ -463,6 +479,18 @@
         outline: 2px solid #18C98B;
         outline-offset: 1px;
     }
+
+    :global(html.light) &,
+    [data-theme='light'] & {
+        color: #059669;
+        background: #ECFDF5;
+        border-color: #A7F3D0;
+
+        &:hover {
+            background: #D1FAE5;
+            border-color: #6EE7B7;
+        }
+    }
 }
 
 .analysisSectionExpandedBody {
@@ -471,5 +499,11 @@
     border: 1px solid rgba(148, 163, 184, 0.18);
     background: rgba(15, 23, 42, 0.24);
     overflow-x: auto;
+
+    :global(html.light) &,
+    [data-theme='light'] & {
+        background: #FFFFFF;
+        border-color: #E2E8F0;
+    }
 }
 

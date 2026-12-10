@@ -19,11 +19,67 @@ export function categorizeChatError(errOrBody, status) {
     const errorCode = String(
         errOrBody?.error_code ||
         errOrBody?.code ||
+        errOrBody?.data?.detail?.code ||
+        errOrBody?.data?.detail?.error_code ||
+        errOrBody?.detail?.code ||
         errOrBody?.detail?.error_code ||
         ''
     ).toUpperCase();
 
     const resolvedStatus = status || errOrBody?.status || errOrBody?.statusCode || 0;
+
+    if (resolvedStatus === 413) {
+        return {
+            errorType: 'general',
+            title: 'Image Too Large',
+            message: errOrBody?.message || 'The uploaded chart image exceeds the maximum allowed size (HTTP 413). Please use a smaller PNG, JPEG, or WebP under 5 MB.',
+            suggestion: 'Try cropping or exporting a smaller chart screenshot and re-attaching it.',
+            action: 'retry',
+            actionLabel: 'Try Again',
+            actionUrl: null,
+            statusTag: 'HTTP 413',
+            statusCode: 413,
+            rawError: text,
+        };
+    }
+
+    if (resolvedStatus === 415) {
+        return {
+            errorType: 'general',
+            title: 'Unsupported Image Format',
+            message: errOrBody?.message || 'The uploaded file format is not supported (HTTP 415). Please use a static PNG, JPEG, or WebP image.',
+            suggestion: 'Re-attach a static PNG, JPEG, or WebP chart screenshot.',
+            action: 'retry',
+            actionLabel: 'Try Again',
+            actionUrl: null,
+            statusTag: 'HTTP 415',
+            statusCode: 415,
+            rawError: text,
+        };
+    }
+
+    if (resolvedStatus === 422) {
+        const detailMsg = errOrBody?.data?.detail?.message || errOrBody?.detail?.message || errOrBody?.message;
+        const isMissingImage = errorCode === 'IMAGE_ATTACHMENT_MISSING';
+        return {
+            errorType: 'general',
+            title: isMissingImage
+                ? 'Chart Attachment Missing'
+                : (errorCode ? `Invalid Chart Request (${errorCode})` : 'Invalid Request'),
+            message: detailMsg || (isMissingImage
+                ? 'The chart image was not received with your message. Please re-attach the chart and try again.'
+                : 'The server could not process the chart attachment or request parameters.'),
+            suggestion: isMissingImage
+                ? 'Re-attach or retry preparing your chart image before sending.'
+                : 'Check your chart attachment and try again.',
+            action: 'retry',
+            actionLabel: 'Try Again',
+            actionUrl: null,
+            statusTag: errorCode || 'HTTP 422',
+            statusCode: 422,
+            rawError: text,
+        };
+    }
 
     // 1. Check for Credit / Balance issues (strict checking: ONLY 402 or explicit credit exhaustion code)
     const isCredits =

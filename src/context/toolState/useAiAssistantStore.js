@@ -9,9 +9,11 @@ import { historyDeletes } from '@/lib/historyDeletes';
 import { ALL_PAIRS, normalizeSymbol } from '@/rendering/aiAssistant/TradingViewChartPane';
 import { parseAssistantResponse, buildAssistantMessage, parseHistoryAnswer } from '@/rendering/aiAssistant/utils/chatResponseParser';
 import { categorizeChatError } from '@/components/interactiveError';
+import { appendSingleErrorMessage, isChatErrorMessage } from '@/rendering/aiAssistant/utils/chatErrorMessages';
 import { CHAT_MODES, DEEP_RESEARCH_ENGINES } from '@/rendering/aiAssistant/types/chatContracts';
 import { getCachedAnalysisOptions } from '@/rendering/aiAssistant/services/analysisOptionsService';
 import { executeChatTurn } from '@/rendering/aiAssistant/services/chatExecutionService';
+import { resolveAttachmentTransportFields } from '@/rendering/aiAssistant/utils/chartAttachmentHelpers';
 import {
     extractChatId,
     isLastMessageClarification,
@@ -398,6 +400,8 @@ export function useCreateAiAssistantStore() {
                             msg.thinking_summary = parsedObj.thinking_summary || respObj?.thinking_summary || m.thinking_summary || m.metadata?.thinking_summary || msg.thinking_summary || null;
                             msg.thinking_duration_s = parsedObj.thinking_duration_s ?? respObj?.thinking_duration_s ?? m.thinking_duration_s ?? m.metadata?.thinking_duration_s ?? msg.thinking_duration_s ?? null;
                             msg.thinking_level = parsedObj.thinking_level || respObj?.thinking_level || m.thinking_level || msg.thinking_level || null;
+                            msg.model_id = parsedObj.model_id || respObj?.model_id || m.model_id || msg.model_id || null;
+                            msg.hasAttachment = Boolean(m.image_url || parsedObj.image_url || m.has_image_attachment);
                             msg.time = m.time || m.created_at || parsedObj?.time || parsedObj?.created_at || t;
                             msg.created_at = m.created_at || m.time || parsedObj?.created_at || parsedObj?.time || t;
                             loadedMessages.push(msg);
@@ -493,8 +497,7 @@ export function useCreateAiAssistantStore() {
             }
             console.error('AI Assistant request error:', err);
             const errorDetail = categorizeChatError(err, err?.status || 0);
-            setChatMessages(prev => [
-                ...prev,
+            setChatMessages(prev => appendSingleErrorMessage(prev,
                 {
                     id: 'err_' + Date.now(),
                     role: 'error',
@@ -509,7 +512,7 @@ export function useCreateAiAssistantStore() {
                         customMode: nextItem.customMode
                     }
                 }
-            ]);
+            ));
             toast.error(errorDetail?.message || 'AI request failed');
         } finally {
             if (activeRequestIdRef.current === requestId) {
@@ -548,6 +551,14 @@ export function useCreateAiAssistantStore() {
         const activeTerm = extraOptions?.selectedTerm || (isObjectCall && customText.selectedTerm) || selectedTermRef.current || null;
 
         if (!text && !activeAttachment && !currentMode) return;
+        const transport = resolveAttachmentTransportFields(activeAttachment);
+        if (transport.hasAttachment && !transport.ready) {
+            toast.error(transport.error || 'Chart image is not ready to send.');
+            return;
+        }
+        const hasReadyAttachment = transport.hasAttachment;
+        const effectiveTf = hasReadyAttachment ? null : explicitTf;
+        const effectiveTerm = hasReadyAttachment ? null : activeTerm;
 
         setHighlightPairSelector(false);
         const overridePair = (isObjectCall ? customText.pair : extraOptions?.pair) || null;
@@ -557,17 +568,15 @@ export function useCreateAiAssistantStore() {
         const sym = cleanPair === 'ALL' ? 'the market' : cleanPair;
 
         let userMsgText = text;
-        if (!userMsgText) {
+        if (!userMsgText && !hasReadyAttachment) {
             if (currentMode === 'deep') {
                 userMsgText = `Perform a Deep Pro Analysis for ${sym} including multi-timeframe market structure, pivot points, key indicators, macro drivers, and complete risk-reward trade setup`;
             } else if (currentMode === 'news') {
                 userMsgText = `Show latest financial news, market sentiment, and central bank stance for ${sym}`;
-            } else if (currentMode === 'image') {
-                userMsgText = `Analyze this chart screenshot and identify technical patterns, key levels & breakouts for ${sym}`;
             } else {
                 userMsgText = `Analyze chart setup and market outlook for ${sym}`;
             }
-        } else if (currentMode === 'news' && !userMsgText.toLowerCase().includes('news') && !userMsgText.toLowerCase().includes('macro')) {
+        } else if (userMsgText && currentMode === 'news' && !userMsgText.toLowerCase().includes('news') && !userMsgText.toLowerCase().includes('macro')) {
             userMsgText = `[Macro News & Events] ${userMsgText}`;
         }
 
@@ -588,9 +597,9 @@ export function useCreateAiAssistantStore() {
         const newUserMsg = {
             id: msgId,
             role: 'user',
-            content: text && text.trim() ? text.trim() : userMsgText,
+            content: text ? text : (hasReadyAttachment ? '' : userMsgText),
             pair: cleanPair,
-            timeframe: explicitTf,
+            timeframe: effectiveTf,
             tags: userTags,
             attachment: activeAttachment ? { ...activeAttachment } : null,
             status: 'active',
@@ -612,20 +621,22 @@ export function useCreateAiAssistantStore() {
         }
 
         let responseFormat = undefined;
-        if (currentMode === 'deep') responseFormat = 'deep_analysis';
-        else if (currentMode === 'short') responseFormat = 'short';
+        if (!hasReadyAttachment) {
+            if (currentMode === 'deep') responseFormat = 'deep_analysis';
+            else if (currentMode === 'short') responseFormat = 'short';
+        }
 
         const queueItem = {
             msgId,
-            userMsgText,
+            userMsgText: hasReadyAttachment ? text : userMsgText,
             cleanPair,
-            timeframe: explicitTf,
+            timeframe: effectiveTf,
             chatMode: activeChatMode,
             deepResearchEngine: activeDrEngine,
-            selectedTerm: activeTerm,
+            selectedTerm: effectiveTerm,
             selectedPair: activeSelectedPair,
-            isDeepAnalysis: explicitDeep,
-            analysisType: explicitAnalysisType,
+            isDeepAnalysis: hasReadyAttachment ? false : explicitDeep,
+            analysisType: hasReadyAttachment ? undefined : explicitAnalysisType,
             activeAttachment: activeAttachment ? { ...activeAttachment } : null,
             currentMode,
             responseFormat,
@@ -703,13 +714,7 @@ export function useCreateAiAssistantStore() {
 
     const handleRetryMessage = useCallback((retryPayload) => {
         if (!retryPayload) return;
-        setChatMessages(prev => {
-            const last = prev[prev.length - 1];
-            if (last && (last.role === 'error' || last.isError)) {
-                return prev.slice(0, -1);
-            }
-            return prev;
-        });
+        setChatMessages(prev => (prev.some(isChatErrorMessage) ? prev.filter(m => !isChatErrorMessage(m)) : prev));
         handleSendChatMessage(
             retryPayload.userMsgText,
             retryPayload.activeAttachment,

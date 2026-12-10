@@ -2,9 +2,11 @@ import { toast } from '@/components/toast';
 import { syncCreditsAfterAction, refreshCreditsFromServer as fetchCreditsFromServer } from '@/lib/credits';
 import { extractChatId } from '@/context/toolState/aiAssistantStoreHelpers';
 import { categorizeChatError } from '@/components/interactiveError';
+import { appendSingleErrorMessage } from '../utils/chatErrorMessages';
 import { buildChatRequestPayload } from './chatPayloadBuilder';
 import { streamChatRequest } from './chatStreamClient';
 import { CHAT_MODES, DEEP_RESEARCH_ENGINES } from '../types/chatContracts';
+import { resolveAttachmentTransportFields } from '../utils/chartAttachmentHelpers';
 
 const CLARIFICATION_QUERY_TYPES = new Set([
     'pair_mismatch_clarification',
@@ -17,12 +19,17 @@ const CLARIFICATION_QUERY_TYPES = new Set([
  * Used by both SSE onDone, 200 OK sync fallback, and background job completion.
  */
 export function buildCompletedAssistantMessagePatch(doneData, existingMsg = {}, context = {}) {
-    const respObj = doneData?.response || {};
+    const legacyChats = doneData?.data?.chats || doneData?.chats;
+    const legacyResp = !doneData?.response && Array.isArray(legacyChats) && legacyChats.length > 0
+        ? (legacyChats[legacyChats.length - 1]?.response || legacyChats[legacyChats.length - 1])
+        : null;
+    const respObj = doneData?.response || legacyResp || {};
     const {
         activeMode = existingMsg?.chat_mode || CHAT_MODES.NORMAL,
         activeDrType = existingMsg?.deep_research_type || DEEP_RESEARCH_ENGINES.TECHNICAL,
         activeThinkMode = existingMsg?.think_mode ?? false,
         thinkingStartedAt = null,
+        hasAttachment = existingMsg?.hasAttachment ?? false,
     } = context;
 
     const resolvedQueryType = respObj?.query_type || doneData?.query_type || null;
@@ -54,9 +61,13 @@ export function buildCompletedAssistantMessagePatch(doneData, existingMsg = {}, 
             clarification: resolvedClarification,
             chat_mode: activeMode === CHAT_MODES.NORMAL ? CHAT_MODES.NORMAL : (respObj.chat_mode || activeMode),
             deep_research_type: activeMode === CHAT_MODES.NORMAL ? null : (respObj.deep_research_type || activeDrType),
+            hasAttachment: Boolean(hasAttachment),
+            analysis_domain: respObj.analysis_domain || doneData?.analysis_domain || null,
             analysis_period: respObj.analysis_period || null,
             analysis_periods: respObj.analysis_periods || null,
-            timeframe: respObj.timeframe ?? respObj.anchor_timeframe ?? existingMsg.timeframe ?? null,
+            timeframe: hasAttachment
+                ? (respObj.timeframe ?? respObj.anchor_timeframe ?? null)
+                : (respObj.timeframe ?? respObj.anchor_timeframe ?? existingMsg.timeframe ?? null),
             anchor_timeframe: respObj.anchor_timeframe || null,
             analyzed_timeframes: respObj.analyzed_timeframes || null,
             user_role_labels: respObj.user_role_labels || null,
@@ -64,9 +75,9 @@ export function buildCompletedAssistantMessagePatch(doneData, existingMsg = {}, 
             requested_domains: respObj.requested_domains || null,
             instrument: respObj.instrument || existingMsg.instrument,
             intent_category: respObj.intent_category,
-            follow_up_questions: respObj.follow_up_questions || [],
-            cta_buttons: respObj.cta_buttons || [],
-            dynamic_options: respObj.dynamic_options || [],
+            follow_up_questions: Array.isArray(respObj.follow_up_questions) ? respObj.follow_up_questions : [],
+            cta_buttons: Array.isArray(respObj.cta_buttons) ? respObj.cta_buttons : [],
+            dynamic_options: Array.isArray(respObj.dynamic_options) ? respObj.dynamic_options : [],
             data_freshness: respObj.data_freshness,
             data_conflicts: respObj.data_conflicts,
             missing_fields: respObj.missing_fields,
@@ -164,14 +175,26 @@ export async function executeChatTurn({
     const activeTf = item.timeframe || (hasUserPickedTimeframe ? selectedTimeframe : null);
     const activeThinkMode = activeMode === CHAT_MODES.DEEP_RESEARCH ? true : Boolean(item.thinkMode ?? thinkMode);
 
-    let imageBase64 = null;
-    let imageUrl = null;
-    const attachmentUrl = item.activeAttachment?.url || '';
-    if (typeof attachmentUrl === 'string' && attachmentUrl.startsWith('data:image/')) {
-        imageBase64 = attachmentUrl;
-    } else if (typeof attachmentUrl === 'string' && /^https?:\/\//i.test(attachmentUrl)) {
-        imageUrl = attachmentUrl;
+    const attachmentTransport = resolveAttachmentTransportFields(item.activeAttachment);
+    if (attachmentTransport.hasAttachment && !attachmentTransport.ready) {
+        const err = new Error(attachmentTransport.error || 'Chart image is not ready to send.');
+        const errorDetail = categorizeChatError(err, 422);
+        setChatMessages((prev) => [
+            ...prev,
+            {
+                id: `err_${Date.now()}`,
+                role: 'error',
+                isError: true,
+                ...errorDetail,
+                rawError: err.message,
+                user_prompt: item.userMsgText,
+                retryPayload: item,
+            },
+        ]);
+        return;
     }
+
+    const { imageBase64, imageUrl, hasAttachment } = attachmentTransport;
 
     let payloadMessage = (item.userMsgText || '').trim();
     payloadMessage = payloadMessage
@@ -185,15 +208,16 @@ export async function executeChatTurn({
         stream: true,
         background: false,
         pair: activePair,
-        timeframe: activeTf,
-        timeframeTouched,
+        timeframe: hasAttachment ? null : activeTf,
+        timeframeTouched: hasAttachment ? false : timeframeTouched,
         deepResearchType: activeDrType,
-        analysisPeriod: activeTerm,
-        analysisPeriods: item.analysisPeriods || null,
+        analysisPeriod: hasAttachment ? null : activeTerm,
+        analysisPeriods: hasAttachment ? null : (item.analysisPeriods || null),
         imageBase64,
         imageUrl,
-        responseFormat: item.responseFormat || null,
-        isDeepAnalysis: item.isDeepAnalysis || false,
+        hasImageAttachment: hasAttachment,
+        responseFormat: hasAttachment ? null : (item.responseFormat || null),
+        isDeepAnalysis: hasAttachment ? false : (item.isDeepAnalysis || false),
         thinkMode: activeThinkMode,
         userId: activeUid,
     });
@@ -211,9 +235,10 @@ export async function executeChatTurn({
             role: 'assistant',
             content: '',
             isStreaming: true,
+            hasAttachment,
             chat_mode: activeMode,
             pair: activePair,
-            timeframe: item.timeframe || null,
+            timeframe: hasAttachment ? null : (item.timeframe || null),
             deep_research_type: isTechnicalQuery ? 'technical' : undefined,
             user_prompt: item.userMsgText,
             time: new Date().toISOString(),
@@ -225,8 +250,7 @@ export async function executeChatTurn({
         if (doneData?.status === 'error') {
             const errText = respObj?.text || doneData?.text || doneData?.message || 'Temporary upstream error. Please try again.';
             if (setHighlightPairSelector) setHighlightPairSelector(false);
-            setChatMessages((prev) => [
-                ...prev.filter((m) => m.id !== assistantPlaceholderId),
+            setChatMessages((prev) => appendSingleErrorMessage(prev,
                 {
                     id: `err_${Date.now()}`,
                     role: 'error',
@@ -240,14 +264,15 @@ export async function executeChatTurn({
                     user_prompt: item.userMsgText,
                     retryPayload: item,
                 },
-            ]);
+                assistantPlaceholderId
+            ));
             return;
         }
 
         const { resolvedQueryType, patch } = buildCompletedAssistantMessagePatch(
             doneData,
             {},
-            { activeMode, activeDrType, activeThinkMode, thinkingStartedAt }
+            { activeMode, activeDrType, activeThinkMode, thinkingStartedAt, hasAttachment }
         );
 
         setChatMessages((prev) =>
@@ -273,8 +298,7 @@ export async function executeChatTurn({
             errorDetail.title = 'Background Research Unavailable';
             errorDetail.message = err.message || 'Background research is temporarily unavailable. Please try again.';
         }
-        setChatMessages((prev) => [
-            ...prev.filter((m) => m.id !== assistantPlaceholderId),
+        setChatMessages((prev) => appendSingleErrorMessage(prev,
             {
                 id: `err_${Date.now()}`,
                 role: 'error',
@@ -284,7 +308,8 @@ export async function executeChatTurn({
                 user_prompt: item.userMsgText,
                 retryPayload: item,
             },
-        ]);
+            assistantPlaceholderId
+        ));
     };
 
     try {

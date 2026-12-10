@@ -29,6 +29,7 @@ import { WarningIcon, ChatIcon, AnalyticsIcon, DownloadIcon } from '@/icons/visi
 import { formatTechnicalProse, isTechnicalJsonPayload } from '@/utils/formatTechnicalProse';
 import { exportAssistantMessageToPdf } from '../utils/exportAssistantPdf';
 import { InteractiveErrorBubble, InteractiveErrorModal, categorizeChatError } from '@/components/interactiveError';
+import { getLastErrorIndex, isChatErrorMessage } from '../utils/chatErrorMessages';
 import { useLanguage } from '@/context/LanguageContext';
 import { translateResponseText } from '@/lib/translateService';
 import { ensureWidgetsRetained } from '@/utils/translateHelpers';
@@ -153,7 +154,9 @@ const ChatMessageList = React.memo(function ChatMessageList({
                     activeAnalysisModes={activeAnalysisModes}
                 />
             ) : (
-                chatMessages.map((msg, index) => {
+                chatMessages.map((msg, index, all) => {
+                    // Show only ONE error card: hide every error bubble except the latest one
+                    if (isChatErrorMessage(msg) && index !== getLastErrorIndex(all)) return null;
                     const isLatestMessage = index === chatMessages.length - 1;
                     const isDeepAnalysis = msg.response_format === "deep_analysis" || msg.response_format === "deep_decision";
                     const isQueued = msg.role === 'user' && msg.status === 'queued';
@@ -694,7 +697,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                     technicalUi={msg.technical_ui}
                                                     isStreaming={false}
                                                     instrument={msg.detected_pair || msg.pair || selectedPair || ''}
-                                                    timeframe={msg.timeframe || selectedTimeframe || '15m'}
+                                                    timeframe={msg.hasAttachment ? (msg.timeframe || '') : (msg.timeframe || selectedTimeframe || '15m')}
                                                 />
                                             )}
 

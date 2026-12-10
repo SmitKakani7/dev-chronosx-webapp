@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -127,7 +127,8 @@ export const InstrumentOverviewStrip = React.memo(function InstrumentOverviewStr
     if (!analysisResults && !marketAssessment) return null;
 
     const symbol = (analysisResults?.symbol || detectedPair || 'MARKET').toUpperCase();
-    const timeframe = (analysisResults?.timeframe || detectedTimeframe || '15M').toUpperCase();
+    const rawTimeframe = analysisResults?.timeframe || detectedTimeframe || null;
+    const timeframe = rawTimeframe ? String(rawTimeframe).toUpperCase() : null;
     const price = analysisResults?.price || null;
     const change = analysisResults?.change || null;
     const volume = analysisResults?.volume && analysisResults.volume !== '-' ? analysisResults.volume : null;
@@ -148,7 +149,7 @@ export const InstrumentOverviewStrip = React.memo(function InstrumentOverviewStr
             <div className={styles.statGroup}>
                 <span className={styles.pairBadge}>
                     <ActivityIcon size={13} />
-                    {symbol} • {timeframe}
+                    {timeframe ? `${symbol} • ${timeframe}` : symbol}
                 </span>
 
                 <div className={styles.statMetrics}>

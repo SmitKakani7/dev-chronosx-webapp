@@ -11,6 +11,7 @@ import { SparklesMiniIcon } from '@/rendering/strategyStudio/components/StudioIc
 import TimeframeSelector from './TimeframeSelector';
 import TermSelector from './TermSelector';
 import { CHAT_MODES, DEEP_RESEARCH_ENGINES, DR_TIMEFRAMES, DR_DEFAULT_INSTRUMENTS, ANALYSIS_PERIODS } from '../types/chatContracts';
+import { isAttachmentBlockingSend } from '../utils/chartAttachmentHelpers';
 import { toast } from '@/components/toast';
 import { useSpeechToText } from '../hooks/useSpeechToText';
 import { getToolCreditCost } from '@/lib/toolCredits';
@@ -281,7 +282,7 @@ export default function ChatInputBar({
                     }
                     if (e.key === 'Enter' && !e.shiftKey) {
                         e.preventDefault();
-                        if (pendingRequest) return;
+                        if (pendingRequest || isAttachmentBlockingSend(attachmentDraft)) return;
                         if (isListening) stopListening();
                         setIsDismissed(true);
                         handleSendChatMessage();
@@ -314,16 +315,12 @@ export default function ChatInputBar({
                             <div className={styles.attachFloatingMenu}>
                                 <button
                                     type="button"
-                                    className={`${styles.attachMenuItem} ${isDr ? styles.disabledMenuItem : ''}`}
+                                    className={styles.attachMenuItem}
                                     onClick={() => {
-                                        if (isDr) {
-                                            toast.info(t('aiAssistant.imageGatedInDr', 'Chart image upload is available in Normal Chat'));
-                                            return;
-                                        }
                                         setAttachDropdownOpen(false);
                                         fileInputRef.current?.click();
                                     }}
-                                    title={isDr ? t('aiAssistant.imageGatedInDr', 'Chart image upload is available in Normal Chat') : t('aiAssistant.uploadFiles', 'Upload files')}
+                                    title={t('aiAssistant.uploadFiles', 'Upload files')}
                                 >
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
@@ -332,16 +329,12 @@ export default function ChatInputBar({
                                 </button>
                                 <button
                                     type="button"
-                                    className={`${styles.attachMenuItem} ${modes.includes('image') ? styles.attachMenuItemActive : ''} ${isDr ? styles.disabledMenuItem : ''}`}
+                                    className={`${styles.attachMenuItem} ${modes.includes('image') ? styles.attachMenuItemActive : ''}`}
                                     onClick={() => {
-                                        if (isDr) {
-                                            toast.info(t('aiAssistant.imageGatedInDr', 'Chart image upload is available in Normal Chat'));
-                                            return;
-                                        }
                                         setAttachDropdownOpen(false);
                                         handleGenerateFromImageClick();
                                     }}
-                                    title={isDr ? t('aiAssistant.imageGatedInDr', 'Chart image upload is available in Normal Chat') : t('aiAssistant.chartSnapshot', 'Chart Snapshot')}
+                                    title={t('aiAssistant.chartSnapshot', 'Chart Snapshot')}
                                 >
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
@@ -386,7 +379,7 @@ export default function ChatInputBar({
                     <input
                         ref={fileInputRef}
                         type="file"
-                        accept="image/*"
+                        accept="image/png,image/jpeg,image/webp"
                         style={{ display: 'none' }}
                         onChange={handleFileSelect}
                     />
@@ -575,12 +568,20 @@ export default function ChatInputBar({
                     <button
                         className={styles.sendBtn}
                         onClick={() => {
-                            if (pendingRequest) return;
+                            if (pendingRequest || isAttachmentBlockingSend(attachmentDraft)) return;
                             if (isListening) stopListening();
                             handleSendChatMessage();
                         }}
-                        disabled={pendingRequest || (!chatInput.trim() && !attachmentDraft && modes.length === 0)}
-                        title={pendingRequest ? t('aiAssistant.waitingResponse', 'Please wait for response to complete...') : t('aiAssistant.send', 'Send message')}
+                        disabled={pendingRequest || isAttachmentBlockingSend(attachmentDraft) || (!chatInput.trim() && !attachmentDraft && modes.length === 0)}
+                        title={
+                            pendingRequest
+                                ? t('aiAssistant.waitingResponse', 'Please wait for response to complete...')
+                                : (attachmentDraft?.status === 'preparing'
+                                    ? 'Preparing chart image...'
+                                    : (attachmentDraft?.status === 'failed'
+                                        ? (attachmentDraft.error || 'Fix or remove failed attachment before sending')
+                                        : t('aiAssistant.send', 'Send message')))
+                        }
                     >
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                             <line x1="12" y1="19" x2="12" y2="5"></line>

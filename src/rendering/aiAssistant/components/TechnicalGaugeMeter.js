@@ -16,8 +16,19 @@ export default function TechnicalGaugeMeter({
     isDark = true,
     lang = 'en',
     initiallyExpanded = false,
+    isExpanded: controlledExpanded,
+    onToggleExpand,
 }) {
-    const [isExpanded, setIsExpanded] = useState(initiallyExpanded);
+    const [localExpanded, setLocalExpanded] = useState(initiallyExpanded);
+    const isControlled = typeof onToggleExpand === 'function';
+    const isExpanded = isControlled ? Boolean(controlledExpanded) : localExpanded;
+    const handleToggle = () => {
+        if (isControlled) {
+            onToggleExpand();
+        } else {
+            setLocalExpanded((prev) => !prev);
+        }
+    };
     const data = resolveGaugeData(meter, isDark, lang);
     const palette = isDark ? GAUGE_COLORS.dark : GAUGE_COLORS.light;
 
@@ -86,23 +97,37 @@ export default function TechnicalGaugeMeter({
                         </filter>
                     </defs>
 
-                    {/* Five Segmented Arc Bands */}
-                    {GAUGE_ZONE_BANDS.map((band) => {
-                        const isActive = band.code === data.ratingCode;
-                        const bandColor = palette[band.code] || palette.NEUTRAL;
-                        const pathD = describeArc(cx, cy, rInner, rOuter, band.startAngle + 2, band.endAngle - 2);
+                    {/* Five Segmented Arc Bands (bright up to needle: Red -> Orange -> Yellow -> Green -> Strong Green) */}
+                    {(() => {
+                        const activeBandIdx = isUnavailable
+                            ? -1
+                            : GAUGE_ZONE_BANDS.findIndex((b) => b.code === data.ratingCode);
+                        const brightBandColors = {
+                            STRONG_SELL: isDark ? '#EF4444' : '#DC2626',
+                            SELL: isDark ? '#F97316' : '#EA580C',
+                            NEUTRAL: isDark ? '#FACC15' : '#EAB308',
+                            BUY: isDark ? '#22C55E' : '#16A34A',
+                            STRONG_BUY: isDark ? '#10B981' : '#15803D',
+                        };
 
-                        return (
-                            <path
-                                key={band.code}
-                                d={pathD}
-                                fill={bandColor}
-                                opacity={isActive ? 1 : (isDark ? 0.38 : 0.32)}
-                                filter={isActive ? `url(#glow-${data.id})` : undefined}
-                                className={styles.gaugeArcBand}
-                            />
-                        );
-                    })}
+                        return GAUGE_ZONE_BANDS.map((band, bandIdx) => {
+                            const isCurrentBand = !isUnavailable && bandIdx === activeBandIdx;
+                            const isFilledToNeedle = !isUnavailable && activeBandIdx >= 0 && bandIdx <= activeBandIdx;
+                            const bandColor = brightBandColors[band.code] || palette[band.code] || palette.NEUTRAL;
+                            const pathD = describeArc(cx, cy, rInner, rOuter, band.startAngle + 2, band.endAngle - 2);
+
+                            return (
+                                <path
+                                    key={band.code}
+                                    d={pathD}
+                                    fill={bandColor}
+                                    opacity={isFilledToNeedle ? 1 : (isDark ? 0.24 : 0.22)}
+                                    filter={isCurrentBand ? `url(#glow-${data.id})` : undefined}
+                                    className={styles.gaugeArcBand}
+                                />
+                            );
+                        });
+                    })()}
 
                     {/* Baseline Track Arc (Muted Inner Ring) */}
                     <path
@@ -184,8 +209,9 @@ export default function TechnicalGaugeMeter({
                     <button
                         type="button"
                         className={styles.indicatorsToggleBtn}
-                        onClick={() => setIsExpanded((prev) => !prev)}
+                        onClick={handleToggle}
                         aria-expanded={isExpanded}
+                        style={isExpanded ? { color: '#18C98B' } : undefined}
                     >
                         <span>{isExpanded ? dict.hideIndicators : dict.viewIndicators} ({data.indicators.length})</span>
                         <svg
@@ -206,7 +232,7 @@ export default function TechnicalGaugeMeter({
                         </svg>
                     </button>
 
-                    {isExpanded && (
+                    {!isControlled && isExpanded && (
                         <div className={styles.indicatorsListDrawer}>
                             {data.indicators.map((ind, idx) => {
                                 const sig = String(ind?.signal || 'NEUTRAL').toUpperCase();

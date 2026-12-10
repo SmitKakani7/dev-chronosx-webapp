@@ -7,7 +7,7 @@
     margin: 14px 0;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(11, 15, 25, 0.5);
+    background: rgba(6, 10, 9, 0.72);
     padding: 16px;
     box-sizing: border-box;
     display: flex;
@@ -461,6 +461,7 @@
     .sectionHeading {
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         gap: 6px;
         font-size: 12px;
         font-weight: 700;
@@ -469,10 +470,9 @@
         letter-spacing: 0.5px;
         margin-bottom: 8px;
 
-        :global(html.light) &,
-        [data-theme='light'] & {
-            color: #475569;
-        }
+        svg { flex-shrink: 0; }
+        > span:first-of-type { white-space: nowrap; flex-shrink: 0; }
+        :global(html.light) &, [data-theme='light'] & { color: #475569; }
 
         .headingNote {
             font-size: 11px;
@@ -486,7 +486,7 @@
     .marketConditionsCard {
         border-radius: 10px;
         border: 1px solid rgba(24, 201, 139, 0.38);
-        background: linear-gradient(135deg, rgba(24, 201, 139, 0.09) 0%, rgba(15, 23, 42, 0.72) 100%);
+        background: linear-gradient(135deg, rgba(24, 201, 139, 0.11) 0%, rgba(5, 14, 11, 0.90) 60%, rgba(4, 8, 7, 0.95) 100%);
         box-shadow: 0 4px 18px rgba(24, 201, 139, 0.1);
         padding: 12px 14px;
 
@@ -561,7 +561,7 @@
     .keyLevelsCard {
         border-radius: 10px;
         border: 1px solid rgba(255, 255, 255, 0.06);
-        background: rgba(15, 23, 42, 0.4);
+        background: rgba(6, 10, 9, 0.55);
         padding: 12px;
 
         :global(html.light) &,

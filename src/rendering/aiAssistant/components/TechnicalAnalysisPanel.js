@@ -1,9 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import TechnicalGaugeMeter from './TechnicalGaugeMeter';
+import CategoryIndicatorsExplorer from './CategoryIndicatorsExplorer';
 import TechnicalMtfOverview from './TechnicalMtfOverview';
 import { TECHNICAL_I18N, GAUGE_COLORS } from '../utils/technicalGauge';
 import styles from '../aiAssistant.module.scss';
@@ -18,6 +19,9 @@ export default function TechnicalAnalysisPanel({
     const { theme } = useTheme();
     const isDark = theme !== 'light';
     const palette = isDark ? GAUGE_COLORS.dark : GAUGE_COLORS.light;
+
+    const [expandedCategoryKey, setExpandedCategoryKey] = useState(null);
+    const [selectedIndicatorIdx, setSelectedIndicatorIdx] = useState(0);
 
     const langKey = TECHNICAL_I18N[language] ? language : 'en';
     const dict = TECHNICAL_I18N[langKey] || TECHNICAL_I18N.en;
@@ -180,19 +184,46 @@ export default function TechnicalAnalysisPanel({
             )}
 
             {/* 5-Category Speedometer Grid (Trend, Momentum, Volume, Volatility, Price Action) */}
-            {Array.isArray(category_meters) && category_meters.length > 0 && (
-                <div className={styles.categoryGaugesGrid}>
-                    {category_meters.map((catMeter) => (
-                        <TechnicalGaugeMeter
-                            key={catMeter.id || catMeter.title}
-                            meter={catMeter}
-                            size="sm"
-                            isDark={isDark}
-                            lang={language}
-                        />
-                    ))}
-                </div>
-            )}
+            {Array.isArray(category_meters) && category_meters.length > 0 && (() => {
+                const activeCatMeter = category_meters.find(
+                    (cm, idx) => (cm.id || cm.title || `cat_${idx}`) === expandedCategoryKey
+                );
+                const activeIndicators = Array.isArray(activeCatMeter?.indicators) ? activeCatMeter.indicators : [];
+
+                return (
+                    <>
+                        <div className={styles.categoryGaugesGrid}>
+                            {category_meters.map((catMeter, idx) => {
+                                const catKey = catMeter.id || catMeter.title || `cat_${idx}`;
+                                const isCatExpanded = expandedCategoryKey === catKey;
+                                return (
+                                    <TechnicalGaugeMeter
+                                        key={catKey}
+                                        meter={catMeter}
+                                        size="sm"
+                                        isDark={isDark}
+                                        lang={language}
+                                        isExpanded={isCatExpanded}
+                                        onToggleExpand={() => {
+                                            setExpandedCategoryKey((prev) => (prev === catKey ? null : catKey));
+                                            setSelectedIndicatorIdx(0);
+                                        }}
+                                    />
+                                );
+                            })}
+                        </div>
+
+                        {activeIndicators.length > 0 && (
+                            <CategoryIndicatorsExplorer
+                                indicators={activeIndicators}
+                                selectedIndex={selectedIndicatorIdx}
+                                onSelectIndex={setSelectedIndicatorIdx}
+                                isDark={isDark}
+                            />
+                        )}
+                    </>
+                );
+            })()}
 
             {/* Market Conditions Strip (Non-directional volatility chips) */}
             {market_conditions && Array.isArray(market_conditions.metrics) && market_conditions.metrics.length > 0 && (
