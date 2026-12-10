@@ -7,7 +7,7 @@ import styles from './firebasePhoneModal.module.scss';
 import { initRecaptcha, sendFirebaseSmsOtp, verifyFirebaseSmsOtp } from '@/lib/firebaseClient';
 import { authApi, profileApi } from '@/lib/api';
 import { toast } from '@/components/toast';
-import { getStoredUserId, getStoredUser, setPhoneVerifiedInSession } from '@/lib/authSession';
+import { getStoredUserId, getStoredUser, setPhoneSavedInSession, setPhoneVerifiedInSession } from '@/lib/authSession';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import Button from '@/components/button';
@@ -89,22 +89,31 @@ export default function FirebasePhoneModal({
         return () => clearInterval(timer);
     }, [isOpen, resendCooldown]);
 
-    const handleSendSms = async (targetPhone) => {
-        const phoneToUse = targetPhone || phone;
-        if (!phoneToUse) {
-            setError(t('auth.validPhoneRequired', 'Please enter a valid phone number.'));
-            return;
+    const persistPhoneNumber = async (phoneToSave, isVerified = false) => {
+        const cleanPhone = String(phoneToSave || '').trim();
+        const uid = getStoredUserId();
+        const storedUser = getStoredUser() || {};
+
+        let savedInSupabase = false;
+        if (uid) {
+            const res = await fetch('/api/v1/user/phone', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    userId: uid,
+                    phone_number: cleanPhone,
+                    is_phone_verified: Boolean(isVerified),
+                }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                throw new Error(data?.error || t('auth.phoneSaveError', 'Failed to save phone number. Please try again.'));
+            }
+            savedInSupabase = true;
         }
 
-        setLoading(true);
-        setError('');
-
-        // Persist phone number immediately so it is captured even if OTP is skipped
         try {
-            const uid = getStoredUserId();
-            const storedUser = getStoredUser() || {};
-
-            const profilePayload = { phone_number: phoneToUse };
+            const profilePayload = { phone_number: cleanPhone };
             if (storedUser.first_name && String(storedUser.first_name).trim()) {
                 profilePayload.first_name = String(storedUser.first_name).trim();
             }
@@ -112,41 +121,35 @@ export default function FirebasePhoneModal({
                 profilePayload.last_name = String(storedUser.last_name).trim();
             }
             await profileApi.updateProfile(profilePayload);
-
-            if (uid) {
-                try {
-                    await fetch('/api/v1/user/phone', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            userId: uid,
-                            phone_number: phoneToUse,
-                            is_phone_verified: false,
-                        }),
-                    });
-                } catch (sbErr) {
-                    console.warn('Supabase initial phone save warning:', sbErr);
-                }
+        } catch (profileErr) {
+            if (!savedInSupabase) {
+                throw profileErr;
             }
+            console.warn('Backend profile phone sync warning:', profileErr);
+        }
 
-            if (typeof window !== 'undefined') {
-                try {
-                    const parsed = JSON.parse(localStorage.getItem('user') || '{}');
-                    parsed.phone_number = phoneToUse;
-                    localStorage.setItem('user', JSON.stringify(parsed));
-                    localStorage.setItem('phone_added', 'true');
-                    sessionStorage.setItem('skipPhoneVerification', 'true');
-                    localStorage.setItem('skipPhoneVerification', 'true');
-                    if (uid) {
-                        localStorage.setItem(`phone_added_${uid}`, 'true');
-                        localStorage.setItem(`skipPhoneVerification_${uid}`, 'true');
-                    }
-                    document.cookie = 'has_phone=true; path=/; SameSite=Lax';
-                    window.dispatchEvent(new CustomEvent('user:updated'));
-                } catch (_) {}
-            }
+        setPhoneSavedInSession(cleanPhone, isVerified);
+    };
+
+    const handleSendSms = async (targetPhone) => {
+        const phoneToUse = targetPhone || phone;
+        if (!phoneToUse || !isValidPhoneNumber(phoneToUse)) {
+            setError(t('auth.validPhoneRequired', 'Please enter a valid phone number.'));
+            return;
+        }
+
+        setLoading(true);
+        setError('');
+
+        // Persist phone number before sending OTP; never proceed if saving fails
+        try {
+            await persistPhoneNumber(phoneToUse, false);
         } catch (saveErr) {
-            console.warn('Pre-save phone number warning:', saveErr);
+            const msg = saveErr?.message || t('auth.phoneSaveError', 'Failed to save phone number. Please try again.');
+            setError(msg);
+            localizeServerText(msg).then((m) => toast.error(m));
+            setLoading(false);
+            return;
         }
 
         try {
@@ -308,34 +311,26 @@ export default function FirebasePhoneModal({
         executeVerification();
     };
 
-    const markSkippedState = () => {
-        if (typeof window !== 'undefined') {
-            try {
-                const uid = getStoredUserId();
-                sessionStorage.setItem('skipPhoneVerification', 'true');
-                localStorage.setItem('skipPhoneVerification', 'true');
-                if (uid) {
-                    localStorage.setItem(`skipPhoneVerification_${uid}`, 'true');
-                }
-            } catch (_) {}
+    const handleSkipVerification = async () => {
+        if (!isPhoneValid || loading) {
+            setError(t('auth.validPhoneRequired', 'Please enter a valid phone number.'));
+            return;
         }
-    };
-
-    const handleSkip = () => {
-        markSkippedState();
-        if (typeof onSkip === 'function') {
-            onSkip();
-        } else if (typeof onClose === 'function') {
-            onClose();
-        }
-    };
-
-    const handleClose = () => {
-        markSkippedState();
-        if (typeof onClose === 'function') {
-            onClose();
-        } else {
-            handleSkip();
+        setLoading(true);
+        setError('');
+        try {
+            await persistPhoneNumber(phone, false);
+            if (typeof onSkip === 'function') {
+                onSkip(phone);
+            } else if (typeof onClose === 'function') {
+                onClose(phone);
+            }
+        } catch (err) {
+            const msg = err?.message || t('auth.phoneSaveError', 'Failed to save phone number. Please try again.');
+            setError(msg);
+            localizeServerText(msg).then((m) => toast.error(m));
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -349,11 +344,6 @@ export default function FirebasePhoneModal({
             {!isInline && (
                 <>
                     <div className={styles.topGlowLayer} />
-                    {(onClose || onSkip) && step === 'otp' && (
-                        <button className={styles.closeBtn} onClick={handleClose} aria-label={t('common.close', 'Close')}>
-                            ✕
-                        </button>
-                    )}
                     <div className={styles.brandLogoHeader}>
                         <img
                             src={logoSrc}
@@ -432,11 +422,21 @@ export default function FirebasePhoneModal({
                         <div className={styles.actionBtnWrapper}>
                             <Button
                                 type="submit"
-                                text={loading ? t('auth.sendingCode', 'Sending Code...') : t('auth.continue', 'Continue')}
+                                text={loading ? t('auth.sendingCode', 'Sending Code...') : t('auth.verifyNumber', 'Verify Number')}
                                 disabled={loading || !isPhoneValid}
                                 fullWidth
                                 icon={ArrowIcon}
                             />
+                            {(onSkip || onClose) && (
+                                <button
+                                    type="button"
+                                    className={styles.skipBtn}
+                                    onClick={handleSkipVerification}
+                                    disabled={loading || !isPhoneValid}
+                                >
+                                    {t('auth.skipVerification', 'Skip Verification')}
+                                </button>
+                            )}
                         </div>
                     </form>
                 </div>
@@ -499,7 +499,7 @@ export default function FirebasePhoneModal({
                                 <button
                                     type="button"
                                     className={styles.skipBtn}
-                                    onClick={handleSkip}
+                                    onClick={handleSkipVerification}
                                     disabled={loading}
                                 >
                                     {t('auth.skipForNow', 'Skip for now')}
@@ -556,7 +556,7 @@ export default function FirebasePhoneModal({
 
     return (
         <AnimatePresence>
-            <div className={styles.modalOverlay} data-theme={theme} onClick={handleClose}>
+            <div className={styles.modalOverlay} data-theme={theme}>
                 <motion.div
                     className={styles.modalCard}
                     data-theme={theme}

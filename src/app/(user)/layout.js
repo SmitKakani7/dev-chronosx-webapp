@@ -9,7 +9,7 @@ import { ToolStateProvider } from '@/context/toolState';
 import { SubscriptionProvider } from '@/context/SubscriptionContext';
 import { extractAvailableCredits, CREDITS_UPDATED_EVENT, OPEN_CREDITS_MODAL_EVENT, LOW_CREDITS_THRESHOLD, notifyCreditsUpdated, refreshCreditsFromServer } from '@/lib/credits';
 import { captureUtmParameters } from '@/lib/utm';
-import { getStoredUserId } from '@/lib/authSession';
+import { getStoredUserId, setPhoneSavedInSession } from '@/lib/authSession';
 import { dashboardApi, profileApi } from '@/lib/api';
 import { useBrokerNotifications } from '@/hooks/useBrokerNotifications';
 import { supabase } from '@/lib/supabaseClient';
@@ -267,19 +267,6 @@ const layout = ({ children }) => {
             const checkPhoneStatus = async () => {
                 if (!uid) return;
                 try {
-                    // Check if user already skipped / dismissed / completed for now
-                    if (typeof window !== 'undefined') {
-                        try {
-                            const isSkippedSession = sessionStorage.getItem('skipPhoneVerification') === 'true';
-                            const isSkippedLocal = localStorage.getItem(`skipPhoneVerification_${uid}`) === 'true' || localStorage.getItem('skipPhoneVerification') === 'true';
-                            const isPhoneAdded = localStorage.getItem(`phone_added_${uid}`) === 'true' || localStorage.getItem('phone_added') === 'true';
-                            if (isSkippedSession || isSkippedLocal || isPhoneAdded) {
-                                setShowPhoneVerifyModal(false);
-                                return;
-                            }
-                        } catch (_) {}
-                    }
-
                     let phoneNumber = '';
                     let isVerified = false;
                     let found = false;
@@ -306,7 +293,7 @@ const layout = ({ children }) => {
                         } catch (_) {}
                     }
 
-                    if (!isVerified && !(phoneNumber && String(phoneNumber).trim())) {
+                    if (!(phoneNumber && String(phoneNumber).trim())) {
                         try {
                             const profileRes = await profileApi.getProfile();
                             const profileData = profileRes?.data || profileRes || {};
@@ -319,29 +306,13 @@ const layout = ({ children }) => {
                         } catch (_) {}
                     }
 
-                    setUserPhoneNumber(phoneNumber);
-                    const hasPhone = Boolean(
-                        (phoneNumber && String(phoneNumber).trim()) ||
-                        (typeof window !== 'undefined' && (
-                            localStorage.getItem(`phone_added_${uid}`) ||
-                            localStorage.getItem('phone_added') ||
-                            (document.cookie.match(/(?:^|; )has_phone=([^;]+)/) || [])[1] === 'true'
-                        ))
-                    );
+                    const cleanPhone = phoneNumber ? String(phoneNumber).trim() : '';
+                    setUserPhoneNumber(cleanPhone);
 
-                    if (isVerified || hasPhone) {
+                    if (cleanPhone) {
+                        setPhoneSavedInSession(cleanPhone, isVerified);
                         setShowPhoneVerifyModal(false);
                         return;
-                    }
-
-                    if (typeof window !== 'undefined') {
-                        const isSkipped = sessionStorage.getItem('skipPhoneVerification') === 'true' ||
-                            localStorage.getItem(`skipPhoneVerification_${uid}`) === 'true' ||
-                            localStorage.getItem('skipPhoneVerification') === 'true';
-                        if (isSkipped) {
-                            setShowPhoneVerifyModal(false);
-                            return;
-                        }
                     }
 
                     setShowPhoneVerifyModal(true);
@@ -420,34 +391,21 @@ const layout = ({ children }) => {
         };
     }, []);
 
-    const handleCloseOrSkipPhoneModal = () => {
+    const handleCloseOrSkipPhoneModal = (savedPhone) => {
+        const cleanPhone = savedPhone ? String(savedPhone).trim() : '';
+        if (!cleanPhone) return;
+        setUserPhoneNumber(cleanPhone);
+        setPhoneSavedInSession(cleanPhone, false);
         setShowPhoneVerifyModal(false);
-        if (typeof window !== 'undefined') {
-            try {
-                sessionStorage.setItem('skipPhoneVerification', 'true');
-                localStorage.setItem('skipPhoneVerification', 'true');
-                const activeUid = userId || getStoredUserId();
-                if (activeUid) {
-                    localStorage.setItem(`skipPhoneVerification_${activeUid}`, 'true');
-                }
-            } catch (_) {}
-        }
     };
 
     const handlePhoneVerifySuccess = (verifiedPhone) => {
-        setShowPhoneVerifyModal(false);
-        setUserPhoneNumber(verifiedPhone);
-        if (typeof window !== 'undefined') {
-            sessionStorage.removeItem('skipPhoneVerification');
-            try {
-                const parsed = JSON.parse(localStorage.getItem('user') || '{}');
-                parsed.phone_number = verifiedPhone;
-                parsed.is_phone_verified = true;
-                localStorage.setItem('user', JSON.stringify(parsed));
-                document.cookie = 'has_phone=true; path=/; SameSite=Lax';
-                window.dispatchEvent(new CustomEvent('user:updated'));
-            } catch (_) {}
+        const cleanPhone = verifiedPhone ? String(verifiedPhone).trim() : userPhoneNumber;
+        setUserPhoneNumber(cleanPhone);
+        if (cleanPhone) {
+            setPhoneSavedInSession(cleanPhone, true);
         }
+        setShowPhoneVerifyModal(false);
     };
 
     useEffect(() => {

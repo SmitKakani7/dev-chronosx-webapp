@@ -233,6 +233,9 @@ export function persistAuthSession(payload) {
         last_name: user.last_name || data.last_name || (nameParts.length > 1 ? nameParts.slice(1).join(' ') : '') || '',
         email: user.email || data.email || '',
         phone_number: user.phone_number || data.phone_number || '',
+        is_phone_verified: user.is_phone_verified !== undefined
+            ? Boolean(user.is_phone_verified)
+            : Boolean(data.is_phone_verified),
         referral_code: user.referral_code || data.referral_code || '',
         onboarding_completed: user.onboarding_completed !== undefined
             ? Boolean(user.onboarding_completed)
@@ -240,7 +243,8 @@ export function persistAuthSession(payload) {
         last_logins: updatedLogins,
     };
 
-    document.cookie = 'has_phone=true; path=/; SameSite=Lax';
+    const hasPhoneNumber = Boolean(sessionUser.phone_number && String(sessionUser.phone_number).trim());
+    document.cookie = `has_phone=${hasPhoneNumber ? 'true' : 'false'}; path=/; SameSite=Lax`;
     if (sessionUser.onboarding_completed) {
         document.cookie = 'has_completed_onboarding=true; path=/; SameSite=Lax';
         localStorage.setItem('has_completed_onboarding', 'true');
@@ -353,6 +357,12 @@ export function clearAuthSession() {
     localStorage.removeItem('user_id');
     localStorage.removeItem('has_completed_onboarding');
     localStorage.removeItem('visible_tab_names');
+    localStorage.removeItem('phone_added');
+    localStorage.removeItem('skipPhoneVerification');
+    if (typeof sessionStorage !== 'undefined') {
+        sessionStorage.removeItem('skipPhoneVerification');
+        sessionStorage.removeItem('dashboardPhoneModalShown');
+    }
     
     const cookieNames = ['auth_token', 'has_phone', 'has_completed_onboarding', 'sb-access-token', 'sb-refresh-token'];
     cookieNames.forEach(name => {
@@ -366,20 +376,30 @@ export function clearAuthSession() {
     window.dispatchEvent(new CustomEvent('auth:logout'));
 }
 
-export function setPhoneVerifiedInSession(phoneNumber) {
+export function setPhoneSavedInSession(phoneNumber, isVerified = false) {
     if (typeof window === 'undefined') return;
-    if (phoneNumber) {
+    if (phoneNumber && String(phoneNumber).trim()) {
+        const cleanPhone = String(phoneNumber).trim();
         document.cookie = 'has_phone=true; path=/; SameSite=Lax';
+        localStorage.setItem('phone_added', 'true');
+        const uid = getStoredUserId();
+        if (uid) {
+            localStorage.setItem(`phone_added_${uid}`, 'true');
+        }
         const stored = localStorage.getItem('user');
         if (stored) {
             try {
                 const parsed = JSON.parse(stored);
-                parsed.phone_number = phoneNumber;
-                parsed.is_phone_verified = true;
+                parsed.phone_number = cleanPhone;
+                parsed.is_phone_verified = Boolean(isVerified);
                 localStorage.setItem('user', JSON.stringify(parsed));
             } catch (_) {}
         }
         window.dispatchEvent(new CustomEvent('user:updated'));
     }
+}
+
+export function setPhoneVerifiedInSession(phoneNumber) {
+    setPhoneSavedInSession(phoneNumber, true);
 }
 
