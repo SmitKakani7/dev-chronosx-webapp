@@ -621,7 +621,7 @@ export function useCreateAiAssistantStore() {
         messageQueueRef.current = [queueItem];
         setQueuedCount(0);
         processQueue();
-    }, [chatInput, attachmentDraft, activeAnalysisMode, selectedPair, selectedTimeframe, pendingRequest, processQueue, chatMessages]);
+    }, [chatInput, attachmentDraft, activeAnalysisMode, activeAnalysisModes, selectedPair, selectedTimeframe, pendingRequest, processQueue, chatMessages]);
 
     const handleConfirmDelete = useCallback(async () => {
         if (!pendingDeleteItem) return;
