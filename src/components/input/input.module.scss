@@ -131,7 +131,10 @@
             top: 50%;
             transform: translateY(-50%);
             width: 36px;
+            min-width: 36px;
+            max-width: 36px;
             height: 36px;
+            margin: 0;
             background: transparent;
             border: none;
             padding: 6px;

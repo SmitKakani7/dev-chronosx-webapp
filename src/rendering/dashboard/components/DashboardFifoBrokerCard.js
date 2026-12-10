@@ -43,6 +43,7 @@ export default function DashboardFifoBrokerCard({ stats, router }) {
     const [selectedAccount, setSelectedAccount] = useState('ALL');
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const dropdownRef = useRef(null);
+    const hasAutoSyncedRef = useRef(false);
 
     useEffect(() => {
         if (!dropdownOpen) return;
@@ -120,12 +121,15 @@ export default function DashboardFifoBrokerCard({ stats, router }) {
 
     const isEmailValid = Boolean(email && email.trim().includes('@'));
 
+    // Auto-sync FIFO lot data once when first entering the dashboard
+    useEffect(() => {
+        if (hasAutoSyncedRef.current || !isEmailValid || loading || submitting || fifoResult) return;
+        hasAutoSyncedRef.current = true;
+        submitManualRequest({ directLot: true });
+    }, [isEmailValid, loading, submitting, fifoResult, submitManualRequest]);
+
     const dropdownOptions = useMemo(() => {
-        const allLabel = accounts.length > 0
-            ? t('dashboard.fifo.allAccountsCount', 'All Accounts ({{count}})', { count: accountCount })
-            : status?.account_number
-                ? `${t('dashboard.fifo.accNoPrefix', 'Acc No:')} ${status.account_number}`
-                : t('dashboard.fifo.allAccounts', 'All Accounts');
+        const allLabel = t('dashboard.fifo.allAccounts', 'All Accounts');
 
         return [
             { value: 'ALL', label: allLabel, meta: null },
@@ -135,7 +139,7 @@ export default function DashboardFifoBrokerCard({ stats, router }) {
                 meta: `${fmtNum(acc.lot_count)} lots · $${fmtNum(acc.account_balance)}`,
             })),
         ];
-    }, [accounts, accountCount, status?.account_number, t]);
+    }, [accounts, t]);
 
     const selectedOptionLabel = useMemo(() => {
         const found = dropdownOptions.find((opt) => opt.value === String(selectedAccount));
@@ -330,12 +334,6 @@ export default function DashboardFifoBrokerCard({ stats, router }) {
                             <span className={styles.statBigNum}>{fmtNum(displayLots)}</span>
                         )}
                     </div>
-
-                    <span className={styles.rowDesc}>
-                        {fifoResult?.status
-                            ? `${t('dashboard.fifo.lastStatus', 'Status')}: ${fifoResult.status}`
-                            : t('dashboard.fifo.volumeSubDesc', 'Synced from live FIFO Markets trade history')}
-                    </span>
                 </div>
 
                 {/* Box 4: Account Number */}
@@ -363,12 +361,6 @@ export default function DashboardFifoBrokerCard({ stats, router }) {
                                 : fmtNum(accountCount)}
                         </span>
                     </div>
-
-                    <span className={styles.rowDesc}>
-                        {activeAccountObj
-                            ? t('dashboard.fifo.accNoLabel', 'Acc No: {{acc}}', { acc: activeAccountObj.account_number })
-                            : t('dashboard.fifo.allAccountsSummary', 'All Accounts ({{count}})', { count: fmtNum(accountCount) })}
-                    </span>
                 </div>
             </div>
 
