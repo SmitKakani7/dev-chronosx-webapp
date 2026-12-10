@@ -422,10 +422,10 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         if (pendingRequest) return;
         setChatInput(optionLabel);
         if (extra?.domain) {
-            // Report CTA (e.g. Technical / Fundamental after a Combined report): new Deep Research turn in the
-            // same conversation, routed by domain, on the report's instrument, with no inherited timeframe.
-            setTimeout(() => handleSendChatMessage(optionLabel, undefined, 'deep', {
-                isDeepAnalysis: true,
+            // Report CTA (e.g. Technical / Fundamental after a Combined report): respect the user's selected mode
+            // (normal_chat unless Deep Analysis is explicitly selected), routed by domain with no inherited timeframe.
+            setTimeout(() => handleSendChatMessage(optionLabel, undefined, undefined, {
+                isDeepAnalysis: false,
                 deepResearchType: extra.domain,
                 pair: extra.instrument || undefined,
                 omitTimeframe: true,
