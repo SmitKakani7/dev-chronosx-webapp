@@ -159,20 +159,21 @@ function interpolate(template, variables) {
  * @returns {string}
  */
 export const getTranslation = (lang, key, fallback = '', variables = null) => {
-  if (!key) return fallback;
+  let result;
+  if (key) {
+    // 1. Try the selected language if loaded
+    const currentDict = translations[lang];
+    result = resolveKey(currentDict, key);
 
-  // 1. Try the selected language if loaded
-  const currentDict = translations[lang];
-  let result = resolveKey(currentDict, key);
-
-  // 2. Fallback to English if missing or not yet loaded
-  if (result === undefined || result === null || result === '') {
-    result = resolveKey(translations.en, key);
+    // 2. Fallback to English if missing or not yet loaded
+    if (result === undefined || result === null || result === '') {
+      result = resolveKey(translations.en, key);
+    }
   }
 
   // 3. Final fallback
   if (result === undefined || result === null || result === '') {
-    return fallback || key;
+    result = fallback || key;
   }
 
   // 4. Apply interpolation if variables provided
