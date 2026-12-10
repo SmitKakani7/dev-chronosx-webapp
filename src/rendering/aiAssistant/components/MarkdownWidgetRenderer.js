@@ -6,6 +6,8 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import styles from '../aiAssistant.module.scss';
 import { useTheme } from '@/context/ThemeContext';
+import { tr } from '@/lib/i18n';
+import { useLanguage } from '@/context/LanguageContext';
 import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
 import { ATR } from 'technicalindicators';
 import { normalizeWidgetTags, normalizeFiguresAndTables } from '@/utils/translateHelpers';
@@ -29,9 +31,9 @@ const RIGHT = 8;
 
 export const strengthStars = (score) => {
     if (typeof score === 'string') return score;
-    if (score >= 8) return 'Strong';
-    if (score >= 4) return 'Medium';
-    return 'Weak';
+    if (score >= 8) return tr('aiAssistant.markdownWidgetRenderer.strong', 'Strong');
+    if (score >= 4) return tr('aiAssistant.markdownWidgetRenderer.medium', 'Medium');
+    return tr('aiAssistant.markdownWidgetRenderer.weak', 'Weak');
 };
 
 export const normalizeBackendLevels = (levels) => {
@@ -144,6 +146,7 @@ export { normalizeAssetSymbol, getAssetData };
 
 // ─── 1. Candlestick Price Chart Widget ─────────────────────────────────────────
 export const InlineCandlestickWidget = React.memo(function InlineCandlestickWidget({ symbol = 'XAUUSD', visualData, isDark = true }) {
+    const { t } = useLanguage();
     const [showSR, setShowSR] = useState(true);
     const assetData = useMemo(() => getAssetData(visualData, symbol), [visualData, symbol]);
 
@@ -193,10 +196,10 @@ export const InlineCandlestickWidget = React.memo(function InlineCandlestickWidg
         }).filter(item => item.x !== 'N/A' && item.y.every(v => !isNaN(v) && v > 0));
 
         return [{
-            name: 'Candles',
+            name: t('aiAssistant.markdownWidgetRenderer.candles', 'Candles'),
             data: candleData
         }];
-    }, [rawOhlc]);
+    }, [rawOhlc, t]);
 
     const options = useMemo(() => {
         const yAxisAnnotations = showSR ? [
@@ -230,7 +233,7 @@ export const InlineCandlestickWidget = React.memo(function InlineCandlestickWidg
                 animations: { enabled: false, dynamicAnimation: { enabled: false } }
             },
             title: {
-                text: `${symbol} Price Action & Key Levels`,
+                text: t('aiAssistant.markdownWidgetRenderer.priceActionKeyLevels', '{{symbol}} Price Action & Key Levels', { symbol }),
                 align: 'left',
                 margin: 10,
                 style: { color: isDark ? '#18C98B' : '#047857', fontSize: '13px', fontWeight: 700 }
@@ -276,7 +279,7 @@ export const InlineCandlestickWidget = React.memo(function InlineCandlestickWidg
             },
             tooltip: { theme: isDark ? 'dark' : 'light', x: { format: 'dd MMM HH:mm' } }
         };
-    }, [symbol, isDark, showSR, supportLevels, resistanceLevels]);
+    }, [symbol, isDark, showSR, supportLevels, resistanceLevels, t]);
 
     return (
         <div className={`${styles.inlineWidgetCard} ${styles.pdfGraphBreak} pdfGraphBreak pdfPageBreakBefore`}>
@@ -287,7 +290,7 @@ export const InlineCandlestickWidget = React.memo(function InlineCandlestickWidg
                     className={`${styles.srToggleBtn} ${showSR ? styles.srToggleActive : ''}`}
                     onClick={() => setShowSR(v => !v)}
                 >
-                    S/R Levels
+                    {t('aiAssistant.markdownWidgetRenderer.srLevels', 'S/R Levels')}
                 </button>
             </div>
             <Chart options={options} series={series} type="candlestick" height={320} width="100%" />
@@ -297,6 +300,7 @@ export const InlineCandlestickWidget = React.memo(function InlineCandlestickWidg
 
 // ─── 2. Sentiment Radar Widget ────────────────────────────────────────────────
 export const InlineSentimentRadarWidget = React.memo(function InlineSentimentRadarWidget({ symbol = 'XAUUSD', visualData, isDark = true }) {
+    const { t } = useLanguage();
     const assetData = useMemo(() => getAssetData(visualData, symbol), [visualData, symbol]);
     const scores = useMemo(() => {
         return assetData?.sentiment_scores || assetData?.indicators?.voting_scores || assetData?.indicators?.['4H']?.voting_scores || {};
@@ -311,14 +315,14 @@ export const InlineSentimentRadarWidget = React.memo(function InlineSentimentRad
     };
 
     const series = useMemo(() => [{
-        name: 'Market Sentiment',
+        name: t('aiAssistant.markdownWidgetRenderer.marketSentimentSeries', 'Market Sentiment'),
         data: [
             normalizeScore(scores.trend ?? scores.trend_score, 80),
             normalizeScore(scores.momentum ?? scores.momentum_score, 75),
             normalizeScore(scores.volatility ?? scores.volatility_score, 50),
             normalizeScore(scores.overall ?? scores.overall_score, 72)
         ]
-    }], [scores]);
+    }], [scores, t]);
 
     const options = useMemo(() => ({
         chart: {
@@ -328,7 +332,12 @@ export const InlineSentimentRadarWidget = React.memo(function InlineSentimentRad
             animations: { enabled: false }
         },
         theme: { mode: isDark ? 'dark' : 'light' },
-        labels: ['Trend', 'Momentum', 'Volatility', 'Overall'],
+        labels: [
+            t('aiAssistant.markdownWidgetRenderer.trend', 'Trend'),
+            t('aiAssistant.markdownWidgetRenderer.momentum', 'Momentum'),
+            t('aiAssistant.markdownWidgetRenderer.volatility', 'Volatility'),
+            t('aiAssistant.markdownWidgetRenderer.overall', 'Overall')
+        ],
         yaxis: { show: false, min: 0, max: 100 },
         fill: {
             opacity: 0.35,
@@ -365,12 +374,12 @@ export const InlineSentimentRadarWidget = React.memo(function InlineSentimentRad
             }
         },
         tooltip: { theme: isDark ? 'dark' : 'light' }
-    }), [isDark]);
+    }), [isDark, t]);
 
     return (
         <div className={`${styles.inlineWidgetCard} ${styles.pdfGraphBreak} pdfGraphBreak pdfPageBreakBefore`}>
             <div className={styles.inlineWidgetHeader}>
-                <span className={styles.inlineWidgetTitle}>Market Sentiment: {symbol}</span>
+                <span className={styles.inlineWidgetTitle}>{t('aiAssistant.markdownWidgetRenderer.marketSentiment', 'Market Sentiment: {{symbol}}', { symbol })}</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'center' }}>
                 <Chart options={options} series={series} type="radar" height={260} width="100%" />

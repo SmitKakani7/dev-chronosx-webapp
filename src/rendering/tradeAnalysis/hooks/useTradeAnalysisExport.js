@@ -3,6 +3,7 @@
 import { useState, useCallback } from 'react';
 import { toast } from '@/components/toast';
 import { formatCurrency } from '@/icons/tradeAnalysisIcons';
+import { tr } from '@/lib/i18n';
 
 export function useTradeAnalysisExport() {
     const [isExporting, setIsExporting] = useState(false);
@@ -37,7 +38,7 @@ export function useTradeAnalysisExport() {
             const fileName = fileDetails?.name || 'Trading_Statement';
             const cleanName = fileName.replace(/[^A-Za-z0-9_-]/g, '_');
             const dateStr = new Date().toISOString().split('T')[0];
-            toast('Generating institutional PDF report in clean white theme...');
+            toast(tr('tradeAnalysis.exportPdf.generating', 'Generating institutional PDF report in clean white theme...'));
 
             // Dynamically import html2pdf and logo helper
             const html2pdf = (await import('html2pdf.js')).default;
@@ -149,10 +150,10 @@ export function useTradeAnalysisExport() {
                 const radius = 45;
 
                 const categories = [
-                    { key: 'Profitability', label: 'Profitability', angle: -Math.PI / 2 },
-                    { key: 'Risk Management', label: 'Risk Management', angle: 0 },
-                    { key: 'Consistency', label: 'Consistency', angle: Math.PI / 2 },
-                    { key: 'Discipline', label: 'Discipline', angle: Math.PI }
+                    { key: 'Profitability', label: tr('tradeAnalysis.exportPdf.profitability', 'Profitability'), angle: -Math.PI / 2 },
+                    { key: 'Risk Management', label: tr('tradeAnalysis.exportPdf.riskManagement', 'Risk Management'), angle: 0 },
+                    { key: 'Consistency', label: tr('tradeAnalysis.exportPdf.consistency', 'Consistency'), angle: Math.PI / 2 },
+                    { key: 'Discipline', label: tr('tradeAnalysis.exportPdf.discipline', 'Discipline'), angle: Math.PI }
                 ];
 
                 const getScore = (key) => {
@@ -203,10 +204,10 @@ export function useTradeAnalysisExport() {
                         <line x1="${cx - radius}" y1="${cy}" x2="${cx + radius}" y2="${cy}" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="2,2" />
                         <polygon points="${polygonPointsStr}" fill="url(#pdfRadarGlow)" stroke="#10B981" stroke-width="2" />
                         ${vertexCircles}
-                        <text x="${cx}" y="${cy - radius - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Profitability</text>
-                        <text x="${cx + radius + 7}" y="${cy + 3.5}" text-anchor="start" font-size="9.5" font-weight="700" fill="#475569">Risk Management</text>
-                        <text x="${cx}" y="${cy + radius + 15}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Consistency</text>
-                        <text x="${cx - radius - 7}" y="${cy + 3.5}" text-anchor="end" font-size="9.5" font-weight="700" fill="#475569">Discipline</text>
+                        <text x="${cx}" y="${cy - radius - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${points[0].label}</text>
+                        <text x="${cx + radius + 7}" y="${cy + 3.5}" text-anchor="start" font-size="9.5" font-weight="700" fill="#475569">${points[1].label}</text>
+                        <text x="${cx}" y="${cy + radius + 15}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${points[2].label}</text>
+                        <text x="${cx - radius - 7}" y="${cy + 3.5}" text-anchor="end" font-size="9.5" font-weight="700" fill="#475569">${points[3].label}</text>
                     </svg>
                 `;
             }
@@ -438,31 +439,31 @@ export function useTradeAnalysisExport() {
                         <div style="margin-bottom: 6px;">
                             <img src="${logoDataUrl || '/assets/logo/darklogo.png'}" alt="ChronosX" style="height: 28px; width: auto; max-width: 150px; object-fit: contain; display: block;" />
                         </div>
-                        <div class="pdfTitle" style="font-size: 15px; font-weight: 800; color: #0F172A; margin: 0 0 3px 0;">Statement Audit & Behavioral Quant Report</div>
-                        <div class="pdfSub" style="font-size: 10px; color: #64748B; margin: 0;">Statement: <strong>${fileName}</strong> • Uploaded: ${dateStr} • Trades: <strong>${totalTradesCount}</strong></div>
+                        <div class="pdfTitle" style="font-size: 15px; font-weight: 800; color: #0F172A; margin: 0 0 3px 0;">${tr('tradeAnalysis.exportPdf.reportTitle', 'Statement Audit & Behavioral Quant Report')}</div>
+                        <div class="pdfSub" style="font-size: 10px; color: #64748B; margin: 0;">${tr('tradeAnalysis.exportPdf.statementMeta', 'Statement: {{file}} • Uploaded: {{date}} • Trades: {{count}}', { file: '<strong>' + fileName + '</strong>', date: dateStr, count: '<strong>' + totalTradesCount + '</strong>' })}</div>
                     </div>
                     <div style="text-align: right;">
-                        <div class="pdfBadge">STATEMENT AUDIT</div>
-                        <div style="font-size: 8.5px; color: #94A3B8; margin-top: 4px; font-weight: 600;">INSTITUTIONAL QUANT REPORT</div>
+                        <div class="pdfBadge">${tr('tradeAnalysis.exportPdf.badge', 'STATEMENT AUDIT')}</div>
+                        <div style="font-size: 8.5px; color: #94A3B8; margin-top: 4px; font-weight: 600;">${tr('tradeAnalysis.exportPdf.institutional', 'INSTITUTIONAL QUANT REPORT')}</div>
                     </div>
                 </div>
 
                 <!-- TAB 1: TRADER SCORECARD & BEHAVIORAL QUANT PROFILE -->
                 <div class="pdfSectionCard">
-                    <div class="pdfSectionTitle">1. Trader Scorecard & Behavioral Quant Profile</div>
+                    <div class="pdfSectionTitle">${tr('tradeAnalysis.exportPdf.section1', '1. Trader Scorecard & Behavioral Quant Profile')}</div>
                     
                     <!-- 2-GRAPH HERO ROW (MATCHING UI SCORECARD) -->
                     <div style="display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; align-items: center; page-break-inside: avoid; break-inside: avoid;">
                         <!-- Graph 1: Circular Overall Score Donut Gauge -->
                         <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-                            <div style="font-size: 10.5px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Overall Trading Grade</div>
+                            <div style="font-size: 10.5px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 6px;">${tr('tradeAnalysis.exportPdf.overallGrade', 'Overall Trading Grade')}</div>
                             ${generateScoreGaugeSvg(score, grade, tier)}
-                            <div style="font-size: 9.5px; color: #64748B; margin-top: 6px;">Your overall trading grade across all four categories.</div>
+                            <div style="font-size: 9.5px; color: #64748B; margin-top: 6px;">${tr('tradeAnalysis.exportPdf.overallGradeDesc', 'Your overall trading grade across all four categories.')}</div>
                         </div>
 
                         <!-- Graph 2: 4-Axis Category Radar Chart -->
                         <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-                            <div style="font-size: 10.5px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 4px;">Category Overview (Quant Radar)</div>
+                            <div style="font-size: 10.5px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 4px;">${tr('tradeAnalysis.exportPdf.categoryOverview', 'Category Overview (Quant Radar)')}</div>
                             ${generateRadarSvg(radarData)}
                         </div>
                     </div>
@@ -470,10 +471,10 @@ export function useTradeAnalysisExport() {
                     <!-- 4 PILLARS (WITH HIGHLIGHTS & PENALTIES) -->
                     <div class="pdfGrid2">
                         ${[
-                            { key: 'profitability', data: scorecardData?.profitability, fallbackScore: 84.5, fallbackGrade: 'A-', label: 'Profitability' },
-                            { key: 'risk_management', data: scorecardData?.risk_management, fallbackScore: 65, fallbackGrade: 'B-', label: 'Risk Management' },
-                            { key: 'consistency', data: scorecardData?.consistency, fallbackScore: 84.2, fallbackGrade: 'A-', label: 'Consistency' },
-                            { key: 'discipline', data: scorecardData?.discipline, fallbackScore: 84, fallbackGrade: 'A-', label: 'Discipline' }
+                            { key: 'profitability', data: scorecardData?.profitability, fallbackScore: 84.5, fallbackGrade: 'A-', label: tr('tradeAnalysis.exportPdf.profitability', 'Profitability') },
+                            { key: 'risk_management', data: scorecardData?.risk_management, fallbackScore: 65, fallbackGrade: 'B-', label: tr('tradeAnalysis.exportPdf.riskManagement', 'Risk Management') },
+                            { key: 'consistency', data: scorecardData?.consistency, fallbackScore: 84.2, fallbackGrade: 'A-', label: tr('tradeAnalysis.exportPdf.consistency', 'Consistency') },
+                            { key: 'discipline', data: scorecardData?.discipline, fallbackScore: 84, fallbackGrade: 'A-', label: tr('tradeAnalysis.exportPdf.discipline', 'Discipline') }
                         ].map(({ data: pData, fallbackScore, fallbackGrade, label }) => {
                             const pScore = pData?.score ?? fallbackScore;
                             const pGrade = pData?.grade ?? fallbackGrade;
@@ -484,19 +485,19 @@ export function useTradeAnalysisExport() {
                                 <div class="pdfPillarCard">
                                     <div class="pdfPillarHeader">
                                         <span>${label.toUpperCase()} (${typeof pScore === 'number' ? (Number.isInteger(pScore) ? pScore : pScore.toFixed(1)) : pScore}/100)</span>
-                                        <span class="pdfPositive">GRADE ${pGrade}</span>
+                                        <span class="pdfPositive">${tr('tradeAnalysis.exportPdf.gradeLabel', 'GRADE {{grade}}', { grade: pGrade })}</span>
                                     </div>
                                     <div style="height: 3px; background: #E2E8F0; border-radius: 2px; margin-bottom: 8px; overflow: hidden;">
                                         <div style="height: 100%; width: ${Math.min(100, Math.max(5, Number(pScore) || 75))}%; background: #10B981;"></div>
                                     </div>
                                     ${highlights.length > 0 ? `
-                                        <div style="font-size: 8.5px; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 2px;">Highlights</div>
+                                        <div style="font-size: 8.5px; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 2px;">${tr('tradeAnalysis.exportPdf.highlights', 'Highlights')}</div>
                                         <ul class="pdfPillarList" style="margin-bottom: ${penalties.length > 0 ? '6px' : '0'};">
                                             ${highlights.map(h => `<li>${parseInline(h)}</li>`).join('')}
                                         </ul>
                                     ` : ''}
                                     ${penalties.length > 0 ? `
-                                        <div style="font-size: 8.5px; font-weight: 800; color: #D97706; text-transform: uppercase; margin-top: 4px; margin-bottom: 2px;">Penalties & Risks</div>
+                                        <div style="font-size: 8.5px; font-weight: 800; color: #D97706; text-transform: uppercase; margin-top: 4px; margin-bottom: 2px;">${tr('tradeAnalysis.exportPdf.penaltiesRisks', 'Penalties & Risks')}</div>
                                         <ul class="pdfPillarList" style="color: #9A3412;">
                                             ${penalties.map(p => `<li style="color: #B45309;">${parseInline(p)}</li>`).join('')}
                                         </ul>
@@ -510,7 +511,7 @@ export function useTradeAnalysisExport() {
                     ${Array.isArray(scorecardData?.actionable_level_up_tips) && scorecardData.actionable_level_up_tips.length > 0 ? `
                     <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 6px; padding: 10px 12px; margin-top: 12px; page-break-inside: avoid; break-inside: avoid;">
                         <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
-                            <span style="font-size: 11px; font-weight: 800; color: #065F46; text-transform: uppercase;">Actionable Level-Up Tips</span>
+                            <span style="font-size: 11px; font-weight: 800; color: #065F46; text-transform: uppercase;">${tr('tradeAnalysis.exportPdf.levelUpTips', 'Actionable Level-Up Tips')}</span>
                         </div>
                         <div style="display: flex; flex-direction: column; gap: 5px;">
                             ${scorecardData.actionable_level_up_tips.map((tip, idx) => `
@@ -526,40 +527,40 @@ export function useTradeAnalysisExport() {
 
                 <!-- TAB 2: OVERVIEW & EXECUTION ANALYTICS -->
                 <div class="pdfSectionCard" style="page-break-before: always; break-before: page; margin-top: 14px;">
-                    <div class="pdfSectionTitle">2. Overview & Execution Analytics</div>
+                    <div class="pdfSectionTitle">${tr('tradeAnalysis.exportPdf.section2', '2. Overview & Execution Analytics')}</div>
                     
-                    <div style="font-size: 10.5px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Core Quantitative Metrics</div>
+                    <div style="font-size: 10.5px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 6px;">${tr('tradeAnalysis.exportPdf.coreMetrics', 'Core Quantitative Metrics')}</div>
                     <div class="pdfGrid4" style="margin-bottom: 12px;">
                         <div class="pdfStatBox">
-                            <div class="pdfStatLabel">Net P&L</div>
+                            <div class="pdfStatLabel">${tr('tradeAnalysis.exportPdf.netPnl', 'Net P&L')}</div>
                             <div class="pdfStatVal ${netProfitVal >= 0 ? 'pdfPositive' : 'pdfNegative'}">${formatCurrency(netProfitVal)}</div>
                         </div>
                         <div class="pdfStatBox">
-                            <div class="pdfStatLabel">Win Rate</div>
+                            <div class="pdfStatLabel">${tr('tradeAnalysis.exportPdf.winRate', 'Win Rate')}</div>
                             <div class="pdfStatVal pdfPositive">${winRateVal.toFixed(1)}%</div>
                         </div>
                         <div class="pdfStatBox">
-                            <div class="pdfStatLabel">Profit Factor</div>
+                            <div class="pdfStatLabel">${tr('tradeAnalysis.exportPdf.profitFactor', 'Profit Factor')}</div>
                             <div class="pdfStatVal">${pf.toFixed(2)}</div>
                         </div>
                         <div class="pdfStatBox">
-                            <div class="pdfStatLabel">Payoff Ratio</div>
+                            <div class="pdfStatLabel">${tr('tradeAnalysis.exportPdf.payoffRatio', 'Payoff Ratio')}</div>
                             <div class="pdfStatVal">${payoffRatio}</div>
                         </div>
                         <div class="pdfStatBox">
-                            <div class="pdfStatLabel">Largest Win</div>
+                            <div class="pdfStatLabel">${tr('tradeAnalysis.exportPdf.largestWin', 'Largest Win')}</div>
                             <div class="pdfStatVal pdfPositive">${formatCurrency(largestWin)}</div>
                         </div>
                         <div class="pdfStatBox">
-                            <div class="pdfStatLabel">Largest Loss</div>
+                            <div class="pdfStatLabel">${tr('tradeAnalysis.exportPdf.largestLoss', 'Largest Loss')}</div>
                             <div class="pdfStatVal pdfNegative">${formatCurrency(largestLoss)}</div>
                         </div>
                         <div class="pdfStatBox">
-                            <div class="pdfStatLabel">Avg Win</div>
+                            <div class="pdfStatLabel">${tr('tradeAnalysis.exportPdf.avgWin', 'Avg Win')}</div>
                             <div class="pdfStatVal pdfPositive">${formatCurrency(avgWinningTrade)}</div>
                         </div>
                         <div class="pdfStatBox">
-                            <div class="pdfStatLabel">Avg Loss</div>
+                            <div class="pdfStatLabel">${tr('tradeAnalysis.exportPdf.avgLoss', 'Avg Loss')}</div>
                             <div class="pdfStatVal pdfNegative">${formatCurrency(avgLosingTrade)}</div>
                         </div>
                     </div>
@@ -568,63 +569,63 @@ export function useTradeAnalysisExport() {
                     ${entryAnalysis ? `
                     <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <span style="font-size: 11px; font-weight: 800; color: #0F172A; text-transform: uppercase;">AI Entry & Execution Quality</span>
-                            ${entryAnalysis.quality_rating ? `<span style="background: #ECFDF5; border: 1px solid #10B981; color: #047857; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 3px;">${entryAnalysis.quality_rating} EXECUTION</span>` : ''}
+                            <span style="font-size: 11px; font-weight: 800; color: #0F172A; text-transform: uppercase;">${tr('tradeAnalysis.exportPdf.entryQuality', 'AI Entry & Execution Quality')}</span>
+                            ${entryAnalysis.quality_rating ? `<span style="background: #ECFDF5; border: 1px solid #10B981; color: #047857; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 3px;">${tr('tradeAnalysis.exportPdf.executionRating', '{{rating}} EXECUTION', { rating: entryAnalysis.quality_rating })}</span>` : ''}
                         </div>
                         <div class="pdfGrid4" style="margin-bottom: 8px;">
                             <div class="pdfStatBox">
-                                <div class="pdfStatLabel">Optimal Window</div>
-                                <div class="pdfStatVal" style="font-size: 11.5px;">${entryAnalysis.optimal_entry_window || 'Session Open'}</div>
+                                <div class="pdfStatLabel">${tr('tradeAnalysis.exportPdf.optimalWindow', 'Optimal Window')}</div>
+                                <div class="pdfStatVal" style="font-size: 11.5px;">${entryAnalysis.optimal_entry_window || tr('tradeAnalysis.exportPdf.sessionOpen', 'Session Open')}</div>
                             </div>
                             <div class="pdfStatBox">
-                                <div class="pdfStatLabel">Late Entry Rate</div>
+                                <div class="pdfStatLabel">${tr('tradeAnalysis.exportPdf.lateEntryRate', 'Late Entry Rate')}</div>
                                 <div class="pdfStatVal ${Number(entryAnalysis.late_entry_percentage) > 30 ? 'pdfNegative' : 'pdfPositive'}" style="font-size: 13px;">${entryAnalysis.late_entry_percentage ?? 0}%</div>
                             </div>
                             <div class="pdfStatBox">
-                                <div class="pdfStatLabel">Chasing Trades</div>
+                                <div class="pdfStatLabel">${tr('tradeAnalysis.exportPdf.chasingTrades', 'Chasing Trades')}</div>
                                 <div class="pdfStatVal ${Number(entryAnalysis.possible_chasing_trades) > 0 ? 'pdfNegative' : 'pdfPositive'}" style="font-size: 13px;">${entryAnalysis.possible_chasing_trades ?? 0}</div>
                             </div>
                             <div class="pdfStatBox">
-                                <div class="pdfStatLabel">Rapid Re-entries</div>
+                                <div class="pdfStatLabel">${tr('tradeAnalysis.exportPdf.rapidReentries', 'Rapid Re-entries')}</div>
                                 <div class="pdfStatVal ${Number(entryAnalysis.rapid_reentry_trades) > 0 ? 'pdfNegative' : 'pdfPositive'}" style="font-size: 13px;">${entryAnalysis.rapid_reentry_trades ?? 0}</div>
                             </div>
                         </div>
-                        ${entryAnalysis.assessment ? `<div style="font-size: 10.5px; color: #334155; line-height: 1.5; background: #FFFFFF; border: 1px solid #E2E8F0; padding: 6px 8px; border-radius: 4px;"><strong>Assessment:</strong> ${parseInline(entryAnalysis.assessment)}</div>` : ''}
+                        ${entryAnalysis.assessment ? `<div style="font-size: 10.5px; color: #334155; line-height: 1.5; background: #FFFFFF; border: 1px solid #E2E8F0; padding: 6px 8px; border-radius: 4px;"><strong>${tr('tradeAnalysis.exportPdf.assessment', 'Assessment:')}</strong> ${parseInline(entryAnalysis.assessment)}</div>` : ''}
                     </div>
                     ` : ''}
 
                     <!-- Session Timing & Cutoff Dynamics Card -->
                     ${(timeInsights?.fact_loss_distribution || timeInsights?.cutoff_recommendation || timeInsights?.peak_frequency_time) ? `
                     <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 10px 12px; page-break-inside: avoid; break-inside: avoid;">
-                        <div style="font-size: 11px; font-weight: 800; color: #0F172A; text-transform: uppercase; margin-bottom: 6px;">Session Timing & Cutoff Dynamics</div>
-                        ${timeInsights.fact_loss_distribution ? `<div style="font-size: 10.5px; color: #334155; margin-bottom: 4px;"><strong>Loss Distribution:</strong> ${parseInline(timeInsights.fact_loss_distribution)}</div>` : ''}
-                        ${timeInsights.peak_frequency_time ? `<div style="font-size: 10.5px; color: #334155; margin-bottom: 4px;"><strong>Peak Activity:</strong> ${parseInline(timeInsights.peak_frequency_time)}</div>` : ''}
-                        ${timeInsights.cutoff_recommendation ? `<div style="font-size: 10.5px; color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0; padding: 5px 8px; border-radius: 4px; margin-top: 4px;"><strong>Cutoff Rule:</strong> ${parseInline(timeInsights.cutoff_recommendation)}</div>` : ''}
+                        <div style="font-size: 11px; font-weight: 800; color: #0F172A; text-transform: uppercase; margin-bottom: 6px;">${tr('tradeAnalysis.exportPdf.sessionTiming', 'Session Timing & Cutoff Dynamics')}</div>
+                        ${timeInsights.fact_loss_distribution ? `<div style="font-size: 10.5px; color: #334155; margin-bottom: 4px;"><strong>${tr('tradeAnalysis.exportPdf.lossDistribution', 'Loss Distribution:')}</strong> ${parseInline(timeInsights.fact_loss_distribution)}</div>` : ''}
+                        ${timeInsights.peak_frequency_time ? `<div style="font-size: 10.5px; color: #334155; margin-bottom: 4px;"><strong>${tr('tradeAnalysis.exportPdf.peakActivity', 'Peak Activity:')}</strong> ${parseInline(timeInsights.peak_frequency_time)}</div>` : ''}
+                        ${timeInsights.cutoff_recommendation ? `<div style="font-size: 10.5px; color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0; padding: 5px 8px; border-radius: 4px; margin-top: 4px;"><strong>${tr('tradeAnalysis.exportPdf.cutoffRule', 'Cutoff Rule:')}</strong> ${parseInline(timeInsights.cutoff_recommendation)}</div>` : ''}
                     </div>
                     ` : ''}
                 </div>
 
                 <!-- TAB 3: AI NARRATIVE REPORT & DEEP-DIVE AUDIT -->
                 <div class="pdfSectionCard" style="page-break-before: always; break-before: page; margin-top: 14px;">
-                    <div class="pdfSectionTitle">3. AI Narrative Report & Deep-Dive Audit</div>
+                    <div class="pdfSectionTitle">${tr('tradeAnalysis.exportPdf.section3', '3. AI Narrative Report & Deep-Dive Audit')}</div>
                     <div class="pdfNarrativeText">${formatMarkdownToHtml(dynamicReportMarkdown || '')}</div>
                 </div>
 
                 <!-- TAB 4: TRADE LEDGER (ALL EXECUTIONS) -->
                 ${trades && trades.length > 0 ? `
                 <div class="pdfSectionCard" style="page-break-before: always; break-before: page; margin-top: 14px;">
-                    <div class="pdfSectionTitle">4. Executed Trades Ledger (${trades.length} Executions)</div>
+                    <div class="pdfSectionTitle">${tr('tradeAnalysis.exportPdf.section4', '4. Executed Trades Ledger ({{count}} Executions)', { count: trades.length })}</div>
                     <table class="pdfTable">
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>Symbol</th>
-                                <th>Side</th>
-                                <th>Open Time</th>
-                                <th>Close Time</th>
-                                <th>Size</th>
-                                <th>P&L</th>
-                                <th>Outcome</th>
+                                <th>${tr('tradeAnalysis.exportPdf.thSymbol', 'Symbol')}</th>
+                                <th>${tr('tradeAnalysis.exportPdf.thSide', 'Side')}</th>
+                                <th>${tr('tradeAnalysis.exportPdf.thOpenTime', 'Open Time')}</th>
+                                <th>${tr('tradeAnalysis.exportPdf.thCloseTime', 'Close Time')}</th>
+                                <th>${tr('tradeAnalysis.exportPdf.thSize', 'Size')}</th>
+                                <th>${tr('tradeAnalysis.exportPdf.thPnl', 'P&L')}</th>
+                                <th>${tr('tradeAnalysis.exportPdf.thOutcome', 'Outcome')}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -640,7 +641,7 @@ export function useTradeAnalysisExport() {
                                     <td>${t.close_time || '-'}</td>
                                     <td>${t.size || t.volume || '1.0'}</td>
                                     <td class="${isWin ? 'pdfPositive' : 'pdfNegative'}"><strong>${formatCurrency(pnlNum)}</strong></td>
-                                    <td><span style="font-weight: 700; color: ${isWin ? '#059669' : '#DC2626'};">${isWin ? 'WIN' : 'LOSS'}</span></td>
+                                    <td><span style="font-weight: 700; color: ${isWin ? '#059669' : '#DC2626'};">${isWin ? tr('tradeAnalysis.exportPdf.win', 'WIN') : tr('tradeAnalysis.exportPdf.loss', 'LOSS')}</span></td>
                                 </tr>
                                 `;
                             }).join('')}
@@ -671,10 +672,10 @@ export function useTradeAnalysisExport() {
             };
 
             await html2pdf().set(opt).from(exportContainer).save();
-            toast.success('Trade Analysis PDF report downloaded successfully!');
+            toast.success(tr('tradeAnalysis.exportPdf.downloaded', 'Trade Analysis PDF report downloaded successfully!'));
         } catch (err) {
             console.error('Failed to export trade analysis PDF:', err);
-            toast.error('Failed to generate PDF report. Please try again.');
+            toast.error(tr('tradeAnalysis.exportPdf.failed', 'Failed to generate PDF report. Please try again.'));
         } finally {
             setIsExporting(false);
         }

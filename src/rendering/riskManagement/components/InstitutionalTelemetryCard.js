@@ -4,6 +4,13 @@ import React from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import styles from './institutionalTelemetryCard.module.scss';
 import SpeedometerGauge from '@/rendering/aiStrategy/components/SpeedometerGauge';
+import { useLanguage } from '@/context/LanguageContext';
+import { useServerText } from '@/lib/i18n';
+
+function WarningText({ text }) {
+    const shown = useServerText(text);
+    return <span>{shown}</span>;
+}
 
 export default function InstitutionalTelemetryCard({
     score,
@@ -14,6 +21,7 @@ export default function InstitutionalTelemetryCard({
     verdict,
     aiAdvisor
 }) {
+    const { t } = useLanguage();
     const breakdown = score?.breakdown || {};
     const trendPts = breakdown.trend_alignment ?? 15;
     const marginPts = breakdown.margin_safety ?? 10;
@@ -45,7 +53,7 @@ export default function InstitutionalTelemetryCard({
                         >
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                         </svg>
-                        Institutional Risk Speedometers
+                        {t('riskManagement.institutionalTelemetryCard.speedometers', 'Institutional Risk Speedometers')}
                     </h3>
                 </div>
 
@@ -53,12 +61,12 @@ export default function InstitutionalTelemetryCard({
                     <div className={styles.speedometerCluster}>
                         {/* 1. Left Speedometer: Trend Alignment */}
                         <div className={styles.gaugeSideCol}>
-                            <span className={styles.clusterGaugeTitle}>Trend Alignment</span>
+                            <span className={styles.clusterGaugeTitle}>{t('riskManagement.institutionalTelemetryCard.trendAlignment', 'Trend Alignment')}</span>
                             <SpeedometerGauge
                                 score={trendPts}
                                 customMax={15}
-                                label="BULLISH"
-                                statusText="BULLISH"
+                                label={t('riskManagement.institutionalTelemetryCard.bullish', 'BULLISH')}
+                                statusText={t('riskManagement.institutionalTelemetryCard.bullish', 'BULLISH')}
                                 mode="numeric"
                                 showLabels={true}
                                 tightViewBox={true}
@@ -67,12 +75,12 @@ export default function InstitutionalTelemetryCard({
 
                         {/* 2. Center Speedometer: Margin Safety */}
                         <div className={styles.gaugeCenterCol}>
-                            <span className={styles.clusterGaugeTitleMain}>Margin Safety</span>
+                            <span className={styles.clusterGaugeTitleMain}>{t('riskManagement.institutionalTelemetryCard.marginSafety', 'Margin Safety')}</span>
                             <SpeedometerGauge
                                 score={marginPts}
                                 customMax={10}
-                                label="OPTIMAL"
-                                statusText="OPTIMAL"
+                                label={t('riskManagement.institutionalTelemetryCard.optimal', 'OPTIMAL')}
+                                statusText={t('riskManagement.institutionalTelemetryCard.optimal', 'OPTIMAL')}
                                 mode="numeric"
                                 showLabels={true}
                                 tightViewBox={true}
@@ -81,12 +89,12 @@ export default function InstitutionalTelemetryCard({
 
                         {/* 3. Right Speedometer: SL vs ATR Buffer */}
                         <div className={styles.gaugeSideCol}>
-                            <span className={styles.clusterGaugeTitle}>SL vs ATR Buffer</span>
+                            <span className={styles.clusterGaugeTitle}>{t('riskManagement.institutionalTelemetryCard.slVsAtrBuffer', 'SL vs ATR Buffer')}</span>
                             <SpeedometerGauge
                                 score={slAtrPts}
                                 customMax={15}
-                                label="BEARISH"
-                                statusText="LOW BUFFER"
+                                label={t('riskManagement.institutionalTelemetryCard.bearish', 'BEARISH')}
+                                statusText={t('riskManagement.institutionalTelemetryCard.lowBuffer', 'LOW BUFFER')}
                                 mode="numeric"
                                 showLabels={true}
                                 tightViewBox={true}
@@ -114,28 +122,28 @@ export default function InstitutionalTelemetryCard({
                             <line x1="12" y1="9" x2="12" y2="13" />
                             <line x1="12" y1="17" x2="12.01" y2="17" />
                         </svg>
-                        Telemetry &amp; Audit Warnings
+                        {t('riskManagement.institutionalTelemetryCard.telemetryWarnings', 'Telemetry & Audit Warnings')}
                     </h3>
                 </div>
 
                 {/* 2x2 Specs Grid */}
                 <div className={styles.specsGrid}>
                     <div className={styles.specItem}>
-                        <span className={styles.specLabel}>RSI Penalty</span>
+                        <span className={styles.specLabel}>{t('riskManagement.institutionalTelemetryCard.rsiPenalty', 'RSI Penalty')}</span>
                         <span className={rsiPenalty < 0 ? styles.specValDanger : styles.specValHighlight}>
-                            {rsiPenalty} pts ({rsiPenalty < 0 ? 'Overbought' : 'Normal'})
+                            {t('riskManagement.institutionalTelemetryCard.penaltyPts', '{{value}} pts ({{state}})', { value: rsiPenalty, state: rsiPenalty < 0 ? t('riskManagement.institutionalTelemetryCard.overbought', 'Overbought') : t('riskManagement.institutionalTelemetryCard.normal', 'Normal') })}
                         </span>
                     </div>
                     <div className={styles.specItem}>
-                        <span className={styles.specLabel}>1.5x Safe Sizing</span>
-                        <span className={styles.specValHighlight}>{safeLots} Lots</span>
+                        <span className={styles.specLabel}>{t('riskManagement.institutionalTelemetryCard.safeSizing', '1.5x Safe Sizing')}</span>
+                        <span className={styles.specValHighlight}>{t('riskManagement.institutionalTelemetryCard.lotsValue', '{{lots}} Lots', { lots: safeLots })}</span>
                     </div>
                     <div className={styles.specItem}>
-                        <span className={styles.specLabel}>Asset Specs</span>
-                        <span className={styles.specVal}>{assetClass} ({contractSize} oz)</span>
+                        <span className={styles.specLabel}>{t('riskManagement.institutionalTelemetryCard.assetSpecs', 'Asset Specs')}</span>
+                        <span className={styles.specVal}>{t('riskManagement.institutionalTelemetryCard.assetSpecsValue', '{{assetClass}} ({{size}} oz)', { assetClass, size: contractSize })}</span>
                     </div>
                     <div className={styles.specItem}>
-                        <span className={styles.specLabel}>Pip Size &amp; Feed</span>
+                        <span className={styles.specLabel}>{t('riskManagement.institutionalTelemetryCard.pipSizeFeed', 'Pip Size & Feed')}</span>
                         <span className={styles.specVal}>{pipSize} • {priceSource}</span>
                     </div>
                 </div>
@@ -150,7 +158,7 @@ export default function InstitutionalTelemetryCard({
                                     <line x1="12" y1="9" x2="12" y2="13" />
                                     <line x1="12" y1="17" x2="12.01" y2="17" />
                                 </svg>
-                                <span>{w}</span>
+                                <WarningText text={w} />
                             </div>
                         ))}
                     </div>
@@ -160,7 +168,7 @@ export default function InstitutionalTelemetryCard({
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                             <polyline points="22 4 12 14.01 9 11.01" />
                         </svg>
-                        <span>All telemetry parameters cleared with zero critical warnings.</span>
+                        <span>{t('riskManagement.institutionalTelemetryCard.allCleared', 'All telemetry parameters cleared with zero critical warnings.')}</span>
                     </div>
                 )}
             </div>

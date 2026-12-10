@@ -3,8 +3,11 @@
 import React from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import styles from './liveSizingPreview.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
+import { formatNumber } from '@/lib/i18n';
 
 export default function LiveSizingPreview({ calculation, symbol, isMarketOpen }) {
+    const { t } = useLanguage();
     if (!calculation) {
         return (
             <div className={`${commonStyles.card} ${styles.placeholderCard}`}>
@@ -64,23 +67,23 @@ export default function LiveSizingPreview({ calculation, symbol, isMarketOpen })
                         <line x1="2" y1="12" x2="22" y2="12" />
                         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                     </svg>
-                    Instant Preview (Pre-Audit)
+                    {t('riskManagement.liveSizingPreview.title', 'Instant Preview (Pre-Audit)')}
                 </h3>
                 <span className={`${commonStyles.headerBadge} ${isMarketOpen ? commonStyles.badgeGood : commonStyles.badgeWarning}`}>
-                    {isMarketOpen ? 'MARKET LIVE' : 'SESSION CLOSED'}
+                    {isMarketOpen ? t('riskManagement.liveSizingPreview.marketLive', 'MARKET LIVE') : t('riskManagement.liveSizingPreview.sessionClosed', 'SESSION CLOSED')}
                 </span>
             </div>
 
             {/* Price & Lots Hero */}
             <div className={styles.topBanner}>
                 <div>
-                    <span className={styles.label}>Live Market Tick</span>
+                    <span className={styles.label}>{t('riskManagement.liveSizingPreview.liveMarketTick', 'Live Market Tick')}</span>
                     <div className={styles.priceValue}>
-                        ${livePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 5 })}
+                        ${formatNumber(livePrice, { minimumFractionDigits: 2, maximumFractionDigits: 5 })}
                     </div>
                 </div>
                 <div className={styles.lotsHeroBox}>
-                    <span className={styles.label}>Est. Safe Lots</span>
+                    <span className={styles.label}>{t('riskManagement.liveSizingPreview.estSafeLots', 'Est. Safe Lots')}</span>
                     <div className={styles.lotsValue}>{lots}</div>
                 </div>
             </div>
@@ -88,35 +91,35 @@ export default function LiveSizingPreview({ calculation, symbol, isMarketOpen })
             {/* Quick Stats Grid */}
             <div className={styles.statsGrid}>
                 <div className={styles.statItem}>
-                    <span className={styles.statLabel}>Risk Budget</span>
+                    <span className={styles.statLabel}>{t('riskManagement.liveSizingPreview.riskBudget', 'Risk Budget')}</span>
                     <span className={styles.statVal}>${riskAmount} ({riskPercent}%)</span>
                 </div>
                 <div className={styles.statItem}>
-                    <span className={styles.statLabel}>Potential Gain</span>
+                    <span className={styles.statLabel}>{t('riskManagement.liveSizingPreview.potentialGain', 'Potential Gain')}</span>
                     <span className={`${styles.statVal} ${styles.profitVal}`}>+${potentialProfit}</span>
                 </div>
                 <div className={styles.statItem}>
-                    <span className={styles.statLabel}>Stop Loss</span>
-                    <span className={styles.statVal}>{slPips} pips</span>
+                    <span className={styles.statLabel}>{t('riskManagement.liveSizingPreview.stopLoss', 'Stop Loss')}</span>
+                    <span className={styles.statVal}>{t('riskManagement.liveSizingPreview.pipsValue', '{{value}} pips', { value: slPips })}</span>
                 </div>
                 <div className={styles.statItem}>
-                    <span className={styles.statLabel}>Take Profit</span>
-                    <span className={styles.statVal}>{tpPips} pips</span>
+                    <span className={styles.statLabel}>{t('riskManagement.liveSizingPreview.takeProfit', 'Take Profit')}</span>
+                    <span className={styles.statVal}>{t('riskManagement.liveSizingPreview.pipsValue', '{{value}} pips', { value: tpPips })}</span>
                 </div>
                 <div className={styles.statItem}>
-                    <span className={styles.statLabel}>R:R Ratio</span>
+                    <span className={styles.statLabel}>{t('riskManagement.liveSizingPreview.rrRatio', 'R:R Ratio')}</span>
                     <span className={`${styles.statVal} ${styles.emeraldVal}`}>1 : {rr}</span>
                 </div>
                 <div className={styles.statItem}>
                     <span className={styles.statLabel}>14-ATR</span>
-                    <span className={styles.statVal}>{atr} pips</span>
+                    <span className={styles.statVal}>{t('riskManagement.liveSizingPreview.pipsValue', '{{value}} pips', { value: atr })}</span>
                 </div>
                 <div className={styles.statItem}>
-                    <span className={styles.statLabel}>Margin Required</span>
+                    <span className={styles.statLabel}>{t('riskManagement.liveSizingPreview.marginRequired', 'Margin Required')}</span>
                     <span className={styles.statVal}>${margin}</span>
                 </div>
                 <div className={styles.statItem}>
-                    <span className={styles.statLabel}>Pip Value / Lot</span>
+                    <span className={styles.statLabel}>{t('riskManagement.liveSizingPreview.pipValuePerLot', 'Pip Value / Lot')}</span>
                     <span className={styles.statVal}>${Number(calculation.pip_value_per_lot ?? 10).toFixed(2)}</span>
                 </div>
             </div>

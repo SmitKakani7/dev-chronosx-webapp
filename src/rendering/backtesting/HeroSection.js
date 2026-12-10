@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { authNavigate } from '@/lib/authRedirect';
 import CandlesticksIcon from '../home/herobanner/CandlesticksIcon';
 import styles from './backtesting.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
 const ArrowRightIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -38,28 +39,30 @@ const OptimizeIcon = () => (
   </svg>
 );
 
-const HIGHLIGHTS = [
+const getHighlights = (t) => [
   {
     icon: <ChartDataIcon />,
-    tag: "TICK PRECISION",
-    title: "Real Market Data",
-    desc: "Test your strategy against verified historical tick-level market conditions across Forex, Crypto, & Stocks."
+    tag: t('backtesting.heroSection.tickPrecision', 'TICK PRECISION'),
+    title: t('backtesting.heroSection.realMarketData', 'Real Market Data'),
+    desc: t('backtesting.heroSection.testYourStrategyAgainst', 'Test your strategy against verified historical tick-level market conditions across Forex, Crypto, & Stocks.')
   },
   {
     icon: <MetricsIcon />,
-    tag: "QUANT ANALYTICS",
-    title: "Detailed Performance Metrics",
-    desc: "Understand net returns, win rate, max drawdown, profit factor, Sharpe ratio, and execution stats in depth."
+    tag: t('backtesting.heroSection.quantAnalytics', 'QUANT ANALYTICS'),
+    title: t('backtesting.heroSection.detailedPerformanceMetrics', 'Detailed Performance Metrics'),
+    desc: t('backtesting.heroSection.understandNetReturnsWin', 'Understand net returns, win rate, max drawdown, profit factor, Sharpe ratio, and execution stats in depth.')
   },
   {
     icon: <OptimizeIcon />,
-    tag: "AUTO REFLECTION",
-    title: "Optimize & Improve",
-    desc: "Adjust your parameters, run multi-variable simulations, and continuously refine your trading logic."
+    tag: t('backtesting.heroSection.autoReflection', 'AUTO REFLECTION'),
+    title: t('backtesting.heroSection.optimizeImprove', 'Optimize & Improve'),
+    desc: t('backtesting.heroSection.adjustYourParametersRun', 'Adjust your parameters, run multi-variable simulations, and continuously refine your trading logic.')
   }
 ];
 
 export default function HeroSection({ onStartClick }) {
+  const { t } = useLanguage();
+  const HIGHLIGHTS = getHighlights(t);
   const router = useRouter();
 
   const handleCta = () => {
@@ -84,7 +87,7 @@ export default function HeroSection({ onStartClick }) {
             <div className={styles.badge} onClick={handleCta}>
               <span className={styles.badgeDot} />
               <span className={styles.badgeText}>
-                Next–Gen Strategies  Backtesting
+                {t('backtesting.heroSection.nextGenStrategiesBacktesting', 'Next–Gen Strategies  Backtesting')}
               </span>
             </div>
           </motion.div>
@@ -96,13 +99,13 @@ export default function HeroSection({ onStartClick }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className={styles.titleLine1}>TEST YOUR IDEAS.</span>
+            <span className={styles.titleLine1}>{t('backtesting.heroSection.testYourIdeas', 'TEST YOUR IDEAS.')}</span>
             <span className={styles.titleLine2}>
-              <span className={styles.gradientText}>TRADE WITH</span>
+              <span className={styles.gradientText}>{t('backtesting.heroSection.tradeWith', 'TRADE WITH')}</span>
               <span className={styles.candleIconBox}>
                 <CandlesticksIcon className={styles.titleCandleIcon} width={36} height={36} />
               </span>
-              <span className={styles.gradientText}>CONFIDENCE.</span>
+              <span className={styles.gradientText}>{t('backtesting.heroSection.confidence', 'CONFIDENCE.')}</span>
             </span>
           </motion.h1>
 
@@ -113,7 +116,7 @@ export default function HeroSection({ onStartClick }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
-            Backtesting lets you validate your strategies, bots, or custom trading ideas using historical market data. Analyze performance, measure risk, and optimize your approach before going live.
+            {t('backtesting.heroSection.backtestingLetsYouValidate', 'Backtesting lets you validate your strategies, bots, or custom trading ideas using historical market data. Analyze performance, measure risk, and optimize your approach before going live.')}
           </motion.p>
 
           {/* Centered Actions Group (Primary Button + Cyber Bracket Trust Badge) */}
@@ -128,7 +131,7 @@ export default function HeroSection({ onStartClick }) {
               className={styles.primaryCtaBtn}
               onClick={handleCta}
             >
-              <span>START BACKTESTING</span>
+              <span>{t('backtesting.heroSection.startBacktesting', 'START BACKTESTING')}</span>
               <ArrowRightIcon />
             </button>
 
@@ -144,7 +147,7 @@ export default function HeroSection({ onStartClick }) {
                   <img
                     key={img}
                     src={`/assets/images/${img}.png`}
-                    alt="Trader User"
+                    alt={t('backtesting.heroSection.traderUser', 'Trader User')}
                     className={styles.avatarItem}
                     onError={(e) => { e.target.style.display = 'none'; }}
                   />
@@ -152,8 +155,8 @@ export default function HeroSection({ onStartClick }) {
               </div>
 
               <div className={styles.trustText}>
-                <span className={styles.trustHighlight}>Trusted by over +35k</span>
-                <span className={styles.trustSub}>traders & quants worldwide</span>
+                <span className={styles.trustHighlight}>{t('backtesting.heroSection.trustedByOver35k', 'Trusted by over +35k')}</span>
+                <span className={styles.trustSub}>{t('backtesting.heroSection.tradersQuantsWorldwide', 'traders & quants worldwide')}</span>
               </div>
             </div>
           </motion.div>

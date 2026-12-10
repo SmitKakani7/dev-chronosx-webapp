@@ -131,9 +131,9 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                 return (
                     <div className={styles.visionSectionDetails}>
                         <div className={styles.visionBadgesRow}>
-                            <Badge text={sectionData.trend_type || "Ranging"} color={trendColor} />
+                            <Badge text={sectionData.trend_type || t('aiAssistant.visionAnalysisAccordions.ranging', 'Ranging')} color={trendColor} />
                             {sectionData.trend_strength && (
-                                <Badge text={`Strength: ${sectionData.trend_strength}`} color="slate" />
+                                <Badge text={t('aiAssistant.visionAnalysisAccordions.strengthBadge', 'Strength: {{value}}', { value: sectionData.trend_strength })} color="slate" />
                             )}
                         </div>
                         {sectionData.description && (
@@ -141,7 +141,7 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                         )}
                         {sectionData.key_observation && (
                             <p className={styles.visionObservationText}>
-                                <strong>Observation:</strong> {sectionData.key_observation}
+                                <strong>{t('aiAssistant.visionAnalysisAccordions.observation', 'Observation:')}</strong> {sectionData.key_observation}
                             </p>
                         )}
                     </div>
@@ -161,18 +161,18 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                         {(swing.recent_swing_high || swing.recent_swing_low || sectionData.recent_swing_high || sectionData.recent_swing_low) && (
                             <div className={styles.visionSwingGrid}>
                                 <div className={styles.visionSwingBox}>
-                                    <span className={styles.visionSwingLabel}>Swing High:</span>
-                                    <Badge text={swing.recent_swing_high || sectionData.recent_swing_high || "N/A"} color="red" />
+                                    <span className={styles.visionSwingLabel}>{t('aiAssistant.visionAnalysisAccordions.swingHigh', 'Swing High:')}</span>
+                                    <Badge text={swing.recent_swing_high || sectionData.recent_swing_high || t('aiAssistant.visionAnalysisAccordions.notAvailable', 'N/A')} color="red" />
                                 </div>
                                 <div className={styles.visionSwingBox}>
-                                    <span className={styles.visionSwingLabel}>Swing Low:</span>
-                                    <Badge text={swing.recent_swing_low || sectionData.recent_swing_low || "N/A"} color="green" />
+                                    <span className={styles.visionSwingLabel}>{t('aiAssistant.visionAnalysisAccordions.swingLow', 'Swing Low:')}</span>
+                                    <Badge text={swing.recent_swing_low || sectionData.recent_swing_low || t('aiAssistant.visionAnalysisAccordions.notAvailable', 'N/A')} color="green" />
                                 </div>
                             </div>
                         )}
                         {(swing.higher_high_lower_high_pattern || sectionData.pattern) && (
                             <p className={styles.visionPatternText}>
-                                <strong>Pattern:</strong> {swing.higher_high_lower_high_pattern || sectionData.pattern}
+                                <strong>{t('aiAssistant.visionAnalysisAccordions.pattern', 'Pattern:')}</strong> {swing.higher_high_lower_high_pattern || sectionData.pattern}
                             </p>
                         )}
                         {sectionData.description && (
@@ -194,7 +194,7 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                                 {/* Support Levels (Green) */}
                                 {supports.length > 0 && (
                                     <div className={styles.visionLevelsGroup}>
-                                        <h5 className={styles.visionGroupTitleGreen}>Support Levels</h5>
+                                        <h5 className={styles.visionGroupTitleGreen}>{t('aiAssistant.visionAnalysisAccordions.supportLevels', 'Support Levels')}</h5>
                                         <div className={styles.visionCardsCol}>
                                             {supports.map((sup, idx) => (
                                                 <div key={idx} className={styles.visionLevelCardGreen}>
@@ -203,10 +203,10 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                                                         {sup.behavior_type && <Badge text={sup.behavior_type} color="green" />}
                                                     </div>
                                                     {sup.interaction_history && (
-                                                        <p className={styles.visionLevelInfo}><strong>Interaction History:</strong> {sup.interaction_history}</p>
+                                                        <p className={styles.visionLevelInfo}><strong>{t('aiAssistant.visionAnalysisAccordions.interactionHistory', 'Interaction History:')}</strong> {sup.interaction_history}</p>
                                                     )}
                                                     {sup.observations && (
-                                                        <p className={styles.visionLevelInfo}><strong>Observations:</strong> {sup.observations}</p>
+                                                        <p className={styles.visionLevelInfo}><strong>{t('aiAssistant.visionAnalysisAccordions.observations', 'Observations:')}</strong> {sup.observations}</p>
                                                     )}
                                                 </div>
                                             ))}
@@ -217,7 +217,7 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                                 {/* Resistance Levels (Red) */}
                                 {resistances.length > 0 && (
                                     <div className={styles.visionLevelsGroup}>
-                                        <h5 className={styles.visionGroupTitleRed}>Resistance Levels</h5>
+                                        <h5 className={styles.visionGroupTitleRed}>{t('aiAssistant.visionAnalysisAccordions.resistanceLevels', 'Resistance Levels')}</h5>
                                         <div className={styles.visionCardsCol}>
                                             {resistances.map((res, idx) => (
                                                 <div key={idx} className={styles.visionLevelCardRed}>
@@ -226,10 +226,10 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                                                         {res.behavior_type && <Badge text={res.behavior_type} color="red" />}
                                                     </div>
                                                     {res.interaction_history && (
-                                                        <p className={styles.visionLevelInfo}><strong>Interaction History:</strong> {res.interaction_history}</p>
+                                                        <p className={styles.visionLevelInfo}><strong>{t('aiAssistant.visionAnalysisAccordions.interactionHistory', 'Interaction History:')}</strong> {res.interaction_history}</p>
                                                     )}
                                                     {res.observations && (
-                                                        <p className={styles.visionLevelInfo}><strong>Observations:</strong> {res.observations}</p>
+                                                        <p className={styles.visionLevelInfo}><strong>{t('aiAssistant.visionAnalysisAccordions.observations', 'Observations:')}</strong> {res.observations}</p>
                                                     )}
                                                 </div>
                                             ))}
@@ -259,16 +259,16 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                                 {/* Demand Zones (Green) */}
                                 {demands.length > 0 && (
                                     <div className={styles.visionLevelsGroup}>
-                                        <h5 className={styles.visionGroupTitleGreen}>Demand Zones</h5>
+                                        <h5 className={styles.visionGroupTitleGreen}>{t('aiAssistant.visionAnalysisAccordions.demandZones', 'Demand Zones')}</h5>
                                         <div className={styles.visionCardsCol}>
                                             {demands.map((dz, idx) => (
                                                 <div key={idx} className={styles.visionZoneCardGreen}>
-                                                    <p className={styles.visionZoneText}><strong>Zone Location:</strong> {dz.zone_location || dz.price_range}</p>
+                                                    <p className={styles.visionZoneText}><strong>{t('aiAssistant.visionAnalysisAccordions.zoneLocation', 'Zone Location:')}</strong> {dz.zone_location || dz.price_range}</p>
                                                     {dz.acceptance_evidence && (
-                                                        <p className={styles.visionZoneText}><strong>Acceptance Evidence:</strong> {dz.acceptance_evidence}</p>
+                                                        <p className={styles.visionZoneText}><strong>{t('aiAssistant.visionAnalysisAccordions.acceptanceEvidence', 'Acceptance Evidence:')}</strong> {dz.acceptance_evidence}</p>
                                                     )}
                                                     <div className={styles.visionBadgesRow}>
-                                                        <Badge text={`Status: ${dz.current_status || 'Active'}`} color="green" />
+                                                        <Badge text={t('aiAssistant.visionAnalysisAccordions.statusBadge', 'Status: {{value}}', { value: dz.current_status || t('aiAssistant.visionAnalysisAccordions.active', 'Active') })} color="green" />
                                                         {dz.interaction_count && (
                                                             <span className={styles.visionCountBadge}>{dz.interaction_count} Interactions</span>
                                                         )}
@@ -282,16 +282,16 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                                 {/* Supply Zones (Red) */}
                                 {supplies.length > 0 && (
                                     <div className={styles.visionLevelsGroup}>
-                                        <h5 className={styles.visionGroupTitleRed}>Supply Zones</h5>
+                                        <h5 className={styles.visionGroupTitleRed}>{t('aiAssistant.visionAnalysisAccordions.supplyZones', 'Supply Zones')}</h5>
                                         <div className={styles.visionCardsCol}>
                                             {supplies.map((sz, idx) => (
                                                 <div key={idx} className={styles.visionZoneCardRed}>
-                                                    <p className={styles.visionZoneText}><strong>Zone Location:</strong> {sz.zone_location || sz.price_range}</p>
+                                                    <p className={styles.visionZoneText}><strong>{t('aiAssistant.visionAnalysisAccordions.zoneLocation', 'Zone Location:')}</strong> {sz.zone_location || sz.price_range}</p>
                                                     {sz.rejection_evidence && (
-                                                        <p className={styles.visionZoneText}><strong>Rejection Evidence:</strong> {sz.rejection_evidence}</p>
+                                                        <p className={styles.visionZoneText}><strong>{t('aiAssistant.visionAnalysisAccordions.rejectionEvidence', 'Rejection Evidence:')}</strong> {sz.rejection_evidence}</p>
                                                     )}
                                                     <div className={styles.visionBadgesRow}>
-                                                        <Badge text={`Status: ${sz.current_status || 'Active'}`} color="red" />
+                                                        <Badge text={t('aiAssistant.visionAnalysisAccordions.statusBadge', 'Status: {{value}}', { value: sz.current_status || t('aiAssistant.visionAnalysisAccordions.active', 'Active') })} color="red" />
                                                         {sz.interaction_count && (
                                                             <span className={styles.visionCountBadge}>{sz.interaction_count} Interactions</span>
                                                         )}
@@ -308,15 +308,15 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                         {fvgs.length > 0 && (
                             <div className={styles.visionLevelsGroup}>
                                 <h5 className={styles.visionGroupTitleGreen} style={{ color: '#18C98B', display: 'flex', alignItems: 'center', gap: 6 }}>
-                                    <ZonesIcon size={14} /> Fair Value Gaps (FVG)
+                                    <ZonesIcon size={14} /> {t('aiAssistant.visionAnalysisAccordions.fairValueGaps', 'Fair Value Gaps (FVG)')}
                                 </h5>
                                 <div className={styles.visionCardsGrid}>
                                     {fvgs.map((fvg, idx) => (
                                         <div key={idx} className={styles.visionLevelCardGreen}>
-                                            <p className={styles.visionZoneText}><strong>Location:</strong> {fvg.location}</p>
+                                            <p className={styles.visionZoneText}><strong>{t('aiAssistant.visionAnalysisAccordions.location', 'Location:')}</strong> {fvg.location}</p>
                                             <div className={styles.visionBadgesRow}>
                                                 {fvg.gap_direction && <Badge text={fvg.gap_direction} color="blue" />}
-                                                {fvg.probable_fill_direction && <Badge text={`Fill: ${fvg.probable_fill_direction}`} color="slate" />}
+                                                {fvg.probable_fill_direction && <Badge text={t('aiAssistant.visionAnalysisAccordions.fillBadge', 'Fill: {{value}}', { value: fvg.probable_fill_direction })} color="slate" />}
                                             </div>
                                         </div>
                                     ))}
@@ -343,28 +343,28 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                             <div className={styles.visionActionsGrid}>
                                 {entry.level_range && (
                                     <div className={styles.visionActionCardGreen}>
-                                        <h5 className={styles.visionActionTitleGreen}>Entry Zone: {entry.level_range}</h5>
+                                        <h5 className={styles.visionActionTitleGreen}>{t('aiAssistant.visionAnalysisAccordions.entryZone', 'Entry Zone: {{range}}', { range: entry.level_range })}</h5>
                                         {entry.trigger_condition && (
-                                            <p className={styles.visionActionText}><strong>Trigger Condition:</strong> {entry.trigger_condition}</p>
+                                            <p className={styles.visionActionText}><strong>{t('aiAssistant.visionAnalysisAccordions.triggerCondition', 'Trigger Condition:')}</strong> {entry.trigger_condition}</p>
                                         )}
                                         {entry.confluence_factors && (
-                                            <p className={styles.visionActionSub}><strong>Confluence Factors:</strong> {entry.confluence_factors}</p>
+                                            <p className={styles.visionActionSub}><strong>{t('aiAssistant.visionAnalysisAccordions.confluenceFactors', 'Confluence Factors:')}</strong> {entry.confluence_factors}</p>
                                         )}
                                     </div>
                                 )}
                                 {stopLoss.level && (
                                     <div className={styles.visionActionCardRed}>
-                                        <h5 className={styles.visionActionTitleRed}>Stop Loss: {stopLoss.level}</h5>
+                                        <h5 className={styles.visionActionTitleRed}>{t('aiAssistant.visionAnalysisAccordions.stopLoss', 'Stop Loss: {{level}}', { level: stopLoss.level })}</h5>
                                         {stopLoss.invalidation_reason && (
-                                            <p className={styles.visionActionText}><strong>Invalidation Reason:</strong> {stopLoss.invalidation_reason}</p>
+                                            <p className={styles.visionActionText}><strong>{t('aiAssistant.visionAnalysisAccordions.invalidationReason', 'Invalidation Reason:')}</strong> {stopLoss.invalidation_reason}</p>
                                         )}
                                     </div>
                                 )}
                                 {target.level_range && (
                                     <div className={styles.visionActionCardGreen} style={{ borderColor: 'rgba(24, 201, 139, 0.4)', background: 'rgba(24, 201, 139, 0.08)' }}>
-                                        <h5 className={styles.visionActionTitleGreen} style={{ color: '#18C98B' }}>Target Zone: {target.level_range}</h5>
+                                        <h5 className={styles.visionActionTitleGreen} style={{ color: '#18C98B' }}>{t('aiAssistant.visionAnalysisAccordions.targetZone', 'Target Zone: {{range}}', { range: target.level_range })}</h5>
                                         {target.target_type && (
-                                            <p className={styles.visionActionText}><strong>Target Type:</strong> {target.target_type}</p>
+                                            <p className={styles.visionActionText}><strong>{t('aiAssistant.visionAnalysisAccordions.targetType', 'Target Type:')}</strong> {target.target_type}</p>
                                         )}
                                     </div>
                                 )}
@@ -383,7 +383,7 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                     <div className={styles.visionSectionDetails}>
                         <div className={styles.visionBadgesRow}>
                             {sectionData.volatility_state && (
-                                <Badge text={`Volatility: ${sectionData.volatility_state}`} color="amber" />
+                                <Badge text={t('aiAssistant.visionAnalysisAccordions.volatilityBadge', 'Volatility: {{value}}', { value: sectionData.volatility_state })} color="amber" />
                             )}
                             {sectionData.expansion_contraction_phase && (
                                 <Badge text={sectionData.expansion_contraction_phase} color="blue" />
@@ -408,17 +408,17 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                             <div className={styles.visionCardsGrid}>
                                 {sectionData.opening_phase && (
                                     <div className={styles.visionLevelCardGreen}>
-                                        <p className={styles.visionLevelInfo}><strong>Opening Phase:</strong> {sectionData.opening_phase}</p>
+                                        <p className={styles.visionLevelInfo}><strong>{t('aiAssistant.visionAnalysisAccordions.openingPhase', 'Opening Phase:')}</strong> {sectionData.opening_phase}</p>
                                     </div>
                                 )}
                                 {sectionData.mid_session && (
                                     <div className={styles.visionLevelCardGreen}>
-                                        <p className={styles.visionLevelInfo}><strong>Mid Session:</strong> {sectionData.mid_session}</p>
+                                        <p className={styles.visionLevelInfo}><strong>{t('aiAssistant.visionAnalysisAccordions.midSession', 'Mid Session:')}</strong> {sectionData.mid_session}</p>
                                     </div>
                                 )}
                                 {sectionData.late_session && (
                                     <div className={styles.visionLevelCardGreen}>
-                                        <p className={styles.visionLevelInfo}><strong>Late Session:</strong> {sectionData.late_session}</p>
+                                        <p className={styles.visionLevelInfo}><strong>{t('aiAssistant.visionAnalysisAccordions.lateSession', 'Late Session:')}</strong> {sectionData.late_session}</p>
                                     </div>
                                 )}
                             </div>
@@ -438,7 +438,7 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                     <div className={styles.visionSectionDetails}>
                         <div className={styles.visionBadgesRow}>
                             {sectionData.sentiment && (
-                                <Badge text={`Sentiment: ${sectionData.sentiment}`} color={sentimentColor} />
+                                <Badge text={t('aiAssistant.visionAnalysisAccordions.sentimentBadge', 'Sentiment: {{value}}', { value: sectionData.sentiment })} color={sentimentColor} />
                             )}
                             {sectionData.participation_behavior && (
                                 <Badge text={sectionData.participation_behavior} color="slate" />
@@ -460,14 +460,14 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                             {candles.map((c, idx) => (
                                 <div key={idx} className={styles.visionLevelCardGreen}>
                                     <div className={styles.visionBadgesRow}>
-                                        <Badge text={c.observation || `Candle Pattern #${idx + 1}`} color="blue" />
+                                        <Badge text={c.observation || t('aiAssistant.visionAnalysisAccordions.candlePatternN', 'Candle Pattern #{{n}}', { n: idx + 1 })} color="blue" />
                                         {c.location_context && <Badge text={c.location_context} color="slate" />}
                                     </div>
                                     {c.market_participation && (
-                                        <p className={styles.visionLevelInfo}><strong>Participation:</strong> {c.market_participation}</p>
+                                        <p className={styles.visionLevelInfo}><strong>{t('aiAssistant.visionAnalysisAccordions.participation', 'Participation:')}</strong> {c.market_participation}</p>
                                     )}
                                     {c.structural_significance && (
-                                        <p className={styles.visionLevelInfo}><strong>Significance:</strong> {c.structural_significance}</p>
+                                        <p className={styles.visionLevelInfo}><strong>{t('aiAssistant.visionAnalysisAccordions.significance', 'Significance:')}</strong> {c.structural_significance}</p>
                                     )}
                                 </div>
                             ))}
@@ -485,13 +485,13 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                             {patterns.map((p, idx) => (
                                 <div key={idx} className={styles.visionLevelCardGreen}>
                                     <div className={styles.visionBadgesRow}>
-                                        <Badge text={p.structure_description || `Pattern #${idx + 1}`} color="amber" />
+                                        <Badge text={p.structure_description || t('aiAssistant.visionAnalysisAccordions.patternN', 'Pattern #{{n}}', { n: idx + 1 })} color="amber" />
                                     </div>
                                     {p.swing_composition && (
-                                        <p className={styles.visionLevelInfo}><strong>Composition:</strong> {p.swing_composition}</p>
+                                        <p className={styles.visionLevelInfo}><strong>{t('aiAssistant.visionAnalysisAccordions.composition', 'Composition:')}</strong> {p.swing_composition}</p>
                                     )}
                                     {p.rejection_acceptance_zones && (
-                                        <p className={styles.visionLevelInfo}><strong>Zones:</strong> {p.rejection_acceptance_zones}</p>
+                                        <p className={styles.visionLevelInfo}><strong>{t('aiAssistant.visionAnalysisAccordions.zones', 'Zones:')}</strong> {p.rejection_acceptance_zones}</p>
                                     )}
                                 </div>
                             ))}
@@ -639,7 +639,7 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                                                 color={String(sectionData.trend_type).toLowerCase().includes('bull') ? 'green' : String(sectionData.trend_type).toLowerCase().includes('bear') || String(sectionData.trend_type).toLowerCase().includes('down') ? 'red' : 'amber'}
                                             />
                                             {sectionData.trend_strength && (
-                                                <Badge text={`Strength: ${sectionData.trend_strength}`} color="slate" />
+                                                <Badge text={t('aiAssistant.visionAnalysisAccordions.strengthBadge', 'Strength: {{value}}', { value: sectionData.trend_strength })} color="slate" />
                                             )}
                                         </div>
                                     )}

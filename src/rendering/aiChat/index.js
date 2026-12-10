@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { toast } from '@/components/toast';
+import { useLanguage } from '@/context/LanguageContext';
 import CommonCta from '@/components/commonCta';
 import { QUICK_PROMPTS } from './constants/aiChatData';
 import ChatHeroSection from './components/ChatHeroSection';
@@ -12,6 +13,7 @@ import ComparisonFaqSection from './components/ComparisonFaqSection';
 import styles from './aiChat.module.scss';
 
 export default function AiChat() {
+    const { t } = useLanguage();
     const [selectedPrompt, setSelectedPrompt] = useState(QUICK_PROMPTS[0]);
     const [isGenerating, setIsGenerating] = useState(false);
     const [openFaq, setOpenFaq] = useState(0);
@@ -30,7 +32,7 @@ export default function AiChat() {
 
         setTimeout(() => {
             setIsGenerating(false);
-            toast.success(`Loaded ${promptItem.category} AI Setup!`);
+            toast.success(t('aiChat.index.loadedSetup', 'Loaded {{category}} AI Setup!', { category: promptItem.category }));
         }, 350);
     };
 
@@ -41,7 +43,7 @@ export default function AiChat() {
         setIsGenerating(true);
         const dynamicSetup = {
             id: 'custom-query',
-            category: 'Custom Pair Analysis',
+            category: t('aiChat.index.customPairAnalysis', 'Custom Pair Analysis'),
             icon: (
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10" />
@@ -49,54 +51,57 @@ export default function AiChat() {
                     <line x1="12" y1="8" x2="12.01" y2="8" />
                 </svg>
             ),
-            badge: 'LIVE QUERY',
+            badge: t('aiChat.index.liveQuery', 'LIVE QUERY'),
             presetText: customInput,
             demoData: {
                 pair: customInput.toUpperCase().slice(0, 8),
-                timeframe: 'M15 / H1 Analysis',
+                timeframe: t('aiChat.index.timeframeAnalysis', 'M15 / H1 Analysis'),
                 userPrompt: customInput,
-                title: `${customInput.toUpperCase().slice(0, 8)} Real-Time AI Outlook`,
+                title: t('aiChat.index.outlookTitle', '{{pair}} Real-Time AI Outlook', { pair: customInput.toUpperCase().slice(0, 8) }),
                 price: "1.24850",
-                trend: "Bullish Trend Confluence",
+                trend: t('aiChat.index.trendConfluence', 'Bullish Trend Confluence'),
                 trendType: "bullish",
                 resistance: "R1 = 1.25200 | R2 = 1.25800",
                 support: "S1 = 1.24500 | S2 = 1.23900",
                 setup: {
-                    entryZone: "1.24700 - 1.24900 (Pullback to EMA 20)",
-                    stopLoss: "1.24350 (35 Pips Below Support)",
-                    takeProfit1: "1.25350 (65 Pips)",
-                    takeProfit2: "1.25900 (120 Pips)",
+                    entryZone: t('aiChat.index.entryZoneValue', '1.24700 - 1.24900 (Pullback to EMA 20)'),
+                    stopLoss: t('aiChat.index.stopLossValue', '1.24350 (35 Pips Below Support)'),
+                    takeProfit1: t('aiChat.index.tp1Value', '1.25350 (65 Pips)'),
+                    takeProfit2: t('aiChat.index.tp2Value', '1.25900 (120 Pips)'),
                     rrr: "1 : 2.5",
                 },
                 indicators: [
-                    { name: 'EMA 20 > 50', status: 'Bullish Crossover Active', val: '1.24650' },
-                    { name: 'RSI (14)', status: '56.2 (Healthy Inflow)', val: 'Bullish' },
-                    { name: 'Order Block', status: 'Institutional Liquidity Absorbed', val: 'Support @ 1.24400' }
+                    { name: 'EMA 20 > 50', status: t('aiChat.index.indEmaStatus', 'Bullish Crossover Active'), val: '1.24650' },
+                    { name: 'RSI (14)', status: t('aiChat.index.indRsiStatus', '56.2 (Healthy Inflow)'), val: 'Bullish' },
+                    { name: t('aiChat.index.indOrderBlock', 'Order Block'), status: t('aiChat.index.indOrderBlockStatus', 'Institutional Liquidity Absorbed'), val: t('aiChat.index.indOrderBlockVal', 'Support @ 1.24400') }
                 ],
-                note: "Calculated with live feed algorithms. Manage risk with disciplined stop-loss sizing."
+                note: t('aiChat.index.note', 'Calculated with live feed algorithms. Manage risk with disciplined stop-loss sizing.')
             }
         };
 
         setTimeout(() => {
             setSelectedPrompt(dynamicSetup);
             setIsGenerating(false);
-            toast.success(`Generated setup for ${customInput}!`);
+            toast.success(t('aiChat.index.generatedSetup', 'Generated setup for {{input}}!', { input: customInput }));
         }, 500);
     };
 
     const handleCopySetup = () => {
-        const text = `CHRONOSX AI TRADE SETUP:
-Pair: ${selectedPrompt.demoData.pair}
-Outlook: ${selectedPrompt.demoData.title}
-Trend: ${selectedPrompt.demoData.trend}
-Entry: ${selectedPrompt.demoData.setup.entryZone}
-Stop Loss: ${selectedPrompt.demoData.setup.stopLoss}
-TP1: ${selectedPrompt.demoData.setup.takeProfit1}
-TP2: ${selectedPrompt.demoData.setup.takeProfit2}
-RRR: ${selectedPrompt.demoData.setup.rrr}`;
+        const d = selectedPrompt.demoData;
+        const text = [
+            t('aiChat.index.copyHeading', 'CHRONOSX AI TRADE SETUP:'),
+            t('aiChat.index.copyPair', 'Pair: {{value}}', { value: d.pair }),
+            t('aiChat.index.copyOutlook', 'Outlook: {{value}}', { value: d.title }),
+            t('aiChat.index.copyTrend', 'Trend: {{value}}', { value: d.trend }),
+            t('aiChat.index.copyEntry', 'Entry: {{value}}', { value: d.setup.entryZone }),
+            t('aiChat.index.copyStopLoss', 'Stop Loss: {{value}}', { value: d.setup.stopLoss }),
+            t('aiChat.index.copyTp1', 'TP1: {{value}}', { value: d.setup.takeProfit1 }),
+            t('aiChat.index.copyTp2', 'TP2: {{value}}', { value: d.setup.takeProfit2 }),
+            t('aiChat.index.copyRrr', 'RRR: {{value}}', { value: d.setup.rrr }),
+        ].join('\n');
 
         navigator.clipboard.writeText(text);
-        toast.success('Trade setup copied to clipboard!');
+        toast.success(t('aiChat.index.copied', 'Trade setup copied to clipboard!'));
     };
 
     const scrollToDemo = () => {
@@ -148,11 +153,11 @@ RRR: ${selectedPrompt.demoData.setup.rrr}`;
 
             {/* 8. BOTTOM CALL TO ACTION */}
             <CommonCta
-                badge="ZERO-LATENCY AI TRADING INTELLIGENCE"
-                title1="Start Chatting with Your"
-                title2="AI Copilot Today"
-                description="Transform market noise into high-probability trading decisions in seconds."
-                primaryBtnText="LAUNCH AI CHAT NOW"
+                badge={t('aiChat.index.ctaBadge', 'ZERO-LATENCY AI TRADING INTELLIGENCE')}
+                title1={t('aiChat.index.ctaTitle1', 'Start Chatting with Your')}
+                title2={t('aiChat.index.ctaTitle2', 'AI Copilot Today')}
+                description={t('aiChat.index.ctaDesc', 'Transform market noise into high-probability trading decisions in seconds.')}
+                primaryBtnText={t('aiChat.index.ctaPrimary', 'LAUNCH AI CHAT NOW')}
                 primaryBtnAction="/market-assistant"
                 primaryBtnIcon={
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -160,7 +165,7 @@ RRR: ${selectedPrompt.demoData.setup.rrr}`;
                         <polyline points="12 5 19 12 12 19" />
                     </svg>
                 }
-                secondaryBtnText="VIEW LIVE DEMO"
+                secondaryBtnText={t('aiChat.index.ctaSecondary', 'VIEW LIVE DEMO')}
                 secondaryBtnAction={scrollToDemo}
             />
         </div>

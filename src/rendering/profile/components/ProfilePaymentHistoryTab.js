@@ -6,8 +6,12 @@ import styles from '../styles/paymentHistoryTab.module.scss';
 import { subscriptionApi } from '@/lib/subscriptionApi';
 import { generateInvoicePdf, formatTransactionId } from '../utils/invoicePdfGenerator';
 import { toast } from '@/components/toast';
+import { useLanguage } from '@/context/LanguageContext';
+import { formatDate, formatNumber, localizeServerText } from '@/lib/i18n';
 
-export default function ProfilePaymentHistoryTab({ t }) {
+export default function ProfilePaymentHistoryTab({ t: tProp }) {
+    const { t: ctxT } = useLanguage();
+    const t = tProp || ctxT;
     const router = useRouter();
     const [history, setHistory] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -101,7 +105,7 @@ export default function ProfilePaymentHistoryTab({ t }) {
             toast.success(t?.('profile.receiptDownloaded', 'PDF Invoice downloaded successfully!') || 'PDF Invoice downloaded!');
         } catch (err) {
             toast.dismiss(toastId);
-            toast.error(err?.message || 'Failed to download PDF receipt.');
+            if (err?.message) { localizeServerText(err.message).then((m) => toast.error(m)); } else { toast.error(t('profile.profilePaymentHistoryTab.downloadFailed', 'Failed to download PDF receipt.')); }
         } finally {
             setDownloadingId(null);
         }
@@ -156,7 +160,7 @@ export default function ProfilePaymentHistoryTab({ t }) {
                 <div className={styles.statCard}>
                     <div className={styles.statLabel}>{t?.('profile.creditsGranted', 'Plan Credits Granted') || 'Plan Credits Granted'}</div>
                     <p className={styles.statValue}>
-                        {loading ? <span className={styles.skeletonPulse} style={{ width: '90px', height: '24px' }} /> : `+${totalCreditsGranted.toLocaleString()} CR`}
+                        {loading ? <span className={styles.skeletonPulse} style={{ width: '90px', height: '24px' }} /> : `+${formatNumber(totalCreditsGranted)} ${t('profile.profilePaymentHistoryTab.crUnit', 'CR')}`}
                     </p>
                 </div>
 
@@ -237,7 +241,7 @@ export default function ProfilePaymentHistoryTab({ t }) {
                             {history.map((item, idx) => {
                                 const d = new Date(item.created_at);
                                 const dateStr = !isNaN(d.getTime())
-                                    ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                                    ? formatDate(d, { month: 'short', day: 'numeric', year: 'numeric' })
                                     : '—';
 
                                 const txnFormatted = item.invoice_number || formatTransactionId(item.id, idx + 1);
@@ -289,7 +293,7 @@ export default function ProfilePaymentHistoryTab({ t }) {
                                                     rel="noopener noreferrer"
                                                     style={{ display: 'block', fontSize: '0.68rem', color: '#18c98b', textDecoration: 'underline', marginTop: '2px' }}
                                                 >
-                                                    Tx: {item.tx_hash.slice(0, 8)}...
+                                                    {t('profile.profilePaymentHistoryTab.txHash', 'Tx: {{hash}}...', { hash: item.tx_hash.slice(0, 8) })}
                                                 </a>
                                             )}
                                         </td>
@@ -301,7 +305,7 @@ export default function ProfilePaymentHistoryTab({ t }) {
                                                     ${isSuccess ? styles.statusSuccess : isPending ? styles.statusPending : isExpired ? styles.statusExpired : styles.statusFailed}
                                                 `}
                                             >
-                                                {statusStr}
+                                                {statusStr === 'SUCCESS' ? t('profile.profilePaymentHistoryTab.statusSuccess', 'SUCCESS') : statusStr === 'COMPLETED' ? t('profile.profilePaymentHistoryTab.statusCompleted', 'COMPLETED') : statusStr === 'PAID' ? t('profile.profilePaymentHistoryTab.statusPaid', 'PAID') : statusStr === 'PENDING' ? t('profile.profilePaymentHistoryTab.statusPending', 'PENDING') : statusStr === 'EXPIRED' ? t('profile.profilePaymentHistoryTab.statusExpired', 'EXPIRED') : statusStr === 'FAILED' ? t('profile.profilePaymentHistoryTab.statusFailed', 'FAILED') : statusStr}
                                             </span>
                                         </td>
                                         <td style={{ textAlign: 'right' }}>
@@ -321,7 +325,7 @@ export default function ProfilePaymentHistoryTab({ t }) {
                                                     <polyline points="7 10 12 15 17 10" />
                                                     <line x1="12" y1="15" x2="12" y2="3" />
                                                 </svg>
-                                                <span>{downloadingId === item.id ? 'Exporting...' : (t?.('profile.invoice', 'Invoice') || 'Invoice')}</span>
+                                                <span>{downloadingId === item.id ? t('profile.profilePaymentHistoryTab.exporting', 'Exporting...') : (t?.('profile.invoice', 'Invoice') || 'Invoice')}</span>
                                             </button>
                                         </td>
                                     </tr>

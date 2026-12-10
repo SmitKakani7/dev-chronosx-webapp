@@ -2,11 +2,17 @@
 
 import React, { useState } from 'react';
 import { AI_CHAT_FEATURE_TOUR } from '../constants/aiChatTourData';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from './AiLearnGuide.module.scss';
 
-const TABS = ['Features', 'How It Works', 'FAQ', 'vs Generic AI'];
-
-export default function AiLearnGuideModal({ onClose, t }) {
+export default function AiLearnGuideModal({ onClose }) {
+    const { t } = useLanguage();
+    const TABS = [
+        t('aiAssistant.aiLearnGuideModal.tabFeatures', 'Features'),
+        t('aiAssistant.aiLearnGuideModal.tabHowItWorks', 'How It Works'),
+        t('aiAssistant.aiLearnGuideModal.tabFaq', 'FAQ'),
+        t('aiAssistant.aiLearnGuideModal.tabVsGeneric', 'vs Generic AI'),
+    ];
     const [activeTab, setActiveTab] = useState(0);
     const [openFaq, setOpenFaq] = useState(null);
     const data = AI_CHAT_FEATURE_TOUR;
@@ -21,7 +27,7 @@ export default function AiLearnGuideModal({ onClose, t }) {
                         <h2 className={styles.heroTitle}>{data.hero.title}</h2>
                         <p className={styles.heroSubtitle}>{data.hero.subtitle}</p>
                     </div>
-                    <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Close">
+                    <button type="button" className={styles.closeBtn} onClick={onClose} aria-label={t('aiAssistant.aiLearnGuideModal.close', 'Close')}>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                             <line x1="18" y1="6" x2="6" y2="18" />
                             <line x1="6" y1="6" x2="18" y2="18" />
@@ -111,9 +117,9 @@ export default function AiLearnGuideModal({ onClose, t }) {
                     {activeTab === 3 && (
                         <div className={styles.comparisonWrapper}>
                             <div className={styles.comparisonHeader}>
-                                <span className={styles.compColLabel}>Feature</span>
-                                <span className={styles.compColGeneric}>Generic Chatbots</span>
-                                <span className={styles.compColCopilot}>AI Market Copilot</span>
+                                <span className={styles.compColLabel}>{t('aiAssistant.aiLearnGuideModal.colFeature', 'Feature')}</span>
+                                <span className={styles.compColGeneric}>{t('aiAssistant.aiLearnGuideModal.colGeneric', 'Generic Chatbots')}</span>
+                                <span className={styles.compColCopilot}>{t('aiAssistant.aiLearnGuideModal.colCopilot', 'AI Market Copilot')}</span>
                             </div>
                             {data.comparison.map((row, i) => (
                                 <div key={i} className={styles.comparisonRow}>

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { toast } from '@/components/toast';
+import { tr } from '@/lib/i18n';
 
 export function useSpeechToText({ onResult, onStart, onEnd, onError, lang = 'en-US' } = {}) {
     const [isListening, setIsListening] = useState(false);
@@ -59,7 +60,7 @@ export function useSpeechToText({ onResult, onStart, onEnd, onError, lang = 'en-
 
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRecognition) {
-            toast.error('Voice input is not supported in this browser. Please use Chrome, Edge, or Safari.');
+            toast.error(tr('hooks.useSpeechToText.notSupported', 'Voice input is not supported in this browser. Please use Chrome, Edge, or Safari.'));
             isListeningRef.current = false;
             setIsListening(false);
             return;
@@ -130,12 +131,12 @@ export function useSpeechToText({ onResult, onStart, onEnd, onError, lang = 'en-
             recognition.onerror = (event) => {
                 console.warn('Speech recognition event:', event.error);
                 if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-                    toast.error('Microphone access denied. Please click the lock/settings icon in the browser address bar to allow microphone access.');
+                    toast.error(tr('hooks.useSpeechToText.micDenied', 'Microphone access denied. Please click the lock/settings icon in the browser address bar to allow microphone access.'));
                     isManualStopRef.current = true;
                     isListeningRef.current = false;
                     setIsListening(false);
                 } else if (event.error === 'audio-capture') {
-                    toast.error('No microphone found. Please connect a microphone and try again.');
+                    toast.error(tr('hooks.useSpeechToText.noMic', 'No microphone found. Please connect a microphone and try again.'));
                     isManualStopRef.current = true;
                     isListeningRef.current = false;
                     setIsListening(false);
@@ -182,7 +183,7 @@ export function useSpeechToText({ onResult, onStart, onEnd, onError, lang = 'en-
             console.error('Failed to start speech recognition:', err);
             // If already started, ignore; otherwise notify user
             if (err?.name !== 'InvalidStateError') {
-                toast.error('Unable to start voice input. Please try again.');
+                toast.error(tr('hooks.useSpeechToText.startFailed', 'Unable to start voice input. Please try again.'));
             }
             setIsListening(false);
             isListeningRef.current = false;

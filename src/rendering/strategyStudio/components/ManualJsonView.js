@@ -3,6 +3,7 @@
 import React, { useRef } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import CustomSelect from './CustomSelect';
+import { useLanguage } from '@/context/LanguageContext';
 import { STRATEGY_PRESETS, validateStrategyInput } from '../utils/backtestEngine';
 import {
     SparklesMagicIcon,
@@ -13,15 +14,6 @@ import {
     ShieldCheckIcon
 } from './StudioIcons';
 
-const PRESET_OPTIONS = [
-    { value: '', label: 'Select Strategy Preset...' },
-    { value: 'donchian', label: 'Donchian Breakout (XAUUSD 15m)' },
-    { value: 'bollinger', label: 'Bollinger Bands Breakout (GBPUSD 15m)' },
-    { value: 'ema', label: 'EMA Fast/Slow Crossover (EURUSD 30m)' },
-    { value: 'rsi', label: 'RSI Oversold Reversal (USDJPY 15m)' },
-    { value: 'macd', label: 'MACD Signal Crossover (EURUSD 60m)' }
-];
-
 export default function ManualJsonView({
     jsonInput,
     setJsonInput,
@@ -29,13 +21,22 @@ export default function ManualJsonView({
     onRunBacktest,
     onToast
 }) {
+    const { t } = useLanguage();
+    const PRESET_OPTIONS = [
+        { value: '', label: t('strategyStudio.manualJsonView.selectPreset', 'Select Strategy Preset...') },
+        { value: 'donchian', label: t('strategyStudio.manualJsonView.presetDonchian', 'Donchian Breakout (XAUUSD 15m)') },
+        { value: 'bollinger', label: t('strategyStudio.manualJsonView.presetBollinger', 'Bollinger Bands Breakout (GBPUSD 15m)') },
+        { value: 'ema', label: t('strategyStudio.manualJsonView.presetEma', 'EMA Fast/Slow Crossover (EURUSD 30m)') },
+        { value: 'rsi', label: t('strategyStudio.manualJsonView.presetRsi', 'RSI Oversold Reversal (USDJPY 15m)') },
+        { value: 'macd', label: t('strategyStudio.manualJsonView.presetMacd', 'MACD Signal Crossover (EURUSD 60m)') }
+    ];
     const fileInputRef = useRef(null);
     const validation = validateStrategyInput(jsonInput);
 
     const handlePresetChange = (val) => {
         if (val && STRATEGY_PRESETS[val]) {
             setJsonInput(JSON.stringify(STRATEGY_PRESETS[val], null, 2));
-            if (onToast) onToast(`Preset loaded: ${val}`);
+            if (onToast) onToast(t('strategyStudio.manualJsonView.presetLoaded', 'Preset loaded: {{val}}', { val }));
         }
     };
 
@@ -43,9 +44,9 @@ export default function ManualJsonView({
         try {
             const parsed = JSON.parse(jsonInput);
             setJsonInput(JSON.stringify(parsed, null, 2));
-            if (onToast) onToast('JSON formatted successfully');
+            if (onToast) onToast(t('strategyStudio.manualJsonView.jsonFormatted', 'JSON formatted successfully'));
         } catch (err) {
-            if (onToast) onToast(`Invalid JSON: ${err.message}`);
+            if (onToast) onToast(t('strategyStudio.manualJsonView.invalidJson', 'Invalid JSON: {{msg}}', { msg: err.message }));
         }
     };
 
@@ -54,10 +55,10 @@ export default function ManualJsonView({
             const clip = await navigator.clipboard.readText();
             if (clip) {
                 setJsonInput(clip);
-                if (onToast) onToast('Pasted from clipboard');
+                if (onToast) onToast(t('strategyStudio.manualJsonView.pasted', 'Pasted from clipboard'));
             }
         } catch (err) {
-            if (onToast) onToast('Clipboard access error');
+            if (onToast) onToast(t('strategyStudio.manualJsonView.clipboardError', 'Clipboard access error'));
         }
     };
 
@@ -67,7 +68,7 @@ export default function ManualJsonView({
             const reader = new FileReader();
             reader.onload = (event) => {
                 setJsonInput(event.target.result);
-                if (onToast) onToast(`Loaded file: ${file.name}`);
+                if (onToast) onToast(t('strategyStudio.manualJsonView.loadedFile', 'Loaded file: {{name}}', { name: file.name }));
             };
             reader.readAsText(file);
         }
@@ -94,27 +95,27 @@ export default function ManualJsonView({
                     value=""
                     onChange={handlePresetChange}
                     options={PRESET_OPTIONS}
-                    placeholder="Select Strategy Preset..."
+                    placeholder={t('strategyStudio.manualJsonView.selectPreset', 'Select Strategy Preset...')}
                     width="230px"
                 />
 
                 <div className={styles.jsonActionsRow}>
-                    <button type="button" className={styles.btnGhost} onClick={handlePrettify} title="Prettify JSON">
+                    <button type="button" className={styles.btnGhost} onClick={handlePrettify} title={t('strategyStudio.manualJsonView.prettifyJson', 'Prettify JSON')}>
                         <SparklesMagicIcon size={13} />
-                        <span>Prettify</span>
+                        <span>{t('strategyStudio.manualJsonView.prettify', 'Prettify')}</span>
                     </button>
-                    <button type="button" className={styles.btnGhost} onClick={handlePaste} title="Paste from clipboard">
+                    <button type="button" className={styles.btnGhost} onClick={handlePaste} title={t('strategyStudio.manualJsonView.pasteFromClipboard', 'Paste from clipboard')}>
                         <CopyClipboardIcon size={13} />
-                        <span>Paste</span>
+                        <span>{t('strategyStudio.manualJsonView.paste', 'Paste')}</span>
                     </button>
                     <button
                         type="button"
                         className={styles.btnGhost}
                         onClick={() => fileInputRef.current?.click()}
-                        title="Upload JSON file"
+                        title={t('strategyStudio.manualJsonView.uploadJsonFile', 'Upload JSON file')}
                     >
                         <UploadFileIcon size={13} />
-                        <span>Upload</span>
+                        <span>{t('strategyStudio.manualJsonView.upload', 'Upload')}</span>
                     </button>
                     <input
                         ref={fileInputRef}
@@ -128,7 +129,7 @@ export default function ManualJsonView({
                         className={`${styles.btnGhost} ${styles.btnClearJson}`}
                         onClick={() => setJsonInput('')}
                     >
-                        Clear
+                        {t('strategyStudio.manualJsonView.clear', 'Clear')}
                     </button>
                 </div>
             </div>
@@ -139,7 +140,7 @@ export default function ManualJsonView({
                 value={jsonInput}
                 onChange={(e) => setJsonInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Paste or write your custom strategy specification JSON..."
+                placeholder={t('strategyStudio.manualJsonView.jsonPlaceholder', 'Paste or write your custom strategy specification JSON...')}
             />
 
             <div
@@ -154,7 +155,7 @@ export default function ManualJsonView({
                 <ShieldCheckIcon size={14} />
                 <span>
                     {!jsonInput.trim()
-                        ? 'Paste a Strategy JSON or select a preset template above.'
+                        ? t('strategyStudio.manualJsonView.pasteHint', 'Paste a Strategy JSON or select a preset template above.')
                         : validation.valid
                         ? validation.summary
                         : validation.message}
@@ -169,7 +170,7 @@ export default function ManualJsonView({
                     disabled={!validation.valid}
                 >
                     <RefreshResetIcon size={13} />
-                    <span>Sync to Toolbar</span>
+                    <span>{t('strategyStudio.manualJsonView.syncToolbar', 'Sync to Toolbar')}</span>
                 </button>
                 <button
                     type="button"
@@ -178,7 +179,7 @@ export default function ManualJsonView({
                     disabled={!validation.valid}
                 >
                     <RocketRunIcon size={14} />
-                    <span>Run This Strategy</span>
+                    <span>{t('strategyStudio.manualJsonView.runStrategy', 'Run This Strategy')}</span>
                 </button>
             </div>
         </div>

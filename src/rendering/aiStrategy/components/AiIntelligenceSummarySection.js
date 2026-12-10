@@ -29,7 +29,7 @@ export default function AiIntelligenceSummarySection({
                         <h4 className={styles.domainMainTitle}>
                             {t('aiStrategy.intelligenceSummary', 'AI INTELLIGENCE SUMMARY')}
                         </h4>
-                        <span className={styles.domainSubtitle}>Neural confluence synthesis & automated strategy reasoning</span>
+                        <span className={styles.domainSubtitle}>{t('aiStrategy.aiIntelligenceSummarySection.subtitle', 'Neural confluence synthesis & automated strategy reasoning')}</span>
                     </div>
                 </div>
                 <div
@@ -40,7 +40,7 @@ export default function AiIntelligenceSummarySection({
                         background: 'rgba(24, 201, 139, 0.1)'
                     }}
                 >
-                    CHRONOSX NEURAL MODEL
+                    {t('aiStrategy.aiIntelligenceSummarySection.neuralModel', 'CHRONOSX NEURAL MODEL')}
                 </div>
             </div>
 
@@ -60,7 +60,7 @@ export default function AiIntelligenceSummarySection({
                     <div className={styles.aiInsightCard}>
                         <div className={styles.aiInsightHeader}>
                             <span className={styles.insightDot} style={{ backgroundColor: '#18C98B' }} />
-                            <span className={styles.insightCategoryTitle}>TREND DYNAMICS</span>
+                            <span className={styles.insightCategoryTitle}>{t('aiStrategy.aiIntelligenceSummarySection.trendDynamics', 'TREND DYNAMICS')}</span>
                         </div>
                         <p {...getBidiProps(aiSummary.trend)} className={styles.insightParagraph}>
                             {aiSummary.trend}
@@ -72,7 +72,7 @@ export default function AiIntelligenceSummarySection({
                     <div className={styles.aiInsightCard}>
                         <div className={styles.aiInsightHeader}>
                             <span className={styles.insightDot} style={{ backgroundColor: '#18C98B' }} />
-                            <span className={styles.insightCategoryTitle}>MOMENTUM CONVERGENCE</span>
+                            <span className={styles.insightCategoryTitle}>{t('aiStrategy.aiIntelligenceSummarySection.momentumConvergence', 'MOMENTUM CONVERGENCE')}</span>
                         </div>
                         <p {...getBidiProps(aiSummary.momentum)} className={styles.insightParagraph}>
                             {aiSummary.momentum}

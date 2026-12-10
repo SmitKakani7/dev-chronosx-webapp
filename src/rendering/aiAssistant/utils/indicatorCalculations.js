@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatNumber } from '@/lib/i18n';
 import { getSymbolPrecision, applySymbolPrecision } from '@/lib/chartStore';
 
 export { getSymbolPrecision, applySymbolPrecision };
@@ -6,7 +7,7 @@ export { getSymbolPrecision, applySymbolPrecision };
 export function formatPrice(val, sym) {
     if (val === undefined || val === null || isNaN(val)) return '0.00';
     const { precision } = getSymbolPrecision(sym);
-    return Number(val).toLocaleString('en-US', {
+    return formatNumber(val, {
         minimumFractionDigits: precision,
         maximumFractionDigits: precision,
     });

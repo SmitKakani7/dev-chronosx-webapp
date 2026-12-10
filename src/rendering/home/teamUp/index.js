@@ -36,7 +36,7 @@ export default function TeamUp() {
   ];
 
   return (
-    <section className={styles.teamUp} aria-label="Supported Brokers and Platforms">
+    <section className={styles.teamUp} aria-label={t('homeSections.teamUp.ariaLabel', 'Supported Brokers and Platforms')}>
 
       <div className="container">
         <div className={styles.gridWrapper}>

@@ -6,6 +6,8 @@ import TradingViewSymbolIcon from './TradingViewSymbolIcon';
 import Loader from '@/components/loader';
 import { riskService } from '@/services/riskService';
 import { toast } from '@/components/toast';
+import { useLanguage } from '@/context/LanguageContext';
+import { localizeServerText, formatDate, formatNumber } from '@/lib/i18n';
 
 export default function RiskHistoryDrawer({
     isOpen,
@@ -13,6 +15,7 @@ export default function RiskHistoryDrawer({
     onSelectAudit,
     refreshTrigger
 }) {
+    const { t } = useLanguage();
     const [historyList, setHistoryList] = useState([]);
     const [loading, setLoading] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
@@ -57,10 +60,14 @@ export default function RiskHistoryDrawer({
         try {
             await riskService.deleteHistory(id);
             setHistoryList((prev) => prev.filter((item) => (item.id || item.request_id) !== id));
-            toast?.success?.('Audit record removed');
+            toast?.success?.(t('riskManagement.riskHistoryDrawer.removed', 'Audit record removed'));
         } catch (err) {
             console.error('Failed to delete audit record:', err);
-            toast?.error?.(err.message || 'Failed to delete record');
+            if (err.message) {
+                localizeServerText(err.message).then((m) => toast?.error?.(m));
+            } else {
+                toast?.error?.(t('riskManagement.riskHistoryDrawer.deleteFailed', 'Failed to delete record'));
+            }
         } finally {
             setDeletingId(null);
         }
@@ -96,7 +103,7 @@ export default function RiskHistoryDrawer({
                             <circle cx="12" cy="12" r="10" />
                             <polyline points="12 6 12 12 16 14" />
                         </svg>
-                        <span className={styles.headerTitle}>Risk Audit History</span>
+                        <span className={styles.headerTitle}>{t('riskManagement.riskHistoryDrawer.title', 'Risk Audit History')}</span>
                         {historyList.length > 0 && (
                             <span className={styles.countBadge}>{historyList.length}</span>
                         )}
@@ -105,7 +112,7 @@ export default function RiskHistoryDrawer({
                         type="button"
                         className={styles.closeBtn}
                         onClick={onClose}
-                        aria-label="Close"
+                        aria-label={t('riskManagement.riskHistoryDrawer.close', 'Close')}
                     >
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                             <line x1="18" y1="6" x2="6" y2="18" />
@@ -122,7 +129,7 @@ export default function RiskHistoryDrawer({
                     </svg>
                     <input
                         type="text"
-                        placeholder="Search past audits..."
+                        placeholder={t('riskManagement.riskHistoryDrawer.searchPlaceholder', 'Search past audits...')}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className={styles.searchInput}
@@ -133,7 +140,7 @@ export default function RiskHistoryDrawer({
                 <div className={styles.drawerBody}>
                     {loading ? (
                         <div style={{ padding: '60px 0', display: 'flex', justifyContent: 'center' }}>
-                            <Loader size="md" text="Loading audit history..." />
+                            <Loader size="md" text={t('riskManagement.riskHistoryDrawer.loading', 'Loading audit history...')} />
                         </div>
                     ) : filteredList.length === 0 ? (
                         <div className={styles.emptyState}>
@@ -141,7 +148,7 @@ export default function RiskHistoryDrawer({
                                 <circle cx="12" cy="12" r="10" />
                                 <polyline points="12 6 12 12 16 14" />
                             </svg>
-                            <span>No risk audit snapshots found</span>
+                            <span>{t('riskManagement.riskHistoryDrawer.empty', 'No risk audit snapshots found')}</span>
                         </div>
                     ) : (
                         filteredList.map((item) => {
@@ -170,17 +177,17 @@ export default function RiskHistoryDrawer({
 
                                     <div className={styles.itemMetaRow}>
                                         <span className={styles.itemDate}>
-                                            {item.date_formatted || (item.created_at ? new Date(item.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—')}
+                                            {item.date_formatted || (item.created_at ? formatDate(item.created_at, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—')}
                                         </span>
                                         <div className={styles.itemStats}>
-                                            <span>{item.lots || '0.01'} Lots</span>
+                                            <span>{t('riskManagement.riskHistoryDrawer.lotsValue', '{{lots}} Lots', { lots: item.lots || '0.01' })}</span>
                                             <span>•</span>
-                                            <span>${Number(item.account_balance || item.balance || 0).toLocaleString()}</span>
+                                            <span>${formatNumber(Number(item.account_balance || item.balance || 0))}</span>
                                             <button
                                                 type="button"
                                                 className={styles.deleteBtn}
                                                 onClick={(e) => handleDelete(e, id)}
-                                                title="Delete"
+                                                title={t('riskManagement.riskHistoryDrawer.delete', 'Delete')}
                                             >
                                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                                     <polyline points="3 6 5 6 21 6" />

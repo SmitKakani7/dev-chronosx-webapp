@@ -30,6 +30,7 @@ import { STANDARD_COUNTRIES } from '@/lib/countries';
 import { isValidPhoneNumber } from 'react-phone-number-input';
 import { getUtmParameters } from '@/lib/utm';
 import { useLanguage } from '@/context/LanguageContext';
+import { localizeServerText } from '@/lib/i18n';
 import { useTheme } from '@/context/ThemeContext';
 
 import { getHeroFeatures } from '@/lib/authHeroFeatures';
@@ -175,7 +176,7 @@ const Signup = () => {
 
                     if (status.exists && !status.is_active) {
                         clearAuthSession();
-                        toast.error('Your account is inactive. Please contact admin.');
+                        toast.error(t('signup.index.accountInactive', 'Your account is inactive. Please contact admin.'));
                         return;
                     }
 
@@ -258,11 +259,13 @@ const Signup = () => {
             const signupPayload = { ...form, ...utm };
             const res = await authApi.signup(signupPayload);
             trackUserSignup('email', { email: form.email, name: form.name });
-            toast.success(res?.message || 'Signup successful. Please check your email for a verification code.');
+            if (res?.message) localizeServerText(res.message).then((m) => toast.success(m));
+            else toast.success(t('signup.index.signupSuccess', 'Signup successful. Please check your email for a verification code.'));
             setSuccess(true);
         } catch (err) {
             toast.dismiss();
-            toast.error(typeof err.message === 'string' ? err.message : 'Something went wrong. Please try again.');
+            if (typeof err.message === 'string') localizeServerText(err.message).then((m) => toast.error(m));
+            else toast.error(t('signup.index.somethingWrong', 'Something went wrong. Please try again.'));
         } finally {
             setLoading(false);
         }
@@ -338,7 +341,8 @@ const Signup = () => {
                 window.dispatchEvent(new CustomEvent('user:updated'));
             }
 
-            toast.success(apiRes?.message || 'Phone number verified and saved!');
+            if (apiRes?.message) localizeServerText(apiRes.message).then((m) => toast.success(m));
+            else toast.success(t('signup.index.phoneVerified', 'Phone number verified and saved!'));
             let destination = redirectTo;
             if (!destination || destination === '/onboarding' || destination === '/steper' || destination.startsWith('/onboarding') || destination.startsWith('/steper')) {
                 destination = '/dashboard';
@@ -379,7 +383,7 @@ const Signup = () => {
                             {/* Center/Bottom Info Stack */}
                             <div className={styles.leftMainBlock}>
                                 {/* Brand Logo */}
-                                <Link href="/" className={styles.brandHeaderLink} title="ChronosX Home">
+                                <Link href="/" className={styles.brandHeaderLink} title={t('signup.index.homeTitle', 'ChronosX Home')}>
                                     <img src={Logo} alt="ChronosX" className={styles.leftLogoImg} />
                                 </Link>
 
@@ -432,7 +436,7 @@ const Signup = () => {
                         <div className={styles.formInnerContainer}>
                             {/* Mobile Brand Logo */}
                             <div className={styles.mobileLogoWrapper}>
-                                <Link href="/" className={styles.mobileLogoLink} title="ChronosX Home">
+                                <Link href="/" className={styles.mobileLogoLink} title={t('signup.index.homeTitle', 'ChronosX Home')}>
                                     <img src={Logo} alt="ChronosX" className={styles.mobileLogoImg} />
                                 </Link>
                             </div>

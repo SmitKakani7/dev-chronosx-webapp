@@ -10,6 +10,7 @@ export default function MomentumSection({
     momentum = {},
     evidence = [],
 }) {
+    const { t } = useLanguage();
     const defaultMomentumItems = [
         { label: 'RSI', value: 71.12297, action: 'Overbought' },
         { label: 'CCI', value: 110.75886, action: 'Overbought' },
@@ -37,9 +38,9 @@ export default function MomentumSection({
     }
 
     const defaultEvidence = [
-        'RSI (14) at 71.12 entering overbought territory indicating strong bullish thrust',
-        'MACD histogram expanding positively above zero line confirming buyer momentum',
-        'Stochastic %K / %D holding sustained upper boundary momentum',
+        t('aiStrategy.momentumSection.defaultEvidence1', 'RSI (14) at 71.12 entering overbought territory indicating strong bullish thrust'),
+        t('aiStrategy.momentumSection.defaultEvidence2', 'MACD histogram expanding positively above zero line confirming buyer momentum'),
+        t('aiStrategy.momentumSection.defaultEvidence3', 'Stochastic %K / %D holding sustained upper boundary momentum'),
     ];
 
     const evidenceList = Array.isArray(evidence) && evidence.length > 0 ? evidence : defaultEvidence;
@@ -77,8 +78,8 @@ export default function MomentumSection({
                         <IndicatorIcon type="momentum" />
                     </div>
                     <div>
-                        <h4 className={styles.domainMainTitle}>MOMENTUM OSCILLATORS & EVIDENCE</h4>
-                        <span className={styles.domainSubtitle}>Velocity, overbought dynamics & convergence divergence</span>
+                        <h4 className={styles.domainMainTitle}>{t('aiStrategy.momentumSection.title', 'MOMENTUM OSCILLATORS & EVIDENCE')}</h4>
+                        <span className={styles.domainSubtitle}>{t('aiStrategy.momentumSection.subtitle', 'Velocity, overbought dynamics & convergence divergence')}</span>
                     </div>
                 </div>
                 <div
@@ -89,7 +90,7 @@ export default function MomentumSection({
                         background: 'rgba(24, 201, 139, 0.1)'
                     }}
                 >
-                    RSI • MACD • STOCH
+                    {t('aiStrategy.momentumSection.badge', 'RSI • MACD • STOCH')}
                 </div>
             </div>
 
@@ -101,7 +102,7 @@ export default function MomentumSection({
                     <div className={styles.visualSliderBlock}>
                         <div className={styles.sliderHeaderRow}>
                             <span className={styles.sliderName}>
-                                RSI (14) <span style={{ color: '#10B981' }}>Overbought (&gt;70)</span>
+                                RSI (14) <span style={{ color: '#10B981' }}>{t('aiStrategy.momentumSection.overbought', 'Overbought (>70)')}</span>
                             </span>
                             <span className={styles.sliderValueText}>{rsiVal.toFixed(2)}</span>
                         </div>
@@ -121,7 +122,7 @@ export default function MomentumSection({
                     <div className={styles.visualSliderBlock}>
                         <div className={styles.sliderHeaderRow}>
                             <span className={styles.sliderName}>MACD (12, 26, 9)</span>
-                            <span className={styles.macdActionTag} style={{ color: '#10B981' }}>Bullish</span>
+                            <span className={styles.macdActionTag} style={{ color: '#10B981' }}>{t('aiStrategy.momentumSection.bullish', 'Bullish')}</span>
                         </div>
                         <div className={styles.macdTrack}>
                             <div className={styles.macdZeroLine} />
@@ -135,9 +136,9 @@ export default function MomentumSection({
                             />
                         </div>
                         <div className={styles.macdDetailsRow}>
-                            <span>Line: {macdLine.toFixed(4)}</span>
-                            <span>Signal: {macdSignal.toFixed(4)}</span>
-                            <span>Hist: {macdHist.toFixed(3)}</span>
+                            <span>{t('aiStrategy.momentumSection.line', 'Line')}: {macdLine.toFixed(4)}</span>
+                            <span>{t('aiStrategy.momentumSection.signal', 'Signal')}: {macdSignal.toFixed(4)}</span>
+                            <span>{t('aiStrategy.momentumSection.hist', 'Hist')}: {macdHist.toFixed(3)}</span>
                         </div>
                     </div>
 
@@ -173,7 +174,7 @@ export default function MomentumSection({
                                         className={styles.rowAction}
                                         style={{ color: actStyle.color }}
                                     >
-                                        {chip.action || 'Bullish'}
+                                        {chip.action || t('aiStrategy.momentumSection.bullish', 'Bullish')}
                                     </span>
                                 </div>
                             );
@@ -186,9 +187,9 @@ export default function MomentumSection({
                     <div className={styles.evidenceHeaderTag}>
                         <div className={styles.evidenceTitleWrap}>
                             <span className={styles.evidenceTagDot} />
-                            <span className={styles.evidenceTitleText}>MOMENTUM EVIDENCE</span>
+                            <span className={styles.evidenceTitleText}>{t('aiStrategy.momentumSection.momentumEvidence', 'MOMENTUM EVIDENCE')}</span>
                         </div>
-                        <span className={styles.evidenceVerifiedBadge}>DYNAMICS</span>
+                        <span className={styles.evidenceVerifiedBadge}>{t('aiStrategy.momentumSection.dynamics', 'DYNAMICS')}</span>
                     </div>
                     <ul className={styles.domainEvidenceList}>
                         {evidenceList.map((item, idx) => (

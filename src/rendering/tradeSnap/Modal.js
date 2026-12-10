@@ -2,6 +2,7 @@
 import React, { useEffect } from 'react';
 import styles from './tradeSnap.module.scss';
 import { getBidiProps } from '@/lib/bidi';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Modal({
     open,
@@ -15,6 +16,7 @@ export default function Modal({
     zIndex,
     noDividers = false
 }) {
+    const { t } = useLanguage();
     useEffect(() => {
         if (!open) return;
         const originalOverflow = document.body.style.overflow;
@@ -63,7 +65,7 @@ export default function Modal({
                     </div>
                     <div className={styles.modalHeaderRight}>
                         {headerActions}
-                        <button type="button" className={styles.modalClose} onClick={onClose} aria-label="Close">
+                        <button type="button" className={styles.modalClose} onClick={onClose} aria-label={t('tradeSnap.modal.close', 'Close')}>
                             ✕
                         </button>
                     </div>

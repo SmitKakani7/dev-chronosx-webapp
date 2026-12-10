@@ -380,7 +380,7 @@ export default function AiStrategy({ initialTab = 'live' }) {
                         strategy_name: 'EMA Pullback',
                         signal: {
                             active: false,
-                            message: `Monitoring live strategy feed for ${inputVal}. Awaiting next signal trigger.`
+                            message: t('aiStrategy.index.monitoringFeed', 'Monitoring live strategy feed for {{symbol}}. Awaiting next signal trigger.', { symbol: inputVal })
                         }
                     }
                 }));
@@ -393,7 +393,7 @@ export default function AiStrategy({ initialTab = 'live' }) {
             setLastPrices({ "5m": 0, "15m": 0, "1h": 0, "1d": 0 });
         }
         
-        toast.success(`Subscribed to ${inputVal}`);
+        toast.success(t('aiStrategy.index.subscribedTo', 'Subscribed to {{symbol}}', { symbol: inputVal }));
     };
 
     const handleCardClick = (sym) => {
@@ -513,7 +513,7 @@ export default function AiStrategy({ initialTab = 'live' }) {
 
             const aiSum = strategyAnalysis.ai_summary || {};
             const reasoning = aiSum.headline || 
-                `Dynamic technical indicators suggest a ${directionLabel.toLowerCase()} bias for ${currentSym} on the H1 timeframe. Price stands at ${currentPrice} with the RSI at ${rsiVal.toFixed(1)}.`;
+                t('aiStrategy.index.dynamicReasoning', 'Dynamic technical indicators suggest a {{bias}} bias for {{symbol}} on the H1 timeframe. Price stands at {{price}} with the RSI at {{rsi}}.', { bias: directionLabel.toLowerCase(), symbol: currentSym, price: currentPrice, rsi: rsiVal.toFixed(1) });
 
             return {
                 active: direction !== 'HOLD',
@@ -534,7 +534,7 @@ export default function AiStrategy({ initialTab = 'live' }) {
         }
 
         return { active: false };
-    }, [activeSetup, strategyAnalysis, selectedStrategySymbol]);
+    }, [activeSetup, strategyAnalysis, selectedStrategySymbol, t]);
 
     const strategyActive = activeSetup !== null || strategyAnalysis !== null;
     const strategyDirection = activeSignal?.direction || 'HOLD';

@@ -296,7 +296,9 @@ export default function BacktestPage() {
                 });
 
                 handleToast('Backtest simulation complete!');
-                toast.success('10 credits have been deducted from your account.');
+                if (Number(res.credits_deducted) > 0) {
+                    toast.success(`${res.credits_deducted} credits have been deducted from your account.`);
+                }
                 refreshCreditsFromServer();
 
                 // Smoothly synchronize completion with API response arrival
@@ -672,7 +674,7 @@ export default function BacktestPage() {
                     />
 
                     {/* Main Content Area */}
-                    <div ref={resultsRef} className={styles.contentArea}>
+                    <div ref={resultsRef} className={styles.contentArea} data-lenis-prevent="true">
                         {simulationLoading ? (
                             <div className={studioStyles.loadingOverlay}>
                                 <SimulationProgressLoader

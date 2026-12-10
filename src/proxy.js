@@ -105,6 +105,14 @@ const LANGUAGE_ALIASES = {
   filipino: "fil",
   tagalog: "fil",
   ph: "fil",
+  th: "th",
+  thai: "th",
+  ms: "ms",
+  malay: "ms",
+  melayu: "ms",
+  km: "km",
+  khmer: "km",
+  cambodian: "km",
 };
 
 export async function proxy(request) {

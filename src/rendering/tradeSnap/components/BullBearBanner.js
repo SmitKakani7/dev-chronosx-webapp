@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import styles from '../aiSnapDashboard.module.scss';
 import { FlameIcon, ActivityIcon } from '@/icons/aiSnapIcons';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { getTradeSnapText } from '../utils/tradeSnapTranslations';
 
 function ConvictionCircle({ value, color = '#10B981', trackColor = 'rgba(255, 255, 255, 0.08)' }) {
@@ -51,6 +52,7 @@ function ConvictionCircle({ value, color = '#10B981', trackColor = 'rgba(255, 25
 }
 
 export default function BullBearBanner({ tradeDecision, technicalScore, marketAssessment, activeLang = 'en' }) {
+    const { t } = useLanguage();
     const { theme } = useTheme();
     const isDark = theme === 'dark';
     const trackColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)';
@@ -77,7 +79,7 @@ export default function BullBearBanner({ tradeDecision, technicalScore, marketAs
                         <div className={styles.bannerImageContainer}>
                             <motion.img
                                 src="/assets/images/bull.png"
-                                alt="Bullish Momentum"
+                                alt={t('tradeSnap.bullBearBanner.bullishMomentumAlt', 'Bullish Momentum')}
                                 className={styles.bullBannerImg}
                                 animate={{ y: [0, -6, 0], scale: [1, 1.02, 1] }}
                                 transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
@@ -87,28 +89,28 @@ export default function BullBearBanner({ tradeDecision, technicalScore, marketAs
                         <div className={styles.bannerTextCol}>
                             <div className={styles.bannerTagRow}>
                                 <span className={styles.pulseDot} />
-                                <span className={styles.bannerTagText}>{getTradeSnapText('BULLISH MOMENTUM RUNNING', activeLang)}</span>
+                                <span className={styles.bannerTagText}>{t('tradeSnap.bullBearBanner.bullishMomentumRunning', 'BULLISH MOMENTUM RUNNING')}</span>
                             </div>
                             <h2 className={styles.bannerTitle}>
-                                {getTradeSnapText('Strong Buyer Volume & Structure Breakout', activeLang)}
+                                {t('tradeSnap.bullBearBanner.strongBuyerVolumeStructureBreakout', 'Strong Buyer Volume & Structure Breakout')}
                             </h2>
                             <p className={styles.bannerSubtitle}>
-                                {getTradeSnapText(tradeDecision?.rationale || "Structural higher-highs sequence confirmed. Favorable risk-to-reward long setup.", activeLang)}
+                                {(tradeDecision?.rationale ? getTradeSnapText(tradeDecision?.rationale, activeLang) : t('tradeSnap.bullBearBanner.structuralHigherHighsSequenceConfirmed', 'Structural higher-highs sequence confirmed. Favorable risk-to-reward long setup.'))}
                             </p>
                         </div>
                     </div>
 
                     <div className={styles.bannerRight}>
                         <div className={styles.bannerStatCard}>
-                            <span className={styles.bannerStatLabel}>{getTradeSnapText('CONVICTION', activeLang)}</span>
+                            <span className={styles.bannerStatLabel}>{t('tradeSnap.bullBearBanner.conviction', 'CONVICTION')}</span>
                             <div className={styles.convictionCircleRow}>
                                 <ConvictionCircle value={conviction} color="#10B981" trackColor={trackColor} />
                             </div>
                         </div>
                         <div className={styles.bannerStatCard}>
-                            <span className={styles.bannerStatLabel}>{getTradeSnapText('SIGNAL TYPE', activeLang)}</span>
+                            <span className={styles.bannerStatLabel}>{t('tradeSnap.bullBearBanner.signalType', 'SIGNAL TYPE')}</span>
                             <span className={styles.bannerStatBadge}>
-                                <FlameIcon size={14} /> {getTradeSnapText(tradeDecision?.signal_type || 'STRONG BUY', activeLang)}
+                                <FlameIcon size={14} /> {(tradeDecision?.signal_type ? getTradeSnapText(tradeDecision?.signal_type, activeLang) : t('tradeSnap.bullBearBanner.strongBuy', 'STRONG BUY'))}
                             </span>
                         </div>
                     </div>
@@ -131,7 +133,7 @@ export default function BullBearBanner({ tradeDecision, technicalScore, marketAs
                         <div className={styles.bannerImageContainer}>
                             <motion.img
                                 src="/assets/images/bear.png"
-                                alt="Bearish Pressure"
+                                alt={t('tradeSnap.bullBearBanner.bearishPressureAlt', 'Bearish Pressure')}
                                 className={styles.bearBannerImg}
                                 animate={{ y: [0, -6, 0], scale: [1, 1.02, 1] }}
                                 transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
@@ -141,28 +143,28 @@ export default function BullBearBanner({ tradeDecision, technicalScore, marketAs
                         <div className={styles.bannerTextCol}>
                             <div className={styles.bannerTagRowRed}>
                                 <span className={styles.pulseDotRed} />
-                                <span className={styles.bannerTagText}>{getTradeSnapText('BEARISH PRESSURE RUNNING', activeLang)}</span>
+                                <span className={styles.bannerTagText}>{t('tradeSnap.bullBearBanner.bearishPressureRunning', 'BEARISH PRESSURE RUNNING')}</span>
                             </div>
                             <h2 className={styles.bannerTitle}>
-                                {getTradeSnapText('Intense Seller Distribution & Resistance Rejection', activeLang)}
+                                {t('tradeSnap.bullBearBanner.intenseSellerDistributionResistanceRejection', 'Intense Seller Distribution & Resistance Rejection')}
                             </h2>
                             <p className={styles.bannerSubtitle}>
-                                {getTradeSnapText(tradeDecision?.rationale || "Price action rejected repeatedly from key resistance levels with downward momentum.", activeLang)}
+                                {(tradeDecision?.rationale ? getTradeSnapText(tradeDecision?.rationale, activeLang) : t('tradeSnap.bullBearBanner.priceActionRejectedRepeatedlyFrom', 'Price action rejected repeatedly from key resistance levels with downward momentum.'))}
                             </p>
                         </div>
                     </div>
 
                     <div className={styles.bannerRight}>
                         <div className={styles.bannerStatCardRed}>
-                            <span className={styles.bannerStatLabel}>{getTradeSnapText('CONVICTION', activeLang)}</span>
+                            <span className={styles.bannerStatLabel}>{t('tradeSnap.bullBearBanner.conviction', 'CONVICTION')}</span>
                             <div className={styles.convictionCircleRow}>
                                 <ConvictionCircle value={conviction} color="#EF4444" trackColor={trackColor} />
                             </div>
                         </div>
                         <div className={styles.bannerStatCardRed}>
-                            <span className={styles.bannerStatLabel}>{getTradeSnapText('SIGNAL TYPE', activeLang)}</span>
+                            <span className={styles.bannerStatLabel}>{t('tradeSnap.bullBearBanner.signalType', 'SIGNAL TYPE')}</span>
                             <span className={styles.bannerStatBadgeRed}>
-                                <ActivityIcon size={14} /> {getTradeSnapText(tradeDecision?.signal_type || 'STRONG SELL', activeLang)}
+                                <ActivityIcon size={14} /> {(tradeDecision?.signal_type ? getTradeSnapText(tradeDecision?.signal_type, activeLang) : t('tradeSnap.bullBearBanner.strongSell', 'STRONG SELL'))}
                             </span>
                         </div>
                     </div>
@@ -178,15 +180,15 @@ export default function BullBearBanner({ tradeDecision, technicalScore, marketAs
                     <div className={styles.neutralBannerImages}>
                         <motion.img
                             src="/assets/images/bull.png"
-                            alt="Bull"
+                            alt={t('tradeSnap.bullBearBanner.bullAlt', 'Bull')}
                             className={styles.neutralBullImg}
                             animate={{ x: [0, -3, 0] }}
                             transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
                         />
-                        <span className={styles.neutralVsBadge}>VS</span>
+                        <span className={styles.neutralVsBadge}>{t('tradeSnap.bullBearBanner.vs', 'VS')}</span>
                         <motion.img
                             src="/assets/images/bear.png"
-                            alt="Bear"
+                            alt={t('tradeSnap.bullBearBanner.bearAlt', 'Bear')}
                             className={styles.neutralBearImg}
                             animate={{ x: [0, 3, 0] }}
                             transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
@@ -195,26 +197,26 @@ export default function BullBearBanner({ tradeDecision, technicalScore, marketAs
                     <div className={styles.bannerTextCol}>
                         <div className={styles.bannerTagRowAmber}>
                             <span className={styles.pulseDotAmber} />
-                            <span className={styles.bannerTagText}>{getTradeSnapText('SIDEWAYS MARKET CONSOLIDATION', activeLang)}</span>
+                            <span className={styles.bannerTagText}>{t('tradeSnap.bullBearBanner.sidewaysMarketConsolidation', 'SIDEWAYS MARKET CONSOLIDATION')}</span>
                         </div>
-                        <h2 className={styles.bannerTitle}>{getTradeSnapText('No Clear Breakout Direction', activeLang)}</h2>
+                        <h2 className={styles.bannerTitle}>{t('tradeSnap.bullBearBanner.noClearBreakoutDirection', 'No Clear Breakout Direction')}</h2>
                         <p className={styles.bannerSubtitle}>
-                            {getTradeSnapText('Price is rangebound between key support and resistance boundaries. Await volatility expansion.', activeLang)}
+                            {t('tradeSnap.bullBearBanner.priceIsRangeboundBetweenKey', 'Price is rangebound between key support and resistance boundaries. Await volatility expansion.')}
                         </p>
                     </div>
                 </div>
 
                 <div className={styles.bannerRight}>
                     <div className={styles.bannerStatCardAmber}>
-                        <span className={styles.bannerStatLabel}>{getTradeSnapText('MARKET BIAS', activeLang)}</span>
+                        <span className={styles.bannerStatLabel}>{t('tradeSnap.bullBearBanner.marketBias', 'MARKET BIAS')}</span>
                         <div className={styles.convictionCircleRow}>
                             <ConvictionCircle value={50} color="#38BDF8" trackColor={trackColor} />
                         </div>
                     </div>
                     <div className={styles.bannerStatCardAmber}>
-                        <span className={styles.bannerStatLabel}>{getTradeSnapText('SIGNAL TYPE', activeLang)}</span>
+                        <span className={styles.bannerStatLabel}>{t('tradeSnap.bullBearBanner.signalType', 'SIGNAL TYPE')}</span>
                         <span className={styles.bannerStatBadgeAmber}>
-                            <ActivityIcon size={14} /> {getTradeSnapText('NO_TRADE / WAIT', activeLang)}
+                            <ActivityIcon size={14} /> {t('tradeSnap.bullBearBanner.noTradeWait', 'NO_TRADE / WAIT')}
                         </span>
                     </div>
                 </div>

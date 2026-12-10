@@ -347,7 +347,7 @@ export async function analyzeTradeScreenshots(fileBlobs, userId, _isRetry = fals
     if (!token) {
         token = await tryRefreshToken();
     }
-    if (!token) throw new Error('Not authenticated. Please log in again.');
+    if (!token) throw new Error(tr('aiChartScanner.tradeSnapApi.notAuthenticated', 'Not authenticated. Please log in again.'));
 
     const formData = new FormData();
 
@@ -387,7 +387,7 @@ export async function analyzeTradeScreenshots(fileBlobs, userId, _isRetry = fals
     } catch (err) {
         clearTimeout(timeoutId);
         if (err.name === 'AbortError' || controller.signal.aborted) {
-            throw new Error('Analysis timed out after 75s. Server is under high load. Please retry.');
+            throw new Error(tr('aiChartScanner.tradeSnapApi.timedOut', 'Analysis timed out after 75s. Server is under high load. Please retry.'));
         }
         throw err;
     } finally {
@@ -408,7 +408,7 @@ export async function analyzeTradeScreenshots(fileBlobs, userId, _isRetry = fals
 
         if (isAuthError) {
             clearAuthAndRedirect();
-            const err = new Error('Session expired. Please log in again.');
+            const err = new Error(tr('aiChartScanner.tradeSnapApi.sessionExpired', 'Session expired. Please log in again.'));
             err.status = 401;
             throw err;
         }
@@ -426,7 +426,7 @@ export async function analyzeTradeScreenshots(fileBlobs, userId, _isRetry = fals
             } catch (_) {}
         }
 
-        const err = new Error(data?.detail?.message || data?.message || data?.detail || 'Analysis request failed');
+        const err = new Error(data?.detail?.message || data?.message || data?.detail || tr('aiChartScanner.tradeSnapApi.requestFailed', 'Analysis request failed'));
         err.detail = data?.detail;
         err.status = res.status;
         throw err;
@@ -454,7 +454,7 @@ export async function dataUrlToBlob(dataUrl) {
     return res.blob();
 }
 
-export function notifyBrowserTradeSnapReady(title = 'AI Chart Scanner', body = 'Your AI technical analysis & trade setup is ready!') {
+export function notifyBrowserTradeSnapReady(title = tr('aiChartScanner.tradeSnapApi.notifyTitle', 'AI Chart Scanner'), body = tr('aiChartScanner.tradeSnapApi.notifyBody', 'Your AI technical analysis & trade setup is ready!')) {
     if (typeof window === 'undefined') return;
     try {
         if ('Notification' in window && Notification.permission === 'granted') {

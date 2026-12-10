@@ -182,7 +182,7 @@ export default function MaintenancePage() {
             <div className={styles.coreReactor}>
               <Image
                 src="/assets/images/construction.png"
-                alt="Under Maintenance"
+                alt={t('maintenance.page.iconAlt', 'Under Maintenance')}
                 width={56}
                 height={56}
                 priority
@@ -229,14 +229,14 @@ export default function MaintenancePage() {
                 <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
                 <path d="M21 3v5h-5" />
               </svg>
-              <span>{isChecking ? 'CHECKING CONNECTIVITY...' : 'CHECK STATUS NOW'}</span>
+              <span>{isChecking ? t('maintenance.page.checking', 'CHECKING CONNECTIVITY...') : t('maintenance.page.checkNow', 'CHECK STATUS NOW')}</span>
             </button>
           </div>
 
           {/* Auto Sync Timer Row */}
           <div className={styles.autoSyncRow}>
             <span className={styles.syncPulseDot} />
-            <span>Automatic reconnection check in {pollCountdown}s</span>
+            <span>{t('maintenance.page.autoCheck', 'Automatic reconnection check in {{seconds}}s', { seconds: pollCountdown })}</span>
           </div>
         </motion.div>
       </main>

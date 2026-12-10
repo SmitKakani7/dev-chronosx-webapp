@@ -246,18 +246,6 @@ export const fxApi = {
         return fxApi.chat(payload);
     },
 
-    getAnalysisOptions: () =>
-        request('/analysis/options', {
-            headers: getAuthHeaders(),
-        }),
-
-    generateBlog: (input_data, is_content) =>
-        request('/blog_generation', {
-            method: 'POST',
-            headers: getAuthHeaders(),
-            body: JSON.stringify({ input_data, is_content }),
-        }),
-
     getBlogHistory: (user_id) => {
         const path = (!user_id || user_id === 'all') ? '/users/blog-history' : `/users/blog-history?user_id=${user_id}`;
         return request(path, {

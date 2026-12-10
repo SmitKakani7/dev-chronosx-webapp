@@ -9,6 +9,7 @@ import { toast } from '@/components/toast';
 import { profileApi } from '@/lib/api';
 import { clearAuthSession } from '@/lib/authSession';
 import { useLanguage } from '@/context/LanguageContext';
+import { localizeServerText } from '@/lib/i18n';
 import styles from '../profile.module.scss';
 
 const Lock = '/assets/icons/lock.svg';
@@ -36,23 +37,23 @@ export default function ProfileModals({
 
     const handleUpdatePassword = async () => {
         if (!passwordForm.current) {
-            toast.error('Please enter your current password');
+            toast.error(t('profile.profileModals.currentRequired', 'Please enter your current password'));
             return;
         }
         if (!passwordForm.newPass) {
-            toast.error('Please enter a new password');
+            toast.error(t('profile.profileModals.newRequired', 'Please enter a new password'));
             return;
         }
         if (passwordForm.newPass.length < 8) {
-            toast.error('New password must be at least 8 characters long');
+            toast.error(t('profile.profileModals.minLength', 'New password must be at least 8 characters long'));
             return;
         }
         if (passwordForm.newPass !== passwordForm.confirm) {
-            toast.error('New passwords do not match');
+            toast.error(t('profile.profileModals.mismatch', 'New passwords do not match'));
             return;
         }
         if (passwordForm.current === passwordForm.newPass) {
-            toast.error('New password must be different from current password');
+            toast.error(t('profile.profileModals.mustDiffer', 'New password must be different from current password'));
             return;
         }
 
@@ -64,11 +65,11 @@ export default function ProfileModals({
                 currentPassword: passwordForm.current,
                 newPassword: passwordForm.newPass,
             });
-            toast.success('Password updated successfully!');
+            toast.success(t('profile.profileModals.updated', 'Password updated successfully!'));
             setShowPasswordModal(false);
             setPasswordForm({ current: '', newPass: '', confirm: '' });
         } catch (err) {
-            toast.error(err.message || 'Failed to update password. Please check your current password.');
+            if (err.message) { localizeServerText(err.message).then((m) => toast.error(m)); } else { toast.error(t('profile.profileModals.updateFailed', 'Failed to update password. Please check your current password.')); }
         } finally {
             setPasswordUpdating(false);
         }

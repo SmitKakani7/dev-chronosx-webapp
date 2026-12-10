@@ -2,8 +2,14 @@
  * Service to fetch pre-configured and live chart strategies
  */
 
-const FALLBACK_STRATEGIES = [
-    { id: '3e8d2b78-0e86-4fdf-9759-338276db1742', name: 'EMA Pullback', description: 'Trend Following EMA Pullback' }
+import { tr } from '@/lib/i18n';
+
+const getFallbackStrategies = () => [
+    {
+        id: '3e8d2b78-0e86-4fdf-9759-338276db1742',
+        name: 'EMA Pullback',
+        description: tr('chartStrategies.emaPullbackDesc', 'Trend Following EMA Pullback')
+    }
 ];
 
 function getBackendBase() {
@@ -73,8 +79,8 @@ export async function fetchChartStrategies() {
             return (text.includes('pullback') || text.includes('ema pullback')) && !text.includes('eurusd');
         });
 
-        return pullbackList.length > 0 ? pullbackList : FALLBACK_STRATEGIES;
+        return pullbackList.length > 0 ? pullbackList : getFallbackStrategies();
     } catch (err) {
-        return FALLBACK_STRATEGIES;
+        return getFallbackStrategies();
     }
 }

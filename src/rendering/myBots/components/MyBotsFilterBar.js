@@ -29,7 +29,7 @@ export default function MyBotsFilterBar({
                     type="button"
                     className={`${styles.filterPill} ${filterCreationType === 'ai' ? styles.activePill : ''}`}
                     onClick={() => setFilterCreationType('ai')}
-                    title="Filter bots generated via AI"
+                    title={t('myBots.myBotsFilterBar.filterAiTitle', 'Filter bots generated via AI')}
                 >
                     {t('myBots.filterAi', 'AI Bots')}
                 </button>
@@ -37,7 +37,7 @@ export default function MyBotsFilterBar({
                     type="button"
                     className={`${styles.filterPill} ${filterCreationType === 'manual' ? styles.activePill : ''}`}
                     onClick={() => setFilterCreationType('manual')}
-                    title="Filter bots created manually"
+                    title={t('myBots.myBotsFilterBar.filterManualTitle', 'Filter bots created manually')}
                 >
                     {t('myBots.filterManual', 'Manual / Custom Bots')}
                 </button>

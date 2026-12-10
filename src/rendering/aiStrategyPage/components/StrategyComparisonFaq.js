@@ -32,14 +32,14 @@ export default function StrategyComparisonFaq({
                             <table className={styles.comparisonTable}>
                                 <thead>
                                     <tr>
-                                        <th className={styles.thFeature}>CORE CAPABILITY</th>
-                                        <th className={styles.thManual}>CONVENTIONAL MANUAL STRATEGY</th>
+                                        <th className={styles.thFeature}>{t('strategyPage.strategyComparisonFaq.coreCapability', 'CORE CAPABILITY')}</th>
+                                        <th className={styles.thManual}>{t('strategyPage.strategyComparisonFaq.conventionalManualStrategy', 'CONVENTIONAL MANUAL STRATEGY')}</th>
                                         <th className={styles.thAiEngine}>
                                             <div className={styles.aiEngineHeaderBadge}>
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                                                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#18C98B" fillOpacity="0.3" />
                                                 </svg>
-                                                <span>OUR QUANTITATIVE AI ENGINE</span>
+                                                <span>{t('strategyPage.strategyComparisonFaq.ourQuantitativeAiEngine', 'OUR QUANTITATIVE AI ENGINE')}</span>
                                             </div>
                                         </th>
                                     </tr>
@@ -122,7 +122,7 @@ export default function StrategyComparisonFaq({
                                         onClick={() => setOpenFaq(isOpen ? -1 : index)}
                                         aria-expanded={isOpen}
                                     >
-                                        <span className={styles.qIcon}>Q:</span>
+                                        <span className={styles.qIcon}>{t('strategyPage.strategyComparisonFaq.q', 'Q:')}</span>
                                         <span className={styles.qText}>{faq.question}</span>
                                         <span className={styles.faqToggleIcon}>
                                             <svg

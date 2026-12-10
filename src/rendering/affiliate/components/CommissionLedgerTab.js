@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { formatDate, formatTime, formatNumber } from '@/lib/i18n';
 
 export function CommissionLedgerTab({
     styles,
@@ -141,9 +142,9 @@ export function CommissionLedgerTab({
                                 return (
                                     <tr key={item.id || (item.date || item.created_at) + (item.masked_referee_email || item.trader)}>
                                         <td className={styles.dateCol}>
-                                            {new Date(item.date || item.created_at).toLocaleDateString()}
+                                            {formatDate(new Date(item.date || item.created_at))}
                                             <span className={styles.timeSub}>
-                                                {new Date(item.date || item.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                                {formatTime(new Date(item.date || item.created_at), { hour: '2-digit', minute: '2-digit' })}
                                             </span>
                                         </td>
                                         <td>
@@ -160,10 +161,10 @@ export function CommissionLedgerTab({
                                             </span>
                                         </td>
                                         <td className={styles.traderCol}>
-                                            <strong>{item.masked_referee_email || item.trader || 'Trader'}</strong>
+                                            <strong>{item.masked_referee_email || item.trader || t('affiliate.commissionLedgerTab.trader', 'Trader')}</strong>
                                         </td>
                                         <td>
-                                            ${Number(item.order_amount || item.deposit_volume || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                                            ${formatNumber(Number(item.order_amount || item.deposit_volume || 0), { minimumFractionDigits: 2 })}
                                         </td>
                                         <td>
                                             {isHold ? (
@@ -182,7 +183,7 @@ export function CommissionLedgerTab({
                                                     {t('affiliate.pending', 'Pending')}
                                                 </span>
                                             ) : (
-                                                `+$${Number(item.commission_amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}`
+                                                `+$${formatNumber(Number(item.commission_amount || 0), { minimumFractionDigits: 2 })}`
                                             )}
                                         </td>
                                         <td>
@@ -196,7 +197,7 @@ export function CommissionLedgerTab({
                                                 </span>
                                             ) : (
                                                 <span className={`${styles.statusBadge} ${styles.statusPending}`}>
-                                                    {item.status || 'Pending'}
+                                                    {item.status || t('affiliate.statusPendingLabel', 'Pending')}
                                                 </span>
                                             )}
                                         </td>

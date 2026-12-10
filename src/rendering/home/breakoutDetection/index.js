@@ -16,7 +16,7 @@ export default function BreakoutDetection() {
       step: '01',
       title: t('homeSections.breakoutDetection.step1Title', 'Track the Key Level.'),
       desc: t('homeSections.breakoutDetection.step1Desc', 'ChronosX continuously maps key multi-day resistance and liquidity pools. Real-time telemetry detects when price approaches major decision zones.'),
-      ticker: 'XAU/USD · Bullish Momentum',
+      ticker: t('homeSections.breakoutDetection.ticker1', 'XAU/USD · Bullish Momentum'),
       status: t('homeSections.breakoutDetection.statusApproaching', 'APPROACHING RESISTANCE'),
       stage: 1
     },
@@ -24,7 +24,7 @@ export default function BreakoutDetection() {
       step: '02',
       title: t('homeSections.breakoutDetection.step2Title', 'Institutional Volume Break.'),
       desc: t('homeSections.breakoutDetection.step2Desc', 'When price breaks resistance backed by an institutional volume surge, the AI confirms order-flow strength and elevates the conviction score to High Bullish.'),
-      ticker: 'XAU/USD · Breakout Confirmed',
+      ticker: t('homeSections.breakoutDetection.ticker2', 'XAU/USD · Breakout Confirmed'),
       status: t('homeSections.breakoutDetection.statusConfirmed', 'BREAKOUT CONFIRMED · HIGH CONVICTION'),
       stage: 2
     },
@@ -32,7 +32,7 @@ export default function BreakoutDetection() {
       step: '03',
       title: t('homeSections.breakoutDetection.step3Title', 'Instant Signal Dispatch.'),
       desc: t('homeSections.breakoutDetection.step3Desc', 'A verified signal trigger hits your terminal and phone the exact millisecond the candle closes. By the time the rest of the market notices the news, you’re already in position.'),
-      ticker: 'XAU/USD · Signal Active',
+      ticker: t('homeSections.breakoutDetection.ticker3', 'XAU/USD · Signal Active'),
       status: t('homeSections.breakoutDetection.statusActive', 'BREAKOUT CONFIRMED · HIGH CONVICTION'),
       stage: 3
     }
@@ -92,7 +92,7 @@ export default function BreakoutDetection() {
   const currentStep = stepsData[activeStep];
 
   return (
-    <section className={styles.breakoutSection} ref={containerRef} aria-label="Breakout Detection Section">
+    <section className={styles.breakoutSection} ref={containerRef} aria-label={t('homeSections.breakoutDetection.ariaLabel', 'Breakout Detection Section')}>
       {/* Background ambient lighting */}
       <div className={styles.ambientGlow} aria-hidden="true" />
 

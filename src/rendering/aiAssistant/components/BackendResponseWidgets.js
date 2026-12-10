@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { bidiMarkdownComponents } from '@/lib/bidi';
 import { toast } from '@/components/toast';
+import { useLanguage } from '@/context/LanguageContext';
 import { stripEmojis } from '@/utils/chatParser';
 import {
     TrendingUpIcon,
@@ -59,8 +60,8 @@ const highlightTradingKeywords = (text) => {
 // ─── 1. Executive Summary / Short Response Card ──────────────────────────────
 export const ExecutiveSummaryCard = React.memo(function ExecutiveSummaryCard({
     shortResponse,
-    t
 }) {
+    const { t } = useLanguage();
     const [copied, setCopied] = useState(false);
 
     if (!shortResponse || typeof shortResponse !== 'string' || !shortResponse.trim()) {
@@ -72,7 +73,7 @@ export const ExecutiveSummaryCard = React.memo(function ExecutiveSummaryCard({
     const handleCopy = () => {
         navigator.clipboard.writeText(stripEmojis(shortResponse.trim()));
         setCopied(true);
-        toast.success(t ? t('aiAssistant.copiedSummary', 'Executive summary copied to clipboard!') : 'Executive summary copied to clipboard!');
+        toast.success(t('aiAssistant.copiedSummary', 'Executive summary copied to clipboard!'));
         setTimeout(() => setCopied(false), 2000);
     };
 
@@ -86,20 +87,20 @@ export const ExecutiveSummaryCard = React.memo(function ExecutiveSummaryCard({
                         </svg>
                     </span>
                     <span className={styles.summaryTitle}>
-                        {t ? t('aiAssistant.executiveSummary', 'Executive Summary') : 'Executive Summary'}
+                        {t('aiAssistant.executiveSummary', 'Executive Summary')}
                     </span>
                     <span className={styles.summaryPill}>
-                        {t ? t('aiAssistant.quickTakeaways', 'Quick Takeaways') : 'Quick Takeaways'}
+                        {t('aiAssistant.quickTakeaways', 'Quick Takeaways')}
                     </span>
                 </div>
                 <button
                     type="button"
                     onClick={handleCopy}
                     className={styles.copySummaryBtn}
-                    title="Copy executive summary"
+                    title={t('aiAssistant.backendResponseWidgets.copyExecutiveSummary', 'Copy executive summary')}
                 >
                     {copied ? <CheckCircle2Icon size={13} /> : <CopyIcon size={13} />}
-                    <span>{copied ? (t ? t('common.copied', 'Copied') : 'Copied') : (t ? t('common.copy', 'Copy') : 'Copy')}</span>
+                    <span>{copied ? t('common.copied', 'Copied') : t('common.copy', 'Copy')}</span>
                 </button>
             </div>
             <div className={styles.summaryBody}>
@@ -121,8 +122,8 @@ export const InstrumentOverviewStrip = React.memo(function InstrumentOverviewStr
     marketAssessment,
     detectedPair,
     detectedTimeframe,
-    t
 }) {
+    const { t } = useLanguage();
     if (!analysisResults && !marketAssessment) return null;
 
     const symbol = (analysisResults?.symbol || detectedPair || 'MARKET').toUpperCase();
@@ -153,14 +154,14 @@ export const InstrumentOverviewStrip = React.memo(function InstrumentOverviewStr
                 <div className={styles.statMetrics}>
                     {price && (
                         <div className={styles.statItem}>
-                            <span className={styles.statLabel}>{t ? t('aiAssistant.price', 'Price') : 'Price'}</span>
+                            <span className={styles.statLabel}>{t('aiAssistant.price', 'Price')}</span>
                             <span className={styles.statValue}>{price}</span>
                         </div>
                     )}
 
                     {change && (
                         <div className={styles.statItem}>
-                            <span className={styles.statLabel}>{t ? t('aiAssistant.change', 'Change') : 'Change'}</span>
+                            <span className={styles.statLabel}>{t('aiAssistant.change', 'Change')}</span>
                             <span className={`${styles.statValue} ${isPositiveChange ? styles.positive : styles.negative}`}>
                                 {change}
                             </span>
@@ -169,7 +170,7 @@ export const InstrumentOverviewStrip = React.memo(function InstrumentOverviewStr
 
                     {volume && (
                         <div className={styles.statItem}>
-                            <span className={styles.statLabel}>{t ? t('aiAssistant.volume', 'Volume') : 'Volume'}</span>
+                            <span className={styles.statLabel}>{t('aiAssistant.volume', 'Volume')}</span>
                             <span className={styles.statValue}>{volume}</span>
                         </div>
                     )}
@@ -188,14 +189,14 @@ export const InstrumentOverviewStrip = React.memo(function InstrumentOverviewStr
                 <div className={styles.statMetrics}>
                     {momentum && (
                         <div className={styles.statItem}>
-                            <span className={styles.statLabel}>{t ? t('aiAssistant.momentum', 'Momentum') : 'Momentum'}</span>
+                            <span className={styles.statLabel}>{t('aiAssistant.momentum', 'Momentum')}</span>
                             <span className={styles.statValue}>{momentum}</span>
                         </div>
                     )}
 
                     {strength && (
                         <div className={styles.statItem}>
-                            <span className={styles.statLabel}>{t ? t('aiAssistant.strength', 'Strength') : 'Strength'}</span>
+                            <span className={styles.statLabel}>{t('aiAssistant.strength', 'Strength')}</span>
                             <span className={styles.statValue}>{strength}</span>
                         </div>
                     )}
@@ -208,8 +209,8 @@ export const InstrumentOverviewStrip = React.memo(function InstrumentOverviewStr
 // ─── 3. Live Indicators Confluence Grid ───────────────────────────────────────
 export const LiveIndicatorsConfluenceCard = React.memo(function LiveIndicatorsConfluenceCard({
     liveIndicators,
-    t
 }) {
+    const { t } = useLanguage();
     if (!liveIndicators || typeof liveIndicators !== 'object') return null;
 
     const rsi = liveIndicators.rsi;
@@ -234,7 +235,7 @@ export const LiveIndicatorsConfluenceCard = React.memo(function LiveIndicatorsCo
         <div className={styles.liveIndicatorsGrid}>
             <div className={styles.sectionTitleRow}>
                 <GaugeIcon size={15} />
-                <span>{t ? t('aiAssistant.liveIndicators', 'Live Indicators Confluence') : 'Live Indicators Confluence'}</span>
+                <span>{t('aiAssistant.liveIndicators', 'Live Indicators Confluence')}</span>
             </div>
             <div className={styles.indicatorsGrid}>
                 {rsi && (
@@ -292,8 +293,8 @@ export const LiveIndicatorsConfluenceCard = React.memo(function LiveIndicatorsCo
 // ─── 4. Patterns & Key Levels Strip ──────────────────────────────────────────
 export const PatternsAndLevelsStrip = React.memo(function PatternsAndLevelsStrip({
     patternsDetected,
-    t
 }) {
+    const { t } = useLanguage();
     if (!patternsDetected || typeof patternsDetected !== 'object') return null;
 
     const supportLevels = Array.isArray(patternsDetected.support_levels) ? patternsDetected.support_levels : [];
@@ -305,17 +306,17 @@ export const PatternsAndLevelsStrip = React.memo(function PatternsAndLevelsStrip
     return (
         <div className={styles.patternsStrip}>
             <div className={styles.patternsTitle}>
-                {t ? t('aiAssistant.patternsAndLevels', 'Key Structure & Detected Patterns') : 'Key Structure & Detected Patterns'}
+                {t('aiAssistant.patternsAndLevels', 'Key Structure & Detected Patterns')}
             </div>
             <div className={styles.pillsCluster}>
                 {supportLevels.map((lvl, idx) => (
                     <span key={`sup-${idx}`} className={`${styles.levelPill} ${styles.supportPill}`}>
-                        ▲ Support: {typeof lvl === 'object' ? (lvl.price || lvl.level || JSON.stringify(lvl)) : String(lvl)}
+                        {t('aiAssistant.backendResponseWidgets.supportPill', '▲ Support: {{value}}', { value: typeof lvl === 'object' ? (lvl.price || lvl.level || JSON.stringify(lvl)) : String(lvl) })}
                     </span>
                 ))}
                 {resistanceLevels.map((lvl, idx) => (
                     <span key={`res-${idx}`} className={`${styles.levelPill} ${styles.resistancePill}`}>
-                        ▼ Resistance: {typeof lvl === 'object' ? (lvl.price || lvl.level || JSON.stringify(lvl)) : String(lvl)}
+                        {t('aiAssistant.backendResponseWidgets.resistancePill', '▼ Resistance: {{value}}', { value: typeof lvl === 'object' ? (lvl.price || lvl.level || JSON.stringify(lvl)) : String(lvl) })}
                     </span>
                 ))}
                 {chartPatterns.map((pat, idx) => (
@@ -331,15 +332,15 @@ export const PatternsAndLevelsStrip = React.memo(function PatternsAndLevelsStrip
 // ─── 5. Risk Flags Alert Box ─────────────────────────────────────────────────
 export const RiskFlagsAlertCard = React.memo(function RiskFlagsAlertCard({
     riskFlags,
-    t
 }) {
+    const { t } = useLanguage();
     if (!Array.isArray(riskFlags) || riskFlags.length === 0) return null;
 
     return (
         <div className={styles.riskFlagsCard}>
             <div className={styles.riskHeader}>
                 <ShieldAlertIcon size={16} />
-                <span>{t ? t('aiAssistant.riskFlagsTitle', 'Risk Factors & Volatility Watch') : 'Risk Factors & Volatility Watch'}</span>
+                <span>{t('aiAssistant.riskFlagsTitle', 'Risk Factors & Volatility Watch')}</span>
             </div>
             <ul className={styles.riskList}>
                 {riskFlags.map((flag, idx) => (
@@ -355,8 +356,15 @@ export const RiskFlagsAlertCard = React.memo(function RiskFlagsAlertCard({
 // ─── 6. Macro & Fundamental Market News Feed ─────────────────────────────────
 export const MacroNewsFeedCard = React.memo(function MacroNewsFeedCard({
     news,
-    t
 }) {
+    const { t } = useLanguage();
+    const displaySentiment = (v) => {
+        const k = String(v).toLowerCase();
+        if (k === 'bullish') return t('aiAssistant.backendResponseWidgets.sentimentBullish', 'Bullish');
+        if (k === 'bearish') return t('aiAssistant.backendResponseWidgets.sentimentBearish', 'Bearish');
+        if (k === 'neutral') return t('aiAssistant.backendResponseWidgets.sentimentNeutral', 'Neutral');
+        return v;
+    };
     if (!news) return null;
 
     let newsItems = [];
@@ -374,7 +382,7 @@ export const MacroNewsFeedCard = React.memo(function MacroNewsFeedCard({
             newsItems = news.results_content.map((contentStr, idx) => {
                 const text = typeof contentStr === 'string' ? contentStr : JSON.stringify(contentStr);
                 // Extract possible source like "Source: TradingView"
-                let source = 'Macro Intelligence';
+                let source = t('aiAssistant.backendResponseWidgets.macroIntelligence', 'Macro Intelligence');
                 const sourceMatch = text.match(/Source:\s*([^\n\(\)]+)/i);
                 if (sourceMatch) {
                     source = sourceMatch[1].trim();
@@ -397,7 +405,7 @@ export const MacroNewsFeedCard = React.memo(function MacroNewsFeedCard({
                 }
 
                 return {
-                    title: title || `Market Catalyst #${idx + 1}`,
+                    title: title || t('aiAssistant.backendResponseWidgets.marketCatalystN', 'Market Catalyst #{{n}}', { n: idx + 1 }),
                     source,
                     sentiment,
                     summary: cleanSummary,
@@ -425,7 +433,7 @@ export const MacroNewsFeedCard = React.memo(function MacroNewsFeedCard({
                     <path d="M15 18h-5" />
                     <path d="M10 6h8v4h-8V6Z" />
                 </svg>
-                <span>{t ? t('aiAssistant.marketNews', 'Macro & Fundamental Market News') : 'Macro & Fundamental Market News'}</span>
+                <span>{t('aiAssistant.marketNews', 'Macro & Fundamental Market News')}</span>
             </div>
 
             {macroAnswer && (
@@ -440,7 +448,7 @@ export const MacroNewsFeedCard = React.memo(function MacroNewsFeedCard({
                     color: '#E0E6ED'
                 }}>
                     <div style={{ fontWeight: '700', color: '#18C98B', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <span> Macro Catalyst Synthesis</span>
+                        <span> {t('aiAssistant.backendResponseWidgets.macroCatalystSynthesis', 'Macro Catalyst Synthesis')}</span>
                     </div>
                     <div>{macroAnswer}</div>
                 </div>
@@ -449,8 +457,8 @@ export const MacroNewsFeedCard = React.memo(function MacroNewsFeedCard({
             {newsItems.length > 0 && (
                 <div className={styles.newsList}>
                     {newsItems.map((item, idx) => {
-                        const title = item.title || item.headline || 'Market News Update';
-                        const source = item.source || item.publisher || 'Financial Feed';
+                        const title = item.title || item.headline || t('aiAssistant.backendResponseWidgets.marketNewsUpdate', 'Market News Update');
+                        const source = item.source || item.publisher || t('aiAssistant.backendResponseWidgets.financialFeed', 'Financial Feed');
                         const sentiment = item.sentiment || 'Neutral';
                         const summary = item.summary || item.snippet || item.description || null;
                         const url = item.url || item.link || null;
@@ -460,7 +468,7 @@ export const MacroNewsFeedCard = React.memo(function MacroNewsFeedCard({
                                 <div className={styles.newsMetaRow}>
                                     <span className={styles.newsSource}>{source}</span>
                                     <span className={`${styles.newsSentiment} ${getSentimentClass(sentiment)}`}>
-                                        {sentiment}
+                                        {displaySentiment(sentiment)}
                                     </span>
                                 </div>
                                 {url ? (
@@ -483,8 +491,15 @@ export const MacroNewsFeedCard = React.memo(function MacroNewsFeedCard({
 // ─── 7. Economic Calendar Card ───────────────────────────────────────────────
 export const EconomicCalendarCard = React.memo(function EconomicCalendarCard({
     economicCalendar,
-    t
 }) {
+    const { t } = useLanguage();
+    const displayImpact = (v) => {
+        const k = String(v).toLowerCase();
+        if (k === 'high') return t('aiAssistant.backendResponseWidgets.impactHigh', 'High');
+        if (k === 'medium') return t('aiAssistant.backendResponseWidgets.impactMedium', 'Medium');
+        if (k === 'low') return t('aiAssistant.backendResponseWidgets.impactLow', 'Low');
+        return v;
+    };
     const rawEvents = Array.isArray(economicCalendar)
         ? economicCalendar
         : (Array.isArray(economicCalendar?.data) ? economicCalendar.data : []);
@@ -507,24 +522,24 @@ export const EconomicCalendarCard = React.memo(function EconomicCalendarCard({
                     <line x1="8" y1="2" x2="8" y2="6" />
                     <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
-                <span>{t ? t('aiAssistant.economicEvents', 'Economic Calendar Events') : 'Economic Calendar Events'}</span>
+                <span>{t('aiAssistant.economicEvents', 'Economic Calendar Events')}</span>
             </div>
             <div className={styles.eventsTableWrapper}>
             <table className={styles.eventsTable}>
                 <thead>
                     <tr>
-                        <th>{t ? t('aiAssistant.impact', 'Impact') : 'Impact'}</th>
-                        <th>{t ? t('aiAssistant.event', 'Event') : 'Event'}</th>
-                        <th>{t ? t('aiAssistant.country', 'Country') : 'Country'}</th>
-                        <th>{t ? t('aiAssistant.actual', 'Actual') : 'Actual'}</th>
-                        <th>{t ? t('aiAssistant.forecast', 'Forecast') : 'Forecast'}</th>
-                        <th>{t ? t('aiAssistant.previous', 'Previous') : 'Previous'}</th>
+                        <th>{t('aiAssistant.impact', 'Impact')}</th>
+                        <th>{t('aiAssistant.event', 'Event')}</th>
+                        <th>{t('aiAssistant.country', 'Country')}</th>
+                        <th>{t('aiAssistant.actual', 'Actual')}</th>
+                        <th>{t('aiAssistant.forecast', 'Forecast')}</th>
+                        <th>{t('aiAssistant.previous', 'Previous')}</th>
                     </tr>
                 </thead>
                 <tbody>
                     {rawEvents.slice(0, 8).map((ev, idx) => {
-                        const eventName = ev.event || ev.headline || 'Economic Release';
-                        const country = ev.country || ev.currency || 'Global';
+                        const eventName = ev.event || ev.headline || t('aiAssistant.backendResponseWidgets.economicRelease', 'Economic Release');
+                        const country = ev.country || ev.currency || t('aiAssistant.backendResponseWidgets.global', 'Global');
                         const impact = ev.impact || 'Medium';
                         const actual = ev.actual ?? '—';
                         const forecast = ev.forecast ?? '—';
@@ -534,7 +549,7 @@ export const EconomicCalendarCard = React.memo(function EconomicCalendarCard({
                             <tr key={idx}>
                                 <td>
                                     <span className={`${styles.impactPill} ${getImpactClass(impact)}`}>
-                                        {impact}
+                                        {displayImpact(impact)}
                                     </span>
                                 </td>
                                 <td>{eventName}</td>
@@ -555,8 +570,8 @@ export const EconomicCalendarCard = React.memo(function EconomicCalendarCard({
 // ─── 8. Forex Widgets Display (Backend Widget Payload) ───────────────────────
 export const ForexWidgetsDisplay = React.memo(function ForexWidgetsDisplay({
     widgets,
-    t
 }) {
+    const { t } = useLanguage();
     if (!widgets || typeof widgets !== 'object') return null;
 
     const pairOverview = widgets.forex_pair_overview;
@@ -573,7 +588,7 @@ export const ForexWidgetsDisplay = React.memo(function ForexWidgetsDisplay({
             {keyLevels && Array.isArray(keyLevels) && keyLevels.length > 0 && (
                 <div className={styles.patternsStrip}>
                     <div className={styles.patternsTitle}>
-                        {t ? t('aiAssistant.keyPivots', 'Technical Key Levels & Pivot Breakdown') : 'Technical Key Levels & Pivot Breakdown'}
+                        {t('aiAssistant.keyPivots', 'Technical Key Levels & Pivot Breakdown')}
                     </div>
                     <div className={styles.pillsCluster}>
                         {keyLevels.map((lvl, idx) => (
@@ -589,7 +604,7 @@ export const ForexWidgetsDisplay = React.memo(function ForexWidgetsDisplay({
                 <div className={styles.liveIndicatorsGrid}>
                     <div className={styles.sectionTitleRow}>
                         <GaugeIcon size={14} />
-                        <span>{t ? t('aiAssistant.signalsSummary', 'Technical Indicators Signals Summary') : 'Technical Indicators Signals Summary'}</span>
+                        <span>{t('aiAssistant.signalsSummary', 'Technical Indicators Signals Summary')}</span>
                     </div>
                     <div className={styles.indicatorsGrid}>
                         {technicalSignals.map((sig, idx) => (

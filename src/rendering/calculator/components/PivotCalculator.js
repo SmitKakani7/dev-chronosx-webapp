@@ -126,7 +126,7 @@ export default function PivotCalculator() {
                             step="0.0001"
                             value={pivotHigh}
                             onChange={(e) => setPivotHigh(e.target.value)}
-                            placeholder="e.g. 1.0920"
+                            placeholder={t('calculator.pivotCalculator.placeholderHigh', 'e.g. 1.0920')}
                         />
                     </div>
 
@@ -137,7 +137,7 @@ export default function PivotCalculator() {
                             step="0.0001"
                             value={pivotLow}
                             onChange={(e) => setPivotLow(e.target.value)}
-                            placeholder="e.g. 1.0830"
+                            placeholder={t('calculator.pivotCalculator.placeholderLow', 'e.g. 1.0830')}
                         />
                     </div>
 
@@ -148,7 +148,7 @@ export default function PivotCalculator() {
                             step="0.0001"
                             value={pivotClose}
                             onChange={(e) => setPivotClose(e.target.value)}
-                            placeholder="e.g. 1.0875"
+                            placeholder={t('calculator.pivotCalculator.placeholderClose', 'e.g. 1.0875')}
                         />
                     </div>
 
@@ -160,7 +160,7 @@ export default function PivotCalculator() {
                                 step="0.0001"
                                 value={pivotOpen}
                                 onChange={(e) => setPivotOpen(e.target.value)}
-                                placeholder="e.g. 1.0850"
+                                placeholder={t('calculator.pivotCalculator.placeholderOpen', 'e.g. 1.0850')}
                             />
                         </div>
                     )}
@@ -177,7 +177,7 @@ export default function PivotCalculator() {
             <div className={styles.resultsCard}>
                 <div>
                     <div className={styles.resultHeader}>
-                        <h3>{pivotType.toUpperCase()} {t('calculator.pivotPoints', 'Pivot Levels')}</h3>
+                        <h3>{t('calculator.pivotCalculator.title', '{{type}} Pivot Levels', { type: pivotType.toUpperCase() })}</h3>
                     </div>
 
                     <table className={styles.levelsTable}>
@@ -190,22 +190,22 @@ export default function PivotCalculator() {
                         <tbody>
                             {pivotResult.r4 !== undefined && (
                                 <tr className={styles.resistanceRow}>
-                                    <td>{t('calculator.resistance', 'Resistance')} 4 (R4)</td>
+                                    <td>{t('calculator.pivotCalculator.resistance4', 'Resistance 4 (R4)')}</td>
                                     <td>{pivotResult.r4.toFixed(4)}</td>
                                 </tr>
                             )}
                             {pivotResult.r3 !== undefined && (
                                 <tr className={styles.resistanceRow}>
-                                    <td>{t('calculator.resistance', 'Resistance')} 3 (R3)</td>
+                                    <td>{t('calculator.pivotCalculator.resistance3', 'Resistance 3 (R3)')}</td>
                                     <td>{pivotResult.r3.toFixed(4)}</td>
                                 </tr>
                             )}
                             <tr className={styles.resistanceRow}>
-                                <td>{t('calculator.resistance', 'Resistance')} 2 (R2)</td>
+                                <td>{t('calculator.pivotCalculator.resistance2', 'Resistance 2 (R2)')}</td>
                                 <td>{pivotResult.r2.toFixed(4)}</td>
                             </tr>
                             <tr className={styles.resistanceRow}>
-                                <td>{t('calculator.resistance', 'Resistance')} 1 (R1)</td>
+                                <td>{t('calculator.pivotCalculator.resistance1', 'Resistance 1 (R1)')}</td>
                                 <td>{pivotResult.r1.toFixed(4)}</td>
                             </tr>
                             <tr className={styles.pivotRow}>
@@ -213,22 +213,22 @@ export default function PivotCalculator() {
                                 <td>{pivotResult.pp.toFixed(4)}</td>
                             </tr>
                             <tr className={styles.supportRow}>
-                                <td>{t('calculator.support', 'Support')} 1 (S1)</td>
+                                <td>{t('calculator.pivotCalculator.support1', 'Support 1 (S1)')}</td>
                                 <td>{pivotResult.s1.toFixed(4)}</td>
                             </tr>
                             <tr className={styles.supportRow}>
-                                <td>{t('calculator.support', 'Support')} 2 (S2)</td>
+                                <td>{t('calculator.pivotCalculator.support2', 'Support 2 (S2)')}</td>
                                 <td>{pivotResult.s2.toFixed(4)}</td>
                             </tr>
                             {pivotResult.s3 !== undefined && (
                                 <tr className={styles.supportRow}>
-                                    <td>{t('calculator.support', 'Support')} 3 (S3)</td>
+                                    <td>{t('calculator.pivotCalculator.support3', 'Support 3 (S3)')}</td>
                                     <td>{pivotResult.s3.toFixed(4)}</td>
                                 </tr>
                             )}
                             {pivotResult.s4 !== undefined && (
                                 <tr className={styles.supportRow}>
-                                    <td>{t('calculator.support', 'Support')} 4 (S4)</td>
+                                    <td>{t('calculator.pivotCalculator.support4', 'Support 4 (S4)')}</td>
                                     <td>{pivotResult.s4.toFixed(4)}</td>
                                 </tr>
                             )}

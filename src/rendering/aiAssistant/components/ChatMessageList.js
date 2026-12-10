@@ -50,7 +50,6 @@ const ChatMessageList = React.memo(function ChatMessageList({
     selectedPair,
     selectedTimeframe = '15m',
     chatEndRef,
-    t,
     handleDeepAnalysisClick,
     handleGenerateFromImageClick,
     handleUploadDeviceClick,
@@ -70,7 +69,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
 }) {
     const [selectedModalError, setSelectedModalError] = React.useState(null);
     const [messageTranslations, setMessageTranslations] = React.useState({});
-    const { language: appLanguage } = useLanguage();
+    const { language: appLanguage, t } = useLanguage();
     const pendingAutoTranslationsRef = React.useRef(new Set());
 
     const handleMessageTranslated = React.useCallback((key, text, lang, isTranslated, userReverted = false) => {
@@ -185,7 +184,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                     {isQueued && (
                                         <span className={styles.queuedBadge}>
                                             <span className={styles.queuedPulseDot} />
-                                            {t ? t('aiAssistant.queued', 'Queued') : 'Queued'}
+                                            {t('aiAssistant.queued', 'Queued')}
                                         </span>
                                     )}
                                     {(msg.time || msg.created_at) && (
@@ -201,10 +200,10 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                         {(msg.attachment?.url || msg.image_url) && (
                                             <div
                                                 className={styles.userMsgAttachment}
-                                                onClick={() => setPreviewAttachment(msg.attachment || { url: msg.image_url, name: 'Chart Image' })}
-                                                title="Click to preview image"
+                                                onClick={() => setPreviewAttachment(msg.attachment || { url: msg.image_url, name: t('aiAssistant.chatMessageList.chartImage', 'Chart Image') })}
+                                                title={t('aiAssistant.chatMessageList.clickToPreview', 'Click to preview image')}
                                             >
-                                                <img src={msg.attachment?.url || msg.image_url} alt="Attached Chart" />
+                                                <img src={msg.attachment?.url || msg.image_url} alt={t('aiAssistant.chatMessageList.attachedChart', 'Attached Chart')} />
                                             </div>
                                         )}
                                         {(() => {
@@ -494,7 +493,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                         <div className={styles.responseTranslationLoading}>
                                                             <div className={styles.translatingRow}>
                                                                 <Loader size="sm" />
-                                                                <span>{t ? t('aiAssistant.translatingResponse', 'Translating response...') : 'Translating response...'}</span>
+                                                                <span>{t('aiAssistant.translatingResponse', 'Translating response...')}</span>
                                                             </div>
                                                             <div className={styles.messageSkeleton}>
                                                                 <div className={styles.skeletonLine} style={{ width: '85%' }} />
@@ -533,14 +532,14 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                             <span className={styles.analysisCenterIcon}>
                                                                 <AnalyticsIcon size={18} />
                                                             </span>
-                                                            <span className={styles.analysisCenterTitle}>Analysis Center</span>
+                                                            <span className={styles.analysisCenterTitle}>{t('aiAssistant.chatMessageList.analysisCenter', 'Analysis Center')}</span>
                                                         </div>
 
                                                         {isTranslating ? (
                                                             <div className={styles.responseTranslationLoading}>
                                                                 <div className={styles.translatingRow}>
                                                                     <Loader size="sm" />
-                                                                    <span>{t ? t('aiAssistant.translatingResponse', 'Translating response...') : 'Translating response...'}</span>
+                                                                    <span>{t('aiAssistant.translatingResponse', 'Translating response...')}</span>
                                                                 </div>
                                                                 <div className={styles.messageSkeleton}>
                                                                     <div className={styles.skeletonLine} style={{ width: '85%' }} />
@@ -565,7 +564,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                         <div className={styles.responseTranslationLoading}>
                                                             <div className={styles.translatingRow}>
                                                                 <Loader size="sm" />
-                                                                <span>{t ? t('aiAssistant.translatingResponse', 'Translating response...') : 'Translating response...'}</span>
+                                                                <span>{t('aiAssistant.translatingResponse', 'Translating response...')}</span>
                                                             </div>
                                                             <div className={styles.messageSkeleton}>
                                                                 <div className={styles.skeletonLine} style={{ width: '85%' }} />
@@ -585,7 +584,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                             <line x1="16" y1="17" x2="8" y2="17"></line>
                                                                             <polyline points="10 9 9 9 8 9"></polyline>
                                                                         </svg>
-                                                                        <span>{t ? t('aiAssistant.detailedAnalysis', 'Detailed In-Depth Analysis') : 'Detailed In-Depth Analysis'}</span>
+                                                                        <span>{t('aiAssistant.detailedAnalysis', 'Detailed In-Depth Analysis')}</span>
                                                                     </div>
                                                                 </div>
                                                             )}
@@ -684,7 +683,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                         className={styles.downloadFullReportBtn}
                                                     >
                                                         <DownloadIcon size={14} />
-                                                        <span>{t ? t('aiAssistant.downloadFullReport', 'Download Full Report (PDF)') : 'Download Full Report (PDF)'}</span>
+                                                        <span>{t('aiAssistant.downloadFullReport', 'Download Full Report (PDF)')}</span>
                                                     </button>
                                                 </div>
                                             )}
@@ -775,7 +774,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                             </div>
                             {queuedCount > 0 && (
                                 <span className={styles.queueCountIndicator}>
-                                    • {queuedCount} {t ? t('aiAssistant.inQueue', 'in queue') : 'in queue'}
+                                    • {queuedCount} {t('aiAssistant.inQueue', 'in queue')}
                                 </span>
                             )}
                         </div>

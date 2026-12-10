@@ -2,34 +2,43 @@
 import React from 'react';
 import styles from './aiBacktestingEngine.module.scss';
 import SectionHeader from '@/components/sectionHeader';
+import { useLanguage } from '@/context/LanguageContext';
 
-const LEFT_CARDS = [
+const getLeftCards = (t) => [
   {
     id: 'strategy-analysis',
-    title: 'Strategy Analysis',
-    description:
-      'Evaluate your trading strategies against years of tick-level historical market data across multiple timeframes, volatility regimes, and asset classes before risking live capital.',
+    title: t('aiBacktestingEngine.index.strategyAnalysisTitle', 'Strategy Analysis'),
+    description: t(
+      'aiBacktestingEngine.index.strategyAnalysisDesc',
+      'Evaluate your trading strategies against years of tick-level historical market data across multiple timeframes, volatility regimes, and asset classes before risking live capital.'
+    ),
   },
   {
     id: 'smart-optimization',
-    title: 'Smart Optimization',
-    description:
-      'Discover data-backed opportunities to refine entry timing, stop-loss placement, and position sizing without overfitting, unlocking stronger risk-adjusted returns.',
+    title: t('aiBacktestingEngine.index.smartOptimizationTitle', 'Smart Optimization'),
+    description: t(
+      'aiBacktestingEngine.index.smartOptimizationDesc',
+      'Discover data-backed opportunities to refine entry timing, stop-loss placement, and position sizing without overfitting, unlocking stronger risk-adjusted returns.'
+    ),
   },
 ];
 
-const RIGHT_CARDS = [
+const getRightCards = (t) => [
   {
     id: 'performance-insights',
-    title: 'Performance Insights',
-    description:
-      'Analyze win rate, profit factor, Sharpe ratio, expectancy, and cumulative equity curves in granular detail to understand exactly where your edge performs best.',
+    title: t('aiBacktestingEngine.index.performanceInsightsTitle', 'Performance Insights'),
+    description: t(
+      'aiBacktestingEngine.index.performanceInsightsDesc',
+      'Analyze win rate, profit factor, Sharpe ratio, expectancy, and cumulative equity curves in granular detail to understand exactly where your edge performs best.'
+    ),
   },
   {
     id: 'risk-detection',
-    title: 'Risk Detection',
-    description:
-      'Automatically identify hidden drawdowns, over-leveraged exposure, correlation spikes, and tail-risk scenarios so you can harden your execution rules against sudden market shifts.',
+    title: t('aiBacktestingEngine.index.riskDetectionTitle', 'Risk Detection'),
+    description: t(
+      'aiBacktestingEngine.index.riskDetectionDesc',
+      'Automatically identify hidden drawdowns, over-leveraged exposure, correlation spikes, and tail-risk scenarios so you can harden your execution rules against sudden market shifts.'
+    ),
   },
 ];
 
@@ -105,15 +114,16 @@ const MOTHERBOARD_TRACES = [
 ];
 
 export default function AiBacktestingEngine() {
+  const { t } = useLanguage();
   return (
     <section className={styles.backtestingSection}>
       <div className="container">
         <SectionHeader
           align="center"
-          badge="NEURAL SIMULATION CORE"
-          title1="Simulate Before"
-          title2="You Trade"
-          description="Validate every strategy against historical market regimes with real-time risk, performance, and optimization telemetry."
+          badge={t('aiBacktestingEngine.index.badge', 'NEURAL SIMULATION CORE')}
+          title1={t('aiBacktestingEngine.index.title1', 'Simulate Before')}
+          title2={t('aiBacktestingEngine.index.title2', 'You Trade')}
+          description={t('aiBacktestingEngine.index.description', 'Validate every strategy against historical market regimes with real-time risk, performance, and optimization telemetry.')}
         />
 
         <div className={styles.engineStage}>
@@ -238,7 +248,7 @@ export default function AiBacktestingEngine() {
 
           {/* Left Column Cards */}
           <div className={styles.cardColumn}>
-            {LEFT_CARDS.map((card) => (
+            {getLeftCards(t).map((card) => (
               <div key={card.id} className={styles.infoCard}>
                 <h3 className={styles.cardTitle}>{card.title}</h3>
                 <p className={styles.cardDesc}>{card.description}</p>
@@ -264,9 +274,9 @@ export default function AiBacktestingEngine() {
             <div className={styles.engineOuterFrame}>
               <div className={styles.engineCore}>
                 <span className={styles.engineLabel}>
-                  Backtesting
+                  {t('aiBacktestingEngine.index.engineLine1', 'Backtesting')}
                   <br />
-                  Engine
+                  {t('aiBacktestingEngine.index.engineLine2', 'Engine')}
                 </span>
                 <div className={styles.coreSparkles} aria-hidden="true">
                   <span />
@@ -279,7 +289,7 @@ export default function AiBacktestingEngine() {
 
           {/* Right Column Cards */}
           <div className={styles.cardColumn}>
-            {RIGHT_CARDS.map((card) => (
+            {getRightCards(t).map((card) => (
               <div key={card.id} className={styles.infoCard}>
                 <h3 className={styles.cardTitle}>{card.title}</h3>
                 <p className={styles.cardDesc}>{card.description}</p>

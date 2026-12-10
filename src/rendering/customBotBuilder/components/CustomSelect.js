@@ -2,16 +2,18 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import styles from '../customBotBuilder.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 import { PairDualIcon, TimeframeIcon } from './PairIcons';
 
 export default function CustomSelect({
     value,
     onChange,
     options = [],
-    placeholder = 'Select option...',
+    placeholder,
     hasError = false,
     disabled = false
 }) {
+    const { t } = useLanguage();
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef(null);
     const menuRef = useRef(null);
@@ -114,7 +116,7 @@ export default function CustomSelect({
             >
                 <span className={selectedOption ? styles.customSelectValue : styles.customSelectPlaceholder}>
                     {selectedOption && renderOptionIcon(selectedOption)}
-                    <span>{selectedOption ? selectedOption.label : placeholder}</span>
+                    <span>{selectedOption ? selectedOption.label : (placeholder || t('botBuilder.customSelect.placeholder', 'Select option...'))}</span>
                 </span>
 
                 <span className={`${styles.customSelectChevron} ${isOpen ? styles.chevronRotate : ''}`}>
@@ -133,7 +135,7 @@ export default function CustomSelect({
                     tabIndex={-1}
                 >
                     {normalizedOptions.length === 0 ? (
-                        <div className={styles.emptyOptions}>No options available</div>
+                        <div className={styles.emptyOptions}>{t('botBuilder.customSelect.noOptions', 'No options available')}</div>
                     ) : (
                         normalizedOptions.map((opt) => {
                             const isSelected = selectedOption && (opt.value === value || String(opt.value) === String(value));
@@ -152,7 +154,7 @@ export default function CustomSelect({
                                         <span className={styles.optionLabel}>{opt.label}</span>
                                         {opt.category && (
                                             <span className={`${styles.optionCategoryBadge} ${badgeClass}`}>
-                                                {opt.category}
+                                                {opt.categoryLabel || opt.category}
                                             </span>
                                         )}
                                     </div>

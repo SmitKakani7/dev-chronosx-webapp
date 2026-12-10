@@ -5,6 +5,7 @@ import {
     RecaptchaVerifier,
     signInWithPhoneNumber
 } from 'firebase/auth';
+import { tr } from '@/lib/i18n';
 
 const cleanEnv = (val, fallback = '') => {
     if (!val) return fallback;
@@ -72,7 +73,7 @@ export async function sendFirebaseSmsOtp(phoneNumber, recaptchaVerifier) {
     const verifier = recaptchaVerifier || window.recaptchaVerifier;
 
     if (!verifier) {
-        throw new Error('reCAPTCHA verifier is not initialized.');
+        throw new Error(tr('lib.firebaseClient.recaptchaNotInit', 'reCAPTCHA verifier is not initialized.'));
     }
 
     const confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, verifier);
@@ -89,12 +90,12 @@ export async function sendFirebaseSmsOtp(phoneNumber, recaptchaVerifier) {
 export async function verifyFirebaseSmsOtp(confirmationResult, otpCode) {
     const result = confirmationResult || window.confirmationResult;
     if (!result) {
-        throw new Error('No active SMS verification session found. Please request a new code.');
+        throw new Error(tr('lib.firebaseClient.noSession', 'No active SMS verification session found. Please request a new code.'));
     }
 
     const cleanCode = String(otpCode || '').replace(/\D/g, '').trim();
     if (cleanCode.length !== 6) {
-        throw new Error('Please enter all 6 digits of your SMS verification code.');
+        throw new Error(tr('lib.firebaseClient.enter6', 'Please enter all 6 digits of your SMS verification code.'));
     }
 
     try {
@@ -109,10 +110,10 @@ export async function verifyFirebaseSmsOtp(confirmationResult, otpCode) {
         };
     } catch (err) {
         if (err.code === 'auth/invalid-verification-code') {
-            throw new Error('Invalid verification code. Please check the 6-digit code sent to your mobile phone.');
+            throw new Error(tr('lib.firebaseClient.invalidCode', 'Invalid verification code. Please check the 6-digit code sent to your mobile phone.'));
         }
         if (err.code === 'auth/code-expired') {
-            throw new Error('This verification code has expired. Please click "Resend SMS OTP" to get a new code.');
+            throw new Error(tr('lib.firebaseClient.codeExpired', 'This verification code has expired. Please click "Resend SMS OTP" to get a new code.'));
         }
         throw err;
     }

@@ -1,5 +1,6 @@
 "use client";
 import { useLanguage } from '@/context/LanguageContext';
+import { tr } from '@/lib/i18n';
 import React, { useState, useEffect, useRef } from 'react';
 import styles from './marketIntelligence.module.scss';
 import SectionHeader from '@/components/sectionHeader';
@@ -371,9 +372,9 @@ export default function MarketIntelligence() {
 
       ctx.font = '700 8px system-ui, -apple-system, sans-serif';
       ctx.fillStyle = isLight ? "rgba(225,29,72,0.7)" : "rgba(255,77,106,0.35)";
-      ctx.fillText("OVERBOUGHT", 8, H * 0.2 - 4);
+      ctx.fillText(tr('homeSections.marketIntelligence.overbought', 'OVERBOUGHT'), 8, H * 0.2 - 4);
       ctx.fillStyle = isLight ? "rgba(4,120,87,0.75)" : "rgba(24,201,139,0.4)";
-      ctx.fillText("OVERSOLD", 8, H * 0.8 + 12);
+      ctx.fillText(tr('homeSections.marketIntelligence.oversold', 'OVERSOLD'), 8, H * 0.8 + 12);
 
       ctx.restore();
 
@@ -401,7 +402,7 @@ export default function MarketIntelligence() {
   }, []);
 
   return (
-    <section className={styles.intelligenceSection} aria-label="Three layers of market intelligence">
+    <section className={styles.intelligenceSection} aria-label={t('homeSections.marketIntelligence.ariaLabel', 'Three layers of market intelligence')}>
       <div className="container">
 
         {/* Section Header */}
@@ -505,11 +506,11 @@ export default function MarketIntelligence() {
                 </div>
 
                 <div className={styles.terminalFooter}>
-                  <span className={styles.footLeft}>XAU/USD · 4H</span>
+                  <span className={styles.footLeft}>{t('homeSections.marketIntelligence.foot2', 'XAU/USD · 4H')}</span>
                   <div className={styles.legendGroup}>
                     <span className={styles.legOb}>■ OB</span>
                     <span className={styles.legFvg}>■ FVG</span>
-                    <span className={styles.legLiq}>■ Liquidity</span>
+                    <span className={styles.legLiq}>{t('homeSections.marketIntelligence.legLiquidity', '■ Liquidity')}</span>
                   </div>
                 </div>
               </div>
@@ -574,7 +575,7 @@ export default function MarketIntelligence() {
                 </div>
 
                 <div className={styles.terminalFooter}>
-                  <span className={styles.footLeft}>WaveTrend + Squeeze Pro</span>
+                  <span className={styles.footLeft}>{t('homeSections.marketIntelligence.foot3', 'WaveTrend + Squeeze Pro')}</span>
                   <span className={`${styles.footRight} ${styles.buySignal}`}>
                     {t('homeSections.marketIntelligence.buySignal', '● BUY SIGNAL')}
                   </span>

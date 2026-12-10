@@ -21,7 +21,7 @@ export default function CreateBotModal({
             <div className={`${styles.modalContent} ${isSingleCard ? styles.singleModalContent : ''}`} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.modalHeader}>
                     <h3>{t('myBots.modalTitle', 'Create New Trading Bot')}</h3>
-                    <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Close">
+                    <button type="button" className={styles.closeBtn} onClick={onClose} aria-label={t('myBots.createBotModal.close', 'Close')}>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <line x1="18" y1="6" x2="6" y2="18" />
                             <line x1="6" y1="6" x2="18" y2="18" />

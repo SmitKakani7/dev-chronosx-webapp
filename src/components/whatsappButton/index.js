@@ -5,7 +5,7 @@ import styles from './whatsappButton.module.scss';
 import { usePathname } from 'next/navigation';
 import { useContactInfo } from '@/services/contactInfoService';
 
-const SUPPORTED_LOCALES = ['en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil', 'arabic', 'spanish', 'russian', 'chinese', 'vietnamese', 'indonesian', 'filipino', 'darija'];
+const SUPPORTED_LOCALES = ['en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil', 'th', 'ms', 'km', 'arabic', 'spanish', 'russian', 'chinese', 'vietnamese', 'indonesian', 'filipino', 'thai', 'malay', 'khmer', 'darija'];
 
 function stripLocalePrefix(path) {
     if (!path) return '/';
@@ -92,7 +92,7 @@ export default function WhatsappButton() {
                 className={styles.whatsappBtn}
                 aria-label={t('components.whatsapp.chatOnWhatsapp', 'Chat on WhatsApp')}
             >
-                <div className={styles.tooltip}>Chat with us</div>
+                <div className={styles.tooltip}>{t('components.whatsapp.chatWithUs', 'Chat with us')}</div>
                 <div className={styles.pulseRing}></div>
                 <svg
                     xmlns="http://www.w3.org/2000/svg"

@@ -212,22 +212,22 @@ export default function NeweraCreditsModal({
     };
 
     const resolvedWelcomeMsg = welcomeReceived
-        ? `Link your ${brokerName} trading account to verify your account and earn lot credits.`
-        : (welcomeMessage || message || `Connect your {broker} trading account to claim your welcome credits.`);
+        ? t('neweraModal.index.linkToVerifyEarn', 'Link your {{broker}} trading account to verify your account and earn lot credits.', { broker: brokerName })
+        : (welcomeMessage || message || t('neweraModal.index.connectToClaim', 'Connect your {broker} trading account to claim your welcome credits.'));
 
     const resolvedRegisterMsg = registerMessage || (welcomeReceived
-        ? `Don't have a {broker} account? Register one in a new tab to start trading.`
-        : `Don't have a {broker} account? Register one in a new tab to start trading and claim welcome credits.`);
+        ? t('neweraModal.index.registerStart', "Don't have a {broker} account? Register one in a new tab to start trading.")
+        : t('neweraModal.index.registerStartClaim', "Don't have a {broker} account? Register one in a new tab to start trading and claim welcome credits."));
 
     const resolvedLinkMsg = linkMessage || (isApi
-        ? `Enter your {broker} account email address below to sync your account.`
+        ? t('neweraModal.index.enterEmailSync', 'Enter your {broker} account email address below to sync your account.')
         : isFifo
             ? (welcomeReceived
-                ? `Enter your {broker} account email address below to link your account.`
-                : `Enter your {broker} account email address below to link your account and claim welcome credits.`)
+                ? t('neweraModal.index.enterEmailLink', 'Enter your {broker} account email address below to link your account.')
+                : t('neweraModal.index.enterEmailLinkClaim', 'Enter your {broker} account email address below to link your account and claim welcome credits.'))
             : welcomeReceived
-                ? `Enter your {broker} account number and email below to link your account.`
-                : `Enter your {broker} account number and email below to submit for verification.`);
+                ? t('neweraModal.index.enterNumberLink', 'Enter your {broker} account number and email below to link your account.')
+                : t('neweraModal.index.enterNumberSubmit', 'Enter your {broker} account number and email below to submit for verification.'));
 
     const registerUrl = selectedBroker?.website_url || selectedBroker?.websiteUrl || '';
 
@@ -269,7 +269,7 @@ export default function NeweraCreditsModal({
                 <div className={`${styles.brandHeader} ${isLightLogo ? styles.hasDarkHeader : styles.hasLightHeader}`}>
                     <div className={styles.logoWrapper}>
                         {brokerLogo ? (
-                            <img src={brokerLogo} alt={`${brokerName} Logo`} className={styles.logoImg} />
+                            <img src={brokerLogo} alt={t('neweraModal.index.brokerLogoAlt', '{{broker}} Logo', { broker: brokerName })} className={styles.logoImg} />
                         ) : (
                             <span className={styles.brokerFallbackTitle}>{brokerName}</span>
                         )}
@@ -377,7 +377,7 @@ export default function NeweraCreditsModal({
                     type="button"
                     className={`${styles.closeBtn} ${isLightLogo ? styles.closeBtnOnDark : styles.closeBtnOnLight}`}
                     onClick={onClose}
-                    aria-label="Close modal"
+                    aria-label={t('neweraModal.index.closeModal', 'Close modal')}
                 >
                     ✕
                 </button>

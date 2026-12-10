@@ -71,6 +71,16 @@ export const AVAILABLE_INDICATORS = [
     },
 ];
 
+const NAME_KEYS = {
+    ema: { key: 'aiAssistant.indicatorsModal.nameEma', fallback: 'Exponential Moving Average' },
+    sma: { key: 'aiAssistant.indicatorsModal.nameSma', fallback: 'Simple Moving Average' },
+    bollinger: { key: 'aiAssistant.indicatorsModal.nameBollinger', fallback: 'Bollinger Bands' },
+    pivot: { key: 'aiAssistant.indicatorsModal.namePivot', fallback: 'Pivot Points Standard' },
+    rsi: { key: 'aiAssistant.indicatorsModal.nameRsi', fallback: 'Relative Strength Index' },
+    macd: { key: 'aiAssistant.indicatorsModal.nameMacd', fallback: 'Moving Average Convergence Divergence' },
+    stochastic: { key: 'aiAssistant.indicatorsModal.nameStochastic', fallback: 'Stochastic Oscillator' }
+};
+
 export default function IndicatorsModal({
     isOpen,
     onClose,
@@ -126,7 +136,7 @@ export default function IndicatorsModal({
                 if (onAddMA) onAddMA('EMA_TOGGLE');
             } else {
                 if (totalActiveCount >= 3) {
-                    toast('Maximum 3 indicators can be selected at a time');
+                    toast(t('aiAssistant.indicatorsModal.maxIndicators', 'Maximum 3 indicators can be selected at a time'));
                     return;
                 }
                 if (onAddMA) onAddMA('EMA');
@@ -136,14 +146,14 @@ export default function IndicatorsModal({
                 if (onAddMA) onAddMA('SMA_TOGGLE');
             } else {
                 if (totalActiveCount >= 3) {
-                    toast('Maximum 3 indicators can be selected at a time');
+                    toast(t('aiAssistant.indicatorsModal.maxIndicators', 'Maximum 3 indicators can be selected at a time'));
                     return;
                 }
                 if (onAddMA) onAddMA('SMA');
             }
         } else {
             if (!currentlyActive && totalActiveCount >= 3) {
-                toast('Maximum 3 indicators can be selected at a time');
+                toast(t('aiAssistant.indicatorsModal.maxIndicators', 'Maximum 3 indicators can be selected at a time'));
                 return;
             }
             if (onToggleIndicator) {
@@ -183,7 +193,7 @@ export default function IndicatorsModal({
                         type="button"
                         className={styles.closeBtn}
                         onClick={onClose}
-                        title="Close (Esc)"
+                        title={t('aiAssistant.indicatorsModal.closeEsc', 'Close (Esc)')}
                     >
                         ✕
                     </button>
@@ -216,7 +226,7 @@ export default function IndicatorsModal({
                             type="button"
                             className={styles.clearSearchBtn}
                             onClick={() => setSearchQuery('')}
-                            title="Clear search"
+                            title={t('aiAssistant.indicatorsModal.clearSearch', 'Clear search')}
                         >
                             ✕
                         </button>
@@ -266,8 +276,8 @@ export default function IndicatorsModal({
                                     <circle cx="11" cy="11" r="8" />
                                     <line x1="21" y1="21" x2="16.65" y2="16.65" />
                                 </svg>
-                                <h4>No indicators found</h4>
-                                <p>No indicators matching "{searchQuery}"</p>
+                                <h4>{t('aiAssistant.indicatorsModal.noIndicatorsFound', 'No indicators found')}</h4>
+                                <p>{t('aiAssistant.indicatorsModal.noIndicatorsMatching', 'No indicators matching "{{query}}"', { query: searchQuery })}</p>
                             </div>
                         ) : (
                             <div className={styles.indicatorsFlatList}>
@@ -281,16 +291,16 @@ export default function IndicatorsModal({
                                         >
                                             <div className={styles.rowLeftContent}>
                                                 <span className={styles.indicatorRowName}>
-                                                    {item.name}
+                                                    {t(NAME_KEYS[item.id]?.key || '', NAME_KEYS[item.id]?.fallback || item.name)}
                                                 </span>
                                             </div>
 
                                             <div className={styles.rowRightContent}>
                                                 <span className={styles.indicatorCategory}>
-                                                    {item.categoryLabel}
+                                                    {item.category === 'overlays' ? t('aiAssistant.indicatorsModal.mainOverlay', 'Main Overlay') : t('aiAssistant.indicatorsModal.subPane', 'Sub-Pane')}
                                                 </span>
                                                 {active && (
-                                                    <span className={styles.indicatorActiveBadge} title="Active on chart">
+                                                    <span className={styles.indicatorActiveBadge} title={t('aiAssistant.indicatorsModal.activeOnChart', 'Active on chart')}>
                                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                                                             <polyline points="20 6 9 17 4 12" />
                                                         </svg>

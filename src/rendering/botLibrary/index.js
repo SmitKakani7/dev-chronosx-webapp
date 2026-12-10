@@ -12,6 +12,7 @@ const BOT_TEMPLATES = [
     {
         id: 'lib_gold_scalper',
         name: 'Gold Donchian Momentum Scalper',
+        nameCopy: { key: 'botLibrary.index.goldScalperName', fallback: 'Gold Donchian Momentum Scalper' },
         category: 'Gold Scalping',
         symbol: 'XAUUSD',
         timeframe: '5m',
@@ -20,11 +21,14 @@ const BOT_TEMPLATES = [
         maxDrawdown: '4.8%',
         tradesCount: '342',
         description: 'High-frequency Donchian breakout model targeting volatility expansions during London & NY overlaps.',
-        badge: 'TOP PERFORMER'
+        descCopy: { key: 'botLibrary.index.goldScalperDesc', fallback: 'High-frequency Donchian breakout model targeting volatility expansions during London & NY overlaps.' },
+        badge: 'TOP PERFORMER',
+        badgeCopy: { key: 'botLibrary.index.goldScalperBadge', fallback: 'TOP PERFORMER' }
     },
     {
         id: 'lib_btc_trend',
         name: 'BTC Multi-EMA Dynamic Trend Rider',
+        nameCopy: { key: 'botLibrary.index.btcTrendName', fallback: 'BTC Multi-EMA Dynamic Trend Rider' },
         category: 'Crypto Trend',
         symbol: 'BTCUSD',
         timeframe: '1h',
@@ -33,11 +37,14 @@ const BOT_TEMPLATES = [
         maxDrawdown: '6.2%',
         tradesCount: '188',
         description: 'Follows medium-term momentum trends using EMA 20/50/200 cloud with dynamic ATR trailing stops.',
-        badge: 'TREND FOLLOWING'
+        descCopy: { key: 'botLibrary.index.btcTrendDesc', fallback: 'Follows medium-term momentum trends using EMA 20/50/200 cloud with dynamic ATR trailing stops.' },
+        badge: 'TREND FOLLOWING',
+        badgeCopy: { key: 'botLibrary.index.btcTrendBadge', fallback: 'TREND FOLLOWING' }
     },
     {
         id: 'lib_ict_sweep',
         name: 'ICT Liquidity Sweep & Order Block EA',
+        nameCopy: { key: 'botLibrary.index.ictSweepName', fallback: 'ICT Liquidity Sweep & Order Block EA' },
         category: 'ICT Models',
         symbol: 'EURUSD',
         timeframe: '15m',
@@ -46,11 +53,14 @@ const BOT_TEMPLATES = [
         maxDrawdown: '3.9%',
         tradesCount: '215',
         description: 'Detects liquidity sweeps at previous session highs/lows and enters on fair value gap retracements.',
-        badge: 'INSTITUTIONAL'
+        descCopy: { key: 'botLibrary.index.ictSweepDesc', fallback: 'Detects liquidity sweeps at previous session highs/lows and enters on fair value gap retracements.' },
+        badge: 'INSTITUTIONAL',
+        badgeCopy: { key: 'botLibrary.index.ictSweepBadge', fallback: 'INSTITUTIONAL' }
     },
     {
         id: 'lib_fx_mean_rev',
         name: 'Forex Mean Reversion Bollinger Scalper',
+        nameCopy: { key: 'botLibrary.index.fxMeanRevName', fallback: 'Forex Mean Reversion Bollinger Scalper' },
         category: 'Mean Reversion',
         symbol: 'GBPUSD',
         timeframe: '15m',
@@ -59,11 +69,14 @@ const BOT_TEMPLATES = [
         maxDrawdown: '5.1%',
         tradesCount: '410',
         description: 'Fades statistical extremes when price deviates 2.5 standard deviations outside Bollinger Bands with RSI confirmation.',
-        badge: 'POPULAR'
+        descCopy: { key: 'botLibrary.index.fxMeanRevDesc', fallback: 'Fades statistical extremes when price deviates 2.5 standard deviations outside Bollinger Bands with RSI confirmation.' },
+        badge: 'POPULAR',
+        badgeCopy: { key: 'botLibrary.index.fxMeanRevBadge', fallback: 'POPULAR' }
     },
     {
         id: 'lib_us30_breakout',
         name: 'US30 Opening Bell Breakout Bot',
+        nameCopy: { key: 'botLibrary.index.us30BreakoutName', fallback: 'US30 Opening Bell Breakout Bot' },
         category: 'Indices',
         symbol: 'US30',
         timeframe: '5m',
@@ -72,11 +85,14 @@ const BOT_TEMPLATES = [
         maxDrawdown: '5.8%',
         tradesCount: '156',
         description: 'Captures Wall Street opening momentum breakouts using volume spikes and 15-minute opening range boundaries.',
-        badge: 'VOLATILITY'
+        descCopy: { key: 'botLibrary.index.us30BreakoutDesc', fallback: 'Captures Wall Street opening momentum breakouts using volume spikes and 15-minute opening range boundaries.' },
+        badge: 'VOLATILITY',
+        badgeCopy: { key: 'botLibrary.index.us30BreakoutBadge', fallback: 'VOLATILITY' }
     },
     {
         id: 'lib_eth_momentum',
         name: 'ETH MACD Squeeze & Volume Surge',
+        nameCopy: { key: 'botLibrary.index.ethMomentumName', fallback: 'ETH MACD Squeeze & Volume Surge' },
         category: 'Crypto Trend',
         symbol: 'ETHUSD',
         timeframe: '15m',
@@ -85,11 +101,21 @@ const BOT_TEMPLATES = [
         maxDrawdown: '5.5%',
         tradesCount: '230',
         description: 'Triggers algorithmic long/short positions on MACD histogram zero-line crossovers confirmed by OBV surges.',
-        badge: 'ALGO SCALPER'
+        descCopy: { key: 'botLibrary.index.ethMomentumDesc', fallback: 'Triggers algorithmic long/short positions on MACD histogram zero-line crossovers confirmed by OBV surges.' },
+        badge: 'ALGO SCALPER',
+        badgeCopy: { key: 'botLibrary.index.ethMomentumBadge', fallback: 'ALGO SCALPER' }
     }
 ];
 
-const CATEGORIES = ['All', 'Gold Scalping', 'Crypto Trend', 'ICT Models', 'Mean Reversion', 'Indices'];
+const CATEGORIES = [
+    { id: 'All', key: 'botLibrary.index.catAll', fallback: 'All' },
+    { id: 'Gold Scalping', key: 'botLibrary.index.catGold', fallback: 'Gold Scalping' },
+    { id: 'Crypto Trend', key: 'botLibrary.index.catCrypto', fallback: 'Crypto Trend' },
+    { id: 'ICT Models', key: 'botLibrary.index.catIct', fallback: 'ICT Models' },
+    { id: 'Mean Reversion', key: 'botLibrary.index.catMeanRev', fallback: 'Mean Reversion' },
+    { id: 'Indices', key: 'botLibrary.index.catIndices', fallback: 'Indices' },
+];
+
 
 export default function BotLibraryView() {
     const router = useRouter();
@@ -116,7 +142,7 @@ export default function BotLibraryView() {
             const current = JSON.parse(localStorage.getItem('chronosx_user_bots') || '[]');
             current.unshift(cloned);
             localStorage.setItem('chronosx_user_bots', JSON.stringify(current));
-            toast.success(`"${template.name}" cloned to My Bots!`);
+            toast.success(t('botLibrary.index.cloned', '"{{name}}" cloned to My Bots!', { name: t(template.nameCopy.key, template.nameCopy.fallback) }));
             if (typeof window !== 'undefined') {
                 window.dispatchEvent(new CustomEvent('page:loading:start'));
             }
@@ -145,25 +171,25 @@ export default function BotLibraryView() {
         <div className={styles.libraryContainer}>
             {/* Common Section Header */}
             <CommonSectionHeader
-                badge="CHRONOSX AI TRADING BOT SUITE"
+                badge={t('botLibrary.index.headerBadge', 'CHRONOSX AI TRADING BOT SUITE')}
                 icon={<BotLibraryIcon width={28} height={28} />}
                 title={t('nav.botLibrary', 'Browse Bots Library')}
-                subtitle="Explore, backtest, and clone verified algorithmic trading bot templates across forex, crypto, and commodities."
+                subtitle={t('botLibrary.index.headerSubtitle', 'Explore, backtest, and clone verified algorithmic trading bot templates across forex, crypto, and commodities.')}
             />
 
             {/* Filter & Search Bar */}
             <div className={styles.filterRow}>
                 <div className={styles.categoriesTrack}>
-                    {CATEGORIES.map((cat) => (
+                    {CATEGORIES.map((c) => { const cat = c.id; return (
                         <button
                             key={cat}
                             type="button"
                             className={`${styles.catBtn} ${selectedCategory === cat ? styles.catActive : ''}`}
                             onClick={() => setSelectedCategory(cat)}
                         >
-                            {cat}
+                            {t(c.key, c.fallback)}
                         </button>
-                    ))}
+                    ); })}
                 </div>
 
                 <div className={styles.searchBox}>
@@ -173,7 +199,7 @@ export default function BotLibraryView() {
                     </svg>
                     <input
                         type="text"
-                        placeholder="Search templates, indicators, pairs..."
+                        placeholder={t('botLibrary.index.searchPlaceholder', 'Search templates, indicators, pairs...')}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                     />
@@ -188,24 +214,24 @@ export default function BotLibraryView() {
                             <div className={styles.tagGroup}>
                                 <span className={styles.symbolTag}>{tpl.symbol}</span>
                                 <span className={styles.timeframeTag}>{tpl.timeframe}</span>
-                                {tpl.badge && <span className={styles.featureBadge}>{tpl.badge}</span>}
+                                {tpl.badge && <span className={styles.featureBadge}>{t(tpl.badgeCopy.key, tpl.badgeCopy.fallback)}</span>}
                             </div>
                         </div>
 
-                        <h3 className={styles.tplName}>{tpl.name}</h3>
-                        <p className={styles.tplDesc}>{tpl.description}</p>
+                        <h3 className={styles.tplName}>{t(tpl.nameCopy.key, tpl.nameCopy.fallback)}</h3>
+                        <p className={styles.tplDesc}>{t(tpl.descCopy.key, tpl.descCopy.fallback)}</p>
 
                         <div className={styles.metricsGrid}>
                             <div className={styles.metricItem}>
-                                <span className={styles.mLabel}>Win Rate</span>
+                                <span className={styles.mLabel}>{t('botLibrary.index.winRate', 'Win Rate')}</span>
                                 <span className={`${styles.mVal} ${styles.winRateColor}`}>{tpl.winRate}</span>
                             </div>
                             <div className={styles.metricItem}>
-                                <span className={styles.mLabel}>Profit Factor</span>
+                                <span className={styles.mLabel}>{t('botLibrary.index.profitFactor', 'Profit Factor')}</span>
                                 <span className={styles.mVal}>{tpl.profitFactor}</span>
                             </div>
                             <div className={styles.metricItem}>
-                                <span className={styles.mLabel}>Max Drawdown</span>
+                                <span className={styles.mLabel}>{t('botLibrary.index.maxDrawdown', 'Max Drawdown')}</span>
                                 <span className={styles.mVal}>{tpl.maxDrawdown}</span>
                             </div>
                         </div>
@@ -220,14 +246,14 @@ export default function BotLibraryView() {
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                                 </svg>
-                                <span>Clone to My Bots</span>
+                                <span>{t('botLibrary.index.cloneToMyBots', 'Clone to My Bots')}</span>
                             </button>
                             <button
                                 type="button"
                                 className={styles.backtestBtn}
                                 onClick={() => handleBacktest(tpl)}
                             >
-                                Backtest
+                                {t('botLibrary.index.backtest', 'Backtest')}
                             </button>
                         </div>
                     </div>

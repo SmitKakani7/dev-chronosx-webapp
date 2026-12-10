@@ -3,6 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
 import styles from '../customBotBuilder.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
 const CheckIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -46,146 +47,148 @@ const SlidersIcon = () => (
   </svg>
 );
 
-const MATRIX_ROWS = [
+const getMatrixRows = (t) => [
   {
-    feature: "Best Suited For",
-    desc: "Target user & workflow preference",
+    feature: t('customBotBuilder.comparisonSection.bestSuitedFor', 'Best Suited For'),
+    desc: t('customBotBuilder.comparisonSection.targetUserWorkflowPreference', 'Target user & workflow preference'),
     ai: {
       type: "pill",
-      text: "Idea-focused traders seeking rapid automation",
+      text: t('customBotBuilder.comparisonSection.ideaFocusedTradersSeeking', 'Idea-focused traders seeking rapid automation'),
       theme: "green"
     },
     custom: {
       type: "pill",
-      text: "Quant traders demanding 100% parameter control",
+      text: t('customBotBuilder.comparisonSection.quantTradersDemanding100', 'Quant traders demanding 100% parameter control'),
       theme: "silver"
     }
   },
   {
-    feature: "Strategy Input",
-    desc: "How strategy rules are created",
+    feature: t('customBotBuilder.comparisonSection.strategyInput', 'Strategy Input'),
+    desc: t('customBotBuilder.comparisonSection.howStrategyRulesAre', 'How strategy rules are created'),
     ai: {
       type: "pill",
-      text: "Natural Language Prompt (Plain English)",
+      text: t('customBotBuilder.comparisonSection.naturalLanguagePromptPlain', 'Natural Language Prompt (Plain English)'),
       theme: "green"
     },
     custom: {
       type: "pill",
-      text: "Modular Logic Blocks & Parameter Fields",
+      text: t('customBotBuilder.comparisonSection.modularLogicBlocksParameter', 'Modular Logic Blocks & Parameter Fields'),
       theme: "silver"
     }
   },
   {
-    feature: "AI Logic Copilot",
-    desc: "Automated syntax & condition assembly",
+    feature: t('customBotBuilder.comparisonSection.aiLogicCopilot', 'AI Logic Copilot'),
+    desc: t('customBotBuilder.comparisonSection.automatedSyntaxConditionAssembly', 'Automated syntax & condition assembly'),
     ai: {
       type: "badge",
-      text: "Autonomous Copilot",
+      text: t('customBotBuilder.comparisonSection.autonomousCopilot', 'Autonomous Copilot'),
       theme: "green",
       icon: "check"
     },
     custom: {
       type: "badge",
-      text: "Optional Suggestions",
+      text: t('customBotBuilder.comparisonSection.optionalSuggestions', 'Optional Suggestions'),
       theme: "neutral"
     }
   },
   {
-    feature: "Manual Granular Control",
-    desc: "Direct tweak of every math formula",
+    feature: t('customBotBuilder.comparisonSection.manualGranularControl', 'Manual Granular Control'),
+    desc: t('customBotBuilder.comparisonSection.directTweakOfEvery', 'Direct tweak of every math formula'),
     ai: {
       type: "badge",
-      text: "Full Rule Tweaking",
+      text: t('customBotBuilder.comparisonSection.fullRuleTweaking', 'Full Rule Tweaking'),
       theme: "green",
       icon: "check"
     },
     custom: {
       type: "highlight",
-      text: "Deep Precision (No Limits)",
+      text: t('customBotBuilder.comparisonSection.deepPrecisionNoLimits', 'Deep Precision (No Limits)'),
       stars: true
     }
   },
   {
-    feature: "Technical Indicators",
-    desc: "RSI, EMA, MACD, Bollinger, ATR & 50+",
+    feature: t('customBotBuilder.comparisonSection.technicalIndicators', 'Technical Indicators'),
+    desc: t('customBotBuilder.comparisonSection.rsiEmaMacdBollinger', 'RSI, EMA, MACD, Bollinger, ATR & 50+'),
     ai: {
       type: "badge",
-      text: "50+ Built-in Indicators",
+      text: t('customBotBuilder.comparisonSection.50BuiltInIndicators', '50+ Built-in Indicators'),
       theme: "green",
       icon: "check"
     },
     custom: {
       type: "badge",
-      text: "50+ Indicators + Custom Math",
+      text: t('customBotBuilder.comparisonSection.50IndicatorsCustomMath', '50+ Indicators + Custom Math'),
       theme: "green",
       icon: "check"
     }
   },
   {
-    feature: "Entry & Exit Conditions",
-    desc: "Triggers, confirmations & filters",
+    feature: t('customBotBuilder.comparisonSection.entryExitConditions', 'Entry & Exit Conditions'),
+    desc: t('customBotBuilder.comparisonSection.triggersConfirmationsFilters', 'Triggers, confirmations & filters'),
     ai: {
       type: "badge",
-      text: "AI-Generated & Structured",
+      text: t('customBotBuilder.comparisonSection.aiGeneratedStructured', 'AI-Generated & Structured'),
       theme: "green",
       icon: "check"
     },
     custom: {
       type: "badge",
-      text: "Unlimited Nested Conditions",
+      text: t('customBotBuilder.comparisonSection.unlimitedNestedConditions', 'Unlimited Nested Conditions'),
       theme: "green",
       icon: "check"
     }
   },
   {
-    feature: "Risk & Position Sizing",
-    desc: "SL, TP, trailing stops, max drawdown",
+    feature: t('customBotBuilder.comparisonSection.riskPositionSizing', 'Risk & Position Sizing'),
+    desc: t('customBotBuilder.comparisonSection.slTpTrailingStops', 'SL, TP, trailing stops, max drawdown'),
     ai: {
       type: "badge",
-      text: "Guardrail Sizing Included",
+      text: t('customBotBuilder.comparisonSection.guardrailSizingIncluded', 'Guardrail Sizing Included'),
       theme: "green",
       icon: "check"
     },
     custom: {
       type: "badge",
-      text: "Dynamic % & Custom Math Risk",
+      text: t('customBotBuilder.comparisonSection.dynamicCustomMathRisk', 'Dynamic % & Custom Math Risk'),
       theme: "green",
       icon: "check"
     }
   },
   {
-    feature: "Historical Backtesting",
-    desc: "Simulate over multi-year tick data",
+    feature: t('customBotBuilder.comparisonSection.historicalBacktesting', 'Historical Backtesting'),
+    desc: t('customBotBuilder.comparisonSection.simulateOverMultiYear', 'Simulate over multi-year tick data'),
     ai: {
       type: "badge",
-      text: "Instant 1-Click Backtest",
+      text: t('customBotBuilder.comparisonSection.instant1ClickBacktest', 'Instant 1-Click Backtest'),
       theme: "green",
       icon: "check"
     },
     custom: {
       type: "badge",
-      text: "Multi-Parameter Optimization",
+      text: t('customBotBuilder.comparisonSection.multiParameterOptimization', 'Multi-Parameter Optimization'),
       theme: "green",
       icon: "check"
     }
   },
   {
-    feature: "Refinement Workflow",
-    desc: "Iterating and improving win rate",
+    feature: t('customBotBuilder.comparisonSection.refinementWorkflow', 'Refinement Workflow'),
+    desc: t('customBotBuilder.comparisonSection.iteratingAndImprovingWin', 'Iterating and improving win rate'),
     ai: {
       type: "pill",
-      text: "Conversational Fine-Tuning",
+      text: t('customBotBuilder.comparisonSection.conversationalFineTuning', 'Conversational Fine-Tuning'),
       theme: "green"
     },
     custom: {
       type: "pill",
-      text: "Visual Wizard Re-Configuration",
+      text: t('customBotBuilder.comparisonSection.visualWizardReConfiguration', 'Visual Wizard Re-Configuration'),
       theme: "silver"
     }
   }
 ];
 
 export default function ComparisonSection({ refProp, onAiClick, onCustomClick, onStartClick }) {
+  const { t } = useLanguage();
+  const MATRIX_ROWS = getMatrixRows(t);
   const handleAiClick = onAiClick || onStartClick;
   const handleCustomClick = onCustomClick || onStartClick;
 
@@ -238,10 +241,10 @@ export default function ComparisonSection({ refProp, onAiClick, onCustomClick, o
 
       <div className="container">
         <SectionHeader
-          badge="FEATURE COMPARISON"
-          title1="Which Builder Fits"
-          title2="Your Workflow?"
-          description="Compare capabilities across the AI Bot Builder and Custom Bot Builder to choose the development path tailored to your trading style."
+          badge={t('customBotBuilder.comparisonSection.featureComparison', 'FEATURE COMPARISON')}
+          title1={t('customBotBuilder.comparisonSection.whichBuilderFits', 'Which Builder Fits')}
+          title2={t('customBotBuilder.comparisonSection.yourWorkflow', 'Your Workflow?')}
+          description={t('customBotBuilder.comparisonSection.compareCapabilitiesAcrossThe', 'Compare capabilities across the AI Bot Builder and Custom Bot Builder to choose the development path tailored to your trading style.')}
         />
 
         <motion.div
@@ -260,10 +263,10 @@ export default function ComparisonSection({ refProp, onAiClick, onCustomClick, o
                     <div className={styles.colHeaderInner}>
                       <div className={styles.categoryTrackBadge}>
                         <CategoryIcon />
-                        <span>CAPABILITIES</span>
+                        <span>{t('customBotBuilder.comparisonSection.capabilities', 'CAPABILITIES')}</span>
                       </div>
-                      <h4 className={styles.colMainTitle}>Platform Features</h4>
-                      <p className={styles.colSubtext}>Core algorithmic tools & controls</p>
+                      <h4 className={styles.colMainTitle}>{t('customBotBuilder.comparisonSection.platformFeatures', 'Platform Features')}</h4>
+                      <p className={styles.colSubtext}>{t('customBotBuilder.comparisonSection.coreAlgorithmicToolsControls', 'Core algorithmic tools & controls')}</p>
                     </div>
                   </th>
 
@@ -272,17 +275,17 @@ export default function ComparisonSection({ refProp, onAiClick, onCustomClick, o
                     <div className={styles.colHeaderInner}>
                       <div className={styles.aiTrackBadge}>
                         <SparkleIcon />
-                        <span>AI-FIRST TRACK</span>
+                        <span>{t('customBotBuilder.comparisonSection.aiFirstTrack', 'AI-FIRST TRACK')}</span>
                       </div>
-                      <h4 className={styles.colMainTitle}>AI Bot Builder</h4>
-                      <p className={styles.colSubtext}>Turn ideas into automated bots in seconds</p>
+                      <h4 className={styles.colMainTitle}>{t('customBotBuilder.comparisonSection.aiBotBuilder', 'AI Bot Builder')}</h4>
+                      <p className={styles.colSubtext}>{t('customBotBuilder.comparisonSection.turnIdeasIntoAutomated', 'Turn ideas into automated bots in seconds')}</p>
                       {handleAiClick && (
                         <button
                           type="button"
                           className={styles.headerActionBtnAi}
                           onClick={handleAiClick}
                         >
-                          <span>Start with AI</span>
+                          <span>{t('customBotBuilder.comparisonSection.startWithAi', 'Start with AI')}</span>
                           <ArrowIcon />
                         </button>
                       )}
@@ -294,17 +297,17 @@ export default function ComparisonSection({ refProp, onAiClick, onCustomClick, o
                     <div className={styles.colHeaderInner}>
                       <div className={styles.customTrackBadge}>
                         <SlidersIcon />
-                        <span>GRANULAR TRACK</span>
+                        <span>{t('customBotBuilder.comparisonSection.granularTrack', 'GRANULAR TRACK')}</span>
                       </div>
-                      <h4 className={styles.colMainTitle}>Custom Bot Builder</h4>
-                      <p className={styles.colSubtext}>Full manual control over every rule</p>
+                      <h4 className={styles.colMainTitle}>{t('customBotBuilder.comparisonSection.customBotBuilder', 'Custom Bot Builder')}</h4>
+                      <p className={styles.colSubtext}>{t('customBotBuilder.comparisonSection.fullManualControlOver', 'Full manual control over every rule')}</p>
                       {handleCustomClick && (
                         <button
                           type="button"
                           className={styles.headerActionBtnCustom}
                           onClick={handleCustomClick}
                         >
-                          <span>Build Manually</span>
+                          <span>{t('customBotBuilder.comparisonSection.buildManually', 'Build Manually')}</span>
                           <ArrowIcon />
                         </button>
                       )}

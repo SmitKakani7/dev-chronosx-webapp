@@ -8,7 +8,7 @@ import styles from '../styles/strategyStudio.module.scss';
 import CustomSelect from './CustomSelect';
 import CustomDatePicker from '@/components/customDatePicker';
 import {
-    getTodayDateStr,
+    getLatestBacktestDateStr,
     getPastYearsDateStr,
     addYearsToStr,
     handleFromDateChangeConstrained,
@@ -83,7 +83,7 @@ export default function StudioToolbar({
         };
     }, []);
     // 3-Year past limit & 1-Year maximum range difference
-    const todayStr = getTodayDateStr();
+    const todayStr = getLatestBacktestDateStr(); // yesterday: today's candles are incomplete
     const threeYearsAgoStr = getPastYearsDateStr(3);
 
     // Dynamic min/max bounds for From date input

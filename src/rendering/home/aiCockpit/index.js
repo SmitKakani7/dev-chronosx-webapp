@@ -76,7 +76,7 @@ export default function AiCockpit({ isHero = false, showHeader = true }) {
   const activePriceChangeText = tvPrice.priceChangeText || priceChangeText;
 
   return (
-    <section ref={cockpitSectionRef} className={`${styles.cockpitSection} ${isHero ? styles.heroMode : ''}`} aria-label="XAUUSD AI Trading Intelligence Terminal">
+    <section ref={cockpitSectionRef} className={`${styles.cockpitSection} ${isHero ? styles.heroMode : ''}`} aria-label={t('homeSections.aiCockpit.ariaLabel', 'XAUUSD AI Trading Intelligence Terminal')}>
       {!isHero && <div className={styles.ambientBackdropGlow} aria-hidden="true" />}
 
       <div className={isHero ? styles.heroContainer : "container"}>
@@ -128,7 +128,7 @@ export default function AiCockpit({ isHero = false, showHeader = true }) {
                       <GoldIcon size={19} />
                     </span>
                     <span className={styles.dropdownSymbol}>XAU/USD</span>
-                    <span className={styles.assetPairSub}>Gold Spot</span>
+                    <span className={styles.assetPairSub}>{t('homeSections.aiCockpit.goldSpot', 'Gold Spot')}</span>
                   </div>
 
                 </div>

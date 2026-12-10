@@ -30,6 +30,17 @@ export const getTodayDateStr = () => {
     return formatDateStr(new Date());
 };
 
+/**
+ * Latest selectable backtest end date = YESTERDAY.
+ * Today's candles are still forming, so backtests end on the last complete day
+ * (e.g. on the 9th the max to-date is the 8th). Mirrors backend max_to_date().
+ */
+export const getLatestBacktestDateStr = () => {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return formatDateStr(d);
+};
+
 export const getPastYearsDateStr = (years = 3) => {
     const d = new Date();
     d.setFullYear(d.getFullYear() - years);
@@ -54,7 +65,7 @@ export const clampDateStr = (dateStr, minStr, maxStr) => {
  * Validates and adjusts the complementary date when FROM is changed
  */
 export const handleFromDateChangeConstrained = (newFrom, currentTo, maxYearsDiff = 1, maxPastYears = 3) => {
-    const today = getTodayDateStr();
+    const today = getLatestBacktestDateStr();
     const minPast = getPastYearsDateStr(maxPastYears);
 
     if (!newFrom) return { from: '', to: currentTo };
@@ -82,7 +93,7 @@ export const handleFromDateChangeConstrained = (newFrom, currentTo, maxYearsDiff
  * Validates and adjusts the complementary date when TO is changed
  */
 export const handleToDateChangeConstrained = (newTo, currentFrom, maxYearsDiff = 1, maxPastYears = 3) => {
-    const today = getTodayDateStr();
+    const today = getLatestBacktestDateStr();
     const minPast = getPastYearsDateStr(maxPastYears);
 
     if (!newTo) return { from: currentFrom, to: '' };

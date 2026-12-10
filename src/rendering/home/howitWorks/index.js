@@ -54,7 +54,7 @@ export default function HowitWorks() {
   const current = steps[activeStep];
 
   return (
-    <section className={styles.howitWorks} aria-label="How ChronosX Works">
+    <section className={styles.howitWorks} aria-label={t('homeSections.howItWorks.ariaLabel', 'How ChronosX Works')}>
       <div className="container">
         <div className={styles.row}>
 
@@ -118,7 +118,7 @@ export default function HowitWorks() {
                       <div className={styles.sim}>
                         <div className={styles.simHead}>
                           <span className={styles.numTag}>01</span>
-                          <span className={styles.simTitle}>{t('homeSections.howItWorks.createAccount', 'Create Free Account')}</span>
+                          <span className={styles.simTitle}>{t('homeSections.howItWorks.createFreeAccount', 'Create Free Account')}</span>
                           <span className={styles.statusGreen}>● {t('homeSections.howItWorks.active', 'ACTIVE')}</span>
                         </div>
                         <div className={styles.form}>
@@ -147,13 +147,13 @@ export default function HowitWorks() {
                       <div className={styles.sim}>
                         <div className={styles.simHead}>
                           <span className={styles.numTag}>02</span>
-                          <span className={styles.simTitle}>{t('homeSections.howItWorks.linkTopBrokers', 'Link Broker Account')}</span>
+                          <span className={styles.simTitle}>{t('homeSections.howItWorks.linkBrokerAccount', 'Link Broker Account')}</span>
                           <span className={styles.statusGreen}>● {t('homeSections.howItWorks.bridgeSynced', 'BRIDGE SYNCED')}</span>
                         </div>
                         <div className={styles.brokerRow}>
                           <div className={styles.brokerLogo}>TB</div>
                           <div>
-                            <h4>TOP BROKERS</h4>
+                            <h4>{t('homeSections.howItWorks.topBrokers', 'TOP BROKERS')}</h4>
                             <p>{t('homeSections.howItWorks.server', 'Server:-LiveBridge01')}</p>
                           </div>
                         </div>
@@ -182,8 +182,8 @@ export default function HowitWorks() {
                         </div>
                         <div className={styles.chart}>
                           <div className={styles.sessions}>
-                            <span>London</span>
-                            <span>New York</span>
+                            <span>{t('homeSections.howItWorks.london', 'London')}</span>
+                            <span>{t('homeSections.howItWorks.newYork', 'New York')}</span>
                           </div>
                           <div className={styles.sessionZone} />
                           <div className={styles.laser} />
@@ -197,8 +197,8 @@ export default function HowitWorks() {
                             ))}
                           </div>
                           <div className={styles.callouts}>
-                            <span className={styles.tp}>TP: $2,764.50 (+1.8%)</span>
-                            <span className={styles.sl}>SL: $2,741.00 (-0.8%)</span>
+                            <span className={styles.tp}>{t('homeSections.howItWorks.tpCallout', 'TP: $2,764.50 (+1.8%)')}</span>
+                            <span className={styles.sl}>{t('homeSections.howItWorks.slCallout', 'SL: $2,741.00 (-0.8%)')}</span>
                           </div>
                         </div>
                       </div>
@@ -209,7 +209,7 @@ export default function HowitWorks() {
                       <div className={styles.sim}>
                         <div className={styles.simHead}>
                           <span className={styles.numTag}>04</span>
-                          <span className={styles.simTitle}>{t('homeSections.howItWorks.tradeReplenish', 'Perpetual Credit Engine')}</span>
+                          <span className={styles.simTitle}>{t('homeSections.howItWorks.perpetualCreditEngine', 'Perpetual Credit Engine')}</span>
                           <span className={styles.statusGold}>● {t('homeSections.howItWorks.lifetimeLoop', 'LIFETIME LOOP')}</span>
                         </div>
                         <div className={styles.loop}>

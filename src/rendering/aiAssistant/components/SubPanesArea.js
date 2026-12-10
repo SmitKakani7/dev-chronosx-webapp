@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { EyeIcon, EyeOffIcon, GearIcon, TrashIcon } from '@/icons/chartControlIcons';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from '../aiAssistant.module.scss';
 
 export default function SubPanesArea({
@@ -16,6 +17,7 @@ export default function SubPanesArea({
     macdContainerRef,
     stochContainerRef
 }) {
+    const { t } = useLanguage();
     if (!hasSubPanes) return null;
 
     return (
@@ -30,7 +32,7 @@ export default function SubPanesArea({
                                 type="button"
                                 className={`${styles.indicatorActionBtn} ${!indicatorVisibility.rsi ? styles.dimmed : ''}`}
                                 onClick={() => toggleIndicatorVisibility('rsi')}
-                                title={indicatorVisibility.rsi ? "Hide" : "Show"}
+                                title={indicatorVisibility.rsi ? t('aiAssistant.subPanesArea.hide', 'Hide') : t('aiAssistant.subPanesArea.show', 'Show')}
                             >
                                 {indicatorVisibility.rsi ? <EyeIcon /> : <EyeOffIcon />}
                             </button>
@@ -38,7 +40,7 @@ export default function SubPanesArea({
                                 type="button"
                                 className={styles.indicatorActionBtn}
                                 onClick={() => openIndicatorSettings('rsi')}
-                                title="Settings"
+                                title={t('aiAssistant.subPanesArea.settings', 'Settings')}
                             >
                                 <GearIcon />
                             </button>
@@ -46,7 +48,7 @@ export default function SubPanesArea({
                                 type="button"
                                 className={`${styles.indicatorActionBtn} ${styles.trashBtn}`}
                                 onClick={() => removeIndicator('rsi')}
-                                title="Remove"
+                                title={t('aiAssistant.subPanesArea.remove', 'Remove')}
                             >
                                 <TrashIcon />
                             </button>
@@ -66,7 +68,7 @@ export default function SubPanesArea({
                                 type="button"
                                 className={`${styles.indicatorActionBtn} ${!indicatorVisibility.macd ? styles.dimmed : ''}`}
                                 onClick={() => toggleIndicatorVisibility('macd')}
-                                title={indicatorVisibility.macd ? "Hide" : "Show"}
+                                title={indicatorVisibility.macd ? t('aiAssistant.subPanesArea.hide', 'Hide') : t('aiAssistant.subPanesArea.show', 'Show')}
                             >
                                 {indicatorVisibility.macd ? <EyeIcon /> : <EyeOffIcon />}
                             </button>
@@ -74,7 +76,7 @@ export default function SubPanesArea({
                                 type="button"
                                 className={styles.indicatorActionBtn}
                                 onClick={() => openIndicatorSettings('macd')}
-                                title="Settings"
+                                title={t('aiAssistant.subPanesArea.settings', 'Settings')}
                             >
                                 <GearIcon />
                             </button>
@@ -82,7 +84,7 @@ export default function SubPanesArea({
                                 type="button"
                                 className={`${styles.indicatorActionBtn} ${styles.trashBtn}`}
                                 onClick={() => removeIndicator('macd')}
-                                title="Remove"
+                                title={t('aiAssistant.subPanesArea.remove', 'Remove')}
                             >
                                 <TrashIcon />
                             </button>
@@ -102,7 +104,7 @@ export default function SubPanesArea({
                                 type="button"
                                 className={`${styles.indicatorActionBtn} ${!indicatorVisibility.stochastic ? styles.dimmed : ''}`}
                                 onClick={() => toggleIndicatorVisibility('stochastic')}
-                                title={indicatorVisibility.stochastic ? "Hide" : "Show"}
+                                title={indicatorVisibility.stochastic ? t('aiAssistant.subPanesArea.hide', 'Hide') : t('aiAssistant.subPanesArea.show', 'Show')}
                             >
                                 {indicatorVisibility.stochastic ? <EyeIcon /> : <EyeOffIcon />}
                             </button>
@@ -110,7 +112,7 @@ export default function SubPanesArea({
                                 type="button"
                                 className={styles.indicatorActionBtn}
                                 onClick={() => openIndicatorSettings('stochastic')}
-                                title="Settings"
+                                title={t('aiAssistant.subPanesArea.settings', 'Settings')}
                             >
                                 <GearIcon />
                             </button>
@@ -118,7 +120,7 @@ export default function SubPanesArea({
                                 type="button"
                                 className={`${styles.indicatorActionBtn} ${styles.trashBtn}`}
                                 onClick={() => removeIndicator('stochastic')}
-                                title="Remove"
+                                title={t('aiAssistant.subPanesArea.remove', 'Remove')}
                             >
                                 <TrashIcon />
                             </button>

@@ -1,3 +1,4 @@
+import { tr } from '@/lib/i18n';
 /**
  * Vision Analysis Section Renderers for AI Assistant PDF Exports
  * Provides structured, institutional-grade cards for all 10 chart vision sections:
@@ -22,7 +23,7 @@ export function renderVisionSectionCard(title, sectionKey, sectionData, parseInl
     } else if (typeof sectionData === 'object') {
         switch (sectionKey) {
             case 'overall_trend': {
-                const trendType = sectionData.trend_type || 'Ranging';
+                const trendType = sectionData.trend_type || tr('aiAssistant.pdfVisionSectionRenderers.ranging', 'Ranging');
                 const trendStrength = sectionData.trend_strength || '';
                 const desc = sectionData.description || '';
                 const obs = sectionData.key_observation || '';
@@ -36,10 +37,10 @@ export function renderVisionSectionCard(title, sectionKey, sectionData, parseInl
                 bodyHtml = `
                     <div style="display: flex; gap: 5px; align-items: center; margin-bottom: 5px; flex-wrap: wrap;">
                         <span style="background: ${badgeBg}; color: ${badgeColor}; border: 1px solid ${badgeBorder}; font-size: 8px; font-weight: 800; padding: 2px 6px; border-radius: 3px; text-transform: uppercase;">${parseInline(trendType)}</span>
-                        ${trendStrength ? `<span style="background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 3px;">Strength: ${parseInline(trendStrength)}</span>` : ''}
+                        ${trendStrength ? `<span style="background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 3px;">${tr('aiAssistant.pdfVisionSectionRenderers.strength', 'Strength: {{v}}', { v: parseInline(trendStrength) })}</span>` : ''}
                     </div>
                     ${desc ? `<div style="font-size: 8.5px; line-height: 1.4; color: #334155; margin-bottom: 4px;">${parseInline(desc)}</div>` : ''}
-                    ${obs ? `<div style="font-size: 8px; line-height: 1.35; color: #0369A1; background: #F0F9FF; border-left: 2.5px solid #0284C7; padding: 3px 6px;"><strong>Observation:</strong> ${parseInline(obs)}</div>` : ''}
+                    ${obs ? `<div style="font-size: 8px; line-height: 1.35; color: #0369A1; background: #F0F9FF; border-left: 2.5px solid #0284C7; padding: 3px 6px;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.observation', 'Observation:')}</strong> ${parseInline(obs)}</div>` : ''}
                 `;
                 break;
             }
@@ -55,16 +56,16 @@ export function renderVisionSectionCard(title, sectionKey, sectionData, parseInl
                 bodyHtml = `
                     ${state ? `
                         <div style="margin-bottom: 5px;">
-                            <span style="background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; font-size: 8px; font-weight: 800; padding: 2px 6px; border-radius: 3px; text-transform: uppercase;">Structure: ${parseInline(state)}</span>
+                            <span style="background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; font-size: 8px; font-weight: 800; padding: 2px 6px; border-radius: 3px; text-transform: uppercase;">${tr('aiAssistant.pdfVisionSectionRenderers.structure', 'Structure: {{v}}', { v: parseInline(state) })}</span>
                         </div>
                     ` : ''}
                     ${(swingHigh || swingLow) ? `
                         <div style="display: flex; gap: 5px; margin-bottom: 5px;">
-                            ${swingHigh ? `<div style="flex: 1; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 3px; padding: 3px 5px; font-size: 8px;"><span style="color: #991B1B; font-weight: 700;">Swing High:</span> <strong style="color: #DC2626;">${parseInline(String(swingHigh))}</strong></div>` : ''}
-                            ${swingLow ? `<div style="flex: 1; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 3px; padding: 3px 5px; font-size: 8px;"><span style="color: #065F46; font-weight: 700;">Swing Low:</span> <strong style="color: #059669;">${parseInline(String(swingLow))}</strong></div>` : ''}
+                            ${swingHigh ? `<div style="flex: 1; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 3px; padding: 3px 5px; font-size: 8px;"><span style="color: #991B1B; font-weight: 700;">${tr('aiAssistant.pdfVisionSectionRenderers.swingHigh', 'Swing High:')}</span> <strong style="color: #DC2626;">${parseInline(String(swingHigh))}</strong></div>` : ''}
+                            ${swingLow ? `<div style="flex: 1; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 3px; padding: 3px 5px; font-size: 8px;"><span style="color: #065F46; font-weight: 700;">${tr('aiAssistant.pdfVisionSectionRenderers.swingLow', 'Swing Low:')}</span> <strong style="color: #059669;">${parseInline(String(swingLow))}</strong></div>` : ''}
                         </div>
                     ` : ''}
-                    ${pattern ? `<div style="font-size: 8px; color: #047857; margin-bottom: 3px;"><strong>Pattern:</strong> ${parseInline(pattern)}</div>` : ''}
+                    ${pattern ? `<div style="font-size: 8px; color: #047857; margin-bottom: 3px;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.pattern', 'Pattern:')}</strong> ${parseInline(pattern)}</div>` : ''}
                     ${desc ? `<div style="font-size: 8.5px; line-height: 1.4; color: #334155;">${parseInline(desc)}</div>` : ''}
                 `;
                 break;
@@ -78,34 +79,34 @@ export function renderVisionSectionCard(title, sectionKey, sectionData, parseInl
                     bodyHtml = `
                         <div style="display: flex; flex-direction: column; gap: 5px;">
                             ${supports.map((sup) => {
-                                const label = sup.level_description || sup.price || sup.level || 'Support';
+                                const label = sup.level_description || sup.price || sup.level || tr('aiAssistant.pdfVisionSectionRenderers.support', 'Support');
                                 const beh = sup.behavior_type || '';
                                 const hist = sup.interaction_history || '';
                                 const obs = sup.observations || '';
                                 return `
                                     <div style="background: #ECFDF5; border: 1px solid #A7F3D0; border-left: 2.5px solid #10B981; border-radius: 4px; padding: 4px 6px;">
                                         <div style="display: flex; gap: 4px; align-items: center; margin-bottom: 2px;">
-                                            <span style="background: #10B981; color: #FFFFFF; font-size: 7.5px; font-weight: 800; padding: 1px 4px; border-radius: 2px;">SUPPORT: ${parseInline(String(label))}</span>
+                                            <span style="background: #10B981; color: #FFFFFF; font-size: 7.5px; font-weight: 800; padding: 1px 4px; border-radius: 2px;">${tr('aiAssistant.pdfVisionSectionRenderers.support', 'SUPPORT: {{v}}', { v: parseInline(String(label)) })}</span>
                                             ${beh ? `<span style="background: rgba(16, 185, 129, 0.2); color: #047857; font-size: 7px; font-weight: 700; padding: 1px 3px; border-radius: 2px;">${parseInline(beh)}</span>` : ''}
                                         </div>
-                                        ${hist ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Interaction:</strong> ${parseInline(hist)}</div>` : ''}
-                                        ${obs ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Observation:</strong> ${parseInline(obs)}</div>` : ''}
+                                        ${hist ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.interaction', 'Interaction:')}</strong> ${parseInline(hist)}</div>` : ''}
+                                        ${obs ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.observation', 'Observation:')}</strong> ${parseInline(obs)}</div>` : ''}
                                     </div>
                                 `;
                             }).join('')}
                             ${resistances.map((res) => {
-                                const label = res.level_description || res.price || res.level || 'Resistance';
+                                const label = res.level_description || res.price || res.level || tr('aiAssistant.pdfVisionSectionRenderers.resistance', 'Resistance');
                                 const beh = res.behavior_type || '';
                                 const hist = res.interaction_history || '';
                                 const obs = res.observations || '';
                                 return `
                                     <div style="background: #FEF2F2; border: 1px solid #FECACA; border-left: 2.5px solid #EF4444; border-radius: 4px; padding: 4px 6px;">
                                         <div style="display: flex; gap: 4px; align-items: center; margin-bottom: 2px;">
-                                            <span style="background: #EF4444; color: #FFFFFF; font-size: 7.5px; font-weight: 800; padding: 1px 4px; border-radius: 2px;">RESISTANCE: ${parseInline(String(label))}</span>
+                                            <span style="background: #EF4444; color: #FFFFFF; font-size: 7.5px; font-weight: 800; padding: 1px 4px; border-radius: 2px;">${tr('aiAssistant.pdfVisionSectionRenderers.resistance', 'RESISTANCE: {{v}}', { v: parseInline(String(label)) })}</span>
                                             ${beh ? `<span style="background: rgba(239, 68, 68, 0.2); color: #991B1B; font-size: 7px; font-weight: 700; padding: 1px 3px; border-radius: 2px;">${parseInline(beh)}</span>` : ''}
                                         </div>
-                                        ${hist ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Interaction:</strong> ${parseInline(hist)}</div>` : ''}
-                                        ${obs ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Observation:</strong> ${parseInline(obs)}</div>` : ''}
+                                        ${hist ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.interaction', 'Interaction:')}</strong> ${parseInline(hist)}</div>` : ''}
+                                        ${obs ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.observation', 'Observation:')}</strong> ${parseInline(obs)}</div>` : ''}
                                     </div>
                                 `;
                             }).join('')}
@@ -127,30 +128,30 @@ export function renderVisionSectionCard(title, sectionKey, sectionData, parseInl
                         <div style="display: flex; flex-direction: column; gap: 5px;">
                             ${demands.map((dz) => `
                                 <div style="background: #ECFDF5; border: 1px solid #A7F3D0; border-left: 2.5px solid #10B981; border-radius: 4px; padding: 4px 6px;">
-                                    <div style="font-size: 8px; font-weight: 700; color: #047857;">Demand Zone: ${parseInline(dz.zone_location || dz.price_range || 'Active')}</div>
-                                    ${dz.acceptance_evidence ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Evidence:</strong> ${parseInline(dz.acceptance_evidence)}</div>` : ''}
+                                    <div style="font-size: 8px; font-weight: 700; color: #047857;">${tr('aiAssistant.pdfVisionSectionRenderers.demandZone', 'Demand Zone: {{v}}', { v: parseInline(dz.zone_location || dz.price_range || tr('aiAssistant.pdfVisionSectionRenderers.active', 'Active')) })}</div>
+                                    ${dz.acceptance_evidence ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.evidence', 'Evidence:')}</strong> ${parseInline(dz.acceptance_evidence)}</div>` : ''}
                                     <div style="display: flex; gap: 4px; margin-top: 2px;">
-                                        <span style="font-size: 7px; background: rgba(16, 185, 129, 0.2); color: #047857; padding: 1px 4px; border-radius: 2px; font-weight: 600;">Status: ${parseInline(dz.current_status || 'Active')}</span>
+                                        <span style="font-size: 7px; background: rgba(16, 185, 129, 0.2); color: #047857; padding: 1px 4px; border-radius: 2px; font-weight: 600;">${tr('aiAssistant.pdfVisionSectionRenderers.status', 'Status: {{v}}', { v: parseInline(dz.current_status || tr('aiAssistant.pdfVisionSectionRenderers.active', 'Active')) })}</span>
                                         ${dz.interaction_count ? `<span style="font-size: 7px; background: #F1F5F9; color: #475569; padding: 1px 4px; border-radius: 2px;">${parseInline(String(dz.interaction_count))} Tests</span>` : ''}
                                     </div>
                                 </div>
                             `).join('')}
                             ${supplies.map((sz) => `
                                 <div style="background: #FEF2F2; border: 1px solid #FECACA; border-left: 2.5px solid #EF4444; border-radius: 4px; padding: 4px 6px;">
-                                    <div style="font-size: 8px; font-weight: 700; color: #991B1B;">Supply Zone: ${parseInline(sz.zone_location || sz.price_range || 'Active')}</div>
-                                    ${sz.rejection_evidence ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Evidence:</strong> ${parseInline(sz.rejection_evidence)}</div>` : ''}
+                                    <div style="font-size: 8px; font-weight: 700; color: #991B1B;">${tr('aiAssistant.pdfVisionSectionRenderers.supplyZone', 'Supply Zone: {{v}}', { v: parseInline(sz.zone_location || sz.price_range || tr('aiAssistant.pdfVisionSectionRenderers.active', 'Active')) })}</div>
+                                    ${sz.rejection_evidence ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.evidence', 'Evidence:')}</strong> ${parseInline(sz.rejection_evidence)}</div>` : ''}
                                     <div style="display: flex; gap: 4px; margin-top: 2px;">
-                                        <span style="font-size: 7px; background: rgba(239, 68, 68, 0.2); color: #991B1B; padding: 1px 4px; border-radius: 2px; font-weight: 600;">Status: ${parseInline(sz.current_status || 'Active')}</span>
+                                        <span style="font-size: 7px; background: rgba(239, 68, 68, 0.2); color: #991B1B; padding: 1px 4px; border-radius: 2px; font-weight: 600;">${tr('aiAssistant.pdfVisionSectionRenderers.status', 'Status: {{v}}', { v: parseInline(sz.current_status || tr('aiAssistant.pdfVisionSectionRenderers.active', 'Active')) })}</span>
                                         ${sz.interaction_count ? `<span style="font-size: 7px; background: #F1F5F9; color: #475569; padding: 1px 4px; border-radius: 2px;">${parseInline(String(sz.interaction_count))} Tests</span>` : ''}
                                     </div>
                                 </div>
                             `).join('')}
                             ${fvgs.map((fvg) => `
                                 <div style="background: #F0FDF4; border: 1px dashed #10B981; border-radius: 3px; padding: 3px 5px;">
-                                    <div style="font-size: 7.5px; font-weight: 700; color: #065F46;">FVG: ${parseInline(fvg.location || 'Imbalance')}</div>
+                                    <div style="font-size: 7.5px; font-weight: 700; color: #065F46;">${tr('aiAssistant.pdfVisionSectionRenderers.fvg', 'FVG: {{v}}', { v: parseInline(fvg.location || tr('aiAssistant.pdfVisionSectionRenderers.imbalance', 'Imbalance')) })}</div>
                                     <div style="display: flex; gap: 4px; margin-top: 2px;">
                                         ${fvg.gap_direction ? `<span style="font-size: 7px; background: #DBEAFE; color: #1D4ED8; padding: 1px 3px; border-radius: 2px;">${parseInline(fvg.gap_direction)}</span>` : ''}
-                                        ${fvg.probable_fill_direction ? `<span style="font-size: 7px; background: #F1F5F9; color: #475569; padding: 1px 3px; border-radius: 2px;">Fill: ${parseInline(fvg.probable_fill_direction)}</span>` : ''}
+                                        ${fvg.probable_fill_direction ? `<span style="font-size: 7px; background: #F1F5F9; color: #475569; padding: 1px 3px; border-radius: 2px;">${tr('aiAssistant.pdfVisionSectionRenderers.fill', 'Fill: {{v}}', { v: parseInline(fvg.probable_fill_direction) })}</span>` : ''}
                                     </div>
                                 </div>
                             `).join('')}
@@ -172,24 +173,24 @@ export function renderVisionSectionCard(title, sectionKey, sectionData, parseInl
                         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                             ${entry.level_range ? `
                                 <div style="flex: 1 1 0; min-width: 120px; background: #ECFDF5; border: 1px solid #A7F3D0; border-left: 2.5px solid #10B981; border-radius: 4px; padding: 4px 6px;">
-                                    <div style="font-size: 8px; font-weight: 800; color: #047857;">ENTRY ZONE</div>
+                                    <div style="font-size: 8px; font-weight: 800; color: #047857;">${tr('aiAssistant.pdfVisionSectionRenderers.entryZoneUpper', 'ENTRY ZONE')}</div>
                                     <div style="font-size: 10px; font-weight: 800; color: #065F46; margin: 2px 0;">${parseInline(entry.level_range)}</div>
-                                    ${entry.trigger_condition ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Trigger:</strong> ${parseInline(entry.trigger_condition)}</div>` : ''}
-                                    ${entry.confluence_factors ? `<div style="font-size: 7px; color: #64748B; margin-top: 1px;"><strong>Confluence:</strong> ${parseInline(entry.confluence_factors)}</div>` : ''}
+                                    ${entry.trigger_condition ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.trigger', 'Trigger:')}</strong> ${parseInline(entry.trigger_condition)}</div>` : ''}
+                                    ${entry.confluence_factors ? `<div style="font-size: 7px; color: #64748B; margin-top: 1px;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.confluence', 'Confluence:')}</strong> ${parseInline(entry.confluence_factors)}</div>` : ''}
                                 </div>
                             ` : ''}
                             ${stopLoss.level ? `
                                 <div style="flex: 1 1 0; min-width: 120px; background: #FEF2F2; border: 1px solid #FECACA; border-left: 2.5px solid #EF4444; border-radius: 4px; padding: 4px 6px;">
-                                    <div style="font-size: 8px; font-weight: 800; color: #DC2626;">STOP LOSS</div>
+                                    <div style="font-size: 8px; font-weight: 800; color: #DC2626;">${tr('aiAssistant.pdfVisionSectionRenderers.stopLossUpper', 'STOP LOSS')}</div>
                                     <div style="font-size: 10px; font-weight: 800; color: #991B1B; margin: 2px 0;">${parseInline(stopLoss.level)}</div>
-                                    ${stopLoss.invalidation_reason ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Invalidation:</strong> ${parseInline(stopLoss.invalidation_reason)}</div>` : ''}
+                                    ${stopLoss.invalidation_reason ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.invalidation', 'Invalidation:')}</strong> ${parseInline(stopLoss.invalidation_reason)}</div>` : ''}
                                 </div>
                             ` : ''}
                             ${target.level_range ? `
                                 <div style="flex: 1 1 0; min-width: 120px; background: #F0FDF4; border: 1px solid #86EFAC; border-left: 2.5px solid #16A34A; border-radius: 4px; padding: 4px 6px;">
-                                    <div style="font-size: 8px; font-weight: 800; color: #16A34A;">TARGET ZONE</div>
+                                    <div style="font-size: 8px; font-weight: 800; color: #16A34A;">${tr('aiAssistant.pdfVisionSectionRenderers.targetZoneUpper', 'TARGET ZONE')}</div>
                                     <div style="font-size: 10px; font-weight: 800; color: #14532D; margin: 2px 0;">${parseInline(target.level_range)}</div>
-                                    ${target.target_type ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Type:</strong> ${parseInline(target.target_type)}</div>` : ''}
+                                    ${target.target_type ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.type', 'Type:')}</strong> ${parseInline(target.target_type)}</div>` : ''}
                                 </div>
                             ` : ''}
                         </div>
@@ -208,7 +209,7 @@ export function renderVisionSectionCard(title, sectionKey, sectionData, parseInl
 
                 bodyHtml = `
                     <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 4px;">
-                        ${vState ? `<span style="background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; font-size: 7.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px;">Volatility: ${parseInline(vState)}</span>` : ''}
+                        ${vState ? `<span style="background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; font-size: 7.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px;">${tr('aiAssistant.pdfVisionSectionRenderers.volatility', 'Volatility: {{v}}', { v: parseInline(vState) })}</span>` : ''}
                         ${phase ? `<span style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; font-size: 7.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px;">${parseInline(phase)}</span>` : ''}
                         ${character ? `<span style="background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; font-size: 7.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px;">${parseInline(character)}</span>` : ''}
                     </div>
@@ -226,9 +227,9 @@ export function renderVisionSectionCard(title, sectionKey, sectionData, parseInl
                 bodyHtml = `
                     ${(op || mid || late) ? `
                         <div style="display: flex; flex-direction: column; gap: 3px; margin-bottom: 4px;">
-                            ${op ? `<div style="font-size: 8px; background: #FFFFFF; border: 1px solid #E2E8F0; padding: 2px 5px; border-radius: 3px;"><strong style="color: #64748B;">Opening Phase:</strong> <span style="color: #0F172A; font-weight: 600;">${parseInline(op)}</span></div>` : ''}
-                            ${mid ? `<div style="font-size: 8px; background: #FFFFFF; border: 1px solid #E2E8F0; padding: 2px 5px; border-radius: 3px;"><strong style="color: #64748B;">Mid Session:</strong> <span style="color: #0F172A; font-weight: 600;">${parseInline(mid)}</span></div>` : ''}
-                            ${late ? `<div style="font-size: 8px; background: #FFFFFF; border: 1px solid #E2E8F0; padding: 2px 5px; border-radius: 3px;"><strong style="color: #64748B;">Late Session:</strong> <span style="color: #0F172A; font-weight: 600;">${parseInline(late)}</span></div>` : ''}
+                            ${op ? `<div style="font-size: 8px; background: #FFFFFF; border: 1px solid #E2E8F0; padding: 2px 5px; border-radius: 3px;"><strong style="color: #64748B;">${tr('aiAssistant.pdfVisionSectionRenderers.openingPhase', 'Opening Phase:')}</strong> <span style="color: #0F172A; font-weight: 600;">${parseInline(op)}</span></div>` : ''}
+                            ${mid ? `<div style="font-size: 8px; background: #FFFFFF; border: 1px solid #E2E8F0; padding: 2px 5px; border-radius: 3px;"><strong style="color: #64748B;">${tr('aiAssistant.pdfVisionSectionRenderers.midSession', 'Mid Session:')}</strong> <span style="color: #0F172A; font-weight: 600;">${parseInline(mid)}</span></div>` : ''}
+                            ${late ? `<div style="font-size: 8px; background: #FFFFFF; border: 1px solid #E2E8F0; padding: 2px 5px; border-radius: 3px;"><strong style="color: #64748B;">${tr('aiAssistant.pdfVisionSectionRenderers.lateSession', 'Late Session:')}</strong> <span style="color: #0F172A; font-weight: 600;">${parseInline(late)}</span></div>` : ''}
                         </div>
                     ` : ''}
                     ${desc ? `<div style="font-size: 8.5px; line-height: 1.4; color: #334155;">${parseInline(desc)}</div>` : ''}
@@ -248,8 +249,8 @@ export function renderVisionSectionCard(title, sectionKey, sectionData, parseInl
 
                 bodyHtml = `
                     <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 4px;">
-                        ${sent ? `<span style="background: ${sBg}; color: ${sColor}; border: 1px solid #CBD5E1; font-size: 7.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px; text-transform: uppercase;">Sentiment: ${parseInline(sent)}</span>` : ''}
-                        ${part ? `<span style="background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; font-size: 7.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px;">Participation: ${parseInline(part)}</span>` : ''}
+                        ${sent ? `<span style="background: ${sBg}; color: ${sColor}; border: 1px solid #CBD5E1; font-size: 7.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px; text-transform: uppercase;">${tr('aiAssistant.pdfVisionSectionRenderers.sentiment', 'Sentiment: {{v}}', { v: parseInline(sent) })}</span>` : ''}
+                        ${part ? `<span style="background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; font-size: 7.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px;">${tr('aiAssistant.pdfVisionSectionRenderers.participation', 'Participation: {{v}}', { v: parseInline(part) })}</span>` : ''}
                     </div>
                     ${desc ? `<div style="font-size: 8.5px; line-height: 1.4; color: #334155;">${parseInline(desc)}</div>` : ''}
                 `;
@@ -277,8 +278,8 @@ export function renderVisionSectionCard(title, sectionKey, sectionData, parseInl
                                             <span style="font-size: 8px; font-weight: 700; color: #0284C7;">${parseInline(obs)}</span>
                                             ${loc ? `<span style="font-size: 7px; background: #F1F5F9; color: #64748B; padding: 1px 3px; border-radius: 2px;">${parseInline(loc)}</span>` : ''}
                                         </div>
-                                        ${part ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Participation:</strong> ${parseInline(part)}</div>` : ''}
-                                        ${sig ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Significance:</strong> ${parseInline(sig)}</div>` : ''}
+                                        ${part ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.participation', 'Participation:')}</strong> ${parseInline(part)}</div>` : ''}
+                                        ${sig ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.significance', 'Significance:')}</strong> ${parseInline(sig)}</div>` : ''}
                                     </div>
                                 `;
                             }).join('')}
@@ -307,8 +308,8 @@ export function renderVisionSectionCard(title, sectionKey, sectionData, parseInl
                                 return `
                                     <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-left: 2.5px solid #D97706; border-radius: 3px; padding: 3px 6px;">
                                         <div style="font-size: 8px; font-weight: 800; color: #B45309; margin-bottom: 1px;">${parseInline(desc)}</div>
-                                        ${comp ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Composition:</strong> ${parseInline(comp)}</div>` : ''}
-                                        ${zones ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>Zones:</strong> ${parseInline(zones)}</div>` : ''}
+                                        ${comp ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.composition', 'Composition:')}</strong> ${parseInline(comp)}</div>` : ''}
+                                        ${zones ? `<div style="font-size: 7.5px; color: #334155; line-height: 1.3;"><strong>${tr('aiAssistant.pdfVisionSectionRenderers.zones', 'Zones:')}</strong> ${parseInline(zones)}</div>` : ''}
                                     </div>
                                 `;
                             }).join('')}

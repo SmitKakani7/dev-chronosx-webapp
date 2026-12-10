@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from '../customBotBuilder.module.scss';
 
 const CheckIcon = () => (
@@ -76,6 +77,15 @@ const BOTS_DATA = [
 ];
 
 export default function MarketplaceSection({ refProp }) {
+  const { t } = useLanguage();
+  const categoryLabels = {
+    "All Bots": t('customBotBuilder.marketplaceSection.catAllBots', 'All Bots'),
+    "Scalping": t('customBotBuilder.marketplaceSection.catScalping', 'Scalping'),
+    "Trend Following": t('customBotBuilder.marketplaceSection.catTrendFollowing', 'Trend Following'),
+    "Breakout": t('customBotBuilder.marketplaceSection.catBreakout', 'Breakout'),
+    "Momentum": t('customBotBuilder.marketplaceSection.catMomentum', 'Momentum'),
+    "Reversal": t('customBotBuilder.marketplaceSection.catReversal', 'Reversal'),
+  };
   const [activeCategory, setActiveCategory] = useState("All Bots");
   const [selectedBotMsg, setSelectedBotMsg] = useState("");
 
@@ -84,7 +94,7 @@ export default function MarketplaceSection({ refProp }) {
   );
 
   const handleUseBot = (botName) => {
-    setSelectedBotMsg(`Loaded configuration for "${botName}". Ready to backtest or edit!`);
+    setSelectedBotMsg(t('customBotBuilder.marketplaceSection.loadedConfig', 'Loaded configuration for "{{name}}". Ready to backtest or edit!', { name: botName }));
     setTimeout(() => setSelectedBotMsg(""), 4000);
   };
 
@@ -92,10 +102,10 @@ export default function MarketplaceSection({ refProp }) {
     <section ref={refProp} className={styles.marketplaceSection}>
       <div className="container">
         <SectionHeader
-          badge="BOT MARKETPLACE"
-          title1="Discover. Explore."
-          title2="Choose Your Bot."
-          description="Browse a collection of ready-to-use trading bots built for different strategies, markets, and trading styles."
+          badge={t('customBotBuilder.marketplaceSection.botMarketplace', 'BOT MARKETPLACE')}
+          title1={t('customBotBuilder.marketplaceSection.discoverExplore', 'Discover. Explore.')}
+          title2={t('customBotBuilder.marketplaceSection.chooseYourBot', 'Choose Your Bot.')}
+          description={t('customBotBuilder.marketplaceSection.browseACollectionOf', 'Browse a collection of ready-to-use trading bots built for different strategies, markets, and trading styles.')}
         />
 
         <div className={styles.marketplaceWrapper}>
@@ -103,19 +113,19 @@ export default function MarketplaceSection({ refProp }) {
           <div className={styles.marketplaceFeaturesRow}>
             <div className={styles.marketplaceCheckItem}>
               <div className={styles.checkIcon}><CheckIcon /></div>
-              <span className={styles.checkText}>Browse Bots Across Supported Markets</span>
+              <span className={styles.checkText}>{t('customBotBuilder.marketplaceSection.browseBotsAcrossSupported', 'Browse Bots Across Supported Markets')}</span>
             </div>
             <div className={styles.marketplaceCheckItem}>
               <div className={styles.checkIcon}><CheckIcon /></div>
-              <span className={styles.checkText}>View Strategy & Risk Settings</span>
+              <span className={styles.checkText}>{t('customBotBuilder.marketplaceSection.viewStrategyRiskSettings', 'View Strategy & Risk Settings')}</span>
             </div>
             <div className={styles.marketplaceCheckItem}>
               <div className={styles.checkIcon}><CheckIcon /></div>
-              <span className={styles.checkText}>Check Historical Performance & Backtesting</span>
+              <span className={styles.checkText}>{t('customBotBuilder.marketplaceSection.checkHistoricalPerformanceBacktesting', 'Check Historical Performance & Backtesting')}</span>
             </div>
             <div className={styles.marketplaceCheckItem}>
               <div className={styles.checkIcon}><CheckIcon /></div>
-              <span className={styles.checkText}>Use as-is or Customize</span>
+              <span className={styles.checkText}>{t('customBotBuilder.marketplaceSection.useAsIsOr', 'Use as-is or Customize')}</span>
             </div>
           </div>
 
@@ -127,7 +137,7 @@ export default function MarketplaceSection({ refProp }) {
                 className={`${styles.filterTab} ${activeCategory === cat ? styles.activeTab : ''}`}
                 onClick={() => setActiveCategory(cat)}
               >
-                {cat}
+                {categoryLabels[cat] || cat}
               </button>
             ))}
           </div>
@@ -169,28 +179,28 @@ export default function MarketplaceSection({ refProp }) {
               >
                 <div className={styles.botCardHeader}>
                   <span className={styles.botName}>{bot.name}</span>
-                  <span className={styles.strategyBadge}>{bot.category}</span>
+                  <span className={styles.strategyBadge}>{categoryLabels[bot.category] || bot.category}</span>
                 </div>
 
                 <div className={styles.botMetaList}>
                   <div className={styles.metaItem}>
-                    <span className={styles.metaLabel}>Pair:</span>
+                    <span className={styles.metaLabel}>{t('customBotBuilder.marketplaceSection.pair', 'Pair:')}</span>
                     <span className={styles.metaVal}>{bot.pair}</span>
                   </div>
                   <div className={styles.metaItem}>
-                    <span className={styles.metaLabel}>Timeframe:</span>
+                    <span className={styles.metaLabel}>{t('customBotBuilder.marketplaceSection.timeframe', 'Timeframe:')}</span>
                     <span className={styles.metaVal}>{bot.timeframe}</span>
                   </div>
                   <div className={styles.metaItem}>
-                    <span className={styles.metaLabel}>Return:</span>
+                    <span className={styles.metaLabel}>{t('customBotBuilder.marketplaceSection.return', 'Return:')}</span>
                     <span className={`${styles.metaVal} ${styles.positiveReturn}`}>{bot.return}</span>
                   </div>
                   <div className={styles.metaItem}>
-                    <span className={styles.metaLabel}>Win Rate:</span>
+                    <span className={styles.metaLabel}>{t('customBotBuilder.marketplaceSection.winRate', 'Win Rate:')}</span>
                     <span className={styles.metaVal}>{bot.winRate}</span>
                   </div>
                   <div className={styles.metaItem}>
-                    <span className={styles.metaLabel}>Created by:</span>
+                    <span className={styles.metaLabel}>{t('customBotBuilder.marketplaceSection.createdBy', 'Created by:')}</span>
                     <span className={styles.metaVal}>{bot.author}</span>
                   </div>
                 </div>
@@ -199,7 +209,7 @@ export default function MarketplaceSection({ refProp }) {
                   className={styles.useBotBtn}
                   onClick={() => handleUseBot(bot.name)}
                 >
-                  USE BOT
+                  {t('customBotBuilder.marketplaceSection.useBot', 'USE BOT')}
                 </button>
               </motion.div>
             ))}
@@ -207,10 +217,10 @@ export default function MarketplaceSection({ refProp }) {
 
           <div className={styles.marketplaceFooter}>
             <button className={styles.heroPrimaryBtn}>
-              EXPLORE MARKETPLACE →
+              {t('customBotBuilder.marketplaceSection.exploreMarketplace', 'EXPLORE MARKETPLACE →')}
             </button>
             <p className={styles.disclaimerText}>
-              * Example performance figures are illustrative. Historical backtests do not guarantee future live returns.
+              {t('customBotBuilder.marketplaceSection.examplePerformanceFiguresAre', '* Example performance figures are illustrative. Historical backtests do not guarantee future live returns.')}
             </p>
           </div>
         </div>

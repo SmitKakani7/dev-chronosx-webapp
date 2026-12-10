@@ -3,6 +3,7 @@
 import React from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import styles from './tradeExecutionLevelsCard.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function TradeExecutionLevelsCard({
     market,
@@ -12,6 +13,7 @@ export default function TradeExecutionLevelsCard({
     calculationResult,
     symbol = 'XAU/USD'
 }) {
+    const { t } = useLanguage();
     // Resolve dynamic price levels
     const entryPrice = Number(inputs?.entry_price || market?.live_price || calculationResult?.entry_price || 0);
     const livePrice = Number(market?.live_price || entryPrice);
@@ -20,7 +22,7 @@ export default function TradeExecutionLevelsCard({
     const direction = (inputs?.direction || calculationResult?.direction || 'BUY').toUpperCase();
 
     const deviation = Number(market?.entry_deviation_pips ?? 0);
-    const entryStatus = market?.entry_status || 'VALID';
+    const entryStatus = market?.entry_status || t('riskManagement.tradeExecutionLevelsCard.valid', 'VALID');
     const potentialProfit = Number(position?.potential_profit ?? calculationResult?.potential_profit ?? 0).toFixed(2);
     const monetaryRisk = Number(position?.risk_amount ?? calculationResult?.actual_risk_amount ?? 0).toFixed(2);
     const suggestedLots = volatility?.suggested_lots_with_suggested_sl ?? '0.04';
@@ -62,10 +64,10 @@ export default function TradeExecutionLevelsCard({
                         <line x1="12" y1="20" x2="12" y2="4" />
                         <line x1="6" y1="20" x2="6" y2="14" />
                     </svg>
-                    Execution Levels &amp; Price Targets
+                    {t('riskManagement.tradeExecutionLevelsCard.title', 'Execution Levels & Price Targets')}
                 </h3>
                 <span className={`${commonStyles.headerBadge} ${commonStyles.badgeGood}`}>
-                    LIVE MARKET SYNC
+                    {t('riskManagement.tradeExecutionLevelsCard.liveMarketSync', 'LIVE MARKET SYNC')}
                 </span>
             </div>
 
@@ -88,7 +90,7 @@ export default function TradeExecutionLevelsCard({
                         <line x1="100" y1={yTp} x2="380" y2={yTp} stroke="#18C98B" strokeWidth="2.5" strokeDasharray="5 3" />
                         <circle cx="100" cy={yTp} r="4" fill="#18C98B" />
                         <text x="390" y={yTp + 4} fill="#18C98B" fontSize="12" fontWeight="700">
-                            TP: {formatPrice(tpPrice)} (+${potentialProfit})
+                            {t('riskManagement.tradeExecutionLevelsCard.tpLabel', 'TP: {{price}} (+${{profit}})', { price: formatPrice(tpPrice), profit: potentialProfit })}
                         </text>
 
                         {/* Live Market Price Dot & Glow */}
@@ -96,21 +98,21 @@ export default function TradeExecutionLevelsCard({
                         <circle cx="240" cy={yLive} r="6" fill="#38bdf8" />
                         <circle cx="240" cy={yLive} r="10" fill="none" stroke="#38bdf8" strokeWidth="1.5" strokeOpacity="0.5" />
                         <text x="40" y={yLive + 4} fill="#38bdf8" fontSize="11" fontWeight="800" textAnchor="end">
-                            LIVE {formatPrice(livePrice)}
+                            {t('riskManagement.tradeExecutionLevelsCard.liveLabel', 'LIVE {{price}}', { price: formatPrice(livePrice) })}
                         </text>
 
                         {/* Entry Price Line */}
                         <line x1="100" y1={yEntry} x2="380" y2={yEntry} className={styles.entryLine} strokeWidth="2" />
                         <circle cx="100" cy={yEntry} r="4" className={styles.entryDot} />
                         <text x="390" y={yEntry + 4} className={styles.entryText} fontSize="12" fontWeight="700">
-                            ENTRY: {formatPrice(entryPrice)}
+                            {t('riskManagement.tradeExecutionLevelsCard.entryLabel', 'ENTRY: {{price}}', { price: formatPrice(entryPrice) })}
                         </text>
 
                         {/* Stop Loss Line */}
                         <line x1="100" y1={ySl} x2="380" y2={ySl} stroke="#ef4444" strokeWidth="2.5" strokeDasharray="5 3" />
                         <circle cx="100" cy={ySl} r="4" fill="#ef4444" />
                         <text x="390" y={ySl + 4} fill="#ef4444" fontSize="12" fontWeight="700">
-                            SL: {formatPrice(slPrice)} (-${monetaryRisk})
+                            {t('riskManagement.tradeExecutionLevelsCard.slLabel', 'SL: {{price}} (-${{risk}})', { price: formatPrice(slPrice), risk: monetaryRisk })}
                         </text>
                     </svg>
                 </div>
@@ -118,19 +120,19 @@ export default function TradeExecutionLevelsCard({
                 {/* Sub-bar metrics */}
                 <div className={styles.executionFooter}>
                     <div className={styles.footerItem}>
-                        <span className={styles.fLabel}>Entry Deviation</span>
+                        <span className={styles.fLabel}>{t('riskManagement.tradeExecutionLevelsCard.entryDeviation', 'Entry Deviation')}</span>
                         <span className={styles.fValue}>
-                            {deviation} pips <span className={styles.statusPill}>{entryStatus}</span>
+                            {t('riskManagement.tradeExecutionLevelsCard.pipsValue', '{{value}} pips', { value: deviation })} <span className={styles.statusPill}>{entryStatus}</span>
                         </span>
                     </div>
                     <div className={styles.footerItem}>
-                        <span className={styles.fLabel}>1.5x Safe Sizing</span>
+                        <span className={styles.fLabel}>{t('riskManagement.tradeExecutionLevelsCard.safeSizing', '1.5x Safe Sizing')}</span>
                         <span className={styles.fValueHighlight}>
-                            {suggestedLots} <span className={styles.unit}>Lots</span>
+                            {suggestedLots} <span className={styles.unit}>{t('riskManagement.tradeExecutionLevelsCard.lots', 'Lots')}</span>
                         </span>
                     </div>
                     <div className={styles.footerItem}>
-                        <span className={styles.fLabel}>Reward / Risk</span>
+                        <span className={styles.fLabel}>{t('riskManagement.tradeExecutionLevelsCard.rewardRisk', 'Reward / Risk')}</span>
                         <span className={styles.fValue}>
                             +${potentialProfit} / -${monetaryRisk}
                         </span>

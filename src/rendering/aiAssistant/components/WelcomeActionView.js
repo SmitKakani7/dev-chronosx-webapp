@@ -93,7 +93,7 @@ const WelcomeActionView = React.memo(function WelcomeActionView({
                 <div className={styles.welcomeGlobeGlow} />
                 <img
                     src="/assets/video/3dOrb.gif"
-                    alt="AI Market Copilot"
+                    alt={t('aiAssistant.welcomeActionView.aiMarketCopilot', 'AI Market Copilot')}
                     className={styles.welcomeGlobeImage}
                     width={isHorizontal ? 250 : 180}
                     height={isHorizontal ? 250 : 180}
@@ -356,7 +356,7 @@ const WelcomeActionView = React.memo(function WelcomeActionView({
                                 type="button"
                                 className={styles.imageChoiceCloseBtn}
                                 onClick={() => setShowImageChoice(false)}
-                                aria-label="Close"
+                                aria-label={t('aiAssistant.welcomeActionView.close', 'Close')}
                             >
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                                     <line x1="18" y1="6" x2="6" y2="18" />

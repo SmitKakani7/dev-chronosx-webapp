@@ -98,6 +98,35 @@ const PHFlag = () => (
   </svg>
 );
 
+const ThailandFlag = () => (
+  <svg width="18" height="13" viewBox="0 0 640 480" className={styles.flagSvg} aria-hidden="true">
+    <path fill="#a51931" d="M0 0h640v480H0z"/>
+    <path fill="#f4f5f8" d="M0 80h640v320H0z"/>
+    <path fill="#2d2a4a" d="M0 160h640v160H0z"/>
+  </svg>
+);
+
+const MalaysiaFlag = () => (
+  <svg width="18" height="13" viewBox="0 0 640 480" className={styles.flagSvg} aria-hidden="true">
+    <path fill="#fff" d="M0 0h640v480H0z"/>
+    {[0, 2, 4, 6, 8, 10, 12].map((i) => (
+      <path key={i} fill="#cc0001" d={`M0 ${i * 34.3}h640v34.3H0z`}/>
+    ))}
+    <path fill="#010066" d="M0 0h320v274H0z"/>
+    <circle cx="125" cy="137" r="80" fill="#fc0"/>
+    <circle cx="148" cy="137" r="68" fill="#010066"/>
+    <polygon fill="#fc0" points="240,85 250,120 285,110 262,138 285,165 250,155 240,190 230,155 195,165 218,138 195,110 230,120"/>
+  </svg>
+);
+
+const CambodiaFlag = () => (
+  <svg width="18" height="13" viewBox="0 0 640 480" className={styles.flagSvg} aria-hidden="true">
+    <path fill="#032ea1" d="M0 0h640v480H0z"/>
+    <path fill="#e00025" d="M0 120h640v240H0z"/>
+    <path fill="#fff" d="M250 300h140v-30h-15v-50h-20v-40h-15v-30h-20v30h-15v40h-20v50h-15z"/>
+  </svg>
+);
+
 const LANGUAGES = [
   { code: 'en', label: 'English', native: 'English', Flag: USFlag },
   { code: 'ar', label: 'UAE / Arabic', native: 'العربية', Flag: UAEFlag },
@@ -108,6 +137,9 @@ const LANGUAGES = [
   { code: 'vi', label: 'Vietnamese', native: 'Tiếng Việt', Flag: VietnamFlag },
   { code: 'id', label: 'Indonesian', native: 'Bahasa Indonesia', Flag: IndonesiaFlag },
   { code: 'fil', label: 'Filipino', native: 'Filipino', Flag: PHFlag },
+  { code: 'th', label: 'Thai', native: 'ไทย', Flag: ThailandFlag },
+  { code: 'ms', label: 'Malay', native: 'Bahasa Melayu', Flag: MalaysiaFlag },
+  { code: 'km', label: 'Khmer', native: 'ខ្មែរ', Flag: CambodiaFlag },
 ];
 
 export default function LanguageToggle({ className = '', variant = 'default' }) {
@@ -193,7 +225,7 @@ export default function LanguageToggle({ className = '', variant = 'default' }) 
       const currentPath = (typeof window !== 'undefined' ? window.location.pathname : pathname) || '/';
       const segments = currentPath.split('/').filter(Boolean);
       const firstSeg = segments[0]?.toLowerCase();
-      const isFirstSegLocale = ['en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil', 'arabic', 'spanish', 'russian', 'chinese', 'vietnamese', 'indonesian', 'filipino', 'darija'].includes(firstSeg);
+      const isFirstSegLocale = ['en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil', 'th', 'ms', 'km', 'arabic', 'spanish', 'russian', 'chinese', 'vietnamese', 'indonesian', 'filipino', 'thai', 'malay', 'khmer', 'darija'].includes(firstSeg);
       const cleanSegments = isFirstSegLocale ? segments.slice(1) : segments;
       const newPath = cleanSegments.length > 0 ? `/${lang}/${cleanSegments.join('/')}` : `/${lang}`;
       router.push(newPath);

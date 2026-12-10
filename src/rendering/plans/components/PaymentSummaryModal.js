@@ -6,6 +6,7 @@ import styles from '../styles/paymentSummaryModal.module.scss';
 import { subscriptionApi } from '@/lib/subscriptionApi';
 import { useLanguage } from '@/context/LanguageContext';
 import { toast } from '@/components/toast';
+import { localizeServerText, formatNumber } from '@/lib/i18n';
 
 export default function PaymentSummaryModal({
     isOpen,
@@ -89,7 +90,7 @@ export default function PaymentSummaryModal({
                 }
             }
         } catch (err) {
-            toast.error(err.message || 'Payment initiation failed.');
+            localizeServerText(err.message || t('plans.paymentSummaryModal.paymentFailed', 'Payment initiation failed.')).then((m) => toast.error(m));
         } finally {
             setIsLoading(false);
         }
@@ -125,7 +126,7 @@ export default function PaymentSummaryModal({
                             <h3>{modalTitle}</h3>
                         </div>
 
-                        <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Close">
+                        <button type="button" className={styles.closeBtn} onClick={onClose} aria-label={t('plans.paymentSummaryModal.close', 'Close')}>
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                 <line x1="18" y1="6" x2="6" y2="18" />
                                 <line x1="6" y1="6" x2="18" y2="18" />
@@ -138,12 +139,12 @@ export default function PaymentSummaryModal({
                         {/* 1. Plan Overview */}
                         <div className={styles.planOverviewCard}>
                             <div className={styles.planDetails}>
-                                <h4>{plan.name} Tier</h4>
-                                <p>{plan.validity} Duration • {plan.credits?.toLocaleString() || 'Unlimited'} CX Credits</p>
+                                <h4>{t('plans.paymentSummaryModal.tierName', '{{name}} Tier', { name: plan.name })}</h4>
+                                <p>{t('plans.paymentSummaryModal.durationCredits', '{{validity}} Duration • {{credits}} CX Credits', { validity: plan.validity, credits: plan.credits != null ? formatNumber(plan.credits) : t('plans.paymentSummaryModal.unlimited', 'Unlimited') })}</p>
                             </div>
                             <div className={styles.planPriceCol}>
                                 <div className={styles.priceMain}>${plan.price}</div>
-                                <div className={styles.validitySub}>Billed Once</div>
+                                <div className={styles.validitySub}>{t('plans.paymentSummaryModal.billedOnce', 'Billed Once')}</div>
                             </div>
                         </div>
 

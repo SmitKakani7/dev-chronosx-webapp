@@ -1,4 +1,7 @@
+'use client';
+
 import React from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 
 // Top Header Hexagonal Gift Icon
 export const HexGiftBoxIcon = () => (
@@ -11,7 +14,9 @@ export const HexGiftBoxIcon = () => (
 );
 
 // Seamless 3D Gold Gift Box Illustration Component
-export const Gold3DGiftBox = () => (
+export const Gold3DGiftBox = () => {
+    const { t } = useLanguage();
+    return (
     <div style={{
         position: 'relative',
         width: 135,
@@ -24,7 +29,7 @@ export const Gold3DGiftBox = () => (
     }}>
         <img
             src="/assets/images/gold_3d_gift_box.jpg"
-            alt="Gold 3D Gift Box"
+            alt={t('icons.giftBox.alt', 'Gold 3D Gift Box')}
             style={{
                 width: '100%',
                 height: '100%',
@@ -35,4 +40,5 @@ export const Gold3DGiftBox = () => (
             }}
         />
     </div>
-);
+    );
+};

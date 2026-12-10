@@ -57,7 +57,7 @@ export function OverviewTab({
                                 <div className={styles.nextSlabNotice}>
                                     <SparkleIcon />
                                     <span>
-                                        {nextSlab.referrals_needed} {t('affiliate.moreToReach', 'more to reach')} {nextSlab.rate}%
+                                        {t('affiliate.overviewTab.moreToReachRate', '{{n}} more to reach {{rate}}%', { n: nextSlab.referrals_needed, rate: nextSlab.rate })}
                                     </span>
                                 </div>
                             )}
@@ -81,7 +81,7 @@ export function OverviewTab({
                     <div className={styles.eligibilityBanner}>
                         <div className={styles.eligibilityTop}>
                             <span>
-                                {qualified} / {minTarget} {t('affiliate.payingReferrals', 'paying referrals')}
+                                {t('affiliate.overviewTab.qualifiedOfTarget', '{{qualified}} / {{target}} paying referrals', { qualified, target: minTarget })}
                             </span>
                             <span className={styles.eligibilityHeldBadge}>
                                 {t('affiliate.heldNoticeBadge', 'Commission is held')}
@@ -149,7 +149,7 @@ export function OverviewTab({
                                         (Number(stats?.active_commission_rate) === Number(slab.rate)) ||
                                         (qualified >= min && (max === null || qualified <= max))
                                     );
-                                    const rangeText = max !== null ? `${min} – ${max} referrals` : `${min}+ referrals`;
+                                    const rangeText = max !== null ? t('affiliate.overviewTab.rangeReferrals', '{{min}} – {{max}} referrals', { min, max }) : t('affiliate.overviewTab.minPlusReferrals', '{{min}}+ referrals', { min });
 
                                     return (
                                         <tr key={`slab-${idx}`} className={isCurrent ? styles.activeSlabRow : ''}>
@@ -160,7 +160,7 @@ export function OverviewTab({
                                                     <span className={styles.currentSlabBadge}>{t('affiliate.currentSlab', 'Current')}</span>
                                                 ) : (
                                                     <span className={styles.inactiveSlabText}>
-                                                        {qualified < min ? `${min - qualified} needed` : '—'}
+                                                        {qualified < min ? t('affiliate.overviewTab.needed', '{{n}} needed', { n: min - qualified }) : '—'}
                                                     </span>
                                                 )}
                                             </td>

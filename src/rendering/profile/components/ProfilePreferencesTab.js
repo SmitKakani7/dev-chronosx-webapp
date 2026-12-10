@@ -8,11 +8,11 @@ import styles from '../styles/preferencesTab.module.scss';
 import ProfileCustomSelect from './ProfileCustomSelect';
 
 const TIMEZONE_OPTIONS = [
-    { value: 'browser', label: 'Auto (Browser Local Time)' },
-    { value: 'UTC', label: 'UTC (Universal Coordinated Time)' },
-    { value: 'America/New_York', label: 'New York (EST / EDT)' },
-    { value: 'Europe/London', label: 'London (GMT / BST)' },
-    { value: 'Asia/Tokyo', label: 'Tokyo (JST)' }
+    { value: 'browser', labelCopy: { key: 'profile.profilePreferencesTab.tzBrowser', fallback: 'Auto (Browser Local Time)' } },
+    { value: 'UTC', labelCopy: { key: 'profile.profilePreferencesTab.tzUtc', fallback: 'UTC (Universal Coordinated Time)' } },
+    { value: 'America/New_York', labelCopy: { key: 'profile.profilePreferencesTab.tzNewYork', fallback: 'New York (EST / EDT)' } },
+    { value: 'Europe/London', labelCopy: { key: 'profile.profilePreferencesTab.tzLondon', fallback: 'London (GMT / BST)' } },
+    { value: 'Asia/Tokyo', labelCopy: { key: 'profile.profilePreferencesTab.tzTokyo', fallback: 'Tokyo (JST)' } }
 ];
 
 const CURRENCY_OPTIONS = [
@@ -112,19 +112,20 @@ const PHFlag = () => (
 );
 
 const LANGUAGES = [
-    { code: 'en', label: 'English', native: 'English', Flag: USFlag },
-    { code: 'ar', label: 'UAE / Arabic', native: 'العربية', Flag: UAEFlag },
-    { code: 'ary', label: 'Moroccan Darija', native: 'الدارجة المغربية', Flag: MoroccoFlag },
-    { code: 'es', label: 'Spanish', native: 'Español', Flag: SpainFlag },
-    { code: 'ru', label: 'Russian', native: 'Русский', Flag: RussiaFlag },
-    { code: 'zh', label: 'Chinese', native: '中文（普通话）', Flag: ChinaFlag },
-    { code: 'vi', label: 'Vietnamese', native: 'Tiếng Việt', Flag: VietnamFlag },
-    { code: 'id', label: 'Indonesian', native: 'Bahasa Indonesia', Flag: IndonesiaFlag },
-    { code: 'fil', label: 'Filipino', native: 'Filipino', Flag: PHFlag },
+    { code: 'en', labelCopy: { key: 'profile.profilePreferencesTab.langEn', fallback: 'English' }, native: 'English', Flag: USFlag },
+    { code: 'ar', labelCopy: { key: 'profile.profilePreferencesTab.langAr', fallback: 'UAE / Arabic' }, native: 'العربية', Flag: UAEFlag },
+    { code: 'ary', labelCopy: { key: 'profile.profilePreferencesTab.langAry', fallback: 'Moroccan Darija' }, native: 'الدارجة المغربية', Flag: MoroccoFlag },
+    { code: 'es', labelCopy: { key: 'profile.profilePreferencesTab.langEs', fallback: 'Spanish' }, native: 'Español', Flag: SpainFlag },
+    { code: 'ru', labelCopy: { key: 'profile.profilePreferencesTab.langRu', fallback: 'Russian' }, native: 'Русский', Flag: RussiaFlag },
+    { code: 'zh', labelCopy: { key: 'profile.profilePreferencesTab.langZh', fallback: 'Chinese' }, native: '中文（普通话）', Flag: ChinaFlag },
+    { code: 'vi', labelCopy: { key: 'profile.profilePreferencesTab.langVi', fallback: 'Vietnamese' }, native: 'Tiếng Việt', Flag: VietnamFlag },
+    { code: 'id', labelCopy: { key: 'profile.profilePreferencesTab.langId', fallback: 'Indonesian' }, native: 'Bahasa Indonesia', Flag: IndonesiaFlag },
+    { code: 'fil', labelCopy: { key: 'profile.profilePreferencesTab.langFil', fallback: 'Filipino' }, native: 'Filipino', Flag: PHFlag },
 ];
 
-export default function ProfilePreferencesTab({ t }) {
-    const { language, setLanguage } = useLanguage();
+export default function ProfilePreferencesTab({ t: tProp }) {
+    const { language, setLanguage, t: ctxT } = useLanguage();
+    const t = tProp || ctxT;
     const { theme, setTheme, toggleTheme } = useTheme();
 
     const [soundEnabled, setSoundEnabled] = useState(true);
@@ -174,28 +175,28 @@ export default function ProfilePreferencesTab({ t }) {
         const next = !soundEnabled;
         setSoundEnabled(next);
         try { localStorage.setItem('app_sound_enabled', String(next)); } catch (_) {}
-        toast.success(next ? 'Sound effects enabled' : 'Sound effects muted');
+        toast.success(next ? t('profile.profilePreferencesTab.soundOn', 'Sound effects enabled') : t('profile.profilePreferencesTab.soundOff', 'Sound effects muted'));
     };
 
     const handleTimezoneChange = (e) => {
         const val = e.target.value;
         setChartTimezone(val);
         try { localStorage.setItem('app_timezone', val); } catch (_) {}
-        toast.success('Timezone preference saved');
+        toast.success(t('profile.profilePreferencesTab.tzSaved', 'Timezone preference saved'));
     };
 
     const handleCurrencyChange = (e) => {
         const val = e.target.value;
         setCurrency(val);
         try { localStorage.setItem('app_currency_pref', val); } catch (_) {}
-        toast.success('Currency preference saved');
+        toast.success(t('profile.profilePreferencesTab.currencySaved', 'Currency preference saved'));
     };
 
     const handleEmailAlertsToggle = () => {
         const next = !emailAlerts;
         setEmailAlerts(next);
         try { localStorage.setItem('app_email_alerts', String(next)); } catch (_) {}
-        toast.success(next ? 'AI alert emails enabled' : 'AI alert emails disabled');
+        toast.success(next ? t('profile.profilePreferencesTab.emailOn', 'AI alert emails enabled') : t('profile.profilePreferencesTab.emailOff', 'AI alert emails disabled'));
     };
 
     return (
@@ -314,7 +315,7 @@ export default function ProfilePreferencesTab({ t }) {
                                 </div>
                                 <div className={styles.langInfo}>
                                     <span className={styles.langNative}>{item.native}</span>
-                                    <span className={styles.langEn}>{item.label}</span>
+                                    <span className={styles.langEn}>{t(item.labelCopy.key, item.labelCopy.fallback)}</span>
                                 </div>
                                 {isSelected && <span className={styles.activeCheck}>✓</span>}
                             </div>
@@ -357,7 +358,7 @@ export default function ProfilePreferencesTab({ t }) {
                             <ProfileCustomSelect
                                 value={chartTimezone}
                                 onChange={(val) => handleTimezoneChange({ target: { value: val } })}
-                                options={TIMEZONE_OPTIONS}
+                                options={TIMEZONE_OPTIONS.map((o) => ({ ...o, label: t(o.labelCopy.key, o.labelCopy.fallback) }))}
                             />
                         </div>
                     </div>

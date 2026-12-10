@@ -37,11 +37,11 @@ export default function ContactUs() {
         setFormData(prev => ({ ...prev, phone: val || '' }));
     };
 
-    const handleCopy = (text, fieldName) => {
+    const handleCopy = (text, fieldName, fieldLabel) => {
         if (navigator && navigator.clipboard) {
             navigator.clipboard.writeText(text);
             setCopiedField(fieldName);
-            toast.success(`Copied ${fieldName} to clipboard!`);
+            toast.success(t('contactUs.index.copied', 'Copied {{field}} to clipboard!', { field: fieldLabel || fieldName }));
             setTimeout(() => setCopiedField(null), 2500);
         }
     };
@@ -51,23 +51,23 @@ export default function ContactUs() {
 
         // Validation
         if (!formData.name.trim()) {
-            toast.error('Please enter your full name.');
+            toast.error(t('contactUs.index.errName', 'Please enter your full name.'));
             return;
         }
         if (!formData.email.trim() || !formData.email.includes('@')) {
-            toast.error('Please enter a valid email address.');
+            toast.error(t('contactUs.index.errEmail', 'Please enter a valid email address.'));
             return;
         }
         if (!formData.country.trim()) {
-            toast.error('Please select your country.');
+            toast.error(t('contactUs.index.errCountry', 'Please select your country.'));
             return;
         }
         if (!formData.phone || formData.phone.trim().length < 4) {
-            toast.error('Please enter a valid phone number with country code.');
+            toast.error(t('contactUs.index.errPhone', 'Please enter a valid phone number with country code.'));
             return;
         }
         if (!formData.message.trim() || formData.message.trim().length < 10) {
-            toast.error('Please provide a message with at least 10 characters.');
+            toast.error(t('contactUs.index.errMessage', 'Please provide a message with at least 10 characters.'));
             return;
         }
 
@@ -139,11 +139,11 @@ export default function ContactUs() {
             // Success Transition
             setIsSubmitting(false);
             setIsSubmitted(true);
-            toast.success('Your message has been sent successfully! Our team will contact you shortly.');
+            toast.success(t('contactUs.index.sent', 'Your message has been sent successfully! Our team will contact you shortly.'));
         } catch (err) {
             console.error('Contact submission error:', err);
             setIsSubmitting(false);
-            toast.error(err?.message || 'Failed to send message. Please try again or email support@chronosx.com directly.');
+            toast.error(err?.message || t('contactUs.index.sendFailed', 'Failed to send message. Please try again or email support@chronosx.com directly.'));
         }
     };
 
@@ -239,9 +239,9 @@ export default function ContactUs() {
                                         <button
                                             type="button"
                                             className={styles.itemCopyBtn}
-                                            onClick={() => handleCopy(contactInfo?.email?.value || 'support@chronosx.com', 'Email')}
-                                            title="Copy email"
-                                            aria-label="Copy Email"
+                                            onClick={() => handleCopy(contactInfo?.email?.value || 'support@chronosx.com', 'Email', t('contactUs.index.fieldEmail', 'Email'))}
+                                            title={t('contactUs.index.copyEmail', 'Copy email')}
+                                            aria-label={t('contactUs.index.copyEmailAria', 'Copy Email')}
                                         >
                                             {copiedField === 'Email' ? (
                                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2.5">
@@ -273,9 +273,9 @@ export default function ContactUs() {
                                         <button
                                             type="button"
                                             className={styles.itemCopyBtn}
-                                            onClick={() => handleCopy(contactInfo?.phone?.value || '+971568840900', 'Phone Number')}
-                                            title="Copy phone number"
-                                            aria-label="Copy Phone Number"
+                                            onClick={() => handleCopy(contactInfo?.phone?.value || '+971568840900', 'Phone Number', t('contactUs.index.fieldPhone', 'Phone Number'))}
+                                            title={t('contactUs.index.copyPhone', 'Copy phone number')}
+                                            aria-label={t('contactUs.index.copyPhoneAria', 'Copy Phone Number')}
                                         >
                                             {copiedField === 'Phone Number' ? (
                                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2.5">
@@ -308,9 +308,9 @@ export default function ContactUs() {
                                         <button
                                             type="button"
                                             className={styles.itemCopyBtn}
-                                            onClick={() => handleCopy(contactInfo?.address?.value || 'Dubai, UAE', 'Office Address')}
-                                            title="Copy office address"
-                                            aria-label="Copy Office Address"
+                                            onClick={() => handleCopy(contactInfo?.address?.value || 'Dubai, UAE', 'Office Address', t('contactUs.index.fieldAddress', 'Office Address'))}
+                                            title={t('contactUs.index.copyAddress', 'Copy office address')}
+                                            aria-label={t('contactUs.index.copyAddressAria', 'Copy Office Address')}
                                         >
                                             {copiedField === 'Office Address' ? (
                                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2.5">

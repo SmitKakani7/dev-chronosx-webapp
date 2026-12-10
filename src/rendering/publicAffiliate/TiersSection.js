@@ -12,8 +12,8 @@ export default function TiersSection({ refProp, onJoinClick }) {
       <div className="container">
         <SectionHeader
           badge={t('publicAffiliate.tiersBadge', 'COMMISSION & TIERS')}
-          title1="Higher Traffic."
-          title2="Bigger Rewards."
+          title1={t('publicAffiliate.tiersSection.title1', 'Higher Traffic.')}
+          title2={t('publicAffiliate.tiersSection.title2', 'Bigger Rewards.')}
           description={t('publicAffiliate.tiersSubtitle', 'Build your referral network and unlock higher commission opportunities as you reach the applicable program milestones.')}
         />
 
@@ -41,7 +41,7 @@ export default function TiersSection({ refProp, onJoinClick }) {
             </div>
 
             <button className={styles.heroSecondaryBtn} onClick={onJoinClick}>
-              START EARNING
+              {t('publicAffiliate.tiersSection.startEarning', 'START EARNING')}
             </button>
           </motion.div>
 
@@ -69,7 +69,7 @@ export default function TiersSection({ refProp, onJoinClick }) {
             </div>
 
             <button className={styles.heroPrimaryBtn} onClick={onJoinClick}>
-              VIEW COMMISSION DETAILS
+              {t('publicAffiliate.tiersSection.viewCommission', 'VIEW COMMISSION DETAILS')}
             </button>
           </motion.div>
         </div>

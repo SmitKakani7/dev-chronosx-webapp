@@ -4,6 +4,7 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import styles from '../styles/activeSubscriptionCard.module.scss';
 import { useLanguage } from '@/context/LanguageContext';
+import { formatDate, formatNumber } from '@/lib/i18n';
 
 import CalendarCountdownClock from './CalendarCountdownClock';
 
@@ -13,7 +14,7 @@ export default function ActiveSubscriptionCard({ subscription, onRenewClick }) {
 
     if (!subscription) return null;
 
-    const planName = subscription.plan_name || (subscription.plan_id ? subscription.plan_id.toUpperCase() : 'Active Plan');
+    const planName = subscription.plan_name || (subscription.plan_id ? subscription.plan_id.toUpperCase() : t('plans.activeSubscriptionCard.activePlan', 'Active Plan'));
     const calculateDays = () => {
         if (typeof subscription.days_remaining === 'number') return Math.max(0, subscription.days_remaining);
         const end = subscription.end_date || subscription.expires_at;
@@ -32,11 +33,11 @@ export default function ActiveSubscriptionCard({ subscription, onRenewClick }) {
             try {
                 const d = new Date(rawEnd);
                 if (!isNaN(d.getTime())) {
-                    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+                    return formatDate(d, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
                 }
             } catch (_) {}
         }
-        return 'Fri, Oct 9, 2026';
+        return formatDate(new Date(2026, 9, 9), { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
     })();
 
     return (
@@ -55,7 +56,7 @@ export default function ActiveSubscriptionCard({ subscription, onRenewClick }) {
 
                     <div className={styles.statusPill}>
                         <span className={styles.pulseDot} />
-                        <span>{subscription.status || 'ACTIVE'}</span>
+                        <span>{subscription.status || t('plans.activeSubscriptionCard.statusActive', 'ACTIVE')}</span>
                     </div>
 
                     <h2 className={styles.planNameHeading}>
@@ -100,10 +101,10 @@ export default function ActiveSubscriptionCard({ subscription, onRenewClick }) {
                             <span>{t('plans.aiComputeBalance', 'AI Compute Balance')}</span>
                         </div>
                         <div className={styles.metricValue}>
-                            {Number(credits).toLocaleString()}
-                            <span className={styles.unit}>Credits</span>
+                            {formatNumber(Number(credits))}
+                            <span className={styles.unit}>{t('plans.activeSubscriptionCard.credits', 'Credits')}</span>
                         </div>
-                        <div className={styles.metricSub}>Refreshes with active cycle</div>
+                        <div className={styles.metricSub}>{t('plans.activeSubscriptionCard.refreshes', 'Refreshes with active cycle')}</div>
                     </div>
 
                     {/* Coverage Status */}
@@ -115,9 +116,9 @@ export default function ActiveSubscriptionCard({ subscription, onRenewClick }) {
                             <span>{t('plans.coverageStatus', 'Coverage Status')}</span>
                         </div>
                         <div className={styles.metricValue}>
-                            {daysRemaining > 5 ? 'Guaranteed ✓' : 'Renew Soon'}
+                            {daysRemaining > 5 ? t('plans.activeSubscriptionCard.guaranteed', 'Guaranteed ✓') : t('plans.activeSubscriptionCard.renewSoon', 'Renew Soon')}
                         </div>
-                        <div className={styles.metricSub}>Non-interrupted AI execution</div>
+                        <div className={styles.metricSub}>{t('plans.activeSubscriptionCard.nonInterrupted', 'Non-interrupted AI execution')}</div>
                     </div>
                 </div>
             </div>

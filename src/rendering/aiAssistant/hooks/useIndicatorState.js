@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { toast } from '@/components/toast';
+import { tr } from '@/lib/i18n';
 import { DEFAULT_INDICATOR_CONFIGS } from '../constants/chartConstants';
 
 export function useIndicatorState({
@@ -48,7 +49,7 @@ export function useIndicatorState({
         const activeOverlayCount = ['bollinger', 'pivot', 'rsi', 'macd', 'stochastic'].filter(k => Boolean(activeIndicators?.[k])).length;
         const activeMACount = movingAverages ? movingAverages.filter(m => m.visible).length : 0;
         if (activeOverlayCount + activeMACount >= 3) {
-            toast('Maximum 3 indicators can be selected at a time');
+            toast(tr('aiAssistant.useIndicatorState.maxIndicators', 'Maximum 3 indicators can be selected at a time'));
             return;
         }
 
@@ -87,7 +88,7 @@ export function useIndicatorState({
                 const activeOverlayCount = ['bollinger', 'pivot', 'rsi', 'macd', 'stochastic'].filter(k => Boolean(activeIndicators?.[k])).length;
                 const activeMACount = prev.filter(m => m.visible).length;
                 if (activeOverlayCount + activeMACount >= 3) {
-                    toast('Maximum 3 indicators can be selected at a time');
+                    toast(tr('aiAssistant.useIndicatorState.maxIndicators', 'Maximum 3 indicators can be selected at a time'));
                     return prev;
                 }
             }

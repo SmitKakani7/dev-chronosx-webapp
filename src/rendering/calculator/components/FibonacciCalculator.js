@@ -110,7 +110,7 @@ export default function FibonacciCalculator() {
                             step="0.0001"
                             value={fibHigh}
                             onChange={(e) => setFibHigh(e.target.value)}
-                            placeholder="e.g. 1.0950"
+                            placeholder={t('calculator.fibonacciCalculator.placeholderHigh', 'e.g. 1.0950')}
                         />
                     </div>
 
@@ -121,7 +121,7 @@ export default function FibonacciCalculator() {
                             step="0.0001"
                             value={fibLow}
                             onChange={(e) => setFibLow(e.target.value)}
-                            placeholder="e.g. 1.0800"
+                            placeholder={t('calculator.fibonacciCalculator.placeholderLow', 'e.g. 1.0800')}
                         />
                     </div>
                 </div>
@@ -153,7 +153,7 @@ export default function FibonacciCalculator() {
                         <tbody>
                             {fibResult.retracements.map((r, i) => (
                                 <tr key={i} className={r.isGolden ? styles.goldenRatio : ''}>
-                                    <td>{r.level}</td>
+                                    <td>{r.isGolden ? t('calculator.fibonacciCalculator.goldenLevel', '{{level}} (Golden)', { level: r.level.replace(' (Golden)', '') }) : r.level}</td>
                                     <td>{r.price.toFixed(4)}</td>
                                 </tr>
                             ))}

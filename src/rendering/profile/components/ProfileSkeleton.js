@@ -1,11 +1,13 @@
 'use client';
 
 import React from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from '../profile.module.scss';
 
 export default function ProfileSkeleton() {
+    const { t } = useLanguage();
     return (
-        <div className={styles.profileSkeletonWrapper} aria-busy="true" aria-label="Loading Profile">
+        <div className={styles.profileSkeletonWrapper} aria-busy="true" aria-label={t('profile.profileSkeleton.loadingProfile', 'Loading Profile')}>
             {/* Top Page Header Skeleton */}
             <div className={styles.skeletonHeader}>
                 <div className={styles.skeletonHeaderLeft}>

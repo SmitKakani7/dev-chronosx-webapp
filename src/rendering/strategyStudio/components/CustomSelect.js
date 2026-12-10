@@ -3,17 +3,20 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import { ChevronDownIcon } from './StudioIcons';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function CustomSelect({
     value,
     onChange,
     options = [],
     groups = null,
-    placeholder = 'Select option...',
+    placeholder: placeholderProp,
     width = 'auto',
     align = 'left',
     searchable = false,
 }) {
+    const { t } = useLanguage();
+    const placeholder = placeholderProp ?? t('strategyStudio.customSelect.selectOption', 'Select option...');
     const [isOpen, setIsOpen] = useState(false);
     const [openUpward, setOpenUpward] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
@@ -165,7 +168,7 @@ export default function CustomSelect({
                             ref={searchInputRef}
                             type="text"
                             className={styles.customSelectSearch}
-                            placeholder="Search..."
+                            placeholder={t('strategyStudio.customSelect.search', 'Search...')}
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             onClick={(e) => e.stopPropagation()}
@@ -176,7 +179,7 @@ export default function CustomSelect({
                     {filteredGroups ? (
                         filteredGroups.length === 0 ? (
                             <div style={{ padding: '8px 12px', fontSize: '11px', color: '#94a3b8' }}>
-                                No matching options
+                                {t('strategyStudio.customSelect.noMatchingOptions', 'No matching options')}
                             </div>
                         ) : (
                             filteredGroups.map((g, gIdx) => (
@@ -206,7 +209,7 @@ export default function CustomSelect({
                         /* Flat list rendering */
                         filteredFlatOptions.length === 0 ? (
                             <div style={{ padding: '8px 12px', fontSize: '11px', color: '#94a3b8' }}>
-                                No matching options
+                                {t('strategyStudio.customSelect.noMatchingOptions', 'No matching options')}
                             </div>
                         ) : (
                             filteredFlatOptions.map((opt) => {

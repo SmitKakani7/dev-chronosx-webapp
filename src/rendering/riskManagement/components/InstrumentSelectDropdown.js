@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import styles from './instrumentSelectDropdown.module.scss';
 import TradingViewSymbolIcon, { SymbolIcon } from './TradingViewSymbolIcon';
+import { useLanguage } from '@/context/LanguageContext';
 
 export function formatInstrument(inst) {
     if (!inst) return { symbol: '', description: '' };
@@ -35,6 +36,7 @@ export default function InstrumentSelectDropdown({
     byCategory = {},
     instruments = []
 }) {
+    const { t } = useLanguage();
     const [isOpen, setIsOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const dropdownRef = useRef(null);
@@ -174,7 +176,7 @@ export default function InstrumentSelectDropdown({
                         <input
                             ref={searchInputRef}
                             type="text"
-                            placeholder="Search asset or instrument..."
+                            placeholder={t('riskManagement.instrumentSelectDropdown.searchPlaceholder', 'Search asset or instrument...')}
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             className={styles.searchInput}
@@ -233,7 +235,7 @@ export default function InstrumentSelectDropdown({
                                 </div>
                             ))
                         ) : (
-                            <div className={styles.emptyState}>No instruments found matching &ldquo;{searchQuery}&rdquo;</div>
+                            <div className={styles.emptyState}>{t('riskManagement.instrumentSelectDropdown.noResults', 'No instruments found matching “{{query}}”', { query: searchQuery })}</div>
                         )}
                     </div>
                 </div>

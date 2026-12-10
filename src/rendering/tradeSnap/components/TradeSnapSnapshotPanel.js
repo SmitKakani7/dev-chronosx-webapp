@@ -4,6 +4,13 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CameraIcon } from '@/icons/tradeSnapIcons';
 import styles from '../tradeSnap.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
+import { useServerText } from '@/lib/i18n';
+
+function ServerText({ text }) {
+    const shown = useServerText(text);
+    return <>{shown}</>;
+}
 
 const SCAN_STAGES = [
     { text: 'Scanning market…', sub: 'Extracting price action geometry & candlestick wicks' },
@@ -21,6 +28,7 @@ export default function TradeSnapSnapshotPanel({
     retryAnalysis,
     onDiscard
 }) {
+    const { t } = useLanguage();
     const [scanStageIndex, setScanStageIndex] = useState(0);
     const [dynamicProgress, setDynamicProgress] = useState(18);
     const [elapsedSeconds, setElapsedSeconds] = useState(0);
@@ -58,7 +66,14 @@ export default function TradeSnapSnapshotPanel({
         };
     }, [isAnalyzing]);
 
-    const activeStage = SCAN_STAGES[scanStageIndex];
+    const stageCopy = [
+        { text: t('tradeSnap.tradeSnapSnapshotPanel.scanMarketText', 'Scanning market…'), sub: t('tradeSnap.tradeSnapSnapshotPanel.scanMarketSub', 'Extracting price action geometry & candlestick wicks') },
+        { text: t('tradeSnap.tradeSnapSnapshotPanel.analyzeIndicatorsText', 'Analyzing indicators…'), sub: t('tradeSnap.tradeSnapSnapshotPanel.analyzeIndicatorsSub', 'Evaluating EMAs, SuperTrend & volume delta') },
+        { text: t('tradeSnap.tradeSnapSnapshotPanel.checkMomentumText', 'Checking momentum…'), sub: t('tradeSnap.tradeSnapSnapshotPanel.checkMomentumSub', 'Inspecting RSI divergence & stochastic oscillators') },
+        { text: t('tradeSnap.tradeSnapSnapshotPanel.detectSignalsText', 'Detecting signals…'), sub: t('tradeSnap.tradeSnapSnapshotPanel.detectSignalsSub', 'Identifying order blocks, liquidity pools & chart patterns') },
+        { text: t('tradeSnap.tradeSnapSnapshotPanel.generateInsightsText', 'Generating AI insights…'), sub: t('tradeSnap.tradeSnapSnapshotPanel.generateInsightsSub', 'Synthesizing trade setups, exact entry, stop-loss & take-profit') },
+    ];
+    const activeStage = stageCopy[scanStageIndex];
 
     return (
         <div className={styles.sideColumn}>
@@ -66,7 +81,7 @@ export default function TradeSnapSnapshotPanel({
                 <div className={styles.snapshotHeader}>
                     <h3>
                         <CameraIcon />
-                        Latest Snapshot
+                        {t('tradeSnap.tradeSnapSnapshotPanel.latestSnapshot', 'Latest Snapshot')}
                     </h3>
                     <div className={styles.snapshotHeaderActions}>
                         {!isAnalyzing && onDiscard && (
@@ -74,9 +89,9 @@ export default function TradeSnapSnapshotPanel({
                                 type="button"
                                 className={styles.btnDiscard}
                                 onClick={onDiscard}
-                                title="Discard snapshot and return to guide or live feed"
+                                title={t('tradeSnap.tradeSnapSnapshotPanel.discardTitle', 'Discard snapshot and return to guide or live feed')}
                             >
-                                Discard
+                                {t('tradeSnap.tradeSnapSnapshotPanel.discard', 'Discard')}
                             </button>
                         )}
                         <button
@@ -91,7 +106,7 @@ export default function TradeSnapSnapshotPanel({
                                     {activeStage.text}
                                 </span>
                             ) : (
-                                <span>Analyze</span>
+                                <span>{t('tradeSnap.tradeSnapSnapshotPanel.analyze', 'Analyze')}</span>
                             )}
                         </button>
                     </div>
@@ -100,7 +115,7 @@ export default function TradeSnapSnapshotPanel({
                 <div className={styles.snapshotWrapper}>
                     {capturedImage ? (
                         <div className={styles.snapshotImageContainer}>
-                            <img src={capturedImage} alt="Captured screenshot" className={styles.snapshotImg} />
+                            <img src={capturedImage} alt={t('tradeSnap.tradeSnapSnapshotPanel.capturedAlt', 'Captured screenshot')} className={styles.snapshotImg} />
                             
                             {/* Animated Holographic Scanner & Radar Overlay when analyzing */}
                             <AnimatePresence>
@@ -204,7 +219,7 @@ export default function TradeSnapSnapshotPanel({
 
                                                 <div className={styles.analyzingMetaFooter}>
                                                     <span className={styles.analyzingTelemetryText}>
-                                                        Multi-Timeframe Neural Pipeline • {elapsedSeconds}s (max 75s)
+                                                        {t('tradeSnap.tradeSnapSnapshotPanel.pipeline', 'Multi-Timeframe Neural Pipeline • {{seconds}}s (max 75s)', { seconds: elapsedSeconds })}
                                                     </span>
                                                     <span className={styles.analyzingPercentNumber}>
                                                         {dynamicProgress}%
@@ -217,7 +232,7 @@ export default function TradeSnapSnapshotPanel({
                             </AnimatePresence>
                         </div>
                     ) : (
-                        <div className={styles.snapshotEmpty}>Capture a screenshot to analyze</div>
+                        <div className={styles.snapshotEmpty}>{t('tradeSnap.tradeSnapSnapshotPanel.emptyCapture', 'Capture a screenshot to analyze')}</div>
                     )}
                 </div>
 
@@ -230,14 +245,14 @@ export default function TradeSnapSnapshotPanel({
                                 <line x1="12" y1="8" x2="12" y2="12" />
                                 <line x1="12" y1="16" x2="12.01" y2="16" />
                             </svg>
-                            <span>{error || 'Please add a graph screenshot to analyze'}</span>
+                            <span>{error ? <ServerText text={error} /> : t('tradeSnap.tradeSnapSnapshotPanel.addScreenshot', 'Please add a graph screenshot to analyze')}</span>
                         </div>
                         <button
                             type="button"
                             className={styles.retryActionBtn}
                             onClick={retryAnalysis || analyzeImage}
                         >
-                            Retry Analysis
+                            {t('tradeSnap.tradeSnapSnapshotPanel.retryAnalysis', 'Retry Analysis')}
                         </button>
                     </div>
                 )}

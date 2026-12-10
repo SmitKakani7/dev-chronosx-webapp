@@ -6,6 +6,7 @@ import { toast } from '@/components/toast';
 import CommonCta from '@/components/commonCta';
 import { useLanguage } from '@/context/LanguageContext';
 import { SAMPLE_TRADES } from './constants/sampleTrades';
+import { localizeSampleTrade } from './constants/sampleTradesCopy';
 import HeroBannerSection from './components/HeroBannerSection';
 import CockpitStage from './components/CockpitStage';
 import StepsPillarsSection from './components/StepsPillarsSection';
@@ -41,7 +42,7 @@ export default function AiPastTradeAnalyzer() {
                     clearInterval(interval);
                     setIsScanning(false);
                     setSelectedTrade(trade);
-                    toast.success(`AI Audit generated for ${trade.title}`);
+                    toast.success(t('aiPastTradeAnalyzer.index.auditGenerated', 'AI Audit generated for {{title}}', { title: localizeSampleTrade(trade, t).title }));
                     return 100;
                 }
                 return prev + 25;

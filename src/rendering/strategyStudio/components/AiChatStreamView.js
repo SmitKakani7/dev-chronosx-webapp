@@ -2,6 +2,7 @@
 
 import React, { useState, useCallback } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 import BacktestResultsView from './BacktestResultsView';
 import ChatProgressSteps from './ChatProgressSteps';
 import ReadyToProceedCard from './ReadyToProceedCard';
@@ -20,6 +21,7 @@ import {
  * Only the latest AI message gets streaming; older messages render instantly.
  */
 function StreamingAiBubble({ text, shouldStream, onStreamComplete, onStreamProgress }) {
+    const { t } = useLanguage();
     const cleanText = React.useMemo(() => sanitizeRawJsonText(text), [text]);
 
     const { displayedText, isStreaming, skipToEnd } = useStreamingText(cleanText, {
@@ -35,7 +37,7 @@ function StreamingAiBubble({ text, shouldStream, onStreamComplete, onStreamProgr
         <div 
             className={styles.chatAiBubble}
             onClick={isStreaming ? skipToEnd : undefined}
-            title={isStreaming ? "Click to reveal immediately" : undefined}
+            title={isStreaming ? t('strategyStudio.aiChatStreamView.clickToReveal', 'Click to reveal immediately') : undefined}
         >
             {renderedText}
             {isStreaming && (
@@ -66,6 +68,7 @@ export default function AiChatStreamView({
     onResetSession,
     onBackToExplore
 }) {
+    const { t } = useLanguage();
     // Set of message keys that have completed their initial streaming (they NEVER stream again)
     const completedStreamsRef = React.useRef(new Set());
     // Track which message key is currently actively streaming (only the latest incoming message)
@@ -272,26 +275,26 @@ export default function AiChatStreamView({
                                                     <div className={styles.chatBlueprintHeader}>
                                                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                                                             <LightningIcon size={14} color="#18C98B" />
-                                                            <span>Strategy Blueprint Ready</span>
+                                                            <span>{t('strategyStudio.aiChatStreamView.blueprintReady', 'Strategy Blueprint Ready')}</span>
                                                         </div>
-                                                        <span style={{ fontSize: '11px', color: '#18C98B', fontWeight: '600' }}>Validated</span>
+                                                        <span style={{ fontSize: '11px', color: '#18C98B', fontWeight: '600' }}>{t('strategyStudio.aiChatStreamView.validated', 'Validated')}</span>
                                                     </div>
 
                                                     <div className={styles.chatBlueprintParams}>
                                                         <div className={styles.chatBlueprintParamBadge}>
-                                                            Asset: <strong>{msg.draft?.instrument || symbol}</strong>
+                                                            {t('strategyStudio.aiChatStreamView.asset', 'Asset:')} <strong>{msg.draft?.instrument || symbol}</strong>
                                                         </div>
                                                         <div className={styles.chatBlueprintParamBadge}>
-                                                            Interval: <strong>{msg.draft?.timeframe || interval}</strong>
+                                                            {t('strategyStudio.aiChatStreamView.interval', 'Interval:')} <strong>{msg.draft?.timeframe || interval}</strong>
                                                         </div>
                                                         <div className={styles.chatBlueprintParamBadge}>
-                                                            Pattern: <strong>{msg.draft?.entry_pattern || msg.draft?.pattern || 'Breakout'}</strong>
+                                                            {t('strategyStudio.aiChatStreamView.pattern', 'Pattern:')} <strong>{msg.draft?.entry_pattern || msg.draft?.pattern || t('strategyStudio.aiChatStreamView.breakout', 'Breakout')}</strong>
                                                         </div>
                                                         <div className={styles.chatBlueprintParamBadge}>
-                                                            TP: <strong>{msg.draft?.target_pips || 50} pts</strong>
+                                                            {t('strategyStudio.aiChatStreamView.tp', 'TP:')} <strong>{t('strategyStudio.aiChatStreamView.pts', '{{n}} pts', { n: msg.draft?.target_pips || 50 })}</strong>
                                                         </div>
                                                         <div className={styles.chatBlueprintParamBadge}>
-                                                            SL: <strong>{msg.draft?.stoploss_pips || 25} pts</strong>
+                                                            {t('strategyStudio.aiChatStreamView.sl', 'SL:')} <strong>{t('strategyStudio.aiChatStreamView.pts', '{{n}} pts', { n: msg.draft?.stoploss_pips || 25 })}</strong>
                                                         </div>
                                                     </div>
 
@@ -303,7 +306,7 @@ export default function AiChatStreamView({
                                                             disabled={generatingStrategy}
                                                         >
                                                             <LightningIcon size={13} color="#040605" />
-                                                            <span>{generatingStrategy ? 'Generating JSON...' : 'Generate Strategy JSON'}</span>
+                                                            <span>{generatingStrategy ? t('strategyStudio.aiChatStreamView.generatingJson', 'Generating JSON...') : t('strategyStudio.aiChatStreamView.generateStrategyJson', 'Generate Strategy JSON')}</span>
                                                         </button>
                                                         <button
                                                             type="button"
@@ -312,7 +315,7 @@ export default function AiChatStreamView({
                                                             disabled={simulationLoading}
                                                         >
                                                             <PlayBacktestIcon size={13} color="#18C98B" />
-                                                            <span>{simulationLoading ? 'Simulating...' : 'Run Backtest Now'}</span>
+                                                            <span>{simulationLoading ? t('strategyStudio.aiChatStreamView.simulating', 'Simulating...') : t('strategyStudio.aiChatStreamView.runBacktestNow', 'Run Backtest Now')}</span>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -363,7 +366,7 @@ export default function AiChatStreamView({
                     <textarea
                         ref={bottomTextareaRef}
                         className={styles.inputPromptTextarea}
-                        placeholder="Describe your trading strategy idea..."
+                        placeholder={t('strategyStudio.aiChatStreamView.placeholder', 'Describe your trading strategy idea...')}
                         value={chatInput}
                         onChange={(e) => setChatInput(e.target.value)}
                         onKeyDown={(e) => {
@@ -380,26 +383,26 @@ export default function AiChatStreamView({
                                 type="button"
                                 className={styles.btnBottomAction}
                                 onClick={onBackToExplore}
-                                title="Back to Explore"
+                                title={t('strategyStudio.aiChatStreamView.backToExplore', 'Back to Explore')}
                             >
                                 <ArrowLeftBackIcon size={12} />
-                                <span>Explore</span>
+                                <span>{t('strategyStudio.aiChatStreamView.explore', 'Explore')}</span>
                             </button>
                             <button
                                 type="button"
                                 className={styles.btnBottomAction}
                                 onClick={onResetSession}
-                                title="New Chat"
+                                title={t('strategyStudio.aiChatStreamView.newChat', 'New Chat')}
                             >
                                 <RefreshResetIcon size={12} />
-                                <span>New Chat</span>
+                                <span>{t('strategyStudio.aiChatStreamView.newChat', 'New Chat')}</span>
                             </button>
                         </div>
                         <button
                             type="button"
                             className={`${styles.circleSendButton} ${chatInput.trim() ? styles.hasValue : ''}`}
                             onClick={() => onSendMessage()}
-                            title="Send Message"
+                            title={t('strategyStudio.aiChatStreamView.sendMessage', 'Send Message')}
                         >
                             <ArrowUpIcon size={16} />
                         </button>

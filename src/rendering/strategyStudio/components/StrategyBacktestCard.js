@@ -82,7 +82,7 @@ export default function StrategyBacktestCard({
     if (!result) return null;
 
     if (!result.success) {
-        const errorText = (typeof result.detail === 'string' ? result.detail : result.detail?.message) || result.message || result.error || 'Backtest execution failed';
+        const errorText = (typeof result.detail === 'string' ? result.detail : result.detail?.message) || result.message || result.error || t('strategyStudio.strategyBacktestCard.executionFailed', 'Backtest execution failed');
         const errorsList = result.errors || [];
         const isCreditErr =
             String(errorText).toLowerCase().includes('insufficient credit') ||
@@ -94,7 +94,7 @@ export default function StrategyBacktestCard({
         return (
             <div className={styles.copilotCard}>
                 <div className={styles.cardHeaderRow}>
-                    <h2 className={styles.cardTitle}>Backtest Result</h2>
+                    <h2 className={styles.cardTitle}>{t('strategyStudio.strategyBacktestCard.backtestResult', 'Backtest Result')}</h2>
                 </div>
                 <div className={styles.validationErrors}>
                     <strong>{errorText}</strong>
@@ -118,7 +118,7 @@ export default function StrategyBacktestCard({
                                     transition: 'opacity 0.2s ease'
                                 }}
                             >
-                                Top Up Credits
+                                {t('strategyStudio.topUpCredits', 'Top Up Credits')}
                             </button>
                         </div>
                     )}
@@ -189,13 +189,13 @@ export default function StrategyBacktestCard({
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Side</th>
-                            <th>Entry</th>
-                            <th>Entry Px</th>
-                            <th>Exit</th>
-                            <th>Exit Px</th>
-                            <th>Reason</th>
-                            <th>PnL</th>
+                            <th>{t('strategyStudio.strategyBacktestCard.side', 'Side')}</th>
+                            <th>{t('strategyStudio.strategyBacktestCard.entry', 'Entry')}</th>
+                            <th>{t('strategyStudio.strategyBacktestCard.entryPx', 'Entry Px')}</th>
+                            <th>{t('strategyStudio.strategyBacktestCard.exit', 'Exit')}</th>
+                            <th>{t('strategyStudio.strategyBacktestCard.exitPx', 'Exit Px')}</th>
+                            <th>{t('strategyStudio.strategyBacktestCard.reason', 'Reason')}</th>
+                            <th>{t('strategyStudio.strategyBacktestCard.pnl', 'PnL')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -221,7 +221,7 @@ export default function StrategyBacktestCard({
                                 {positions.length > 50 && (
                                     <tr>
                                         <td colSpan="8" style={{ textAlign: 'center', padding: '10px 12px', color: '#94a3b8', fontSize: '11px', background: 'rgba(255,255,255,0.02)' }}>
-                                            Showing first 50 of {positions.length} positions • Click below to view all in Details & Charts
+                                            {t('strategyStudio.strategyBacktestCard.showingFirst50', 'Showing first 50 of {{n}} positions • Click below to view all in Details & Charts', { n: positions.length })}
                                         </td>
                                     </tr>
                                 )}
@@ -229,7 +229,7 @@ export default function StrategyBacktestCard({
                         ) : (
                             <tr>
                                 <td colSpan="8" style={{ textAlign: 'center', padding: '16px' }}>
-                                    No trade positions executed in this backtest window.
+                                    {t('strategyStudio.strategyBacktestCard.noPositions', 'No trade positions executed in this backtest window.')}
                                 </td>
                             </tr>
                         )}
@@ -244,7 +244,7 @@ export default function StrategyBacktestCard({
                         type="button"
                         className={`${styles.btnOpenFullAnalysis} ${isLight ? styles.btnOpenFullAnalysisLight : ''}`}
                         onClick={onToggleDetails || (isBacktestOpen ? onCloseDetails : onViewDetails)}
-                        title={isBacktestOpen ? 'Hide Detailed Backtest Panel' : 'Open Detailed Backtest Panel'}
+                        title={isBacktestOpen ? t('strategyStudio.strategyBacktestCard.hidePanel', 'Hide Detailed Backtest Panel') : t('strategyStudio.strategyBacktestCard.openPanel', 'Open Detailed Backtest Panel')}
                     >
                         <ChartTrendIcon size={14} color="currentColor" />
                         <span>{isBacktestOpen ? t('strategyStudio.hideDetailsCharts', 'Hide Details & Charts') : t('strategyStudio.viewDetailsCharts', 'View Details & Charts')}</span>
@@ -284,7 +284,7 @@ export default function StrategyBacktestCard({
                     </div>
                     <div style={{ fontSize: '12px', lineHeight: 1.45, color: isLight ? '#047857' : '#a7f3d0' }}>
                         {mqlDownloadCredits != null
-                            ? t('strategyStudio.mqlCreditNote', `Note: Downloading this MQL5 code will deduct ${mqlDownloadCredits} credits from your available balance.`)
+                            ? t('strategyStudio.mqlCreditNote', 'Note: Downloading this MQL5 code will deduct {{n}} credits from your available balance.', { n: mqlDownloadCredits })
                             : t('strategyStudio.mqlCreditNoteGeneric', 'Note: Downloading this MQL5 code will deduct credits from your available balance.')}
                     </div>
                 </div>
@@ -308,7 +308,7 @@ export default function StrategyBacktestCard({
                         {downloadingMql
                             ? t('strategyStudio.downloadingMql', 'Generating MQL5...')
                             : mqlDownloadCredits != null
-                                ? `${t('strategyStudio.downloadMql', 'Download MQL5')} (${mqlDownloadCredits} ${t('strategyStudio.credits', 'Credits')})`
+                                ? t('strategyStudio.strategyBacktestCard.downloadMqlWithCredits', 'Download MQL5 ({{n}} Credits)', { n: mqlDownloadCredits })
                                 : t('strategyStudio.downloadMql', 'Download MQL5')}
                     </span>
                 </button>

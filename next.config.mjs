@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   allowedDevOrigins: [
+    '**.devtunnels.ms',
     '192.168.0.153',
     'localhost',
     '127.0.0.1',

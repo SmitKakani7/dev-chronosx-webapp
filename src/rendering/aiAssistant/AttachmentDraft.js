@@ -1,13 +1,15 @@
 'use client';
 
 import React from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from './aiAssistant.module.scss';
 
 export default function AttachmentDraft({ attachment, onRemove, onPreview }) {
+    const { t } = useLanguage();
     if (!attachment) return null;
 
     const imageUrl = typeof attachment === 'string' ? attachment : (attachment.url || attachment.dataUrl || '');
-    const imageName = typeof attachment === 'string' ? 'Attached screenshot' : (attachment.name || 'Attached screenshot');
+    const imageName = typeof attachment === 'string' ? t('aiAssistant.attachmentDraft.attachedScreenshot', 'Attached screenshot') : (attachment.name || t('aiAssistant.attachmentDraft.attachedScreenshot', 'Attached screenshot'));
 
     if (!imageUrl) return null;
 
@@ -16,7 +18,7 @@ export default function AttachmentDraft({ attachment, onRemove, onPreview }) {
             <div
                 className={styles.compactAttachmentCard}
                 onClick={() => onPreview && onPreview({ url: imageUrl, name: imageName })}
-                title="Click to preview image"
+                title={t('aiAssistant.attachmentDraft.clickToPreview', 'Click to preview image')}
             >
                 <img
                     src={imageUrl}
@@ -41,7 +43,7 @@ export default function AttachmentDraft({ attachment, onRemove, onPreview }) {
                     e.stopPropagation();
                     if (onRemove) onRemove();
                 }}
-                title="Remove attachment"
+                title={t('aiAssistant.attachmentDraft.removeAttachment', 'Remove attachment')}
             >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                     <line x1="18" y1="6" x2="6" y2="18" />

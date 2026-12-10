@@ -3,6 +3,7 @@
 import React from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import QuoteTicker from './QuoteTicker';
+import { useLanguage } from '@/context/LanguageContext';
 import {
     ArrowUpIcon,
     ArrowUpRightIcon,
@@ -21,6 +22,7 @@ export default function AiExploreView({
     symbol,
     onSendMessage
 }) {
+    const { t } = useLanguage();
     return (
         <div className={styles.tradezeeHomeWrapper}>
             {/* Center Hero: Rotating Quotes Ticker + Greeting + Floating Input Card + Interactive Category Dropdown / Pills */}
@@ -42,7 +44,7 @@ export default function AiExploreView({
                 <div className={styles.floatingInputCard}>
                     <textarea
                         className={styles.inputPromptTextarea}
-                        placeholder="What would you like to explore?"
+                        placeholder={t('strategyStudio.aiExploreView.placeholder', 'What would you like to explore?')}
                         value={homeQuery}
                         maxLength={500}
                         onChange={(e) => setHomeQuery(e.target.value.slice(0, 500))}
@@ -59,7 +61,7 @@ export default function AiExploreView({
                             type="button"
                             className={`${styles.circleSendButton} ${homeQuery.trim() ? styles.hasValue : ''}`}
                             onClick={() => onSendMessage()}
-                            title="Send Message"
+                            title={t('strategyStudio.aiExploreView.sendMessage', 'Send Message')}
                         >
                             <ArrowUpIcon size={16} />
                         </button>
@@ -78,7 +80,7 @@ export default function AiExploreView({
                                 type="button"
                                 className={styles.categoryDropdownCloseBtn}
                                 onClick={() => setSelectedCategory(null)}
-                                title="Close"
+                                title={t('strategyStudio.aiExploreView.close', 'Close')}
                             >
                                 <CloseXIcon size={14} />
                             </button>
@@ -105,21 +107,21 @@ export default function AiExploreView({
                         className={`${styles.quickPill} ${selectedCategory === 'analyse' ? styles.selected : ''}`}
                         onClick={() => setSelectedCategory(prev => prev === 'analyse' ? null : 'analyse')}
                     >
-                        Analyse
+                        {t('strategyStudio.aiExploreView.analyse', 'Analyse')}
                     </button>
                     <button
                         type="button"
                         className={`${styles.quickPill} ${selectedCategory === 'strategy' ? styles.selected : ''}`}
                         onClick={() => setSelectedCategory(prev => prev === 'strategy' ? null : 'strategy')}
                     >
-                        Strategy
+                        {t('strategyStudio.aiExploreView.strategy', 'Strategy')}
                     </button>
                     <button
                         type="button"
                         className={`${styles.quickPill} ${selectedCategory === 'auditor' ? styles.selected : ''}`}
                         onClick={() => setSelectedCategory(prev => prev === 'auditor' ? null : 'auditor')}
                     >
-                        Account Auditor
+                        {t('strategyStudio.aiExploreView.accountAuditor', 'Account Auditor')}
                     </button>
                 </div>
             </div>
@@ -131,12 +133,12 @@ export default function AiExploreView({
                     onClick={() => onSendMessage(`Configure automated trade execution and scheduled quantitative analysis for ${symbol}`)}
                 >
                     <div className={styles.cardTagHeader}>
-                        <span>AUTO-ANALYSIS & TRADE</span>
+                        <span>{t('strategyStudio.aiExploreView.autoAnalysisTag', 'AUTO-ANALYSIS & TRADE')}</span>
                         <ArrowUpRightIcon size={14} color="#64748B" />
                     </div>
-                    <h3 className={styles.cardHeading}>Run scheduled analyses, auto-place trades</h3>
+                    <h3 className={styles.cardHeading}>{t('strategyStudio.aiExploreView.autoAnalysisHeading', 'Run scheduled analyses, auto-place trades')}</h3>
                     <p className={styles.cardParagraph}>
-                        Pick an agent, set a cycle, and we'll fire a trade on your broker the moment the analyzer's confidence clears your threshold.
+                        {t('strategyStudio.aiExploreView.autoAnalysisDesc', 'Pick an agent, set a cycle, and we\'ll fire a trade on your broker the moment the analyzer\'s confidence clears your threshold.')}
                     </p>
                 </div>
 
@@ -145,12 +147,12 @@ export default function AiExploreView({
                     onClick={() => onSendMessage(`Subscribe to curated periodic trading signals, trend indicators and trade ideas`)}
                 >
                     <div className={styles.cardTagHeader}>
-                        <span>TRADE IDEAS</span>
+                        <span>{t('strategyStudio.aiExploreView.tradeIdeasTag', 'TRADE IDEAS')}</span>
                         <ArrowUpRightIcon size={14} color="#64748B" />
                     </div>
-                    <h3 className={styles.cardHeading}>Subscribe to curated periodic ideas</h3>
+                    <h3 className={styles.cardHeading}>{t('strategyStudio.aiExploreView.tradeIdeasHeading', 'Subscribe to curated periodic ideas')}</h3>
                     <p className={styles.cardParagraph}>
-                        Browse live signals from our analyzers and one-click follow the configs whose track record fits how you trade.
+                        {t('strategyStudio.aiExploreView.tradeIdeasDesc', 'Browse live signals from our analyzers and one-click follow the configs whose track record fits how you trade.')}
                     </p>
                 </div>
             </div>

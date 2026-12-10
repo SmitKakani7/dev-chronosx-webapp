@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SAMPLE_TRADES } from '../constants/sampleTrades';
+import { localizeSampleTrade } from '../constants/sampleTradesCopy';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from '../aiPastTradeAnalyzer.module.scss';
 
@@ -13,6 +14,7 @@ export default function InteractiveAuditSection({
     scanProgress
 }) {
     const { t } = useLanguage();
+    const shownTrade = localizeSampleTrade(selectedTrade, t);
 
     return (
         <section className={styles.auditSection}>
@@ -145,12 +147,12 @@ export default function InteractiveAuditSection({
                                 <div className={styles.auditCardTitleGroup}>
                                     <span className={styles.auditHeaderTag}>{t('aiAuditPillars.resultTag', 'ANALYSIS RESULT')}</span>
                                     <h3 className={styles.auditPairTitle}>
-                                        {selectedTrade.title} <span className={styles.tfBadge}>{selectedTrade.timeframe}</span>
+                                        {shownTrade.title} <span className={styles.tfBadge}>{selectedTrade.timeframe}</span>
                                     </h3>
                                 </div>
                                 <div className={styles.liveIndicator}>
                                     <span className={styles.pulseDot} />
-                                    <span>AI AUDIT V3.2</span>
+                                    <span>{t('aiAuditPillars.auditVersion', 'AI AUDIT V3.2')}</span>
                                 </div>
                             </div>
 
@@ -189,11 +191,11 @@ export default function InteractiveAuditSection({
 
                                     {/* Stop Loss Red Zone */}
                                     <rect x="360" y="50" width="180" height="45" fill="rgba(239, 68, 68, 0.12)" stroke="rgba(239, 68, 68, 0.4)" strokeDasharray="4 4" rx="4" />
-                                    <text x="370" y="75" fill="#EF4444" fontSize="10.5" fontWeight="700">STOP LOSS TRIGGERED</text>
+                                    <text x="370" y="75" fill="#EF4444" fontSize="10.5" fontWeight="700">{t('aiAuditPillars.stopLossTriggered', 'STOP LOSS TRIGGERED')}</text>
 
                                     {/* Better Take Profit Green Zone */}
                                     <rect x="360" y="140" width="180" height="70" fill="rgba(16, 185, 129, 0.12)" stroke="rgba(16, 185, 129, 0.4)" strokeDasharray="4 4" rx="4" />
-                                    <text x="370" y="175" fill="#10B981" fontSize="10.5" fontWeight="700">OPTIMAL TARGET ZONE</text>
+                                    <text x="370" y="175" fill="#10B981" fontSize="10.5" fontWeight="700">{t('aiAuditPillars.optimalTargetZone', 'OPTIMAL TARGET ZONE')}</text>
 
                                     {/* Candlesticks sequence */}
                                     <line x1="40" y1="140" x2="40" y2="200" stroke="#10B981" strokeWidth="2" />
@@ -256,7 +258,7 @@ export default function InteractiveAuditSection({
                                 <div className={styles.metricItem}>
                                     <span className={styles.metricLabel}>{t('aiAuditPillars.resultLabel', 'RESULT')}</span>
                                     <span className={selectedTrade.result.includes('WIN') ? styles.winResult : styles.lossResult}>
-                                        {selectedTrade.result} ({selectedTrade.percent})
+                                        {shownTrade.result} ({selectedTrade.percent})
                                     </span>
                                 </div>
 
@@ -292,7 +294,7 @@ export default function InteractiveAuditSection({
                                         <h4>{t('aiAuditPillars.whatWentWrong', 'WHAT WENT WRONG')}</h4>
                                     </div>
                                     <ul className={styles.bentoList}>
-                                        {selectedTrade.mistakes.map((item, idx) => (
+                                        {shownTrade.mistakes.map((item, idx) => (
                                             <li key={idx}>
                                                 <span className={styles.bulletRed}>✗</span>
                                                 <span>{item}</span>
@@ -308,7 +310,7 @@ export default function InteractiveAuditSection({
                                         <h4>{t('aiAuditPillars.howToImprove', 'HOW TO IMPROVE')}</h4>
                                     </div>
                                     <ul className={styles.bentoList}>
-                                        {selectedTrade.improvements.map((item, idx) => (
+                                        {shownTrade.improvements.map((item, idx) => (
                                             <li key={idx}>
                                                 <span className={styles.bulletGreen}>✓</span>
                                                 <span>{item}</span>

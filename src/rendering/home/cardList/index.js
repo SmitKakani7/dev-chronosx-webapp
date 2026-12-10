@@ -94,7 +94,7 @@ export default function CardList() {
                             <button 
                                 type="button"
                                 className={styles.arrowBtn}
-                                aria-label={`Navigate to ${item.title}`}
+                                aria-label={t('homeSections.cardList.navigateTo', 'Navigate to {{title}}', { title: item.title })}
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     handleCardClick(item);

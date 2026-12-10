@@ -1,4 +1,5 @@
 import { getStoredUser } from '@/lib/authSession';
+import { tr, formatDate } from '@/lib/i18n';
 
 /**
  * Formats any transaction or invoice string to "TXN-XXXXXXX" format
@@ -34,17 +35,17 @@ export async function generateInvoicePdf(item, index = 1) {
         });
 
         const user = getStoredUser() || {};
-        const userName = `${user.first_name || ''} ${user.last_name || ''}`.trim() || user.name || user.email?.split('@')[0] || 'Valued Trader';
+        const userName = `${user.first_name || ''} ${user.last_name || ''}`.trim() || user.name || user.email?.split('@')[0] || tr('profile.invoicePdf.valuedTrader', 'Valued Trader');
         const userEmail = user.email || 'trader@chronosx.com';
         const userUid = user.id || user.user_id || 'UID-00842';
 
         const txnId = formatTransactionId(item?.invoice_number || item?.id, index);
         const amountNum = Number(item?.amount || 99).toFixed(2);
         const planName = item?.plan_name || 'Starter AI';
-        const period = item?.period || '1 Month Full Access';
+        const period = item?.period || tr('profile.invoicePdf.defaultPeriod', '1 Month Full Access');
         const gateway = item?.gateway || 'USDT (Solana Decentralized Settlement)';
 
-        let invoiceDate = new Date().toLocaleDateString('en-US', {
+        let invoiceDate = formatDate(new Date(), {
             day: 'numeric',
             month: 'short',
             year: 'numeric'
@@ -53,7 +54,7 @@ export async function generateInvoicePdf(item, index = 1) {
             try {
                 const d = new Date(item.created_at);
                 if (!isNaN(d.getTime())) {
-                    invoiceDate = d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+                    invoiceDate = formatDate(d, { day: 'numeric', month: 'short', year: 'numeric' });
                 }
             } catch (_) {}
         }
@@ -82,7 +83,7 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(18);
         doc.setTextColor(15, 23, 42); // slate 900
-        doc.text('OFFICIAL INVOICE', 194, 20, { align: 'right' });
+        doc.text(tr('profile.invoicePdf.officialInvoice', 'OFFICIAL INVOICE'), 194, 20, { align: 'right' });
 
         doc.setFont('courier', 'bold');
         doc.setFontSize(11);
@@ -102,7 +103,7 @@ export async function generateInvoicePdf(item, index = 1) {
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(9);
             doc.setTextColor(5, 150, 105);
-            doc.text('PAID', 179.5, 34.8, { align: 'center' });
+            doc.text(tr('profile.invoicePdf.paid', 'PAID'), 179.5, 34.8, { align: 'center' });
         } else if (isExpired) {
             doc.setFillColor(254, 242, 242); // red 50
             doc.setDrawColor(239, 68, 68);
@@ -111,7 +112,7 @@ export async function generateInvoicePdf(item, index = 1) {
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(9);
             doc.setTextColor(220, 38, 38);
-            doc.text('EXPIRED', 177, 34.8, { align: 'center' });
+            doc.text(tr('profile.invoicePdf.expired', 'EXPIRED'), 177, 34.8, { align: 'center' });
         } else {
             doc.setFillColor(254, 249, 195); // amber 50
             doc.setDrawColor(234, 179, 8);
@@ -135,7 +136,7 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(8);
         doc.setTextColor(100, 116, 139); // slate 500
-        doc.text('ISSUED BY:', 16, y);
+        doc.text(tr('profile.invoicePdf.issuedBy', 'ISSUED BY:'), 16, y);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10.5);
@@ -145,16 +146,16 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8.5);
         doc.setTextColor(71, 85, 105);
-        doc.text('Autonomous Quant Intelligence Desk', 16, y + 11);
-        doc.text('DIFC FinTech District, Dubai, UAE', 16, y + 16);
-        doc.text('Support & Compliance: billing@chronosx.com', 16, y + 21);
-        doc.text('Portal: https://chronosx.com', 16, y + 26);
+        doc.text(tr('profile.invoicePdf.desk', 'Autonomous Quant Intelligence Desk'), 16, y + 11);
+        doc.text(tr('profile.invoicePdf.address', 'DIFC FinTech District, Dubai, UAE'), 16, y + 16);
+        doc.text(tr('profile.invoicePdf.supportCompliance', 'Support & Compliance: billing@chronosx.com'), 16, y + 21);
+        doc.text(tr('profile.invoicePdf.portal', 'Portal: https://chronosx.com'), 16, y + 26);
 
         // Column 2: TO (User details)
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(8);
         doc.setTextColor(100, 116, 139);
-        doc.text('BILLED TO (CUSTOMER):', 115, y);
+        doc.text(tr('profile.invoicePdf.billedTo', 'BILLED TO (CUSTOMER):'), 115, y);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10.5);
@@ -164,9 +165,9 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8.5);
         doc.setTextColor(71, 85, 105);
-        doc.text(`Account Email: ${userEmail}`, 115, y + 11);
-        doc.text(`Invoice Date: ${invoiceDate}`, 115, y + 16);
-        doc.text(`Payment Gateway: ${gateway}`, 115, y + 21);
+        doc.text(tr('profile.invoicePdf.accountEmail', 'Account Email: {{email}}', { email: userEmail }), 115, y + 11);
+        doc.text(tr('profile.invoicePdf.invoiceDate', 'Invoice Date: {{date}}', { date: invoiceDate }), 115, y + 16);
+        doc.text(tr('profile.invoicePdf.paymentGateway', 'Payment Gateway: {{gateway}}', { gateway }), 115, y + 21);
 
         // ================= 3. LINE ITEMS TABLE =================
         y = 86;
@@ -178,10 +179,10 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(8);
         doc.setTextColor(255, 255, 255);
-        doc.text('DESCRIPTION & PLATFORM ENTITLEMENT', 22, y + 6);
-        doc.text('VALIDITY', 105, y + 6);
-        doc.text('AI COMPUTE', 142, y + 6);
-        doc.text('AMOUNT (USD)', 190, y + 6, { align: 'right' });
+        doc.text(tr('profile.invoicePdf.colDescription', 'DESCRIPTION & PLATFORM ENTITLEMENT'), 22, y + 6);
+        doc.text(tr('profile.invoicePdf.colValidity', 'VALIDITY'), 105, y + 6);
+        doc.text(tr('profile.invoicePdf.colCompute', 'AI COMPUTE'), 142, y + 6);
+        doc.text(tr('profile.invoicePdf.colAmount', 'AMOUNT (USD)'), 190, y + 6, { align: 'right' });
 
         // Table Row Background
         y += 12;
@@ -193,18 +194,18 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(9.5);
         doc.setTextColor(15, 23, 42);
-        doc.text(`ChronosX ${planName} Access`, 22, y + 6);
+        doc.text(tr('profile.invoicePdf.planAccess', 'ChronosX {{plan}} Access', { plan: planName }), 22, y + 6);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7.5);
         doc.setTextColor(100, 116, 139);
-        doc.text('Multi-Timeframe AI pattern scans, Chart OCR, AI Trading Signal', 22, y + 11);
+        doc.text(tr('profile.invoicePdf.planFeatures', 'Multi-Timeframe AI pattern scans, Chart OCR, AI Trading Signal'), 22, y + 11);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8.5);
         doc.setTextColor(51, 65, 85);
         doc.text(period, 105, y + 8);
-        doc.text(`${item?.credits || 500} Credits`, 142, y + 8);
+        doc.text(tr('profile.invoicePdf.credits', '{{n}} Credits', { n: item?.credits || 500 }), 142, y + 8);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(9.5);
@@ -218,20 +219,20 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8.5);
         doc.setTextColor(100, 116, 139);
-        doc.text('Subtotal:', 140, y);
+        doc.text(tr('profile.invoicePdf.subtotal', 'Subtotal:'), 140, y);
         doc.setTextColor(15, 23, 42);
         doc.text(`$${amountNum}`, 190, y, { align: 'right' });
 
         y += 6;
         doc.setFont('helvetica', 'normal');
         doc.setTextColor(100, 116, 139);
-        doc.text('Promotional Discount:', 140, y);
+        doc.text(tr('profile.invoicePdf.discount', 'Promotional Discount:'), 140, y);
         doc.setTextColor(5, 150, 105);
         doc.text('-$0.00', 190, y, { align: 'right' });
 
         y += 6;
         doc.setTextColor(100, 116, 139);
-        doc.text('Tax / SaaS Platform Fee (0%):', 140, y);
+        doc.text(tr('profile.invoicePdf.tax', 'Tax / SaaS Platform Fee (0%):'), 140, y);
         doc.setTextColor(15, 23, 42);
         doc.text('$0.00', 190, y, { align: 'right' });
 
@@ -243,7 +244,7 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(11);
         doc.setTextColor(15, 23, 42);
-        doc.text(isPaid ? 'TOTAL PAID:' : 'TOTAL AMOUNT:', 140, y);
+        doc.text(isPaid ? tr('profile.invoicePdf.totalPaid', 'TOTAL PAID:') : tr('profile.invoicePdf.totalAmount', 'TOTAL AMOUNT:'), 140, y);
         doc.setTextColor(isPaid ? 5 : 100, isPaid ? 150 : 116, isPaid ? 105 : 139);
         doc.text(`$${amountNum} USD`, 190, y, { align: 'right' });
 
@@ -258,14 +259,14 @@ export async function generateInvoicePdf(item, index = 1) {
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(9);
             doc.setTextColor(5, 150, 105);
-            doc.text('VERIFIED SETTLEMENT CONFIRMATION', 22, y + 7);
+            doc.text(tr('profile.invoicePdf.verifiedSettlement', 'VERIFIED SETTLEMENT CONFIRMATION'), 22, y + 7);
 
             doc.setFont('courier', 'normal');
             doc.setFontSize(7.5);
             doc.setTextColor(71, 85, 105);
-            doc.text(`Transaction Reference: ${txnId}`, 22, y + 12);
-            doc.text(`Gateway Settlement:    ${gateway}`, 22, y + 16);
-            doc.text(`Status:                SUCCESS | Autonomous System Activation Confirmed`, 22, y + 20);
+            doc.text(tr('profile.invoicePdf.txnRef', 'Transaction Reference: {{id}}', { id: txnId }), 22, y + 12);
+            doc.text(tr('profile.invoicePdf.gatewaySettlement', 'Gateway Settlement: {{gateway}}', { gateway }), 22, y + 16);
+            doc.text(tr('profile.invoicePdf.statusSuccess', 'Status: SUCCESS | Autonomous System Activation Confirmed'), 22, y + 20);
         } else {
             doc.setFillColor(248, 250, 252); // slate 50
             doc.setDrawColor(203, 213, 225);
@@ -275,14 +276,14 @@ export async function generateInvoicePdf(item, index = 1) {
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(9);
             doc.setTextColor(71, 85, 105);
-            doc.text('ORDER TRANSACTION RECORD', 22, y + 7);
+            doc.text(tr('profile.invoicePdf.orderRecord', 'ORDER TRANSACTION RECORD'), 22, y + 7);
 
             doc.setFont('courier', 'normal');
             doc.setFontSize(7.5);
             doc.setTextColor(100, 116, 139);
-            doc.text(`Transaction Reference: ${txnId}`, 22, y + 12);
-            doc.text(`Gateway Settlement:    ${gateway}`, 22, y + 16);
-            doc.text(`Status:                ${statusStr} | Record Archived`, 22, y + 20);
+            doc.text(tr('profile.invoicePdf.txnRef', 'Transaction Reference: {{id}}', { id: txnId }), 22, y + 12);
+            doc.text(tr('profile.invoicePdf.gatewaySettlement', 'Gateway Settlement: {{gateway}}', { gateway }), 22, y + 16);
+            doc.text(tr('profile.invoicePdf.statusArchived', 'Status: {{status}} | Record Archived', { status: statusStr }), 22, y + 20);
         }
 
         // ================= 6. FOOTER =================
@@ -293,8 +294,8 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7.5);
         doc.setTextColor(148, 163, 184);
-        doc.text('ChronosX - Subscription fees cover high-availability GPU cloud inferences and market research tools.', 105, 275, { align: 'center' });
-        doc.text('Questions or custom enterprise requirements? Email support@chronosx.com or visit https://chronosx.com', 105, 279, { align: 'center' });
+        doc.text(tr('profile.invoicePdf.footer1', 'ChronosX - Subscription fees cover high-availability GPU cloud inferences and market research tools.'), 105, 275, { align: 'center' });
+        doc.text(tr('profile.invoicePdf.footer2', 'Questions or custom enterprise requirements? Email support@chronosx.com or visit https://chronosx.com'), 105, 279, { align: 'center' });
 
         // ================= 7. TRIGGER DOWNLOAD =================
         const cleanInvNum = (item?.invoice_number || item?.id || txnId).toString().replace(/[\\/:*?"<>|]/g, '-');

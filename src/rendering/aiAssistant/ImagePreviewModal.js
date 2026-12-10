@@ -3,11 +3,13 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from './aiAssistant.module.scss';
 
 export default function ImagePreviewModal({ attachment, onClose }) {
     const [mounted, setMounted] = useState(false);
     const { theme } = useTheme();
+    const { t } = useLanguage();
     const isDark = theme === 'dark';
 
     useEffect(() => {
@@ -22,7 +24,7 @@ export default function ImagePreviewModal({ attachment, onClose }) {
     if (!attachment || !mounted) return null;
 
     const imageUrl = typeof attachment === 'string' ? attachment : (attachment.url || attachment.dataUrl || '');
-    const imageName = typeof attachment === 'string' ? 'Chart Screenshot Preview' : (attachment.name || 'Chart Screenshot Preview');
+    const imageName = typeof attachment === 'string' ? t('aiAssistant.imagePreviewModal.chartScreenshotPreview', 'Chart Screenshot Preview') : (attachment.name || t('aiAssistant.imagePreviewModal.chartScreenshotPreview', 'Chart Screenshot Preview'));
 
     if (!imageUrl) return null;
 
@@ -52,20 +54,20 @@ export default function ImagePreviewModal({ attachment, onClose }) {
                             type="button"
                             className={styles.previewActionBtn}
                             onClick={handleDownload}
-                            title="Download Image"
+                            title={t('aiAssistant.imagePreviewModal.downloadImage', 'Download Image')}
                         >
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                                 <polyline points="7 10 12 15 17 10" />
                                 <line x1="12" y1="15" x2="12" y2="3" />
                             </svg>
-                            <span>Download</span>
+                            <span>{t('aiAssistant.imagePreviewModal.download', 'Download')}</span>
                         </button>
                         <button
                             type="button"
                             className={styles.previewCloseBtn}
                             onClick={onClose}
-                            title="Close Preview"
+                            title={t('aiAssistant.imagePreviewModal.closePreview', 'Close Preview')}
                         >
                             ✕
                         </button>

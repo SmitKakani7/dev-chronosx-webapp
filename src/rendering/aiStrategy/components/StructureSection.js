@@ -29,17 +29,17 @@ export default function StructureSection({
     const s1 = std.S1 || std.s1 || pivotPoints?.S1 || pivotPoints?.s1 || 4433.48597;
 
     const levelItems = [
-        { label: 'Nearest Support', value: supportVal, type: 'support' },
-        { label: 'Nearest Resistance', value: resistVal, type: 'resistance' },
-        { label: 'Pivot Standard (P)', value: pivotP, type: 'pivot' },
-        { label: 'Resistance 1 (R1)', value: r1, type: 'resistance' },
-        { label: 'Support 1 (S1)', value: s1, type: 'support' },
+        { label: t('aiStrategy.structureSection.nearestSupport', 'Nearest Support'), value: supportVal, type: 'support' },
+        { label: t('aiStrategy.structureSection.nearestResistance', 'Nearest Resistance'), value: resistVal, type: 'resistance' },
+        { label: t('aiStrategy.structureSection.pivotStandard', 'Pivot Standard (P)'), value: pivotP, type: 'pivot' },
+        { label: t('aiStrategy.structureSection.resistance1', 'Resistance 1 (R1)'), value: r1, type: 'resistance' },
+        { label: t('aiStrategy.structureSection.support1', 'Support 1 (S1)'), value: s1, type: 'support' },
     ];
 
     const defaultEvidence = [
-        'Price holding firmly above Pivot Standard level 4,437.78',
-        'Clean test and rejection of Nearest Support at 4,418.72',
-        'Immediate upside target oriented toward Resistance 1 (R1) 4,440.97',
+        t('aiStrategy.structureSection.defaultEvidence1', 'Price holding firmly above Pivot Standard level 4,437.78'),
+        t('aiStrategy.structureSection.defaultEvidence2', 'Clean test and rejection of Nearest Support at 4,418.72'),
+        t('aiStrategy.structureSection.defaultEvidence3', 'Immediate upside target oriented toward Resistance 1 (R1) 4,440.97'),
     ];
 
     const evidenceList = Array.isArray(evidence) && evidence.length > 0 ? evidence : defaultEvidence;
@@ -54,8 +54,8 @@ export default function StructureSection({
                         <IndicatorIcon type="structure" />
                     </div>
                     <div>
-                        <h4 className={styles.domainMainTitle}>STRUCTURE & KEY LEVELS & EVIDENCE</h4>
-                        <span className={styles.domainSubtitle}>Support, resistance, pivot order flow & price action boundaries</span>
+                        <h4 className={styles.domainMainTitle}>{t('aiStrategy.structureSection.title', 'STRUCTURE & KEY LEVELS & EVIDENCE')}</h4>
+                        <span className={styles.domainSubtitle}>{t('aiStrategy.structureSection.subtitle', 'Support, resistance, pivot order flow & price action boundaries')}</span>
                     </div>
                 </div>
                 <div
@@ -66,7 +66,7 @@ export default function StructureSection({
                         background: 'rgba(24, 201, 139, 0.1)'
                     }}
                 >
-                    NEUTRAL • {structureScore}/{maxScore}
+                    {t('aiStrategy.structureSection.neutralScore', 'NEUTRAL • {{score}}/{{max}}', { score: structureScore, max: maxScore })}
                 </div>
             </div>
 
@@ -76,7 +76,7 @@ export default function StructureSection({
                 <div className={styles.structureScoreCardColumn}>
                     <div className={styles.structureScoreCard}>
                         <div className={styles.structScoreCardTop}>
-                            <span className={styles.structCardHeading}>Market Structure</span>
+                            <span className={styles.structCardHeading}>{t('aiStrategy.structureSection.marketStructure', 'Market Structure')}</span>
                             <span className={styles.structCardFraction}>{structureScore} <span style={{ color: 'rgba(255,255,255,0.4)' }}>/ {maxScore}</span></span>
                         </div>
                         <div className={styles.structProgressTrack}>
@@ -108,7 +108,7 @@ export default function StructureSection({
                                         color: lvl.type === 'support' ? '#18C98B' : lvl.type === 'resistance' ? '#EF4444' : '#18C98B'
                                     }}
                                 >
-                                    {lvl.type === 'support' ? 'Support' : lvl.type === 'resistance' ? 'Resistance' : 'Pivot (P)'}
+                                    {lvl.type === 'support' ? t('aiStrategy.structureSection.support', 'Support') : lvl.type === 'resistance' ? t('aiStrategy.structureSection.resistance', 'Resistance') : t('aiStrategy.structureSection.pivotP', 'Pivot (P)')}
                                 </span>
                             </div>
                         ))}
@@ -122,7 +122,7 @@ export default function StructureSection({
                             <span className={styles.evidenceTagDot} />
                             <span className={styles.evidenceTitleText}>{t('aiStrategy.structureEvidence', 'STRUCTURE EVIDENCE')}</span>
                         </div>
-                        <span className={styles.evidenceVerifiedBadge}>KEY LEVELS</span>
+                        <span className={styles.evidenceVerifiedBadge}>{t('aiStrategy.structureSection.keyLevels', 'KEY LEVELS')}</span>
                     </div>
                     <ul className={styles.domainEvidenceList}>
                         {evidenceList.map((item, idx) => (

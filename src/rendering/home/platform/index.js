@@ -5,55 +5,58 @@ import styles from './platform.module.scss';
 import { useRouter } from 'next/navigation';
 import { navigateFeature } from '@/lib/authRedirect';
 import Textbutton from '@/components/textbutton';
+import { useLanguage } from '@/context/LanguageContext';
 
 const AiChat = '/assets/images/ai-chat.png';
 const AiTrade = '/assets/images/ai-trade.png';
 const AiStrategy = '/assets/images/ai-strategy.png';
 
-const platformData = [
+const getPlatformData = (t) => [
     {
         topIcon: '/assets/icons/chart-square.svg',
         image: AiTrade,
-        title: 'AI CHART SCANNER',
+        title: t('homeSections.platform.chartScannerTitle', 'AI CHART SCANNER'),
         publicPath: '/ai-chart-scanner',
         dashboardPath: '/chart-scanner',
-        desc: 'Multi-timeframe technical pattern\ndetection & chart vision.',
+        desc: t('homeSections.platform.chartScannerDesc', 'Multi-timeframe technical pattern\ndetection & chart vision.'),
         features: [
-            { icon: '/assets/icons/market-analysis.svg', text: 'Market\nAnalysis' },
-            { icon: '/assets/icons/smart-signals.svg', text: 'Smart Trade\nSignals' },
-            { icon: '/assets/icons/real-time.svg', text: 'Real-time\nInsights' },
+            { icon: '/assets/icons/market-analysis.svg', text: t('homeSections.platform.feature1', 'Market\nAnalysis') },
+            { icon: '/assets/icons/smart-signals.svg', text: t('homeSections.platform.feature2', 'Smart Trade\nSignals') },
+            { icon: '/assets/icons/real-time.svg', text: t('homeSections.platform.feature3', 'Real-time\nInsights') },
         ]
     },
     {
         topIcon: '/assets/icons/chat-square.svg',
         image: AiChat,
-        title: 'AI MARKET ASSISTANT',
+        title: t('homeSections.platform.marketAssistantTitle', 'AI MARKET ASSISTANT'),
         publicPath: '/ai-market-assistant',
         dashboardPath: '/market-assistant',
-        desc: 'Ask AI about markets, strategies,\nsignals, and trading decisions.',
+        desc: t('homeSections.platform.marketAssistantDesc', 'Ask AI about markets, strategies,\nsignals, and trading decisions.'),
         features: [
-            { icon: '/assets/icons/ai-conv.svg', text: 'AI-Powered\nConversations' },
-            { icon: '/assets/icons/market-knowledge.svg', text: 'Market\nKnowledge' },
-            { icon: '/assets/icons/instant-answers.svg', text: 'Instant\nAnswers' },
+            { icon: '/assets/icons/ai-conv.svg', text: t('homeSections.platform.feature4', 'AI-Powered\nConversations') },
+            { icon: '/assets/icons/market-knowledge.svg', text: t('homeSections.platform.feature5', 'Market\nKnowledge') },
+            { icon: '/assets/icons/instant-answers.svg', text: t('homeSections.platform.feature6', 'Instant\nAnswers') },
         ]
     },
     {
         topIcon: '/assets/icons/shield-square.svg',
         image: AiStrategy,
-        title: 'AI TRADING SIGNAL',
+        title: t('homeSections.platform.tradingSignalTitle', 'AI TRADING SIGNAL'),
         publicPath: '/ai-trading-signal',
         dashboardPath: '/trading-signal',
-        desc: 'Build and analyze smarter trading\nstrategies with AI.',
+        desc: t('homeSections.platform.tradingSignalDesc', 'Build and analyze smarter trading\nstrategies with AI.'),
         features: [
-            { icon: '/assets/icons/strategy-builder.svg', text: 'Strategy\nBuilder' },
-            { icon: '/assets/icons/performance.svg', text: 'Performance\nAnalysis' },
-            { icon: '/assets/icons/risk-mgt.svg', text: 'Risk\nManagement' },
+            { icon: '/assets/icons/strategy-builder.svg', text: t('homeSections.platform.feature7', 'Strategy\nBuilder') },
+            { icon: '/assets/icons/performance.svg', text: t('homeSections.platform.feature8', 'Performance\nAnalysis') },
+            { icon: '/assets/icons/risk-mgt.svg', text: t('homeSections.platform.feature9', 'Risk\nManagement') },
         ]
     }
 ];
 
 export default function Platform() {
     const router = useRouter();
+    const { t } = useLanguage();
+    const platformData = getPlatformData(t);
     return (
         <div className={styles.platform}>
             {/* Animated Cyber Gold Top Border */}
@@ -132,17 +135,17 @@ export default function Platform() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                     >
-                        <Textbutton text="THE PLATFORM" />
+                        <Textbutton text={t('homeSections.platform.badge', 'THE PLATFORM')} />
                     </motion.div>
 
                     <h2>
-                        ONE PLATFORM. EVERY <br />
-                        <span>TRADING TOOL</span> YOU NEED
+                        {t('homeSections.platform.headLine1', 'ONE PLATFORM. EVERY')} <br />
+                        <span>{t('homeSections.platform.headHighlight', 'TRADING TOOL')}</span> {t('homeSections.platform.headLine2', 'YOU NEED')}
                     </h2>
 
                     <p>
-                        Everything from AI trading signals and market intelligence to strategy creation,<br />
-                        risk analysis, and more — all in one powerful platform.
+                        {t('homeSections.platform.descLine1', 'Everything from AI trading signals and market intelligence to strategy creation,')}<br />
+                        {t('homeSections.platform.descLine2', 'risk analysis, and more — all in one powerful platform.')}
                     </p>
                 </motion.div>
 
@@ -174,7 +177,7 @@ export default function Platform() {
                             }}
                         >
                             <div className={styles.topIcon}>
-                                <img src={card.topIcon} alt="Icon" />
+                                <img src={card.topIcon} alt={t('homeSections.platform.iconAlt', 'Icon')} />
                             </div>
 
                             <motion.div
@@ -193,7 +196,7 @@ export default function Platform() {
                                     {card.features.map((feat, i) => (
                                         <React.Fragment key={i}>
                                             <div className={styles.featureItem}>
-                                                <img src={feat.icon} alt="Feature" />
+                                                <img src={feat.icon} alt={t('homeSections.platform.featureAlt', 'Feature')} />
                                                 <span dangerouslySetInnerHTML={{ __html: feat.text.replace(/\n/g, '<br />') }}></span>
                                             </div>
                                             {i < card.features.length - 1 && <div className={styles.divider}></div>}

@@ -20,9 +20,12 @@ import RiskAnalysisSkeleton from './RiskAnalysisSkeleton';
 import { useTheme } from '@/context/ThemeContext';
 import { riskService } from '@/services/riskService';
 import { toast } from '@/components/toast';
+import { useLanguage } from '@/context/LanguageContext';
+import { localizeServerText } from '@/lib/i18n';
 
 export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isHistoryActive, historyRefreshKey }) {
     const { theme } = useTheme();
+    const { t } = useLanguage();
     const isDark = theme !== 'light';
 
     const [instruments, setInstruments] = useState([]);
@@ -140,12 +143,15 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
         try {
             const res = await riskService.analyzeRisk(payload);
             setAnalysisResult(res);
-            toast?.success?.('AI Risk Audit completed successfully!');
+            toast?.success?.(t('riskManagement.riskAnalysisTab.auditSuccess', 'AI Risk Audit completed successfully!'));
             if (onAuditCompleted) onAuditCompleted();
         } catch (err) {
             console.error('Failed to analyze risk:', err);
-            const msg = err.message || 'Risk analysis failed. Please verify credits.';
-            toast?.error?.(msg);
+            if (err.message) {
+                localizeServerText(err.message).then((m) => toast?.error?.(m));
+            } else {
+                toast?.error?.(t('riskManagement.riskAnalysisTab.analysisFailed', 'Risk analysis failed. Please verify credits.'));
+            }
         } finally {
             setAnalyzing(false);
         }
@@ -169,7 +175,7 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                     margin_required: detail.margin_required || detail.margin || 733.16,
                     pip_value: detail.pip_value || 10,
                     risk_reward: detail.risk_reward || detail.risk_reward_ratio || '1 : 2.2',
-                    risk_reward_status: detail.risk_reward_status || 'Good',
+                    risk_reward_status: detail.risk_reward_status || t('riskManagement.riskAnalysisTab.good', 'Good'),
                     stop_loss_pips: detail.stop_loss_pips || 50,
                     take_profit_pips: detail.take_profit_pips || 110,
                     account_balance: detail.account_balance || detail.balance || 10000,
@@ -183,7 +189,7 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                     active_trades: detail.active_trades || '3 / 3',
                     consecutive_losses: detail.consecutive_losses || '0 / 3',
                     average_rr: detail.average_rr || '1:2.4',
-                    safety_clearance: detail.safety_clearance || 'Passed All Gates',
+                    safety_clearance: detail.safety_clearance || t('riskManagement.riskAnalysisTab.passedAllGates', 'Passed All Gates'),
                 };
 
                 const normalized = {
@@ -197,7 +203,7 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
             }
         } catch (err) {
             console.error('Failed to load audit snapshot:', err);
-            toast?.error?.('Failed to load past audit snapshot');
+            toast?.error?.(t('riskManagement.riskAnalysisTab.loadSnapshotFailed', 'Failed to load past audit snapshot'));
         } finally {
             setLoadingHistory(false);
         }
@@ -232,10 +238,10 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                             <line x1="19" y1="12" x2="5" y2="12" />
                             <polyline points="12 19 5 12 12 5" />
                         </svg>
-                        <span>Back to Calculator</span>
+                        <span>{t('riskManagement.riskAnalysisTab.backToCalculator', 'Back to Calculator')}</span>
                     </button>
                     <HistoryButton
-                        text="History"
+                        text={t('riskManagement.riskAnalysisTab.history', 'History')}
                         onClick={() => setShowHistoryDrawer(true)}
                     />
                 </div>
@@ -348,10 +354,10 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
 
                         <div className={commonStyles.showcaseLeft}>
                             <h3 className={commonStyles.showcaseTitle}>
-                                Institutional Pre-Trade Risk Verification
+                                {t('riskManagement.riskAnalysisTab.showcaseTitle', 'Institutional Pre-Trade Risk Verification')}
                             </h3>
                             <p className={commonStyles.showcaseSubtitle}>
-                                Multi-factor position sizing floored to broker steps, Wilder ATR noise buffer, and Gemini AI pre-trade verification.
+                                {t('riskManagement.riskAnalysisTab.showcaseSubtitle', 'Multi-factor position sizing floored to broker steps, Wilder ATR noise buffer, and Gemini AI pre-trade verification.')}
                             </p>
                             <div className={commonStyles.showcaseActionRow}>
                                 <button
@@ -359,7 +365,7 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                                     className={commonStyles.guidelinesLinkBtn}
                                     onClick={() => setShowSafetyModal(true)}
                                 >
-                                    <span>Safety Guidelines</span>
+                                    <span>{t('riskManagement.riskAnalysisTab.safetyGuidelines', 'Safety Guidelines')}</span>
                                     <svg width="22" height="14" viewBox="0 0 24 14" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                                         <line x1="2" y1="7" x2="20" y2="7" />
                                         <polyline points="14 1 20 7 14 13" />
@@ -378,7 +384,7 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                                     </svg>
-                                    Pre-Trade Safety Protocol
+                                    {t('riskManagement.riskAnalysisTab.protocolTitle', 'Pre-Trade Safety Protocol')}
                                 </h4>
                             </div>
 
@@ -391,8 +397,8 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                                         </svg>
                                     </div>
                                     <div className={commonStyles.stepContent}>
-                                        <h4>01. Select Instrument & Direction</h4>
-                                        <p>Choose from 24 supported assets across Forex, Metals, Indices, and Crypto with real-time pip calculations.</p>
+                                        <h4>{t('riskManagement.riskAnalysisTab.step1Title', '01. Select Instrument & Direction')}</h4>
+                                        <p>{t('riskManagement.riskAnalysisTab.step1Desc', 'Choose from 24 supported assets across Forex, Metals, Indices, and Crypto with real-time pip calculations.')}</p>
                                     </div>
                                 </div>
 
@@ -403,8 +409,8 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                                         </svg>
                                     </div>
                                     <div className={commonStyles.stepContent}>
-                                        <h4>02. Configure Risk Budget</h4>
-                                        <p>Define risk % of balance (0.5% - 3%) and stop loss. Position sizing auto-floors to broker lot steps so you never exceed your loss budget.</p>
+                                        <h4>{t('riskManagement.riskAnalysisTab.step2Title', '02. Configure Risk Budget')}</h4>
+                                        <p>{t('riskManagement.riskAnalysisTab.step2Desc', 'Define risk % of balance (0.5% - 3%) and stop loss. Position sizing auto-floors to broker lot steps so you never exceed your loss budget.')}</p>
                                     </div>
                                 </div>
 
@@ -416,8 +422,8 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
                                         </svg>
                                     </div>
                                     <div className={commonStyles.stepContent}>
-                                        <h4>03. Run AI Risk Audit</h4>
-                                        <p>Google Gemini analyzes technical alignment, ATR volatility noise, and high-impact economic news to issue an automated trade verdict.</p>
+                                        <h4>{t('riskManagement.riskAnalysisTab.step3Title', '03. Run AI Risk Audit')}</h4>
+                                        <p>{t('riskManagement.riskAnalysisTab.step3Desc', 'Google Gemini analyzes technical alignment, ATR volatility noise, and high-impact economic news to issue an automated trade verdict.')}</p>
                                     </div>
                                 </div>
                             </div>

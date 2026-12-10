@@ -6,6 +6,7 @@ import { tradeSnapApi } from '@/lib/api';
 import { historyDeletes } from '@/lib/historyDeletes';
 import { extractTradesFromPayload } from '@/lib/tradeSnapApi';
 import { getStoredUserId } from '@/lib/authSession';
+import { tr, localizeServerText } from '@/lib/i18n';
 
 export default function useTradeSnapHistory({ setError }) {
     const [historyOpen, setHistoryOpen] = useState(false);
@@ -31,7 +32,7 @@ export default function useTradeSnapHistory({ setError }) {
     const openHistory = async () => {
         const userId = getStoredUserId();
         if (!userId) {
-            setError('User not found. Please login again.');
+            setError(tr('tradeSnap.useTradeSnapHistory.userNotFound', 'User not found. Please login again.'));
             return;
         }
         setHistoryOpen(true);
@@ -42,7 +43,7 @@ export default function useTradeSnapHistory({ setError }) {
             rawList = rawList.filter(item => item?.is_delete !== true);
             setHistoryItems(normalizeHistory(rawList));
         } catch (e) {
-            setError(e?.message || 'Failed to load history');
+            setError(e?.message || tr('tradeSnap.useTradeSnapHistory.loadFailed', 'Failed to load history'));
             setHistoryItems([]);
         } finally {
             setHistoryLoading(false);
@@ -63,14 +64,14 @@ export default function useTradeSnapHistory({ setError }) {
     const confirmDeleteHistory = async () => {
         if (!pendingDeleteHistory) return;
         if (!pendingDeleteHistory.deleteId) {
-            toast.error('Unable to delete this history item.');
+            toast.error(tr('tradeSnap.useTradeSnapHistory.unableToDelete', 'Unable to delete this history item.'));
             closeDeleteHistoryModal();
             return;
         }
 
         const userId = getStoredUserId();
         if (!userId) {
-            toast.error('User not found. Please login again.');
+            toast.error(tr('tradeSnap.useTradeSnapHistory.userNotFound', 'User not found. Please login again.'));
             closeDeleteHistoryModal();
             return;
         }
@@ -81,9 +82,9 @@ export default function useTradeSnapHistory({ setError }) {
                 id: pendingDeleteHistory.deleteId,
             });
             setHistoryItems((prev) => prev.filter((item) => item.id !== pendingDeleteHistory.id));
-            toast.success('History deleted successfully.');
+            toast.success(tr('tradeSnap.useTradeSnapHistory.deleted', 'History deleted successfully.'));
         } catch (e) {
-            toast.error(e?.message || 'Failed to delete history item.');
+            localizeServerText(e?.message || tr('tradeSnap.useTradeSnapHistory.deleteFailed', 'Failed to delete history item.')).then((m) => toast.error(m));
         } finally {
             closeDeleteHistoryModal();
         }

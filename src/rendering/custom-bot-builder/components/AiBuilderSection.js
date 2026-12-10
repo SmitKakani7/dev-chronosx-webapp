@@ -3,6 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
 import styles from '../customBotBuilder.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 
 const DescribeIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -45,42 +46,44 @@ const BacktestIcon = () => (
   </svg>
 );
 
-const STEPS_FLOW = [
+const getStepsFlow = (t) => [
   {
-    step: "Describe",
-    title: "Natural Language Strategy",
-    desc: "Explain your trading concept in plain English without writing any code.",
+    step: t('customBotBuilder.aiBuilderSection.describe', 'Describe'),
+    title: t('customBotBuilder.aiBuilderSection.naturalLanguageStrategy', 'Natural Language Strategy'),
+    desc: t('customBotBuilder.aiBuilderSection.explainYourTradingConcept', 'Explain your trading concept in plain English without writing any code.'),
     icon: <DescribeIcon />
   },
   {
-    step: "Generate",
-    title: "AI Strategy Conversion",
-    desc: "Transform your concept into structured indicators, entry conditions, and exit rules.",
+    step: t('customBotBuilder.aiBuilderSection.generate', 'Generate'),
+    title: t('customBotBuilder.aiBuilderSection.aiStrategyConversion', 'AI Strategy Conversion'),
+    desc: t('customBotBuilder.aiBuilderSection.transformYourConceptInto', 'Transform your concept into structured indicators, entry conditions, and exit rules.'),
     icon: <GenerateIcon />
   },
   {
-    step: "Refine",
-    title: "Interactive Parameter Tuning",
-    desc: "Adjust parameters, add trailing stops, or apply multi-timeframe filters in seconds.",
+    step: t('customBotBuilder.aiBuilderSection.refine', 'Refine'),
+    title: t('customBotBuilder.aiBuilderSection.interactiveParameterTuning', 'Interactive Parameter Tuning'),
+    desc: t('customBotBuilder.aiBuilderSection.adjustParametersAddTrailing', 'Adjust parameters, add trailing stops, or apply multi-timeframe filters in seconds.'),
     icon: <RefineIcon />
   },
   {
-    step: "Backtest",
-    title: "Backtest & Evaluate",
-    desc: "Simulate performance over multi-year tick data and inspect win rate before live deployment.",
+    step: t('customBotBuilder.aiBuilderSection.backtest', 'Backtest'),
+    title: t('customBotBuilder.aiBuilderSection.backtestEvaluate', 'Backtest & Evaluate'),
+    desc: t('customBotBuilder.aiBuilderSection.simulatePerformanceOverMulti', 'Simulate performance over multi-year tick data and inspect win rate before live deployment.'),
     icon: <BacktestIcon />
   }
 ];
 
 export default function AiBuilderSection({ refProp }) {
+  const { t } = useLanguage();
+  const STEPS_FLOW = getStepsFlow(t);
   return (
     <section ref={refProp} className={styles.aiBuilderSection}>
       <div className="container">
         <SectionHeader
-          badge="AI BOT BUILDER"
-          title1="From Trading Idea"
-          title2="to Algorithm"
-          description="Have a strategy but don't want to build every rule manually? Just explain what you want your bot to do."
+          badge={t('customBotBuilder.aiBuilderSection.aiBotBuilder', 'AI BOT BUILDER')}
+          title1={t('customBotBuilder.aiBuilderSection.fromTradingIdea', 'From Trading Idea')}
+          title2={t('customBotBuilder.aiBuilderSection.toAlgorithm', 'to Algorithm')}
+          description={t('customBotBuilder.aiBuilderSection.haveAStrategyBut', 'Have a strategy but don\'t want to build every rule manually? Just explain what you want your bot to do.')}
         />
 
         <div className={styles.aiChatGrid}>
@@ -117,7 +120,7 @@ export default function AiBuilderSection({ refProp }) {
             <div className={styles.imageWrapper}>
               <img
                 src="/assets/images/ai-robot-builder.png"
-                alt="ChronosX AI Bot Builder Robot"
+                alt={t('customBotBuilder.aiBuilderSection.chronosxAiBotBuilder', 'ChronosX AI Bot Builder Robot')}
                 className={styles.robotImage}
               />
               <div className={styles.imageOverlayGradient} />

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from '../styles/paymentSuccessModal.module.scss';
 import { useLanguage } from '@/context/LanguageContext';
+import { formatDate, formatNumber } from '@/lib/i18n';
 
 export default function PaymentSuccessModal({
     isOpen,
@@ -17,17 +18,17 @@ export default function PaymentSuccessModal({
 
     if (!isOpen) return null;
 
-    const planName = plan?.name || 'Pro';
-    const credits = plan?.credits ? `${plan.credits.toLocaleString()} CX Credits` : '200 CX Credits';
-    const validity = plan?.validity || '1 Month';
+    const planName = plan?.name || t('plans.paymentSuccessModal.defaultPlan', 'Pro');
+    const credits = plan?.credits ? t('plans.paymentSuccessModal.cxCredits', '{{count}} CX Credits', { count: formatNumber(plan.credits) }) : t('plans.paymentSuccessModal.defaultCredits', '200 CX Credits');
+    const validity = plan?.validity || t('plans.paymentSuccessModal.defaultValidity', '1 Month');
     const displayOrder = orderId || `INV-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 
     const today = new Date();
     const durationDays = (plan?.id === 'pro') ? 180 : (plan?.id === 'growth') ? 90 : 30;
     const expiryDate = new Date(today.getTime() + durationDays * 86400000);
 
-    const formattedStart = today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    const formattedEnd = expiryDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const formattedStart = formatDate(today, { month: 'short', day: 'numeric', year: 'numeric' });
+    const formattedEnd = formatDate(expiryDate, { month: 'short', day: 'numeric', year: 'numeric' });
 
     return (
         <AnimatePresence>
@@ -61,7 +62,7 @@ export default function PaymentSuccessModal({
                     <div className={styles.activatedPlanBox}>
                         <div className={styles.row}>
                             <span>{t('plans.activatedTier', 'Activated Tier')}</span>
-                            <span className={styles.highlightValue}>{planName} Tier</span>
+                            <span className={styles.highlightValue}>{t('plans.paymentSuccessModal.tierName', '{{name}} Tier', { name: planName })}</span>
                         </div>
 
                         <div className={styles.row}>

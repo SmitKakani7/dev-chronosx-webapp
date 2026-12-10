@@ -41,7 +41,7 @@ export default function LiveScannerDemoSection({
                             <span className={`${styles.dot} ${styles.dotRed}`} />
                             <span className={`${styles.dot} ${styles.dotYellow}`} />
                             <span className={`${styles.dot} ${styles.dotGreen}`} />
-                            <span className={styles.brandTitle}>CHRONOSX // VISION AI TRADE ENGINE</span>
+                            <span className={styles.brandTitle}>{t('aiTrade.liveScannerDemo.brandTitle', 'CHRONOSX // VISION AI TRADE ENGINE')}</span>
                         </div>
 
                         {/* Preset Tabs */}
@@ -62,7 +62,7 @@ export default function LiveScannerDemoSection({
                             <span className={styles.pulseDot}>
                                 <span className={styles.pulseRing} />
                             </span>
-                            <span>OCR V3.4 READY</span>
+                            <span>{t('aiTrade.liveScannerDemo.ocrReady', 'OCR V3.4 READY')}</span>
                         </div>
                     </div>
 
@@ -83,8 +83,8 @@ export default function LiveScannerDemoSection({
                                             <div className={styles.scanAnimationBox}>
                                                 <div className={styles.laserScanLine} />
                                                 <div className={styles.scanSpinner} />
-                                                <h4>VISION AI SCANNING IN PROGRESS</h4>
-                                                <p>Extracting candlestick structures, order blocks &amp; S/R liquidity...</p>
+                                                <h4>{t('aiTrade.liveScannerDemo.scanning', 'VISION AI SCANNING IN PROGRESS')}</h4>
+                                                <p>{t('aiTrade.liveScannerDemo.extracting', 'Extracting candlestick structures, order blocks & S/R liquidity...')}</p>
                                                 <div className={styles.scanProgressBar}>
                                                     <div
                                                         className={styles.scanProgressFill}
@@ -117,7 +117,7 @@ export default function LiveScannerDemoSection({
 
                                         {/* Pattern Bounding Box */}
                                         <rect x="180" y="90" width="220" height="110" fill="rgba(24, 201, 139, 0.05)" stroke="rgba(24, 201, 139, 0.4)" strokeDasharray="3 3" rx="6" />
-                                        <text x="190" y="108" fill="#18C98B" fontSize="10" fontWeight="800">PATTERN: {selectedPreset.patternDetected.toUpperCase()}</text>
+                                        <text x="190" y="108" fill="#18C98B" fontSize="10" fontWeight="800">{t('aiTrade.liveScannerDemo.patternLabel', 'PATTERN: {{pattern}}', { pattern: selectedPreset.patternDetected.toUpperCase() })}</text>
 
                                         {/* Candlesticks sequence */}
                                         <line x1="40" y1="160" x2="40" y2="220" stroke="#10B981" strokeWidth="2" />
@@ -154,7 +154,7 @@ export default function LiveScannerDemoSection({
                                     {/* Floating Callout Badges */}
                                     <div className={styles.visionCallout}>
                                         <div className={styles.calloutDot} />
-                                        <span>Vision AI Confirmed: {selectedPreset.patternDetected}</span>
+                                        <span>{t('aiTrade.liveScannerDemo.visionConfirmed', 'Vision AI Confirmed: {{pattern}}', { pattern: selectedPreset.patternDetected })}</span>
                                     </div>
                                 </div>
 
@@ -177,7 +177,7 @@ export default function LiveScannerDemoSection({
                                             <polyline points="17 8 12 3 7 8" />
                                             <line x1="12" y1="3" x2="12" y2="15" />
                                         </svg>
-                                        <span>{uploadedFile ? `Uploaded: ${uploadedFile}` : 'Drag & Drop or Click to Test Your Chart Screenshot'}</span>
+                                        <span>{uploadedFile ? t('aiTrade.liveScannerDemo.uploaded', 'Uploaded: {{file}}', { file: uploadedFile }) : t('aiTrade.liveScannerDemo.dragDrop', 'Drag & Drop or Click to Test Your Chart Screenshot')}</span>
                                     </button>
                                 </div>
                             </div>
@@ -194,7 +194,7 @@ export default function LiveScannerDemoSection({
                                         </svg>
                                     </div>
                                     <div>
-                                        <span className={styles.resultHeaderTag}>AI TRADE ANALYSIS RESULT</span>
+                                        <span className={styles.resultHeaderTag}>{t('aiTrade.liveScannerDemo.resultTag', 'AI TRADE ANALYSIS RESULT')}</span>
                                         <h3 className={styles.resultPairTitle}>
                                             {selectedPreset.pair} <span className={styles.tfBadge}>{selectedPreset.timeframe}</span>
                                         </h3>
@@ -205,20 +205,20 @@ export default function LiveScannerDemoSection({
                                     type="button"
                                     onClick={onCopyPlan}
                                     className={styles.copyBtn}
-                                    title="Copy Trade Setup to Clipboard"
+                                    title={t('aiTrade.liveScannerDemo.copyTitle', 'Copy Trade Setup to Clipboard')}
                                 >
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                                     </svg>
-                                    <span>Copy Setup</span>
+                                    <span>{t('aiTrade.liveScannerDemo.copySetup', 'Copy Setup')}</span>
                                 </button>
                             </div>
 
                             {/* Decision Pill & Conviction Bar */}
                             <div className={styles.decisionBanner}>
                                 <div className={styles.decisionInfo}>
-                                    <span className={styles.decisionLabel}>TRADE DECISION:</span>
+                                    <span className={styles.decisionLabel}>{t('aiTrade.liveScannerDemo.tradeDecision', 'TRADE DECISION:')}</span>
                                     <div className={selectedPreset.decisionType === 'buy' ? styles.decisionBuy : styles.decisionSell}>
                                         <span className={styles.statusDotGreen} />
                                         <strong>{selectedPreset.decision}</strong>
@@ -226,7 +226,7 @@ export default function LiveScannerDemoSection({
                                 </div>
 
                                 <div className={styles.convictionBadge}>
-                                    <span className={styles.convLabel}>CONFIDENCE</span>
+                                    <span className={styles.convLabel}>{t('aiTrade.liveScannerDemo.confidence', 'CONFIDENCE')}</span>
                                     <span className={styles.convVal}>{selectedPreset.confidence}</span>
                                 </div>
                             </div>
@@ -240,37 +240,37 @@ export default function LiveScannerDemoSection({
                                             <circle cx="12" cy="6" r="2" />
                                         </svg>
                                     </div>
-                                    <h5>EXECUTION BLUEPRINT</h5>
+                                    <h5>{t('aiTrade.liveScannerDemo.blueprint', 'EXECUTION BLUEPRINT')}</h5>
                                 </div>
 
                                 <div className={styles.execRows}>
                                     <div className={styles.execRow}>
-                                        <span className={styles.execKey}>Entry Zone:</span>
+                                        <span className={styles.execKey}>{t('aiTrade.liveScannerDemo.entryZone', 'Entry Zone:')}</span>
                                         <span className={styles.execValHighlight}>{selectedPreset.entryZone}</span>
                                     </div>
 
                                     <div className={styles.execRow}>
-                                        <span className={styles.execKey}>Protection Stop Loss:</span>
+                                        <span className={styles.execKey}>{t('aiTrade.liveScannerDemo.stopLoss', 'Protection Stop Loss:')}</span>
                                         <span className={styles.execValSl}>{selectedPreset.stopLoss}</span>
                                     </div>
 
                                     <div className={styles.execRow}>
-                                        <span className={styles.execKey}>Target 1 (TP1):</span>
+                                        <span className={styles.execKey}>{t('aiTrade.liveScannerDemo.target1', 'Target 1 (TP1):')}</span>
                                         <span className={styles.execValTp}>{selectedPreset.tp1}</span>
                                     </div>
 
                                     <div className={styles.execRow}>
-                                        <span className={styles.execKey}>Target 2 (TP2):</span>
+                                        <span className={styles.execKey}>{t('aiTrade.liveScannerDemo.target2', 'Target 2 (TP2):')}</span>
                                         <span className={styles.execValTp}>{selectedPreset.tp2}</span>
                                     </div>
 
                                     <div className={styles.execRow}>
-                                        <span className={styles.execKey}>Target 3 (TP3):</span>
+                                        <span className={styles.execKey}>{t('aiTrade.liveScannerDemo.target3', 'Target 3 (TP3):')}</span>
                                         <span className={styles.execValTp}>{selectedPreset.tp3}</span>
                                     </div>
 
                                     <div className={styles.execRow}>
-                                        <span className={styles.execKey}>Risk-to-Reward Ratio:</span>
+                                        <span className={styles.execKey}>{t('aiTrade.liveScannerDemo.rrr', 'Risk-to-Reward Ratio:')}</span>
                                         <span className={styles.execValRrr}>{selectedPreset.rrr}</span>
                                     </div>
                                 </div>
@@ -284,7 +284,7 @@ export default function LiveScannerDemoSection({
                                             <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z" />
                                         </svg>
                                     </div>
-                                    <h5>TRADE RATIONALE &amp; VISION FINDINGS</h5>
+                                    <h5>{t('aiTrade.liveScannerDemo.rationale', 'TRADE RATIONALE & VISION FINDINGS')}</h5>
                                 </div>
                                 <p className={styles.rationaleText}>
                                     {selectedPreset.rationale}
@@ -298,7 +298,7 @@ export default function LiveScannerDemoSection({
                                     onClick={() => authNavigate(router, '/chart-scanner')}
                                     className={styles.openLiveDeskBtn}
                                 >
-                                    <span>Open in Full Scanner Desk</span>
+                                    <span>{t('aiTrade.liveScannerDemo.openDesk', 'Open in Full Scanner Desk')}</span>
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                         <line x1="5" y1="12" x2="19" y2="12" />
                                         <polyline points="12 5 19 12 12 19" />

@@ -10,20 +10,20 @@ import CommonCta from '@/components/commonCta';
 import styles from './aboutUs.module.scss';
 
 // Institutional Metrics
-const METRICS = [
-    { value: '$4.2B+', label: 'Volume Analyzed', sub: 'Processed across global FX & metals' },
-    { value: '99.99%', label: 'Engine Uptime', sub: 'Institutional high-availability SLA' },
-    { value: '< 12ms', label: 'Signal Latency', sub: 'Ultra-low latency execution speed' },
-    { value: '35,000+', label: 'Active Traders', sub: 'Across 120+ countries worldwide' }
+const getMetrics = (t) => [
+    { value: '$4.2B+', label: t('aboutUs.metrics.volumeAnalyzed', 'Volume Analyzed'), sub: t('aboutUs.metrics.processedAcrossGlobalFx', 'Processed across global FX & metals') },
+    { value: '99.99%', label: t('aboutUs.metrics.engineUptime', 'Engine Uptime'), sub: t('aboutUs.metrics.institutionalHighAvailabilitySla', 'Institutional high-availability SLA') },
+    { value: '< 12ms', label: t('aboutUs.metrics.signalLatency', 'Signal Latency'), sub: t('aboutUs.metrics.ultraLowLatencyExecution', 'Ultra-low latency execution speed') },
+    { value: '35,000+', label: t('aboutUs.metrics.activeTraders', 'Active Traders'), sub: t('aboutUs.metrics.across120CountriesWorldwide', 'Across 120+ countries worldwide') }
 ];
 
 // Core Technology Pillars
-const TECH_PILLARS = [
+const getTechPillars = (t) => [
     {
         id: 'vision',
-        title: 'Deep Neural Vision & OCR',
-        desc: 'Proprietary computer vision models that analyze live charts in milliseconds, detecting liquidity sweeps, break of structure, and high-probability harmonic formations.',
-        badge: 'OCR VISION',
+        title: t('aboutUs.pillars.deepNeuralVisionOcr', 'Deep Neural Vision & OCR'),
+        desc: t('aboutUs.pillars.proprietaryComputerVisionModels', 'Proprietary computer vision models that analyze live charts in milliseconds, detecting liquidity sweeps, break of structure, and high-probability harmonic formations.'),
+        badge: t('aboutUs.pillars.ocrVision', 'OCR VISION'),
         badgeColor: 'gold',
         icon: (
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -34,9 +34,9 @@ const TECH_PILLARS = [
     },
     {
         id: 'signals',
-        title: 'Quantum Signal Ensemble',
-        desc: 'Consensus engine merging real-time macro fundamentals, statistical arbitrage, and order flow metrics to generate precise entry, SL, and multi-tier TP targets.',
-        badge: 'MULTI-MODEL',
+        title: t('aboutUs.pillars.quantumSignalEnsemble', 'Quantum Signal Ensemble'),
+        desc: t('aboutUs.pillars.consensusEngineMergingReal', 'Consensus engine merging real-time macro fundamentals, statistical arbitrage, and order flow metrics to generate precise entry, SL, and multi-tier TP targets.'),
+        badge: t('aboutUs.pillars.multiModel', 'MULTI-MODEL'),
         badgeColor: 'cyan',
         icon: (
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -46,9 +46,9 @@ const TECH_PILLARS = [
     },
     {
         id: 'security',
-        title: 'Zero-Knowledge Security',
-        desc: 'Non-custodial architecture with 256-bit TLS encryption. Your trading credentials, strategies, and analytical queries remain private and protected at all times.',
-        badge: 'ENTERPRISE',
+        title: t('aboutUs.pillars.zeroKnowledgeSecurity', 'Zero-Knowledge Security'),
+        desc: t('aboutUs.pillars.nonCustodialArchitectureWith', 'Non-custodial architecture with 256-bit TLS encryption. Your trading credentials, strategies, and analytical queries remain private and protected at all times.'),
+        badge: t('aboutUs.pillars.enterprise', 'ENTERPRISE'),
         badgeColor: 'emerald',
         icon: (
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -59,9 +59,9 @@ const TECH_PILLARS = [
     },
     {
         id: 'infrastructure',
-        title: 'Global Edge Routing',
-        desc: 'Cross-connected server nodes co-located near primary liquidity centers in London, New York, Dubai, and Singapore for zero-lag data propagation.',
-        badge: 'LOW LATENCY',
+        title: t('aboutUs.pillars.globalEdgeRouting', 'Global Edge Routing'),
+        desc: t('aboutUs.pillars.crossConnectedServerNodes', 'Cross-connected server nodes co-located near primary liquidity centers in London, New York, Dubai, and Singapore for zero-lag data propagation.'),
+        badge: t('aboutUs.pillars.lowLatency', 'LOW LATENCY'),
         badgeColor: 'purple',
         icon: (
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -74,63 +74,68 @@ const TECH_PILLARS = [
 ];
 
 // Timeline Milestones
-const TIMELINE = [
+const getTimeline = (t) => [
     {
         year: '2024',
-        title: 'Genesis & Deep Model Training',
-        desc: 'ChronosX was founded by quantitative engineers and market makers. Initial deep neural models trained on over a decade of institutional tick-level market data.'
+        title: t('aboutUs.timeline.genesisDeepModelTraining', 'Genesis & Deep Model Training'),
+        desc: t('aboutUs.timeline.chronosxWasFoundedBy', 'ChronosX was founded by quantitative engineers and market makers. Initial deep neural models trained on over a decade of institutional tick-level market data.')
     },
     {
         year: '2025',
-        title: 'Neural OCR Vision & Real-Time Engine',
-        desc: 'Launched automated multi-timeframe OCR pattern detection, live Telegram broadcast signals, and real-time economic calendar intelligence.'
+        title: t('aboutUs.timeline.neuralOcrVisionReal', 'Neural OCR Vision & Real-Time Engine'),
+        desc: t('aboutUs.timeline.launchedAutomatedMultiTimeframe', 'Launched automated multi-timeframe OCR pattern detection, live Telegram broadcast signals, and real-time economic calendar intelligence.')
     },
     {
         year: '2026',
-        title: 'Conversational Copilot & Institutional Desk',
-        desc: 'Rolled out institutional webhook bridges for, conversational AI assistant, and custom algorithmic indicator engineering for prop firms.'
+        title: t('aboutUs.timeline.conversationalCopilotInstitutionalDesk', 'Conversational Copilot & Institutional Desk'),
+        desc: t('aboutUs.timeline.rolledOutInstitutionalWebhook', 'Rolled out institutional webhook bridges for, conversational AI assistant, and custom algorithmic indicator engineering for prop firms.')
     }
 ];
 
 // Executive & Quant Leadership
-const LEADERSHIP = [
+const getLeadership = (t) => [
     {
         name: 'Dr. Aris Thorne',
-        role: 'Chief AI Scientist & Co-Founder',
-        bio: 'Ph.D. in Deep Reinforcement Learning from Imperial College. 12+ years developing algorithmic market models for tier-1 quantitative funds.',
-        tag: 'AI RESEARCH'
+        role: t('aboutUs.leadership.chiefAiScientistCo', 'Chief AI Scientist & Co-Founder'),
+        bio: t('aboutUs.leadership.phDInDeep', 'Ph.D. in Deep Reinforcement Learning from Imperial College. 12+ years developing algorithmic market models for tier-1 quantitative funds.'),
+        tag: t('aboutUs.leadership.aiResearch', 'AI RESEARCH')
     },
     {
         name: 'Elena Rostova',
-        role: 'Head of Quantitative Strategy',
-        bio: 'Former Senior FX Structurer at leading European investment banks. Specializes in statistical arbitrage and risk-weighted execution algorithms.',
-        tag: 'QUANT DESK'
+        role: t('aboutUs.leadership.headOfQuantitativeStrategy', 'Head of Quantitative Strategy'),
+        bio: t('aboutUs.leadership.formerSeniorFxStructurer', 'Former Senior FX Structurer at leading European investment banks. Specializes in statistical arbitrage and risk-weighted execution algorithms.'),
+        tag: t('aboutUs.leadership.quantDesk', 'QUANT DESK')
     },
     {
         name: 'Marcus Vance',
-        role: 'VP of Distributed Infrastructure',
-        bio: 'Ex-telecoms and high-frequency trading infrastructure architect. Oversees ChronosX zero-latency global edge network and bridge stability.',
-        tag: 'INFRASTRUCTURE'
+        role: t('aboutUs.leadership.vpOfDistributedInfrastructure', 'VP of Distributed Infrastructure'),
+        bio: t('aboutUs.leadership.exTelecomsAndHigh', 'Ex-telecoms and high-frequency trading infrastructure architect. Oversees ChronosX zero-latency global edge network and bridge stability.'),
+        tag: t('aboutUs.leadership.infrastructure', 'INFRASTRUCTURE')
     },
     {
         name: 'Sophia Lin',
-        role: 'Chief Product Officer',
-        bio: 'Product visionary dedicated to democratizing institutional fintech UX. Passionate about empowering retail traders with intuitive AI copilots.',
-        tag: 'PRODUCT'
+        role: t('aboutUs.leadership.chiefProductOfficer', 'Chief Product Officer'),
+        bio: t('aboutUs.leadership.productVisionaryDedicatedTo', 'Product visionary dedicated to democratizing institutional fintech UX. Passionate about empowering retail traders with intuitive AI copilots.'),
+        tag: t('aboutUs.leadership.product', 'PRODUCT')
     }
 ];
 
 // Global Hubs & Registered Corporate Entity
-const GLOBAL_HUBS = [
-    { city: 'London', role: 'Fintech & Quant Engine Desk', timezone: 'UTC+0 (GMT)' },
-    { city: 'New York', role: 'Market Intelligence & ML Operations', timezone: 'UTC-5 (EST)' },
+const getGlobalHubs = (t) => [
+    { city: 'London', role: t('aboutUs.hubs.fintechQuantEngineDesk', 'Fintech & Quant Engine Desk'), timezone: 'UTC+0 (GMT)' },
+    { city: 'New York', role: t('aboutUs.hubs.marketIntelligenceMlOperations', 'Market Intelligence & ML Operations'), timezone: 'UTC-5 (EST)' },
     { city: 'Dubai (HQ)', role: 'ChronosX Financial Technologies FZ-LLC, Dubai Silicon Oasis, IFZA Building A1, UAE', timezone: 'UTC+4 (GST)' },
-    { city: 'Singapore', role: 'APAC Ultra-Low Latency Gateway', timezone: 'UTC+8 (SGT)' }
+    { city: 'Singapore', role: t('aboutUs.hubs.apacUltraLowLatency', 'APAC Ultra-Low Latency Gateway'), timezone: 'UTC+8 (SGT)' }
 ];
 
 export default function AboutUs() {
     const router = useRouter();
     const { t } = useLanguage();
+    const METRICS = getMetrics(t);
+    const TECH_PILLARS = getTechPillars(t);
+    const TIMELINE = getTimeline(t);
+    const LEADERSHIP = getLeadership(t);
+    const GLOBAL_HUBS = getGlobalHubs(t);
 
     return (
         <div className={styles.aboutPage}>
@@ -209,7 +214,7 @@ export default function AboutUs() {
                             </div>
                             <h3 className={styles.missionCardTitle}>{t('aboutUs.missionTitle', 'Our Mission')}</h3>
                             <p className={styles.missionCardDesc}>
-                                To democratize hedge-fund caliber machine learning tools. We believe every trader deserves access to instant chart OCR vision, high-probability pattern detection, and autonomous risk management without paying prohibitive institutional software fees.
+                                {t('aboutUs.missionBody', 'To democratize hedge-fund caliber machine learning tools. We believe every trader deserves access to instant chart OCR vision, high-probability pattern detection, and autonomous risk management without paying prohibitive institutional software fees.')}
                             </p>
                             <div className={styles.missionHighlight}>
                                 <span className={styles.checkIcon}>✓</span>
@@ -236,7 +241,7 @@ export default function AboutUs() {
                             </div>
                             <h3 className={styles.missionCardTitle}>{t('aboutUs.visionTitle', 'Our Vision')}</h3>
                             <p className={styles.missionCardDesc}>
-                                A unified financial technology ecosystem where human trading intuition is seamlessly augmented by real-time neural networks. By eliminating emotional bias, we enable traders to achieve superior risk-adjusted consistency across dynamic market cycles.
+                                {t('aboutUs.visionBody', 'A unified financial technology ecosystem where human trading intuition is seamlessly augmented by real-time neural networks. By eliminating emotional bias, we enable traders to achieve superior risk-adjusted consistency across dynamic market cycles.')}
                             </p>
                             <div className={styles.missionHighlight}>
                                 <span className={styles.checkIcon}>✓</span>
@@ -358,11 +363,11 @@ export default function AboutUs() {
                     <div className={styles.hubsCard}>
                         <div className={styles.hubsHeader}>
                             <div className={styles.hubsBadge}>
-                                <span>STRATEGIC GLOBAL PRESENCE</span>
+                                <span>{t('aboutUs.hubsBadge', 'STRATEGIC GLOBAL PRESENCE')}</span>
                             </div>
-                            <h2 className={styles.hubsTitle}>Operating Across Primary Financial Centers</h2>
+                            <h2 className={styles.hubsTitle}>{t('aboutUs.hubsTitle', 'Operating Across Primary Financial Centers')}</h2>
                             <p className={styles.hubsSubtitle}>
-                                Connected 24/7 across Asian, European, and American market trading sessions.
+                                {t('aboutUs.hubsSubtitle', 'Connected 24/7 across Asian, European, and American market trading sessions.')}
                             </p>
                         </div>
 
@@ -382,13 +387,13 @@ export default function AboutUs() {
             </div>
             {/* 8. Bottom Call to Action Banner (Common CTA) */}
             <CommonCta
-                badge="ENTERPRISE FINANCIAL INTELLIGENCE"
-                title1="Experience the Power of"
-                title2="ChronosX AI Today"
-                description="Join thousands of elite traders leveraging automated chart pattern recognition, predictive signals, and conversational market copilot."
-                primaryBtnText="GET STARTED FREE"
+                badge={t('aboutUs.ctaBadge', 'ENTERPRISE FINANCIAL INTELLIGENCE')}
+                title1={t('aboutUs.ctaTitle1', 'Experience the Power of')}
+                title2={t('aboutUs.ctaTitle2', 'ChronosX AI Today')}
+                description={t('aboutUs.ctaDesc', 'Join thousands of elite traders leveraging automated chart pattern recognition, predictive signals, and conversational market copilot.')}
+                primaryBtnText={t('aboutUs.ctaPrimary', 'GET STARTED FREE')}
                 primaryBtnAction="/dashboard"
-                secondaryBtnText="CONTACT DESK"
+                secondaryBtnText={t('aboutUs.ctaSecondary', 'CONTACT DESK')}
                 secondaryBtnAction="/contact-us"
             />
 

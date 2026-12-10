@@ -10,7 +10,7 @@ const LanguageContext = createContext({
   isPending: false,
   setLanguage: () => {},
   toggleLanguage: () => {},
-  t: (key, fallback, variables) => fallback || key,
+  t: (key, fallback, variables) => getTranslation('en', key, fallback, variables),
   tDynamic: (item, keyEn) => '',
 });
 

@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react'
 import flags from 'react-phone-number-input/flags';
 import styles from './countrySelect.module.scss';
 import { STANDARD_COUNTRIES } from '@/lib/countries';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function CountrySelect({
     label,
@@ -11,11 +12,13 @@ export default function CountrySelect({
     onChange,
     onCountryCodeChange,
     name = 'region',
-    placeholder = 'Select country / region...',
+    placeholder,
     error = '',
     disabled = false,
     className = ''
 }) {
+    const { t } = useLanguage();
+    const resolvedPlaceholder = placeholder ?? t('countrySelect.placeholder', 'Select country / region...');
     const [isOpen, setIsOpen] = useState(false);
     const [search, setSearch] = useState('');
     const containerRef = useRef(null);
@@ -113,7 +116,7 @@ export default function CountrySelect({
                     )}
 
                     <span className={`${styles.selectedValue} ${!value ? styles.placeholder : ''}`}>
-                        {selectedCountry ? selectedCountry.name : (value || placeholder)}
+                        {selectedCountry ? selectedCountry.name : (value || resolvedPlaceholder)}
                     </span>
                 </div>
 
@@ -134,7 +137,7 @@ export default function CountrySelect({
                         <input
                             ref={searchInputRef}
                             type="text"
-                            placeholder="Search country or code..."
+                            placeholder={t('countrySelect.searchPlaceholder', 'Search country or code...')}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             onClick={(e) => e.stopPropagation()}
@@ -148,7 +151,7 @@ export default function CountrySelect({
                                     setSearch('');
                                     searchInputRef.current?.focus();
                                 }}
-                                title="Clear search"
+                                title={t('countrySelect.clearSearch', 'Clear search')}
                             >
                                 ✕
                             </button>
@@ -186,7 +189,7 @@ export default function CountrySelect({
                                     <circle cx="11" cy="11" r="8" />
                                     <line x1="21" y1="21" x2="16.65" y2="16.65" />
                                 </svg>
-                                <span>No country found</span>
+                                <span>{t('countrySelect.noResults', 'No country found')}</span>
                             </div>
                         )}
                     </div>

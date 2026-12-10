@@ -2,15 +2,17 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from '../aiSnapDashboard.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
 import { ClockIcon, FlameIcon, TrendingUpIcon, GlobeIcon } from '@/icons/aiSnapIcons';
 
 export default function TimeframeSelectionModal({ open, onClose, onSelectTimeframe, timeframeOptions }) {
+    const { t } = useLanguage();
     if (!open) return null;
 
     const defaultOptions = timeframeOptions || [
-        { label: "Short Term (Intraday)", value: "D1", desc: "For day trading & quick scalp momentum setups", icon: <FlameIcon size={20} color="#18C98B" /> },
-        { label: "Mid Term (Swing)", value: "W1", desc: "For multi-day swing positions & structural trends", icon: <TrendingUpIcon size={20} color="#18C98B" /> },
-        { label: "Long Term (Positional)", value: "MN", desc: "For macro position trading & major cycles", icon: <GlobeIcon size={20} color="#18C98B" /> }
+        { label: t('tradeSnap.timeframeSelectionModal.shortTerm', 'Short Term (Intraday)'), value: "D1", desc: t('tradeSnap.timeframeSelectionModal.shortTermDesc', 'For day trading & quick scalp momentum setups'), icon: <FlameIcon size={20} color="#18C98B" /> },
+        { label: t('tradeSnap.timeframeSelectionModal.midTerm', 'Mid Term (Swing)'), value: "W1", desc: t('tradeSnap.timeframeSelectionModal.midTermDesc', 'For multi-day swing positions & structural trends'), icon: <TrendingUpIcon size={20} color="#18C98B" /> },
+        { label: t('tradeSnap.timeframeSelectionModal.longTerm', 'Long Term (Positional)'), value: "MN", desc: t('tradeSnap.timeframeSelectionModal.longTermDesc', 'For macro position trading & major cycles'), icon: <GlobeIcon size={20} color="#18C98B" /> }
     ];
 
     return (
@@ -30,12 +32,12 @@ export default function TimeframeSelectionModal({ open, onClose, onSelectTimefra
                             <ClockIcon size={22} />
                         </div>
                         <div>
-                            <h2 className={styles.timeframeHeaderTitle}>Timeframe Horizon Needed</h2>
+                            <h2 className={styles.timeframeHeaderTitle}>{t('tradeSnap.timeframeSelectionModal.title', 'Timeframe Horizon Needed')}</h2>
                             <p className={styles.timeframeHeaderSub}>
-                                Timeframe was not auto-detected from chart image. Select your preferred analysis timeframe horizon:
+                                {t('tradeSnap.timeframeSelectionModal.subtitle', 'Timeframe was not auto-detected from chart image. Select your preferred analysis timeframe horizon:')}
                             </p>
                         </div>
-                        <button type="button" className={styles.timeframeModalClose} onClick={onClose} aria-label="Close">
+                        <button type="button" className={styles.timeframeModalClose} onClick={onClose} aria-label={t('tradeSnap.timeframeSelectionModal.close', 'Close')}>
                             ✕
                         </button>
                     </div>
@@ -57,9 +59,9 @@ export default function TimeframeSelectionModal({ open, onClose, onSelectTimefra
                                     <span className={styles.tfBadge}>{opt.value}</span>
                                 </div>
                                 <h3 className={styles.tfCardLabel}>{opt.label}</h3>
-                                <p className={styles.tfCardDesc}>{opt.desc || `Analyze market structure on ${opt.value} horizon`}</p>
+                                <p className={styles.tfCardDesc}>{opt.desc || t('tradeSnap.timeframeSelectionModal.defaultDesc', 'Analyze market structure on {{value}} horizon', { value: opt.value })}</p>
                                 <div className={styles.tfCardActionRow}>
-                                    <span>Select Horizon</span>
+                                    <span>{t('tradeSnap.timeframeSelectionModal.selectHorizon', 'Select Horizon')}</span>
                                     <span className={styles.tfArrow}>→</span>
                                 </div>
                             </button>
@@ -69,7 +71,7 @@ export default function TimeframeSelectionModal({ open, onClose, onSelectTimefra
                     {/* Footer */}
                     <div className={styles.timeframeModalFooter}>
                         <button type="button" className={styles.btnGhostModal} onClick={onClose}>
-                            Cancel
+                            {t('tradeSnap.timeframeSelectionModal.cancel', 'Cancel')}
                         </button>
                     </div>
                 </motion.div>

@@ -5,6 +5,7 @@ import styles from '../styles/strategyStudio.module.scss';
 import StrategyRulesEditor from './StrategyRulesEditor';
 import CustomSelect from './CustomSelect';
 import { UploadFileIcon } from './StudioIcons';
+import { useLanguage } from '@/context/LanguageContext';
 import {
     DEFAULT_BOUNDED_OSCILLATORS,
     addOneYear,
@@ -28,6 +29,7 @@ export default function StrategyModifyForm({
     onSave,
     onCancel,
 }) {
+    const { t } = useLanguage();
     const [dateError, setDateError] = useState('');
     const [localErrors, setLocalErrors] = useState([]);
     const lastInitKeyRef = useRef(null);
@@ -98,28 +100,28 @@ export default function StrategyModifyForm({
     ];
     const defaultTfs = ['5min', '15min', '30min', '1hour', '4hour', '1day'];
     const defaultDirs = [
-        { value: 0, label: 'Long / Buy' },
-        { value: 1, label: 'Short / Sell' },
+        { value: 0, label: t('strategyStudio.strategyModifyForm.longBuy', 'Long / Buy') },
+        { value: 1, label: t('strategyStudio.strategyModifyForm.shortSell', 'Short / Sell') },
     ];
     const defaultExitTypes = [
-        { value: 'points', label: 'Points (broker points)' },
-        { value: 'pips', label: 'Pips' },
-        { value: 'percent', label: '% of entry price' },
-        { value: 'atr', label: 'x ATR (multiple of ATR)' },
-        { value: 'dollar', label: '$ per lot' },
+        { value: 'points', label: t('strategyStudio.strategyModifyForm.unitPoints', 'Points (broker points)') },
+        { value: 'pips', label: t('strategyStudio.strategyModifyForm.unitPips', 'Pips') },
+        { value: 'percent', label: t('strategyStudio.strategyModifyForm.unitPercent', '% of entry price') },
+        { value: 'atr', label: t('strategyStudio.strategyModifyForm.unitAtr', 'x ATR (multiple of ATR)') },
+        { value: 'dollar', label: t('strategyStudio.strategyModifyForm.unitDollar', '$ per lot') },
     ];
     const defaultCondTypes = [
-        { value: 'all', label: 'ALL rules must be true (AND)' },
-        { value: 'any', label: 'ANY rule can be true (OR)' },
+        { value: 'all', label: t('strategyStudio.strategyModifyForm.allRules', 'ALL rules must be true (AND)') },
+        { value: 'any', label: t('strategyStudio.strategyModifyForm.anyRule', 'ANY rule can be true (OR)') },
     ];
     const defaultOps = [
-        { value: 'crossover', label: 'crosses above' },
-        { value: 'crossdown', label: 'crosses below' },
-        { value: '>', label: 'is greater than (>)' },
-        { value: '>=', label: 'is greater than or equal to (>=)' },
-        { value: '<', label: 'is less than (<)' },
-        { value: '<=', label: 'is less than or equal to (<=)' },
-        { value: '==', label: 'equals (==)' },
+        { value: 'crossover', label: t('strategyStudio.strategyModifyForm.opCrossAbove', 'crosses above') },
+        { value: 'crossdown', label: t('strategyStudio.strategyModifyForm.opCrossBelow', 'crosses below') },
+        { value: '>', label: t('strategyStudio.strategyModifyForm.opGt', 'is greater than (>)') },
+        { value: '>=', label: t('strategyStudio.strategyModifyForm.opGte', 'is greater than or equal to (>=)') },
+        { value: '<', label: t('strategyStudio.strategyModifyForm.opLt', 'is less than (<)') },
+        { value: '<=', label: t('strategyStudio.strategyModifyForm.opLte', 'is less than or equal to (<=)') },
+        { value: '==', label: t('strategyStudio.strategyModifyForm.opEq', 'equals (==)') },
     ];
 
     const rawLimits = rawMeta.limits || rawMeta.data?.limits || {};
@@ -175,7 +177,7 @@ export default function StrategyModifyForm({
     }
     const hasDirInOpts = currentDir == null || directionOpts.some((d) => String(d.value) === String(currentDir));
     if (!hasDirInOpts) {
-        const dirLabel = currentDir === 0 ? 'Long / Buy' : currentDir === 1 ? 'Short / Sell' : `Direction ${currentDir}`;
+        const dirLabel = currentDir === 0 ? t('strategyStudio.strategyModifyForm.longBuy', 'Long / Buy') : currentDir === 1 ? t('strategyStudio.strategyModifyForm.shortSell', 'Short / Sell') : t('strategyStudio.strategyModifyForm.directionN', 'Direction {{n}}', { n: currentDir });
         directionOpts.unshift({ value: currentDir, label: dirLabel });
     }
 
@@ -243,37 +245,42 @@ export default function StrategyModifyForm({
     const handleSubmit = async (e) => {
         e?.preventDefault?.();
         const errs = [];
+        let firstDateErr = '';
+        const pushDateErr = (msg) => {
+            if (!firstDateErr) firstDateErr = msg;
+            errs.push(msg);
+        };
         if (draft.from_date && draft.from_date < minFromDate) {
-            errs.push(`From Date cannot be earlier than ${minFromDate} (DB data starts 2023-12-03 23:00:00).`);
+            pushDateErr(t('strategyStudio.strategyModifyForm.fromDateEarlier', 'From Date cannot be earlier than {{min}} (DB data starts 2023-12-03 23:00:00).', { min: minFromDate }));
         }
         if (draft.to_date && draft.to_date > maxToDate) {
-            errs.push(`To Date cannot be later than current date (${maxToDate}).`);
+            pushDateErr(t('strategyStudio.strategyModifyForm.toDateLater', 'To Date cannot be later than current date ({{max}}).', { max: maxToDate }));
         }
         if (draft.from_date && draft.to_date) {
             const diff = getDaysDiff(draft.from_date, draft.to_date);
             if (diff <= 0) {
-                errs.push('From Date must be earlier than To Date.');
+                pushDateErr(t('strategyStudio.strategyModifyForm.fromBeforeTo', 'From Date must be earlier than To Date.'));
             } else if (diff > maxRangeDays) {
-                errs.push(`Date range cannot exceed 1 year (max ${maxRangeDays} days).`);
+                pushDateErr(t('strategyStudio.strategyModifyForm.rangeExceeds', 'Date range cannot exceed 1 year (max {{days}} days).', { days: maxRangeDays }));
             }
         }
 
         const rawQty = draft.quantity;
         const parsedQty = (rawQty === '' || rawQty === null || rawQty === undefined) ? minQty : Number(rawQty);
         if (!isFinite(parsedQty) || parsedQty < minQty || Math.round(parsedQty * 100) / 100 < minQty || parsedQty > maxQty) {
-            errs.push(`Lots (Quantity) must be between ${minQty} and ${maxQty}.`);
+            errs.push(t('strategyStudio.strategyModifyForm.lotsRange', 'Lots (Quantity) must be between {{min}} and {{max}}.', { min: minQty, max: maxQty }));
         }
 
         const rawCap = draft.inital_capital;
         const parsedCap = (rawCap === '' || rawCap === null || rawCap === undefined) ? 10000 : Number(rawCap);
         if (!isFinite(parsedCap) || parsedCap < minCapital) {
-            errs.push(`Initial Capital ($) must be at least $${minCapital}.`);
+            errs.push(t('strategyStudio.strategyModifyForm.capitalMin', 'Initial Capital ($) must be at least ${{min}}.', { min: minCapital }));
         }
 
         const targetCheck = validateExitSafeguard(
             draft.exit_conditions?.target,
             draft.exit_conditions?.target_type || 'points',
-            'Take Profit',
+            t('strategyStudio.strategyModifyForm.takeProfitLabel', 'Take Profit'),
             false,
             rawLimits
         );
@@ -282,7 +289,7 @@ export default function StrategyModifyForm({
         const slCheck = validateExitSafeguard(
             draft.exit_conditions?.stoploss,
             draft.exit_conditions?.stoploss_type || 'points',
-            'Stop Loss',
+            t('strategyStudio.strategyModifyForm.stopLossLabel', 'Stop Loss'),
             true,
             rawLimits
         );
@@ -291,14 +298,14 @@ export default function StrategyModifyForm({
         const rawAtrLen = draft.exit_conditions?.atr_length;
         const parsedAtrLen = (rawAtrLen === '' || rawAtrLen === null || rawAtrLen === undefined) ? 14 : Number(rawAtrLen);
         if (!isFinite(parsedAtrLen) || Math.abs(parsedAtrLen - Math.round(parsedAtrLen)) > 1e-9 || parsedAtrLen < minAtrLen || parsedAtrLen > maxAtrLen) {
-            errs.push(`ATR Length must be a whole number between ${minAtrLen} and ${maxAtrLen}.`);
+            errs.push(t('strategyStudio.strategyModifyForm.atrRange', 'ATR Length must be a whole number between {{min}} and {{max}}.', { min: minAtrLen, max: maxAtrLen }));
         }
 
-        errs.push(...validateRuleOperands(draft.entry_conditions?.rules, 'Entry', indIndex, boundedOscillators, draft.entry_conditions?.timeframe, currentTf || '15min'));
-        errs.push(...validateRuleOperands(draft.exit_conditions?.rules, 'Exit', indIndex, boundedOscillators, draft.exit_conditions?.timeframe, currentTf || '15min'));
+        errs.push(...validateRuleOperands(draft.entry_conditions?.rules, t('strategyStudio.strategyModifyForm.entryPrefix', 'Entry'), indIndex, boundedOscillators, draft.entry_conditions?.timeframe, currentTf || '15min'));
+        errs.push(...validateRuleOperands(draft.exit_conditions?.rules, t('strategyStudio.strategyModifyForm.exitPrefix', 'Exit'), indIndex, boundedOscillators, draft.exit_conditions?.timeframe, currentTf || '15min'));
 
         if (errs.length > 0) {
-            setDateError(errs.find((msg) => msg.includes('Date')) || '');
+            setDateError(firstDateErr);
             setLocalErrors(errs);
             return;
         }
@@ -324,41 +331,41 @@ export default function StrategyModifyForm({
         <form className={styles.copilotCard} onSubmit={handleSubmit} noValidate>
             {!hideTitle && (
                 <div className={styles.cardHeaderRow}>
-                    <h2 className={styles.cardTitle}>Modify Strategy</h2>
+                    <h2 className={styles.cardTitle}>{t('strategyStudio.strategyModifyForm.modifyStrategy', 'Modify Strategy')}</h2>
                 </div>
             )}
 
             {/* General & Market Parameters */}
             <div className={styles.formGrid}>
                 <div className={styles.formField} style={{ gridColumn: '1 / -1' }}>
-                    <label>Strategy Name</label>
+                    <label>{t('strategyStudio.strategyModifyForm.strategyName', 'Strategy Name')}</label>
                     <input
                         type="text"
                         value={draft.strategy_name || ''}
                         onChange={(e) => handleFieldChange('strategy_name', e.target.value || null)}
-                        placeholder="My Momentum Strategy"
+                        placeholder={t('strategyStudio.strategyModifyForm.strategyNamePlaceholder', 'My Momentum Strategy')}
                     />
                 </div>
 
                 <div className={styles.formField}>
-                    <label>Pair</label>
+                    <label>{t('strategyStudio.strategyModifyForm.pair', 'Pair')}</label>
                     <CustomSelect
                         value={currentPair}
                         onChange={(val) =>
                             handleFieldChange('stock_name', val ? [val] : null)
                         }
                         options={pairOpts}
-                        placeholder="Select pair"
+                        placeholder={t('strategyStudio.strategyModifyForm.selectPair', 'Select pair')}
                         width="100%"
                     />
                 </div>
 
                 <div className={styles.formField}>
                     <label>
-                        Base Timeframe
+                        {t('strategyStudio.strategyModifyForm.baseTimeframe', 'Base Timeframe')}
                         {collectStrategyTimeframes(draft).length > 1 && (
                             <small style={{ color: '#18c98b', fontWeight: 500, marginLeft: '6px' }}>
-                                (MTF: {collectStrategyTimeframes(draft).join(', ')})
+                                {t('strategyStudio.strategyModifyForm.mtf', '(MTF: {{tfs}})', { tfs: collectStrategyTimeframes(draft).join(', ') })}
                             </small>
                         )}
                     </label>
@@ -366,13 +373,13 @@ export default function StrategyModifyForm({
                         value={currentTf}
                         onChange={(val) => handleFieldChange('interval', val || null)}
                         options={tfOpts}
-                        placeholder="Select timeframe"
+                        placeholder={t('strategyStudio.strategyModifyForm.selectTimeframe', 'Select timeframe')}
                         width="100%"
                     />
                 </div>
 
                 <div className={styles.formField}>
-                    <label>From Date</label>
+                    <label>{t('strategyStudio.strategyModifyForm.fromDate', 'From Date')}</label>
                     <input
                         type="date"
                         value={draft.from_date || ''}
@@ -383,7 +390,7 @@ export default function StrategyModifyForm({
                 </div>
 
                 <div className={styles.formField}>
-                    <label>To Date</label>
+                    <label>{t('strategyStudio.strategyModifyForm.toDate', 'To Date')}</label>
                     <input
                         type="date"
                         value={draft.to_date || ''}
@@ -400,7 +407,7 @@ export default function StrategyModifyForm({
                 )}
 
                 <div className={styles.formField}>
-                    <label>Direction</label>
+                    <label>{t('strategyStudio.strategyModifyForm.direction', 'Direction')}</label>
                     <CustomSelect
                         value={currentDir != null ? currentDir : ''}
                         onChange={(val) =>
@@ -410,13 +417,13 @@ export default function StrategyModifyForm({
                             )
                         }
                         options={directionOpts}
-                        placeholder="Select direction"
+                        placeholder={t('strategyStudio.strategyModifyForm.selectDirection', 'Select direction')}
                         width="100%"
                     />
                 </div>
 
                 <div className={styles.formField}>
-                    <label>Lots (Quantity) <small style={{ color: '#94a3b8', fontWeight: 400 }}>(min {minQty}, max {maxQty})</small></label>
+                    <label>{t('strategyStudio.strategyModifyForm.lotsQuantity', 'Lots (Quantity)')} <small style={{ color: '#94a3b8', fontWeight: 400 }}>{t('strategyStudio.strategyModifyForm.minMax', '(min {{min}}, max {{max}})', { min: minQty, max: maxQty })}</small></label>
                     <input
                         type="text"
                         inputMode="decimal"
@@ -430,7 +437,7 @@ export default function StrategyModifyForm({
                 </div>
 
                 <div className={styles.formField}>
-                    <label>Initial Capital ($) <small style={{ color: '#94a3b8', fontWeight: 400 }}>(min ${minCapital})</small></label>
+                    <label>{t('strategyStudio.strategyModifyForm.initialCapital', 'Initial Capital ($)')} <small style={{ color: '#94a3b8', fontWeight: 400 }}>{t('strategyStudio.strategyModifyForm.minCapital', '(min ${{min}})', { min: minCapital })}</small></label>
                     <input
                         type="text"
                         inputMode="decimal"
@@ -444,20 +451,20 @@ export default function StrategyModifyForm({
                 </div>
 
                 <div className={styles.formField}>
-                    <label>Close At Day End</label>
+                    <label>{t('strategyStudio.strategyModifyForm.closeAtDayEnd', 'Close At Day End')}</label>
                     <CustomSelect
                         value={draft.is_mis ? 'true' : 'false'}
                         onChange={(val) => handleFieldChange('is_mis', val === 'true')}
                         options={[
-                            { value: 'false', label: 'No' },
-                            { value: 'true', label: 'Yes' },
+                            { value: 'false', label: t('strategyStudio.strategyModifyForm.no', 'No') },
+                            { value: 'true', label: t('strategyStudio.strategyModifyForm.yes', 'Yes') },
                         ]}
                         width="100%"
                     />
                 </div>
 
                 <div className={styles.formField}>
-                    <label>Entry Window Start</label>
+                    <label>{t('strategyStudio.strategyModifyForm.entryWindowStart', 'Entry Window Start')}</label>
                     <input
                         type="time"
                         value={en?.entry_start_time || '00:00'}
@@ -468,7 +475,7 @@ export default function StrategyModifyForm({
                 </div>
 
                 <div className={styles.formField}>
-                    <label>Entry Window End</label>
+                    <label>{t('strategyStudio.strategyModifyForm.entryWindowEnd', 'Entry Window End')}</label>
                     <input
                         type="time"
                         value={en?.entry_end_time || '23:59'}
@@ -481,7 +488,7 @@ export default function StrategyModifyForm({
 
             {/* Entry Rules Section */}
             <StrategyRulesEditor
-                title="Entry Rules"
+                title={t('strategyStudio.strategyModifyForm.entryRules', 'Entry Rules')}
                 conditions={en}
                 isExit={false}
                 conditionTypes={m.condition_types}
@@ -494,14 +501,14 @@ export default function StrategyModifyForm({
             />
 
             {/* Exit Section: TP / SL / ATR / Trailing */}
-            <div className={styles.sectionSubheader} style={{ marginTop: '20px' }}>Exit Safeguards — Take Profit & Stop Loss</div>
+            <div className={styles.sectionSubheader} style={{ marginTop: '20px' }}>{t('strategyStudio.strategyModifyForm.exitSafeguards', 'Exit Safeguards — Take Profit & Stop Loss')}</div>
             <div className={styles.formGrid}>
                 <div className={styles.formField}>
-                    <label>Take Profit (blank = off)</label>
+                    <label>{t('strategyStudio.strategyModifyForm.takeProfitBlank', 'Take Profit (blank = off)')}</label>
                     <input
                         type="text"
                         inputMode="decimal"
-                        placeholder="Off"
+                        placeholder={t('strategyStudio.strategyModifyForm.off', 'Off')}
                         value={ex?.target ?? ''}
                         onChange={(e) => {
                             const val = sanitizeDecimalInput(e.target.value);
@@ -514,7 +521,7 @@ export default function StrategyModifyForm({
                 </div>
 
                 <div className={styles.formField}>
-                    <label>TP Unit</label>
+                    <label>{t('strategyStudio.strategyModifyForm.tpUnit', 'TP Unit')}</label>
                     <CustomSelect
                         value={ex?.target_type || 'points'}
                         onChange={(val) => handleExitChange({ ...ex, target_type: val })}
@@ -524,11 +531,11 @@ export default function StrategyModifyForm({
                 </div>
 
                 <div className={styles.formField}>
-                    <label>Stop Loss (blank = off)</label>
+                    <label>{t('strategyStudio.strategyModifyForm.stopLossBlank', 'Stop Loss (blank = off)')}</label>
                     <input
                         type="text"
                         inputMode="decimal"
-                        placeholder="Off"
+                        placeholder={t('strategyStudio.strategyModifyForm.off', 'Off')}
                         value={ex?.stoploss ?? ''}
                         onChange={(e) => {
                             const val = sanitizeDecimalInput(e.target.value);
@@ -541,7 +548,7 @@ export default function StrategyModifyForm({
                 </div>
 
                 <div className={styles.formField}>
-                    <label>SL Unit</label>
+                    <label>{t('strategyStudio.strategyModifyForm.slUnit', 'SL Unit')}</label>
                     <CustomSelect
                         value={ex?.stoploss_type || 'points'}
                         onChange={(val) => handleExitChange({ ...ex, stoploss_type: val })}
@@ -551,7 +558,7 @@ export default function StrategyModifyForm({
                 </div>
 
                 <div className={styles.formField}>
-                    <label>ATR Length <small style={{ color: '#94a3b8', fontWeight: 400 }}>({minAtrLen}..{maxAtrLen})</small></label>
+                    <label>{t('strategyStudio.strategyModifyForm.atrLength', 'ATR Length')} <small style={{ color: '#94a3b8', fontWeight: 400 }}>({minAtrLen}..{maxAtrLen})</small></label>
                     <input
                         type="text"
                         inputMode="numeric"
@@ -568,7 +575,7 @@ export default function StrategyModifyForm({
                 </div>
 
                 <div className={styles.formField}>
-                    <label>Trailing Stop</label>
+                    <label>{t('strategyStudio.strategyModifyForm.trailingStop', 'Trailing Stop')}</label>
                     <CustomSelect
                         value={ex?.trailing_stoploss ? 'true' : 'false'}
                         onChange={(val) =>
@@ -578,8 +585,8 @@ export default function StrategyModifyForm({
                             })
                         }
                         options={[
-                            { value: 'false', label: 'No' },
-                            { value: 'true', label: 'Yes' },
+                            { value: 'false', label: t('strategyStudio.strategyModifyForm.no', 'No') },
+                            { value: 'true', label: t('strategyStudio.strategyModifyForm.yes', 'Yes') },
                         ]}
                         width="100%"
                     />
@@ -588,7 +595,7 @@ export default function StrategyModifyForm({
 
             {/* Exit Indicator Rules Section */}
             <StrategyRulesEditor
-                title="Indicator Exit Rules (Optional)"
+                title={t('strategyStudio.strategyModifyForm.indicatorExitRules', 'Indicator Exit Rules (Optional)')}
                 conditions={ex}
                 isExit={true}
                 target={ex?.target}
@@ -607,7 +614,7 @@ export default function StrategyModifyForm({
             {/* Form Validation Errors */}
             {(localErrors.length > 0 || (formErrors && formErrors.length > 0)) && (
                 <div className={styles.validationErrors}>
-                    <strong>Please fix the following:</strong>
+                    <strong>{t('strategyStudio.strategyModifyForm.pleaseFix', 'Please fix the following:')}</strong>
                     <ul>
                         {[...localErrors, ...(formErrors || [])].map((err, idx) => (
                             <li key={idx}>{err}</li>
@@ -624,11 +631,11 @@ export default function StrategyModifyForm({
                     disabled={busy}
                 >
                     {busy ? (
-                        <span>Saving…</span>
+                        <span>{t('strategyStudio.strategyModifyForm.saving', 'Saving…')}</span>
                     ) : (
                         <>
                             <UploadFileIcon size={14} color="#ffffff" />
-                            <span>Save strategy</span>
+                            <span>{t('strategyStudio.strategyModifyForm.saveStrategy', 'Save strategy')}</span>
                         </>
                     )}
                 </button>
@@ -638,7 +645,7 @@ export default function StrategyModifyForm({
                     onClick={onCancel}
                     disabled={busy}
                 >
-                    Cancel
+                    {t('strategyStudio.strategyModifyForm.cancel', 'Cancel')}
                 </button>
             </div>
         </form>

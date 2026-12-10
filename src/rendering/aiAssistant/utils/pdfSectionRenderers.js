@@ -1,4 +1,6 @@
-﻿/**
+﻿import { tr } from '@/lib/i18n';
+
+/**
  * Section HTML Renderers for AI Assistant Institutional PDF Exports
  * Provides modular HTML templates for all assistant response formats:
  * - Risk Notice Banner
@@ -22,7 +24,7 @@ export function renderRiskNoticePdf(disclaimerHeader, parseInline = (s) => s) {
         <div class="pdfBlock" style="background: #FEF2F2; border: 1px solid #FECACA; border-left: 3.5px solid #DC2626; border-radius: 6px; padding: 7px 10px; margin-bottom: 10px; page-break-inside: avoid; break-inside: avoid; display: flex; align-items: center; gap: 8px;">
             <span style="font-size: 11px; color: #DC2626;">⚠️</span>
             <div style="font-size: 9px; color: #991B1B; line-height: 1.45;">
-                <strong style="color: #DC2626;">Risk Notice:</strong> ${parseInline(clean.replace(/^(Risk Notice|Disclaimer):?\s*/i, ''))}
+                <strong style="color: #DC2626;">${tr('aiAssistant.pdfSectionRenderers.riskNotice', 'Risk Notice:')}</strong> ${parseInline(clean.replace(/^(Risk Notice|Disclaimer):?\s*/i, ''))}
             </div>
         </div>
     `;
@@ -47,17 +49,17 @@ export function renderOverviewStripPdf(analysisResults, marketAssessment, detect
                     ⚡ ${sym} • ${tf}
                 </span>
                 <div style="display: flex; gap: 14px; font-size: 10px;">
-                    ${price ? `<div><span style="color: #64748B;">PRICE:</span> <strong style="color: #0F172A;">${price}</strong></div>` : ''}
-                    ${change ? `<div><span style="color: #64748B;">CHANGE:</span> <strong style="color: ${String(change).startsWith('-') ? '#DC2626' : '#059669'};">${change}</strong></div>` : ''}
-                    ${vol ? `<div><span style="color: #64748B;">VOLUME:</span> <strong style="color: #0F172A;">${vol}</strong></div>` : ''}
+                    ${price ? `<div><span style="color: #64748B;">${tr('aiAssistant.pdfSectionRenderers.price', 'PRICE:')}</span> <strong style="color: #0F172A;">${price}</strong></div>` : ''}
+                    ${change ? `<div><span style="color: #64748B;">${tr('aiAssistant.pdfSectionRenderers.change', 'CHANGE:')}</span> <strong style="color: ${String(change).startsWith('-') ? '#DC2626' : '#059669'};">${change}</strong></div>` : ''}
+                    ${vol ? `<div><span style="color: #64748B;">${tr('aiAssistant.pdfSectionRenderers.volume', 'VOLUME:')}</span> <strong style="color: #0F172A;">${vol}</strong></div>` : ''}
                 </div>
             </div>
             ${(verdict || momentum || strength) ? `
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 10px;">
                 ${verdict ? `<span style="font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 9999px; background: ${String(verdict).toLowerCase().includes('bull') ? '#ECFDF5; color: #047857; border: 1px solid #A7F3D0;' : String(verdict).toLowerCase().includes('bear') ? '#FEF2F2; color: #991B1B; border: 1px solid #FECACA;' : '#EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE;'}">${verdict}${confidence ? ` (${confidence})` : ''}</span>` : ''}
                 <div style="display: flex; gap: 14px;">
-                    ${momentum ? `<div><span style="color: #64748B;">MOMENTUM:</span> <strong style="color: #0F172A;">${momentum}</strong></div>` : ''}
-                    ${strength ? `<div><span style="color: #64748B;">STRENGTH:</span> <strong style="color: #0F172A;">${strength}</strong></div>` : ''}
+                    ${momentum ? `<div><span style="color: #64748B;">${tr('aiAssistant.pdfSectionRenderers.momentum', 'MOMENTUM:')}</span> <strong style="color: #0F172A;">${momentum}</strong></div>` : ''}
+                    ${strength ? `<div><span style="color: #64748B;">${tr('aiAssistant.pdfSectionRenderers.strength', 'STRENGTH:')}</span> <strong style="color: #0F172A;">${strength}</strong></div>` : ''}
                 </div>
             </div>` : ''}
         </div>
@@ -69,8 +71,8 @@ export function renderExecutiveSummaryPdf(summaryText, parseInline = (s) => s) {
     return `
         <div class="pdfBlock" style="background: #F0FDF4; border: 1.5px solid #10B981; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
             <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
-                <span style="background: #10B981; color: #FFFFFF; font-weight: 900; font-size: 9.5px; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Executive Summary</span>
-                <span style="font-size: 9px; color: #047857; font-weight: 600;">Core Market Takeaways</span>
+                <span style="background: #10B981; color: #FFFFFF; font-weight: 900; font-size: 9.5px; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">${tr('aiAssistant.pdfSectionRenderers.executiveSummary', 'Executive Summary')}</span>
+                <span style="font-size: 9px; color: #047857; font-weight: 600;">${tr('aiAssistant.pdfSectionRenderers.coreMarketTakeaways', 'Core Market Takeaways')}</span>
             </div>
             <div style="font-size: 10.5px; line-height: 1.6; color: #064E3B; font-weight: 500;">
                 ${parseInline(summaryText.trim())}
@@ -96,7 +98,7 @@ export function renderTradeDecisionPdf(decision, parseInline = (s) => s) {
     if (!decision) return '';
     const action = safePdfVal(decision.action || 'BUY').toUpperCase();
     const isBuy = action.includes('BUY');
-    const entryPrice = safePdfVal(decision.entry_zone?.entry_price || decision.entry_zone || decision.entry || 'Market Price');
+    const entryPrice = safePdfVal(decision.entry_zone?.entry_price || decision.entry_zone || decision.entry || tr('aiAssistant.pdfSectionRenderers.marketPrice', 'Market Price'));
     const stopLoss = safePdfVal(decision.stop_loss?.price || decision.stop_loss || '—');
     const slReason = safePdfVal(decision.stop_loss?.invalidation_reason || decision.stop_loss?.reason || '');
     const rawTargets = decision.take_profit_targets || decision.targets || {};
@@ -117,44 +119,44 @@ export function renderTradeDecisionPdf(decision, parseInline = (s) => s) {
         <div class="pdfBlock" style="background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding-bottom: 8px; margin-bottom: 10px;">
                 <span style="background: ${isBuy ? '#ECFDF5; color: #047857; border: 1px solid #A7F3D0;' : '#FEF2F2; color: #991B1B; border: 1px solid #FECACA;'}; font-size: 13px; font-weight: 900; padding: 5px 12px; border-radius: 6px;">
-                    ${action.includes('SIGNAL') ? action : `${action} SIGNAL`}
+                    ${action.includes('SIGNAL') ? action : tr('aiAssistant.pdfSectionRenderers.actionSignal', '{{action}} SIGNAL', { action })}
                 </span>
                 <div style="text-align: right;">
-                    <div style="font-size: 9px; color: #64748B; font-weight: 700;">RISK : REWARD</div>
+                    <div style="font-size: 9px; color: #64748B; font-weight: 700;">${tr('aiAssistant.pdfSectionRenderers.riskReward', 'RISK : REWARD')}</div>
                     <div style="font-size: 15px; font-weight: 900; color: #0F172A;">${rrr}</div>
                 </div>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
                 <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px;">
-                    <div style="font-size: 9px; font-weight: 700; color: #64748B; text-transform: uppercase;">Entry Zone</div>
+                    <div style="font-size: 9px; font-weight: 700; color: #64748B; text-transform: uppercase;">${tr('aiAssistant.pdfSectionRenderers.entryZone', 'Entry Zone')}</div>
                     <div style="font-size: 14px; font-weight: 800; color: #0F172A; margin-top: 2px;">${entryPrice}</div>
                 </div>
                 <div style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 6px; padding: 8px;">
-                    <div style="font-size: 9px; font-weight: 700; color: #DC2626; text-transform: uppercase;">Stop Loss (SL)</div>
+                    <div style="font-size: 9px; font-weight: 700; color: #DC2626; text-transform: uppercase;">${tr('aiAssistant.pdfSectionRenderers.stopLossSL', 'Stop Loss (SL)')}</div>
                     <div style="font-size: 14px; font-weight: 800; color: #DC2626; margin-top: 2px;">${stopLoss}</div>
                     ${slReason ? `<div style="font-size: 8.5px; color: #991B1B; margin-top: 2px;">${parseInline(slReason)}</div>` : ''}
                 </div>
             </div>
             <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-bottom: 10px;">
-                <div style="font-size: 9.5px; font-weight: 800; color: #047857; text-transform: uppercase; margin-bottom: 6px;">Take Profit Targets</div>
+                <div style="font-size: 9.5px; font-weight: 800; color: #047857; text-transform: uppercase; margin-bottom: 6px;">${tr('aiAssistant.pdfSectionRenderers.takeProfitTargets', 'Take Profit Targets')}</div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
                     <div style="background: #FFFFFF; border: 1px solid #BBF7D0; border-radius: 4px; padding: 6px; text-align: center;">
-                        <div style="font-size: 8.5px; color: #64748B;">TP 1 (Conservative)</div>
+                        <div style="font-size: 8.5px; color: #64748B;">${tr('aiAssistant.pdfSectionRenderers.tp1Conservative', 'TP 1 (Conservative)')}</div>
                         <div style="font-size: 12px; font-weight: 800; color: #047857; margin-top: 2px;">${tp1}</div>
                     </div>
                     <div style="background: #FFFFFF; border: 1px solid #BBF7D0; border-radius: 4px; padding: 6px; text-align: center;">
-                        <div style="font-size: 8.5px; color: #64748B;">TP 2 (Target)</div>
+                        <div style="font-size: 8.5px; color: #64748B;">${tr('aiAssistant.pdfSectionRenderers.tp2Target', 'TP 2 (Target)')}</div>
                         <div style="font-size: 12px; font-weight: 800; color: #047857; margin-top: 2px;">${tp2}</div>
                     </div>
                     <div style="background: #FFFFFF; border: 1px solid #BBF7D0; border-radius: 4px; padding: 6px; text-align: center;">
-                        <div style="font-size: 8.5px; color: #64748B;">TP 3 (Extended)</div>
+                        <div style="font-size: 8.5px; color: #64748B;">${tr('aiAssistant.pdfSectionRenderers.tp3Extended', 'TP 3 (Extended)')}</div>
                         <div style="font-size: 12px; font-weight: 800; color: #047857; margin-top: 2px;">${tp3}</div>
                     </div>
                 </div>
             </div>
             ${rationale ? `
             <div style="background: #F0FDF4; border: 1px solid #A7F3D0; border-radius: 6px; padding: 8px 10px; font-size: 9.5px; color: #065F46; line-height: 1.5;">
-                <strong style="color: #047857;">Trade Rationale:</strong> ${parseInline(rationale)}
+                <strong style="color: #047857;">${tr('aiAssistant.pdfSectionRenderers.tradeRationale', 'Trade Rationale:')}</strong> ${parseInline(rationale)}
             </div>` : ''}
         </div>
     `;
@@ -169,7 +171,7 @@ export function renderLiveIndicatorsPdf(indicators, parseInline = (s) => s) {
         <div class="pdfBlock" style="background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
             <div style="font-size: 10.5px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px; display: flex; align-items: center; gap: 5px;">
                 <span style="color: #64748B;">📊</span>
-                <span>Live Indicators Confluence</span>
+                <span>${tr('aiAssistant.pdfSectionRenderers.liveIndicatorsConfluence', 'Live Indicators Confluence')}</span>
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px;">
                 ${entries.map(([k, v]) => {
@@ -216,7 +218,7 @@ export function renderPatternsAndLevelsPdf(patternsDetected, parseInline = (s) =
         <div class="pdfBlock" style="background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
             <div style="font-size: 10.5px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px; display: flex; align-items: center; gap: 5px;">
                 <span style="color: #D97706;">📐</span>
-                <span>Key Structure & Detected Patterns</span>
+                <span>${tr('aiAssistant.pdfSectionRenderers.keyStructureDetectedPatterns', 'Key Structure & Detected Patterns')}</span>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 6px;">
                 ${supportLevels.map((lvl) => {
@@ -250,11 +252,11 @@ export function renderForexWidgetsPdf(widgets, parseInline = (s) => s) {
             <div class="pdfBlock" style="background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
                 <div style="font-size: 10px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px; display: flex; align-items: center; gap: 5px;">
                     <span style="color: #64748B;">⚡</span>
-                    <span>Technical Key Levels & Pivot Breakdown</span>
+                    <span>${tr('aiAssistant.pdfSectionRenderers.technicalKeyLevelsPivotBreakdown', 'Technical Key Levels & Pivot Breakdown')}</span>
                 </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 6px;">
                     ${keyLevels.map((lvl) => {
-                        const type = lvl.type || 'Pivot';
+                        const type = lvl.type || tr('aiAssistant.pdfSectionRenderers.pivot', 'Pivot');
                         const price = lvl.price_zone || lvl.price || lvl.level || '—';
                         const rationale = lvl.rationale ? ` (${lvl.rationale})` : '';
                         const tLower = type.toLowerCase();
@@ -282,11 +284,11 @@ export function renderForexWidgetsPdf(widgets, parseInline = (s) => s) {
             <div class="pdfBlock" style="background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
                 <div style="font-size: 10px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px; display: flex; align-items: center; gap: 5px;">
                     <span style="color: #64748B;">📊</span>
-                    <span>Technical Indicators Signals Summary</span>
+                    <span>${tr('aiAssistant.pdfSectionRenderers.technicalIndicatorsSignalsSummary', 'Technical Indicators Signals Summary')}</span>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px;">
                     ${technicalSignals.map((sig) => {
-                        const indicator = sig.indicator || 'Indicator';
+                        const indicator = sig.indicator || tr('aiAssistant.pdfSectionRenderers.indicator', 'Indicator');
                         const val = sig.value ?? '—';
                         const signal = sig.signal || '';
                         const sLower = signal.toLowerCase();
@@ -317,7 +319,7 @@ export function renderRiskFlagsPdf(riskFlags, parseInline = (s) => s) {
         <div class="pdfBlock" style="background: #FFFBEB; border: 1.5px solid #FCD34D; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
             <div style="font-size: 11px; font-weight: 800; color: #92400E; text-transform: uppercase; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
                 <span>⚠️</span>
-                <span>Risk & Volatility Advisories</span>
+                <span>${tr('aiAssistant.pdfSectionRenderers.riskVolatilityAdvisories', 'Risk & Volatility Advisories')}</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 4px;">
                 ${riskFlags.map((flag) => {
@@ -351,7 +353,7 @@ export function renderMacroNewsPdf(news, parseInline = (s) => s) {
         } else if (Array.isArray(news.results_content)) {
             items = news.results_content.map((c, i) => {
                 const txt = typeof c === 'string' ? c : JSON.stringify(c);
-                let src = 'Macro Intelligence';
+                let src = tr('aiAssistant.pdfSectionRenderers.macroIntelligence', 'Macro Intelligence');
                 const m = txt.match(/Source:\s*([^\n\(\)]+)/i);
                 if (m) src = m[1].trim();
                 const clean = txt
@@ -387,12 +389,12 @@ export function renderMacroNewsPdf(news, parseInline = (s) => s) {
         <div class="pdfSectionCard" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px;">
             <div style="font-size: 12px; font-weight: 800; color: #0F172A; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; display: flex; align-items: center; gap: 6px;">
                 <span style="color: #10B981;">📰</span>
-                <span>Macro & Fundamental Market News</span>
+                <span>${tr('aiAssistant.pdfSectionRenderers.macroFundamentalMarketNews', 'Macro & Fundamental Market News')}</span>
             </div>
-            ${answer ? `<div class="pdfBlock" style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; font-size: 10px; color: #065F46; line-height: 1.5; page-break-inside: avoid; break-inside: avoid;"><strong style="color: #047857;">Catalyst Synthesis:</strong> ${parseInline(answer)}</div>` : ''}
+            ${answer ? `<div class="pdfBlock" style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; font-size: 10px; color: #065F46; line-height: 1.5; page-break-inside: avoid; break-inside: avoid;"><strong style="color: #047857;">${tr('aiAssistant.pdfSectionRenderers.catalystSynthesis', 'Catalyst Synthesis:')}</strong> ${parseInline(answer)}</div>` : ''}
             ${items.map((it, idx) => {
-                const title = it.title || it.headline || it.name || `Market Catalyst #${idx + 1}`;
-                const source = it.source || it.publisher || it.site || 'Financial Feed';
+                const title = it.title || it.headline || it.name || tr('aiAssistant.pdfSectionRenderers.marketCatalystN', 'Market Catalyst #{{n}}', { n: idx + 1 });
+                const source = it.source || it.publisher || it.site || tr('aiAssistant.pdfSectionRenderers.financialFeed', 'Financial Feed');
                 const sentiment = it.sentiment || 'Neutral';
                 const summary = it.summary || it.snippet || it.description || it.content || it.body || '';
                 const url = it.url || it.link || '';
@@ -427,18 +429,18 @@ export function renderCalendarPdf(cal, parseInline = (s) => s) {
         <div class="pdfSectionCard" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px;">
             <div style="font-size: 12px; font-weight: 800; color: #0F172A; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; display: flex; align-items: center; gap: 6px;">
                 <span style="color: #3B82F6;">📅</span>
-                <span>High-Impact Economic Calendar Events</span>
+                <span>${tr('aiAssistant.pdfSectionRenderers.highImpactEconomicCalendarEvents', 'High-Impact Economic Calendar Events')}</span>
             </div>
             <table class="pdfTable" style="width: 100%; border-collapse: collapse; font-size: 9.5px;">
                 <thead>
                     <tr style="background: #F8FAFC; border-bottom: 1.5px solid #CBD5E1;">
-                        <th style="padding: 6px 8px; text-align: left; color: #475569; font-size: 8.5px; font-weight: 700;">TIME / DATE</th>
-                        <th style="padding: 6px 8px; text-align: left; color: #475569; font-size: 8.5px; font-weight: 700;">IMPACT</th>
-                        <th style="padding: 6px 8px; text-align: left; color: #475569; font-size: 8.5px; font-weight: 700;">EVENT</th>
-                        <th style="padding: 6px 8px; text-align: left; color: #475569; font-size: 8.5px; font-weight: 700;">CURRENCY</th>
-                        <th style="padding: 6px 8px; text-align: right; color: #475569; font-size: 8.5px; font-weight: 700;">ACTUAL</th>
-                        <th style="padding: 6px 8px; text-align: right; color: #475569; font-size: 8.5px; font-weight: 700;">FORECAST</th>
-                        <th style="padding: 6px 8px; text-align: right; color: #475569; font-size: 8.5px; font-weight: 700;">PREVIOUS</th>
+                        <th style="padding: 6px 8px; text-align: left; color: #475569; font-size: 8.5px; font-weight: 700;">${tr('aiAssistant.pdfSectionRenderers.timeDate', 'TIME / DATE')}</th>
+                        <th style="padding: 6px 8px; text-align: left; color: #475569; font-size: 8.5px; font-weight: 700;">${tr('aiAssistant.pdfSectionRenderers.impact', 'IMPACT')}</th>
+                        <th style="padding: 6px 8px; text-align: left; color: #475569; font-size: 8.5px; font-weight: 700;">${tr('aiAssistant.pdfSectionRenderers.event', 'EVENT')}</th>
+                        <th style="padding: 6px 8px; text-align: left; color: #475569; font-size: 8.5px; font-weight: 700;">${tr('aiAssistant.pdfSectionRenderers.currency', 'CURRENCY')}</th>
+                        <th style="padding: 6px 8px; text-align: right; color: #475569; font-size: 8.5px; font-weight: 700;">${tr('aiAssistant.pdfSectionRenderers.actual', 'ACTUAL')}</th>
+                        <th style="padding: 6px 8px; text-align: right; color: #475569; font-size: 8.5px; font-weight: 700;">${tr('aiAssistant.pdfSectionRenderers.forecast', 'FORECAST')}</th>
+                        <th style="padding: 6px 8px; text-align: right; color: #475569; font-size: 8.5px; font-weight: 700;">${tr('aiAssistant.pdfSectionRenderers.previous', 'PREVIOUS')}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -449,7 +451,7 @@ export function renderCalendarPdf(cal, parseInline = (s) => s) {
                         const isMed = impact.includes('MED');
                         const impactColor = isHigh ? '#DC2626' : (isMed ? '#D97706' : '#2563EB');
                         const impactBg = isHigh ? '#FEF2F2' : (isMed ? '#FFFBEB' : '#EFF6FF');
-                        const eventName = ev.event || ev.title || ev.name || 'Economic Release';
+                        const eventName = ev.event || ev.title || ev.name || tr('aiAssistant.pdfSectionRenderers.economicRelease', 'Economic Release');
                         const country = ev.country || ev.currency || '—';
                         const actual = ev.actual ?? '—';
                         const forecast = ev.forecast ?? '—';

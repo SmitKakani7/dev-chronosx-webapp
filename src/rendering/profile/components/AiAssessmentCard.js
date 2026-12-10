@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { tr } from '@/lib/i18n';
 import styles from '../profile.module.scss';
 
 /**
@@ -27,7 +28,7 @@ function parseAnalysisPayload(analysis) {
         const paragraphs = raw.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
         if (paragraphs.length === 0) return null;
         return {
-            title: "ChronosX's Assessment",
+            title: tr('profile.aiAssessmentCard.title', "ChronosX's Assessment"),
             personaTitle: null,
             executiveSummary: null,
             paragraphs,
@@ -65,7 +66,7 @@ function parseAnalysisPayload(analysis) {
     const flaggedNote = chronosx.target_flag_note ||
         raw.flagged_note ||
         raw.target_flag_note ||
-        (chronosx.ai_adjusted_monthly_target ? `AI-Adjusted Target: ${chronosx.ai_adjusted_monthly_target} monthly for sustainable compounding.` : null);
+        (chronosx.ai_adjusted_monthly_target ? tr('profile.aiAssessmentCard.adjustedTarget', 'AI-Adjusted Target: {{target}} monthly for sustainable compounding.', { target: chronosx.ai_adjusted_monthly_target }) : null);
 
     const strategy = raw.suggested_strategy || raw.strategy || chronosx.suggested_strategy || null;
     const riskFramework = raw.risk_framework || raw.risk_management || chronosx.risk_framework || null;
@@ -79,7 +80,7 @@ function parseAnalysisPayload(analysis) {
     }
 
     return {
-        title: raw.title || chronosx.title || "ChronosX's Assessment",
+        title: raw.title || chronosx.title || tr('profile.aiAssessmentCard.title', "ChronosX's Assessment"),
         personaTitle: raw.persona_title || chronosx.persona_title || null,
         executiveSummary,
         paragraphs,
@@ -174,25 +175,25 @@ export default function AiAssessmentCard({
                     <div className={styles.riskMetricsGrid4}>
                         {riskFramework.recommended_position_sizing && (
                             <div className={styles.riskMetricTile}>
-                                <span className={styles.riskMetricLabel}>Position Sizing</span>
+                                <span className={styles.riskMetricLabel}>{t('profile.aiAssessmentCard.positionSizing', 'Position Sizing')}</span>
                                 <span className={styles.riskMetricVal}>{riskFramework.recommended_position_sizing}</span>
                             </div>
                         )}
                         {riskFramework.max_daily_loss && (
                             <div className={styles.riskMetricTile}>
-                                <span className={styles.riskMetricLabel}>Max Daily Loss</span>
+                                <span className={styles.riskMetricLabel}>{t('profile.aiAssessmentCard.maxDailyLoss', 'Max Daily Loss')}</span>
                                 <span className={styles.riskMetricVal} style={{ color: '#EF4444' }}>{riskFramework.max_daily_loss}</span>
                             </div>
                         )}
                         {riskFramework.recommended_risk_reward && (
                             <div className={styles.riskMetricTile}>
-                                <span className={styles.riskMetricLabel}>Risk : Reward</span>
+                                <span className={styles.riskMetricLabel}>{t('profile.aiAssessmentCard.riskReward', 'Risk : Reward')}</span>
                                 <span className={styles.riskMetricVal} style={{ color: '#18C98B' }}>{riskFramework.recommended_risk_reward}</span>
                             </div>
                         )}
                         {riskFramework.max_open_positions && (
                             <div className={styles.riskMetricTile}>
-                                <span className={styles.riskMetricLabel}>Max Open Trades</span>
+                                <span className={styles.riskMetricLabel}>{t('profile.aiAssessmentCard.maxOpenTrades', 'Max Open Trades')}</span>
                                 <span className={styles.riskMetricVal}>{riskFramework.max_open_positions}</span>
                             </div>
                         )}
@@ -205,13 +206,13 @@ export default function AiAssessmentCard({
                 <div className={styles.assessmentSubsection}>
                     <div className={styles.subsectionTitle}>
                         <span className={styles.accentDot} />
-                        <h4>Suggested Strategy: {strategy.strategy_title}</h4>
+                        <h4>{t('profile.aiAssessmentCard.suggestedStrategy', 'Suggested Strategy: {{title}}', { title: strategy.strategy_title })}</h4>
                     </div>
 
                     <div className={styles.strategyDetailsGrid}>
                         {Array.isArray(strategy.indicators_to_focus_on) && strategy.indicators_to_focus_on.length > 0 && (
                             <div className={styles.strategyDetailBox}>
-                                <h5>Indicators & Confluence to Focus On:</h5>
+                                <h5>{t('profile.aiAssessmentCard.indicators', 'Indicators & Confluence to Focus On:')}</h5>
                                 <ul>
                                     {strategy.indicators_to_focus_on.map((item, i) => (
                                         <li key={i}>{item}</li>
@@ -222,7 +223,7 @@ export default function AiAssessmentCard({
 
                         {Array.isArray(strategy.bot_configuration) && strategy.bot_configuration.length > 0 && (
                             <div className={styles.strategyDetailBox}>
-                                <h5>ChronosX Bot & Signal Configuration:</h5>
+                                <h5>{t('profile.aiAssessmentCard.botConfig', 'ChronosX Bot & Signal Configuration:')}</h5>
                                 <ul>
                                     {strategy.bot_configuration.map((item, i) => (
                                         <li key={i}>{item}</li>
@@ -233,7 +234,7 @@ export default function AiAssessmentCard({
 
                         {Array.isArray(strategy.lot_sizing_guidance) && strategy.lot_sizing_guidance.length > 0 && (
                             <div className={styles.strategyDetailBox}>
-                                <h5>Lot Sizing & Exposure Guidance:</h5>
+                                <h5>{t('profile.aiAssessmentCard.lotSizing', 'Lot Sizing & Exposure Guidance:')}</h5>
                                 <ul>
                                     {strategy.lot_sizing_guidance.map((item, i) => (
                                         <li key={i}>{item}</li>
@@ -244,7 +245,7 @@ export default function AiAssessmentCard({
 
                         {Array.isArray(strategy.session_timing) && strategy.session_timing.length > 0 && (
                             <div className={styles.strategyDetailBox}>
-                                <h5>Session Timing & News Safeguards:</h5>
+                                <h5>{t('profile.aiAssessmentCard.sessionTiming', 'Session Timing & News Safeguards:')}</h5>
                                 <ul>
                                     {strategy.session_timing.map((item, i) => (
                                         <li key={i}>{item}</li>
@@ -264,7 +265,7 @@ export default function AiAssessmentCard({
                             <div className={styles.insightsCard}>
                                 <div className={styles.insightsHead} style={{ color: '#18C98B' }}>
                                     <span>✓</span>
-                                    <h5>Key Strengths</h5>
+                                    <h5>{t('profile.aiAssessmentCard.keyStrengths', 'Key Strengths')}</h5>
                                 </div>
                                 <ul>
                                     {strengths.map((s, idx) => (
@@ -282,7 +283,7 @@ export default function AiAssessmentCard({
                                         <line x1="12" y1="9" x2="12" y2="13" />
                                         <line x1="12" y1="17" x2="12.01" y2="17" />
                                     </svg>
-                                    <h5>Potential Blindspots & Risks</h5>
+                                    <h5>{t('profile.aiAssessmentCard.blindspots', 'Potential Blindspots & Risks')}</h5>
                                 </div>
                                 <ul>
                                     {blindspots.map((b, idx) => (
@@ -300,7 +301,7 @@ export default function AiAssessmentCard({
                 <div className={styles.assessmentSubsection}>
                     <div className={styles.subsectionTitle}>
                         <span className={styles.accentDot} />
-                        <h4>30-Day Execution Roadmap</h4>
+                        <h4>{t('profile.aiAssessmentCard.roadmap', '30-Day Execution Roadmap')}</h4>
                     </div>
                     <div className={styles.roadmapList}>
                         {roadmap.map((step, idx) => (

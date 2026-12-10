@@ -3,119 +3,13 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './aiAssistant.module.scss';
 import Textbutton from '@/components/textbutton';
-
-const featureData = [
-  {
-    id: 0,
-    step: '01',
-    modelKey: 'Neural-v4.2',
-    name: 'Neural Engine',
-    badge: 'LIVE REASONING',
-    title: 'Instant AI Market Insights',
-    desc: 'Receive real-time multi-modal market analysis, structural pattern recognition, and high-probability setup alerts with institutional precision.',
-    metric: 'Latency: < 12ms • Multi-Asset',
-    iconType: 'lightning'
-  },
-  {
-    id: 1,
-    step: '02',
-    modelKey: 'GPT-4o Vision',
-    name: 'Vision Analysis',
-    badge: 'AUTO STRUCTURE',
-    title: 'Smarter Automated Analysis',
-    desc: 'AI dynamically scans chart structures, detects liquidity imbalances, and maps harmonic key levels 24/7.',
-    metric: 'Pattern Engine: Vision-v4.2 • 98.4%',
-    iconType: 'robot'
-  },
-  {
-    id: 2,
-    step: '03',
-    modelKey: 'DeepReasoning',
-    name: 'Decision Guard',
-    badge: 'DECISION COPILOT',
-    title: 'Real-Time Decision Support',
-    desc: 'Execute trades backed by automated risk calibration, dynamic target projections, and intelligent trailing guard protection.',
-    metric: 'Risk Engine: Auto Calibration • Dynamic Guard',
-    iconType: 'gauge'
-  }
-];
-
-const modelConfigurations = {
-  'Neural-v4.2': {
-    name: 'Chronos Neural Engine v4.2',
-    category: 'Multi-Modal Reasoning',
-    activeTabLabel: 'REAL-TIME ANALYSIS',
-    prompt: 'Identify structural liquidity gaps and optimal risk-reward parameters for high-probability setups.',
-    confidence: '98.4% Confluence Score',
-    recommendation: 'STRUCTURAL BREAKOUT VALIDATED',
-    statusTag: 'HIGH ACCURACY',
-    pipelineSteps: [
-      { step: '01', name: 'Pattern Recognition', status: 'Structure Identified', detail: 'Harmonic Confluence & Breakout Zone' },
-      { step: '02', name: 'Liquidity Analysis', status: 'Sweep Confirmed', detail: 'Institutional Volume Footprint' },
-      { step: '03', name: 'Risk Calibration', status: 'Guard Active', detail: 'Auto Trailing Guard Locked (1:3.4 R:R)' }
-    ],
-    keyTakeaways: [
-      { label: 'Market Structure', val: 'Higher High Breakout Confirmed', color: 'gold' },
-      { label: 'Confidence Score', val: '98.4% Neural Confluence', color: 'green' },
-      { label: 'Risk Calibration', val: 'Auto Trailing Guard Locked', color: 'cyan' }
-    ],
-    logs: [
-      { time: '17:12:42', type: 'engine', text: 'Neural Engine verified multi-timeframe trend alignment across all timeframes.' },
-      { time: '17:12:38', type: 'orderflow', text: 'Pattern Detector matched 98.4% similarity against historical dataset.' },
-      { time: '17:12:30', type: 'risk', text: 'Risk Guard calibrated automated trailing protection with 1:3.4 ratio.' }
-    ]
-  },
-  'GPT-4o Vision': {
-    name: 'GPT-4o Vision Copilot',
-    category: 'Computer Vision',
-    activeTabLabel: 'PATTERN DETECTION',
-    prompt: 'Scan multi-timeframe price action to detect liquidity sweeps and key support-resistance zones.',
-    confidence: '97.8% Precision Rating',
-    recommendation: 'LIQUIDITY SWEEP DETECTED',
-    statusTag: 'AUTO STRUCTURE',
-    pipelineSteps: [
-      { step: '01', name: 'Visual Scanner', status: 'Chart Processed', detail: 'Multi-Timeframe Spatial Mapping' },
-      { step: '02', name: 'Structure Engine', status: 'Imbalance Mapped', detail: 'Fair Value Gap Detected' },
-      { step: '03', name: 'Target Generator', status: 'Projection Ready', detail: 'Dynamic Fibonacci Target 61.8%' }
-    ],
-    keyTakeaways: [
-      { label: 'Visual Mapping', val: 'Multi-Timeframe Spatial Mesh', color: 'cyan' },
-      { label: 'Imbalance Engine', val: 'Fair Value Gap Cleared', color: 'green' },
-      { label: 'Accuracy Rating', val: '97.8% Precision Score', color: 'gold' }
-    ],
-    logs: [
-      { time: '17:12:44', type: 'engine', text: 'GPT-4o Vision Engine analyzed spatial chart vectors and key levels.' },
-      { time: '17:12:36', type: 'orderflow', text: 'Fair Value Gap mapped with 97.8% confidence on 1H timeframe.' },
-      { time: '17:12:28', type: 'risk', text: 'Target projection calibrated for optimal risk-adjusted reward.' }
-    ]
-  },
-  'DeepReasoning': {
-    name: 'DeepReasoning Risk Engine',
-    category: 'Autonomous Guard',
-    activeTabLabel: 'RISK COPILOT',
-    prompt: 'Calculate dynamic position sizing and automated trailing stop-loss parameters.',
-    confidence: '99.1% Guard Reliability',
-    recommendation: 'AUTOMATED RISK GUARD ACTIVE',
-    statusTag: 'DYNAMIC GUARD',
-    pipelineSteps: [
-      { step: '01', name: 'Volatility Engine', status: 'Metrics Scanned', detail: 'Real-Time Volatility Guard' },
-      { step: '02', name: 'R:R Optimizer', status: 'Ratio Calibrated', detail: 'Optimal Risk Ceiling Applied' },
-      { step: '03', name: 'Stop Protection', status: 'Trailing Active', detail: 'Dynamic Stop Loss Safeguard' }
-    ],
-    keyTakeaways: [
-      { label: 'Volatility Guard', val: 'Real-Time Volatility Scanned', color: 'green' },
-      { label: 'Risk Ratio', val: '1 : 3.8 Optimal Calibration', color: 'gold' },
-      { label: 'Guard Status', val: '99.1% Dynamic Protection', color: 'cyan' }
-    ],
-    logs: [
-      { time: '17:12:45', type: 'engine', text: 'DeepReasoning Engine computed real-time volatility distribution.' },
-      { time: '17:12:40', type: 'orderflow', text: 'Optimal risk ratio calculated at 1:3.8 risk-reward balance.' },
-      { time: '17:12:32', type: 'risk', text: 'Dynamic trailing guard active with automated risk mitigation.' }
-    ]
-  }
-};
+import { useLanguage } from '@/context/LanguageContext';
+import { getFeatureData, getModelConfigurations } from './aiAssistantCopy';
 
 export default function AiAssistant() {
+  const { t } = useLanguage();
+  const featureData = getFeatureData(t);
+  const modelConfigurations = getModelConfigurations(t);
   const [activeTab, setActiveTab] = useState(0);
   const [activeModel, setActiveModel] = useState('Neural-v4.2');
   const [isPaused, setIsPaused] = useState(false);
@@ -173,7 +67,7 @@ export default function AiAssistant() {
       className={styles.aiAssistant}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      aria-label="AI Assistant Section"
+      aria-label={t('homeSections.aiAssistant.ariaLabel', 'AI Assistant Section')}
     >
       {/* Background Ambient Glows */}
       <div className={styles.ambientGlowLeft} aria-hidden="true" />
@@ -191,22 +85,20 @@ export default function AiAssistant() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className={styles.badgeWrapper}>
-              <Textbutton text="AI ASSISTANT" />
+              <Textbutton text={t('homeSections.aiAssistant.badge', 'AI ASSISTANT')} />
               <div className={styles.neuralEngineBadge}>
                 <span className={styles.enginePulseDot} />
-                <span>POWERED BY NEURAL-v4.2</span>
+                <span>{t('homeSections.aiAssistant.poweredBy', 'POWERED BY NEURAL-v4.2')}</span>
               </div>
             </div>
 
             <h2 className={styles.mainTitle}>
-              YOUR PERSONAL AI <br />
-              <span>INTELLIGENCE ASSISTANT</span>
+              {t('homeSections.aiAssistant.titleLine1', 'YOUR PERSONAL AI')} <br />
+              <span>{t('homeSections.aiAssistant.titleLine2', 'INTELLIGENCE ASSISTANT')}</span>
             </h2>
 
             <p className={styles.subtext}>
-              Analyze complex market dynamics with <span className={styles.textHighlight}>institutional precision</span>, 
-              identify high-probability patterns, and execute intelligent risk-managed strategies backed by 
-              continuous <span className={styles.textHighlight}>machine learning</span>.
+              {t('homeSections.aiAssistant.subtextPre', 'Analyze complex market dynamics with')} <span className={styles.textHighlight}>{t('homeSections.aiAssistant.subtextHl1', 'institutional precision')}</span>{t('homeSections.aiAssistant.subtextMid', ', identify high-probability patterns, and execute intelligent risk-managed strategies backed by continuous')} <span className={styles.textHighlight}>{t('homeSections.aiAssistant.subtextHl2', 'machine learning')}</span>.
             </p>
 
             {/* Interactive Feature Deck List */}
@@ -329,9 +221,9 @@ export default function AiAssistant() {
                   <div className={styles.queryHeaderRow}>
                     <div className={styles.queryUserBadge}>
                       <span className={styles.userIcon}>💬</span>
-                      <span className={styles.queryTitle}>ACTIVE AI PROMPT ANALYSIS</span>
+                      <span className={styles.queryTitle}>{t('homeSections.aiAssistant.promptAnalysis', 'ACTIVE AI PROMPT ANALYSIS')}</span>
                     </div>
-                    <span className={styles.latencyPill}>Latency: &lt; 12ms</span>
+                    <span className={styles.latencyPill}>{t('homeSections.aiAssistant.latency', 'Latency: < 12ms')}</span>
                   </div>
                   <p className={styles.promptText}>"{cfg.prompt}"</p>
                 </div>
@@ -339,7 +231,7 @@ export default function AiAssistant() {
                 {/* 2. AI Recommendation & Confidence Score Hero Banner */}
                 <div className={styles.priceHeaderRow}>
                   <div className={styles.livePriceGroup}>
-                    <div className={styles.heroRecLabel}>AI REASONING OUTPUT</div>
+                    <div className={styles.heroRecLabel}>{t('homeSections.aiAssistant.reasoningOutput', 'AI REASONING OUTPUT')}</div>
                     <div className={styles.heroRecValue}>{cfg.recommendation}</div>
                   </div>
 
@@ -347,7 +239,7 @@ export default function AiAssistant() {
                   <div className={styles.aiSignalHeroBox}>
                     <div className={styles.signalHeader}>
                       <span className={styles.pulseDot} />
-                      <span className={styles.signalTitle}>CONFIDENCE SCORE</span>
+                      <span className={styles.signalTitle}>{t('homeSections.aiAssistant.confidenceScore', 'CONFIDENCE SCORE')}</span>
                     </div>
                     <div className={styles.signalValueRow}>
                       <span className={styles.signalText}>{cfg.confidence}</span>
@@ -358,7 +250,7 @@ export default function AiAssistant() {
 
                 {/* 3. Multimodal Reasoning Matrix - 3 Stage Processing Cards */}
                 <div className={styles.reasoningPipelineSection}>
-                  <div className={styles.sectionLabel}>REASONING & EXECUTION PIPELINE</div>
+                  <div className={styles.sectionLabel}>{t('homeSections.aiAssistant.pipelineTitle', 'REASONING & EXECUTION PIPELINE')}</div>
                   <div className={styles.pipelineGrid}>
                     {cfg.pipelineSteps.map((stepItem, i) => (
                       <div key={i} className={styles.pipelineCard}>
@@ -391,9 +283,9 @@ export default function AiAssistant() {
                   <div className={styles.consoleHeader}>
                     <div className={styles.consoleTitleGroup}>
                       <span className={styles.consoleBeacon} />
-                      <span className={styles.consoleTitle}>REAL-TIME AI REASONING STREAM</span>
+                      <span className={styles.consoleTitle}>{t('homeSections.aiAssistant.streamTitle', 'REAL-TIME AI REASONING STREAM')}</span>
                     </div>
-                    <span className={styles.engineBadge}>Model: {activeModel}</span>
+                    <span className={styles.engineBadge}>{t('homeSections.aiAssistant.modelLabel', 'Model: {{model}}', { model: activeModel })}</span>
                   </div>
 
                   <div className={styles.logStreamList}>
@@ -440,20 +332,20 @@ export default function AiAssistant() {
               {/* Terminal Footer HUD */}
               <div className={styles.terminalFooter}>
                 <div className={styles.hudTile}>
-                  <span className={styles.hudLabel}>ACTIVE MODEL</span>
+                  <span className={styles.hudLabel}>{t('homeSections.aiAssistant.activeModel', 'ACTIVE MODEL')}</span>
                   <span className={styles.hudValGold}>{activeModel}</span>
                 </div>
                 <div className={styles.hudTile}>
-                  <span className={styles.hudLabel}>RESPONSE SPEED</span>
-                  <span className={styles.hudValGreen}>&lt; 12ms</span>
+                  <span className={styles.hudLabel}>{t('homeSections.aiAssistant.responseSpeed', 'RESPONSE SPEED')}</span>
+                  <span className={styles.hudValGreen}>{t('homeSections.aiAssistant.lessThan12ms', '< 12ms')}</span>
                 </div>
                 <div className={styles.hudTile}>
-                  <span className={styles.hudLabel}>PRECISION RATING</span>
+                  <span className={styles.hudLabel}>{t('homeSections.aiAssistant.precisionRating', 'PRECISION RATING')}</span>
                   <span className={styles.hudValGold}>{cfg.confidence}</span>
                 </div>
                 <div className={styles.hudTile}>
-                  <span className={styles.hudLabel}>COPILOT GUARD</span>
-                  <span className={styles.hudValGreen}>ACTIVE</span>
+                  <span className={styles.hudLabel}>{t('homeSections.aiAssistant.copilotGuard', 'COPILOT GUARD')}</span>
+                  <span className={styles.hudValGreen}>{t('homeSections.aiAssistant.active', 'ACTIVE')}</span>
                 </div>
               </div>
 

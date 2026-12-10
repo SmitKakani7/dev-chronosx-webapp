@@ -149,7 +149,7 @@ export default function WatchlistPanel({ selectedSymbol, onSelectSymbol, globalT
                             backgroundColor: '#10b981',
                             boxShadow: '0 0 6px #10b981'
                         }} />
-                        TradingView Live Feed
+                        {t('aiStrategy.watchlistPanel.liveFeed', 'TradingView Live Feed')}
                     </span>
                 </div>
             </div>
@@ -198,7 +198,7 @@ export default function WatchlistPanel({ selectedSymbol, onSelectSymbol, globalT
                         );
                     })
                 ) : (
-                    <div className={styles.noPairsFound}>No pairs match "{searchQuery}"</div>
+                    <div className={styles.noPairsFound}>{t('aiStrategy.watchlistPanel.noPairsMatch', 'No pairs match "{{query}}"', { query: searchQuery })}</div>
                 )}
             </div>
         </div>

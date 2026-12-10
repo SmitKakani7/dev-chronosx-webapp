@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import DownIcon from '@/icons/downIcon';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from '../aiAssistant.module.scss';
 
 export const TIMEFRAMES = ['M1', 'M5', 'M15', 'M30', 'H1', 'H4', 'D1'];
@@ -14,6 +15,7 @@ export default function TimeframeSelector({
     disabled = false,
     options = TIMEFRAMES
 }) {
+    const { t } = useLanguage();
     const [open, setOpen] = useState(false);
     const dropdownRef = useRef(null);
 
@@ -42,8 +44,8 @@ export default function TimeframeSelector({
                 className={styles.timeframeDropdownTrigger}
                 onClick={() => !disabled && setOpen(!open)}
                 disabled={disabled}
-                title={hasUserPicked ? `Selected Timeframe: ${selected}` : 'Timeframe: Auto (AI decides or asks)'}
-                aria-label="Select timeframe"
+                title={t('aiAssistant.timeframeSelector.selectedTimeframe', 'Selected Timeframe: {{tf}}', { tf: selected })}
+                aria-label={t('aiAssistant.timeframeSelector.selectTimeframe', 'Select timeframe')}
             >
                 <span className={styles.timeframeTriggerLabel}>{hasUserPicked ? selected : 'Auto'}</span>
                 <span className={`${styles.timeframeChevron} ${open ? styles.rotated : ''}`}>

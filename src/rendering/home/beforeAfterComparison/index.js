@@ -156,7 +156,7 @@ export default function BeforeAfterComparison() {
   const horizontalGridLines = [390, 420, 450, 480, 510, 540, 570, 600];
 
   return (
-    <section className={styles.comparisonSection} aria-label="Before vs After Algorithm Comparison">
+    <section className={styles.comparisonSection} aria-label={t('homeSections.comparison.ariaLabel', 'Before vs After Algorithm Comparison')}>
       <div className="container">
 
         {/* Standardized Header */}

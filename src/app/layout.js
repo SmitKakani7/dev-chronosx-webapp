@@ -11,6 +11,7 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { normalizeLocale, SUPPORTED_LOCALES, RTL_LOCALES } from "@/locales";
 
 const antonSans = Anton({
+  fallback: ["Noto Sans Thai", "Noto Sans Khmer", "system-ui", "sans-serif"],
   variable: "--font-anton",
   subsets: ["latin"],
   weight: ["400"],
@@ -18,6 +19,7 @@ const antonSans = Anton({
 });
 
 const plusSans = Plus_Jakarta_Sans({
+  fallback: ["Noto Sans Thai", "Noto Sans Khmer", "system-ui", "sans-serif"],
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
@@ -25,6 +27,7 @@ const plusSans = Plus_Jakarta_Sans({
 });
 
 const robotoSans = Roboto({
+  fallback: ["Noto Sans Thai", "Noto Sans Khmer", "system-ui", "sans-serif"],
   variable: "--font-roboto",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
@@ -173,6 +176,10 @@ export default async function RootLayout({ children }) {
   return (
     <html lang={lang} dir={dir} data-theme={initialTheme} className={`${initialTheme} ${antonSans.variable} ${robotoSans.variable} ${plusSans.variable}`} suppressHydrationWarning>
       <head>
+        {/* Thai & Khmer glyph coverage (unicode-range: only downloaded when those scripts render) */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
@@ -199,6 +206,9 @@ export default async function RootLayout({ children }) {
                   vi: 'vi', vietnamese: 'vi',
                   id: 'id', indonesian: 'id',
                   fil: 'fil', filipino: 'fil', tagalog: 'fil', ph: 'fil',
+                  th: 'th', thai: 'th',
+                  ms: 'ms', malay: 'ms', melayu: 'ms',
+                  km: 'km', khmer: 'km', cambodian: 'km',
                   en: 'en', english: 'en'
                 };
                 var matched = aliases[queryMatch] || aliases[pathSeg];

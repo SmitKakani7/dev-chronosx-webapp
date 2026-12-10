@@ -21,6 +21,7 @@ import {
   BROKER_STATUS_REFRESH_EVENT,
 } from '@/services/brokerCreditsService';
 import { useLanguage } from '@/context/LanguageContext';
+import { localizeServerText } from '@/lib/i18n';
 import LanguageToggle from '@/components/languageToggle';
 import ThemeToggle from '@/components/themeToggle';
 import NotificationsModal from '@/components/notificationsModal';
@@ -218,7 +219,7 @@ const Topbar = ({ onMenuClick }) => {
       }
 
       if (!userEmail) {
-        toast.error('User email not found. Please log in again.');
+        toast.error(t('topbar.userEmailNotFound', 'User email not found. Please log in again.'));
         return;
       }
 
@@ -244,20 +245,22 @@ const Topbar = ({ onMenuClick }) => {
       const msg = res?.message || payload?.message || '';
 
       if (res?.success === false) {
-        toast.error(msg || 'Unable to sync lot credits.');
+        if (msg) localizeServerText(msg).then((m) => toast.error(m));
+        else toast.error(t('topbar.unableToSync', 'Unable to sync lot credits.'));
       } else if (resStatus === 'waiting' || resStatus === 'no_new_lots' || resStatus === 'insufficient_lots') {
-        if (msg) toast(msg);
+        if (msg) localizeServerText(msg).then((m) => toast(m));
       } else if (creditsGiven > 0) {
-        toast.success(msg || `Successfully synced! You received ${creditsGiven} credits.`);
+        if (msg) localizeServerText(msg).then((m) => toast.success(m));
+        else toast.success(t('topbar.syncedCredits', 'Successfully synced! You received {{count}} credits.', { count: creditsGiven }));
         const refreshed = await refreshCreditsFromServer(true);
         if (refreshed !== null) {
           setCredits(refreshed);
         }
         notifyCreditsUpdated(refreshed);
       } else if (msg) {
-        toast(msg);
+        localizeServerText(msg).then((m) => toast(m));
       } else {
-        toast.success('Account synced successfully.');
+        toast.success(t('topbar.accountSynced', 'Account synced successfully.'));
       }
 
       const nextStatus = await brokerCreditsApi.getStatus(bName);
@@ -265,8 +268,10 @@ const Topbar = ({ onMenuClick }) => {
       const uid = getStoredUserId();
       if (uid) fetchCredits(uid, true);
     } catch (err) {
-      const msg = err?.detail?.message || err?.detail || err?.message || 'Failed to sync lot credits. Please try again.';
-      toast.error(typeof msg === 'string' ? msg : 'Failed to sync lot credits.');
+      const msg = err?.detail?.message || err?.detail || err?.message;
+      if (msg && typeof msg === 'string') localizeServerText(msg).then((m) => toast.error(m));
+      else if (msg) toast.error(t('topbar.syncFailedShort', 'Failed to sync lot credits.'));
+      else toast.error(t('topbar.syncFailed', 'Failed to sync lot credits. Please try again.'));
     } finally {
       setIsSyncingLots(false);
     }
@@ -420,7 +425,7 @@ const Topbar = ({ onMenuClick }) => {
     return (
       <div className={styles.topbar}>
         <div className={styles.left}>
-          <button className={styles.menuBtn} onClick={onMenuClick} aria-label="Open menu">
+          <button className={styles.menuBtn} onClick={onMenuClick} aria-label={t('topbar.openMenu', 'Open menu')}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -440,7 +445,7 @@ const Topbar = ({ onMenuClick }) => {
     <>
       <div className={styles.topbar}>
         <div className={styles.left}>
-          <button className={styles.menuBtn} onClick={onMenuClick} aria-label="Open menu">
+          <button className={styles.menuBtn} onClick={onMenuClick} aria-label={t('topbar.openMenu', 'Open menu')}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -458,7 +463,7 @@ const Topbar = ({ onMenuClick }) => {
               className={styles.bellBtn}
               onClick={() => setIsNotificationsOpen(true)}
               title={t('topbar.notifications', 'Notifications')}
-              aria-label="Notifications"
+              aria-label={t('topbar.notifications', 'Notifications')}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
@@ -493,7 +498,7 @@ const Topbar = ({ onMenuClick }) => {
               tabIndex={0}
               title={
                 !hasPlansPermission
-                  ? 'Connect broker to earn credits'
+                  ? t('topbar.connectBrokerToEarn', 'Connect broker to earn credits')
                   : t('topbar.creditsTooltip', 'Manage your credits and subscription')
               }
               aria-expanded={isCreditsMenuOpen}
@@ -572,7 +577,7 @@ const Topbar = ({ onMenuClick }) => {
                       <span className={styles.optionTitle}>
                         {availableBrokers.length > 1
                           ? t('topbar.partnerBrokers', 'Partner Brokers')
-                          : (effectiveBrokerName ? `${effectiveBrokerName} Credits` : t('topbar.brokerCredits', 'Broker Credits'))}
+                          : (effectiveBrokerName ? t('topbar.brokerNameCredits', '{{broker}} Credits', { broker: effectiveBrokerName }) : t('topbar.brokerCredits', 'Broker Credits'))}
                       </span>
                       <span className={styles.freeBadge}>{t('topbar.freeBonus', 'Free')}</span>
                     </div>
@@ -595,7 +600,7 @@ const Topbar = ({ onMenuClick }) => {
               onClick={handleSyncLots}
               disabled={isSyncingLots}
               title={isSyncingLots ? t('topbar.syncingLots', 'Syncing trading lots...') : t('topbar.syncLots', 'Sync trading lot credits')}
-              aria-label="Sync trading lot credits"
+              aria-label={t('topbar.syncLots', 'Sync trading lot credits')}
             >
               <svg
                 width="15"

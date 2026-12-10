@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from '../aiStrategy.module.scss';
 
 export function AnalysisSkeleton() {
@@ -49,6 +50,7 @@ export function AnalysisSkeleton() {
 }
 
 export function AnalysisErrorState({ symbol, onRetry }) {
+    const { t } = useLanguage();
     return (
         <div className={`${styles.analysisPanel} ${styles.analysisErrorWrapper}`}>
             <div className={styles.analysisErrorBox}>
@@ -59,16 +61,16 @@ export function AnalysisErrorState({ symbol, onRetry }) {
                         <line x1="12" y1="16" x2="12.01" y2="16" />
                     </svg>
                 </div>
-                <h3 className={styles.analysisErrorTitle}>Failed to load analysis</h3>
+                <h3 className={styles.analysisErrorTitle}>{t('aiStrategy.analysisSkeleton.failedToLoad', 'Failed to load analysis')}</h3>
                 <p className={styles.analysisErrorSubtitle}>
-                    Unable to fetch real-time technical analysis feed for {symbol || 'this pair'}.
+                    {t('aiStrategy.analysisSkeleton.unableToFetch', 'Unable to fetch real-time technical analysis feed for {{symbol}}.', { symbol: symbol || t('aiStrategy.analysisSkeleton.thisPair', 'this pair') })}
                 </p>
                 <button onClick={onRetry} className={styles.analysisRetryBtn}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="23 4 23 10 17 10" />
                         <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
                     </svg>
-                    <span>Retry</span>
+                    <span>{t('aiStrategy.analysisSkeleton.retry', 'Retry')}</span>
                 </button>
             </div>
         </div>

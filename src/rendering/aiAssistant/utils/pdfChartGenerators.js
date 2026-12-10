@@ -1,3 +1,4 @@
+import { tr, formatDate, formatTime } from '@/lib/i18n';
 import { 
     generateMockCandles, 
     calculateSupportResistance, 
@@ -38,8 +39,8 @@ export function renderRadarSvgHtml(symbol, visualData, sourceDomElement = null, 
     return `
     <div class="pdfBlock pdfSectionCard" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; margin: 12px 0; text-align: center; page-break-inside: avoid; break-inside: avoid; color: #0F172A; box-sizing: border-box; width: 100%;">
         <div style="font-size: 11px; font-weight: 800; color: #0F172A; text-transform: uppercase; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px;">
-            <span>Market Sentiment: <strong style="color: #059669;">${cleanSym}</strong></span>
-            <span style="background: #ECFDF5; border: 1px solid #10B981; color: #065F46; font-size: 8.5px; font-weight: 800; padding: 2px 7px; border-radius: 4px;">QUANT AUDIT</span>
+            <span>${tr('aiAssistant.pdfChartGenerators.marketSentiment', 'Market Sentiment:')} <strong style="color: #059669;">${cleanSym}</strong></span>
+            <span style="background: #ECFDF5; border: 1px solid #10B981; color: #065F46; font-size: 8.5px; font-weight: 800; padding: 2px 7px; border-radius: 4px;">${tr('aiAssistant.pdfChartGenerators.quantAudit', 'QUANT AUDIT')}</span>
         </div>
         <div style="display: flex; justify-content: center; align-items: center; padding: 6px 0; width: 100%;">
             <svg width="100%" height="240" viewBox="0 0 400 240" style="display: block; max-width: 380px; margin: 0 auto; overflow: visible;">
@@ -63,10 +64,10 @@ export function renderRadarSvgHtml(symbol, visualData, sourceDomElement = null, 
                 <circle cx="${cx - (sOver / 100) * maxR}" cy="${cy}" r="4" fill="#10B981" stroke="#FFFFFF" stroke-width="2" />
                 
                 <!-- Labels with Safe Margins -->
-                <text x="${cx}" y="${cy - maxR - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">Trend (${sTrend}%)</text>
-                <text x="${cx + maxR + 10}" y="${cy + 3.5}" text-anchor="start" font-size="10" font-weight="700" fill="#0F172A">Momentum (${sMom}%)</text>
-                <text x="${cx}" y="${cy + maxR + 18}" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">Volatility (${sVol}%)</text>
-                <text x="${cx - maxR - 10}" y="${cy + 3.5}" text-anchor="end" font-size="10" font-weight="700" fill="#0F172A">Overall (${sOver}%)</text>
+                <text x="${cx}" y="${cy - maxR - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">${tr('aiAssistant.pdfChartGenerators.trendPct', 'Trend ({{pct}}%)', { pct: sTrend })}</text>
+                <text x="${cx + maxR + 10}" y="${cy + 3.5}" text-anchor="start" font-size="10" font-weight="700" fill="#0F172A">${tr('aiAssistant.pdfChartGenerators.momentumPct', 'Momentum ({{pct}}%)', { pct: sMom })}</text>
+                <text x="${cx}" y="${cy + maxR + 18}" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">${tr('aiAssistant.pdfChartGenerators.volatilityPct', 'Volatility ({{pct}}%)', { pct: sVol })}</text>
+                <text x="${cx - maxR - 10}" y="${cy + 3.5}" text-anchor="end" font-size="10" font-weight="700" fill="#0F172A">${tr('aiAssistant.pdfChartGenerators.overallPct', 'Overall ({{pct}}%)', { pct: sOver })}</text>
             </svg>
         </div>
     </div>
@@ -203,8 +204,8 @@ export function renderCandlestickSvgHtml(symbol, visualData, sourceDomElement = 
         let label = '';
         if (c.timestamp) {
             const d = new Date(c.timestamp);
-            const day = d.toLocaleDateString('en-US', { day: '2-digit', month: 'short' });
-            const time = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+            const day = formatDate(d, { day: '2-digit', month: 'short' });
+            const time = formatTime(d, { hour: '2-digit', minute: '2-digit', hour12: false });
             label = `${day} ${time}`;
         } else {
             label = `T-${(candles.length - idx)}h`;
@@ -219,10 +220,10 @@ export function renderCandlestickSvgHtml(symbol, visualData, sourceDomElement = 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px;">
             <div>
                 <span style="font-size: 13px; font-weight: 800; color: #0F172A; letter-spacing: 0.3px;">${cleanSym}</span>
-                <div style="font-size: 10.5px; font-weight: 700; color: #059669; margin-top: 1px;">${cleanSym} Price Action & Key Levels</div>
+                <div style="font-size: 10.5px; font-weight: 700; color: #059669; margin-top: 1px;">${tr('aiAssistant.pdfChartGenerators.priceActionKeyLevels', '{{symbol}} Price Action & Key Levels', { symbol: cleanSym })}</div>
             </div>
             <div style="display: flex; align-items: center; gap: 6px;">
-                <span style="background: #F0FDF4; border: 1px solid #10B981; color: #065F46; font-size: 8.5px; font-weight: 800; padding: 2px 8px; border-radius: 4px;">S/R Levels</span>
+                <span style="background: #F0FDF4; border: 1px solid #10B981; color: #065F46; font-size: 8.5px; font-weight: 800; padding: 2px 8px; border-radius: 4px;">${tr('aiAssistant.pdfChartGenerators.srLevels', 'S/R Levels')}</span>
             </div>
         </div>
         <div style="display: flex; justify-content: center; width: 100%; box-sizing: border-box;">

@@ -3,13 +3,21 @@
 import React from 'react';
 import commonStyles from '../riskManagement.module.scss';
 import styles from './cards.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
+import { useServerText } from '@/lib/i18n';
+
+function ServerText({ text }) {
+    const shown = useServerText(text);
+    return <>{shown}</>;
+}
 
 export default function AiPreTradeAdvisorCard({ data }) {
+    const { t } = useLanguage();
     if (!data) return null;
 
     const rating = Number(data.overall_risk_rating ?? 80);
-    const label = data.risk_rating_label || 'Healthy';
-    const summary = data.summary_banner || 'Trade setup is checked across 6 risk parameters.';
+    const label = data.risk_rating_label || t('riskManagement.aiPreTradeAdvisorCard.healthy', 'Healthy');
+    const summary = data.summary_banner || t('riskManagement.aiPreTradeAdvisorCard.defaultSummary', 'Trade setup is checked across 6 risk parameters.');
     const checks = Array.isArray(data.checks) ? data.checks : [];
 
     const getStatusIcon = (status) => {
@@ -64,7 +72,7 @@ export default function AiPreTradeAdvisorCard({ data }) {
                         <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z" />
                         <path d="M12 6v6l4 2" />
                     </svg>
-                    AI Pre-Trade Advisor (Gemini Telemetry)
+                    {t('riskManagement.aiPreTradeAdvisorCard.title', 'AI Pre-Trade Advisor (Gemini Telemetry)')}
                 </h3>
                 <div className={styles.ratingBadgeGroup}>
                     <span className={`${commonStyles.headerBadge} ${commonStyles.badgeGood}`}>
@@ -75,7 +83,7 @@ export default function AiPreTradeAdvisorCard({ data }) {
 
             {/* Executive Summary Banner */}
             <div className={styles.aiSummaryBox}>
-                <div className={styles.aiSummaryText}>{summary}</div>
+                <div className={styles.aiSummaryText}><ServerText text={summary} /></div>
             </div>
 
             {/* 6 Structured Checklist Items */}
@@ -85,13 +93,13 @@ export default function AiPreTradeAdvisorCard({ data }) {
                         <div className={styles.checkHeader}>
                             <div className={styles.checkTitleRow}>
                                 {getStatusIcon(chk.status)}
-                                <span className={styles.checkName}>{chk.name}</span>
+                                <span className={styles.checkName}><ServerText text={chk.name} /></span>
                             </div>
                             <span className={`${styles.checkStatusBadge} ${getStatusBadge(chk.status)}`}>
                                 {chk.status}
                             </span>
                         </div>
-                        <p className={styles.checkNote}>{chk.note}</p>
+                        <p className={styles.checkNote}><ServerText text={chk.note} /></p>
                     </div>
                 ))}
             </div>

@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
+import { formatDate, useServerText } from '@/lib/i18n';
 import {
     fetchUserNotifications,
     markNotificationAsRead,
@@ -13,9 +14,15 @@ import {
 import Loader from '@/components/loader';
 import styles from '../profile.module.scss';
 
-export default function ProfileNotificationsTab({ userId, t, onUnreadCountChanged }) {
+function ServerText({ text, as: Tag = 'span', className }) {
+    const shown = useServerText(text);
+    return <Tag className={className}>{shown}</Tag>;
+}
+
+export default function ProfileNotificationsTab({ userId, t: tProp, onUnreadCountChanged }) {
     const router = useRouter();
-    const { language } = useLanguage();
+    const { language, t: ctxT } = useLanguage();
+    const t = tProp || ctxT;
     const [activeTab, setActiveTab] = useState('unread'); // 'unread' | 'read'
     const [selectedCategory, setSelectedCategory] = useState('all');
     const [notifications, setNotifications] = useState([]);
@@ -149,14 +156,14 @@ export default function ProfileNotificationsTab({ userId, t, onUnreadCountChange
             const now = new Date();
             const diffMs = now - d;
             const diffMins = Math.floor(diffMs / 60000);
-            if (diffMins < 1) return 'Just now';
-            if (diffMins < 60) return `${diffMins}m ago`;
+            if (diffMins < 1) return t('notifications.profileNotificationsTab.justNow', 'Just now');
+            if (diffMins < 60) return t('notifications.profileNotificationsTab.minutesAgo', '{{n}}m ago', { n: diffMins });
             const diffHours = Math.floor(diffMins / 60);
-            if (diffHours < 24) return `${diffHours}h ago`;
+            if (diffHours < 24) return t('notifications.profileNotificationsTab.hoursAgo', '{{n}}h ago', { n: diffHours });
             const diffDays = Math.floor(diffHours / 24);
-            if (diffDays === 1) return 'Yesterday';
-            if (diffDays < 7) return `${diffDays}d ago`;
-            return d.toLocaleDateString();
+            if (diffDays === 1) return t('notifications.profileNotificationsTab.yesterday', 'Yesterday');
+            if (diffDays < 7) return t('notifications.profileNotificationsTab.daysAgo', '{{n}}d ago', { n: diffDays });
+            return formatDate(d, {});
         } catch (_) {
             return '';
         }
@@ -250,7 +257,7 @@ export default function ProfileNotificationsTab({ userId, t, onUnreadCountChange
                                     tabIndex={0}
                                 >
                                     <div className={styles.notifCardHeader}>
-                                        <span className={styles.notifCategoryTag}>{item.category || item.event_type || 'SYSTEM'}</span>
+                                        <span className={styles.notifCategoryTag}>{item.category || item.event_type || t('notifications.profileNotificationsTab.system', 'SYSTEM')}</span>
                                         <div className={styles.cardHeaderRight}>
                                             <span className={styles.notifTime}>{formatTime(item.created_at)}</span>
                                             {!item.is_read && (
@@ -259,7 +266,7 @@ export default function ProfileNotificationsTab({ userId, t, onUnreadCountChange
                                                     className={styles.profileNotifDismissBtn}
                                                     onClick={(e) => handleDismissItem(e, item)}
                                                     title={t ? t('notifications.dismiss', 'Mark as read & close') : 'Mark as read & close'}
-                                                    aria-label="Dismiss notification"
+                                                    aria-label={t('notifications.profileNotificationsTab.dismissAria', 'Dismiss notification')}
                                                 >
                                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                                         <line x1="18" y1="6" x2="6" y2="18" />
@@ -269,8 +276,8 @@ export default function ProfileNotificationsTab({ userId, t, onUnreadCountChange
                                             )}
                                         </div>
                                     </div>
-                                    <h5 className={styles.notifCardTitle}>{item.title}</h5>
-                                    <p className={styles.notifCardMessage}>{item.message}</p>
+                                    <ServerText as="h5" className={styles.notifCardTitle} text={item.title} />
+                                    <ServerText as="p" className={styles.notifCardMessage} text={item.message} />
                                     {redirectUrl && (
                                         <div className={styles.notifCardFooter}>
                                             <button
@@ -280,7 +287,7 @@ export default function ProfileNotificationsTab({ userId, t, onUnreadCountChange
                                                     e.stopPropagation();
                                                     handleItemClick(item);
                                                 }}
-                                                title={isExternal ? 'Open external link' : 'Visit now'}
+                                                title={isExternal ? t('notifications.profileNotificationsTab.openExternal', 'Open external link') : t('notifications.profileNotificationsTab.visitNowTitle', 'Visit now')}
                                             >
                                                 <span>{t ? t('notifications.visitNow', 'Visit Now') : 'Visit Now'}</span>
                                                 {isExternal ? (

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import styles from '../aiSnapDashboard.module.scss';
 import { TrendingUpIcon, TrendingDownIcon, CheckCircle2Icon, CopyIcon, InfoIcon } from '@/icons/aiSnapIcons';
 import { toast } from '@/components/toast';
+import { useLanguage } from '@/context/LanguageContext';
 import StreamingText from '@/components/streamingText';
 import { getTradeSnapText } from '../utils/tradeSnapTranslations';
 
@@ -31,22 +32,23 @@ function safeVal(val, defaultFallback = '—') {
 }
 
 export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' }) {
+    const { t } = useLanguage();
     const [copiedKey, setCopiedKey] = useState(null);
 
     const action = safeVal(tradeDecision?.action || 'NO_TRADE', 'NO_TRADE').toUpperCase();
     const isBuy = action.includes('BUY');
     const isSell = action.includes('SELL');
     const isNoTrade = !isBuy && !isSell;
-    const noTradeLabel = getTradeSnapText('No Trade', activeLang);
+    const noTradeLabel = t('tradeSnap.tradeSignalSetupCard.noTrade', 'No Trade');
 
     const rawEntry = tradeDecision?.entry_zone?.entry_price ?? tradeDecision?.entry ?? null;
     const entryPrice = isNoTrade ? noTradeLabel : safeVal(rawEntry, noTradeLabel);
-    const executionType = safeVal(tradeDecision?.entry_zone?.execution_type || (isNoTrade ? 'WAIT / HOLD  — Awaiting Directional Confirmation' : 'Market Order / Retracement'), 'WAIT / HOLD  — Awaiting Directional Confirmation');
+    const executionType = safeVal(tradeDecision?.entry_zone?.execution_type || (isNoTrade ? t('tradeSnap.tradeSignalSetupCard.waitHold', 'WAIT / HOLD  — Awaiting Directional Confirmation') : t('tradeSnap.tradeSignalSetupCard.marketOrder', 'Market Order / Retracement')), t('tradeSnap.tradeSignalSetupCard.waitHold', 'WAIT / HOLD  — Awaiting Directional Confirmation'));
 
     const stopLossPrice = isNoTrade ? noTradeLabel : safeVal(tradeDecision?.stop_loss?.price ?? tradeDecision?.stop_loss, noTradeLabel);
     const invalidationReason = isNoTrade
-        ? 'No active stop loss — market is consolidating / awaiting breakout confirmation'
-        : safeVal(tradeDecision?.stop_loss?.invalidation_reason || tradeDecision?.stop_loss?.reason || 'Invalidation below key pivot level', 'Invalidation below key pivot level');
+        ? t('tradeSnap.tradeSignalSetupCard.noActiveStop', 'No active stop loss — market is consolidating / awaiting breakout confirmation')
+        : safeVal(tradeDecision?.stop_loss?.invalidation_reason || tradeDecision?.stop_loss?.reason || t('tradeSnap.tradeSignalSetupCard.invalidationDefault', 'Invalidation below key pivot level'), t('tradeSnap.tradeSignalSetupCard.invalidationDefault', 'Invalidation below key pivot level'));
 
     const rawTargets = (!isNoTrade && (tradeDecision?.take_profit_targets || tradeDecision?.targets)) || {};
     let tp1 = noTradeLabel;
@@ -66,13 +68,15 @@ export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' 
     }
 
     const rrRatio = isNoTrade ? noTradeLabel : safeVal(tradeDecision?.risk_reward_ratio || tradeDecision?.risk_reward, '—');
-    const rationale = safeVal(tradeDecision?.rationale || (isNoTrade ? 'Market is in consolidation / neutral zone. Awaiting directional breakout confirmation before setting trade levels.' : 'High probability setup aligned with higher timeframe structural momentum.'), 'High probability setup aligned with higher timeframe structural momentum.');
+    const rationale = safeVal(tradeDecision?.rationale || (isNoTrade ? t('tradeSnap.tradeSignalSetupCard.rationaleNoTrade', 'Market is in consolidation / neutral zone. Awaiting directional breakout confirmation before setting trade levels.') : t('tradeSnap.tradeSignalSetupCard.rationaleDefault', 'High probability setup aligned with higher timeframe structural momentum.')), t('tradeSnap.tradeSignalSetupCard.rationaleDefault', 'High probability setup aligned with higher timeframe structural momentum.'));
 
     const handleCopy = (text, key) => {
-        if (!text || text === '—' || text.toLowerCase() === 'no trade' || text.toLowerCase() === 'null') return;
+        if (!text || text === '—' || text === noTradeLabel || text.toLowerCase() === 'null') return;
         navigator.clipboard.writeText(text);
         setCopiedKey(key);
-        toast.success(`Copied ${key}: ${text}`);
+        toast.success(key === 'Entry'
+            ? t('tradeSnap.tradeSignalSetupCard.copiedEntry', 'Copied Entry: {{text}}', { text })
+            : t('tradeSnap.tradeSignalSetupCard.copiedStopLoss', 'Copied Stop Loss: {{text}}', { text }));
         setTimeout(() => setCopiedKey(null), 2000);
     };
 
@@ -87,7 +91,7 @@ export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' 
                 </div>
 
                 <div className={styles.rrBadge}>
-                    <span className={styles.rrLabel}>{getTradeSnapText('RISK : REWARD', activeLang)}</span>
+                    <span className={styles.rrLabel}>{t('tradeSnap.tradeSignalSetupCard.riskReward', 'RISK : REWARD')}</span>
                     <strong className={styles.rrValue}>{rrRatio}</strong>
                 </div>
             </div>
@@ -97,15 +101,15 @@ export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' 
                 {/* Entry Zone Box */}
                 <div className={styles.setupBox}>
                     <div className={styles.boxTitleRow}>
-                        <span>{getTradeSnapText('ENTRY ZONE', activeLang)}</span>
+                        <span>{t('tradeSnap.tradeSignalSetupCard.entryZone', 'ENTRY ZONE')}</span>
                         <button
                             type="button"
                             className={styles.copyBtn}
                             onClick={() => handleCopy(entryPrice, 'Entry')}
-                            title="Copy Entry Price"
+                            title={t('tradeSnap.tradeSignalSetupCard.copyEntryPrice', 'Copy Entry Price')}
                         >
                             <CopyIcon size={14} />
-                            {copiedKey === 'Entry' && <span className={styles.copiedPopup}>Copied</span>}
+                            {copiedKey === 'Entry' && <span className={styles.copiedPopup}>{t('tradeSnap.tradeSignalSetupCard.copied', 'Copied')}</span>}
                         </button>
                     </div>
                     <div className={styles.boxPrimaryValue}>{entryPrice}</div>
@@ -115,15 +119,15 @@ export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' 
                 {/* Stop Loss (SL) Box */}
                 <div className={`${styles.setupBox} ${styles.slBox}`}>
                     <div className={styles.boxTitleRow}>
-                        <span className={styles.slTextTitle}>{getTradeSnapText('STOP LOSS (SL)', activeLang)}</span>
+                        <span className={styles.slTextTitle}>{t('tradeSnap.tradeSignalSetupCard.stopLossSl', 'STOP LOSS (SL)')}</span>
                         <button
                             type="button"
                             className={styles.copyBtn}
                             onClick={() => handleCopy(stopLossPrice, 'Stop Loss')}
-                            title="Copy Stop Loss"
+                            title={t('tradeSnap.tradeSignalSetupCard.copyStopLoss', 'Copy Stop Loss')}
                         >
                             <CopyIcon size={14} />
-                            {copiedKey === 'Stop Loss' && <span className={styles.copiedPopup}>Copied</span>}
+                            {copiedKey === 'Stop Loss' && <span className={styles.copiedPopup}>{t('tradeSnap.tradeSignalSetupCard.copied', 'Copied')}</span>}
                         </button>
                     </div>
                     <div className={styles.slPrimaryValue}>{stopLossPrice}</div>
@@ -136,14 +140,14 @@ export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' 
             {/* Take Profit (TP) Targets Grid */}
             <div className={styles.tpSection}>
                 <div className={styles.tpSectionHeader}>
-                    <span>{getTradeSnapText('TAKE PROFIT TARGETS', activeLang)}</span>
-                    <span className={styles.tpHintBadge}>{getTradeSnapText(isNoTrade ? 'No Active Targets (Awaiting Setup)' : 'Multiple Targets Setup', activeLang)}</span>
+                    <span>{t('tradeSnap.tradeSignalSetupCard.takeProfitTargets', 'TAKE PROFIT TARGETS')}</span>
+                    <span className={styles.tpHintBadge}>{(isNoTrade ? t('tradeSnap.tradeSignalSetupCard.noActiveTargets', 'No Active Targets (Awaiting Setup)') : t('tradeSnap.tradeSignalSetupCard.multipleTargets', 'Multiple Targets Setup'))}</span>
                 </div>
 
                 <div className={styles.tpGrid}>
                     <div className={styles.tpPillCard}>
                         <div className={styles.tpPillTop}>
-                            <span>{getTradeSnapText('TP 1 (Conservative)', activeLang)}</span>
+                            <span>{t('tradeSnap.tradeSignalSetupCard.tp1Conservative', 'TP 1 (Conservative)')}</span>
                             <CheckCircle2Icon size={14} className={styles.tpIcon} />
                         </div>
                         <div className={styles.tpPillVal}>{tp1}</div>
@@ -151,7 +155,7 @@ export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' 
 
                     <div className={styles.tpPillCard}>
                         <div className={styles.tpPillTop}>
-                            <span>{getTradeSnapText('TP 2 (Target)', activeLang)}</span>
+                            <span>{t('tradeSnap.tradeSignalSetupCard.tp2Target', 'TP 2 (Target)')}</span>
                             <CheckCircle2Icon size={14} className={styles.tpIcon} />
                         </div>
                         <div className={styles.tpPillVal}>{tp2}</div>
@@ -159,7 +163,7 @@ export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' 
 
                     <div className={styles.tpPillCard}>
                         <div className={styles.tpPillTop}>
-                            <span>{getTradeSnapText('TP 3 (Extended)', activeLang)}</span>
+                            <span>{t('tradeSnap.tradeSignalSetupCard.tp3Extended', 'TP 3 (Extended)')}</span>
                             <CheckCircle2Icon size={14} className={styles.tpIcon} />
                         </div>
                         <div className={styles.tpPillVal}>{tp3}</div>
@@ -169,7 +173,7 @@ export default function TradeSignalSetupCard({ tradeDecision, activeLang = 'en' 
 
             {/* Trade Rationale Box */}
             <div className={styles.rationaleBox}>
-                <div className={styles.rationaleTitle}>{getTradeSnapText('TRADE RATIONALE & INSIGHTS', activeLang)}</div>
+                <div className={styles.rationaleTitle}>{t('tradeSnap.tradeSignalSetupCard.tradeRationaleInsights', 'TRADE RATIONALE & INSIGHTS')}</div>
                 <p className={styles.rationaleText}>
                     <StreamingText text={getTradeSnapText(rationale, activeLang)} speed={16} />
                 </p>

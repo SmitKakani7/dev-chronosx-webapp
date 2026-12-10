@@ -5,12 +5,20 @@ import Loader from '@/components/loader';
 import { useBrokerCredits } from '@/hooks/useBrokerCredits';
 import { formatLotCreditCopy } from '@/services/brokerCreditsService';
 import BrokerRequestsHistory from './BrokerRequestsHistory';
+import FifoLotSummary from './FifoLotSummary';
 import styles from './brokerCredits.module.scss';
+import { useLanguage } from '@/context/LanguageContext';
+import { useServerText, formatNumber } from '@/lib/i18n';
 
 function formatThreshold(val) {
     if (!val) return null;
     const str = String(val).trim();
     return str.startsWith('$') ? str : `$${str}`;
+}
+
+function ServerText({ text }) {
+    const shown = useServerText(text);
+    return <>{shown}</>;
 }
 
 export default function BrokerCreditsCard({
@@ -20,6 +28,7 @@ export default function BrokerCreditsCard({
     registerUrl = '',
     onCreditsEarned = null,
 }) {
+    const { t } = useLanguage();
     const {
         brokerName,
         isApiBroker,
@@ -36,6 +45,7 @@ export default function BrokerCreditsCard({
         error,
         lastNotice,
         apiSyncResult,
+        fifoResult,
         brokerRequests,
         allRequests,
         latestRejectedForStage,
@@ -61,6 +71,23 @@ export default function BrokerCreditsCard({
         submitManualRequest();
     };
 
+    // FIFO only: jump straight to Step 3 (lot claim) without linking / welcome / deposit
+    const handleDirectLotClaim = (e) => {
+        e?.preventDefault?.();
+        submitManualRequest({ directLot: true });
+    };
+
+    const renderDirectLotButton = () => (isFifo ? (
+        <button
+            type="button"
+            className={styles.secondaryBtn}
+            onClick={handleDirectLotClaim}
+            disabled={submitting || !email.trim() || !email.includes('@')}
+        >
+            {t('brokerCredits.brokerCreditsCard.claimLotNow', 'Claim lot credits now')}
+        </button>
+    ) : null);
+
     const handleApiSubmit = (e) => {
         e?.preventDefault?.();
         syncApiBroker();
@@ -72,16 +99,16 @@ export default function BrokerCreditsCard({
         switch (stage) {
             case 'account_not_linked': {
                 const heading = welcomeReceived
-                    ? `Link your ${brokerName} account`
-                    : 'Get welcome credits';
+                    ? t('brokerCredits.brokerCreditsCard.linkYourAccount', 'Link your {{broker}} account', { broker: brokerName })
+                    : t('brokerCredits.brokerCreditsCard.getWelcomeCredits', 'Get welcome credits');
 
                 const description = welcomeReceived
                     ? (isFifo
-                        ? `Enter your ${brokerName} account email to link and verify your account.`
-                        : `Enter your ${brokerName} account number and email to link your account for admin verification.`)
+                        ? t('brokerCredits.brokerCreditsCard.enterEmailToLink', 'Enter your {{broker}} account email to link and verify your account.', { broker: brokerName })
+                        : t('brokerCredits.brokerCreditsCard.enterNumberAndEmail', 'Enter your {{broker}} account number and email to link your account for admin verification.', { broker: brokerName }))
                     : (isFifo
-                        ? `Link your ${brokerName} trading account to verify automatically and claim your welcome credits.`
-                        : `Link your ${brokerName} trading account to submit for verification and claim your welcome credits.`);
+                        ? t('brokerCredits.brokerCreditsCard.linkToVerifyAuto', 'Link your {{broker}} trading account to verify automatically and claim your welcome credits.', { broker: brokerName })
+                        : t('brokerCredits.brokerCreditsCard.linkToSubmit', 'Link your {{broker}} trading account to submit for verification and claim your welcome credits.', { broker: brokerName }));
 
                 return (
                     <form onSubmit={handleManualSubmit} className={styles.stagePanel}>
@@ -90,8 +117,8 @@ export default function BrokerCreditsCard({
 
                         {latestRejectedForStage && (
                             <div className={`${styles.alertBox} ${styles.rejectedBox}`} role="alert">
-                                <span className={styles.alertTitle}>Previous link request rejected</span>
-                                <span>{latestRejectedForStage.rejected_reason || 'Please check your account details and submit again.'}</span>
+                                <span className={styles.alertTitle}>{t('brokerCredits.brokerCreditsCard.prevLinkRejected', 'Previous link request rejected')}</span>
+                                <span>{latestRejectedForStage.rejected_reason ? <ServerText text={latestRejectedForStage.rejected_reason} /> : t('brokerCredits.brokerCreditsCard.checkDetails', 'Please check your account details and submit again.')}</span>
                             </div>
                         )}
 
@@ -99,7 +126,7 @@ export default function BrokerCreditsCard({
                             {!isFifo && (
                                 <div className={styles.singleField}>
                                     <label className={styles.fieldLabel} htmlFor={`broker-acc-${brokerName}`}>
-                                        Account Number
+                                        {t('brokerCredits.brokerCreditsCard.accountNumber', 'Account Number')}
                                     </label>
                                     <input
                                         id={`broker-acc-${brokerName}`}
@@ -107,7 +134,7 @@ export default function BrokerCreditsCard({
                                         inputMode="numeric"
                                         pattern="[0-9]+"
                                         className={styles.fieldInput}
-                                        placeholder="e.g. 778899"
+                                        placeholder={t('brokerCredits.brokerCreditsCard.accountNumberPlaceholder', 'e.g. 778899')}
                                         value={accountNumber}
                                         onKeyDown={(e) => {
                                             if (['-', '+', 'e', 'E', '.'].includes(e.key)) {
@@ -122,7 +149,7 @@ export default function BrokerCreditsCard({
                             )}
                             <div className={styles.singleField}>
                                 <label className={styles.fieldLabel} htmlFor={`broker-email-${brokerName}`}>
-                                    Broker Account Email
+                                    {t('brokerCredits.brokerCreditsCard.brokerAccountEmail', 'Broker Account Email')}
                                 </label>
                                 <input
                                     id={`broker-email-${brokerName}`}
@@ -144,8 +171,9 @@ export default function BrokerCreditsCard({
                                 disabled={submitting || (!isFifo && !accountNumber.trim()) || !email.trim()}
                             >
                                 {submitting && <span className={styles.spinner} />}
-                                <span>{submitting ? 'Submitting...' : 'Link Account'}</span>
+                                <span>{submitting ? t('brokerCredits.brokerCreditsCard.submitting', 'Submitting...') : t('brokerCredits.brokerCreditsCard.linkAccount', 'Link Account')}</span>
                             </button>
+                            {renderDirectLotButton()}
                             {effectiveRegisterUrl && (
                                 <a
                                     href={effectiveRegisterUrl}
@@ -153,7 +181,7 @@ export default function BrokerCreditsCard({
                                     rel="noopener noreferrer"
                                     className={styles.secondaryBtn}
                                 >
-                                    Register with {brokerName}
+                                    {t('brokerCredits.brokerCreditsCard.registerWith', 'Register with {{broker}}', { broker: brokerName })}
                                 </a>
                             )}
                         </div>
@@ -166,25 +194,25 @@ export default function BrokerCreditsCard({
                     <div className={styles.stagePanel}>
                         <span className={`${styles.statusBadge} ${styles.pending}`}>
                             <span className={styles.pulseDot} />
-                            Verification in progress
+                            {t('brokerCredits.brokerCreditsCard.verificationInProgress', 'Verification in progress')}
                         </span>
                         <p className={styles.stageDescription}>
-                            Your {brokerName} account link request is awaiting admin verification. We will notify you as soon as it is reviewed.
+                            {t('brokerCredits.brokerCreditsCard.linkAwaiting', 'Your {{broker}} account link request is awaiting admin verification. We will notify you as soon as it is reviewed.', { broker: brokerName })}
                         </p>
                         <div className={styles.formGrid}>
                             {!isFifo && (
                                 <div className={styles.singleField}>
-                                    <label className={styles.fieldLabel}>Account Number</label>
+                                    <label className={styles.fieldLabel}>{t('brokerCredits.brokerCreditsCard.accountNumber', 'Account Number')}</label>
                                     <input
                                         type="text"
                                         className={styles.fieldInput}
-                                        value={linkedAccount || accountNumber || 'Submitted'}
+                                        value={linkedAccount || accountNumber || t('brokerCredits.brokerCreditsCard.submitted', 'Submitted')}
                                         disabled
                                     />
                                 </div>
                             )}
                             <div className={styles.singleField}>
-                                <label className={styles.fieldLabel}>Email</label>
+                                <label className={styles.fieldLabel}>{t('brokerCredits.brokerCreditsCard.email', 'Email')}</label>
                                 <input
                                     type="email"
                                     className={styles.fieldInput}
@@ -198,23 +226,23 @@ export default function BrokerCreditsCard({
 
             case 'deposit': {
                 const hint = thresholdText
-                    ? `Deposit at least ${thresholdText} into your account first.`
-                    : 'Make a qualifying deposit into your account first.';
+                    ? t('brokerCredits.brokerCreditsCard.depositAtLeast', 'Deposit at least {{amount}} into your account first.', { amount: thresholdText })
+                    : t('brokerCredits.brokerCreditsCard.makeDeposit', 'Make a qualifying deposit into your account first.');
                 const rewardText = settings.depositCredits
-                    ? `Claim ${settings.depositCredits} deposit credits once your deposit is settled.`
-                    : 'Claim your deposit credit once your deposit is settled.';
+                    ? t('brokerCredits.brokerCreditsCard.claimDepositCredits', 'Claim {{credits}} deposit credits once your deposit is settled.', { credits: settings.depositCredits })
+                    : t('brokerCredits.brokerCreditsCard.claimDepositCredit', 'Claim your deposit credit once your deposit is settled.');
 
                 return (
                     <div className={styles.stagePanel}>
-                        <h4 className={styles.stageHeadline}>Claim deposit credit</h4>
+                        <h4 className={styles.stageHeadline}>{t('brokerCredits.brokerCreditsCard.claimDepositCreditTitle', 'Claim deposit credit')}</h4>
                         <p className={styles.stageDescription}>
                             <strong>{hint}</strong> {rewardText}
                         </p>
 
                         {latestRejectedForStage && (
                             <div className={`${styles.alertBox} ${styles.rejectedBox}`} role="alert">
-                                <span className={styles.alertTitle}>Previous deposit request rejected</span>
-                                <span>{latestRejectedForStage.rejected_reason || 'Please verify your deposit and try again.'}</span>
+                                <span className={styles.alertTitle}>{t('brokerCredits.brokerCreditsCard.prevDepositRejected', 'Previous deposit request rejected')}</span>
+                                <span>{latestRejectedForStage.rejected_reason ? <ServerText text={latestRejectedForStage.rejected_reason} /> : t('brokerCredits.brokerCreditsCard.verifyDeposit', 'Please verify your deposit and try again.')}</span>
                             </div>
                         )}
 
@@ -226,8 +254,9 @@ export default function BrokerCreditsCard({
                                 disabled={submitting}
                             >
                                 {submitting && <span className={styles.spinner} />}
-                                <span>{submitting ? 'Submitting...' : 'Claim deposit credit'}</span>
+                                <span>{submitting ? t('brokerCredits.brokerCreditsCard.submitting', 'Submitting...') : t('brokerCredits.brokerCreditsCard.claimDepositCreditTitle', 'Claim deposit credit')}</span>
                             </button>
+                            {renderDirectLotButton()}
                         </div>
                     </div>
                 );
@@ -238,10 +267,10 @@ export default function BrokerCreditsCard({
                     <div className={styles.stagePanel}>
                         <span className={`${styles.statusBadge} ${styles.pending}`}>
                             <span className={styles.pulseDot} />
-                            Deposit verification in progress
+                            {t('brokerCredits.brokerCreditsCard.depositVerificationInProgress', 'Deposit verification in progress')}
                         </span>
                         <p className={styles.stageDescription}>
-                            Your {brokerName} deposit credit request is under review by an administrator.
+                            {t('brokerCredits.brokerCreditsCard.depositUnderReview', 'Your {{broker}} deposit credit request is under review by an administrator.', { broker: brokerName })}
                         </p>
                     </div>
                 );
@@ -250,14 +279,14 @@ export default function BrokerCreditsCard({
                 return (
                     <div className={styles.stagePanel}>
                         <span className={`${styles.statusBadge} ${styles.waiting}`}>
-                            Credits active
+                            {t('brokerCredits.brokerCreditsCard.creditsActive', 'Credits active')}
                         </span>
                         <p className={styles.stageDescription}>
-                            Use your remaining <strong>{availableCredits ?? 0}</strong> credits to unlock lot credits.
+                            {t('brokerCredits.brokerCreditsCard.useRemaining', 'Use your remaining {{credits}} credits to unlock lot credits.', { credits: availableCredits ?? 0 })}
                         </p>
                         <div className={styles.actionsRow}>
                             <button type="button" className={styles.primaryBtn} disabled>
-                                Claim lot credits
+                                {t('brokerCredits.brokerCreditsCard.claimLotCredits', 'Claim lot credits')}
                             </button>
                         </div>
                     </div>
@@ -266,22 +295,22 @@ export default function BrokerCreditsCard({
             case 'lot':
                 return (
                     <div className={styles.stagePanel}>
-                        <h4 className={styles.stageHeadline}>Claim lot credits</h4>
+                        <h4 className={styles.stageHeadline}>{t('brokerCredits.brokerCreditsCard.claimLotCredits', 'Claim lot credits')}</h4>
                         <p className={styles.stageDescription}>
-                            {formatLotCreditCopy(settings, brokerName, isFifo)}
+                            <ServerText text={formatLotCreditCopy(settings, brokerName, isFifo)} />
                         </p>
 
                         {latestRejectedForStage && (
                             <div className={`${styles.alertBox} ${styles.rejectedBox}`} role="alert">
-                                <span className={styles.alertTitle}>Previous lot request rejected</span>
-                                <span>{latestRejectedForStage.rejected_reason || 'Please verify your closed lot volume and try again.'}</span>
+                                <span className={styles.alertTitle}>{t('brokerCredits.brokerCreditsCard.prevLotRejected', 'Previous lot request rejected')}</span>
+                                <span>{latestRejectedForStage.rejected_reason ? <ServerText text={latestRejectedForStage.rejected_reason} /> : t('brokerCredits.brokerCreditsCard.verifyLot', 'Please verify your closed lot volume and try again.')}</span>
                             </div>
                         )}
 
                         {isFifo && (
                             <div className={styles.singleField} style={{ marginBottom: '12px' }}>
                                 <label className={styles.fieldLabel} htmlFor={`broker-lot-email-${brokerName}`}>
-                                    {brokerName} Account Email
+                                    {t('brokerCredits.brokerCreditsCard.brokerNameAccountEmail', '{{broker}} Account Email', { broker: brokerName })}
                                 </label>
                                 <input
                                     id={`broker-lot-email-${brokerName}`}
@@ -304,7 +333,7 @@ export default function BrokerCreditsCard({
                                 disabled={submitting || (isFifo && (!email.trim() || !email.includes('@')))}
                             >
                                 {submitting && <span className={styles.spinner} />}
-                                <span>{submitting ? (isFifo ? 'Checking lots...' : 'Submitting...') : 'Claim lot credits'}</span>
+                                <span>{submitting ? (isFifo ? t('brokerCredits.brokerCreditsCard.checkingLots', 'Checking lots...') : t('brokerCredits.brokerCreditsCard.submitting', 'Submitting...')) : t('brokerCredits.brokerCreditsCard.claimLotCredits', 'Claim lot credits')}</span>
                             </button>
                         </div>
                     </div>
@@ -315,14 +344,14 @@ export default function BrokerCreditsCard({
                     <div className={styles.stagePanel}>
                         <span className={`${styles.statusBadge} ${styles.pending}`}>
                             <span className={styles.pulseDot} />
-                            Lot verification in progress
+                            {t('brokerCredits.brokerCreditsCard.lotVerificationInProgress', 'Lot verification in progress')}
                         </span>
                         <p className={styles.stageDescription}>
-                            Your {brokerName} lot credit request is currently being verified by an administrator.
+                            {t('brokerCredits.brokerCreditsCard.lotBeingVerified', 'Your {{broker}} lot credit request is currently being verified by an administrator.', { broker: brokerName })}
                         </p>
                         <div className={styles.actionsRow}>
                             <button type="button" className={styles.primaryBtn} disabled>
-                                Claim lot credits
+                                {t('brokerCredits.brokerCreditsCard.claimLotCredits', 'Claim lot credits')}
                             </button>
                         </div>
                     </div>
@@ -332,10 +361,10 @@ export default function BrokerCreditsCard({
                 return (
                     <div className={styles.stagePanel}>
                         <span className={`${styles.statusBadge} ${styles.inactive}`}>
-                            Lot credits unavailable
+                            {t('brokerCredits.brokerCreditsCard.lotUnavailable', 'Lot credits unavailable')}
                         </span>
                         <p className={styles.stageDescription}>
-                            Lot credits are only available on the active broker.
+                            {t('brokerCredits.brokerCreditsCard.lotOnlyActive', 'Lot credits are only available on the active broker.')}
                         </p>
                     </div>
                 );
@@ -348,24 +377,24 @@ export default function BrokerCreditsCard({
     const renderApiBrokerPanel = () => {
         const isNotLinked = !status?.account_linked && !welcomeReceived;
         const heading = isNotLinked
-            ? `Connect your ${brokerName} account`
+            ? t('brokerCredits.brokerCreditsCard.connectYourAccount', 'Connect your {{broker}} account', { broker: brokerName })
             : !depositReceived
-            ? 'Sync deposit credits'
+            ? t('brokerCredits.brokerCreditsCard.syncDepositCredits', 'Sync deposit credits')
             : stage === 'lot_broker_inactive'
-            ? 'Lot credits unavailable'
-            : 'Sync trading lot credits';
+            ? t('brokerCredits.brokerCreditsCard.lotUnavailable', 'Lot credits unavailable')
+            : t('brokerCredits.brokerCreditsCard.syncLotCredits', 'Sync trading lot credits');
 
         const helperText = isNotLinked
-            ? `Sync your ${brokerName} email automatically via API to claim your welcome credits.`
+            ? t('brokerCredits.brokerCreditsCard.syncEmailAuto', 'Sync your {{broker}} email automatically via API to claim your welcome credits.', { broker: brokerName })
             : !depositReceived
             ? (thresholdText
-                ? `Deposit at least ${thresholdText} into your ${brokerName} account, then sync to receive your deposit credits.`
-                : `Once your qualifying deposit settles in ${brokerName}, sync below to claim deposit credits.`)
+                ? t('brokerCredits.brokerCreditsCard.depositThenSync', 'Deposit at least {{amount}} into your {{broker}} account, then sync to receive your deposit credits.', { amount: thresholdText, broker: brokerName })
+                : t('brokerCredits.brokerCreditsCard.onceDepositSettles', 'Once your qualifying deposit settles in {{broker}}, sync below to claim deposit credits.', { broker: brokerName }))
             : stage === 'lot_broker_inactive'
-            ? 'Lot credits are only available on the active broker.'
+            ? t('brokerCredits.brokerCreditsCard.lotOnlyActive', 'Lot credits are only available on the active broker.')
             : (availableCredits !== undefined && availableCredits !== null && Number(availableCredits) > 0)
-            ? `Use your remaining ${availableCredits} credits to unlock lot credits.`
-            : `Sync your ${brokerName} trading account to claim credits for closed lots.`;
+            ? t('brokerCredits.brokerCreditsCard.useRemaining', 'Use your remaining {{credits}} credits to unlock lot credits.', { credits: availableCredits })
+            : t('brokerCredits.brokerCreditsCard.syncTradingAccount', 'Sync your {{broker}} trading account to claim credits for closed lots.', { broker: brokerName });
 
         const disableSync = submitting || !email.trim() || stage === 'lot_broker_inactive';
 
@@ -376,7 +405,7 @@ export default function BrokerCreditsCard({
 
                 <div className={styles.singleField}>
                     <label className={styles.fieldLabel} htmlFor={`api-broker-email-${brokerName}`}>
-                        {brokerName} Account Email
+                        {t('brokerCredits.brokerCreditsCard.brokerNameAccountEmail', '{{broker}} Account Email', { broker: brokerName })}
                     </label>
                     <input
                         id={`api-broker-email-${brokerName}`}
@@ -394,19 +423,19 @@ export default function BrokerCreditsCard({
                     <div className={styles.apiMetricsRow}>
                         {apiSyncResult.balance !== undefined && apiSyncResult.balance !== null && (
                             <div className={styles.apiMetricBox}>
-                                <span>Balance</span>
-                                <strong>${Number(apiSyncResult.balance).toLocaleString()}</strong>
+                                <span>{t('brokerCredits.brokerCreditsCard.balance', 'Balance')}</span>
+                                <strong>${formatNumber(Number(apiSyncResult.balance))}</strong>
                             </div>
                         )}
                         {apiSyncResult.deposit !== undefined && apiSyncResult.deposit !== null && (
                             <div className={styles.apiMetricBox}>
-                                <span>Deposit</span>
-                                <strong>${Number(apiSyncResult.deposit).toLocaleString()}</strong>
+                                <span>{t('brokerCredits.brokerCreditsCard.deposit', 'Deposit')}</span>
+                                <strong>${formatNumber(Number(apiSyncResult.deposit))}</strong>
                             </div>
                         )}
                         {apiSyncResult.new_lots !== undefined && apiSyncResult.new_lots !== null && (
                             <div className={styles.apiMetricBox}>
-                                <span>New Lots</span>
+                                <span>{t('brokerCredits.brokerCreditsCard.newLots', 'New Lots')}</span>
                                 <strong>{apiSyncResult.new_lots}</strong>
                             </div>
                         )}
@@ -417,7 +446,7 @@ export default function BrokerCreditsCard({
                     {stage !== 'lot_broker_inactive' && (
                         <button type="submit" className={styles.primaryBtn} disabled={disableSync}>
                             {submitting && <span className={styles.spinner} />}
-                            <span>{submitting ? 'Syncing...' : isNotLinked ? 'Link & Sync Account' : 'Sync Credits'}</span>
+                            <span>{submitting ? t('brokerCredits.brokerCreditsCard.syncing', 'Syncing...') : isNotLinked ? t('brokerCredits.brokerCreditsCard.linkAndSync', 'Link & Sync Account') : t('brokerCredits.brokerCreditsCard.syncCredits', 'Sync Credits')}</span>
                         </button>
                     )}
                     {effectiveRegisterUrl && (
@@ -427,7 +456,7 @@ export default function BrokerCreditsCard({
                             rel="noopener noreferrer"
                             className={styles.secondaryBtn}
                         >
-                            Register Account
+                            {t('brokerCredits.brokerCreditsCard.registerAccount', 'Register Account')}
                         </a>
                     )}
                 </div>
@@ -445,29 +474,29 @@ export default function BrokerCreditsCard({
                         </svg>
                     </div>
                     <div>
-                        <h3 className={styles.cardTitle}>{brokerName} Credits</h3>
+                        <h3 className={styles.cardTitle}>{t('brokerCredits.brokerCreditsCard.brokerCredits', '{{broker}} Credits', { broker: brokerName })}</h3>
                         <p className={styles.cardSub}>
                             {isApiBroker
-                                ? 'Automatic API credit sync for welcome, deposit, and traded lots.'
+                                ? t('brokerCredits.brokerCreditsCard.apiSyncDesc', 'Automatic API credit sync for welcome, deposit, and traded lots.')
                                 : isFifo
-                                ? 'Automatic FIFO API verification for welcome, deposit, and closed live lots.'
-                                : 'Link your account and submit requests verified by our admin team.'}
+                                ? t('brokerCredits.brokerCreditsCard.fifoSyncDesc', 'Automatic FIFO API verification for welcome, deposit, and closed live lots.')
+                                : t('brokerCredits.brokerCreditsCard.manualDesc', 'Link your account and submit requests verified by our admin team.')}
                         </p>
                     </div>
                 </div>
 
                 <div className={styles.actionsRow}>
                     <span className={`${styles.kindBadge} ${!isApiBroker && !isFifo ? styles.manualBadge : ''}`}>
-                        {isApiBroker ? 'Auto Sync' : isFifo ? 'FIFO Auto Sync' : 'Manual Verification'}
+                        {isApiBroker ? t('brokerCredits.brokerCreditsCard.autoSync', 'Auto Sync') : isFifo ? t('brokerCredits.brokerCreditsCard.fifoAutoSync', 'FIFO Auto Sync') : t('brokerCredits.brokerCreditsCard.manualVerification', 'Manual Verification')}
                     </span>
                     <button
                         type="button"
                         className={styles.historyToggleBtn}
                         onClick={refreshStatus}
                         disabled={loading || submitting}
-                        title="Refresh status"
+                        title={t('brokerCredits.brokerCreditsCard.refreshStatus', 'Refresh status')}
                     >
-                        Refresh
+                        {t('brokerCredits.brokerCreditsCard.refresh', 'Refresh')}
                     </button>
                 </div>
             </div>
@@ -475,34 +504,34 @@ export default function BrokerCreditsCard({
             {loading ? (
                 <div className={styles.loadingWrap}>
                     <Loader size="md" />
-                    <span>Loading {brokerName} credit status...</span>
+                    <span>{t('brokerCredits.brokerCreditsCard.loadingStatus', 'Loading {{broker}} credit status...', { broker: brokerName })}</span>
                 </div>
             ) : (
                 <>
                     {status && (
                         <div className={styles.summaryStrip}>
                             <div className={styles.summaryItem}>
-                                <span className={styles.summaryLabel}>Linked Account</span>
+                                <span className={styles.summaryLabel}>{t('brokerCredits.brokerCreditsCard.linkedAccount', 'Linked Account')}</span>
                                 <span className={`${styles.summaryValue} ${(linkedAccount || status?.account_linked) ? styles.positive : styles.muted}`}>
-                                    {linkedAccount || (status?.account_linked ? 'Linked' : 'Not linked')}
+                                    {linkedAccount || (status?.account_linked ? t('brokerCredits.brokerCreditsCard.linked', 'Linked') : t('brokerCredits.brokerCreditsCard.notLinked', 'Not linked'))}
                                 </span>
                             </div>
                             <div className={styles.summaryItem}>
-                                <span className={styles.summaryLabel}>Available Credits</span>
+                                <span className={styles.summaryLabel}>{t('brokerCredits.brokerCreditsCard.availableCredits', 'Available Credits')}</span>
                                 <span className={`${styles.summaryValue} ${styles.positive}`}>
                                     {availableCredits !== undefined && availableCredits !== null ? availableCredits : '—'}
                                 </span>
                             </div>
                             <div className={styles.summaryItem}>
-                                <span className={styles.summaryLabel}>Welcome Credit</span>
+                                <span className={styles.summaryLabel}>{t('brokerCredits.brokerCreditsCard.welcomeCredit', 'Welcome Credit')}</span>
                                 <span className={`${styles.summaryValue} ${welcomeReceived ? styles.positive : styles.muted}`}>
-                                    {welcomeReceived ? 'Received' : 'Eligible'}
+                                    {welcomeReceived ? t('brokerCredits.brokerCreditsCard.received', 'Received') : t('brokerCredits.brokerCreditsCard.eligible', 'Eligible')}
                                 </span>
                             </div>
                             <div className={styles.summaryItem}>
-                                <span className={styles.summaryLabel}>Deposit Credit</span>
+                                <span className={styles.summaryLabel}>{t('brokerCredits.brokerCreditsCard.depositCredit', 'Deposit Credit')}</span>
                                 <span className={`${styles.summaryValue} ${depositReceived ? styles.positive : styles.muted}`}>
-                                    {depositReceived ? 'Received' : 'Eligible'}
+                                    {depositReceived ? t('brokerCredits.brokerCreditsCard.received', 'Received') : t('brokerCredits.brokerCreditsCard.eligible', 'Eligible')}
                                 </span>
                             </div>
                         </div>
@@ -510,15 +539,17 @@ export default function BrokerCreditsCard({
 
                     {isApiBroker ? renderApiBrokerPanel() : renderManualStage()}
 
+                    {isFifo && <FifoLotSummary result={fifoResult} />}
+
                     {lastNotice && (
                         <div className={`${styles.alertBox} ${styles.noticeBox}`} role="status">
-                            <span>{lastNotice}</span>
+                            <span><ServerText text={lastNotice} /></span>
                         </div>
                     )}
 
                     {error && (
                         <div className={`${styles.alertBox} ${styles.errorBox}`} role="alert">
-                            <span>{error}</span>
+                            <span><ServerText text={error} /></span>
                         </div>
                     )}
 

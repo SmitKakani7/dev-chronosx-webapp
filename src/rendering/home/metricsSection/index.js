@@ -79,7 +79,7 @@ export default function MetricsSection() {
   };
 
   return (
-    <section className={styles.metricsSection} aria-label="Institutional Performance Metrics">
+    <section className={styles.metricsSection} aria-label={t('homeSections.metrics.ariaLabel', 'Institutional Performance Metrics')}>
       {/* Background Ambient Glow */}
       <div className={styles.ambientGlow} />
 
@@ -179,7 +179,7 @@ export default function MetricsSection() {
               <div className={styles.tileBody}>
                 <div className={styles.bigNumber}>
                   <CountUp to={6} duration={2.0} />
-                  <span className={styles.suffixGreen}> Timeframes</span>
+                  <span className={styles.suffixGreen}> {t('homeSections.metrics.timeframesSuffix', 'Timeframes')}</span>
                 </div>
                 <div className={styles.tileLabel}>{t('homeSections.metrics.tile3Label', 'Timeframes Multi-TF Confluence')}</div>
                 <div className={styles.tileDesc}>{t('homeSections.metrics.tile3Desc', 'From 1-minute scalping to daily swings')}</div>

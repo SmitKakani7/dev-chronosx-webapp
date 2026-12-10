@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { affiliateService } from '@/services/affiliateService';
 import { RefereeRow } from './RefereeRow';
+import { formatNumber } from '@/lib/i18n';
 
 export function ReferralsTab({
     styles,
@@ -66,7 +67,7 @@ export function ReferralsTab({
 
     const formatCurrency = (val) => {
         const num = Number(val);
-        return isNaN(num) ? '0.00' : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return isNaN(num) ? '0.00' : formatNumber(num, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     };
 
     return (

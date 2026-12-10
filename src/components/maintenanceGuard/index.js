@@ -177,7 +177,7 @@ export default function MaintenanceGuard() {
           <div className={styles.logoRow}>
             <Image
               src="/assets/logo/logo.png"
-              alt="ChronosX"
+              alt={t('maintenance.logoAlt', 'ChronosX')}
               width={190}
               height={44}
               priority
@@ -194,7 +194,7 @@ export default function MaintenanceGuard() {
             <div className={styles.coreReactor}>
               <Image
                 src="/assets/images/construction.png"
-                alt="Under Maintenance"
+                alt={t('maintenance.imageAlt', 'Under Maintenance')}
                 width={56}
                 height={56}
                 priority
@@ -241,14 +241,14 @@ export default function MaintenanceGuard() {
                 <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
                 <path d="M21 3v5h-5" />
               </svg>
-              <span>{isChecking ? 'CHECKING CONNECTIVITY...' : 'CHECK STATUS NOW'}</span>
+              <span>{isChecking ? t('maintenance.checking', 'CHECKING CONNECTIVITY...') : t('maintenance.checkNow', 'CHECK STATUS NOW')}</span>
             </button>
           </div>
 
           {/* Auto Sync Timer */}
           <div className={styles.autoSyncRow}>
             <span className={styles.syncPulseDot} />
-            <span>Automatic reconnection check in {pollCountdown}s</span>
+            <span>{t('maintenance.autoCheck', 'Automatic reconnection check in {{seconds}}s', { seconds: pollCountdown })}</span>
           </div>
         </div>
       </motion.div>

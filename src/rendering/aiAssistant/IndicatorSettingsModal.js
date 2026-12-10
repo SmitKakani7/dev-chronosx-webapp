@@ -27,18 +27,18 @@ export default function IndicatorSettingsModal({
 
     const getTitle = () => {
         if (indicatorKey?.startsWith('ma_') || draft?.type) {
-            return `${draft.type || 'Moving Average'} (${draft.length || 20})`;
+            return `${draft.type || t('aiAssistant.indicatorSettingsModal.movingAverage', 'Moving Average')} (${draft.length || 20})`;
         }
         switch (indicatorKey) {
             case 'ema10': return 'EMA 10';
             case 'ema20': return 'EMA 20';
             case 'ema50': return 'EMA 50';
             case 'bollinger': return 'Bollinger Bands (20, 2)';
-            case 'pivot': return 'Pivot Points (S/R)';
-            case 'rsi': return 'RSI Settings';
+            case 'pivot': return t('aiAssistant.indicatorSettingsModal.pivotPointsSr', 'Pivot Points (S/R)');
+            case 'rsi': return t('aiAssistant.indicatorSettingsModal.rsiSettings', 'RSI Settings');
             case 'macd': return 'MACD (12, 26, 9)';
             case 'stochastic': return 'Stochastic (14, 3, 3)';
-            default: return 'Indicator Settings';
+            default: return t('aiAssistant.indicatorSettingsModal.indicatorSettings', 'Indicator Settings');
         }
     };
 
@@ -59,7 +59,7 @@ export default function IndicatorSettingsModal({
                 {/* Header */}
                 <div className={styles.indicatorModalHeader}>
                     <h3>{getTitle()}</h3>
-                    <button type="button" className={styles.closeBtn} onClick={onClose} title="Close">
+                    <button type="button" className={styles.closeBtn} onClick={onClose} title={t('aiAssistant.indicatorSettingsModal.close', 'Close')}>
                         ✕
                     </button>
                 </div>
@@ -71,14 +71,14 @@ export default function IndicatorSettingsModal({
                         className={`${styles.indicatorTabBtn} ${activeTab === 'inputs' ? styles.activeTab : ''}`}
                         onClick={() => setActiveTab('inputs')}
                     >
-                        Inputs
+                        {t('aiAssistant.indicatorSettingsModal.inputs', 'Inputs')}
                     </button>
                     <button
                         type="button"
                         className={`${styles.indicatorTabBtn} ${activeTab === 'style' ? styles.activeTab : ''}`}
                         onClick={() => setActiveTab('style')}
                     >
-                        Style
+                        {t('aiAssistant.indicatorSettingsModal.style', 'Style')}
                     </button>
                 </div>
 
@@ -90,7 +90,7 @@ export default function IndicatorSettingsModal({
                             {(indicatorKey?.startsWith('ma_') || indicatorKey === 'ema10' || indicatorKey === 'ema20' || indicatorKey === 'ema50' || indicatorKey === 'sma') && (
                                 <>
                                     <div className={styles.settingFieldRow}>
-                                        <label>Length</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.length', 'Length')}</label>
                                         <input
                                             type="number"
                                             className={styles.settingInput}
@@ -101,16 +101,16 @@ export default function IndicatorSettingsModal({
                                         />
                                     </div>
                                     <div className={styles.settingFieldRow}>
-                                        <label>Source</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.source', 'Source')}</label>
                                         <select
                                             className={styles.settingSelect}
                                             value={draft.source ?? 'close'}
                                             onChange={(e) => setDraft(prev => ({ ...prev, source: e.target.value }))}
                                         >
-                                            <option value="close">Close</option>
-                                            <option value="open">Open</option>
-                                            <option value="high">High</option>
-                                            <option value="low">Low</option>
+                                            <option value="close">{t('aiAssistant.indicatorSettingsModal.close', 'Close')}</option>
+                                            <option value="open">{t('aiAssistant.indicatorSettingsModal.open', 'Open')}</option>
+                                            <option value="high">{t('aiAssistant.indicatorSettingsModal.high', 'High')}</option>
+                                            <option value="low">{t('aiAssistant.indicatorSettingsModal.low', 'Low')}</option>
                                         </select>
                                     </div>
                                 </>
@@ -120,7 +120,7 @@ export default function IndicatorSettingsModal({
                             {indicatorKey === 'bollinger' && (
                                 <>
                                     <div className={styles.settingFieldRow}>
-                                        <label>Length</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.length', 'Length')}</label>
                                         <input
                                             type="number"
                                             className={styles.settingInput}
@@ -131,7 +131,7 @@ export default function IndicatorSettingsModal({
                                         />
                                     </div>
                                     <div className={styles.settingFieldRow}>
-                                        <label>StdDev Multiplier</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.stdDevMultiplier', 'StdDev Multiplier')}</label>
                                         <input
                                             type="number"
                                             step="0.1"
@@ -143,16 +143,16 @@ export default function IndicatorSettingsModal({
                                         />
                                     </div>
                                     <div className={styles.settingFieldRow}>
-                                        <label>Source</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.source', 'Source')}</label>
                                         <select
                                             className={styles.settingSelect}
                                             value={draft.source ?? 'close'}
                                             onChange={(e) => setDraft(prev => ({ ...prev, source: e.target.value }))}
                                         >
-                                            <option value="close">Close</option>
-                                            <option value="open">Open</option>
-                                            <option value="high">High</option>
-                                            <option value="low">Low</option>
+                                            <option value="close">{t('aiAssistant.indicatorSettingsModal.close', 'Close')}</option>
+                                            <option value="open">{t('aiAssistant.indicatorSettingsModal.open', 'Open')}</option>
+                                            <option value="high">{t('aiAssistant.indicatorSettingsModal.high', 'High')}</option>
+                                            <option value="low">{t('aiAssistant.indicatorSettingsModal.low', 'Low')}</option>
                                         </select>
                                     </div>
                                 </>
@@ -162,7 +162,7 @@ export default function IndicatorSettingsModal({
                             {indicatorKey === 'rsi' && (
                                 <>
                                     <div className={styles.settingFieldRow}>
-                                        <label>RSI Length</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.rsiLength', 'RSI Length')}</label>
                                         <input
                                             type="number"
                                             className={styles.settingInput}
@@ -173,7 +173,7 @@ export default function IndicatorSettingsModal({
                                         />
                                     </div>
                                     <div className={styles.settingFieldRow}>
-                                        <label>Overbought Threshold</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.overboughtThreshold', 'Overbought Threshold')}</label>
                                         <input
                                             type="number"
                                             className={styles.settingInput}
@@ -184,7 +184,7 @@ export default function IndicatorSettingsModal({
                                         />
                                     </div>
                                     <div className={styles.settingFieldRow}>
-                                        <label>Oversold Threshold</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.oversoldThreshold', 'Oversold Threshold')}</label>
                                         <input
                                             type="number"
                                             className={styles.settingInput}
@@ -201,7 +201,7 @@ export default function IndicatorSettingsModal({
                             {indicatorKey === 'macd' && (
                                 <>
                                     <div className={styles.settingFieldRow}>
-                                        <label>Fast Length</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.fastLength', 'Fast Length')}</label>
                                         <input
                                             type="number"
                                             className={styles.settingInput}
@@ -212,7 +212,7 @@ export default function IndicatorSettingsModal({
                                         />
                                     </div>
                                     <div className={styles.settingFieldRow}>
-                                        <label>Slow Length</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.slowLength', 'Slow Length')}</label>
                                         <input
                                             type="number"
                                             className={styles.settingInput}
@@ -223,7 +223,7 @@ export default function IndicatorSettingsModal({
                                         />
                                     </div>
                                     <div className={styles.settingFieldRow}>
-                                        <label>Signal Smoothing</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.signalSmoothing', 'Signal Smoothing')}</label>
                                         <input
                                             type="number"
                                             className={styles.settingInput}
@@ -240,7 +240,7 @@ export default function IndicatorSettingsModal({
                             {indicatorKey === 'stochastic' && (
                                 <>
                                     <div className={styles.settingFieldRow}>
-                                        <label>%K Length</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.kLength', '%K Length')}</label>
                                         <input
                                             type="number"
                                             className={styles.settingInput}
@@ -251,7 +251,7 @@ export default function IndicatorSettingsModal({
                                         />
                                     </div>
                                     <div className={styles.settingFieldRow}>
-                                        <label>%D Smoothing</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.dSmoothing', '%D Smoothing')}</label>
                                         <input
                                             type="number"
                                             className={styles.settingInput}
@@ -262,7 +262,7 @@ export default function IndicatorSettingsModal({
                                         />
                                     </div>
                                     <div className={styles.settingFieldRow}>
-                                        <label>%K Smoothing</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.kSmoothing', '%K Smoothing')}</label>
                                         <input
                                             type="number"
                                             className={styles.settingInput}
@@ -278,14 +278,14 @@ export default function IndicatorSettingsModal({
                             {/* Pivot Points Inputs */}
                             {indicatorKey === 'pivot' && (
                                 <div className={styles.settingFieldRow}>
-                                    <label>Calculation Type</label>
+                                    <label>{t('aiAssistant.indicatorSettingsModal.calculationType', 'Calculation Type')}</label>
                                     <select
                                         className={styles.settingSelect}
                                         value={draft.type ?? 'Standard'}
                                         onChange={(e) => setDraft(prev => ({ ...prev, type: e.target.value }))}
                                     >
-                                        <option value="Standard">Standard</option>
-                                        <option value="Fibonacci">Fibonacci</option>
+                                        <option value="Standard">{t('aiAssistant.indicatorSettingsModal.standard', 'Standard')}</option>
+                                        <option value="Fibonacci">{t('aiAssistant.indicatorSettingsModal.fibonacci', 'Fibonacci')}</option>
                                     </select>
                                 </div>
                             )}
@@ -298,7 +298,7 @@ export default function IndicatorSettingsModal({
                             {draft.color !== undefined && (
                                 <>
                                     <div className={styles.settingFieldRow}>
-                                        <label>Line Color</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.lineColor', 'Line Color')}</label>
                                         <div className={styles.colorInputWrapper}>
                                             <input
                                                 type="color"
@@ -316,7 +316,7 @@ export default function IndicatorSettingsModal({
                                     </div>
                                     {draft.lineWidth !== undefined && (
                                         <div className={styles.settingFieldRow}>
-                                            <label>Line Width</label>
+                                            <label>{t('aiAssistant.indicatorSettingsModal.lineWidth', 'Line Width')}</label>
                                             <select
                                                 className={styles.settingSelect}
                                                 value={draft.lineWidth ?? 1.5}
@@ -337,7 +337,7 @@ export default function IndicatorSettingsModal({
                             {indicatorKey === 'macd' && (
                                 <>
                                     <div className={styles.settingFieldRow}>
-                                        <label>MACD Line Color</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.macdLineColor', 'MACD Line Color')}</label>
                                         <div className={styles.colorInputWrapper}>
                                             <input
                                                 type="color"
@@ -347,7 +347,7 @@ export default function IndicatorSettingsModal({
                                         </div>
                                     </div>
                                     <div className={styles.settingFieldRow}>
-                                        <label>Signal Line Color</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.signalLineColor', 'Signal Line Color')}</label>
                                         <div className={styles.colorInputWrapper}>
                                             <input
                                                 type="color"
@@ -363,7 +363,7 @@ export default function IndicatorSettingsModal({
                             {indicatorKey === 'stochastic' && (
                                 <>
                                     <div className={styles.settingFieldRow}>
-                                        <label>%K Line Color</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.kLineColor', '%K Line Color')}</label>
                                         <div className={styles.colorInputWrapper}>
                                             <input
                                                 type="color"
@@ -373,7 +373,7 @@ export default function IndicatorSettingsModal({
                                         </div>
                                     </div>
                                     <div className={styles.settingFieldRow}>
-                                        <label>%D Line Color</label>
+                                        <label>{t('aiAssistant.indicatorSettingsModal.dLineColor', '%D Line Color')}</label>
                                         <div className={styles.colorInputWrapper}>
                                             <input
                                                 type="color"
@@ -388,16 +388,16 @@ export default function IndicatorSettingsModal({
                             {/* Line Width setting */}
                             {draft.lineWidth !== undefined && (
                                 <div className={styles.settingFieldRow}>
-                                    <label>Line Thickness</label>
+                                    <label>{t('aiAssistant.indicatorSettingsModal.lineThickness', 'Line Thickness')}</label>
                                     <select
                                         className={styles.settingSelect}
                                         value={draft.lineWidth}
                                         onChange={(e) => setDraft(prev => ({ ...prev, lineWidth: parseFloat(e.target.value) || 1 }))}
                                     >
-                                        <option value="1">1px (Thin)</option>
-                                        <option value="1.5">1.5px (Normal)</option>
-                                        <option value="2">2px (Medium)</option>
-                                        <option value="3">3px (Thick)</option>
+                                        <option value="1">{t('aiAssistant.indicatorSettingsModal.thinWidth1', '1px (Thin)')}</option>
+                                        <option value="1.5">{t('aiAssistant.indicatorSettingsModal.normalWidth15', '1.5px (Normal)')}</option>
+                                        <option value="2">{t('aiAssistant.indicatorSettingsModal.mediumWidth2', '2px (Medium)')}</option>
+                                        <option value="3">{t('aiAssistant.indicatorSettingsModal.thickWidth3', '3px (Thick)')}</option>
                                     </select>
                                 </div>
                             )}

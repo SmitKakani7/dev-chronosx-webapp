@@ -73,7 +73,7 @@ const CustomCountrySelect = ({ value, onChange, options, disabled, iconComponent
                 disabled={disabled}
                 aria-haspopup="listbox"
                 aria-expanded={isOpen}
-                title="Select Country"
+                title={t('components.phone.selectCountry', 'Select Country')}
             >
                 <div className={styles.triggerFlag}>
                     {FlagIcon && value ? <FlagIcon country={value} label={value} /> : null}
@@ -197,7 +197,7 @@ export default function PhoneInput({
     value,
     onChange,
     error,
-    placeholder = 'Phone number',
+    placeholder,
     disabled = false,
     defaultCountry = 'AE',
     // Controlled country from parent (Region dropdown sync)
@@ -208,6 +208,7 @@ export default function PhoneInput({
     numberInputProps,
     ...rest
 }) {
+    const { t } = useLanguage();
     const [country, setCountry] = useState(controlledCountry || defaultCountry || 'AE');
     const [internalError, setInternalError] = useState('');
 
@@ -229,7 +230,7 @@ export default function PhoneInput({
         if (!value) return;
         const valid = isValidPhoneNumber(value);
         if (!valid) {
-            setInternalError('Enter a valid phone number for the selected country');
+            setInternalError(t('components.phone.invalidForCountry', 'Enter a valid phone number for the selected country'));
         }
     }
 
@@ -258,7 +259,7 @@ export default function PhoneInput({
                     value={value || ''}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    placeholder={placeholder}
+                    placeholder={placeholder ?? t('components.phone.placeholder', 'Phone number')}
                     disabled={disabled}
                     className={styles.phoneInput}
                     countrySelectComponent={CustomCountrySelect}

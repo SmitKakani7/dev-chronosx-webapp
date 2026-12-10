@@ -67,7 +67,7 @@ export default function BlogsListing() {
                                 className={`${styles.catBtn} ${selectedCategory === cat ? styles.activeCat : ''}`}
                                 onClick={() => setSelectedCategory(cat)}
                             >
-                                {cat}
+                                {cat === 'All' ? t('blogs.index.catAll', 'All') : cat}
                             </button>
                         ))}
                     </div>
@@ -78,7 +78,7 @@ export default function BlogsListing() {
                     <Link href={`/blogs/${featuredPost.slug}`} className={styles.featuredCard}>
                         <div className={styles.featuredContentCol}>
                             <div className={styles.featuredTopMeta}>
-                                <span className={styles.featuredBadge}>FEATURED ARTICLE</span>
+                                <span className={styles.featuredBadge}>{t('blogs.index.featuredArticle', 'FEATURED ARTICLE')}</span>
                                 <div className={styles.metaInfo}>
                                     <span className={styles.catTag}>{featuredPost.category}</span>
                                     <span>•</span>
@@ -135,10 +135,10 @@ export default function BlogsListing() {
                             <line x1="12" y1="8" x2="12" y2="12" />
                             <line x1="12" y1="16" x2="12.01" y2="16" />
                         </svg>
-                        <h3>No research articles found</h3>
+                        <h3>{t('blogs.index.noArticles', 'No research articles found')}</h3>
                         <p>{t('blogs.tryReset', 'Try searching for a different keyword or resetting category filters.')}</p>
                         <button type="button" onClick={() => { setSearchQuery(''); setSelectedCategory('All'); }}>
-                            Reset Filters
+                            {t('blogs.index.resetFilters', 'Reset Filters')}
                         </button>
                     </div>
                 ) : (
@@ -186,11 +186,11 @@ export default function BlogsListing() {
 
             {/* Bottom Conversion CTA */}
             <CommonCta
-                badge="STAY AHEAD OF THE MARKETS"
-                title1="Apply Institutional Research in"
-                title2="Live Market Conditions"
-                description="Harness deep chart pattern vision, quantitative risk modeling, and instant multi-asset alerts today."
-                primaryBtnText="GET STARTED NOW"
+                badge={t('blogs.index.ctaBadge', 'STAY AHEAD OF THE MARKETS')}
+                title1={t('blogs.index.ctaTitle1', 'Apply Institutional Research in')}
+                title2={t('blogs.index.ctaTitle2', 'Live Market Conditions')}
+                description={t('blogs.index.ctaDesc', 'Harness deep chart pattern vision, quantitative risk modeling, and instant multi-asset alerts today.')}
+                primaryBtnText={t('blogs.index.ctaBtn', 'GET STARTED NOW')}
                 primaryBtnAction="/signup"
             />
         </div>

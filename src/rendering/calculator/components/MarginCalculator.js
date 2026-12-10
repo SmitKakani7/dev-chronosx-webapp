@@ -5,6 +5,7 @@ import styles from '../calculator.module.scss';
 import { PAIRS_CONFIG, CURRENCIES, LEVERAGES, RATES_TO_USD } from '../config';
 import CustomDropdown from './CustomDropdown';
 import { useLanguage } from '@/context/LanguageContext';
+import { formatNumber } from '@/lib/i18n';
 
 export default function MarginCalculator({ onCopy, copied }) {
     const { t } = useLanguage();
@@ -87,7 +88,7 @@ export default function MarginCalculator({ onCopy, copied }) {
                             step="0.01"
                             value={marginLots}
                             onChange={(e) => setMarginLots(e.target.value)}
-                            placeholder="e.g. 1.0"
+                            placeholder={t('calculator.marginCalculator.placeholderLots', 'e.g. 1.0')}
                         />
                         <div className={styles.quickChips}>
                             {['0.01', '0.10', '0.50', '1.0', '5.0'].map((l) => (
@@ -97,7 +98,7 @@ export default function MarginCalculator({ onCopy, copied }) {
                                     className={`${styles.chipBtn} ${marginLots === l ? styles.activeChip : ''}`}
                                     onClick={() => setMarginLots(l)}
                                 >
-                                    {l} Lot
+                                    {t('calculator.marginCalculator.chipLot', '{{n}} Lot', { n: l })}
                                 </button>
                             ))}
                         </div>
@@ -110,7 +111,7 @@ export default function MarginCalculator({ onCopy, copied }) {
                             step="0.0001"
                             value={marginPrice}
                             onChange={(e) => setMarginPrice(e.target.value)}
-                            placeholder="e.g. 1.0850"
+                            placeholder={t('calculator.marginCalculator.placeholderPrice', 'e.g. 1.0850')}
                         />
                     </div>
                 </div>
@@ -148,20 +149,20 @@ export default function MarginCalculator({ onCopy, copied }) {
 
                     <div className={styles.primaryResultBlock}>
                         <div className={styles.resultLabel}>
-                            {t('calculator.requiredMarginLabel', 'Required Margin')} ({marginLots} Lot @ 1:{marginLeverage})
+                            {t('calculator.marginCalculator.requiredFor', 'Required Margin ({{lots}} Lot @ 1:{{leverage}})', { lots: marginLots, leverage: marginLeverage })}
                         </div>
                         <div className={styles.resultValue}>
-                            {marginCurrency} {marginResult.requiredMargin.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            {marginCurrency} {formatNumber(marginResult.requiredMargin, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
                         <div className={styles.resultSubtext}>
-                            Margin Rate: {marginResult.marginPct.toFixed(2)}%
+                            {t('calculator.marginCalculator.marginRate', 'Margin Rate: {{pct}}%', { pct: marginResult.marginPct.toFixed(2) })}
                         </div>
                     </div>
 
                     <div className={styles.breakdownList}>
                         <div className={styles.breakdownItem}>
                             <span>{t('calculator.notionalPositionValue', 'Notional Position Value')}</span>
-                            <span>{marginCurrency} {marginResult.notionalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            <span>{marginCurrency} {formatNumber(marginResult.notionalValue, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                         </div>
                         <div className={styles.breakdownItem}>
                             <span>{t('calculator.effectiveLeverage', 'Effective Leverage')}</span>
