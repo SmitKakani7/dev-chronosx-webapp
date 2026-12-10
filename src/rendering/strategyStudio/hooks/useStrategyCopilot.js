@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 import { useLanguage } from '@/context/LanguageContext';
 import { interactiveCopilotApi, getInteractiveApiBase, categorizeChatError } from '../utils/strategyApi';
+import { appendSingleErrorMessage } from '@/rendering/aiAssistant/utils/chatErrorMessages';
 import { parseButtonsFromText } from '../utils/chatUiHelpers';
 import { tryParseBacktestStats, formatBacktestStatsToReadable, normalizeBacktestResult } from '../utils/chatTextFormatter';
 
@@ -186,15 +187,12 @@ export default function useStrategyCopilot() {
 
                 if (!ok || !body?.success) {
                     const errorDetail = categorizeChatError(body, status);
-                    setMessages((prev) => [
-                        ...prev,
-                        {
-                            id: 'err_' + Date.now(),
-                            role: 'error',
-                            ...errorDetail,
-                            retryPayload: { payload, userText, sid, extra }
-                        },
-                    ]);
+                    setMessages((prev) => appendSingleErrorMessage(prev, {
+                        id: 'err_' + Date.now(),
+                        role: 'error',
+                        ...errorDetail,
+                        retryPayload: { payload, userText, sid, extra }
+                    }));
                     return;
                 }
 
@@ -239,15 +237,12 @@ export default function useStrategyCopilot() {
             } catch (err) {
                 setBusy(false);
                 const errorDetail = categorizeChatError(err.message, 0);
-                setMessages((prev) => [
-                    ...prev,
-                    {
-                        id: 'err_' + Date.now(),
-                        role: 'error',
-                        ...errorDetail,
-                        retryPayload: { payload, userText, sid, extra }
-                    },
-                ]);
+                setMessages((prev) => appendSingleErrorMessage(prev, {
+                    id: 'err_' + Date.now(),
+                    role: 'error',
+                    ...errorDetail,
+                    retryPayload: { payload, userText, sid, extra }
+                }));
             }
         },
         [busy, sessionId, language, applyResponse]

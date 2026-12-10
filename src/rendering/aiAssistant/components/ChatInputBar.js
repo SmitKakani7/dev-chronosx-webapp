@@ -8,9 +8,11 @@ import DownIcon from '@/icons/downIcon';
 import AttachmentDraft from '../AttachmentDraft';
 import { BrainIcon } from '@/icons/visionIcons';
 import { SparklesMiniIcon } from '@/rendering/strategyStudio/components/StudioIcons';
-import { getStrategyExploreSuggestions } from '@/lib/indicatorsData';
 import TimeframeSelector from './TimeframeSelector';
 import TermSelector from './TermSelector';
+import { CHAT_MODES, DEEP_RESEARCH_ENGINES, DR_TIMEFRAMES, DR_DEFAULT_INSTRUMENTS, ANALYSIS_PERIODS } from '../types/chatContracts';
+import { isAttachmentBlockingSend } from '../utils/chartAttachmentHelpers';
+import { toast } from '@/components/toast';
 import { useSpeechToText } from '../hooks/useSpeechToText';
 import { getToolCreditCost } from '@/lib/toolCredits';
 import styles from '../aiAssistant.module.scss';
@@ -29,7 +31,7 @@ export default function ChatInputBar({
     activeAnalysisModes = [],
     toggleAnalysisMode,
     removeAnalysisMode,
-    selectedTerm = 'Short Term',
+    selectedTerm = null,
     setSelectedTerm,
     selectedPair,
     setSelectedPair,
@@ -49,6 +51,16 @@ export default function ChatInputBar({
     handleGenerateFromImageClick,
     handleDeepAnalysisClick,
     handleMacroNewsClick,
+    chatMode = CHAT_MODES.NORMAL,
+    setChatMode,
+    deepResearchEngine = DEEP_RESEARCH_ENGINES.TECHNICAL,
+    setDeepResearchEngine,
+    analysisOptions,
+    hasUserPickedTimeframe = false,
+    highlightPairSelector = false,
+    setHighlightPairSelector,
+    thinkMode = false,
+    setThinkMode,
     isDark,
     t
 }) {
@@ -74,28 +86,39 @@ export default function ChatInputBar({
     }, [activeAnalysisModes, activeAnalysisMode]);
 
     const isDeep = modes.includes('deep');
+    const isDr = isDeep;
     const isFundamental = modes.includes('news') || modes.includes('fundamental');
 
     const showPairDropdown = true;
-    const showTimeframeDropdown = !isFundamental;
-    const showTermSelector = isFundamental;
+    const showTimeframeDropdown = false;
+    const showTermSelector = false;
 
     const pairLabel = selectedPair || 'Gold';
 
     const promptPool = useMemo(() => {
-        const strategyPrompts = getStrategyExploreSuggestions() || [];
-        const marketPrompts = [
+        return [
             `Should I buy or sell ${pairLabel} right now?`,
+            `Give me ${pairLabel} buy or sell signal with entry, SL, and TP`,
             `Give me ${pairLabel} 15m technical analysis`,
+            `What is the EMA trend and buy/sell bias for ${pairLabel}?`,
+            `Is 20/50 EMA showing a bullish or bearish crossover on ${pairLabel}?`,
+            `What is the 9/21 EMA trend-following momentum for ${pairLabel}?`,
+            `What is the 200 EMA long-term trend direction for ${pairLabel}?`,
             `What are the key support and resistance levels for ${pairLabel}?`,
-            `What is the current RSI and MACD bias for ${pairLabel}?`,
-            `Show latest financial news and catalysts for ${pairLabel}`,
+            `What is the current RSI and MACD buy/sell bias for ${pairLabel}?`,
+            `Is ${pairLabel} overbought or oversold on RSI(14)?`,
+            `Analyze Bollinger Bands volatility and squeeze for ${pairLabel}`,
+            `Show latest financial news, macro drivers and catalysts for ${pairLabel}`,
             `Calculate pivot points and key trade levels for ${pairLabel}`,
-            `Deep Market Analysis for ${pairLabel}`,
+            `Deep Market Analysis & risk-to-reward trade setup for ${pairLabel}`,
             `Give me ${pairLabel} 1m scalping technical analysis`,
-            `Give me ${pairLabel} 4h swing trade setup`
+            `Give me ${pairLabel} 5m intraday buy or sell outlook`,
+            `Give me ${pairLabel} 1h swing trade setup with key levels`,
+            `Give me ${pairLabel} 4h high-conviction trade setup`,
+            `Check volume confirmation and order flow for ${pairLabel}`,
+            `Analyze candlestick price action and momentum for ${pairLabel}`,
+            `What is the ATR volatility and stop loss distance for ${pairLabel}?`
         ];
-        return [...marketPrompts, ...strategyPrompts];
     }, [pairLabel]);
 
     const typedSuggestions = useMemo(() => {
@@ -169,12 +192,13 @@ export default function ChatInputBar({
     };
 
     return (
-        <div
-            className={styles.inputArea}
-            onDrop={handleDrop}
-            onDragOver={(e) => e.preventDefault()}
-        >
-            {/* As-you-type Suggestions Dropdown */}
+        <div className={styles.chatInputBarWrapper}>
+            <div
+                className={styles.inputArea}
+                onDrop={handleDrop}
+                onDragOver={(e) => e.preventDefault()}
+            >
+                {/* As-you-type Suggestions Dropdown */}
             {showTypedSuggestions && (
                 <div className={`${styles.typedSuggestionDropdown} ${styles.typedSuggestionDropdownAbove}`}>
                     {typedSuggestions.map((sug, i) => (
@@ -258,7 +282,7 @@ export default function ChatInputBar({
                     }
                     if (e.key === 'Enter' && !e.shiftKey) {
                         e.preventDefault();
-                        if (pendingRequest) return;
+                        if (pendingRequest || isAttachmentBlockingSend(attachmentDraft)) return;
                         if (isListening) stopListening();
                         setIsDismissed(true);
                         handleSendChatMessage();
@@ -296,6 +320,7 @@ export default function ChatInputBar({
                                         setAttachDropdownOpen(false);
                                         fileInputRef.current?.click();
                                     }}
+                                    title={t('aiAssistant.uploadFiles', 'Upload files')}
                                 >
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
@@ -309,6 +334,7 @@ export default function ChatInputBar({
                                         setAttachDropdownOpen(false);
                                         handleGenerateFromImageClick();
                                     }}
+                                    title={t('aiAssistant.chartSnapshot', 'Chart Snapshot')}
                                 >
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
@@ -353,7 +379,7 @@ export default function ChatInputBar({
                     <input
                         ref={fileInputRef}
                         type="file"
-                        accept="image/*"
+                        accept="image/png,image/jpeg,image/webp"
                         style={{ display: 'none' }}
                         onChange={handleFileSelect}
                     />
@@ -362,8 +388,11 @@ export default function ChatInputBar({
                     {showPairDropdown && (
                         <div className={styles.dropdownContainer} ref={dropdownRef}>
                             <button
-                                className={styles.dropdownTrigger}
-                                onClick={() => setDropdownOpen(!dropdownOpen)}
+                                className={`${styles.dropdownTrigger} ${highlightPairSelector ? styles.pairSelectorHighlighted : ''}`}
+                                onClick={() => {
+                                    setDropdownOpen(!dropdownOpen);
+                                    if (setHighlightPairSelector) setHighlightPairSelector(false);
+                                }}
                                 type="button"
                             >
                                 <SymbolIcon symbol={selectedPair} size={18} />
@@ -375,11 +404,19 @@ export default function ChatInputBar({
                             {dropdownOpen && (
                                 <TickerSearchDropdown
                                     selectedSymbol={selectedPair}
-                                    onSelectSymbol={(newSym) => setSelectedPair(newSym)}
+                                    onSelectSymbol={(newSym) => {
+                                        if (isDr && deepResearchEngine !== DEEP_RESEARCH_ENGINES.MACRO && newSym === 'ALL') {
+                                            setSelectedPair('XAU/USD');
+                                            return;
+                                        }
+                                        setSelectedPair(newSym);
+                                    }}
                                     onClose={() => setDropdownOpen(false)}
                                     position="top"
                                     isDark={isDark}
-                                    allowNoPair={true}
+                                    allowNoPair={!isDr}
+                                    allowAllPairs={isDr && deepResearchEngine === DEEP_RESEARCH_ENGINES.MACRO}
+                                    allowedInstruments={isDr ? (analysisOptions?.instruments || DR_DEFAULT_INSTRUMENTS) : null}
                                 />
                             )}
                         </div>
@@ -389,23 +426,53 @@ export default function ChatInputBar({
                     {showTimeframeDropdown && (
                         <TimeframeSelector
                             selected={selectedTimeframe}
-                            onSelect={setSelectedTimeframe}
+                            hasUserPicked={hasUserPickedTimeframe}
+                            onSelect={(tf) => setSelectedTimeframe && setSelectedTimeframe(tf, true)}
+                            onResetAuto={() => setSelectedTimeframe && setSelectedTimeframe(null, false)}
                             disabled={pendingRequest}
+                            options={analysisOptions?.timeframes || DR_TIMEFRAMES}
                         />
                     )}
 
-                    {/* Horizon Term Selector (Visible when Fundamental analysis is selected) */}
+                    {/* Horizon Term Selector */}
                     {showTermSelector && (
                         <TermSelector
                             selected={selectedTerm}
                             onSelect={setSelectedTerm}
                             disabled={pendingRequest}
+                            options={isDr ? (analysisOptions?.analysis_periods || ANALYSIS_PERIODS) : undefined}
                         />
+                    )}
+
+                    {/* Think Mode Pill (Normal Chat toggle / Deep Research mandatory) */}
+                    {setThinkMode && (
+                        <button
+                            type="button"
+                            onClick={() => {
+                                if (pendingRequest || isDr) return;
+                                setThinkMode(!thinkMode);
+                            }}
+                            disabled={pendingRequest || isDr}
+                            aria-pressed={isDr ? true : Boolean(thinkMode)}
+                            title={isDr ? 'Thinking is always enabled in Deep Research' : 'Toggle Think mode for deeper reasoning'}
+                            className={`${styles.thinkToggleBtn} ${isDr ? styles.thinkToggleLocked : (thinkMode ? styles.thinkToggleActive : '')}`}
+                        >
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M9 18h6" />
+                                <path d="M10 22h4" />
+                                <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z" />
+                            </svg>
+                            <span className={styles.thinkToggleLabel}>{isDr ? 'Think (Auto)' : 'Think'}</span>
+                        </button>
                     )}
 
                     {/* Active Analysis Mode Badges (Multi-tag support) */}
                     {modes.map((mode) => (
-                        <div key={mode} className={`${styles.activeModeTab} ${styles[`mode_${mode}`]}`}>
+                        <div
+                            key={mode}
+                            className={`${styles.activeModeTab} ${styles[`mode_${mode}`]}`}
+                            title={mode === 'deep' ? t('aiAssistant.deepAnalysis', 'Deep Analysis') : (mode === 'news' || mode === 'fundamental') ? t('aiAssistant.macroNewsTab', 'Fundamental & Macro') : t('aiAssistant.chartVision', 'Chart Vision')}
+                        >
                             <span className={styles.activeModeIcon}>
                                 {mode === 'deep' && <BrainIcon size={14} />}
                                 {(mode === 'news' || mode === 'fundamental') && (
@@ -457,8 +524,8 @@ export default function ChatInputBar({
                 {/* Right Input Controls: Credit cost + Voice button + Send button */}
                 <div className={styles.rightInputControls}>
                     {creditCost > 0 && (
-                        <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
-                            {creditCost} Credits / Usage
+                        <span className={styles.creditCostBadge} style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
+                            {creditCost} Credits<span className={styles.creditCostSuffix}> / Usage</span>
                         </span>
                     )}
                     {chatInput && chatInput.length > 0 && (
@@ -492,7 +559,7 @@ export default function ChatInputBar({
                             </div>
                         ) : (
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3-3z" />
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
                                 <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
                                 <line x1="12" y1="19" x2="12" y2="23" />
                                 <line x1="8" y1="23" x2="16" y2="23" />
@@ -505,12 +572,20 @@ export default function ChatInputBar({
                     <button
                         className={styles.sendBtn}
                         onClick={() => {
-                            if (pendingRequest) return;
+                            if (pendingRequest || isAttachmentBlockingSend(attachmentDraft)) return;
                             if (isListening) stopListening();
                             handleSendChatMessage();
                         }}
-                        disabled={pendingRequest || (!chatInput.trim() && !attachmentDraft && modes.length === 0)}
-                        title={pendingRequest ? t('aiAssistant.waitingResponse', 'Please wait for response to complete...') : t('aiAssistant.send', 'Send message')}
+                        disabled={pendingRequest || isAttachmentBlockingSend(attachmentDraft) || (!chatInput.trim() && !attachmentDraft && modes.length === 0)}
+                        title={
+                            pendingRequest
+                                ? t('aiAssistant.waitingResponse', 'Please wait for response to complete...')
+                                : (attachmentDraft?.status === 'preparing'
+                                    ? 'Preparing chart image...'
+                                    : (attachmentDraft?.status === 'failed'
+                                        ? (attachmentDraft.error || 'Fix or remove failed attachment before sending')
+                                        : t('aiAssistant.send', 'Send message')))
+                        }
                     >
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                             <line x1="12" y1="19" x2="12" y2="5"></line>
@@ -520,5 +595,6 @@ export default function ChatInputBar({
                 </div>
             </div>
         </div>
+    </div>
     );
 }

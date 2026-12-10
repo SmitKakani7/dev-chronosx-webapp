@@ -13,12 +13,23 @@ export default function TickerSearchDropdown({
   position = 'bottom', // 'bottom' or 'top'
   isDark = true,
   allowNoPair = false,
+  allowAllPairs = false,
+  allowedInstruments = null,
 }) {
   const { t } = useLanguage();
   const [tickerSearch, setTickerSearch] = useState('');
   const [activeCategoryTab, setActiveCategoryTab] = useState('all');
 
-  const filteredSymbols = SYMBOL_DATABASE.filter((item) => {
+  const baseList = allowAllPairs
+    ? [{ symbol: 'ALL', name: 'Global Macro (All Instruments)', category: 'all' }, ...SYMBOL_DATABASE]
+    : SYMBOL_DATABASE;
+
+  const filteredSymbols = baseList.filter((item) => {
+    if (Array.isArray(allowedInstruments) && allowedInstruments.length > 0) {
+      if (item.symbol !== 'ALL' && !allowedInstruments.includes(item.symbol)) {
+        return false;
+      }
+    }
     if (!allowNoPair && (
       item.symbol === 'No Pair' ||
       item.symbol === 'Market Overview' ||

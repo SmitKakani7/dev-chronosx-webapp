@@ -719,3 +719,48 @@
         transform: scaleY(1.3);
     }
 }
+
+/* ── Responsive input footer ──────────────────────────────────────────────
+   The input bar sizes itself from its own width (it lives in a resizable chat pane),
+   so it reacts to the pane, not the viewport. On narrow widths everything stays on one
+   line: the mode tag and Think toggle collapse to icons (name kept in the tooltip),
+   the credit badge drops "/ Usage", and the character counter hides. */
+.inputArea {
+    container-type: inline-size;
+    container-name: chatInputArea;
+}
+
+@container chatInputArea (max-width: 640px) {
+    .inputArea .inputFooter {
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .inputArea .inputFooter .leftInputControls {
+        flex-wrap: nowrap;
+        gap: 5px;
+    }
+
+    .inputArea .activeModeTab {
+        padding: 0 4px 0 6px;
+        gap: 4px;
+    }
+
+    .inputArea .activeModeLabel,
+    .inputArea .thinkToggleLabel,
+    .inputArea .creditCostSuffix,
+    .inputArea .charCounter {
+        display: none;
+    }
+
+    .inputArea .thinkToggleBtn {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+
+@container chatInputArea (max-width: 420px) {
+    .inputArea .creditCostBadge {
+        display: none;
+    }
+}

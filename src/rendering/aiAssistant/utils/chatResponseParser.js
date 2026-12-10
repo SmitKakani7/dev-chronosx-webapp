@@ -8,15 +8,18 @@ export const parseAssistantResponse = (raw) => {
         envelope = envelope[envelope.length - 1];
     }
 
-    // Check if envelope has chats array (With_Image / structured response format)
+    // Prefer standard response object first; use legacy data.chats[].response only as fallback
+    const standardPayload = envelope?.response ?? envelope?.message ?? envelope?.answer ?? null;
     let chatItem = null;
-    if (envelope && Array.isArray(envelope.chats) && envelope.chats.length > 0) {
-        chatItem = envelope.chats[envelope.chats.length - 1]; // latest chat item
-    } else if (raw && Array.isArray(raw.chats) && raw.chats.length > 0) {
-        chatItem = raw.chats[raw.chats.length - 1];
+    if (!standardPayload) {
+        if (envelope && Array.isArray(envelope.chats) && envelope.chats.length > 0) {
+            chatItem = envelope.chats[envelope.chats.length - 1];
+        } else if (raw && Array.isArray(raw.chats) && raw.chats.length > 0) {
+            chatItem = raw.chats[raw.chats.length - 1];
+        }
     }
 
-    let payload = chatItem ? (chatItem.response || chatItem) : (envelope?.response ?? envelope?.message ?? envelope?.answer ?? envelope);
+    let payload = standardPayload ?? (chatItem ? (chatItem.response || chatItem) : envelope);
     const imageUrl = chatItem?.image_url || envelope?.image_url || null;
     const chatType = chatItem?.chat_type || envelope?.chat_type || null;
 
@@ -72,6 +75,9 @@ export const parseAssistantResponse = (raw) => {
     let candles = payload?.candles || payload?.candle_data || envelope?.candles || envelope?.candle_data || null;
     let symbols = payload?.symbols || envelope?.symbols || [];
     let llm_usage = payload?.llm_usage || payload?.llmUsage || chatItem?.llm_usage || envelope?.llm_usage || null;
+    let technical_ui = payload?.technical_ui || payload?.technicalUi || payload?.response?.technical_ui || chatItem?.technical_ui || chatItem?.metadata?.technical_ui || envelope?.technical_ui || envelope?.metadata?.technical_ui || null;
+    let analysis_sections = payload?.analysis_sections || payload?.response?.analysis_sections || chatItem?.analysis_sections || chatItem?.metadata?.analysis_sections || envelope?.analysis_sections || envelope?.metadata?.analysis_sections || null;
+    const exactRawText = (payload && typeof payload === 'object' && typeof payload.text === 'string') ? payload.text : null;
 
     if (parsed.jsonData && typeof parsed.jsonData === 'object') {
         const isVision = Boolean(
@@ -117,6 +123,8 @@ export const parseAssistantResponse = (raw) => {
         if (!candles) candles = parsed.jsonData.candles || parsed.jsonData.candle_data;
         if (!llm_usage) llm_usage = parsed.jsonData.llm_usage || parsed.jsonData.llmUsage;
         if (!query_type) query_type = parsed.jsonData.query_type || parsed.jsonData.queryType;
+        if (!technical_ui) technical_ui = parsed.jsonData.technical_ui || parsed.jsonData.technicalUi;
+        if (!analysis_sections) analysis_sections = parsed.jsonData.analysis_sections;
     }
 
     if (!detected_pair) {
@@ -164,10 +172,6 @@ export const parseAssistantResponse = (raw) => {
             risk_reward_ratio: chart_sections.risk_reward || "1:2.0",
             rationale: chart_sections.rationale || chart_sections.overall_summary || ""
         };
-    }
-
-    if (chatType === 'With_Image' && !response_format) {
-        response_format = 'vision_analysis';
     }
 
     if (fullReport && !response_format) {
@@ -245,7 +249,33 @@ export const parseAssistantResponse = (raw) => {
         chat_type: chatType,
         disclaimer_header,
         disclaimer_footer,
-        tap_prompt
+        tap_prompt,
+        chat_mode: (payload && typeof payload === 'object' && payload.chat_mode) || envelope?.chat_mode || 'normal_chat',
+        deep_research_type: (payload && typeof payload === 'object' && payload.deep_research_type) || envelope?.deep_research_type || null,
+        technical_ui,
+        analysis_sections,
+        raw_text: exactRawText,
+        analysis_period: (payload && typeof payload === 'object' && payload.analysis_period) || envelope?.analysis_period || null,
+        timeframe: (payload && typeof payload === 'object' && payload.timeframe) || envelope?.timeframe || null,
+        instrument: (payload && typeof payload === 'object' && payload.instrument) || envelope?.instrument || null,
+        intent_category: (payload && typeof payload === 'object' && payload.intent_category) || envelope?.intent_category || null,
+        data_freshness: (payload && typeof payload === 'object' && payload.data_freshness) || envelope?.data_freshness || null,
+        data_conflicts: (payload && typeof payload === 'object' && payload.data_conflicts) || envelope?.data_conflicts || [],
+        missing_fields: (payload && typeof payload === 'object' && payload.missing_fields) || envelope?.missing_fields || [],
+        pending_clarification: (payload && typeof payload === 'object' && payload.pending_clarification) || envelope?.pending_clarification || null,
+        clarification: (payload && typeof payload === 'object' && payload.clarification) || envelope?.clarification || null,
+        anchor_timeframe: (payload && typeof payload === 'object' && payload.anchor_timeframe) || envelope?.anchor_timeframe || null,
+        analyzed_timeframes: (payload && typeof payload === 'object' && payload.analyzed_timeframes) || envelope?.analyzed_timeframes || null,
+        user_role_labels: (payload && typeof payload === 'object' && payload.user_role_labels) || envelope?.user_role_labels || null,
+        analysis_periods: (payload && typeof payload === 'object' && payload.analysis_periods) || envelope?.analysis_periods || null,
+        timeframe_source: (payload && typeof payload === 'object' && payload.timeframe_source) || envelope?.timeframe_source || null,
+        requested_domains: (payload && typeof payload === 'object' && payload.requested_domains) || envelope?.requested_domains || null,
+        credits_used: (payload && typeof payload === 'object' && payload.credits_used !== undefined) ? payload.credits_used : (envelope?.credits_used ?? null),
+        model_id: (payload && typeof payload === 'object' && payload.model_id) || envelope?.model_id || null,
+        think_mode: (payload && typeof payload === 'object' && payload.think_mode !== undefined) ? Boolean(payload.think_mode) : (envelope?.think_mode !== undefined ? Boolean(envelope.think_mode) : false),
+        thinking_level: (payload && typeof payload === 'object' && payload.thinking_level) || envelope?.thinking_level || null,
+        thinking_summary: (payload && typeof payload === 'object' && payload.thinking_summary) || envelope?.thinking_summary || null,
+        thinking_duration_s: (payload && typeof payload === 'object' && payload.thinking_duration_s !== undefined) ? payload.thinking_duration_s : (envelope?.thinking_duration_s ?? null)
     };
 };
 
@@ -295,6 +325,58 @@ export const buildAssistantMessage = (parsed) => {
         llm_usage: parsed.llm_usage || null,
         disclaimer_header: parsed.disclaimer_header || null,
         disclaimer_footer: parsed.disclaimer_footer || null,
-        tap_prompt: parsed.tap_prompt || null
+        tap_prompt: parsed.tap_prompt || null,
+        chat_mode: parsed.chat_mode || 'normal_chat',
+        deep_research_type: parsed.deep_research_type || null,
+        technical_ui: parsed.technical_ui || null,
+        analysis_sections: parsed.analysis_sections || null,
+        raw_text: parsed.raw_text || null,
+        analysis_period: parsed.analysis_period || null,
+        timeframe: parsed.timeframe || null,
+        instrument: parsed.instrument || null,
+        intent_category: parsed.intent_category || null,
+        data_freshness: parsed.data_freshness || null,
+        data_conflicts: parsed.data_conflicts || [],
+        missing_fields: parsed.missing_fields || [],
+        pending_clarification: parsed.pending_clarification || null,
+        clarification: parsed.clarification || null,
+        anchor_timeframe: parsed.anchor_timeframe || null,
+        analyzed_timeframes: parsed.analyzed_timeframes || null,
+        user_role_labels: parsed.user_role_labels || null,
+        analysis_periods: parsed.analysis_periods || null,
+        timeframe_source: parsed.timeframe_source || null,
+        requested_domains: parsed.requested_domains || null,
+        credits_used: parsed.credits_used ?? null,
+        model_id: parsed.model_id || null,
+        think_mode: Boolean(parsed.think_mode),
+        thinking_level: parsed.thinking_level || null,
+        thinking_summary: parsed.thinking_summary || null,
+        thinking_duration_s: parsed.thinking_duration_s ?? null
     };
 };
+
+/**
+ * Safely parse JSON-encoded answer strings from conversation history
+ */
+export function parseHistoryAnswer(rawAnswer, fallbackMeta = {}) {
+    if (typeof rawAnswer === 'object' && rawAnswer !== null) {
+        return { ...fallbackMeta, ...rawAnswer };
+    }
+    if (typeof rawAnswer === 'string') {
+        const trimmed = rawAnswer.trim();
+        if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+            try {
+                const parsed = JSON.parse(trimmed);
+                return { ...fallbackMeta, ...parsed };
+            } catch (_) {}
+        }
+        const jsonMatch = trimmed.match(/```(?:json)?\s*(\{[\s\S]*?"technical_ui"[\s\S]*?\})\s*```/);
+        if (jsonMatch) {
+            try {
+                const parsed = JSON.parse(jsonMatch[1]);
+                return { ...fallbackMeta, ...parsed, text: trimmed };
+            } catch (_) {}
+        }
+    }
+    return { text: String(rawAnswer ?? ''), ...fallbackMeta };
+}
