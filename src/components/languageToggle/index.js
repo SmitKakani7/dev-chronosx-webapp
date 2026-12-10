@@ -159,7 +159,7 @@ export default function LanguageToggle({ className = '', variant = 'default' }) 
     const vh = window.innerHeight;
 
     const isSmall = vw < 540;
-    const targetWidth = isSmall ? Math.min(vw - 20, 330) : Math.min(vw - 24, 490);
+    const targetWidth = isSmall ? Math.min(vw - 20, 380) : Math.min(vw - 24, 600);
 
     // Dynamic alignment: right-anchor with button, clamped within viewport edges
     let left = rect.right - targetWidth;

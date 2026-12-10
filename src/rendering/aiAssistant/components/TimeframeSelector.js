@@ -5,16 +5,21 @@ import DownIcon from '@/icons/downIcon';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from '../aiAssistant.module.scss';
 
-export const TIMEFRAMES = ['1m', '5m', '15m', '1h', '4h', '1d'];
+export const TIMEFRAMES = ['M1', 'M5', 'M15', 'M30', 'H1', 'H4', 'D1'];
 
 export default function TimeframeSelector({
     selected = '15m',
     onSelect,
-    disabled = false
+    onResetAuto,
+    hasUserPicked = false,
+    disabled = false,
+    options = TIMEFRAMES
 }) {
     const { t } = useLanguage();
     const [open, setOpen] = useState(false);
     const dropdownRef = useRef(null);
+
+    const list = Array.isArray(options) && options.length > 0 ? options : TIMEFRAMES;
 
     useEffect(() => {
         const handleOutsideClick = (e) => {
@@ -42,7 +47,7 @@ export default function TimeframeSelector({
                 title={t('aiAssistant.timeframeSelector.selectedTimeframe', 'Selected Timeframe: {{tf}}', { tf: selected })}
                 aria-label={t('aiAssistant.timeframeSelector.selectTimeframe', 'Select timeframe')}
             >
-                <span className={styles.timeframeTriggerLabel}>{selected}</span>
+                <span className={styles.timeframeTriggerLabel}>{hasUserPicked ? selected : 'Auto'}</span>
                 <span className={`${styles.timeframeChevron} ${open ? styles.rotated : ''}`}>
                     <DownIcon />
                 </span>
@@ -50,8 +55,25 @@ export default function TimeframeSelector({
 
             {open && (
                 <div className={styles.timeframeDropdownMenu}>
-                    {TIMEFRAMES.map((tf) => {
-                        const isCurrent = (selected || '').toLowerCase() === tf.toLowerCase();
+                    {onResetAuto && (
+                        <button
+                            type="button"
+                            className={`${styles.timeframeDropdownOption} ${!hasUserPicked ? styles.timeframeOptionActive : ''}`}
+                            onClick={() => {
+                                onResetAuto();
+                                setOpen(false);
+                            }}
+                        >
+                            <span>Auto</span>
+                            {!hasUserPicked && (
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            )}
+                        </button>
+                    )}
+                    {list.map((tf) => {
+                        const isCurrent = hasUserPicked && (selected || '').toLowerCase() === tf.toLowerCase();
                         return (
                             <button
                                 key={tf}

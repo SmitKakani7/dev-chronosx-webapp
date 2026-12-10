@@ -1,0 +1,801 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.technicalPanelContainer {
+    container-type: inline-size;
+    width: 100%;
+    margin: 14px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(6, 10, 9, 0.72);
+    padding: 16px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+
+    :global(html.light) &,
+    [data-theme='light'] & {
+        background: #F8FAFC;
+        border-color: #E2E8F0;
+    }
+
+    /* 1. Header Bar */
+    .technicalHeaderBar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+        :global(html.light) &,
+        [data-theme='light'] & {
+            border-bottom-color: #E2E8F0;
+        }
+
+        .headerLeftMeta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+
+            .headerInstrument {
+                font-size: 15px;
+                font-weight: 700;
+                color: #FFFFFF;
+                letter-spacing: -0.2px;
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    color: #0F172A;
+                }
+            }
+
+            .headerTimeframe {
+                font-size: 11px;
+                font-weight: 700;
+                padding: 2px 7px;
+                border-radius: 6px;
+                background: rgba(24, 201, 139, 0.15);
+                color: #18C98B;
+                border: 1px solid rgba(24, 201, 139, 0.3);
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    background: #ECFDF5;
+                    color: #059669;
+                    border-color: #A7F3D0;
+                }
+            }
+
+            .headerPrice {
+                font-size: 14px;
+                font-weight: 700;
+                color: #F8FAFC;
+                font-variant-numeric: tabular-nums;
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    color: #0F172A;
+                }
+            }
+        }
+
+        .headerRightStatus {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+
+            .statusPill,
+            .formingPill {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 4px 9px;
+                border-radius: 9999px;
+                font-size: 11px;
+                font-weight: 600;
+                border: 1px solid transparent;
+
+                .statusDot {
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    flex-shrink: 0;
+                }
+
+                .statusTimestamp {
+                    opacity: 0.75;
+                    font-size: 10px;
+                }
+            }
+
+            .formingPill {
+                color: #FACC15;
+                background: rgba(250, 204, 21, 0.12);
+                border-color: rgba(250, 204, 21, 0.3);
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    color: #B45309;
+                    background: #FEF3C7;
+                    border-color: #FDE68A;
+                }
+            }
+        }
+    }
+
+    /* 2. Summary Gauge Section */
+    .summaryGaugeSection {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 4px 0;
+    }
+
+    /* 3. Category Gauges Grid */
+    .categoryGaugesGrid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+        box-sizing: border-box;
+
+        @container (max-width: 580px) {
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px 6px;
+
+            & > :nth-child(1),
+            & > :nth-child(2),
+            & > :nth-child(3) {
+                grid-column: span 2;
+            }
+
+            & > :nth-child(4),
+            & > :nth-child(5) {
+                grid-column: span 3;
+            }
+        }
+
+        @container (max-width: 360px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 6px;
+
+            & > :nth-child(5) {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 820px) {
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px 6px;
+
+            & > :nth-child(1),
+            & > :nth-child(2),
+            & > :nth-child(3) {
+                grid-column: span 2;
+            }
+
+            & > :nth-child(4),
+            & > :nth-child(5) {
+                grid-column: span 3;
+            }
+        }
+
+        @media (max-width: 480px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 6px;
+
+            & > :nth-child(5) {
+                grid-column: span 2;
+            }
+        }
+    }
+
+    /* 4. Speedometer Card Styles */
+    .technicalGaugeCard {
+        border-radius: 10px;
+        border: none;
+        background: transparent;
+        padding: 8px 4px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+
+        &.gaugeCardLg {
+            width: 100%;
+            max-width: 320px;
+            padding: 12px 8px;
+            border-radius: 12px;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+
+            :global(html.light) &,
+            [data-theme='light'] & {
+                box-shadow: none;
+                border: none;
+                background: transparent;
+            }
+
+            .gaugeTitle {
+                font-size: 14px;
+                font-weight: 700;
+            }
+
+            .gaugeVerdict {
+                font-size: 18px;
+                font-weight: 800;
+            }
+        }
+
+        &.gaugeCardSm {
+            width: 100%;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+
+            :global(html.light) &,
+            [data-theme='light'] & {
+                border: none;
+                background: transparent;
+                box-shadow: none;
+            }
+
+            .gaugeTitle {
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .gaugeVerdict {
+                font-size: 13px;
+                font-weight: 700;
+            }
+        }
+
+        .gaugeCardHeader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            margin-bottom: 4px;
+            text-align: center;
+
+            .gaugeTitle {
+                color: #94A3B8;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    color: #64748B;
+                }
+            }
+
+            .gaugeVerdict {
+                letter-spacing: -0.2px;
+                line-height: 1.2;
+            }
+        }
+
+        .gaugeSvgWrapper {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .gaugeSvg {
+                width: 100%;
+                height: auto;
+                max-width: 220px;
+                overflow: visible;
+
+                .gaugeArcBand {
+                    transition: opacity 0.3s ease;
+                }
+            }
+        }
+
+        .gaugeCountsPill {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+            margin-top: 4px;
+            padding: 2px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            box-sizing: border-box;
+            gap: 2px 4px;
+
+            .countSegment {
+                display: inline-flex;
+                align-items: center;
+                gap: 2px;
+                font-size: 10.5px;
+                font-weight: 600;
+                white-space: nowrap;
+
+                .countLabel {
+                    font-size: 10px;
+                    opacity: 0.85;
+                }
+
+                .countNumber {
+                    font-weight: 700;
+                    font-variant-numeric: tabular-nums;
+                    margin-left: 1px;
+                }
+            }
+
+            .countDivider {
+                width: 1px;
+                height: 10px;
+                background: rgba(255, 255, 255, 0.12);
+                flex-shrink: 0;
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    background: #CBD5E1;
+                }
+            }
+        }
+
+        /* Indicators Drill-down Drawer */
+        .indicatorsDrawerSection {
+            width: 100%;
+            margin-top: 8px;
+
+            .indicatorsToggleBtn {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                background: transparent;
+                border: none;
+                outline: none;
+                color: #94A3B8;
+                font-size: 11px;
+                font-weight: 600;
+                cursor: pointer;
+                padding: 4px 0;
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: #18C98B;
+                }
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    color: #64748B;
+                    &:hover {
+                        color: #059669;
+                    }
+                }
+            }
+
+            .indicatorsListDrawer {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                margin-top: 6px;
+                padding-top: 6px;
+                border-top: 1px dashed rgba(255, 255, 255, 0.08);
+                width: 100%;
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    border-top-color: #E2E8F0;
+                }
+
+                .indicatorRow {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 4px;
+                    padding: 6px 8px;
+                    border-radius: 6px;
+                    background: rgba(255, 255, 255, 0.03);
+                    border: 1px solid rgba(255, 255, 255, 0.05);
+
+                    :global(html.light) &,
+                    [data-theme='light'] & {
+                        background: #F8FAFC;
+                        border-color: #E2E8F0;
+                    }
+
+                    .indicatorHeaderRow {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 6px;
+                        min-width: 0;
+                    }
+
+                    .indicatorName {
+                        font-size: 11px;
+                        font-weight: 600;
+                        color: #E2E8F0;
+                        min-width: 0;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                        :global(html.light) &, [data-theme='light'] & { color: #1E293B; }
+                    }
+                    .indicatorVal {
+                        font-size: 10.5px;
+                        line-height: 1.35;
+                        color: #94A3B8;
+                        font-variant-numeric: tabular-nums;
+                        word-break: break-word;
+                        overflow-wrap: anywhere;
+                        :global(html.light) &, [data-theme='light'] & { color: #64748B; }
+                    }
+
+                    .indicatorSignalBadge {
+                        font-size: 9px;
+                        font-weight: 700;
+                        padding: 1px 5px;
+                        border-radius: 4px;
+                        border: 1px solid;
+                        letter-spacing: 0.2px;
+                        flex-shrink: 0;
+                    }
+                }
+            }
+        }
+    }
+
+    /* 5. Section Heading Helper */
+    .sectionHeading {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #94A3B8;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+
+        svg { flex-shrink: 0; }
+        > span:first-of-type { white-space: nowrap; flex-shrink: 0; }
+        :global(html.light) &, [data-theme='light'] & { color: #475569; }
+
+        .headingNote {
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: none;
+            opacity: 0.8;
+        }
+    }
+
+    /* 6. Market Conditions Strip (Highlighted) */
+    .marketConditionsCard {
+        border-radius: 10px;
+        border: 1px solid rgba(24, 201, 139, 0.38);
+        background: linear-gradient(135deg, rgba(24, 201, 139, 0.11) 0%, rgba(5, 14, 11, 0.90) 60%, rgba(4, 8, 7, 0.95) 100%);
+        box-shadow: 0 4px 18px rgba(24, 201, 139, 0.1);
+        padding: 12px 14px;
+
+        .sectionHeading {
+            color: #18C98B;
+        }
+
+        :global(html.light) &,
+        [data-theme='light'] & {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, #FFFFFF 100%);
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.08);
+            .sectionHeading { color: #059669; }
+        }
+
+        .conditionChipsWrap {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            .conditionChip {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 4px 8px;
+                border-radius: 6px;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                font-size: 11px;
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    background: #F1F5F9;
+                    border-color: #E2E8F0;
+                }
+
+                .conditionName {
+                    color: #94A3B8;
+                    font-weight: 500;
+
+                    :global(html.light) &,
+                    [data-theme='light'] & {
+                        color: #64748B;
+                    }
+                }
+
+                .conditionVal {
+                    color: #F8FAFC;
+                    font-weight: 700;
+                    font-variant-numeric: tabular-nums;
+
+                    :global(html.light) &,
+                    [data-theme='light'] & {
+                        color: #0F172A;
+                    }
+                }
+
+                .conditionStateBadge {
+                    font-size: 9px;
+                    font-weight: 700;
+                    padding: 1px 5px;
+                    border-radius: 4px;
+                    border: 1px solid;
+                    text-transform: uppercase;
+                }
+            }
+        }
+    }
+
+    /* 7. Key Levels & Pivots Table */
+    .keyLevelsCard {
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(6, 10, 9, 0.55);
+        padding: 12px;
+
+        :global(html.light) &,
+        [data-theme='light'] & {
+            background: #FFFFFF;
+            border-color: #E2E8F0;
+        }
+
+        .pivotsTableResponsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+
+            .pivotsTable {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 11px;
+
+                th {
+                    text-align: left;
+                    padding: 6px 8px;
+                    color: #94A3B8;
+                    font-weight: 600;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+                    :global(html.light) &,
+                    [data-theme='light'] & {
+                        color: #64748B;
+                        border-bottom-color: #E2E8F0;
+                    }
+                }
+
+                td {
+                    padding: 6px 8px;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+                    color: #E2E8F0;
+
+                    :global(html.light) &,
+                    [data-theme='light'] & {
+                        border-bottom-color: #F1F5F9;
+                        color: #1E293B;
+                    }
+                }
+
+                .pivotKeyCell {
+                    font-weight: 700;
+                }
+
+                .pivotPriceCell {
+                    font-weight: 700;
+                    font-variant-numeric: tabular-nums;
+                }
+
+                .pivotRoleCell {
+                    font-weight: 600;
+                    text-transform: capitalize;
+                }
+
+                .pivotSigCell {
+                    color: #94A3B8;
+
+                    :global(html.light) &,
+                    [data-theme='light'] & {
+                        color: #64748B;
+                    }
+                }
+            }
+        }
+    }
+
+    /* 8. Conditional Trade Plan Card */
+    .tradePlanCard {
+        border-radius: 10px;
+        border: 1px solid rgba(24, 201, 139, 0.3);
+        background: rgba(24, 201, 139, 0.05);
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        :global(html.light) &,
+        [data-theme='light'] & {
+            background: #ECFDF5;
+            border-color: #A7F3D0;
+        }
+
+        .tradePlanHeader {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            .tradePlanTitle {
+                font-size: 13px;
+                font-weight: 700;
+                color: #FFFFFF;
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    color: #065F46;
+                }
+            }
+
+            .tradeActionBadge {
+                font-size: 12px;
+                font-weight: 800;
+                padding: 3px 10px;
+                border-radius: 6px;
+                border: 1px solid;
+                letter-spacing: 0.5px;
+            }
+        }
+
+        .tradeMetricsGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 8px;
+
+            .tradeMetricItem {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                padding: 6px 8px;
+                border-radius: 6px;
+                background: rgba(0, 0, 0, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    background: #FFFFFF;
+                    border-color: #E2E8F0;
+                }
+
+                .metricLabel {
+                    font-size: 10px;
+                    color: #94A3B8;
+                    font-weight: 600;
+
+                    :global(html.light) &,
+                    [data-theme='light'] & {
+                        color: #64748B;
+                    }
+                }
+
+                .metricValue {
+                    font-size: 13px;
+                    font-weight: 700;
+                    font-variant-numeric: tabular-nums;
+                }
+            }
+        }
+
+        .invalidationRow,
+        .rationaleRow {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            font-size: 11px;
+            line-height: 1.4;
+
+            .invalidationLabel,
+            .rationaleLabel {
+                color: #94A3B8;
+                font-weight: 600;
+                flex-shrink: 0;
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    color: #64748B;
+                }
+            }
+
+            .invalidationVal {
+                color: #F87171;
+                font-weight: 600;
+            }
+
+            .rationaleVal {
+                color: #CBD5E1;
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    color: #334155;
+                }
+            }
+        }
+    }
+
+    /* 9. Skeleton Loading Placeholder */
+    .technicalSkeletonHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .skeletonPill {
+            height: 24px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+            background-size: 200% 100%;
+            animation: technicalShimmer 1.5s infinite;
+        }
+    }
+
+    .technicalSkeletonSummary {
+        display: flex;
+        justify-content: center;
+        padding: 10px 0;
+
+        .skeletonGaugeLarge {
+            width: 240px;
+            height: 130px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+            background-size: 200% 100%;
+            animation: technicalShimmer 1.5s infinite;
+        }
+    }
+
+    .technicalSkeletonGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 8px;
+
+        .skeletonGaugeSmall {
+            width: 100%;
+            height: 90px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+            background-size: 200% 100%;
+            animation: technicalShimmer 1.5s infinite;
+        }
+    }
+}
+
+@keyframes technicalShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}

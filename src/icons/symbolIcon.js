@@ -47,6 +47,16 @@ function renderBadgeContent(code, cx, cy, r) {
     );
   }
 
+  // 0.1 All Instruments / Global Macro
+  if (c === 'ALL') {
+    return (
+      <g key={idPrefix}>
+        <circle cx={cx} cy={cy} r={r} fill="#18C98B" stroke="#10B981" strokeWidth="1" />
+        <text x={cx} y={cy + 3.5} fontSize="9" fontWeight="800" fill="#040605" textAnchor="middle" fontFamily="sans-serif">ALL</text>
+      </g>
+    );
+  }
+
   // 1. Euro / EUR (European Union Flag)
   if (c === 'EUR') {
     return (

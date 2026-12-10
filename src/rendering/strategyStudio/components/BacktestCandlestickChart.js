@@ -346,7 +346,7 @@ export default function BacktestCandlestickChart({
         return buildTradeCandleMap(renderedCandles, parsedTrips, effectiveIntervalMs);
     }, [renderedCandles, parsedTrips, effectiveIntervalMs]);
 
-    // Build Annotations with strict safety cap (max 60 markers to guarantee 60fps & prevent browser freezing)
+    // Build Annotations for all trade entries/exits on rendered candles
     const annotations = useMemo(() => {
         return buildAnnotations({
             visibleCandles: renderedCandles,

@@ -1,0 +1,112 @@
+// Think Button in Composer & Collapsible Thinking Drawer
+.thinkToggleBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 9999px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(15, 23, 42, 0.45);
+    color: #CBD5E1;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+        border-color: rgba(24, 201, 139, 0.5);
+        color: #FFFFFF;
+    }
+
+    &:disabled {
+        opacity: 0.7;
+        cursor: default;
+    }
+}
+
+.thinkToggleActive {
+    background: rgba(24, 201, 139, 0.16);
+    border-color: rgba(24, 201, 139, 0.65);
+    color: #18C98B;
+    font-weight: 600;
+}
+
+.thinkToggleLocked {
+    background: rgba(24, 201, 139, 0.14);
+    border-color: rgba(24, 201, 139, 0.45);
+    color: #18C98B;
+    font-weight: 600;
+}
+
+.thinkingDrawerContainer {
+    margin: 6px 0 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(15, 23, 42, 0.35);
+    overflow: hidden;
+}
+
+.thinkingDrawerHeader {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #94A3B8;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+
+    &:hover:not(:disabled) {
+        color: #E2E8F0;
+    }
+}
+
+.thinkingDrawerLive {
+    color: #18C98B;
+}
+
+.thinkingDrawerTitleRow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.thinkingIconDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #64748B;
+}
+
+@keyframes thinkingPulseAnim {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.thinkingIconPulse {
+    background: #18C98B;
+    animation: thinkingPulseAnim 1.2s ease-in-out infinite;
+}
+
+.thinkingDrawerBody {
+    padding: 8px 12px 10px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.18);
+    color: #94A3B8;
+    font-size: 12px;
+    line-height: 1.5;
+    max-height: 260px;
+    overflow-y: auto;
+
+    p {
+        margin: 0 0 6px;
+        &:last-child { margin-bottom: 0; }
+    }
+}
+

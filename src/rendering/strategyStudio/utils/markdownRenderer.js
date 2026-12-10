@@ -20,14 +20,20 @@ export function renderInlineTokens(str) {
     if (!str) return null;
     let cleanStr = stripEmojis(String(str));
 
-    // Remove any leading/trailing unclosed asterisks
-    cleanStr = cleanStr.replace(/^\*+\s*/, '').replace(/\s*\*+$/, '');
-
-    // If string has an uneven count of '**', strip orphaned '**' at boundaries
+    // Strip orphaned '**' at the boundaries ONLY when the markers are unbalanced.
+    // (Unconditionally stripping a leading '**' broke "**XAUUSD** par **15min** ..." into inverted bold:
+    // every following pair shifted, so plain words turned bold and their spaces were trimmed away.)
     const countDoubleStars = (cleanStr.match(/\*\*/g) || []).length;
     if (countDoubleStars % 2 !== 0) {
-        cleanStr = cleanStr.replace(/\*\*+$/, '').replace(/^\*\*+/, '');
+        // A real bold span never starts with a space, so a leading "** " (or "**" alone) is the orphan.
+        if (/^\*\*/.test(cleanStr) && (/^\*\*(?:\s|$)/.test(cleanStr) || !/^\*\*[^*]+\*\*/.test(cleanStr))) {
+            cleanStr = cleanStr.replace(/^\*\*\s*/, '');
+        } else {
+            cleanStr = cleanStr.replace(/\s*\*\*$/, '');
+        }
     }
+    // Single stray '*' left at either end (never part of a pair)
+    cleanStr = cleanStr.replace(/^\*(?!\*)\s*/, '').replace(/(?<!\*)\s*\*$/, '');
 
     const parts = [];
     const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g;

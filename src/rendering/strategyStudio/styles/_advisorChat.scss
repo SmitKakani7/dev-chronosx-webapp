@@ -283,8 +283,8 @@
         color: var(--palette-slate-200);
         flex: 1;
         line-height: 1.6;
-        text-align: justify;
-        text-justify: inter-word;
+        text-align: left;
+        text-justify: auto;
 
         strong {
             font-family: "Euclid-Bold", "Euclid Circular A", sans-serif;
@@ -324,8 +324,8 @@
     line-height: 1.6;
     font-size: 14.5px;
     color: var(--palette-slate-200);
-    text-align: justify;
-    text-justify: inter-word;
+    text-align: left;
+    text-justify: auto;
 
     strong {
         font-family: "Euclid-Bold", "Euclid Circular A", sans-serif;

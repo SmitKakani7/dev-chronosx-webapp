@@ -91,342 +91,6 @@
             touch-action: pan-y;
             overscroll-behavior: contain;
 
-            .chatHeader {
-                display: flex;
-                align-items: center;
-                justify-content: flex-end;
-                gap: 10px;
-                padding: 0 16px;
-                height: 46px;
-                min-height: 46px;
-                max-height: 46px;
-                box-sizing: border-box;
-                border-bottom: none;
-                flex-shrink: 0;
-                background: transparent;
-
-                @include respond-to('md') {
-                    padding: 0 12px;
-                }
-
-                .avatar {
-                    width: 36px;
-                    height: 36px;
-                    border-radius: 8px;
-                    background: rgba(var(--palette-emerald-rgb), 0.12);
-                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    flex-shrink: 0;
-                    overflow: hidden;
-
-                    img {
-                        width: 24px;
-                        height: 24px;
-                        object-fit: contain;
-                        filter: drop-shadow(0 0 6px rgba(var(--palette-emerald-rgb), 0.3));
-                    }
-
-                    svg {
-                        width: 18px;
-                        height: 18px;
-                        color: var(--brand-primary);
-                    }
-                }
-
-                .headerInfo {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 2px;
-                    flex: 1;
-                    min-width: 0;
-
-                    h3 {
-                        color: var(--text-on-dark);
-                        font-size: 14px;
-                        font-weight: 600;
-                        margin: 0;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                    }
-
-                    span {
-                        color: var(--palette-slate-400);
-                        font-size: 11px;
-                        font-weight: 500;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                    }
-                }
-
-                .headerAction {
-                    margin-left: auto;
-                    flex-shrink: 0;
-                    display: flex;
-                    align-items: center;
-                    gap: 8px;
-
-                    .createNewBtn {
-                        height: 32px;
-                        min-height: 32px;
-                        max-height: 32px;
-                        box-sizing: border-box;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                        gap: 6px;
-                        background: var(--brand-primary);
-                        color: var(--palette-black);
-                        border: none;
-                        border-radius: 8px;
-                        width: auto;
-                        min-width: 32px;
-                        padding: 0 12px;
-                        font-size: 12px;
-                        font-weight: 700;
-                        cursor: pointer;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-                        box-shadow: 0 2px 10px rgba(var(--palette-emerald-rgb), 0.35);
-
-                        span {
-                            max-width: none;
-                            opacity: 1;
-                            overflow: visible;
-                            white-space: nowrap;
-                            display: inline-block;
-                            pointer-events: auto;
-                        }
-
-                        &:hover {
-                            background: #1cdf9a;
-                            transform: translateY(-1px);
-                            box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.5);
-                        }
-
-                        svg {
-                            flex-shrink: 0;
-                            stroke: var(--palette-black);
-                        }
-                    }
-
-                    .chartHeaderBtn {
-                        height: 32px;
-                        min-height: 32px;
-                        max-height: 32px;
-                        box-sizing: border-box;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                        background: transparent;
-                        border: none;
-                        border-radius: 9999px;
-                        padding: 0;
-                        cursor: pointer;
-                        box-shadow: none;
-                        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-
-                        .chartPillSwitch {
-                            display: inline-flex;
-                            align-items: center;
-                            width: 84px;
-                            height: 32px;
-                            border-radius: 9999px;
-                            box-sizing: border-box;
-                            position: relative;
-                            cursor: pointer;
-                            border: none;
-                            box-shadow: none;
-                            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-                            user-select: none;
-
-                            .chartPillLabel {
-                                position: absolute;
-                                top: 50%;
-                                transform: translateY(-50%);
-                                font-size: 12px;
-                                font-weight: 600;
-                                line-height: 1;
-                                letter-spacing: -0.1px;
-                                text-shadow: none;
-                                transition: left 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
-                                pointer-events: none;
-                            }
-
-                            .chartPillThumb {
-                                position: absolute;
-                                top: 3px;
-                                width: 26px;
-                                height: 26px;
-                                border-radius: 50%;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                box-sizing: border-box;
-                                border: none;
-                                transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, box-shadow 0.25s ease;
-
-                                .thumbChartIcon {
-                                    display: block;
-                                    width: 14px;
-                                    height: 14px;
-                                    stroke-width: 2.2;
-                                    stroke: currentColor;
-                                    transition: color 0.25s ease;
-                                }
-                            }
-
-                            &.chartPillSwitchOn {
-                                background: rgba(var(--palette-emerald-rgb), 0.12);
-
-                                .chartPillLabel {
-                                    left: 12px;
-                                    color: var(--brand-primary);
-                                }
-
-                                .chartPillThumb {
-                                    transform: translateX(55px);
-                                    background: var(--brand-primary);
-                                    box-shadow: 0 1px 4px rgba(var(--palette-emerald-rgb), 0.4);
-
-                                    .thumbChartIcon {
-                                        color: #04261B;
-                                        stroke: #04261B;
-                                    }
-                                }
-                            }
-
-                            &.chartPillSwitchOff {
-                                background: rgba(var(--palette-white-rgb), 0.08);
-
-                                .chartPillLabel {
-                                    left: 36px;
-                                    color: var(--text-on-dark);
-                                }
-
-                                .chartPillThumb {
-                                    transform: translateX(3px);
-                                    background: rgba(var(--palette-white-rgb), 0.18);
-                                    box-shadow: 0 1px 4px rgba(var(--palette-black-rgb), 0.4);
-
-                                    .thumbChartIcon {
-                                        color: var(--text-on-dark);
-                                        stroke: var(--text-on-dark);
-                                    }
-                                }
-                            }
-                        }
-
-                        &:hover {
-                            opacity: 0.92;
-                        }
-                    }
-
-                    .historyHeaderBtn {
-                        height: 32px;
-                        min-height: 32px;
-                        max-height: 32px;
-                        box-sizing: border-box;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                        gap: 6px;
-                        background: rgba(var(--palette-emerald-rgb), 0.12);
-                        color: var(--brand-primary);
-                        border: none;
-                        border-radius: 8px;
-                        width: auto;
-                        min-width: 32px;
-                        padding: 0 12px;
-                        font-size: 12px;
-                        font-weight: 600;
-                        cursor: pointer;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-
-                        span {
-                            max-width: none;
-                            opacity: 1;
-                            overflow: visible;
-                            white-space: nowrap;
-                            display: inline-block;
-                            pointer-events: auto;
-                        }
-
-                        &:hover {
-                            background: rgba(var(--palette-emerald-rgb), 0.22);
-                            color: var(--palette-emerald-mint);
-                            border: none;
-                            transform: translateY(-1px);
-                            box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.2);
-                        }
-
-                        svg {
-                            flex-shrink: 0;
-                            color: var(--brand-primary);
-                            stroke: currentColor;
-                        }
-                    }
-
-                    button {
-                        height: 30px;
-                        min-height: 30px;
-                        max-height: 30px;
-                        box-sizing: border-box;
-                    }
-                }
-
-                &.compactHeader {
-                    padding: 0 10px;
-                    gap: 8px;
-
-                    @include respond-to('sm') {
-                        height: auto;
-                        min-height: 46px;
-                        max-height: none;
-                        padding: 6px 10px;
-                    }
-
-                    .headerAction {
-                        gap: 6px;
-                        flex-wrap: wrap;
-                        justify-content: flex-end;
-
-                        .createNewBtn,
-                        button:not(.chartHeaderBtn) {
-                            width: 32px;
-                            min-width: 32px;
-                            max-width: 32px;
-                            height: 32px;
-                            min-height: 32px;
-                            max-height: 32px;
-                            padding: 0;
-                            border-radius: 8px;
-                            box-sizing: border-box;
-                            display: inline-flex;
-                            align-items: center;
-                            justify-content: center;
-
-                            span {
-                                display: none;
-                            }
-                        }
-
-                        .chartHeaderBtn {
-                            width: auto;
-                            min-width: auto;
-                            max-width: none;
-                            flex-shrink: 0;
-                        }
-                    }
-                }
-            }
-
             .chatBody {
                 flex: 1 1 0%;
                 min-height: 0;
@@ -444,7 +108,7 @@
                 margin-right: auto;
                 box-sizing: border-box;
                 scrollbar-width: thin;
-                scrollbar-color: rgba(var(--palette-emerald-rgb), 0.45) transparent;
+                scrollbar-color: rgba(24, 201, 139, 0.45) transparent;
 
                 &::-webkit-scrollbar {
                     display: block;
@@ -456,11 +120,11 @@
                 }
 
                 &::-webkit-scrollbar-thumb {
-                    background: rgba(var(--palette-emerald-rgb), 0.35);
+                    background: rgba(24, 201, 139, 0.35);
                     border-radius: 9999px;
 
                     &:hover {
-                        background: rgba(var(--palette-emerald-rgb), 0.7);
+                        background: rgba(24, 201, 139, 0.7);
                     }
                 }
 
@@ -535,8 +199,8 @@
                         padding: 5px 14px;
                         border-radius: 9999px;
                         background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
-                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
-                        box-shadow: 0 2px 8px rgba(var(--palette-emerald-rgb), 0.1);
+                        border: 1px solid rgba(24, 201, 139, 0.35);
+                        box-shadow: 0 2px 8px rgba(24, 201, 139, 0.1);
                         color: #946F21;
                         font-size: 12px;
                         font-weight: 600;
@@ -544,7 +208,7 @@
                         letter-spacing: 0.2px;
 
                         span {
-                            color: var(--brand-primary);
+                            color: #18C98B;
                             background: none;
                             -webkit-text-fill-color: initial;
                         }
@@ -553,7 +217,7 @@
                     .welcomeTitle {
                         font-size: 26px;
                         font-weight: 800;
-                        color: var(--text-on-dark);
+                        color: #ffffff;
                         margin: 0 0 8px;
                         letter-spacing: -0.3px;
                         line-height: 1.25;
@@ -565,7 +229,7 @@
                         }
 
                         .titleGradient {
-                            color: var(--brand-primary);
+                            color: #18C98B;
                             background: none;
                             -webkit-text-fill-color: initial;
                             filter: none;
@@ -574,7 +238,7 @@
 
                     .welcomeSubtitle {
                         font-size: 13px;
-                        color: rgba(var(--palette-white-rgb), 0.65);
+                        color: rgba(255, 255, 255, 0.65);
                         margin: 0 0 20px;
                         line-height: 1.4;
 
@@ -623,13 +287,13 @@
                             gap: 14px;
                             width: 100%;
                             background: linear-gradient(145deg, rgba(16, 18, 24, 0.92) 0%, rgba(8, 9, 12, 0.98) 100%);
-                            border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+                            border: 1px solid rgba(24, 201, 139, 0.28);
                             border-radius: 6px;
                             padding: 12px 16px;
                             cursor: pointer;
                             text-align: left;
                             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-                            box-shadow: 0 6px 20px rgba(var(--palette-black-rgb), 0.45), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.05);
+                            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.05);
                             position: relative;
                             overflow: hidden;
 
@@ -641,10 +305,10 @@
                                 padding: clamp(12px, 1.4vw, 18px) clamp(12px, 1.5vw, 18px);
                                 border-radius: 16px;
                                 background: rgba(18, 22, 28, 0.30);
-                                border: 1px solid rgba(var(--palette-white-rgb), 0.07);
+                                border: 1px solid rgba(255, 255, 255, 0.07);
                                 backdrop-filter: blur(16px);
                                 -webkit-backdrop-filter: blur(16px);
-                                box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.25);
+                                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
                                 min-height: clamp(110px, 12vw, 138px);
                                 text-align: left;
                                 opacity: 1;
@@ -663,7 +327,7 @@
                                 left: -100%;
                                 width: 50%;
                                 height: 100%;
-                                background: linear-gradient(90deg, transparent, rgba(var(--palette-emerald-rgb), 0.1), transparent);
+                                background: linear-gradient(90deg, transparent, rgba(24, 201, 139, 0.1), transparent);
                                 transform: skewX(-25deg);
                                 transition: left 0.75s ease;
                                 pointer-events: none;
@@ -679,7 +343,7 @@
                                 flex-shrink: 0;
                                 background: transparent;
                                 border: none;
-                                color: var(--brand-primary);
+                                color: #18C98B;
                                 transition: all 0.25s ease;
 
                                 @include respond-to('tab') {
@@ -688,7 +352,7 @@
                                 }
 
                                 svg {
-                                    color: var(--brand-primary);
+                                    color: #18C98B;
                                     transition: all 0.25s ease;
 
                                     @include respond-to('tab') {
@@ -712,7 +376,7 @@
                                 .cardMainTitle {
                                     font-size: 14px;
                                     font-weight: 700;
-                                    color: var(--text-on-dark);
+                                    color: #ffffff;
                                     line-height: 1.25;
                                     letter-spacing: 0.15px;
                                     transition: all 0.2s ease;
@@ -725,7 +389,7 @@
 
                                 .cardSubTitle {
                                     font-size: 11px;
-                                    color: rgba(var(--palette-white-rgb), 0.65);
+                                    color: rgba(255, 255, 255, 0.65);
                                     line-height: 1.35;
                                     transition: color 0.2s ease;
 
@@ -743,9 +407,9 @@
                                 display: flex;
                                 align-items: center;
                                 justify-content: center;
-                                background: rgba(var(--palette-emerald-rgb), 0.06);
-                                border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
-                                color: rgba(var(--palette-emerald-rgb), 0.7);
+                                background: rgba(24, 201, 139, 0.06);
+                                border: 1px solid rgba(24, 201, 139, 0.2);
+                                color: rgba(24, 201, 139, 0.7);
                                 flex-shrink: 0;
                                 transition: all 0.2s ease;
 

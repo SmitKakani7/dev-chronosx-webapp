@@ -14,13 +14,11 @@ import AssistantModals from './components/AssistantModals';
 import { useAiAssistantStore } from '@/context/toolState';
 import { extractChatId, isMarketOverviewOrNoPair } from '@/context/toolState/useAiAssistantStore';
 import { getHistoryItemTime } from '@/utils/chatParser';
+import { useChartAttachmentPrep } from './hooks/useChartAttachmentPrep';
 
 const Logo = '/assets/logo/smallLogo.png';
 
 export { PAIR_GROUPS, ALL_PAIRS, SYMBOL_DATABASE, normalizeSymbol };
-
-const MAX_IMAGE_SIZE_MB = 10;
-const MAX_IMAGE_SIZE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024;
 
 const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } = {}) => {
     const { t } = useLanguage();
@@ -67,13 +65,26 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         clearAnalysisModes,
         selectedTerm,
         setSelectedTerm,
+        chatMode,
+        setChatMode,
+        deepResearchEngine,
+        setDeepResearchEngine,
+        analysisOptions,
         chatWidthPercent,
         setChatWidthPercent,
         handleCreateNew,
         handleSelectChat,
         handleSendChatMessage: rawHandleSendChatMessage,
+        handleSwitchPairAndResume,
         handleRetryMessage,
-        handleConfirmDelete
+        handleConfirmDelete,
+        highlightPairSelector,
+        setHighlightPairSelector,
+        hasUserPickedTimeframe,
+        thinkMode,
+        setThinkMode,
+        toggleResearchActivityExpanded,
+        hideResearchActivity,
     } = useAiAssistantStore();
 
     const handleSendChatMessage = (...args) => {
@@ -82,6 +93,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
     };
 
     const [showChart, setShowChart] = useState(true);
+    const [chartTimeframe, setChartTimeframe] = useState('15m');
     const [isDragging, setIsDragging] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
 
@@ -135,49 +147,13 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
     const chartPaneRef = useRef(null);
     const textareaRef = useRef(null);
 
-    // Helper: Fast client-side image compression to prevent large base64 timeouts
-    const compressImageDataUrl = (dataUrl, maxWidth = 1280, maxHeight = 1280, quality = 0.85) => {
-        return new Promise((resolve) => {
-            if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
-                return resolve(dataUrl);
-            }
-            const img = new Image();
-            img.onload = () => {
-                let width = img.width;
-                let height = img.height;
-                if (width > maxWidth || height > maxHeight) {
-                    if (width / height > maxWidth / maxHeight) {
-                        height = Math.round((height * maxWidth) / width);
-                        width = maxWidth;
-                    } else {
-                        width = Math.round((width * maxHeight) / height);
-                        height = maxHeight;
-                    }
-                }
-                const canvas = document.createElement('canvas');
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, width, height);
-                resolve(canvas.toDataURL('image/jpeg', quality));
-            };
-            img.onerror = () => resolve(dataUrl);
-            img.src = dataUrl;
-        });
-    };
-
-    const validateImageFile = (file) => {
-        if (!file) return false;
-        if (!file.type || !file.type.startsWith('image/')) {
-            toast(t('aiAssistant.index.imageFilesOnly', 'Strictly image files allowed (PNG, JPG, WebP)'));
-            return false;
-        }
-        if (file.size > MAX_IMAGE_SIZE_BYTES) {
-            toast(t('aiAssistant.index.imageTooLarge', 'Image size must be less than {{size}}MB', { size: MAX_IMAGE_SIZE_MB }));
-            return false;
-        }
-        return true;
-    };
+    const {
+        clearAttachmentDraft,
+        prepareDataUrlAttachment,
+        handleFileSelect,
+        handlePaste,
+        handleDrop,
+    } = useChartAttachmentPrep({ pendingRequest, setAttachmentDraft, t });
 
     // Quick Action Chip & Mode Tab Handlers
     const handleGenerateFromImageClick = useCallback(async () => {
@@ -186,22 +162,15 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
             setShowChart(true);
             await new Promise((resolve) => setTimeout(resolve, 350));
         }
-        let draft = null;
         if (chartPaneRef.current) {
             const dataUrl = await chartPaneRef.current.getScreenshotDataUrl();
             if (dataUrl) {
-                const optimizedUrl = await compressImageDataUrl(dataUrl);
-                draft = {
-                    name: `${normalizeSymbol(selectedPair)}_chart.jpg`,
-                    url: optimizedUrl,
-                    type: 'image/jpeg'
-                };
-                setAttachmentDraft(draft);
+                await prepareDataUrlAttachment(dataUrl, `${normalizeSymbol(selectedPair)}_chart.png`, 'image/png');
             }
         }
         setActiveAnalysisMode('image');
         setTimeout(() => textareaRef.current?.focus(), 60);
-    }, [pendingRequest, selectedPair, setAttachmentDraft, setActiveAnalysisMode, showChart]);
+    }, [pendingRequest, selectedPair, prepareDataUrlAttachment, setActiveAnalysisMode, showChart]);
 
     const handleDeepAnalysisClick = useCallback(() => {
         if (pendingRequest) return;
@@ -227,82 +196,6 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         setChatInput(q);
         setTimeout(() => textareaRef.current?.focus(), 60);
     }, [setChatInput]);
-
-    const handleFileSelect = (e) => {
-        if (pendingRequest) return;
-        const file = e.target.files?.[0];
-        if (!file) return;
-
-        if (!validateImageFile(file)) {
-            e.target.value = '';
-            return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = async (event) => {
-            const rawUrl = event.target.result;
-            const optimizedUrl = await compressImageDataUrl(rawUrl);
-            setAttachmentDraft({
-                url: optimizedUrl,
-                name: file.name || t('aiAssistant.index.imageAttachment', 'Image Attachment'),
-                type: file.type || 'image/jpeg'
-            });
-            setSelectedPair('Market Overview');
-        };
-        reader.readAsDataURL(file);
-        setSelectedPair('Market Overview');
-        e.target.value = '';
-    };
-
-    const handlePaste = (e) => {
-        if (pendingRequest) return;
-        const items = e.clipboardData?.items;
-        if (!items) return;
-        for (let i = 0; i < items.length; i++) {
-            if (items[i].type && items[i].type.startsWith('image/')) {
-                const file = items[i].getAsFile();
-                if (file) {
-                    if (!validateImageFile(file)) return;
-                    const reader = new FileReader();
-                    reader.onload = async (event) => {
-                        const rawUrl = event.target.result;
-                        const optimizedUrl = await compressImageDataUrl(rawUrl);
-                        setAttachmentDraft({
-                            url: optimizedUrl,
-                            name: file.name || 'Pasted Screenshot.jpg',
-                            type: file.type || 'image/jpeg'
-                        });
-                        setSelectedPair('Market Overview');
-                    };
-                    reader.readAsDataURL(file);
-                    setSelectedPair('Market Overview');
-                    break;
-                }
-            }
-        }
-    };
-
-    const handleDrop = (e) => {
-        e.preventDefault();
-        if (pendingRequest) return;
-        const file = e.dataTransfer?.files?.[0];
-        if (file) {
-            if (!validateImageFile(file)) return;
-            const reader = new FileReader();
-            reader.onload = async (event) => {
-                const rawUrl = event.target.result;
-                const optimizedUrl = await compressImageDataUrl(rawUrl);
-                setAttachmentDraft({
-                    url: optimizedUrl,
-                    name: file.name || t('aiAssistant.index.imageAttachment', 'Image Attachment'),
-                    type: file.type || 'image/jpeg'
-                });
-                setSelectedPair('Market Overview');
-            };
-            reader.readAsDataURL(file);
-            setSelectedPair('Market Overview');
-        }
-    };
 
     const handleMouseDown = (e) => {
         e.preventDefault();
@@ -525,23 +418,39 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         setHistoryModalOpen(true);
     }, [userId, fetchChatHistory, setHistoryModalOpen]);
 
-    const handleOptionClick = useCallback((optionLabel, isDeep = false, analysisType = undefined) => {
+    const handleOptionClick = useCallback((optionLabel, isDeep = false, analysisType = undefined, extra = {}) => {
         if (pendingRequest) return;
         setChatInput(optionLabel);
+        if (extra?.domain) {
+            // Report CTA (e.g. Technical / Fundamental after a Combined report): new Deep Research turn in the
+            // same conversation, routed by domain, on the report's instrument, with no inherited timeframe.
+            setTimeout(() => handleSendChatMessage(optionLabel, undefined, 'deep', {
+                isDeepAnalysis: true,
+                deepResearchType: extra.domain,
+                pair: extra.instrument || undefined,
+                omitTimeframe: true,
+            }), 50);
+            return;
+        }
+        const explicitTf = extra?.is_mtf
+            ? undefined
+            : (extra?.timeframe || (hasUserPickedTimeframe ? selectedTimeframe : undefined));
         setTimeout(() => handleSendChatMessage(optionLabel, undefined, undefined, {
-            timeframe: selectedTimeframe,
+            timeframe: explicitTf,
             isDeepAnalysis: isDeep,
-            analysisType: analysisType || (isDeep ? 'deep' : undefined)
+            analysisType: analysisType || (isDeep ? 'deep' : undefined),
+            clarificationAction: extra?.action || undefined,
+            isMtf: extra?.is_mtf || undefined,
         }), 50);
-    }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe]);
+    }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe, hasUserPickedTimeframe]);
 
     const handleFollowUpClick = useCallback((question) => {
         if (pendingRequest) return;
         setChatInput(question);
         setTimeout(() => handleSendChatMessage(question, undefined, undefined, {
-            timeframe: selectedTimeframe
+            timeframe: hasUserPickedTimeframe ? selectedTimeframe : undefined
         }), 50);
-    }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe]);
+    }, [pendingRequest, setChatInput, handleSendChatMessage, selectedTimeframe, hasUserPickedTimeframe]);
 
     const openDeleteConfirm = (e, type, index, item) => {
         e.stopPropagation();
@@ -578,7 +487,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
             selectedTimeframe={selectedTimeframe}
             setSelectedTimeframe={setSelectedTimeframe}
             attachmentDraft={attachmentDraft}
-            setAttachmentDraft={setAttachmentDraft}
+            setAttachmentDraft={(val) => (val === null ? clearAttachmentDraft() : setAttachmentDraft(val))}
             setPreviewAttachment={setPreviewAttachment}
             fileInputRef={fileInputRef}
             handleFileSelect={handleFileSelect}
@@ -591,6 +500,16 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
             handleGenerateFromImageClick={handleGenerateFromImageClick}
             handleDeepAnalysisClick={handleDeepAnalysisClick}
             handleMacroNewsClick={handleMacroNewsClick}
+            chatMode={chatMode}
+            setChatMode={setChatMode}
+            deepResearchEngine={deepResearchEngine}
+            setDeepResearchEngine={setDeepResearchEngine}
+            analysisOptions={analysisOptions}
+            hasUserPickedTimeframe={hasUserPickedTimeframe}
+            highlightPairSelector={highlightPairSelector}
+            setHighlightPairSelector={setHighlightPairSelector}
+            thinkMode={thinkMode}
+            setThinkMode={setThinkMode}
             isDark={isDark}
             t={t}
         />
@@ -611,7 +530,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                 {/* Center / Left Panel: Chatbot conversation view */}
                 <div className={styles.chatSingleBody} data-lenis-prevent="true">
                     <div className={styles.chatCard} data-lenis-prevent="true">
-                        <div className={`${styles.chatHeader} ${chatWidthPercent <= 42 && showChart ? styles.compactHeader : ''}`}>
+                        <div className={`${styles.chatHeader} ${(chatWidthPercent <= 48 && showChart) || isMobile ? styles.compactHeader : ''}`}>
                             <div className={styles.headerAction}>
                                 <button
                                     type="button"
@@ -629,6 +548,13 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                                                 <line x1="6" y1="20" x2="6" y2="14" />
                                             </svg>
                                         </span>
+                                    </span>
+                                    <span className={styles.chartCompactIcon}>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                            <line x1="18" y1="20" x2="18" y2="10" />
+                                            <line x1="12" y1="20" x2="12" y2="4" />
+                                            <line x1="6" y1="20" x2="6" y2="14" />
+                                        </svg>
                                     </span>
                                 </button>
                                 {chatMessages && chatMessages.length > 0 && (
@@ -661,6 +587,7 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             pendingRequest={pendingRequest}
                             queuedCount={queuedCount}
                             selectedPair={selectedPair}
+                            selectedTimeframe={selectedTimeframe}
                             chatEndRef={chatEndRef}
                             t={t}
                             handleDeepAnalysisClick={handleDeepAnalysisClick}
@@ -672,7 +599,10 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             setPreviewAttachment={setPreviewAttachment}
                             handleOptionClick={handleOptionClick}
                             handleFollowUpClick={handleFollowUpClick}
+                            handleSwitchPairAndResume={handleSwitchPairAndResume}
                             handleRetryMessage={handleRetryMessage}
+                            onToggleResearchActivity={toggleResearchActivityExpanded}
+                            onHideResearchActivity={hideResearchActivity}
                             showChart={showChart}
                             inputBar={chatInputBarElement}
                         />
@@ -703,8 +633,8 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                         <TradingViewChartPane
                             ref={chartPaneRef}
                             symbol={selectedPair}
-                            timeframe={selectedTimeframe}
-                            onTimeframeChange={setSelectedTimeframe}
+                            timeframe={chartTimeframe}
+                            onTimeframeChange={setChartTimeframe}
                             onSymbolChange={(newSymbol) => {
                                 if (!newSymbol || isMarketOverviewOrNoPair(newSymbol)) {
                                     setSelectedPair('XAU/USD');
@@ -717,13 +647,9 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
                             onAttachScreenshot={(attachment) => {
                                 if (!attachment) return;
                                 if (typeof attachment === 'string') {
-                                    setAttachmentDraft({
-                                        name: `${normalizeSymbol(selectedPair)}_chart.png`,
-                                        url: attachment,
-                                        type: 'image/png'
-                                    });
+                                    prepareDataUrlAttachment(attachment, `${normalizeSymbol(selectedPair)}_chart.png`, 'image/png');
                                 } else {
-                                    setAttachmentDraft(attachment);
+                                    setAttachmentDraft({ status: 'ready', ...attachment });
                                 }
                             }}
                         />

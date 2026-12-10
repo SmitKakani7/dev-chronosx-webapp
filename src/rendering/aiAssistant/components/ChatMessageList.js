@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -8,7 +8,9 @@ import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
 import { parseChatMessage, stripEmojis, formatHistoryTimestamp } from '@/utils/chatParser';
 import WelcomeActionView from './WelcomeActionView';
 import ClarificationOptionButtons from './ClarificationOptionButtons';
+import ClarificationChipsView, { resolveCtaButtons } from './ClarificationChipsView';
 import DynamicActionsView from './DynamicActionsView';
+import ThinkingDrawer from './ThinkingDrawer';
 import TradeSignalSetupCard from '@/rendering/tradeSnap/components/TradeSignalSetupCard';
 import RenderMarkdownWithWidgets from './MarkdownWidgetRenderer';
 import VisionAnalysisAccordions from './VisionAnalysisAccordions';
@@ -27,11 +29,17 @@ import { WarningIcon, ChatIcon, AnalyticsIcon, DownloadIcon } from '@/icons/visi
 import { formatTechnicalProse, isTechnicalJsonPayload } from '@/utils/formatTechnicalProse';
 import { exportAssistantMessageToPdf } from '../utils/exportAssistantPdf';
 import { InteractiveErrorBubble, InteractiveErrorModal, categorizeChatError } from '@/components/interactiveError';
+import { getLastErrorIndex, isChatErrorMessage } from '../utils/chatErrorMessages';
 import { useLanguage } from '@/context/LanguageContext';
 import { translateResponseText } from '@/lib/translateService';
 import { ensureWidgetsRetained } from '@/utils/translateHelpers';
 import Loader from '@/components/loader';
 import { isMarketOverviewOrNoPair } from '@/context/toolState/aiAssistantStoreHelpers';
+import ResponseMetadataBadges from './ResponseMetadataBadges';
+import TechnicalAnalysisPanel from './TechnicalAnalysisPanel';
+import ResearchActivityPanel from './ResearchActivityPanel';
+import { AssistantAnswerMarkdown } from './CollapsibleAnalysisSection';
+import { normalizeResearchProgress } from '../utils/researchActivityHelpers';
 import styles from '../aiAssistant.module.scss';
 
 const ChatMessageList = React.memo(function ChatMessageList({
@@ -41,6 +49,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
     pendingRequest,
     queuedCount = 0,
     selectedPair,
+    selectedTimeframe = '15m',
     chatEndRef,
     handleDeepAnalysisClick,
     handleGenerateFromImageClick,
@@ -52,7 +61,10 @@ const ChatMessageList = React.memo(function ChatMessageList({
     handleDownloadFullReport,
     handleOptionClick,
     handleFollowUpClick,
+    handleSwitchPairAndResume,
     handleRetryMessage,
+    onToggleResearchActivity,
+    onHideResearchActivity,
     showChart = true,
     inputBar = null
 }) {
@@ -142,7 +154,10 @@ const ChatMessageList = React.memo(function ChatMessageList({
                     activeAnalysisModes={activeAnalysisModes}
                 />
             ) : (
-                chatMessages.map((msg, index) => {
+                chatMessages.map((msg, index, all) => {
+                    // Show only ONE error card: hide every error bubble except the latest one
+                    if (isChatErrorMessage(msg) && index !== getLastErrorIndex(all)) return null;
+                    const isLatestMessage = index === chatMessages.length - 1;
                     const isDeepAnalysis = msg.response_format === "deep_analysis" || msg.response_format === "deep_decision";
                     const isQueued = msg.role === 'user' && msg.status === 'queued';
                     const hasPair = msg.role === 'user' &&
@@ -253,9 +268,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                     }
 
                                     const isVisionAnalysis = Boolean(
-                                        msg.response_format === 'vision_analysis' ||
-                                        msg.chat_type === 'With_Image' ||
-                                        (sections && typeof sections === 'object' && (
+                                        sections && typeof sections === 'object' && (
                                             sections.overall_trend ||
                                             sections.market_structure ||
                                             sections.support_and_resistance ||
@@ -268,7 +281,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                             sections.chart_patterns ||
                                             sections.chart_sections ||
                                             (sections.is_valid_chart !== undefined && sections.overall_summary)
-                                        ))
+                                        )
                                     );
 
                                     const baseDisplayContent = contentText || (typeof msg.content === 'string' && msg.content.trim().startsWith('{') ? formatTechnicalProse(msg.content, msg.detected_pair || selectedPair) : (msg.content || msg.fullReport || ''));
@@ -356,17 +369,85 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
                                     // PDF Report download is removed from chat as requested
                                     const hasPdfReport = false;
+                                    const hasMarkdownPlatformNotice = Boolean(
+                                        finalRenderableContent &&
+                                        /^>\s*\*{0,2}(?:Risk Notice|Disclaimer|Platform Notice)/im.test(finalRenderableContent)
+                                    );
+                                    const showDisclaimerHeader = Boolean(disclaimerHeader && !hasMarkdownPlatformNotice);
+                                    const showDisclaimerFooter = Boolean(disclaimerFooter && !hasMarkdownPlatformNotice);
 
                                     return (
                                         <div dir={isCurrentRTL ? 'rtl' : undefined} style={isCurrentRTL ? { textAlign: 'right' } : undefined}>
-                                            {/* 1. Disclaimer Banner & Tap Prompt Box if present on message */}
-                                            {(disclaimerHeader || tapPrompt) && (
+                                            {/* Metadata & Thinking Progress Badges */}
+                                            <ResponseMetadataBadges
+                                                chatMode={msg.chat_mode}
+                                                deepResearchType={msg.deep_research_type}
+                                                queryType={msg.query_type}
+                                                timeframe={msg.timeframe}
+                                                anchorTimeframe={msg.anchor_timeframe}
+                                                analyzedTimeframes={msg.analyzed_timeframes}
+                                                userRoleLabels={msg.user_role_labels}
+                                                analysisPeriod={msg.analysis_period}
+                                                analysisPeriods={msg.analysis_periods}
+                                                timeframeSource={msg.timeframe_source}
+                                                requestedDomains={msg.requested_domains}
+                                                instrument={msg.instrument || msg.detected_pair || msg.pair}
+                                                intentCategory={msg.intent_category}
+                                                dataFreshness={msg.data_freshness}
+                                                dataConflicts={msg.data_conflicts}
+                                                streamingStage={
+                                                    msg.researchActivity
+                                                        ? (msg.researchActivity.hidden && msg.isStreaming
+                                                            ? { detail: normalizeResearchProgress(msg.researchActivity.progress).activityLabel }
+                                                            : null)
+                                                        : msg.streamingStage
+                                                }
+                                                isStreaming={
+                                                    msg.researchActivity
+                                                        ? Boolean(msg.researchActivity.hidden && msg.isStreaming)
+                                                        : Boolean(msg.isStreaming)
+                                                }
+                                                t={t}
+                                            />
+
+                                            {/* Deep Research Activity Panel (in-place updates while running, collapsible above final report) */}
+                                            {msg.researchActivity && !msg.researchActivity.hidden && (
+                                                <ResearchActivityPanel
+                                                    researchActivity={msg.researchActivity}
+                                                    onToggleExpand={(nextExpanded) =>
+                                                        onToggleResearchActivity && onToggleResearchActivity(msg.job_id || msg.researchActivity?.jobId, msg.id, nextExpanded)
+                                                    }
+                                                    onHideActivity={() =>
+                                                        onHideResearchActivity && onHideResearchActivity(msg.job_id || msg.researchActivity?.jobId, msg.id)
+                                                    }
+                                                    onRetry={handleRetryMessage}
+                                                    isRetrying={pendingRequest}
+                                                />
+                                            )}
+
+                                            {/* Live cumulative partial_text preview while background job is running */}
+                                            {msg.researchActivity && msg.isStreaming && typeof msg.partial_text === 'string' && msg.partial_text.trim().length > 0 && (
+                                                <div className={styles.chatMarkdown}>
+                                                    <RenderMarkdownWithWidgets
+                                                        content={msg.partial_text}
+                                                        visualData={msg.visualData}
+                                                        defaultSymbol={msg.detected_pair || selectedPair}
+                                                        isStreaming={true}
+                                                    />
+                                                </div>
+                                            )}
+
+                                            {/* Collapsible Thinking / Thought Duration Drawer (omitted for background research turns) */}
+                                            {!msg.researchActivity && <ThinkingDrawer msg={msg} />}
+
+                                            {/* 1. Disclaimer Banner & Tap Prompt Box if present on message (skip duplicate if Markdown already has notice) */}
+                                            {(showDisclaimerHeader || tapPrompt) && (
                                                 <div className={styles.visionWarningCard} style={{ marginBottom: 12 }}>
                                                     <span className={styles.visionWarningIcon}>
                                                         <WarningIcon size={16} />
                                                     </span>
                                                     <div className={styles.chatMarkdown} style={{ width: '100%' }}>
-                                                        {disclaimerHeader && (
+                                                        {showDisclaimerHeader && (
                                                             <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
                                                                 {(() => {
                                                                     let cleanH = stripEmojis(disclaimerHeader || '').replace(/^[>\s]+/, '').trim();
@@ -380,7 +461,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                         {tapPrompt && (
                                                             <div
                                                                 className={styles.tapPromptCallout}
-                                                                style={disclaimerHeader ? { marginTop: 8, paddingTop: 8 } : undefined}
+                                                                style={showDisclaimerHeader ? { marginTop: 8, paddingTop: 8 } : undefined}
                                                             >
                                                                 <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
                                                                     {tapPrompt}
@@ -510,12 +591,18 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                                     </div>
                                                                 </div>
                                                             )}
-                                                            <RenderMarkdownWithWidgets
+                                                            <AssistantAnswerMarkdown
                                                                 content={finalRenderableContent || cleanedDisplayContent || displayContent}
+                                                                rawText={msg.raw_text}
+                                                                analysisSections={msg.analysis_sections}
+                                                                isStreaming={Boolean(msg.isStreaming)}
+                                                                isNewlyGenerated={Boolean(msg.isNewlyGenerated)}
+                                                                isTranslated={Boolean(currentTranslation?.isTranslated)}
                                                                 visualData={msg.visualData}
                                                                 defaultSymbol={msg.detected_pair || selectedPair}
-                                                                isStreaming={Boolean(msg.isNewlyGenerated)}
+                                                                msgKey={currentMsgKey}
                                                                 onComplete={() => { msg.isNewlyGenerated = false; }}
+                                                                t={t}
                                                             />
                                                         </>
                                                     )}
@@ -567,8 +654,8 @@ const ChatMessageList = React.memo(function ChatMessageList({
 
 
 
-                                            {/* 13. Disclaimer Footer */}
-                                            {disclaimerFooter && (
+                                            {/* 13. Disclaimer Footer (skip duplicate if Markdown already has platform notice) */}
+                                            {showDisclaimerFooter && (
                                                 <div className={styles.visionOverviewCard} style={{ marginTop: 12, fontSize: '11.5px', fontStyle: 'italic' }}>
                                                     <div className={styles.chatMarkdown}>
                                                         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={bidiMarkdownComponents}>
@@ -589,7 +676,9 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                             </div>
 
                                             {/* 15. Download Report Button for Assistant Response */}
-                                            {(displayContent || msg.chart_sections || msg.news || msg.economic_calendar || msg.trade_decision || msg.live_indicators || msg.analysis_results) && (
+                                            {!['pair_mismatch_clarification', 'slot_clarification', 'slot_clarification_followup', 'cross_turn_recall'].includes(msg.query_type) &&
+                                             msg.response_format !== 'price_quote' &&
+                                             (displayContent || msg.chart_sections || msg.news || msg.economic_calendar || msg.trade_decision || msg.live_indicators || msg.analysis_results) && (
                                                 <div className={styles.downloadReportRow} style={{ marginTop: 12 }}>
                                                     <button
                                                         type="button"
@@ -602,21 +691,59 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 </div>
                                             )}
 
-                                            {/* 16. Dynamic Decision Options & Follow-Up Questions */}
-                                            {(Array.isArray(msg.dynamic_options) && msg.dynamic_options.length > 0) ||
-                                            (Array.isArray(msg.follow_up_questions) && msg.follow_up_questions.length > 0) ||
-                                            (Array.isArray(msg.cta_buttons) && msg.cta_buttons.length > 0) ? (
-                                                <DynamicActionsView
-                                                    dynamicOptions={msg.dynamic_options}
-                                                    ctaButtons={msg.cta_buttons}
-                                                    followUpQuestions={msg.follow_up_questions}
-                                                    onOptionClick={(val, isDeep, analysisType) => handleOptionClick(val, isDeep, analysisType)}
-                                                    onFollowUpClick={(q) => (handleFollowUpClick ? handleFollowUpClick(q) : handleOptionClick(q))}
-                                                    disabled={pendingRequest}
+                                            {/* 16. Technical Analysis Speedometer Gauges & Market Panel (below report & controls, above follow-ups) */}
+                                            {!msg.isStreaming && msg.technical_ui && (
+                                                <TechnicalAnalysisPanel
+                                                    technicalUi={msg.technical_ui}
+                                                    isStreaming={false}
+                                                    instrument={msg.detected_pair || msg.pair || selectedPair || ''}
+                                                    timeframe={msg.hasAttachment ? (msg.timeframe || '') : (msg.timeframe || selectedTimeframe || '15m')}
                                                 />
-                                            ) : msg.response_format === "interactive_clarification" ? (
-                                                <ClarificationOptionButtons onSelect={handleOptionClick} disabled={pendingRequest} />
-                                            ) : null}
+                                            )}
+
+                                            {/* 17. Universal CTA Panel / Follow-Up Questions (sibling action row after meters) */}
+                                            {(() => {
+                                                const ctaButtons = resolveCtaButtons(msg);
+                                                const isClarificationTurn = Boolean(
+                                                    msg.clarification?.is_clarification ||
+                                                    msg.pending_clarification ||
+                                                    ctaButtons.length > 0 ||
+                                                    [
+                                                        'slot_clarification',
+                                                        'slot_clarification_followup',
+                                                        'clarification_needed',
+                                                        'pair_mismatch_clarification',
+                                                        'trade_decision_clarification',
+                                                    ].includes(msg.query_type)
+                                                );
+
+                                                if (isClarificationTurn) {
+                                                    if (!isLatestMessage || msg.isStreaming) return null;
+                                                    return (
+                                                        <ClarificationChipsView
+                                                            msg={msg}
+                                                            onSwitchPair={handleSwitchPairAndResume}
+                                                            onSendChipText={(val, extra) => handleOptionClick(val, false, undefined, extra)}
+                                                            disabled={pendingRequest}
+                                                        />
+                                                    );
+                                                }
+
+                                                if (Array.isArray(msg.follow_up_questions) && msg.follow_up_questions.length > 0) {
+                                                    return (
+                                                        <DynamicActionsView
+                                                            dynamicOptions={[]}
+                                                            ctaButtons={[]}
+                                                            followUpQuestions={msg.follow_up_questions}
+                                                            onOptionClick={(val, isDeep, analysisType) => handleOptionClick(val, isDeep, analysisType)}
+                                                            onFollowUpClick={(q) => (handleFollowUpClick ? handleFollowUpClick(q) : handleOptionClick(q))}
+                                                            disabled={pendingRequest}
+                                                        />
+                                                    );
+                                                }
+
+                                                return null;
+                                            })()}
                                         </div>
                                     );
                                 })()}
@@ -638,8 +765,8 @@ const ChatMessageList = React.memo(function ChatMessageList({
                     </div>
                 </div>
             )}
-            {/* When live generating new analysis: show loader dots only */}
-            {pendingRequest && (
+            {/* When live generating new analysis: show bottom loader only if no streaming assistant bubble exists */}
+            {pendingRequest && !chatMessages?.some((m) => m.role === 'assistant' && m.isStreaming) && (
                 <div className={styles.messageRow}>
                     <div className={styles.assistantMessage}>
                         <div className={styles.analyzingStateWrapper}>

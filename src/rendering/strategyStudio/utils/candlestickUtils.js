@@ -381,11 +381,10 @@ export function buildTradeCandleMap(candles, parsedTrips, intervalMs = 1800000) 
 }
 
 /**
- * Builds ApexCharts annotations with strict DOM safety cap (max 80 markers).
- * When viewing all 1500 bars with 495 trades, this prevents browser UI thread lockup.
- * When zooming into a subset (60b, 150b, 300b), 100% of individual trades are shown.
+ * Builds ApexCharts annotations for trade entries and exits on visible candles.
+ * When maxMarkers is null/Infinity, all arrows on the rendered candles are shown.
  */
-export function buildAnnotations({ visibleCandles, tradeMap, maxMarkers = 80 }) {
+export function buildAnnotations({ visibleCandles, tradeMap, maxMarkers = null }) {
     const points = [];
     const xaxis = [];
     if (!visibleCandles || visibleCandles.length === 0 || !tradeMap || tradeMap.size === 0) {
@@ -438,7 +437,7 @@ export function buildAnnotations({ visibleCandles, tradeMap, maxMarkers = 80 }) 
         }
     }
 
-    if (candleMarkers.length <= maxMarkers) {
+    if (!maxMarkers || !Number.isFinite(maxMarkers) || candleMarkers.length <= maxMarkers) {
         return { points: candleMarkers, xaxis };
     }
 

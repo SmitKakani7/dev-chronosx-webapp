@@ -22,12 +22,9 @@ export default function DynamicActionsView({
 
     return (
         <div className={styles.dynamicActionsContainer}>
-            {/* Dynamic Decision Options */}
+            {/* Dynamic Decision Options & CTA Buttons */}
             {hasOptions && (
                 <div className={styles.decisionOptionsSection}>
-                    <div className={styles.dynamicSectionHeader}>
-                        <span>Choose Decision Basis:</span>
-                    </div>
                     <div className={styles.dynamicOptionsGrid}>
                         {optionsToRender.map((opt, idx) => {
                             const label = opt.label || opt.value || `Option ${idx + 1}`;
@@ -47,7 +44,12 @@ export default function DynamicActionsView({
                                     onClick={() => onOptionClick && onOptionClick(value, isDeep, analysisType)}
                                     className={styles.dynamicOptionCard}
                                 >
-                                    <span className={styles.dynamicOptionLabel}>{label}</span>
+                                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2px', flex: 1, minWidth: 0 }}>
+                                        <span className={styles.dynamicOptionLabel}>{label}</span>
+                                        {opt.description && (
+                                            <span className={styles.dynamicOptionDesc}>{opt.description}</span>
+                                        )}
+                                    </div>
                                     <span className={styles.dynamicOptionArrow}>&rarr;</span>
                                 </button>
                             );
@@ -59,12 +61,6 @@ export default function DynamicActionsView({
             {/* Dynamic Follow-Up Questions */}
             {hasFollowUps && (
                 <div className={`${styles.followUpsSection} ${styles.followUpsSectionHighlighted}`}>
-                    <div className={`${styles.dynamicSectionHeader} ${styles.followUpHeaderHighlighted}`}>
-                        <span className={styles.followUpHeaderGlow}>
-                            <span className={styles.followUpSparkleDot}>✦</span>
-                            <span>SUGGESTED NEXT QUESTIONS:</span>
-                        </span>
-                    </div>
                     <div className={styles.followUpChipsRow}>
                         {followUpQuestions.map((question, qIdx) => {
                             if (!question || typeof question !== 'string') return null;

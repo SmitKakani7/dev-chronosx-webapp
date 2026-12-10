@@ -5,6 +5,7 @@ import { BrainIcon } from '@/icons/visionIcons';
 import { SparklesMiniIcon } from '@/rendering/strategyStudio/components/StudioIcons';
 import styles from '../aiAssistant.module.scss';
 import AiLearnGuideModal from './AiLearnGuideModal';
+import AnalysisTypeCardRow from './AnalysisTypeCardRow';
 
 const ROTATING_WORDS_KEYS = [
     { key: 'aiAssistant.welcomeHighlight1', fallback: 'Trade with Clarity.' },
@@ -27,6 +28,7 @@ const WelcomeActionView = React.memo(function WelcomeActionView({
 }) {
     const [showImageChoice, setShowImageChoice] = useState(false);
     const [showLearnGuide, setShowLearnGuide] = useState(false);
+    const [showAnalysisChoice, setShowAnalysisChoice] = useState(false);
     const [phraseIndex, setPhraseIndex] = useState(0);
     const [currentText, setCurrentText] = useState(() => {
         const first = ROTATING_WORDS_KEYS[0];
@@ -136,6 +138,20 @@ const WelcomeActionView = React.memo(function WelcomeActionView({
                 </div>
             )}
 
+            {/* Fundamental & Macro card swaps this row for 3 analysis-type cards (pre-written prompt, no tag) */}
+            {showAnalysisChoice ? (
+                <AnalysisTypeCardRow
+                    t={t}
+                    isHorizontal={isHorizontal}
+                    selectedPair={selectedPair}
+                    onBack={() => setShowAnalysisChoice(false)}
+                    onSelectPrompt={(prompt) => {
+                        if (activeAnalysisModes.includes('news') && handleMacroNewsClick) handleMacroNewsClick();
+                        setShowAnalysisChoice(false);
+                        if (onSelectStarterQuestion) onSelectStarterQuestion(prompt);
+                    }}
+                />
+            ) : (
             <div className={`${styles.welcomeActionCards} ${isHorizontal ? styles.cardsHorizontalGrid : styles.cardsVerticalStack}`}>
                 {/* 1. Deep Technical Analysis */}
                 <button
@@ -272,7 +288,7 @@ const WelcomeActionView = React.memo(function WelcomeActionView({
                 <button
                     type="button"
                     className={`${styles.welcomeActionCard} ${styles.newsCard || ''} ${isHorizontal ? styles.cardHorizontal : ''} ${isNewsActive ? styles.welcomeActionCardActive : ''}`.trim()}
-                    onClick={handleMacroNewsClick}
+                    onClick={() => setShowAnalysisChoice(true)}
                 >
                     {isHorizontal && (
                         <div className={styles.cardBgIcon} aria-hidden="true">
@@ -339,6 +355,7 @@ const WelcomeActionView = React.memo(function WelcomeActionView({
                     )}
                 </button>
             </div>
+            )}
 
             {/* Modal for 2 options: Take Snapshot OR Upload from device */}
             {showImageChoice && (

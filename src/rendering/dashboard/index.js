@@ -13,7 +13,7 @@ import {
     exportDashboardPdf
 } from './utils/dashboardHelpers';
 import DashboardHeroSection from './components/DashboardHeroSection';
-import DashboardStatsCards from './components/DashboardStatsCards';
+import DashboardFifoBrokerCard from './components/DashboardFifoBrokerCard';
 import DashboardMarketOverview from './components/DashboardMarketOverview';
 import DashboardRecentActivities from './components/DashboardRecentActivities';
 import DashboardToolsGrid from './components/DashboardToolsGrid';
@@ -307,11 +307,8 @@ export default function Dashboard() {
                     setActiveHoverPoint={setActiveHoverPoint}
                 />
 
-                <DashboardStatsCards
-                    loading={loading}
+                <DashboardFifoBrokerCard
                     stats={stats}
-                    totalAccountCredits={stats?.total_credits ?? 10002}
-                    handleExportPdf={handleExportPdf}
                     router={router}
                 />
             </div>
