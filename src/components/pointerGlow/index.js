@@ -9,7 +9,7 @@ import styles from './pointerGlow.module.scss';
  * Respects prefers-reduced-motion.
  */
 export default function PointerGlow({
-    color = 'rgba(24, 201, 139, 0.35)',
+    color = 'rgba(0, 183, 255, 0.35)',
     size = 560,
     contained = false,
     className = '',
@@ -128,7 +128,7 @@ export default function PointerGlow({
             style={{
                 width: `${size}px`,
                 height: `${size}px`,
-                background: `radial-gradient(circle at center, ${color} 0%, rgba(24, 201, 139, 0.18) 32%, rgba(16, 185, 129, 0.05) 55%, transparent 72%)`,
+                background: `radial-gradient(circle at center, ${color} 0%, rgba(0, 183, 255, 0.18) 32%, rgba(16, 185, 129, 0.05) 55%, transparent 72%)`,
                 willChange: 'transform, opacity'
             }}
             aria-hidden="true"

@@ -15,7 +15,7 @@
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 16px;
-        background: #101915;
+        background: #0A111A;
         border: 1px solid rgba(var(--palette-white-rgb), 0.08);
         border-radius: 14px;
         padding: 14px 18px;
@@ -124,7 +124,7 @@
         justify-content: center;
         padding: 60px 20px;
         text-align: center;
-        background: #101915;
+        background: #0A111A;
         border: 1px dashed rgba(var(--palette-white-rgb), 0.12);
         border-radius: 16px;
         gap: 12px;
@@ -199,7 +199,7 @@
                     }
 
                     &.filterBtnActive {
-                        background: #EBFDF5;
+                        background: #F0F9FF;
                         border-color: var(--brand-primary);
                         color: var(--palette-emerald-500);
                     }

@@ -18,7 +18,7 @@
 }
 
 .modalContent {
-    background: #0D0E13;
+    background: #0a111a;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
     border-radius: 8px;
     padding: 24px;
@@ -54,7 +54,7 @@
             color: var(--text-on-dark);
             font-size: 17px;
             font-weight: 700;
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             margin: 0;
 
             :global(html.light) &,

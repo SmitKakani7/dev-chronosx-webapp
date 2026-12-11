@@ -227,7 +227,7 @@ export default function StudioComposerCard({
                     tabIndex={isExpanded ? -1 : 0}
                 >
                     <div className={styles.collapsedContent}>
-                        <SparklesMiniIcon size={15} color="#18C98B" />
+                        <SparklesMiniIcon size={15} color="#00B7FF" />
                         <span className={styles.collapsedText}>{placeholder}</span>
                     </div>
                 </button>
@@ -259,9 +259,9 @@ export default function StudioComposerCard({
                         {/* Tradezee Model Pill Badge */}
                         <div className={styles.tzModelBadge}>
                             <SparklesMiniIcon size={12} color="currentColor" />
-                            <span>ChronosX AI</span>
+                            <span>Lunar Wolf AI</span>
                             {creditCost > 0 && (
-                                <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap', marginLeft: '8px' }}>
+                                <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#00B7FF', background: 'rgba(0, 183, 255, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap', marginLeft: '8px' }}>
                                     {creditCost} Credits
                                 </span>
                             )}

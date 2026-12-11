@@ -103,7 +103,7 @@
     background: rgba(var(--palette-white-rgb), 0.04);
     border: 1px solid rgba(var(--palette-white-rgb), 0.1);
     color: #9CA3AF;
-    font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -645,7 +645,7 @@
     border-radius: 12px;
     background: var(--brand-primary);
     color: var(--button-primary-text);
-    font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
     font-size: 14px;
     font-weight: 800;
     letter-spacing: 0.04em;
@@ -655,7 +655,7 @@
     transition: all 0.25s ease;
 
     span {
-        font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         font-weight: 800;
     }
 

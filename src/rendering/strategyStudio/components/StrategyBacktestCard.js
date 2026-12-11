@@ -107,8 +107,8 @@ export default function StrategyBacktestCard({
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: '6px',
-                                    background: '#18c98b',
-                                    color: '#030b08',
+                                    background: '#00B7FF',
+                                    color: '#040709',
                                     border: 'none',
                                     borderRadius: '6px',
                                     padding: '6px 14px',
@@ -269,9 +269,9 @@ export default function StrategyBacktestCard({
                     borderRadius: '12px',
                     background: isLight
                         ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.06) 100%)'
-                        : 'linear-gradient(135deg, rgba(24, 201, 139, 0.16) 0%, rgba(16, 185, 129, 0.06) 100%)',
-                    border: '1px solid rgba(24, 201, 139, 0.45)',
-                    boxShadow: '0 4px 18px rgba(24, 201, 139, 0.12)',
+                        : 'linear-gradient(135deg, rgba(0, 183, 255, 0.16) 0%, rgba(16, 185, 129, 0.06) 100%)',
+                    border: '1px solid rgba(0, 183, 255, 0.45)',
+                    boxShadow: '0 4px 18px rgba(0, 183, 255, 0.12)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '10px',
@@ -282,7 +282,7 @@ export default function StrategyBacktestCard({
                     <div style={{ fontSize: '13.5px', fontWeight: 700, color: isLight ? '#065f46' : '#ecfdf5' }}>
                         {t('strategyStudio.exportMqlTitle', 'Export MQL5 Expert Advisor (.mq5)')}
                     </div>
-                    <div style={{ fontSize: '12px', lineHeight: 1.45, color: isLight ? '#047857' : '#a7f3d0' }}>
+                    <div style={{ fontSize: '12px', lineHeight: 1.45, color: isLight ? '#047857' : '#81D9FF' }}>
                         {mqlDownloadCredits != null
                             ? t('strategyStudio.mqlCreditNote', 'Note: Downloading this MQL5 code will deduct {{n}} credits from your available balance.', { n: mqlDownloadCredits })
                             : t('strategyStudio.mqlCreditNoteGeneric', 'Note: Downloading this MQL5 code will deduct credits from your available balance.')}
@@ -297,7 +297,7 @@ export default function StrategyBacktestCard({
                         padding: '10px 16px',
                         fontSize: '13px',
                         fontWeight: 800,
-                        boxShadow: '0 4px 14px rgba(24, 201, 139, 0.35)',
+                        boxShadow: '0 4px 14px rgba(0, 183, 255, 0.35)',
                     }}
                     onClick={handleDownloadMql}
                     disabled={downloadingMql}
@@ -335,8 +335,8 @@ export default function StrategyBacktestCard({
                                 type="button"
                                 onClick={() => openCreditsModal()}
                                 style={{
-                                    background: '#18c98b',
-                                    color: '#030b08',
+                                    background: '#00B7FF',
+                                    color: '#040709',
                                     border: 'none',
                                     borderRadius: '6px',
                                     padding: '4px 10px',

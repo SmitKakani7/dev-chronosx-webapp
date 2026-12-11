@@ -29,9 +29,9 @@
     .hologramHero {
         background:
             radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
             radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            #f3f3f3;
+            #edf4fa;
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
         box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
 
@@ -71,7 +71,7 @@
                     color: var(--text-on-light);
                     font-size: 16px;
                     font-weight: 700;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                 }
 
                 .chartSubtitle {
@@ -187,9 +187,9 @@
     .dailyStatsSideCard {
         background:
             radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
             radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            #f3f3f3;
+            #edf4fa;
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
         box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
 
@@ -198,7 +198,7 @@
                 color: var(--text-on-light);
                 font-size: 16px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
 
                 .infoBtn {
                     background: var(--palette-slate-100);
@@ -299,7 +299,7 @@
                 color: var(--text-on-light);
                 font-size: 16px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
             }
 
             .filterPills {
@@ -321,9 +321,9 @@
             .activityRowItem {
                 background:
                     radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-                    radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+                    radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
                     radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-                    #f3f3f3;
+                    #edf4fa;
                 border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
                 box-shadow: none;
 
@@ -365,7 +365,7 @@
                             color: var(--text-on-light);
                             font-size: 14px;
                             font-weight: 700;
-                            font-family: "Euclid-Bold", sans-serif;
+                            font-family: var(--font-inter-sans), "Inter", sans-serif;
                         }
 
                         .actTypeTag {
@@ -441,7 +441,7 @@
                     color: var(--text-on-light);
                     font-size: 16px;
                     font-weight: 700;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                 }
             }
         }
@@ -449,9 +449,9 @@
         .modernToolCard {
             background:
                 radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-                radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+                radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
                 radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-                #f3f3f3;
+                #edf4fa;
             border: none;
             box-shadow: none;
 
@@ -459,7 +459,7 @@
                 background:
                     radial-gradient(ellipse 60% 70% at 0% 0%, rgba(var(--palette-emerald-rgb), 0.24) 0%, transparent 70%),
                     radial-gradient(ellipse 60% 70% at 100% 100%, rgba(var(--palette-emerald-rgb), 0.2) 0%, transparent 70%),
-                    #E3F4EC;
+                    #E0F2FE;
                 border-color: rgba(var(--palette-emerald-rgb), 0.5);
                 box-shadow: 0 8px 24px rgba(var(--palette-emerald-rgb), 0.16);
 
@@ -508,7 +508,7 @@
                     color: var(--text-on-light);
                     font-size: 14px;
                     font-weight: 700;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     background: transparent;
                     background-color: transparent;
                 }
@@ -552,7 +552,7 @@
                         color: var(--text-on-light);
                         font-size: 16px;
                         font-weight: 700;
-                        font-family: "Euclid-Bold", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                     }
                 }
             }
@@ -572,7 +572,7 @@
                     &.overviewTabActive {
                         color: var(--palette-emerald-600);
                         background: var(--palette-emerald-50);
-                        border: 1px solid #A7F3D0;
+                        border: 1px solid #81d9ff;
                     }
                 }
             }
@@ -581,9 +581,9 @@
         .marketOverviewCard {
             background:
                 radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-                radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+                radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
                 radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-                #f3f3f3;
+                #edf4fa;
             border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
             box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
 
@@ -616,9 +616,9 @@
     .glassStatCard {
         background:
             radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
             radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            #f3f3f3;
+            #edf4fa;
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
         box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
 
@@ -643,9 +643,9 @@
     .watchlistSection {
         background:
             radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
             radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            #f3f3f3;
+            #edf4fa;
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
         box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
 
@@ -662,9 +662,9 @@
         .watchCard {
             background:
                 radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-                radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+                radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
                 radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-                #f3f3f3;
+                #edf4fa;
             border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
             box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
 

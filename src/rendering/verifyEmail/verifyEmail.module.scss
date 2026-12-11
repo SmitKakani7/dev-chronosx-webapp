@@ -157,7 +157,7 @@
                 margin: 0 0 10px 0;
                 font-weight: 400;
                 line-height: normal;
-                font-family: var(--font-anton);
+                font-family: var(--font-inter-sans);
                 letter-spacing: 0.5px;
 
                 @include respond-to('sm') {
@@ -170,7 +170,7 @@
                 font-size: 15px;
                 font-weight: 400;
                 line-height: 1.55;
-                font-family: "Euclid-Regular", sans-serif;
+                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
                 margin: 0 auto 24px;
                 max-width: 360px;
 
@@ -188,7 +188,7 @@
             border-radius: 12px;
             background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
             color: #040300;
-            font-family: "Euclid-SemiBold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             font-size: 15px;
             text-decoration: none;
             font-weight: 600;

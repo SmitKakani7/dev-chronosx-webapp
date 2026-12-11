@@ -291,7 +291,7 @@ export default function ProfilePaymentHistoryTab({ t: tProp }) {
                                                     href={`https://tronscan.org/#/transaction/${item.tx_hash}`}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    style={{ display: 'block', fontSize: '0.68rem', color: '#18c98b', textDecoration: 'underline', marginTop: '2px' }}
+                                                    style={{ display: 'block', fontSize: '0.68rem', color: '#00B7FF', textDecoration: 'underline', marginTop: '2px' }}
                                                 >
                                                     {t('profile.profilePaymentHistoryTab.txHash', 'Tx: {{hash}}...', { hash: item.tx_hash.slice(0, 8) })}
                                                 </a>

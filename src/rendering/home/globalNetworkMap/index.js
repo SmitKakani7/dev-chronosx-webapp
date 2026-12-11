@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from './globalNetworkMap.module.scss';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 import { hubs, routes, buildCurveD } from './networkData';
 
 const GlobeMapImage = '/assets/images/globe-map.svg';
@@ -21,6 +22,7 @@ export default function GlobalNetworkMap() {
 
   return (
     <section className={styles.networkMapSection}>
+      <WolfSectionBackdrop orbPattern="center-halo" withSmoke />
       <div className="container">
         <SectionHeader
           badge={t('homeSections.globalNetworkMap.badge', 'GLOBAL INFRASTRUCTURE')}
@@ -50,30 +52,30 @@ export default function GlobalNetworkMap() {
             {/* High-performance Interactive Overlay SVG */}
             <svg viewBox="0 20 833 415" xmlns="http://www.w3.org/2000/svg" className={styles.overlaySvg}>
               <defs>
-                {/* Title Matching Green Gradient for Curves */}
+                {/* Title Matching Lunar Wolf Ice Cyan Gradient for Curves */}
                 <linearGradient id="goldRouteGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#18c98b" stopOpacity="0.2" />
-                  <stop offset="50%" stopColor="#6EE7B7" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#18c98b" stopOpacity="0.2" />
+                  <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.2" />
+                  <stop offset="50%" stopColor="#81D9FF" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#00B7FF" stopOpacity="0.2" />
                 </linearGradient>
 
                 {/* Radial gradient glow for comets */}
                 <radialGradient id="cometHalo" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-                  <stop offset="40%" stopColor="#6EE7B7" stopOpacity="0.95" />
-                  <stop offset="70%" stopColor="#18c98b" stopOpacity="0.7" />
-                  <stop offset="100%" stopColor="#18c98b" stopOpacity="0" />
+                  <stop offset="40%" stopColor="#81D9FF" stopOpacity="0.95" />
+                  <stop offset="70%" stopColor="#00B7FF" stopOpacity="0.7" />
+                  <stop offset="100%" stopColor="#00B7FF" stopOpacity="0" />
                 </radialGradient>
 
-                {/* Continuous Title Green Shimmer Sweep Gradient for Badges */}
+                {/* Continuous Title Cyan Shimmer Sweep Gradient for Badges */}
                 <linearGradient id="badgeShimmerSweep" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#18c98b" stopOpacity="0">
+                  <stop offset="0%" stopColor="#00B7FF" stopOpacity="0">
                     <animate attributeName="offset" values="-1; 1" dur="6.5s" repeatCount="indefinite" />
                   </stop>
-                  <stop offset="50%" stopColor="#6EE7B7" stopOpacity="0.38">
+                  <stop offset="50%" stopColor="#81D9FF" stopOpacity="0.38">
                     <animate attributeName="offset" values="-0.5; 1.5" dur="6.5s" repeatCount="indefinite" />
                   </stop>
-                  <stop offset="100%" stopColor="#18c98b" stopOpacity="0">
+                  <stop offset="100%" stopColor="#00B7FF" stopOpacity="0">
                     <animate attributeName="offset" values="0; 2" dur="6.5s" repeatCount="indefinite" />
                   </stop>
                 </linearGradient>

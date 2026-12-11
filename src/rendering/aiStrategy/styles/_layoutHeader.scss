@@ -20,7 +20,7 @@
         h2 {
             font-size: 26px;
             font-weight: 700;
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             color: var(--text-on-dark);
             margin: 0 0 4px;
             letter-spacing: 0.2px;
@@ -29,7 +29,7 @@
         p {
             font-size: 14px;
             color: rgba(var(--palette-white-rgb), 0.65);
-            font-family: "Euclid-Regular", sans-serif;
+            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
             margin: 0;
             max-width: 700px;
         }
@@ -48,7 +48,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #080E0B;
+    background: #081016;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     border-radius: 10px;
     padding: 6px 14px;
@@ -81,7 +81,7 @@
             .selectedText {
                 color: var(--brand-primary);
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 font-size: 14px;
             }
 
@@ -99,7 +99,7 @@
             position: absolute;
             top: calc(100% + 8px);
             right: 0;
-            background: #0D0E13;
+            background: #0a111a;
             border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
             border-radius: 10px;
             box-shadow: 0 14px 35px rgba(var(--palette-black-rgb), 0.9), 0 0 15px rgba(var(--palette-emerald-rgb), 0.15);
@@ -212,7 +212,7 @@
     color: var(--text-on-dark);
     font-size: 14px;
     font-weight: 600;
-    font-family: "Euclid-SemiBold", sans-serif;
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
     white-space: nowrap;
     flex-shrink: 0;
     user-select: none;
@@ -246,10 +246,10 @@
     border-radius: 9999px;
     font-size: 13px;
     font-weight: 500;
-    font-family: "Euclid-Medium", sans-serif;
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
     white-space: nowrap;
     cursor: pointer;
-    background: #08130E;
+    background: #081016;
     color: rgba(var(--palette-white-rgb), 0.7);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.16);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -264,18 +264,18 @@
     }
 
     &.activeCategoryPill {
-        background: #00E5A3;
-        color: #041811;
+        background: #00d3f2;
+        color: #040709;
         font-weight: 700;
-        font-family: "Euclid-Bold", sans-serif;
-        border-color: #00E5A3;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        border-color: #00d3f2;
         box-shadow: 0 0 14px rgba(0, 229, 163, 0.4);
         transform: translateY(-1px);
 
         &:hover {
             background: var(--brand-primary);
             border-color: var(--brand-primary);
-            color: #041811;
+            color: #040709;
         }
     }
 }

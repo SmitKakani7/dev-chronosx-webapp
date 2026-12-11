@@ -8,7 +8,7 @@ import styles from './phoneInput.module.scss';
 import { cleanPhoneValue, shouldBlockSpaceKey } from '@/utils/phoneUtils';
 
 /**
- * Custom Country Select Component with modern ChronosX dropdown UI
+ * Custom Country Select Component with modern Lunar Wolf dropdown UI
  */
 const CustomCountrySelect = ({ value, onChange, options, disabled, iconComponent: FlagIcon }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -88,7 +88,7 @@ const CustomCountrySelect = ({ value, onChange, options, disabled, iconComponent
                 >
                     <path
                         d="M1 1L5 5L9 1"
-                        stroke="#18C98B"
+                        stroke="#00B7FF"
                         strokeWidth="1.6"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -108,7 +108,7 @@ const CustomCountrySelect = ({ value, onChange, options, disabled, iconComponent
                             height="14"
                             viewBox="0 0 24 24"
                             fill="none"
-                            stroke="#18C98B"
+                            stroke="#00B7FF"
                             strokeWidth="2"
                             strokeLinecap="round"
                             strokeLinejoin="round"

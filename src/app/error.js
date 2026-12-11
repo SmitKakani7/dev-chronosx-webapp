@@ -76,7 +76,7 @@ export default function ErrorBoundary({ error, reset }) {
   }, []);
 
   useEffect(() => {
-    console.error('ChronosX Segment Error caught:', error);
+    console.error('Lunar Wolf Segment Error caught:', error);
 
     const errorMessage = String(error?.message || '').toLowerCase();
     const errorStack = String(error?.stack || '').toLowerCase();

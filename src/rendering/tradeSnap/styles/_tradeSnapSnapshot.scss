@@ -78,7 +78,7 @@ $success: var(--palette-emerald-500);
         align-items: center;
         justify-content: center;
         overflow: hidden;
-        background: #060608;
+        background: #040709;
     }
 
     .snapshotImg {
@@ -86,7 +86,7 @@ $success: var(--palette-emerald-500);
         height: 100%;
         display: block;
         object-fit: contain;
-        background: #060608;
+        background: #040709;
     }
 
     .scannerOverlay {
@@ -198,7 +198,7 @@ $success: var(--palette-emerald-500);
             font-size: 16px;
             font-weight: 700;
             color: var(--text-on-dark);
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             letter-spacing: 0.3px;
             text-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.4);
         }
@@ -207,7 +207,7 @@ $success: var(--palette-emerald-500);
             margin: 0;
             font-size: 12px;
             color: rgba(var(--palette-white-rgb), 0.75);
-            font-family: "Euclid-Regular", sans-serif;
+            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
             max-width: 360px;
             line-height: 1.4;
             text-align: center;
@@ -244,7 +244,7 @@ $success: var(--palette-emerald-500);
             width: 100%;
             font-size: 11px;
             color: rgba(var(--palette-white-rgb), 0.65);
-            font-family: "Euclid-Medium", monospace;
+            font-family: var(--font-inter-sans), "Inter", monospace;
         }
 
         .analyzingPercentNumber {
@@ -345,7 +345,7 @@ $success: var(--palette-emerald-500);
             color: var(--palette-red-500);
             font-size: 13px;
             font-weight: 600;
-            font-family: "Euclid-Medium", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
         }
 
         .retryActionBtn {
@@ -355,7 +355,7 @@ $success: var(--palette-emerald-500);
             color: var(--text-on-dark);
             font-size: 12px;
             font-weight: 700;
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             border: none;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -376,7 +376,7 @@ $success: var(--palette-emerald-500);
         font-size: 14px;
         padding: 20px;
         text-align: center;
-        background: #060608;
+        background: #040709;
     }
 
     .dualSnapshot {
@@ -391,7 +391,7 @@ $success: var(--palette-emerald-500);
             object-fit: contain;
             border: 1px solid $border;
             border-radius: 8px;
-            background: #060608;
+            background: #040709;
         }
     }
 }

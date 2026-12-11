@@ -99,7 +99,7 @@ export default function RiskHistoryDrawer({
                 {/* Header */}
                 <div className={styles.drawerHeader}>
                     <div className={styles.headerTitleWrap}>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="12" cy="12" r="10" />
                             <polyline points="12 6 12 12 16 14" />
                         </svg>

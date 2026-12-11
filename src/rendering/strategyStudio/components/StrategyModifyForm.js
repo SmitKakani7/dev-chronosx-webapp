@@ -364,7 +364,7 @@ export default function StrategyModifyForm({
                     <label>
                         {t('strategyStudio.strategyModifyForm.baseTimeframe', 'Base Timeframe')}
                         {collectStrategyTimeframes(draft).length > 1 && (
-                            <small style={{ color: '#18c98b', fontWeight: 500, marginLeft: '6px' }}>
+                            <small style={{ color: '#00B7FF', fontWeight: 500, marginLeft: '6px' }}>
                                 {t('strategyStudio.strategyModifyForm.mtf', '(MTF: {{tfs}})', { tfs: collectStrategyTimeframes(draft).join(', ') })}
                             </small>
                         )}

@@ -63,7 +63,7 @@
             line-height: 1.15;
             text-transform: uppercase;
             margin: 20px 0 16px 0;
-            font-family: var(--font-anton);
+            font-family: var(--font-inter-sans);
 
             @include respond-to("tab") {
                 font-size: 38px;

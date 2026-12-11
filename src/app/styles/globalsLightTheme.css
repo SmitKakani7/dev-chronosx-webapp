@@ -1,5 +1,5 @@
 /* ============================================================
-   CHRONOSX GLOBAL LIGHT THEME ESSENTIALS
+   LUNAR WOLF GLOBAL LIGHT THEME ESSENTIALS
    ============================================================ */
 
 /* Section Dividers in Light Mode */
@@ -103,7 +103,7 @@ html[data-theme="light"] *::selection,
 [data-theme="light"] *::selection,
 .light ::selection,
 .light *::selection {
-  background-color: var(--palette-emerald-500);
+  background-color: var(--palette-emerald-600);
   color: var(--text-on-dark);
 }
 
@@ -115,6 +115,6 @@ html[data-theme="light"] *::-moz-selection,
 [data-theme="light"] *::-moz-selection,
 .light ::-moz-selection,
 .light *::-moz-selection {
-  background-color: var(--palette-emerald-500);
+  background-color: var(--palette-emerald-600);
   color: var(--text-on-dark);
 }

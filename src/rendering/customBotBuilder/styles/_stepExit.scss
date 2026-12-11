@@ -1,6 +1,6 @@
 /* Step Exit Rules */
 .exitCard {
-    background: #0C100E;
+    background: #081016;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     border-radius: 16px;
     padding: 24px;
@@ -67,8 +67,8 @@
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: rgba(0, 242, 254, 0.15);
-    color: #00F2FE;
+    background: rgba(0, 211, 242, 0.15);
+    color: #00d3f2;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -82,7 +82,7 @@
 }
 
 .trailingCard {
-    background: #0C100E;
+    background: #081016;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 16px;
     padding: 22px 24px;

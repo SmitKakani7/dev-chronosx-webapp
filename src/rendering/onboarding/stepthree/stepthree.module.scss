@@ -64,7 +64,7 @@
         color: var(--text-on-dark);
         line-height: 1.15;
         margin: 0 0 10px 0;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         letter-spacing: -0.5px;
 
         :global(html.light) &,
@@ -106,7 +106,7 @@
         font-size: 14.5px;
         line-height: 1.5;
         margin: 0;
-        font-family: "Euclid-Regular", sans-serif;
+        font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
 
         :global(html.light) &,
         :global(html[data-theme='light']) &,
@@ -346,7 +346,7 @@
                 font-size: 15px;
                 font-weight: 700;
                 margin: 0 0 3px 0;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
             }
 
             .marketDesc {
@@ -354,7 +354,7 @@
                 font-size: 12px;
                 line-height: 1.4;
                 margin: 0;
-                font-family: "Euclid-Regular", sans-serif;
+                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
             }
         }
 
@@ -374,7 +374,7 @@
     margin-top: 24px;
     color: rgba(var(--palette-white-rgb), 0.5);
     font-size: 13px;
-    font-family: "Euclid-Regular", sans-serif;
+    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
 
     svg {
         color: var(--brand-primary);

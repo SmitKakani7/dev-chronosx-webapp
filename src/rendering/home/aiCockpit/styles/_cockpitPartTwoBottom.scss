@@ -188,7 +188,7 @@
             flex-wrap: wrap;
 
             .structureHeadline {
-              font-family: var(--font-anton), 'Euclid', -apple-system, sans-serif;
+              font-family: var(--font-inter-sans), "Inter", -apple-system, sans-serif;
               font-size: 21px;
               font-weight: 400;
               color: var(--cockpit-headline-color, var(--text-on-dark));
@@ -210,7 +210,7 @@
 
               &.scoreActiveText {
                 color: var(--palette-emerald-300);
-                text-shadow: 0 0 16px rgba(52, 211, 153, 0.65);
+                text-shadow: 0 0 16px rgba(105, 205, 255, 0.65);
                 transform: scale(1.02);
 
                 :global(html.light) &,
@@ -247,7 +247,7 @@
           .structureDetailText {
             font-size: 11px;
             color: var(--cockpit-detail-color, var(--palette-slate-400));
-            font-family: var(--font-inter), 'Euclid', -apple-system, sans-serif;
+            font-family: var(--font-inter), "Inter", -apple-system, sans-serif;
             line-height: 1.4;
             margin: 0;
             letter-spacing: 0.1px;
@@ -296,7 +296,7 @@
               height: 100%;
               border-radius: 6px;
               position: relative;
-              box-shadow: 0 0 12px rgba(52, 211, 153, 0.7);
+              box-shadow: 0 0 12px rgba(105, 205, 255, 0.7);
 
               .sliderKnob {
                 position: absolute;
@@ -330,7 +330,7 @@
             flex-wrap: wrap;
 
             .orderFlowHeadline {
-              font-family: var(--font-anton), 'Euclid', -apple-system, sans-serif;
+              font-family: var(--font-inter-sans), "Inter", -apple-system, sans-serif;
               font-size: 21px;
               font-weight: 400;
               color: var(--cockpit-orderflow-color, var(--palette-emerald-mint));
@@ -351,8 +351,8 @@
               }
 
               &.rankActiveText {
-                color: #A7F3D0;
-                text-shadow: 0 0 16px rgba(110, 231, 183, 0.75);
+                color: #81d9ff;
+                text-shadow: 0 0 16px rgba(107, 197, 224, 0.75);
                 transform: scale(1.02);
 
                 :global(html.light) &,
@@ -389,7 +389,7 @@
           .orderFlowDetailText {
             font-size: 11px;
             color: var(--cockpit-detail-color, var(--palette-slate-400));
-            font-family: var(--font-inter), 'Euclid', -apple-system, sans-serif;
+            font-family: var(--font-inter), "Inter", -apple-system, sans-serif;
             line-height: 1.4;
             margin: 0;
             letter-spacing: 0.1px;
@@ -536,7 +536,7 @@
         }
 
         .metaVal {
-          font-family: var(--font-inter), 'Euclid', -apple-system, sans-serif;
+          font-family: var(--font-inter), "Inter", -apple-system, sans-serif;
           font-size: 15px;
           font-weight: 700;
           color: var(--cockpit-headline-color, var(--text-on-dark));
@@ -570,7 +570,7 @@
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          font-family: var(--font-inter), 'Euclid', -apple-system, sans-serif;
+          font-family: var(--font-inter), "Inter", -apple-system, sans-serif;
           font-size: 15px;
           font-weight: 700;
           color: var(--palette-emerald-300);

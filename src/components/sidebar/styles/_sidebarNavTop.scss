@@ -143,7 +143,7 @@
         right: -12px;
         top: 50%;
         transform: translateY(-50%);
-        background: #17231c;
+        background: #0f1926;
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
         cursor: pointer;
         width: 24px;
@@ -168,7 +168,7 @@
         }
 
         &:hover {
-            background: #061812;
+            background: #081016;
             color: var(--palette-emerald-mint);
             border-color: var(--palette-emerald-mint);
             box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.4);
@@ -230,7 +230,7 @@
         }
 
         &::-webkit-scrollbar-thumb:hover {
-            background: rgba(110, 231, 183, 0.5);
+            background: rgba(107, 197, 224, 0.5);
         }
 
         .navSectionBlock {
@@ -269,7 +269,7 @@
             color: rgba(var(--palette-white-rgb), 0.42);
             padding: 6px 12px 4px;
             user-select: none;
-            font-family: "Euclid-SemiBold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
 
             :global(html.light) & {
                 color: rgba(var(--palette-slate-900-rgb), 0.55);
@@ -340,7 +340,7 @@
                 font-weight: 500;
                 line-height: 1.2;
                 transition: all 0.2s ease;
-                font-family: "Euclid-Medium", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 white-space: nowrap;
                 background: transparent;
                 border: none;
@@ -484,7 +484,7 @@
                     font-weight: 500;
                     line-height: 1.2;
                     transition: all 0.2s ease;
-                    font-family: "Euclid-Medium", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     white-space: nowrap;
                     background: transparent;
                     border: none;

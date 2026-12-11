@@ -1,18 +1,18 @@
 /**
- * Web App Manifest for ChronosX PWA (Next.js App Router)
+ * Web App Manifest for Lunar Wolf PWA (Next.js App Router)
  * @returns {import('next').MetadataRoute.Manifest}
  */
 export default function manifest() {
   return {
-    name: 'ChronosX — Next-Gen AI Trading Platform',
-    short_name: 'ChronosX',
+    name: 'Lunar Wolf — Next-Gen AI Trading Platform',
+    short_name: 'Lunar Wolf',
     description: 'Next-gen AI trading platform providing real-time AI trading signals, instant neural chart pattern recognition, and quantitative intelligence.',
     start_url: '/',
     id: '/',
     display: 'standalone',
     display_override: ['window-controls-overlay', 'standalone', 'minimal-ui'],
-    background_color: '#08140F',
-    theme_color: '#08140F',
+    background_color: '#040709',
+    theme_color: '#040709',
     orientation: 'portrait-primary',
     scope: '/',
     icons: [
@@ -45,7 +45,7 @@ export default function manifest() {
       {
         name: 'AI Terminal',
         short_name: 'Terminal',
-        description: 'Open ChronosX AI Trading Desk',
+        description: 'Open Lunar Wolf AI Trading Desk',
         url: '/terminal',
         icons: [{ src: '/icons/icon-192x192.png', sizes: '192x192' }]
       },

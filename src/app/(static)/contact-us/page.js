@@ -2,21 +2,21 @@ import ContactUs from '@/rendering/contactUs';
 
 export const metadata = {
     title: 'Contact Us — 24/7 AI Trading Desk & Support',
-    description: 'Get in touch with the ChronosX AI trading team, quantitative support desk, and institutional partnership specialists. 24/7 live assistance.',
+    description: 'Get in touch with the Lunar Wolf AI trading team, quantitative support desk, and institutional partnership specialists. 24/7 live assistance.',
     alternates: {
-        canonical: 'https://chronosx.com/contact-us',
+        canonical: 'https://lunarwolf.ai/contact-us',
     },
     openGraph: {
-        title: 'Contact Us — 24/7 AI Trading Desk & Support | ChronosX',
-        description: 'Get in touch with the ChronosX AI trading team, quantitative support desk, and institutional partnership specialists. 24/7 live assistance.',
-        url: 'https://chronosx.com/contact-us',
-        siteName: 'ChronosX',
+        title: 'Contact Us — 24/7 AI Trading Desk & Support | Lunar Wolf',
+        description: 'Get in touch with the Lunar Wolf AI trading team, quantitative support desk, and institutional partnership specialists. 24/7 live assistance.',
+        url: 'https://lunarwolf.ai/contact-us',
+        siteName: 'Lunar Wolf',
         images: [
             {
                 url: '/assets/logo/logo.png',
                 width: 1200,
                 height: 630,
-                alt: 'Contact ChronosX AI Trading Desk',
+                alt: 'Contact Lunar Wolf AI Trading Desk',
             },
         ],
         locale: 'en_US',
@@ -24,8 +24,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Contact Us — 24/7 AI Trading Desk & Support | ChronosX',
-        description: 'Get in touch with the ChronosX AI trading team, quantitative support desk, and institutional partnership specialists.',
+        title: 'Contact Us — 24/7 AI Trading Desk & Support | Lunar Wolf',
+        description: 'Get in touch with the Lunar Wolf AI trading team, quantitative support desk, and institutional partnership specialists.',
         images: ['/assets/logo/logo.png'],
     },
 };
@@ -33,14 +33,14 @@ export const metadata = {
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    'name': 'Contact ChronosX AI Trading Desk',
-    'url': 'https://chronosx.com/contact-us',
-    'description': 'Get in touch with the ChronosX AI trading team, quantitative support desk, and institutional partnership specialists.',
+    'name': 'Contact Lunar Wolf AI Trading Desk',
+    'url': 'https://lunarwolf.ai/contact-us',
+    'description': 'Get in touch with the Lunar Wolf AI trading team, quantitative support desk, and institutional partnership specialists.',
     'mainEntity': {
         '@type': 'Organization',
-        'name': 'ChronosX',
-        'url': 'https://chronosx.com',
-        'logo': 'https://chronosx.com/assets/logo/logo.png',
+        'name': 'Lunar Wolf',
+        'url': 'https://lunarwolf.ai',
+        'logo': 'https://lunarwolf.ai/assets/logo/logo.png',
         'contactPoint': {
             '@type': 'ContactPoint',
             'contactType': 'Customer Support',

@@ -152,9 +152,9 @@ export default function MarketplaceSection({ refProp }) {
                 style={{
                   padding: '12px 20px',
                   borderRadius: '10px',
-                  background: 'rgba(24, 201, 139, 0.2)',
-                  border: '1px solid #18C98B',
-                  color: '#18C98B',
+                  background: 'rgba(0, 183, 255, 0.2)',
+                  border: '1px solid #00B7FF',
+                  color: '#00B7FF',
                   fontWeight: 600,
                   fontSize: '0.9rem',
                   marginBottom: '20px',

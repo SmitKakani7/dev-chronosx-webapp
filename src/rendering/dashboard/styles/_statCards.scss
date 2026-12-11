@@ -27,9 +27,9 @@
 .hologramHero {
     background:
         radial-gradient(ellipse 25% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
-        radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.12) 0%, rgba(110, 231, 183, 0.05) 50%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.12) 0%, rgba(107, 197, 224, 0.05) 50%, transparent 70%),
         radial-gradient(ellipse 25% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
-        #121514;
+        #0a111a;
     border-radius: 20px;
     position: relative;
     overflow: hidden;
@@ -106,7 +106,7 @@
         color: var(--text-on-dark);
         font-size: 26px;
         font-weight: 700;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         margin: 0;
         line-height: 1.25;
 
@@ -197,13 +197,13 @@
                     color: var(--text-on-dark);
                     font-size: 15px;
                     font-weight: 700;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                 }
 
                 .chartSubtitle {
                     color: rgba(var(--palette-white-rgb), 0.48);
                     font-size: 12px;
-                    font-family: "Euclid-Regular", sans-serif;
+                    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
                 }
             }
         }
@@ -283,7 +283,7 @@
         .floatingChartTooltip {
             position: absolute;
             transform: translate(-50%, -100%);
-            background: #0B0E0D;
+            background: #081016;
             border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
             border-radius: 8px;
             padding: 5px 12px;
@@ -299,14 +299,14 @@
             .tooltipDay {
                 color: rgba(var(--palette-white-rgb), 0.65);
                 font-size: 12px;
-                font-family: "Euclid-Regular", sans-serif;
+                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
             }
 
             .tooltipVal {
                 color: var(--brand-primary);
                 font-size: 13px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
             }
         }
 
@@ -359,7 +359,7 @@
                         height: 10px;
                         border-radius: 50%;
                         background: var(--brand-primary);
-                        border: 2px solid #0B0E0D;
+                        border: 2px solid #081016;
                         box-shadow: 0 0 10px var(--brand-primary);
                         transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
                         z-index: 2;
@@ -369,14 +369,14 @@
                     &.activeMarker {
                         .pointHalo {
                             transform: scale(1.6);
-                            background: rgba(0, 242, 254, 0.35);
+                            background: rgba(0, 211, 242, 0.35);
                             opacity: 1;
                         }
 
                         .pointDot {
                             transform: scale(1.35);
-                            background: #00F2FE;
-                            box-shadow: 0 0 14px #00F2FE;
+                            background: #00d3f2;
+                            box-shadow: 0 0 14px #00d3f2;
                             border-color: var(--palette-white);
                         }
                     }
@@ -408,7 +408,7 @@
                 .dayName {
                     color: rgba(var(--palette-white-rgb), 0.5);
                     font-size: 11px;
-                    font-family: "Euclid-Medium", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
 
                     @include respond-to('sm') {
                         font-size: 9.5px;
@@ -419,7 +419,7 @@
                     color: var(--text-on-dark);
                     font-size: 12px;
                     font-weight: 700;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
 
                     @include respond-to('sm') {
                         font-size: 10.5px;
@@ -453,7 +453,7 @@
         color: var(--button-primary-text);
         font-size: 14px;
         font-weight: 700;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         padding: 10px 22px;
         border-radius: 99px;
         display: flex;
@@ -529,7 +529,7 @@
                 color: var(--text-on-dark);
                 font-size: 16px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
             }
 
             .oracleCategory {
@@ -573,7 +573,7 @@
             color: var(--text-on-dark);
             font-size: 22px;
             font-weight: 700;
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
 
             .priceUp {
                 color: var(--palette-emerald-300);
@@ -640,7 +640,7 @@
                 color: var(--text-on-dark);
                 font-size: 13px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
 
                 &.valGreen {
                     color: var(--palette-emerald-300);

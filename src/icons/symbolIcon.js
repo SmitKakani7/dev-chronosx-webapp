@@ -51,8 +51,8 @@ function renderBadgeContent(code, cx, cy, r) {
   if (c === 'ALL') {
     return (
       <g key={idPrefix}>
-        <circle cx={cx} cy={cy} r={r} fill="#18C98B" stroke="#10B981" strokeWidth="1" />
-        <text x={cx} y={cy + 3.5} fontSize="9" fontWeight="800" fill="#040605" textAnchor="middle" fontFamily="sans-serif">ALL</text>
+        <circle cx={cx} cy={cy} r={r} fill="#00B7FF" stroke="#10B981" strokeWidth="1" />
+        <text x={cx} y={cy + 3.5} fontSize="9" fontWeight="800" fill="#040709" textAnchor="middle" fontFamily="sans-serif">ALL</text>
       </g>
     );
   }
@@ -270,7 +270,7 @@ function renderBadgeContent(code, cx, cy, r) {
   if (c === 'SOL') {
     return (
       <g key={idPrefix}>
-        <circle cx={cx} cy={cy} r={r} fill="#14F195" />
+        <circle cx={cx} cy={cy} r={r} fill="#00B7FF" />
         <text x={cx} y={cy + 3.8} fontSize="8" fontWeight="bold" fill="#000000" textAnchor="middle" fontFamily="sans-serif">SOL</text>
       </g>
     );

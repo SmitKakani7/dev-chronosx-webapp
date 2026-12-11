@@ -164,13 +164,13 @@
 
                         .itemBadge {
                             background: var(--palette-emerald-50);
-                            border-color: #A7F3D0;
+                            border-color: #81d9ff;
                             color: var(--palette-emerald-700);
                             transition: all 0.2s ease;
 
                             &.comingSoonBadge {
                                 background: var(--palette-emerald-50);
-                                border-color: #A7F3D0;
+                                border-color: #81d9ff;
                                 color: var(--palette-emerald-700);
                                 box-shadow: none;
                             }

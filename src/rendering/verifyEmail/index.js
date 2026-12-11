@@ -101,8 +101,8 @@ export default function VerifyEmail() {
                 <div className={styles.authCard}>
                     {/* Redesigned Logo */}
                     <div className={styles.logoWrapper}>
-                        <Link href="/" className={styles.logoLink} title="ChronosX Home">
-                            <img src={Logo} alt="ChronosX Logo" className={styles.logoImg} />
+                        <Link href="/" className={styles.logoLink} title="Lunar Wolf Home">
+                            <img src={Logo} alt="Lunar Wolf Logo" className={styles.logoImg} />
                         </Link>
                     </div>
 
@@ -142,7 +142,7 @@ export default function VerifyEmail() {
                                         <button
                                             type="button"
                                             onClick={() => setStatus(STATUS.OTP)}
-                                            style={{ background: 'transparent', border: 'none', color: '#18C98B', cursor: 'pointer', fontSize: '14px' }}
+                                            style={{ background: 'transparent', border: 'none', color: '#00B7FF', cursor: 'pointer', fontSize: '14px' }}
                                         >
                                             {t('auth.enterOtpCode', 'Enter 6-digit Code')}
                                         </button>
@@ -165,7 +165,7 @@ export default function VerifyEmail() {
                                         {t('auth.enterOtpCode', 'Enter 6-digit Code')}
                                     </button>
                                     <div style={{ marginTop: '16px' }}>
-                                        <Link href="/signup" style={{ color: '#18C98B', fontSize: '14px', textDecoration: 'none' }}>
+                                        <Link href="/signup" style={{ color: '#00B7FF', fontSize: '14px', textDecoration: 'none' }}>
                                             ← {t('auth.backToSignUp', 'Back to Sign Up')}
                                         </Link>
                                     </div>

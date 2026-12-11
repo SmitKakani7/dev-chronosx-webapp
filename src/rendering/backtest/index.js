@@ -126,8 +126,8 @@ export default function BacktestPage() {
         toast.success(msg, {
             style: {
                 background: '#0D1424',
-                color: '#18C98B',
-                border: '1px solid rgba(24, 201, 139, 0.3)'
+                color: '#00B7FF',
+                border: '1px solid rgba(0, 183, 255, 0.3)'
             }
         });
     }, []);
@@ -179,7 +179,7 @@ export default function BacktestPage() {
     }, [symbol, interval, capital, quantity, fromDate, toDate]);
 
     /**
-     * Execute Run Backtest by Strategy ID (POST /backtest/v1/interactive-run)
+     * Execute Run Backtest by Strategy ID (POST /api/v1/backtest/interactive-run)
      */
     const executeRunById = useCallback(async (stratMeta) => {
         if (!stratMeta?.strategy_id) return;
@@ -406,7 +406,7 @@ export default function BacktestPage() {
                 // If previous response exists, load it immediately without re-running backtest API
                 applyCachedData(cachedResult);
             } else {
-                // First time run: execute POST /backtest/v1/interactive-run
+                // First time run: execute POST /api/v1/backtest/interactive-run
                 executeRunById(stratMeta);
             }
         } else {
@@ -696,7 +696,7 @@ export default function BacktestPage() {
                             /* Empty State Screen */
                             <div className={studioStyles.emptyState}>
                                 <div className={studioStyles.emptyIllustration}>
-                                    <AiBotSparkIcon size={44} color="#18C98B" />
+                                    <AiBotSparkIcon size={44} color="#00B7FF" />
                                 </div>
                                 <h2>Algorithmic Strategy Backtester</h2>
                                 <p>
@@ -705,21 +705,21 @@ export default function BacktestPage() {
                                 <div className={studioStyles.flowSteps}>
                                     <div className={studioStyles.stepBox}>
                                         <div className={studioStyles.stepIconWrap}>
-                                            <SlidersTuneIcon size={16} color="#18C98B" />
+                                            <SlidersTuneIcon size={16} color="#00B7FF" />
                                         </div>
                                         <h4>Configure Parameters</h4>
                                         <p>Set symbol, timeframe, date range, capital and quantity above.</p>
                                     </div>
                                     <div className={studioStyles.stepBox}>
                                         <div className={studioStyles.stepIconWrap}>
-                                            <ShieldCheckIcon size={16} color="#18C98B" />
+                                            <ShieldCheckIcon size={16} color="#00B7FF" />
                                         </div>
                                         <h4>Validate & Inspect</h4>
                                         <p>Review entry rules, stop loss, and target conditions.</p>
                                     </div>
                                     <div className={studioStyles.stepBox}>
                                         <div className={studioStyles.stepIconWrap}>
-                                            <RocketRunIcon size={16} color="#18C98B" />
+                                            <RocketRunIcon size={16} color="#00B7FF" />
                                         </div>
                                         <h4>Simulate & Audit</h4>
                                         <p>Run backtest across historical candles with 1-click execution.</p>

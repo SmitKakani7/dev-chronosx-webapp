@@ -44,7 +44,7 @@
                         }
 
                         .visionSectionTitle {
-                            font-family: var(--font-syne), "Syne", sans-serif;
+                            font-family: var(--font-inter-sans), sans-serif;
                             font-size: 14px;
                             font-weight: 700;
                         }
@@ -211,7 +211,7 @@
                 }
 
                 .visionOverviewCard {
-                    background: #111318;
+                    background: #0f1926;
                     border: 1px solid rgba(var(--palette-white-rgb), 0.1);
                     border-radius: 10px;
                     padding: 12px 16px;
@@ -521,7 +521,7 @@
                     gap: 2px;
 
                     .clarificationOptionLabel {
-                        font-family: "Euclid-SemiBold", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                         font-size: 13px;
                         font-weight: 600;
                     }

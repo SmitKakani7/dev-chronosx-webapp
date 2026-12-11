@@ -132,7 +132,7 @@ function BannerSpeedometer({ score = 80, maxScore = 100 }) {
     }
 
     const scoreRatio = score / validMax;
-    const scoreColor = scoreRatio >= 0.75 ? '#18C98B' : scoreRatio >= 0.5 ? '#38bdf8' : '#f59e0b';
+    const scoreColor = scoreRatio >= 0.75 ? '#00B7FF' : scoreRatio >= 0.5 ? '#38bdf8' : '#f59e0b';
     const riskLabel = scoreRatio >= 0.75 ? t('riskManagement.verdictHeroBanner.lowRisk', 'LOW RISK') : scoreRatio >= 0.5 ? t('riskManagement.verdictHeroBanner.moderate', 'MODERATE') : t('riskManagement.verdictHeroBanner.highHazard', 'HIGH HAZARD');
     const isTripleDigit = String(score).length >= 3;
     const slashX = CX + (isTripleDigit ? 33 : 26);

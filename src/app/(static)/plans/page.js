@@ -1,22 +1,22 @@
 import SubscriptionPlansView from '@/rendering/plans';
 
 export const metadata = {
-    title: 'Pricing Plans & CX Credits',
+    title: 'Pricing Plans & LW Credits',
     description: 'Choose from flexible credit packages to power your AI trading analyses, strategy backtests, and real-time market queries.',
     alternates: {
-        canonical: 'https://chronosx.com/plans',
+        canonical: 'https://lunarwolf.ai/plans',
     },
     openGraph: {
-        title: 'Pricing Plans & CX Credits | ChronosX',
+        title: 'Pricing Plans & LW Credits | Lunar Wolf',
         description: 'Choose from flexible credit packages to power your AI trading analyses, strategy backtests, and real-time market queries.',
-        url: 'https://chronosx.com/plans',
-        siteName: 'ChronosX',
+        url: 'https://lunarwolf.ai/plans',
+        siteName: 'Lunar Wolf',
         images: [
             {
                 url: '/assets/logo/logo.png',
                 width: 1200,
                 height: 630,
-                alt: 'ChronosX Pricing Plans and CX Credits',
+                alt: 'Lunar Wolf Pricing Plans and LW Credits',
             },
         ],
         locale: 'en_US',
@@ -24,7 +24,7 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Pricing Plans & CX Credits | ChronosX',
+        title: 'Pricing Plans & LW Credits | Lunar Wolf',
         description: 'Choose from flexible credit packages to power your AI trading analyses, strategy backtests, and real-time market queries.',
         images: ['/assets/logo/logo.png'],
     },
@@ -33,12 +33,12 @@ export const metadata = {
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    'name': 'ChronosX CX Credits & Subscriptions',
-    'url': 'https://chronosx.com/plans',
+    'name': 'Lunar Wolf LW Credits & Subscriptions',
+    'url': 'https://lunarwolf.ai/plans',
     'description': 'Choose from flexible credit packages to power your AI trading analyses, strategy backtests, and real-time market queries.',
     'brand': {
         '@type': 'Brand',
-        'name': 'ChronosX'
+        'name': 'Lunar Wolf'
     },
     'offers': {
         '@type': 'AggregateOffer',

@@ -52,7 +52,7 @@ export default function TradingProfileAnalysisCard({
             <div className={styles.cardHeaderRow}>
                 <div className={styles.cardTitleWrap}>
                     <div className={styles.aiPulseIcon}>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                         </svg>
                     </div>
@@ -162,7 +162,7 @@ export default function TradingProfileAnalysisCard({
                 </div>
             </div>
 
-            {/* ChronosX AI Trading Assessment Response */}
+            {/* Lunar Wolf AI Trading Assessment Response */}
             <AiAssessmentCard
                 analysis={latestAnalysis || dataObj}
                 preferences={preferences}

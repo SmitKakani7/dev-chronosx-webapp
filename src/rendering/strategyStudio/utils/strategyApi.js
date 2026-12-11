@@ -3,6 +3,7 @@
  */
 import { generateSimulatedBacktest } from './backtestEngine';
 import { getStoredUserId } from '@/lib/authSession';
+import { BACKTEST_API_PATH, resolveBacktestApiBase } from '@/lib/backtestApiBase';
 
 /**
  * Helper to construct headers with Bearer token if present
@@ -21,25 +22,7 @@ const getAuthHeaders = () => {
     return headers;
 };
 
-/**
- * Resolves the Backtest & Wizard API base URL dynamically from environment variables.
- * Priority:
- * 1. process.env.NEXT_PUBLIC_BACKTEST_API_URL
- * 2. process.env.NEXT_PUBLIC_BACKEND_URL (appended with /backtest/v1 if not present)
- * 3. process.env.NEXT_PUBLIC_API_URL
- * 4. Fallback relative path '/backtest/v1'
- */
-export const getApiBase = () => {
-
-    const backend = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_BACKTEST_API_URL || '').replace(/\/+$/, '');
-    if (backend) {
-        if (backend.endsWith('/backtest/v1')) {
-            return backend;
-        }
-        return `${backend}/backtest/v1`;
-    }
-    return '/backtest/v1';
-};
+export const getApiBase = resolveBacktestApiBase;
 
 export const strategyStudioApi = {
     /**
@@ -90,7 +73,7 @@ export const strategyStudioApi = {
 
     /**
      * Fetch list of chat sessions for user
-     * GET /backtest/v1/wizard/chat-sessions/{user_id}?limit=30
+     * GET /api/v1/backtest/wizard/chat-sessions/{user_id}?limit=30
      */
     getChatSessions: async (userId, limit = 30) => {
         try {
@@ -112,7 +95,7 @@ export const strategyStudioApi = {
 
     /**
      * Get specific session messages
-     * GET /backtest/v1/wizard/chat-sessions/{user_id}?session_id={session_id}
+     * GET /api/v1/backtest/wizard/chat-sessions/{user_id}?session_id={session_id}
      */
     getSessionMessages: async (userId, sessionId) => {
         try {
@@ -134,7 +117,7 @@ export const strategyStudioApi = {
 
     /**
      * Delete a chat session
-     * DELETE /backtest/v1/wizard/chat-sessions/{user_id}/{session_id}
+     * DELETE /api/v1/backtest/wizard/chat-sessions/{user_id}/{session_id}
      */
     deleteChatSession: async (userId, sessionId) => {
         try {
@@ -156,7 +139,7 @@ export const strategyStudioApi = {
     },
 
     /**
-     * Generate Strategy JSON from AI Draft via /backtest/v1/wizard/generate
+     * Generate Strategy JSON from AI Draft via /api/v1/backtest/wizard/generate
      */
     generateStrategy: async ({ sessionId, draft, strategyName, userId }) => {
         const stratName = strategyName || draft?.strategy_name || draft?.name || "AI Strategy";
@@ -175,7 +158,7 @@ export const strategyStudioApi = {
             const apiBase = getApiBase();
             const candidateUrls = [
                 `${apiBase}/wizard/generate`,
-                '/backtest/v1/wizard/generate'
+                `${BACKTEST_API_PATH}/wizard/generate`
             ];
 
             for (const url of candidateUrls) {
@@ -213,7 +196,7 @@ export const strategyStudioApi = {
                 } catch (_) {}
             }
         } catch (err) {
-            console.warn("Backend /backtest/v1/wizard/generate unreachable, using local specification builder:", err.message);
+            console.warn("Backend /api/v1/backtest/wizard/generate unreachable, using local specification builder:", err.message);
         }
 
         const sym = draft?.instrument || "XAUUSD";
@@ -274,7 +257,7 @@ export const strategyStudioApi = {
 
     /**
      * Run Backtest Execution
-     * Strictly calls POST /backtest/v1/interactive-run
+     * Calls POST /api/v1/backtest/interactive-run
      */
     runBacktest: async (payload) => {
         try {
@@ -326,7 +309,7 @@ export const strategyStudioApi = {
             } else {
                 const errText = await res.text().catch(() => '');
                 const cleanErr = errText.includes('<html') ? 'Engine offline or returned non-JSON response.' : errText;
-                console.warn(`[strategyApi] /backtest/v1/interactive-run returned HTTP ${res.status}:`, cleanErr);
+                console.warn(`[strategyApi] /api/v1/backtest/interactive-run returned HTTP ${res.status}:`, cleanErr);
                 return {
                     status: "error",
                     success: false,
@@ -356,7 +339,7 @@ export const strategyStudioApi = {
 
     /**
      * Run Backtest Execution by Strategy ID
-     * POST /backtest/v1/interactive-run with { strategy_id }
+     * POST /api/v1/backtest/interactive-run with { strategy_id }
      */
     runBacktestById: async ({ strategy_id, strategyId, userId, is_aibot = false, isAiBot = false, ...extra } = {}) => {
         try {
@@ -393,7 +376,7 @@ export const strategyStudioApi = {
             } else {
                 const errText = await res.text().catch(() => '');
                 const cleanErr = errText.includes('<html') ? 'Engine offline or returned non-JSON response.' : errText;
-                console.warn(`[strategyApi] /backtest/v1/interactive-run returned HTTP ${res.status}:`, cleanErr);
+                console.warn(`[strategyApi] /api/v1/backtest/interactive-run returned HTTP ${res.status}:`, cleanErr);
                 return {
                     status: "error",
                     success: false,
@@ -422,16 +405,8 @@ export const strategyStudioApi = {
  * 2. process.env.NEXT_PUBLIC_BACKTEST_API_URL or process.env.NEXT_PUBLIC_BACKEND_URL
  */
 export const getInteractiveApiBase = () => {
-    if (typeof window !== 'undefined') {
-        const custom = localStorage.getItem('copilot_api');
-        if (custom) return custom.replace(/\/+$/, '');
-    }
-    const envBacktest = process.env.NEXT_PUBLIC_BACKTEST_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL;
-    if (envBacktest) {
-        const clean = envBacktest.replace(/\/+$/, '');
-        return clean.endsWith('/backtest/v1') ? clean : `${clean}/backtest/v1`;
-    }
-    return '/backtest/v1';
+    const custom = typeof window !== 'undefined' ? localStorage.getItem('copilot_api')?.trim() : '';
+    return resolveBacktestApiBase(custom || process.env.NEXT_PUBLIC_BACKTEST_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '');
 };
 
 /**
@@ -553,7 +528,7 @@ export async function downloadMql({ sessionId, strategyId, strategy, isHistorica
                   strategy.name ||
                   (Array.isArray(strategy.stock_name) && strategy.stock_name[0]
                       ? `${strategy.stock_name[0]} Strategy`
-                      : 'ChronosX Strategy'),
+                      : 'Lunar Wolf Strategy'),
           }
         : null;
 

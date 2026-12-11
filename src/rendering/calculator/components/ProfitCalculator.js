@@ -208,7 +208,7 @@ export default function ProfitCalculator({ onCopy, copied }) {
                         {profitResult.riskRewardRatio && (
                             <div className={styles.breakdownItem}>
                                 <span>{t('calculator.riskRewardRatio', 'Risk / Reward Ratio')}</span>
-                                <span style={{ color: '#18C98B' }}>1 : {profitResult.riskRewardRatio}</span>
+                                <span style={{ color: '#00B7FF' }}>1 : {profitResult.riskRewardRatio}</span>
                             </div>
                         )}
                         {profitResult.riskAmount > 0 && (

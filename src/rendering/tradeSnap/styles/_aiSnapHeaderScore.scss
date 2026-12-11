@@ -3,9 +3,9 @@
 .dashboardWrapper {
     // Theme Variables - Default / Dark Mode
     --card-bg: radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 75%),
-               radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+               radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
                radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 75%),
-               #121514;
+               #0a111a;
     --card-border: rgba(var(--palette-emerald-rgb), 0.18);
     --card-shadow: 0 10px 28px rgba(var(--palette-black-rgb), 0.5), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
     --box-bg: rgba(var(--palette-emerald-rgb), 0.06);
@@ -24,11 +24,11 @@
     --code-color: rgba(var(--palette-white-rgb), 0.7);
     --bull-hero-bg: radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
                     radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
-                    #121514;
+                    #0a111a;
     --bear-hero-bg: radial-gradient(ellipse 35% 85% at 0% 50%, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.06) 50%, transparent 75%),
                     radial-gradient(ellipse 35% 85% at 100% 50%, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.06) 50%, transparent 75%),
-                    #121514;
-    --neutral-hero-bg: #121514;
+                    #0a111a;
+    --neutral-hero-bg: #0a111a;
     --tp-card-bg: rgba(var(--palette-black-rgb), 0.35);
     --tp-card-border: rgba(var(--palette-emerald-rgb), 0.18);
 
@@ -200,7 +200,7 @@
         text-transform: uppercase;
 
         &:hover:not(:disabled) {
-            background: #15b57c;
+            background: #1da9e8;
             box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.35);
             transform: translateY(-1px);
         }

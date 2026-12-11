@@ -7,12 +7,17 @@
   position: relative;
   text-align: center;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 50%, #040c09 0%, var(--palette-page-darker) 60%, #020202 100%);
+  background: radial-gradient(ellipse at 50% 50%, #040709 0%, var(--palette-page-darker) 60%, #020202 100%);
+
+  :global(.container) {
+    position: relative;
+    z-index: 3;
+  }
 
   :global(html.light) &,
   :global(html[data-theme="light"]) &,
   :global([data-theme="light"]) & {
-    background: linear-gradient(180deg, var(--palette-emerald-100) 0%, #E8F9F1 50%, var(--palette-emerald-100) 100%);
+    background: linear-gradient(180deg, var(--palette-emerald-100) 0%, #E0F2FE 50%, var(--palette-emerald-100) 100%);
     border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
     border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
 
@@ -101,7 +106,7 @@
     }
 
     h2 {
-      font-family: var(--font-syne), "Syne", sans-serif;
+      font-family: var(--font-inter-sans), sans-serif;
       font-size: 45px;
       font-weight: 800;
       line-height: 1.12;
@@ -270,7 +275,7 @@
       inset: 0;
       border-radius: 18px;
       padding: 1.5px;
-      background: linear-gradient(0deg, var(--brand-primary) 0%, rgba(110, 231, 183, 0.6) 30%, rgba(var(--palette-emerald-rgb), 0.15) 60%, transparent 100%);
+      background: linear-gradient(0deg, var(--brand-primary) 0%, rgba(107, 197, 224, 0.6) 30%, rgba(var(--palette-emerald-rgb), 0.15) 60%, transparent 100%);
       -webkit-mask: linear-gradient(var(--palette-white) 0 0) content-box, linear-gradient(var(--palette-white) 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;

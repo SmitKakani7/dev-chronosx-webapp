@@ -62,7 +62,7 @@ export default function MyBotsEmptyState({
 
                         <div className={styles.botBody}>
                             <p className={styles.botDescription}>
-                                {t('myBots.aiCardDesc', 'Describe your trading strategy concept or archetype in plain English. ChronosX AI handles quantitative parameter formulas, indicator conditions, and backtest simulations instantly.')}
+                                {t('myBots.aiCardDesc', 'Describe your trading strategy concept or archetype in plain English. Lunar Wolf AI handles quantitative parameter formulas, indicator conditions, and backtest simulations instantly.')}
                             </p>
 
                             <div className={styles.featureList}>
@@ -142,7 +142,7 @@ export default function MyBotsEmptyState({
                 <div className={styles.libraryBanner}>
                     <div className={styles.libraryBannerContent}>
                         <div className={styles.bannerIconBox}>
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <rect x="3" y="3" width="7" height="7" rx="1.5" />
                                 <rect x="14" y="3" width="7" height="7" rx="1.5" />
                                 <rect x="3" y="14" width="7" height="7" rx="1.5" />

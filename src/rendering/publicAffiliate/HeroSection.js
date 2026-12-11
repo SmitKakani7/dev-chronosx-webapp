@@ -53,16 +53,16 @@ export default function HeroSection({ onJoinClick, onHowItWorksClick }) {
       <div className="container">
         <div className={styles.heroBadge}>
           <span className={styles.pulseDot} />
-          {t('publicAffiliate.heroSection.badge', 'ChronosX Affiliate Program')}
+          {t('publicAffiliate.heroSection.badge', 'Lunar Wolf Affiliate Program')}
         </div>
 
         <h1 className={styles.heroTitle}>
           {t('publicAffiliate.heroSection.titleLine1', 'Earn More with')} <br />
-          <span className={styles.highlight}>{t('publicAffiliate.heroSection.titleLine2', 'ChronosX Affiliate Program')}</span>
+          <span className={styles.highlight}>{t('publicAffiliate.heroSection.titleLine2', 'Lunar Wolf Affiliate Program')}</span>
         </h1>
 
         <p className={styles.heroSubtext}>
-          {t('publicAffiliate.heroSection.subtext', 'Share ChronosX with your audience and earn recurring commissions from qualifying referral activity. It\'s simple, transparent, and built to help you grow your network.')}
+          {t('publicAffiliate.heroSection.subtext', 'Share Lunar Wolf with your audience and earn recurring commissions from qualifying referral activity. It\'s simple, transparent, and built to help you grow your network.')}
         </p> 
 
         <div className={styles.heroCtaGroup}>

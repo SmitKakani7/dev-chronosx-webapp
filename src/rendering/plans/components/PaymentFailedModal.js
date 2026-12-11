@@ -53,7 +53,7 @@ export default function PaymentFailedModal({
                         <span>
                             {t(
                                 'plans.existingPlanSafe',
-                                'Zero Risk Guarantee: Your existing active plan and CX credits remain 100% untouched and active.'
+                                'Zero Risk Guarantee: Your existing active plan and LW credits remain 100% untouched and active.'
                             )}
                         </span>
                     </div>

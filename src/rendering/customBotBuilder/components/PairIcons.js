@@ -134,13 +134,13 @@ export const ASSET_ICONS = {
         </svg>
     ),
     TIMEFRAME: (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />
         </svg>
     ),
     INDICATOR: (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
         </svg>
     )
@@ -235,7 +235,7 @@ export function TimeframeIcon({ size = 16 }) {
                 height: `${size}px`,
                 marginRight: '8px',
                 flexShrink: 0,
-                color: '#18C98B'
+                color: '#00B7FF'
             }}
         >
             <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">

@@ -191,7 +191,7 @@ export default function TradingViewSymbolIcon({ symbol, size = 22, className = '
                         style={{ objectFit: 'cover', width: '100%', height: '100%' }}
                     />
                 ) : (
-                    <span style={{ fontSize: 9, fontWeight: 800, color: '#18C98B' }}>
+                    <span style={{ fontSize: 9, fontWeight: 800, color: '#00B7FF' }}>
                         {parsed.specialKey.slice(0, 3)}
                     </span>
                 )}
@@ -304,7 +304,7 @@ export default function TradingViewSymbolIcon({ symbol, size = 22, className = '
                     style={{ objectFit: 'cover', width: '100%', height: '100%' }}
                 />
             ) : (
-                <span style={{ fontSize: 10, fontWeight: 800, color: '#18C98B' }}>
+                <span style={{ fontSize: 10, fontWeight: 800, color: '#00B7FF' }}>
                     {parsed.clean.slice(0, 3)}
                 </span>
             )}

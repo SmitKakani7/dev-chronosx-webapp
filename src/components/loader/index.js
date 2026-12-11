@@ -5,7 +5,7 @@ import styles from './loader.module.scss';
 import { useTheme } from '@/context/ThemeContext';
 
 /**
- * Premium Candlestick Market Loader for Chronos X
+ * Premium Candlestick Market Loader for Lunar Wolf
  * Features 5 distinct green & red financial candlestick bars
  * with smooth vertical scaling animation, staggered timing, and theme adaptation.
  *

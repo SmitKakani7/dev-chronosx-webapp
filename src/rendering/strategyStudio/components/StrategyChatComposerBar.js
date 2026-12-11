@@ -64,9 +64,9 @@ export default function StrategyChatComposerBar({
                                 type="button"
                                 onClick={() => setIsOptionBoxDismissed(false)}
                                 style={{
-                                    background: 'rgba(24, 201, 139, 0.12)',
-                                    border: '1px solid rgba(24, 201, 139, 0.35)',
-                                    color: '#18C98B',
+                                    background: 'rgba(0, 183, 255, 0.12)',
+                                    border: '1px solid rgba(0, 183, 255, 0.35)',
+                                    color: '#00B7FF',
                                     borderRadius: '16px',
                                     padding: '4px 14px',
                                     fontSize: '12px',
@@ -77,7 +77,7 @@ export default function StrategyChatComposerBar({
                                     gap: '6px',
                                 }}
                             >
-                                <SparklesMiniIcon size={12} color="#18C98B" />
+                                <SparklesMiniIcon size={12} color="#00B7FF" />
                                 <span>{t('strategyStudio.showOptions', 'Show Options')} ({latestAiMessage.options.length})</span>
                             </button>
                         </div>

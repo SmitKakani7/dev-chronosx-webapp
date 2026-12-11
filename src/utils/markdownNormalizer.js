@@ -1,5 +1,5 @@
 /**
- * AI Response Markdown Normalization Layer for Chronos X
+ * AI Response Markdown Normalization Layer for Lunar Wolf
  *
  * Provides idempotent, deterministic normalization for AI-generated Markdown
  * across Deep Analysis, Quick Chat, and Markdown-based response formats.

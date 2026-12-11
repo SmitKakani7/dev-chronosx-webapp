@@ -66,7 +66,7 @@
     }
 
     .introLabel {
-      font-family: var(--font-syne), "Syne", sans-serif;
+      font-family: var(--font-inter-sans), sans-serif;
       font-size: 30px;
       font-weight: 800;
       color: var(--text-on-dark);
@@ -110,7 +110,7 @@
       }
 
       .simTitle {
-        font-family: var(--font-syne), "Syne", sans-serif;
+        font-family: var(--font-inter-sans), sans-serif;
         font-size: 16px;
         font-weight: 800;
         color: var(--text-on-dark);
@@ -182,7 +182,7 @@
         border-radius: 10px;
         padding: 13px 18px;
         color: var(--button-primary-text);
-        font-family: var(--font-syne), "Syne", sans-serif;
+        font-family: var(--font-inter-sans), sans-serif;
         font-size: 13px;
         font-weight: 800;
         display: flex;
@@ -196,8 +196,8 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      background: rgba(52, 211, 153, 0.07);
-      border: 1px solid rgba(52, 211, 153, 0.25);
+      background: rgba(105, 205, 255, 0.07);
+      border: 1px solid rgba(105, 205, 255, 0.25);
       border-radius: 12px;
       padding: 14px 18px;
 
@@ -374,7 +374,7 @@
 
           &.green {
             background: var(--palette-emerald-300);
-            box-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+            box-shadow: 0 0 8px rgba(105, 205, 255, 0.4);
           }
 
           &.red {
@@ -416,7 +416,7 @@
         width: 180px;
         height: 180px;
         border-radius: 50%;
-        border: 1.5px dashed rgba(52, 211, 153, 0.35);
+        border: 1.5px dashed rgba(105, 205, 255, 0.35);
         animation: spin 14s linear infinite;
       }
 
@@ -425,7 +425,7 @@
         width: 140px;
         height: 140px;
         border-radius: 50%;
-        border: 1px dashed rgba(52, 211, 153, 0.2);
+        border: 1px dashed rgba(105, 205, 255, 0.2);
         animation: spin 8s linear infinite reverse;
       }
 
@@ -433,9 +433,9 @@
         width: 110px;
         height: 110px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(52, 211, 153, 0.18) 0%, rgba(4, 5, 10, 0.95) 70%);
+        background: radial-gradient(circle, rgba(105, 205, 255, 0.18) 0%, rgba(4, 5, 10, 0.95) 70%);
         border: 2px solid var(--palette-emerald-300);
-        box-shadow: 0 0 40px rgba(52, 211, 153, 0.3);
+        box-shadow: 0 0 40px rgba(105, 205, 255, 0.3);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -450,7 +450,7 @@
         }
 
         .loopNum {
-          font-family: var(--font-syne), "Syne", sans-serif;
+          font-family: var(--font-inter-sans), sans-serif;
           font-size: 26px;
           font-weight: 900;
           color: var(--text-on-dark);

@@ -179,7 +179,7 @@ const SolDisc = ({ overlap = false }) => (
     <div className={`${styles.flagDisc} ${overlap ? styles.flagDiscOverlap : ''}`}>
         <svg viewBox="0 0 32 32" width="100%" height="100%">
             <circle cx="16" cy="16" r="16" fill="#000000" />
-            <path d="M8 20L11 17H24L21 20H8ZM8 12L11 9H24L21 12H8ZM11 16L8 13H21L24 16H11Z" fill="#14F195" />
+            <path d="M8 20L11 17H24L21 20H8ZM8 12L11 9H24L21 12H8ZM11 16L8 13H21L24 16H11Z" fill="#00B7FF" />
         </svg>
     </div>
 );

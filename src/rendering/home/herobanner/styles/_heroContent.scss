@@ -47,7 +47,7 @@
                 .badgeText {
                     color: rgba(var(--palette-white-rgb), 0.92);
                     font-size: 14px;
-                    font-family: var(--font-plus-jakarta), sans-serif;
+                    font-family: var(--font-inter-sans), sans-serif;
                     font-weight: 500;
                     display: flex;
                     align-items: center;
@@ -64,10 +64,10 @@
 
     // High Impact Centered Headline with Candlesticks SVG Icon
     .heroTitle {
-        font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-family: var(--font-inter-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         font-size: clamp(32px, 4.4vw, 54px);
         line-height: 1.14;
-        font-weight: 900;
+        font-weight: 400;
         letter-spacing: -0.02em;
         color: var(--text-on-dark);
         margin: 0 0 20px 0;
@@ -90,10 +90,11 @@
             flex-wrap: wrap;
 
             .gradientText {
-                color: var(--brand-primary);
-                background: var(--brand-primary);
+                color: var(--palette-emerald-mint);
+                background: var(--palette-emerald-mint);
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
+                font-weight: 600;
                 display: inline;
             }
         }
@@ -115,7 +116,7 @@
             height: 38px;
             display: block;
             background: transparent;
-            filter: drop-shadow(0 0 14px rgba(83, 230, 180, 0.85));
+            filter: drop-shadow(0 0 14px rgba(107, 197, 224, 0.85));
         }
 
         @include respond-to("tab") {
@@ -156,7 +157,7 @@
     // Centered Hero Description
     .heroDesc {
         color: var(--text-on-dark);
-        font-family: "Euclid-Regular", sans-serif;
+        font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
         font-size: 16px;
         line-height: 1.6;
         margin: 0 auto 34px auto;
@@ -258,7 +259,7 @@
                 width: 32px;
                 height: 32px;
                 border-radius: 50%;
-                border: 2px solid #08110D;
+                border: 2px solid #081016;
                 margin-left: -7px;
                 object-fit: cover;
                 display: block;
@@ -397,9 +398,9 @@
             height: 100%;
             background: linear-gradient(90deg,
                     transparent 0%,
-                    rgba(var(--palette-emerald-rgb), 0.05) 30%,
-                    rgba(110, 231, 183, 0.22) 50%,
-                    rgba(var(--palette-white-rgb), 0.2) 60%,
+                    rgba(0, 183, 255, 0.06) 30%,
+                    rgba(129, 217, 255, 0.22) 50%,
+                    rgba(0, 183, 255, 0.12) 65%,
                     transparent 100%);
             transform: skewX(-24deg);
             pointer-events: none;
@@ -624,7 +625,7 @@
                 background: linear-gradient(90deg,
                         transparent 0%,
                         rgba(var(--palette-emerald-rgb), 0.08) 30%,
-                        rgba(52, 211, 153, 0.25) 50%,
+                        rgba(105, 205, 255, 0.25) 50%,
                         rgba(var(--palette-white-rgb), 0.75) 60%,
                         transparent 100%);
             }

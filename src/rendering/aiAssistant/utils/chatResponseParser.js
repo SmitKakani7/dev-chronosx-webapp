@@ -286,7 +286,7 @@ export const buildAssistantMessage = (parsed) => {
 
     // Strip unwanted leading "Welcome!" greetings for buy/sell or clarification queries
     if (parsed.query_type === 'trade_decision_clarification' || parsed.response_format === 'interactive_clarification') {
-        rawContent = rawContent.replace(/^(Welcome[!,\.]?\s*(?:to\s+Chronos[xX][!,\.]?\s*)?(?:I\s+am\s+here\s+to\s+help\s+you\s+navigate\s+your\s+[A-Za-z0-9\/]+\s+trade\s+today[!\.]?\s*)?)/i, '').trim();
+        rawContent = rawContent.replace(/^(Welcome[!,\.]?\s*(?:to\s+(?:Chronos[xX]|Lunar\s*Wolf)[!,\.]?\s*)?(?:I\s+am\s+here\s+to\s+help\s+you\s+navigate\s+your\s+[A-Za-z0-9\/]+\s+trade\s+today[!\.]?\s*)?)/i, '').trim();
         if (rawContent) {
             rawContent = rawContent.charAt(0).toUpperCase() + rawContent.slice(1);
         }

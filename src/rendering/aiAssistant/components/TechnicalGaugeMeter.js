@@ -211,7 +211,7 @@ export default function TechnicalGaugeMeter({
                         className={styles.indicatorsToggleBtn}
                         onClick={handleToggle}
                         aria-expanded={isExpanded}
-                        style={isExpanded ? { color: '#18C98B' } : undefined}
+                        style={isExpanded ? { color: '#00B7FF' } : undefined}
                     >
                         <span>{isExpanded ? dict.hideIndicators : dict.viewIndicators} ({data.indicators.length})</span>
                         <svg

@@ -355,7 +355,7 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                         : (displayContent && displayContent.trim() !== (msg.short_response || '').trim() ? displayContent : (msg.fullReport || displayContent || ''));
 
                                     const rawRenderable = (msg.query_type === 'trade_decision_clarification' || msg.response_format === 'interactive_clarification')
-                                        ? rawCandidateContent.replace(/^(Welcome[!,\.]?\s*(?:to\s+Chronos[xX][!,\.]?\s*)?(?:I\s+am\s+here\s+to\s+help\s+you\s+navigate\s+your\s+[A-Za-z0-9\/]+\s+trade\s+today[!\.]?\s*)?)/i, '').trim()
+                                        ? rawCandidateContent.replace(/^(Welcome[!,\.]?\s*(?:to\s+(?:Chronos[xX]|Lunar\s*Wolf)[!,\.]?\s*)?(?:I\s+am\s+here\s+to\s+help\s+you\s+navigate\s+your\s+[A-Za-z0-9\/]+\s+trade\s+today[!\.]?\s*)?)/i, '').trim()
                                         : rawCandidateContent;
 
                                     const finalRenderableContent = (tapPrompt && rawRenderable)

@@ -1,5 +1,5 @@
 export default function sitemap() {
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://chronosx.com';
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://lunarwolf.ai';
     const lastModified = new Date();
 
     return [

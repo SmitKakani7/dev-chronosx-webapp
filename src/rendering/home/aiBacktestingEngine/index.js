@@ -2,6 +2,7 @@
 import React from 'react';
 import styles from './aiBacktestingEngine.module.scss';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 import { useLanguage } from '@/context/LanguageContext';
 
 const getLeftCards = (t) => [
@@ -117,6 +118,7 @@ export default function AiBacktestingEngine() {
   const { t } = useLanguage();
   return (
     <section className={styles.backtestingSection}>
+      <WolfSectionBackdrop orbPattern="center-halo" wolfMotif="moon-tr" withSmoke />
       <div className="container">
         <SectionHeader
           align="center"
@@ -139,15 +141,15 @@ export default function AiBacktestingEngine() {
           >
             <defs>
               <linearGradient id="traceBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="rgba(24, 201, 139, 0.2)" />
+                <stop offset="0%" stopColor="rgba(0, 183, 255, 0.2)" />
                 <stop offset="50%" stopColor="rgba(182, 255, 234, 0.45)" />
-                <stop offset="100%" stopColor="rgba(24, 201, 139, 0.2)" />
+                <stop offset="100%" stopColor="rgba(0, 183, 255, 0.2)" />
               </linearGradient>
 
               <linearGradient id="signalFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#18c98b" />
+                <stop offset="0%" stopColor="#00B7FF" />
                 <stop offset="50%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#18c98b" />
+                <stop offset="100%" stopColor="#00B7FF" />
               </linearGradient>
             </defs>
 
@@ -158,7 +160,7 @@ export default function AiBacktestingEngine() {
                   <path
                     d={trace.d}
                     className={styles.traceLine}
-                    stroke="rgba(24, 201, 139, 0.22)"
+                    stroke="rgba(0, 183, 255, 0.22)"
                     strokeWidth="1.15"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -192,7 +194,7 @@ export default function AiBacktestingEngine() {
                   <path
                     d={trace.d}
                     className={styles.pipeAura}
-                    stroke="rgba(24, 201, 139, 0.34)"
+                    stroke="rgba(0, 183, 255, 0.34)"
                     strokeWidth="22"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -209,7 +211,7 @@ export default function AiBacktestingEngine() {
                   {/* Bright glass bevel rim */}
                   <path
                     d={trace.d}
-                    stroke="rgba(24, 201, 139, 0.48)"
+                    stroke="rgba(0, 183, 255, 0.48)"
                     strokeWidth="12.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -225,7 +227,7 @@ export default function AiBacktestingEngine() {
                   {/* Bright inner teal core */}
                   <path
                     d={trace.d}
-                    stroke="rgba(24, 201, 139, 0.65)"
+                    stroke="rgba(0, 183, 255, 0.65)"
                     strokeWidth="3.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"

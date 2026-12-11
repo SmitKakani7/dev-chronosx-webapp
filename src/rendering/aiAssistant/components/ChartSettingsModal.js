@@ -63,13 +63,13 @@ export default function ChartSettingsModal({
                             />
                         </div>
                         <div className={styles.presetColorRow}>
-                            <button type="button" onClick={() => setDraftBackgroundColor('#060706')} style={{ background: '#060706', color: '#ffffff' }}>
+                            <button type="button" onClick={() => setDraftBackgroundColor('#040709')} style={{ background: '#040709', color: '#ffffff' }}>
                                 {t('aiAssistant.dark', 'Dark')}
                             </button>
-                            <button type="button" onClick={() => setDraftBackgroundColor('#0D0E13')} style={{ background: '#0D0E13', color: '#ffffff' }}>
+                            <button type="button" onClick={() => setDraftBackgroundColor('#0A111A')} style={{ background: '#0A111A', color: '#ffffff' }}>
                                 {t('aiAssistant.midnight', 'Midnight')}
                             </button>
-                            <button type="button" onClick={() => setDraftBackgroundColor('#121318')} style={{ background: '#121318', color: '#ffffff' }}>
+                            <button type="button" onClick={() => setDraftBackgroundColor('#0F1926')} style={{ background: '#0F1926', color: '#ffffff' }}>
                                 {t('aiAssistant.slate', 'Slate')}
                             </button>
                             <button type="button" onClick={() => setDraftBackgroundColor('#FFFFFF')} style={{ background: '#FFFFFF', color: '#0f172a', borderColor: '#cbd5e1' }}>

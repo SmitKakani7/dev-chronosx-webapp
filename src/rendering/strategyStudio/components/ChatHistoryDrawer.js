@@ -98,7 +98,7 @@ export default function ChatHistoryDrawer({
                 {/* Header */}
                 <div className={styles.historyDrawerHeader}>
                     <div className={styles.historyHeaderTitleWrap}>
-                        <ClockHistoryIcon size={18} color="#18C98B" />
+                        <ClockHistoryIcon size={18} color="#00B7FF" />
                         <span className={styles.historyDrawerTitle}>
                             {t('strategyStudio.chatHistory', 'Chat History')}
                         </span>

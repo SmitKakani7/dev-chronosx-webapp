@@ -210,7 +210,7 @@
   inset: 0;
   border: 2.5px solid rgba(var(--palette-emerald-rgb), 0.2);
   border-top-color: var(--brand-primary);
-  border-right-color: #00f2fe;
+  border-right-color: #00d3f2;
   border-radius: 50%;
   animation: stepSpin 0.8s linear infinite;
 }
@@ -376,7 +376,7 @@
 
 .stepperProgressFill {
   height: 100%;
-  background: linear-gradient(90deg, var(--brand-primary), #00f2fe);
+  background: linear-gradient(90deg, var(--brand-primary), #00d3f2);
   border-radius: 9999px;
   transition: width 0.25s ease;
 

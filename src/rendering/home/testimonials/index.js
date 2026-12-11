@@ -4,6 +4,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { motion } from 'framer-motion';
 import styles from './testimonials.module.scss';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 
 export default function Testimonials() {
   const { t } = useLanguage();
@@ -57,13 +58,14 @@ export default function Testimonials() {
 
   return (
     <div className={styles.testimonials}>
+      <WolfSectionBackdrop orbPattern="diagonal-tl" wolfMotif="emblem-subtle" />
       <div className='container'>
         <SectionHeader
           badge={t('homeSections.testimonials.badge', 'TESTIMONIALS')}
-change ther language files too          title1={t('homeSections.testimonials.title1', 'What')}
+          title1={t('homeSections.testimonials.title1', 'What')}
           title2={t('homeSections.testimonials.title2', 'traders say.')}
           breakLine={false}
-          description={t('homeSections.testimonials.description', 'Real reviews from active traders using ChronosX.')}
+          description={t('homeSections.testimonials.description', 'Real reviews from active traders using Lunar Wolf.')}
         />
       </div>
       {/* Standard Width Marquee with Foggy Edge Layers */}

@@ -1,6 +1,6 @@
 /**
- * ChronosX AI — Frontend Semantic Color Rendering Engine
- * Implements the complete ChronosX AI Frontend Color Rendering Specification.
+ * Lunar Wolf AI — Frontend Semantic Color Rendering Engine
+ * Implements the complete Lunar Wolf AI Frontend Color Rendering Specification.
  * Supports: Normal Chat, Deep Research, Chart Analysis, Trade Review, UI Widgets,
  * and all 5 supported languages: English, Hindi, Gujarati, Hinglish, Gujlish.
  */
@@ -13,15 +13,15 @@ export const SEMANTIC_COLORS = {
         green: '#16A34A',
         red: '#DC2626',
         yellow: '#B45309', // Amber-Yellow for high contrast on light mode
-        blue: '#059669', // Emerald brand tone (no blue)
+        blue: '#0284C7', // Lunar Wolf ocean cyan brand tone
         orange: '#EA580C',
         gray: '#64748B',
         textDefault: '#0F172A',
-        link: '#059669',
+        link: '#0284C7',
         bgGreen: 'rgba(22, 163, 74, 0.12)',
         bgRed: 'rgba(220, 38, 38, 0.12)',
         bgYellow: 'rgba(180, 83, 9, 0.12)',
-        bgBlue: 'rgba(5, 150, 105, 0.12)',
+        bgBlue: 'rgba(2, 132, 199, 0.12)',
         bgOrange: 'rgba(234, 88, 12, 0.12)',
         bgGray: 'rgba(100, 116, 139, 0.12)',
     },
@@ -29,15 +29,15 @@ export const SEMANTIC_COLORS = {
         green: '#4ADE80',
         red: '#F87171',
         yellow: '#FACC15',
-        blue: '#18C98B', // ChronosX emerald accent (no blue)
+        blue: '#00B7FF', // Lunar Wolf ice cyan accent
         orange: '#FB923C',
         gray: '#94A3B8',
         textDefault: '#E2E8F0',
-        link: '#18C98B',
+        link: '#81D9FF',
         bgGreen: 'rgba(74, 222, 128, 0.16)',
         bgRed: 'rgba(248, 113, 113, 0.16)',
         bgYellow: 'rgba(250, 204, 21, 0.16)',
-        bgBlue: 'rgba(24, 201, 139, 0.16)',
+        bgBlue: 'rgba(0, 183, 255, 0.16)',
         bgOrange: 'rgba(251, 146, 60, 0.16)',
         bgGray: 'rgba(148, 163, 184, 0.16)',
     }

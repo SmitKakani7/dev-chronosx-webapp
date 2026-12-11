@@ -140,7 +140,7 @@ export default function PaymentSummaryModal({
                         <div className={styles.planOverviewCard}>
                             <div className={styles.planDetails}>
                                 <h4>{t('plans.paymentSummaryModal.tierName', '{{name}} Tier', { name: plan.name })}</h4>
-                                <p>{t('plans.paymentSummaryModal.durationCredits', '{{validity}} Duration • {{credits}} CX Credits', { validity: plan.validity, credits: plan.credits != null ? formatNumber(plan.credits) : t('plans.paymentSummaryModal.unlimited', 'Unlimited') })}</p>
+                                <p>{t('plans.paymentSummaryModal.durationCredits', '{{validity}} Duration • {{credits}} LW Credits', { validity: plan.validity, credits: plan.credits != null ? formatNumber(plan.credits) : t('plans.paymentSummaryModal.unlimited', 'Unlimited') })}</p>
                             </div>
                             <div className={styles.planPriceCol}>
                                 <div className={styles.priceMain}>${plan.price}</div>

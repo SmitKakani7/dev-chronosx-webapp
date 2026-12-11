@@ -3,7 +3,7 @@
     margin: 0 auto;
     padding: 14px 16px 36px;
     color: var(--text-on-dark);
-    font-family: "Euclid-Regular", sans-serif;
+    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
     width: 100%;
     box-sizing: border-box;
 
@@ -97,7 +97,7 @@
             font-weight: 700;
             margin: 0 0 4px;
             color: var(--text-on-dark);
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             letter-spacing: -0.2px;
             word-break: break-word;
 
@@ -246,7 +246,7 @@
             input {
                 width: 100%;
                 box-sizing: border-box;
-                background: #101210;
+                background: #0a111a;
                 border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
                 border-radius: 10px;
                 padding: 10px 14px 10px 42px;
@@ -296,7 +296,7 @@
                 justify-content: center;
                 gap: 6px;
                 padding: 8px 16px;
-                background: #101210;
+                background: #0a111a;
                 border: 1px solid rgba(var(--palette-white-rgb), 0.12);
                 border-radius: 9999px;
                 color: rgba(var(--palette-white-rgb), 0.7);
@@ -373,7 +373,7 @@
 
         .catBtn {
             padding: 6px 16px;
-            background: #101210;
+            background: #0a111a;
             border: 1px solid rgba(var(--palette-white-rgb), 0.1);
             border-radius: 9999px;
             color: rgba(var(--palette-white-rgb), 0.65);
@@ -560,7 +560,7 @@
         line-height: 1.4;
         color: var(--text-on-dark);
         margin: 0 0 10px;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;

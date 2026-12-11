@@ -7,7 +7,7 @@
     position: relative;
     text-align: center;
     overflow: hidden;
-    background: radial-gradient(ellipse at 50% 50%, #040c09 0%, var(--palette-page-darker) 60%, #010101 100%);
+    background: radial-gradient(ellipse at 50% 50%, #040709 0%, var(--palette-page-darker) 60%, #010101 100%);
 
     :global(html.light) & {
         background: var(--bg-surface-light);
@@ -111,7 +111,7 @@
         }
 
         h2 {
-            font-family: var(--font-syne), "Syne", sans-serif;
+            font-family: var(--font-inter-sans), sans-serif;
             font-size: 45px;
             font-weight: 800;
             line-height: 1.12;

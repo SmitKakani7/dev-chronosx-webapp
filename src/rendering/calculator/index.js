@@ -41,7 +41,7 @@ export default function ForexCalculator() {
                 as="h1"
                 badge={t('calculator.badge', 'INSTITUTIONAL QUANT UTILITY')}
                 badgeIcon={
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <rect x="4" y="2" width="16" height="20" rx="2" />
                         <line x1="8" y1="6" x2="16" y2="6" />
                         <line x1="16" y1="14" x2="16" y2="18" />

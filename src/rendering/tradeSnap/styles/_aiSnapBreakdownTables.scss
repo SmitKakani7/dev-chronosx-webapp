@@ -33,9 +33,9 @@
     }
 
     &.tabNavActive {
-        background: #00B074;
+        background: #00b2ff;
         color: var(--text-on-dark);
-        border: 1px solid #00B074;
+        border: 1px solid #00b2ff;
         border-radius: 9999px;
         font-weight: 600;
         box-shadow: 0 2px 8px rgba(0, 176, 116, 0.28);
@@ -287,9 +287,9 @@
         }
 
         &.tabNavActive {
-            background: #00B074;
+            background: #00b2ff;
             color: var(--text-on-dark);
-            border: 1px solid #00B074;
+            border: 1px solid #00b2ff;
             border-radius: 9999px;
             box-shadow: 0 2px 8px rgba(0, 176, 116, 0.28);
         }

@@ -16,7 +16,7 @@
         position: relative;
         width: 100%;
         padding: 95px 0 90px 0;
-        background: radial-gradient(120% 120% at 50% 0%, #061A13 0%, #040E0B 55%, var(--palette-page-darker) 100%);
+        background: radial-gradient(120% 120% at 50% 0%, #0F203B 0%, #040709 55%, var(--palette-page-darker) 100%);
         border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
 
         :global(html.light) & {
@@ -104,7 +104,7 @@
             }
 
             h2 {
-                font-family: var(--font-syne), "Syne", sans-serif;
+                font-family: var(--font-inter-sans), sans-serif;
                 font-size: clamp(30px, 4.5vw, 52px);
                 font-weight: 800;
                 line-height: 1.15;

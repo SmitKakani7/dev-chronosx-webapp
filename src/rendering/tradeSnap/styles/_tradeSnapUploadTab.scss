@@ -82,7 +82,7 @@
         }
 
         .tabSwitcher {
-            background: #08080A;
+            background: #040709;
             border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
             border-radius: 12px;
 
@@ -104,7 +104,7 @@
         }
 
         .panel {
-            background: #0D0E13;
+            background: #0a111a;
             border-color: rgba(var(--palette-emerald-rgb), 0.25);
             box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.6), 0 0 20px rgba(var(--palette-emerald-rgb), 0.03);
         }
@@ -122,7 +122,7 @@
             color: rgba(var(--palette-white-rgb), 0.6);
 
             select {
-                background: #08080A;
+                background: #040709;
                 border-color: rgba(var(--palette-emerald-rgb), 0.3);
                 color: var(--text-on-dark);
             }
@@ -138,23 +138,23 @@
         }
 
         .snapshotImg {
-            background: #060608;
+            background: #040709;
         }
 
         .snapshotEmpty {
-            background: #060608;
+            background: #040709;
             color: rgba(var(--palette-white-rgb), 0.6);
         }
 
         .dualSnapshot {
             img {
-                background: #060608;
+                background: #040709;
                 border-color: rgba(var(--palette-emerald-rgb), 0.25);
             }
         }
 
         .resultsPanel {
-            background: #0D0E13;
+            background: #0a111a;
             border-color: rgba(var(--palette-emerald-rgb), 0.25);
         }
 
@@ -172,7 +172,7 @@
         }
 
         .resultCard {
-            background: #08080A;
+            background: #040709;
             border-color: rgba(var(--palette-emerald-rgb), 0.25);
         }
 
@@ -194,7 +194,7 @@
         }
 
         .detailBox {
-            background: #0f0f11;
+            background: #0a111a;
 
             span {
                 color: rgba(var(--palette-white-rgb), 0.5);
@@ -221,7 +221,7 @@
         }
 
         .riskReward {
-            background: #0f0f11;
+            background: #0a111a;
 
             span {
                 color: var(--text-on-dark);
@@ -245,12 +245,12 @@
         }
 
         .entryNote {
-            background: #0f0f11;
+            background: #0a111a;
             color: rgba(var(--palette-white-rgb), 0.5);
         }
 
         .uploadZone {
-            background: #0f0f11;
+            background: #0a111a;
             border-color: #2d2d34;
         }
 

@@ -30,7 +30,7 @@
             color: var(--text-on-dark);
             font-size: 17px;
             font-weight: 700;
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             margin: 0 0 4px;
 
             @include respond-to('sm') {
@@ -64,8 +64,8 @@
 .tabContentPanel {
     background:
         radial-gradient(ellipse 40% 70% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 80%),
-        radial-gradient(ellipse 40% 70% at 0% 100%, rgba(0, 242, 254, 0.1) 0%, transparent 75%),
-        #121514;
+        radial-gradient(ellipse 40% 70% at 0% 100%, rgba(0, 211, 242, 0.1) 0%, transparent 75%),
+        #0a111a;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 8px;
     padding: 20px 22px;
@@ -88,7 +88,7 @@
             color: var(--text-on-dark);
             font-size: 17px;
             font-weight: 700;
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             margin: 0 0 4px;
 
             [data-theme='light'] &,
@@ -166,7 +166,7 @@
                 color: var(--text-on-dark);
                 font-size: 15px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 margin: 0;
             }
 
@@ -187,7 +187,7 @@
         padding: 10px 20px;
         font-size: 13px;
         font-weight: 600;
-        font-family: "Euclid-Medium", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         cursor: pointer;
         white-space: nowrap;
         transition: all 0.2s ease;
@@ -254,7 +254,7 @@
                 color: var(--text-on-dark);
                 font-size: 14px;
                 font-weight: 600;
-                font-family: "Euclid-SemiBold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
             }
 
             .timelineTime {
@@ -310,7 +310,7 @@
 }
 
 .securityActionRow {
-    background: #0D0E13;
+    background: #0a111a;
     border: 1px solid $borderSubtle;
     border-radius: 12px;
     padding: 14px 18px;
@@ -438,7 +438,7 @@
                     color: var(--text-on-dark);
                     font-size: 14px;
                     font-weight: 600;
-                    font-family: "Euclid-SemiBold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     letter-spacing: -0.1px;
                 }
 
@@ -558,7 +558,7 @@
                     color: var(--text-on-dark);
                     font-size: 14px;
                     font-weight: 700;
-                    font-family: "Euclid-SemiBold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                 }
 
                 .timelineTime {

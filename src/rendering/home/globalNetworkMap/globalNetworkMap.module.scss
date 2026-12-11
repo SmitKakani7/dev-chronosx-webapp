@@ -7,14 +7,14 @@
   width: 100%;
   padding: 100px 0;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 30%, #040e0a 0%, #020705 55%, var(--palette-black) 100%);
+  background: radial-gradient(ellipse at 50% 30%, #040709 0%, #030303 55%, var(--palette-black) 100%);
 
   :global(html.light) & {
     background: var(--bg-surface-light);
     border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
 
     .mapCard {
-      background: radial-gradient(circle at 75% 30%, rgba(var(--palette-emerald-rgb), 0.14) 0%, transparent 60%), #07130F;
+      background: radial-gradient(circle at 75% 30%, rgba(var(--palette-emerald-rgb), 0.14) 0%, transparent 60%), #081016;
       border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
       box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.08);
     }
@@ -53,7 +53,7 @@
     max-width: 1280px;
     margin: 0 auto;
     border-radius: 20px;
-    background: radial-gradient(circle at 75% 30%, rgba(var(--palette-emerald-rgb), 0.12) 0%, transparent 60%), #07130F;
+    background: radial-gradient(circle at 75% 30%, rgba(var(--palette-emerald-rgb), 0.12) 0%, transparent 60%), #081016;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     box-shadow: 0 20px 60px rgba(var(--palette-black-rgb), 0.85), inset 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.12);
     overflow: hidden;
@@ -409,7 +409,7 @@
     }
 
     50% {
-      fill: #A7F3D0;
+      fill: #81d9ff;
       filter: drop-shadow(0 0 2.5px rgba(var(--palette-emerald-rgb), 0.55));
     }
   }
@@ -423,7 +423,7 @@
     }
 
     50% {
-      fill: #E6FFFA;
+      fill: #E0F2FE;
       filter: drop-shadow(0 0 7px rgba(var(--palette-emerald-rgb), 1));
     }
   }

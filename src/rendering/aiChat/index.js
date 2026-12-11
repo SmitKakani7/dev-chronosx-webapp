@@ -89,7 +89,7 @@ export default function AiChat() {
     const handleCopySetup = () => {
         const d = selectedPrompt.demoData;
         const text = [
-            t('aiChat.index.copyHeading', 'CHRONOSX AI TRADE SETUP:'),
+            t('aiChat.index.copyHeading', 'LUNAR WOLF AI TRADE SETUP:'),
             t('aiChat.index.copyPair', 'Pair: {{value}}', { value: d.pair }),
             t('aiChat.index.copyOutlook', 'Outlook: {{value}}', { value: d.title }),
             t('aiChat.index.copyTrend', 'Trend: {{value}}', { value: d.trend }),

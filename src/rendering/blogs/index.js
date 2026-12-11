@@ -37,7 +37,7 @@ export default function BlogsListing() {
                 {/* Uniform Section Header */}
                 <SectionHeader
                     as="h1"
-                    badge={t('blogs.badge', 'CHRONOSX TRADING RESEARCH & INSIGHTS')}
+                    badge={t('blogs.badge', 'LUNAR WOLF TRADING RESEARCH & INSIGHTS')}
                     title1={t('blogs.title1', 'Institutional Trading Intelligence &')}
                     title2={t('blogs.title2', 'Macro Insights')}
                     description={t('blogs.description', 'Comprehensive guides, quantitative frameworks, smart money concepts, and real-time market playbooks written by institutional traders.')}
@@ -130,7 +130,7 @@ export default function BlogsListing() {
                 {/* 6-Card Responsive Grid */}
                 {filteredPosts.length === 0 ? (
                     <div className={styles.emptyState}>
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="1.5">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="1.5">
                             <circle cx="12" cy="12" r="10" />
                             <line x1="12" y1="8" x2="12" y2="12" />
                             <line x1="12" y1="16" x2="12.01" y2="16" />

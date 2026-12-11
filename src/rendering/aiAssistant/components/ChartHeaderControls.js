@@ -212,10 +212,10 @@ export default function ChartHeaderControls({
                                             width: '100%',
                                             padding: '8px 12px',
                                             background: isSelected
-                                                ? (isLight ? '#ECFDF5' : 'rgba(24, 201, 139, 0.15)')
+                                                ? (isLight ? '#ECFDF5' : 'rgba(0, 183, 255, 0.15)')
                                                 : 'transparent',
                                             color: isSelected
-                                                ? (isLight ? '#059669' : '#18C98B')
+                                                ? (isLight ? '#059669' : '#00B7FF')
                                                 : (isLight ? '#0F172A' : '#FFFFFF'),
                                             border: 'none',
                                             fontSize: '12px',
@@ -267,10 +267,10 @@ export default function ChartHeaderControls({
                                     fontSize: '11px',
                                     fontWeight: active ? 700 : 500,
                                     background: active
-                                        ? (isLight ? '#FFFFFF' : 'rgba(24, 201, 139, 0.2)')
+                                        ? (isLight ? '#FFFFFF' : 'rgba(0, 183, 255, 0.2)')
                                         : 'transparent',
                                     color: active
-                                        ? (isLight ? '#059669' : '#18C98B')
+                                        ? (isLight ? '#059669' : '#00B7FF')
                                         : (isLight ? '#64748B' : 'rgba(255, 255, 255, 0.65)'),
                                     boxShadow: active && isLight ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
                                     cursor: 'pointer'
@@ -306,15 +306,15 @@ export default function ChartHeaderControls({
                             maxHeight: '28px',
                             boxSizing: 'border-box',
                             background: activeStudies.length > 0
-                                ? (isLight ? '#ECFDF5' : 'rgba(24, 201, 139, 0.15)')
+                                ? (isLight ? '#ECFDF5' : 'rgba(0, 183, 255, 0.15)')
                                 : (isLight ? '#F1F5F9' : 'rgba(255, 255, 255, 0.05)'),
                             border: activeStudies.length > 0
-                                ? (isLight ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid rgba(24, 201, 139, 0.35)')
+                                ? (isLight ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid rgba(0, 183, 255, 0.35)')
                                 : (isLight ? '1px solid #CBD5E1' : '1px solid rgba(255, 255, 255, 0.12)'),
                             borderRadius: '6px',
                             padding: '0 10px',
                             color: activeStudies.length > 0
-                                ? (isLight ? '#059669' : '#18C98B')
+                                ? (isLight ? '#059669' : '#00B7FF')
                                 : (isLight ? '#475569' : 'rgba(255, 255, 255, 0.75)'),
                             fontSize: '11px',
                             fontWeight: 600,
@@ -328,7 +328,7 @@ export default function ChartHeaderControls({
                         <span>{t('aiAssistant.chartHeaderControls.indicators', 'Indicators')}</span>
                         {activeStudies.length > 0 && (
                             <span style={{
-                                background: isLight ? '#059669' : '#18C98B',
+                                background: isLight ? '#059669' : '#00B7FF',
                                 color: '#FFFFFF',
                                 borderRadius: '10px',
                                 padding: '1px 5px',

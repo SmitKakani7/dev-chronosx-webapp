@@ -505,7 +505,7 @@ export function renderCandleTooltip({ seriesIndex, dataPointIndex, w, isDark, vi
     }
 
     return `
-        <div style="padding: 10px 14px; background: ${isDark ? '#0b130f' : '#ffffff'}; border: 1px solid ${isDark ? 'rgba(24, 201, 139, 0.25)' : 'rgba(0, 0, 0, 0.12)'}; border-radius: 8px; font-family: inherit; font-size: 11px; box-shadow: 0 8px 24px rgba(0,0,0,0.35);">
+        <div style="padding: 10px 14px; background: ${isDark ? '#0a111a' : '#ffffff'}; border: 1px solid ${isDark ? 'rgba(0, 183, 255, 0.25)' : 'rgba(0, 0, 0, 0.12)'}; border-radius: 8px; font-family: inherit; font-size: 11px; box-shadow: 0 8px 24px rgba(0,0,0,0.35);">
             <div style="color: #94a3b8; font-weight: 600; margin-bottom: 6px;">${dateLabel}</div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-bottom: 4px;">
                 <div><span style="color: #64748b;">Open:</span> <strong style="color: ${isDark ? '#fff' : '#0f172a'}">${fmt(o)}</strong></div>

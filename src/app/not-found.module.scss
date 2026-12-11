@@ -286,7 +286,7 @@
     margin-bottom: 8px;
 
     .glitch404 {
-        font-family: var(--font-syne), "Syne", "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), var(--font-inter-sans), "Inter", sans-serif;
         font-size: clamp(80px, 16vw, 170px);
         font-weight: 900;
         letter-spacing: -0.05em;
@@ -331,7 +331,7 @@
 
 /* Heading & Description */
 .heading {
-    font-family: var(--font-syne), "Syne", sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     font-size: clamp(28px, 4.5vw, 42px);
     font-weight: 800;
     letter-spacing: -0.02em;
@@ -415,7 +415,7 @@
     }
 
     .primaryBtn {
-        background: linear-gradient(135deg, #A7F3D0 0%, var(--brand-primary) 40%, var(--palette-emerald-600) 75%, var(--palette-emerald-700) 100%);
+        background: linear-gradient(135deg, #81d9ff 0%, var(--brand-primary) 40%, var(--palette-emerald-600) 75%, var(--palette-emerald-700) 100%);
         color: var(--palette-black);
         border: none;
         box-shadow: 0 4px 20px rgba(var(--palette-emerald-rgb), 0.35);

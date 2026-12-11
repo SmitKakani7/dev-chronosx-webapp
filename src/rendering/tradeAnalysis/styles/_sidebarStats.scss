@@ -39,9 +39,9 @@
     width: 100%;
     background:
         radial-gradient(ellipse 25% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
-        radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.12) 0%, rgba(110, 231, 183, 0.05) 50%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.12) 0%, rgba(107, 197, 224, 0.05) 50%, transparent 70%),
         radial-gradient(ellipse 25% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
-        #121514;
+        #0a111a;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 20px;
 
@@ -277,7 +277,7 @@
             border-radius: 999px;
 
             &:hover {
-                background: #22E7A0;
+                background: #00d3f2;
             }
         }
 

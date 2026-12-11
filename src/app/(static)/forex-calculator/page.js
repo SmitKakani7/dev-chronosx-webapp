@@ -4,19 +4,19 @@ export const metadata = {
     title: 'Free Forex & Trading Calculators',
     description: 'Precision pip value calculator, margin requirements, Fibonacci retracements, pivot points, and position sizing risk calculator.',
     alternates: {
-        canonical: 'https://chronosx.com/forex-calculator',
+        canonical: 'https://lunarwolf.ai/forex-calculator',
     },
     openGraph: {
-        title: 'Free Forex & Trading Calculators | ChronosX',
+        title: 'Free Forex & Trading Calculators | Lunar Wolf',
         description: 'Precision pip value calculator, margin requirements, Fibonacci retracements, pivot points, and position sizing risk calculator.',
-        url: 'https://chronosx.com/forex-calculator',
-        siteName: 'ChronosX',
+        url: 'https://lunarwolf.ai/forex-calculator',
+        siteName: 'Lunar Wolf',
         images: [
             {
                 url: '/assets/logo/logo.png',
                 width: 1200,
                 height: 630,
-                alt: 'ChronosX Free Forex & Trading Calculators',
+                alt: 'Lunar Wolf Free Forex & Trading Calculators',
             },
         ],
         locale: 'en_US',
@@ -24,7 +24,7 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Free Forex & Trading Calculators | ChronosX',
+        title: 'Free Forex & Trading Calculators | Lunar Wolf',
         description: 'Precision pip value calculator, margin requirements, Fibonacci retracements, pivot points, and position sizing risk calculator.',
         images: ['/assets/logo/logo.png'],
     },
@@ -33,8 +33,8 @@ export const metadata = {
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    'name': 'ChronosX Precision Forex & Trading Calculators',
-    'url': 'https://chronosx.com/forex-calculator',
+    'name': 'Lunar Wolf Precision Forex & Trading Calculators',
+    'url': 'https://lunarwolf.ai/forex-calculator',
     'applicationCategory': 'FinanceApplication',
     'operatingSystem': 'Web',
     'description': 'Precision pip value calculator, margin requirements, Fibonacci retracements, pivot points, and position sizing risk calculator.',

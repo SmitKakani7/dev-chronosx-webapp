@@ -1,10 +1,11 @@
-﻿"use client";
+"use client";
 import { useState, useEffect, useMemo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './howitWorks.module.scss';
 import Link from 'next/link';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 export default function HowitWorks() {
   const { t } = useLanguage();
   const [activeStep, setActiveStep] = useState(0);
@@ -54,7 +55,8 @@ export default function HowitWorks() {
   const current = steps[activeStep];
 
   return (
-    <section className={styles.howitWorks} aria-label={t('homeSections.howItWorks.ariaLabel', 'How ChronosX Works')}>
+    <section className={styles.howitWorks} aria-label={t('homeSections.howItWorks.ariaLabel', 'How Lunar Wolf Works')}>
+      <WolfSectionBackdrop orbPattern="diagonal-tr" withSmoke />
       <div className="container">
         <div className={styles.row}>
 
@@ -65,7 +67,7 @@ export default function HowitWorks() {
               badge={t('homeSections.howItWorks.badge', 'BROKER INTEGRATION')}
               title1={t('homeSections.howItWorks.title1', 'Trade Your Edge.')}
               title2={t('homeSections.howItWorks.title2', 'Earn Credits. Never Pay for AI.')}
-              description={t('homeSections.howItWorks.description', 'Every trade you execute automatically refills your CX credits—giving you unlimited access to institutional market scans, signals, and strategy playbooks for free.')}
+              description={t('homeSections.howItWorks.description', 'Every trade you execute automatically refills your LW credits—giving you unlimited access to institutional market scans, signals, and strategy playbooks for free.')}
             />
 
             <Link href="/signup" className={styles.cta}>
@@ -165,7 +167,7 @@ export default function HowitWorks() {
                         <div className={styles.reward}>
                           <span className={styles.star}>✦</span>
                           <div>
-                            <strong>{t('homeSections.howItWorks.creditsUnlocked', '+50 CX Credits UNLOCKED')}</strong>
+                            <strong>{t('homeSections.howItWorks.creditsUnlocked', '+50 LW Credits UNLOCKED')}</strong>
                             <p>{t('homeSections.howItWorks.autoRefill', 'Direct Bridge Sync · Auto-Refill on Completed Trades')}</p>
                           </div>
                         </div>

@@ -262,7 +262,7 @@ export default function Header() {
         },
         {
             label: t('header.company.affiliate.title', 'Affiliate Program'),
-            desc: t('header.company.affiliate.desc', 'Earn up to 20% recurring commissions sharing ChronosX'),
+            desc: t('header.company.affiliate.desc', 'Earn up to 20% recurring commissions sharing Lunar Wolf'),
             href: '/affiliate-program',
             badge: t('header.company.affiliate.badge', 'EARN 20%'),
             icon: (
@@ -350,12 +350,19 @@ export default function Header() {
 
     const navItems = useMemo(() => {
         const items = [
+            { label: t('header.automateEaTab', 'Automate EA'), href: '/automate-ea' },
+            { label: t('header.intelligenceTab', 'Intelligence'), href: '/intelligence' },
+            { label: t('header.lunarArenaTab', 'Lunar Arena'), href: '/lunar-arena' },
+            { label: t('header.companyTab', 'Company'), href: '/company' },
+            { label: t('header.communityTab', 'Community'), href: '/community' },
+            { label: t('header.educationTab', 'Education'), href: '/education' },
+            /*
             {
                 label: t('header.productsTab', 'Products'),
                 href: '/',
                 hasDropdown: true,
                 dropdownTag: t('header.aiTradingEcosystem', 'AI TRADING ECOSYSTEM'),
-                dropdownFooter: t('header.aiTradingEcosystemDesc', 'Powered by ChronosX Real-Time Neural Engines'),
+                dropdownFooter: t('header.aiTradingEcosystemDesc', 'Powered by Lunar Wolf Real-Time Neural Engines'),
                 dropdownItems: productDropdownItems
             },
             {
@@ -372,19 +379,22 @@ export default function Header() {
                 hasDropdown: true,
                 twoColumns: true,
                 dropdownTag: t('header.companyResources', 'COMPANY & RESOURCES'),
-                dropdownFooter: t('header.companyResourcesDesc', 'ChronosX Global Financial Intelligence Network'),
+                dropdownFooter: t('header.companyResourcesDesc', 'Lunar Wolf Global Financial Intelligence Network'),
                 dropdownItems: companyDropdownItems
             },
+            */
         ];
 
+        /*
         if (hasPlansPermission) {
             items.push({ label: t('header.pricingTab', 'Pricing'), href: '/plans' });
         }
 
         items.push({ label: t('header.contactUsTab', 'Contact Us'), href: '/contact-us' });
+        */
 
         return items;
-    }, [t, productDropdownItems, tradingToolsDropdownItems, companyDropdownItems, hasPlansPermission]);
+    }, [t]);
 
     const isLinkActive = (item) => {
         if (!pathname) return false;
@@ -421,8 +431,8 @@ export default function Header() {
                 <div className={`${styles.headerAlignment} ${scrolled ? styles.alignmentScrolled : ''}`}>
                     {/* Brand Logo */}
                     <div className={styles.logo}>
-                        <Link href="/" aria-label={t('header.chronosxHome', 'ChronosX Home')}>
-                            <img src={activeLogo} alt={t('header.chronosxLogo', 'ChronosX Logo')} />
+                        <Link href="/" aria-label={t('header.chronosxHome', 'Lunar Wolf Home')}>
+                            <img src={activeLogo} alt={t('header.chronosxLogo', 'Lunar Wolf Logo')} />
                         </Link>
                     </div>
 

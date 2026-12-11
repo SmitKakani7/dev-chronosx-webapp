@@ -143,7 +143,7 @@ export default function ContactUs() {
         } catch (err) {
             console.error('Contact submission error:', err);
             setIsSubmitting(false);
-            toast.error(err?.message || t('contactUs.index.sendFailed', 'Failed to send message. Please try again or email support@chronosx.com directly.'));
+            toast.error(err?.message || t('contactUs.index.sendFailed', 'Failed to send message. Please try again or email contact@lunarwolf.ai directly.'));
         }
     };
 
@@ -231,15 +231,15 @@ export default function ContactUs() {
                                         </div>
                                         <div className={styles.infoContent}>
                                             <span className={styles.infoLabel}>{contactInfo?.email?.label || t('contactUs.labelEmail', 'EMAIL')}</span>
-                                            <a href={`mailto:${contactInfo?.email?.value || 'support@chronosx.com'}`} className={styles.infoValue}>
-                                                {contactInfo?.email?.value || 'support@chronosx.com'}
+                                            <a href={`mailto:${contactInfo?.email?.value || 'contact@lunarwolf.ai'}`} className={styles.infoValue}>
+                                                {contactInfo?.email?.value || 'contact@lunarwolf.ai'}
                                             </a>
                                             <span className={styles.infoHelper}>{contactInfo?.email?.helper || t('contactUs.emailHelper', 'Average response time: < 15 mins')}</span>
                                         </div>
                                         <button
                                             type="button"
                                             className={styles.itemCopyBtn}
-                                            onClick={() => handleCopy(contactInfo?.email?.value || 'support@chronosx.com', 'Email', t('contactUs.index.fieldEmail', 'Email'))}
+                                            onClick={() => handleCopy(contactInfo?.email?.value || 'contact@lunarwolf.ai', 'Email', t('contactUs.index.fieldEmail', 'Email'))}
                                             title={t('contactUs.index.copyEmail', 'Copy email')}
                                             aria-label={t('contactUs.index.copyEmailAria', 'Copy Email')}
                                         >
@@ -409,7 +409,7 @@ export default function ContactUs() {
                                                             id="email"
                                                             type="email"
                                                             name="email"
-                                                            placeholder={t('contactUs.placeholderEmail', 'example@chronosx.com')}
+                                                            placeholder={t('contactUs.placeholderEmail', 'example@lunarwolf.ai')}
                                                             value={formData.email}
                                                             onChange={(e) => {
                                                                 e.target.value = e.target.value.replace(/\s/g, '').toLowerCase();
@@ -578,7 +578,7 @@ export default function ContactUs() {
                 badge={t('contactUs.ctaBadge', 'READY FOR INSTITUTIONAL EXECUTION?')}
                 title1={t('contactUs.ctaTitle1', 'Ready to Trade with')}
                 title2={t('contactUs.ctaTitle2', 'Institutional AI Intelligence?')}
-                description={t('contactUs.ctaDesc', 'Join thousands of elite forex and crypto traders leveraging ChronosX real-time neural vision and high-probability signals.')}
+                description={t('contactUs.ctaDesc', 'Join thousands of elite forex and crypto traders leveraging Lunar Wolf real-time neural vision and high-probability signals.')}
                 primaryBtnText={t('contactUs.ctaBtn', 'GET STARTED NOW')}
                 primaryBtnAction="/signup"
             />

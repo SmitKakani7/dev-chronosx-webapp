@@ -4,7 +4,7 @@
  * Common Chat Error Categorization Utility
  *
  * Categorizes errors across AI Assistant, AI Bot Builder (Strategy Studio), and other chat interfaces into:
- * - 'credits': User out of CX Credits -> Upgrade Plan & Get Credits
+ * - 'credits': User out of LW Credits -> Upgrade Plan & Get Credits
  * - 'api_unavailable': Server down / Failed to fetch / 502 / 503 / Network failure -> Try Again Later
  * - 'general': Unexpected error / validation -> Try Again
  */
@@ -98,11 +98,11 @@ export function categorizeChatError(errOrBody, status) {
     if (isCredits) {
         return {
             errorType: 'credits',
-            title: 'Insufficient CX Credits',
-            message: 'You have run out of CX credits to continue chatting and generating insights.',
+            title: 'Insufficient LW Credits',
+            message: 'You have run out of LW credits to continue chatting and generating insights.',
             suggestion: 'Top up your credits or upgrade your subscription plan to unlock full AI capabilities.',
             action: 'upgrade',
-            actionLabel: 'Upgrade Plan & CX Credits',
+            actionLabel: 'Upgrade Plan & LW Credits',
             actionUrl: '/subscription-plans',
             statusTag: 'No Credits',
             statusCode: resolvedStatus || 402,
@@ -139,7 +139,7 @@ export function categorizeChatError(errOrBody, status) {
         return {
             errorType: 'api_unavailable',
             title: 'AI Service Temporarily Unavailable',
-            message: 'Unable to communicate with the ChronosX AI API at this moment. The backend service may be offline or restarting.',
+            message: 'Unable to communicate with the Lunar Wolf AI API at this moment. The backend service may be offline or restarting.',
             suggestion: 'Please try again in a few moments. Your request has been preserved and can be retried immediately.',
             action: 'retry',
             actionLabel: 'Try Again',

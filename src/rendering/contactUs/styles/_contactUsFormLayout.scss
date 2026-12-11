@@ -99,7 +99,7 @@
     gap: 10px;
     padding: 7px 18px;
     border-radius: 999px;
-    background: #0D1612;
+    background: #0a111a;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
     box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.6), inset 0 0 12px rgba(var(--palette-emerald-rgb), 0.1);
     backdrop-filter: blur(12px);
@@ -146,7 +146,7 @@
 
 .pillTag {
     color: var(--brand-primary);
-    font-family: var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.8px;
@@ -189,7 +189,7 @@
     font-size: 48px;
     font-weight: 800;
     line-height: 1.15;
-    font-family: var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     margin-bottom: 18px;
     letter-spacing: -1px;
 
@@ -264,7 +264,7 @@
 }
 
 .infoCard {
-    background: linear-gradient(165deg, #0D1612 0%, #040806 100%);
+    background: linear-gradient(165deg, #0a111a 0%, #040709 100%);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     border-radius: 24px;
     padding: 40px 36px;
@@ -319,7 +319,7 @@
     color: var(--text-on-dark);
     font-size: 28px;
     font-weight: 800;
-    font-family: var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     margin-bottom: 10px;
     letter-spacing: -0.5px;
 
@@ -395,7 +395,7 @@
     color: var(--text-on-dark);
     font-size: 16px;
     font-weight: 700;
-    font-family: var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     text-decoration: none;
     transition: color 0.2s ease;
     white-space: nowrap;
@@ -475,7 +475,7 @@
 }
 
 .formGlassCard {
-    background: linear-gradient(165deg, #0D1612 0%, #040806 100%);
+    background: linear-gradient(165deg, #0a111a 0%, #040709 100%);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     border-radius: 24px;
     padding: 40px 38px 44px;
@@ -527,7 +527,7 @@
     color: var(--text-on-dark);
     font-size: 28px;
     font-weight: 800;
-    font-family: var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     margin-bottom: 8px;
     letter-spacing: -0.5px;
 
@@ -648,7 +648,7 @@
     align-items: center;
 
     option {
-        background: #0D1612;
+        background: #0a111a;
         color: var(--text-on-dark);
         padding: 10px;
     }

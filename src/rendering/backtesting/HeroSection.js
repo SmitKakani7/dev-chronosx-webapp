@@ -18,8 +18,8 @@ const ChartDataIcon = () => (
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M3 3v18h18" />
     <path d="M18 9l-5 5-4-4-5 5" />
-    <circle cx="18" cy="9" r="2" fill="#18c98b" />
-    <circle cx="13" cy="14" r="2" fill="#00F2FE" />
+    <circle cx="18" cy="9" r="2" fill="#00B7FF" />
+    <circle cx="13" cy="14" r="2" fill="#00D3F2" />
   </svg>
 );
 
@@ -28,14 +28,14 @@ const MetricsIcon = () => (
     <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
     <line x1="8" y1="21" x2="16" y2="21" />
     <line x1="12" y1="17" x2="12" y2="21" />
-    <polyline points="6 10 10 7 14 11 18 8" stroke="#18c98b" strokeWidth="2" />
+    <polyline points="6 10 10 7 14 11 18 8" stroke="#00B7FF" strokeWidth="2" />
   </svg>
 );
 
 const OptimizeIcon = () => (
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-    <circle cx="12" cy="12" r="3" fill="#18c98b" />
+    <circle cx="12" cy="12" r="3" fill="#00B7FF" />
   </svg>
 );
 

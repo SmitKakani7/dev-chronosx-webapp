@@ -2,7 +2,7 @@
     position: relative;
     width: 100%;
     pointer-events: none;
-    font-family: var(--font-plus-jakarta, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+    font-family: var(--font-inter-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
 }
 
 .slideNotify {
@@ -377,7 +377,7 @@
 
     &:hover {
         background: var(--brand-primary);
-        color: #020604;
+        color: #040709;
         box-shadow: 0 0 22px rgba(var(--palette-emerald-rgb), 0.6);
         transform: translateY(-1px);
     }

@@ -4,6 +4,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { motion } from 'framer-motion';
 import CountUp from '@/components/countUp';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 import styles from './metricsSection.module.scss';
 
 // Motion variants for entry animations
@@ -80,6 +81,7 @@ export default function MetricsSection() {
 
   return (
     <section className={styles.metricsSection} aria-label={t('homeSections.metrics.ariaLabel', 'Institutional Performance Metrics')}>
+      <WolfSectionBackdrop orbPattern="diagonal-tl" withSmoke />
       {/* Background Ambient Glow */}
       <div className={styles.ambientGlow} />
 

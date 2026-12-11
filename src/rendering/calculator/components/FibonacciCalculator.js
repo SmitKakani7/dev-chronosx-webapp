@@ -140,7 +140,7 @@ export default function FibonacciCalculator() {
                         <h3>{t('calculator.fibBreakdown', 'Fibonacci Levels Breakdown')}</h3>
                     </div>
 
-                    <h4 style={{ fontSize: '13px', color: '#18C98B', margin: '0 0 8px', textTransform: 'uppercase' }}>
+                    <h4 style={{ fontSize: '13px', color: '#00B7FF', margin: '0 0 8px', textTransform: 'uppercase' }}>
                         {t('calculator.retracementTargets', 'Retracement Targets')}
                     </h4>
                     <table className={styles.levelsTable}>

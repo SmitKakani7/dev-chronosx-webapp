@@ -10,7 +10,7 @@
 }
 
 .reviewCard {
-    background: #0C100E;
+    background: #081016;
     border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 16px;
     padding: 20px 22px;
@@ -312,13 +312,13 @@
     justify-content: space-between;
     gap: 20px;
     padding: 18px 24px;
-    background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(0, 242, 254, 0.08) 100%);
+    background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(0, 211, 242, 0.08) 100%);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     border-radius: 16px;
     margin-top: 6px;
 
     :global(html.light) & {
-        background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.1) 0%, rgba(0, 242, 254, 0.06) 100%);
+        background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.1) 0%, rgba(0, 211, 242, 0.06) 100%);
     }
 
     @media (max-width: 860px) {
@@ -503,7 +503,7 @@
 }
 
 .jsonInspectCard {
-    background: #0C100E;
+    background: #081016;
     border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 16px;
     padding: 18px 22px;
@@ -598,7 +598,7 @@
 .jsonCodeContainer {
     position: relative;
     border-radius: 12px;
-    background: #060908;
+    background: #040709;
     border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     overflow: hidden;
 

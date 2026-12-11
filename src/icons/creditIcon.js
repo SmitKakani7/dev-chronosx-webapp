@@ -5,7 +5,7 @@ import React from 'react';
 export const CreditCardIcon = ({
   width = 18,
   height = 18,
-  color = '#18C98B',
+  color = '#00B7FF',
   className,
   ...props
 }) => (

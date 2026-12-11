@@ -201,7 +201,7 @@ export default function TechnicalScoreGauge({ technicalScore, marketAssessment, 
                             cy="0"
                             r="6"
                             fill={verdictColor}
-                            style={{ filter: isDark ? 'drop-shadow(0 0 6px rgba(24, 201, 139, 0.6))' : 'none' }}
+                            style={{ filter: isDark ? 'drop-shadow(0 0 6px rgba(0, 183, 255, 0.6))' : 'none' }}
                         />
                         <circle
                             cx="0"

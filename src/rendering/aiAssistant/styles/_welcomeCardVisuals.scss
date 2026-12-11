@@ -375,7 +375,7 @@
 :global(html[data-theme='light']) .welcomeActionCards.cardsHorizontalGrid,
 :global([data-theme='light']) .welcomeActionCards.cardsHorizontalGrid {
     .welcomeActionCard.cardHorizontal {
-        background: linear-gradient(165deg, #F0FDF9 0%, var(--palette-emerald-50) 50%, #F7FEF9 100%);
+        background: linear-gradient(165deg, #F0F9FF 0%, var(--palette-emerald-50) 50%, #F8FAFC 100%);
         border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.2);
         box-shadow: 0 4px 18px rgba(var(--palette-emerald-500-rgb), 0.08), 0 1px 4px rgba(var(--palette-slate-900-rgb), 0.06);
 
@@ -385,7 +385,7 @@
         }
 
         &.deepCard {
-            background: radial-gradient(ellipse 130% 90% at 30% -10%, rgba(139, 92, 246, 0.42) 0%, rgba(99, 102, 241, 0.3) 38%, rgba(var(--palette-emerald-500-rgb), 0.36) 72%, rgba(236, 253, 245, 0.98) 100%), linear-gradient(135deg, #DDD6FE 0%, #A7F3D0 100%);
+            background: radial-gradient(ellipse 130% 90% at 30% -10%, rgba(139, 92, 246, 0.42) 0%, rgba(99, 102, 241, 0.3) 38%, rgba(var(--palette-emerald-500-rgb), 0.36) 72%, rgba(236, 253, 245, 0.98) 100%), linear-gradient(135deg, #DDD6FE 0%, #81d9ff 100%);
             border: 1.5px solid rgba(139, 92, 246, 0.4);
             box-shadow: 0 6px 22px rgba(124, 58, 237, 0.18), 0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.15);
 
@@ -675,7 +675,7 @@
 /* Active Highlight on Action Cards when toggled */
 .welcomeActionCardActive {
     border-color: var(--brand-primary);
-    background: linear-gradient(145deg, rgba(var(--palette-emerald-rgb), 0.15) 0%, rgba(13, 20, 16, 0.95) 100%);
+    background: linear-gradient(145deg, rgba(var(--palette-emerald-rgb), 0.15) 0%, rgba(10, 17, 26, 0.95) 100%);
     box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.35), inset 0 0 10px rgba(var(--palette-emerald-rgb), 0.1);
 }
 

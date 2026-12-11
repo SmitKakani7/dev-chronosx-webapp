@@ -110,7 +110,7 @@
             &.supportPill {
                 background: var(--palette-emerald-50);
                 color: var(--palette-emerald-700);
-                border-color: #A7F3D0;
+                border-color: #81d9ff;
             }
 
             &.resistancePill {
@@ -122,7 +122,7 @@
             &.patternPill {
                 background: var(--palette-emerald-50);
                 color: var(--palette-emerald-700);
-                border-color: #A7F3D0;
+                border-color: #81d9ff;
             }
         }
     }
@@ -300,7 +300,7 @@
             &[style*="rgba(24, 201"] {
                 background: var(--palette-emerald-50);
                 background-color: var(--palette-emerald-50);
-                border-color: #a7f3d0;
+                border-color: #81d9ff;
                 color: var(--palette-emerald-700);
 
                 * {

@@ -33,8 +33,8 @@ export default function AccessDeniedScreen() {
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
                 {/* Brand Logo */}
-                <Link href="/" className={styles.logoLink} title="ChronosX">
-                    <img src={logoSrc} alt={t('accessDenied.logoAlt', 'ChronosX Logo')} className={styles.logoImg} />
+                <Link href="/" className={styles.logoLink} title="Lunar Wolf">
+                    <img src={logoSrc} alt={t('accessDenied.logoAlt', 'Lunar Wolf Logo')} className={styles.logoImg} />
                 </Link>
 
                 {/* Status Badge */}

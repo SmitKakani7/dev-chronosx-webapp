@@ -71,7 +71,7 @@ export default function StrategyExploreHome({
                             setIsStrategyMenuOpen(false);
                         }}
                     >
-                        <SparklesMiniIcon size={13} color="#18C98B" />
+                        <SparklesMiniIcon size={13} color="#00B7FF" />
                         <span>{t('strategyStudio.whatToInclude', 'What to include')}</span>
                     </button>
                     <button
@@ -82,7 +82,7 @@ export default function StrategyExploreHome({
                             setIsWhatToIncludeOpen(false);
                         }}
                     >
-                        <CpuChipIcon size={13} color="#18C98B" />
+                        <CpuChipIcon size={13} color="#00B7FF" />
                         <span>{t('strategyStudio.strategyBtn', 'Strategy')}</span>
                     </button>
                 </div>
@@ -97,7 +97,7 @@ export default function StrategyExploreHome({
                     <div ref={strategyMenuRef} className={styles.strategyMenuPopup}>
                         <div className={styles.popupHeader}>
                             <div className={styles.popupHeaderTitle}>
-                                <CpuChipIcon size={15} color="#18C98B" />
+                                <CpuChipIcon size={15} color="#00B7FF" />
                                 <span>{t('strategyStudio.strategyBtn', 'Strategy')}</span>
                             </div>
                             <button
@@ -120,7 +120,7 @@ export default function StrategyExploreHome({
                                         setInputValue(opt);
                                     }}
                                 >
-                                    <SparklesMiniIcon size={14} color="#18C98B" />
+                                    <SparklesMiniIcon size={14} color="#00B7FF" />
                                     <span>{opt}</span>
                                 </button>
                             ))}

@@ -7,44 +7,44 @@ import { useLanguage } from '@/context/LanguageContext';
 // Clean SVG Vector Icons
 const ScalpingIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 );
 
 const DayTradingIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="12" cy="12" r="9" stroke="#18C98B" strokeWidth="2" />
-        <path d="M12 7V12L15 14.5" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="12" cy="12" r="9" stroke="#00B7FF" strokeWidth="2" />
+        <path d="M12 7V12L15 14.5" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 );
 
 const SwingTradingIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M3 16.5L8.5 11L12.5 15L20.5 7" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M15 7H20.5V12.5" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M3 16.5L8.5 11L12.5 15L20.5 7" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M15 7H20.5V12.5" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 );
 
 const PositionTradingIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M6 20V14" stroke="#18C98B" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M12 20V10" stroke="#18C98B" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M18 20V5" stroke="#18C98B" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M6 20V14" stroke="#00B7FF" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M12 20V10" stroke="#00B7FF" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M18 20V5" stroke="#00B7FF" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
 );
 
 const AlgoIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="4" y="4" width="16" height="16" rx="4" stroke="#18C98B" strokeWidth="2" />
-        <path d="M9 9H15M9 12H15M9 15H13" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" />
+        <rect x="4" y="4" width="16" height="16" rx="4" stroke="#00B7FF" strokeWidth="2" />
+        <path d="M9 9H15M9 12H15M9 15H13" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" />
     </svg>
 );
 
 const QuestionIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="12" cy="12" r="9" stroke="#18C98B" strokeWidth="2" />
-        <path d="M9.5 9.5C9.5 8.12 10.62 7 12 7C13.38 7 14.5 8.12 14.5 9.5C14.5 10.6 13.78 11.53 12.8 11.85C12.33 12.01 12 12.44 12 12.94V13.5" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="12" cy="16.5" r="1" fill="#18C98B" />
+        <circle cx="12" cy="12" r="9" stroke="#00B7FF" strokeWidth="2" />
+        <path d="M9.5 9.5C9.5 8.12 10.62 7 12 7C13.38 7 14.5 8.12 14.5 9.5C14.5 10.6 13.78 11.53 12.8 11.85C12.33 12.01 12 12.44 12 12.94V13.5" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="12" cy="16.5" r="1" fill="#00B7FF" />
     </svg>
 );
 
@@ -121,7 +121,7 @@ export default function StepOne({ selectedOptions: controlledOptions, onToggleOp
                     {t('onboarding.step2.title', 'What is your primary')} <span className={styles.accentText}>{t('onboarding.step2.titleAccent', 'trading style?')}</span>
                 </h1>
                 <p className={styles.subtitle}>
-                    {t('onboarding.step2.subtitle', 'Select one or more styles. ChronosX configures strategy models and alert cadences accordingly.')}
+                    {t('onboarding.step2.subtitle', 'Select one or more styles. Lunar Wolf configures strategy models and alert cadences accordingly.')}
                 </p>
             </div>
 

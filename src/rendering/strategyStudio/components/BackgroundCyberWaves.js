@@ -63,87 +63,87 @@ export default function BackgroundCyberWaves({ opacity, lightOpacity = 0.65, cla
                 xmlns="http://www.w3.org/2000/svg"
             >
                 <defs>
-                    {/* ── DARK THEME GRADIENTS ── */}
+                    {/* ── DARK THEME GRADIENTS (Lunar Wolf Ice Cyan, Deep Teal & Midnight Navy) ── */}
                     <linearGradient id="cyberRibbonGrad1" x1="10%" y1="0%" x2="90%" y2="100%">
-                        <stop offset="0%" stopColor="#18C98B" stopOpacity="0.32" />
-                        <stop offset="30%" stopColor="#10B981" stopOpacity="0.2" />
-                        <stop offset="60%" stopColor="#059669" stopOpacity="0.1" />
-                        <stop offset="100%" stopColor="#030806" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.32" />
+                        <stop offset="30%" stopColor="#19424B" stopOpacity="0.26" />
+                        <stop offset="60%" stopColor="#0F203B" stopOpacity="0.16" />
+                        <stop offset="100%" stopColor="#040709" stopOpacity="0" />
                     </linearGradient>
 
                     <linearGradient id="cyberRibbonGrad2" x1="90%" y1="10%" x2="10%" y2="90%">
-                        <stop offset="0%" stopColor="#00F2FE" stopOpacity="0.2" />
-                        <stop offset="35%" stopColor="#18C98B" stopOpacity="0.25" />
-                        <stop offset="70%" stopColor="#047857" stopOpacity="0.08" />
-                        <stop offset="100%" stopColor="#030806" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#00D3F2" stopOpacity="0.24" />
+                        <stop offset="35%" stopColor="#00B7FF" stopOpacity="0.25" />
+                        <stop offset="70%" stopColor="#0F203B" stopOpacity="0.12" />
+                        <stop offset="100%" stopColor="#040709" stopOpacity="0" />
                     </linearGradient>
 
                     <linearGradient id="cyberRibbonGrad3" x1="0%" y1="80%" x2="100%" y2="20%">
-                        <stop offset="0%" stopColor="#18C98B" stopOpacity="0.26" />
-                        <stop offset="45%" stopColor="#10B981" stopOpacity="0.16" />
-                        <stop offset="80%" stopColor="#059669" stopOpacity="0.06" />
-                        <stop offset="100%" stopColor="#030806" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.26" />
+                        <stop offset="45%" stopColor="#1DA9E8" stopOpacity="0.16" />
+                        <stop offset="80%" stopColor="#19424B" stopOpacity="0.1" />
+                        <stop offset="100%" stopColor="#040709" stopOpacity="0" />
                     </linearGradient>
 
                     <linearGradient id="strokeNeon1" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#34D399" stopOpacity="0.85" />
-                        <stop offset="45%" stopColor="#18C98B" stopOpacity="0.65" />
-                        <stop offset="85%" stopColor="#00F2FE" stopOpacity="0.4" />
-                        <stop offset="100%" stopColor="#18C98B" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#81D9FF" stopOpacity="0.85" />
+                        <stop offset="45%" stopColor="#00B7FF" stopOpacity="0.65" />
+                        <stop offset="85%" stopColor="#00D3F2" stopOpacity="0.4" />
+                        <stop offset="100%" stopColor="#00B7FF" stopOpacity="0" />
                     </linearGradient>
 
                     <linearGradient id="strokeNeon2" x1="100%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="#00F2FE" stopOpacity="0.8" />
-                        <stop offset="50%" stopColor="#18C98B" stopOpacity="0.55" />
-                        <stop offset="100%" stopColor="#059669" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#00D3F2" stopOpacity="0.8" />
+                        <stop offset="50%" stopColor="#00B7FF" stopOpacity="0.55" />
+                        <stop offset="100%" stopColor="#0F203B" stopOpacity="0" />
                     </linearGradient>
 
                     <linearGradient id="strokeNeon3" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#10B981" stopOpacity="0.75" />
-                        <stop offset="60%" stopColor="#18C98B" stopOpacity="0.45" />
-                        <stop offset="100%" stopColor="#040605" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#1DA9E8" stopOpacity="0.75" />
+                        <stop offset="60%" stopColor="#00B7FF" stopOpacity="0.45" />
+                        <stop offset="100%" stopColor="#040709" stopOpacity="0" />
                     </linearGradient>
 
-                    {/* ── LIGHT THEME GRADIENTS (Rich Emerald, Teal & Cyan Ribbons) ── */}
+                    {/* ── LIGHT THEME GRADIENTS (Crisp Ocean Cyan & Deep Teal Ribbons) ── */}
                     <linearGradient id="cyberRibbonGradLight1" x1="15%" y1="0%" x2="85%" y2="100%">
-                        <stop offset="0%" stopColor="#059669" stopOpacity="0.55" />
-                        <stop offset="30%" stopColor="#10B981" stopOpacity="0.42" />
-                        <stop offset="65%" stopColor="#06B6D4" stopOpacity="0.28" />
-                        <stop offset="100%" stopColor="#10B981" stopOpacity="0.08" />
+                        <stop offset="0%" stopColor="#0284C7" stopOpacity="0.55" />
+                        <stop offset="30%" stopColor="#00B7FF" stopOpacity="0.42" />
+                        <stop offset="65%" stopColor="#38BDF8" stopOpacity="0.28" />
+                        <stop offset="100%" stopColor="#0284C7" stopOpacity="0.08" />
                     </linearGradient>
 
                     <linearGradient id="cyberRibbonGradLight2" x1="90%" y1="10%" x2="10%" y2="90%">
                         <stop offset="0%" stopColor="#0284C7" stopOpacity="0.5" />
-                        <stop offset="35%" stopColor="#0D9488" stopOpacity="0.4" />
-                        <stop offset="70%" stopColor="#10B981" stopOpacity="0.28" />
-                        <stop offset="100%" stopColor="#059669" stopOpacity="0.08" />
+                        <stop offset="35%" stopColor="#19424B" stopOpacity="0.38" />
+                        <stop offset="70%" stopColor="#00B7FF" stopOpacity="0.28" />
+                        <stop offset="100%" stopColor="#0369A1" stopOpacity="0.08" />
                     </linearGradient>
 
                     <linearGradient id="cyberRibbonGradLight3" x1="0%" y1="80%" x2="100%" y2="20%">
-                        <stop offset="0%" stopColor="#10B981" stopOpacity="0.5" />
-                        <stop offset="45%" stopColor="#059669" stopOpacity="0.38" />
-                        <stop offset="80%" stopColor="#0284C7" stopOpacity="0.24" />
-                        <stop offset="100%" stopColor="#0D9488" stopOpacity="0.08" />
+                        <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.5" />
+                        <stop offset="45%" stopColor="#0284C7" stopOpacity="0.38" />
+                        <stop offset="80%" stopColor="#38BDF8" stopOpacity="0.24" />
+                        <stop offset="100%" stopColor="#19424B" stopOpacity="0.08" />
                     </linearGradient>
 
                     <linearGradient id="strokeNeonLight1" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#047857" stopOpacity="0.95" />
-                        <stop offset="40%" stopColor="#059669" stopOpacity="0.9" />
-                        <stop offset="75%" stopColor="#0284C7" stopOpacity="0.8" />
-                        <stop offset="100%" stopColor="#10B981" stopOpacity="0.5" />
+                        <stop offset="0%" stopColor="#0369A1" stopOpacity="0.95" />
+                        <stop offset="40%" stopColor="#0284C7" stopOpacity="0.9" />
+                        <stop offset="75%" stopColor="#00B7FF" stopOpacity="0.8" />
+                        <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.5" />
                     </linearGradient>
 
                     <linearGradient id="strokeNeonLight2" x1="100%" y1="0%" x2="0%" y2="100%">
                         <stop offset="0%" stopColor="#0284C7" stopOpacity="0.95" />
-                        <stop offset="45%" stopColor="#0D9488" stopOpacity="0.9" />
-                        <stop offset="80%" stopColor="#059669" stopOpacity="0.8" />
-                        <stop offset="100%" stopColor="#10B981" stopOpacity="0.45" />
+                        <stop offset="45%" stopColor="#19424B" stopOpacity="0.85" />
+                        <stop offset="80%" stopColor="#0284C7" stopOpacity="0.8" />
+                        <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.45" />
                     </linearGradient>
 
                     <linearGradient id="strokeNeonLight3" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#047857" stopOpacity="0.95" />
-                        <stop offset="50%" stopColor="#059669" stopOpacity="0.9" />
-                        <stop offset="85%" stopColor="#10B981" stopOpacity="0.75" />
+                        <stop offset="0%" stopColor="#0369A1" stopOpacity="0.95" />
+                        <stop offset="50%" stopColor="#0284C7" stopOpacity="0.9" />
+                        <stop offset="85%" stopColor="#00B7FF" stopOpacity="0.75" />
                         <stop offset="100%" stopColor="#0284C7" stopOpacity="0.4" />
                     </linearGradient>
 

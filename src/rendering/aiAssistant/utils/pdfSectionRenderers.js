@@ -56,7 +56,7 @@ export function renderOverviewStripPdf(analysisResults, marketAssessment, detect
             </div>
             ${(verdict || momentum || strength) ? `
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 10px;">
-                ${verdict ? `<span style="font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 9999px; background: ${String(verdict).toLowerCase().includes('bull') ? '#ECFDF5; color: #047857; border: 1px solid #A7F3D0;' : String(verdict).toLowerCase().includes('bear') ? '#FEF2F2; color: #991B1B; border: 1px solid #FECACA;' : '#EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE;'}">${verdict}${confidence ? ` (${confidence})` : ''}</span>` : ''}
+                ${verdict ? `<span style="font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 9999px; background: ${String(verdict).toLowerCase().includes('bull') ? '#ECFDF5; color: #047857; border: 1px solid #81D9FF;' : String(verdict).toLowerCase().includes('bear') ? '#FEF2F2; color: #991B1B; border: 1px solid #FECACA;' : '#EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE;'}">${verdict}${confidence ? ` (${confidence})` : ''}</span>` : ''}
                 <div style="display: flex; gap: 14px;">
                     ${momentum ? `<div><span style="color: #64748B;">${tr('aiAssistant.pdfSectionRenderers.momentum', 'MOMENTUM:')}</span> <strong style="color: #0F172A;">${momentum}</strong></div>` : ''}
                     ${strength ? `<div><span style="color: #64748B;">${tr('aiAssistant.pdfSectionRenderers.strength', 'STRENGTH:')}</span> <strong style="color: #0F172A;">${strength}</strong></div>` : ''}
@@ -118,7 +118,7 @@ export function renderTradeDecisionPdf(decision, parseInline = (s) => s) {
     return `
         <div class="pdfBlock" style="background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding-bottom: 8px; margin-bottom: 10px;">
-                <span style="background: ${isBuy ? '#ECFDF5; color: #047857; border: 1px solid #A7F3D0;' : '#FEF2F2; color: #991B1B; border: 1px solid #FECACA;'}; font-size: 13px; font-weight: 900; padding: 5px 12px; border-radius: 6px;">
+                <span style="background: ${isBuy ? '#ECFDF5; color: #047857; border: 1px solid #81D9FF;' : '#FEF2F2; color: #991B1B; border: 1px solid #FECACA;'}; font-size: 13px; font-weight: 900; padding: 5px 12px; border-radius: 6px;">
                     ${action.includes('SIGNAL') ? action : tr('aiAssistant.pdfSectionRenderers.actionSignal', '{{action}} SIGNAL', { action })}
                 </span>
                 <div style="text-align: right;">
@@ -155,7 +155,7 @@ export function renderTradeDecisionPdf(decision, parseInline = (s) => s) {
                 </div>
             </div>
             ${rationale ? `
-            <div style="background: #F0FDF4; border: 1px solid #A7F3D0; border-radius: 6px; padding: 8px 10px; font-size: 9.5px; color: #065F46; line-height: 1.5;">
+            <div style="background: #F0FDF4; border: 1px solid #81D9FF; border-radius: 6px; padding: 8px 10px; font-size: 9.5px; color: #065F46; line-height: 1.5;">
                 <strong style="color: #047857;">${tr('aiAssistant.pdfSectionRenderers.tradeRationale', 'Trade Rationale:')}</strong> ${parseInline(rationale)}
             </div>` : ''}
         </div>
@@ -223,7 +223,7 @@ export function renderPatternsAndLevelsPdf(patternsDetected, parseInline = (s) =
             <div style="display: flex; flex-wrap: wrap; gap: 6px;">
                 ${supportLevels.map((lvl) => {
                     const txt = typeof lvl === 'object' ? (lvl.price_zone || lvl.price || lvl.level || lvl.name || lvl.text || '') : String(lvl);
-                    return `<span style="background: #ECFDF5; border: 1px solid #A7F3D0; color: #047857; font-size: 8.5px; font-weight: 700; padding: 4px 8px; border-radius: 5px;">▲ Support: ${parseInline(txt)}</span>`;
+                    return `<span style="background: #ECFDF5; border: 1px solid #81D9FF; color: #047857; font-size: 8.5px; font-weight: 700; padding: 4px 8px; border-radius: 5px;">▲ Support: ${parseInline(txt)}</span>`;
                 }).join('')}
                 ${resistanceLevels.map((lvl) => {
                     const txt = typeof lvl === 'object' ? (lvl.price_zone || lvl.price || lvl.level || lvl.name || lvl.text || '') : String(lvl);
@@ -231,7 +231,7 @@ export function renderPatternsAndLevelsPdf(patternsDetected, parseInline = (s) =
                 }).join('')}
                 ${chartPatterns.map((pat) => {
                     const txt = typeof pat === 'object' ? (pat.name || pat.pattern || pat.text || '') : String(pat);
-                    return `<span style="background: #ECFDF5; border: 1px solid #A7F3D0; color: #047857; font-size: 8.5px; font-weight: 700; padding: 4px 8px; border-radius: 5px;">◆ Pattern: ${parseInline(txt)}</span>`;
+                    return `<span style="background: #ECFDF5; border: 1px solid #81D9FF; color: #047857; font-size: 8.5px; font-weight: 700; padding: 4px 8px; border-radius: 5px;">◆ Pattern: ${parseInline(txt)}</span>`;
                 }).join('')}
             </div>
         </div>
@@ -264,7 +264,7 @@ export function renderForexWidgetsPdf(widgets, parseInline = (s) => s) {
                         const isPivot = tLower.includes('pivot') || tLower.includes('pp');
 
                         const bg = isSupport ? '#ECFDF5' : (isPivot ? '#FFFBEB' : '#FEF2F2');
-                        const border = isSupport ? '#A7F3D0' : (isPivot ? '#FDE68A' : '#FECACA');
+                        const border = isSupport ? '#81D9FF' : (isPivot ? '#FDE68A' : '#FECACA');
                         const text = isSupport ? '#047857' : (isPivot ? '#B45309' : '#991B1B');
 
                         return `
@@ -401,7 +401,7 @@ export function renderMacroNewsPdf(news, parseInline = (s) => s) {
                 const sLower = String(sentiment).toLowerCase();
                 const sentimentColor = sLower.includes('bear') ? '#DC2626' : (sLower.includes('bull') ? '#059669' : '#475569');
                 const sentimentBg = sLower.includes('bear') ? '#FEF2F2' : (sLower.includes('bull') ? '#ECFDF5' : '#F1F5F9');
-                const sentimentBorder = sLower.includes('bear') ? '#FECACA' : (sLower.includes('bull') ? '#A7F3D0' : '#E2E8F0');
+                const sentimentBorder = sLower.includes('bear') ? '#FECACA' : (sLower.includes('bull') ? '#81D9FF' : '#E2E8F0');
 
                 return `
                     <div class="pdfNewsItem" style="border-bottom: 1px solid #F1F5F9; padding-bottom: 9px; margin-bottom: 9px; page-break-inside: avoid; break-inside: avoid;">

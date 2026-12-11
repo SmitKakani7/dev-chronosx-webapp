@@ -3,6 +3,11 @@
     padding: 80px 0 96px;
     overflow: hidden;
 
+    :global(.container) {
+        position: relative;
+        z-index: 2;
+    }
+
     @media (max-width: 960px) {
         padding: 64px 0 72px;
     }
@@ -41,7 +46,7 @@
     background: radial-gradient(
         circle,
         rgba(var(--palette-emerald-rgb), 0.22) 0%,
-        rgba(0, 242, 254, 0.09) 42%,
+        rgba(0, 211, 242, 0.09) 42%,
         transparent 72%
     );
     filter: blur(24px);
@@ -66,7 +71,7 @@
     stroke-dasharray: 28 72;
     stroke-dashoffset: 100;
     animation: traceFlow 2.6s linear infinite;
-    filter: drop-shadow(0 0 5px rgba(0, 242, 254, 0.95));
+    filter: drop-shadow(0 0 5px rgba(0, 211, 242, 0.95));
 }
 
 .cardSignal {
@@ -91,8 +96,8 @@
 }
 
 .nodeDot {
-    fill: #b6ffea;
-    filter: drop-shadow(0 0 4px rgba(0, 242, 254, 0.85));
+    fill: #bae6fd;
+    filter: drop-shadow(0 0 4px rgba(0, 211, 242, 0.85));
     animation: dotPulse 2.4s ease-in-out infinite;
     transform-box: fill-box;
     transform-origin: center;
@@ -168,7 +173,7 @@
     border-radius: 18px;
     background:
         radial-gradient(ellipse 85% 95% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.24) 0%, transparent 70%),
-        radial-gradient(ellipse 75% 75% at 0% 100%, rgba(0, 242, 254, 0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 75% 75% at 0% 100%, rgba(0, 211, 242, 0.14) 0%, transparent 70%),
         linear-gradient(160deg, rgba(24, 34, 30, 0.9) 0%, rgba(11, 16, 14, 0.94) 100%);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -233,7 +238,7 @@
     background: radial-gradient(
         circle,
         rgba(var(--palette-emerald-rgb), 0.38) 0%,
-        rgba(0, 242, 254, 0.18) 45%,
+        rgba(0, 211, 242, 0.18) 45%,
         transparent 72%
     );
     animation: enginePulse 2.8s ease-in-out infinite;
@@ -251,7 +256,7 @@
     z-index: 2;
 
     span {
-        background: linear-gradient(180deg, #00f2fe, var(--brand-primary));
+        background: linear-gradient(180deg, #00d3f2, var(--brand-primary));
         border-radius: 2px;
         box-shadow: 0 0 6px rgba(var(--palette-emerald-rgb), 0.7);
     }
@@ -298,7 +303,7 @@
         145deg,
         rgba(var(--palette-white-rgb), 0.24) 0%,
         rgba(var(--palette-emerald-rgb), 0.2) 50%,
-        rgba(0, 242, 254, 0.14) 100%
+        rgba(0, 211, 242, 0.14) 100%
     );
     border: 1px solid rgba(182, 255, 234, 0.36);
     box-shadow:
@@ -323,12 +328,12 @@
     text-align: center;
     padding: 16px;
     background:
-        radial-gradient(circle at 20% 18%, rgba(var(--palette-white-rgb), 0.44) 0%, rgba(0, 242, 254, 0.28) 26%, transparent 58%),
-        radial-gradient(circle at 80% 85%, rgba(0, 242, 254, 0.22) 0%, transparent 52%),
-        linear-gradient(145deg, var(--brand-primary) 0%, #0d6e52 52%, #07261e 100%);
+        radial-gradient(circle at 20% 18%, rgba(var(--palette-white-rgb), 0.44) 0%, rgba(0, 211, 242, 0.28) 26%, transparent 58%),
+        radial-gradient(circle at 80% 85%, rgba(0, 211, 242, 0.22) 0%, transparent 52%),
+        linear-gradient(145deg, var(--brand-primary) 0%, #19424b 52%, #0f203b 100%);
     border: 1px solid rgba(182, 255, 234, 0.58);
     box-shadow:
-        inset 0 0 26px rgba(0, 242, 254, 0.28),
+        inset 0 0 26px rgba(0, 211, 242, 0.28),
         inset 0 2px 4px rgba(var(--palette-white-rgb), 0.45),
         inset 0 -6px 14px rgba(var(--palette-black-rgb), 0.45);
 }
@@ -339,7 +344,7 @@
     line-height: 1;
     letter-spacing: -0.02em;
     color: var(--text-on-dark);
-    text-shadow: 0 2px 14px rgba(0, 242, 254, 0.45);
+    text-shadow: 0 2px 14px rgba(0, 211, 242, 0.45);
     margin-bottom: 8px;
 }
 
@@ -348,7 +353,7 @@
     font-weight: 800;
     line-height: 1.15;
     color: var(--text-on-dark);
-    text-shadow: 0 2px 14px rgba(0, 242, 254, 0.45);
+    text-shadow: 0 2px 14px rgba(0, 211, 242, 0.45);
     letter-spacing: -0.02em;
 
     @media (max-width: 600px) {
@@ -369,7 +374,7 @@
         position: absolute;
         border-radius: 50%;
         background: var(--bg-surface-light);
-        box-shadow: 0 0 8px #b6ffea, 0 0 14px #00f2fe;
+        box-shadow: 0 0 8px #bae6fd, 0 0 14px #00d3f2;
         animation: dotPulse 2.4s ease-in-out infinite;
     }
 

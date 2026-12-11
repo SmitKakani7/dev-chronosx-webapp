@@ -67,7 +67,7 @@
                 .upgradeSub {
                     font-size: 12px;
                     color: rgba(var(--palette-white-rgb), 0.6);
-                    font-family: "Euclid-Regular", sans-serif;
+                    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
                     background: transparent;
                     border: none;
                 }
@@ -76,7 +76,7 @@
                     font-size: 14px;
                     font-weight: 700;
                     color: var(--brand-primary);
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     letter-spacing: 0.3px;
                     background: transparent;
                     border: none;
@@ -189,7 +189,7 @@
                     color: var(--brand-primary);
                     font-size: 14px;
                     font-weight: 700;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                 }
             }
 
@@ -208,7 +208,7 @@
                     color: var(--text-on-dark);
                     font-size: 14.5px;
                     font-weight: 600;
-                    font-family: "Euclid-SemiBold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
@@ -219,7 +219,7 @@
                 .userSubtitle {
                     color: rgba(var(--palette-white-rgb), 0.5);
                     font-size: 12px;
-                    font-family: "Euclid-Regular", sans-serif;
+                    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
                     white-space: nowrap;
                     background: transparent;
                     border: none;
@@ -248,7 +248,7 @@
             bottom: calc(100% + 8px);
             left: 0;
             right: 0;
-            background: #040D09;
+            background: #040709;
             border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
             border-radius: 12px;
             padding: 8px;
@@ -289,7 +289,7 @@
                     font-size: 15px;
                     font-weight: 600;
                     margin: 0 0 2px 0;
-                    font-family: "Euclid-SemiBold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     background: transparent;
                 }
 
@@ -299,7 +299,7 @@
                     margin: 0;
                     overflow: hidden;
                     text-overflow: ellipsis;
-                    font-family: "Euclid-Regular", sans-serif;
+                    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
                     background: transparent;
                 }
             }
@@ -325,7 +325,7 @@
                 font-weight: 500;
                 cursor: pointer;
                 transition: all 0.18s ease;
-                font-family: "Euclid-Medium", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
 
                 svg {
                     width: 16px;

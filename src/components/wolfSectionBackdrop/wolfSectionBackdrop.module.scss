@@ -1,0 +1,223 @@
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+.wolfBackdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  contain: layout style paint;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(25, 66, 75, 0.48) 0%,
+    rgba(15, 32, 59, 0.28) 48%,
+    transparent 74%
+  );
+
+  @include respond-to("sm") {
+    opacity: 0.72;
+  }
+}
+
+.orbTopRight {
+  top: -120px;
+  right: -120px;
+  width: clamp(320px, 42vw, 560px);
+  height: clamp(320px, 42vw, 540px);
+}
+
+.orbBottomLeft {
+  bottom: -140px;
+  left: -130px;
+  width: clamp(320px, 44vw, 580px);
+  height: clamp(320px, 42vw, 520px);
+}
+
+.orbTopLeft {
+  top: -120px;
+  left: -120px;
+  width: clamp(320px, 42vw, 560px);
+  height: clamp(320px, 42vw, 540px);
+}
+
+.orbBottomRight {
+  bottom: -140px;
+  right: -130px;
+  width: clamp(320px, 44vw, 580px);
+  height: clamp(320px, 42vw, 520px);
+}
+
+.orbCenterHalo {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(380px, 56vw, 760px);
+  height: clamp(320px, 42vw, 520px);
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(25, 66, 75, 0.48) 0%,
+    rgba(15, 32, 59, 0.28) 60%,
+    transparent 100%
+  );
+}
+
+.smokeLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.wolfMotifBase {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  height: auto;
+}
+
+.motifHowlRight {
+  right: 8px;
+  top: 32px;
+  width: clamp(230px, 25vw, 390px);
+  opacity: 0.56;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 68%, transparent 100%);
+
+  @include respond-to("sm") {
+    width: 185px;
+    right: -16px;
+    top: 16px;
+    opacity: 0.24;
+  }
+}
+
+.motifHowlLeft {
+  left: 4px;
+  bottom: 0;
+  width: clamp(205px, 23vw, 350px);
+  opacity: 0.52;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 66%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 66%, transparent 100%);
+
+  @include respond-to("sm") {
+    width: 175px;
+    left: -20px;
+    opacity: 0.22;
+  }
+}
+
+.motifCyberRight {
+  right: 0;
+  bottom: 0;
+  width: clamp(240px, 27vw, 430px);
+  opacity: 0.92;
+  z-index: 1;
+
+  @include respond-to("tab") {
+    width: 260px;
+    opacity: 0.4;
+  }
+
+  @include respond-to("sm") {
+    width: 190px;
+    right: -20px;
+    opacity: 0.24;
+  }
+}
+
+.motifEmblemSubtle {
+  left: 50%;
+  bottom: -14%;
+  transform: translateX(-50%);
+  width: clamp(320px, 44vw, 620px);
+  opacity: 0.22;
+}
+
+.motifPackHorizon {
+  left: 50%;
+  bottom: -4%;
+  transform: translateX(-50%);
+  width: clamp(460px, 68vw, 960px);
+  opacity: 0.26;
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 60%, rgba(0, 0, 0, 1) 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 60%, rgba(0, 0, 0, 1) 35%, transparent 100%);
+}
+
+.motifMoonTopRight {
+  top: -70px;
+  right: -50px;
+  width: clamp(190px, 22vw, 310px);
+  opacity: 0.26;
+}
+
+.motifMoonTopLeft {
+  top: -70px;
+  left: -50px;
+  width: clamp(190px, 22vw, 310px);
+  opacity: 0.26;
+}
+
+.depthVignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 0 rgba(129, 217, 255, 0.08),
+    inset 0 -36px 70px rgba(4, 7, 9, 0.55);
+}
+
+// ==========================================
+// Light Mode Balance — Crisp Ice Mist & Subtle Silhouettes
+// ==========================================
+:global(html.light) .wolfBackdrop,
+:global(html[data-theme="light"]) .wolfBackdrop,
+:global([data-theme="light"]) .wolfBackdrop {
+  .orb {
+    background: radial-gradient(
+      50% 50% at 50% 50%,
+      rgba(2, 132, 199, 0.12) 0%,
+      rgba(14, 165, 233, 0.04) 55%,
+      transparent 75%
+    );
+    opacity: 0.65;
+  }
+
+  .smokeLayer,
+  .darkScreenOnly {
+    display: none;
+  }
+
+  .motifHowlRight,
+  .motifHowlLeft,
+  .motifCyberRight {
+    opacity: 0.24;
+    filter: drop-shadow(0 4px 18px rgba(2, 132, 199, 0.18));
+  }
+
+  .motifEmblemSubtle {
+    opacity: 0.12;
+    filter: drop-shadow(0 4px 20px rgba(2, 132, 199, 0.14));
+  }
+
+  .motifMoonTopRight,
+  .motifMoonTopLeft {
+    opacity: 0.18;
+    filter: contrast(1.08) drop-shadow(0 4px 20px rgba(2, 132, 199, 0.12));
+  }
+
+  .depthVignette {
+    box-shadow: inset 0 1px 0 rgba(2, 132, 199, 0.08);
+  }
+}

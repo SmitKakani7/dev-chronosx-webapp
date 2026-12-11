@@ -51,25 +51,25 @@ export default React.memo(function HeroSlopeLasers() {
       >
         <defs>
           <linearGradient id="leftMainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#18C98B" stopOpacity="0.85" />
-            <stop offset="50%" stopColor="#6EE7B7" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#18C98B" stopOpacity="0.1" />
+            <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.85" />
+            <stop offset="50%" stopColor="#81D9FF" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#00B7FF" stopOpacity="0.1" />
           </linearGradient>
 
           <linearGradient id="leftSubGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#34D399" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#18C98B" stopOpacity="0.05" />
+            <stop offset="0%" stopColor="#69CDFF" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#00B7FF" stopOpacity="0.05" />
           </linearGradient>
 
           <linearGradient id="rightMainGrad" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#18C98B" stopOpacity="0.85" />
-            <stop offset="50%" stopColor="#6EE7B7" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#18C98B" stopOpacity="0.1" />
+            <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.85" />
+            <stop offset="50%" stopColor="#81D9FF" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#00B7FF" stopOpacity="0.1" />
           </linearGradient>
 
           <linearGradient id="rightSubGrad" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#34D399" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#18C98B" stopOpacity="0.05" />
+            <stop offset="0%" stopColor="#69CDFF" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#00B7FF" stopOpacity="0.05" />
           </linearGradient>
 
           <filter id="slopeLaserGlow" x="-20%" y="-20%" width="140%" height="140%">
@@ -95,7 +95,7 @@ export default React.memo(function HeroSlopeLasers() {
             <path
               d={beam.d}
               fill="none"
-              stroke="rgba(24, 201, 139, 0.18)"
+              stroke="rgba(0, 183, 255, 0.18)"
               strokeWidth={beam.strokeWidth}
               strokeDasharray="4 6"
               className={styles.slopeTrackLine}
@@ -143,7 +143,7 @@ export default React.memo(function HeroSlopeLasers() {
             <circle
               r="6"
               fill="none"
-              stroke="#6EE7B7"
+              stroke="#81D9FF"
               strokeWidth="1.5"
               className={styles.slopeTrailingFlare}
             >

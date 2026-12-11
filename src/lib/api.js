@@ -254,39 +254,25 @@ export const fxApi = {
     },
 
     getQuestionHistory: (user_id) => {
-        return request('/question-history', {
+        const path = (!user_id || user_id === 'all') ? '/users/question-history' : `/users/question-history?user_id=${user_id}`;
+        return request(path, {
             headers: getAuthHeaders(),
-        }).catch(() => {
-            const path = (!user_id || user_id === 'all') ? '/users/question-history' : `/users/question-history?user_id=${user_id}`;
-            return request(path, {
-                headers: getAuthHeaders(),
-            });
         });
     },
 
-    getConversationHistory: (conversation_id) => {
-        return request(`/conversation-history/${conversation_id}`, {
+    getConversationHistory: (conversation_id) =>
+        request(`/users/conversation-history/${conversation_id}`, {
             headers: getAuthHeaders(),
-        }).catch(() =>
-            request(`/users/conversation-history/${conversation_id}`, {
-                headers: getAuthHeaders(),
-            })
-        );
-    },
+        }),
 
     deleteQuestionHistory: (history_id, user_id) =>
         fxApi.deleteQuestionHistoryItem(user_id, history_id),
 
     deleteQuestionHistoryItem: (user_id, history_id) =>
-        request(`/question-history/${history_id}`, {
+        request(`/users/question-history/${history_id}?user_id=${user_id}`, {
             method: 'DELETE',
             headers: getAuthHeaders(),
-        }).catch(() =>
-            request(`/users/question-history/${history_id}?user_id=${user_id}`, {
-                method: 'DELETE',
-                headers: getAuthHeaders(),
-            })
-        ),
+        }),
 
     deleteBlogHistoryItem: (user_id, history_id) =>
         request(`/users/blog-history/${history_id}?user_id=${user_id}`, {
@@ -498,7 +484,7 @@ export const affiliateApi = {
                     referral_count: 24,
                     active_traders: 18,
                     referral_code: 'CHRONOS-8921',
-                    referral_url: (typeof window !== 'undefined' ? window.location.origin : 'https://chronosx.com') + '/signup?ref=CHRONOS-8921',
+                    referral_url: (typeof window !== 'undefined' ? window.location.origin : 'https://lunarwolf.ai') + '/signup?ref=CHRONOS-8921',
                     current_tier: {
                         level: 1,
                         name: 'Tier 1 - Standard Partner',

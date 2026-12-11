@@ -234,7 +234,7 @@ export default function TradingProfileModal({
                 <div className={styles.modalHeaderRow}>
                     <div className={styles.headerTitleGroup}>
                         <div className={styles.headerIconWrap}>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#18C98B">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#00B7FF">
                                 <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
                                 <path d="M19 16L20.2 19.3L23.5 20.5L20.2 21.7L19 25L17.8 21.7L14.5 20.5L17.8 19.3L19 16Z" opacity="0.85" />
                                 <path d="M5 2L5.8 4.2L8 5L5.8 5.8L5 8L4.2 5.8L2 5L4.2 4.2L5 2Z" opacity="0.85" />

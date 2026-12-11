@@ -97,7 +97,7 @@
             h2 {
                 color: var(--text-on-dark);
                 font-size: 28px;
-                font-family: var(--font-anton);
+                font-family: var(--font-inter-sans);
                 margin: 0 0 10px;
                 letter-spacing: 0.5px;
             }
@@ -115,7 +115,7 @@
                 border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
                 border-radius: 10px;
                 font-size: 13px;
-                color: #A7F3D0;
+                color: #81d9ff;
                 margin: 14px 0 0;
             }
         }
@@ -168,7 +168,7 @@
         position: relative;
         height: 100%;
         border-radius: 28px 0 0 28px;
-        background: radial-gradient(circle at 50% 8%, rgba(var(--palette-emerald-rgb), 0.55) 0%, rgba(var(--palette-emerald-500-rgb), 0.22) 35%, rgba(3, 7, 5, 0.98) 75%), #030705;
+        background: radial-gradient(circle at 50% 8%, rgba(var(--palette-emerald-rgb), 0.55) 0%, rgba(var(--palette-emerald-500-rgb), 0.22) 35%, rgba(3, 7, 5, 0.98) 75%), #040709;
         border: none;
         overflow: hidden;
         border-radius: 10px;
@@ -262,7 +262,7 @@
             .leftTitle {
                 color: var(--text-on-dark);
                 font-size: 26px;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 font-weight: 700;
                 letter-spacing: -0.2px;
                 margin: 0 0 8px 0;
@@ -284,7 +284,7 @@
             .leftSubtitle {
                 color: rgba(var(--palette-white-rgb), 0.68);
                 font-size: 13px;
-                font-family: "Euclid-Regular", sans-serif;
+                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
                 line-height: 1.5;
                 margin: 0 auto;
                 max-width: 390px;
@@ -348,7 +348,7 @@
                 .featurePillText {
                     color: rgba(var(--palette-white-rgb), 0.9);
                     font-size: 14px;
-                    font-family: "Euclid-SemiBold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     font-weight: 600;
                     line-height: 1.25;
                     letter-spacing: -0.1px;
@@ -361,7 +361,7 @@
                 .featurePillDesc {
                     color: rgba(var(--palette-white-rgb), 0.5);
                     font-size: 11px;
-                    font-family: "Euclid-Regular", sans-serif;
+                    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
                     line-height: 1.2;
                     white-space: nowrap;
                     overflow: hidden;
@@ -371,7 +371,7 @@
 
                 .featureBadge {
                     font-size: 9.5px;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     font-weight: 700;
                     letter-spacing: 0.5px;
                     padding: 3px 7px;
@@ -399,7 +399,7 @@
                     }
 
                     .featurePillText {
-                        color: #080E0B;
+                        color: #081016;
                         font-weight: 700;
                     }
 
@@ -424,7 +424,7 @@
             gap: 6px;
             font-size: 12px;
             color: rgba(var(--palette-emerald-rgb), 0.85);
-            font-family: "Euclid-Regular", sans-serif;
+            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
             letter-spacing: 0.2px;
             margin-top: 14px;
 
@@ -521,7 +521,7 @@
                 color: var(--text-on-dark);
                 font-size: 26px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 margin: 0 0 4px 0;
                 line-height: 1.2;
 
@@ -533,7 +533,7 @@
             .formSubtitle {
                 color: rgba(var(--palette-white-rgb), 0.55);
                 font-size: 13px;
-                font-family: "Euclid-Regular", sans-serif;
+                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
                 margin: 0;
             }
         }
@@ -559,7 +559,7 @@
             text-align: center;
             color: rgba(var(--palette-white-rgb), 0.4);
             font-size: 13px;
-            font-family: "Euclid-Medium", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             margin: 6px 0 10px 0;
 
             &::before,
@@ -602,7 +602,7 @@
             color: rgba(var(--palette-white-rgb), 0.45);
             margin-top: 2px;
             padding-left: 2px;
-            font-family: "Euclid-Regular", sans-serif;
+            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
         }
 
         .submitBtn {
@@ -613,7 +613,7 @@
             background: var(--bg-surface-light);
             color: var(--palette-black);
             font-size: 15px;
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             font-weight: 700;
             border: 1px solid rgba(var(--palette-white-rgb), 0.95);
             cursor: pointer;
@@ -624,7 +624,7 @@
 
             &:hover:not(:disabled) {
                 background: var(--brand-primary);
-                color: #020403;
+                color: #030303;
                 border-color: var(--brand-primary);
                 box-shadow: 0 0 24px rgba(var(--palette-emerald-rgb), 0.6);
                 transform: translateY(-1px);
@@ -649,7 +649,7 @@
             border: 1px solid rgba(var(--palette-white-rgb), 0.28);
             color: var(--text-on-dark);
             font-size: 15px;
-            font-family: "Euclid-SemiBold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -681,7 +681,7 @@
             border: none;
             color: rgba(var(--palette-white-rgb), 0.6);
             font-size: 14px;
-            font-family: "Euclid-Medium", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             cursor: pointer;
             text-align: center;
             padding: 6px 0 0 0;
@@ -702,14 +702,14 @@
             p {
                 color: rgba(var(--palette-white-rgb), 0.6);
                 font-size: 13px;
-                font-family: "Euclid-Regular", sans-serif;
+                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
                 margin: 0;
 
                 a {
                     color: var(--text-on-dark);
                     text-decoration: none;
                     font-weight: 600;
-                    font-family: "Euclid-SemiBold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     margin-left: 5px;
                     transition: color 0.2s ease;
 

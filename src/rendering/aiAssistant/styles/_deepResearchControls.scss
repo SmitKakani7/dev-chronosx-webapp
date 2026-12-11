@@ -64,14 +64,14 @@
         }
 
         &.modeSwitchActive {
-            background: rgba(24, 201, 139, 0.16);
-            color: #18c98b;
-            box-shadow: 0 1px 4px rgba(24, 201, 139, 0.12);
+            background: rgba(0, 183, 255, 0.16);
+            color: #00b7ff;
+            box-shadow: 0 1px 4px rgba(0, 183, 255, 0.12);
 
             :global(html.light) &,
             [data-theme='light'] & {
                 background: #ffffff;
-                color: #059669;
+                color: #0284c7;
                 box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
             }
         }
@@ -88,7 +88,7 @@
         letter-spacing: 0.5px;
         padding: 1px 5px;
         border-radius: 4px;
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        background: linear-gradient(135deg, #00b7ff 0%, #0284c7 100%);
         color: #ffffff;
         line-height: 1.2;
     }
@@ -100,15 +100,15 @@
         gap: 10px;
         flex-wrap: wrap;
         padding: 4px 6px;
-        background: rgba(24, 201, 139, 0.04);
-        border: 1px solid rgba(24, 201, 139, 0.12);
+        background: rgba(0, 183, 255, 0.04);
+        border: 1px solid rgba(0, 183, 255, 0.12);
         border-radius: 8px;
         margin-top: 2px;
 
         :global(html.light) &,
         [data-theme='light'] & {
-            background: #f0fdf4;
-            border-color: rgba(16, 185, 129, 0.2);
+            background: #f0f9ff;
+            border-color: rgba(0, 178, 255, 0.2);
         }
     }
 
@@ -141,13 +141,13 @@
         }
 
         &.enginePillActive {
-            background: #18c98b;
-            color: #040605;
+            background: #00b7ff;
+            color: #040709;
             font-weight: 700;
 
             :global(html.light) &,
             [data-theme='light'] & {
-                background: #10b981;
+                background: #0284c7;
                 color: #ffffff;
             }
         }
@@ -186,13 +186,13 @@
         font-size: 12px;
         font-weight: 500;
         background: transparent;
-        color: #18c98b;
+        color: #00b7ff;
         border: none;
 
         :global(html.light) &,
         [data-theme='light'] & {
             background: transparent;
-            color: #059669;
+            color: #0284c7;
             border: none;
         }
 
@@ -204,7 +204,7 @@
             span {
                 width: 5px;
                 height: 5px;
-                background-color: #18c98b;
+                background-color: #00b7ff;
                 border-radius: 50%;
                 display: inline-block;
                 animation: dotPulse 1.4s infinite ease-in-out both;
@@ -219,7 +219,7 @@
 
                 :global(html.light) &,
                 [data-theme='light'] & {
-                    background-color: #059669;
+                    background-color: #0284c7;
                 }
             }
         }
@@ -229,8 +229,8 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #18c98b;
-        box-shadow: 0 0 6px #18c98b;
+        background: #00b7ff;
+        box-shadow: 0 0 6px #00b7ff;
         animation: pulseFeedDot 1.5s infinite ease-in-out;
     }
 
@@ -242,15 +242,15 @@
         border-radius: 6px;
         font-size: 11px;
         font-weight: 700;
-        background: rgba(24, 201, 139, 0.15);
-        color: #18c98b;
-        border: 1px solid rgba(24, 201, 139, 0.25);
+        background: rgba(0, 183, 255, 0.15);
+        color: #00b7ff;
+        border: 1px solid rgba(0, 183, 255, 0.25);
 
         :global(html.light) &,
         [data-theme='light'] & {
-            background: #ecfdf5;
-            color: #059669;
-            border-color: rgba(16, 185, 129, 0.25);
+            background: #f0f9ff;
+            color: #0284c7;
+            border-color: rgba(0, 178, 255, 0.25);
         }
     }
 
@@ -285,13 +285,13 @@
         padding: 2px 7px;
         border-radius: 6px;
         font-size: 10.5px;
-        color: #10b981;
-        background: rgba(16, 185, 129, 0.08);
+        color: #00b7ff;
+        background: rgba(0, 178, 255, 0.08);
 
         :global(html.light) &,
         [data-theme='light'] & {
-            background: #f0fdf4;
-            color: #059669;
+            background: #f0f9ff;
+            color: #0284c7;
         }
     }
 

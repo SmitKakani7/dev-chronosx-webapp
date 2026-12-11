@@ -7,7 +7,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import styles from './predefinedStrategies.module.scss';
 
 const TrophyHeaderIcon = () => (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
         <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
         <path d="M4 22h16" />
@@ -81,7 +81,7 @@ export default function PredefinedStrategies() {
     return (
         <div className={styles.predefinedStrategiesPage}>
             <CommonSectionHeader
-                badge="CHRONOSX ALGORITHMIC PLAYBOOKS"
+                badge="LUNAR WOLF ALGORITHMIC PLAYBOOKS"
                 badgeIcon={<TrophyHeaderIcon />}
                 title={t('nav.predefinedStrategies', 'Predefined Strategies')}
                 subtitle={t('predefinedStrategies.subtitle', 'Explore institutional pre-configured trading strategies with verified backtest results, risk telemetry, and automated playbook parameters.')}

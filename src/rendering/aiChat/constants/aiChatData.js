@@ -271,10 +271,10 @@ export const FAQS = [
     },
     {
         question: "What currency pairs and asset classes are supported?",
-        answer: "ChronosX AI Chat supports all major, minor, and exotic Forex currency pairs (EURUSD, GBPUSD, USDJPY, AUDUSD, etc.), precious metals (XAUUSD Gold, XAGUSD Silver), energies (USOIL, UKOIL), and global indices (US30, NAS100)."
+        answer: "Lunar Wolf AI Chat supports all major, minor, and exotic Forex currency pairs (EURUSD, GBPUSD, USDJPY, AUDUSD, etc.), precious metals (XAUUSD Gold, XAGUSD Silver), energies (USOIL, UKOIL), and global indices (US30, NAS100)."
     },
     {
         question: "Do I need coding experience or manual configuration?",
-        answer: "None at all. ChronosX handles all server-side terminal routing and algorithmic analysis automatically in the cloud. You interact through a clean, conversational natural-language chat interface."
+        answer: "None at all. Lunar Wolf handles all server-side terminal routing and algorithmic analysis automatically in the cloud. You interact through a clean, conversational natural-language chat interface."
     }
 ];

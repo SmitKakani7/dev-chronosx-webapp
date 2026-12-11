@@ -149,8 +149,8 @@ const ForgotPassword = () => {
                 ) : (
                     <div className={styles.authCard}>
                         <div className={styles.logoWrapper}>
-                            <Link href="/" className={styles.logoLink} title={t('auth.forgotPasswordIndex.homeTitle', 'ChronosX Home')}>
-                                <img src={Logo} alt={t('auth.forgotPasswordIndex.logoAlt', 'ChronosX Logo')} className={styles.logoImg} />
+                            <Link href="/" className={styles.logoLink} title={t('auth.forgotPasswordIndex.homeTitle', 'Lunar Wolf Home')}>
+                                <img src={Logo} alt={t('auth.forgotPasswordIndex.logoAlt', 'Lunar Wolf Logo')} className={styles.logoImg} />
                             </Link>
                         </div>
 

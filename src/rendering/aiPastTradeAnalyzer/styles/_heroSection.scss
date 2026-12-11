@@ -372,7 +372,7 @@
     font-weight: 900;
     line-height: 1.05;
     letter-spacing: -2px;
-    font-family: var(--font-syne), var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
     margin-bottom: 16px;
 
     @include respond-to('lg') {
@@ -451,14 +451,14 @@
     padding: 16px 36px;
     font-size: 15px;
     font-weight: 800;
-    font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
     cursor: pointer;
     box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.35);
     transition: all 0.25s ease;
     white-space: nowrap;
 
     span {
-        font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         font-weight: 800;
     }
 
@@ -487,13 +487,13 @@
     padding: 16px 28px;
     font-size: 14px;
     font-weight: 800;
-    font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
     text-decoration: none;
     transition: all 0.2s ease;
     white-space: nowrap;
 
     span {
-        font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         font-weight: 800;
     }
 

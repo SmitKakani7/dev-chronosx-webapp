@@ -15,7 +15,7 @@
     white-space: nowrap;
 
     &:hover:not(:disabled) {
-        border-color: rgba(24, 201, 139, 0.5);
+        border-color: rgba(0, 183, 255, 0.5);
         color: #FFFFFF;
     }
 
@@ -26,16 +26,16 @@
 }
 
 .thinkToggleActive {
-    background: rgba(24, 201, 139, 0.16);
-    border-color: rgba(24, 201, 139, 0.65);
-    color: #18C98B;
+    background: rgba(0, 183, 255, 0.16);
+    border-color: rgba(0, 183, 255, 0.65);
+    color: #00b7ff;
     font-weight: 600;
 }
 
 .thinkToggleLocked {
-    background: rgba(24, 201, 139, 0.14);
-    border-color: rgba(24, 201, 139, 0.45);
-    color: #18C98B;
+    background: rgba(0, 183, 255, 0.14);
+    border-color: rgba(0, 183, 255, 0.45);
+    color: #00b7ff;
     font-weight: 600;
 }
 
@@ -69,7 +69,7 @@
 }
 
 .thinkingDrawerLive {
-    color: #18C98B;
+    color: #00b7ff;
 }
 
 .thinkingDrawerTitleRow {
@@ -91,7 +91,7 @@
 }
 
 .thinkingIconPulse {
-    background: #18C98B;
+    background: #00b7ff;
     animation: thinkingPulseAnim 1.2s ease-in-out infinite;
 }
 

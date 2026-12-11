@@ -18,7 +18,7 @@
         color: var(--text-on-dark);
         font-size: 17px;
         font-weight: 700;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         margin: 0 0 4px;
 
         :global(html.light) &,
@@ -52,7 +52,7 @@
         :global(html.light) &,
         :global([data-theme='light']) & {
             background: var(--palette-emerald-50);
-            border-color: #A7F3D0;
+            border-color: #81d9ff;
             color: var(--palette-emerald-600);
 
             &:hover {
@@ -183,9 +183,9 @@
         }
 
         &.activeCategoryPill {
-            background: rgba(0, 242, 254, 0.1);
-            border-color: rgba(0, 242, 254, 0.4);
-            color: #00F2FE;
+            background: rgba(0, 211, 242, 0.1);
+            border-color: rgba(0, 211, 242, 0.4);
+            color: #00d3f2;
             font-weight: 700;
         }
 
@@ -336,7 +336,7 @@
                 :global([data-theme='light']) & {
                     color: var(--palette-emerald-600);
                     background: var(--palette-emerald-50);
-                    border-color: #A7F3D0;
+                    border-color: #81d9ff;
                 }
             }
             }
@@ -357,7 +357,7 @@
             font-weight: 700;
             color: var(--text-on-dark);
             margin: 0;
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
 
             [data-theme='light'] &,
             :global(html.light) & {

@@ -63,7 +63,7 @@
     .heroCtaBanner {
         margin-top: 48px;
         padding: 28px 32px;
-        background: radial-gradient(120% 120% at 50% 0%, #0D1612 0%, #040806 100%);
+        background: radial-gradient(120% 120% at 50% 0%, #0a111a 0%, #040709 100%);
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
         border-radius: 16px;
         display: flex;
@@ -98,7 +98,7 @@
                 color: var(--text-on-dark);
                 font-weight: 700;
                 margin: 0 0 6px;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 word-break: break-word;
 
                 @include respond-to('tab') {

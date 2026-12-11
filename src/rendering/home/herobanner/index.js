@@ -68,12 +68,6 @@ export default function Herobanner() {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      {/* Floating Side Animation Dots on Both Sides */}
-      <HeroSideDots />
-
-      {/* Animated Slope Laser Lines on Perspective Candlestick Slopes */}
-      <HeroSlopeLasers />
-
       {/* High-Tech Ambient Atmosphere & Glow Layers */}
       <motion.div style={{ opacity: bgOpacity }} className={styles.scrollBgWrapper}>
         <div className={styles.ambientGlowTop} aria-hidden="true" />
@@ -81,6 +75,14 @@ export default function Herobanner() {
         <div className={styles.ambientGlowLeft} aria-hidden="true" />
         <div className={styles.ambientGlowRight} aria-hidden="true" />
         <div className={styles.ambientGlowBottom} aria-hidden="true" />
+
+        {/* Lunar Wolf Flanking Silhouettes */}
+        <div className={styles.heroWolfLeft} aria-hidden="true">
+          <img src="/assets/images/wolf-hero-right.png" alt="" />
+        </div>
+        <div className={styles.heroWolfRight} aria-hidden="true">
+          <img src="/assets/images/wolf-hero-right.png" alt="" />
+        </div>
 
         {/* Interactive Cursor Spotlight Glow */}
         <div

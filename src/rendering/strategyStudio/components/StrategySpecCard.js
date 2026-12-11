@@ -98,7 +98,7 @@ export default function StrategySpecCard({
             <div className={styles.strategySpecHeader}>
                 <div className={styles.strategySpecHeaderLeft}>
                     <div className={styles.strategySpecIcon}>
-                        <CpuChipIcon size={20} color="#18c98b" />
+                        <CpuChipIcon size={20} color="#00B7FF" />
                     </div>
                     <div className={styles.strategySpecTitleWrap}>
                         <div className={styles.strategySpecTitle}>{title}</div>
@@ -150,7 +150,7 @@ export default function StrategySpecCard({
                 <div className={styles.specMetricCard}>
                     <div className={styles.specMetricTop}>
                         <span className={styles.specMetricLabel}>{t('strategyStudio.targetMarket', 'Target Market')}</span>
-                        <CpuChipIcon size={13} color="#18c98b" />
+                        <CpuChipIcon size={13} color="#00B7FF" />
                     </div>
                     <div className={styles.specMetricValue}>{symbol}</div>
                     <div className={styles.specMetricSub}>
@@ -164,13 +164,13 @@ export default function StrategySpecCard({
                 <div className={styles.specMetricCard}>
                     <div className={styles.specMetricTop}>
                         <span className={styles.specMetricLabel}>{t('strategyStudio.timeframeLabel', 'Timeframe')}</span>
-                        <ClockIntervalIcon size={13} color="#18c98b" />
+                        <ClockIntervalIcon size={13} color="#00B7FF" />
                     </div>
                     <div className={styles.specMetricValue}>
                         {isMultiTf ? allUsedTfs.join(' + ') : timeframe}
                     </div>
                     <div className={styles.specMetricSub}>
-                        {isMultiTf && <span style={{ color: '#18c98b', fontWeight: 600 }}>{t('strategyStudio.strategySpecCard.multiTf', 'Multi-TF •')} </span>}
+                        {isMultiTf && <span style={{ color: '#00B7FF', fontWeight: 600 }}>{t('strategyStudio.strategySpecCard.multiTf', 'Multi-TF •')} </span>}
                         <span>{t('strategyStudio.window', 'Window')}: {windowStart}–{windowEnd}</span>
                     </div>
                 </div>
@@ -179,7 +179,7 @@ export default function StrategySpecCard({
                 <div className={styles.specMetricCard}>
                     <div className={styles.specMetricTop}>
                         <span className={styles.specMetricLabel}>{t('strategyStudio.capitalAndSizing', 'Capital & Sizing')}</span>
-                        <CoinsCapitalIcon size={13} color="#18c98b" />
+                        <CoinsCapitalIcon size={13} color="#00B7FF" />
                     </div>
                     <div className={styles.specMetricValue}>
                         ${formatNumber(Number(capital))}
@@ -195,7 +195,7 @@ export default function StrategySpecCard({
                 <div className={styles.specMetricCard}>
                     <div className={styles.specMetricTop}>
                         <span className={styles.specMetricLabel}>{t('strategyStudio.dateWindow', 'Date Window')}</span>
-                        <CalendarDateIcon size={13} color="#18c98b" />
+                        <CalendarDateIcon size={13} color="#00B7FF" />
                     </div>
                     <div className={styles.specMetricValue} style={{ fontSize: '13px' }}>
                         {fromDate}
@@ -210,7 +210,7 @@ export default function StrategySpecCard({
             <div className={styles.specSectionBlock}>
                 <div className={styles.specSectionHeader}>
                     <div className={styles.specSectionTitleWrap}>
-                        <SparklesMiniIcon size={14} color="#18c98b" />
+                        <SparklesMiniIcon size={14} color="#00B7FF" />
                         <span className={styles.specSectionTitle}>{t('strategyStudio.entryConditionsTitle', 'Entry Conditions & Triggers')}</span>
                     </div>
                     <span className={styles.specLogicBadge}>
@@ -230,14 +230,14 @@ export default function StrategySpecCard({
                                 <div key={i} className={styles.specRuleFlowCard}>
                                     <div className={styles.specRuleFlowLeft}>
                                         {ruleTf && (
-                                            <span style={{ fontSize: '10px', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(24,201,139,0.14)', color: '#18c98b' }}>
+                                            <span style={{ fontSize: '10px', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(0, 183, 255,0.14)', color: '#00B7FF' }}>
                                                 {ruleTf}
                                             </span>
                                         )}
                                         {/* Left Indicator */}
                                         <div className={styles.specIndicatorPill}>
                                             {typeof ind1 === 'object' && ind1.tf && (
-                                                <span style={{ fontSize: '10px', color: '#18c98b', fontWeight: 700 }}>[{ind1.tf}]</span>
+                                                <span style={{ fontSize: '10px', color: '#00B7FF', fontWeight: 700 }}>[{ind1.tf}]</span>
                                             )}
                                             <span>{typeof ind1 === 'string' ? ind1 : ind1.name}</span>
                                             {typeof ind1 === 'object' && ind1.paramStr && (
@@ -253,7 +253,7 @@ export default function StrategySpecCard({
                                         {/* Right Indicator / Value */}
                                         <div className={styles.specIndicatorPill}>
                                             {typeof ind2 === 'object' && ind2.tf && (
-                                                <span style={{ fontSize: '10px', color: '#18c98b', fontWeight: 700 }}>[{ind2.tf}]</span>
+                                                <span style={{ fontSize: '10px', color: '#00B7FF', fontWeight: 700 }}>[{ind2.tf}]</span>
                                             )}
                                             <span>{typeof ind2 === 'string' ? ind2 : ind2.name}</span>
                                             {typeof ind2 === 'object' && ind2.paramStr && (
@@ -318,10 +318,10 @@ export default function StrategySpecCard({
                 <div className={`${styles.specRiskCard} ${styles.riskTpCard}`}>
                     <div className={styles.specRiskHeader}>
                         <div className={styles.specRiskTitle}>
-                            <RocketRunIcon size={14} color="#18c98b" />
+                            <RocketRunIcon size={14} color="#00B7FF" />
                             <span>{t('strategyStudio.strategySpecCard.takeProfitTarget', 'Take Profit Target')}</span>
                         </div>
-                        <span style={{ fontSize: '10.5px', color: '#18c98b', fontWeight: 700, textTransform: 'uppercase' }}>
+                        <span style={{ fontSize: '10.5px', color: '#00B7FF', fontWeight: 700, textTransform: 'uppercase' }}>
                             {t('strategyStudio.strategySpecCard.targetExit', 'Target Exit')}
                         </span>
                     </div>
@@ -340,8 +340,8 @@ export default function StrategySpecCard({
 
             {/* Bottom Utility Status Bar */}
             <div className={styles.specBottomActions}>
-                <span style={{ fontSize: '11.5px', color: isLatest ? '#18c98b' : '#94a3b8', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                    <SparklesMiniIcon size={13} color={isLatest ? '#18c98b' : '#94a3b8'} />
+                <span style={{ fontSize: '11.5px', color: isLatest ? '#00B7FF' : '#94a3b8', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <SparklesMiniIcon size={13} color={isLatest ? '#00B7FF' : '#94a3b8'} />
                     <span>
                         {isLatest
                             ? t('strategyStudio.strategySpecCard.readyForBacktest', 'Strategy ready for backtesting simulation')

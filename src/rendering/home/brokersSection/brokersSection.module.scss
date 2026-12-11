@@ -16,15 +16,28 @@
 
     .ambientGlow {
         position: absolute;
-        top: 20%;
+        top: 16%;
         left: 50%;
         transform: translateX(-50%);
-        width: 600px;
-        height: 350px;
-        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(0, 242, 254, 0.03) 50%, transparent 70%);
-        filter: blur(80px);
+        width: clamp(460px, 65vw, 860px);
+        height: 460px;
+        background: radial-gradient(
+            50% 50% at 50% 50%,
+            rgba(25, 66, 75, 0.45) 0%,
+            rgba(15, 32, 59, 0.24) 48%,
+            transparent 72%
+        );
         pointer-events: none;
         z-index: 0;
+
+        :global(html.light) & {
+            background: radial-gradient(
+                50% 50% at 50% 50%,
+                rgba(2, 132, 199, 0.14) 0%,
+                rgba(14, 165, 233, 0.05) 58%,
+                transparent 78%
+            );
+        }
     }
 
     :global(.container) {
@@ -90,7 +103,7 @@
             gap: 10px;
             padding: 12px 28px;
             border-radius: 999px;
-            background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(0, 242, 254, 0.08) 100%);
+            background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(0, 211, 242, 0.08) 100%);
             border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
             color: var(--brand-primary);
             font-size: 14px;
@@ -106,14 +119,14 @@
             }
 
             &:hover {
-                background: linear-gradient(135deg, var(--palette-emerald-500) 0%, #00F2FE 100%);
-                border-color: transparent;
-                color: #051814;
-                box-shadow: 0 6px 24px rgba(var(--palette-emerald-rgb), 0.4), 0 0 20px rgba(0, 242, 254, 0.25);
+                background: linear-gradient(255deg, #3d95c0 0%, #355eb1 100%);
+                border-color: rgba(255, 255, 255, 0.16);
+                color: #ffffff;
+                box-shadow: 0 6px 24px rgba(53, 94, 177, 0.38);
                 transform: translateY(-2px);
 
                 svg {
-                    stroke: #051814;
+                    stroke: #ffffff;
                     transform: translateX(3px);
                 }
             }
@@ -132,21 +145,21 @@
         .viewAllBtn {
             background: var(--bg-surface-light);
             border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
-            color: #0F766E;
+            color: #0369a1;
             box-shadow: 0 2px 10px rgba(var(--palette-black-rgb), 0.04);
 
             svg {
-                stroke: #0F766E;
+                stroke: #0369a1;
             }
 
             &:hover {
-                background: linear-gradient(135deg, var(--palette-emerald-500) 0%, #00F2FE 100%);
-                color: #051814;
-                box-shadow: 0 6px 20px rgba(var(--palette-emerald-500-rgb), 0.25);
-                border-color: transparent;
+                background: linear-gradient(255deg, #3d95c0 0%, #355eb1 100%);
+                color: #ffffff;
+                box-shadow: 0 6px 20px rgba(53, 94, 177, 0.28);
+                border-color: rgba(255, 255, 255, 0.16);
 
                 svg {
-                    stroke: #051814;
+                    stroke: #ffffff;
                 }
             }
         }

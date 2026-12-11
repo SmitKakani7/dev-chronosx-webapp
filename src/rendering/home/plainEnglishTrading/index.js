@@ -303,7 +303,7 @@ export default function PlainEnglishTrading() {
           badge={t('homeSections.plainEnglishTrading.badge', 'MULTILINGUAL AI BOT BUILDER')}
           title1={t('homeSections.plainEnglishTrading.title1', 'Build bots in your language,')}
           title2={t('homeSections.plainEnglishTrading.title2', 'with zero code and real backtests')}
-          description={t('homeSections.plainEnglishTrading.description', 'Describe your strategy in any supported language, fine-tune rules in the visual form, and let ChronosX backtest it on real historical data.')}
+          description={t('homeSections.plainEnglishTrading.description', 'Describe your strategy in any supported language, fine-tune rules in the visual form, and let Lunar Wolf backtest it on real historical data.')}
         />
 
         {/* Desktop 10x5 Architectural Chess & Circuit Board */}

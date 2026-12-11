@@ -274,10 +274,10 @@ export default function AiChatStreamView({
                                                 <div className={styles.chatBlueprintCard}>
                                                     <div className={styles.chatBlueprintHeader}>
                                                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                                            <LightningIcon size={14} color="#18C98B" />
+                                                            <LightningIcon size={14} color="#00B7FF" />
                                                             <span>{t('strategyStudio.aiChatStreamView.blueprintReady', 'Strategy Blueprint Ready')}</span>
                                                         </div>
-                                                        <span style={{ fontSize: '11px', color: '#18C98B', fontWeight: '600' }}>{t('strategyStudio.aiChatStreamView.validated', 'Validated')}</span>
+                                                        <span style={{ fontSize: '11px', color: '#00B7FF', fontWeight: '600' }}>{t('strategyStudio.aiChatStreamView.validated', 'Validated')}</span>
                                                     </div>
 
                                                     <div className={styles.chatBlueprintParams}>
@@ -305,7 +305,7 @@ export default function AiChatStreamView({
                                                             onClick={() => onGenerateStrategy(msg.draft)}
                                                             disabled={generatingStrategy}
                                                         >
-                                                            <LightningIcon size={13} color="#040605" />
+                                                            <LightningIcon size={13} color="#040709" />
                                                             <span>{generatingStrategy ? t('strategyStudio.aiChatStreamView.generatingJson', 'Generating JSON...') : t('strategyStudio.aiChatStreamView.generateStrategyJson', 'Generate Strategy JSON')}</span>
                                                         </button>
                                                         <button
@@ -314,7 +314,7 @@ export default function AiChatStreamView({
                                                             onClick={() => onRunBacktest()}
                                                             disabled={simulationLoading}
                                                         >
-                                                            <PlayBacktestIcon size={13} color="#18C98B" />
+                                                            <PlayBacktestIcon size={13} color="#00B7FF" />
                                                             <span>{simulationLoading ? t('strategyStudio.aiChatStreamView.simulating', 'Simulating...') : t('strategyStudio.aiChatStreamView.runBacktestNow', 'Run Backtest Now')}</span>
                                                         </button>
                                                     </div>

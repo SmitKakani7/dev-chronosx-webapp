@@ -106,7 +106,7 @@ export function InteractiveErrorModal({
                         </div>
                         <div>
                             <div id="interactive-error-modal-title" className={styles.errorModalTitle}>
-                                {error?.title || (isCredits ? 'Insufficient CX Credits' : 'AI Service Temporarily Unavailable')}
+                                {error?.title || (isCredits ? 'Insufficient LW Credits' : 'AI Service Temporarily Unavailable')}
                             </div>
                             <span className={styles.errorTag} style={{ marginTop: 4, display: 'inline-block' }}>
                                 {error?.statusTag || (isCredits ? 'No Credits' : 'Service Offline')}
@@ -127,8 +127,8 @@ export function InteractiveErrorModal({
                 <div className={styles.errorModalBody}>
                     <div className={styles.errorModalDesc}>
                         {error?.message || error?.text || (isCredits
-                            ? 'You do not have enough CX credits to continue chatting and generating analyses.'
-                            : 'Unable to communicate with the ChronosX Copilot backend API. The service may be offline or restarting.')}
+                            ? 'You do not have enough LW credits to continue chatting and generating analyses.'
+                            : 'Unable to communicate with the Lunar Wolf Copilot backend API. The service may be offline or restarting.')}
                     </div>
 
                     {error?.suggestion && (

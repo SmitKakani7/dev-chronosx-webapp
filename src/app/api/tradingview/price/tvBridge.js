@@ -52,7 +52,7 @@ class TradingViewBridge {
             this.ws = new WebSocketImpl(TV_SOCKET_URL, {
                 headers: {
                     'Origin': 'https://www.tradingview.com',
-                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ChronosXApp'
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) LunarWolfApp'
                 }
             });
 

@@ -74,10 +74,10 @@
     inset: 8px;
     border-radius: 50%;
     border: 2px solid transparent;
-    border-right-color: #00F2FE;
-    border-left-color: rgba(0, 242, 254, 0.25);
+    border-right-color: #00d3f2;
+    border-left-color: rgba(0, 211, 242, 0.25);
     animation: spinCounterClockwise 0.85s linear infinite;
-    box-shadow: 0 0 12px rgba(0, 242, 254, 0.35);
+    box-shadow: 0 0 12px rgba(0, 211, 242, 0.35);
 
     :global(html.light) &,
     :global(html[data-theme='light']) &,
@@ -257,7 +257,7 @@
     top: 0;
     bottom: 0;
     width: 40%;
-    background: linear-gradient(90deg, transparent, var(--brand-primary) 50%, #00F2FE 80%, transparent);
+    background: linear-gradient(90deg, transparent, var(--brand-primary) 50%, #00d3f2 80%, transparent);
     box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.8);
     animation: laserScan 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 

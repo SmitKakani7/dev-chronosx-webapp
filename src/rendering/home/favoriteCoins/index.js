@@ -30,7 +30,7 @@ function TradingViewLogo({ logoUrl, name, color, fallbackChar }) {
           onError={() => setImgError(true)}
         />
       ) : (
-        <span className={styles.fallbackChar} style={{ color: color || '#6EE7B7' }}>
+        <span className={styles.fallbackChar} style={{ color: color || '#81D9FF' }}>
           {fallbackChar || name.charAt(0)}
         </span>
       )}

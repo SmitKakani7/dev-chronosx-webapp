@@ -59,8 +59,8 @@ export function CommissionLedgerTab({
                                 type="button"
                                 onClick={() => setStatusFilter(f.id)}
                                 style={{
-                                    background: statusFilter === f.id ? '#18C98B' : 'transparent',
-                                    color: statusFilter === f.id ? '#040605' : 'rgba(255,255,255,0.6)',
+                                    background: statusFilter === f.id ? '#00B7FF' : 'transparent',
+                                    color: statusFilter === f.id ? '#040709' : 'rgba(255,255,255,0.6)',
                                     border: 'none',
                                     borderRadius: '6px',
                                     padding: '5px 12px',

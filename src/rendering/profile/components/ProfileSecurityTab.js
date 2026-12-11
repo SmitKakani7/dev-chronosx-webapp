@@ -16,7 +16,7 @@ export default function ProfileSecurityTab({
             <div className={styles.securityBannerCard}>
                 <div className={styles.securityBannerLeft}>
                     <div className={styles.shieldIconWrap}>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                         </svg>
                     </div>

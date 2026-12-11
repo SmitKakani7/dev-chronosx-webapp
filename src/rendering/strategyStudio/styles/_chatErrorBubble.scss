@@ -67,11 +67,11 @@
 
         .errorPrimaryBtn {
             background: var(--brand-primary);
-            color: #040806;
+            color: #040709;
             font-weight: 800;
 
             &:hover:not(:disabled) {
-                background: #15b37b;
+                background: #1da9e8;
                 box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.45);
                 transform: translateY(-1px);
             }

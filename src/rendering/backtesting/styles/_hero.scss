@@ -96,7 +96,7 @@
   }
 
   :global(html.light) & {
-    color: #0D9488;
+    color: #0284c7;
     font-weight: 600;
   }
 }
@@ -260,7 +260,7 @@
   &:hover {
     transform: translateY(-3px) scale(1.02);
     box-shadow: 0 15px 40px rgba(var(--palette-emerald-rgb), 0.5);
-    background: linear-gradient(135deg, #1ce39e 0%, #12d394 100%);
+    background: linear-gradient(135deg, #00d3f2 0%, #00b7ff 100%);
   }
 
   :global(html.light) & {
@@ -302,7 +302,7 @@
     border-style: solid;
 
     :global(html.light) & {
-      border-color: #0D9488;
+      border-color: #0284c7;
     }
   }
 
@@ -450,7 +450,7 @@
   :global(html.light) & {
     background: rgba(var(--palette-emerald-rgb), 0.12);
     border-color: rgba(var(--palette-emerald-rgb), 0.35);
-    color: #0D9488;
+    color: #0284c7;
   }
 }
 
@@ -461,9 +461,9 @@
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(0, 242, 254, 0.1);
-  border: 1px solid rgba(0, 242, 254, 0.25);
-  color: #00F2FE;
+  background: rgba(0, 211, 242, 0.1);
+  border: 1px solid rgba(0, 211, 242, 0.25);
+  color: #00d3f2;
 
   :global(html.light) & {
     background: rgba(2, 132, 199, 0.12);

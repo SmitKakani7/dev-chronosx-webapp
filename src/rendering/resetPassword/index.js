@@ -96,8 +96,8 @@ const ResetPassword = () => {
                 <div className={styles.authCard}>
                     {/* Redesigned Logo */}
                     <div className={styles.logoWrapper}>
-                        <Link href="/" className={styles.logoLink} title={t('auth.resetPassword.homeTitle', 'ChronosX Home')}>
-                            <img src={Logo} alt={t('auth.resetPassword.logoAlt', 'ChronosX Logo')} className={styles.logoImg} />
+                        <Link href="/" className={styles.logoLink} title={t('auth.resetPassword.homeTitle', 'Lunar Wolf Home')}>
+                            <img src={Logo} alt={t('auth.resetPassword.logoAlt', 'Lunar Wolf Logo')} className={styles.logoImg} />
                         </Link>
                     </div>
 

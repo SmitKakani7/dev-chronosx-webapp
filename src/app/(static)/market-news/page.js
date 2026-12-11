@@ -4,19 +4,19 @@ export const metadata = {
     title: 'Live Market Intelligence & Financial News',
     description: 'Track breaking global macroeconomic catalysts, market developments, and institutional market sentiment in real time.',
     alternates: {
-        canonical: 'https://chronosx.com/market-news',
+        canonical: 'https://lunarwolf.ai/market-news',
     },
     openGraph: {
-        title: 'Live Market Intelligence & Financial News | ChronosX',
+        title: 'Live Market Intelligence & Financial News | Lunar Wolf',
         description: 'Track breaking global macroeconomic catalysts, market developments, and institutional market sentiment in real time.',
-        url: 'https://chronosx.com/market-news',
-        siteName: 'ChronosX',
+        url: 'https://lunarwolf.ai/market-news',
+        siteName: 'Lunar Wolf',
         images: [
             {
                 url: '/assets/logo/logo.png',
                 width: 1200,
                 height: 630,
-                alt: 'ChronosX Live Market Intelligence & Financial News',
+                alt: 'Lunar Wolf Live Market Intelligence & Financial News',
             },
         ],
         locale: 'en_US',
@@ -24,7 +24,7 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Live Market Intelligence & Financial News | ChronosX',
+        title: 'Live Market Intelligence & Financial News | Lunar Wolf',
         description: 'Track breaking global macroeconomic catalysts, market developments, and institutional market sentiment in real time.',
         images: ['/assets/logo/logo.png'],
     },
@@ -34,13 +34,13 @@ const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     'name': 'Live Market Intelligence & Financial News',
-    'url': 'https://chronosx.com/market-news',
+    'url': 'https://lunarwolf.ai/market-news',
     'description': 'Track breaking global macroeconomic catalysts, market developments, and institutional market sentiment in real time.',
     'publisher': {
         '@type': 'NewsMediaOrganization',
-        'name': 'ChronosX',
-        'url': 'https://chronosx.com',
-        'logo': 'https://chronosx.com/assets/logo/logo.png'
+        'name': 'Lunar Wolf',
+        'url': 'https://lunarwolf.ai',
+        'logo': 'https://lunarwolf.ai/assets/logo/logo.png'
     }
 };
 

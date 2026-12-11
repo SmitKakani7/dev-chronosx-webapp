@@ -4,6 +4,7 @@ import { motion, useMotionValue, useMotionTemplate } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { authNavigate } from '@/lib/authRedirect';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from './commonCta.module.scss';
 import classNames from 'classnames';
@@ -76,7 +77,7 @@ export default function CommonCta({
     }
   };
 
-  const pointerGlowBg = useMotionTemplate`radial-gradient(550px circle at ${mouseX}px ${mouseY}px, rgba(24, 201, 139, 0.24) 0%, rgba(24, 201, 139, 0.08) 45%, transparent 80%)`;
+  const pointerGlowBg = useMotionTemplate`radial-gradient(550px circle at ${mouseX}px ${mouseY}px, rgba(0, 183, 255, 0.24) 0%, rgba(0, 183, 255, 0.08) 45%, transparent 80%)`;
 
   return (
     <section className={classNames(styles.commonCtaSection, className)}>
@@ -92,6 +93,9 @@ export default function CommonCta({
       >
         {/* Top ambient glow shimmer line */}
         <div className={styles.cardShimmerTop} />
+
+        {/* Lunar Wolf Volumetric Backdrop & Right Cyber Wolf */}
+        <WolfSectionBackdrop orbPattern="center-halo" wolfMotif="cyber-right" withSmoke />
 
         {/* Dynamic Pointer Following Radial Glow */}
         <motion.div

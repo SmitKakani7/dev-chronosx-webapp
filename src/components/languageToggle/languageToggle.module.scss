@@ -38,7 +38,7 @@
   color: var(--text-on-dark);
   font-size: 13px;
   font-weight: 500;
-  font-family: "Euclid-Medium", sans-serif;
+  font-family: var(--font-inter-sans), "Inter", sans-serif;
   cursor: pointer;
   user-select: none;
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
@@ -117,7 +117,7 @@
   inset-inline-start: 0;
   width: min(calc(100vw - 24px), 600px);
   max-width: calc(100vw - 20px);
-  background: #0A0F0D;
+  background: #081016;
   border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
   border-radius: 12px;
   padding: 8px;
@@ -150,7 +150,7 @@
   border-radius: 8px;
   color: rgba(var(--palette-white-rgb), 0.88);
   font-size: 13px;
-  font-family: "Euclid-Medium", sans-serif;
+  font-family: var(--font-inter-sans), "Inter", sans-serif;
   cursor: pointer;
   transition: all 0.18s ease;
   overflow: hidden;

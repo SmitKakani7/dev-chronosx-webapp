@@ -22,7 +22,7 @@ export default function ComparisonFaqSection({ openFaq, setOpenFaq }) {
                         badge={t('aiChat.comparisonBadge', 'SYSTEM COMPARISON MATRIX')}
                         title1={t('aiChat.comparisonTitle1', 'WHY USE OUR')}
                         title2={t('aiChat.comparisonTitle2', 'SPECIALIZED AI COPILOT?')}
-                        description={t('aiChat.comparisonSubtitle', 'See how ChronosX compares against generic, uncalibrated language models in live trading conditions.')}
+                        description={t('aiChat.comparisonSubtitle', 'See how Lunar Wolf compares against generic, uncalibrated language models in live trading conditions.')}
                         align="center"
                     />
 
@@ -36,7 +36,7 @@ export default function ComparisonFaqSection({ openFaq, setOpenFaq }) {
                                         <th className={styles.thChronosX}>
                                             <div className={styles.chronosHeaderBadge}>
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#18C98B" fillOpacity="0.3" />
+                                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#00B7FF" fillOpacity="0.3" />
                                                 </svg>
                                                 <span>{t('aiChat.faq.specializedCopilot', 'OUR SPECIALIZED AI COPILOT')}</span>
                                             </div>
@@ -99,7 +99,7 @@ export default function ComparisonFaqSection({ openFaq, setOpenFaq }) {
                         badge={t('aiChat.faqBadge', 'FREQUENTLY ASKED QUESTIONS')}
                         title1={t('aiChat.faqTitle1', 'ANSWERS TO')}
                         title2={t('aiChat.faqTitle2', 'YOUR QUESTIONS')}
-                        description={t('aiChat.faqSubtitle', 'Everything you need to know about ChronosX AI Chat, feeds, and risk calculation.')}
+                        description={t('aiChat.faqSubtitle', 'Everything you need to know about Lunar Wolf AI Chat, feeds, and risk calculation.')}
                         align="center"
                     />
 

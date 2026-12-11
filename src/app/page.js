@@ -7,25 +7,25 @@ import ArabicMetaPixel from "@/components/ArabicMetaPixel";
 
 export const metadata = {
   title: {
-    absolute: "ChronosX — Trade Smarter With AI Signals That Never Sleep",
+    absolute: "Lunar Wolf — Trade Smarter With AI Signals That Never Sleep",
   },
   description:
     "Get real-time AI trading signals, market insights, and trade recommendations across Forex, Crypto, Stocks, and Global Markets.",
   alternates: {
-    canonical: "https://chronosx.com",
+    canonical: "https://lunarwolf.ai",
   },
   openGraph: {
-    title: "ChronosX — Trade Smarter With AI Signals That Never Sleep",
+    title: "Lunar Wolf — Trade Smarter With AI Signals That Never Sleep",
     description:
       "Get real-time AI trading signals, market insights, and trade recommendations across Forex, Crypto, Stocks, and Global Markets.",
-    url: "https://chronosx.com",
-    siteName: "ChronosX",
+    url: "https://lunarwolf.ai",
+    siteName: "Lunar Wolf",
     images: [
       {
         url: "/assets/logo/logo.png",
         width: 1200,
         height: 630,
-        alt: "ChronosX AI Trading Platform",
+        alt: "Lunar Wolf AI Trading Platform",
       },
     ],
     locale: "en_US",
@@ -33,7 +33,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ChronosX — Trade Smarter With AI Signals That Never Sleep",
+    title: "Lunar Wolf — Trade Smarter With AI Signals That Never Sleep",
     description:
       "Get real-time AI trading signals, market insights, and trade recommendations across Forex, Crypto, Stocks, and Global Markets.",
     images: ["/assets/logo/logo.png"],
@@ -45,22 +45,22 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://chronosx.com/#organization",
-      "name": "ChronosX",
-      "url": "https://chronosx.com",
-      "logo": "https://chronosx.com/assets/logo/logo.png",
+      "@id": "https://lunarwolf.ai/#organization",
+      "name": "Lunar Wolf",
+      "url": "https://lunarwolf.ai",
+      "logo": "https://lunarwolf.ai/assets/logo/logo.png",
       "description": "Next-Gen AI Trading Platform & Institutional Market Intelligence Desk."
     },
     {
       "@type": "WebSite",
-      "@id": "https://chronosx.com/#website",
-      "url": "https://chronosx.com",
-      "name": "ChronosX",
-      "publisher": { "@id": "https://chronosx.com/#organization" }
+      "@id": "https://lunarwolf.ai/#website",
+      "url": "https://lunarwolf.ai",
+      "name": "Lunar Wolf",
+      "publisher": { "@id": "https://lunarwolf.ai/#organization" }
     },
     {
       "@type": "SoftwareApplication",
-      "name": "ChronosX AI Trading Platform",
+      "name": "Lunar Wolf AI Trading Platform",
       "operatingSystem": "Web",
       "applicationCategory": "FinanceApplication",
       "description": "Get real-time AI trading signals, market insights, and trade recommendations across Forex, Crypto, Stocks, and Global Markets.",

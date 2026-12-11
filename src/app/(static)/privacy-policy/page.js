@@ -2,21 +2,21 @@ import PrivacyPolicy from '@/rendering/privacyPolicy';
 
 export const metadata = {
     title: 'Privacy Policy',
-    description: 'Learn how ChronosX collects, uses, and safeguards your personal data and trading privacy.',
+    description: 'Learn how Lunar Wolf collects, uses, and safeguards your personal data and trading privacy.',
     alternates: {
-        canonical: 'https://chronosx.com/privacy-policy',
+        canonical: 'https://lunarwolf.ai/privacy-policy',
     },
     openGraph: {
-        title: 'Privacy Policy | ChronosX',
-        description: 'Learn how ChronosX collects, uses, and safeguards your personal data and trading privacy.',
-        url: 'https://chronosx.com/privacy-policy',
-        siteName: 'ChronosX',
+        title: 'Privacy Policy | Lunar Wolf',
+        description: 'Learn how Lunar Wolf collects, uses, and safeguards your personal data and trading privacy.',
+        url: 'https://lunarwolf.ai/privacy-policy',
+        siteName: 'Lunar Wolf',
         images: [
             {
                 url: '/assets/logo/logo.png',
                 width: 1200,
                 height: 630,
-                alt: 'ChronosX Privacy Policy',
+                alt: 'Lunar Wolf Privacy Policy',
             },
         ],
         locale: 'en_US',
@@ -24,8 +24,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Privacy Policy | ChronosX',
-        description: 'Learn how ChronosX collects, uses, and safeguards your personal data and trading privacy.',
+        title: 'Privacy Policy | Lunar Wolf',
+        description: 'Learn how Lunar Wolf collects, uses, and safeguards your personal data and trading privacy.',
         images: ['/assets/logo/logo.png'],
     },
 };
@@ -33,13 +33,13 @@ export const metadata = {
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    'name': 'ChronosX Privacy Policy',
-    'url': 'https://chronosx.com/privacy-policy',
-    'description': 'Learn how ChronosX collects, uses, and safeguards your personal data and trading privacy.',
+    'name': 'Lunar Wolf Privacy Policy',
+    'url': 'https://lunarwolf.ai/privacy-policy',
+    'description': 'Learn how Lunar Wolf collects, uses, and safeguards your personal data and trading privacy.',
     'publisher': {
         '@type': 'Organization',
-        'name': 'ChronosX',
-        'url': 'https://chronosx.com'
+        'name': 'Lunar Wolf',
+        'url': 'https://lunarwolf.ai'
     }
 };
 

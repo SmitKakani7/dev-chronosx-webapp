@@ -83,7 +83,7 @@ export default function AnalysisLoadingOverlay({ file }) {
                             cy="50"
                             r="44"
                             fill="none"
-                            stroke="rgba(24, 201, 139, 0.25)"
+                            stroke="rgba(0, 183, 255, 0.25)"
                             strokeWidth="2"
                             strokeDasharray="14 10"
                         />
@@ -108,7 +108,7 @@ export default function AnalysisLoadingOverlay({ file }) {
                         />
                         <defs>
                             <linearGradient id="greenCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stopColor="#18C98B" />
+                                <stop offset="0%" stopColor="#00B7FF" />
                                 <stop offset="100%" stopColor="#38BDF8" />
                             </linearGradient>
                         </defs>
@@ -129,7 +129,7 @@ export default function AnalysisLoadingOverlay({ file }) {
                 {/* Active File Chip */}
                 <div className={styles.activeFilePill}>
                     <div className={styles.fileIconWrap}>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                             <polyline points="14 2 14 8 20 8" />
                         </svg>

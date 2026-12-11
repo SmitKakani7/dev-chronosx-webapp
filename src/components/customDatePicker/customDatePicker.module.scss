@@ -91,7 +91,7 @@
     left: 0;
     z-index: 150;
     width: 280px;
-    background: #0B1310;
+    background: #0A111A;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     border-radius: 14px;
     box-shadow: 0 18px 42px rgba(var(--palette-black-rgb), 0.85), 0 0 24px rgba(var(--palette-emerald-rgb), 0.12);
@@ -261,7 +261,7 @@
 
     &.daySelected {
         background: var(--brand-primary);
-        color: #05160E;
+        color: #040709;
         font-weight: 800;
         box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.5);
     }
@@ -389,7 +389,7 @@
 
     &.yearSelected {
         background: var(--brand-primary);
-        color: #05160E;
+        color: #040709;
         font-weight: 700;
         border-color: var(--brand-primary);
     }
@@ -443,7 +443,7 @@
 
     &.monthSelected {
         background: var(--brand-primary);
-        color: #05160E;
+        color: #040709;
         font-weight: 700;
         border-color: var(--brand-primary);
     }

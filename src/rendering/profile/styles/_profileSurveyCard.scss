@@ -5,8 +5,8 @@
     container-type: inline-size;
     background:
         radial-gradient(ellipse 40% 70% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 80%),
-        radial-gradient(ellipse 40% 70% at 0% 100%, rgba(0, 242, 254, 0.1) 0%, transparent 75%),
-        #121514;
+        radial-gradient(ellipse 40% 70% at 0% 100%, rgba(0, 211, 242, 0.1) 0%, transparent 75%),
+        #0a111a;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 8px;
     padding: 22px 24px;
@@ -54,7 +54,7 @@
                         color: var(--text-on-dark);
                         font-size: 16px;
                         font-weight: 700;
-                        font-family: "Euclid-Bold", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                         margin: 0;
                     }
 
@@ -100,7 +100,7 @@
             padding: 7px 14px;
             font-size: 13px;
             font-weight: 600;
-            font-family: "Euclid-Medium", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             text-decoration: none;
             transition: all 0.2s ease;
             white-space: nowrap;
@@ -262,7 +262,7 @@
                 color: var(--text-on-dark);
                 font-size: 15px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 margin: 0;
             }
 

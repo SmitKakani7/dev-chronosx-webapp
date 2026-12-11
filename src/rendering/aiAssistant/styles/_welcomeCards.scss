@@ -271,7 +271,7 @@
                         margin: 0 0 10px;
                         letter-spacing: -0.4px;
                         line-height: 1.25;
-                        font-family: var(--font-plus-jakarta), var(--font-roboto), sans-serif;
+                        font-family: var(--font-inter-sans), var(--font-roboto), sans-serif;
 
                         [data-theme='light'] &,
                         :global(html.light) &,
@@ -408,7 +408,7 @@
 
                                 .cardArrow {
                                     background: var(--palette-emerald-50);
-                                    border-color: #A7F3D0;
+                                    border-color: #81d9ff;
                                     color: var(--palette-emerald-600);
                                 }
                             }
@@ -651,7 +651,7 @@
     border-radius: 999px;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     background: rgba(var(--palette-emerald-rgb), 0.08);
-    color: #18C98B;
+    color: #00b7ff;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -672,7 +672,7 @@
 
 :global(html.light) .aiAssistant .analysisChoiceBackBtn,
 :global(html[data-theme="light"]) .aiAssistant .analysisChoiceBackBtn {
-    color: #059669;
+    color: #0284c7;
     background: var(--palette-emerald-100);
 
     .analysisChoiceBackTitle {

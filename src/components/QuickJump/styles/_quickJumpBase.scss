@@ -1,5 +1,5 @@
 /* ============================================================
-   CHRONOSX QUICK JUMP (COMMAND PALETTE) STYLES
+   LUNAR WOLF QUICK JUMP (COMMAND PALETTE) STYLES
    ============================================================ */
 
 /* Trigger Button in Sidebar */
@@ -13,7 +13,7 @@
     border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 9px;
     padding: 8px 12px;
-    color: #c9d8cb;
+    color: #d1d5dc;
     cursor: pointer;
     font-size: 14.5px;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -118,7 +118,7 @@
         left: calc(100% + 8px);
         top: 50%;
         transform: translateY(-50%) translateX(0);
-        background: #0D1612;
+        background: #0a111a;
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
         color: var(--palette-slate-200);
         font-size: 12px;
@@ -154,7 +154,7 @@
 }
 
 .modalCard {
-    background: linear-gradient(175deg, #0c1511 0%, #060a08 100%);
+    background: linear-gradient(175deg, #0a111a 0%, #040709 100%);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
     border-radius: 18px;
     width: 100%;
@@ -313,7 +313,7 @@
     &.filterChipActive {
         background: rgba(var(--palette-emerald-rgb), 0.16);
         border-color: rgba(var(--palette-emerald-rgb), 0.4);
-        color: #22E7A0;
+        color: #00d3f2;
         font-weight: 600;
         box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.2);
     }
@@ -402,7 +402,7 @@
         .itemIconWrap {
             background: rgba(var(--palette-emerald-rgb), 0.18);
             border-color: rgba(var(--palette-emerald-rgb), 0.45);
-            color: #22E7A0;
+            color: #00d3f2;
             box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.25);
             transform: scale(1.04);
         }
@@ -507,7 +507,7 @@
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     font-size: 11px;
     font-weight: 600;
-    color: #22E7A0;
+    color: #00d3f2;
     opacity: 0;
     transform: translateX(-4px);
     transition: all 0.15s ease;

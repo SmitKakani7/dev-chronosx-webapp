@@ -74,7 +74,7 @@ export default function MomentumSection({
             {/* Header */}
             <div className={styles.domainHeaderRow}>
                 <div className={styles.domainTitleGroup}>
-                    <div className={styles.domainIconWrap} style={{ color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', borderColor: 'rgba(24, 201, 139, 0.25)' }}>
+                    <div className={styles.domainIconWrap} style={{ color: '#00B7FF', background: 'rgba(0, 183, 255, 0.1)', borderColor: 'rgba(0, 183, 255, 0.25)' }}>
                         <IndicatorIcon type="momentum" />
                     </div>
                     <div>
@@ -85,9 +85,9 @@ export default function MomentumSection({
                 <div
                     className={styles.domainSentimentBadge}
                     style={{
-                        color: '#18C98B',
-                        borderColor: 'rgba(24, 201, 139, 0.35)',
-                        background: 'rgba(24, 201, 139, 0.1)'
+                        color: '#00B7FF',
+                        borderColor: 'rgba(0, 183, 255, 0.35)',
+                        background: 'rgba(0, 183, 255, 0.1)'
                     }}
                 >
                     {t('aiStrategy.momentumSection.badge', 'RSI • MACD • STOCH')}
@@ -194,7 +194,7 @@ export default function MomentumSection({
                     <ul className={styles.domainEvidenceList}>
                         {evidenceList.map((item, idx) => (
                             <li key={idx} className={styles.domainEvidenceItem}>
-                                <CircleCheckIcon color="#18C98B" />
+                                <CircleCheckIcon color="#00B7FF" />
                                 <span>{typeof item === 'string' ? item : item.text || item.description}</span>
                             </li>
                         ))}

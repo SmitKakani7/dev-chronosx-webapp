@@ -21,7 +21,7 @@
 
 /* 1. Card Skeleton */
 .cardSkeleton {
-  background: #080B0A;
+  background: #081016;
   border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
   border-radius: 16px;
   overflow: hidden;
@@ -34,7 +34,7 @@
 
 .bannerHeader {
   height: 88px;
-  background: #0B0E0D;
+  background: #081016;
   position: relative;
   padding: 14px 16px;
   border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.04);
@@ -115,7 +115,7 @@
 }
 
 .detailBanner {
-  background: #070A09;
+  background: #040709;
   border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
   border-radius: 20px;
   padding: 32px 36px;
@@ -151,7 +151,7 @@
 }
 
 .detailCardSection {
-  background: #080B0A;
+  background: #081016;
   border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
   border-radius: 16px;
   padding: 24px;
@@ -196,9 +196,9 @@
   .cardSkeleton {
     background: 
       radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-      radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
       radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-      #f3f3f3;
+      #edf4fa;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
   }
@@ -229,7 +229,7 @@
   }
 
   .detailBanner {
-    background: linear-gradient(135deg, var(--palette-slate-50) 0%, #EDF8F3 100%);
+    background: linear-gradient(135deg, var(--palette-slate-50) 0%, #EDF4FA 100%);
     border-color: rgba(var(--palette-emerald-rgb), 0.25);
     box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.05);
 

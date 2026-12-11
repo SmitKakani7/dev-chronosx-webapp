@@ -4,7 +4,7 @@
 $primary: var(--brand-primary);
 $primaryDark: var(--palette-emerald-500);
 $bgDark: var(--palette-page-dark);
-$cardDark: #040D09;
+$cardDark: #040709;
 $border: rgba(var(--palette-emerald-rgb), 0.35);
 $borderSubtle: rgba(var(--palette-emerald-rgb), 0.18);
 $text: var(--palette-white);
@@ -50,7 +50,7 @@ $danger: var(--palette-red-400);
             color: var(--text-on-dark);
             font-size: 26px;
             font-weight: 700;
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             margin: 0 0 2px;
             letter-spacing: 0.2px;
         }
@@ -58,7 +58,7 @@ $danger: var(--palette-red-400);
         p {
             color: $textMuted;
             font-size: 14px;
-            font-family: "Euclid-Regular", sans-serif;
+            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
             margin: 0;
         }
     }
@@ -106,8 +106,8 @@ $danger: var(--palette-red-400);
     }
 
     .iconGreen {
-        background: rgba(52, 211, 153, 0.12);
-        border-color: rgba(52, 211, 153, 0.3);
+        background: rgba(105, 205, 255, 0.12);
+        border-color: rgba(105, 205, 255, 0.3);
     }
 
     .iconRed {
@@ -131,7 +131,7 @@ $danger: var(--palette-red-400);
         .statValue {
             font-size: 20px;
             font-weight: 700;
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             color: var(--text-on-dark);
         }
 
@@ -188,7 +188,7 @@ $danger: var(--palette-red-400);
         h2 {
             font-size: 17px;
             font-weight: 700;
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             color: var(--text-on-dark);
             margin: 0 0 2px;
         }
@@ -296,11 +296,11 @@ $danger: var(--palette-red-400);
         position: sticky;
         top: 0;
         z-index: 10;
-        background: #0c1511;
+        background: #0a111a;
         padding: 13px 18px;
         font-size: 12px;
         font-weight: 700;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         color: var(--brand-primary);
         border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
         text-transform: uppercase;
@@ -364,7 +364,7 @@ $danger: var(--palette-red-400);
     .amountCell {
         font-weight: 700;
         white-space: nowrap;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         font-size: 14.5px;
     }
 
@@ -398,7 +398,7 @@ $danger: var(--palette-red-400);
         padding: 8px 20px;
         font-size: 13px;
         font-weight: 600;
-        font-family: "Euclid-Medium", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         cursor: pointer;
         transition: all 0.2s ease;
 
@@ -444,7 +444,7 @@ $danger: var(--palette-red-400);
     .historyHeaderLeft {
         .cardHeaderIcon {
             background: var(--palette-emerald-50);
-            border-color: #A7F3D0;
+            border-color: #81d9ff;
 
             svg {
                 stroke: var(--palette-emerald-600);
@@ -475,7 +475,7 @@ $danger: var(--palette-red-400);
     .statCard {
         .iconGreen {
             background: var(--palette-emerald-50);
-            border-color: #A7F3D0;
+            border-color: #81d9ff;
 
             svg {
                 stroke: var(--palette-emerald-600);
@@ -540,7 +540,7 @@ $danger: var(--palette-red-400);
 
     .badgeAdd {
         background: var(--palette-emerald-50);
-        border: 1px solid #A7F3D0;
+        border: 1px solid #81d9ff;
         color: var(--palette-emerald-600);
     }
 

@@ -38,12 +38,12 @@ singleToast.info = (message, options) => {
     return hotToast(message, {
         ...options,
         style: {
-            background: 'linear-gradient(135deg, #0A141D 0%, #050A0E 100%)',
+            background: 'linear-gradient(135deg, #0F203B 0%, #040709 100%)',
             color: '#FFFFFF',
-            border: '1px solid rgba(56, 189, 248, 0.45)',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.75), 0 0 15px rgba(56, 189, 248, 0.15)',
+            border: '1px solid rgba(51, 172, 224, 0.45)',
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.75), 0 0 15px rgba(0, 183, 255, 0.18)',
         },
-        iconTheme: { primary: '#38BDF8', secondary: '#050A0E' },
+        iconTheme: { primary: '#00B7FF', secondary: '#040709' },
     });
 };
 
@@ -74,25 +74,25 @@ export function ToastProvider({ children }) {
                 toastOptions={{
                     duration: 3000,
                     style: {
-                        background: '#0D0E15',
+                        background: '#0A111A',
                         color: '#FFFFFF',
-                        border: '1px solid rgba(24, 201, 139, 0.35)',
+                        border: '1px solid rgba(51, 172, 224, 0.35)',
                         padding: '12px 20px',
                         borderRadius: '10px',
                         fontSize: '13.5px',
-                        fontWeight: '600',
+                        fontWeight: '500',
                         maxWidth: '420px',
                         boxShadow: '0 10px 30px rgba(0, 0, 0, 0.85)',
                         backdropFilter: 'blur(12px)',
                     },
                     success: {
                         style: {
-                            background: 'linear-gradient(135deg, #0B1E16 0%, #06100B 100%)',
+                            background: 'linear-gradient(135deg, #19424B 0%, #040709 100%)',
                             color: '#FFFFFF',
-                            border: '1px solid rgba(16, 185, 129, 0.45)',
-                            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.85), 0 0 15px rgba(16, 185, 129, 0.15)',
+                            border: '1px solid rgba(0, 183, 255, 0.45)',
+                            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.85), 0 0 15px rgba(0, 183, 255, 0.18)',
                         },
-                        iconTheme: { primary: '#10B981', secondary: '#06100B' },
+                        iconTheme: { primary: '#00B7FF', secondary: '#040709' },
                     },
                     error: {
                         style: {
@@ -105,11 +105,11 @@ export function ToastProvider({ children }) {
                     },
                     loading: {
                         style: {
-                            background: 'linear-gradient(135deg, #161A26 0%, #0A0D14 100%)',
-                            color: '#18C98B',
-                            border: '1px solid rgba(24, 201, 139, 0.4)',
+                            background: 'linear-gradient(135deg, #0F203B 0%, #040709 100%)',
+                            color: '#81D9FF',
+                            border: '1px solid rgba(0, 183, 255, 0.4)',
                         },
-                        iconTheme: { primary: '#18C98B', secondary: '#0A0D14' },
+                        iconTheme: { primary: '#00B7FF', secondary: '#040709' },
                     },
                 }}
             />

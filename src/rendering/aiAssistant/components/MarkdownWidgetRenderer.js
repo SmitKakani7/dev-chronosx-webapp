@@ -236,7 +236,7 @@ export const InlineCandlestickWidget = React.memo(function InlineCandlestickWidg
                 text: t('aiAssistant.markdownWidgetRenderer.priceActionKeyLevels', '{{symbol}} Price Action & Key Levels', { symbol }),
                 align: 'left',
                 margin: 10,
-                style: { color: isDark ? '#18C98B' : '#047857', fontSize: '13px', fontWeight: 700 }
+                style: { color: isDark ? '#00B7FF' : '#047857', fontSize: '13px', fontWeight: 700 }
             },
             legend: {
                 show: false
@@ -260,7 +260,7 @@ export const InlineCandlestickWidget = React.memo(function InlineCandlestickWidg
                 }
             },
             grid: {
-                borderColor: isDark ? 'rgba(24, 201, 139, 0.15)' : 'rgba(226, 232, 240, 0.9)',
+                borderColor: isDark ? 'rgba(0, 183, 255, 0.15)' : 'rgba(226, 232, 240, 0.9)',
                 strokeDashArray: 4,
                 padding: {
                     right: 65,
@@ -349,18 +349,18 @@ export const InlineSentimentRadarWidget = React.memo(function InlineSentimentRad
                 stops: [0, 100]
             }
         },
-        stroke: { width: 2, colors: ['#18C98B'] },
+        stroke: { width: 2, colors: ['#00B7FF'] },
         markers: {
             size: 5,
-            colors: ['#18C98B'],
+            colors: ['#00B7FF'],
             strokeWidth: 2,
             strokeColors: isDark ? '#000000' : '#FFFFFF'
         },
         plotOptions: {
             radar: {
                 polygons: {
-                    strokeColors: isDark ? 'rgba(24, 201, 139, 0.25)' : 'rgba(16, 185, 129, 0.25)',
-                    connectorColors: isDark ? 'rgba(24, 201, 139, 0.15)' : 'rgba(16, 185, 129, 0.15)'
+                    strokeColors: isDark ? 'rgba(0, 183, 255, 0.25)' : 'rgba(16, 185, 129, 0.25)',
+                    connectorColors: isDark ? 'rgba(0, 183, 255, 0.15)' : 'rgba(16, 185, 129, 0.15)'
                 }
             }
         },

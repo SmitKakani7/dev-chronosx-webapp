@@ -1,49 +1,64 @@
 /* ==========================================================================
-   CHRONOSX CENTRALIZED GLOBAL DESIGN TOKENS
-   Values match commit da890da0aaf1be7485ed2a72f52e187e01394c56 exactly.
-   Layer 1: palette primitives
-   Layer 2: context-aware semantic tokens (never share one text token
-            across light surfaces, dark surfaces, and brand/CTA buttons)
+   LUNAR WOLF CENTRALIZED GLOBAL DESIGN TOKENS
+   Layer 1: Lunar Wolf palette primitives (Obsidian, Deep Teal-Navy, Ice Cyan)
+   Layer 2: Context-aware semantic tokens for Dark Mode & Light Mode
    ========================================================================== */
 
 :root {
-  /* --- Layer 1: Exact original palette --- */
+  /* --- Typography Aliases (Lunar Wolf: Inter + Roboto) --- */
+  --font-inter: var(--font-inter-sans), "Inter", sans-serif;
+  --font-roboto: var(--font-roboto-sans), "Roboto", sans-serif;
+  --font-plus-jakarta: var(--font-inter-sans), "Inter", sans-serif;
+  --font-anton: var(--font-inter-sans), "Inter", sans-serif;
+  --font-syne: var(--font-inter-sans), "Inter", sans-serif;
+
+  /* --- Layer 1: Lunar Wolf Palette --- */
   --palette-white: #ffffff;
   --palette-black: #000000;
-  --palette-page-dark: #040605;
-  --palette-page-darker: #020605;
-  --palette-surface: #0a0e0b;
-  --palette-surface-elevated: #0d120f;
-  --palette-surface-hover: #131c17;
-  --palette-emerald: #18c98b;
-  --palette-emerald-hover: #15b77e;
-  --palette-emerald-400: #18c98b;
-  --palette-emerald-500: #10b981;
-  --palette-emerald-600: #059669;
-  --palette-emerald-700: #047857;
-  --palette-emerald-800: #065f46;
-  --palette-emerald-900: #064e3b;
-  --palette-emerald-mint: #6ee7b7;
-  --palette-emerald-bright: #53e6b4;
-  --palette-emerald-300: #34d399;
-  --palette-emerald-50: #ecfdf5;
-  --palette-emerald-100: #f0fdf4;
-  --palette-emerald-light: #d1fae5;
-  --palette-slate-50: #f8fafc;
-  --palette-slate-100: #f1f5f9;
-  --palette-slate-200: #e2e8f0;
+  --palette-page-dark: #040709;
+  --palette-page-darker: #030303;
+  --palette-surface: #0a111a;
+  --palette-surface-elevated: #0f1926;
+  --palette-surface-hover: #14263b;
+
+  /* Brand Ice-Cyan / Deep-Teal-Navy Scale (mapped to primary slots) */
+  --palette-emerald: #00b7ff;
+  --palette-emerald-hover: #1da9e8;
+  --palette-emerald-400: #00d3f2;
+  --palette-emerald-500: #00b2ff;
+  --palette-emerald-600: #0284c7;
+  --palette-emerald-700: #0369a1;
+  --palette-emerald-800: #19424b;
+  --palette-emerald-900: #0f203b;
+  --palette-emerald-mint: #81d9ff;
+  --palette-emerald-bright: #69cdff;
+  --palette-emerald-300: #6bc5e0;
+  --palette-emerald-50: #f0f9ff;
+  --palette-emerald-100: #e0f2fe;
+  --palette-emerald-light: #bae6fd;
+
+  --palette-teal-deep: #19424b;
+  --palette-navy-deep: #0f203b;
+  --palette-cyan-glow: #6bc5e0;
+  --palette-cyan-soft: #97d5ff;
+  --palette-semantic-green: #10b981;
+  --palette-semantic-green-dark: #16a34a;
+
+  --palette-slate-50: #f4f8fb;
+  --palette-slate-100: #edf4fa;
+  --palette-slate-200: #dce7f2;
   --palette-slate-300: #cbd5e1;
-  --palette-slate-400: #94a3b8;
+  --palette-slate-400: #99a1af;
   --palette-slate-500: #64748b;
   --palette-slate-600: #475569;
   --palette-slate-700: #334155;
   --palette-slate-800: #1e293b;
   --palette-slate-900: #0f172a;
   --palette-blue-400: #38bdf8;
-  --palette-blue-500: #3b82f6;
-  --palette-blue-600: #2563eb;
-  --palette-purple-500: #8b5cf6;
-  --palette-purple-600: #7c3aed;
+  --palette-blue-500: #0a84ff;
+  --palette-blue-600: #0284c7;
+  --palette-purple-500: #3d95dc;
+  --palette-purple-600: #355eb1;
   --palette-amber-500: #f59e0b;
   --palette-amber-600: #d97706;
   --palette-red-400: #f87171;
@@ -54,114 +69,118 @@
 
   --palette-white-rgb: 255, 255, 255;
   --palette-black-rgb: 0, 0, 0;
-  --palette-emerald-rgb: 24, 201, 139;
-  --palette-emerald-500-rgb: 16, 185, 129;
-  --palette-emerald-600-rgb: 5, 150, 105;
+  --palette-emerald-rgb: 0, 183, 255;
+  --palette-emerald-500-rgb: 0, 178, 255;
+  --palette-emerald-600-rgb: 2, 132, 199;
+  --palette-cyan-glow-rgb: 107, 197, 224;
+  --palette-teal-deep-rgb: 25, 66, 75;
+  --palette-navy-deep-rgb: 15, 32, 59;
   --palette-slate-900-rgb: 15, 23, 42;
-  --palette-page-dark-rgb: 4, 6, 5;
-  --palette-surface-rgb: 10, 14, 11;
+  --palette-page-dark-rgb: 4, 7, 9;
+  --palette-surface-rgb: 10, 17, 26;
 }
 
 :root,
 html.dark,
 html[data-theme="dark"] {
-  /* Brand — exact bright emerald from da890da0, never darkened */
+  /* Brand — Lunar Wolf electric ice-cyan & sky-blue */
   --brand-primary: var(--palette-emerald);
   --brand-primary-hover: var(--palette-emerald-hover);
   --brand-primary-active: var(--palette-emerald-600);
-  --brand-accent-text: var(--palette-emerald);
+  --brand-accent-text: var(--palette-emerald-mint);
   --color-primary: var(--palette-emerald);
   --color-primary-hover: var(--palette-emerald-500);
   --color-primary-active: var(--palette-emerald-600);
   --color-primary-subtle: rgba(var(--palette-emerald-rgb), 0.12);
-  --color-primary-glow: rgba(var(--palette-emerald-rgb), 0.4);
-  --color-primary-border: rgba(var(--palette-emerald-rgb), 0.28);
+  --color-primary-glow: rgba(var(--palette-cyan-glow-rgb), 0.45);
+  --color-primary-border: rgba(51, 172, 224, 0.28);
 
   --color-secondary: var(--palette-blue-500);
   --color-accent: var(--palette-purple-500);
-  --color-accent-subtle: rgba(139, 92, 246, 0.16);
+  --color-accent-subtle: rgba(61, 149, 220, 0.16);
 
   --bg-page: var(--palette-page-dark);
   --bg-page-dark: var(--palette-page-dark);
   --bg-hero: var(--palette-page-dark);
   --bg-surface: var(--palette-surface);
   --bg-subtle: var(--palette-surface-elevated);
-  --bg-card: rgba(var(--palette-surface-rgb), 0.75);
-  --bg-glow: rgba(var(--palette-emerald-rgb), 0.12);
+  --bg-card: rgba(15, 23, 29, 0.72);
+  --bg-glow: rgba(25, 66, 75, 0.35);
   --bg-light-surface: var(--palette-white);
   --bg-surface-light: var(--palette-white);
   --color-background: var(--palette-page-dark);
   --color-surface: var(--palette-surface);
   --color-surface-elevated: var(--palette-surface-elevated);
-  --color-card: rgba(var(--palette-surface-rgb), 0.75);
+  --color-card: rgba(15, 23, 29, 0.72);
   --color-card-solid: var(--palette-surface-elevated);
   --color-card-hover: var(--palette-surface-hover);
-  --color-overlay: rgba(var(--palette-page-dark-rgb), 0.78);
+  --color-overlay: rgba(var(--palette-page-dark-rgb), 0.8);
   --bg-dark: var(--palette-page-dark);
 
   --text-on-dark: var(--palette-white);
-  --text-secondary-on-dark: var(--palette-slate-400);
+  --text-secondary-on-dark: #d1d5dc;
   --text-on-light: var(--palette-slate-900);
   --text-primary: var(--palette-white);
-  --text-secondary: var(--palette-slate-400);
-  --text-muted: var(--palette-slate-500);
+  --text-secondary: #d1d5dc;
+  --text-muted: var(--palette-slate-400);
   --text-on-brand: var(--palette-page-dark);
   --button-primary-text: var(--palette-page-dark);
   --button-primary-bg: var(--palette-emerald);
   --button-primary-hover: var(--palette-emerald-hover);
-  --button-primary-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.3);
+  --button-primary-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.35);
   --color-text-primary: var(--text-on-dark);
   --color-text-secondary: var(--text-secondary-on-dark);
-  --color-text-muted: var(--palette-slate-500);
+  --color-text-muted: var(--palette-slate-400);
   --color-text-inverse: var(--palette-slate-900);
 
-  --color-border: rgba(var(--palette-emerald-rgb), 0.18);
-  --color-border-subtle: rgba(var(--palette-white-rgb), 0.08);
-  --color-border-medium: rgba(var(--palette-white-rgb), 0.14);
+  --color-border: rgba(51, 172, 224, 0.26);
+  --color-border-subtle: rgba(var(--palette-white-rgb), 0.09);
+  --color-border-medium: rgba(var(--palette-white-rgb), 0.20);
   --color-border-focus: var(--palette-emerald);
 
-  --color-input-bg: rgba(13, 18, 15, 0.9);
-  --color-input-border: rgba(var(--palette-white-rgb), 0.12);
+  --color-input-bg: rgba(15, 23, 29, 0.9);
+  --color-input-border: rgba(var(--palette-white-rgb), 0.14);
   --color-hover-bg: rgba(var(--palette-emerald-rgb), 0.08);
   --color-active-bg: rgba(var(--palette-emerald-rgb), 0.16);
   --color-disabled-bg: rgba(var(--palette-white-rgb), 0.04);
   --color-disabled-text: var(--palette-slate-600);
 
-  --color-success: var(--palette-emerald-500);
-  --color-success-subtle: rgba(var(--palette-emerald-500-rgb), 0.14);
+  --color-success: var(--palette-semantic-green);
+  --color-success-subtle: rgba(16, 185, 129, 0.14);
   --color-warning: var(--palette-amber-500);
   --color-warning-subtle: rgba(245, 158, 11, 0.14);
   --color-danger: var(--palette-red-500);
   --color-danger-subtle: rgba(239, 68, 68, 0.14);
-  --color-info: var(--palette-blue-500);
-  --color-info-subtle: rgba(59, 130, 246, 0.14);
+  --color-info: var(--palette-blue-400);
+  --color-info-subtle: rgba(56, 189, 248, 0.14);
 
-  --color-bullish: var(--palette-emerald-500);
+  --color-bullish: var(--palette-semantic-green);
   --color-bearish: var(--palette-rose-500);
   --color-chart-grid: rgba(var(--palette-white-rgb), 0.05);
   --color-chart-text: var(--palette-slate-400);
 
-  --shadow-card: 0 10px 28px rgba(var(--palette-black-rgb), 0.42);
-  --shadow-elevated: 0 16px 40px rgba(var(--palette-black-rgb), 0.55);
+  --shadow-card: 0 10px 28px rgba(var(--palette-black-rgb), 0.45);
+  --shadow-elevated: 0 16px 40px rgba(var(--palette-black-rgb), 0.6);
   --gradient-primary: linear-gradient(135deg, var(--palette-emerald) 0%, var(--palette-emerald-600) 100%);
+  --gradient-lunar-aura: radial-gradient(50% 50% at 50% 50%, #19424b 0%, #0f203b 100%);
 }
 
 html.light,
 html[data-theme="light"] {
-  --brand-primary: var(--palette-emerald);
-  --brand-primary-hover: var(--palette-emerald-hover);
-  --brand-primary-active: var(--palette-emerald-600);
-  --brand-accent-text: var(--palette-emerald);
-  --color-primary: var(--palette-emerald);
-  --color-primary-hover: var(--palette-emerald-500);
-  --color-primary-active: var(--palette-emerald-600);
-  --color-primary-subtle: rgba(var(--palette-emerald-rgb), 0.12);
-  --color-primary-glow: rgba(var(--palette-emerald-rgb), 0.4);
-  --color-primary-border: rgba(var(--palette-emerald-rgb), 0.28);
+  --brand-primary: var(--palette-emerald-600);
+  --brand-primary-hover: var(--palette-emerald-700);
+  --brand-primary-active: var(--palette-emerald-800);
+  --brand-accent-text: var(--palette-emerald-600);
+  --color-primary: var(--palette-emerald-600);
+  --color-primary-hover: var(--palette-emerald-700);
+  --color-primary-active: var(--palette-emerald-800);
+  --color-primary-subtle: rgba(var(--palette-emerald-600-rgb), 0.10);
+  --color-primary-glow: rgba(var(--palette-emerald-rgb), 0.32);
+  --color-primary-border: rgba(var(--palette-emerald-600-rgb), 0.28);
 
   --color-secondary: var(--palette-blue-600);
   --color-accent: var(--palette-purple-600);
-  --color-accent-subtle: rgba(124, 58, 237, 0.1);
+  --color-accent-subtle: rgba(53, 94, 177, 0.1);
 
   --bg-page: var(--palette-slate-50);
   --bg-page-dark: var(--palette-page-dark);
@@ -182,48 +201,49 @@ html[data-theme="light"] {
   --bg-dark: var(--palette-page-dark);
 
   --text-on-dark: var(--palette-white);
-  --text-secondary-on-dark: var(--palette-slate-400);
+  --text-secondary-on-dark: #d1d5dc;
   --text-on-light: var(--palette-slate-900);
   --text-primary: var(--palette-slate-900);
   --text-secondary: var(--palette-slate-600);
   --text-muted: var(--palette-slate-500);
-  --text-on-brand: var(--palette-page-dark);
-  --button-primary-text: var(--palette-page-dark);
-  --button-primary-bg: var(--palette-emerald);
-  --button-primary-hover: var(--palette-emerald-hover);
-  --button-primary-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.3);
+  --text-on-brand: var(--palette-white);
+  --button-primary-text: var(--palette-white);
+  --button-primary-bg: var(--palette-emerald-600);
+  --button-primary-hover: var(--palette-emerald-700);
+  --button-primary-shadow: inset 0 0 12px rgba(107, 197, 224, 0.55), 0 4px 16px rgba(var(--palette-emerald-600-rgb), 0.25);
   --color-text-primary: var(--text-on-light);
   --color-text-secondary: var(--palette-slate-600);
   --color-text-muted: var(--palette-slate-500);
   --color-text-inverse: var(--palette-white);
 
-  --color-border: rgba(var(--palette-slate-900-rgb), 0.12);
+  --color-border: rgba(var(--palette-navy-deep-rgb), 0.14);
   --color-border-subtle: rgba(var(--palette-slate-900-rgb), 0.06);
   --color-border-medium: rgba(var(--palette-slate-900-rgb), 0.14);
-  --color-border-focus: var(--palette-emerald);
+  --color-border-focus: var(--palette-emerald-600);
 
   --color-input-bg: var(--palette-white);
   --color-input-border: var(--palette-slate-300);
-  --color-hover-bg: rgba(var(--palette-emerald-rgb), 0.08);
-  --color-active-bg: rgba(var(--palette-emerald-rgb), 0.14);
+  --color-hover-bg: rgba(var(--palette-emerald-600-rgb), 0.08);
+  --color-active-bg: rgba(var(--palette-emerald-600-rgb), 0.14);
   --color-disabled-bg: var(--palette-slate-100);
   --color-disabled-text: var(--palette-slate-400);
 
-  --color-success: var(--palette-emerald-500);
-  --color-success-subtle: rgba(var(--palette-emerald-500-rgb), 0.12);
+  --color-success: var(--palette-semantic-green-dark);
+  --color-success-subtle: rgba(22, 163, 74, 0.12);
   --color-warning: var(--palette-amber-600);
   --color-warning-subtle: rgba(217, 119, 6, 0.12);
   --color-danger: var(--palette-red-500);
   --color-danger-subtle: rgba(239, 68, 68, 0.12);
   --color-info: var(--palette-blue-600);
-  --color-info-subtle: rgba(37, 99, 235, 0.12);
+  --color-info-subtle: rgba(2, 132, 199, 0.12);
 
-  --color-bullish: var(--palette-emerald-500);
+  --color-bullish: var(--palette-semantic-green-dark);
   --color-bearish: var(--palette-red-500);
   --color-chart-grid: rgba(var(--palette-slate-900-rgb), 0.08);
   --color-chart-text: var(--palette-slate-600);
 
-  --shadow-card: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.05);
-  --shadow-elevated: 0 12px 32px rgba(var(--palette-slate-900-rgb), 0.1);
-  --gradient-primary: linear-gradient(135deg, var(--palette-emerald) 0%, var(--palette-emerald-600) 100%);
+  --shadow-card: 0 4px 20px rgba(var(--palette-navy-deep-rgb), 0.06);
+  --shadow-elevated: 0 12px 32px rgba(var(--palette-navy-deep-rgb), 0.12);
+  --gradient-primary: linear-gradient(135deg, var(--palette-emerald-600) 0%, var(--palette-emerald-800) 100%);
+  --gradient-lunar-aura: radial-gradient(50% 50% at 50% 50%, rgba(25, 66, 75, 0.14) 0%, rgba(15, 32, 59, 0.06) 100%);
 }

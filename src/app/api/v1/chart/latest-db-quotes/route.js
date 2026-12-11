@@ -25,7 +25,7 @@ export async function GET(request) {
                 closeConnection: true,
                 headers: {
                     'accept': 'application/json',
-                    'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ChronosXApp'
+                    'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) LunarWolfApp'
                 }
             });
 

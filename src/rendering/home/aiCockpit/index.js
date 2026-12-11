@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 import { useTradingViewLivePrice } from '@/components/tradingView';
 import AiCockpitIntelDeck from './components/AiCockpitIntelDeck';
 import AiCockpitLiveChart from './components/AiCockpitLiveChart';
@@ -77,6 +78,7 @@ export default function AiCockpit({ isHero = false, showHeader = true }) {
 
   return (
     <section ref={cockpitSectionRef} className={`${styles.cockpitSection} ${isHero ? styles.heroMode : ''}`} aria-label={t('homeSections.aiCockpit.ariaLabel', 'XAUUSD AI Trading Intelligence Terminal')}>
+      {!isHero && <WolfSectionBackdrop orbPattern="center-halo" withSmoke />}
       {!isHero && <div className={styles.ambientBackdropGlow} aria-hidden="true" />}
 
       <div className={isHero ? styles.heroContainer : "container"}>
@@ -268,7 +270,7 @@ export default function AiCockpit({ isHero = false, showHeader = true }) {
                   <span>{t('homeSections.aiCockpit.footerLive', 'AI STREAM ACTIVE · REAL-TIME WEBSOCKET')}</span>
                 </div>
                 <div className={styles.footerRight}>
-                  <span>{t('homeSections.aiCockpit.footerFeed', 'CHRONOSX AI TERMINAL · ZERO-LATENCY')}</span>
+                  <span>{t('homeSections.aiCockpit.footerFeed', 'LUNAR WOLF AI TERMINAL · ZERO-LATENCY')}</span>
                 </div>
               </div>
 

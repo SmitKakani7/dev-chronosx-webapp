@@ -1,5 +1,6 @@
 import { INDICATOR_DEFINITIONS } from '@/rendering/customBotBuilder/constants';
 import { getBackendRootUrl } from '@/lib/botBuilderApi';
+import { resolveBacktestApiBase } from '@/lib/backtestApiBase';
 import { normalizeSymbol, normalizeTimeframe } from './botBuilderConstants';
 import { isStrictCanonicalEngineRule } from './botBuilderValidation';
 
@@ -322,22 +323,23 @@ export function resolveCanonicalEntryConditions(strategyOrConfig) {
 }
 
 /**
- * Automatically sanitizes and syncs a user strategy in the database via PUT /backtest/v1/user-strategies/{strategyId}
+ * Automatically sanitizes and syncs a user strategy via PUT /api/v1/backtest/user-strategies/{strategyId}
  */
 export async function sanitizeAndSyncUserStrategy(strategyId, rawStrategy) {
     if (!strategyId) return null;
     try {
+        const apiBase = resolveBacktestApiBase(getBackendRootUrl());
+        const strategyUrl = `${apiBase}/user-strategies/${encodeURIComponent(strategyId)}`;
         let targetStrategy = rawStrategy;
         let canonicalConds = resolveCanonicalEntryConditions(targetStrategy);
 
         if (!canonicalConds && typeof window !== 'undefined') {
             try {
-                const apiBase = getBackendRootUrl();
                 const headers = { 'Accept': 'application/json' };
                 const token = localStorage.getItem('access_token');
                 if (token) headers['Authorization'] = `Bearer ${token}`;
 
-                const getRes = await fetch(`${apiBase}/backtest/v1/user-strategies/${encodeURIComponent(strategyId)}`, {
+                const getRes = await fetch(strategyUrl, {
                     method: 'GET',
                     headers
                 });
@@ -368,7 +370,6 @@ export async function sanitizeAndSyncUserStrategy(strategyId, rawStrategy) {
             };
         }
 
-        const apiBase = getBackendRootUrl();
         const headers = {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
@@ -384,7 +385,7 @@ export async function sanitizeAndSyncUserStrategy(strategyId, rawStrategy) {
             entry_conditions: canonicalConds
         };
 
-        await fetch(`${apiBase}/backtest/v1/user-strategies/${encodeURIComponent(strategyId)}`, {
+        await fetch(strategyUrl, {
             method: 'PUT',
             headers,
             body: JSON.stringify({

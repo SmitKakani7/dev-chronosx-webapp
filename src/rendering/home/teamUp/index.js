@@ -1,9 +1,10 @@
-﻿"use client";
+"use client";
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { motion } from 'framer-motion';
 import styles from './teamUp.module.scss';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 
 export default function TeamUp() {
   const { t } = useLanguage();
@@ -37,6 +38,7 @@ export default function TeamUp() {
 
   return (
     <section className={styles.teamUp} aria-label={t('homeSections.teamUp.ariaLabel', 'Supported Brokers and Platforms')}>
+      <WolfSectionBackdrop orbPattern="diagonal-tr" wolfMotif="howl-left" />
 
       <div className="container">
         <div className={styles.gridWrapper}>
@@ -98,7 +100,7 @@ export default function TeamUp() {
               <div className={styles.bannerInfo}>
                 <span className={styles.verifiedTag}>{t('homeSections.teamUp.vaultTag', 'ENTERPRISE SECURITY VAULT')}</span>
                 <h4>{t('homeSections.teamUp.vaultTitle', '100% NON-CUSTODIAL & SEGREGATED')}</h4>
-                <p>{t('homeSections.teamUp.vaultBody', 'You maintain 100% custody of your trading capital. ChronosX operates purely as an analytical AI layer and bridge. We never hold, manage, or custody user funds—your capital remains securely deposited with your regulated broker.')}</p>
+                <p>{t('homeSections.teamUp.vaultBody', 'You maintain 100% custody of your trading capital. Lunar Wolf operates purely as an analytical AI layer and bridge. We never hold, manage, or custody user funds—your capital remains securely deposited with your regulated broker.')}</p>
               </div>
               <div className={styles.shieldVisual}>
                 <svg width="100" height="90" viewBox="0 0 100 90" fill="none" className={styles.shieldSvg} aria-hidden="true">

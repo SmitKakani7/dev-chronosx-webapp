@@ -65,7 +65,7 @@ export default function LiveChatDemoSection({
                         </div>
                         <div className={`${styles.terminalTitle} ${styles.terminalBrand}`}>
                             <span className={styles.terminalLiveDot} />
-                            <span>{t('aiChat.liveChatDemoSection.terminalTitle', 'CHRONOSX QUANT DESK // LIVE STREAM ({{pair}})', { pair: selectedPrompt.demoData.pair })}</span>
+                            <span>{t('aiChat.liveChatDemoSection.terminalTitle', 'LUNAR WOLF QUANT DESK // LIVE STREAM ({{pair}})', { pair: selectedPrompt.demoData.pair })}</span>
                         </div>
                         <div className={`${styles.terminalStatus} ${styles.terminalLiveIndicator}`}>{t('aiChat.liveChatDemoSection.statusReady', 'STATUS: READY')}</div>
                     </div>

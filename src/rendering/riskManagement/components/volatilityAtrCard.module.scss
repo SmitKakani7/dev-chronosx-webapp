@@ -3,7 +3,7 @@
 .volatilityCard {
     background:
         radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.03) 50%, transparent 80%),
-        #121514;
+        #0a111a;
     border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     border-radius: 20px;
     padding: 16px 20px;
@@ -153,7 +153,7 @@
     height: 15px;
     border-radius: 50%;
     background: var(--palette-emerald-500);
-    border: 2.5px solid #121514;
+    border: 2.5px solid #0a111a;
     box-shadow: 0 0 12px rgba(var(--palette-emerald-500-rgb), 0.95), 0 0 4px rgba(var(--palette-emerald-500-rgb), 1);
     pointer-events: none;
     transition: left 0.3s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
@@ -204,7 +204,7 @@
 
 .suggestedPill {
     background: var(--brand-primary);
-    color: #042f1f;
+    color: #040709;
     font-size: 13px;
     font-weight: 800;
     padding: 3px 10px;

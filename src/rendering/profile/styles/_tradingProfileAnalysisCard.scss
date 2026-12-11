@@ -3,8 +3,8 @@
 .tradingProfileAnalysisCard {
     background:
         radial-gradient(ellipse 40% 70% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 80%),
-        radial-gradient(ellipse 40% 70% at 0% 100%, rgba(0, 242, 254, 0.12) 0%, transparent 75%),
-        #121514;
+        radial-gradient(ellipse 40% 70% at 0% 100%, rgba(0, 211, 242, 0.12) 0%, transparent 75%),
+        #0a111a;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 8px;
     padding: 22px 24px;
@@ -20,9 +20,9 @@
     :global(.light) & {
         background: 
             radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
             radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            #f3f3f3;
+            #edf4fa;
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
         box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
     }
@@ -64,7 +64,7 @@
         margin: 0;
         font-size: 16px;
         font-weight: 700;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         color: var(--text-on-dark);
 
         [data-theme='light'] & {
@@ -94,7 +94,7 @@
     color: var(--button-primary-text);
     font-size: 13px;
     font-weight: 700;
-    font-family: "Euclid-Medium", sans-serif;
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
     cursor: pointer;
     box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.35);
     transition: all 0.2s ease;
@@ -108,8 +108,8 @@
     }
 
     &:hover {
-        background: #1fe09c;
-        border-color: #1fe09c;
+        background: #00d3f2;
+        border-color: #00d3f2;
         color: var(--button-primary-text);
         transform: translateY(-1px);
         box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.55);
@@ -175,7 +175,7 @@
     .tileValue {
         font-size: 15px;
         font-weight: 700;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         color: var(--text-on-dark);
 
         [data-theme='light'] &,
@@ -188,7 +188,7 @@
         font-size: 11px;
         color: var(--brand-primary);
         font-weight: 600;
-        font-family: "Euclid-Medium", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
     }
 
     [data-theme='light'] &,
@@ -256,7 +256,7 @@
 
 .projectionFill {
     height: 100%;
-    background: linear-gradient(90deg, var(--brand-primary), #00F2FE);
+    background: linear-gradient(90deg, var(--brand-primary), #00d3f2);
     border-radius: 6px;
     box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.6);
 }
@@ -266,7 +266,7 @@
 }
 
 .tileValueReturn {
-    color: #00F2FE;
+    color: #00d3f2;
 }
 
 .chipsContainer {
@@ -328,7 +328,7 @@
 
     [data-theme='light'] & {
         background: var(--palette-emerald-50);
-        border: 1px solid #a7f3d0;
+        border: 1px solid #81d9ff;
         color: var(--palette-emerald-700);
     }
 }

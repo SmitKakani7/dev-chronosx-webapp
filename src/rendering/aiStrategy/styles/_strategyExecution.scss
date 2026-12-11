@@ -1,5 +1,5 @@
 /* ============================================================
-   CHRONOSX AI STRATEGY GENERATOR
+   LUNAR WOLF AI STRATEGY GENERATOR
    ============================================================ */
 
 .tabContent {
@@ -42,7 +42,7 @@
             font-size: 17px;
             font-weight: 700;
             color: var(--text-on-dark);
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             letter-spacing: -0.01em;
         }
     }
@@ -59,9 +59,9 @@
 
         &.connected {
             color: var(--palette-emerald-300);
-            background: rgba(52, 211, 153, 0.1);
-            border-color: rgba(52, 211, 153, 0.3);
-            box-shadow: 0 0 10px rgba(52, 211, 153, 0.15);
+            background: rgba(105, 205, 255, 0.1);
+            border-color: rgba(105, 205, 255, 0.3);
+            box-shadow: 0 0 10px rgba(105, 205, 255, 0.15);
         }
 
         &.connecting {
@@ -103,9 +103,9 @@
     container-name: paircard;
     background:
         radial-gradient(ellipse 25% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
-        radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.12) 0%, rgba(110, 231, 183, 0.05) 50%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.12) 0%, rgba(107, 197, 224, 0.05) 50%, transparent 70%),
         radial-gradient(ellipse 25% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
-        #121514;
+        #0a111a;
     border-radius: 16px;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
     padding: 20px 22px 18px;
@@ -180,7 +180,7 @@
                 color: var(--text-on-dark);
                 font-size: 16px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 margin: 0;
                 line-height: 1.35;
                 display: flex;
@@ -210,7 +210,7 @@
                     border-radius: 6px;
                     font-size: 11px;
                     font-weight: 600;
-                    font-family: "Euclid-Medium", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                 }
             }
         }
@@ -236,7 +236,7 @@
                     font-size: clamp(17px, 1.4vw, 22px);
                     font-weight: 800;
                     color: var(--text-on-dark);
-                    font-family: "Euclid-Bold", "Inter", -apple-system, sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", -apple-system, sans-serif;
                     letter-spacing: -0.4px;
                     line-height: 1.15;
                     font-variant-numeric: tabular-nums;
@@ -246,7 +246,7 @@
                 .changeMeta {
                     font-size: clamp(10.5px, 0.9vw, 12px);
                     font-weight: 600;
-                    font-family: "Euclid-Medium", "Inter", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     display: inline-flex;
                     align-items: center;
                     gap: 3px;
@@ -303,7 +303,7 @@
                     font-size: 13px;
                     font-weight: 600;
                     color: var(--palette-slate-400);
-                    font-family: "Euclid-Medium", "Inter", -apple-system, sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", -apple-system, sans-serif;
                     white-space: nowrap;
                     flex-shrink: 0;
                 }
@@ -311,7 +311,7 @@
                 .directionBadgePill {
                     font-size: 11px;
                     font-weight: 800;
-                    font-family: "Euclid-Bold", "Inter", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     padding: 2.5px 12px;
                     border-radius: 9999px;
                     letter-spacing: 0.04em;
@@ -337,7 +337,7 @@
                     color: var(--palette-emerald-300);
                     font-size: 11.5px;
                     font-weight: 600;
-                    font-family: "Euclid-Medium", "Inter", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     padding: 2.5px 10px;
                     border-radius: 9999px;
                     white-space: nowrap;
@@ -350,7 +350,7 @@
                     font-size: 13px;
                     font-weight: 700;
                     color: var(--palette-slate-50);
-                    font-family: "Euclid-SemiBold", "Inter", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     white-space: nowrap;
                     flex-shrink: 0;
                 }
@@ -358,7 +358,7 @@
                 .volumeBadgePill {
                     font-size: 10.5px;
                     font-weight: 700;
-                    font-family: "Euclid-Bold", "Inter", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     color: var(--palette-emerald-300);
                     background: rgba(var(--palette-emerald-500-rgb), 0.12);
                     border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
@@ -400,7 +400,7 @@
                             font-size: 13.5px;
                             font-weight: 700;
                             color: var(--text-on-dark);
-                            font-family: "Euclid-Bold", sans-serif;
+                            font-family: var(--font-inter-sans), "Inter", sans-serif;
                         }
                     }
 
@@ -408,7 +408,7 @@
                         font-size: 15px;
                         font-weight: 800;
                         color: var(--palette-emerald-500);
-                        font-family: "Euclid-Bold", "Inter", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                         font-variant-numeric: tabular-nums;
                     }
                 }
@@ -439,7 +439,7 @@
                     justify-content: space-between;
                     font-size: 11.5px;
                     font-weight: 600;
-                    font-family: "Euclid-Medium", "Inter", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
 
                     .rrRiskLabel {
                         color: var(--palette-red-400);
@@ -486,7 +486,7 @@
                         font-size: 13px;
                         font-weight: 700;
                         color: var(--text-on-dark);
-                        font-family: "Euclid-Bold", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                     }
                 }
 
@@ -514,7 +514,7 @@
                             font-size: 11px;
                             font-weight: 500;
                             color: var(--palette-slate-400);
-                            font-family: "Euclid-Medium", "Inter", sans-serif;
+                            font-family: var(--font-inter-sans), "Inter", sans-serif;
                             white-space: nowrap;
                             text-overflow: ellipsis;
                             overflow: hidden;
@@ -524,7 +524,7 @@
                             font-size: clamp(13px, 1.05vw, 15px);
                             font-weight: 800;
                             color: var(--text-on-dark);
-                            font-family: "Euclid-Bold", "Inter", sans-serif;
+                            font-family: var(--font-inter-sans), "Inter", sans-serif;
                             font-variant-numeric: tabular-nums;
                             white-space: nowrap;
                         }
@@ -565,7 +565,7 @@
                         font-size: 13.5px;
                         font-weight: 700;
                         color: var(--text-on-dark);
-                        font-family: "Euclid-Bold", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                     }
                 }
 
@@ -593,7 +593,7 @@
                         color: var(--palette-slate-300);
                         font-size: 12px;
                         font-weight: 600;
-                        font-family: "Euclid-Medium", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                     }
 
                     .contextTrendBadge {
@@ -604,7 +604,7 @@
                         border-radius: 8px;
                         font-size: 12px;
                         font-weight: 700;
-                        font-family: "Euclid-Bold", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
 
                         &.uptrendBadge {
                             background: rgba(var(--palette-emerald-500-rgb), 0.14);
@@ -649,7 +649,7 @@
                 font-size: 13px;
                 font-weight: 600;
                 color: var(--palette-slate-400);
-                font-family: "Euclid-Medium", "Inter", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 flex-shrink: 0;
             }
 
@@ -662,7 +662,7 @@
                 .tagPillBadge {
                     font-size: 12px;
                     font-weight: 600;
-                    font-family: "Euclid-Medium", "Inter", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     color: var(--palette-emerald-300);
                     background: rgba(var(--palette-emerald-500-rgb), 0.12);
                     border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);
@@ -772,38 +772,6 @@
 
             .viewTradeDetailBtn {
                 width: 100%;
-            }
-        }
-    }
-}
-
-/* Fallback Responsive Rules for Laptop screens with 2-column Grid */
-@media (max-width: 1220px) and (min-width: 1025px) {
-    .pairsGrid {
-        gap: 16px;
-
-        .pairCard {
-            padding: 16px 16px 14px;
-
-            .cardBodyRow {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .pairCardFooter {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 12px;
-
-                .cardFooterActions {
-                    width: 100%;
-
-                    .viewTradeDetailBtn {
-                        flex: 1 1 0%;
-                        min-width: 0;
-                        width: auto;
-                    }
-                }
             }
         }
     }

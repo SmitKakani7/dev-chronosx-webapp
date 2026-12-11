@@ -119,7 +119,7 @@ export default function PageLoader() {
                         exit={{ opacity: 0, scale: 0.94 }}
                         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        {/* High-Tech Orbital Core with Center CX Logo */}
+                        {/* High-Tech Orbital Core with Center Lunar Wolf Logo */}
                         <Loader size="xl" />
                     </motion.div>
                 </motion.div>

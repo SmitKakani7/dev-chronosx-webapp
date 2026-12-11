@@ -13,12 +13,12 @@
     font-size: 14px;
     line-height: 18px;
     padding: 0 0 8px;
-    font-family: "Euclid-SemiBold", sans-serif;
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
 }
 
 .wrapper {
     position: relative;
-    background: #071a13;
+    background: #0a1520;
     border-radius: 8px;
     height: 52px;
     display: flex;
@@ -72,7 +72,7 @@
         font-weight: 400;
         color: var(--text-on-dark);
         line-height: 24px;
-        font-family: "Euclid-Regular", sans-serif;
+        font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
 
         &::placeholder {
             color: rgba(var(--palette-white-rgb), 0.35);
@@ -89,8 +89,8 @@
         &:autofill:hover,
         &:autofill:focus,
         &:autofill:active {
-            -webkit-box-shadow: 0 0 0 1000px #071a13 inset;
-            box-shadow: 0 0 0 1000px #071a13 inset;
+            -webkit-box-shadow: 0 0 0 1000px #0a1520 inset;
+            box-shadow: 0 0 0 1000px #0a1520 inset;
             -webkit-text-fill-color: var(--text-on-dark);
             color: var(--text-on-dark);
             caret-color: var(--brand-primary);
@@ -161,7 +161,7 @@
         left: -14px;
         width: 320px;
         max-height: 340px;
-        background: #06150f;
+        background: #081016;
         border: 1.5px solid rgba(var(--palette-emerald-rgb), 0.35);
         border-radius: 14px;
         box-shadow:
@@ -196,7 +196,7 @@
                 outline: none;
                 color: var(--text-on-dark);
                 font-size: 14px;
-                font-family: "Euclid-Regular", sans-serif;
+                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
 
                 &::placeholder {
                     color: rgba(var(--palette-white-rgb), 0.4);
@@ -263,7 +263,7 @@
                 text-align: center;
                 color: rgba(var(--palette-white-rgb), 0.45);
                 font-size: 13px;
-                font-family: "Euclid-Regular", sans-serif;
+                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
             }
 
             .countryItem {
@@ -292,7 +292,7 @@
 
                     .countryName {
                         color: var(--text-on-dark);
-                        font-family: "Euclid-SemiBold", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                     }
 
                     .callingCode {
@@ -325,7 +325,7 @@
                     flex: 1;
                     color: rgba(var(--palette-white-rgb), 0.85);
                     font-size: 14px;
-                    font-family: "Euclid-Regular", sans-serif;
+                    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
@@ -334,7 +334,7 @@
                 .callingCode {
                     color: rgba(var(--palette-emerald-rgb), 0.85);
                     font-size: 13px;
-                    font-family: "Euclid-Medium", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     flex-shrink: 0;
                 }
             }

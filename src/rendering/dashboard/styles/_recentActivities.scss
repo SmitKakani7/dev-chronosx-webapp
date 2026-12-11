@@ -38,7 +38,7 @@
                 color: var(--text-on-dark);
                 font-size: 18px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 margin: 0 0 2px;
             }
 
@@ -52,7 +52,7 @@
         .timeframeToggleGroup {
             display: flex;
             align-items: center;
-            background: #0D0E13;
+            background: #0a111a;
             border: 1px solid $borderSubtle;
             border-radius: 8px;
             padding: 3px;
@@ -92,7 +92,7 @@
     }
 
     .watchCard {
-        background: #0D0E13;
+        background: #0a111a;
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
         border-radius: 12px;
         padding: 12px 14px;
@@ -117,7 +117,7 @@
                 color: var(--text-on-dark);
                 font-size: 14px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 display: block;
             }
 

@@ -71,7 +71,7 @@ export function RefereeRow({
                                 <svg width="14" height="20" viewBox="0 0 16 24" fill="none">
                                     <path
                                         d={isLast ? 'M 3 0 L 3 12 Q 3 15 7 15 L 14 15' : 'M 3 0 L 3 24 M 3 12 Q 3 15 7 15 L 14 15'}
-                                        stroke="#18C98B"
+                                        stroke="#00B7FF"
                                         strokeWidth="1.5"
                                         strokeOpacity={depth === 1 ? '0.5' : '0.7'}
                                         strokeLinecap="round"
@@ -140,7 +140,7 @@ export function RefereeRow({
                     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                         <span
                             className={`${styles.referralCountBadge} ${!hasSub ? styles.countZero : ''}`}
-                            style={hasSub ? { cursor: 'pointer', background: 'rgba(24, 201, 139, 0.2)', borderColor: '#18C98B' } : undefined}
+                            style={hasSub ? { cursor: 'pointer', background: 'rgba(0, 183, 255, 0.2)', borderColor: '#00B7FF' } : undefined}
                             title={hasSub ? (isExpanded ? t('affiliate.refereeRow.collapseSub', 'Collapse sub-referrals') : t('affiliate.refereeRow.viewSub', 'View sub-referrals')) : undefined}
                         >
                             {refCount}
@@ -167,7 +167,7 @@ export function RefereeRow({
                                     style={{
                                         transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
                                         transition: 'transform 0.2s ease',
-                                        color: isExpanded ? '#18C98B' : 'rgba(255,255,255,0.6)'
+                                        color: isExpanded ? '#00B7FF' : 'rgba(255,255,255,0.6)'
                                     }}
                                 >
                                     <polyline points="6 9 12 15 18 9" />
@@ -185,7 +185,7 @@ export function RefereeRow({
                             className={styles.nestedRefereeContainer}
                             style={{
                                 marginLeft: `${Math.min(depth * 14 + 14, 56)}px`,
-                                borderLeft: `3px solid ${depth % 2 === 0 ? '#18C98B' : '#20DF9A'}`
+                                borderLeft: `3px solid ${depth % 2 === 0 ? '#00B7FF' : '#00D3F2'}`
                             }}
                         >
                             <div className={styles.nestedHeader}>
@@ -203,7 +203,7 @@ export function RefereeRow({
                                 </div>
                             ) : subList.length === 0 ? (
                                 <div className={styles.nestedEmptyWrap}>
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }}>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }}>
                                         <circle cx="12" cy="12" r="10" />
                                         <line x1="12" y1="16" x2="12" y2="12" />
                                         <line x1="12" y1="8" x2="12.01" y2="8" />

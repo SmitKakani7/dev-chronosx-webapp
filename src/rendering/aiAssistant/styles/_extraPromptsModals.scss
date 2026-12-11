@@ -30,7 +30,7 @@
 
             .sendBtn {
                 background: var(--bg-surface-light);
-                color: #0D0E13;
+                color: #0a111a;
 
                 &:hover:not(:disabled) {
                     background: var(--brand-primary);
@@ -166,7 +166,7 @@
         }
 
         .reportPanelBody {
-            background: #0f0f11;
+            background: #0a111a;
 
             .reportEmpty {
                 color: rgba(var(--palette-white-rgb), 0.5);

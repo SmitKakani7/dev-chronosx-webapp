@@ -415,13 +415,13 @@ export default function TradeSnap() {
             <CommonSectionHeader
                 badge="VISION NEURAL OCR APERTURE"
                 badgeIcon={
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <circle cx="12" cy="12" r="9" />
                         <line x1="12" y1="3" x2="12" y2="7" />
                         <line x1="12" y1="17" x2="12" y2="21" />
                         <line x1="3" y1="12" x2="7" y2="12" />
                         <line x1="17" y1="12" x2="21" y2="12" />
-                        <circle cx="12" cy="12" r="3" fill="#18C98B" />
+                        <circle cx="12" cy="12" r="3" fill="#00B7FF" />
                     </svg>
                 }
                 title={t('tradeSnap.scannerTitle', 'AI Live Chart Scanner')}

@@ -26,7 +26,7 @@ export default function RiskFlagsStack({ riskFlags, activeLang = 'en' }) {
                         ? styles.riskWarningCard
                         : styles.riskInfoCard;
 
-                    const iconColor = isDanger ? '#EF4444' : isWarning ? '#38BDF8' : '#18C98B';
+                    const iconColor = isDanger ? '#EF4444' : isWarning ? '#38BDF8' : '#00B7FF';
                     const rawMsg = typeof flag === 'object' ? (flag.message || flag.flag || '') : String(flag || '');
                     const cleanMsg = rawMsg.replace(/^\[(INFO|WARNING|DANGER|ERROR|ALERT|CAUTION|NOTICE)\]\s*/i, '');
 

@@ -398,7 +398,7 @@ export default function BacktestCandlestickChart({
                 position: 'back',
                 opacity: 0.85,
                 stroke: {
-                    color: isDark ? 'rgba(24, 201, 139, 0.45)' : 'rgba(0, 0, 0, 0.3)',
+                    color: isDark ? 'rgba(0, 183, 255, 0.45)' : 'rgba(0, 0, 0, 0.3)',
                     width: 1,
                     dashArray: 3
                 }
@@ -444,7 +444,7 @@ export default function BacktestCandlestickChart({
                 show: true,
                 position: 'back',
                 stroke: {
-                    color: isDark ? 'rgba(24, 201, 139, 0.45)' : 'rgba(0, 0, 0, 0.3)',
+                    color: isDark ? 'rgba(0, 183, 255, 0.45)' : 'rgba(0, 0, 0, 0.3)',
                     width: 1,
                     dashArray: 3
                 }

@@ -203,7 +203,7 @@ export default function DedicatedChartRenderer({ chartData }) {
               {/* Milestone Dots */}
               <circle cx="65" cy="110" r="3" fill="#38BDF8" />
               <circle cx="175" cy="80" r="3.5" fill="#38BDF8" />
-              <circle cx="260" cy="50" r="3.5" fill="#6EE7B7" />
+              <circle cx="260" cy="50" r="3.5" fill="#81D9FF" />
               <circle cx="340" cy="22" r="4.5" fill="#10B981" className={styles.beaconCircle} />
 
               <text x="65" y="44" fill="#10B981" fontSize="8" fontWeight="700">

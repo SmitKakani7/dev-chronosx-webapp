@@ -10,9 +10,9 @@ export default function TimeframeSelectionModal({ open, onClose, onSelectTimefra
     if (!open) return null;
 
     const defaultOptions = timeframeOptions || [
-        { label: t('tradeSnap.timeframeSelectionModal.shortTerm', 'Short Term (Intraday)'), value: "D1", desc: t('tradeSnap.timeframeSelectionModal.shortTermDesc', 'For day trading & quick scalp momentum setups'), icon: <FlameIcon size={20} color="#18C98B" /> },
-        { label: t('tradeSnap.timeframeSelectionModal.midTerm', 'Mid Term (Swing)'), value: "W1", desc: t('tradeSnap.timeframeSelectionModal.midTermDesc', 'For multi-day swing positions & structural trends'), icon: <TrendingUpIcon size={20} color="#18C98B" /> },
-        { label: t('tradeSnap.timeframeSelectionModal.longTerm', 'Long Term (Positional)'), value: "MN", desc: t('tradeSnap.timeframeSelectionModal.longTermDesc', 'For macro position trading & major cycles'), icon: <GlobeIcon size={20} color="#18C98B" /> }
+        { label: t('tradeSnap.timeframeSelectionModal.shortTerm', 'Short Term (Intraday)'), value: "D1", desc: t('tradeSnap.timeframeSelectionModal.shortTermDesc', 'For day trading & quick scalp momentum setups'), icon: <FlameIcon size={20} color="#00B7FF" /> },
+        { label: t('tradeSnap.timeframeSelectionModal.midTerm', 'Mid Term (Swing)'), value: "W1", desc: t('tradeSnap.timeframeSelectionModal.midTermDesc', 'For multi-day swing positions & structural trends'), icon: <TrendingUpIcon size={20} color="#00B7FF" /> },
+        { label: t('tradeSnap.timeframeSelectionModal.longTerm', 'Long Term (Positional)'), value: "MN", desc: t('tradeSnap.timeframeSelectionModal.longTermDesc', 'For macro position trading & major cycles'), icon: <GlobeIcon size={20} color="#00B7FF" /> }
     ];
 
     return (
@@ -55,7 +55,7 @@ export default function TimeframeSelectionModal({ open, onClose, onSelectTimefra
                                 }}
                             >
                                 <div className={styles.tfCardTopRow}>
-                                    <span className={styles.tfCardEmoji}>{typeof opt.icon === 'string' ? <ClockIcon size={20} color="#18C98B" /> : (opt.icon || <ClockIcon size={20} color="#18C98B" />)}</span>
+                                    <span className={styles.tfCardEmoji}>{typeof opt.icon === 'string' ? <ClockIcon size={20} color="#00B7FF" /> : (opt.icon || <ClockIcon size={20} color="#00B7FF" />)}</span>
                                     <span className={styles.tfBadge}>{opt.value}</span>
                                 </div>
                                 <h3 className={styles.tfCardLabel}>{opt.label}</h3>

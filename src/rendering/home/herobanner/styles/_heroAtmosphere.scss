@@ -5,26 +5,34 @@
     height: 100vh;
     padding: 140px 0 70px 0;
     overflow: hidden;
-    background-color: #030805;
-    background-image:
-        linear-gradient(180deg, rgba(3, 8, 5, 0.8) 0%, rgba(3, 8, 5, 0.2) 20%, transparent 40%),
-        url('/assets/images/herobanner.png');
-    background-repeat: no-repeat;
-    background-position: center bottom;
-    background-size: cover;
+    background-color: #040709;
     display: flex;
     align-items: center;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+            linear-gradient(180deg, rgba(4, 7, 9, 0.84) 0%, rgba(15, 32, 59, 0.28) 28%, transparent 50%),
+            url('/assets/images/herobanner.png');
+        background-repeat: no-repeat;
+        background-position: center bottom;
+        background-size: cover;
+    }
 
 
 
     :global(html.light) & {
         background-color: var(--palette-slate-50);
-        background-image:
-            linear-gradient(180deg, rgba(248, 250, 252, 0.75) 0%, rgba(248, 250, 252, 0.2) 25%, transparent 45%),
-            url('/assets/images/herobannerlight.png');
-        background-repeat: no-repeat;
-        background-position: center bottom;
-        background-size: cover;
+
+        &::before {
+            background-image:
+                linear-gradient(180deg, rgba(244, 248, 251, 0.78) 0%, rgba(244, 248, 251, 0.2) 25%, transparent 45%),
+                url('/assets/images/herobannerlight.png');
+        }
 
         .gridOverlay {
             background-image:
@@ -270,19 +278,74 @@
     }
 
     .ambientGlowLeft {
-        top: 25%;
-        left: -120px;
-        width: 800px;
-        height: 800px;
-        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-rgb), 0.06) 50%, transparent 75%);
+        top: 22%;
+        left: -140px;
+        width: 820px;
+        height: 820px;
+        background: radial-gradient(circle, rgba(25, 66, 75, 0.65) 0%, rgba(15, 32, 59, 0.36) 52%, transparent 76%);
     }
 
     .ambientGlowRight {
-        top: 25%;
-        right: -120px;
-        width: 800px;
-        height: 800px;
-        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-rgb), 0.06) 50%, transparent 75%);
+        top: 22%;
+        right: -140px;
+        width: 820px;
+        height: 820px;
+        background: radial-gradient(circle, rgba(25, 66, 75, 0.65) 0%, rgba(15, 32, 59, 0.36) 52%, transparent 76%);
+    }
+
+    // Flanking Lunar Wolf Edge Visuals (symmetrical cyber-armored wolves)
+    .heroWolfLeft,
+    .heroWolfRight {
+        position: absolute;
+        bottom: 16px;
+        width: clamp(250px, 27vw, 455px);
+        z-index: 2;
+        pointer-events: none;
+        user-select: none;
+        will-change: transform, opacity;
+        opacity: 0.78;
+        filter: brightness(0.92) contrast(1.06) drop-shadow(0 0 36px rgba(0, 183, 255, 0.22));
+        -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 48%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.45) 78%, transparent 98%);
+        mask-image: radial-gradient(ellipse 88% 88% at 50% 48%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.45) 78%, transparent 98%);
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        @include respond-to("tab") {
+            bottom: 24px;
+            width: clamp(190px, 28vw, 290px);
+            opacity: 0.44;
+        }
+
+        @include respond-to("sm") {
+            bottom: 24px;
+            width: 175px;
+            opacity: 0.2;
+        }
+    }
+
+    .heroWolfLeft {
+        left: -24px;
+
+        img {
+            transform: scaleX(-1);
+        }
+
+        @include respond-to("sm") {
+            left: -34px;
+        }
+    }
+
+    .heroWolfRight {
+        right: -24px;
+
+        @include respond-to("sm") {
+            right: -34px;
+        }
     }
 
     .ambientGlowBottom {
@@ -293,7 +356,7 @@
         background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(var(--palette-emerald-rgb), 0.06) 45%, transparent 75%);
     }
 
-    // Light mode - even lighter blurs
+    // Light mode - balanced atmospheric blurs and subtle wolf silhouettes
     :global(html.light) & {
         .ambientGlowTop,
         .ambientGlowCenter,
@@ -301,7 +364,13 @@
         .ambientGlowRight,
         .ambientGlowBottom {
             filter: blur(35px);
-            opacity: 0.15;
+            opacity: 0.16;
+        }
+
+        .heroWolfLeft,
+        .heroWolfRight {
+            opacity: 0.26;
+            filter: drop-shadow(0 6px 24px rgba(2, 132, 199, 0.22));
         }
     }
 

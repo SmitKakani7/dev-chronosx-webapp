@@ -347,7 +347,7 @@ export default function FirebasePhoneModal({
                     <div className={styles.brandLogoHeader}>
                         <img
                             src={logoSrc}
-                            alt="ChronosX"
+                            alt="Lunar Wolf"
                             className={styles.brandLogoImg}
                             onError={(e) => {
                                 const fallback = getPdfLogoDataUrl(theme !== 'light') || '/assets/logo/logo.png';

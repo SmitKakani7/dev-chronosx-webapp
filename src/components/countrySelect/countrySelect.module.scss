@@ -12,7 +12,7 @@
         font-size: 14px;
         line-height: 18px;
         padding: 0 0 8px;
-        font-family: "Euclid-SemiBold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
     }
 
     .trigger {
@@ -21,7 +21,7 @@
         align-items: center;
         justify-content: space-between;
         width: 100%;
-        background: #071a13;
+        background: #0a1520;
         border: 1px solid rgba(var(--palette-white-rgb), 0.08);
         border-radius: 8px;
         height: 52px;
@@ -92,7 +92,7 @@
         .selectedValue {
             font-size: 15px;
             color: var(--text-on-dark);
-            font-family: "Euclid-Regular", sans-serif;
+            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -120,7 +120,7 @@
         top: calc(100% + 6px);
         left: 0;
         right: 0;
-        background: #0D1612;
+        background: #0a111a;
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
         border-radius: 10px;
         box-shadow: 0 14px 40px rgba(var(--palette-black-rgb), 0.7), 0 0 0 1px rgba(var(--palette-white-rgb), 0.05);
@@ -227,7 +227,7 @@
             &.selected {
                 background: rgba(var(--palette-emerald-rgb), 0.18);
                 color: var(--brand-primary);
-                font-family: "Euclid-SemiBold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
             }
 
             .itemFlag {

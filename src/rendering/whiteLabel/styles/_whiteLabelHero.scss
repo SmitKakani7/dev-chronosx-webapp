@@ -236,7 +236,7 @@
     justify-content: center;
     gap: 10px;
     background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
-    color: #040806;
+    color: #040709;
     font-size: 14px;
     font-weight: 700;
     padding: 14px 28px;
@@ -252,7 +252,7 @@
     &:hover {
         transform: translateY(-2px);
         box-shadow: 0 0 32px rgba(var(--palette-emerald-rgb), 0.65), 0 8px 20px rgba(var(--palette-black-rgb), 0.4);
-        color: #040806;
+        color: #040709;
     }
 
     svg {
@@ -357,7 +357,7 @@
     position: relative;
     border-radius: 12px;
     overflow: hidden;
-    background: #0D0E13;
+    background: #0a111a;
 
     img {
         width: 100%;

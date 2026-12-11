@@ -189,16 +189,16 @@ export default function useChartDataLoader({
                     }
                     if (chartType === 'line') {
                         seriesRef.current = chartRef.current.addSeries(LineSeries, {
-                            color: '#18C98B',
+                            color: '#00B7FF',
                             lineWidth: 2,
                             priceLineVisible: true,
                             lastValueVisible: true,
                         });
                     } else if (chartType === 'area') {
                         seriesRef.current = chartRef.current.addSeries(AreaSeries, {
-                            topColor: 'rgba(24, 201, 139, 0.46)',
-                            bottomColor: 'rgba(24, 201, 139, 0.0)',
-                            lineColor: '#18C98B',
+                            topColor: 'rgba(0, 183, 255, 0.46)',
+                            bottomColor: 'rgba(0, 183, 255, 0.0)',
+                            lineColor: '#00B7FF',
                             lineWidth: 2,
                             priceLineVisible: true,
                             lastValueVisible: true,

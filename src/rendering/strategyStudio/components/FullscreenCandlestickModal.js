@@ -187,7 +187,7 @@ export default function FullscreenCandlestickModal({
         const plotH = Math.max(10, height - padTop - padBottom);
 
         // Background
-        ctx.fillStyle = isDark ? '#07100c' : '#ffffff';
+        ctx.fillStyle = isDark ? '#081016' : '#ffffff';
         ctx.fillRect(0, 0, width, height);
 
         const s = Math.max(0, Math.min(candleData.length - 1, rangeRef.current.start));
@@ -260,7 +260,7 @@ export default function FullscreenCandlestickModal({
 
             ctx.save();
             ctx.fillStyle = color;
-            ctx.strokeStyle = isDark ? '#040a07' : '#ffffff';
+            ctx.strokeStyle = isDark ? '#040709' : '#ffffff';
             ctx.lineWidth = 1.5;
             ctx.lineJoin = 'round';
 
@@ -346,7 +346,7 @@ export default function FullscreenCandlestickModal({
             const yClamped = Math.max(padTop, Math.min(padTop + plotH, hPos.y));
             ctx.save();
             ctx.setLineDash([4, 4]);
-            ctx.strokeStyle = 'rgba(24, 201, 139, 0.55)';
+            ctx.strokeStyle = 'rgba(0, 183, 255, 0.55)';
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(xCenter, padTop);
@@ -358,9 +358,9 @@ export default function FullscreenCandlestickModal({
 
             // Right price tag
             const hoverPrice = maxP - ((yClamped - padTop) / plotH) * pSpan;
-            ctx.fillStyle = '#18C98B';
+            ctx.fillStyle = '#00B7FF';
             ctx.fillRect(padLeft + plotW + 2, yClamped - 9, padRight - 6, 18);
-            ctx.fillStyle = '#03130d';
+            ctx.fillStyle = '#040709';
             ctx.font = '700 10.5px sans-serif';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'middle';
@@ -610,7 +610,7 @@ export default function FullscreenCandlestickModal({
                                 zIndex: 10,
                                 pointerEvents: 'none',
                                 background: isDark ? 'rgba(7, 16, 12, 0.88)' : 'rgba(255, 255, 255, 0.92)',
-                                border: '1px solid rgba(24, 201, 139, 0.28)',
+                                border: '1px solid rgba(0, 183, 255, 0.28)',
                                 borderRadius: '6px',
                                 padding: '5px 10px',
                                 fontSize: '11.5px',

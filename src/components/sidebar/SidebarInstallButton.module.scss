@@ -18,13 +18,13 @@
   justify-content: center;
   gap: 8px;
   padding: 9px 12px;
-  background: linear-gradient(135deg, rgba(12, 220, 182) 0%, rgb(24, 201, 139, 0.8) 100%);
+  background: linear-gradient(135deg, rgba(12, 220, 182) 0%, rgb(0, 183, 255, 0.8) 100%);
   border: 1px solid transparent;
   border-radius: 10px;
   color: var(--text-on-dark);
   cursor: pointer;
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  font-family: var(--font-plus-jakarta, -apple-system, BlinkMacSystemFont, sans-serif);
+  font-family: var(--font-inter-sans, -apple-system, BlinkMacSystemFont, sans-serif);
   position: relative;
   overflow: hidden;
 
@@ -51,9 +51,9 @@
   /* Light Theme */
   :global(html.light) &,
   :global([data-theme='light']) & {
-    background: linear-gradient(135deg, rgba(12, 220, 182) 0%, rgb(24, 201, 139, 0.8) 100%);
+    background: linear-gradient(135deg, rgba(12, 220, 182) 0%, rgb(0, 183, 255, 0.8) 100%);
     border: 1px solid transparent;
-    color: #063b2c;
+    color: #040709;
     box-shadow: 0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.08);
 
     &::before {

@@ -223,7 +223,7 @@ export default function BacktestCharts({
             animations: { enabled: false }
         },
         labels: [t('strategyStudio.backtestCharts.winningTrades', 'Winning Trades'), t('strategyStudio.backtestCharts.losingTrades', 'Losing Trades')],
-        colors: ['#18C98B', '#FF4D6D'],
+        colors: ['#00B7FF', '#FF4D6D'],
         stroke: {
             show: false,
             width: 0
@@ -308,7 +308,7 @@ export default function BacktestCharts({
         <div className={styles.chartsGrid}>
             <div className={styles.chartCard}>
                 <div className={styles.chartHeader}>
-                    <h3><AreaChartIcon size={15} color="#18C98B" /> {t('strategyStudio.backtestCharts.equityCurve', 'Cumulative Equity Curve ($)')}</h3>
+                    <h3><AreaChartIcon size={15} color="#00B7FF" /> {t('strategyStudio.backtestCharts.equityCurve', 'Cumulative Equity Curve ($)')}</h3>
                     <span className={styles.chartSubBadge}>{t('strategyStudio.backtestCharts.portfolioProgression', 'Portfolio Progression')}</span>
                 </div>
                 <div style={{ minHeight: '240px' }}>
@@ -328,7 +328,7 @@ export default function BacktestCharts({
 
             <div className={styles.chartCard}>
                 <div className={styles.chartHeader}>
-                    <h3><PieChartIcon size={15} color="#18C98B" /> {t('strategyStudio.backtestCharts.outcomeDistribution', 'Trade Outcome Distribution')}</h3>
+                    <h3><PieChartIcon size={15} color="#00B7FF" /> {t('strategyStudio.backtestCharts.outcomeDistribution', 'Trade Outcome Distribution')}</h3>
                     <span className={styles.chartSubBadge}>{t('strategyStudio.backtestCharts.winRate', 'Win Rate: {{pct}}%', { pct: winPercent })}</span>
                 </div>
                 <div style={{ minHeight: '250px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

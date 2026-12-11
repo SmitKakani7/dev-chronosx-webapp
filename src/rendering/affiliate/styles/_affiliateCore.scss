@@ -1,7 +1,7 @@
 $primary: var(--brand-primary);
 $primaryDark: var(--palette-emerald-500);
 $bgDark: var(--palette-page-dark);
-$cardDark: #0C0E0D;
+$cardDark: #081016;
 $border: transparent;
 $borderSubtle: rgba(var(--palette-white-rgb), 0.04);
 $text: var(--palette-white);
@@ -30,7 +30,7 @@ $danger: var(--palette-red-400);
         color: #040300;
         font-size: 13px;
         font-weight: 700;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         cursor: pointer;
         transition: all 0.25s ease;
         box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.35);
@@ -38,7 +38,7 @@ $danger: var(--palette-red-400);
         &:hover {
             transform: translateY(-1px);
             box-shadow: 0 6px 24px rgba(var(--palette-emerald-rgb), 0.5);
-            background: linear-gradient(135deg, #22e6a1 0%, var(--brand-primary) 100%);
+            background: linear-gradient(135deg, #00d3f2 0%, var(--brand-primary) 100%);
         }
     }
 
@@ -112,7 +112,7 @@ $danger: var(--palette-red-400);
                 color: var(--text-on-dark);
                 font-size: 22px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 line-height: 1.2;
 
                 .unitText {
@@ -125,14 +125,14 @@ $danger: var(--palette-red-400);
                 color: var(--brand-primary);
                 font-size: 26px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 line-height: 1.2;
             }
             .kpiValueAmber {
                 color: var(--palette-amber-500);
                 font-size: 22px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 line-height: 1.2;
             }
             .kpiSub {
@@ -177,7 +177,7 @@ $danger: var(--palette-red-400);
                 color: rgba(var(--palette-white-rgb), 0.65);
                 font-size: 13px;
                 font-weight: 600;
-                font-family: "Euclid-Medium", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 cursor: pointer;
                 transition: all 0.2s ease;
                 white-space: nowrap;
@@ -192,7 +192,7 @@ $danger: var(--palette-red-400);
                     border-radius: 9999px;
                     font-size: 11px;
                     font-weight: 700;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     line-height: 1;
                     background: rgba(var(--palette-white-rgb), 0.08);
                     color: rgba(var(--palette-white-rgb), 0.85);
@@ -233,7 +233,7 @@ $danger: var(--palette-red-400);
 
         /* Tier Box Card */
         .tierBoxCard {
-            background: #0B0E0D;
+            background: #081016;
             border: none;
             border-radius: 18px;
             padding: 24px;
@@ -266,7 +266,7 @@ $danger: var(--palette-red-400);
                         font-size: 32px;
                         font-weight: 800;
                         color: var(--brand-primary);
-                        font-family: "Euclid-Bold", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                         line-height: 1;
                     }
                 }
@@ -345,7 +345,7 @@ $danger: var(--palette-red-400);
                         font-size: 13.5px;
                         font-weight: 700;
                         color: var(--text-on-dark);
-                        font-family: "Euclid-Bold", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                     }
                 }
                 .slabTableWrap {
@@ -421,7 +421,7 @@ $danger: var(--palette-red-400);
         /* FAQ & Help Section */
         .faqCard {
             grid-column: 1 / -1;
-            background: #0B0E0D;
+            background: #081016;
             border: none;
             border-radius: 18px;
             padding: 24px;
@@ -435,7 +435,7 @@ $danger: var(--palette-red-400);
                 font-size: 16px;
                 font-weight: 700;
                 margin: 0;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
             }
             .faqGrid {
                 display: grid;
@@ -468,7 +468,7 @@ $danger: var(--palette-red-400);
 
         /* Share Box Card */
         .shareBoxCard {
-            background: #0B0E0D;
+            background: #081016;
             border: none;
             border-radius: 18px;
             padding: 24px;
@@ -487,7 +487,7 @@ $danger: var(--palette-red-400);
                     font-size: 18px;
                     font-weight: 700;
                     margin: 0;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                 }
 
                 p {
@@ -501,7 +501,7 @@ $danger: var(--palette-red-400);
                 display: flex;
                 align-items: center;
                 gap: 8px;
-                background: #060807;
+                background: #040709;
                 border: none;
                 border-radius: 12px;
                 padding: 6px 6px 6px 14px;
@@ -531,14 +531,14 @@ $danger: var(--palette-red-400);
                     border-radius: 8px;
                     font-size: 13px;
                     font-weight: 700;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     cursor: pointer;
                     white-space: nowrap;
                     transition: all 0.2s ease;
                     box-shadow: 0 2px 10px rgba(var(--palette-emerald-rgb), 0.3);
 
                     &:hover {
-                        background: #2DE0A1;
+                        background: #00d3f2;
                         transform: translateY(-1px);
                     }
 
@@ -714,7 +714,7 @@ $danger: var(--palette-red-400);
             max-width: 420px;
             padding: 32px 24px;
             border-radius: 16px;
-            background: #0C0E0D;
+            background: #081016;
             border: 1px solid rgba(var(--palette-white-rgb), 0.08);
 
             h3 { font-size: 18px; color: var(--text-on-dark); margin: 0; }

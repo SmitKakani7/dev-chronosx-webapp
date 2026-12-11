@@ -176,7 +176,7 @@ export default function TradeSnapResultsPanel({
                     {(!allAnalyses || allAnalyses.length === 0) && !error && (
                         <div className={styles.resultsEmptyState}>
                             <div className={styles.emptyIconBox}>
-                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(24, 201, 139, 0.4)" strokeWidth="1.8">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(0, 183, 255, 0.4)" strokeWidth="1.8">
                                     <path d="M3 7V5a2 2 0 0 1 2-2h2" />
                                     <path d="M17 3h2a2 2 0 0 1 2 2v2" />
                                     <path d="M21 17v2a2 2 0 0 1-2 2h-2" />

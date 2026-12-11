@@ -110,7 +110,7 @@
   :global(html.light) & {
     background: rgba(var(--palette-emerald-rgb), 0.12);
     border-color: rgba(var(--palette-emerald-rgb), 0.35);
-    color: #0D9488;
+    color: #0284c7;
   }
 }
 
@@ -121,9 +121,9 @@
   text-transform: uppercase;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(0, 242, 254, 0.1);
-  border: 1px solid rgba(0, 242, 254, 0.25);
-  color: #00F2FE;
+  background: rgba(0, 211, 242, 0.1);
+  border: 1px solid rgba(0, 211, 242, 0.25);
+  color: #00d3f2;
 
   @media (max-width: 576px) {
     font-size: 10px;

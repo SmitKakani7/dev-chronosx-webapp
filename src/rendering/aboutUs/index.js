@@ -78,7 +78,7 @@ const getTimeline = (t) => [
     {
         year: '2024',
         title: t('aboutUs.timeline.genesisDeepModelTraining', 'Genesis & Deep Model Training'),
-        desc: t('aboutUs.timeline.chronosxWasFoundedBy', 'ChronosX was founded by quantitative engineers and market makers. Initial deep neural models trained on over a decade of institutional tick-level market data.')
+        desc: t('aboutUs.timeline.chronosxWasFoundedBy', 'Lunar Wolf was founded by quantitative engineers and market makers. Initial deep neural models trained on over a decade of institutional tick-level market data.')
     },
     {
         year: '2025',
@@ -109,7 +109,7 @@ const getLeadership = (t) => [
     {
         name: 'Marcus Vance',
         role: t('aboutUs.leadership.vpOfDistributedInfrastructure', 'VP of Distributed Infrastructure'),
-        bio: t('aboutUs.leadership.exTelecomsAndHigh', 'Ex-telecoms and high-frequency trading infrastructure architect. Oversees ChronosX zero-latency global edge network and bridge stability.'),
+        bio: t('aboutUs.leadership.exTelecomsAndHigh', 'Ex-telecoms and high-frequency trading infrastructure architect. Oversees Lunar Wolf zero-latency global edge network and bridge stability.'),
         tag: t('aboutUs.leadership.infrastructure', 'INFRASTRUCTURE')
     },
     {
@@ -124,7 +124,7 @@ const getLeadership = (t) => [
 const getGlobalHubs = (t) => [
     { city: 'London', role: t('aboutUs.hubs.fintechQuantEngineDesk', 'Fintech & Quant Engine Desk'), timezone: 'UTC+0 (GMT)' },
     { city: 'New York', role: t('aboutUs.hubs.marketIntelligenceMlOperations', 'Market Intelligence & ML Operations'), timezone: 'UTC-5 (EST)' },
-    { city: 'Dubai (HQ)', role: 'ChronosX Financial Technologies FZ-LLC, Dubai Silicon Oasis, IFZA Building A1, UAE', timezone: 'UTC+4 (GST)' },
+    { city: 'Dubai (HQ)', role: 'Lunar Wolf Financial Technologies FZ-LLC, Dubai Silicon Oasis, IFZA Building A1, UAE', timezone: 'UTC+4 (GST)' },
     { city: 'Singapore', role: t('aboutUs.hubs.apacUltraLowLatency', 'APAC Ultra-Low Latency Gateway'), timezone: 'UTC+8 (SGT)' }
 ];
 
@@ -158,7 +158,7 @@ export default function AboutUs() {
                         badge={t('aboutUs.heroBadge', 'INSTITUTIONAL AI // EST. 2024')}
                         title1={t('aboutUs.heroTitle1', 'Pioneering the Future of')}
                         title2={t('aboutUs.heroTitle2', 'Algorithmic Intelligence & Market Vision')}
-                        description={t('aboutUs.heroSubtitle', 'ChronosX was forged by quantitative researchers, deep learning engineers, and veteran market makers to eliminate retail information asymmetry by delivering institutional-grade neural intelligence to traders worldwide.')}
+                        description={t('aboutUs.heroSubtitle', 'Lunar Wolf was forged by quantitative researchers, deep learning engineers, and veteran market makers to eliminate retail information asymmetry by delivering institutional-grade neural intelligence to traders worldwide.')}
                         align="center"
                     />
                 </motion.header>
@@ -208,7 +208,7 @@ export default function AboutUs() {
                             transition={{ duration: 0.5 }}
                         >
                             <div className={styles.missionCardIcon}>
-                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2">
                                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                                 </svg>
                             </div>
@@ -230,7 +230,7 @@ export default function AboutUs() {
                             transition={{ duration: 0.5 }}
                         >
                             <div className={styles.missionCardIcon}>
-                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2">
                                     <circle cx="12" cy="12" r="10" />
                                     <path d="m4.93 4.93 4.24 4.24" />
                                     <path d="m14.83 9.17 4.24-4.24" />
@@ -255,7 +255,7 @@ export default function AboutUs() {
                 <section className={styles.pillarsSection}>
                     <SectionHeader
                         badge={t('aboutUs.techBadge', 'TECHNOLOGY STACK')}
-                        title1={t('aboutUs.techTitle1', 'The ChronosX')}
+                        title1={t('aboutUs.techTitle1', 'The Lunar Wolf')}
                         title2={t('aboutUs.techTitle2', 'Architecture')}
                         description={t('aboutUs.techSubtitle', 'Engineered from the ground up for speed, predictive accuracy, and institutional resilience.')}
                         align="center"
@@ -389,7 +389,7 @@ export default function AboutUs() {
             <CommonCta
                 badge={t('aboutUs.ctaBadge', 'ENTERPRISE FINANCIAL INTELLIGENCE')}
                 title1={t('aboutUs.ctaTitle1', 'Experience the Power of')}
-                title2={t('aboutUs.ctaTitle2', 'ChronosX AI Today')}
+                title2={t('aboutUs.ctaTitle2', 'Lunar Wolf AI Today')}
                 description={t('aboutUs.ctaDesc', 'Join thousands of elite traders leveraging automated chart pattern recognition, predictive signals, and conversational market copilot.')}
                 primaryBtnText={t('aboutUs.ctaPrimary', 'GET STARTED FREE')}
                 primaryBtnAction="/dashboard"

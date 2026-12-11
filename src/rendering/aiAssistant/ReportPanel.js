@@ -181,7 +181,7 @@ const PriceChart = ({ data, symbol = 'Asset', theme = 'dark' }) => {
         title: {
             text: t('aiAssistant.reportPanel.priceAction', '{{symbol}} Price Action', { symbol }),
             align: 'left', margin: 10, offsetX: 10,
-            style: { color: '#18C98B', fontSize: '16px', fontWeight: 700 }
+            style: { color: '#00B7FF', fontSize: '16px', fontWeight: 700 }
         },
         legend: {
             show: false
@@ -196,7 +196,7 @@ const PriceChart = ({ data, symbol = 'Asset', theme = 'dark' }) => {
             tooltip: { enabled: true },
             labels: { style: { colors: isDark ? 'rgba(255, 255, 255, 0.65)' : '#475569' }, formatter: (val) => (typeof val === 'number' ? val.toFixed(val > 100 ? 2 : 4) : val) }
         },
-        grid: { borderColor: isDark ? 'rgba(24, 201, 139, 0.15)' : 'rgba(226, 232, 240, 0.9)', strokeDashArray: 4 },
+        grid: { borderColor: isDark ? 'rgba(0, 183, 255, 0.15)' : 'rgba(226, 232, 240, 0.9)', strokeDashArray: 4 },
         annotations: { yaxis: yAxisAnnotations },
         plotOptions: {
             candlestick: { colors: { upward: '#10b981', downward: '#ef4444' }, wick: { useFillColor: true } }
@@ -256,9 +256,9 @@ const SentimentRadar = ({ indicators, theme = 'dark' }) => {
             opacity: 0.45, type: 'gradient',
             gradient: { shade: 'dark', gradientToColors: ['#10B981'], shadeIntensity: 1, type: 'horizontal', stops: [0, 100] }
         },
-        stroke: { width: 2, colors: ['#18C98B'] },
-        markers: { size: 4, colors: ['#18C98B'], strokeWidth: 2, strokeColors: '#000000' },
-        plotOptions: { radar: { polygons: { strokeColors: 'rgba(24, 201, 139, 0.2)', connectorColors: 'rgba(24, 201, 139, 0.1)' } } },
+        stroke: { width: 2, colors: ['#00B7FF'] },
+        markers: { size: 4, colors: ['#00B7FF'], strokeWidth: 2, strokeColors: '#000000' },
+        plotOptions: { radar: { polygons: { strokeColors: 'rgba(0, 183, 255, 0.2)', connectorColors: 'rgba(0, 183, 255, 0.1)' } } },
         tooltip: { theme: 'dark' }
     };
 
@@ -275,10 +275,10 @@ const Gauge = ({ value, title, theme = 'dark' }) => {
         plotOptions: {
             radialBar: {
                 startAngle: -110, endAngle: 110,
-                hollow: { size: '65%', background: '#0D0E13' },
-                track: { background: 'rgba(24, 201, 139, 0.2)', strokeWidth: '100%', margin: 5 },
+                hollow: { size: '65%', background: '#0A111A' },
+                track: { background: 'rgba(0, 183, 255, 0.2)', strokeWidth: '100%', margin: 5 },
                 dataLabels: {
-                    name: { show: true, color: '#18C98B', offsetY: -10, fontSize: '12px', fontWeight: 600 },
+                    name: { show: true, color: '#00B7FF', offsetY: -10, fontSize: '12px', fontWeight: 600 },
                     value: { show: true, fontSize: '22px', fontWeight: 700, color: '#ffffff', offsetY: 0, formatter: (val) => val.toFixed(1) }
                 }
             }
@@ -322,8 +322,8 @@ const ReportPanel = ({ fullReport, visualData, symbol, isLoading, scrollToTopSig
             <div className={styles.inlineReportContainer}>
                 {forceLight && (
                     <div style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '2px solid #E2E8F0', paddingBottom: '10px' }}>
-                        <img src={getPdfLogoDataUrl(false) || "/assets/logo/darklogo.png"} alt="ChronosX" style={{ height: '28px', width: 'auto', maxHeight: '28px', objectFit: 'contain' }} />
-                        <span style={{ fontSize: '10px', color: '#64748B', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{t('aiAssistant.reportPanel.aiIntelligenceReport', 'ChronosX AI Intelligence Report')}</span>
+                        <img src={getPdfLogoDataUrl(false) || "/assets/logo/darklogo.png"} alt="Lunar Wolf" style={{ height: '28px', width: 'auto', maxHeight: '28px', objectFit: 'contain' }} />
+                        <span style={{ fontSize: '10px', color: '#64748B', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{t('aiAssistant.reportPanel.aiIntelligenceReport', 'Lunar Wolf AI Intelligence Report')}</span>
                     </div>
                 )}
                 <h3>{fullReport ? t('aiAssistant.reportPanel.analysisCenter', 'Analysis Center') : t('aiAssistant.reportPanel.noReportSelected', 'No Report Selected')}</h3>

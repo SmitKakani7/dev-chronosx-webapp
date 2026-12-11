@@ -317,9 +317,9 @@ export default function GuidedBuilderSection({ refProp }) {
                   >
                     <div className={styles.stepHeaderTitle}>{t('customBotBuilder.guidedBuilderSection.summaryAssembledBotStrategy', 'Summary — Assembled Bot Strategy')}</div>
                     <div className={styles.stepHeaderSub}>{t('customBotBuilder.guidedBuilderSection.deterministicExecutionLogicAssembled', 'Deterministic execution logic assembled without writing code.')}</div>
-                    <div style={{ background: 'rgba(24, 201, 139, 0.1)', padding: 20, borderRadius: 12, border: '1px solid rgba(24, 201, 139, 0.3)' }}>
-                      <p style={{ margin: 0, fontWeight: 700, fontSize: '1.1rem', color: '#18C98B', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{flexShrink: 0}}>
+                    <div style={{ background: 'rgba(0, 183, 255, 0.1)', padding: 20, borderRadius: 12, border: '1px solid rgba(0, 183, 255, 0.3)' }}>
+                      <p style={{ margin: 0, fontWeight: 700, fontSize: '1.1rem', color: '#00B7FF', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{flexShrink: 0}}>
                             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                         </svg>
                         {formData.botName}

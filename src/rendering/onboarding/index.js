@@ -20,15 +20,15 @@ import { useLanguage } from '@/context/LanguageContext';
 // SVG Icons for Header & Footer
 const SkipIcon = () => (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M5 4L13 12L5 20V4Z" fill="#18C98B" />
-        <path d="M13 4L21 12L13 20V4Z" fill="#18C98B" />
+        <path d="M5 4L13 12L5 20V4Z" fill="#00B7FF" />
+        <path d="M13 4L21 12L13 20V4Z" fill="#00B7FF" />
     </svg>
 );
 
 const ShieldCheckIcon = () => (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-        <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="#18C98B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M9 12L11 14L15 10" stroke="#18C98B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="#00B7FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M9 12L11 14L15 10" stroke="#00B7FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 );
 
@@ -185,7 +185,7 @@ export default function Onboarding() {
                 <div className={styles.ambientGlowTop} aria-hidden="true" />
                 <div className={styles.ambientGlowBottom} aria-hidden="true" />
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', zIndex: 10 }}>
-                    <div style={{ width: '40px', height: '40px', border: '3.5px solid rgba(24, 201, 139, 0.2)', borderTopColor: '#18C98B', borderRadius: '50%', animation: 'spin 0.85s linear infinite' }} />
+                    <div style={{ width: '40px', height: '40px', border: '3.5px solid rgba(0, 183, 255, 0.2)', borderTopColor: '#00B7FF', borderRadius: '50%', animation: 'spin 0.85s linear infinite' }} />
                     <p style={{ color: '#A0AEC0', fontSize: '13.5px', margin: 0, fontWeight: 600, letterSpacing: '0.3px' }}>
                         {t('onboarding.verifying', 'Verifying profile status...')}
                     </p>
@@ -197,7 +197,7 @@ export default function Onboarding() {
     return (
         <div className={styles.onboardingPage}>
             {/* Interactive Mouse Move Emerald Glow Follower */}
-            <PointerGlow color="rgba(24, 201, 139, 0.35)" size={260} />
+            <PointerGlow color="rgba(0, 183, 255, 0.35)" size={260} />
 
             {/* Background Glow Overlays */}
             <div className={styles.ambientGlowTop} aria-hidden="true" />

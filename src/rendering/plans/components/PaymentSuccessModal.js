@@ -19,7 +19,7 @@ export default function PaymentSuccessModal({
     if (!isOpen) return null;
 
     const planName = plan?.name || t('plans.paymentSuccessModal.defaultPlan', 'Pro');
-    const credits = plan?.credits ? t('plans.paymentSuccessModal.cxCredits', '{{count}} CX Credits', { count: formatNumber(plan.credits) }) : t('plans.paymentSuccessModal.defaultCredits', '200 CX Credits');
+    const credits = plan?.credits ? t('plans.paymentSuccessModal.cxCredits', '{{count}} LW Credits', { count: formatNumber(plan.credits) }) : t('plans.paymentSuccessModal.defaultCredits', '200 LW Credits');
     const validity = plan?.validity || t('plans.paymentSuccessModal.defaultValidity', '1 Month');
     const displayOrder = orderId || `INV-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 

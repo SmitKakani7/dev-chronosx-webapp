@@ -216,7 +216,7 @@ export default function ChatInputBar({
                             }}
                         >
                             <div className={styles.suggestionIconWrap}>
-                                <SparklesMiniIcon size={14} color="#18C98B" />
+                                <SparklesMiniIcon size={14} color="#00B7FF" />
                             </div>
                             <span className={styles.suggestionText}>{sug}</span>
                             <span className={styles.suggestionHintBadge}>Tab</span>
@@ -524,7 +524,7 @@ export default function ChatInputBar({
                 {/* Right Input Controls: Credit cost + Voice button + Send button */}
                 <div className={styles.rightInputControls}>
                     {creditCost > 0 && (
-                        <span className={styles.creditCostBadge} style={{ fontSize: '11.5px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
+                        <span className={styles.creditCostBadge} style={{ fontSize: '11.5px', fontWeight: 600, color: '#00B7FF', background: 'rgba(0, 183, 255, 0.1)', padding: '3px 9px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
                             {creditCost} Credits<span className={styles.creditCostSuffix}> / Usage</span>
                         </span>
                     )}

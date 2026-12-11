@@ -36,7 +36,7 @@ export async function generateInvoicePdf(item, index = 1) {
 
         const user = getStoredUser() || {};
         const userName = `${user.first_name || ''} ${user.last_name || ''}`.trim() || user.name || user.email?.split('@')[0] || tr('profile.invoicePdf.valuedTrader', 'Valued Trader');
-        const userEmail = user.email || 'trader@chronosx.com';
+        const userEmail = user.email || 'trader@lunarwolf.ai';
         const userUid = user.id || user.user_id || 'UID-00842';
 
         const txnId = formatTransactionId(item?.invoice_number || item?.id, index);
@@ -64,18 +64,18 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFillColor(255, 255, 255);
         doc.rect(0, 0, 210, 297, 'F');
 
-        // Top decorative accent bar (ChronosX Emerald green)
-        doc.setFillColor(24, 201, 139);
+        // Top decorative accent bar (Lunar Wolf Emerald green)
+        doc.setFillColor(0, 183, 255);
         doc.rect(0, 0, 210, 5, 'F');
 
-        // Embed ChronosX Brand Logo (Guaranteed graphical logo without plain text font fallback)
+        // Embed Lunar Wolf Brand Logo (Guaranteed graphical logo without plain text font fallback)
         const logoData = (await loadPdfLogoDataUrl(false)) || getPdfLogoDataUrl(false);
         if (logoData) {
             try {
-                // ChronosX aspect ratio ~ 3.97:1 (147x37) -> 44mm x 11.1mm
+                // Lunar Wolf aspect ratio ~ 3.97:1 (147x37) -> 44mm x 11.1mm
                 doc.addImage(logoData, 'PNG', 16, 13, 44, 11.1);
             } catch (err) {
-                console.warn('[invoicePdfGenerator] ChronosX logo render warning:', err);
+                console.warn('[invoicePdfGenerator] Lunar Wolf logo render warning:', err);
             }
         }
 
@@ -87,7 +87,7 @@ export async function generateInvoicePdf(item, index = 1) {
 
         doc.setFont('courier', 'bold');
         doc.setFontSize(11);
-        doc.setTextColor(24, 201, 139); // emerald
+        doc.setTextColor(0, 183, 255); // emerald
         doc.text(txnId, 194, 26, { align: 'right' });
 
         const statusStr = String(item?.status || item?.payment_status || item?.original_status || 'PAID').toUpperCase();
@@ -97,7 +97,7 @@ export async function generateInvoicePdf(item, index = 1) {
         // Status Badge (Clean standard font without glitched unicode glyphs)
         if (isPaid) {
             doc.setFillColor(236, 253, 245); // emerald 50
-            doc.setDrawColor(24, 201, 139);
+            doc.setDrawColor(0, 183, 255);
             doc.setLineWidth(0.4);
             doc.roundedRect(165, 29.5, 29, 7.5, 2, 2, 'FD');
             doc.setFont('helvetica', 'bold');
@@ -132,7 +132,7 @@ export async function generateInvoicePdf(item, index = 1) {
         // ================= 2. FROM / TO ADDRESS BLOCK =================
         let y = 50;
 
-        // Column 1: FROM (ChronosX)
+        // Column 1: FROM (Lunar Wolf)
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(8);
         doc.setTextColor(100, 116, 139); // slate 500
@@ -141,15 +141,15 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10.5);
         doc.setTextColor(15, 23, 42);
-        doc.text('ChronosX', 16, y + 6);
+        doc.text('Lunar Wolf', 16, y + 6);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8.5);
         doc.setTextColor(71, 85, 105);
         doc.text(tr('profile.invoicePdf.desk', 'Autonomous Quant Intelligence Desk'), 16, y + 11);
         doc.text(tr('profile.invoicePdf.address', 'DIFC FinTech District, Dubai, UAE'), 16, y + 16);
-        doc.text(tr('profile.invoicePdf.supportCompliance', 'Support & Compliance: billing@chronosx.com'), 16, y + 21);
-        doc.text(tr('profile.invoicePdf.portal', 'Portal: https://chronosx.com'), 16, y + 26);
+        doc.text(tr('profile.invoicePdf.supportCompliance', 'Support & Compliance: billing@lunarwolf.ai'), 16, y + 21);
+        doc.text(tr('profile.invoicePdf.portal', 'Portal: https://lunarwolf.ai'), 16, y + 26);
 
         // Column 2: TO (User details)
         doc.setFont('helvetica', 'bold');
@@ -194,7 +194,7 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(9.5);
         doc.setTextColor(15, 23, 42);
-        doc.text(tr('profile.invoicePdf.planAccess', 'ChronosX {{plan}} Access', { plan: planName }), 22, y + 6);
+        doc.text(tr('profile.invoicePdf.planAccess', 'Lunar Wolf {{plan}} Access', { plan: planName }), 22, y + 6);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7.5);
@@ -252,7 +252,7 @@ export async function generateInvoicePdf(item, index = 1) {
         y += 18;
         if (isPaid) {
             doc.setFillColor(240, 253, 244); // emerald 50
-            doc.setDrawColor(24, 201, 139);
+            doc.setDrawColor(0, 183, 255);
             doc.setLineWidth(0.4);
             doc.roundedRect(16, y, 178, 22, 2, 2, 'FD');
 
@@ -294,8 +294,8 @@ export async function generateInvoicePdf(item, index = 1) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7.5);
         doc.setTextColor(148, 163, 184);
-        doc.text(tr('profile.invoicePdf.footer1', 'ChronosX - Subscription fees cover high-availability GPU cloud inferences and market research tools.'), 105, 275, { align: 'center' });
-        doc.text(tr('profile.invoicePdf.footer2', 'Questions or custom enterprise requirements? Email support@chronosx.com or visit https://chronosx.com'), 105, 279, { align: 'center' });
+        doc.text(tr('profile.invoicePdf.footer1', 'Lunar Wolf - Subscription fees cover high-availability GPU cloud inferences and market research tools.'), 105, 275, { align: 'center' });
+        doc.text(tr('profile.invoicePdf.footer2', 'Questions or custom enterprise requirements? Email contact@lunarwolf.ai or visit https://lunarwolf.ai'), 105, 279, { align: 'center' });
 
         // ================= 7. TRIGGER DOWNLOAD =================
         const cleanInvNum = (item?.invoice_number || item?.id || txnId).toString().replace(/[\\/:*?"<>|]/g, '-');

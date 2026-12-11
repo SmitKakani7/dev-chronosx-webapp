@@ -74,7 +74,7 @@
     [data-theme="light"] & {
         background: var(--palette-emerald-50);
         color: var(--palette-emerald-700);
-        border-color: #a7f3d0;
+        border-color: #81d9ff;
     }
 }
 
@@ -209,7 +209,7 @@
 
     .wtiStepTabActive & {
         background: var(--brand-primary);
-        color: #040806;
+        color: #040709;
         box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.35);
     }
 
@@ -490,7 +490,7 @@
         font-weight: 700;
 
         &:hover {
-            background: #14b87e;
+            background: #00b7ff;
             color: var(--palette-black);
         }
     }

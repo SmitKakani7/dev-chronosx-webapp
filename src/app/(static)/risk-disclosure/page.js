@@ -4,19 +4,19 @@ export const metadata = {
     title: 'Risk Disclosure Statement',
     description: 'Understand the risks involved in foreign exchange, leveraged trading, and algorithmic market analysis.',
     alternates: {
-        canonical: 'https://chronosx.com/risk-disclosure',
+        canonical: 'https://lunarwolf.ai/risk-disclosure',
     },
     openGraph: {
-        title: 'Risk Disclosure Statement | ChronosX',
+        title: 'Risk Disclosure Statement | Lunar Wolf',
         description: 'Understand the risks involved in foreign exchange, leveraged trading, and algorithmic market analysis.',
-        url: 'https://chronosx.com/risk-disclosure',
-        siteName: 'ChronosX',
+        url: 'https://lunarwolf.ai/risk-disclosure',
+        siteName: 'Lunar Wolf',
         images: [
             {
                 url: '/assets/logo/logo.png',
                 width: 1200,
                 height: 630,
-                alt: 'ChronosX Risk Disclosure Statement',
+                alt: 'Lunar Wolf Risk Disclosure Statement',
             },
         ],
         locale: 'en_US',
@@ -24,7 +24,7 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Risk Disclosure Statement | ChronosX',
+        title: 'Risk Disclosure Statement | Lunar Wolf',
         description: 'Understand the risks involved in foreign exchange, leveraged trading, and algorithmic market analysis.',
         images: ['/assets/logo/logo.png'],
     },
@@ -33,13 +33,13 @@ export const metadata = {
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    'name': 'ChronosX Risk Disclosure Statement',
-    'url': 'https://chronosx.com/risk-disclosure',
+    'name': 'Lunar Wolf Risk Disclosure Statement',
+    'url': 'https://lunarwolf.ai/risk-disclosure',
     'description': 'Understand the risks involved in foreign exchange, leveraged trading, and algorithmic market analysis.',
     'publisher': {
         '@type': 'Organization',
-        'name': 'ChronosX',
-        'url': 'https://chronosx.com'
+        'name': 'Lunar Wolf',
+        'url': 'https://lunarwolf.ai'
     }
 };
 

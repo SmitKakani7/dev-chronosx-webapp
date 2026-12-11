@@ -11,7 +11,7 @@
         font-size: 14px;
         line-height: 18px;
         padding: 0 0 8px;
-        font-family: "Euclid-SemiBold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
     }
 
     .inputWrapper {
@@ -19,7 +19,7 @@
         display: flex;
         align-items: center;
         width: 100%;
-        background: #071a13;
+        background: #0a1520;
         border: 1px solid rgba(var(--palette-white-rgb), 0.08);
         border-radius: 8px;
         height: 52px;
@@ -33,7 +33,7 @@
 
         &:has(input:-webkit-autofill),
         &:has(input:autofill) {
-            background: #071a13;
+            background: #0a1520;
         }
 
         &:has(input:disabled) {
@@ -85,7 +85,7 @@
             font-size: 16px;
             font-weight: 400;
             line-height: 24px;
-            font-family: "Euclid-Regular", sans-serif;
+            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
             position: relative;
             z-index: 1;
 
@@ -105,8 +105,8 @@
             &:autofill:hover,
             &:autofill:focus,
             &:autofill:active {
-                -webkit-box-shadow: 0 0 0 1000px #071a13 inset;
-                box-shadow: 0 0 0 1000px #071a13 inset;
+                -webkit-box-shadow: 0 0 0 1000px #0a1520 inset;
+                box-shadow: 0 0 0 1000px #0a1520 inset;
                 -webkit-text-fill-color: var(--text-on-dark);
                 color: var(--text-on-dark);
                 caret-color: var(--brand-primary);
@@ -151,7 +151,7 @@
             user-select: none;
 
             &:hover {
-                color: #22E7A0;
+                color: #00d3f2;
             }
 
             &:active {

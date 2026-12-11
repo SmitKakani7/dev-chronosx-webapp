@@ -95,7 +95,7 @@ export default function DashboardStatsCards({
                     </div>
                 </div>
 
-                {/* Box 3: Available CX Credits */}
+                {/* Box 3: Available LW Credits */}
                 <div className={styles.statPillRow} onClick={() => router.push('/credit-history')}>
                     <div className={styles.rowTopHeader}>
                         <div className={styles.rowTitleWrap}>

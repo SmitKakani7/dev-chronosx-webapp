@@ -108,8 +108,8 @@ export default function StrategyRulesEditor({
                     style={{
                         padding: '12px 14px',
                         borderRadius: '8px',
-                        backgroundColor: 'rgba(24, 201, 139, 0.08)',
-                        border: '1px solid rgba(24, 201, 139, 0.25)',
+                        backgroundColor: 'rgba(0, 183, 255, 0.08)',
+                        border: '1px solid rgba(0, 183, 255, 0.25)',
                         marginBottom: '14px',
                         fontSize: '12.5px',
                         display: 'flex',
@@ -118,13 +118,13 @@ export default function StrategyRulesEditor({
                     }}
                 >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <span style={{ fontWeight: 600, color: '#18c98b' }}>{t('strategyStudio.strategyRulesEditor.activeExit', 'Active Exit Conditions:')}</span>
+                        <span style={{ fontWeight: 600, color: '#00B7FF' }}>{t('strategyStudio.strategyRulesEditor.activeExit', 'Active Exit Conditions:')}</span>
                         <span style={{ fontSize: '11px', color: '#94a3b8' }}>{t('strategyStudio.strategyRulesEditor.configuredAbove', 'Configured via Targets above')}</span>
                     </div>
                     <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', color: '#f1f5f9' }}>
                         <div>
                             <span style={{ color: '#94a3b8' }}>{t('strategyStudio.strategyRulesEditor.takeProfit', 'Take Profit:')} </span>
-                            <strong style={{ color: effectiveTarget != null ? '#18c98b' : '#94a3b8' }}>
+                            <strong style={{ color: effectiveTarget != null ? '#00B7FF' : '#94a3b8' }}>
                                 {effectiveTarget != null ? `${effectiveTarget} ${effectiveTargetType}` : t('strategyStudio.strategyRulesEditor.off', 'Off')}
                             </strong>
                         </div>

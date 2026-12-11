@@ -309,7 +309,7 @@
     transition: all 0.2s ease;
 
     &:hover {
-        background: #15b47c;
+        background: #1da9e8;
         box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.4);
     }
 }
@@ -484,7 +484,7 @@
 
     [data-theme='light'] & {
         background: var(--palette-emerald-50);
-        border-color: #A7F3D0;
+        border-color: #81d9ff;
 
         .progressStepLabel {
             color: var(--palette-emerald-800);

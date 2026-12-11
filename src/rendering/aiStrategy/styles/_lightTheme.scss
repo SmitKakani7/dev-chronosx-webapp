@@ -77,14 +77,14 @@
             }
 
             &.activeCategoryPill {
-                background: #00E5A3;
-                color: #041811;
-                border-color: #00E5A3;
+                background: #00d3f2;
+                color: #040709;
+                border-color: #00d3f2;
                 box-shadow: 0 2px 10px rgba(0, 229, 163, 0.35);
 
                 &:hover {
                     background: var(--brand-primary);
-                    color: #041811;
+                    color: #040709;
                 }
             }
         }
@@ -249,7 +249,7 @@
                 &.quoteActiveItem {
                     background: var(--palette-emerald-50);
                     border-left: 3px solid var(--palette-emerald-500);
-                    border-color: #A7F3D0;
+                    border-color: #81d9ff;
                 }
             }
 

@@ -1,7 +1,7 @@
 import assert from 'assert';
 import { normalizeAiMarkdown } from '../../../../src/utils/markdownNormalizer.js';
 
-console.log('Running Chronos X AI Markdown Normalizer Test Suite...\n');
+console.log('Running Lunar Wolf AI Markdown Normalizer Test Suite...\n');
 
 // 1. Headings:
 // - `### 1. Market Trend`

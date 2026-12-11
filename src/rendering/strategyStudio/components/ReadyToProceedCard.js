@@ -7,7 +7,7 @@ import { useLanguage } from '@/context/LanguageContext';
 function CheckmarkSvg() {
     return (
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-            <path d="M5 13l4 4L19 7" stroke="#040605" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M5 13l4 4L19 7" stroke="#040709" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
     );
 }

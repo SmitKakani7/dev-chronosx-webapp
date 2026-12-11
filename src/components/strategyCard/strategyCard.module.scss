@@ -8,8 +8,8 @@
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     box-sizing: border-box;
 
-    // Dark Mode (Default) — ChronosX Signature Emerald Green Accents
-    background: #0D1411;
+    // Dark Mode (Default) — Lunar Wolf Signature Emerald Green Accents
+    background: #0A111A;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.45), 0 0 20px rgba(var(--palette-emerald-rgb), 0.04);
     color: var(--text-on-dark);
@@ -237,7 +237,7 @@
         justify-content: center;
         padding: 12px 6px;
         border-radius: 12px;
-        background: #111A16;
+        background: #0F1926;
         border: 1px solid rgba(var(--palette-white-rgb), 0.07);
         text-align: center;
         transition: all 0.2s ease;
@@ -432,18 +432,18 @@
         gap: 9px;
         padding: 11px 20px;
         border-radius: 999px;
-        background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00F2FE 100%);
-        color: #051814;
+        background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00d3f2 100%);
+        color: #040709;
         font-size: 13.5px;
         font-weight: 600;
         border: none;
         outline: none;
-        box-shadow: 0 0 16px rgba(0, 242, 254, 0.28);
+        box-shadow: 0 0 16px rgba(0, 211, 242, 0.28);
         transition: all 0.2s ease;
         cursor: pointer;
 
         svg {
-            stroke: #051814;
+            stroke: #040709;
             flex-shrink: 0;
         }
 
@@ -451,13 +451,13 @@
         &:disabled {
             opacity: 0.65;
             cursor: not-allowed;
-            box-shadow: 0 0 10px rgba(0, 242, 254, 0.15);
+            box-shadow: 0 0 10px rgba(0, 211, 242, 0.15);
             pointer-events: none;
         }
 
         &:hover:not(:disabled) {
             transform: translateY(-1px);
-            box-shadow: 0 0 22px rgba(0, 242, 254, 0.45);
+            box-shadow: 0 0 22px rgba(0, 211, 242, 0.45);
         }
     }
 }

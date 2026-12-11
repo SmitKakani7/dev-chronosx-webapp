@@ -364,7 +364,7 @@ export default function TelegramConnectModal({
                                     <div className={styles.qrCenterLogoWrap}>
                                         <img
                                             src="/assets/logo/cx-mark.png"
-                                            alt="ChronosX"
+                                            alt="Lunar Wolf"
                                             className={styles.qrCenterLogo}
                                             onError={(e) => {
                                                 e.currentTarget.src = '/assets/logo/smallLogo.png';
@@ -384,7 +384,7 @@ export default function TelegramConnectModal({
                                 <div className={styles.stepRow}>
                                     <span className={styles.stepNum}>1</span>
                                     <p className={styles.stepText}>
-                                        {renderBold(t('aiStrategy.telegramConnectModal.step1', 'Tap <b>Open in Telegram</b> below. Your browser will launch the ChronosX bot.'))}
+                                        {renderBold(t('aiStrategy.telegramConnectModal.step1', 'Tap <b>Open in Telegram</b> below. Your browser will launch the Lunar Wolf bot.'))}
                                     </p>
                                 </div>
                                 <div className={styles.stepRow}>

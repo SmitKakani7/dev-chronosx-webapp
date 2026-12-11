@@ -26,7 +26,7 @@ import { HexGiftBoxIcon } from '@/icons/giftBoxIcon';
 
 const GoldenCheckCircleIcon = () => (
     <div className={styles.goldenCheckCircle}>
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="20 6 9 17 4 12" />
         </svg>
     </div>
@@ -82,8 +82,8 @@ const ChevronDownIcon = () => (
 
 const getFaqs = (t) => [
     {
-        q: t('plans.index.faq1Q', 'How do ChronosX CX Credits work?'),
-        a: t('plans.index.faq1A', 'Credits power high-compute neural model inferences on the ChronosX platform. For example, an automated Chart Pattern Vision Scan consumes 10 credits, a deep Conversational Market Query consumes 15 credits, and an in-depth AI Past Trade Audit consumes 50 credits. Credits refresh automatically with your active subscription.')
+        q: t('plans.index.faq1Q', 'How do Lunar Wolf LW Credits work?'),
+        a: t('plans.index.faq1A', 'Credits power high-compute neural model inferences on the Lunar Wolf platform. For example, an automated Chart Pattern Vision Scan consumes 10 credits, a deep Conversational Market Query consumes 15 credits, and an in-depth AI Past Trade Audit consumes 50 credits. Credits refresh automatically with your active subscription.')
     },
     {
         q: t('plans.index.faq2Q', 'Can I upgrade or renew my plan at any time?'),
@@ -91,7 +91,7 @@ const getFaqs = (t) => [
     },
     {
         q: t('plans.index.faq3Q', 'Which financial markets and instruments can I analyze?'),
-        a: t('plans.index.faq3A', 'ChronosX supports real-time algorithmic analysis across 6 major pairs and commodities: XAU/USD, EUR/USD, GBP/USD, GBP/JPY, EUR/JPY, and USD/CAD.')
+        a: t('plans.index.faq3A', 'Lunar Wolf supports real-time algorithmic analysis across 6 major pairs and commodities: XAU/USD, EUR/USD, GBP/USD, GBP/JPY, EUR/JPY, and USD/CAD.')
     },
     {
         q: t('plans.index.faq4Q', 'What payment methods are supported for checkout?'),
@@ -319,21 +319,21 @@ export default function SubscriptionPlansView() {
                 {isDashboard ? (
                     <CommonSectionHeader
                         as="h1"
-                        badge={t('plans.pricingTiersBadge', 'CHRONOSX PRICING TIERS')}
+                        badge={t('plans.pricingTiersBadge', 'LUNAR WOLF PRICING TIERS')}
                         badgeIcon={
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                             </svg>
                         }
                         title={t('nav.plans', 'Subscription Plans')}
-                        highlightText={t('plans.highlightText', '& CX Credits')}
+                        highlightText={t('plans.highlightText', '& LW Credits')}
                         subtitle={t('plans.subtitle', 'Unlock sub-second AI pattern recognition, live multi-timeframe scans, and automated quant strategy backtesting.')}
                         isCard={true}
                     />
                 ) : (
                     <SectionHeader
                         as="h1"
-                        badge={t('plans.pricingTiersBadge', 'CHRONOSX PRICING TIERS')}
+                        badge={t('plans.pricingTiersBadge', 'LUNAR WOLF PRICING TIERS')}
                         title1={t('plans.heroTitle1', 'Institutional AI Power,')}
                         title2={t('plans.heroTitle2', 'Tailored For Your Edge')}
                         breakLine={false}
@@ -458,7 +458,7 @@ export default function SubscriptionPlansView() {
                                             </div>
                                             {(plan.credits || plan.credits_label) && (
                                                 <span className={styles.creditsTag}>
-                                                    {plan.credits ? t('plans.index.cxCredits', '{{count}} CX Credits', { count: formatNumber(plan.credits) }) : plan.credits_label}
+                                                    {plan.credits ? t('plans.index.cxCredits', '{{count}} LW Credits', { count: formatNumber(plan.credits) }) : plan.credits_label}
                                                 </span>
                                             )}
                                         </div>
@@ -574,7 +574,7 @@ export default function SubscriptionPlansView() {
                         title1={t('plans.faqTitle1', 'Frequently Asked')}
                         title2={t('plans.faqTitle2', 'Questions')}
                         breakLine={false}
-                        description={t('plans.faqSubtitle', 'Everything you need to know about ChronosX subscription tiers and AI compute allocation.')}
+                        description={t('plans.faqSubtitle', 'Everything you need to know about Lunar Wolf subscription tiers and AI compute allocation.')}
                         align="center"
                     />
 
@@ -630,7 +630,7 @@ export default function SubscriptionPlansView() {
                     <div className="container" style={{ paddingBottom: 60 }}>
                         <div className={styles.disclaimerBox}>
                             <p>
-                                {t('plans.disclaimer', 'ChronosX provides software, technical tools, and market intelligence algorithms for educational and research purposes only. Subscription fees cover cloud server infrastructure and AI compute processing. Past performance in backtests or simulations is not indicative of future market results.')}
+                                {t('plans.disclaimer', 'Lunar Wolf provides software, technical tools, and market intelligence algorithms for educational and research purposes only. Subscription fees cover cloud server infrastructure and AI compute processing. Past performance in backtests or simulations is not indicative of future market results.')}
                             </p>
                         </div>
                     </div>

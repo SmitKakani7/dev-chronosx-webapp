@@ -78,7 +78,7 @@ export default function TradeExecutionLevelsCard({
                         {/* Background Zone Fill for Profit Area */}
                         <polygon
                             points={`100,${yTp} 380,${yTp} 380,${yEntry} 100,${yEntry}`}
-                            fill="rgba(24, 201, 139, 0.06)"
+                            fill="rgba(0, 183, 255, 0.06)"
                         />
                         {/* Background Zone Fill for Risk Area */}
                         <polygon
@@ -87,9 +87,9 @@ export default function TradeExecutionLevelsCard({
                         />
 
                         {/* Take Profit Target Line */}
-                        <line x1="100" y1={yTp} x2="380" y2={yTp} stroke="#18C98B" strokeWidth="2.5" strokeDasharray="5 3" />
-                        <circle cx="100" cy={yTp} r="4" fill="#18C98B" />
-                        <text x="390" y={yTp + 4} fill="#18C98B" fontSize="12" fontWeight="700">
+                        <line x1="100" y1={yTp} x2="380" y2={yTp} stroke="#00B7FF" strokeWidth="2.5" strokeDasharray="5 3" />
+                        <circle cx="100" cy={yTp} r="4" fill="#00B7FF" />
+                        <text x="390" y={yTp + 4} fill="#00B7FF" fontSize="12" fontWeight="700">
                             {t('riskManagement.tradeExecutionLevelsCard.tpLabel', 'TP: {{price}} (+${{profit}})', { price: formatPrice(tpPrice), profit: potentialProfit })}
                         </text>
 

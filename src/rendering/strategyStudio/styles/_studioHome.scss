@@ -2,7 +2,7 @@
 @use "../../../scss/breakpoints/breakpoints.scss" as *;
 
 /* ══════════════════════════════════════════════════════════════
-   STUDIO HOME & EXPLORE CHAT THEME (CHRONOSX MODERN DARK / LIGHT)
+   STUDIO HOME & EXPLORE CHAT THEME (LUNAR WOLF MODERN DARK / LIGHT)
    ══════════════════════════════════════════════════════════════ */
 
 .studioHomeWrapper {
@@ -422,7 +422,7 @@
         &:hover:not(:disabled) {
             background: var(--palette-emerald-50);
             color: var(--palette-emerald-800);
-            border-color: #a7f3d0;
+            border-color: #81d9ff;
         }
 
         &.activeChip {

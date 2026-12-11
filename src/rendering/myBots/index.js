@@ -8,6 +8,7 @@ import { MyBotsIcon } from '@/icons/sidebarIcons';
 import { useLanguage } from '@/context/LanguageContext';
 import { toast } from '@/components/toast';
 import { getStoredUserId } from '@/lib/authSession';
+import { resolveBacktestApiBase } from '@/lib/backtestApiBase';
 import { tr } from '@/lib/i18n';
 
 import DeleteBotModal from './components/DeleteBotModal';
@@ -21,12 +22,6 @@ import MyBotsEmptyState from './components/MyBotsEmptyState';
 import { fetchVisibleTabNames, getVisibleTabNamesSync, checkPermissionInSet } from '@/lib/useTabPermission';
 import { mapStrategyToBot } from './utils/botHelpers';
 import { resolveCanonicalEntryConditions, sanitizeAndSyncUserStrategy } from '@/lib/botBuilderApi';
-
-const resolveBacktestApiBase = () => {
-    const raw = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_BACKTEST_API_URL || '').replace(/\/+$/, '');
-    if (!raw) return '/backtest/v1';
-    return raw.endsWith('/backtest/v1') ? raw : `${raw}/backtest/v1`;
-};
 
 let inFlightBotsFetch = null;
 
@@ -309,7 +304,7 @@ export default function MyBots() {
         <div className={styles.container}>
             {/* Common Section Header */}
             <CommonSectionHeader
-                badge={t('myBots.headerBadge', 'CHRONOSX AI TRADING BOT SUITE')}
+                badge={t('myBots.headerBadge', 'LUNAR WOLF AI TRADING BOT SUITE')}
                 icon={<MyBotsIcon width={28} height={28} />}
                 title={t('nav.myBots', 'My Trading Bots')}
                 subtitle={t('myBots.headerSubtitle', 'Manage, monitor, and deploy your algorithmic trading bots with real-time performance analytics.')}
@@ -475,11 +470,11 @@ function BacktestCreditNote() {
                 padding: '8px 14px',
                 margin: '0 0 16px',
                 borderRadius: '10px',
-                background: 'rgba(24, 201, 139, 0.08)',
-                border: '1px solid rgba(24, 201, 139, 0.28)',
+                background: 'rgba(0, 183, 255, 0.08)',
+                border: '1px solid rgba(0, 183, 255, 0.28)',
                 fontSize: '12.5px',
                 fontWeight: 500,
-                color: '#18C98B',
+                color: '#00B7FF',
             }}
         >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

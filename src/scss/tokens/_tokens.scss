@@ -1,16 +1,16 @@
 // ==========================================
-// ChronosX Design Tokens
+// Lunar Wolf Design Tokens (SCSS Bridge)
 // ==========================================
 
-// --- Brand & Primary Colors ---
+// --- Brand & Primary Colors (Ice Cyan / Sky Ocean) ---
 $color-brand-primary: var(--brand-primary);
 $color-brand-hover: var(--palette-emerald-500);
 $color-brand-active: var(--palette-emerald-600);
 $color-brand-dark: var(--palette-emerald-900);
 $color-brand-light: var(--palette-emerald-light);
 $color-brand-subtle: rgba(var(--palette-emerald-rgb), 0.12);
-$color-brand-border: rgba(var(--palette-emerald-rgb), 0.28);
-$color-brand-glow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.25);
+$color-brand-border: rgba(51, 172, 224, 0.28);
+$color-brand-glow: 0 0 20px rgba(var(--palette-cyan-glow-rgb), 0.3);
 
 // --- Semantic Accent Colors ---
 $color-accent-blue: var(--palette-blue-500);
@@ -18,20 +18,20 @@ $color-accent-purple: var(--palette-purple-500);
 $color-accent-amber: var(--palette-amber-500);
 $color-accent-danger: var(--palette-red-500);
 $color-accent-danger-dark: var(--palette-red-800);
-$color-accent-success: var(--palette-emerald-500);
+$color-accent-success: var(--palette-semantic-green);
 
-// --- Dark Theme Surfaces & Backgrounds ---
-$bg-dark-base: #070B12;
-$bg-dark-surface: #0E1626;
-$bg-dark-card: #131C2E;
-$bg-dark-card-hover: #19253B;
-$bg-dark-glass: rgba(14, 22, 38, 0.7);
-$border-dark-subtle: rgba(var(--palette-white-rgb), 0.08);
-$border-dark-medium: rgba(var(--palette-white-rgb), 0.14);
+// --- Dark Theme Surfaces & Backgrounds (Lunar Wolf Obsidian + Navy) ---
+$bg-dark-base: var(--palette-page-dark);
+$bg-dark-surface: var(--palette-surface);
+$bg-dark-card: #0f1926;
+$bg-dark-card-hover: #14263b;
+$bg-dark-glass: rgba(15, 23, 29, 0.72);
+$border-dark-subtle: rgba(var(--palette-white-rgb), 0.09);
+$border-dark-medium: rgba(var(--palette-white-rgb), 0.20);
 
 // --- Dark Theme Text ---
-$text-dark-primary: var(--palette-slate-50);
-$text-dark-secondary: var(--palette-slate-300);
+$text-dark-primary: var(--palette-white);
+$text-dark-secondary: #d1d5dc;
 $text-dark-muted: var(--palette-slate-400);
 $text-dark-disabled: var(--palette-slate-500);
 
@@ -40,7 +40,7 @@ $bg-light-base: var(--palette-slate-50);
 $bg-light-surface: var(--palette-white);
 $bg-light-card: var(--palette-white);
 $bg-light-card-hover: var(--palette-slate-100);
-$bg-light-glass: rgba(var(--palette-white-rgb), 0.85);
+$bg-light-glass: rgba(var(--palette-white-rgb), 0.88);
 $border-light-subtle: var(--palette-slate-200);
 $border-light-medium: var(--palette-slate-300);
 

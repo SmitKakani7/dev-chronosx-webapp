@@ -41,7 +41,7 @@ export default function DashboardFeaturedBrokers() {
             <div className={styles.featuredBrokersHeader}>
                 <div className={styles.featuredBrokersHeaderLeft}>
                     <div className={styles.featuredBrokersIcon}>
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M3 21h18M3 10h18M12 3l9 4.5H3L12 3z" />
                             <path d="M6 10v7M10 10v7M14 10v7M18 10v7" />
                         </svg>

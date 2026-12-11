@@ -1,5 +1,5 @@
 /* ============================================================
-   CHRONOSX GLOBAL UTILITIES & FORM NORMALIZE
+   LUNAR WOLF GLOBAL UTILITIES & FORM NORMALIZE
    ============================================================ */
 
 /* Light Mode Base Form Controls */
@@ -166,7 +166,7 @@ html[data-theme="light"] .apexcharts-toolbar > div:not(.apexcharts-menu).apexcha
   min-width: 140px;
   height: auto;
   max-height: none;
-  background: #0D1424;
+  background: var(--color-surface-elevated);
   border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
   border-radius: 8px;
   padding: 6px 0;
@@ -250,7 +250,7 @@ html[data-theme="light"] .apexcharts-menu-item:hover,
 }
 
 /* ============================================================
-   CHRONOSX SIGNATURE GRADIENT TEXT UTILITIES
+   LUNAR WOLF SIGNATURE GRADIENT TEXT UTILITIES
    Emerald-to-cyan gradient matching White Label Hero
    ============================================================ */
 .header-gradient-text,

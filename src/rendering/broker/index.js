@@ -9,7 +9,7 @@ import { BrokerCardSkeleton } from '@/components/brokerSkeleton';
 import { useLanguage } from '@/context/LanguageContext';
 
 const SearchIcon = () => (
-    <svg className={styles.searchIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg className={styles.searchIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="11" cy="11" r="8" />
         <line x1="21" y1="21" x2="16.65" y2="16.65" />
     </svg>
@@ -83,7 +83,7 @@ export default function BrokerPage({ isPublic = false }) {
                         </h1>
 
                         <p className={styles.heroSubtitle}>
-                            {t('broker.subtitle', 'Connect your account, view verified broker partners, and earn automated CX Credits on every traded lot.')}
+                            {t('broker.subtitle', 'Connect your account, view verified broker partners, and earn automated LW Credits on every traded lot.')}
                         </p>
 
                         {/* 4 Micro Metrics Grid */}
@@ -120,7 +120,7 @@ export default function BrokerPage({ isPublic = false }) {
                                 </div>
                                 <div className={styles.metricTexts}>
                                     <span className={styles.metricVal}>{t('broker.volumeRebates', 'Volume Rebates')}</span>
-                                    <span className={styles.metricLbl}>{t('broker.autoCredits', 'Auto CX Credits / Lot')}</span>
+                                    <span className={styles.metricLbl}>{t('broker.autoCredits', 'Auto LW Credits / Lot')}</span>
                                 </div>
                             </div>
 
@@ -200,7 +200,7 @@ export default function BrokerPage({ isPublic = false }) {
             ) : (
                 <div className={styles.emptyState}>
                     <div className={styles.emptyIconBox}>
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="1.5">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="1.5">
                             <circle cx="11" cy="11" r="8" />
                             <line x1="21" y1="21" x2="16.65" y2="16.65" />
                         </svg>

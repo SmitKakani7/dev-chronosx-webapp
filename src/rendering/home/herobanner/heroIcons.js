@@ -47,31 +47,31 @@ export const ChatBubbleIcon = ({ className, width = 18, height = 18 }) => (
 
 export const AiChipIcon = ({ className, width = 36, height = 36 }) => (
   <svg className={className} width={width} height={height} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect x="10" y="10" width="28" height="28" rx="6" stroke="#18C98B" strokeWidth="2" fill="rgba(24, 201, 139, 0.08)" />
-    <path d="M16 4V10M24 4V10M32 4V10" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" />
-    <path d="M16 38V44M24 38V44M32 38V44" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" />
-    <path d="M4 16H10M4 24H10M4 32H10" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" />
-    <path d="M38 16H44M38 24H44M38 32H44" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" />
+    <rect x="10" y="10" width="28" height="28" rx="6" stroke="#00B7FF" strokeWidth="2" fill="rgba(0, 183, 255, 0.08)" />
+    <path d="M16 4V10M24 4V10M32 4V10" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" />
+    <path d="M16 38V44M24 38V44M32 38V44" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" />
+    <path d="M4 16H10M4 24H10M4 32H10" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" />
+    <path d="M38 16H44M38 24H44M38 32H44" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" />
     <text x="24" y="28.5" fill="#FFFFFF" fontSize="11" fontWeight="800" textAnchor="middle" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.5">AI</text>
   </svg>
 );
 
 export const TrendChartIcon = ({ className, width = 36, height = 36 }) => (
   <svg className={className} width={width} height={height} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect x="16" y="22" width="4" height="12" rx="1" fill="#18C98B" />
-    <rect x="23" y="17" width="4" height="17" rx="1" fill="#18C98B" />
-    <rect x="30" y="11" width="4" height="23" rx="1" fill="#18C98B" />
-    <path d="M12 28L20 18L27 22L37 10" stroke="#53E6B4" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M31 10H37V16" stroke="#53E6B4" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    <rect x="16" y="22" width="4" height="12" rx="1" fill="#00B7FF" />
+    <rect x="23" y="17" width="4" height="17" rx="1" fill="#00B7FF" />
+    <rect x="30" y="11" width="4" height="23" rx="1" fill="#00B7FF" />
+    <path d="M12 28L20 18L27 22L37 10" stroke="#81D9FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M31 10H37V16" stroke="#81D9FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
     <path d="M8 38C12 36 15 36 21 38L27 40C31 41 35 39 37 36C38 34.5 37 32 34 32H28" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
 export const RiskAlertIcon = ({ className, width = 36, height = 36 }) => (
   <svg className={className} width={width} height={height} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="24" cy="24" r="14" stroke="#18C98B" strokeWidth="2" strokeDasharray="3 3" />
-    <path d="M24 6V9M24 39V42M6 24H9M39 24H42M11.3 11.3L13.4 13.4M34.6 34.6L36.7 36.7M11.3 36.7L13.4 34.6M34.6 13.4L36.7 11.3" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" />
-    <path d="M24 16L32 30H16L24 16Z" fill="rgba(24, 201, 139, 0.15)" stroke="#FFFFFF" strokeWidth="2" strokeLinejoin="round" />
+    <circle cx="24" cy="24" r="14" stroke="#00B7FF" strokeWidth="2" strokeDasharray="3 3" />
+    <path d="M24 6V9M24 39V42M6 24H9M39 24H42M11.3 11.3L13.4 13.4M34.6 34.6L36.7 36.7M11.3 36.7L13.4 34.6M34.6 13.4L36.7 11.3" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" />
+    <path d="M24 16L32 30H16L24 16Z" fill="rgba(0, 183, 255, 0.15)" stroke="#FFFFFF" strokeWidth="2" strokeLinejoin="round" />
     <line x1="24" y1="20" x2="24" y2="24.5" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
     <circle cx="24" cy="27.5" r="1" fill="#FFFFFF" />
   </svg>

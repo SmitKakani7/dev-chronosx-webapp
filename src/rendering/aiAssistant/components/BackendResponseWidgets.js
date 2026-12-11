@@ -442,13 +442,13 @@ export const MacroNewsFeedCard = React.memo(function MacroNewsFeedCard({
                     padding: '10px 12px',
                     marginBottom: '12px',
                     borderRadius: '8px',
-                    background: 'rgba(24, 201, 139, 0.08)',
-                    border: '1px solid rgba(24, 201, 139, 0.2)',
+                    background: 'rgba(0, 183, 255, 0.08)',
+                    border: '1px solid rgba(0, 183, 255, 0.2)',
                     fontSize: '12px',
                     lineHeight: '1.5',
                     color: '#E0E6ED'
                 }}>
-                    <div style={{ fontWeight: '700', color: '#18C98B', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ fontWeight: '700', color: '#00B7FF', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <span> {t('aiAssistant.backendResponseWidgets.macroCatalystSynthesis', 'Macro Catalyst Synthesis')}</span>
                     </div>
                     <div>{macroAnswer}</div>

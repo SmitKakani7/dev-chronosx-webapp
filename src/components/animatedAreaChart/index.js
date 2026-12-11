@@ -102,9 +102,9 @@ export default function AnimatedAreaChart({
   const shimmerGradientStops = shouldDisableAnimations ? (
     <>
       <stop offset="0%" stopColor="#ffffff" stopOpacity="0.15" />
-      <stop offset="30%" stopColor="#18c98b" stopOpacity="0.9" />
+      <stop offset="30%" stopColor="#00B7FF" stopOpacity="0.9" />
       <stop offset="50%" stopColor="#ffffff" stopOpacity="0.9" />
-      <stop offset="70%" stopColor="#18c98b" stopOpacity="0.9" />
+      <stop offset="70%" stopColor="#00B7FF" stopOpacity="0.9" />
       <stop offset="100%" stopColor="#ffffff" stopOpacity="0.15" />
     </>
   ) : (
@@ -117,7 +117,7 @@ export default function AnimatedAreaChart({
           repeatCount="indefinite"
         />
       </stop>
-      <stop offset="30%" stopColor="#18c98b" stopOpacity="0.9">
+      <stop offset="30%" stopColor="#00B7FF" stopOpacity="0.9">
         <animate
           attributeName="offset"
           values="-0.7; 1.3"
@@ -133,7 +133,7 @@ export default function AnimatedAreaChart({
           repeatCount="indefinite"
         />
       </stop>
-      <stop offset="70%" stopColor="#18c98b" stopOpacity="0.9">
+      <stop offset="70%" stopColor="#00B7FF" stopOpacity="0.9">
         <animate
           attributeName="offset"
           values="-0.3; 1.7"
@@ -193,29 +193,29 @@ export default function AnimatedAreaChart({
           <defs>
             {/* Area Fill Mint Gradient */}
             <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#18c98b" stopOpacity="0.25" />
-              <stop offset="50%" stopColor="#18c98b" stopOpacity="0.06" />
-              <stop offset="100%" stopColor="#18c98b" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.25" />
+              <stop offset="50%" stopColor="#00B7FF" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#00B7FF" stopOpacity="0.0" />
             </linearGradient>
 
             {/* Dynamic Fading Line Gradient (Fades softly in valleys, bright at peaks) */}
             <linearGradient id="fadeLineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#18c98b" stopOpacity="0.3" />
-              <stop offset="3%" stopColor="#18c98b" stopOpacity="0.95" />
-              <stop offset="6%" stopColor="#18c98b" stopOpacity="0.2" />
-              <stop offset="11%" stopColor="#18c98b" stopOpacity="0.8" />
-              <stop offset="18%" stopColor="#18c98b" stopOpacity="0.35" />
-              <stop offset="24%" stopColor="#18c98b" stopOpacity="1" />
-              <stop offset="36%" stopColor="#18c98b" stopOpacity="0.12" />
-              <stop offset="43%" stopColor="#18c98b" stopOpacity="0.65" />
-              <stop offset="52%" stopColor="#18c98b" stopOpacity="0.2" />
-              <stop offset="60%" stopColor="#18c98b" stopOpacity="1" />
-              <stop offset="68%" stopColor="#18c98b" stopOpacity="0.08" />
-              <stop offset="78%" stopColor="#18c98b" stopOpacity="0.75" />
-              <stop offset="85%" stopColor="#18c98b" stopOpacity="0.15" />
-              <stop offset="89%" stopColor="#18c98b" stopOpacity="1" />
-              <stop offset="95%" stopColor="#18c98b" stopOpacity="0.2" />
-              <stop offset="100%" stopColor="#18c98b" stopOpacity="0.05" />
+              <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.3" />
+              <stop offset="3%" stopColor="#00B7FF" stopOpacity="0.95" />
+              <stop offset="6%" stopColor="#00B7FF" stopOpacity="0.2" />
+              <stop offset="11%" stopColor="#00B7FF" stopOpacity="0.8" />
+              <stop offset="18%" stopColor="#00B7FF" stopOpacity="0.35" />
+              <stop offset="24%" stopColor="#00B7FF" stopOpacity="1" />
+              <stop offset="36%" stopColor="#00B7FF" stopOpacity="0.12" />
+              <stop offset="43%" stopColor="#00B7FF" stopOpacity="0.65" />
+              <stop offset="52%" stopColor="#00B7FF" stopOpacity="0.2" />
+              <stop offset="60%" stopColor="#00B7FF" stopOpacity="1" />
+              <stop offset="68%" stopColor="#00B7FF" stopOpacity="0.08" />
+              <stop offset="78%" stopColor="#00B7FF" stopOpacity="0.75" />
+              <stop offset="85%" stopColor="#00B7FF" stopOpacity="0.15" />
+              <stop offset="89%" stopColor="#00B7FF" stopOpacity="1" />
+              <stop offset="95%" stopColor="#00B7FF" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#00B7FF" stopOpacity="0.05" />
             </linearGradient>
 
             {/* Continuous Shimmer Gradient along stroke path */}

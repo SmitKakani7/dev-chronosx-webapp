@@ -51,7 +51,7 @@
                     font-size: 16px;
                     font-weight: 700;
                     margin: 0;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
 
                     @include respond-to('sm') {
                         font-size: 15px;
@@ -74,7 +74,7 @@
         .overviewTabsRow {
             display: flex;
             align-items: center;
-            background: #0D0E13;
+            background: #0a111a;
             border: 1px solid $borderSubtle;
             border-radius: 8px;
             padding: 3px;
@@ -123,9 +123,9 @@
     .marketOverviewCard {
         background: 
             radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 75%),
-            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
             radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 75%),
-            #121514;
+            #0a111a;
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
         border-radius: 12px;
         padding: 8px 12px 10px 12px;
@@ -256,7 +256,7 @@
                 flex: 0.95;
                 min-width: 0;
                 text-align: right;
-                font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                font-family: var(--font-inter-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                 font-variant-numeric: tabular-nums;
                 font-feature-settings: "tnum";
                 font-size: 13px;
@@ -455,7 +455,7 @@
                 }
 
                 .changePill {
-                    font-family: "Euclid-SemiBold", "Euclid Circular A", var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", var(--font-inter-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                     font-variant-numeric: tabular-nums;
                     font-feature-settings: "tnum";
                     font-size: 10.5px;
@@ -505,7 +505,7 @@
                 }
 
                 &:hover {
-                    color: #2DE0A1;
+                    color: #00d3f2;
                     text-decoration: underline;
 
                     svg {
@@ -534,7 +534,7 @@
                     color: var(--text-on-light);
                     font-size: 16px;
                     font-weight: 700;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                 }
             }
         }
@@ -554,7 +554,7 @@
                 &.overviewTabActive {
                     color: var(--palette-emerald-600);
                     background: var(--palette-emerald-50);
-                    border: 1px solid #A7F3D0;
+                    border: 1px solid #81d9ff;
                 }
             }
         }
@@ -563,9 +563,9 @@
     .marketOverviewCard {
         background: 
             radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
             radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            #f3f3f3;
+            #edf4fa;
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
         box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
 

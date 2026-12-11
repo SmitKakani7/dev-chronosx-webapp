@@ -2,21 +2,21 @@ import PublicAffiliateView from '@/rendering/publicAffiliate';
 
 export const metadata = {
   title: 'Affiliate Program — Earn Recurring Commissions',
-  description: 'Join the ChronosX Affiliate Program and earn up to 20% recurring commissions by sharing AI-powered trading tools with your audience.',
+  description: 'Join the Lunar Wolf Affiliate Program and earn up to 20% recurring commissions by sharing AI-powered trading tools with your audience.',
   alternates: {
-    canonical: 'https://chronosx.com/affiliate-program',
+    canonical: 'https://lunarwolf.ai/affiliate-program',
   },
   openGraph: {
-    title: 'Affiliate Program — Earn Recurring Commissions | ChronosX',
-    description: 'Join the ChronosX Affiliate Program and earn up to 20% recurring commissions by sharing AI-powered trading tools with your audience.',
-    url: 'https://chronosx.com/affiliate-program',
-    siteName: 'ChronosX',
+    title: 'Affiliate Program — Earn Recurring Commissions | Lunar Wolf',
+    description: 'Join the Lunar Wolf Affiliate Program and earn up to 20% recurring commissions by sharing AI-powered trading tools with your audience.',
+    url: 'https://lunarwolf.ai/affiliate-program',
+    siteName: 'Lunar Wolf',
     images: [
       {
         url: '/assets/logo/logo.png',
         width: 1200,
         height: 630,
-        alt: 'ChronosX Affiliate Program',
+        alt: 'Lunar Wolf Affiliate Program',
       },
     ],
     locale: 'en_US',
@@ -24,8 +24,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Affiliate Program — Earn Recurring Commissions | ChronosX',
-    description: 'Join the ChronosX Affiliate Program and earn up to 20% recurring commissions by sharing AI-powered trading tools with your audience.',
+    title: 'Affiliate Program — Earn Recurring Commissions | Lunar Wolf',
+    description: 'Join the Lunar Wolf Affiliate Program and earn up to 20% recurring commissions by sharing AI-powered trading tools with your audience.',
     images: ['/assets/logo/logo.png'],
   },
 };
@@ -33,13 +33,13 @@ export const metadata = {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FinancialProduct',
-  'name': 'ChronosX Affiliate Program',
-  'url': 'https://chronosx.com/affiliate-program',
+  'name': 'Lunar Wolf Affiliate Program',
+  'url': 'https://lunarwolf.ai/affiliate-program',
   'description': 'Earn up to 20% recurring commissions by sharing AI-powered trading tools with your audience.',
   'provider': {
     '@type': 'Organization',
-    'name': 'ChronosX',
-    'url': 'https://chronosx.com'
+    'name': 'Lunar Wolf',
+    'url': 'https://lunarwolf.ai'
   }
 };
 

@@ -19,7 +19,7 @@
     max-width: 680px;
     min-height: 480px;
     max-height: 85vh;
-    background: #0D1210;
+    background: #0a111a;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
     border-radius: 18px;
     box-shadow: 0 24px 64px rgba(var(--palette-black-rgb), 0.8), 0 0 32px rgba(var(--palette-emerald-rgb), 0.12);
@@ -65,7 +65,7 @@
         font-weight: 700;
         color: var(--text-on-dark);
         margin: 0;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
 
         [data-theme='light'] &,
         :global(html.light) & {
@@ -175,7 +175,7 @@
         }
 
         &.activeStatusTab {
-            color: #00F2FE;
+            color: #00d3f2;
             font-weight: 700;
 
             &::after {
@@ -185,9 +185,9 @@
                 left: 0;
                 right: 0;
                 height: 2.5px;
-                background: linear-gradient(90deg, #00F2FE 0%, var(--brand-primary) 100%);
+                background: linear-gradient(90deg, #00d3f2 0%, var(--brand-primary) 100%);
                 border-radius: 99px;
-                box-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
+                box-shadow: 0 0 8px rgba(0, 211, 242, 0.5);
             }
         }
     }
@@ -271,9 +271,9 @@
         }
 
         &.activeCategory {
-            background: rgba(0, 242, 254, 0.08);
-            border-color: rgba(0, 242, 254, 0.4);
-            color: #00F2FE;
+            background: rgba(0, 211, 242, 0.08);
+            border-color: rgba(0, 211, 242, 0.4);
+            color: #00d3f2;
             font-weight: 600;
 
             [data-theme='light'] &,

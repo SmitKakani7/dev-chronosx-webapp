@@ -31,13 +31,13 @@ export default function DashboardHeroSection({
                     </p>
                 </div>
 
-                {/* Dynamic Daily CX Credit Consumption Graph */}
+                {/* Dynamic Daily LW Credit Consumption Graph */}
                 <div className={styles.heroChartSection}>
                     <div className={styles.chartHeaderRow}>
                         <div className={styles.chartTitleGroup}>
                             <span className={styles.chartPulseDot} />
                             <div className={styles.titleTextCol}>
-                                <span className={styles.chartTitle}>{t('dashboard.creditChartTitle', 'Daily CX Credit Consumption')}</span>
+                                <span className={styles.chartTitle}>{t('dashboard.creditChartTitle', 'Daily LW Credit Consumption')}</span>
                                 <span className={styles.chartSubtitle}>{t('dashboard.creditChartSubtitle', 'Track credit usage per day across AI Chart Scanner & AI Market Assistant')}</span>
                             </div>
                         </div>
@@ -81,14 +81,14 @@ export default function DashboardHeroSection({
                             <svg viewBox="0 0 1000 170" preserveAspectRatio="none" className={styles.splineSvg}>
                                 <defs>
                                     <linearGradient id="creditAreaGlow" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stopColor="#18C98B" stopOpacity="0.32" />
-                                        <stop offset="60%" stopColor="#18C98B" stopOpacity="0.05" />
-                                        <stop offset="100%" stopColor="#18C98B" stopOpacity="0" />
+                                        <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.32" />
+                                        <stop offset="60%" stopColor="#00B7FF" stopOpacity="0.05" />
+                                        <stop offset="100%" stopColor="#00B7FF" stopOpacity="0" />
                                     </linearGradient>
                                     <linearGradient id="creditLineStroke" x1="0" y1="0" x2="1" y2="0">
-                                        <stop offset="0%" stopColor="#00F2FE" />
-                                        <stop offset="50%" stopColor="#18C98B" />
-                                        <stop offset="100%" stopColor="#6EE7B7" />
+                                        <stop offset="0%" stopColor="#00D3F2" />
+                                        <stop offset="50%" stopColor="#00B7FF" />
+                                        <stop offset="100%" stopColor="#81D9FF" />
                                     </linearGradient>
                                 </defs>
 

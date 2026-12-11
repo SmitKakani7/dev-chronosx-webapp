@@ -48,7 +48,7 @@
         font-weight: 700;
         color: var(--text-on-dark);
         margin: 0;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         line-height: 1.2;
 
         @include respond-to('sm') {

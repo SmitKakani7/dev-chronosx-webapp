@@ -88,7 +88,7 @@ export default function ChatProgressSteps({ type = 'thinking', isActive = true, 
     return (
         <div className={styles.chatProgressStepsCard}>
             <div className={styles.progressStepsHeader}>
-                <LightningIcon size={14} color="#18C98B" />
+                <LightningIcon size={14} color="#00B7FF" />
                 <span>{config.title}</span>
             </div>
             <div className={styles.progressStepsList}>
@@ -109,7 +109,7 @@ export default function ChatProgressSteps({ type = 'thinking', isActive = true, 
                         >
                             <div className={styles.progressStepIcon}>
                                 {isDone ? (
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                                         <polyline points="20 6 9 17 4 12" />
                                     </svg>
                                 ) : isCurrent ? (

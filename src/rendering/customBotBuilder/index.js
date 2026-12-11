@@ -418,7 +418,7 @@ export default function CustomBotBuilderView() {
         <div className={styles.builderContainer}>
             {/* Common Section Header */}
             <CommonSectionHeader
-                badge={t('botBuilder.badge', 'CHRONOSX QUANT SUITE')}
+                badge={t('botBuilder.badge', 'LUNAR WOLF QUANT SUITE')}
                 icon={<CustomBotIcon width={26} height={26} />}
                 title={t('nav.customBotBuilder', 'Custom Bot Builder')}
                 subtitle={t('botBuilder.subtitle', 'Build custom algorithmic trading bots step-by-step with technical entry signals, exit targets, and risk parameters.')}

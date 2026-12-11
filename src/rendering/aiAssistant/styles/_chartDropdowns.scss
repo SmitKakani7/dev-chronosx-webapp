@@ -71,7 +71,7 @@
         font-size: 13px;
         font-weight: 600;
         user-select: none;
-        font-family: var(--font-plus-jakarta), var(--font-roboto), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family: var(--font-inter-sans), var(--font-roboto), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-variant-numeric: tabular-nums;
         border-radius: 0;
         transition: none;
@@ -130,7 +130,7 @@
         .badgePrice {
             font-size: 14px;
             font-weight: 700;
-            font-family: var(--font-plus-jakarta), var(--font-roboto), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: var(--font-inter-sans), var(--font-roboto), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             font-variant-numeric: tabular-nums;
             letter-spacing: 0.2px;
         }
@@ -150,7 +150,7 @@
             font-size: 13px;
             font-weight: 600;
             opacity: 0.95;
-            font-family: var(--font-plus-jakarta), var(--font-roboto), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: var(--font-inter-sans), var(--font-roboto), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             font-variant-numeric: tabular-nums;
         }
 
@@ -159,7 +159,7 @@
             font-weight: 700;
             margin-right: 4px;
             color: var(--text-color, #d1d4dc);
-            font-family: var(--font-plus-jakarta), var(--font-roboto), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: var(--font-inter-sans), var(--font-roboto), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         @container chartpane (max-width: 650px) {

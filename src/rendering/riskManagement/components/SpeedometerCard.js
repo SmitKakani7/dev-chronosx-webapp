@@ -28,7 +28,7 @@ function BigSpeedometer({ score, maxScore = 100 }) {
         const pct = i / (TOTAL - 1); // 0 = left, 1 = right
         // Mirror: 0→0.5 goes green→sky, 0.5→1 goes sky→teal
         const t = pct <= 0.5 ? pct * 2 : (1 - pct) * 2;
-        // Interpolate: emerald #18C98B → sky #38bdf8
+        // Interpolate: emerald #00B7FF → sky #38bdf8
         const r = Math.round(0x18 + (0x38 - 0x18) * t);
         const g = Math.round(0xC9 + (0xbd - 0xC9) * t);
         const b = Math.round(0x8B + (0xf8 - 0x8B) * t);
@@ -62,7 +62,7 @@ function BigSpeedometer({ score, maxScore = 100 }) {
     }
 
     const scoreRatio = score / validMax;
-    const scoreColor = scoreRatio >= 0.75 ? '#18C98B' : scoreRatio >= 0.5 ? '#38bdf8' : '#f59e0b';
+    const scoreColor = scoreRatio >= 0.75 ? '#00B7FF' : scoreRatio >= 0.5 ? '#38bdf8' : '#f59e0b';
 
     return (
         <svg viewBox="0 0 220 116" className={styles.bigSpeedometerSvg}>

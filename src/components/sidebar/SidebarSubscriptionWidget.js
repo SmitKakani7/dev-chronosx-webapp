@@ -13,8 +13,8 @@ const CrownIcon = () => (
 );
 
 const ArrowRightIcon = () => (
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#064E3B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ stroke: '#064E3B', color: '#064E3B' }}>
-    <path d="M5 12h14M12 5l7 7-7 7" stroke="#064E3B" />
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F203B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ stroke: '#0F203B', color: '#0F203B' }}>
+    <path d="M5 12h14M12 5l7 7-7 7" stroke="#0F203B" />
   </svg>
 );
 

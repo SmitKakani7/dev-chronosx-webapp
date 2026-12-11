@@ -41,7 +41,7 @@ export default function LiveScannerDemoSection({
                             <span className={`${styles.dot} ${styles.dotRed}`} />
                             <span className={`${styles.dot} ${styles.dotYellow}`} />
                             <span className={`${styles.dot} ${styles.dotGreen}`} />
-                            <span className={styles.brandTitle}>{t('aiTrade.liveScannerDemo.brandTitle', 'CHRONOSX // VISION AI TRADE ENGINE')}</span>
+                            <span className={styles.brandTitle}>{t('aiTrade.liveScannerDemo.brandTitle', 'LUNAR WOLF // VISION AI TRADE ENGINE')}</span>
                         </div>
 
                         {/* Preset Tabs */}
@@ -116,8 +116,8 @@ export default function LiveScannerDemoSection({
                                         <text x="440" y="222" fill="#EF4444" fontSize="10" fontWeight="700">SL: {selectedPreset.stopLoss.split(' ')[0]}</text>
 
                                         {/* Pattern Bounding Box */}
-                                        <rect x="180" y="90" width="220" height="110" fill="rgba(24, 201, 139, 0.05)" stroke="rgba(24, 201, 139, 0.4)" strokeDasharray="3 3" rx="6" />
-                                        <text x="190" y="108" fill="#18C98B" fontSize="10" fontWeight="800">{t('aiTrade.liveScannerDemo.patternLabel', 'PATTERN: {{pattern}}', { pattern: selectedPreset.patternDetected.toUpperCase() })}</text>
+                                        <rect x="180" y="90" width="220" height="110" fill="rgba(0, 183, 255, 0.05)" stroke="rgba(0, 183, 255, 0.4)" strokeDasharray="3 3" rx="6" />
+                                        <text x="190" y="108" fill="#00B7FF" fontSize="10" fontWeight="800">{t('aiTrade.liveScannerDemo.patternLabel', 'PATTERN: {{pattern}}', { pattern: selectedPreset.patternDetected.toUpperCase() })}</text>
 
                                         {/* Candlesticks sequence */}
                                         <line x1="40" y1="160" x2="40" y2="220" stroke="#10B981" strokeWidth="2" />

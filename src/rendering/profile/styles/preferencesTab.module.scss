@@ -192,7 +192,7 @@
             &.checked {
                 border-color: var(--brand-primary);
                 background: var(--brand-primary);
-                color: #03130C;
+                color: #040709;
             }
         }
     }
@@ -405,7 +405,7 @@
 
         &:checked + .slider:before {
             transform: translateX(20px);
-            background-color: #03130C;
+            background-color: #040709;
         }
     }
 
@@ -447,9 +447,9 @@
     .prefSection {
         background: 
             radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
             radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-            #f3f3f3;
+            #edf4fa;
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
         box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
 

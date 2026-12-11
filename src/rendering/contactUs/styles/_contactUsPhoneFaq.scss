@@ -64,12 +64,12 @@
         cursor: pointer;
         width: 100%;
         height: 100%;
-        background: #0D1612;
+        background: #0a111a;
         color: var(--text-on-dark);
         z-index: 5;
 
         option {
-            background: #0D1612;
+            background: #0a111a;
             color: var(--text-on-dark);
             padding: 8px 12px;
         }
@@ -186,7 +186,7 @@
     padding: 14px 32px;
     font-size: 15px;
     font-weight: 700;
-    font-family: var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -272,7 +272,7 @@
     color: var(--text-on-dark);
     font-size: 26px;
     font-weight: 700;
-    font-family: var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     margin-bottom: 12px;
 
     :global(html.light) &,
@@ -362,7 +362,7 @@
 
 .ctaCard {
     position: relative;
-    background: radial-gradient(ellipse at 50% -20%, rgba(var(--palette-emerald-rgb), 0.25) 0%, #040806 70%);
+    background: radial-gradient(ellipse at 50% -20%, rgba(var(--palette-emerald-rgb), 0.25) 0%, #040709 70%);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
     border-radius: 24px;
     padding: 44px 40px;
@@ -400,7 +400,7 @@
     color: var(--text-on-dark);
     font-size: 28px;
     font-weight: 800;
-    font-family: var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     margin-bottom: 10px;
     letter-spacing: -0.5px;
 
@@ -428,13 +428,13 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: linear-gradient(135deg, #A7F3D0 0%, var(--brand-primary) 50%, var(--palette-emerald-500) 100%);
+    background: linear-gradient(135deg, #81d9ff 0%, var(--brand-primary) 50%, var(--palette-emerald-500) 100%);
     color: #040300;
     padding: 16px 32px;
     border-radius: 14px;
     font-size: 15px;
     font-weight: 800;
-    font-family: var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     text-decoration: none;
     box-shadow: 0 6px 25px rgba(var(--palette-emerald-rgb), 0.35);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);

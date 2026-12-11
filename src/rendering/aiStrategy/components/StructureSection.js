@@ -50,7 +50,7 @@ export default function StructureSection({
             {/* Header */}
             <div className={styles.domainHeaderRow}>
                 <div className={styles.domainTitleGroup}>
-                    <div className={styles.domainIconWrap} style={{ color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', borderColor: 'rgba(24, 201, 139, 0.25)' }}>
+                    <div className={styles.domainIconWrap} style={{ color: '#00B7FF', background: 'rgba(0, 183, 255, 0.1)', borderColor: 'rgba(0, 183, 255, 0.25)' }}>
                         <IndicatorIcon type="structure" />
                     </div>
                     <div>
@@ -61,9 +61,9 @@ export default function StructureSection({
                 <div
                     className={styles.domainSentimentBadge}
                     style={{
-                        color: '#18C98B',
-                        borderColor: 'rgba(24, 201, 139, 0.35)',
-                        background: 'rgba(24, 201, 139, 0.1)'
+                        color: '#00B7FF',
+                        borderColor: 'rgba(0, 183, 255, 0.35)',
+                        background: 'rgba(0, 183, 255, 0.1)'
                     }}
                 >
                     {t('aiStrategy.structureSection.neutralScore', 'NEUTRAL • {{score}}/{{max}}', { score: structureScore, max: maxScore })}
@@ -84,12 +84,12 @@ export default function StructureSection({
                                 className={styles.structProgressFill}
                                 style={{
                                     width: `${progressPct}%`,
-                                    background: 'linear-gradient(90deg, #10B981 0%, #18C98B 100%)'
+                                    background: 'linear-gradient(90deg, #10B981 0%, #00B7FF 100%)'
                                 }}
                             />
                         </div>
                         <div className={styles.structScoreCardBottom}>
-                            <span className={styles.structSentimentTag} style={{ color: '#18C98B' }}>{t('aiStrategy.neutralConfluence', 'NEUTRAL CONFLUENCE')}</span>
+                            <span className={styles.structSentimentTag} style={{ color: '#00B7FF' }}>{t('aiStrategy.neutralConfluence', 'NEUTRAL CONFLUENCE')}</span>
                             <span className={styles.structPctText}>{progressPct}%</span>
                         </div>
                     </div>
@@ -127,7 +127,7 @@ export default function StructureSection({
                     <ul className={styles.domainEvidenceList}>
                         {evidenceList.map((item, idx) => (
                             <li key={idx} className={styles.domainEvidenceItem}>
-                                <CircleCheckIcon color="#18C98B" />
+                                <CircleCheckIcon color="#00B7FF" />
                                 <span>{typeof item === 'string' ? item : item.text || item.description}</span>
                             </li>
                         ))}

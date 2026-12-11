@@ -1,5 +1,5 @@
 import { headers, cookies } from "next/headers";
-import { Anton, Plus_Jakarta_Sans, Roboto } from "next/font/google";
+import { Inter, Roboto } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { ToastProvider } from "@/components/toast";
@@ -10,53 +10,45 @@ import ClientOnlyWidgets from "@/components/ClientOnlyWidgets";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { normalizeLocale, SUPPORTED_LOCALES, RTL_LOCALES } from "@/locales";
 
-const antonSans = Anton({
+const interSans = Inter({
   fallback: ["Noto Sans Thai", "Noto Sans Khmer", "system-ui", "sans-serif"],
-  variable: "--font-anton",
+  variable: "--font-inter-sans",
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   display: 'swap',
-});
-
-const plusSans = Plus_Jakarta_Sans({
-  fallback: ["Noto Sans Thai", "Noto Sans Khmer", "system-ui", "sans-serif"],
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap"
 });
 
 const robotoSans = Roboto({
   fallback: ["Noto Sans Thai", "Noto Sans Khmer", "system-ui", "sans-serif"],
-  variable: "--font-roboto",
+  variable: "--font-roboto-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   display: 'swap',
 });
 
 export const viewport = {
-  themeColor: "#08140F",
+  themeColor: "#040709",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
 };
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://chronosx.com'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://lunarwolf.ai'),
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'ChronosX',
+    title: 'Lunar Wolf',
   },
   title: {
-    default: "ChronosX — Next-Gen AI Trading Platform & Intelligence Desk",
-    template: "%s | ChronosX"
+    default: "Lunar Wolf — Next-Gen AI Trading Platform & Intelligence Desk",
+    template: "%s | Lunar Wolf"
   },
   description: "Next-gen AI trading platform providing real-time AI trading signals, instant neural chart pattern recognition, and multi-market insights across Forex, Stocks, and Commodities.",
-  authors: [{ name: "ChronosX Financial Technologies FZ-LLC", url: "https://chronosx.com" }],
-  creator: "ChronosX Financial Technologies FZ-LLC",
-  publisher: "ChronosX Financial Technologies FZ-LLC",
+  authors: [{ name: "Lunar Wolf Financial Technologies FZ-LLC", url: "https://lunarwolf.ai" }],
+  creator: "Lunar Wolf Financial Technologies FZ-LLC",
+  publisher: "Lunar Wolf Financial Technologies FZ-LLC",
   category: "Finance & Trading Technology",
   robots: {
     index: true,
@@ -70,31 +62,31 @@ export const metadata = {
     },
   },
   alternates: {
-    canonical: 'https://chronosx.com',
+    canonical: 'https://lunarwolf.ai',
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://chronosx.com",
-    title: "ChronosX — Next-Gen AI Trading Platform & Intelligence Desk",
+    url: "https://lunarwolf.ai",
+    title: "Lunar Wolf — Next-Gen AI Trading Platform & Intelligence Desk",
     description: "Trade smarter with AI that never sleeps. Real-time AI trading signals, instant neural chart insights, and algorithmic market analysis.",
-    siteName: "ChronosX",
+    siteName: "Lunar Wolf",
     images: [
       {
         url: "/assets/logo/logo.png",
         width: 1200,
         height: 630,
-        alt: "ChronosX AI Trading Desk"
+        alt: "Lunar Wolf AI Trading Desk"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "ChronosX — Next-Gen AI Trading Platform & Intelligence Desk",
+    title: "Lunar Wolf — Next-Gen AI Trading Platform & Intelligence Desk",
     description: "Trade smarter with AI that never sleeps. Real-time AI trading signals, instant neural chart insights, and algorithmic market analysis.",
     images: ["/assets/logo/logo.png"],
-    creator: "@ChronosX_AI",
-    site: "@ChronosX_AI",
+    creator: "@Lunarwolf_ai",
+    site: "@Lunarwolf_ai",
   },
   icons: {
     icon: [
@@ -137,12 +129,12 @@ export default async function RootLayout({ children }) {
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://chronosx.com/#organization",
-        "name": "ChronosX Financial Technologies FZ-LLC",
-        "alternateName": "ChronosX AI Trading Platform",
-        "url": "https://chronosx.com",
-        "logo": "https://chronosx.com/assets/logo/logo.png",
-        "description": "ChronosX is a financial technology software provider delivering non-custodial AI market intelligence, neural chart pattern recognition, and quantitative trading signals.",
+        "@id": "https://lunarwolf.ai/#organization",
+        "name": "Lunar Wolf Financial Technologies FZ-LLC",
+        "alternateName": "Lunar Wolf AI Trading Platform",
+        "url": "https://lunarwolf.ai",
+        "logo": "https://lunarwolf.ai/assets/logo/logo.png",
+        "description": "Lunar Wolf is a financial technology software provider delivering non-custodial AI market intelligence, neural chart pattern recognition, and quantitative trading signals.",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Dubai Silicon Oasis, IFZA Business Park, Building A1",
@@ -151,30 +143,30 @@ export default async function RootLayout({ children }) {
         },
         "contactPoint": {
           "@type": "ContactPoint",
-          "email": "support@chronosx.com",
+          "email": "contact@lunarwolf.ai",
           "contactType": "customer support"
         },
         "sameAs": [
-          "https://x.com/ChronosX_Official",
-          "https://t.me/chronosxofficial",
-          "https://www.youtube.com/@Chronosx_Official",
-          "https://www.instagram.com/chronosx_official/",
-          "https://www.facebook.com/profile.php?id=61594721187286",
+          "https://x.com/Lunarwolf_ai",
+          "https://t.me/lunarwolfai",
+          "https://www.youtube.com/@Lunarwolf_ai",
+          "https://www.instagram.com/lunarwolf.ai/",
+          "https://www.facebook.com/lunarwolfai",
           "https://discord.gg/uPTwM59wY"
         ]
       },
       {
         "@type": "WebSite",
-        "@id": "https://chronosx.com/#website",
-        "url": "https://chronosx.com",
-        "name": "ChronosX",
-        "publisher": { "@id": "https://chronosx.com/#organization" }
+        "@id": "https://lunarwolf.ai/#website",
+        "url": "https://lunarwolf.ai",
+        "name": "Lunar Wolf",
+        "publisher": { "@id": "https://lunarwolf.ai/#organization" }
       }
     ]
   };
 
   return (
-    <html lang={lang} dir={dir} data-theme={initialTheme} className={`${initialTheme} ${antonSans.variable} ${robotoSans.variable} ${plusSans.variable}`} suppressHydrationWarning>
+    <html lang={lang} dir={dir} data-theme={initialTheme} className={`${initialTheme} ${interSans.variable} ${robotoSans.variable}`} suppressHydrationWarning>
       <head>
         {/* Thai & Khmer glyph coverage (unicode-range: only downloaded when those scripts render) */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />

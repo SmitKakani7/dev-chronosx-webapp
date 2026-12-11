@@ -56,6 +56,14 @@ export default function Footer() {
 
   return (
     <footer className={styles.footer}>
+      <div className={styles.footerWolfBackdrop} aria-hidden="true">
+        <div className={styles.footerWolfGlow} />
+        <img
+          src="/assets/images/wolf-footer-bg.webp"
+          alt=""
+          className={styles.footerWolfImg}
+        />
+      </div>
       <div className='container'>
         {/* Giant Interactive Brand Signature */}
         <div
@@ -66,14 +74,14 @@ export default function Footer() {
           onMouseLeave={handleMouseLeave}
         >
           <h2 className={`${styles.signatureTypography} ${styles.baseLayer}`} aria-hidden="true">
-            ChronosX
+            Lunar Wolf
           </h2>
 
           <h2
             ref={spotlightRef}
             className={`${styles.signatureTypography} ${styles.spotlightLayer}`}
           >
-            ChronosX
+            Lunar Wolf
           </h2>
         </div>
 
@@ -82,8 +90,8 @@ export default function Footer() {
           {/* Brand Info */}
           <div className={styles.brandCol}>
             <div className={styles.brandLogo}>
-              <Link href="/" aria-label={t('footer.index.frontPageAria', 'ChronosX FrontPage')}>
-                <img src={activeLogo} alt={t('footer.index.logoAlt', 'ChronosX Logo')} />
+              <Link href="/" aria-label={t('footer.index.frontPageAria', 'Lunar Wolf FrontPage')}>
+                <img src={activeLogo} alt={t('footer.index.logoAlt', 'Lunar Wolf Logo')} />
               </Link>
             </div>
             <p className={styles.brandDesc}>
@@ -149,13 +157,13 @@ export default function Footer() {
 
         <div className={styles.disclaimerSection}>
           <div className={styles.companyRegLine} dir="ltr">
-            <strong>ChronosX Financial Technologies FZ-LLC</strong> | {t('footer.index.companyAddress', 'Dubai Silicon Oasis, IFZA Business Park, Building A1, Dubai, United Arab Emirates (UAE).')} {t('footer.index.regNo', 'Reg No:')} FZ-LLC-2024-CX8901
+            <strong>Lunar Wolf Financial Technologies FZ-LLC</strong> | {t('footer.index.companyAddress', 'Dubai Silicon Oasis, IFZA Business Park, Building A1, Dubai, United Arab Emirates (UAE).')} {t('footer.index.regNo', 'Reg No:')} FZ-LLC-2024-LW8901
           </div>
-          <p>{t('footer.disclaimerP1', 'Trading and investing in leveraged financial markets—including Foreign Exchange (Forex), commodities, and global indices—involves substantial risk and can result in the loss of your invested capital. Leveraged trading magnifies both potential gains and potential losses. All automated chart evaluations, AI-generated technical scores, pattern detection models, market commentary, and analytical toolsets provided across ChronosX are engineered strictly for informational and educational research purposes. Nothing on this platform constitutes or should be interpreted as financial, investment, legal, or trading advice. You are solely responsible for evaluating your risk tolerance and financial condition, and we strongly recommend consulting a certified, independent financial advisor before executing any trades. Past performance does not guarantee or predict future results.')}</p>
+          <p>{t('footer.disclaimerP1', 'Trading and investing in leveraged financial markets—including Foreign Exchange (Forex), commodities, and global indices—involves substantial risk and can result in the loss of your invested capital. Leveraged trading magnifies both potential gains and potential losses. All automated chart evaluations, AI-generated technical scores, pattern detection models, market commentary, and analytical toolsets provided across Lunar Wolf are engineered strictly for informational and educational research purposes. Nothing on this platform constitutes or should be interpreted as financial, investment, legal, or trading advice. You are solely responsible for evaluating your risk tolerance and financial condition, and we strongly recommend consulting a certified, independent financial advisor before executing any trades. Past performance does not guarantee or predict future results.')}</p>
           <p>{t('footer.disclaimerP2', 'Hypothetical, backtested, and simulated algorithmic outputs have inherent limitations. Unlike real-world trading records, simulated outcomes do not represent live market transactions or actual account executions. Because simulated trades are not executed in live order books, results may not account for real-time market dynamics such as liquidity gaps, spread expansion, execution slippage, or sudden macroeconomic volatility. All historical backtests, neural pattern overlays, and quantitative metrics are modeled with historical datasets and should never be viewed as a promise or guarantee that any account will achieve comparable gains or avoid losses.')}</p>
           <p>{t('footer.disclaimerP3', 'Any user testimonials, case studies, or feedback presented on this platform depict individual experiences. Individual trading results vary widely based on risk parameters, personal discipline, market conditions, and experience. Past user experiences do not constitute a guarantee of future success or profitability.')}</p>
-          <p>{t('footer.disclaimerP4', 'ChronosX operates exclusively as an artificial intelligence technology and market research platform. ChronosX is not a registered broker-dealer, financial custodian, exchange, or investment advisor. We do not hold client deposits, manage user capital, or execute orders on financial exchanges. We do not access individual user brokerage accounts, and we make no claims or representations regarding the comparative profitability or performance of users utilizing our platform features.')}</p>
-          <p>{t('footer.disclaimerP5', 'All interactive candlestick charts, multi-timeframe pattern recognition overlays, and technical indicator engines accessible on the platform are powered by ChronosX’s proprietary visual analytics architecture. Market telemetry and price data across currencies, digital assets, and commodities are sourced from institutional data feeds for analytical screening. Data is delivered on an "as-is" basis for technical research and should be independently validated prior to making trading decisions.')}</p>
+          <p>{t('footer.disclaimerP4', 'Lunar Wolf operates exclusively as an artificial intelligence technology and market research platform. Lunar Wolf is not a registered broker-dealer, financial custodian, exchange, or investment advisor. We do not hold client deposits, manage user capital, or execute orders on financial exchanges. We do not access individual user brokerage accounts, and we make no claims or representations regarding the comparative profitability or performance of users utilizing our platform features.')}</p>
+          <p>{t('footer.disclaimerP5', 'All interactive candlestick charts, multi-timeframe pattern recognition overlays, and technical indicator engines accessible on the platform are powered by Lunar Wolf’s proprietary visual analytics architecture. Market telemetry and price data across currencies, digital assets, and commodities are sourced from institutional data feeds for analytical screening. Data is delivered on an "as-is" basis for technical research and should be independently validated prior to making trading decisions.')}</p>
 
           <p className={styles.fullDisclaimerLink}>
             {t('footer.disclaimerNotice', 'This statement serves as a summary notice and does not replace our complete legal framework. For exhaustive details on our operating terms and risk warnings, please review our full')}{' '}
@@ -168,7 +176,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className={styles.bottomSection}>
-          <p>{t('footer.copyright', '© 2026 ChronosX Financial Technologies FZ-LLC. All rights reserved.')}</p>
+          <p>{t('footer.copyright', '© 2026 Lunar Wolf Financial Technologies FZ-LLC. All rights reserved.')}</p>
 
           <div className={styles.allsociallinks}>
             {socialLinks

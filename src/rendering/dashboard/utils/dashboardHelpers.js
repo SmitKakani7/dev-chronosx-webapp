@@ -86,7 +86,7 @@ export async function exportDashboardPdf({ name, stats }) {
         const doc = new jsPDF();
 
         // Dark base background
-        doc.setFillColor(18, 21, 20);
+        doc.setFillColor(10, 17, 26);
         doc.rect(0, 0, 210, 297, 'F');
 
         // Header: Embed Site Logo instead of plain text name
@@ -112,7 +112,7 @@ export async function exportDashboardPdf({ name, stats }) {
         doc.text(`Timestamp: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`, 15, 44);
 
         // Divider
-        doc.setDrawColor(24, 201, 139);
+        doc.setDrawColor(0, 183, 255);
         doc.setLineWidth(0.5);
         doc.line(15, 48, 195, 48);
 
@@ -121,7 +121,7 @@ export async function exportDashboardPdf({ name, stats }) {
         const items = [
             { label: 'AI Chart Scans Performed', value: String(stats?.total_analysis_history ?? 0), desc: 'Automated pattern recognition & OCR scans' },
             { label: 'AI Market Assistant Sessions', value: String(stats?.total_chat_history ?? 0), desc: '24/7 neural market & trade assistant' },
-            { label: 'Available CX Credits', value: String(stats?.available_credits ?? 0), desc: 'Ready for real-time AI strategy execution' },
+            { label: 'Available LW Credits', value: String(stats?.available_credits ?? 0), desc: 'Ready for real-time AI strategy execution' },
             { label: 'Withdrawable Balance', value: String(stats?.wallet?.withdrawable_balance ?? stats?.withdrawable_balance ?? 0), desc: 'Affiliate earnings available for withdrawal' },
         ];
 
@@ -139,7 +139,7 @@ export async function exportDashboardPdf({ name, stats }) {
             doc.setFont('helvetica', 'normal');
             doc.text(item.desc, 22, y + 22);
 
-            doc.setTextColor(24, 201, 139);
+            doc.setTextColor(0, 183, 255);
             doc.setFontSize(18);
             doc.setFont('helvetica', 'bold');
             doc.text(item.value, 185, y + 18, { align: 'right' });
@@ -150,9 +150,9 @@ export async function exportDashboardPdf({ name, stats }) {
         // Footer
         doc.setFontSize(9);
         doc.setTextColor(120, 120, 120);
-        doc.text('ChronosX AI Quantitative Intelligence Platform • Confidential Export', 105, 285, { align: 'center' });
+        doc.text('Lunar Wolf AI Quantitative Intelligence Platform • Confidential Export', 105, 285, { align: 'center' });
 
-        doc.save(`ChronosX_AI_Telemetry_${(name || 'Trader').replace(/\s+/g, '_')}.pdf`);
+        doc.save(`LunarWolf_AI_Telemetry_${(name || 'Trader').replace(/\s+/g, '_')}.pdf`);
     } catch (err) {
         console.error('Failed to export PDF report:', err);
     }

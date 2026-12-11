@@ -12,7 +12,7 @@
         position: relative;
         width: 100%;
         padding: 95px 0 90px 0;
-        background: radial-gradient(120% 120% at 50% 0%, #061A13 0%, #040E0B 55%, var(--palette-page-darker) 100%);
+        background: radial-gradient(120% 120% at 50% 0%, #0F203B 0%, #040709 55%, var(--palette-page-darker) 100%);
         border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
         box-shadow: 0 30px 90px rgba(var(--palette-black-rgb), 0.95), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.35);
         overflow: hidden;
@@ -76,11 +76,11 @@
                 margin-top: 10px;
 
                 .ctaPrimaryBtn {
-                    background: var(--brand-primary);
-                    color: var(--button-primary-text);
-                    border: 1px solid var(--brand-primary);
+                    background: linear-gradient(255deg, #3d95c0 0%, #355eb1 100%);
+                    color: #ffffff;
+                    border: 1px solid rgba(255, 255, 255, 0.09);
                     padding: 15px 36px;
-                    border-radius: 9999px;
+                    border-radius: 40px;
                     font-size: 14px;
                     font-weight: 900;
                     letter-spacing: 0.8px;
@@ -88,20 +88,20 @@
                     display: inline-flex;
                     align-items: center;
                     gap: 12px;
-                    box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.35);
+                    box-shadow: 0 6px 24px rgba(53, 94, 177, 0.35);
                     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
                     text-transform: uppercase;
-                    font-family: var(--font-plus-jakarta), sans-serif;
+                    font-family: var(--font-inter-sans), sans-serif;
 
                     svg {
                         transition: transform 0.25s ease;
                     }
 
                     &:hover {
-                        background: var(--button-primary-hover);
-                        border-color: var(--button-primary-hover);
+                        background: linear-gradient(255deg, #48a4d1 0%, #3f6bc4 100%);
+                        border-color: rgba(255, 255, 255, 0.2);
                         transform: translateY(-2px);
-                        box-shadow: 0 8px 24px rgba(var(--palette-emerald-rgb), 0.5);
+                        box-shadow: 0 8px 28px rgba(61, 149, 192, 0.45);
 
                         svg {
                             transform: translateX(4px);
@@ -130,7 +130,7 @@
                     backdrop-filter: blur(8px);
                     transition: all 0.3s ease;
                     text-transform: uppercase;
-                    font-family: var(--font-plus-jakarta), sans-serif;
+                    font-family: var(--font-inter-sans), sans-serif;
 
                     &:hover {
                         background: rgba(var(--palette-emerald-rgb), 0.12);

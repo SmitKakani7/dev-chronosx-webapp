@@ -21,7 +21,7 @@
 }
 
 .botCard {
-    background: #0C100E;
+    background: #081016;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
     border-radius: 16px;
     padding: 18px 18px 16px;
@@ -115,8 +115,8 @@
 .typeBadge {
     font-size: 9.5px;
     font-weight: 600;
-    color: #00F2FE;
-    background: rgba(0, 242, 254, 0.1);
+    color: #00d3f2;
+    background: rgba(0, 211, 242, 0.1);
     padding: 2px 6px;
     border-radius: 5px;
     letter-spacing: 0.3px;
@@ -329,9 +329,9 @@
     }
 
     &.statBoxPnl {
-        background: rgba(0, 242, 254, 0.06);
-        border-color: rgba(0, 242, 254, 0.18);
-        .metricCardIcon { color: #00F2FE; }
+        background: rgba(0, 211, 242, 0.06);
+        border-color: rgba(0, 211, 242, 0.18);
+        .metricCardIcon { color: #00d3f2; }
         .metricCardValue { color: var(--palette-blue-400); }
 
         :global(html.light) &,
@@ -396,9 +396,9 @@
 
 .progressFill {
     height: 100%;
-    background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00F2FE 100%);
+    background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00d3f2 100%);
     border-radius: 999px;
-    box-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
+    box-shadow: 0 0 8px rgba(0, 211, 242, 0.4);
     transition: width 0.4s ease;
 
     :global(html.light) &,
@@ -422,22 +422,22 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00F2FE 100%);
-    color: #051814;
+    background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00d3f2 100%);
+    color: #040709;
     font-size: 12px;
     font-weight: 700;
     padding: 8px 12px;
     border-radius: 999px;
     border: none;
     outline: none;
-    box-shadow: 0 0 14px rgba(0, 242, 254, 0.24);
+    box-shadow: 0 0 14px rgba(0, 211, 242, 0.24);
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     letter-spacing: -0.01em;
     white-space: nowrap;
 
     svg {
-        stroke: #051814;
+        stroke: #040709;
         flex-shrink: 0;
         width: 12px;
         height: 12px;
@@ -445,13 +445,13 @@
 
     &:hover {
         transform: translateY(-1px);
-        box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+        box-shadow: 0 0 20px rgba(0, 211, 242, 0.4);
         background: linear-gradient(90deg, var(--brand-primary) 0%, var(--palette-blue-400) 100%);
     }
 
     &:active {
         transform: translateY(0);
-        box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+        box-shadow: 0 0 10px rgba(0, 211, 242, 0.2);
     }
 
     :global(html.light) &,
@@ -538,7 +538,7 @@
 
 /* Search / Filter Empty State */
 .noResultsBox {
-    background: #0C100E;
+    background: #081016;
     border: 1px dashed rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 16px;
     padding: 48px 24px;

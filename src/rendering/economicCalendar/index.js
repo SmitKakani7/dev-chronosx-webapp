@@ -97,7 +97,7 @@ export default function EconomicCalendar() {
         as="h1"
         badge={t('economicCalendar.index.badge', 'MACROECONOMIC EVENT RADAR')}
         badgeIcon={
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
             <line x1="16" y1="2" x2="16" y2="6" />
             <line x1="8" y1="2" x2="8" y2="6" />
@@ -110,7 +110,7 @@ export default function EconomicCalendar() {
       />
 
       <div className={styles.widgetCard}>
-        {/* ChronosX Branded Macro Event Calendar Loader */}
+        {/* Lunar Wolf Branded Macro Event Calendar Loader */}
         <div
           className={`${styles.calendarLoaderOverlay} ${isLight ? styles.loaderLight : ''} ${!isLoading ? styles.loaderHidden : ''}`}
           aria-hidden={!isLoading}

@@ -22,7 +22,7 @@
 }
 
 .researchActivityRunning {
-    border-color: rgba(24, 201, 139, 0.38);
+    border-color: rgba(0, 183, 255, 0.38);
 }
 
 .researchActivityFailed {
@@ -59,7 +59,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid #18C98B;
+        outline: 2px solid #00b7ff;
         outline-offset: 1px;
     }
 }
@@ -81,7 +81,7 @@
 }
 
 .researchStatusDotPulse {
-    background: #18C98B;
+    background: #00b7ff;
     animation: researchPulseAnim 1.25s ease-in-out infinite;
 }
 
@@ -110,9 +110,9 @@
 }
 
 .researchStatusBadgeLive {
-    background: rgba(24, 201, 139, 0.14);
-    color: #34D399;
-    border: 1px solid rgba(24, 201, 139, 0.32);
+    background: rgba(0, 183, 255, 0.14);
+    color: #69cdff;
+    border: 1px solid rgba(0, 183, 255, 0.32);
 }
 
 .researchStatusBadgeDone {
@@ -150,7 +150,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid #18C98B;
+        outline: 2px solid #00b7ff;
         outline-offset: 1px;
     }
 }
@@ -165,7 +165,7 @@
 
 .researchProgressFill {
     height: 100%;
-    background: linear-gradient(90deg, #10B981, #34D399);
+    background: linear-gradient(90deg, #00B7FF, #69cdff);
     transition: width 0.3s ease;
 }
 
@@ -175,7 +175,7 @@
     left: -35%;
     width: 35%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, #18C98B, transparent);
+    background: linear-gradient(90deg, transparent, #00b7ff, transparent);
     animation: researchIndeterminateSlide 1.4s ease-in-out infinite;
 }
 
@@ -268,7 +268,7 @@
     border-radius: 9999px;
     background: rgba(30, 41, 59, 0.72);
     border: 1px solid rgba(148, 163, 184, 0.24);
-    color: #A7F3D0;
+    color: #81d9ff;
     font-size: 11.5px;
     font-weight: 500;
     text-decoration: none;
@@ -279,13 +279,13 @@
     transition: border-color 0.16s ease, background 0.16s ease;
 
     &:hover {
-        border-color: rgba(24, 201, 139, 0.55);
-        background: rgba(24, 201, 139, 0.14);
-        color: #ECFDF5;
+        border-color: rgba(0, 183, 255, 0.55);
+        background: rgba(0, 183, 255, 0.14);
+        color: #f0f9ff;
     }
 
     &:focus-visible {
-        outline: 2px solid #18C98B;
+        outline: 2px solid #00b7ff;
         outline-offset: 1px;
     }
 }
@@ -463,32 +463,32 @@
     margin-top: 2px;
     padding: 4px 10px;
     border-radius: 7px;
-    border: 1px solid rgba(24, 201, 139, 0.32);
-    background: rgba(24, 201, 139, 0.08);
-    color: #34D399;
+    border: 1px solid rgba(0, 183, 255, 0.32);
+    background: rgba(0, 183, 255, 0.08);
+    color: #69cdff;
     font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
 
     &:hover {
-        background: rgba(24, 201, 139, 0.16);
-        border-color: rgba(24, 201, 139, 0.55);
+        background: rgba(0, 183, 255, 0.16);
+        border-color: rgba(0, 183, 255, 0.55);
     }
 
     &:focus-visible {
-        outline: 2px solid #18C98B;
+        outline: 2px solid #00b7ff;
         outline-offset: 1px;
     }
 
     :global(html.light) &,
     [data-theme='light'] & {
-        color: #059669;
-        background: #ECFDF5;
-        border-color: #A7F3D0;
+        color: #0284c7;
+        background: #f0f9ff;
+        border-color: #81d9ff;
 
         &:hover {
-            background: #D1FAE5;
-            border-color: #6EE7B7;
+            background: #e0f2fe;
+            border-color: #81d9ff;
         }
     }
 }

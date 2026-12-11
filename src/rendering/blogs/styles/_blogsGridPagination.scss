@@ -159,7 +159,7 @@
             line-height: 1.4;
             color: var(--text-on-dark);
             margin: 0;
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;

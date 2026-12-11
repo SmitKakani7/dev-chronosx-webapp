@@ -1,4 +1,4 @@
-/* SECTION 05: WHY CHRONOSX */
+/* SECTION 05: WHY LUNAR WOLF */
 .whySection {
   padding: 95px 0;
   position: relative;
@@ -325,7 +325,7 @@
 
     :global(html.light) & {
       background: var(--palette-emerald-50);
-      border-color: #A7F3D0;
+      border-color: #81d9ff;
       color: var(--palette-emerald-800);
     }
   }
@@ -383,7 +383,7 @@
     gap: 6px;
     padding: 8px 16px;
     background: var(--brand-primary);
-    color: #05140E;
+    color: #040709;
     border: none;
     border-radius: 10px;
     font-size: 0.82rem;
@@ -393,7 +393,7 @@
     transition: all 0.25s ease;
 
     &:hover {
-      background: #1FE59F;
+      background: #00D3F2;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(var(--palette-emerald-rgb), 0.4);
     }

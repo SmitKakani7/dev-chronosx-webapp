@@ -1,7 +1,7 @@
 .formCard {
     background:
         radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.03) 50%, transparent 80%),
-        #121514;
+        #0a111a;
     border: none;
     border-radius: 20px;
     display: flex;
@@ -71,7 +71,7 @@
     width: 100%;
     padding: 10px 14px;
     border-radius: 10px;
-    background: #080a0e;
+    background: #081016;
     border: 1px solid rgba(var(--palette-white-rgb), 0.09);
     color: var(--palette-slate-50);
     font-size: 13px;
@@ -86,7 +86,7 @@
     }
 
     option, optgroup {
-        background: #080a0e;
+        background: #081016;
         color: var(--palette-slate-50);
     }
 }
@@ -105,7 +105,7 @@
     padding: 10px;
     border-radius: 10px;
     border: 1px solid rgba(var(--palette-white-rgb), 0.08);
-    background: #080a0e;
+    background: #081016;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -162,7 +162,7 @@
     width: 100%;
     padding: 10px 14px;
     border-radius: 10px;
-    background: #080a0e;
+    background: #081016;
     border: 1px solid rgba(var(--palette-white-rgb), 0.09);
     color: var(--palette-slate-50);
     font-size: 14px;
@@ -200,7 +200,7 @@
     padding: 6px;
     border-radius: 6px;
     border: 1px solid rgba(var(--palette-white-rgb), 0.08);
-    background: #080a0e;
+    background: #081016;
     color: var(--palette-slate-400);
     font-size: 11px;
     font-weight: 700;
@@ -289,7 +289,7 @@
     border-radius: 12px;
     border: none;
     background: var(--brand-primary);
-    color: #040e09;
+    color: #040709;
     font-size: 14px;
     font-weight: 800;
     letter-spacing: 0.02em;
@@ -303,7 +303,7 @@
     margin-top: 6px;
 
     &:hover:not(:disabled) {
-        background: #15b87e;
+        background: #1da9e8;
         transform: translateY(-1px);
         box-shadow: 0 6px 20px rgba(var(--palette-emerald-rgb), 0.35);
     }
@@ -319,7 +319,7 @@
     width: 18px;
     height: 18px;
     border: 2.5px solid rgba(var(--palette-black-rgb), 0.2);
-    border-top-color: #040e09;
+    border-top-color: #040709;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
 }
@@ -436,7 +436,7 @@
         box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.2);
 
         &:hover:not(:disabled) {
-            background: #15b87e;
+            background: #1da9e8;
             box-shadow: 0 6px 20px rgba(var(--palette-emerald-rgb), 0.3);
         }
     }

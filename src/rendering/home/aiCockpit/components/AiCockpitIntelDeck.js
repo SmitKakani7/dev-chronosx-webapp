@@ -88,7 +88,7 @@ export default React.memo(function AiCockpitIntelDeck({
                 animate={{
                   width: hoveredIntelCard === 'score' ? '96%' : '84%',
                   background: hoveredIntelCard === 'score'
-                    ? 'linear-gradient(90deg, var(--accent-bullish) 0%, var(--primary-green) 65%, #6EE7B7 100%)'
+                    ? 'linear-gradient(90deg, var(--accent-bullish) 0%, var(--primary-green) 65%, #81D9FF 100%)'
                     : 'linear-gradient(90deg, rgba(16, 185, 129, 0.4) 0%, #10B981 100%)',
                   boxShadow: hoveredIntelCard === 'score' ? '0 0 16px var(--primary-green-glow)' : 'none'
                 }}
@@ -98,8 +98,8 @@ export default React.memo(function AiCockpitIntelDeck({
                   className={styles.sliderKnob}
                   animate={{
                     scale: hoveredIntelCard === 'score' ? 1.35 : 1,
-                    borderColor: hoveredIntelCard === 'score' ? '#6EE7B7' : 'var(--accent-bullish)',
-                    boxShadow: hoveredIntelCard === 'score' ? '0 0 12px #6EE7B7' : '0 0 8px var(--primary-green)'
+                    borderColor: hoveredIntelCard === 'score' ? '#81D9FF' : 'var(--accent-bullish)',
+                    boxShadow: hoveredIntelCard === 'score' ? '0 0 12px #81D9FF' : '0 0 8px var(--primary-green)'
                   }}
                   transition={{ duration: 0.3 }}
                 />
@@ -171,7 +171,7 @@ export default React.memo(function AiCockpitIntelDeck({
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.3, delay: 0.55 }}
-                    filter="drop-shadow(0 0 8px #6EE7B7)"
+                    filter="drop-shadow(0 0 8px #81D9FF)"
                   />
 
                   {/* Pulsating Ping Radar Ring */}

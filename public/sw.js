@@ -1,5 +1,5 @@
-// ChronosX PWA Service Worker
-const CACHE_NAME = 'chronosx-pwa-v2';
+// Lunar Wolf PWA Service Worker
+const CACHE_NAME = 'lunarwolf-pwa-v1';
 const PRECACHE_ASSETS = [
   '/',
   '/manifest.json',

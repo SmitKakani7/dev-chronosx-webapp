@@ -36,7 +36,7 @@ export default function StrategyModifyModal({
                 <div className={styles.strategyModalHeader}>
                     <div className={styles.sidePanelHeaderLeft}>
                         <div className={styles.headerIconWrap}>
-                            <EditPencilIcon size={16} color="#18c98b" />
+                            <EditPencilIcon size={16} color="#00B7FF" />
                         </div>
                         <div>
                             <div className={styles.title}>{t('strategyStudio.strategyModifyModal.modifyStrategy', 'Modify Strategy')}</div>

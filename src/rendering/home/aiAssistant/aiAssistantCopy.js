@@ -36,7 +36,7 @@ export const getFeatureData = (t) => [
 
 export const getModelConfigurations = (t) => ({
   'Neural-v4.2': {
-    name: 'Chronos Neural Engine v4.2',
+    name: 'Lunar Wolf Neural Engine v4.2',
     category: t('homeSections.aiAssistant.neural.category', 'Multi-Modal Reasoning'),
     activeTabLabel: t('homeSections.aiAssistant.neural.activeTabLabel', 'REAL-TIME ANALYSIS'),
     prompt: t('homeSections.aiAssistant.neural.prompt', 'Identify structural liquidity gaps and optimal risk-reward parameters for high-probability setups.'),

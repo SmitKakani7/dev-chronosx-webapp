@@ -1,5 +1,6 @@
 import { tryRefreshToken } from '@/lib/api';
 import { getStoredUserId } from '@/lib/authSession';
+import { resolveBacktestApiBase } from '@/lib/backtestApiBase';
 import {
     formatBotStrategyPayload,
     validateStrategyJson
@@ -133,7 +134,7 @@ export const botBuilderApi = {
      * Endpoint: POST /api/v1/backtest/run-by-id (or /api/v1/backtest/interactive-run)
      */
     runBacktest: async (strategyIdOrPayload, { isAiBot = false } = {}) => {
-        const backendRoot = getBackendRootUrl();
+        const apiBase = resolveBacktestApiBase(getBackendRootUrl());
         const headers = getAuthHeaders();
 
         const isAi = Boolean(
@@ -142,14 +143,14 @@ export const botBuilderApi = {
         );
 
         let requestBody = {};
-        let endpoint = `${backendRoot}/api/v1/backtest/run-by-id`;
+        let endpoint = `${apiBase}/run-by-id`;
 
         if (typeof strategyIdOrPayload === 'string') {
             requestBody = { strategy_id: strategyIdOrPayload, is_aibot: isAi };
         } else if (strategyIdOrPayload && strategyIdOrPayload.strategy_id) {
             requestBody = { ...strategyIdOrPayload, is_aibot: isAi };
         } else if (strategyIdOrPayload && typeof strategyIdOrPayload === 'object') {
-            endpoint = `${backendRoot}/api/v1/backtest/interactive-run`;
+            endpoint = `${apiBase}/interactive-run`;
             requestBody = { strategy_json: strategyIdOrPayload, is_aibot: isAi };
         }
 

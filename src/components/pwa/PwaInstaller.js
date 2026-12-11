@@ -6,7 +6,7 @@ import InstallModal from './InstallModal';
 
 /**
  * PwaInstaller Component
- * Registers the Service Worker, captures beforeinstallprompt, and manages the center Install ChronosX modal.
+ * Registers the Service Worker, captures beforeinstallprompt, and manages the center Install Lunar Wolf modal.
  */
 export default function PwaInstaller() {
   const pathname = usePathname();

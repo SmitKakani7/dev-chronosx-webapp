@@ -34,14 +34,27 @@
 .ambientGlow {
   pointer-events: none;
   position: absolute;
-  top: 12%;
+  top: 10%;
   left: 50%;
   transform: translateX(-50%);
-  width: min(920px, 90vw);
-  height: 420px;
-  background: radial-gradient(ellipse at center, rgba(var(--palette-white-rgb), 0.06) 0%, rgba(var(--palette-white-rgb), 0.015) 45%, transparent 72%);
-  filter: blur(36px);
+  width: min(980px, 92vw);
+  height: 480px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(25, 66, 75, 0.4) 0%,
+    rgba(15, 32, 59, 0.22) 48%,
+    transparent 72%
+  );
   z-index: 0;
+
+  :global(html.light) & {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(2, 132, 199, 0.12) 0%,
+      rgba(14, 165, 233, 0.04) 55%,
+      transparent 75%
+    );
+  }
 }
 
 .container {
@@ -275,14 +288,16 @@
   gap: 24px;
   overflow: hidden;
   text-align: center;
-  background: var(--brand-primary);
-  color: #050505;
+  background: linear-gradient(145deg, rgba(15, 32, 59, 0.94) 0%, rgba(25, 66, 75, 0.78) 55%, rgba(4, 7, 9, 0.96) 100%);
+  color: var(--text-on-dark);
+  border: 1px solid rgba(0, 183, 255, 0.42) !important;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 28px rgba(0, 183, 255, 0.16), inset 0 1px 0 rgba(129, 217, 255, 0.28);
   text-decoration: none;
-  transition: filter 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 
   &:hover {
-    filter: brightness(1.06);
-    box-shadow: 0 0 36px rgba(var(--palette-emerald-rgb), 0.32);
+    border-color: rgba(129, 217, 255, 0.8) !important;
+    box-shadow: 0 26px 56px rgba(0, 0, 0, 0.88), 0 0 42px rgba(0, 183, 255, 0.34), inset 0 1px 0 rgba(129, 217, 255, 0.48);
 
     .ctaIconStatic {
       opacity: 0;

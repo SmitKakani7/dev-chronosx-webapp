@@ -108,7 +108,7 @@ export default function TrendSection({
                                 <span
                                     className={styles.rowAction}
                                     style={{
-                                        color: chip.action?.toLowerCase().includes('bull') ? '#18C98B' : '#EF4444',
+                                        color: chip.action?.toLowerCase().includes('bull') ? '#00B7FF' : '#EF4444',
                                     }}
                                 >
                                     {chip.action || t('aiStrategy.trendSection.bullish', 'Bullish')}
@@ -130,7 +130,7 @@ export default function TrendSection({
                     <ul className={styles.domainEvidenceList}>
                         {evidenceList.map((item, idx) => (
                             <li key={idx} className={styles.domainEvidenceItem}>
-                                <CircleCheckIcon color="#18C98B" />
+                                <CircleCheckIcon color="#00B7FF" />
                                 <span>{typeof item === 'string' ? item : item.text || item.description}</span>
                             </li>
                         ))}

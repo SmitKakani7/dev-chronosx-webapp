@@ -22,6 +22,59 @@
         z-index: 5;
     }
 
+    // Lunar Wolf Footer Emblem & Ambient Light Backdrop
+    .footerWolfBackdrop {
+        position: absolute;
+        top: 60px;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: min(100%, 1080px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        user-select: none;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    .footerWolfGlow {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        transform: translate(-50%, -50%);
+        width: min(760px, 85vw);
+        height: 460px;
+        border-radius: 50%;
+        background: radial-gradient(
+            50% 50% at 50% 50%,
+            rgba(25, 66, 75, 0.52) 0%,
+            rgba(15, 32, 59, 0.26) 48%,
+            transparent 74%
+        );
+    }
+
+    .footerWolfImg {
+        position: relative;
+        width: clamp(460px, 58vw, 840px);
+        max-width: none;
+        height: auto;
+        opacity: 0.38;
+        filter: drop-shadow(0 0 40px rgba(0, 183, 255, 0.28));
+        transform: translateY(-6%);
+
+        @include respond-to("md") {
+            width: clamp(380px, 74vw, 660px);
+            opacity: 0.3;
+        }
+
+        @include respond-to("sm") {
+            width: clamp(300px, 92vw, 450px);
+            opacity: 0.22;
+        }
+    }
+
     // ==========================================
     // Interactive Brand Signature
     // Web: Cursor Tracking Reveal | Mobile: Auto Infinite Sweep
@@ -50,8 +103,8 @@
         }
 
         .signatureTypography {
-            font-family: "Euclid-Bold", "Euclid Circular A", var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: clamp(52px, 14vw, 196px);
+            font-family: var(--font-inter-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: clamp(42px, 11.8vw, 168px);
             font-weight: 900;
             letter-spacing: -0.04em;
             line-height: 0.92;
@@ -230,7 +283,7 @@
                 letter-spacing: 1.2px;
                 text-transform: uppercase;
                 margin: 0 0 20px 0;
-                font-family: var(--font-plus-jakarta), sans-serif;
+                font-family: var(--font-inter-sans), sans-serif;
                 position: relative;
                 text-align: start;
 
@@ -388,7 +441,7 @@
                 width: 38px;
                 height: 38px;
                 border-radius: 50%;
-                background: #06140e;
+                background: #081016;
                 border: none;
                 outline: none;
                 display: flex;
@@ -450,6 +503,21 @@
         background: var(--palette-slate-50);
         border-top: none;
         border: none;
+
+        .footerWolfGlow {
+            background: radial-gradient(
+                50% 50% at 50% 50%,
+                rgba(2, 132, 199, 0.14) 0%,
+                rgba(14, 165, 233, 0.06) 60%,
+                transparent 100%
+            );
+            opacity: 0.65;
+        }
+
+        .footerWolfImg {
+            opacity: 0.16;
+            filter: drop-shadow(0 4px 24px rgba(2, 132, 199, 0.18));
+        }
 
         .brandCol {
             .brandDesc {

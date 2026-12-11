@@ -3,7 +3,12 @@
   width: 100%;
   padding: 90px 0 100px 0;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 0%, #050e0d 0%, var(--palette-page-darker) 50%, #000403 100%);
+  background: radial-gradient(ellipse at 50% 0%, #040709 0%, var(--palette-page-darker) 50%, #030303 100%);
+
+  > :global(.container) {
+    position: relative;
+    z-index: 2;
+  }
 
   --cockpit-symbol-color: var(--palette-white);
   --cockpit-ticker-color: var(--palette-white);
@@ -116,7 +121,7 @@
     }
 
     h2 {
-      font-family: var(--font-syne), "Syne", sans-serif;
+      font-family: var(--font-inter-sans), sans-serif;
       color: var(--text-on-dark);
       font-size: 45px;
       font-weight: 800;

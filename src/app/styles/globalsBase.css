@@ -1,105 +1,27 @@
-@font-face {
-  font-family: "Euclid-Bold";
-  src: url("/assets/font/Euclid%20Circular%20A%20Bold.ttf") format("truetype"),
-       url("/assets/font/Euclid Circular A Bold.ttf") format("truetype");
-  font-weight: 700 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Euclid-SemiBold";
-  src: url("/assets/font/Euclid%20Circular%20A%20SemiBold.ttf") format("truetype"),
-       url("/assets/font/Euclid Circular A SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Euclid-Medium";
-  src: url("/assets/font/Euclid%20Circular%20A%20Medium.ttf") format("truetype"),
-       url("/assets/font/Euclid Circular A Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Euclid-Regular";
-  src: url("/assets/font/Euclid%20Circular%20A%20Regular.ttf") format("truetype"),
-       url("/assets/font/Euclid Circular A Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Euclid Circular A";
-  src: url("/assets/font/Euclid%20Circular%20A%20Bold.ttf") format("truetype"),
-       url("/assets/font/Euclid Circular A Bold.ttf") format("truetype");
-  font-weight: 700 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Euclid Circular A";
-  src: url("/assets/font/Euclid%20Circular%20A%20SemiBold.ttf") format("truetype"),
-       url("/assets/font/Euclid Circular A SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Euclid Circular A";
-  src: url("/assets/font/Euclid%20Circular%20A%20Medium.ttf") format("truetype"),
-       url("/assets/font/Euclid Circular A Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Euclid Circular A";
-  src: url("/assets/font/Euclid%20Circular%20A%20Regular.ttf") format("truetype"),
-       url("/assets/font/Euclid Circular A Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root,
 html.dark,
 html[data-theme="dark"] {
-  
   --bg-global: var(--palette-page-dark);
   --bg-surface: var(--palette-surface);
-
   --bg-surface-elevated: var(--palette-surface-elevated);
-  --bg-card: rgba(var(--palette-surface-rgb), 0.75);
+  --bg-card: rgba(15, 23, 29, 0.72);
   --bg-card-solid: var(--palette-surface-elevated);
   --bg-hover: rgba(var(--palette-emerald-rgb), 0.08);
   --text-white: var(--palette-white);
-  
   --text-primary: var(--palette-white);
-  --text-secondary: var(--palette-slate-400);
-  --text-muted: var(--palette-slate-500);
+  --text-secondary: #d1d5dc;
+  --text-muted: var(--palette-slate-400);
   --text-dark: var(--palette-slate-900);
   --primary-green: var(--brand-primary);
-  
-  --primary-green-glow: rgba(var(--palette-emerald-rgb), 0.4);
+  --primary-green-glow: rgba(var(--palette-cyan-glow-rgb), 0.45);
   --primary-green-light: rgba(var(--palette-emerald-rgb), 0.12);
-  --accent-bullish: var(--palette-emerald-500);
+  --accent-bullish: var(--palette-semantic-green);
   --accent-bearish: var(--palette-rose-500);
   --accent-gold: var(--palette-amber-500);
-  --border-color: rgba(var(--palette-emerald-rgb), 0.18);
-  
-  --border-subtle: rgba(var(--palette-white-rgb), 0.08);
+  --border-color: rgba(51, 172, 224, 0.22);
+  --border-subtle: rgba(var(--palette-white-rgb), 0.09);
   --border-focus: var(--brand-primary);
   --color-scheme: dark;
-
 }
 
 html,
@@ -109,7 +31,12 @@ button,
 select,
 ::placeholder,
 textarea {
-  font-family: "Euclid-Regular", "Euclid Circular A", "Euclid-Medium", "Euclid-SemiBold", "Euclid-Bold", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-inter-sans), var(--font-roboto-sans), "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+a {
+  font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
 }
 
 
@@ -179,7 +106,7 @@ html.lenis body {
 }
 
 .heading {
-  font-family: var(--font-plus-jakarta), var(--font-inter-tight), sans-serif;
+  font-family: var(--font-inter-sans), "Inter", sans-serif;
 }
 
 .container {
@@ -189,7 +116,7 @@ html.lenis body {
 }
 
 .asas {
-  font-family: var(--font-anton);
+  font-family: var(--font-inter-sans), "Inter", sans-serif;
 }
 
 .container-xs {
@@ -445,8 +372,8 @@ table th .bidi-rtl {
   justify-content: center;
   background-color: var(--bg-page-dark);
   background-image:
-    radial-gradient(circle at 50% 15%, rgba(var(--palette-emerald-rgb), 0.15) 0%, transparent 55%),
-    radial-gradient(circle at 50% 85%, rgba(var(--palette-emerald-rgb), 0.08) 0%, transparent 60%);
+    radial-gradient(circle at 85% 15%, rgba(25, 66, 75, 0.45) 0%, rgba(15, 32, 59, 0.25) 35%, transparent 65%),
+    radial-gradient(circle at 15% 85%, rgba(25, 66, 75, 0.40) 0%, rgba(15, 32, 59, 0.2) 35%, transparent 65%);
   position: relative;
   overflow-x: hidden;
   overflow-y: auto;
@@ -548,7 +475,7 @@ body.light-theme *::-webkit-scrollbar-thumb:hover {
 }
 
 /* ============================================================
-   CHRONOSX LIGHT MODE DESIGN SYSTEM - THEME TOKENS
+   LUNAR WOLF LIGHT MODE DESIGN SYSTEM - THEME TOKENS
    ============================================================ */
 html.light,
 html[data-theme="light"] {
@@ -566,10 +493,10 @@ html[data-theme="light"] {
   --primary-green: var(--palette-emerald-600);
   --primary-green-glow: rgba(var(--palette-emerald-600-rgb), 0.25);
   --primary-green-light: rgba(var(--palette-emerald-600-rgb), 0.1);
-  --accent-bullish: var(--palette-emerald-500);
+  --accent-bullish: var(--palette-semantic-green-dark);
   --accent-bearish: var(--palette-red-500);
   --accent-gold: var(--palette-amber-600);
-  --border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+  --border-color: rgba(var(--palette-navy-deep-rgb), 0.14);
   --border-subtle: rgba(var(--palette-slate-900-rgb), 0.06);
   --border-focus: var(--palette-emerald-600);
   --color-scheme: light;

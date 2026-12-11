@@ -35,7 +35,7 @@ export default function ChartSkeletonLoader({
                 <div className={styles.chartLoaderOverlay}>
                     <Loader size="md" />
                     <div className={styles.chartLoaderLabel}>
-                        <ChartTrendIcon size={14} color="#18C98B" />
+                        <ChartTrendIcon size={14} color="#00B7FF" />
                         <span>{label || t('strategyStudio.chartSkeletonLoader.renderingCandles', 'Rendering {{symbol}} ({{interval}}) Candlesticks...', { symbol, interval })}</span>
                     </div>
                     <div className={styles.chartLoaderSub}>
@@ -70,7 +70,7 @@ export default function ChartSkeletonLoader({
                 <div className={styles.chartLoaderOverlay}>
                     <Loader size="md" />
                     <div className={styles.chartLoaderLabel}>
-                        <AreaChartIcon size={14} color="#18C98B" />
+                        <AreaChartIcon size={14} color="#00B7FF" />
                         <span>{label || t('strategyStudio.chartSkeletonLoader.compilingEquity', 'Compiling Equity Progression Curve...')}</span>
                     </div>
                     <div className={styles.chartLoaderSub}>
@@ -98,7 +98,7 @@ export default function ChartSkeletonLoader({
 
                 <div className={styles.chartLoaderTextWrap}>
                     <div className={`${styles.chartLoaderLabel} ${styles.chartLoaderCentered}`}>
-                        <PieChartIcon size={14} color="#18C98B" />
+                        <PieChartIcon size={14} color="#00B7FF" />
                         <span>{label || t('strategyStudio.chartSkeletonLoader.aggregating', 'Aggregating Trade Outcomes...')}</span>
                     </div>
                     <div className={`${styles.chartLoaderSub} ${styles.chartLoaderSubMargin}`}>

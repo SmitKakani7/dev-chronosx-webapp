@@ -172,7 +172,7 @@
     color: var(--text-on-dark);
     margin: 0 0 10px;
     letter-spacing: -0.4px;
-    font-family: "Euclid-Bold", sans-serif;
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
     line-height: 1.25;
 
     :global(html.light) &,
@@ -193,7 +193,7 @@
     line-height: 1.55;
     margin: 0 0 24px;
     max-width: 440px;
-    font-family: "Euclid-Regular", sans-serif;
+    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
 
     .verifyFirstNotice {
         display: block;
@@ -527,7 +527,7 @@
     text-decoration: underline;
 
     &:hover {
-        color: #34e0a4;
+        color: #69cdff;
     }
 
     :global(html.light) &,
@@ -570,7 +570,7 @@
         color: var(--text-on-dark);
         font-size: 26px;
         font-weight: 700;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         margin-bottom: 6px;
 
         :global(html.light) &,

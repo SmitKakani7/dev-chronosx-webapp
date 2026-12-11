@@ -459,7 +459,7 @@ export default function StrategyCopilotChat({
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden', position: 'relative' }}>
-            {/* ── TOP RIGHT HEADER ACTIONS (History button matching original ChronosX UI) ── */}
+            {/* ── TOP RIGHT HEADER ACTIONS (History button matching original Lunar Wolf UI) ── */}
             <div className={styles.advisorChatTopHeader}>
                 <div className={styles.advisorChatTopRight}>
                     {/* New Chat Button in header when active in chat */}
@@ -482,7 +482,7 @@ export default function StrategyCopilotChat({
                             onClick={onOpenHistory}
                             title={t('strategyStudio.viewChatHistoryTitle', 'View chat history')}
                         >
-                            <ClockIntervalIcon size={15} color="#18C98B" />
+                            <ClockIntervalIcon size={15} color="#00B7FF" />
                             <span>{t('strategyStudio.history', 'History')}</span>
                         </button>
                     )}
@@ -649,7 +649,7 @@ export default function StrategyCopilotChat({
                                             if (isTranslating) {
                                                 return (
                                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxWidth: '86%', padding: '8px 4px' }}>
-                                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#18C98B', fontSize: '13px', fontWeight: 600 }}>
+                                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#00B7FF', fontSize: '13px', fontWeight: 600 }}>
                                                             <Loader size="sm" />
                                                             <span>{t('strategyStudio.translatingResponse', 'Translating response...')}</span>
                                                         </div>

@@ -33,20 +33,20 @@ export default function BacktestResultsView({
                 {/* Row 1: KPI Skeleton Cards */}
                 <div className={styles.kpiGrid}>
                     {[
-                        { label: t('strategyStudio.backtestResultsView.trades', 'Trades'), icon: <RefreshResetIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.winRate', 'Win Rate'), icon: <ChartTrendIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.netPnl', 'Net PnL'), icon: <CoinsCapitalIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.return', 'Return'), icon: <ChartTrendIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.profitFactor', 'Profit Factor'), icon: <SlidersTuneIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.maxDd', 'Max DD'), icon: <ChartTrendIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.wins', 'Wins'), icon: <ChartTrendIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.losses', 'Losses'), icon: <ChartTrendIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.expectancy', 'Expectancy'), icon: <CoinsCapitalIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.avgWin', 'Avg Win'), icon: <CoinsCapitalIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.avgLoss', 'Avg Loss'), icon: <CoinsCapitalIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.sharpe', 'Sharpe'), icon: <SlidersTuneIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.maxGainLoss', 'Max Gain / Loss'), icon: <SlidersTuneIcon size={14} color="#18C98B" /> },
-                        { label: t('strategyStudio.backtestResultsView.executionStreaks', 'Execution Streaks'), icon: <LightningIcon size={14} color="#18C98B" /> }
+                        { label: t('strategyStudio.backtestResultsView.trades', 'Trades'), icon: <RefreshResetIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.winRate', 'Win Rate'), icon: <ChartTrendIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.netPnl', 'Net PnL'), icon: <CoinsCapitalIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.return', 'Return'), icon: <ChartTrendIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.profitFactor', 'Profit Factor'), icon: <SlidersTuneIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.maxDd', 'Max DD'), icon: <ChartTrendIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.wins', 'Wins'), icon: <ChartTrendIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.losses', 'Losses'), icon: <ChartTrendIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.expectancy', 'Expectancy'), icon: <CoinsCapitalIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.avgWin', 'Avg Win'), icon: <CoinsCapitalIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.avgLoss', 'Avg Loss'), icon: <CoinsCapitalIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.sharpe', 'Sharpe'), icon: <SlidersTuneIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.maxGainLoss', 'Max Gain / Loss'), icon: <SlidersTuneIcon size={14} color="#00B7FF" /> },
+                        { label: t('strategyStudio.backtestResultsView.executionStreaks', 'Execution Streaks'), icon: <LightningIcon size={14} color="#00B7FF" /> }
                     ].map((card, idx) => (
                         <div key={idx} className={styles.kpiCard}>
                             <div className={styles.kpiLabel}>
@@ -201,7 +201,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.trades', 'Trades')}</span>
-                        <RefreshResetIcon size={14} color="#18C98B" />
+                        <RefreshResetIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={styles.kpiValue}>
                         {totalCompleted}
@@ -215,7 +215,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.winRate', 'Win Rate')}</span>
-                        <ChartTrendIcon size={14} color="#18C98B" />
+                        <ChartTrendIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={`${styles.kpiValue} ${winRate >= 50 ? styles.positive : styles.negative}`}>
                         {winRate.toFixed(2)}%
@@ -229,7 +229,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.netPnl', 'Net PnL')}</span>
-                        <CoinsCapitalIcon size={14} color="#18C98B" />
+                        <CoinsCapitalIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={`${styles.kpiValue} ${totalPnL >= 0 ? styles.positive : styles.negative}`}>
                         {totalPnL >= 0 
@@ -245,7 +245,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.return', 'Return')}</span>
-                        <ChartTrendIcon size={14} color="#18C98B" />
+                        <ChartTrendIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={`${styles.kpiValue} ${pnlPercent >= 0 ? styles.positive : styles.negative}`}>
                         {pnlPercent >= 0 
@@ -261,7 +261,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.profitFactor', 'Profit Factor')}</span>
-                        <SlidersTuneIcon size={14} color="#18C98B" />
+                        <SlidersTuneIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={`${styles.kpiValue} ${profitFactor >= 1.0 ? styles.positive : (profitFactor > 0 ? styles.negative : '')}`}>
                         {profitFactor.toFixed(2)}
@@ -275,7 +275,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.maxDd', 'Max DD')}</span>
-                        <ChartTrendIcon size={14} color="#18C98B" />
+                        <ChartTrendIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={`${styles.kpiValue} ${styles.negative}`}>
                         {maxDrawdown.toFixed(2)}%
@@ -289,7 +289,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.wins', 'Wins')}</span>
-                        <ChartTrendIcon size={14} color="#18C98B" />
+                        <ChartTrendIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={`${styles.kpiValue} ${styles.positive}`}>
                         {wins}
@@ -303,7 +303,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.losses', 'Losses')}</span>
-                        <ChartTrendIcon size={14} color="#18C98B" />
+                        <ChartTrendIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={`${styles.kpiValue} ${styles.negative}`}>
                         {losses}
@@ -317,7 +317,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.expectancy', 'Expectancy')}</span>
-                        <CoinsCapitalIcon size={14} color="#18C98B" />
+                        <CoinsCapitalIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={`${styles.kpiValue} ${expectancy >= 0 ? styles.positive : styles.negative}`}>
                         {expectancy >= 0 
@@ -333,7 +333,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.avgWin', 'Avg Win')}</span>
-                        <CoinsCapitalIcon size={14} color="#18C98B" />
+                        <CoinsCapitalIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={`${styles.kpiValue} ${styles.positive}`}>
                         +${avgWin.toFixed(2)}
@@ -347,7 +347,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.avgLoss', 'Avg Loss')}</span>
-                        <CoinsCapitalIcon size={14} color="#18C98B" />
+                        <CoinsCapitalIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={`${styles.kpiValue} ${styles.negative}`}>
                         -${avgLoss.toFixed(2)}
@@ -361,7 +361,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.sharpe', 'Sharpe')}</span>
-                        <SlidersTuneIcon size={14} color="#18C98B" />
+                        <SlidersTuneIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={`${styles.kpiValue} ${sharpeRatio >= 1.0 ? styles.positive : (sharpeRatio < 0 ? styles.negative : '')}`}>
                         {sharpeRatio.toFixed(2)}
@@ -375,7 +375,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.maxGainLoss', 'Max Gain / Loss')}</span>
-                        <SlidersTuneIcon size={14} color="#18C98B" />
+                        <SlidersTuneIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={styles.kpiValue}>
                         <span style={{ color: '#10B981' }}>+${maxGain.toFixed(2)}</span>
@@ -391,7 +391,7 @@ export default function BacktestResultsView({
                 <div className={styles.kpiCard}>
                     <div className={styles.kpiLabel}>
                         <span>{t('strategyStudio.backtestResultsView.executionStreaks', 'Execution Streaks')}</span>
-                        <LightningIcon size={14} color="#18C98B" />
+                        <LightningIcon size={14} color="#00B7FF" />
                     </div>
                     <div className={`${styles.kpiValue} ${styles.positive}`}>
                         {t('strategyStudio.backtestResultsView.winStreak', '{{n}} Wins', { n: winStreak })}

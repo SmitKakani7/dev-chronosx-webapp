@@ -24,8 +24,8 @@ export function useTelegramSignal() {
     // ── Config ────────────────────────────────────────────────────────────────
     const [config, setConfig] = useState({
         enabled: true,
-        bot_username: 'ChronosXSignalBot',
-        channel_url: 'https://t.me/chronosxofficial'
+        bot_username: 'LunarWolfSignalBot',
+        channel_url: 'https://t.me/lunarwolfai'
     });
 
     // ── User Status ───────────────────────────────────────────────────────────
@@ -144,7 +144,7 @@ export function useTelegramSignal() {
             }
         } catch (err) {
             console.warn('generateConnectToken fallback applied:', err);
-            const botUser = config?.bot_username || 'ChronosXSignalBot';
+            const botUser = config?.bot_username || 'LunarWolfSignalBot';
             const deepLink = `https://t.me/${botUser}?start=notify_${symbol}_${strategy_id}`;
             setModalData({
                 deep_link: deepLink,

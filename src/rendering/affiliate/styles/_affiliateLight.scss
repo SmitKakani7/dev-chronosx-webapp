@@ -1,7 +1,7 @@
 $primary: var(--brand-primary);
 $primaryDark: var(--palette-emerald-500);
 $bgDark: var(--palette-page-dark);
-$cardDark: #040D09;
+$cardDark: #040709;
 $border: rgba(var(--palette-emerald-rgb), 0.35);
 $borderSubtle: rgba(var(--palette-emerald-rgb), 0.18);
 $text: var(--palette-white);
@@ -14,7 +14,7 @@ $danger: var(--palette-red-400);
 :global(html[data-theme='light']) .affiliatePage,
 :global([data-theme='light']) .affiliatePage {
     .kpiGrid .kpiCard {
-        background: #f3f3f3;
+        background: #edf4fa;
         border-color: rgba(var(--palette-emerald-rgb), 0.3);
         box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.05);
 

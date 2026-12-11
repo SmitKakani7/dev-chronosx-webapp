@@ -27,7 +27,7 @@
             color: var(--text-on-dark);
             font-size: 44px;
             font-weight: 700;
-            font-family: var(--font-plus-jakarta), sans-serif;
+            font-family: var(--font-inter-sans), sans-serif;
             margin-bottom: 16px;
 
             @include respond-to('md') {
@@ -63,7 +63,7 @@
                 font-size: 26px;
                 font-weight: 700;
                 margin-bottom: 18px;
-                font-family: var(--font-plus-jakarta), sans-serif;
+                font-family: var(--font-inter-sans), sans-serif;
                 position: relative;
                 padding-left: 16px;
 

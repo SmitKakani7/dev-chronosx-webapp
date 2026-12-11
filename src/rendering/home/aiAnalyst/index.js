@@ -1,9 +1,10 @@
-﻿"use client";
+"use client";
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './aiAnalyst.module.scss';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 import StreamingText from '@/components/streamingText';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
@@ -156,7 +157,8 @@ export default function AiAnalyst() {
   };
 
   return (
-    <section className={styles.aiAnalystSection} aria-label={t('homeSections.aiAnalyst.sectionAria', 'ChronosX AI Market Assistant Section')}>
+    <section className={styles.aiAnalystSection} aria-label={t('homeSections.aiAnalyst.sectionAria', 'Lunar Wolf AI Market Assistant Section')}>
+      <WolfSectionBackdrop orbPattern="diagonal-tl" wolfMotif="moon-tr" withSmoke />
       <div className="container">
         <div className={styles.mainGrid}>
           
@@ -270,7 +272,7 @@ export default function AiAnalyst() {
                 {/* Top Header Bar */}
                 <header className={styles.terminalHeader}>
                   <div className={styles.brandTitleRow}>
-                    <img src={terminalLogo} alt="ChronosX" className={styles.terminalLogoImg} />
+                    <img src={terminalLogo} alt="Lunar Wolf" className={styles.terminalLogoImg} />
                     <span className={styles.headerDivider}>|</span>
                     <span className={styles.headerSubtitle}>{t('homeSections.aiAnalyst.aiAssistantTitle', 'AI MARKET ASSISTANT')}</span>
                   </div>
@@ -316,7 +318,7 @@ export default function AiAnalyst() {
                             </div>
                           </div>
                         ) : (
-                          /* ChronosX AI Luminescent Glowing Response Card */
+                          /* Lunar Wolf AI Luminescent Glowing Response Card */
                           <div className={styles.aiResponseCard}>
                             
                             {/* Header row */}
@@ -327,7 +329,7 @@ export default function AiAnalyst() {
                                     <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
                                   </svg>
                                 </div>
-                                <span className={styles.aiBotName}>{t('homeSections.aiAnalyst.botName', 'ChronosX Assistant')}</span>
+                                <span className={styles.aiBotName}>{t('homeSections.aiAnalyst.botName', 'Lunar Wolf Assistant')}</span>
                                 <span className={styles.verifiedSignalBadge}>
                                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                     <circle cx="12" cy="12" r="10"/>
@@ -434,7 +436,7 @@ export default function AiAnalyst() {
                     type="text"
                     value={userInput}
                     onChange={(e) => setUserInput(e.target.value)}
-                    placeholder={t('homeSections.aiAnalyst.inputPlaceholder', 'Ask ChronosX Assistant anything...')}
+                    placeholder={t('homeSections.aiAnalyst.inputPlaceholder', 'Ask Lunar Wolf Assistant anything...')}
                     className={styles.terminalInput}
                   />
 
@@ -448,7 +450,7 @@ export default function AiAnalyst() {
                   </button>
 
                   <button type="submit" onClick={handleSendMessage} className={styles.terminalSendBtn} aria-label={t('homeSections.aiAnalyst.send', 'Send')}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#040605" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#040709" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="22" y1="2" x2="11" y2="13"/>
                       <polygon points="22 2 15 22 11 13 2 9 22 2"/>
                     </svg>
@@ -470,10 +472,10 @@ export default function AiAnalyst() {
           >
             <SectionHeader
               align="left"
-              badge={t('homeSections.aiAnalyst.badge', 'CHRONOSX · AI MARKET ASSISTANT')}
+              badge={t('homeSections.aiAnalyst.badge', 'LUNAR WOLF · AI MARKET ASSISTANT')}
               title1={t('homeSections.aiAnalyst.title1', 'AI on Top of Verified Data.')}
               title2={t('homeSections.aiAnalyst.title2', 'Not Instead of It.')}
-              description={t('homeSections.aiAnalyst.description', 'Raw signals and setups originate from real-time market data and quantitative algorithms. ChronosX translates complex charts into plain English—explaining exactly why a setup triggered, filtering market scans, and validating your risk parameters in milliseconds.')}
+              description={t('homeSections.aiAnalyst.description', 'Raw signals and setups originate from real-time market data and quantitative algorithms. Lunar Wolf translates complex charts into plain English—explaining exactly why a setup triggered, filtering market scans, and validating your risk parameters in milliseconds.')}
             />
 
             {/* Feature List Points */}

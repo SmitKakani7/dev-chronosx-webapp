@@ -437,7 +437,7 @@ export function useTradeAnalysisExport() {
                 <div class="pdfHeaderBox" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #E2E8F0; padding-bottom: 12px; margin-bottom: 14px; width: 100%; box-sizing: border-box; page-break-inside: avoid; break-inside: avoid;">
                     <div>
                         <div style="margin-bottom: 6px;">
-                            <img src="${logoDataUrl || '/assets/logo/darklogo.png'}" alt="ChronosX" style="height: 28px; width: auto; max-width: 150px; object-fit: contain; display: block;" />
+                            <img src="${logoDataUrl || '/assets/logo/darklogo.png'}" alt="Lunar Wolf" style="height: 28px; width: auto; max-width: 150px; object-fit: contain; display: block;" />
                         </div>
                         <div class="pdfTitle" style="font-size: 15px; font-weight: 800; color: #0F172A; margin: 0 0 3px 0;">${tr('tradeAnalysis.exportPdf.reportTitle', 'Statement Audit & Behavioral Quant Report')}</div>
                         <div class="pdfSub" style="font-size: 10px; color: #64748B; margin: 0;">${tr('tradeAnalysis.exportPdf.statementMeta', 'Statement: {{file}} • Uploaded: {{date}} • Trades: {{count}}', { file: '<strong>' + fileName + '</strong>', date: dateStr, count: '<strong>' + totalTradesCount + '</strong>' })}</div>
@@ -600,7 +600,7 @@ export function useTradeAnalysisExport() {
                         <div style="font-size: 11px; font-weight: 800; color: #0F172A; text-transform: uppercase; margin-bottom: 6px;">${tr('tradeAnalysis.exportPdf.sessionTiming', 'Session Timing & Cutoff Dynamics')}</div>
                         ${timeInsights.fact_loss_distribution ? `<div style="font-size: 10.5px; color: #334155; margin-bottom: 4px;"><strong>${tr('tradeAnalysis.exportPdf.lossDistribution', 'Loss Distribution:')}</strong> ${parseInline(timeInsights.fact_loss_distribution)}</div>` : ''}
                         ${timeInsights.peak_frequency_time ? `<div style="font-size: 10.5px; color: #334155; margin-bottom: 4px;"><strong>${tr('tradeAnalysis.exportPdf.peakActivity', 'Peak Activity:')}</strong> ${parseInline(timeInsights.peak_frequency_time)}</div>` : ''}
-                        ${timeInsights.cutoff_recommendation ? `<div style="font-size: 10.5px; color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0; padding: 5px 8px; border-radius: 4px; margin-top: 4px;"><strong>${tr('tradeAnalysis.exportPdf.cutoffRule', 'Cutoff Rule:')}</strong> ${parseInline(timeInsights.cutoff_recommendation)}</div>` : ''}
+                        ${timeInsights.cutoff_recommendation ? `<div style="font-size: 10.5px; color: #047857; background: #ECFDF5; border: 1px solid #81D9FF; padding: 5px 8px; border-radius: 4px; margin-top: 4px;"><strong>${tr('tradeAnalysis.exportPdf.cutoffRule', 'Cutoff Rule:')}</strong> ${parseInline(timeInsights.cutoff_recommendation)}</div>` : ''}
                     </div>
                     ` : ''}
                 </div>
@@ -653,7 +653,7 @@ export function useTradeAnalysisExport() {
 
             const opt = {
                 margin: [6, 6, 6, 6],
-                filename: `ChronosX_Statement_Analysis_${cleanName}_${dateStr}.pdf`,
+                filename: `LunarWolf_Statement_Analysis_${cleanName}_${dateStr}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: {
                     scale: 2,

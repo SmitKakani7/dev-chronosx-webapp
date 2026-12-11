@@ -49,7 +49,7 @@ export default function WhiteLabelHero({ onContactClick }) {
                     transition={{ duration: 0.55, delay: 0.25 }}
                     className={styles.heroFoundationNote}
                 >
-                    {t('whiteLabel.hero.foundationNote', 'With ChronosX White Label, you get the technology foundation to build a modern trading experience without starting your AI infrastructure from scratch.')}
+                    {t('whiteLabel.hero.foundationNote', 'With Lunar Wolf White Label, you get the technology foundation to build a modern trading experience without starting your AI infrastructure from scratch.')}
                 </motion.div>
 
                 {/* CTA Buttons */}
@@ -80,7 +80,7 @@ export default function WhiteLabelHero({ onContactClick }) {
                 </motion.div>
 
                 <div className={styles.heroPoweredTag}>
-                    <span>{t('whiteLabel.hero.poweredBy', 'Powered by')}</span> ChronosX AI Infrastructure
+                    <span>{t('whiteLabel.hero.poweredBy', 'Powered by')}</span> Lunar Wolf AI Infrastructure
                 </div>
 
                 {/* 3D Dashboard Showcase Mockup */}
@@ -93,7 +93,7 @@ export default function WhiteLabelHero({ onContactClick }) {
                     <div className={styles.heroVisualInner}>
                         <Image
                             src="/assets/images/hero-whitelabel.png"
-                            alt={t('whiteLabel.hero.imageAlt', 'ChronosX White Label Trading Platform Dashboard Mockup')}
+                            alt={t('whiteLabel.hero.imageAlt', 'Lunar Wolf White Label Trading Platform Dashboard Mockup')}
                             width={1200}
                             height={675}
                             priority

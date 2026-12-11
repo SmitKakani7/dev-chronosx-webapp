@@ -4,6 +4,7 @@ import { tr } from '@/lib/i18n';
 import React, { useState, useEffect, useRef } from 'react';
 import styles from './marketIntelligence.module.scss';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 
 export default function MarketIntelligence() {
   const { t } = useLanguage();
@@ -51,9 +52,9 @@ export default function MarketIntelligence() {
         { c: "rgba(16, 185, 129, 0.85)", a: H * 0.18, f: 0.035, lw: 1.8, l: "1H" },
         { c: "rgba(5, 150, 105, 0.65)", a: H * 0.1, f: 0.07, lw: 1.2, l: "15m" }
       ] : [
-        { c: "rgba(24,201,139,0.9)", a: H * 0.28, f: 0.015, lw: 2.5, l: "4H" },
-        { c: "rgba(110,231,183,0.75)", a: H * 0.18, f: 0.035, lw: 1.8, l: "1H" },
-        { c: "rgba(24,201,139,0.5)", a: H * 0.1, f: 0.07, lw: 1.2, l: "15m" }
+        { c: "rgba(0, 183, 255,0.9)", a: H * 0.28, f: 0.015, lw: 2.5, l: "4H" },
+        { c: "rgba(107, 197, 224,0.75)", a: H * 0.18, f: 0.035, lw: 1.8, l: "1H" },
+        { c: "rgba(0, 183, 255,0.5)", a: H * 0.1, f: 0.07, lw: 1.2, l: "15m" }
       ];
 
       tfs.forEach((tf, i) => {
@@ -68,9 +69,9 @@ export default function MarketIntelligence() {
       });
 
       const azX = W * 0.62 + Math.sin(t * 0.001) * 20;
-      ctx.fillStyle = isLight ? "rgba(24,201,139,0.12)" : "rgba(24,201,139,0.08)";
+      ctx.fillStyle = isLight ? "rgba(0, 183, 255,0.12)" : "rgba(0, 183, 255,0.08)";
       ctx.fillRect(azX - 20, 0, 40, H);
-      ctx.strokeStyle = isLight ? "rgba(4, 120, 87, 0.35)" : "rgba(24,201,139,0.25)";
+      ctx.strokeStyle = isLight ? "rgba(4, 120, 87, 0.35)" : "rgba(0, 183, 255,0.25)";
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
       ctx.moveTo(azX, 0);
@@ -78,7 +79,7 @@ export default function MarketIntelligence() {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.fillStyle = isLight ? "rgba(4, 120, 87, 0.9)" : "rgba(110,231,183,0.85)";
+      ctx.fillStyle = isLight ? "rgba(4, 120, 87, 0.9)" : "rgba(107, 197, 224,0.85)";
       ctx.beginPath();
       ctx.moveTo(azX, MY - 30);
       ctx.lineTo(azX - 8, MY - 15);
@@ -146,9 +147,9 @@ export default function MarketIntelligence() {
     }
 
     const zones = [
-      { y: baseH * 0.25, h: 18, col: "rgba(24,201,139,0.1)", bor: "rgba(24,201,139,0.3)", x1: 3, x2: 18 },
-      { y: baseH * 0.58, h: 14, col: "rgba(110,231,183,0.06)", bor: "rgba(110,231,183,0.2)", x1: 12, x2: 30 },
-      { y: baseH * 0.72, h: 20, col: "rgba(24,201,139,0.07)", bor: "rgba(24,201,139,0.2)", x1: 25, x2: 45 }
+      { y: baseH * 0.25, h: 18, col: "rgba(0, 183, 255,0.1)", bor: "rgba(0, 183, 255,0.3)", x1: 3, x2: 18 },
+      { y: baseH * 0.58, h: 14, col: "rgba(107, 197, 224,0.06)", bor: "rgba(107, 197, 224,0.2)", x1: 12, x2: 30 },
+      { y: baseH * 0.72, h: 20, col: "rgba(0, 183, 255,0.07)", bor: "rgba(0, 183, 255,0.2)", x1: 25, x2: 45 }
     ];
 
     function draw(t) {
@@ -218,11 +219,11 @@ export default function MarketIntelligence() {
         const x = si * cw + 5 + cw / 2;
         const y = c.bull ? c.l - 8 : c.h + 8;
         const col = isLight
-          ? (c.bull ? "rgba(4,120,87,1)" : "rgba(24,201,139,0.95)")
-          : (c.bull ? "rgba(24,201,139,0.95)" : "rgba(255,77,106,0.9)");
+          ? (c.bull ? "rgba(4,120,87,1)" : "rgba(0, 183, 255,0.95)")
+          : (c.bull ? "rgba(0, 183, 255,0.95)" : "rgba(255,77,106,0.9)");
         const glow = isLight
           ? (c.bull ? "rgba(16,185,129,0.25)" : "rgba(225,29,72,0.25)")
-          : (c.bull ? "rgba(24,201,139,0.3)" : "rgba(255,77,106,0.3)");
+          : (c.bull ? "rgba(0, 183, 255,0.3)" : "rgba(255,77,106,0.3)");
         ctx.beginPath();
         ctx.arc(x, y, 3 + Math.sin(t * 0.003 + idx), 0, Math.PI * 2);
         ctx.fillStyle = col;
@@ -289,7 +290,7 @@ export default function MarketIntelligence() {
 
       ctx.fillStyle = isLight ? "rgba(225,29,72,0.06)" : "rgba(255,77,106,0.04)";
       ctx.fillRect(0, 0, W, H * 0.2);
-      ctx.fillStyle = isLight ? "rgba(16,185,129,0.08)" : "rgba(24,201,139,0.05)";
+      ctx.fillStyle = isLight ? "rgba(16,185,129,0.08)" : "rgba(0, 183, 255,0.05)";
       ctx.fillRect(0, H * 0.8, W, H * 0.2);
 
       ctx.strokeStyle = isLight ? "rgba(225,29,72,0.25)" : "rgba(255,77,106,0.15)";
@@ -299,7 +300,7 @@ export default function MarketIntelligence() {
       ctx.lineTo(W, H * 0.2);
       ctx.stroke();
 
-      ctx.strokeStyle = isLight ? "rgba(16,185,129,0.3)" : "rgba(24,201,139,0.2)";
+      ctx.strokeStyle = isLight ? "rgba(16,185,129,0.3)" : "rgba(0, 183, 255,0.2)";
       ctx.beginPath();
       ctx.moveTo(0, H * 0.8);
       ctx.lineTo(W, H * 0.8);
@@ -314,7 +315,7 @@ export default function MarketIntelligence() {
 
       // Fast Wave (Green)
       ctx.beginPath();
-      ctx.strokeStyle = isLight ? "rgba(4,120,87,0.95)" : "rgba(24,201,139,0.9)";
+      ctx.strokeStyle = isLight ? "rgba(4,120,87,0.95)" : "rgba(0, 183, 255,0.9)";
       ctx.lineWidth = 2;
       for (let x = 0; x < W; x++) {
         const y = MY + Math.sin(x * 0.025 + t * 0.001) * H * 0.35 + Math.sin(x * 0.06 - t * 5e-4) * H * 0.1;
@@ -324,7 +325,7 @@ export default function MarketIntelligence() {
 
       // Slow Wave (Mint)
       ctx.beginPath();
-      ctx.strokeStyle = isLight ? "rgba(16,185,129,0.85)" : "rgba(110, 231, 183, 0.75)";
+      ctx.strokeStyle = isLight ? "rgba(16,185,129,0.85)" : "rgba(107, 197, 224, 0.75)";
       ctx.lineWidth = 1.5;
       for (let x = 0; x < W; x++) {
         const y = MY + Math.sin((x - 8) * 0.025 + t * 0.001) * H * 0.35 + Math.sin((x - 8) * 0.06 - t * 5e-4) * H * 0.1;
@@ -337,7 +338,7 @@ export default function MarketIntelligence() {
         const val = Math.sin(x * 0.025 + t * 0.001) * H * 0.35 + Math.sin(x * 0.06 - t * 5e-4) * H * 0.1;
         ctx.fillStyle = isLight
           ? (val > 0 ? "rgba(225,29,72,0.3)" : "rgba(16,185,129,0.35)")
-          : (val > 0 ? "rgba(255,77,106,0.25)" : "rgba(24,201,139,0.28)");
+          : (val > 0 ? "rgba(255,77,106,0.25)" : "rgba(0, 183, 255,0.28)");
         ctx.fillRect(x, MY, 2, val * 0.3);
       }
 
@@ -361,11 +362,11 @@ export default function MarketIntelligence() {
         if (pm >= ps && m < s && MY + m < MY - H * 0.2) {
           ctx.beginPath();
           ctx.arc(x, MY + m, 4 + Math.sin(t * 0.004), 0, Math.PI * 2);
-          ctx.fillStyle = isLight ? "rgba(4,120,87,1)" : "rgba(24,201,139,0.95)";
+          ctx.fillStyle = isLight ? "rgba(4,120,87,1)" : "rgba(0, 183, 255,0.95)";
           ctx.fill();
           ctx.beginPath();
           ctx.arc(x, MY + m, 8, 0, Math.PI * 2);
-          ctx.fillStyle = isLight ? "rgba(16,185,129,0.25)" : "rgba(24,201,139,0.3)";
+          ctx.fillStyle = isLight ? "rgba(16,185,129,0.25)" : "rgba(0, 183, 255,0.3)";
           ctx.fill();
         }
       }
@@ -373,7 +374,7 @@ export default function MarketIntelligence() {
       ctx.font = '700 8px system-ui, -apple-system, sans-serif';
       ctx.fillStyle = isLight ? "rgba(225,29,72,0.7)" : "rgba(255,77,106,0.35)";
       ctx.fillText(tr('homeSections.marketIntelligence.overbought', 'OVERBOUGHT'), 8, H * 0.2 - 4);
-      ctx.fillStyle = isLight ? "rgba(4,120,87,0.75)" : "rgba(24,201,139,0.4)";
+      ctx.fillStyle = isLight ? "rgba(4,120,87,0.75)" : "rgba(0, 183, 255,0.4)";
       ctx.fillText(tr('homeSections.marketIntelligence.oversold', 'OVERSOLD'), 8, H * 0.8 + 12);
 
       ctx.restore();
@@ -403,20 +404,21 @@ export default function MarketIntelligence() {
 
   return (
     <section className={styles.intelligenceSection} aria-label={t('homeSections.marketIntelligence.ariaLabel', 'Three layers of market intelligence')}>
+      <WolfSectionBackdrop orbPattern="diagonal-tl" wolfMotif="pack-horizon" />
       <div className="container">
 
         {/* Section Header */}
         <SectionHeader
-          badge={t('homeSections.marketIntelligence.badge', 'CHRONOSX CORE ENGINE')}
+          badge={t('homeSections.marketIntelligence.badge', 'LUNAR WOLF CORE ENGINE')}
           title1={t('homeSections.marketIntelligence.title1', 'Three Layers of Market')}
           title2={t('homeSections.marketIntelligence.title2', 'Intelligence.')}
-          description={t('homeSections.marketIntelligence.description', 'ChronosX stacks multi-timeframe trend alignment, smart money liquidity flow, and AI execution filters into one synchronized institutional engine.')}
+          description={t('homeSections.marketIntelligence.description', 'Lunar Wolf stacks multi-timeframe trend alignment, smart money liquidity flow, and AI execution filters into one synchronized institutional engine.')}
         />
 
         {/* 3-Column Interactive Moving Cards with Hover Flip */}
         <div className={styles.layersGrid}>
 
-          {/* CARD 1: MULTI-TIMEFRAME · CHRONOSX AI */}
+          {/* CARD 1: MULTI-TIMEFRAME · LUNAR WOLF AI */}
           <div 
             className={styles.cardContainer} 
             onMouseEnter={() => setFlippedCards(prev => ({ ...prev, 0: true }))}
@@ -427,7 +429,7 @@ export default function MarketIntelligence() {
               {/* FRONT: Live Canvas 1 (fc1c) */}
               <div className={styles.cardFace}>
                 <div className={styles.terminalHeader}>
-                  <span className={styles.terminalTitle}>{t('homeSections.marketIntelligence.card1Title', 'MULTI-TIMEFRAME · CHRONOSX AI')}</span>
+                  <span className={styles.terminalTitle}>{t('homeSections.marketIntelligence.card1Title', 'MULTI-TIMEFRAME · LUNAR WOLF AI')}</span>
                   <div className={styles.liveBadge}>
                     <span className={styles.liveDot}></span>
                     <span>{t('homeSections.marketIntelligence.live', 'LIVE')}</span>
@@ -552,7 +554,7 @@ export default function MarketIntelligence() {
           </div>
 
 
-          {/* CARD 3: SIGNAL FILTER · CHRONOSX PRO */}
+          {/* CARD 3: SIGNAL FILTER · LUNAR WOLF PRO */}
           <div 
             className={styles.cardContainer} 
             onMouseEnter={() => setFlippedCards(prev => ({ ...prev, 2: true }))}
@@ -563,7 +565,7 @@ export default function MarketIntelligence() {
               {/* FRONT: Live Canvas 3 (fc3c) */}
               <div className={styles.cardFace}>
                 <div className={styles.terminalHeader}>
-                  <span className={styles.terminalTitle}>{t('homeSections.marketIntelligence.card3Title', 'SIGNAL FILTER · CHRONOSX PRO')}</span>
+                  <span className={styles.terminalTitle}>{t('homeSections.marketIntelligence.card3Title', 'SIGNAL FILTER · LUNAR WOLF PRO')}</span>
                   <div className={styles.liveBadge}>
                     <span className={styles.liveDot}></span>
                     <span>{t('homeSections.marketIntelligence.live', 'LIVE')}</span>

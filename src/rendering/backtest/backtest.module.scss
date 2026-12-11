@@ -10,7 +10,7 @@
   height: calc(100vh - 64px);
   height: calc(100dvh - 64px);
   max-height: calc(100dvh - 64px);
-  background-color: #030806;
+  background-color: #040709;
   color: var(--text-color, var(--palette-slate-50));
   position: relative;
   padding: 0;
@@ -205,7 +205,7 @@
   white-space: nowrap;
 
   [data-theme="light"] & {
-    background: rgba(4, 120, 87, 0.1);
+    background: rgba(3, 105, 161, 0.1);
     color: var(--palette-emerald-700);
   }
 }
@@ -283,7 +283,7 @@
   white-space: nowrap;
 
   [data-theme="light"] & {
-    background: rgba(4, 120, 87, 0.08);
+    background: rgba(3, 105, 161, 0.08);
     color: var(--palette-emerald-700);
   }
 }

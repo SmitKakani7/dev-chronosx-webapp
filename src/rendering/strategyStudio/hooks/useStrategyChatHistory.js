@@ -14,7 +14,7 @@ export default function useStrategyChatHistory({ setMessages, setCurrentDraft, s
 
     /**
      * Action 3: Load Sidebar History List
-     * GET /backtest/v1/interactive-sessions?user_id={user_id}
+     * GET /api/v1/backtest/interactive-sessions?user_id={user_id}
      */
     const loadHistoryList = useCallback(async () => {
         setHistoryLoading(true);
@@ -56,7 +56,7 @@ export default function useStrategyChatHistory({ setMessages, setCurrentDraft, s
 
     /**
      * Action 4: When User Clicks a Chat in History
-     * GET /backtest/v1/interactive-sessions?session_id={sessionId}
+     * GET /api/v1/backtest/interactive-sessions?session_id={sessionId}
      */
     const handleSelectHistorySession = useCallback(async (sessionId) => {
         if (!sessionId) return;
@@ -178,7 +178,7 @@ export default function useStrategyChatHistory({ setMessages, setCurrentDraft, s
 
     /**
      * Action 5: Delete a Chat Session
-     * DELETE /backtest/v1/wizard/chat-sessions/{user_id}/{sessionId}
+     * DELETE /api/v1/backtest/wizard/chat-sessions/{user_id}/{sessionId}
      */
     const handleDeleteSession = useCallback(async (sessionId, e) => {
         if (e) e.stopPropagation();

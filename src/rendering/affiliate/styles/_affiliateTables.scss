@@ -1,7 +1,7 @@
 $primary: var(--brand-primary);
 $primaryDark: var(--palette-emerald-500);
 $bgDark: var(--palette-page-dark);
-$cardDark: #0C0E0D;
+$cardDark: #081016;
 $border: transparent;
 $borderSubtle: rgba(var(--palette-white-rgb), 0.04);
 $text: var(--palette-white);
@@ -25,7 +25,7 @@ $danger: var(--palette-red-400);
 
     /* Tables */
     .tableWrapperCard {
-        background: #0B0E0D;
+        background: #081016;
         border: none;
         border-radius: 18px;
         padding: 28px 30px;
@@ -58,7 +58,7 @@ $danger: var(--palette-red-400);
                     font-size: 19px;
                     font-weight: 700;
                     margin: 0;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     letter-spacing: -0.2px;
 
                     [data-theme='light'] &, :global(html.light) &, :global([data-theme='light']) &, :global(.light) &, :global(.isLight) & {
@@ -80,7 +80,7 @@ $danger: var(--palette-red-400);
 
             .searchBar {
                 input {
-                    background: #060807;
+                    background: #040709;
                     border: none;
                     border-radius: 9999px;
                     padding: 9px 20px;
@@ -505,7 +505,7 @@ $danger: var(--palette-red-400);
         align-items: stretch;
 
         .marketingPitchCard {
-            background: #040D09;
+            background: #040709;
             border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
             border-radius: 16px;
             padding: 22px;
@@ -530,7 +530,7 @@ $danger: var(--palette-red-400);
                     font-size: 15px;
                     font-weight: 700;
                     margin: 0;
-                    font-family: "Euclid-Bold", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                     line-height: 1.3;
                 }
 

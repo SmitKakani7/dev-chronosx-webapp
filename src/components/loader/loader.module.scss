@@ -1,5 +1,5 @@
 // ============================================================================
-// Chronos X - Premium Candlestick Market Loader
+// Lunar Wolf - Premium Candlestick Market Loader
 // GPU-accelerated financial market candlestick animation
 // ============================================================================
 
@@ -157,7 +157,7 @@
 // ----------------------------------------------------------------------------
 .bullish {
     .candleBody {
-        background: linear-gradient(180deg, #2DD4BF 0%, var(--palette-emerald-500) 50%, var(--palette-emerald-600) 100%);
+        background: linear-gradient(180deg, #69CDFF 0%, var(--palette-emerald-500) 50%, var(--palette-emerald-600) 100%);
         box-shadow: 0 0 10px rgba(var(--palette-emerald-500-rgb), 0.55), 0 0 18px rgba(var(--palette-emerald-500-rgb), 0.22);
     }
     .wickUpper,

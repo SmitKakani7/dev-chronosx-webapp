@@ -188,7 +188,7 @@
             font-weight: 700;
             margin: 0;
             color: var(--brand-primary);
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             text-transform: uppercase;
             letter-spacing: 0.5px;
 
@@ -262,7 +262,7 @@
             font-size: 36px;
             font-weight: 800;
             color: var(--brand-primary);
-            font-family: "Euclid-Bold", sans-serif;
+            font-family: var(--font-inter-sans), "Inter", sans-serif;
             letter-spacing: -0.5px;
             word-break: break-word;
 

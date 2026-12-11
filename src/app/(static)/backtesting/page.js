@@ -4,19 +4,19 @@ export const metadata = {
   title: 'Backtesting Engine — Test Ideas & Trade With Confidence',
   description: 'Validate your trading strategies, bots, and custom ideas using historical market data. Analyze win rate, profit factor, drawdown, and optimize before going live.',
   alternates: {
-    canonical: 'https://chronosx.com/backtesting',
+    canonical: 'https://lunarwolf.ai/backtesting',
   },
   openGraph: {
-    title: 'Backtesting Engine — Test Ideas & Trade With Confidence | ChronosX',
+    title: 'Backtesting Engine — Test Ideas & Trade With Confidence | Lunar Wolf',
     description: 'Validate your trading strategies, bots, and custom ideas using historical market data. Analyze win rate, profit factor, drawdown, and optimize before going live.',
-    url: 'https://chronosx.com/backtesting',
-    siteName: 'ChronosX',
+    url: 'https://lunarwolf.ai/backtesting',
+    siteName: 'Lunar Wolf',
     images: [
       {
         url: '/assets/logo/logo.png',
         width: 1200,
         height: 630,
-        alt: 'ChronosX Backtesting Engine',
+        alt: 'Lunar Wolf Backtesting Engine',
       },
     ],
     locale: 'en_US',
@@ -24,7 +24,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Backtesting Engine — Test Ideas & Trade With Confidence | ChronosX',
+    title: 'Backtesting Engine — Test Ideas & Trade With Confidence | Lunar Wolf',
     description: 'Validate your trading strategies, bots, and custom ideas using historical market data.',
     images: ['/assets/logo/logo.png'],
   },
@@ -33,10 +33,10 @@ export const metadata = {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  'name': 'ChronosX Backtesting Engine',
+  'name': 'Lunar Wolf Backtesting Engine',
   'operatingSystem': 'Web',
   'applicationCategory': 'FinanceApplication',
-  'url': 'https://chronosx.com/backtesting',
+  'url': 'https://lunarwolf.ai/backtesting',
   'description': 'Validate your trading strategies, bots, and custom ideas using historical market data. Analyze win rate, profit factor, drawdown, and optimize before going live.',
   'offers': {
     '@type': 'Offer',

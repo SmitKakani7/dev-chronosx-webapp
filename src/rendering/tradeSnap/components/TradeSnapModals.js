@@ -99,7 +99,7 @@ export default function TradeSnapModals({
                     >
                         <div className={styles.historyDrawerHeader}>
                             <div className={styles.historyHeaderTitleWrap}>
-                                <ClockHistoryIcon size={18} color="#18C98B" />
+                                <ClockHistoryIcon size={18} color="#00B7FF" />
                                 <span className={styles.historyDrawerTitle}>
                                     {t('tradeSnap.historyTitle', 'AI Trade History')}
                                 </span>

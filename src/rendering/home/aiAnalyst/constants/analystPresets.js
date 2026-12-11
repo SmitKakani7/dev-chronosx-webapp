@@ -67,7 +67,7 @@ export function getFeaturePoints(t) {
     {
       num: '01',
       title: t('homeSections.aiAnalyst.point1Title', 'Grounded in Live Platform Telemetry.'),
-      desc: t('homeSections.aiAnalyst.point1Desc', 'ChronosX inspects real-time tick data, scanner rankings, and your active charts. It reasons directly from live market reality—not generic internet guesses.'),
+      desc: t('homeSections.aiAnalyst.point1Desc', 'Lunar Wolf inspects real-time tick data, scanner rankings, and your active charts. It reasons directly from live market reality—not generic internet guesses.'),
     },
     {
       num: '02',

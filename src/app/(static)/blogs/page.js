@@ -4,19 +4,19 @@ export const metadata = {
     title: 'Institutional Research & Trading Insights',
     description: 'Expert analysis, Smart Money Concepts, Order Block breakdowns, and algorithmic FX strategies from institutional trading veterans.',
     alternates: {
-        canonical: 'https://chronosx.com/blogs',
+        canonical: 'https://lunarwolf.ai/blogs',
     },
     openGraph: {
-        title: 'Institutional Research & Trading Insights | ChronosX',
+        title: 'Institutional Research & Trading Insights | Lunar Wolf',
         description: 'Expert analysis, Smart Money Concepts, Order Block breakdowns, and algorithmic FX strategies from institutional trading veterans.',
-        url: 'https://chronosx.com/blogs',
-        siteName: 'ChronosX',
+        url: 'https://lunarwolf.ai/blogs',
+        siteName: 'Lunar Wolf',
         images: [
             {
                 url: '/assets/logo/logo.png',
                 width: 1200,
                 height: 630,
-                alt: 'ChronosX Institutional Research & Trading Insights',
+                alt: 'Lunar Wolf Institutional Research & Trading Insights',
             },
         ],
         locale: 'en_US',
@@ -24,7 +24,7 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Institutional Research & Trading Insights | ChronosX',
+        title: 'Institutional Research & Trading Insights | Lunar Wolf',
         description: 'Expert analysis, Smart Money Concepts, Order Block breakdowns, and algorithmic FX strategies.',
         images: ['/assets/logo/logo.png'],
     },
@@ -33,14 +33,14 @@ export const metadata = {
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    'name': 'ChronosX Institutional Research & Trading Insights',
-    'url': 'https://chronosx.com/blogs',
+    'name': 'Lunar Wolf Institutional Research & Trading Insights',
+    'url': 'https://lunarwolf.ai/blogs',
     'description': 'Expert analysis, Smart Money Concepts, Order Block breakdowns, and algorithmic FX strategies from institutional trading veterans.',
     'publisher': {
         '@type': 'Organization',
-        'name': 'ChronosX',
-        'url': 'https://chronosx.com',
-        'logo': 'https://chronosx.com/assets/logo/logo.png'
+        'name': 'Lunar Wolf',
+        'url': 'https://lunarwolf.ai',
+        'logo': 'https://lunarwolf.ai/assets/logo/logo.png'
     }
 };
 

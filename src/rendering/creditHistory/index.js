@@ -161,7 +161,7 @@ export default function CreditHistory({ embedMode = false }) {
                 <CommonSectionHeader
                     badge={t('creditHistory.badge', 'CREDIT VAULT & AUDIT LOG')}
                     badgeIcon={
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="12" cy="12" r="9" />
                             <path d="M12 6v12M15 9.5a3 3 0 0 0-3-2.5h-1a2.5 2.5 0 0 0 0 5h2a2.5 2.5 0 0 1 0 5h-1a3 3 0 0 1-3-2.5" />
                         </svg>
@@ -176,7 +176,7 @@ export default function CreditHistory({ embedMode = false }) {
             <div className={styles.statsGrid}>
                 <div className={styles.statCard}>
                     <div className={styles.statIconBox}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2">
                             <rect x="2" y="5" width="20" height="14" rx="2" />
                             <line x1="2" y1="10" x2="22" y2="10" />
                         </svg>
@@ -218,7 +218,7 @@ export default function CreditHistory({ embedMode = false }) {
                 <div className={styles.historyHeader}>
                     <div className={styles.historyHeaderLeft}>
                         <div className={styles.cardHeaderIcon}>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2">
                                 <circle cx="12" cy="12" r="10" />
                                 <polyline points="12 6 12 12 16 14" />
                             </svg>
@@ -234,7 +234,7 @@ export default function CreditHistory({ embedMode = false }) {
                     <Loader centered size="lg" />
                 ) : creditHistory.length === 0 ? (
                     <div className={styles.emptyState}>
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(24, 201, 139, 0.4)" strokeWidth="1.5">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(0, 183, 255, 0.4)" strokeWidth="1.5">
                             <rect x="2" y="5" width="20" height="14" rx="2" />
                             <line x1="2" y1="10" x2="22" y2="10" />
                         </svg>

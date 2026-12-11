@@ -6,32 +6,32 @@ import { useLanguage } from '@/context/LanguageContext';
 
 const SproutIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 22V12M12 12C12 7 6.5 5.5 3 6.5C3 11 6.5 14 12 12ZM12 12C12 5.5 17.5 4 21 5C21 9.5 17.5 12.5 12 12Z" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M7 22H17" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" />
+        <path d="M12 22V12M12 12C12 7 6.5 5.5 3 6.5C3 11 6.5 14 12 12ZM12 12C12 5.5 17.5 4 21 5C21 9.5 17.5 12.5 12 12Z" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M7 22H17" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" />
     </svg>
 );
 
 const GrowthChartIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="3" y="14" width="4" height="7" rx="1" stroke="#18C98B" strokeWidth="1.8" />
-        <rect x="10" y="10" width="4" height="11" rx="1" stroke="#18C98B" strokeWidth="1.8" />
-        <rect x="17" y="5" width="4" height="16" rx="1" stroke="#18C98B" strokeWidth="1.8" />
-        <path d="M3 10L10 6L17 3L21 2M21 2H17M21 2V6" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="3" y="14" width="4" height="7" rx="1" stroke="#00B7FF" strokeWidth="1.8" />
+        <rect x="10" y="10" width="4" height="11" rx="1" stroke="#00B7FF" strokeWidth="1.8" />
+        <rect x="17" y="5" width="4" height="16" rx="1" stroke="#00B7FF" strokeWidth="1.8" />
+        <path d="M3 10L10 6L17 3L21 2M21 2H17M21 2V6" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 );
 
 const LightningIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 );
 
 const TrophyIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M6 4H18V11C18 14.3137 15.3137 17 12 17C8.68629 17 6 14.3137 6 11V4Z" stroke="#18C98B" strokeWidth="2" strokeLinejoin="round" />
-        <path d="M6 7H3C2.44772 7 2 7.44772 2 8V9C2 10.6569 3.34315 12 5 12H6" stroke="#18C98B" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M18 7H21C21.5523 7 22 7.44772 22 8V9C22 10.6569 20.6569 12 19 12H18" stroke="#18C98B" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M12 17V20M8 22H16" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" />
+        <path d="M6 4H18V11C18 14.3137 15.3137 17 12 17C8.68629 17 6 14.3137 6 11V4Z" stroke="#00B7FF" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M6 7H3C2.44772 7 2 7.44772 2 8V9C2 10.6569 3.34315 12 5 12H6" stroke="#00B7FF" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M18 7H21C21.5523 7 22 7.44772 22 8V9C22 10.6569 20.6569 12 19 12H18" stroke="#00B7FF" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M12 17V20M8 22H16" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" />
     </svg>
 );
 
@@ -96,7 +96,7 @@ export default function Step({ selectedLevel: controlledLevel, onSelectLevel }) 
                     {t('onboarding.step1.title', 'What is your')} <span className={styles.accentText}>{t('onboarding.step1.titleAccent', 'trading experience?')}</span>
                 </h1>
                 <p className={styles.subtitle}>
-                    {t('onboarding.step1.subtitle', 'ChronosX calibrates its AI advisor, risk telemetry, and scanner thresholds to your exact experience level.')}
+                    {t('onboarding.step1.subtitle', 'Lunar Wolf calibrates its AI advisor, risk telemetry, and scanner thresholds to your exact experience level.')}
                 </p>
             </div>
 

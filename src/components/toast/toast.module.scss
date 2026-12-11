@@ -33,14 +33,14 @@
     }
 
     &.success {
-        background: linear-gradient(135deg, #0B1E16 0%, #06100B 100%);
+        background: linear-gradient(135deg, #19424B 0%, #040709 100%);
         color: var(--text-on-dark);
         border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.45);
         box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.75), 0 0 15px rgba(var(--palette-emerald-500-rgb), 0.15);
     }
 
     &.info {
-        background: #0D0E15;
+        background: #0A111A;
         color: var(--text-on-dark);
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     }

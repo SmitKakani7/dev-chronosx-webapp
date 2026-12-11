@@ -18,9 +18,9 @@ export default function GlobalError({ error, reset }) {
       <body style={{
         margin: 0,
         padding: 0,
-        backgroundColor: '#040605',
+        backgroundColor: '#040709',
         color: '#FFFFFF',
-        fontFamily: 'system-ui, -apple-system, sans-serif',
+        fontFamily: 'Inter, Roboto, system-ui, -apple-system, sans-serif',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -34,9 +34,9 @@ export default function GlobalError({ error, reset }) {
             gap: '8px',
             padding: '6px 16px',
             borderRadius: '99px',
-            backgroundColor: 'rgba(24, 201, 139, 0.1)',
-            border: '1px solid rgba(24, 201, 139, 0.35)',
-            color: '#18C98B',
+            backgroundColor: 'rgba(0, 183, 255, 0.1)',
+            border: '1px solid rgba(51, 172, 224, 0.35)',
+            color: '#00B7FF',
             fontSize: '12px',
             fontWeight: 'bold',
             letterSpacing: '1px',
@@ -46,17 +46,17 @@ export default function GlobalError({ error, reset }) {
               width: '6px',
               height: '6px',
               borderRadius: '50%',
-              backgroundColor: '#18C98B',
+              backgroundColor: '#00B7FF',
             }} />
             {getTranslation(lang, 'errors.global.tag', 'AUTO-RECONNECTING • LIVE SYNC')}
           </div>
 
-          <h1 style={{ fontSize: '36px', fontWeight: '800', margin: '0 0 16px 0', color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: '36px', fontWeight: '400', margin: '0 0 16px 0', color: '#FFFFFF' }}>
             {getTranslation(lang, 'errors.boundary.headingPrefix', 'We Will')}{' '}
-            <span style={{ color: '#18C98B' }}>{getTranslation(lang, 'errors.boundary.headingHighlight', 'Connect Soon')}</span>
+            <span style={{ color: '#81D9FF', fontWeight: '600' }}>{getTranslation(lang, 'errors.boundary.headingHighlight', 'Connect Soon')}</span>
           </h1>
 
-          <p style={{ color: '#9C9A96', fontSize: '15px', lineHeight: '1.6', marginBottom: '32px' }}>
+          <p style={{ color: '#99A1AF', fontSize: '15px', lineHeight: '1.6', marginBottom: '32px' }}>
             {getTranslation(lang, 'errors.global.desc', 'Establishing a secure connection with the live telemetry engine. Your session and settings are safely preserved.')}
           </p>
 
@@ -67,11 +67,12 @@ export default function GlobalError({ error, reset }) {
               style={{
                 padding: '12px 28px',
                 borderRadius: '99px',
-                backgroundColor: '#18C98B',
-                color: '#000000',
-                fontWeight: 'bold',
+                backgroundColor: '#000000',
+                color: '#FFFFFF',
+                fontWeight: '500',
                 fontSize: '13px',
-                border: 'none',
+                border: '1px solid rgba(107, 197, 224, 0.35)',
+                boxShadow: '0 2px 2px 0 rgba(255, 255, 255, 0.26) inset, 0 6px 14px 0 rgba(107, 177, 224, 0.80) inset',
                 cursor: 'pointer',
               }}
             >
@@ -82,10 +83,10 @@ export default function GlobalError({ error, reset }) {
               style={{
                 padding: '12px 28px',
                 borderRadius: '99px',
-                backgroundColor: '#14100B',
-                border: '1px solid rgba(24, 201, 139, 0.35)',
-                color: '#18C98B',
-                fontWeight: 'bold',
+                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                border: '1px solid rgba(51, 172, 224, 0.35)',
+                color: '#81D9FF',
+                fontWeight: '500',
                 fontSize: '13px',
                 textDecoration: 'none',
               }}

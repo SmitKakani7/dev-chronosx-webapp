@@ -165,7 +165,7 @@ const TickerCard = React.memo(function TickerCard({ item, flashDir, onClick }) {
             onError={() => setImgError(true)}
           />
         ) : (
-          <span className={styles.tickerFallbackChar} style={{ color: item.color || '#6EE7B7' }}>
+          <span className={styles.tickerFallbackChar} style={{ color: item.color || '#81D9FF' }}>
             {item.fallbackChar || item.name.charAt(0)}
           </span>
         )}

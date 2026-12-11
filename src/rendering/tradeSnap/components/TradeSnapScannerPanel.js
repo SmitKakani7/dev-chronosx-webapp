@@ -54,7 +54,7 @@ export default function TradeSnapScannerPanel({
                 </h3>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginLeft: 'auto' }}>
                     {creditCost > 0 && (
-                        <span style={{ fontSize: '12px', fontWeight: 600, color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', padding: '3px 10px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
+                        <span style={{ fontSize: '12px', fontWeight: 600, color: '#00B7FF', background: 'rgba(0, 183, 255, 0.1)', padding: '3px 10px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
                             {t('tradeSnap.tradeSnapScannerPanel.creditsPerUsage', '{{count}} Credits / Usage', { count: creditCost })}
                         </span>
                     )}

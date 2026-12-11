@@ -81,7 +81,7 @@ export function InteractiveErrorBubble({
                         )}
                     </div>
                     <span className={styles.errorTitle}>
-                        {error?.title || (isCredits ? 'Insufficient CX Credits' : 'AI Service Temporarily Unavailable')}
+                        {error?.title || (isCredits ? 'Insufficient LW Credits' : 'AI Service Temporarily Unavailable')}
                     </span>
                 </div>
                 <span className={styles.errorTag}>
@@ -92,8 +92,8 @@ export function InteractiveErrorBubble({
             <div className={styles.errorBody}>
                 <div className={styles.errorDesc}>
                     {error?.message || error?.text || (isCredits
-                        ? 'You do not have enough CX credits to continue.'
-                        : 'Unable to communicate with the ChronosX Copilot API. The service may be temporarily unavailable.')}
+                        ? 'You do not have enough LW credits to continue.'
+                        : 'Unable to communicate with the Lunar Wolf Copilot API. The service may be temporarily unavailable.')}
                 </div>
                 {error?.suggestion && (
                     <div className={styles.errorSuggestion}>{error.suggestion}</div>

@@ -4,7 +4,7 @@ export const DEFAULT_INDICATOR_CONFIGS = {
     ema10: { length: 10, source: 'close', color: '#00E5FF', lineWidth: 1.5 },
     ema20: { length: 20, source: 'close', color: '#38BDF8', lineWidth: 1.5 },
     ema50: { length: 50, source: 'close', color: '#AA00FF', lineWidth: 1.5 },
-    bollinger: { length: 20, stdDev: 2, source: 'close', color: 'rgba(24, 201, 139, 0.7)', lineWidth: 1 },
+    bollinger: { length: 20, stdDev: 2, source: 'close', color: 'rgba(0, 183, 255, 0.7)', lineWidth: 1 },
     pivot: { type: 'Standard', pColor: '#38BDF8', rColor: '#EF5350', sColor: '#26A69A', lineWidth: 1 },
     rsi: { length: 14, overbought: 70, oversold: 30, color: '#AA00FF', lineWidth: 1.8 },
     macd: { fast: 12, slow: 26, signal: 9, macdColor: '#00E5FF', signalColor: '#38BDF8', lineWidth: 1.8 },
@@ -61,7 +61,7 @@ export const DEFAULT_MAIN_OVERLAYS = [
     { id: 'sma_200', name: 'SMA 200', type: 'SMA', length: 200, period: 200, color: '#00E676', source: 'close', lineWidth: 1.5, visible: false },
 ];
 
-export const MA_COLOR_PALETTE = ['#38BDF8', '#00E5FF', '#AA00FF', '#0284C7', '#FF1744', '#00E676', '#26A69A', '#E91E63', '#18C98B'];
+export const MA_COLOR_PALETTE = ['#38BDF8', '#00E5FF', '#AA00FF', '#0284C7', '#FF1744', '#00E676', '#26A69A', '#E91E63', '#00B7FF'];
 
 export const DEFAULT_ACTIVE_INDICATORS = {
     bollinger: false,

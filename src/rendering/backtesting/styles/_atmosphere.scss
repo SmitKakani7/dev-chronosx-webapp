@@ -36,7 +36,7 @@
   transform: translateX(-50%);
   width: 800px;
   height: 450px;
-  background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(0, 242, 254, 0.08) 50%, transparent 80%);
+  background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(0, 211, 242, 0.08) 50%, transparent 80%);
   filter: blur(80px);
   pointer-events: none;
   z-index: 1;
@@ -90,7 +90,7 @@
   left: -10%;
   width: 700px;
   height: 500px;
-  background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.14) 0%, rgba(0, 242, 254, 0.06) 60%, transparent 80%);
+  background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.14) 0%, rgba(0, 211, 242, 0.06) 60%, transparent 80%);
   filter: blur(90px);
   pointer-events: none;
   z-index: 1;

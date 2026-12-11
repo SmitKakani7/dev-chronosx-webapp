@@ -51,7 +51,7 @@ function IndicatorsDropdownMenuComponent({
                 width: '290px',
                 minWidth: '290px',
                 padding: '8px',
-                background: isLight ? '#FFFFFF' : '#121514',
+                background: isLight ? '#FFFFFF' : '#0A111A',
                 border: isLight ? '1px solid #CBD5E1' : '1px solid rgba(255, 255, 255, 0.14)',
                 borderRadius: '10px',
                 zIndex: 120,
@@ -199,7 +199,7 @@ function IndicatorsDropdownMenuComponent({
                             onClick={() => setSelectedCategory(cat.id)}
                             style={{
                                 background: isCatActive
-                                    ? (isLight ? '#059669' : '#18C98B')
+                                    ? (isLight ? '#059669' : '#00B7FF')
                                     : (isLight ? '#F1F5F9' : 'rgba(255,255,255,0.05)'),
                                 color: isCatActive
                                     ? '#FFFFFF'
@@ -269,13 +269,13 @@ function IndicatorsDropdownMenuComponent({
                                     padding: '6px 8px',
                                     borderRadius: '6px',
                                     background: isSelected
-                                        ? (isLight ? '#ECFDF5' : 'rgba(24, 201, 139, 0.14)')
+                                        ? (isLight ? '#ECFDF5' : 'rgba(0, 183, 255, 0.14)')
                                         : 'transparent',
                                     color: isSelected
-                                        ? (isLight ? '#059669' : '#18C98B')
+                                        ? (isLight ? '#059669' : '#00B7FF')
                                         : (isLight ? '#0F172A' : 'rgba(255, 255, 255, 0.85)'),
                                     border: isSelected
-                                        ? (isLight ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(24, 201, 139, 0.25)')
+                                        ? (isLight ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(0, 183, 255, 0.25)')
                                         : '1px solid transparent',
                                     fontSize: '12px',
                                     cursor: 'pointer',
@@ -305,7 +305,7 @@ function IndicatorsDropdownMenuComponent({
                                     </span>
                                 </div>
                                 {isSelected && (
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={isLight ? '#059669' : '#18C98B'} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={isLight ? '#059669' : '#00B7FF'} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
                                         <polyline points="20 6 9 17 4 12" />
                                     </svg>
                                 )}

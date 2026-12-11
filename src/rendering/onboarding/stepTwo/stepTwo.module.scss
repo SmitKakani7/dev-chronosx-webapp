@@ -64,7 +64,7 @@
         color: var(--text-on-dark);
         line-height: 1.15;
         margin: 0 0 10px 0;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         letter-spacing: -0.5px;
 
         :global(html.light) &,
@@ -106,7 +106,7 @@
         font-size: 14.5px;
         line-height: 1.5;
         margin: 0;
-        font-family: "Euclid-Regular", sans-serif;
+        font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
 
         :global(html.light) &,
         :global(html[data-theme='light']) &,
@@ -299,7 +299,7 @@
                 font-size: 16px;
                 font-weight: 700;
                 margin: 0 0 5px 0;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
             }
 
             .optionDesc {
@@ -307,7 +307,7 @@
                 font-size: 13px;
                 line-height: 1.45;
                 margin: 0;
-                font-family: "Euclid-Regular", sans-serif;
+                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
             }
         }
 

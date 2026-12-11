@@ -190,8 +190,8 @@ export default function EmailOtpVerification({
         <div className={isInline ? styles.inlineOtpWrapper : styles.authCard}>
             {showLogo && !isInline && (
                 <div className={styles.logoWrapper}>
-                        <Link href="/" className={styles.logoLink} title="ChronosX Home">
-                            <img src={Logo} alt="ChronosX Logo" className={styles.logoImg} />
+                        <Link href="/" className={styles.logoLink} title="Lunar Wolf Home">
+                            <img src={Logo} alt="Lunar Wolf Logo" className={styles.logoImg} />
                         </Link>
                     </div>
                 )}

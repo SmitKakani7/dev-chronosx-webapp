@@ -5,7 +5,7 @@
     color: var(--text-on-dark);
     position: relative;
     overflow: hidden;
-    font-family: "Euclid-Regular", sans-serif;
+    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
     box-sizing: border-box;
 
     :global(html.light) & {
@@ -100,7 +100,7 @@
         font-weight: 800;
         line-height: 1.2;
         margin: 0 0 16px;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         color: var(--text-on-dark);
         background: none;
         -webkit-text-fill-color: initial;
@@ -426,7 +426,7 @@
         line-height: 1.35;
         color: var(--text-on-dark);
         margin: 0;
-        font-family: "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
         word-break: break-word;
 
         @include respond-to('tab') {

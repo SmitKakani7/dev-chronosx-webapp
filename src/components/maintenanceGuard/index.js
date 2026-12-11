@@ -177,7 +177,7 @@ export default function MaintenanceGuard() {
           <div className={styles.logoRow}>
             <Image
               src="/assets/logo/logo.png"
-              alt={t('maintenance.logoAlt', 'ChronosX')}
+              alt={t('maintenance.logoAlt', 'Lunar Wolf')}
               width={190}
               height={44}
               priority

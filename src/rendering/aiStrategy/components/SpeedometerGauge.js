@@ -102,11 +102,11 @@ export default function SpeedometerGauge({
     } else if (normalizedLabel.includes('STRONG') && (normalizedLabel.includes('BULL') || normalizedLabel.includes('BUY'))) {
         activeZone = 'strong_bullish';
         activeName = 'STRONG BULLISH';
-        activeColor = '#18C98B';
+        activeColor = '#00B7FF';
     } else if (normalizedLabel.includes('BULL') || normalizedLabel.includes('BUY')) {
         activeZone = 'bullish';
         activeName = 'BULLISH';
-        activeColor = '#18C98B';
+        activeColor = '#00B7FF';
     } else if (normalizedLabel.includes('MODERATE') || normalizedLabel.includes('MEDIUM')) {
         activeZone = 'neutral';
         activeName = 'MODERATE RISK';
@@ -118,7 +118,7 @@ export default function SpeedometerGauge({
     } else if (normalizedLabel.includes('LOW') && normalizedLabel.includes('RISK')) {
         activeZone = 'strong_bullish';
         activeName = 'LOW RISK';
-        activeColor = '#18C98B';
+        activeColor = '#00B7FF';
     } else {
         if (animatedScore < 20) {
             activeZone = 'strong_bearish';
@@ -135,11 +135,11 @@ export default function SpeedometerGauge({
         } else if (animatedScore <= 80) {
             activeZone = 'bullish';
             activeName = 'BULLISH';
-            activeColor = '#18C98B';
+            activeColor = '#00B7FF';
         } else {
             activeZone = 'strong_bullish';
             activeName = 'STRONG BULLISH';
-            activeColor = '#18C98B';
+            activeColor = '#00B7FF';
         }
     }
 
@@ -192,7 +192,7 @@ export default function SpeedometerGauge({
                             <stop offset="25%" stopColor="#F97316" />
                             <stop offset="50%" stopColor="#EAB308" />
                             <stop offset="75%" stopColor="#10B981" />
-                            <stop offset="100%" stopColor="#18C98B" />
+                            <stop offset="100%" stopColor="#00B7FF" />
                         </linearGradient>
                     </defs>
 
@@ -205,7 +205,7 @@ export default function SpeedometerGauge({
                                 <text x="160" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 30 && animatedScore <= 50 ? '#EAB308' : defaultTextColor} fontFamily="monospace">{customMax === 100 ? 40 : Math.round(customMax * 0.4)}</text>
                                 <text x="230" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 50 && animatedScore <= 70 ? '#84CC16' : defaultTextColor} fontFamily="monospace">{customMax === 100 ? 60 : Math.round(customMax * 0.6)}</text>
                                 <text x="270" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 70 && animatedScore <= 90 ? '#10B981' : defaultTextColor} fontFamily="monospace">{customMax === 100 ? 80 : Math.round(customMax * 0.8)}</text>
-                                <text x={cx + r + 16} y={cy} textAnchor="start" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore > 90 ? '#18C98B' : defaultTextColor} fontFamily="monospace">{customMax}</text>
+                                <text x={cx + r + 16} y={cy} textAnchor="start" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore > 90 ? '#00B7FF' : defaultTextColor} fontFamily="monospace">{customMax}</text>
                             </>
                         ) : (
                             <>
@@ -357,7 +357,7 @@ export default function SpeedometerGauge({
                         fontWeight="800"
                         fill={activeColor}
                         letterSpacing="0.8px"
-                        fontFamily="'Euclid-Bold', 'Inter', sans-serif"
+                        fontFamily="'Inter', sans-serif"
                     >
                         {statusText || ({
                             'STRONG BEARISH': t('aiStrategy.speedometerGauge.strongBearishCaps', 'STRONG BEARISH'),
@@ -391,7 +391,7 @@ export default function SpeedometerGauge({
                             fontSize="11.5"
                             fontWeight="700"
                             letterSpacing="0.5px"
-                            fontFamily="'Euclid-Bold', 'Inter', sans-serif"
+                            fontFamily="'Inter', sans-serif"
                         >
                             <tspan fill={defaultTextColor}>{t('aiStrategy.speedometerGauge.confidence', 'CONFIDENCE')}: </tspan>
                             <tspan fill={activeColor} fontWeight="800">{confidence}</tspan>

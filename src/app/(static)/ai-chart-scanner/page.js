@@ -5,17 +5,17 @@ export const metadata = {
     description:
         "Upload any TradingView, Broker, or broker chart screenshot and get instant institutional AI trade signals. Dual Vision AI and live indicator confluence with precise Entry, Stop-Loss, and Multi-TP targets.",
     openGraph: {
-        title: "AI Chart Scanner — Instant Vision AI Technical Pattern Scanner | ChronosX",
+        title: "AI Chart Scanner — Instant Vision AI Technical Pattern Scanner | Lunar Wolf",
         description:
             "Upload any TradingView, Broker, or broker chart screenshot and get instant institutional AI trade signals.",
-        url: "https://chronosx.com/ai-chart-scanner",
-        siteName: "ChronosX",
+        url: "https://lunarwolf.ai/ai-chart-scanner",
+        siteName: "Lunar Wolf",
         images: [
             {
                 url: "/assets/images/ai-trade.png",
                 width: 1200,
                 height: 630,
-                alt: "ChronosX AI Chart Scanner"
+                alt: "Lunar Wolf AI Chart Scanner"
             }
         ],
         locale: "en_US",
@@ -23,23 +23,23 @@ export const metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "AI Chart Scanner — ChronosX Vision Scanner",
+        title: "AI Chart Scanner — Lunar Wolf Vision Scanner",
         description:
             "Upload any chart screenshot and receive precise BUY / SELL / NO-TRADE execution setups in seconds.",
         images: ["/assets/images/ai-trade.png"]
     },
     alternates: {
-        canonical: "https://chronosx.com/ai-chart-scanner"
+        canonical: "https://lunarwolf.ai/ai-chart-scanner"
     }
 };
 
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "ChronosX AI Chart Scanner",
+    "name": "Lunar Wolf AI Chart Scanner",
     "operatingSystem": "Web",
     "applicationCategory": "FinanceApplication",
-    "url": "https://chronosx.com/ai-chart-scanner",
+    "url": "https://lunarwolf.ai/ai-chart-scanner",
     "description": "Upload any TradingView, Broker, or broker chart screenshot and get instant institutional AI trade signals with Entry, Stop-Loss, and Multi-TP targets.",
     "offers": {
         "@type": "Offer",

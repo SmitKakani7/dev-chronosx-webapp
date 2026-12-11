@@ -362,7 +362,7 @@ const Signup = () => {
     return (
         <div className={styles.signuppage}>
             {/* Interactive Mouse Move Emerald Glow Follower */}
-            <PointerGlow color="rgba(24, 201, 139, 0.35)" size={250} />
+            <PointerGlow color="rgba(0, 183, 255, 0.35)" size={250} />
 
             {/* Ambient Background Glows */}
             <div className={styles.ambientGlowTop} aria-hidden="true" />
@@ -383,8 +383,8 @@ const Signup = () => {
                             {/* Center/Bottom Info Stack */}
                             <div className={styles.leftMainBlock}>
                                 {/* Brand Logo */}
-                                <Link href="/" className={styles.brandHeaderLink} title={t('signup.index.homeTitle', 'ChronosX Home')}>
-                                    <img src={Logo} alt="ChronosX" className={styles.leftLogoImg} />
+                                <Link href="/" className={styles.brandHeaderLink} title={t('signup.index.homeTitle', 'Lunar Wolf Home')}>
+                                    <img src={Logo} alt="Lunar Wolf" className={styles.leftLogoImg} />
                                 </Link>
 
                                 {/* Header & Subtitle (Aligned with Landing Page) */}
@@ -436,8 +436,8 @@ const Signup = () => {
                         <div className={styles.formInnerContainer}>
                             {/* Mobile Brand Logo */}
                             <div className={styles.mobileLogoWrapper}>
-                                <Link href="/" className={styles.mobileLogoLink} title={t('signup.index.homeTitle', 'ChronosX Home')}>
-                                    <img src={Logo} alt="ChronosX" className={styles.mobileLogoImg} />
+                                <Link href="/" className={styles.mobileLogoLink} title={t('signup.index.homeTitle', 'Lunar Wolf Home')}>
+                                    <img src={Logo} alt="Lunar Wolf" className={styles.mobileLogoImg} />
                                 </Link>
                             </div>
 

@@ -39,7 +39,7 @@
         overflow-x: auto;
 
         .copilotPillBtn {
-            background: #0D0E13;
+            background: #0a111a;
             border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
             border-radius: 9999px;
             padding: 6px 16px;
@@ -145,7 +145,7 @@
                 color: var(--text-on-dark);
                 font-size: 16px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 margin: 0;
 
                 @include respond-to('sm') {
@@ -157,7 +157,7 @@
         .filterPills {
             display: flex;
             align-items: center;
-            background: #0D0E13;
+            background: #0a111a;
             border: 1px solid $borderSubtle;
             border-radius: 8px;
             padding: 3px;
@@ -270,7 +270,7 @@
                         color: var(--text-on-dark);
                         font-size: 14px;
                         font-weight: 700;
-                        font-family: "Euclid-Bold", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                         white-space: nowrap;
                         overflow: hidden;
                         text-overflow: ellipsis;
@@ -335,7 +335,7 @@
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
-                    font-family: "Euclid-Regular", sans-serif;
+                    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
 
                     @include respond-to('sm') {
                         font-size: 12px;
@@ -449,7 +449,7 @@
             text-align: center;
             gap: 12px;
             color: rgba(var(--palette-white-rgb), 0.5);
-            background: rgba(18, 21, 20, 0.4);
+            background: rgba(10, 17, 26, 0.4);
             border: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
             border-radius: 12px;
             padding: 24px 16px;
@@ -543,7 +543,7 @@
                 font-size: 16px;
                 font-weight: 700;
                 margin: 0;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
 
                 @include respond-to('sm') {
                     font-size: 15px;
@@ -579,8 +579,8 @@
     .modernToolCard {
         background:
             radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.14) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 80%),
-            radial-gradient(ellipse 60% 60% at 0% 100%, rgba(0, 242, 254, 0.08) 0%, transparent 70%),
-            rgba(18, 21, 20, 0.75);
+            radial-gradient(ellipse 60% 60% at 0% 100%, rgba(0, 211, 242, 0.08) 0%, transparent 70%),
+            rgba(10, 17, 26, 0.75);
         border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
         border-radius: 14px;
         padding: 14px 16px;
@@ -604,8 +604,8 @@
             transform: translateY(-2px);
             background:
                 radial-gradient(ellipse 80% 90% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.22) 0%, rgba(var(--palette-emerald-500-rgb), 0.08) 55%, transparent 80%),
-                radial-gradient(ellipse 70% 70% at 0% 100%, rgba(0, 242, 254, 0.14) 0%, transparent 70%),
-                rgba(18, 21, 20, 0.85);
+                radial-gradient(ellipse 70% 70% at 0% 100%, rgba(0, 211, 242, 0.14) 0%, transparent 70%),
+                rgba(10, 17, 26, 0.85);
             border-color: rgba(var(--palette-emerald-rgb), 0.5);
             box-shadow: 0 12px 28px rgba(var(--palette-black-rgb), 0.6), 0 0 20px rgba(var(--palette-emerald-rgb), 0.2);
 
@@ -677,7 +677,7 @@
                 color: var(--text-on-dark);
                 font-size: 14px;
                 font-weight: 700;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 margin: 0;
                 line-height: 1.3;
             }

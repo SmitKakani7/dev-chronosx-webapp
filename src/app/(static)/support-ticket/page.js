@@ -1,24 +1,24 @@
 import PublicTechnicalSupport from '@/rendering/publicTechnicalSupport';
 
 export const metadata = {
-    title: 'Customer Support — Raise a Query | ChronosX',
+    title: 'Customer Support — Raise a Query | Lunar Wolf',
     description:
-        'Submit a ChronosX customer support query with your contact details and an optional screenshot. Our team responds within hours.',
+        'Submit a Lunar Wolf customer support query with your contact details and an optional screenshot. Our team responds within hours.',
     alternates: {
-        canonical: 'https://chronosx.com/support-ticket',
+        canonical: 'https://lunarwolf.ai/support-ticket',
     },
     openGraph: {
-        title: 'Customer Support — Raise a Query | ChronosX',
+        title: 'Customer Support — Raise a Query | Lunar Wolf',
         description:
-            'Submit a ChronosX customer support query with your contact details and an optional screenshot. Our team responds within hours.',
-        url: 'https://chronosx.com/support-ticket',
-        siteName: 'ChronosX',
+            'Submit a Lunar Wolf customer support query with your contact details and an optional screenshot. Our team responds within hours.',
+        url: 'https://lunarwolf.ai/support-ticket',
+        siteName: 'Lunar Wolf',
         images: [
             {
                 url: '/assets/logo/logo.png',
                 width: 1200,
                 height: 630,
-                alt: 'ChronosX Customer Support',
+                alt: 'Lunar Wolf Customer Support',
             },
         ],
         locale: 'en_US',
@@ -26,9 +26,9 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Customer Support — Raise a Query | ChronosX',
+        title: 'Customer Support — Raise a Query | Lunar Wolf',
         description:
-            'Submit a ChronosX customer support query with your contact details and an optional screenshot for faster diagnosis.',
+            'Submit a Lunar Wolf customer support query with your contact details and an optional screenshot for faster diagnosis.',
         images: ['/assets/logo/logo.png'],
     },
 };
@@ -36,15 +36,15 @@ export const metadata = {
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: 'ChronosX Customer Support',
-    url: 'https://chronosx.com/support-ticket',
+    name: 'Lunar Wolf Customer Support',
+    url: 'https://lunarwolf.ai/support-ticket',
     description:
-        'Submit a ChronosX customer support query with your contact details and an optional screenshot. Our team responds within hours.',
+        'Submit a Lunar Wolf customer support query with your contact details and an optional screenshot. Our team responds within hours.',
     mainEntity: {
         '@type': 'Organization',
-        name: 'ChronosX',
-        url: 'https://chronosx.com',
-        logo: 'https://chronosx.com/assets/logo/logo.png',
+        name: 'Lunar Wolf',
+        url: 'https://lunarwolf.ai',
+        logo: 'https://lunarwolf.ai/assets/logo/logo.png',
         contactPoint: {
             '@type': 'ContactPoint',
             contactType: 'Customer Support',

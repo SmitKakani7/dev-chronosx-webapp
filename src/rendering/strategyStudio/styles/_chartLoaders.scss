@@ -62,8 +62,8 @@
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(180deg, transparent, var(--brand-primary) 40%, #00F2FE 60%, transparent);
-    box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.8), 0 0 32px rgba(0, 242, 254, 0.4);
+    background: linear-gradient(180deg, transparent, var(--brand-primary) 40%, #00d3f2 60%, transparent);
+    box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.8), 0 0 32px rgba(0, 211, 242, 0.4);
     animation: scanRadar 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     z-index: 3;
     pointer-events: none;

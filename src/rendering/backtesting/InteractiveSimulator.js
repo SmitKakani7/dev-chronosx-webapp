@@ -77,7 +77,7 @@ export default function InteractiveSimulator({ refProp }) {
               <h2 className={styles.simTitle}>{t('backtesting.interactiveSimulator.backtestEngineTerminal', 'Backtest Engine Terminal')}</h2>
             </div>
             <span style={{ fontSize: '13px', opacity: 0.7 }}>
-              {t('backtesting.interactiveSimulator.historicalData', 'Historical Data:')} <strong style={{ color: '#18c98b' }}>{t('backtesting.interactiveSimulator.verifiedTickFeed', 'Verified Tick Feed')}</strong>
+              {t('backtesting.interactiveSimulator.historicalData', 'Historical Data:')} <strong style={{ color: '#00B7FF' }}>{t('backtesting.interactiveSimulator.verifiedTickFeed', 'Verified Tick Feed')}</strong>
             </span>
           </div>
 
@@ -145,7 +145,7 @@ export default function InteractiveSimulator({ refProp }) {
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <span className={styles.equityValue}>{currentStrat.returnVal}</span>
-                  <div style={{ fontSize: '12px', color: '#18c98b', fontWeight: 600 }}>{t('backtesting.interactiveSimulator.totalGrowth', 'Total Growth')}</div>
+                  <div style={{ fontSize: '12px', color: '#00B7FF', fontWeight: 600 }}>{t('backtesting.interactiveSimulator.totalGrowth', 'Total Growth')}</div>
                 </div>
               </div>
 
@@ -153,15 +153,15 @@ export default function InteractiveSimulator({ refProp }) {
                 <svg width="100%" height="100%" viewBox="0 0 500 180" preserveAspectRatio="none" style={{ overflow: 'visible' }}>
                   <defs>
                     <linearGradient id="equityGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#18c98b" stopOpacity="0.4" />
-                      <stop offset="100%" stopColor="#18c98b" stopOpacity="0.0" />
+                      <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.4" />
+                      <stop offset="100%" stopColor="#00B7FF" stopOpacity="0.0" />
                     </linearGradient>
                   </defs>
 
                   {/* Grid Lines */}
-                  <line x1="0" y1="40" x2="500" y2="40" stroke="rgba(24,201,139,0.1)" strokeDasharray="4 4" />
-                  <line x1="0" y1="90" x2="500" y2="90" stroke="rgba(24,201,139,0.1)" strokeDasharray="4 4" />
-                  <line x1="0" y1="140" x2="500" y2="140" stroke="rgba(24,201,139,0.1)" strokeDasharray="4 4" />
+                  <line x1="0" y1="40" x2="500" y2="40" stroke="rgba(0, 183, 255,0.1)" strokeDasharray="4 4" />
+                  <line x1="0" y1="90" x2="500" y2="90" stroke="rgba(0, 183, 255,0.1)" strokeDasharray="4 4" />
+                  <line x1="0" y1="140" x2="500" y2="140" stroke="rgba(0, 183, 255,0.1)" strokeDasharray="4 4" />
 
                   {/* Area Fill */}
                   <path
@@ -173,7 +173,7 @@ export default function InteractiveSimulator({ refProp }) {
                   <motion.path
                     d="M 0 140 Q 60 120, 120 130 T 240 80 T 360 60 T 500 20"
                     fill="none"
-                    stroke="#18c98b"
+                    stroke="#00B7FF"
                     strokeWidth="3"
                     initial={{ pathLength: 0 }}
                     animate={{ pathLength: 1 }}
@@ -181,10 +181,10 @@ export default function InteractiveSimulator({ refProp }) {
                   />
 
                   {/* Interactive Nodes */}
-                  <circle cx="120" cy="130" r="4" fill="#18c98b" />
-                  <circle cx="240" cy="80" r="4" fill="#18c98b" />
-                  <circle cx="360" cy="60" r="4" fill="#18c98b" />
-                  <circle cx="500" cy="20" r="5" fill="#00F2FE" stroke="#FFFFFF" strokeWidth="2" />
+                  <circle cx="120" cy="130" r="4" fill="#00B7FF" />
+                  <circle cx="240" cy="80" r="4" fill="#00B7FF" />
+                  <circle cx="360" cy="60" r="4" fill="#00B7FF" />
+                  <circle cx="500" cy="20" r="5" fill="#00D3F2" stroke="#FFFFFF" strokeWidth="2" />
                 </svg>
               </div>
             </div>

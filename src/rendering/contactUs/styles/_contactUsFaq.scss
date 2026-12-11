@@ -33,7 +33,7 @@
     color: var(--text-on-dark);
     font-size: 32px;
     font-weight: 800;
-    font-family: var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     margin-bottom: 8px;
 
     @include respond-to('sm') {
@@ -59,7 +59,7 @@
 }
 
 .faqCard {
-    background: linear-gradient(160deg, #0D1612 0%, #040806 100%);
+    background: linear-gradient(160deg, #0a111a 0%, #040709 100%);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 14px;
     overflow: hidden;
@@ -71,7 +71,7 @@
 
     &.faqCardOpen {
         border-color: rgba(var(--palette-emerald-rgb), 0.6);
-        background: linear-gradient(160deg, #0F1C16 0%, #060B08 100%);
+        background: linear-gradient(160deg, #0F203B 0%, #040709 100%);
         box-shadow: 0 8px 25px rgba(var(--palette-black-rgb), 0.5), 0 0 20px rgba(var(--palette-emerald-rgb), 0.08);
     }
 }
@@ -94,7 +94,7 @@
     color: var(--text-on-dark);
     font-size: 16px;
     font-weight: 700;
-    font-family: var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     line-height: 1.4;
 
     @include respond-to('sm') {

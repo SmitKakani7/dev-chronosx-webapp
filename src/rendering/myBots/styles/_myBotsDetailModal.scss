@@ -3,7 +3,7 @@
    ============================================================ */
 
 .strategyModalContent {
-    background: #0D1210;
+    background: #0a111a;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     border-radius: 16px;
     width: 100%;
@@ -118,7 +118,7 @@
     text-align: center;
     gap: 8px;
     background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
-    color: #04100A;
+    color: #040709;
     font-size: 13px;
     font-weight: 700;
     padding: 10px 20px;
@@ -130,7 +130,7 @@
     white-space: nowrap;
 
     svg {
-        stroke: #04100A;
+        stroke: #040709;
         fill: none;
         flex-shrink: 0;
     }

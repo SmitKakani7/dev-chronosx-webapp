@@ -697,7 +697,7 @@ export default function InteractiveQuestionWizard({
                 <div className={styles.optionBoxDescription}>
                     {displayQuestionDesc}
                     {isTimeframeStep && (
-                        <span style={{ display: 'inline-block', marginLeft: displayQuestionDesc ? '8px' : 0, fontSize: '11px', fontWeight: 600, color: '#18C98B' }}>
+                        <span style={{ display: 'inline-block', marginLeft: displayQuestionDesc ? '8px' : 0, fontSize: '11px', fontWeight: 600, color: '#00B7FF' }}>
                             • Multi-Timeframe Supported (select 1 or more, then click Continue)
                         </span>
                     )}
@@ -720,7 +720,7 @@ export default function InteractiveQuestionWizard({
                             onClick={() => handleOptionClick(choice, cIdx, dispLabel)}
                         >
                             <span className={`${styles.selectedArrowPrefix} ${isSelected || isChecked ? styles.visibleArrow : styles.placeholderArrow}`}>
-                                <RightArrowSelectedIcon size={14} color="#18C98B" />
+                                <RightArrowSelectedIcon size={14} color="#00B7FF" />
                             </span>
                             <div className={styles.choiceTextContainer} style={{ flex: 1 }}>
                                 <span className={styles.choiceTitle}>{dispLabel}</span>
@@ -735,9 +735,9 @@ export default function InteractiveQuestionWizard({
                                     onClick={(e) => { e.stopPropagation(); toggleMultiTf(choice, dispLabel); }}
                                     style={{
                                         width: '18px', height: '18px', borderRadius: '4px', flexShrink: 0,
-                                        border: `1.5px solid ${isChecked ? '#18C98B' : 'rgba(148,163,184,0.45)'}`,
-                                        background: isChecked ? '#18C98B' : 'transparent',
-                                        color: '#03130d', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                                        border: `1.5px solid ${isChecked ? '#00B7FF' : 'rgba(148,163,184,0.45)'}`,
+                                        background: isChecked ? '#00B7FF' : 'transparent',
+                                        color: '#040709', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                                         fontSize: '12px', fontWeight: 800, marginLeft: '8px'
                                     }}
                                     title="Select multiple timeframes"
@@ -757,7 +757,7 @@ export default function InteractiveQuestionWizard({
                         disabled={loading}
                         onClick={submitMultiTfs}
                         style={{
-                            background: '#18C98B', color: '#03130d', border: 'none', borderRadius: '8px',
+                            background: '#00B7FF', color: '#040709', border: 'none', borderRadius: '8px',
                             padding: '7px 14px', fontSize: '12.5px', fontWeight: 700, cursor: 'pointer'
                         }}
                     >
@@ -793,7 +793,7 @@ export default function InteractiveQuestionWizard({
                         disabled={!inlineAnswer.trim()}
                         title={t('strategyStudio.submitAnswer', 'Submit Answer')}
                     >
-                        <SendPaperAirplaneIcon size={14} color="#18C98B" />
+                        <SendPaperAirplaneIcon size={14} color="#00B7FF" />
                     </button>
                 </div>
             )}

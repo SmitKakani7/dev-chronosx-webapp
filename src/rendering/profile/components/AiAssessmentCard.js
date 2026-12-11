@@ -28,7 +28,7 @@ function parseAnalysisPayload(analysis) {
         const paragraphs = raw.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
         if (paragraphs.length === 0) return null;
         return {
-            title: tr('profile.aiAssessmentCard.title', "ChronosX's Assessment"),
+            title: tr('profile.aiAssessmentCard.title', "Lunar Wolf's Assessment"),
             personaTitle: null,
             executiveSummary: null,
             paragraphs,
@@ -80,7 +80,7 @@ function parseAnalysisPayload(analysis) {
     }
 
     return {
-        title: raw.title || chronosx.title || tr('profile.aiAssessmentCard.title', "ChronosX's Assessment"),
+        title: raw.title || chronosx.title || tr('profile.aiAssessmentCard.title', "Lunar Wolf's Assessment"),
         personaTitle: raw.persona_title || chronosx.persona_title || null,
         executiveSummary,
         paragraphs,
@@ -121,12 +121,12 @@ export default function AiAssessmentCard({
             {/* Header with AI Sparkle Icon & Persona Badge */}
             <div className={styles.aiAssessmentHeader}>
                 <div className={styles.aiAssessmentTitle}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00F2FE" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" fill="#00F2FE" />
-                        <path d="M5 3v4" stroke="#00F2FE" strokeWidth="2"/>
-                        <path d="M3 5h4" stroke="#00F2FE" strokeWidth="2"/>
-                        <path d="M19 17v4" stroke="#00F2FE" strokeWidth="2"/>
-                        <path d="M17 19h4" stroke="#00F2FE" strokeWidth="2"/>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00D3F2" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" fill="#00D3F2" />
+                        <path d="M5 3v4" stroke="#00D3F2" strokeWidth="2"/>
+                        <path d="M3 5h4" stroke="#00D3F2" strokeWidth="2"/>
+                        <path d="M19 17v4" stroke="#00D3F2" strokeWidth="2"/>
+                        <path d="M17 19h4" stroke="#00D3F2" strokeWidth="2"/>
                     </svg>
                     <div>
                         <h3>{title}</h3>
@@ -188,7 +188,7 @@ export default function AiAssessmentCard({
                         {riskFramework.recommended_risk_reward && (
                             <div className={styles.riskMetricTile}>
                                 <span className={styles.riskMetricLabel}>{t('profile.aiAssessmentCard.riskReward', 'Risk : Reward')}</span>
-                                <span className={styles.riskMetricVal} style={{ color: '#18C98B' }}>{riskFramework.recommended_risk_reward}</span>
+                                <span className={styles.riskMetricVal} style={{ color: '#00B7FF' }}>{riskFramework.recommended_risk_reward}</span>
                             </div>
                         )}
                         {riskFramework.max_open_positions && (
@@ -223,7 +223,7 @@ export default function AiAssessmentCard({
 
                         {Array.isArray(strategy.bot_configuration) && strategy.bot_configuration.length > 0 && (
                             <div className={styles.strategyDetailBox}>
-                                <h5>{t('profile.aiAssessmentCard.botConfig', 'ChronosX Bot & Signal Configuration:')}</h5>
+                                <h5>{t('profile.aiAssessmentCard.botConfig', 'Lunar Wolf Bot & Signal Configuration:')}</h5>
                                 <ul>
                                     {strategy.bot_configuration.map((item, i) => (
                                         <li key={i}>{item}</li>
@@ -263,7 +263,7 @@ export default function AiAssessmentCard({
                     <div className={styles.strengthsBlindspotsGrid}>
                         {strengths.length > 0 && (
                             <div className={styles.insightsCard}>
-                                <div className={styles.insightsHead} style={{ color: '#18C98B' }}>
+                                <div className={styles.insightsHead} style={{ color: '#00B7FF' }}>
                                     <span>✓</span>
                                     <h5>{t('profile.aiAssessmentCard.keyStrengths', 'Key Strengths')}</h5>
                                 </div>

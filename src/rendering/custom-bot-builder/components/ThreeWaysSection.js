@@ -32,7 +32,7 @@ const getWays = (t) => [
     icon: <AiSparkIcon />,
     title: t('customBotBuilder.threeWaysSection.aiBotBuilder', 'AI BOT BUILDER'),
     tagline: t('customBotBuilder.threeWaysSection.describeYourStrategyLet', 'Describe your strategy. Let AI structure it.'),
-    desc: t('customBotBuilder.threeWaysSection.explainYourTradingIdea', 'Explain your trading idea in plain English and let ChronosX help transform it into an algorithmic strategy.'),
+    desc: t('customBotBuilder.threeWaysSection.explainYourTradingIdea', 'Explain your trading idea in plain English and let Lunar Wolf help transform it into an algorithmic strategy.'),
     highlights: [
       t('customBotBuilder.threeWaysSection.convertNaturalLanguageStrategy', 'Convert natural-language strategy ideas into structured trading rules'),
       t('customBotBuilder.threeWaysSection.defineIndicatorsEntryConditions', 'Define indicators, entry conditions and exits with AI assistance'),
@@ -71,7 +71,7 @@ export default function ThreeWaysSection({ onSelectWay }) {
           badge={t('customBotBuilder.threeWaysSection.twoWaysToBuild', 'TWO WAYS TO BUILD')}
           title1={t('customBotBuilder.threeWaysSection.yourStrategyYourRules', 'Your Strategy. Your Rules.')}
           title2={t('customBotBuilder.threeWaysSection.yourBot', 'Your Bot.')}
-          description={t('customBotBuilder.threeWaysSection.whetherYouHaveA', 'Whether you have a strategy in your head or already know every entry and exit condition, ChronosX gives you two ways to turn it into a trading bot.')}
+          description={t('customBotBuilder.threeWaysSection.whetherYouHaveA', 'Whether you have a strategy in your head or already know every entry and exit condition, Lunar Wolf gives you two ways to turn it into a trading bot.')}
         />
 
         <div className={styles.twoCardsGrid}>

@@ -204,7 +204,7 @@ export default function NeweraCreditsModal({
 
     const placeholderReplacements = {
         '{broker}': brokerName,
-        '{brand}': 'ChronosX',
+        '{brand}': 'Lunar Wolf',
         ...(welcomeCreditsVal ? { '{credits}': welcomeCreditsVal } : {}),
         ...(thresholdText ? { '{threshold}': thresholdText, '{deposit_threshold}': thresholdText } : {}),
         ...(depositCreditsVal ? { '{deposit_credits}': depositCreditsVal } : {}),
@@ -264,7 +264,7 @@ export default function NeweraCreditsModal({
         >
             <div className={styles.accentLayer} />
 
-            {/* Adaptive Broker Brand Header (ChronosX style) */}
+            {/* Adaptive Broker Brand Header (Lunar Wolf style) */}
             {selectedBroker && (
                 <div className={`${styles.brandHeader} ${isLightLogo ? styles.hasDarkHeader : styles.hasLightHeader}`}>
                     <div className={styles.logoWrapper}>
@@ -276,13 +276,13 @@ export default function NeweraCreditsModal({
                     </div>
                     {isLightLogo && (
                         <svg className={styles.chartGraphic} viewBox="0 0 400 120" fill="none" preserveAspectRatio="none">
-                            <line x1="0" y1="30" x2="400" y2="30" stroke="rgba(24,201,139,0.12)" strokeDasharray="3 3" />
-                            <line x1="0" y1="60" x2="400" y2="60" stroke="rgba(24,201,139,0.12)" strokeDasharray="3 3" />
-                            <line x1="0" y1="90" x2="400" y2="90" stroke="rgba(24,201,139,0.12)" strokeDasharray="3 3" />
+                            <line x1="0" y1="30" x2="400" y2="30" stroke="rgba(0, 183, 255,0.12)" strokeDasharray="3 3" />
+                            <line x1="0" y1="60" x2="400" y2="60" stroke="rgba(0, 183, 255,0.12)" strokeDasharray="3 3" />
+                            <line x1="0" y1="90" x2="400" y2="90" stroke="rgba(0, 183, 255,0.12)" strokeDasharray="3 3" />
                             <rect x="220" y="50" width="4" height="25" fill="#10B981" opacity="0.6" />
                             <line x1="222" y1="40" x2="222" y2="85" stroke="#10B981" strokeWidth="1.5" opacity="0.6" />
-                            <rect x="240" y="40" width="4" height="30" fill="#18C98B" opacity="0.7" />
-                            <rect x="280" y="30" width="4" height="40" fill="#18C98B" opacity="0.8" />
+                            <rect x="240" y="40" width="4" height="30" fill="#00B7FF" opacity="0.7" />
+                            <rect x="280" y="30" width="4" height="40" fill="#00B7FF" opacity="0.8" />
                         </svg>
                     )}
                 </div>

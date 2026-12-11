@@ -244,12 +244,12 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
         <div className={styles.logoHeader}>
           {!isCollapsed ? (
             <div className={styles.logo} onClick={() => router.push('/')}>
-              <img src={BrandTextLogo} alt="CHRONOS X" />
+              <img src={BrandTextLogo} alt="LUNAR WOLF" />
             </div>
           ) : (
             <div className={styles.logoMark} onClick={() => router.push('/')}>
-              <img src={SmallLogo} alt="ChronosX" className={styles.smallLogoImg} />
-              <span className={styles.tooltip}>ChronosX</span>
+              <img src={SmallLogo} alt="Lunar Wolf" className={styles.smallLogoImg} />
+              <span className={styles.tooltip}>Lunar Wolf</span>
             </div>
           )}
           {onToggleCollapse && (
@@ -356,7 +356,7 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
                     height="14"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#18C98B"
+                    stroke="#00B7FF"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"

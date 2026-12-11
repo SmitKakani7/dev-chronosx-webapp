@@ -11,7 +11,7 @@ const getGuidelines = (t) => [
         title: t('riskManagement.safetyGuidelinesModal.g01Title', 'Strict Loss Budgeting (1% – 2% Max Risk)'),
         desc: t('riskManagement.safetyGuidelinesModal.g01Desc', 'Never risk more than 1% to 2% of total account balance on a single trade. Position size must always be calculated backwards from your stop-loss distance.'),
         tag: t('riskManagement.safetyGuidelinesModal.g01Tag', 'CAPITAL PRESERVATION'),
-        tagColor: 'rgba(24, 201, 139, 0.15)',
+        tagColor: 'rgba(0, 183, 255, 0.15)',
         textColor: '#10b981'
     },
     {
@@ -51,7 +51,7 @@ const getGuidelines = (t) => [
         title: t('riskManagement.safetyGuidelinesModal.g06Title', 'Broker Lot Step Precision'),
         desc: t('riskManagement.safetyGuidelinesModal.g06Desc', 'Position sizing must always floor to broker lot steps (0.01 lot). Never round up lot sizes as it will silently exceed your pre-calculated dollar loss limit.'),
         tag: t('riskManagement.safetyGuidelinesModal.g06Tag', 'EXECUTION AUDIT'),
-        tagColor: 'rgba(24, 201, 139, 0.15)',
+        tagColor: 'rgba(0, 183, 255, 0.15)',
         textColor: '#10b981'
     }
 ];
@@ -70,11 +70,11 @@ export default function SafetyGuidelinesModal({ isOpen, onClose }) {
                 style={{
                     maxWidth: '640px',
                     background: isDark
-                        ? 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(24, 201, 139, 0.14) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%), #0d1110'
+                        ? 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0, 183, 255, 0.14) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 80%), #0d1110'
                         : '#ffffff',
-                    border: isDark ? '1px solid rgba(24, 201, 139, 0.22)' : '1px solid #e2e8f0',
+                    border: isDark ? '1px solid rgba(0, 183, 255, 0.22)' : '1px solid #e2e8f0',
                     boxShadow: isDark
-                        ? '0 24px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(24, 201, 139, 0.08)'
+                        ? '0 24px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 183, 255, 0.08)'
                         : '0 20px 50px rgba(0, 0, 0, 0.12)',
                     borderRadius: '20px',
                     overflow: 'hidden'
@@ -86,7 +86,7 @@ export default function SafetyGuidelinesModal({ isOpen, onClose }) {
                     className={styles.modalHeader}
                     style={{
                         padding: '18px 24px',
-                        borderBottom: isDark ? '1px solid rgba(24, 201, 139, 0.12)' : '1px solid #e2e8f0'
+                        borderBottom: isDark ? '1px solid rgba(0, 183, 255, 0.12)' : '1px solid #e2e8f0'
                     }}
                 >
                     <div className={styles.headerTitleRow}>
@@ -94,9 +94,9 @@ export default function SafetyGuidelinesModal({ isOpen, onClose }) {
                             width: 36,
                             height: 36,
                             borderRadius: 10,
-                            background: isDark ? 'rgba(24, 201, 139, 0.16)' : 'rgba(24, 201, 139, 0.15)',
-                            border: isDark ? '1px solid rgba(24, 201, 139, 0.3)' : 'none',
-                            color: '#18C98B',
+                            background: isDark ? 'rgba(0, 183, 255, 0.16)' : 'rgba(0, 183, 255, 0.15)',
+                            border: isDark ? '1px solid rgba(0, 183, 255, 0.3)' : 'none',
+                            color: '#00B7FF',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center'
@@ -145,9 +145,9 @@ export default function SafetyGuidelinesModal({ isOpen, onClose }) {
                             key={item.num}
                             style={{
                                 background: isDark
-                                    ? 'linear-gradient(135deg, rgba(24, 201, 139, 0.05) 0%, rgba(18, 22, 21, 0.95) 100%), #111514'
+                                    ? 'linear-gradient(135deg, rgba(0, 183, 255, 0.05) 0%, rgba(18, 22, 21, 0.95) 100%), #111514'
                                     : '#f8fafc',
-                                border: isDark ? '1px solid rgba(24, 201, 139, 0.14)' : '1px solid #e2e8f0',
+                                border: isDark ? '1px solid rgba(0, 183, 255, 0.14)' : '1px solid #e2e8f0',
                                 borderRadius: 12,
                                 padding: '14px 16px',
                                 display: 'flex',
@@ -158,9 +158,9 @@ export default function SafetyGuidelinesModal({ isOpen, onClose }) {
                             <span style={{
                                 fontSize: 13,
                                 fontWeight: 800,
-                                color: isDark ? '#18C98B' : '#64748b',
-                                background: isDark ? 'rgba(24, 201, 139, 0.12)' : '#e2e8f0',
-                                border: isDark ? '1px solid rgba(24, 201, 139, 0.2)' : 'none',
+                                color: isDark ? '#00B7FF' : '#64748b',
+                                background: isDark ? 'rgba(0, 183, 255, 0.12)' : '#e2e8f0',
+                                border: isDark ? '1px solid rgba(0, 183, 255, 0.2)' : 'none',
                                 padding: '3px 8px',
                                 borderRadius: 6,
                                 lineHeight: '18px'
@@ -195,7 +195,7 @@ export default function SafetyGuidelinesModal({ isOpen, onClose }) {
                 {/* Footer */}
                 <div style={{
                     padding: '14px 24px',
-                    borderTop: isDark ? '1px solid rgba(24, 201, 139, 0.12)' : '1px solid #e2e8f0',
+                    borderTop: isDark ? '1px solid rgba(0, 183, 255, 0.12)' : '1px solid #e2e8f0',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'flex-end',
@@ -204,7 +204,7 @@ export default function SafetyGuidelinesModal({ isOpen, onClose }) {
                     <button
                         onClick={onClose}
                         style={{
-                            background: '#18C98B',
+                            background: '#00B7FF',
                             color: '#080a0e',
                             fontWeight: 700,
                             fontSize: 13,
@@ -212,7 +212,7 @@ export default function SafetyGuidelinesModal({ isOpen, onClose }) {
                             borderRadius: 8,
                             border: 'none',
                             cursor: 'pointer',
-                            boxShadow: '0 2px 10px rgba(24, 201, 139, 0.3)'
+                            boxShadow: '0 2px 10px rgba(0, 183, 255, 0.3)'
                         }}
                     >
                         {t('riskManagement.safetyGuidelinesModal.gotIt', 'Got It')}

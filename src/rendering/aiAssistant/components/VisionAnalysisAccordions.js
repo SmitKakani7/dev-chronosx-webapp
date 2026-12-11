@@ -361,8 +361,8 @@ export default function VisionAnalysisAccordions({ chartSections, textSummary, i
                                     </div>
                                 )}
                                 {target.level_range && (
-                                    <div className={styles.visionActionCardGreen} style={{ borderColor: 'rgba(24, 201, 139, 0.4)', background: 'rgba(24, 201, 139, 0.08)' }}>
-                                        <h5 className={styles.visionActionTitleGreen} style={{ color: '#18C98B' }}>{t('aiAssistant.visionAnalysisAccordions.targetZone', 'Target Zone: {{range}}', { range: target.level_range })}</h5>
+                                    <div className={styles.visionActionCardGreen} style={{ borderColor: 'rgba(0, 183, 255, 0.4)', background: 'rgba(0, 183, 255, 0.08)' }}>
+                                        <h5 className={styles.visionActionTitleGreen} style={{ color: '#00B7FF' }}>{t('aiAssistant.visionAnalysisAccordions.targetZone', 'Target Zone: {{range}}', { range: target.level_range })}</h5>
                                         {target.target_type && (
                                             <p className={styles.visionActionText}><strong>{t('aiAssistant.visionAnalysisAccordions.targetType', 'Target Type:')}</strong> {target.target_type}</p>
                                         )}

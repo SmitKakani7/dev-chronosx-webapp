@@ -22,7 +22,7 @@ const AlertTriangleIcon = () => (
 );
 
 const LightbulbIcon = () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M9 18h6" />
         <path d="M10 22h4" />
         <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5" />
@@ -79,7 +79,7 @@ function CategoryRadarChart({ data }) {
             <svg viewBox={`0 0 ${size} ${size}`} className={styles.radarSvg}>
                 <defs>
                     <radialGradient id="scorecardRadarGlow" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stopColor="#18C98B" stopOpacity="0.45" />
+                        <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.45" />
                         <stop offset="70%" stopColor="#10B981" stopOpacity="0.2" />
                         <stop offset="100%" stopColor="#059669" stopOpacity="0.05" />
                     </radialGradient>
@@ -179,7 +179,7 @@ function OverallScoreGauge({ score = 78.5, grade = 'B+', tier = 'ADVANCED', desc
                     <defs>
                         <linearGradient id="gaugeEmeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stopColor="#34D399" />
-                            <stop offset="50%" stopColor="#18C98B" />
+                            <stop offset="50%" stopColor="#00B7FF" />
                             <stop offset="100%" stopColor="#059669" />
                         </linearGradient>
                         <filter id="gaugeGlow" x="-20%" y="-20%" width="140%" height="140%">
@@ -193,7 +193,7 @@ function OverallScoreGauge({ score = 78.5, grade = 'B+', tier = 'ADVANCED', desc
                         cx="100"
                         cy="100"
                         r={radius}
-                        stroke="rgba(24, 201, 139, 0.12)"
+                        stroke="rgba(0, 183, 255, 0.12)"
                         strokeWidth={strokeWidth}
                         fill="none"
                     />

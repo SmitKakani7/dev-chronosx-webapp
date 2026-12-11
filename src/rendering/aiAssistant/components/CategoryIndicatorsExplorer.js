@@ -69,7 +69,7 @@ function parseIndicatorMetrics(ind) {
     return { primaryValue: str, supportingPairs };
 }
 
-function TrendChartIcon({ size = 18, color = '#18C98B' }) {
+function TrendChartIcon({ size = 18, color = '#00B7FF' }) {
     return (
         <svg
             width={size}
@@ -103,24 +103,24 @@ export default function CategoryIndicatorsExplorer({
     const { primaryValue, supportingPairs } = parseIndicatorMetrics(activeInd);
     const subtitle = activeInd?.description || activeInd?.subtitle || getIndicatorSubtitle(activeInd?.name);
 
-    const emeraldAccent = isDark ? '#18C98B' : '#059669';
+    const emeraldAccent = isDark ? '#00B7FF' : '#059669';
     const selectedTabBg = isDark
-        ? 'linear-gradient(135deg, rgba(24, 201, 139, 0.20) 0%, rgba(6, 78, 59, 0.35) 100%)'
+        ? 'linear-gradient(135deg, rgba(0, 183, 255, 0.20) 0%, rgba(6, 78, 59, 0.35) 100%)'
         : '#D1FAE5';
     const selectedTabBorder = emeraldAccent;
     const selectedGlow = isDark
-        ? '0 0 18px rgba(24, 201, 139, 0.38)'
+        ? '0 0 18px rgba(0, 183, 255, 0.38)'
         : '0 0 14px rgba(5, 150, 105, 0.22)';
     const unselectedTabBg = isDark ? 'rgba(255, 255, 255, 0.03)' : '#F8FAFC';
     const unselectedTabBorder = isDark ? 'rgba(255, 255, 255, 0.10)' : '#E2E8F0';
     const unselectedTabText = isDark ? '#CBD5E1' : '#475569';
 
     const panelBg = isDark
-        ? 'linear-gradient(135deg, rgba(24, 201, 139, 0.12) 0%, rgba(6, 20, 22, 0.88) 55%, rgba(24, 201, 139, 0.08) 100%)'
+        ? 'linear-gradient(135deg, rgba(0, 183, 255, 0.12) 0%, rgba(6, 20, 22, 0.88) 55%, rgba(0, 183, 255, 0.08) 100%)'
         : 'linear-gradient(135deg, rgba(16, 185, 129, 0.09) 0%, #FFFFFF 100%)';
-    const panelBorder = isDark ? 'rgba(24, 201, 139, 0.55)' : '#10B981';
+    const panelBorder = isDark ? 'rgba(0, 183, 255, 0.55)' : '#10B981';
     const panelGlow = isDark
-        ? '0 0 20px rgba(24, 201, 139, 0.18)'
+        ? '0 0 20px rgba(0, 183, 255, 0.18)'
         : '0 4px 14px rgba(16, 185, 129, 0.12)';
 
     const dividerColor = isDark ? 'rgba(255, 255, 255, 0.12)' : '#E2E8F0';
@@ -234,8 +234,8 @@ export default function CategoryIndicatorsExplorer({
                                 width: 42,
                                 height: 42,
                                 borderRadius: 10,
-                                border: `1px solid rgba(24, 201, 139, 0.45)`,
-                                backgroundColor: 'rgba(24, 201, 139, 0.12)',
+                                border: `1px solid rgba(0, 183, 255, 0.45)`,
+                                backgroundColor: 'rgba(0, 183, 255, 0.12)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',

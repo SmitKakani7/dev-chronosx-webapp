@@ -268,7 +268,7 @@ export default function WhatToIncludePopup({
             {/* Header */}
             <div className={styles.wtiHeader}>
                 <div className={styles.wtiHeaderLeft}>
-                    <SparklesMiniIcon size={15} color="#18C98B" />
+                    <SparklesMiniIcon size={15} color="#00B7FF" />
                     <span className={styles.wtiHeaderTitle}>{t('strategyStudio.whatToInclude', 'What to include')}</span>
                 </div>
                 <div className={styles.wtiHeaderRight}>
@@ -347,7 +347,7 @@ export default function WhatToIncludePopup({
                                     {t(opt.labelI18n.key, opt.labelI18n.fallback).replace(/^\+\s*/, '')}
                                 </span>
                                 {isSelected && (
-                                    <span className={styles.wtiOptionCheck}><ChevronRightMiniIcon size={12} color="#18C98B" style={{marginRight: '4px', verticalAlign: 'middle'}} /> {t('strategyStudio.whatToIncludePopup.added', 'Added')}</span>
+                                    <span className={styles.wtiOptionCheck}><ChevronRightMiniIcon size={12} color="#00B7FF" style={{marginRight: '4px', verticalAlign: 'middle'}} /> {t('strategyStudio.whatToIncludePopup.added', 'Added')}</span>
                                 )}
                             </button>
                         );

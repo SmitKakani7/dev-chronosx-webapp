@@ -1,0 +1,104 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+.pageWrapper {
+  position: relative;
+  width: 100%;
+  background: var(--bg-page-dark);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--palette-slate-50);
+  }
+}
+
+.heroSection {
+  position: relative;
+  padding: 150px 0 90px;
+  overflow: hidden;
+
+  @include respond-to("tab") {
+    padding: 120px 0 70px;
+  }
+
+  @include respond-to("sm") {
+    padding: 105px 0 56px;
+  }
+
+  :global(.container) {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+.highlightsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 52px;
+
+  @include respond-to("md") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to("sm") {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+}
+
+.highlightCard {
+  position: relative;
+  background: rgba(6, 11, 18, 0.88);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 20px 50px rgba(var(--palette-black-rgb), 0.8), inset 0 1px 0 rgba(129, 217, 255, 0.14);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--palette-emerald-rgb), 0.5);
+    box-shadow: 0 24px 60px rgba(var(--palette-black-rgb), 0.9), 0 0 28px rgba(var(--palette-emerald-rgb), 0.16);
+  }
+
+  .cardIndex {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--brand-primary);
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-on-dark);
+    margin: 0 0 10px;
+  }
+
+  p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(var(--palette-white-rgb), 0.65);
+    margin: 0;
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--bg-surface-light);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    box-shadow: 0 8px 28px rgba(var(--palette-slate-900-rgb), 0.06);
+
+    h3 {
+      color: var(--text-on-light);
+    }
+
+    p {
+      color: var(--palette-slate-600);
+    }
+  }
+}

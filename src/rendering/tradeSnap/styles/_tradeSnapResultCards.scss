@@ -1,7 +1,7 @@
 .resultCard {
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 14px;
-    background: rgba(13, 20, 16, 0.95);
+    background: rgba(10, 17, 26, 0.95);
     margin-bottom: 16px;
     overflow: hidden;
     transition: all 0.25s ease;
@@ -34,7 +34,7 @@
         font-size: 17px;
         font-weight: 700;
         color: var(--text-on-dark);
-        font-family: var(--font-syne), "Euclid-Bold", sans-serif;
+        font-family: var(--font-inter-sans), "Inter", sans-serif;
     }
 }
 

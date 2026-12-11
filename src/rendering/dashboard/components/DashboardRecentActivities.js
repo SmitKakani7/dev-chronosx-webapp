@@ -19,7 +19,7 @@ export default function DashboardRecentActivities({
         <div className={styles.feedColumn}>
             <div className={styles.feedHeader}>
                 <div className={styles.feedTitleWrap}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.2">
                         <circle cx="12" cy="12" r="10" />
                         <polyline points="12 6 12 12 16 14" />
                     </svg>
@@ -77,7 +77,7 @@ export default function DashboardRecentActivities({
                 ) : recents.length === 0 ? (
                     <div className={styles.emptyFeed}>
                         <div className={styles.emptyIconCircle}>
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <circle cx="12" cy="12" r="10" />
                                 <polyline points="12 6 12 12 16 14" />
                             </svg>

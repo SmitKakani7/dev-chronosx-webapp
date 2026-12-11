@@ -39,7 +39,7 @@
     color: var(--text-on-dark);
     font-size: 32px;
     font-weight: 800;
-    font-family: var(--font-plus-jakarta), sans-serif;
+    font-family: var(--font-inter-sans), sans-serif;
     margin-bottom: 8px;
     letter-spacing: -0.5px;
 
@@ -308,7 +308,7 @@
 
 .scanProgressFill {
     height: 100%;
-    background: linear-gradient(90deg, #A7F3D0 0%, var(--brand-primary) 100%);
+    background: linear-gradient(90deg, #81d9ff 0%, var(--brand-primary) 100%);
     transition: width 0.15s ease;
 }
 

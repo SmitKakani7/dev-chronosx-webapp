@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './breakoutDetection.module.scss';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 
 export default function BreakoutDetection() {
   const { t } = useLanguage();
@@ -15,7 +16,7 @@ export default function BreakoutDetection() {
     {
       step: '01',
       title: t('homeSections.breakoutDetection.step1Title', 'Track the Key Level.'),
-      desc: t('homeSections.breakoutDetection.step1Desc', 'ChronosX continuously maps key multi-day resistance and liquidity pools. Real-time telemetry detects when price approaches major decision zones.'),
+      desc: t('homeSections.breakoutDetection.step1Desc', 'Lunar Wolf continuously maps key multi-day resistance and liquidity pools. Real-time telemetry detects when price approaches major decision zones.'),
       ticker: t('homeSections.breakoutDetection.ticker1', 'XAU/USD · Bullish Momentum'),
       status: t('homeSections.breakoutDetection.statusApproaching', 'APPROACHING RESISTANCE'),
       stage: 1
@@ -93,6 +94,7 @@ export default function BreakoutDetection() {
 
   return (
     <section className={styles.breakoutSection} ref={containerRef} aria-label={t('homeSections.breakoutDetection.ariaLabel', 'Breakout Detection Section')}>
+      <WolfSectionBackdrop orbPattern="diagonal-tr" withSmoke />
       {/* Background ambient lighting */}
       <div className={styles.ambientGlow} aria-hidden="true" />
 
@@ -127,24 +129,24 @@ export default function BreakoutDetection() {
                   <svg viewBox="0 0 580 290" xmlns="http://www.w3.org/2000/svg" className={styles.chartSvg}>
                     <defs>
                       <linearGradient id="goldLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#18c98b" stopOpacity="0.9" />
-                        <stop offset="100%" stopColor="#6EE7B7" stopOpacity="1" />
+                        <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.9" />
+                        <stop offset="100%" stopColor="#81D9FF" stopOpacity="1" />
                       </linearGradient>
 
                       <linearGradient id="baseLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#18c98b" stopOpacity="0.6" />
-                        <stop offset="100%" stopColor="#6EE7B7" stopOpacity="0.85" />
+                        <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.6" />
+                        <stop offset="100%" stopColor="#81D9FF" stopOpacity="0.85" />
                       </linearGradient>
 
                       <linearGradient id="glowAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="#18c98b" stopOpacity="0.25" />
-                        <stop offset="60%" stopColor="#18c98b" stopOpacity="0.08" />
-                        <stop offset="100%" stopColor="#18c98b" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.25" />
+                        <stop offset="60%" stopColor="#00B7FF" stopOpacity="0.08" />
+                        <stop offset="100%" stopColor="#00B7FF" stopOpacity="0" />
                       </linearGradient>
 
                       <linearGradient id="baseAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="#18c98b" stopOpacity="0.08" />
-                        <stop offset="100%" stopColor="#18c98b" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.08" />
+                        <stop offset="100%" stopColor="#00B7FF" stopOpacity="0" />
                       </linearGradient>
 
                       {/* High-contrast rich dark emerald gradients for light theme */}
@@ -166,8 +168,8 @@ export default function BreakoutDetection() {
 
                       <radialGradient id="pointGlowHalo" cx="50%" cy="50%" r="50%">
                         <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-                        <stop offset="40%" stopColor="#6EE7B7" stopOpacity="0.9" />
-                        <stop offset="100%" stopColor="#18c98b" stopOpacity="0" />
+                        <stop offset="40%" stopColor="#81D9FF" stopOpacity="0.9" />
+                        <stop offset="100%" stopColor="#00B7FF" stopOpacity="0" />
                       </radialGradient>
                     </defs>
 

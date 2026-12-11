@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { navigateFeature } from '@/lib/authRedirect';
 import styles from './capabilities.module.scss';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 
 const HERO_CANDLES = [
   { cx: 28, y1: 84, y2: 124, y: 92, h: 24, color: '#EF4444', delay: 0.02, origin: '28px 116px' },
@@ -26,6 +27,7 @@ export default function Capabilities() {
 
   return (
     <section className={styles.capabilitiesSection}>
+      <WolfSectionBackdrop orbPattern="diagonal-tr" wolfMotif="emblem-subtle" />
       <div className="container">
 
         {/* Section Header */}
@@ -95,13 +97,13 @@ export default function Capabilities() {
                           <motion.path
                             d="M 28 104 Q 90 84 152 50 T 208 24"
                             fill="none"
-                            stroke="#6EE7B7"
+                            stroke="#81D9FF"
                             strokeWidth="3.2"
                             strokeLinecap="round"
                             initial={{ pathLength: 0 }}
                             animate={{ pathLength: 1 }}
                             transition={{ duration: 0.55, ease: "easeOut" }}
-                            filter="drop-shadow(0 0 10px rgba(24, 201, 139, 0.95))"
+                            filter="drop-shadow(0 0 10px rgba(0, 183, 255, 0.95))"
                           />
 
                           {HERO_CANDLES.map((c) => (
@@ -122,7 +124,7 @@ export default function Capabilities() {
                             </g>
                           ))}
 
-                          <circle cx="208" cy="24" r="5" fill="#6EE7B7" />
+                          <circle cx="208" cy="24" r="5" fill="#81D9FF" />
                           <circle cx="208" cy="24" r="2.5" fill="#FFFFFF" />
                         </g>
                       ) : (
@@ -208,9 +210,9 @@ export default function Capabilities() {
                             animate={{
                               width: hoveredIndex === 1 ? item.width : `${parseInt(item.width) - 10}%`,
                               background: hoveredIndex === 1
-                                ? 'linear-gradient(90deg, #18c98b 0%, #6EE7B7 100%)'
+                                ? 'linear-gradient(90deg, #00B7FF 0%, #81D9FF 100%)'
                                 : 'rgba(255, 255, 255, 0.18)',
-                              boxShadow: hoveredIndex === 1 ? '0 0 14px rgba(24, 201, 139, 0.7)' : 'none'
+                              boxShadow: hoveredIndex === 1 ? '0 0 14px rgba(0, 183, 255, 0.7)' : 'none'
                             }}
                             transition={{ duration: 0.45, ease: "easeOut" }}
                           />
@@ -269,8 +271,8 @@ export default function Capabilities() {
                     <svg viewBox="0 0 240 110" className={styles.equitySvg}>
                       <defs>
                         <linearGradient id="botZigZagGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stopColor="#18c98b" stopOpacity="0.32" />
-                          <stop offset="100%" stopColor="#18c98b" stopOpacity="0" />
+                          <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.32" />
+                          <stop offset="100%" stopColor="#00B7FF" stopOpacity="0" />
                         </linearGradient>
                       </defs>
                       {hoveredIndex === 2 ? (
@@ -285,14 +287,14 @@ export default function Capabilities() {
                           <motion.path
                             d="M 15 90 L 45 68 L 72 80 L 105 55 L 135 66 L 168 38 L 198 46 L 228 16"
                             fill="none"
-                            stroke="#18c98b"
+                            stroke="#00B7FF"
                             strokeWidth="2.4"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             initial={{ pathLength: 0 }}
                             animate={{ pathLength: 1 }}
                             transition={{ duration: 0.85, ease: 'easeOut' }}
-                            filter="drop-shadow(0 0 8px rgba(24, 201, 139, 0.9))"
+                            filter="drop-shadow(0 0 8px rgba(0, 183, 255, 0.9))"
                           />
                           {[
                             [15, 90, 0.05],
@@ -309,11 +311,11 @@ export default function Capabilities() {
                               cx={cx}
                               cy={cy}
                               r={i === 7 ? 4.5 : 3.4}
-                              fill={i === 7 ? '#FFFFFF' : '#18c98b'}
+                              fill={i === 7 ? '#FFFFFF' : '#00B7FF'}
                               initial={{ scale: 0, opacity: 0 }}
                               animate={{ scale: 1, opacity: 1 }}
                               transition={{ duration: 0.25, delay }}
-                              filter="drop-shadow(0 0 6px #6EE7B7)"
+                              filter="drop-shadow(0 0 6px #81D9FF)"
                             />
                           ))}
                         </g>
@@ -414,13 +416,13 @@ export default function Capabilities() {
                     <svg viewBox="0 0 240 135" className={styles.breakoutSvg}>
                       <defs>
                         <linearGradient id="breakoutAreaGradGold" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stopColor="#18c98b" stopOpacity="0.35" />
-                          <stop offset="60%" stopColor="#18c98b" stopOpacity="0.1" />
-                          <stop offset="100%" stopColor="#18c98b" stopOpacity="0" />
+                          <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.35" />
+                          <stop offset="60%" stopColor="#00B7FF" stopOpacity="0.1" />
+                          <stop offset="100%" stopColor="#00B7FF" stopOpacity="0" />
                         </linearGradient>
                       </defs>
 
-                      <line x1="6" y1="74" x2="234" y2="74" stroke="rgba(24, 201, 139, 0.45)" strokeDasharray="4 4" strokeWidth="1.2" />
+                      <line x1="6" y1="74" x2="234" y2="74" stroke="rgba(0, 183, 255, 0.45)" strokeDasharray="4 4" strokeWidth="1.2" />
 
                       {hoveredIndex === 3 ? (
                         <g>
@@ -435,13 +437,13 @@ export default function Capabilities() {
                           <motion.path
                             d="M 12 110 L 68 102 L 120 74 Q 165 70 215 28"
                             fill="none"
-                            stroke="#6EE7B7"
+                            stroke="#81D9FF"
                             strokeWidth="3.2"
                             strokeLinecap="round"
                             initial={{ pathLength: 0 }}
                             animate={{ pathLength: 1 }}
                             transition={{ duration: 0.6, ease: "easeOut" }}
-                            filter="drop-shadow(0 0 10px rgba(24, 201, 139, 0.95))"
+                            filter="drop-shadow(0 0 10px rgba(0, 183, 255, 0.95))"
                           />
 
                           <motion.circle
@@ -449,7 +451,7 @@ export default function Capabilities() {
                             cy="74"
                             r="8"
                             fill="none"
-                            stroke="#6EE7B7"
+                            stroke="#81D9FF"
                             strokeWidth="1.2"
                             initial={{ scale: 0.5, opacity: 0 }}
                             animate={{ scale: 1.5, opacity: [0, 0.8, 0] }}
@@ -460,7 +462,7 @@ export default function Capabilities() {
                             cx="120"
                             cy="74"
                             r="4.5"
-                            fill="#6EE7B7"
+                            fill="#81D9FF"
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
                             transition={{ duration: 0.3, delay: 0.28 }}
@@ -474,7 +476,7 @@ export default function Capabilities() {
                             initial={{ scale: 0, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             transition={{ duration: 0.3, delay: 0.52 }}
-                            filter="drop-shadow(0 0 8px #6EE7B7)"
+                            filter="drop-shadow(0 0 8px #81D9FF)"
                           />
                         </g>
                       ) : (
@@ -550,7 +552,7 @@ export default function Capabilities() {
                     <svg viewBox="0 0 240 130" className={styles.equitySvg} style={{ width: '100%', height: '100%' }}>
                       <defs>
                         <linearGradient id="riskGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#18c98b" />
+                          <stop offset="0%" stopColor="#00B7FF" />
                           <stop offset="40%" stopColor="#facc15" />
                           <stop offset="72%" stopColor="#f97316" />
                           <stop offset="100%" stopColor="#ef4444" />
@@ -593,14 +595,14 @@ export default function Capabilities() {
                             y1={y1}
                             x2={x2}
                             y2={y2}
-                            stroke="#060d0a"
+                            stroke="#040709"
                             strokeWidth="3.5"
                           />
                         );
                       })}
 
                       {/* Low / High labels */}
-                      <text x="16" y="122" fill="#18c98b" fontSize="9.5" fontWeight="700">{t('homeSections.capabilities.low', 'LOW')}</text>
+                      <text x="16" y="122" fill="#00B7FF" fontSize="9.5" fontWeight="700">{t('homeSections.capabilities.low', 'LOW')}</text>
                       <text x="196" y="122" fill="#ef4444" fontSize="9.5" fontWeight="700">{t('homeSections.capabilities.high', 'HIGH')}</text>
 
                       {/* Needle pivoted at exact (120, 102) */}
@@ -618,7 +620,7 @@ export default function Capabilities() {
                           />
                         </motion.g>
                       </g>
-                      <circle cx="120" cy="102" r="8" fill="#0f1f19" stroke="#18c98b" strokeWidth="2.5" />
+                      <circle cx="120" cy="102" r="8" fill="#0f203b" stroke="#00B7FF" strokeWidth="2.5" />
                     </svg>
                   </div>
                 </div>
@@ -671,9 +673,9 @@ export default function Capabilities() {
                     <svg viewBox="0 0 240 110" className={styles.equitySvg}>
                       <defs>
                         <linearGradient id="eqGlowGradGold" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stopColor="#18c98b" stopOpacity="0.4" />
-                          <stop offset="60%" stopColor="#18c98b" stopOpacity="0.1" />
-                          <stop offset="100%" stopColor="#18c98b" stopOpacity="0" />
+                          <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.4" />
+                          <stop offset="60%" stopColor="#00B7FF" stopOpacity="0.1" />
+                          <stop offset="100%" stopColor="#00B7FF" stopOpacity="0" />
                         </linearGradient>
                       </defs>
 
@@ -690,13 +692,13 @@ export default function Capabilities() {
                           <motion.path
                             d="M 10 95 Q 50 86 90 76 T 150 48 T 205 32 T 232 20"
                             fill="none"
-                            stroke="#6EE7B7"
+                            stroke="#81D9FF"
                             strokeWidth="3.2"
                             strokeLinecap="round"
                             initial={{ pathLength: 0 }}
                             animate={{ pathLength: 1 }}
                             transition={{ duration: 0.65, ease: "easeOut" }}
-                            filter="drop-shadow(0 0 10px rgba(24, 201, 139, 0.95))"
+                            filter="drop-shadow(0 0 10px rgba(0, 183, 255, 0.95))"
                           />
 
                           <motion.circle
@@ -707,7 +709,7 @@ export default function Capabilities() {
                             initial={{ scale: 0, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             transition={{ duration: 0.3, delay: 0.55 }}
-                            filter="drop-shadow(0 0 8px #6EE7B7)"
+                            filter="drop-shadow(0 0 8px #81D9FF)"
                           />
                         </g>
                       ) : (

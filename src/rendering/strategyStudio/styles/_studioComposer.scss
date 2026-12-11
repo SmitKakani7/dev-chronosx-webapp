@@ -16,7 +16,7 @@ $tz-spring-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 .composerCard {
     width: 100%;
     position: relative;
-    background: #0e1611;
+    background: #0a111a;
     border: 1px solid rgba(var(--palette-white-rgb), 0.1);
     box-sizing: border-box;
     transform: translateZ(0);
@@ -98,7 +98,7 @@ $tz-spring-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
     right: 48px;
     height: 24px;
     z-index: 2;
-    background: linear-gradient(to bottom, #0e1611 0%, rgba(14, 22, 17, 0.85) 60%, transparent 100%);
+    background: linear-gradient(to bottom, #0a111a 0%, rgba(14, 22, 17, 0.85) 60%, transparent 100%);
     pointer-events: none;
     transition: opacity 0.3s ease;
 
@@ -114,7 +114,7 @@ $tz-spring-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
     right: 48px;
     height: 24px;
     z-index: 2;
-    background: linear-gradient(to top, #0e1611 0%, rgba(14, 22, 17, 0.85) 60%, transparent 100%);
+    background: linear-gradient(to top, #0a111a 0%, rgba(14, 22, 17, 0.85) 60%, transparent 100%);
     pointer-events: none;
     transition: opacity 0.3s ease;
 
@@ -319,7 +319,7 @@ $tz-spring-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
     &:hover {
         background: transparent;
-        color: #20e39e;
+        color: #00d3f2;
         svg {
             opacity: 1;
         }
@@ -391,8 +391,8 @@ $tz-spring-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
         box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.55);
 
         &:hover:not(:disabled) {
-            background: #14b87f;
-            border-color: #14b87f;
+            background: #00b7ff;
+            border-color: #00b7ff;
             color: var(--palette-black);
             transform: scale(1.08);
             box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.7);

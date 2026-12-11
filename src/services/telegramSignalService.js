@@ -1,7 +1,7 @@
 import { telegramSignalApi } from '@/lib/api';
 import { supabase } from '@/lib/supabaseClient';
 
-const DEFAULT_TELEGRAM_URL = 'https://t.me/chronosxofficial';
+const DEFAULT_TELEGRAM_URL = 'https://t.me/lunarwolfai';
 
 /**
  * Fetch the public Telegram bot config.
@@ -11,7 +11,7 @@ const DEFAULT_TELEGRAM_URL = 'https://t.me/chronosxofficial';
  */
 export async function fetchTelegramConfig() {
     let channelUrl = DEFAULT_TELEGRAM_URL;
-    let botUsername = 'ChronosXSignalBot';
+    let botUsername = 'LunarWolfSignalBot';
     let enabled = true;
 
     // 1. Fetch dynamic link from Supabase social_links table

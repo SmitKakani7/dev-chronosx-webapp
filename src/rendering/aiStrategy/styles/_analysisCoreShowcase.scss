@@ -84,7 +84,7 @@
                         font-size: 13px;
                         font-weight: 700;
                         white-space: nowrap;
-                        font-family: "Euclid-SemiBold", "Inter", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                     }
                 }
 
@@ -179,14 +179,14 @@
                     font-weight: 700;
                     letter-spacing: 0.6px;
                     color: rgba(var(--palette-white-rgb), 0.45);
-                    font-family: "Euclid-Bold", "Inter", sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", sans-serif;
                 }
 
                 .formulaEquation {
                     font-size: 12px;
                     font-weight: 600;
                     color: rgba(var(--palette-white-rgb), 0.85);
-                    font-family: "Euclid-Medium", monospace, sans-serif;
+                    font-family: var(--font-inter-sans), "Inter", monospace, sans-serif;
 
                     strong {
                         font-weight: 800;
@@ -227,7 +227,7 @@
             .speedometerScoreVal {
                 font-size: 32px;
                 font-weight: 800;
-                font-family: "Euclid-Bold", sans-serif;
+                font-family: var(--font-inter-sans), "Inter", sans-serif;
                 line-height: 1;
 
                 .scoreMax {
@@ -279,7 +279,7 @@
         }
 
         .breakdownDetailCard {
-            background: #0D0E13;
+            background: #0a111a;
             border: 1px solid rgba(var(--palette-white-rgb), 0.08);
             border-radius: 14px;
             padding: 16px 18px;
@@ -305,7 +305,7 @@
                         font-size: 13px;
                         font-weight: 700;
                         letter-spacing: 0.5px;
-                        font-family: "Euclid-Bold", sans-serif;
+                        font-family: var(--font-inter-sans), "Inter", sans-serif;
                     }
                 }
 
@@ -338,7 +338,7 @@
 
     /* Evidence Showcase Card */
     .evidenceShowcaseCard {
-        background: #0D0E13;
+        background: #0a111a;
         border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.2);
         border-radius: 14px;
         padding: 16px 20px;
@@ -481,7 +481,7 @@
             :global(html.light) &,
             :global([data-theme='light']) & {
                 background: var(--palette-emerald-100);
-                border-color: #A7F3D0;
+                border-color: #81d9ff;
                 border-left-color: var(--palette-emerald-600);
 
                 h4 {

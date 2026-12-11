@@ -352,7 +352,7 @@ export default function QuickJump({ isCollapsed = false }) {
                                 </span>
                                 <span className={styles.chronosXTag}>
                                     <span className={styles.pulsingDot}></span>
-                                    CHRONOSX
+                                    LUNAR WOLF
                                 </span>
                             </div>
                         </div>

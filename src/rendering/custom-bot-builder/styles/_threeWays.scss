@@ -116,8 +116,8 @@
   :global(html.light) & {
     background-color: var(--bg-surface-light);
     background-image:
-      radial-gradient(circle at 85% 48%, rgba(var(--palette-emerald-rgb), 0.22) 0%, rgba(167, 243, 208, 0.32) 36%, rgba(240, 253, 244, 0.45) 60%, transparent 75%),
-      linear-gradient(145deg, var(--palette-white) 0%, #F5FCF8 45%, #EAFBF2 100%),
+      radial-gradient(circle at 85% 48%, rgba(var(--palette-emerald-rgb), 0.22) 0%, rgba(129, 217, 255, 0.32) 36%, rgba(240, 253, 244, 0.45) 60%, transparent 75%),
+      linear-gradient(145deg, var(--palette-white) 0%, #f0f9ff 45%, #e0f2fe 100%),
       linear-gradient(to right, rgba(var(--palette-emerald-rgb), 0.07) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(var(--palette-emerald-rgb), 0.07) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
@@ -128,8 +128,8 @@
       border-color: rgba(var(--palette-emerald-rgb), 0.7);
       box-shadow: 0 24px 54px rgba(var(--palette-emerald-500-rgb), 0.2), 0 0 32px rgba(var(--palette-emerald-rgb), 0.22), inset 0 1px 2px 0 var(--palette-white);
       background-image:
-        radial-gradient(circle at 85% 48%, rgba(var(--palette-emerald-rgb), 0.3) 0%, rgba(167, 243, 208, 0.42) 38%, rgba(240, 253, 244, 0.55) 65%, transparent 78%),
-        linear-gradient(145deg, var(--palette-white) 0%, #EFFDF5 45%, #E2F9EE 100%),
+        radial-gradient(circle at 85% 48%, rgba(var(--palette-emerald-rgb), 0.3) 0%, rgba(129, 217, 255, 0.42) 38%, rgba(240, 253, 244, 0.55) 65%, transparent 78%),
+        linear-gradient(145deg, var(--palette-white) 0%, #F0F9FF 45%, #E0F2FE 100%),
         linear-gradient(to right, rgba(var(--palette-emerald-rgb), 0.1) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(var(--palette-emerald-rgb), 0.1) 1px, transparent 1px);
     }
@@ -168,12 +168,12 @@
     }
 
     .primaryActionBtn {
-      background: linear-gradient(90deg, #2EF2A0 0%, var(--brand-primary) 48%, #057A55 100%);
+      background: linear-gradient(90deg, #00d3f2 0%, var(--brand-primary) 48%, #0369a1 100%);
       box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.38), inset 0 1px 1px 0 rgba(var(--palette-white-rgb), 0.35);
-      color: #03140D;
+      color: #040709;
 
       &:hover {
-        background: linear-gradient(90deg, #4CF5AD 0%, #2EF2A0 48%, var(--palette-emerald-700) 100%);
+        background: linear-gradient(90deg, #69cdff 0%, #00d3f2 48%, var(--palette-emerald-700) 100%);
         box-shadow: 0 8px 28px rgba(var(--palette-emerald-rgb), 0.55), inset 0 1px 1px 0 rgba(var(--palette-white-rgb), 0.45);
       }
     }
@@ -250,12 +250,12 @@
     }
 
     .primaryActionBtn {
-      background: linear-gradient(90deg, #2EF2A0 0%, var(--brand-primary) 48%, #057A55 100%);
+      background: linear-gradient(90deg, #00d3f2 0%, var(--brand-primary) 48%, #0369a1 100%);
       box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.38), inset 0 1px 1px 0 rgba(var(--palette-white-rgb), 0.35);
-      color: #03140D;
+      color: #040709;
 
       &:hover {
-        background: linear-gradient(90deg, #4CF5AD 0%, #2EF2A0 48%, var(--palette-emerald-700) 100%);
+        background: linear-gradient(90deg, #69cdff 0%, #00d3f2 48%, var(--palette-emerald-700) 100%);
         box-shadow: 0 8px 28px rgba(var(--palette-emerald-rgb), 0.55), inset 0 1px 1px 0 rgba(var(--palette-white-rgb), 0.45);
       }
     }
@@ -325,7 +325,7 @@
   }
 
   :global(html.light) & {
-    background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.15) 0%, rgba(167, 243, 208, 0.28) 100%);
+    background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.15) 0%, rgba(129, 217, 255, 0.28) 100%);
     border-color: rgba(var(--palette-emerald-rgb), 0.4);
     box-shadow: 0 4px 14px rgba(var(--palette-emerald-500-rgb), 0.15);
     color: var(--palette-emerald-600);
@@ -384,7 +384,7 @@
     &::after {
       width: 260px;
       height: 260px;
-      background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.4) 0%, rgba(167, 243, 208, 0.55) 45%, rgba(52, 211, 153, 0.2) 65%, transparent 75%);
+      background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.4) 0%, rgba(129, 217, 255, 0.55) 45%, rgba(105, 205, 255, 0.2) 65%, transparent 75%);
       filter: blur(30px);
     }
   }

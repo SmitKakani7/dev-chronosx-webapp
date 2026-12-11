@@ -21,7 +21,7 @@ export default function WelcomeModal({ autoShowDelay = 1200 }) {
         {
             step: 1,
             tag: t('welcomeModal.step1.tag', 'GETTING STARTED'),
-            title: t('welcomeModal.step1.title', 'Welcome to ChronosX!'),
+            title: t('welcomeModal.step1.title', 'Welcome to Lunar Wolf!'),
             subtitle: t('welcomeModal.step1.subtitle', 'Sign up with email or Google to activate your institutional AI trading desk & neural market feed.'),
             badge: t('welcomeModal.step1.badge', 'Quick 30s Signup'),
             actionText: t('welcomeModal.step1.actionText', 'Create Account'),
@@ -178,7 +178,7 @@ export default function WelcomeModal({ autoShowDelay = 1200 }) {
 
     const userEmail = user?.email || '';
     const userInitials = useMemo(() => {
-        if (!displayName) return 'CX';
+        if (!displayName) return 'LW';
         const parts = displayName.trim().split(' ');
         if (parts.length > 1) {
             return (parts[0][0] + parts[1][0]).toUpperCase();
@@ -235,7 +235,7 @@ export default function WelcomeModal({ autoShowDelay = 1200 }) {
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img
                                             src="/assets/images/welcome_tour_preview.jpg"
-                                            alt="ChronosX AI Platform"
+                                            alt="Lunar Wolf AI Platform"
                                             className={styles.tourBannerImage}
                                         />
                                         <div className={styles.graphicOverlayFade} />

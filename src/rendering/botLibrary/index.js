@@ -171,7 +171,7 @@ export default function BotLibraryView() {
         <div className={styles.libraryContainer}>
             {/* Common Section Header */}
             <CommonSectionHeader
-                badge={t('botLibrary.index.headerBadge', 'CHRONOSX AI TRADING BOT SUITE')}
+                badge={t('botLibrary.index.headerBadge', 'LUNAR WOLF AI TRADING BOT SUITE')}
                 icon={<BotLibraryIcon width={28} height={28} />}
                 title={t('nav.botLibrary', 'Browse Bots Library')}
                 subtitle={t('botLibrary.index.headerSubtitle', 'Explore, backtest, and clone verified algorithmic trading bot templates across forex, crypto, and commodities.')}

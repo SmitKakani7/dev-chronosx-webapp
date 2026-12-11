@@ -5,7 +5,7 @@
     flex-direction: column;
     padding: 11px 12px;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--brand-primary) 0%, #0F9F6E 52%, #087F55 100%);
+    background: linear-gradient(135deg, #1da9e8 0%, #0284c7 52%, #19424b 100%);
     border: 1px solid rgba(var(--palette-white-rgb), 0.22);
     cursor: pointer;
     transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
@@ -19,7 +19,7 @@
     box-shadow: 0 4px 16px rgba(var(--palette-emerald-500-rgb), 0.25), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.25);
 
     &:hover {
-        background: linear-gradient(135deg, #1FD896 0%, #11AB77 52%, #0A8B5D 100%);
+        background: linear-gradient(135deg, #00d3f2 0%, #00b2ff 52%, #0369a1 100%);
         border-color: rgba(var(--palette-white-rgb), 0.38);
         box-shadow: 0 6px 22px rgba(var(--palette-emerald-500-rgb), 0.38), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.4);
         transform: translateY(-1px);
@@ -75,7 +75,7 @@
     height: 7px;
     border-radius: 50%;
     background: var(--bg-surface-light);
-    border: 1.5px solid #087F55;
+    border: 1.5px solid #0284c7;
     box-shadow: 0 0 6px rgba(var(--palette-white-rgb), 0.9);
     animation: pulseDotAnim 2s infinite ease-in-out;
 }
@@ -228,7 +228,7 @@
     justify-content: space-between;
     padding: 10px 12px;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--brand-primary) 0%, #0F9F6E 52%, #087F55 100%);
+    background: linear-gradient(135deg, var(--brand-primary) 0%, #00b2ff 52%, #19424b 100%);
     border: 1px solid rgba(var(--palette-white-rgb), 0.22);
     cursor: pointer;
     transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
@@ -240,7 +240,7 @@
     box-shadow: 0 4px 16px rgba(var(--palette-emerald-500-rgb), 0.25), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.25);
 
     &:hover {
-        background: linear-gradient(135deg, #1FD896 0%, #11AB77 52%, #0A8B5D 100%);
+        background: linear-gradient(135deg, #00d3f2 0%, #00b2ff 52%, #0369a1 100%);
         border-color: rgba(var(--palette-white-rgb), 0.38);
         box-shadow: 0 6px 22px rgba(var(--palette-emerald-500-rgb), 0.38), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.4);
         transform: translateY(-1px);
@@ -323,7 +323,7 @@
         width: 38px;
         height: 38px;
         border-radius: 10px;
-        background: linear-gradient(135deg, var(--brand-primary) 0%, #0F9F6E 100%);
+        background: linear-gradient(135deg, var(--brand-primary) 0%, #00b2ff 100%);
         border: 1px solid rgba(var(--palette-white-rgb), 0.3);
         display: flex;
         align-items: center;
@@ -337,7 +337,7 @@
 
         &:hover {
             border-color: rgba(var(--palette-white-rgb), 0.55);
-            background: linear-gradient(135deg, #1FD896 0%, #11AB77 100%);
+            background: linear-gradient(135deg, #00d3f2 0%, #00b2ff 100%);
             transform: scale(1.05);
             box-shadow: 0 4px 14px rgba(var(--palette-emerald-500-rgb), 0.45);
 
@@ -356,7 +356,7 @@
             height: 6px;
             border-radius: 50%;
             background: var(--bg-surface-light);
-            border: 1px solid #087F55;
+            border: 1px solid #19424b;
             box-shadow: 0 0 6px rgba(var(--palette-white-rgb), 0.9);
             animation: pulseDotAnim 2s infinite ease-in-out;
         }
@@ -366,7 +366,7 @@
             left: calc(100% + 10px);
             top: 50%;
             transform: translateY(-50%) translateX(-4px);
-            background: #040D09;
+            background: #040709;
             color: var(--text-on-dark);
             font-size: 12px;
             font-weight: 600;
@@ -389,14 +389,14 @@
 /* ========================================================================= */
 :global(html.light) .widgetCard,
 :global([data-theme='light']) .widgetCard {
-    background: linear-gradient(135deg, var(--brand-primary) 0%, #0F9F6E 52%, #087F55 100%);
+    background: linear-gradient(135deg, var(--brand-primary) 0%, #00b2ff 52%, #19424b 100%);
     background-color: transparent;
     border: 1px solid rgba(var(--palette-white-rgb), 0.25);
     color: var(--text-on-dark);
     box-shadow: 0 4px 16px rgba(var(--palette-emerald-500-rgb), 0.3), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.3);
 
     &:hover {
-        background: linear-gradient(135deg, #1FD896 0%, #11AB77 52%, #0A8B5D 100%);
+        background: linear-gradient(135deg, #00d3f2 0%, #00b2ff 52%, #0369a1 100%);
         border-color: rgba(var(--palette-white-rgb), 0.4);
         box-shadow: 0 6px 22px rgba(var(--palette-emerald-500-rgb), 0.4), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.45);
     }
@@ -420,7 +420,7 @@
 
     .pulseDot {
         background: var(--bg-surface-light);
-        border: 1.5px solid #087F55;
+        border: 1.5px solid #19424b;
     }
 
     .daysBadge {
@@ -479,7 +479,7 @@
 
 :global(html.light) .fallbackCard,
 :global([data-theme='light']) .fallbackCard {
-    background: linear-gradient(135deg, var(--brand-primary) 0%, #0F9F6E 52%, #087F55 100%);
+    background: linear-gradient(135deg, var(--brand-primary) 0%, #00b2ff 52%, #19424b 100%);
     background-color: transparent;
     border: 1px solid rgba(var(--palette-white-rgb), 0.25);
     color: var(--text-on-dark);
@@ -492,7 +492,7 @@
     }
 
     &:hover {
-        background: linear-gradient(135deg, #1FD896 0%, #11AB77 52%, #0A8B5D 100%);
+        background: linear-gradient(135deg, #00d3f2 0%, #00b2ff 52%, #0369a1 100%);
         box-shadow: 0 6px 22px rgba(var(--palette-emerald-500-rgb), 0.4);
     }
 
@@ -524,7 +524,7 @@
 
 :global(html.light) .compactBtn,
 :global([data-theme='light']) .compactBtn {
-    background: linear-gradient(135deg, var(--brand-primary) 0%, #0F9F6E 100%);
+    background: linear-gradient(135deg, var(--brand-primary) 0%, #00b2ff 100%);
     border: 1px solid rgba(var(--palette-white-rgb), 0.3);
     color: var(--text-on-dark);
     box-shadow: 0 2px 10px rgba(var(--palette-emerald-500-rgb), 0.3);

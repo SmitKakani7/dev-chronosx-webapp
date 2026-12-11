@@ -4,9 +4,9 @@
 :global([data-theme="light"]) & {
     background: 
         radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-        radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 242, 254, 0.08) 0%, rgba(110, 231, 183, 0.03) 50%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
         radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
-        #f3f3f3;
+        #edf4fa;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
     color: var(--text-on-light);
@@ -108,12 +108,12 @@
 
     .headerRight {
         .totalPips {
-            color: #0D9488;
+            color: #0284c7;
             font-size: 20px;
             font-weight: 700;
 
             &.pipsPositive {
-                color: #0D9488;
+                color: #0284c7;
             }
 
             &.pipsNegative {
@@ -130,16 +130,16 @@
     }
 
     .metaRow {
-        color: #0F766E;
+        color: #0369a1;
         font-size: 13px;
         font-weight: 500;
 
         .riskBadge,
         .timeframeBadge {
-            color: #0F766E;
+            color: #0369a1;
 
             svg {
-                color: #0F766E;
+                color: #0369a1;
             }
         }
     }
@@ -161,7 +161,7 @@
             transition: all 0.2s ease;
 
             .statIcon {
-                color: #0D9488;
+                color: #0284c7;
             }
 
             .statValue {
@@ -177,15 +177,15 @@
             }
 
             &.statBoxWin {
-                background: #E6F8F6;
+                background: #E0F2FE;
                 border: 1px solid rgba(13, 148, 136, 0.1);
 
                 .statIcon {
-                    color: #00A3A6;
+                    color: #0284c7;
                 }
 
                 .statValue {
-                    color: #00A3A6;
+                    color: #0284c7;
                 }
             }
 
@@ -208,7 +208,7 @@
                 border: 1px solid rgba(13, 148, 136, 0.08);
 
                 .statIcon {
-                    color: #00A3A6;
+                    color: #0284c7;
                 }
 
                 .statValue {
@@ -222,7 +222,7 @@
                 border: 1px solid rgba(148, 163, 184, 0.12);
 
                 .statIcon {
-                    color: #00A3A6;
+                    color: #0284c7;
                 }
 
                 .statValue {
@@ -276,12 +276,12 @@
             }
 
             .periodPnl {
-                color: #0D9488;
+                color: #0284c7;
                 font-weight: 700;
                 font-family: inherit;
 
                 .periodReturn {
-                    color: #0F766E;
+                    color: #0369a1;
                     font-size: 11.5px;
                     font-weight: 500;
                 }
@@ -320,7 +320,7 @@
         }
 
         .progressFill {
-            background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00F2FE 100%);
+            background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00d3f2 100%);
             box-shadow: 0 0 10px rgba(var(--palette-emerald-500-rgb), 0.35);
             height: 100%;
             border-radius: 999px;
@@ -354,20 +354,20 @@
             gap: 9px;
             padding: 11px 20px;
             border-radius: 999px;
-            background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00F2FE 100%);
-            color: #051814;
-            -webkit-text-fill-color: #051814;
+            background: linear-gradient(90deg, var(--palette-emerald-500) 0%, #00d3f2 100%);
+            color: #040709;
+            -webkit-text-fill-color: #040709;
             font-size: 13.5px;
             font-weight: 600;
             border: none;
             outline: none;
-            box-shadow: 0 0 16px rgba(0, 242, 254, 0.28);
+            box-shadow: 0 0 16px rgba(0, 211, 242, 0.28);
             transition: all 0.2s ease;
             cursor: pointer;
 
             svg {
-                stroke: #051814;
-                color: #051814;
+                stroke: #040709;
+                color: #040709;
                 fill: none;
                 flex-shrink: 0;
             }
@@ -375,16 +375,16 @@
             &.btnDisabled,
             &:disabled {
                 opacity: 0.65;
-                color: #051814;
-                -webkit-text-fill-color: #051814;
+                color: #040709;
+                -webkit-text-fill-color: #040709;
                 cursor: not-allowed;
-                box-shadow: 0 0 10px rgba(0, 242, 254, 0.15);
+                box-shadow: 0 0 10px rgba(0, 211, 242, 0.15);
                 pointer-events: none;
             }
 
             &:hover:not(:disabled) {
-                color: #051814;
-                box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+                color: #040709;
+                box-shadow: 0 0 20px rgba(0, 211, 242, 0.4);
             }
         }
     }

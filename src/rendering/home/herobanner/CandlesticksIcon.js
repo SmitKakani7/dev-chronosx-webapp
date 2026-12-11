@@ -24,8 +24,8 @@ export default function CandlesticksIcon({ className = '', width = 52, height = 
           y2="56.7127"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#53E6B4" />
-          <stop offset="1" stopColor="#18C98B" />
+          <stop stopColor="#81D9FF" />
+          <stop offset="1" stopColor="#00B7FF" />
         </linearGradient>
       </defs>
     </svg>

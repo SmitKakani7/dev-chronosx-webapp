@@ -151,7 +151,7 @@ export default function TradeSnapSnapshotPanel({
                                                         cy="50"
                                                         r="44"
                                                         fill="none"
-                                                        stroke="rgba(24, 201, 139, 0.3)"
+                                                        stroke="rgba(0, 183, 255, 0.3)"
                                                         strokeWidth="2.5"
                                                         strokeDasharray="16 10"
                                                     />
@@ -176,7 +176,7 @@ export default function TradeSnapSnapshotPanel({
                                                     />
                                                     <defs>
                                                         <linearGradient id="scannerOverlayGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                                            <stop offset="0%" stopColor="#18C98B" />
+                                                            <stop offset="0%" stopColor="#00B7FF" />
                                                             <stop offset="100%" stopColor="#38BDF8" />
                                                         </linearGradient>
                                                     </defs>
@@ -184,7 +184,7 @@ export default function TradeSnapSnapshotPanel({
 
                                                 {/* Center Lightning / Scanner Core Icon */}
                                                 <div className={styles.scannerCenterIcon}>
-                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18C98B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                                                     </svg>
                                                 </div>

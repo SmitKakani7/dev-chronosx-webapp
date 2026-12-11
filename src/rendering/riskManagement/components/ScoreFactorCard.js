@@ -47,8 +47,8 @@ export default function ScoreFactorCard({ data, calculationResult, verdict, scor
     const entryMax = Number(breakdown.entry_quality_max ?? data?.entry_quality_max ?? 10);
 
     const factors = [
-        { label: t('riskManagement.scoreFactorCard.riskToReward', 'Risk to Reward'), value: rrScore, max: rrMax, color: '#18C98B' }, // Emerald
-        { label: t('riskManagement.scoreFactorCard.newsImpact', 'News Impact'), value: newsScore, max: newsMax, color: '#2dd4bf' }, // Teal
+        { label: t('riskManagement.scoreFactorCard.riskToReward', 'Risk to Reward'), value: rrScore, max: rrMax, color: '#00B7FF' }, // Emerald
+        { label: t('riskManagement.scoreFactorCard.newsImpact', 'News Impact'), value: newsScore, max: newsMax, color: '#69cdff' }, // Teal
         { label: t('riskManagement.scoreFactorCard.entryQuality', 'Entry Quality'), value: entryScore, max: entryMax, color: '#38bdf8' }, // Sky
     ];
 

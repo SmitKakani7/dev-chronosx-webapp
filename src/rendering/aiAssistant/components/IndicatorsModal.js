@@ -30,7 +30,7 @@ export const AVAILABLE_INDICATORS = [
         category: 'overlays',
         categoryLabel: 'Main Overlay',
         tag: 'BB',
-        dotColor: '#18C98B',
+        dotColor: '#00B7FF',
         searchTerms: ['bb', 'bollinger bands', 'volatility bands'],
     },
     {

@@ -138,7 +138,7 @@
   }
 
   :global(html.light) & {
-    color: #0D9488;
+    color: #0284c7;
   }
 }
 
@@ -188,7 +188,7 @@
   &:hover {
     transform: translateY(-3px) scale(1.03);
     box-shadow: 0 18px 45px rgba(var(--palette-emerald-rgb), 0.55);
-    background: linear-gradient(135deg, #1ce39e 0%, #12d394 100%);
+    background: linear-gradient(135deg, #00d3f2 0%, #00b7ff 100%);
   }
 
   :global(html.light) & {

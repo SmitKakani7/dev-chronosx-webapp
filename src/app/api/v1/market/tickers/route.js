@@ -15,7 +15,7 @@ async function fetchScannerSafe(url, symbols, signal) {
             closeConnection: true,
             headers: {
                 'Content-Type': 'application/json',
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ChronosXApp'
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) LunarWolfApp'
             },
             body: JSON.stringify({
                 symbols: { tickers: symbols },

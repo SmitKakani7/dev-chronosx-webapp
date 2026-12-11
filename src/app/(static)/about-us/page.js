@@ -2,21 +2,21 @@ import AboutUs from '@/rendering/aboutUs';
 
 export const metadata = {
     title: 'About Us — Institutional AI Market Infrastructure',
-    description: 'Learn about ChronosX, our quantitative research team, deep learning chart vision models, and institutional trading architecture.',
+    description: 'Learn about Lunar Wolf, our quantitative research team, deep learning chart vision models, and institutional trading architecture.',
     alternates: {
-        canonical: 'https://chronosx.com/about-us',
+        canonical: 'https://lunarwolf.ai/about-us',
     },
     openGraph: {
-        title: 'About Us — Institutional AI Market Infrastructure | ChronosX',
-        description: 'Learn about ChronosX, our quantitative research team, deep learning chart vision models, and institutional trading architecture.',
-        url: 'https://chronosx.com/about-us',
-        siteName: 'ChronosX',
+        title: 'About Us — Institutional AI Market Infrastructure | Lunar Wolf',
+        description: 'Learn about Lunar Wolf, our quantitative research team, deep learning chart vision models, and institutional trading architecture.',
+        url: 'https://lunarwolf.ai/about-us',
+        siteName: 'Lunar Wolf',
         images: [
             {
                 url: '/assets/logo/logo.png',
                 width: 1200,
                 height: 630,
-                alt: 'About ChronosX Institutional AI Market Infrastructure',
+                alt: 'About Lunar Wolf Institutional AI Market Infrastructure',
             },
         ],
         locale: 'en_US',
@@ -24,8 +24,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'About Us — Institutional AI Market Infrastructure | ChronosX',
-        description: 'Learn about ChronosX, our quantitative research team, deep learning chart vision models, and institutional trading architecture.',
+        title: 'About Us — Institutional AI Market Infrastructure | Lunar Wolf',
+        description: 'Learn about Lunar Wolf, our quantitative research team, deep learning chart vision models, and institutional trading architecture.',
         images: ['/assets/logo/logo.png'],
     },
 };
@@ -33,14 +33,14 @@ export const metadata = {
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    'name': 'About ChronosX',
-    'url': 'https://chronosx.com/about-us',
-    'description': 'Learn about ChronosX, our quantitative research team, deep learning chart vision models, and institutional trading architecture.',
+    'name': 'About Lunar Wolf',
+    'url': 'https://lunarwolf.ai/about-us',
+    'description': 'Learn about Lunar Wolf, our quantitative research team, deep learning chart vision models, and institutional trading architecture.',
     'mainEntity': {
         '@type': 'Organization',
-        'name': 'ChronosX',
-        'url': 'https://chronosx.com',
-        'logo': 'https://chronosx.com/assets/logo/logo.png'
+        'name': 'Lunar Wolf',
+        'url': 'https://lunarwolf.ai',
+        'logo': 'https://lunarwolf.ai/assets/logo/logo.png'
     }
 };
 

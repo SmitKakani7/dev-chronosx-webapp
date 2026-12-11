@@ -165,7 +165,7 @@ export default function MaintenancePage() {
           <div className={styles.logoRow}>
             <Image
               src="/assets/logo/logo.png"
-              alt="ChronosX"
+              alt="Lunar Wolf"
               width={190}
               height={44}
               priority

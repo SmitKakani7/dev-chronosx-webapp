@@ -14,7 +14,7 @@ export default function StreamingText({
     onComplete,
     isActive = true,
     className = '',
-    cursorColor = '#18C98B'
+    cursorColor = '#00B7FF'
 }) {
     const words = useMemo(() => (text ? text.split(' ') : []), [text]);
     const [wordCount, setWordCount] = useState(isActive ? 0 : words.length);

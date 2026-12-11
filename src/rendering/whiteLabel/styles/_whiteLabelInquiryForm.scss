@@ -24,7 +24,7 @@
 
 .inquiryCard {
     position: relative;
-    background: #0C100E;
+    background: #081016;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 20px;
     padding: 0;
@@ -67,7 +67,7 @@
 .inquiryVisualCol {
     position: relative;
     border-right: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
-    background: #070A08;
+    background: #081016;
     display: flex;
     overflow: hidden;
 
@@ -93,7 +93,7 @@
     height: 100%;
     flex: 1;
     overflow: hidden;
-    background: #060907;
+    background: #040709;
 }
 
 .inquiryVisualImage {
@@ -288,7 +288,7 @@
 
 .textInput, .selectInput, .textareaInput {
     width: 100%;
-    background: #141816;
+    background: #0f1926;
     border: 1px solid rgba(var(--palette-white-rgb), 0.12);
     border-radius: 12px;
     padding: 10px 14px;
@@ -409,7 +409,7 @@
     min-height: 140px;
     height: 100%;
     resize: none;
-    background: #141816;
+    background: #0f1926;
     border: 1px solid rgba(var(--palette-white-rgb), 0.12);
     border-radius: 12px;
     padding: 12px 14px;
@@ -513,7 +513,7 @@
     gap: 7px;
     height: 38px;
     min-height: 38px;
-    background: #141816;
+    background: #0f1926;
     border: 1px solid rgba(var(--palette-white-rgb), 0.1);
     border-radius: 12px;
     padding: 0 10px;

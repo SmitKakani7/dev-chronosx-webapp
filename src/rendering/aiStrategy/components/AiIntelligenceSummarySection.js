@@ -22,7 +22,7 @@ export default function AiIntelligenceSummarySection({
             {/* Header matching other sections */}
             <div className={styles.domainHeaderRow}>
                 <div className={styles.domainTitleGroup}>
-                    <div className={styles.domainIconWrap} style={{ color: '#18C98B', background: 'rgba(24, 201, 139, 0.1)', borderColor: 'rgba(24, 201, 139, 0.25)' }}>
+                    <div className={styles.domainIconWrap} style={{ color: '#00B7FF', background: 'rgba(0, 183, 255, 0.1)', borderColor: 'rgba(0, 183, 255, 0.25)' }}>
                         <BrainRobotIcon />
                     </div>
                     <div>
@@ -35,19 +35,19 @@ export default function AiIntelligenceSummarySection({
                 <div
                     className={styles.domainSentimentBadge}
                     style={{
-                        color: '#18C98B',
-                        borderColor: 'rgba(24, 201, 139, 0.35)',
-                        background: 'rgba(24, 201, 139, 0.1)'
+                        color: '#00B7FF',
+                        borderColor: 'rgba(0, 183, 255, 0.35)',
+                        background: 'rgba(0, 183, 255, 0.1)'
                     }}
                 >
-                    {t('aiStrategy.aiIntelligenceSummarySection.neuralModel', 'CHRONOSX NEURAL MODEL')}
+                    {t('aiStrategy.aiIntelligenceSummarySection.neuralModel', 'LUNAR WOLF NEURAL MODEL')}
                 </div>
             </div>
 
             {/* Headline Quote Banner */}
             {aiSummary.headline && (
                 <div className={styles.aiHeadlineBanner}>
-                    <div className={styles.aiQuoteAccent} style={{ background: '#18C98B' }} />
+                    <div className={styles.aiQuoteAccent} style={{ background: '#00B7FF' }} />
                     <h4 {...getBidiProps(aiSummary.headline, styles.greenAiHeadline)}>
                         &ldquo;{aiSummary.headline}&rdquo;
                     </h4>
@@ -59,7 +59,7 @@ export default function AiIntelligenceSummarySection({
                 {aiSummary.trend && (
                     <div className={styles.aiInsightCard}>
                         <div className={styles.aiInsightHeader}>
-                            <span className={styles.insightDot} style={{ backgroundColor: '#18C98B' }} />
+                            <span className={styles.insightDot} style={{ backgroundColor: '#00B7FF' }} />
                             <span className={styles.insightCategoryTitle}>{t('aiStrategy.aiIntelligenceSummarySection.trendDynamics', 'TREND DYNAMICS')}</span>
                         </div>
                         <p {...getBidiProps(aiSummary.trend)} className={styles.insightParagraph}>
@@ -71,7 +71,7 @@ export default function AiIntelligenceSummarySection({
                 {aiSummary.momentum && (
                     <div className={styles.aiInsightCard}>
                         <div className={styles.aiInsightHeader}>
-                            <span className={styles.insightDot} style={{ backgroundColor: '#18C98B' }} />
+                            <span className={styles.insightDot} style={{ backgroundColor: '#00B7FF' }} />
                             <span className={styles.insightCategoryTitle}>{t('aiStrategy.aiIntelligenceSummarySection.momentumConvergence', 'MOMENTUM CONVERGENCE')}</span>
                         </div>
                         <p {...getBidiProps(aiSummary.momentum)} className={styles.insightParagraph}>

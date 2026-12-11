@@ -45,7 +45,7 @@ const getSteps = (t) => [
     num: "02",
     icon: <PlayIcon />,
     title: t('backtesting.fourStepProcess.runTheBacktest', 'Run the Backtest'),
-    desc: t('backtesting.fourStepProcess.chronosxProcessesHistoricalMarket', 'ChronosX processes historical market data and simulates your strategy based on the configured rules and conditions.')
+    desc: t('backtesting.fourStepProcess.chronosxProcessesHistoricalMarket', 'Lunar Wolf processes historical market data and simulates your strategy based on the configured rules and conditions.')
   },
   {
     num: "03",

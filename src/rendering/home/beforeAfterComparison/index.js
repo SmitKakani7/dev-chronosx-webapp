@@ -4,6 +4,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import styles from './beforeAfterComparison.module.scss';
 import SectionHeader from '@/components/sectionHeader';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 
 // High-Density Realistic 60-Candle Wave Dataset matching TradingView Chart
 const candlesData = [
@@ -157,13 +158,14 @@ export default function BeforeAfterComparison() {
 
   return (
     <section className={styles.comparisonSection} aria-label={t('homeSections.comparison.ariaLabel', 'Before vs After Algorithm Comparison')}>
+      <WolfSectionBackdrop orbPattern="diagonal-tr" wolfMotif="moon-tl" />
       <div className="container">
 
         {/* Standardized Header */}
         <SectionHeader
           badge={t('homeSections.comparison.badge', 'ALGORITHM COMPARISON')}
           title1={t('homeSections.comparison.title1', 'See the Difference.')}
-          title2={t('homeSections.comparison.title2', 'Raw Chart vs ChronosX Algo.')}
+          title2={t('homeSections.comparison.title2', 'Raw Chart vs Lunar Wolf Algo.')}
           description={t('homeSections.comparison.description', 'Transform noisy raw market price action into institutional trade execution setups. Drag the slider to reveal high-impact AI Buy/Sell signals, liquidity sweeps, and multi-timeframe backtest confluence.')}
         />
 
@@ -214,12 +216,12 @@ export default function BeforeAfterComparison() {
             </svg>
           </div>
 
-          {/* LAYER 2: AFTER CHRONOSX ALGO (Full Signals Revealed Across Entire Chart Width) */}
+          {/* LAYER 2: AFTER LUNAR WOLF ALGO (Full Signals Revealed Across Entire Chart Width) */}
           <div
             className={styles.layerAfter}
             style={{ clipPath: `polygon(${sliderPos}% 0, 100% 0, 100% 100%, ${sliderPos}% 100%)` }}
           >
-            <div className={styles.badgeAfter}>{t('homeSections.comparison.after', 'CHRONOSX ALGORITHM')}</div>
+            <div className={styles.badgeAfter}>{t('homeSections.comparison.after', 'LUNAR WOLF ALGORITHM')}</div>
 
             <svg viewBox={`0 0 ${width} ${height}`} className={styles.svgChart} preserveAspectRatio="none">
               <defs>
@@ -288,7 +290,7 @@ export default function BeforeAfterComparison() {
                 <rect width="80" height="27" rx="6" fill="url(#sellBadgeGrad)" stroke="rgba(255, 255, 255, 0.28)" strokeWidth="0.8" />
                 <polygon points="40,32 35,27 45,27" fill="#BE123C" />
                 <text x="40" y="11.5" fill="#FFFFFF" fontSize="8" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="800" letterSpacing="0.6" textAnchor="middle">{t('homeSections.comparison.sellSignal', 'SELL SIGNAL')}</text>
-                <text x="40" y="22.5" fill="#A7F3D0" fontSize="9.5" fontFamily="system-ui, -apple-system, monospace" fontWeight="800" textAnchor="middle">$545.00</text>
+                <text x="40" y="22.5" fill="#81D9FF" fontSize="9.5" fontFamily="system-ui, -apple-system, monospace" fontWeight="800" textAnchor="middle">$545.00</text>
               </g>
               <line x1={padding.left + 2 * candleWidth} y1={priceToY(472)} x2={padding.left + 8 * candleWidth} y2={priceToY(472)} stroke="#EF5350" strokeDasharray="3 3" strokeWidth="1" />
               <circle cx={padding.left + 7.5 * candleWidth} cy={priceToY(472)} r="3.5" fill="#EF5350" />
@@ -326,7 +328,7 @@ export default function BeforeAfterComparison() {
                 <rect width="80" height="27" rx="6" fill="url(#sellBadgeGrad)" stroke="rgba(255, 255, 255, 0.28)" strokeWidth="0.8" />
                 <polygon points="40,32 35,27 45,27" fill="#BE123C" />
                 <text x="40" y="11.5" fill="#FFFFFF" fontSize="8" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="800" letterSpacing="0.6" textAnchor="middle">{t('homeSections.comparison.sellSignal', 'SELL SIGNAL')}</text>
-                <text x="40" y="22.5" fill="#A7F3D0" fontSize="9.5" fontFamily="system-ui, -apple-system, monospace" fontWeight="800" textAnchor="middle">$585.00</text>
+                <text x="40" y="22.5" fill="#81D9FF" fontSize="9.5" fontFamily="system-ui, -apple-system, monospace" fontWeight="800" textAnchor="middle">$585.00</text>
               </g>
 
               <line x1={padding.left + 42 * candleWidth} y1={priceToY(536)} x2={padding.left + 46 * candleWidth} y2={priceToY(536)} stroke="#EF5350" strokeDasharray="3 3" strokeWidth="1" />

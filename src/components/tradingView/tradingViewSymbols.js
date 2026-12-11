@@ -1,4 +1,4 @@
-// TradingView Standard Symbols mapping for existing ChronosX currency pairs and commodities
+// TradingView Standard Symbols mapping for existing Lunar Wolf currency pairs and commodities
 
 export const TRADINGVIEW_PAIR_MAP = {
     // Commodities
@@ -38,7 +38,7 @@ export const TRADINGVIEW_PAIR_MAP = {
 };
 
 /**
- * Standard 6 major pairs actively used across ChronosX
+ * Standard 6 major pairs actively used across Lunar Wolf
  */
 export const EXISTING_CHRONOSX_PAIRS = [
     { symbol: 'XAUUSD', pair_name: 'XAU/USD', display_name: 'Gold / U.S. Dollar', tvSymbol: 'OANDA:XAUUSD', category: 'Commodities' },
