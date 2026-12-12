@@ -1,10 +1,12 @@
+"use client";
+import React, { useState } from 'react';
 import Link from 'next/link';
 import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 import { ECOSYSTEM_CONTENT } from '../landingData';
 import styles from './EcosystemOverview.module.scss';
 import shared from '../shared.module.scss';
 
-const pillarIcons = {
+const PILLAR_ICONS = {
   'automated-ea': (
     <>
       <rect x="4" y="4" width="16" height="16" rx="3" />
@@ -31,42 +33,61 @@ const pillarIcons = {
 
 export default function EcosystemOverview() {
   const { badge, title1, title2, description, items } = ECOSYSTEM_CONTENT;
+  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section id="ecosystem-overview" className={shared.section} aria-labelledby="ecosystem-title">
-      <WolfSectionBackdrop orbPattern="diagonal-tr" />
-      <div className={`container ${styles.layout}`}>
-        <div className={styles.intro}>
-          <span className={styles.eyebrow}>{badge}</span>
-          <h2 id="ecosystem-title">
-            {title1} <span>{title2}</span>
-          </h2>
-          <p>{description}</p>
-        </div>
+    <section id="ecosystem-overview" className={`${shared.section} ${styles.ecosystemSection}`} aria-labelledby="ecosystem-title">
+      <WolfSectionBackdrop orbPattern="diagonal-tr" withSmoke />
 
-        <ul className={styles.grid} role="list">
-          {items.map(({ id, title, desc, href }) => (
-            <li key={id}>
-              <Link
-                href={href}
-                className={styles.card}
-                aria-labelledby={`ecosystem-${id}-title`}
-                aria-describedby={`ecosystem-${id}-description`}
-              >
-                <span className={styles.icon} aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                    {pillarIcons[id]}
-                  </svg>
-                </span>
-                <div className={styles.cardBody}>
-                  <h3 id={`ecosystem-${id}-title`}>{title}</h3>
-                  <p id={`ecosystem-${id}-description`}>{desc}</p>
-                </div>
-                <span className={styles.arrow} aria-hidden="true">→</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      {/* Right-Anchored Moon & Howling Wolf Stage */}
+      <div className={styles.rightWolfBackdrop} aria-hidden="true">
+        <div className={styles.wolfAuraGlow} />
+        <img src="/assets/images/wolf-moon.webp" alt="" className={styles.moonGlow} />
+        <img src="/assets/images/wolf-howling.png" alt="Lunar Wolf Ecosystem" className={styles.howlingWolfImg} />
+      </div>
+
+      <div className="container-xl">
+        <div className={styles.contentWrap}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.eyebrow}>{badge}</span>
+            <h2 id="ecosystem-title">
+              {title1} <span>{title2}</span>
+            </h2>
+            <p>{description}</p>
+          </div>
+
+          <ul className={styles.pillarGrid} role="list">
+            {items.map(({ id, title, tagline, desc, href }, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <li
+                  key={id}
+                  className={`${styles.pillarItem} ${isActive ? styles.pillarItemActive : ''}`}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                >
+                  <Link
+                    href={href}
+                    className={styles.pillarLink}
+                    aria-labelledby={`ecosystem-${id}-title`}
+                    aria-describedby={`ecosystem-${id}-description`}
+                  >
+                    <div className={styles.itemTop}>
+                      <span className={styles.pillarIcon} aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                          {PILLAR_ICONS[id]}
+                        </svg>
+                      </span>
+                      <span className={styles.taglineChip}>{tagline}</span>
+                      <span className={styles.pillarArrow} aria-hidden="true">↗</span>
+                    </div>
+                    <h3 id={`ecosystem-${id}-title`}>{title}</h3>
+                    <p id={`ecosystem-${id}-description`}>{desc}</p>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );

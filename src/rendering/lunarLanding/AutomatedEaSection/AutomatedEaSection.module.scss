@@ -1,34 +1,140 @@
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
-.experienceGrid {
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 48px;
-  align-items: center;
-
-  @include respond-to("md") {
-    grid-template-columns: 1fr;
-    gap: 36px;
+@keyframes flowDashMove {
+  0% {
+    stroke-dashoffset: 112;
+  }
+  100% {
+    stroke-dashoffset: 0;
   }
 }
 
-.leftStage {
+/* Section 2: Full-Viewport Cyber Wolf Sentinel + Compact Architectural Specs */
+.eaSection {
+  min-height: clamp(580px, 78vh, 720px);
+  padding: 84px 0;
+  display: flex;
+  align-items: center;
+
+  @include respond-to("md") {
+    min-height: auto;
+    padding: 64px 0;
+    display: block;
+  }
+
+  @include respond-to("sm") {
+    padding: 52px 0;
+  }
+}
+
+.eaContainer {
+  width: 100%;
+}
+
+.sentinelGrid {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+
+  @include respond-to("md") {
+    justify-content: flex-start;
+  }
+}
+
+.wolfSentinelStage {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: clamp(440px, 46vw, 760px);
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+
+  @include respond-to("md") {
+    opacity: 0.24;
+    width: 420px;
+  }
+
+  @include respond-to("sm") {
+    display: none;
+  }
+}
+
+.sentinelAura {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  bottom: -40px;
+  left: 4%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 183, 255, 0.24) 0%,
+    rgba(25, 66, 75, 0.36) 44%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.coinWatermark {
+  position: absolute;
+  top: 8%;
+  left: 10%;
+  width: clamp(160px, 16vw, 240px);
+  height: auto;
+  opacity: 0.22;
+  filter: drop-shadow(0 0 28px rgba(0, 183, 255, 0.28));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sentinelWolfImg {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 660px);
+  height: auto;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 24px 48px rgba(0, 183, 255, 0.22));
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%),
+    linear-gradient(180deg, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%),
+    linear-gradient(180deg, #000 80%, transparent 100%);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+.specColumn {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 720px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+
+  @include respond-to("md") {
+    max-width: 100%;
+  }
 }
 
 .eyebrow {
   display: inline-block;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
   color: #81d9ff;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(0, 183, 255, 0.12);
-  border: 1px solid rgba(129, 217, 255, 0.34);
-  margin-bottom: 16px;
+  background: rgba(0, 183, 255, 0.1);
+  border: 1px solid rgba(129, 217, 255, 0.3);
+  margin-bottom: 18px;
 
   :global(html.light) &,
   :global([data-theme="light"]) & {
@@ -38,14 +144,16 @@
 
 .sectionTitle {
   font-family: var(--font-inter-sans), "Inter", sans-serif;
-  font-size: clamp(30px, 3.6vw, 46px);
+  font-size: clamp(28px, 3vw, 40px);
   font-weight: 300;
   text-transform: uppercase;
-  line-height: 1.12;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   color: var(--text-on-dark);
-  margin: 0 0 14px;
+  margin: 0 0 16px;
 
   span {
+    display: block;
     font-weight: 700;
     color: #81d9ff;
   }
@@ -61,11 +169,12 @@
 }
 
 .sectionDesc {
-  font-size: 16.5px;
-  line-height: 1.65;
-  color: rgba(var(--palette-white-rgb), 0.78);
-  margin: 0 0 26px;
-  max-width: 520px;
+  font-size: 15.5px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(var(--palette-white-rgb), 0.74);
+  margin: 0 0 30px;
+  max-width: 56ch;
 
   :global(html.light) &,
   :global([data-theme="light"]) & {
@@ -73,29 +182,20 @@
   }
 }
 
-.telemetryBar {
+.telemetryStrip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 28px;
   width: 100%;
-  max-width: 500px;
-  padding: 16px 20px;
-  margin-bottom: 28px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, rgba(18, 36, 58, 0.75) 0%, rgba(7, 13, 22, 0.94) 100%);
-  border: 1px solid rgba(129, 217, 255, 0.24);
+  padding: 20px 0;
+  margin-bottom: 32px;
+  border-top: 1px solid rgba(129, 217, 255, 0.14);
+  border-bottom: 1px solid rgba(129, 217, 255, 0.14);
 
   > div {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding-right: 12px;
-    border-right: 1px solid rgba(129, 217, 255, 0.14);
-
-    &:last-child {
-      padding-right: 0;
-      border-right: none;
-    }
+    gap: 5px;
   }
 
   strong {
@@ -106,14 +206,17 @@
 
   span {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  @include respond-to("sm") {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    width: 100%;
   }
 
   :global(html.light) &,
   :global([data-theme="light"]) & {
-    background: var(--bg-surface-light);
-    border-color: rgba(2, 132, 199, 0.24);
-
     strong {
       color: var(--palette-emerald-700);
     }
@@ -124,35 +227,30 @@
   }
 }
 
-.ctaWrap {
-  display: flex;
-  align-items: center;
-}
-
-.rightGrid {
+.featureList {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 36px;
+  width: 100%;
+  margin-bottom: 36px;
 
   @include respond-to("sm") {
     grid-template-columns: 1fr;
+    gap: 22px;
   }
 }
 
-.featureCard {
+.featureItem {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 24px 22px;
-  overflow: hidden;
-  border-color: rgba(129, 217, 255, 0.26);
-  background: linear-gradient(155deg, rgba(18, 36, 58, 0.78) 0%, rgba(7, 13, 22, 0.96) 100%);
+  align-items: flex-start;
+  gap: 14px;
 
   h3 {
-    margin: 4px 0 0;
-    font-size: 17.5px;
-    font-weight: 700;
-    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-on-dark);
+    margin: 0 0 6px;
 
     :global(html.light) &,
     :global([data-theme="light"]) & {
@@ -161,76 +259,62 @@
   }
 
   p {
-    margin: 0;
     font-size: 13.5px;
-    line-height: 1.55;
-    color: rgba(255, 255, 255, 0.76);
+    line-height: 1.65;
+    color: rgba(var(--palette-white-rgb), 0.68);
+    margin: 0;
 
     :global(html.light) &,
     :global([data-theme="light"]) & {
       color: var(--palette-slate-600);
     }
   }
-
-  :global(html.light) &,
-  :global([data-theme="light"]) & {
-    background: var(--bg-surface-light);
-  }
 }
 
-.cardTopLine {
-  position: absolute;
-  top: 0;
-  left: 14%;
-  right: 14%;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent 0%, rgba(129, 217, 255, 0.72) 50%, transparent 100%);
-}
-
-.cardHeaderRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.rowIcon {
-  width: 40px;
-  height: 40px;
+.featureIcon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
   border-radius: 10px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 183, 255, 0.14);
-  border: 1px solid rgba(129, 217, 255, 0.34);
   color: #81d9ff;
+  background: rgba(0, 183, 255, 0.1);
+  border: 1px solid rgba(129, 217, 255, 0.24);
+}
 
-  :global(html.light) &,
-  :global([data-theme="light"]) & {
-    color: var(--palette-emerald-700);
-    background: rgba(2, 132, 199, 0.1);
+.ctaWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Section 3: Clean Animated Zig-Zag Execution Flow */
+.executionSection {
+  padding: 84px 0 112px;
+
+  @include respond-to("md") {
+    padding: 64px 0 72px;
   }
 }
 
-.rowNum {
-  font-size: 12.5px;
-  font-weight: 800;
-  color: rgba(129, 217, 255, 0.68);
-}
-
-.executionBlock {
-  margin-top: 76px;
+.executionWrapper {
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
 .executionHeader {
-  text-align: center;
-  max-width: 720px;
-  margin: 0 auto 38px;
+  margin-bottom: 56px;
 
-  h3 {
-    font-size: clamp(24px, 3vw, 36px);
+  h2 {
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-size: clamp(28px, 3vw, 38px);
     font-weight: 400;
     text-transform: uppercase;
-    color: #ffffff;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    color: var(--text-on-dark);
     margin: 0 0 12px;
 
     :global(html.light) &,
@@ -241,7 +325,9 @@
 
   p {
     font-size: 16px;
-    color: rgba(var(--palette-white-rgb), 0.76);
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(var(--palette-white-rgb), 0.72);
     margin: 0;
 
     :global(html.light) &,
@@ -251,47 +337,83 @@
   }
 }
 
-.executionGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+.zigZagStage {
+  position: relative;
+  padding-bottom: 84px;
 
-  @include respond-to("lg") {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @include respond-to("sm") {
-    grid-template-columns: 1fr;
+  @include respond-to("md") {
+    padding-bottom: 0;
   }
 }
 
-.stepCard {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 26px 24px;
-  overflow: hidden;
-  border-color: rgba(129, 217, 255, 0.28);
-  background: linear-gradient(155deg, rgba(18, 36, 58, 0.78) 0%, rgba(7, 13, 22, 0.96) 100%);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(129, 217, 255, 0.2);
+.zigZagSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 
-  h4 {
-    margin: 4px 0 0;
-    font-size: 18px;
-    font-weight: 700;
-    color: #ffffff;
-
-    :global(html.light) &,
-    :global([data-theme="light"]) & {
-      color: var(--text-on-light);
-    }
+  @include respond-to("md") {
+    display: none;
   }
+}
+
+.connectorTrack {
+  stroke: rgba(129, 217, 255, 0.22);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+}
+
+.connectorPulse {
+  stroke: rgba(129, 217, 255, 0.35);
+  stroke-width: 1.8;
+  stroke-dasharray: 24 88;
+  stroke-linecap: round;
+  animation: flowDashMove 2.6s linear infinite;
+  transition: stroke 0.25s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.connectorPulseActive {
+  stroke: rgba(129, 217, 255, 0.92);
+  filter: drop-shadow(0 0 6px rgba(0, 183, 255, 0.6));
+}
+
+.zigZagGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  row-gap: 128px;
+  column-gap: 100px;
+
+  @include respond-to("md") {
+    grid-template-columns: 1fr;
+    row-gap: 22px;
+    column-gap: 0;
+  }
+}
+
+.flowCard {
+  position: relative;
+  padding: 26px 28px;
+  border-radius: 16px;
+  cursor: pointer;
+  background: linear-gradient(145deg, rgba(13, 22, 34, 0.88) 0%, rgba(8, 14, 22, 0.94) 100%);
+  border: 1px solid rgba(129, 217, 255, 0.16);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.44);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
 
   p {
-    margin: 0;
     font-size: 14.5px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.65;
+    color: rgba(var(--palette-white-rgb), 0.78);
+    margin: 14px 0 0;
 
     :global(html.light) &,
     :global([data-theme="light"]) & {
@@ -302,44 +424,91 @@
   :global(html.light) &,
   :global([data-theme="light"]) & {
     background: var(--bg-surface-light);
+    border-color: rgba(2, 132, 199, 0.2);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
   }
 }
 
-.stepHeader {
+.flowCardLeft {
+  transform: translateY(0);
+}
+
+.flowCardRight {
+  transform: translateY(78px);
+
+  @include respond-to("md") {
+    transform: none;
+  }
+}
+
+.flowCardActive,
+.flowCard:hover {
+  border-color: rgba(129, 217, 255, 0.5);
+  background: linear-gradient(145deg, rgba(16, 33, 52, 0.94) 0%, rgba(9, 17, 29, 0.98) 100%);
+  box-shadow: 0 18px 42px rgba(0, 183, 255, 0.15);
+
+  .flowIcon {
+    border-color: #81d9ff;
+    box-shadow: 0 0 14px rgba(0, 183, 255, 0.35);
+  }
+
+  .flowStepPill {
+    color: #ffffff;
+    background: linear-gradient(255deg, #3d95c0 0%, #355eb1 100%);
+    border-color: transparent;
+  }
+}
+
+.flowCardHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 14px;
 }
 
-.stepBadge {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(0, 183, 255, 0.14);
-  border: 1px solid rgba(129, 217, 255, 0.36);
-  color: #81d9ff;
-
-  :global(html.light) &,
-  :global([data-theme="light"]) & {
-    color: var(--palette-emerald-700);
-  }
-}
-
-.stepIconBox {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+.flowTitleGroup {
   display: flex;
   align-items: center;
+  gap: 12px;
+  min-width: 0;
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-on-dark);
+    margin: 0;
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--text-on-light);
+    }
+  }
+}
+
+.flowIcon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  color: #81d9ff;
   background: rgba(0, 183, 255, 0.12);
   border: 1px solid rgba(129, 217, 255, 0.28);
-  color: #81d9ff;
+  transition: all 0.25s ease;
+}
 
-  :global(html.light) &,
-  :global([data-theme="light"]) & {
-    color: var(--palette-emerald-700);
-  }
+.flowStepPill {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #81d9ff;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(0, 183, 255, 0.1);
+  border: 1px solid rgba(129, 217, 255, 0.26);
+  transition: all 0.25s ease;
 }

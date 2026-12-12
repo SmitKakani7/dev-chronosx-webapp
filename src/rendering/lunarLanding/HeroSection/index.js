@@ -47,6 +47,9 @@ export default function HeroSection() {
       <div className={styles.ambientGlowLeft} aria-hidden="true" />
       <div className={styles.ambientGlowRight} aria-hidden="true" />
       <div className={styles.gridOverlay} aria-hidden="true" />
+      <div className={styles.heroCoinWrap} aria-hidden="true">
+        <img src="/assets/lunar/dollor-round.png" alt="" className={styles.heroCoinImg} />
+      </div>
 
       {/* Full-Bleed Right-Anchored Moon & 3-Wolf Pack */}
       <div className={styles.heroVisualStage} aria-hidden="true">
@@ -67,7 +70,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="container">
+      <div className="container-xl">
         <motion.div
           className={styles.heroContent}
           initial="hidden"

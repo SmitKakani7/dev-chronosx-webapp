@@ -1,35 +1,45 @@
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
-.splitBanner {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 36px;
-  align-items: center;
-  padding: 46px 40px;
-  background: linear-gradient(135deg, rgba(16, 30, 52, 0.65) 0%, rgba(6, 11, 18, 0.94) 100%);
+.exploreSection {
+  padding: 88px 0;
 
   @include respond-to("md") {
-    grid-template-columns: 1fr;
-    padding: 32px 24px;
+    padding: 68px 0;
   }
 
-  :global(html.light) &,
-  :global([data-theme="light"]) & {
-    background: var(--bg-surface-light);
+  @include respond-to("sm") {
+    padding: 52px 0;
   }
 }
 
-.textCol {
+.panoramicHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(129, 217, 255, 0.16);
+
+  @include respond-to("md") {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.headerLeft {
+  max-width: 680px;
+
   h2 {
     font-family: var(--font-inter-sans), "Inter", sans-serif;
-    font-size: clamp(28px, 3.4vw, 42px);
+    font-size: clamp(28px, 3vw, 40px);
     font-weight: 300;
     text-transform: uppercase;
+    line-height: 1.15;
     color: var(--text-on-dark);
-    margin: 10px 0 14px;
+    margin: 0 0 12px;
 
     span {
-      font-weight: 600;
+      font-weight: 700;
       color: #81d9ff;
     }
 
@@ -44,11 +54,11 @@
   }
 
   p {
-    margin: 0 0 26px;
     font-size: 16px;
     font-weight: 300;
-    line-height: 1.6;
-    color: rgba(var(--palette-white-rgb), 0.7);
+    line-height: 1.65;
+    color: rgba(var(--palette-white-rgb), 0.76);
+    margin: 0;
 
     :global(html.light) &,
     :global([data-theme="light"]) & {
@@ -58,10 +68,16 @@
 }
 
 .eyebrow {
-  font-size: 12px;
+  display: inline-block;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
   color: #81d9ff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(0, 183, 255, 0.1);
+  border: 1px solid rgba(129, 217, 255, 0.3);
+  margin-bottom: 14px;
 
   :global(html.light) &,
   :global([data-theme="light"]) & {
@@ -69,43 +85,94 @@
   }
 }
 
-.visualCol {
+.ctaRow {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
-.metricChip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 18px;
-  border-radius: 12px;
-  background: rgba(25, 66, 75, 0.25);
-  border: 1px solid rgba(129, 217, 255, 0.2);
+.pillarsStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: 36px;
 
-  strong {
-    font-size: 15px;
-    font-weight: 700;
-    color: #81d9ff;
+  @include respond-to("md") {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.pillarCol {
+  padding-right: 32px;
+  border-right: 1px solid rgba(129, 217, 255, 0.14);
+
+  &:not(:first-child) {
+    padding-left: 32px;
   }
 
-  span {
-    font-size: 13px;
-    color: rgba(var(--palette-white-rgb), 0.72);
+  &:last-child {
+    padding-right: 0;
+    border-right: none;
   }
 
-  :global(html.light) &,
-  :global([data-theme="light"]) & {
-    background: var(--palette-slate-50);
-    border-color: rgba(2, 132, 199, 0.22);
+  @include respond-to("md") {
+    padding: 0 0 24px !important;
+    border-right: none;
+    border-bottom: 1px solid rgba(129, 217, 255, 0.14);
 
-    strong {
-      color: var(--palette-emerald-700);
+    &:last-child {
+      padding-bottom: 0 !important;
+      border-bottom: none;
     }
+  }
 
-    span {
+  h3 {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text-on-dark);
+    margin: 16px 0 8px;
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--text-on-light);
+    }
+  }
+
+  p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(var(--palette-white-rgb), 0.72);
+    margin: 0;
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
       color: var(--palette-slate-600);
     }
   }
+}
+
+.pillarTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pillarNum {
+  font-size: 26px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: rgba(129, 217, 255, 0.48);
+}
+
+.trackTag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  color: #81d9ff;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(0, 183, 255, 0.1);
+  border: 1px solid rgba(129, 217, 255, 0.24);
 }

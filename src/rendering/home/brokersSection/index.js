@@ -8,6 +8,7 @@ import { fetchBrokers, brokerList } from '@/lib/brokersData';
 import SectionHeader from '@/components/sectionHeader';
 import BrokerCard from '@/components/brokerCard';
 import { BrokerCardSkeleton } from '@/components/brokerSkeleton';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 import styles from './brokersSection.module.scss';
 
 export default function BrokersSection({ limit = 3 }) {
@@ -41,9 +42,12 @@ export default function BrokersSection({ limit = 3 }) {
 
     return (
         <section id="ecosystem" className={styles.brokersSection} aria-label="Supported Broker Ecosystem">
+            <WolfSectionBackdrop orbPattern="diagonal-tr" withSmoke />
             <div className={styles.ambientGlow} aria-hidden="true" />
+            <div className={styles.sideGlowLeft} aria-hidden="true" />
+            <div className={styles.sideGlowRight} aria-hidden="true" />
             
-            <div className="container">
+            <div className="container-xl">
                 <motion.div
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}

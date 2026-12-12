@@ -397,7 +397,15 @@ export default function Header() {
             },
             { label: t('header.intelligenceTab', 'Intelligence'), href: '/intelligence' },
             { label: t('header.lunarArenaTab', 'Lunar Arena'), href: '/lunar-arena' },
-            { label: t('header.companyTab', 'Company'), href: '/company' },
+            {
+                label: t('header.companyTab', 'Company'),
+                href: '/about-us',
+                hasDropdown: true,
+                twoColumns: true,
+                dropdownTag: t('header.companyResources', 'COMPANY & RESOURCES'),
+                dropdownFooter: t('header.companyResourcesDesc', 'Lunar Wolf Global Financial Intelligence Network'),
+                dropdownItems: companyDropdownItems
+            },
             { label: t('header.communityTab', 'Community'), href: '/community' },
             { label: t('header.educationTab', 'Education'), href: '/education' },
             /*
@@ -438,7 +446,7 @@ export default function Header() {
         */
 
         return items;
-    }, [t, automateEaDropdownItems]);
+    }, [t, automateEaDropdownItems, companyDropdownItems]);
 
     const isLinkActive = (item) => {
         if (!pathname) return false;

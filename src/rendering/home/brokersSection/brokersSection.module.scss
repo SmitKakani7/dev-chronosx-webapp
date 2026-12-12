@@ -1,6 +1,18 @@
 @use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
+@keyframes brokerAmbientPulse {
+    0%,
+    100% {
+        opacity: 0.72;
+        transform: translateY(-50%) scale(0.96);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.06);
+    }
+}
+
 .brokersSection {
     position: relative;
     padding: 80px 0;
@@ -41,9 +53,52 @@
         }
     }
 
-    :global(.container) {
+    :global(.container),
+    :global(.container-xl) {
         position: relative;
-        z-index: 1;
+        z-index: 2;
+    }
+
+    .sideGlowLeft,
+    .sideGlowRight {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: clamp(340px, 36vw, 600px);
+        height: 540px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+        animation: brokerAmbientPulse 7s ease-in-out infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+
+        :global(html.light) & {
+            opacity: 0.45;
+        }
+    }
+
+    .sideGlowLeft {
+        left: -140px;
+        background: radial-gradient(
+            circle,
+            rgba(0, 183, 255, 0.16) 0%,
+            rgba(25, 66, 75, 0.28) 42%,
+            transparent 74%
+        );
+    }
+
+    .sideGlowRight {
+        right: -140px;
+        animation-delay: 3.5s;
+        background: radial-gradient(
+            circle,
+            rgba(0, 183, 255, 0.16) 0%,
+            rgba(25, 66, 75, 0.28) 42%,
+            transparent 74%
+        );
     }
 
     .brokersGrid {
@@ -51,13 +106,13 @@
         align-items: stretch;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 24px;
-        margin-top: 40px;
+        gap: 32px;
+        margin-top: 44px;
         width: 100%;
 
         > div {
-            flex: 1 1 340px;
-            max-width: 390px;
+            flex: 1 1 360px;
+            max-width: 470px;
             min-width: 300px;
             display: flex;
 

@@ -110,7 +110,7 @@ export async function request(path, options = {}, _isRetry = false) {
 
 async function executeRequest(path, options = {}, _isRetry = false) {
     const isAuthEndpoint = path.startsWith('/auth/');
-    let { headers = {}, body, ...restOptions } = options;
+    let { headers = {}, body, skipAuthRedirect = false, ...restOptions } = options;
 
     if (!isAuthEndpoint && !headers.Authorization && typeof window !== 'undefined') {
         const token = localStorage.getItem('access_token');
@@ -118,6 +118,8 @@ async function executeRequest(path, options = {}, _isRetry = false) {
             headers = { ...headers, Authorization: `Bearer ${token}` };
         }
     }
+
+    const hasAuthToken = Boolean(headers.Authorization);
 
     const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
     const defaultHeaders = {
@@ -132,7 +134,7 @@ async function executeRequest(path, options = {}, _isRetry = false) {
         ...restOptions,
     });
 
-    if (res.status === 401 && !_isRetry && !isAuthEndpoint) {
+    if (res.status === 401 && !_isRetry && !isAuthEndpoint && !skipAuthRedirect && hasAuthToken) {
         const newToken = await tryRefreshToken();
         if (newToken) {
             const retryOptions = {
@@ -153,7 +155,7 @@ async function executeRequest(path, options = {}, _isRetry = false) {
     const data = await res.json().catch(() => ({}));
 
     if (!res.ok) {
-        if ((res.status === 401 || res.status === 403) && !isAuthEndpoint) {
+        if ((res.status === 401 || res.status === 403) && !isAuthEndpoint && !skipAuthRedirect && hasAuthToken) {
             clearAuthAndRedirect();
             const err = new Error('Session expired. Please log in again.');
             err.status = 401;

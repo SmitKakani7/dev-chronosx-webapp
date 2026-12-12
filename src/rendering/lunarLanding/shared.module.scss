@@ -24,19 +24,6 @@
     font-family: var(--font-inter-sans), var(--font-roboto-sans), "Inter", "Roboto", sans-serif;
   }
 
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 1200px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.22) 50%, transparent 100%);
-    pointer-events: none;
-  }
-
   :global(html.light) &,
   :global([data-theme="light"]) & {
     background: var(--palette-slate-50);

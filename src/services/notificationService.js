@@ -21,6 +21,9 @@ export async function fetchWebsiteUpdates(page = 1, limit = 20) {
         const total = res?.data?.total || res?.total || (Array.isArray(rawList) ? rawList.length : 0);
         return { data: Array.isArray(rawList) ? rawList : [], total };
     } catch (err) {
+        if (err?.status === 401 || err?.status === 403) {
+            return { data: [], total: 0 };
+        }
         console.error('Error fetching website updates from backend API:', err);
         return { data: [], total: 0 };
     }
@@ -66,6 +69,9 @@ export async function fetchUserNotifications(userId, { page = 1, limit = 20, cat
 
         return { data: filtered, total };
     } catch (err) {
+        if (err?.status === 401 || err?.status === 403) {
+            return { data: [], total: 0 };
+        }
         console.error('Error fetching notifications from backend API:', err);
         return { data: [], total: 0 };
     }

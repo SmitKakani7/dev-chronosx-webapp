@@ -590,6 +590,7 @@ export const notificationsApi = {
         params.set('category', 'website_updates');
         return request(`/notifications?${params.toString()}`, {
             headers: getAuthHeaders(),
+            skipAuthRedirect: true,
         });
     },
 

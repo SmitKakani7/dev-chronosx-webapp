@@ -14,29 +14,33 @@ export const ECOSYSTEM_CONTENT = {
   badge: 'ECOSYSTEM OVERVIEW',
   title1: 'One Ecosystem.',
   title2: 'Multiple Opportunities.',
-  description: 'Find the tools, challenges, and courses to support your next step in trading.',
+  description: 'Automate, Analyze, Compete, Learn and Grow with Lunar Wolf.',
   items: [
     {
       id: 'automated-ea',
       title: 'Automated EA',
-      desc: 'Trading automation and algorithmic partnerships.',
+      tagline: 'Trade Smarter.',
+      desc: 'Trading automation and algorithmic partnerships built for disciplined EUR/USD execution.',
       href: '/automate-ea',
     },
     {
       id: 'lunar-intelligence',
       title: 'Lunar Intelligence',
-      desc: 'White-label AI trading intelligence platform.',
+      tagline: 'Power with AI.',
+      desc: 'White-label AI trading intelligence platform with institutional-grade analytics and signals.',
       href: '/intelligence',
     },
     {
       id: 'competitions',
       title: 'Competitions',
-      desc: 'Trading challenges and events.',
+      tagline: 'Compete & Win.',
+      desc: 'Trading challenges and live Lunar Arena events designed to test your strategy.',
       href: '/lunar-arena',
     },
     {
       id: 'courses',
       title: 'Courses',
+      tagline: 'Learn & Master.',
       desc: 'Courses in trading, algorithm development, and arbitrage.',
       href: '/education',
     },
@@ -62,19 +66,23 @@ export const AUTOMATED_EA_CONTENT = {
     cards: [
       {
         title: 'Predefined Strategy Rules',
-        desc: 'Execute trades according to predefined strategy conditions.',
+        desc: 'Execute trades strictly according to predefined strategy conditions.',
+        detail: 'Deterministic entry, exit, and filter rules evaluated automatically before every position.',
       },
       {
         title: 'Reduced Manual Monitoring',
         desc: 'Automate trading operations and reduce the need for constant manual monitoring.',
+        detail: 'Continuous MT5 execution monitors setups seamlessly while you stay focused on strategy.',
       },
       {
         title: 'Market-Hours Monitoring',
-        desc: 'Monitor market hours and predefined trading conditions.',
+        desc: 'Monitor market hours, spreads, and predefined trading conditions.',
+        detail: 'Built-in session and volatility filters help avoid erratic off-hour liquidity spikes.',
       },
       {
         title: 'No Upfront Platform Subscription Fee*',
         desc: '*Performance-based fee as per service terms.',
+        detail: 'Transparent monthly performance-aligned structure while funds stay inside your broker account.',
       },
     ],
   },
@@ -119,29 +127,100 @@ export const AUTOMATED_EA_EXPLORE_CONTENT = {
   badge: 'AUTOMATED EA',
   title1: 'Automated',
   title2: 'EA',
-  description: 'Explore pricing, rentals and collaboration opportunities for our automated EAs.',
+  description: 'Explore pricing, rentals and collaboration opportunities for our automated EAs — built for MT5 accounts with transparent performance alignment.',
   cta: { label: 'Explore EA', href: '/automate-ea' },
+  secondaryCta: { label: 'View Collaborations', href: '/collaboration' },
+  tracks: [
+    {
+      tag: 'MT5 READY',
+      title: 'EA Access & Licensing',
+      desc: 'Deploy our flagship EUR/USD Expert Advisor directly inside your broker-controlled MT5 environment.',
+    },
+    {
+      tag: '24/5 ACTIVE',
+      title: 'Managed EA Rentals',
+      desc: 'Flexible monthly rental plans engineered for consistent market-hours automation without manual intervention.',
+    },
+    {
+      tag: 'PARTNERSHIPS',
+      title: 'IB & Desk Collaborations',
+      desc: 'Partner with Lunar Wolf through affiliate tiers, broker introductions, and institutional collaboration models.',
+    },
+  ],
 };
 
 export const LUNAR_INTELLIGENCE_CONTENT = {
   badge: 'WHITE-LABEL AI PLATFORM',
   title1: 'Lunar',
   title2: 'Intelligence',
-  description: 'Launch your own white-label AI trading platform powered by ChronosX.',
+  description:
+    'Launch your own white-label AI trading platform powered by ChronosX — featuring AI Chat, AI Chart Scanner, and Strategy-Based Signals.',
   cta: { label: 'Get White-Label', href: '/white-label' },
+  pillars: [
+    {
+      id: 'ai-chat',
+      label: 'AI Chat',
+      tag: 'CONVERSATIONAL AI',
+      detail: 'Analyzes market data and answers traders’ questions on setups, structure, and risk in real time.',
+      prompt: 'Analyze EUR/USD 4H structure before London session open.',
+      responseTitle: 'Bullish Structure Above 1.0840 Support',
+      responseBody:
+        'Higher lows remain intact across H4 candles. Watch 1.0885 liquidity sweep for continuation toward 1.0935 with ATR stop guard.',
+      metrics: [
+        { k: 'Context Window', v: 'Multi-Pair Macro & PA' },
+        { k: 'Response Mode', v: 'Real-Time Insights' },
+        { k: 'Risk Guidance', v: 'Built-In Position Framing' },
+      ],
+    },
+    {
+      id: 'ai-chart-scanner',
+      label: 'AI Chart Scanner',
+      tag: 'VISION OCR',
+      detail: 'Scans live market screenshots, identifies chart patterns and key zones, and outputs clear signals.',
+      prompt: 'Scanning uploaded EUR/USD M30 chart screenshot…',
+      responseTitle: 'Ascending Triangle Breakout Detected',
+      responseBody:
+        'Detected resistance compression at 1.0872 with rising buyer volume. Signal output generated with predefined SL/TP zones.',
+      metrics: [
+        { k: 'Pattern Vision', v: 'Screenshot OCR & Levels' },
+        { k: 'Signal Output', v: 'Entry · SL · Target Zones' },
+        { k: 'Timeframes', v: 'M5 to Daily Charts' },
+      ],
+    },
+    {
+      id: 'strategy-signals',
+      label: 'Strategy-Based Signals',
+      tag: 'QUANT ENGINE',
+      detail: 'Generates structured trading signals grounded in proven rule-based strategies and market confluence.',
+      prompt: 'Evaluating Quantitative Trend & Momentum Playbook',
+      responseTitle: 'EUR/USD Long Setup • 1:2.4 R:R',
+      responseBody:
+        'Triggered by multi-timeframe trend alignment, pullback confirmation, and spread threshold clearance during peak liquidity.',
+      metrics: [
+        { k: 'Signal Basis', v: 'Rule-Based Confluence' },
+        { k: 'Discipline', v: 'Predefined SL & R:R' },
+        { k: 'Asset Scope', v: 'Forex · Crypto · Gold' },
+      ],
+    },
+  ],
 };
 
 export const COMPETITIONS_CONTENT = {
   badge: 'TRADING COMPETITIONS',
   title1: 'Challenge Yourself.',
   title2: 'Compete.',
-  description: 'Join exciting trading competitions and showcase your skills.',
+  description: 'Join exciting trading competitions in the Lunar Arena, test your execution against live leaderboards, and showcase disciplined risk-adjusted performance.',
   leaderboardTitle: 'Leaderboard – Top 3',
   cta: { label: 'Explore Competitions', href: '/lunar-arena' },
+  highlights: [
+    { value: 'Top 3', label: 'Verified Standings' },
+    { value: 'Multi-Pair', label: 'EUR/USD & XAU/USD' },
+    { value: 'Live Score', label: 'Risk-Adjusted Points' },
+  ],
   topThree: [
-    { rank: 1, trader: 'Trader Alpha', badge: '1st Place', pair: 'EUR/USD', score: '98.4 pts' },
-    { rank: 2, trader: 'Algo Master', badge: '2nd Place', pair: 'EUR/USD', score: '94.1 pts' },
-    { rank: 3, trader: 'Wolf Trader', badge: '3rd Place', pair: 'XAU/USD', score: '90.7 pts' },
+    { rank: 1, trader: 'Trader Alpha', badge: '1st Place', pair: 'EUR/USD', score: '98.4 pts', pct: 98 },
+    { rank: 2, trader: 'Algo Master', badge: '2nd Place', pair: 'EUR/USD', score: '94.1 pts', pct: 94 },
+    { rank: 3, trader: 'Wolf Trader', badge: '3rd Place', pair: 'XAU/USD', score: '90.7 pts', pct: 90 },
   ],
 };
 
@@ -149,20 +228,45 @@ export const COMMUNITIES_CONTENT = {
   badge: 'TELEGRAM COMMUNITIES',
   title1: 'Connect With the',
   title2: 'Trading Community',
-  description: 'Join our growing trading community.',
+  description: 'Join our growing trading community on Telegram to stay updated on market structure, EA releases, live competition results, and peer insights.',
   cta: { label: 'Join Community', href: 'https://t.me/lunarwolfai' },
+  channels: [
+    { title: 'Daily Market Briefings', desc: 'Key EUR/USD session liquidity notes & macro event catalysts.' },
+    { title: 'EA Updates & Guides', desc: 'Release notes, MT5 setup walkthroughs, and parameter tips.' },
+    { title: 'Global Trader Network', desc: 'Connect directly with active algorithmic & discretionary traders.' },
+  ],
 };
 
 export const COURSES_CONTENT = {
   badge: 'EDUCATION',
   title1: 'Learn. Develop.',
   title2: 'Master.',
-  description: 'Explore expert-led courses in trading, algo development and arbitrage.',
+  description: 'Explore expert-led courses in trading, algo development and arbitrage designed to build real technical mastery.',
   categories: [
-    'Forex Trading Courses',
-    'Algo Trading Courses',
-    'Arbitrage Courses',
-    'AI Trading Courses',
+    {
+      tag: 'FOUNDATION',
+      title: 'Forex Trading Courses',
+      desc: 'Master price structure, liquidity sessions, and disciplined FX risk management.',
+      topics: ['Market Sessions', 'Price Action', 'Drawdown Control'],
+    },
+    {
+      tag: 'AUTOMATION',
+      title: 'Algo Trading Courses',
+      desc: 'Design, test, and deploy rule-based Expert Advisors for MetaTrader 5.',
+      topics: ['MT5 Architecture', 'Backtesting Rigor', 'Execution Logic'],
+    },
+    {
+      tag: 'QUANTITATIVE',
+      title: 'Arbitrage Courses',
+      desc: 'Understand cross-venue pricing inefficiencies, spread dynamics, and latency.',
+      topics: ['Spread Mechanics', 'Latency Control', 'Hedging Models'],
+    },
+    {
+      tag: 'NEURAL AI',
+      title: 'AI Trading Courses',
+      desc: 'Apply neural chart scanning, sentiment models, and AI risk audits in practice.',
+      topics: ['AI Chart Vision', 'Signal Filtering', 'Strategy Validation'],
+    },
   ],
   cta: { label: 'Explore Courses', href: '/education' },
 };
