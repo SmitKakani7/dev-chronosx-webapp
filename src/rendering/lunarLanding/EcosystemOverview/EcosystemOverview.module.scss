@@ -1,0 +1,156 @@
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../../scss/tokens/tokens.scss' as *;
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 4rem);
+
+  @include respond-to("md") {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.intro {
+  h2 {
+    margin: .9rem 0 1rem;
+    font-size: clamp(2rem, 3.3vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.035em;
+
+    span {
+      display: block;
+      color: var(--brand-accent-text);
+      font-weight: 700;
+    }
+  }
+
+  p {
+    max-inline-size: 36ch;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--brand-accent-text);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+
+  &::before {
+    content: '';
+    inline-size: 1.25rem;
+    block-size: 1px;
+    background-color: currentColor;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.5vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to("tab") {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: start;
+  gap: clamp(.625rem, 1.35vw, 1rem);
+  min-block-size: 8.75rem;
+  block-size: 100%;
+  padding: clamp(.875rem, 1.8vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-lg;
+  background-color: var(--color-surface);
+  background-image: linear-gradient(125deg, var(--color-primary-subtle), transparent 68%);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-border-focus);
+    background-color: var(--color-surface-elevated);
+
+    .arrow {
+      color: var(--text-on-brand);
+      background-color: var(--brand-primary);
+      border-color: var(--brand-primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 3px;
+  }
+
+  @include respond-to("tab") {
+    min-block-size: 6.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color $transition-base, border-color $transition-base;
+  }
+}
+
+.icon,
+.arrow {
+  display: grid;
+  place-items: center;
+  color: var(--brand-accent-text);
+}
+
+.icon {
+  inline-size: 2.75rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-primary-border);
+  border-radius: $radius-md;
+  background-color: var(--color-primary-subtle);
+}
+
+.cardBody {
+  h3 {
+    margin: 0 0 .35rem;
+    color: var(--color-text-primary);
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: .9375rem;
+    line-height: 1.5;
+  }
+}
+
+.arrow {
+  inline-size: 2rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-full;
+  font-size: 1.125rem;
+  line-height: 1;
+
+  :global([dir="rtl"]) & {
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color $transition-base, background-color $transition-base, border-color $transition-base;
+  }
+}

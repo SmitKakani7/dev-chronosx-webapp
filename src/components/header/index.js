@@ -348,10 +348,53 @@ export default function Header() {
 
     ], [t]);
 
+    const automateEaDropdownItems = useMemo(() => [
+        {
+            label: t('header.automateEa.ourEa.title', 'Our EA'),
+            desc: t('header.automateEa.ourEa.desc', 'Flagship EUR/USD automated Expert Advisor with adaptive market logic and disciplined risk architecture.'),
+            href: '/automate-ea',
+            badge: t('header.automateEa.ourEa.badge', 'FLAGSHIP'),
+            icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="3" />
+                    <rect x="8.5" y="8.5" width="7" height="7" rx="1.5" />
+                    <line x1="9" y1="1" x2="9" y2="4" />
+                    <line x1="15" y1="1" x2="15" y2="4" />
+                    <line x1="9" y1="20" x2="9" y2="23" />
+                    <line x1="15" y1="20" x2="15" y2="23" />
+                    <line x1="20" y1="9" x2="23" y2="9" />
+                    <line x1="20" y1="15" x2="23" y2="15" />
+                    <line x1="1" y1="9" x2="4" y2="9" />
+                    <line x1="1" y1="15" x2="4" y2="15" />
+                </svg>
+            )
+        },
+        {
+            label: t('header.automateEa.collaboration.title', 'Collaboration'),
+            desc: t('header.automateEa.collaboration.desc', 'Partner with Lunar Wolf for algorithmic EA rentals, IB networks, and institutional collaborations.'),
+            href: '/collaboration',
+            badge: t('header.automateEa.collaboration.badge', 'PARTNER'),
+            icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+            )
+        }
+    ], [t]);
+
     const navItems = useMemo(() => {
         const items = [
-            { label: t('header.automateEaTab', 'Automate EA'), href: '/automate-ea' },
-            { label: t('header.ourEaTab', 'Our EA'), href: '/our-ea' },
+            {
+                label: t('header.automateEaTab', 'Automate EA'),
+                href: '/automate-ea',
+                hasDropdown: true,
+                dropdownTag: t('header.automateEa.tag', 'ALGORITHMIC AUTOMATION'),
+                dropdownFooter: t('header.automateEa.footer', 'Powered by Lunar Wolf Automated Execution'),
+                dropdownItems: automateEaDropdownItems
+            },
             { label: t('header.intelligenceTab', 'Intelligence'), href: '/intelligence' },
             { label: t('header.lunarArenaTab', 'Lunar Arena'), href: '/lunar-arena' },
             { label: t('header.companyTab', 'Company'), href: '/company' },
@@ -395,7 +438,7 @@ export default function Header() {
         */
 
         return items;
-    }, [t]);
+    }, [t, automateEaDropdownItems]);
 
     const isLinkActive = (item) => {
         if (!pathname) return false;
@@ -529,7 +572,7 @@ export default function Header() {
                     {/* Right Desktop CTA */}
                     <div className={styles.desktopAction}>
                         <LanguageToggle variant="headerNav" />
-                        <ThemeToggle />
+                        {/* <ThemeToggle /> */}
                         <Button
                             text={isLoggedIn ? t('nav.dashboard', 'Dashboard') : t('nav.getStarted', 'Get Started')}
                             icon={isLoggedIn ? DashboardGridIcon : RightIcon}
@@ -655,7 +698,7 @@ export default function Header() {
 
                                 <div className={styles.drawerToolsRow}>
                                     <LanguageToggle variant="headerNav" />
-                                    <ThemeToggle />
+                                    {/* <ThemeToggle /> */}
                                 </div>
 
                                 <div className={styles.drawerCta}>

@@ -10,7 +10,7 @@ import BrokerCard from '@/components/brokerCard';
 import { BrokerCardSkeleton } from '@/components/brokerSkeleton';
 import styles from './brokersSection.module.scss';
 
-export default function BrokersSection() {
+export default function BrokersSection({ limit = 3 }) {
     const { t } = useLanguage();
     const [brokers, setBrokers] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -37,7 +37,7 @@ export default function BrokersSection() {
         return () => { isMounted = false; };
     }, []);
 
-    const displayedBrokers = brokers.slice(0, 3);
+    const displayedBrokers = brokers.slice(0, limit);
 
     return (
         <section id="ecosystem" className={styles.brokersSection} aria-label="Supported Broker Ecosystem">
@@ -62,7 +62,7 @@ export default function BrokersSection() {
                 {/* Brokers Grid */}
                 <div className={styles.brokersGrid}>
                     {isLoading ? (
-                        Array.from({ length: 3 }).map((_, idx) => (
+                        Array.from({ length: limit }).map((_, idx) => (
                             <BrokerCardSkeleton key={idx} showHighlights={true} showDescription={true} />
                         ))
                     ) : (

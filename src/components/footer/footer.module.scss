@@ -3,11 +3,16 @@
 @use '../../scss/font/font.scss' as *;
 
 .footer {
+    font-family: var(--font-inter-sans), var(--font-roboto-sans), "Inter", "Roboto", sans-serif;
     padding: 30px 0 40px 0;
     position: relative;
     background: var(--bg-page-dark);
     overflow: hidden;
     border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
+
+    a {
+        font-family: inherit;
+    }
 
     @include respond-to("md") {
         padding: 24px 0 36px 0;
@@ -239,7 +244,7 @@
                 margin: 0 0 18px 0;
                 max-width: 330px;
                 text-align: start;
-                @include font-normal;
+                font-weight: 400;
             }
 
             .statusBadge {
@@ -316,7 +321,7 @@
                         transition: all 0.25s ease;
                         display: inline-block;
                         text-align: start;
-                        @include font-normal;
+                        font-weight: 400;
 
                         &:hover {
                             color: var(--palette-emerald-mint);
@@ -369,7 +374,7 @@
             line-height: 1.65;
             margin: 0;
             text-align: start;
-            @include font-normal;
+            font-weight: 400;
 
             @include respond-to("sm") {
                 font-size: 11.2px;
@@ -429,7 +434,7 @@
             color: #7a7772;
             font-size: 14px;
             margin: 0;
-            @include font-normal;
+            font-weight: 400;
         }
 
         .allsociallinks {

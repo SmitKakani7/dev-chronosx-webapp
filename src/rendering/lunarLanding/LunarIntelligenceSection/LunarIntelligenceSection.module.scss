@@ -1,0 +1,101 @@
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.banner {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 58px 36px;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(15, 32, 59, 0.72) 0%, rgba(6, 11, 18, 0.94) 100%);
+
+  h2 {
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-size: clamp(30px, 3.8vw, 48px);
+    font-weight: 300;
+    text-transform: uppercase;
+    color: var(--text-on-dark);
+    margin: 12px 0 14px;
+
+    span {
+      font-weight: 600;
+      color: #81d9ff;
+    }
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--text-on-light);
+
+      span {
+        color: var(--palette-emerald-600);
+      }
+    }
+  }
+
+  p {
+    max-width: 620px;
+    margin: 0 auto 24px;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(var(--palette-white-rgb), 0.7);
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--palette-slate-600);
+    }
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--bg-surface-light);
+  }
+}
+
+.glowLine {
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #81d9ff 50%, transparent 100%);
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #81d9ff;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-emerald-700);
+  }
+}
+
+.tagsRow {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+
+  span {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(0, 183, 255, 0.1);
+    border: 1px solid rgba(0, 183, 255, 0.28);
+    color: #81d9ff;
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--palette-emerald-700);
+    }
+  }
+}
+
+.ctaWrap {
+  display: flex;
+  justify-content: center;
+}

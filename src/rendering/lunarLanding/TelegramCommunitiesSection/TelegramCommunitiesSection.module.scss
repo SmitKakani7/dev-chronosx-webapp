@@ -1,0 +1,64 @@
+.banner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px 36px;
+  text-align: center;
+  background: linear-gradient(155deg, rgba(25, 66, 75, 0.35) 0%, rgba(6, 11, 18, 0.94) 100%);
+
+  h2 {
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-size: clamp(28px, 3.6vw, 44px);
+    font-weight: 300;
+    text-transform: uppercase;
+    color: var(--text-on-dark);
+    margin: 12px 0 14px;
+
+    span {
+      font-weight: 600;
+      color: #81d9ff;
+    }
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--text-on-light);
+
+      span {
+        color: var(--palette-emerald-600);
+      }
+    }
+  }
+
+  p {
+    margin: 0 0 28px;
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(var(--palette-white-rgb), 0.7);
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--palette-slate-600);
+    }
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--bg-surface-light);
+  }
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #81d9ff;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-emerald-700);
+  }
+}
+
+.ctaWrap {
+  display: flex;
+  justify-content: center;
+}

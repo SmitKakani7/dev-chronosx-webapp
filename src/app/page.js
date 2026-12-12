@@ -2,7 +2,8 @@
 import { headers, cookies } from "next/headers";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import HomePage from "@/rendering/home";
+import LunarLanding from "@/rendering/lunarLanding";
+import LandingFooterLinks from "@/rendering/lunarLanding/LandingFooterLinks";
 import ArabicMetaPixel from "@/components/ArabicMetaPixel";
 
 export const metadata = {
@@ -92,8 +93,10 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Header />
-      <HomePage />
-      <Footer />
+      <LunarLanding />
+      <Footer>
+        <LandingFooterLinks />
+      </Footer>
     </>
   );
 }
