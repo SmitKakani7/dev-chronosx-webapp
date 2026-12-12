@@ -9,6 +9,7 @@ import SectionHeader from '@/components/sectionHeader';
 import BrokerCard from '@/components/brokerCard';
 import { BrokerCardSkeleton } from '@/components/brokerSkeleton';
 import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
+import HeroSideDots from '@/rendering/home/herobanner/HeroSideDots';
 import styles from './brokersSection.module.scss';
 
 export default function BrokersSection({ limit = 3 }) {
@@ -46,6 +47,20 @@ export default function BrokersSection({ limit = 3 }) {
             <div className={styles.ambientGlow} aria-hidden="true" />
             <div className={styles.sideGlowLeft} aria-hidden="true" />
             <div className={styles.sideGlowRight} aria-hidden="true" />
+            <div className={styles.sideGridOverlay} aria-hidden="true" />
+            <HeroSideDots customStyles={styles} />
+
+            {/* Orthogonal Grid Circuit Pulses (Distinct from Hero Diagonal Lasers) */}
+            <div className={styles.gridStreamsWrap} aria-hidden="true">
+                <span className={`${styles.streamH} ${styles.streamLeft1}`} />
+                <span className={`${styles.streamH} ${styles.streamLeft2}`} />
+                <span className={`${styles.streamH} ${styles.streamLeft3}`} />
+                <span className={`${styles.streamH} ${styles.streamRight1}`} />
+                <span className={`${styles.streamH} ${styles.streamRight2}`} />
+                <span className={`${styles.streamH} ${styles.streamRight3}`} />
+                <span className={`${styles.streamV} ${styles.streamVLeft}`} />
+                <span className={`${styles.streamV} ${styles.streamVRight}`} />
+            </div>
             
             <div className="container-xl">
                 <motion.div

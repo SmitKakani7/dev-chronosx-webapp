@@ -4,12 +4,75 @@
 @keyframes brokerAmbientPulse {
     0%,
     100% {
-        opacity: 0.72;
+        opacity: 0.45;
         transform: translateY(-50%) scale(0.96);
     }
     50% {
+        opacity: 0.72;
+        transform: translateY(-50%) scale(1.04);
+    }
+}
+
+@keyframes sideDotFloatPulse {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: translate3d(0, 0, 0) scale(0.9);
+    }
+    50% {
         opacity: 1;
-        transform: translateY(-50%) scale(1.06);
+        transform: translate3d(0, -12px, 0) scale(1.3);
+    }
+}
+
+@keyframes streamHorizontalIn {
+    0% {
+        transform: translateX(-110%);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.95;
+    }
+    80% {
+        opacity: 0.85;
+    }
+    100% {
+        transform: translateX(180%);
+        opacity: 0;
+    }
+}
+
+@keyframes streamHorizontalInRight {
+    0% {
+        transform: translateX(110%);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.95;
+    }
+    80% {
+        opacity: 0.85;
+    }
+    100% {
+        transform: translateX(-180%);
+        opacity: 0;
+    }
+}
+
+@keyframes streamVerticalGlide {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    25% {
+        opacity: 0.9;
+    }
+    75% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(240%);
+        opacity: 0;
     }
 }
 
@@ -81,24 +144,217 @@
     }
 
     .sideGlowLeft {
-        left: -140px;
+        left: -180px;
         background: radial-gradient(
             circle,
-            rgba(0, 183, 255, 0.16) 0%,
-            rgba(25, 66, 75, 0.28) 42%,
+            rgba(0, 183, 255, 0.1) 0%,
+            rgba(25, 66, 75, 0.16) 44%,
             transparent 74%
         );
     }
 
     .sideGlowRight {
-        right: -140px;
+        right: -180px;
         animation-delay: 3.5s;
         background: radial-gradient(
             circle,
-            rgba(0, 183, 255, 0.16) 0%,
-            rgba(25, 66, 75, 0.28) 42%,
+            rgba(0, 183, 255, 0.1) 0%,
+            rgba(25, 66, 75, 0.16) 44%,
             transparent 74%
         );
+    }
+
+    .sideGridOverlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        background-image:
+            linear-gradient(to right, rgba(129, 217, 255, 0.085) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(129, 217, 255, 0.085) 1px, transparent 1px);
+        background-size: 56px 56px;
+        -webkit-mask-image: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.92) 0%,
+            rgba(0, 0, 0, 0.55) 16%,
+            transparent 26%,
+            transparent 74%,
+            rgba(0, 0, 0, 0.55) 84%,
+            rgba(0, 0, 0, 0.92) 100%
+        );
+        mask-image: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.92) 0%,
+            rgba(0, 0, 0, 0.55) 16%,
+            transparent 26%,
+            transparent 74%,
+            rgba(0, 0, 0, 0.55) 84%,
+            rgba(0, 0, 0, 0.92) 100%
+        );
+
+        @include respond-to(md) {
+            display: none;
+        }
+    }
+
+    .gridStreamsWrap {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(
+            90deg,
+            #000 0%,
+            rgba(0, 0, 0, 0.72) 18%,
+            transparent 28%,
+            transparent 72%,
+            rgba(0, 0, 0, 0.72) 82%,
+            #000 100%
+        );
+        mask-image: linear-gradient(
+            90deg,
+            #000 0%,
+            rgba(0, 0, 0, 0.72) 18%,
+            transparent 28%,
+            transparent 72%,
+            rgba(0, 0, 0, 0.72) 82%,
+            #000 100%
+        );
+
+        @include respond-to(md) {
+            display: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            display: none;
+        }
+    }
+
+    .streamH {
+        position: absolute;
+        width: 110px;
+        height: 1.5px;
+        border-radius: 999px;
+        box-shadow: 0 0 12px rgba(0, 183, 255, 0.7);
+    }
+
+    .streamLeft1,
+    .streamLeft2,
+    .streamLeft3 {
+        left: 0;
+        background: linear-gradient(90deg, transparent 0%, #81d9ff 85%, #ffffff 100%);
+        animation: streamHorizontalIn 4.2s ease-in-out infinite;
+    }
+
+    .streamLeft1 {
+        top: 26%;
+        animation-delay: 0s;
+    }
+
+    .streamLeft2 {
+        top: 54%;
+        animation-duration: 5s;
+        animation-delay: 1.5s;
+    }
+
+    .streamLeft3 {
+        top: 78%;
+        animation-duration: 4.5s;
+        animation-delay: 0.8s;
+    }
+
+    .streamRight1,
+    .streamRight2,
+    .streamRight3 {
+        right: 0;
+        background: linear-gradient(270deg, transparent 0%, #81d9ff 85%, #ffffff 100%);
+        animation: streamHorizontalInRight 4.2s ease-in-out infinite;
+    }
+
+    .streamRight1 {
+        top: 26%;
+        animation-delay: 0.4s;
+    }
+
+    .streamRight2 {
+        top: 54%;
+        animation-duration: 5s;
+        animation-delay: 1.9s;
+    }
+
+    .streamRight3 {
+        top: 78%;
+        animation-duration: 4.5s;
+        animation-delay: 1.1s;
+    }
+
+    .streamV {
+        position: absolute;
+        top: 0;
+        width: 1.5px;
+        height: 96px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, transparent 0%, #81d9ff 85%, #ffffff 100%);
+        box-shadow: 0 0 12px rgba(0, 183, 255, 0.7);
+        animation: streamVerticalGlide 5.2s ease-in-out infinite;
+    }
+
+    .streamVLeft {
+        left: 112px;
+    }
+
+    .streamVRight {
+        right: 112px;
+        animation-delay: 2.1s;
+    }
+
+    .sideDotsWrapper {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+
+        @include respond-to(md) {
+            display: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            display: none;
+        }
+    }
+
+    .sideDotsLeft,
+    .sideDotsRight {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 30%;
+        pointer-events: none;
+    }
+
+    .sideDotsLeft {
+        left: 0;
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.78) 68%, transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.78) 68%, transparent 100%);
+    }
+
+    .sideDotsRight {
+        right: 0;
+        -webkit-mask-image: linear-gradient(270deg, #000 0%, rgba(0, 0, 0, 0.78) 68%, transparent 100%);
+        mask-image: linear-gradient(270deg, #000 0%, rgba(0, 0, 0, 0.78) 68%, transparent 100%);
+    }
+
+    .ambientPulseDot {
+        position: absolute;
+        border-radius: 50%;
+        background: #a5e6ff;
+        box-shadow: 0 0 12px rgba(0, 183, 255, 0.95), 0 0 26px rgba(129, 217, 255, 0.55);
+        pointer-events: none;
+        animation-name: sideDotFloatPulse;
+        animation-iteration-count: infinite;
+        animation-timing-function: ease-in-out;
     }
 
     .brokersGrid {
