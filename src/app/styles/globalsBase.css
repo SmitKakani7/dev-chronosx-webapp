@@ -25,15 +25,14 @@ html[data-theme="dark"] {
 }
 
 html,
-body,
 input,
-button,
 select,
 ::placeholder,
 textarea {
   font-family: var(--font-inter-sans), var(--font-roboto-sans), "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+body,
 button,
 a {
   font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
@@ -68,6 +67,10 @@ h6,
 p {
   margin: 0;
   color: var(--text-primary);
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-inter-sans), var(--font-roboto-sans), "Inter", "Roboto", sans-serif;
 }
 
 a {

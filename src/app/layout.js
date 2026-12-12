@@ -14,7 +14,7 @@ const interSans = Inter({
   fallback: ["Noto Sans Thai", "Noto Sans Khmer", "system-ui", "sans-serif"],
   variable: "--font-inter-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: "variable",
   display: 'swap',
 });
 
@@ -22,7 +22,7 @@ const robotoSans = Roboto({
   fallback: ["Noto Sans Thai", "Noto Sans Khmer", "system-ui", "sans-serif"],
   variable: "--font-roboto-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: "variable",
   display: 'swap',
 });
 

@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import styles from './herobanner.module.scss';
+import defaultStyles from './herobanner.module.scss';
 
 const LEFT_DOTS = [
   { id: 'ld1', left: '4%', top: '24%', size: 5, delay: '0s', duration: '5.2s' },
@@ -21,7 +21,8 @@ const RIGHT_DOTS = [
   { id: 'rd7', right: '10%', top: '84%', size: 5, delay: '0.3s', duration: '6.4s' },
 ];
 
-export default React.memo(function HeroSideDots() {
+export default React.memo(function HeroSideDots({ customStyles }) {
+  const styles = customStyles || defaultStyles;
   return (
     <div className={styles.sideDotsWrapper} aria-hidden="true">
       {/* Left side floating glowing dots */}

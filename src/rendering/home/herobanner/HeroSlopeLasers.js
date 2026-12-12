@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import styles from './herobanner.module.scss';
+import defaultStyles from './herobanner.module.scss';
 
 const SLOPE_BEAMS = [
   {
@@ -41,7 +41,8 @@ const SLOPE_BEAMS = [
   }
 ];
 
-export default React.memo(function HeroSlopeLasers() {
+export default React.memo(function HeroSlopeLasers({ customStyles }) {
+  const styles = customStyles || defaultStyles;
   return (
     <div className={styles.slopeLasersWrapper} aria-hidden="true">
       <svg

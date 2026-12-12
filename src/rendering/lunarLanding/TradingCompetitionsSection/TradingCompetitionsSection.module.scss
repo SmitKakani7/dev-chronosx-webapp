@@ -1,0 +1,213 @@
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.headerBlock {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 44px;
+
+  h2 {
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-size: clamp(28px, 3.6vw, 44px);
+    font-weight: 300;
+    text-transform: uppercase;
+    color: var(--text-on-dark);
+    margin: 10px 0 12px;
+
+    span {
+      font-weight: 600;
+      color: #81d9ff;
+    }
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--text-on-light);
+
+      span {
+        color: var(--palette-emerald-600);
+      }
+    }
+  }
+
+  p {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 300;
+    color: rgba(var(--palette-white-rgb), 0.68);
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--palette-slate-600);
+    }
+  }
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #81d9ff;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-emerald-700);
+  }
+}
+
+.leaderboardCard {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 28px;
+  background: linear-gradient(155deg, rgba(16, 30, 52, 0.65) 0%, rgba(6, 11, 18, 0.95) 100%);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--bg-surface-light);
+  }
+}
+
+.tableHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(129, 217, 255, 0.16);
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-on-dark);
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--text-on-light);
+    }
+  }
+}
+
+.liveTag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 183, 255, 0.12);
+  border: 1px solid rgba(0, 183, 255, 0.3);
+  color: #81d9ff;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-emerald-700);
+  }
+}
+
+.tableRows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 150px 1fr 110px 90px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  &.goldRow {
+    background: linear-gradient(90deg, rgba(25, 66, 75, 0.35) 0%, rgba(15, 32, 59, 0.45) 100%);
+    border-color: rgba(129, 217, 255, 0.35);
+  }
+
+  @include respond-to("sm") {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--palette-slate-50);
+    border-color: var(--palette-slate-200);
+
+    &.goldRow {
+      background: var(--palette-emerald-50);
+      border-color: var(--brand-primary);
+    }
+  }
+}
+
+.rankCol {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rankCircle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  background: rgba(0, 183, 255, 0.18);
+  color: #81d9ff;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-emerald-700);
+  }
+}
+
+.placeLabel {
+  font-size: 12px;
+  color: rgba(var(--palette-white-rgb), 0.62);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-slate-500);
+  }
+}
+
+.traderName {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-on-dark);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--text-on-light);
+  }
+}
+
+.pairTag {
+  font-size: 12.5px;
+  color: rgba(var(--palette-white-rgb), 0.65);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-slate-600);
+  }
+}
+
+.scoreVal {
+  text-align: right;
+  font-size: 15px;
+  font-weight: 700;
+  color: #00b7ff;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-emerald-700);
+  }
+}
+
+.ctaCenter {
+  margin-top: 36px;
+  display: flex;
+  justify-content: center;
+}

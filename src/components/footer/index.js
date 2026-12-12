@@ -11,7 +11,7 @@ import SocialIcon from './SocialIcon';
 const DarkLogo = '/assets/logo/logo.png';
 const LightLogo = '/assets/logo/darklogo.png';
 
-export default function Footer() {
+export default function Footer({ children }) {
   const { t } = useLanguage();
   const { theme } = useTheme();
   const { socialLinks } = useSocialLinks();
@@ -155,6 +155,7 @@ export default function Footer() {
           </div>
         </div>
 
+        {children}
         <div className={styles.disclaimerSection}>
           <div className={styles.companyRegLine} dir="ltr">
             <strong>Lunar Wolf Financial Technologies FZ-LLC</strong> | {t('footer.index.companyAddress', 'Dubai Silicon Oasis, IFZA Business Park, Building A1, Dubai, United Arab Emirates (UAE).')} {t('footer.index.regNo', 'Reg No:')} FZ-LLC-2024-LW8901

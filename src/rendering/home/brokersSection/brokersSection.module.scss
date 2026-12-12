@@ -5,6 +5,7 @@
     position: relative;
     padding: 80px 0;
     overflow: hidden;
+    scroll-margin-top: 100px;
 
     @include respond-to(md) {
         padding: 60px 0;

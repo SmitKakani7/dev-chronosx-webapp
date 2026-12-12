@@ -1,0 +1,111 @@
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.splitBanner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  align-items: center;
+  padding: 46px 40px;
+  background: linear-gradient(135deg, rgba(16, 30, 52, 0.65) 0%, rgba(6, 11, 18, 0.94) 100%);
+
+  @include respond-to("md") {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--bg-surface-light);
+  }
+}
+
+.textCol {
+  h2 {
+    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-size: clamp(28px, 3.4vw, 42px);
+    font-weight: 300;
+    text-transform: uppercase;
+    color: var(--text-on-dark);
+    margin: 10px 0 14px;
+
+    span {
+      font-weight: 600;
+      color: #81d9ff;
+    }
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--text-on-light);
+
+      span {
+        color: var(--palette-emerald-600);
+      }
+    }
+  }
+
+  p {
+    margin: 0 0 26px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(var(--palette-white-rgb), 0.7);
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--palette-slate-600);
+    }
+  }
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #81d9ff;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-emerald-700);
+  }
+}
+
+.visualCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metricChip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(25, 66, 75, 0.25);
+  border: 1px solid rgba(129, 217, 255, 0.2);
+
+  strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: #81d9ff;
+  }
+
+  span {
+    font-size: 13px;
+    color: rgba(var(--palette-white-rgb), 0.72);
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--palette-slate-50);
+    border-color: rgba(2, 132, 199, 0.22);
+
+    strong {
+      color: var(--palette-emerald-700);
+    }
+
+    span {
+      color: var(--palette-slate-600);
+    }
+  }
+}

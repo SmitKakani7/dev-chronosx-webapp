@@ -1,0 +1,46 @@
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 44px;
+
+  @include respond-to("lg") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to("sm") {
+    grid-template-columns: 1fr;
+  }
+}
+
+.courseCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-on-dark);
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--text-on-light);
+    }
+  }
+}
+
+.num {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--brand-primary);
+}
+
+.ctaCenter {
+  margin-top: 38px;
+  display: flex;
+  justify-content: center;
+}
