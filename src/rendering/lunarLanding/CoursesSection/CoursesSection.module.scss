@@ -12,28 +12,21 @@
   }
 }
 
-.curriculumLayout {
-  display: grid;
-  grid-template-columns: 0.78fr 1.22fr;
-  gap: clamp(36px, 5vw, 76px);
-  align-items: start;
+.topHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 42px;
 
   @include respond-to("md") {
-    grid-template-columns: 1fr;
-    gap: 36px;
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
-.leftAnchor {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  position: sticky;
-  top: 120px;
-
-  @include respond-to("md") {
-    position: static;
-  }
+.headerCopy {
+  max-width: 680px;
 
   h2 {
     font-family: var(--font-inter-sans), "Inter", sans-serif;
@@ -42,10 +35,9 @@
     text-transform: uppercase;
     line-height: 1.15;
     color: var(--text-on-dark);
-    margin: 0 0 14px;
+    margin: 0 0 10px;
 
     span {
-      display: block;
       font-weight: 700;
       color: #81d9ff;
     }
@@ -63,10 +55,9 @@
   p {
     font-size: 16px;
     font-weight: 300;
-    line-height: 1.7;
-    color: rgba(var(--palette-white-rgb), 0.76);
-    margin: 0 0 28px;
-    max-width: 42ch;
+    line-height: 1.65;
+    color: rgba(var(--palette-white-rgb), 0.74);
+    margin: 0;
 
     :global(html.light) &,
     :global([data-theme="light"]) & {
@@ -85,7 +76,7 @@
   border-radius: 999px;
   background: rgba(0, 183, 255, 0.1);
   border: 1px solid rgba(129, 217, 255, 0.3);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 
   :global(html.light) &,
   :global([data-theme="light"]) & {
@@ -93,101 +84,75 @@
   }
 }
 
-.syllabusList {
-  border-top: 1px solid rgba(129, 217, 255, 0.14);
-}
-
-.syllabusRow {
-  position: relative;
+.academyGrid {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 22px;
-  padding: 24px 18px 24px 20px;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(129, 217, 255, 0.14);
-  transition: background 0.25s ease;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
 
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 16%;
-    bottom: 16%;
-    width: 3px;
-    border-radius: 3px;
-    background: linear-gradient(180deg, #81d9ff 0%, #355eb1 100%);
-    opacity: 0;
-    transition: opacity 0.25s ease;
-  }
-
-  &:hover,
-  &.syllabusRowActive {
-    background: linear-gradient(90deg, rgba(0, 183, 255, 0.08) 0%, transparent 92%);
-
-    &::before {
-      opacity: 1;
-    }
-
-    .trackIndex {
-      color: #81d9ff;
-    }
-
-    .rowArrow {
-      color: #ffffff;
-      background: linear-gradient(255deg, #3d95c0 0%, #355eb1 100%);
-      border-color: transparent;
-      transform: translateX(3px);
-    }
+  @include respond-to("lg") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   @include respond-to("sm") {
-    gap: 14px;
-    padding: 20px 10px 20px 14px;
+    grid-template-columns: 1fr;
   }
 }
 
-.trackIndex {
-  font-size: 20px;
-  font-weight: 300;
-  font-variant-numeric: tabular-nums;
-  color: rgba(129, 217, 255, 0.45);
-  transition: color 0.25s ease;
-}
-
-.trackContent {
-  min-width: 0;
-
-  p {
-    font-size: 14px;
-    line-height: 1.55;
-    color: rgba(var(--palette-white-rgb), 0.72);
-    margin: 6px 0 10px;
-
-    :global(html.light) &,
-    :global([data-theme="light"]) & {
-      color: var(--palette-slate-600);
-    }
-  }
-}
-
-.trackHead {
+.academyCard {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  padding: 22px;
+  border-radius: 18px;
+  text-decoration: none;
+  background: linear-gradient(155deg, rgba(12, 24, 38, 0.88) 0%, rgba(6, 12, 20, 0.95) 100%);
+  border: 1px solid rgba(129, 217, 255, 0.18);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.46);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(129, 217, 255, 0.48);
+    box-shadow: 0 22px 48px rgba(0, 183, 255, 0.14);
+  }
 
   h3 {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 600;
     color: var(--text-on-dark);
-    margin: 0;
+    margin: 16px 0 8px;
 
     :global(html.light) &,
     :global([data-theme="light"]) & {
       color: var(--text-on-light);
     }
   }
+
+  p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(var(--palette-white-rgb), 0.72);
+    margin: 0 0 18px;
+    flex: 1;
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--palette-slate-600);
+    }
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--bg-surface-light);
+    border-color: rgba(2, 132, 199, 0.22);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+  }
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
 }
 
 .trackTag {
@@ -195,21 +160,47 @@
   font-weight: 700;
   letter-spacing: 0.9px;
   color: #81d9ff;
-  padding: 3px 9px;
+  padding: 4px 9px;
   border-radius: 999px;
   background: rgba(0, 183, 255, 0.1);
-  border: 1px solid rgba(129, 217, 255, 0.22);
+  border: 1px solid rgba(129, 217, 255, 0.24);
 }
 
-.topicsInline {
+.trackIndex {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(129, 217, 255, 0.48);
+}
+
+.diagramStage {
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: rgba(5, 11, 19, 0.76);
+  border: 1px solid rgba(129, 217, 255, 0.12);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: rgba(241, 248, 253, 0.9);
+  }
+}
+
+.trackDiagram {
+  width: 100%;
+  height: 64px;
+  display: block;
+}
+
+.topicPills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(129, 217, 255, 0.12);
 
   span {
-    font-size: 11.5px;
+    font-size: 11px;
     color: rgba(129, 217, 255, 0.85);
-    padding: 3px 10px;
+    padding: 4px 9px;
     border-radius: 6px;
     background: rgba(0, 183, 255, 0.08);
     border: 1px solid rgba(129, 217, 255, 0.16);
@@ -219,16 +210,4 @@
       color: var(--palette-emerald-700);
     }
   }
-}
-
-.rowArrow {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(129, 217, 255, 0.24);
-  color: #81d9ff;
-  font-size: 14px;
-  transition: all 0.25s ease;
 }
