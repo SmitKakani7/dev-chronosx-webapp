@@ -1,0 +1,102 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../styles/sectionBase' as base;
+
+.featureGrid {
+    @include base.section-shell;
+    background-color: #040709;
+
+    &.alt {
+        background-color: #000;
+        border-top: 1px solid rgb(255 255 255 / .1);
+        border-bottom: 1px solid rgb(255 255 255 / .1);
+    }
+
+    &::after {
+        @include base.glow-blob(left, top);
+    }
+
+    :global(.container-lg) {
+        @include base.content-layer;
+    }
+
+    .title {
+        text-align: center;
+        @include base.section-title(center);
+
+        .eyebrow {
+            @include base.eyebrow;
+        }
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        padding: 48px 0 0 0;
+
+        @include respond-to("md") {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include respond-to("sm") {
+            grid-template-columns: 1fr;
+            gap: 12px;
+            padding: 32px 0 0 0;
+        }
+    }
+
+    .card {
+        @include base.dark-card;
+        padding: 32px 24px 40px 24px;
+
+        @include respond-to("sm") {
+            padding: 24px 16px 32px 16px;
+        }
+
+        .cardInner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cardHead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 0 24px 0;
+
+            .iconBadge {
+                @include base.icon-badge;
+            }
+
+            .index {
+                color: rgba(255, 255, 255, 0.2);
+                font-size: 16px;
+                font-weight: 600;
+            }
+        }
+
+        h3 {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 130%;
+            margin: 0 0 10px 0;
+
+            @include respond-to("md") {
+                font-size: 18px;
+            }
+
+            @include respond-to("sm") {
+                font-size: 16px;
+            }
+        }
+
+        p {
+            color: #CACACA;
+            font-size: 14px;
+            line-height: 150%;
+            margin: 0;
+        }
+    }
+}

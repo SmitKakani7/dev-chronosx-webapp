@@ -282,7 +282,8 @@ const FaqItem = ({ item, isOpen, onClick }) => {
     );
 }
 
-export default function FaqSection({ bgblack }) {
+// leftItems / rightItems let other pages (e.g. Collaboration) reuse this FAQ layout with their own questions.
+export default function FaqSection({ bgblack, leftItems = leftFaqs, rightItems = rightFaqs }) {
     const [openIndex, setOpenIndex] = useState(null); // All FAQs closed by default
 
     return (
@@ -295,7 +296,7 @@ export default function FaqSection({ bgblack }) {
                 </div>
                 <div className={styles.grid}>
                     <div className={styles.items}>
-                        {leftFaqs.map((faq, idx) => (
+                        {leftItems.map((faq, idx) => (
                             <FaqItem
                                 key={idx}
                                 item={faq}
@@ -305,8 +306,8 @@ export default function FaqSection({ bgblack }) {
                         ))}
                     </div>
                     <div className={styles.items}>
-                        {rightFaqs.map((faq, idx) => {
-                            const actualIdx = idx + leftFaqs.length;
+                        {rightItems.map((faq, idx) => {
+                            const actualIdx = idx + leftItems.length;
                             return (
                                 <FaqItem
                                     key={actualIdx}

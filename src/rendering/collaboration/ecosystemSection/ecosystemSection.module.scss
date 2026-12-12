@@ -1,0 +1,363 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../styles/sectionBase' as base;
+
+.ecosystemSection {
+    @include base.section-shell;
+    background-color: #000;
+    border-top: 1px solid rgb(255 255 255 / .1);
+    scroll-margin-top: 80px;
+
+    &::after {
+        @include base.glow-blob(right, top);
+    }
+
+    &::before {
+        @include base.glow-blob(left, bottom);
+    }
+
+    :global(.container-lg) {
+        @include base.content-layer;
+    }
+
+    .title {
+        text-align: center;
+        @include base.section-title(center);
+
+        .eyebrow {
+            @include base.eyebrow;
+        }
+    }
+
+    .tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin: 48px 0 24px 0;
+
+        @include respond-to("md") {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include respond-to("sm") {
+            margin: 32px 0 16px 0;
+            gap: 8px;
+        }
+
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            min-height: 56px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #CACACA;
+            font-family: var(--font-inter-sans);
+            font-size: 16px;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: .3s ease-in-out;
+
+            @include respond-to("sm") {
+                padding: 12px;
+                gap: 8px;
+                font-size: 14px;
+            }
+
+            .tabNumber {
+                color: #6b7280;
+                font-size: 14px;
+                font-weight: 600;
+
+                @include respond-to("sm") {
+                    display: none;
+                }
+            }
+
+            .tabIcon {
+                display: flex;
+                color: #00d3f2;
+            }
+
+            &:hover {
+                color: #fff;
+                border-color: rgba(51, 172, 224, 0.55);
+            }
+
+            &:focus-visible {
+                outline: none;
+                border-color: #2C505B;
+                box-shadow: 0 0 12px 0 rgba(107, 197, 224, 0.80) inset;
+            }
+        }
+    }
+
+    .models {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        @include respond-to("sm") {
+            gap: 16px;
+        }
+    }
+
+    .model {
+        @include base.dark-card;
+        padding: 40px;
+        scroll-margin-top: 100px;
+
+        @include respond-to("md") {
+            padding: 32px 24px;
+        }
+
+        @include respond-to("sm") {
+            padding: 24px 16px;
+        }
+
+        > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        // Alternate the layout (lists on the left) for every second model on desktop.
+        &.reverse .panelGrid {
+            grid-template-columns: 1.2fr 1fr;
+
+            .panelIntro {
+                order: 2;
+            }
+
+            @include respond-to("md") {
+                grid-template-columns: 1fr;
+
+                .panelIntro {
+                    order: 0;
+                }
+            }
+        }
+    }
+
+    .panelGrid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 40px;
+
+        @include respond-to("md") {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+    }
+
+    .panelIntro {
+        .panelHead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 0 24px 0;
+
+            .iconBadge {
+                @include base.icon-badge;
+            }
+
+            .number {
+                font-size: 52px;
+                font-weight: 600;
+                font-style: italic;
+                line-height: 1;
+                color: rgba(255, 255, 255, 0.1);
+
+                @include respond-to("sm") {
+                    font-size: 40px;
+                }
+            }
+        }
+
+        h3 {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 500;
+            line-height: 130%;
+            margin: 0 0 8px 0;
+
+            @include respond-to("md") {
+                font-size: 28px;
+            }
+
+            @include respond-to("sm") {
+                font-size: 24px;
+            }
+        }
+
+        h4 {
+            color: #00d3f2;
+            font-size: 18px;
+            font-weight: 500;
+            font-style: italic;
+            line-height: 130%;
+            margin: 0 0 20px 0;
+
+            @include respond-to("sm") {
+                font-size: 16px;
+            }
+        }
+
+        p {
+            color: #CACACA;
+            font-size: 16px;
+            line-height: 150%;
+            margin: 0 0 12px 0;
+
+            @include respond-to("sm") {
+                font-size: 14px;
+            }
+        }
+
+        .ctaWrap {
+            padding: 20px 0 0 0;
+            @include base.pill-buttons;
+
+            button {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+
+                @include respond-to("sm") {
+                    width: 100%;
+                    justify-content: center;
+                }
+            }
+        }
+    }
+
+    .listsGrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-content: start;
+
+        @include respond-to("sm") {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .listCard {
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        padding: 24px 20px;
+
+        @include respond-to("sm") {
+            padding: 20px 16px;
+        }
+    }
+
+    h5 {
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 130%;
+        text-transform: uppercase;
+        margin: 0 0 16px 0;
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #d0d0d0;
+            font-size: 14px;
+            line-height: 150%;
+
+            .check {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                width: 20px;
+                height: 20px;
+                margin-top: 1px;
+                border-radius: 50%;
+                color: #00d3f2;
+                border: 1px solid #2C505B;
+                background: #081012;
+            }
+        }
+    }
+
+    .steps {
+        margin: 40px 0 0 0;
+        padding: 32px 0 0 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+        @include respond-to("sm") {
+            margin: 32px 0 0 0;
+            padding: 24px 0 0 0;
+        }
+    }
+
+    .stepsGrid {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+
+        @include respond-to("md") {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include respond-to("sm") {
+            grid-template-columns: 1fr;
+        }
+
+        .stepItem {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+
+            .stepNumber {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                border: 2px solid #00d3f2;
+                color: #fff;
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+            strong {
+                display: block;
+                color: #fff;
+                font-size: 16px;
+                font-weight: 500;
+                line-height: 130%;
+                margin: 0 0 4px 0;
+            }
+
+            p {
+                color: #adadad;
+                font-size: 14px;
+                line-height: 150%;
+                margin: 0;
+            }
+        }
+    }
+}
