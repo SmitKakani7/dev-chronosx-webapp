@@ -352,7 +352,7 @@ export default function Header() {
         {
             label: t('header.automateEa.ourEa.title', 'Our EA'),
             desc: t('header.automateEa.ourEa.desc', 'Flagship EUR/USD automated Expert Advisor with adaptive market logic and disciplined risk architecture.'),
-            href: '/automate-ea',
+            href: '/our-ea',
             badge: t('header.automateEa.ourEa.badge', 'FLAGSHIP'),
             icon: (
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

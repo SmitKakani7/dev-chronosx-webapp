@@ -1,0 +1,132 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../styles/sectionBase' as base;
+
+.collaborationBanner {
+    width: 100%;
+    // Hero fills the entire first screen; content is vertically centred below the floating header.
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 140px 0 100px 0;
+    overflow: hidden;
+    position: relative;
+    font-family: var(--font-inter-sans);
+
+    > :global(.container-sm5) {
+        width: 100%;
+    }
+
+    @include respond-to("md") {
+        padding: 120px 0 80px 0;
+    }
+
+    @include respond-to("sm") {
+        padding: 100px 0 60px 0;
+    }
+
+    .bannerBg {
+        position: absolute;
+        inset: 0;
+        background-image: url('/assets/ourea/banner2.png');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: 50% 50%;
+        z-index: 0;
+    }
+
+    :global(.container-sm5) {
+        @include base.content-layer;
+    }
+
+    .centerButton {
+        display: flex;
+        justify-content: center;
+        padding: 0 0 16px 0;
+
+        .badge {
+            @include base.eyebrow;
+            margin: 0;
+
+            @include respond-to("sm") {
+                font-size: 12px;
+            }
+
+            img {
+                display: block;
+            }
+        }
+    }
+
+    h1 {
+        color: #FFF;
+        font-size: 60px;
+        font-weight: 500;
+        text-align: center;
+        line-height: 130%;
+        font-family: var(--font-inter-sans);
+
+        @include respond-to("md") {
+            font-size: 42px;
+        }
+
+        @include respond-to("sm") {
+            font-size: 30px;
+        }
+
+        span {
+            font-style: italic;
+            font-weight: 600;
+        }
+    }
+
+    h2 {
+        color: #FFF;
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 130%;
+        margin: 16px 0 32px 0;
+        text-align: center;
+        font-family: var(--font-inter-sans);
+
+        @include respond-to("sm") {
+            font-size: 18px;
+            margin: 12px 0 24px 0;
+        }
+    }
+
+    p {
+        color: #CACACA;
+        text-align: center;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 150%;
+        max-width: 760px;
+        margin: 0 auto;
+
+        @include respond-to("sm") {
+            font-size: 14px;
+        }
+    }
+
+    .twobutton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 45px 0 0 0;
+
+        @include base.pill-buttons;
+
+        @include respond-to("sm") {
+            flex-direction: column;
+            gap: 12px;
+            padding: 24px 0 0 0;
+
+            button {
+                width: 100%;
+            }
+        }
+    }
+}
