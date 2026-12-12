@@ -1,26 +1,32 @@
 'use client'
-import React from 'react'
-import { motion } from 'framer-motion';
+import React, { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion';
 import classNames from 'classnames';
 import styles from './ecosystemSection.module.scss';
 import CollaborationIcon from '@/icons/collaborationIcons';
 import { COLLABORATION_MODELS, ECOSYSTEM_SECTION_ID } from '../collaborationData';
-import { staggerContainer, fadeSlideUp, cardVariants, buttonHover, buttonTap, VIEWPORT } from '../motionVariants';
+import { staggerContainer, fadeSlideUp, buttonHover, buttonTap, EASE, VIEWPORT } from '../motionVariants';
 
-const modelAnchor = (id) => `collaboration-${id}`;
+const panelVariants = {
+    hidden: { opacity: 0, y: 16 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
+    exit: { opacity: 0, y: -8, transition: { duration: 0.2, ease: 'easeOut' } },
+};
 
-function ModelBlock({ model, index, onSelect }) {
+function ModelPanel({ model, onSelect }) {
     return (
-        <motion.article
-            id={modelAnchor(model.id)}
-            className={classNames(styles.model, { [styles.reverse]: index % 2 === 1 })}
-            variants={staggerContainer}
+        <motion.div
+            className={styles.panel}
+            role="tabpanel"
+            id={`collaboration-panel-${model.id}`}
+            aria-labelledby={`collaboration-tab-${model.id}`}
+            variants={panelVariants}
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
+            animate="visible"
+            exit="exit"
         >
             <div className={styles.panelGrid}>
-                <motion.div className={styles.panelIntro} variants={fadeSlideUp}>
+                <div className={styles.panelIntro}>
                     <div className={styles.panelHead}>
                         <span className={styles.iconBadge}><CollaborationIcon name={model.icon} /></span>
                         <span className={styles.number}>{model.number}</span>
@@ -34,49 +40,46 @@ function ModelBlock({ model, index, onSelect }) {
                             <CollaborationIcon name="arrowRight" size={18} />
                         </motion.button>
                     </div>
-                </motion.div>
+                </div>
 
                 <div className={styles.listsGrid}>
                     {model.lists.map((list) => (
-                        <motion.div key={list.heading} className={styles.listCard} variants={cardVariants}>
+                        <div key={list.heading} className={styles.listCard}>
                             <h5>{list.heading}</h5>
                             <ul>
                                 {list.items.map((item) => (
                                     <li key={item}>
-                                        <span className={styles.check}><CollaborationIcon name="check" size={14} /></span>
+                                        <span className={styles.check}><CollaborationIcon name="check" size={12} /></span>
                                         {item}
                                     </li>
                                 ))}
                             </ul>
-                        </motion.div>
+                        </div>
                     ))}
                 </div>
             </div>
 
             {model.steps && (
-                <motion.div className={styles.steps} variants={fadeSlideUp}>
+                <div className={styles.steps}>
                     <h5>{model.stepsHeading}</h5>
-                    <ol className={styles.stepsGrid}>
+                    <ol className={styles.stepsRow}>
                         {model.steps.map((step, idx) => (
-                            <li key={step.title} className={styles.stepItem}>
+                            <li key={step.title} className={styles.stepItem} title={step.desc}>
                                 <span className={styles.stepNumber}>{idx + 1}</span>
-                                <div>
-                                    <strong>{step.title}</strong>
-                                    <p>{step.desc}</p>
-                                </div>
+                                <strong>{step.title}</strong>
+                                <p>{step.desc}</p>
                             </li>
                         ))}
                     </ol>
-                </motion.div>
+                </div>
             )}
-        </motion.article>
+        </motion.div>
     );
 }
 
 export default function EcosystemSection({ onSelect }) {
-    const scrollToModel = (id) => {
-        document.getElementById(modelAnchor(id))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
+    const [activeId, setActiveId] = useState(COLLABORATION_MODELS[0].id);
+    const activeModel = COLLABORATION_MODELS.find((m) => m.id === activeId) || COLLABORATION_MODELS[0];
 
     return (
         <section className={styles.ecosystemSection} id={ECOSYSTEM_SECTION_ID}>
@@ -94,22 +97,31 @@ export default function EcosystemSection({ onSelect }) {
                     </motion.p>
                 </motion.div>
 
-                {/* Quick links to each collaboration model below */}
-                <motion.nav className={styles.tabs} aria-label="Collaboration models" variants={fadeSlideUp} initial="hidden" whileInView="visible" viewport={VIEWPORT}>
-                    {COLLABORATION_MODELS.map((model) => (
-                        <button key={model.id} type="button" className={styles.tab} onClick={() => scrollToModel(model.id)}>
-                            <span className={styles.tabNumber}>{model.number}</span>
-                            <span className={styles.tabIcon}><CollaborationIcon name={model.icon} size={20} /></span>
-                            <span className={styles.tabLabel}>{model.tabLabel}</span>
-                        </button>
-                    ))}
-                </motion.nav>
+                <motion.div className={styles.tabs} role="tablist" aria-label="Collaboration models" variants={fadeSlideUp} initial="hidden" whileInView="visible" viewport={VIEWPORT}>
+                    {COLLABORATION_MODELS.map((model) => {
+                        const isActive = model.id === activeId;
+                        return (
+                            <button
+                                key={model.id}
+                                id={`collaboration-tab-${model.id}`}
+                                type="button"
+                                role="tab"
+                                aria-selected={isActive}
+                                aria-controls={`collaboration-panel-${model.id}`}
+                                className={classNames(styles.tab, { [styles.active]: isActive })}
+                                onClick={() => setActiveId(model.id)}
+                            >
+                                <span className={styles.tabNumber}>{model.number}</span>
+                                <span className={styles.tabIcon}><CollaborationIcon name={model.icon} size={20} /></span>
+                                <span className={styles.tabLabel}>{model.tabLabel}</span>
+                            </button>
+                        );
+                    })}
+                </motion.div>
 
-                <div className={styles.models}>
-                    {COLLABORATION_MODELS.map((model, idx) => (
-                        <ModelBlock key={model.id} model={model} index={idx} onSelect={onSelect} />
-                    ))}
-                </div>
+                <AnimatePresence mode="wait">
+                    <ModelPanel key={activeModel.id} model={activeModel} onSelect={onSelect} />
+                </AnimatePresence>
             </div>
         </section>
     )

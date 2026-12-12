@@ -3,11 +3,12 @@ import React, { useCallback, useState } from 'react'
 import CollaborationBanner from './collaborationBanner'
 import EcosystemSection from './ecosystemSection'
 import FeatureGrid from './featureGrid'
+import PartnerProfiles from './partnerProfiles'
 import GetStarted from './getStarted'
 import EnquirySection from './enquirySection'
 import FinalCta from './finalCta'
 import FaqSection from '@/rendering/ourEa/faqSection'
-import { WHY_COLLABORATE, PARTNER_PROFILES, FAQ_LEFT, FAQ_RIGHT, ENQUIRY_SECTION_ID } from './collaborationData'
+import { WHY_COLLABORATE, FAQ_LEFT, FAQ_RIGHT, ENQUIRY_SECTION_ID } from './collaborationData'
 import styles from '@/rendering/ourEa/ourEa.module.scss'
 
 export default function Collaboration() {
@@ -30,14 +31,7 @@ export default function Collaboration() {
                 description="We focus on combining algorithmic trading technology, technical expertise and business opportunities to create meaningful partnerships."
                 items={WHY_COLLABORATE}
             />
-            <FeatureGrid
-                variant="alt"
-                eyebrow="Who Can Partner With Us?"
-                title="Opportunities for Traders,"
-                highlight="Developers and Businesses"
-                description="Our collaboration models are designed for different participants in the trading ecosystem."
-                items={PARTNER_PROFILES}
-            />
+            <PartnerProfiles onBecomePartner={goToEnquiry} />
             <GetStarted />
             <EnquirySection selectedType={selectedType} />
             <FaqSection bgblack leftItems={FAQ_LEFT} rightItems={FAQ_RIGHT} />

@@ -4,10 +4,19 @@
 
 .collaborationBanner {
     width: 100%;
-    padding: 160px 0 120px 0;
+    // Hero fills the entire first screen; content is vertically centred below the floating header.
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 140px 0 100px 0;
     overflow: hidden;
     position: relative;
     font-family: var(--font-inter-sans);
+
+    > :global(.container-sm5) {
+        width: 100%;
+    }
 
     @include respond-to("md") {
         padding: 120px 0 80px 0;
@@ -52,18 +61,26 @@
 
     h1 {
         color: #FFF;
-        font-size: 60px;
+        font-size: 72px;
         font-weight: 500;
         text-align: center;
-        line-height: 130%;
+        line-height: 120%;
         font-family: var(--font-inter-sans);
 
+        @include respond-to("lg") {
+            font-size: 64px;
+        }
+
         @include respond-to("md") {
-            font-size: 42px;
+            font-size: 52px;
+        }
+
+        @include respond-to("tab") {
+            font-size: 44px;
         }
 
         @include respond-to("sm") {
-            font-size: 30px;
+            font-size: 34px;
         }
 
         span {

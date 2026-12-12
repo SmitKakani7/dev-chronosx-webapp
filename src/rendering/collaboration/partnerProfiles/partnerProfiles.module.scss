@@ -1,0 +1,296 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../styles/sectionBase' as base;
+
+.partnerProfiles {
+    @include base.section-shell;
+    background-color: #000;
+    border-top: 1px solid rgb(255 255 255 / .1);
+    border-bottom: 1px solid rgb(255 255 255 / .1);
+
+    &::before {
+        @include base.glow-blob(left, bottom);
+    }
+
+    &::after {
+        @include base.glow-blob(right, top);
+    }
+
+    :global(.container-lg) {
+        @include base.content-layer;
+    }
+
+    .title {
+        text-align: center;
+        @include base.section-title(center);
+
+        .eyebrow {
+            @include base.eyebrow;
+        }
+    }
+
+    // ── Diagram (desktop: absolute hub & spoke; md and below: simple grid) ──
+    .diagram {
+        position: relative;
+        height: 520px;
+        margin: 40px 0 0 0;
+
+        @include respond-to("lg") {
+            height: 480px;
+        }
+
+        @include respond-to("md") {
+            height: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 32px 0 0 0;
+        }
+
+        @include respond-to("sm") {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .spokes {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+
+        @include respond-to("md") {
+            display: none;
+        }
+
+        line {
+            fill: none;
+        }
+
+        .spokeBase {
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 1px;
+        }
+
+        // Dashes flow outward from the hub; the highlighted spoke turns solid cyan.
+        .spokeFlow {
+            stroke: #00b7ff;
+            stroke-width: 1.5px;
+            stroke-dasharray: 4 10;
+            opacity: 0.45;
+            animation: spokeFlow 1.6s linear infinite;
+            transition: opacity .3s ease-in-out;
+        }
+
+        .spokeActive {
+            opacity: 1;
+            stroke: #00d3f2;
+            filter: drop-shadow(0 0 8px rgba(80, 160, 255, 0.25));
+        }
+    }
+
+    // ── Hub ─────────────────────────────────────────────────────────────────
+    .hub {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 220px;
+        height: 220px;
+        margin: -110px 0 0 -110px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+
+        @include respond-to("lg") {
+            width: 190px;
+            height: 190px;
+            margin: -95px 0 0 -95px;
+        }
+
+        @include respond-to("md") {
+            display: none;
+        }
+
+        .hubRing {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+        }
+
+        .hubCore {
+            width: 76%;
+            height: 76%;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: radial-gradient(50% 50% at 50% 50%, #19424B 0%, #0F203B 100%);
+            border: 1px solid #2C505B;
+            box-shadow: 0 0 12px 0 rgba(107, 197, 224, 0.80) inset, 0 0 40px rgba(0, 183, 255, 0.25);
+
+            img {
+                width: 48px;
+                height: auto;
+            }
+
+            strong {
+                color: #fff;
+                font-size: 14px;
+                font-weight: 600;
+                letter-spacing: 0.08em;
+            }
+        }
+    }
+
+    // ── Nodes ───────────────────────────────────────────────────────────────
+    .nodeSlot {
+        position: absolute;
+        left: var(--node-x);
+        top: var(--node-y);
+        transform: translate(-50%, -50%);
+        width: 250px;
+        z-index: 2;
+
+        @include respond-to("lg") {
+            width: 220px;
+        }
+
+        @include respond-to("md") {
+            position: static;
+            transform: none;
+            width: 100%;
+        }
+    }
+
+    .node {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px 12px 12px;
+        border-radius: 100px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #02080C;
+        text-align: left;
+        cursor: pointer;
+        font-family: var(--font-inter-sans);
+        transition: border-color .3s ease-in-out, box-shadow .3s ease-in-out, background .3s ease-in-out;
+
+        @include respond-to("md") {
+            height: 100%;
+            align-items: flex-start;
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        &:hover,
+        &:focus-visible,
+        &.nodeActive {
+            outline: none;
+            border-color: #2C505B;
+            background: #081012;
+            box-shadow: 0 0 12px 0 rgba(107, 197, 224, 0.80) inset;
+
+            .nodeIcon {
+                color: #000;
+                background: #fff;
+                border-color: #fff;
+            }
+        }
+    }
+
+    .nodeIcon {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00d3f2;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: .3s ease-in-out;
+    }
+
+    .nodeText {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+
+        strong {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 130%;
+        }
+    }
+
+    // Description shows inside nodes only on md and below (desktop uses the detail line).
+    .nodeDesc {
+        display: none;
+        color: #CACACA;
+        font-size: 14px;
+        line-height: 150%;
+
+        @include respond-to("md") {
+            display: block;
+        }
+    }
+
+    .detail {
+        min-height: 48px;
+        margin: 24px auto 0 auto;
+        max-width: 720px;
+        text-align: center;
+
+        @include respond-to("md") {
+            display: none;
+        }
+
+        p {
+            color: #CACACA;
+            font-size: 16px;
+            line-height: 150%;
+            margin: 0;
+
+            strong {
+                color: #00d3f2;
+                font-weight: 500;
+            }
+        }
+    }
+
+    .ctaWrap {
+        display: flex;
+        justify-content: center;
+        padding: 16px 0 0 0;
+        @include base.pill-buttons;
+
+        @include respond-to("md") {
+            padding: 24px 0 0 0;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            @include respond-to("sm") {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    }
+}
+
+@keyframes spokeFlow {
+    to {
+        stroke-dashoffset: -28;
+    }
+}
