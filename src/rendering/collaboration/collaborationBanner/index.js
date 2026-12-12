@@ -35,7 +35,7 @@ export default function CollaborationBanner({ onBecomePartner }) {
                     </motion.div>
 
                     <motion.h1 variants={fadeSlideUp}>
-                        Grow Together <br /> With <span>Lunar Wolf</span>
+                        Grow Together With <span>Lunar Wolf</span>
                     </motion.h1>
 
                     <motion.h2 variants={fadeSlideUp}>
