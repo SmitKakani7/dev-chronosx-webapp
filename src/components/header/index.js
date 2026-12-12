@@ -351,6 +351,7 @@ export default function Header() {
     const navItems = useMemo(() => {
         const items = [
             { label: t('header.automateEaTab', 'Automate EA'), href: '/automate-ea' },
+            { label: t('header.ourEaTab', 'Our EA'), href: '/our-ea' },
             { label: t('header.intelligenceTab', 'Intelligence'), href: '/intelligence' },
             { label: t('header.lunarArenaTab', 'Lunar Arena'), href: '/lunar-arena' },
             { label: t('header.companyTab', 'Company'), href: '/company' },

@@ -241,6 +241,9 @@ export async function proxy(request) {
   if (normalizedPathname.startsWith("/broker/")) {
     return NextResponse.redirect(new URL(`${prefixLang}${normalizedPathname.replace("/broker/", "/brokers/")}`, request.url));
   }
+  if (normalizedPathname === "/ourea") {
+    return NextResponse.redirect(new URL(`${prefixLang}/our-ea`, request.url));
+  }
   if (normalizedPathname === "/tools") {
     return NextResponse.redirect(new URL(`${prefixLang}/calculator`, request.url));
   }
