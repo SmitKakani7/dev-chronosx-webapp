@@ -1,280 +1,72 @@
 @use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
 
-.navigationOverlay {
+.loader {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    background-color: #000000;
     z-index: 99999;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(3, 7, 5, 0.72);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    overflow: hidden;
     pointer-events: all;
     user-select: none;
-    padding: 20px;
 
-    :global(html.light) &,
-    :global(html[data-theme='light']) &,
-    :global([data-theme='light']) &,
-    [data-theme='light'] & {
-        background: rgba(248, 250, 252, 0.82);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-    }
-}
+    &::before {
+        position: absolute;
+        right: 0;
+        content: '';
+        border-radius: 1504.362px;
+        background: radial-gradient(50% 50% at 50% 50%, #19424B 0%, #0F203B 100%);
+        filter: blur(200px);
+        width: 400px;
+        height: 400px;
+        top: 0;
 
-.loaderContent {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    padding: 24px;
-    background: transparent;
-    max-width: 320px;
-    width: 100%;
-    text-align: center;
-}
-
-
-/* ── High-Tech Orbital Spinner Core ── */
-.emblemOrbitalWrap {
-    position: relative;
-    width: 64px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.outerGlowRing {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 2.5px solid transparent;
-    border-top-color: var(--brand-primary);
-    border-bottom-color: rgba(var(--palette-emerald-rgb), 0.3);
-    animation: spinClockwise 1.1s linear infinite;
-    box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.4);
-
-    :global(html.light) &,
-    :global(html[data-theme='light']) &,
-    :global([data-theme='light']) &,
-    [data-theme='light'] & {
-        border-top-color: var(--palette-emerald-600);
-        border-bottom-color: rgba(var(--palette-emerald-600-rgb), 0.25);
-        box-shadow: 0 0 16px rgba(var(--palette-emerald-600-rgb), 0.25);
-    }
-}
-
-.innerGlowRing {
-    position: absolute;
-    inset: 8px;
-    border-radius: 50%;
-    border: 2px solid transparent;
-    border-right-color: #00d3f2;
-    border-left-color: rgba(0, 211, 242, 0.25);
-    animation: spinCounterClockwise 0.85s linear infinite;
-    box-shadow: 0 0 12px rgba(0, 211, 242, 0.35);
-
-    :global(html.light) &,
-    :global(html[data-theme='light']) &,
-    :global([data-theme='light']) &,
-    [data-theme='light'] & {
-        border-right-color: #0284C7;
-        border-left-color: rgba(2, 132, 199, 0.25);
-        box-shadow: 0 0 12px rgba(2, 132, 199, 0.25);
-    }
-}
-
-.centerEmblemCore {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    max-width: 32px;
-    max-height: 32px;
-    border-radius: 50%;
-    background: rgba(var(--palette-emerald-rgb), 0.14);
-    color: var(--brand-primary);
-    animation: corePulse 1.6s ease-in-out infinite alternate;
-    overflow: hidden;
-    flex-shrink: 0;
-
-    svg {
-        width: 18px;
-        height: 18px;
-        max-width: 18px;
-        max-height: 18px;
-        display: block;
-        flex-shrink: 0;
-        filter: drop-shadow(0 0 6px rgba(var(--palette-emerald-rgb), 0.8));
-    }
-
-    :global(html.light) &,
-    :global(html[data-theme='light']) &,
-    :global([data-theme='light']) &,
-    [data-theme='light'] & {
-        background: rgba(var(--palette-emerald-600-rgb), 0.12);
-        color: var(--palette-emerald-600);
-
-        svg {
-            filter: drop-shadow(0 0 6px rgba(var(--palette-emerald-600-rgb), 0.4));
+        @include respond-to("sm") {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(50% 50% at 50% 50%, #19424B 0%, #0F203B 100%);
+            border-radius: 50%;
+            filter: blur(50px);
+            opacity: .4;
         }
     }
-}
 
+    &::after {
+        position: absolute;
+        left: 0;
+        content: '';
+        border-radius: 1504.362px;
+        background: radial-gradient(50% 50% at 50% 50%, #19424B 0%, #0F203B 100%);
+        filter: blur(200px);
+        width: 400px;
+        height: 400px;
+        bottom: 0;
 
-@keyframes spinClockwise {
-    to {
-        transform: rotate(360deg);
+        @include respond-to("sm") {
+            width: 200px;
+            border-radius: 50%;
+            height: 200px;
+            opacity: .4;
+            background: radial-gradient(50% 50% at 50% 50%, #19424B 0%, #0F203B 100%);
+            filter: blur(50px);
+        }
     }
-}
 
-@keyframes spinCounterClockwise {
-    to {
-        transform: rotate(-360deg);
-    }
-}
+    .logo {
+        width: 80px;
+        height: auto;
+        display: block;
+        position: relative;
+        z-index: 2;
 
-@keyframes corePulse {
-    0% {
-        transform: scale(0.88);
-        box-shadow: 0 0 6px rgba(var(--palette-emerald-rgb), 0.2);
-    }
-    100% {
-        transform: scale(1.08);
-        box-shadow: 0 0 18px rgba(var(--palette-emerald-rgb), 0.6);
-    }
-}
-
-/* ── Typography & Status Badges ── */
-.statusBadge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: rgba(var(--palette-emerald-rgb), 0.12);
-    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--brand-primary);
-
-    :global(html.light) &,
-    :global(html[data-theme='light']) &,
-    :global([data-theme='light']) &,
-    [data-theme='light'] & {
-        background: rgba(var(--palette-emerald-600-rgb), 0.1);
-        border-color: rgba(var(--palette-emerald-600-rgb), 0.25);
-        color: var(--palette-emerald-600);
-    }
-}
-
-.livePulseDot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--brand-primary);
-    box-shadow: 0 0 8px var(--brand-primary);
-    animation: pulseDot 1.4s ease-in-out infinite;
-
-    :global(html.light) &,
-    :global(html[data-theme='light']) &,
-    :global([data-theme='light']) &,
-    [data-theme='light'] & {
-        background: var(--palette-emerald-600);
-    }
-}
-
-@keyframes pulseDot {
-    0%, 100% {
-        opacity: 0.4;
-        transform: scale(0.85);
-    }
-    50% {
-        opacity: 1;
-        transform: scale(1.2);
-    }
-}
-
-.loaderTitle {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-on-dark);
-    letter-spacing: -0.01em;
-
-    :global(html.light) &,
-    :global(html[data-theme='light']) &,
-    :global([data-theme='light']) &,
-    [data-theme='light'] & {
-        color: var(--text-on-light);
-    }
-}
-
-.loaderSub {
-    margin: 0;
-    font-size: 11.5px;
-    color: var(--palette-slate-400);
-    line-height: 1.4;
-
-    :global(html.light) &,
-    :global(html[data-theme='light']) &,
-    :global([data-theme='light']) &,
-    [data-theme='light'] & {
-        color: var(--palette-slate-500);
-    }
-}
-
-/* ── Linear Progress Track ── */
-.progressTrack {
-    position: relative;
-    width: 100%;
-    height: 3px;
-    background: rgba(var(--palette-white-rgb), 0.06);
-    border-radius: 3px;
-    overflow: hidden;
-    margin-top: 4px;
-
-    :global(html.light) &,
-    :global(html[data-theme='light']) &,
-    :global([data-theme='light']) &,
-    [data-theme='light'] & {
-        background: rgba(var(--palette-black-rgb), 0.08);
-    }
-}
-
-.progressLaser {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 40%;
-    background: linear-gradient(90deg, transparent, var(--brand-primary) 50%, #00d3f2 80%, transparent);
-    box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.8);
-    animation: laserScan 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-
-    :global(html.light) &,
-    :global(html[data-theme='light']) &,
-    :global([data-theme='light']) &,
-    [data-theme='light'] & {
-        background: linear-gradient(90deg, transparent, var(--palette-emerald-600) 50%, #0284C7 80%, transparent);
-        box-shadow: 0 0 10px rgba(var(--palette-emerald-600-rgb), 0.6);
-    }
-}
-
-@keyframes laserScan {
-    0% {
-        left: -40%;
-    }
-    100% {
-        left: 100%;
+        @include respond-to('sm') {
+            width: 60px;
+        }
     }
 }
