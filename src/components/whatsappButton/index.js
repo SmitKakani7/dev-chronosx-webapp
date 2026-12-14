@@ -30,7 +30,7 @@ export default function WhatsappButton() {
         '/economic-calendar',
         '/forex-calculator',
         '/market-news',
-        '/blogs',
+        '/blog',
         '/about-us',
         '/contact-us',
         '/terms-and-conditions',

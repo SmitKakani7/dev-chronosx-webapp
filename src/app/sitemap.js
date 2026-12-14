@@ -88,7 +88,7 @@ export default function sitemap() {
             priority: 0.5,
         },
         {
-            url: `${baseUrl}/blogs`,
+            url: `${baseUrl}/blog`,
             lastModified,
             changeFrequency: 'daily',
             priority: 0.8,

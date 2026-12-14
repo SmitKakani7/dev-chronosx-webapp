@@ -248,19 +248,6 @@ export default function Header() {
             )
         },
         {
-            label: t('header.company.whiteLabel.title', 'White Label'),
-            desc: t('header.company.whiteLabel.desc', 'Launch your own branded AI & quant trading platform'),
-            href: '/white-label',
-            badge: t('header.company.whiteLabel.badge', 'ENTERPRISE'),
-            icon: (
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                    <polyline points="2 17 12 22 22 17" />
-                    <polyline points="2 12 12 17 22 12" />
-                </svg>
-            )
-        },
-        {
             label: t('header.company.affiliate.title', 'Affiliate Program'),
             desc: t('header.company.affiliate.desc', 'Earn up to 20% recurring commissions sharing Lunar Wolf'),
             href: '/affiliate-program',
@@ -323,7 +310,7 @@ export default function Header() {
         {
             label: t('header.company.blog.title', 'Blog'),
             desc: t('header.company.blog.desc', 'In-depth quant trading strategies, technical breakdowns & research'),
-            href: '/blogs',
+            href: '/blog',
             badge: t('header.company.blog.badge', 'INSIGHTS'),
             icon: (
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

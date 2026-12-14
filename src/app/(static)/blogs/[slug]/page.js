@@ -1,3 +1,13 @@
+import { permanentRedirect } from 'next/navigation';
+import { getLearningHubPath } from '@/lib/learningHubPaths';
+
+export default async function LegacyBlogDetailPage({ params }) {
+    const [{ slug }, blogPath] = await Promise.all([params, getLearningHubPath()]);
+    permanentRedirect(`${blogPath}/${encodeURIComponent(slug)}`);
+}
+
+
+/* Legacy blog page kept for reference.
 import BlogDetailView from '@/rendering/blogDetail';
 import { BLOG_POSTS } from '@/rendering/blogs/data';
 
@@ -80,3 +90,4 @@ export default async function BlogDetailsPage({ params }) {
         </>
     );
 }
+*/

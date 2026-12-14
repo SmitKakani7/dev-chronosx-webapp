@@ -61,7 +61,7 @@ export default function ClientOnlyWidgets() {
         '/economic-calendar',
         '/forex-calculator',
         '/market-news',
-        '/blogs',
+        '/blog',
         '/about-us',
         '/contact-us',
         '/terms-and-conditions',

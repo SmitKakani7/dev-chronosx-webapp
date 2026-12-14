@@ -1,3 +1,12 @@
+import { permanentRedirect } from 'next/navigation';
+import { getLearningHubPath } from '@/lib/learningHubPaths';
+
+export default async function LegacyBlogsPage() {
+    permanentRedirect(await getLearningHubPath());
+}
+
+
+/* Legacy blog page kept for reference.
 import BlogsListing from '@/rendering/blogs';
 
 export const metadata = {
@@ -55,3 +64,4 @@ export default function BlogsPage() {
         </>
     );
 }
+*/

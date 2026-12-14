@@ -132,7 +132,7 @@ export default function Footer({ children }) {
               {hasPlansPermission && (
                 <li><Link href="/plans">{t('footer.pricingPlans', 'Pricing Plans')}</Link></li>
               )}
-              <li><Link href="/blogs">{t('footer.researchBlogs', 'Research & Blogs')}</Link></li>
+              <li><Link href="/blog">{t('footer.researchBlogs', 'Research & Blogs')}</Link></li>
               <li><Link href="/market-news">{t('header.company.news.title', 'Market News')}</Link></li>
               <li><Link href="/forex-calculator">{t('header.company.forexCalculator.title', 'Forex Calculator')}</Link></li>
               <li><Link href="/economic-calendar">{t('header.company.economicCalendar.title', 'Economic Calendar')}</Link></li>

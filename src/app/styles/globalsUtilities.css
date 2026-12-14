@@ -35,19 +35,10 @@ html[data-theme='light'] [class*="inputWrapper"] input {
   color: var(--text-on-light);
 }
 
-/* Custom Pointer / Futuristic Cursor Global Rules */
-@media (hover: hover) and (pointer: fine) {
-  html.custom-cursor-enabled,
-  html.custom-cursor-enabled body,
-  html.custom-cursor-enabled a,
-  html.custom-cursor-enabled button,
-  html.custom-cursor-enabled input,
-  html.custom-cursor-enabled select,
-  html.custom-cursor-enabled textarea,
-  html.custom-cursor-enabled label,
-  html.custom-cursor-enabled [role="button"],
-  html.custom-cursor-enabled [data-cursor] {
-    cursor: none; /* Suppress browser default pointer on interactive elements when custom cursor is active */
+/* Lunar Wolf desktop cursor. Component-specific cursor rules take precedence. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  * {
+    cursor: url("/assets/images/cursor.png"), auto;
   }
 }
 
