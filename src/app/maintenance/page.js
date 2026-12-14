@@ -1,5 +1,6 @@
 'use client';
 
+import { getStoredValue } from '@/lib/lunarWolfStorage';
 import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -38,7 +39,7 @@ export default function MaintenancePage() {
     }
 
     // 2. Check stored last visited page
-    const storedPage = sessionStorage.getItem('chronosx_last_visited_page') || localStorage.getItem('chronosx_last_visited_page');
+    const storedPage = getStoredValue(sessionStorage, 'lunarwolf_last_visited_page') || getStoredValue(localStorage, 'lunarwolf_last_visited_page');
     if (storedPage && !storedPage.includes('/maintenance')) {
       router.push(storedPage);
       return;

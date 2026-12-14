@@ -57,7 +57,7 @@ const WHY_CARDS = [
   }
 ];
 
-export default function WhyChronosXSection() {
+export default function WhyLunarWolfSection() {
   return (
     <section className={styles.whySection}>
       <div className="container">

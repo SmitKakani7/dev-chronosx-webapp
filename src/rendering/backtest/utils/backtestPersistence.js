@@ -1,7 +1,9 @@
 'use client';
 
-const LATEST_BACKTEST_KEY = 'chronosx_backtest_latest_session';
-const STRAT_BACKTEST_PREFIX = 'chronosx_backtest_strat_';
+import { getStoredValue, removeStoredValue } from '@/lib/lunarWolfStorage';
+
+const LATEST_BACKTEST_KEY = 'lunarwolf_backtest_latest_session';
+const STRAT_BACKTEST_PREFIX = 'lunarwolf_backtest_strat_';
 const LEGACY_STORAGE_PREFIX = 'backtest_result_';
 
 /**
@@ -121,8 +123,8 @@ export function loadBacktestResponse(strategyId = null) {
     try {
         if (strategyId) {
             const rawStrat =
-                sessionStorage.getItem(`${STRAT_BACKTEST_PREFIX}${strategyId}`) ||
-                localStorage.getItem(`${STRAT_BACKTEST_PREFIX}${strategyId}`) ||
+                getStoredValue(sessionStorage, `${STRAT_BACKTEST_PREFIX}${strategyId}`) ||
+                getStoredValue(localStorage, `${STRAT_BACKTEST_PREFIX}${strategyId}`) ||
                 sessionStorage.getItem(`${LEGACY_STORAGE_PREFIX}${strategyId}`) ||
                 localStorage.getItem(`${LEGACY_STORAGE_PREFIX}${strategyId}`);
             const parsed = safeParse(rawStrat);
@@ -130,8 +132,8 @@ export function loadBacktestResponse(strategyId = null) {
         }
 
         const rawLatest =
-            sessionStorage.getItem(LATEST_BACKTEST_KEY) ||
-            localStorage.getItem(LATEST_BACKTEST_KEY);
+            getStoredValue(sessionStorage, LATEST_BACKTEST_KEY) ||
+            getStoredValue(localStorage, LATEST_BACKTEST_KEY);
         const parsedLatest = safeParse(rawLatest);
         if (parsedLatest && parsedLatest.results) {
             if (!strategyId || parsedLatest.strategy_id === strategyId) {
@@ -150,11 +152,11 @@ export function loadBacktestResponse(strategyId = null) {
 export function clearBacktestResponse(strategyId = null) {
     if (typeof window === 'undefined') return;
     try {
-        sessionStorage.removeItem(LATEST_BACKTEST_KEY);
-        localStorage.removeItem(LATEST_BACKTEST_KEY);
+        removeStoredValue(sessionStorage, LATEST_BACKTEST_KEY);
+        removeStoredValue(localStorage, LATEST_BACKTEST_KEY);
         if (strategyId) {
-            sessionStorage.removeItem(`${STRAT_BACKTEST_PREFIX}${strategyId}`);
-            localStorage.removeItem(`${STRAT_BACKTEST_PREFIX}${strategyId}`);
+            removeStoredValue(sessionStorage, `${STRAT_BACKTEST_PREFIX}${strategyId}`);
+            removeStoredValue(localStorage, `${STRAT_BACKTEST_PREFIX}${strategyId}`);
             sessionStorage.removeItem(`${LEGACY_STORAGE_PREFIX}${strategyId}`);
         }
     } catch (_) {}

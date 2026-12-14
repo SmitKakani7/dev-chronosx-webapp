@@ -993,7 +993,7 @@
     "expiringToday": "หมดอายุวันนี้",
     "cycle": "รอบ",
     "installApp": "ติดตั้งแอป",
-    "installChronosXApp": "ติดตั้งแอป Lunar Wolf",
+    "installLunarWolfApp": "ติดตั้งแอป Lunar Wolf",
     "daysActive": "วันที่ใช้งาน"
   },
   "profile": {
@@ -1915,7 +1915,7 @@
     "howItWorksTitle2": "ง่ายๆ",
     "howItWorksSubtitle": "Lunar Wolf AI วิเคราะห์เทรดย้อนหลัง ทบทวนและยกระดับการส่งคำสั่งของคุณอย่างไร",
     "startAnalyzingNow": "เริ่มวิเคราะห์ตอนนี้",
-    "exploreChronosX": "สำรวจ LUNAR WOLF",
+    "exploreLunarWolf": "สำรวจ LUNAR WOLF",
     "valueDriversBadge": "✦ จุดเด่นด้านคุณค่า",
     "whatYoullGet": "สิ่งที่คุณจะได้รับ",
     "whatYoullGetDesc": "เลิกเดาว่าทำไมถึงขาดทุน ค้นพบสิ่งที่ Lunar Wolf วิเคราะห์บนกราฟของคุณอย่างชัดเจน:",

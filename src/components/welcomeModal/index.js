@@ -1,5 +1,6 @@
 'use client';
 
+import { getStoredValue } from '@/lib/lunarWolfStorage';
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -83,8 +84,8 @@ export default function WelcomeModal({ autoShowDelay = 1200 }) {
         if (forceWelcome) {
             setIsOpen(true);
         } else {
-            const sessionDismissed = sessionStorage.getItem('chronosx_welcome_dismissed');
-            const localDismissed = localStorage.getItem('chronosx_welcome_permanent_dismissed');
+            const sessionDismissed = getStoredValue(sessionStorage, 'lunarwolf_welcome_dismissed');
+            const localDismissed = getStoredValue(localStorage, 'lunarwolf_welcome_permanent_dismissed');
 
             if (!sessionDismissed && !localDismissed) {
                 const timer = setTimeout(() => {
@@ -95,13 +96,13 @@ export default function WelcomeModal({ autoShowDelay = 1200 }) {
         }
 
         const handleManualOpen = () => setIsOpen(true);
-        window.addEventListener('chronosx:open-welcome', handleManualOpen);
+        window.addEventListener('lunarwolf:open-welcome', handleManualOpen);
         window.addEventListener('user:updated', checkAuth);
         window.addEventListener('auth:logout', checkAuth);
         window.addEventListener('storage', checkAuth);
 
         return () => {
-            window.removeEventListener('chronosx:open-welcome', handleManualOpen);
+            window.removeEventListener('lunarwolf:open-welcome', handleManualOpen);
             window.removeEventListener('user:updated', checkAuth);
             window.removeEventListener('auth:logout', checkAuth);
             window.removeEventListener('storage', checkAuth);
@@ -123,9 +124,9 @@ export default function WelcomeModal({ autoShowDelay = 1200 }) {
     const handleClose = useCallback(() => {
         setIsOpen(false);
         try {
-            sessionStorage.setItem('chronosx_welcome_dismissed', 'true');
+            sessionStorage.setItem('lunarwolf_welcome_dismissed', 'true');
             if (dontShowAgain) {
-                localStorage.setItem('chronosx_welcome_permanent_dismissed', 'true');
+                localStorage.setItem('lunarwolf_welcome_permanent_dismissed', 'true');
             }
         } catch (_) {
             /* ignore storage quota issues */

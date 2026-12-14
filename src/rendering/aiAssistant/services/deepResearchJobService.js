@@ -1,9 +1,10 @@
+import { getLegacyStorageKey, getStoredValue, removeStoredValue } from '@/lib/lunarWolfStorage';
 import { BASE_URL, getAuthHeaders, tryRefreshToken, clearAuthAndRedirect } from '@/lib/apiClient';
 import { notifyCreditsUpdated, openCreditsModal } from '@/lib/credits';
 import { readSseResponse } from '../utils/sseParser';
 
 const REQUEST_TIMEOUT_MS = 120000;
-const STORAGE_KEY_PREFIX = 'chronosx_dr_jobs_';
+const STORAGE_KEY_PREFIX = 'lunarwolf_dr_jobs_';
 
 /**
  * Resolve the backend API origin (without trailing /api/v1 or slash).
@@ -380,7 +381,7 @@ export function loadPendingDeepResearchJobs(userId) {
     const key = getStorageKey(userId);
     if (!key) return [];
     try {
-        const raw = window.sessionStorage.getItem(key);
+        const raw = getStoredValue(window.sessionStorage, key);
         if (!raw) return [];
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? parsed.filter((j) => j && j.jobId && j.statusUrl) : [];
@@ -421,7 +422,7 @@ export function removePendingDeepResearchJob(userId, jobId) {
         const existing = loadPendingDeepResearchJobs(userId);
         const next = existing.filter((j) => String(j.jobId) !== String(jobId));
         if (next.length === 0) {
-            window.sessionStorage.removeItem(key);
+            removeStoredValue(window.sessionStorage, key);
         } else {
             window.sessionStorage.setItem(key, JSON.stringify(next));
         }
@@ -439,13 +440,13 @@ export function clearPendingDeepResearchJobs(userId = null) {
     try {
         if (userId) {
             const key = getStorageKey(userId);
-            if (key) window.sessionStorage.removeItem(key);
+            if (key) removeStoredValue(window.sessionStorage, key);
             return;
         }
         const keysToRemove = [];
         for (let i = 0; i < window.sessionStorage.length; i += 1) {
             const k = window.sessionStorage.key(i);
-            if (k && k.startsWith(STORAGE_KEY_PREFIX)) {
+            if (k && (k.startsWith(STORAGE_KEY_PREFIX) || k.startsWith(getLegacyStorageKey(STORAGE_KEY_PREFIX)))) {
                 keysToRemove.push(k);
             }
         }

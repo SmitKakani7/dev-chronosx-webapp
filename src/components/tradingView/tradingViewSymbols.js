@@ -40,7 +40,7 @@ export const TRADINGVIEW_PAIR_MAP = {
 /**
  * Standard 6 major pairs actively used across Lunar Wolf
  */
-export const EXISTING_CHRONOSX_PAIRS = [
+export const EXISTING_LUNAR_WOLF_PAIRS = [
     { symbol: 'XAUUSD', pair_name: 'XAU/USD', display_name: 'Gold / U.S. Dollar', tvSymbol: 'OANDA:XAUUSD', category: 'Commodities' },
     { symbol: 'EURUSD', pair_name: 'EUR/USD', display_name: 'Euro / U.S. Dollar', tvSymbol: 'FX:EURUSD', category: 'Forex' },
     { symbol: 'GBPUSD', pair_name: 'GBP/USD', display_name: 'British Pound / U.S. Dollar', tvSymbol: 'FX:GBPUSD', category: 'Forex' },
@@ -49,7 +49,7 @@ export const EXISTING_CHRONOSX_PAIRS = [
     { symbol: 'USDCAD', pair_name: 'USD/CAD', display_name: 'U.S. Dollar / Canadian Dollar', tvSymbol: 'FX:USDCAD', category: 'Forex' },
 ];
 
-export const EXISTING_TRADERMASTER_PAIRS = EXISTING_CHRONOSX_PAIRS;
+export const EXISTING_TRADERMASTER_PAIRS = EXISTING_LUNAR_WOLF_PAIRS;
 
 /**
  * Convert any symbol representation into a valid TradingView ticker

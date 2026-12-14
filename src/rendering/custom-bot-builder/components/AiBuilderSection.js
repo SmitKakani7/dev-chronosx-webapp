@@ -120,7 +120,7 @@ export default function AiBuilderSection({ refProp }) {
             <div className={styles.imageWrapper}>
               <img
                 src="/assets/images/ai-robot-builder.png"
-                alt={t('customBotBuilder.aiBuilderSection.chronosxAiBotBuilder', 'Lunar Wolf AI Bot Builder Robot')}
+                alt={t('customBotBuilder.aiBuilderSection.lunarWolfAiBotBuilder', 'Lunar Wolf AI Bot Builder Robot')}
                 className={styles.robotImage}
               />
               <div className={styles.imageOverlayGradient} />

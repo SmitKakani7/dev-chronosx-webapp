@@ -1,5 +1,6 @@
 'use client';
 
+import { getStoredValue, removeStoredValue } from '@/lib/lunarWolfStorage';
 import { useState, useCallback, useEffect } from 'react';
 import { toast } from '@/components/toast';
 import { analyzeTradesReport, analyzeIndividualTrade, validateStatementFiles } from '@/lib/tradeAnalyzeApi';
@@ -7,9 +8,9 @@ import { formatCurrency } from '@/icons/tradeAnalysisIcons';
 import { SAMPLE_REPORT_DATA, isSampleStatementFile } from '@/rendering/tradeAnalysis/utils/sampleReportData';
 
 const STORAGE_KEYS = {
-    DATA: 'chronosx_trade_analysis_data',
-    FILE_META: 'chronosx_trade_analysis_file_meta',
-    TAB: 'chronosx_trade_analysis_tab'
+    DATA: 'lunarwolf_trade_analysis_data',
+    FILE_META: 'lunarwolf_trade_analysis_file_meta',
+    TAB: 'lunarwolf_trade_analysis_tab'
 };
 
 export function useCreateTradeAnalysisStore() {
@@ -30,19 +31,19 @@ export function useCreateTradeAnalysisStore() {
     useEffect(() => {
         if (typeof window === 'undefined') return;
         try {
-            const savedData = localStorage.getItem(STORAGE_KEYS.DATA);
+            const savedData = getStoredValue(localStorage, STORAGE_KEYS.DATA);
             if (savedData) {
                 const parsed = JSON.parse(savedData);
                 if (parsed) setAnalysisData(parsed);
             }
 
-            const savedMeta = localStorage.getItem(STORAGE_KEYS.FILE_META);
+            const savedMeta = getStoredValue(localStorage, STORAGE_KEYS.FILE_META);
             if (savedMeta) {
                 const parsedMeta = JSON.parse(savedMeta);
                 if (parsedMeta) setFileMeta(parsedMeta);
             }
 
-            const savedTab = localStorage.getItem(STORAGE_KEYS.TAB);
+            const savedTab = getStoredValue(localStorage, STORAGE_KEYS.TAB);
             if (savedTab && ['scorecard', 'overview', 'ledger', 'report'].includes(savedTab)) {
                 setActiveTabState(savedTab);
             }
@@ -208,9 +209,9 @@ export function useCreateTradeAnalysisStore() {
         setLoading(false);
         if (typeof window !== 'undefined') {
             try {
-                localStorage.removeItem(STORAGE_KEYS.DATA);
-                localStorage.removeItem(STORAGE_KEYS.FILE_META);
-                localStorage.removeItem(STORAGE_KEYS.TAB);
+                removeStoredValue(localStorage, STORAGE_KEYS.DATA);
+                removeStoredValue(localStorage, STORAGE_KEYS.FILE_META);
+                removeStoredValue(localStorage, STORAGE_KEYS.TAB);
             } catch (err) {
                 // Ignore removal error
             }

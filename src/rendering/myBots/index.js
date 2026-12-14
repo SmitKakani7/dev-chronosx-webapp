@@ -1,5 +1,6 @@
 'use client';
 
+import { getStoredValue } from '@/lib/lunarWolfStorage';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from './myBots.module.scss';
@@ -115,7 +116,7 @@ export default function MyBots() {
             let localCustomBots = [];
             try {
                 if (typeof window !== 'undefined') {
-                    const saved = JSON.parse(localStorage.getItem('chronosx_user_bots') || '[]');
+                    const saved = JSON.parse(getStoredValue(localStorage, 'lunarwolf_user_bots') || '[]');
                     if (Array.isArray(saved) && saved.length > 0) {
                         localCustomBots = saved.map((item, idx) => ({
                             id: item.id || `local_custom_${idx}`,
@@ -207,9 +208,9 @@ export default function MyBots() {
 
         try {
             if (typeof window !== 'undefined') {
-                const current = JSON.parse(localStorage.getItem('chronosx_user_bots') || '[]');
+                const current = JSON.parse(getStoredValue(localStorage, 'lunarwolf_user_bots') || '[]');
                 const filtered = current.filter(b => b.id !== botId && b.strategyId !== botId);
-                localStorage.setItem('chronosx_user_bots', JSON.stringify(filtered));
+                localStorage.setItem('lunarwolf_user_bots', JSON.stringify(filtered));
             }
         } catch (_) {}
 

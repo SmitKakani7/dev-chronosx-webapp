@@ -151,7 +151,7 @@
     background: var(--brand-primary);
     border-color: var(--brand-primary);
     color: var(--text-on-dark);
-    box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.4);
+    box-shadow: var(--button-secondary-shadow);
   }
 
   :global(html.light) & {
@@ -288,7 +288,7 @@
     width: 100%;
     padding: 13px;
     border-radius: 10px;
-    background: rgba(var(--palette-emerald-rgb), 0.15);
+    background: var(--button-secondary-bg);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     color: var(--brand-primary);
     font-weight: 700;
@@ -303,9 +303,9 @@
     }
 
     &:hover {
-      background: var(--brand-primary);
-      color: var(--text-on-dark);
-      box-shadow: 0 4px 15px rgba(var(--palette-emerald-rgb), 0.3);
+      background: var(--button-secondary-hover-bg);
+      color: var(--brand-primary);
+      box-shadow: var(--button-secondary-shadow);
     }
   }
 
@@ -331,12 +331,12 @@
     }
 
     .useBotBtn {
-      background: rgba(var(--palette-emerald-rgb), 0.1);
+      background: var(--button-secondary-bg);
       color: var(--palette-emerald-600);
 
       &:hover {
-        background: var(--palette-emerald-600);
-        color: var(--text-on-dark);
+        background: var(--button-secondary-hover-bg);
+        color: var(--brand-primary);
       }
     }
   }

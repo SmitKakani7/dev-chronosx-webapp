@@ -310,7 +310,7 @@ export async function proxy(request) {
     targetUrl.search = request.nextUrl.search;
 
     const requestHeaders = new Headers(request.headers);
-    requestHeaders.set("x-chronosx-lang", matchedLocale);
+    requestHeaders.set("x-lunarwolf-lang", matchedLocale);
 
     const response = NextResponse.rewrite(targetUrl, {
       request: {
@@ -319,7 +319,7 @@ export async function proxy(request) {
     });
     response.cookies.set("app_language", matchedLocale, { path: "/", maxAge: 31536000, sameSite: "lax" });
     response.cookies.set("NEXT_LOCALE", matchedLocale, { path: "/", maxAge: 31536000, sameSite: "lax" });
-    response.headers.set("x-chronosx-lang", matchedLocale);
+    response.headers.set("x-lunarwolf-lang", matchedLocale);
     return response;
   }
 

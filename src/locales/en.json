@@ -993,7 +993,7 @@
     "expiringToday": "Expiring Today",
     "cycle": "cycle",
     "installApp": "Install App",
-    "installChronosXApp": "Install Lunar Wolf App",
+    "installLunarWolfApp": "Install Lunar Wolf App",
     "daysActive": "Days Active"
   },
   "profile": {
@@ -1915,7 +1915,7 @@
     "howItWorksTitle2": "STEPS",
     "howItWorksSubtitle": "How Lunar Wolf AI Past Trade Analyzer reviews and upgrades your execution.",
     "startAnalyzingNow": "START ANALYZING NOW",
-    "exploreChronosX": "EXPLORE LUNAR WOLF",
+    "exploreLunarWolf": "EXPLORE LUNAR WOLF",
     "valueDriversBadge": "✦ VALUE DRIVERS",
     "whatYoullGet": "WHAT YOU'LL GET",
     "whatYoullGetDesc": "Stop guessing why you lost. Discover exactly what Lunar Wolf analyzes on your chart:",

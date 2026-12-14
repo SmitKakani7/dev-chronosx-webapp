@@ -33,7 +33,7 @@ export default function ComparisonFaqSection({ openFaq, setOpenFaq }) {
                                     <tr>
                                         <th className={styles.thFeature}>{t('aiChat.faq.coreCapability', 'CORE CAPABILITY')}</th>
                                         <th className={styles.thGeneric}>{t('aiChat.faq.genericBots', 'GENERIC CHATBOTS (ChatGPT / Free AI)')}</th>
-                                        <th className={styles.thChronosX}>
+                                        <th className={styles.thLunarWolf}>
                                             <div className={styles.chronosHeaderBadge}>
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                                                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#00B7FF" fillOpacity="0.3" />
@@ -70,14 +70,14 @@ export default function ComparisonFaqSection({ openFaq, setOpenFaq }) {
                                                     <span className={styles.genericText}>{row.generic.text}</span>
                                                 </div>
                                             </td>
-                                            <td className={styles.tdChronosX}>
+                                            <td className={styles.tdLunarWolf}>
                                                 <div className={styles.chronosTextWrap}>
                                                     <span className={styles.statusIconCheck}>
                                                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                                                             <polyline points="20 6 9 17 4 12" />
                                                         </svg>
                                                     </span>
-                                                    <span className={styles.chronosText}>{row.chronosx.text}</span>
+                                                    <span className={styles.chronosText}>{row.lunarWolf.text}</span>
                                                 </div>
                                             </td>
                                         </tr>

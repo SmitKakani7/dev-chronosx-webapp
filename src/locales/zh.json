@@ -994,7 +994,7 @@
     "expiringToday": "今天到期",
     "cycle": "循环",
     "installApp": "安装应用",
-    "installChronosXApp": "安装 Lunar Wolf 应用",
+    "installLunarWolfApp": "安装 Lunar Wolf 应用",
     "daysActive": "天活跃"
   },
   "profile": {
@@ -1912,7 +1912,7 @@
     "howItWorksTitle2": "步骤",
     "howItWorksSubtitle": "Lunar Wolf AI 过去交易分析器如何审查和升级您的执行情况。",
     "startAnalyzingNow": "立即开始复盘",
-    "exploreChronosX": "探索 LUNAR WOLF",
+    "exploreLunarWolf": "探索 LUNAR WOLF",
     "valueDriversBadge": "✦ 核心价值驱动",
     "whatYoullGet": "您将获得什么",
     "whatYoullGetDesc": "无需再盲目猜测亏损原因，深入了解Lunar Wolf在您图表上的精准审计项：",

@@ -78,7 +78,7 @@ const getTimeline = (t) => [
     {
         year: '2024',
         title: t('aboutUs.timeline.genesisDeepModelTraining', 'Genesis & Deep Model Training'),
-        desc: t('aboutUs.timeline.chronosxWasFoundedBy', 'Lunar Wolf was founded by quantitative engineers and market makers. Initial deep neural models trained on over a decade of institutional tick-level market data.')
+        desc: t('aboutUs.timeline.lunarWolfWasFoundedBy', 'Lunar Wolf was founded by quantitative engineers and market makers. Initial deep neural models trained on over a decade of institutional tick-level market data.')
     },
     {
         year: '2025',

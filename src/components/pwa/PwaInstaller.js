@@ -65,11 +65,11 @@ export default function PwaInstaller() {
       };
 
       window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-      window.addEventListener('chronosx:open-install-modal', handleOpenModal);
+      window.addEventListener('lunarwolf:open-install-modal', handleOpenModal);
 
       return () => {
         window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-        window.removeEventListener('chronosx:open-install-modal', handleOpenModal);
+        window.removeEventListener('lunarwolf:open-install-modal', handleOpenModal);
       };
     }
   }, [isAuthRoute]);

@@ -993,7 +993,7 @@
     "expiringToday": "تنتهي صلاحيته اليوم",
     "cycle": "دورة",
     "installApp": "تثبيت التطبيق",
-    "installChronosXApp": "تثبيت تطبيق Lunar Wolf",
+    "installLunarWolfApp": "تثبيت تطبيق Lunar Wolf",
     "daysActive": "أيام نشطة"
   },
   "profile": {
@@ -1911,7 +1911,7 @@
     "howItWorksTitle2": "الخطوات",
     "howItWorksSubtitle": "كيف يقوم Lunar Wolf AI Past Trade Analyzer بمراجعة تنفيذك وترقيته.",
     "startAnalyzingNow": "ابدأ التحليل الآن",
-    "exploreChronosX": "استكشف LUNAR WOLF",
+    "exploreLunarWolf": "استكشف LUNAR WOLF",
     "valueDriversBadge": "✦ محركات القيمة",
     "whatYoullGet": "ما ستحصل عليه",
     "whatYoullGetDesc": "توقف عن التخمين في سبب الخسارة، واكتشف ما يحلله Lunar Wolf في رسمك البياني بدقة:",

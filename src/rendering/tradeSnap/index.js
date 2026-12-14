@@ -1,5 +1,6 @@
 'use client';
 
+import { removeStoredValue } from '@/lib/lunarWolfStorage';
 import CommonSectionHeader from '@/components/CommonSectionHeader';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import styles from './tradeSnap.module.scss';
@@ -285,7 +286,7 @@ export default function TradeSnap() {
                 if ('Notification' in window && Notification.permission === 'default') {
                     Notification.requestPermission().catch(() => {});
                 }
-                sessionStorage.setItem('chronosx_tradesnap_active_job', JSON.stringify({
+                sessionStorage.setItem('lunarwolf_tradesnap_active_job', JSON.stringify({
                     startedAt: Date.now(),
                     isRunning: true
                 }));
@@ -305,12 +306,12 @@ export default function TradeSnap() {
                 toast.success(t('tradeSnap.analysisSuccessToast', 'AI Chart analysis complete! Trade setup generated.'));
                 toast.success(t('tradeSnap.index.creditsDeducted', '{{count}} credits have been deducted from your account.', { count: 15 }));
                 if (typeof window !== 'undefined') {
-                    try { sessionStorage.removeItem('chronosx_tradesnap_active_job'); } catch (_) {}
+                    try { removeStoredValue(sessionStorage, 'lunarwolf_tradesnap_active_job'); } catch (_) {}
                 }
             }
         } catch (err) {
             if (typeof window !== 'undefined') {
-                try { sessionStorage.removeItem('chronosx_tradesnap_active_job'); } catch (_) {}
+                try { removeStoredValue(sessionStorage, 'lunarwolf_tradesnap_active_job'); } catch (_) {}
             }
 
             if (err?.message?.includes('timed out') || err?.name === 'AbortError') {

@@ -3,7 +3,7 @@ import React, { useRef, useState } from 'react';
 import HeroSection from './components/HeroSection';
 import ThreeWaysSection from './components/ThreeWaysSection';
 import AiBuilderSection from './components/AiBuilderSection';
-import WhyChronosXSection from './components/WhyChronosXSection';
+import WhyLunarWolfSection from './components/WhyLunarWolfSection';
 import ComparisonSection from './components/ComparisonSection';
 import FaqSection from './components/FaqSection';
 import CommonCta from '@/components/commonCta';
@@ -78,7 +78,7 @@ export default function CustomBotBuilderView() {
         {/* AI BOT BUILDER */}
 
         {/* WHY BUILD WITH LUNAR WOLF? */}
-        <WhyChronosXSection />
+        <WhyLunarWolfSection />
         <AiBuilderSection refProp={aiBuilderRef} />
 
         {/* AI VS CUSTOM COMPARISON */}

@@ -62,7 +62,7 @@
 }
 
 .pillarItem {
-    background: rgba(14, 11, 7, 0.7);
+    background: rgba(var(--palette-surface-rgb), 0.7);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     border-radius: 14px;
     padding: 14px 16px;
@@ -73,7 +73,7 @@
 
     &:hover {
         border-color: rgba(var(--palette-emerald-rgb), 0.45);
-        background: rgba(22, 17, 11, 0.85);
+        background: rgba(var(--palette-surface-elevated-rgb), 0.85);
         transform: translateX(3px);
     }
 }
@@ -137,7 +137,7 @@
 }
 
 .presetBtn {
-    background: rgba(var(--palette-white-rgb), 0.05);
+    background: var(--button-secondary-bg);
     border: 1px solid rgba(var(--palette-white-rgb), 0.12);
     color: rgba(var(--palette-white-rgb), 0.75);
     font-size: 12px;
@@ -148,20 +148,20 @@
     transition: all 0.2s ease;
 
     &:hover {
-        background: rgba(var(--palette-emerald-rgb), 0.12);
+        background: var(--color-hover-bg);
         color: var(--brand-primary);
     }
 
     &.presetBtnActive {
-        background: var(--brand-primary);
-        color: #040300;
+        background: var(--color-active-bg);
+        color: var(--brand-primary);
         border-color: var(--brand-primary);
-        box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.4);
+        box-shadow: var(--button-secondary-shadow);
     }
 }
 
 .auditCard {
-    background: linear-gradient(165deg, rgba(20, 16, 11, 0.95) 0%, rgba(8, 7, 5, 0.98) 100%);
+    background: linear-gradient(165deg, rgba(var(--palette-surface-elevated-rgb), 0.95) 0%, rgba(var(--palette-page-dark-rgb), 0.98) 100%);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
     border-radius: 22px;
     padding: 26px 28px;
@@ -254,7 +254,7 @@
 .scanningOverlay {
     position: absolute;
     inset: 0;
-    background: rgba(4, 3, 0, 0.92);
+    background: rgba(var(--palette-page-dark-rgb), 0.92);
     backdrop-filter: blur(12px);
     z-index: 50;
     display: flex;

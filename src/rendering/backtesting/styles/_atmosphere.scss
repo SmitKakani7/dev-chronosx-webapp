@@ -63,7 +63,7 @@
   right: -10%;
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(217, 119, 6, 0.05) 60%, transparent 80%);
+  background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-600-rgb), 0.05) 60%, transparent 80%);
   filter: blur(100px);
   pointer-events: none;
   z-index: 1;

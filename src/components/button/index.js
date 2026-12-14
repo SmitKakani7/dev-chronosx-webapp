@@ -31,10 +31,9 @@ export default function Button({ text, icon, iconPosition = "right", onClick, bt
                 whileTap={disabled ? undefined : "tap"}
                 initial="rest"
                 variants={disabled ? undefined : {
-                    rest: { scale: 1, boxShadow: "0 2px 2px 0 rgba(255, 255, 255, 0.26) inset, 0 6px 14px 0 rgba(107, 177, 224, 0.80) inset, 0 4px 16px rgba(0, 183, 255, 0.25)" },
+                    rest: { scale: 1 },
                     hover: {
                         scale: 1.04,
-                        boxShadow: "0 2px 2px 0 rgba(255, 255, 255, 0.34) inset, 0 6px 18px 0 rgba(107, 197, 224, 0.95) inset, 0 0 26px rgba(0, 183, 255, 0.55)",
                         transition: { type: "spring", stiffness: 400, damping: 15 }
                     },
                     tap: {

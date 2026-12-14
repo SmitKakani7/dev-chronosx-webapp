@@ -11,7 +11,7 @@
 
 .ctaCard {
     position: relative;
-    background: radial-gradient(ellipse at 50% -20%, rgba(var(--palette-emerald-rgb), 0.25) 0%, rgba(20, 16, 10, 0.95) 70%);
+    background: radial-gradient(ellipse at 50% -20%, rgba(var(--palette-emerald-rgb), 0.25) 0%, rgba(var(--palette-surface-elevated-rgb), 0.95) 70%);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
     border-radius: 24px;
     padding: 42px 40px;
@@ -116,8 +116,8 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: linear-gradient(135deg, #81d9ff 0%, var(--brand-primary) 50%, var(--palette-emerald-500) 100%);
-    color: #040300;
+    background: var(--button-cta-bg);
+    color: var(--button-cta-text);
     border: none;
     padding: 16px 32px;
     border-radius: 12px;
@@ -125,12 +125,13 @@
     font-weight: 800;
     font-family: var(--font-roboto-sans);
     cursor: pointer;
-    box-shadow: 0 6px 25px rgba(var(--palette-emerald-rgb), 0.35);
+    box-shadow: var(--button-primary-shadow);
     transition: all 0.25s ease;
     white-space: nowrap;
 
     &:hover {
-        box-shadow: 0 10px 35px rgba(var(--palette-emerald-rgb), 0.7);
+        background: var(--button-cta-hover-bg);
+        box-shadow: var(--button-primary-hover-shadow);
     }
 
     @include respond-to('sm') {

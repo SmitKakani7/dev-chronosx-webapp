@@ -76,8 +76,8 @@
                 margin-top: 10px;
 
                 .ctaPrimaryBtn {
-                    background: linear-gradient(255deg, #3d95c0 0%, #355eb1 100%);
-                    color: #ffffff;
+                    background: var(--button-cta-bg);
+                    color: var(--button-cta-text);
                     border: 1px solid rgba(255, 255, 255, 0.09);
                     padding: 15px 36px;
                     border-radius: 40px;
@@ -88,7 +88,7 @@
                     display: inline-flex;
                     align-items: center;
                     gap: 12px;
-                    box-shadow: 0 6px 24px rgba(53, 94, 177, 0.35);
+                    box-shadow: var(--button-primary-shadow);
                     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
                     text-transform: uppercase;
                     font-family: var(--font-roboto-sans);
@@ -98,10 +98,10 @@
                     }
 
                     &:hover {
-                        background: linear-gradient(255deg, #48a4d1 0%, #3f6bc4 100%);
+                        background: var(--button-cta-hover-bg);
                         border-color: rgba(255, 255, 255, 0.2);
                         transform: translateY(-2px);
-                        box-shadow: 0 8px 28px rgba(61, 149, 192, 0.45);
+                        box-shadow: var(--button-primary-hover-shadow);
 
                         svg {
                             transform: translateX(4px);
@@ -120,7 +120,7 @@
                     gap: 8px;
                     padding: 14px 28px;
                     border-radius: 9999px;
-                    background: rgba(var(--palette-white-rgb), 0.05);
+                    background: var(--button-secondary-bg);
                     border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
                     color: var(--brand-primary);
                     font-size: 14px;
@@ -133,7 +133,7 @@
                     font-family: var(--font-roboto-sans);
 
                     &:hover {
-                        background: rgba(var(--palette-emerald-rgb), 0.12);
+                        background: var(--button-secondary-hover-bg);
                         border-color: var(--brand-primary);
                         transform: translateY(-2px);
                     }
@@ -177,27 +177,14 @@
             mix-blend-mode: multiply;
         }
 
-        .ctaPrimaryBtn {
-            background: var(--brand-primary);
-            color: var(--button-primary-text);
-            border-color: var(--brand-primary);
-            box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.25);
-
-            &:hover {
-                background: var(--button-primary-hover);
-                border-color: var(--button-primary-hover);
-                box-shadow: 0 8px 24px rgba(var(--palette-emerald-rgb), 0.4);
-            }
-        }
-
         .ctaSecondaryBtn {
-            background: var(--bg-surface-light);
+            background: var(--button-secondary-bg);
             border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.35);
             color: var(--palette-emerald-600);
-            box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.02);
+            box-shadow: var(--button-secondary-shadow);
 
             &:hover {
-                background: var(--palette-emerald-100);
+                background: var(--button-secondary-hover-bg);
                 border-color: var(--palette-emerald-600);
                 color: var(--palette-emerald-600);
             }

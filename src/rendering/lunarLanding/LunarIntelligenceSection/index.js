@@ -80,7 +80,7 @@ export default function LunarIntelligenceSection() {
 
         {/* Transparent Frosted Terminal Directly Over the 3-Wolf Pack */}
         <div className={styles.showcaseFrame}>
-          <div className={styles.tabsBar} role="tablist" aria-label="ChronosX AI Trading Features">
+          <div className={styles.tabsBar} role="tablist" aria-label="Lunar Wolf AI Trading Features">
             {pillars.map((item, idx) => (
               <button
                 key={item.id}

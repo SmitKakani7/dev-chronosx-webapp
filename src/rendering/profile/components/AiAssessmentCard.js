@@ -44,9 +44,9 @@ function parseAnalysisPayload(analysis) {
 
     if (typeof raw !== 'object') return null;
 
-    const chronosx = raw.chronosx_assessment || raw.assessment_data || {};
-    const text = chronosx.assessment_text ||
-        chronosx.assessment ||
+    const assessmentDetails = raw.chronosx_assessment || raw.assessment_data || {};
+    const text = assessmentDetails.assessment_text ||
+        assessmentDetails.assessment ||
         raw.assessment_text ||
         raw.assessment ||
         raw.response ||
@@ -61,18 +61,18 @@ function parseAnalysisPayload(analysis) {
         ? (typeof text === 'string' ? text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean) : Array.isArray(text) ? text : [])
         : (Array.isArray(raw.paragraphs) ? raw.paragraphs : []);
 
-    const executiveSummary = raw.executive_summary || chronosx.executive_summary || raw.summary || null;
+    const executiveSummary = raw.executive_summary || assessmentDetails.executive_summary || raw.summary || null;
 
-    const flaggedNote = chronosx.target_flag_note ||
+    const flaggedNote = assessmentDetails.target_flag_note ||
         raw.flagged_note ||
         raw.target_flag_note ||
-        (chronosx.ai_adjusted_monthly_target ? tr('profile.aiAssessmentCard.adjustedTarget', 'AI-Adjusted Target: {{target}} monthly for sustainable compounding.', { target: chronosx.ai_adjusted_monthly_target }) : null);
+        (assessmentDetails.ai_adjusted_monthly_target ? tr('profile.aiAssessmentCard.adjustedTarget', 'AI-Adjusted Target: {{target}} monthly for sustainable compounding.', { target: assessmentDetails.ai_adjusted_monthly_target }) : null);
 
-    const strategy = raw.suggested_strategy || raw.strategy || chronosx.suggested_strategy || null;
-    const riskFramework = raw.risk_framework || raw.risk_management || chronosx.risk_framework || null;
-    const strengths = Array.isArray(raw.strengths) ? raw.strengths : (Array.isArray(chronosx.strengths) ? chronosx.strengths : []);
-    const blindspots = Array.isArray(raw.blindspots) ? raw.blindspots : (Array.isArray(chronosx.blindspots) ? chronosx.blindspots : []);
-    const roadmap = Array.isArray(raw.roadmap_30_day) ? raw.roadmap_30_day : (Array.isArray(raw.roadmap) ? raw.roadmap : (Array.isArray(chronosx.roadmap) ? chronosx.roadmap : []));
+    const strategy = raw.suggested_strategy || raw.strategy || assessmentDetails.suggested_strategy || null;
+    const riskFramework = raw.risk_framework || raw.risk_management || assessmentDetails.risk_framework || null;
+    const strengths = Array.isArray(raw.strengths) ? raw.strengths : (Array.isArray(assessmentDetails.strengths) ? assessmentDetails.strengths : []);
+    const blindspots = Array.isArray(raw.blindspots) ? raw.blindspots : (Array.isArray(assessmentDetails.blindspots) ? assessmentDetails.blindspots : []);
+    const roadmap = Array.isArray(raw.roadmap_30_day) ? raw.roadmap_30_day : (Array.isArray(raw.roadmap) ? raw.roadmap : (Array.isArray(assessmentDetails.roadmap) ? assessmentDetails.roadmap : []));
 
     // If no text or structured content is found, return null so empty card doesn't show
     if (paragraphs.length === 0 && !executiveSummary && !strategy && !riskFramework && strengths.length === 0 && blindspots.length === 0 && roadmap.length === 0 && !flaggedNote) {
@@ -80,14 +80,14 @@ function parseAnalysisPayload(analysis) {
     }
 
     return {
-        title: raw.title || chronosx.title || tr('profile.aiAssessmentCard.title', "Lunar Wolf's Assessment"),
-        personaTitle: raw.persona_title || chronosx.persona_title || null,
+        title: raw.title || assessmentDetails.title || tr('profile.aiAssessmentCard.title', "Lunar Wolf's Assessment"),
+        personaTitle: raw.persona_title || assessmentDetails.persona_title || null,
         executiveSummary,
         paragraphs,
         flaggedNote,
         strategy,
         riskFramework,
-        strategySetup: raw.strategy_setup || chronosx.strategy_setup || null,
+        strategySetup: raw.strategy_setup || assessmentDetails.strategy_setup || null,
         strengths,
         blindspots,
         roadmap

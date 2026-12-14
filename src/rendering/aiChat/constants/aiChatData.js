@@ -220,37 +220,37 @@ export const COMPARISON_DATA = [
     {
         feature: "Live Price Stream",
         generic: { status: 'cross', text: "No (Outdated static knowledge cutoffs)" },
-        chronosx: { status: 'check', text: "Direct Integration (Real-time live tick stream)" },
+        lunarWolf: { status: 'check', text: "Direct Integration (Real-time live tick stream)" },
         highlight: true
     },
     {
         feature: "Exact Pip & Lot Calculations",
         generic: { status: 'warn', text: "Unreliable (Frequent math hallucinations)" },
-        chronosx: { status: 'check', text: "100% Precision Math (Strict broker contract sizing)" },
+        lunarWolf: { status: 'check', text: "100% Precision Math (Strict broker contract sizing)" },
         highlight: true
     },
     {
         feature: "Custom FX Indicators",
         generic: { status: 'cross', text: "No (Guesses from outdated web text)" },
-        chronosx: { status: 'check', text: "EMAs, SuperTrend & Pivots (Computed live on chart)" },
+        lunarWolf: { status: 'check', text: "EMAs, SuperTrend & Pivots (Computed live on chart)" },
         highlight: true
     },
     {
         feature: "Zero Delay Execution Setup",
         generic: { status: 'cross', text: "No (No real-time market depth)" },
-        chronosx: { status: 'check', text: "Real-Time Data & Precise Entry/SL/TP Structures" },
+        lunarWolf: { status: 'check', text: "Real-Time Data & Precise Entry/SL/TP Structures" },
         highlight: true
     },
     {
         feature: "Institutional Risk:Reward Enforcement",
         generic: { status: 'warn', text: "Basic text advice without sizing rules" },
-        chronosx: { status: 'check', text: "Strict Capital Preservation & Dynamic RRR Rules" },
+        lunarWolf: { status: 'check', text: "Strict Capital Preservation & Dynamic RRR Rules" },
         highlight: false
     },
     {
         feature: "Multi-Timeframe Confluence",
         generic: { status: 'cross', text: "Limited to single-view context" },
-        chronosx: { status: 'check', text: "Simultaneous M1, M15, H1, H4 & Daily Analysis" },
+        lunarWolf: { status: 'check', text: "Simultaneous M1, M15, H1, H4 & Daily Analysis" },
         highlight: false
     }
 ];

@@ -109,13 +109,13 @@
     }
 
     .heroSecondaryBtn {
-        background: var(--bg-surface-light);
+        background: var(--button-secondary-bg);
         border: 1px solid rgba(var(--palette-slate-900-rgb), 0.15);
         color: var(--text-on-light);
-        box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
+        box-shadow: var(--button-secondary-shadow);
 
         &:hover {
-            background: var(--palette-slate-50);
+            background: var(--button-secondary-hover-bg);
             border-color: var(--brand-primary);
             color: var(--palette-emerald-700);
         }
@@ -137,7 +137,7 @@
             }
 
             .cockpitTabBtn {
-                background: var(--bg-surface-light);
+                background: var(--button-secondary-bg);
                 border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
                 color: var(--palette-slate-600);
 
@@ -147,8 +147,8 @@
                 }
 
                 &.cockpitTabBtnActive {
-                    background: var(--brand-primary);
-                    color: var(--button-primary-text);
+                    background: var(--color-active-bg);
+                    color: var(--brand-primary);
                     border-color: var(--brand-primary);
                     font-weight: 700;
                     box-shadow: none;
@@ -383,19 +383,19 @@
                 }
 
                 .presetBtn {
-                    background: var(--bg-surface-light);
+                    background: var(--button-secondary-bg);
                     border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
                     color: var(--palette-slate-600);
 
                     &:hover {
                         color: var(--palette-emerald-700);
                         border-color: var(--brand-primary);
-                        background: var(--palette-slate-50);
+                        background: var(--color-hover-bg);
                     }
 
                     &.presetBtnActive {
-                        background: var(--brand-primary);
-                        color: var(--button-primary-text);
+                        background: var(--color-active-bg);
+                        color: var(--brand-primary);
                         font-weight: 700;
                         border-color: var(--brand-primary);
                         box-shadow: none;

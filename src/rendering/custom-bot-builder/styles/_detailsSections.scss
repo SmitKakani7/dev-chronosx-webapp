@@ -74,7 +74,7 @@
 
 .whyCard {
   position: relative;
-  background-color: rgba(12, 17, 14, 0.85);
+  background-color: rgba(var(--palette-surface-rgb), 0.85);
   background-image:
     radial-gradient(circle at 50% 0%, rgba(var(--palette-emerald-rgb), 0.12) 0%, transparent 68%),
     linear-gradient(to right, rgba(var(--palette-emerald-rgb), 0.04) 1px, transparent 1px),
@@ -88,13 +88,13 @@
   transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 40px rgba(var(--palette-black-rgb), 0.5), inset 0 1px 1px 0 rgba(var(--palette-white-rgb), 0.08);
+  box-shadow: var(--shadow-card), inset 0 1px 1px 0 rgba(var(--palette-white-rgb), 0.08);
   overflow: hidden;
 
   &:hover {
     border-color: rgba(var(--palette-emerald-rgb), 0.5);
     transform: translateY(-5px);
-    box-shadow: 0 24px 50px -10px rgba(var(--palette-black-rgb), 0.7), 0 0 35px -5px rgba(var(--palette-emerald-rgb), 0.22), inset 0 1px 1px 0 rgba(var(--palette-white-rgb), 0.16);
+    box-shadow: var(--shadow-card-accent), inset 0 1px 1px 0 rgba(var(--palette-white-rgb), 0.16);
     background-image:
       radial-gradient(circle at 50% 0%, rgba(var(--palette-emerald-rgb), 0.2) 0%, transparent 72%),
       linear-gradient(to right, rgba(var(--palette-emerald-rgb), 0.06) 1px, transparent 1px),
@@ -382,8 +382,8 @@
     justify-content: center;
     gap: 6px;
     padding: 8px 16px;
-    background: var(--brand-primary);
-    color: #040709;
+    background: var(--button-cta-bg);
+    color: var(--button-cta-text);
     border: none;
     border-radius: 10px;
     font-size: 0.82rem;
@@ -393,20 +393,11 @@
     transition: all 0.25s ease;
 
     &:hover {
-      background: #00D3F2;
+      background: var(--button-cta-hover-bg);
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(var(--palette-emerald-rgb), 0.4);
+      box-shadow: var(--button-primary-hover-shadow);
     }
 
-    :global(html.light) & {
-      background: var(--palette-emerald-500);
-      color: var(--text-on-dark);
-
-      &:hover {
-        background: var(--palette-emerald-600);
-        box-shadow: 0 6px 18px rgba(var(--palette-emerald-500-rgb), 0.35);
-      }
-    }
   }
 
   .headerActionBtnCustom {
@@ -416,7 +407,7 @@
     justify-content: center;
     gap: 6px;
     padding: 8px 16px;
-    background: rgba(var(--palette-white-rgb), 0.08);
+    background: var(--button-secondary-bg);
     border: 1px solid rgba(var(--palette-white-rgb), 0.22);
     color: var(--text-on-dark);
     border-radius: 10px;
@@ -427,21 +418,21 @@
     transition: all 0.25s ease;
 
     &:hover {
-      background: rgba(var(--palette-white-rgb), 0.16);
+      background: var(--button-secondary-hover-bg);
       border-color: rgba(var(--palette-white-rgb), 0.45);
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(var(--palette-black-rgb), 0.4);
+      box-shadow: var(--button-secondary-shadow);
     }
 
     :global(html.light) & {
-      background: var(--bg-surface-light);
+      background: var(--button-secondary-bg);
       border: 1.5px solid var(--palette-slate-900);
       color: var(--text-on-light);
 
       &:hover {
-        background: var(--palette-slate-900);
-        color: var(--text-on-dark);
-        box-shadow: 0 6px 18px rgba(var(--palette-slate-900-rgb), 0.15);
+        background: var(--button-secondary-hover-bg);
+        color: var(--text-on-light);
+        box-shadow: var(--button-secondary-shadow);
       }
     }
   }

@@ -1,4 +1,5 @@
 'use client';
+import { getStoredValue, removeStoredValue } from '@/lib/lunarWolfStorage';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -72,18 +73,18 @@ const Signup = () => {
         if (paramRef) {
             const item = { code: paramRef.trim(), expiry: now + THIRTY_DAYS_MS };
             try {
-                localStorage.setItem('chronosx_referral_code', JSON.stringify(item));
+                localStorage.setItem('lunarwolf_referral_code', JSON.stringify(item));
             } catch (e) { /* ignore */ }
             setForm(f => ({ ...f, referral_code: paramRef.trim() }));
         } else {
             try {
-                const storedRaw = localStorage.getItem('chronosx_referral_code');
+                const storedRaw = getStoredValue(localStorage, 'lunarwolf_referral_code');
                 if (storedRaw) {
                     const parsed = JSON.parse(storedRaw);
                     if (parsed && parsed.code && parsed.expiry > now) {
                         setForm(f => f.referral_code ? f : ({ ...f, referral_code: parsed.code }));
                     } else {
-                        localStorage.removeItem('chronosx_referral_code');
+                        removeStoredValue(localStorage, 'lunarwolf_referral_code');
                     }
                 }
             } catch (e) { /* ignore */ }

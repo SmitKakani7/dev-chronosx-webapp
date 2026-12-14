@@ -1,5 +1,6 @@
 'use client';
 
+import { getStoredValue } from '@/lib/lunarWolfStorage';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from './botLibrary.module.scss';
@@ -139,9 +140,9 @@ export default function BotLibraryView() {
         };
 
         try {
-            const current = JSON.parse(localStorage.getItem('chronosx_user_bots') || '[]');
+            const current = JSON.parse(getStoredValue(localStorage, 'lunarwolf_user_bots') || '[]');
             current.unshift(cloned);
-            localStorage.setItem('chronosx_user_bots', JSON.stringify(current));
+            localStorage.setItem('lunarwolf_user_bots', JSON.stringify(current));
             toast.success(t('botLibrary.index.cloned', '"{{name}}" cloned to My Bots!', { name: t(template.nameCopy.key, template.nameCopy.fallback) }));
             if (typeof window !== 'undefined') {
                 window.dispatchEvent(new CustomEvent('page:loading:start'));

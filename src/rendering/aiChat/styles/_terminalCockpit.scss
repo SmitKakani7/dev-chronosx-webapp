@@ -21,7 +21,7 @@
     max-width: 1080px;
     margin: 0 auto;
     border-radius: 20px;
-    background: rgba(10, 9, 6, 0.95);
+    background: rgba(var(--palette-surface-rgb), 0.95);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     box-shadow: 0 20px 60px rgba(var(--palette-black-rgb), 0.8), 0 0 35px rgba(var(--palette-emerald-rgb), 0.1);
     backdrop-filter: blur(20px);
@@ -35,7 +35,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 14px 20px;
-    background: rgba(18, 15, 10, 0.98);
+    background: rgba(var(--palette-surface-elevated-rgb), 0.98);
     border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
     gap: 12px;
 
@@ -110,7 +110,7 @@
 .termTabBtn {
     padding: 5px 12px;
     border-radius: 6px;
-    background: rgba(var(--palette-white-rgb), 0.04);
+    background: var(--button-secondary-bg);
     border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     color: #9CA3AF;
     font-size: 12px;
@@ -119,13 +119,13 @@
     transition: all 0.2s ease;
 
     &:hover {
-        background: rgba(var(--palette-emerald-rgb), 0.1);
+        background: var(--color-hover-bg);
         color: var(--brand-primary);
     }
 }
 
 .termTabActive {
-    background: rgba(var(--palette-emerald-rgb), 0.18);
+    background: var(--color-active-bg);
     border-color: rgba(var(--palette-emerald-rgb), 0.5);
     color: var(--brand-primary);
 }
@@ -181,7 +181,7 @@
 }
 
 .traderBubble {
-    background: linear-gradient(135deg, rgba(30, 26, 18, 0.95), rgba(45, 38, 26, 0.95));
+    background: linear-gradient(135deg, rgba(var(--palette-navy-deep-rgb), 0.95), rgba(var(--palette-navy-deep-rgb), 0.95));
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 16px 16px 4px 16px;
     padding: 14px 18px;
@@ -228,7 +228,7 @@
 }
 
 .aiResponseCard {
-    background: rgba(18, 15, 10, 0.9);
+    background: rgba(var(--palette-surface-elevated-rgb), 0.9);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 4px 18px 18px 18px;
     padding: 24px;
@@ -289,7 +289,7 @@
     gap: 6px;
     padding: 5px 10px;
     border-radius: 6px;
-    background: rgba(var(--palette-white-rgb), 0.04);
+    background: var(--button-secondary-bg);
     border: 1px solid rgba(var(--palette-white-rgb), 0.12);
     color: #D1D5DB;
     font-size: 12px;
@@ -298,7 +298,7 @@
     transition: all 0.2s ease;
 
     &:hover {
-        background: rgba(var(--palette-emerald-rgb), 0.15);
+        background: var(--color-hover-bg);
         border-color: rgba(var(--palette-emerald-rgb), 0.4);
         color: var(--brand-primary);
     }

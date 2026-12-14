@@ -993,7 +993,7 @@
     "expiringToday": "Срок действия истекает сегодня",
     "cycle": "цикл",
     "installApp": "Установить приложение",
-    "installChronosXApp": "Установить приложение Lunar Wolf",
+    "installLunarWolfApp": "Установить приложение Lunar Wolf",
     "daysActive": "дн. активности"
   },
   "profile": {
@@ -1911,7 +1911,7 @@
     "howItWorksTitle2": "ШАГИ",
     "howItWorksSubtitle": "Как анализатор прошлых сделок Lunar Wolf AI проверяет и улучшает ваше исполнение.",
     "startAnalyzingNow": "НАЧАТЬ АНАЛИЗ",
-    "exploreChronosX": "ОБЗОР LUNAR WOLF",
+    "exploreLunarWolf": "ОБЗОР LUNAR WOLF",
     "valueDriversBadge": "✦ ПРЕИМУЩЕСТВА",
     "whatYoullGet": "ЧТО ВЫ ПОЛУЧИТЕ",
     "whatYoullGetDesc": "Хватит гадать о причинах убытков. Узнайте, что именно Lunar Wolf анализирует на вашем графике:",

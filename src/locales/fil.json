@@ -993,7 +993,7 @@
     "expiringToday": "Mag-e-expire Ngayon",
     "cycle": "cycle",
     "installApp": "I-install ang App",
-    "installChronosXApp": "I-install ang Lunar Wolf App",
+    "installLunarWolfApp": "I-install ang Lunar Wolf App",
     "daysActive": "Mga Araw na Aktibo"
   },
   "profile": {
@@ -1911,7 +1911,7 @@
     "howItWorksTitle2": "MGA HAKBANG",
     "howItWorksSubtitle": "Paano sinusuri at ina-upgrade ng Lunar Wolf AI Past Trade Analyzer ang iyong execution.",
     "startAnalyzingNow": "SIMULAN ANG PAGSUSURI NGAYON",
-    "exploreChronosX": "TUKLASIN ANG LUNAR WOLF",
+    "exploreLunarWolf": "TUKLASIN ANG LUNAR WOLF",
     "valueDriversBadge": "✦ MGA PANGUNAHING HALAGA",
     "whatYoullGet": "ANG IYONG MAKUHA",
     "whatYoullGetDesc": "Huwag nang manghula kung bakit ka natalo. Tuklasin kung ano mismo ang sinusuri ng Lunar Wolf sa iyong tsart:",

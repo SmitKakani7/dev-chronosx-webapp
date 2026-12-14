@@ -470,8 +470,8 @@ export default function Header() {
                 <div className={`${styles.headerAlignment} ${scrolled ? styles.alignmentScrolled : ''}`}>
                     {/* Brand Logo */}
                     <div className={styles.logo}>
-                        <Link href="/" aria-label={t('header.chronosxHome', 'Lunar Wolf Home')}>
-                            <img src={activeLogo} alt={t('header.chronosxLogo', 'Lunar Wolf Logo')} />
+                        <Link href="/" aria-label={t('header.lunarWolfHome', 'Lunar Wolf Home')}>
+                            <img src={activeLogo} alt={t('header.lunarWolfLogo', 'Lunar Wolf Logo')} />
                         </Link>
                     </div>
 

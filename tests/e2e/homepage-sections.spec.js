@@ -1,7 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 
-test.describe('ChronosX Homepage Top-to-Bottom Suite', () => {
+test.describe('Lunar Wolf Homepage Top-to-Bottom Suite', () => {
   test('Complete vertical scroll and section verification', async ({ page }) => {
     await page.goto('/');
 

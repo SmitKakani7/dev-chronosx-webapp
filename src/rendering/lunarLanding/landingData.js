@@ -154,7 +154,7 @@ export const LUNAR_INTELLIGENCE_CONTENT = {
   title1: 'Lunar',
   title2: 'Intelligence',
   description:
-    'Launch your own white-label AI trading platform powered by ChronosX — featuring AI Chat, AI Chart Scanner, and Strategy-Based Signals.',
+    'Launch your own white-label AI trading platform powered by Lunar Wolf, featuring AI Chat, AI Chart Scanner, and Strategy-Based Signals.',
   cta: { label: 'Get White-Label', href: '/white-label' },
   pillars: [
     {

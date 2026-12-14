@@ -1,5 +1,6 @@
 'use client';
 
+import { getStoredValue } from '@/lib/lunarWolfStorage';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 import { useLanguage } from '@/context/LanguageContext';
@@ -507,7 +508,7 @@ export default function useStrategyCopilot() {
             let localSessions = [];
             try {
                 if (typeof window !== 'undefined') {
-                    const raw = localStorage.getItem('chronosx_ai_bot_studio_history');
+                    const raw = getStoredValue(localStorage, 'lunarwolf_ai_bot_studio_history');
                     if (raw) localSessions = JSON.parse(raw);
                 }
             } catch (_) {}

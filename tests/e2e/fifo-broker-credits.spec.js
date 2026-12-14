@@ -14,7 +14,7 @@ function seedAuthSession(page) {
         localStorage.setItem('access_token', 'test-jwt-token');
         localStorage.setItem(
             'user',
-            JSON.stringify({ id: 'user-1', email: 'chronosx@example.com' })
+            JSON.stringify({ id: 'user-1', email: 'lunarwolf@example.com' })
         );
     });
 }

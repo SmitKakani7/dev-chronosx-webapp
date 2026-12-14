@@ -54,13 +54,13 @@
     }
 
     .heroSecondaryBtn {
-        background: var(--bg-surface-light);
+        background: var(--button-secondary-bg);
         border: 1px solid rgba(var(--palette-slate-900-rgb), 0.15);
         color: var(--text-on-light);
-        box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
+        box-shadow: var(--button-secondary-shadow);
 
         &:hover {
-            background: var(--palette-slate-50);
+            background: var(--button-secondary-hover-bg);
             border-color: var(--brand-primary);
             color: var(--palette-emerald-700);
         }
@@ -168,7 +168,7 @@
             }
 
             .tabBtn {
-                background: var(--bg-surface-light);
+                background: var(--button-secondary-bg);
                 border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
                 color: var(--palette-slate-600);
 
@@ -178,8 +178,8 @@
                 }
 
                 &.tabBtnActive {
-                    background: var(--brand-primary);
-                    color: var(--button-primary-text);
+                    background: var(--color-active-bg);
+                    color: var(--brand-primary);
                     border-color: var(--brand-primary);
                     font-weight: 700;
                     box-shadow: none;
@@ -288,13 +288,13 @@
         }
 
         .uploadDropBtn {
-            background: var(--bg-surface-light);
+            background: var(--button-secondary-bg);
             border: 1.5px dashed rgba(var(--palette-emerald-rgb), 0.45);
             color: var(--palette-emerald-700);
             box-shadow: 0 2px 6px rgba(var(--palette-slate-900-rgb), 0.03);
 
             &:hover {
-                background: var(--palette-emerald-100);
+                background: var(--color-hover-bg);
                 border-color: var(--brand-primary);
             }
         }
@@ -327,13 +327,13 @@
             }
 
             .copyBtn {
-                background: var(--palette-slate-100);
+                background: var(--button-secondary-bg);
                 border: 1px solid var(--palette-slate-200);
                 color: var(--palette-slate-600);
 
                 &:hover {
-                    background: var(--brand-primary);
-                    color: var(--button-primary-text);
+                    background: var(--color-hover-bg);
+                    color: var(--brand-primary);
                     border-color: var(--brand-primary);
                 }
             }
@@ -444,8 +444,6 @@
 
         .deskActionRow {
             .openLiveDeskBtn {
-                background: var(--brand-primary);
-                color: var(--button-primary-text);
                 font-weight: 700;
             }
         }

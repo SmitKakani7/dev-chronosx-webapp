@@ -1,14 +1,15 @@
 'use client';
 
+import { getStoredValue, removeStoredValue } from '@/lib/lunarWolfStorage';
 import { useState, useCallback, useEffect } from 'react';
 import { MOCK_LIVE_DATA, MOCK_STRATEGY_SIGNAL, MOCK_SCANNER_DATA } from '@/rendering/aiStrategy/strategyUtils';
 
 const STRAT_KEYS = {
-    SYMBOL: 'chronosx_aistrat_symbol',
-    STRAT_ID: 'chronosx_aistrat_id',
-    TIMEFRAME: 'chronosx_aistrat_tf',
-    STRAT_SYMBOL: 'chronosx_aistrat_strat_symbol',
-    ANALYSIS: 'chronosx_aistrat_analysis'
+    SYMBOL: 'lunarwolf_aistrat_symbol',
+    STRAT_ID: 'lunarwolf_aistrat_id',
+    TIMEFRAME: 'lunarwolf_aistrat_tf',
+    STRAT_SYMBOL: 'lunarwolf_aistrat_strat_symbol',
+    ANALYSIS: 'lunarwolf_aistrat_analysis'
 };
 
 export function useCreateAiStrategyStore() {
@@ -28,19 +29,19 @@ export function useCreateAiStrategyStore() {
     useEffect(() => {
         if (typeof window === 'undefined') return;
         try {
-            const sym = localStorage.getItem(STRAT_KEYS.SYMBOL);
+            const sym = getStoredValue(localStorage, STRAT_KEYS.SYMBOL);
             if (sym) setSelectedSymbolState(sym);
 
-            const stratId = localStorage.getItem(STRAT_KEYS.STRAT_ID);
+            const stratId = getStoredValue(localStorage, STRAT_KEYS.STRAT_ID);
             if (stratId) setSelectedStrategyIdState(stratId);
 
-            const tf = localStorage.getItem(STRAT_KEYS.TIMEFRAME);
+            const tf = getStoredValue(localStorage, STRAT_KEYS.TIMEFRAME);
             if (tf) setGlobalTimeframeState(tf);
 
-            const stratSym = localStorage.getItem(STRAT_KEYS.STRAT_SYMBOL);
+            const stratSym = getStoredValue(localStorage, STRAT_KEYS.STRAT_SYMBOL);
             if (stratSym) setSelectedStrategySymbolState(stratSym);
 
-            const savedAnalysis = localStorage.getItem(STRAT_KEYS.ANALYSIS);
+            const savedAnalysis = getStoredValue(localStorage, STRAT_KEYS.ANALYSIS);
             if (savedAnalysis) {
                 const parsed = JSON.parse(savedAnalysis);
                 if (parsed) setStrategyAnalysisState(parsed);
@@ -93,7 +94,7 @@ export function useCreateAiStrategyStore() {
                 if (analysis) {
                     localStorage.setItem(STRAT_KEYS.ANALYSIS, JSON.stringify(analysis));
                 } else {
-                    localStorage.removeItem(STRAT_KEYS.ANALYSIS);
+                    removeStoredValue(localStorage, STRAT_KEYS.ANALYSIS);
                 }
             } catch (e) {}
         }

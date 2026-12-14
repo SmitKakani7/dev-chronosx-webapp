@@ -1,13 +1,14 @@
 'use client';
 
+import { getStoredValue, removeStoredValue } from '@/lib/lunarWolfStorage';
 import { useState, useEffect, useCallback } from 'react';
 
 const SNAP_KEYS = {
-    ANALYSES: 'chronosx_tradesnap_analyses',
-    SELECTED: 'chronosx_tradesnap_selected',
-    SHOW: 'chronosx_tradesnap_show_analysis',
-    CAPTURED: 'chronosx_tradesnap_captured_image',
-    ACTIVE_JOB: 'chronosx_tradesnap_active_job'
+    ANALYSES: 'lunarwolf_tradesnap_analyses',
+    SELECTED: 'lunarwolf_tradesnap_selected',
+    SHOW: 'lunarwolf_tradesnap_show_analysis',
+    CAPTURED: 'lunarwolf_tradesnap_captured_image',
+    ACTIVE_JOB: 'lunarwolf_tradesnap_active_job'
 };
 
 export function useCreateTradeSnapStore() {
@@ -29,7 +30,7 @@ export function useCreateTradeSnapStore() {
     useEffect(() => {
         if (typeof window === 'undefined') return;
         try {
-            const savedAnalyses = localStorage.getItem(SNAP_KEYS.ANALYSES);
+            const savedAnalyses = getStoredValue(localStorage, SNAP_KEYS.ANALYSES);
             if (savedAnalyses) {
                 const parsed = JSON.parse(savedAnalyses);
                 if (Array.isArray(parsed) && parsed.length > 0) {
@@ -37,7 +38,7 @@ export function useCreateTradeSnapStore() {
                 }
             }
 
-            const savedSelected = localStorage.getItem(SNAP_KEYS.SELECTED);
+            const savedSelected = getStoredValue(localStorage, SNAP_KEYS.SELECTED);
             if (savedSelected) {
                 const parsedSelected = JSON.parse(savedSelected);
                 if (parsedSelected) {
@@ -47,21 +48,21 @@ export function useCreateTradeSnapStore() {
             }
 
             // Restore captured screenshot so it never disappears on stop-sharing or navigation
-            const savedCaptured = sessionStorage.getItem(SNAP_KEYS.CAPTURED) || localStorage.getItem(SNAP_KEYS.CAPTURED);
+            const savedCaptured = getStoredValue(sessionStorage, SNAP_KEYS.CAPTURED) || getStoredValue(localStorage, SNAP_KEYS.CAPTURED);
             if (savedCaptured) {
                 setCapturedImageState(savedCaptured);
                 setShowSnapshotState(true);
             }
 
             // Restore in-flight active job if user refreshed/navigated within 75s
-            const savedJobStr = sessionStorage.getItem(SNAP_KEYS.ACTIVE_JOB);
+            const savedJobStr = getStoredValue(sessionStorage, SNAP_KEYS.ACTIVE_JOB);
             if (savedJobStr) {
                 const job = JSON.parse(savedJobStr);
                 if (job && job.startedAt && Date.now() - job.startedAt < 75000) {
                     setIsAnalyzing(true);
                     setActiveJob(job);
                 } else {
-                    sessionStorage.removeItem(SNAP_KEYS.ACTIVE_JOB);
+                    removeStoredValue(sessionStorage, SNAP_KEYS.ACTIVE_JOB);
                 }
             }
         } catch (err) {
@@ -76,8 +77,8 @@ export function useCreateTradeSnapStore() {
                 if (img) {
                     sessionStorage.setItem(SNAP_KEYS.CAPTURED, img);
                 } else {
-                    sessionStorage.removeItem(SNAP_KEYS.CAPTURED);
-                    localStorage.removeItem(SNAP_KEYS.CAPTURED);
+                    removeStoredValue(sessionStorage, SNAP_KEYS.CAPTURED);
+                    removeStoredValue(localStorage, SNAP_KEYS.CAPTURED);
                 }
             } catch (_) {
                 // If quota exceeded in sessionStorage, keep in React state
@@ -94,8 +95,8 @@ export function useCreateTradeSnapStore() {
         setShowSnapshotState(false);
         if (typeof window !== 'undefined') {
             try {
-                sessionStorage.removeItem(SNAP_KEYS.CAPTURED);
-                localStorage.removeItem(SNAP_KEYS.CAPTURED);
+                removeStoredValue(sessionStorage, SNAP_KEYS.CAPTURED);
+                removeStoredValue(localStorage, SNAP_KEYS.CAPTURED);
             } catch (_) {}
         }
     }, []);
@@ -121,7 +122,7 @@ export function useCreateTradeSnapStore() {
                 if (item) {
                     localStorage.setItem(SNAP_KEYS.SELECTED, JSON.stringify(item));
                 } else {
-                    localStorage.removeItem(SNAP_KEYS.SELECTED);
+                    removeStoredValue(localStorage, SNAP_KEYS.SELECTED);
                 }
             } catch (e) {
                 // Ignore
@@ -150,12 +151,12 @@ export function useCreateTradeSnapStore() {
         setActiveJob(null);
         if (typeof window !== 'undefined') {
             try {
-                localStorage.removeItem(SNAP_KEYS.ANALYSES);
-                localStorage.removeItem(SNAP_KEYS.SELECTED);
-                localStorage.removeItem(SNAP_KEYS.SHOW);
-                localStorage.removeItem(SNAP_KEYS.CAPTURED);
-                sessionStorage.removeItem(SNAP_KEYS.CAPTURED);
-                sessionStorage.removeItem(SNAP_KEYS.ACTIVE_JOB);
+                removeStoredValue(localStorage, SNAP_KEYS.ANALYSES);
+                removeStoredValue(localStorage, SNAP_KEYS.SELECTED);
+                removeStoredValue(localStorage, SNAP_KEYS.SHOW);
+                removeStoredValue(localStorage, SNAP_KEYS.CAPTURED);
+                removeStoredValue(sessionStorage, SNAP_KEYS.CAPTURED);
+                removeStoredValue(sessionStorage, SNAP_KEYS.ACTIVE_JOB);
             } catch (_) {}
         }
     }, []);

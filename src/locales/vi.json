@@ -993,7 +993,7 @@
     "expiringToday": "Hết hạn hôm nay",
     "cycle": "chu kỳ",
     "installApp": "Cài đặt ứng dụng",
-    "installChronosXApp": "Cài đặt ứng dụng Lunar Wolf",
+    "installLunarWolfApp": "Cài đặt ứng dụng Lunar Wolf",
     "daysActive": "Ngày hoạt động"
   },
   "profile": {
@@ -1911,7 +1911,7 @@
     "howItWorksTitle2": "BƯỚC",
     "howItWorksSubtitle": "Cách Trình phân tích giao dịch trong quá khứ của Lunar Wolf AI đánh giá và nâng cấp khả năng khớp lệnh của bạn.",
     "startAnalyzingNow": "BẮT ĐẦU PHÂN TÍCH",
-    "exploreChronosX": "KHÁM PHÁ LUNAR WOLF",
+    "exploreLunarWolf": "KHÁM PHÁ LUNAR WOLF",
     "valueDriversBadge": "✦ GIÁ TRỊ CỐT LÕI",
     "whatYoullGet": "BẠN SẼ NHẬN ĐƯỢC GÌ",
     "whatYoullGetDesc": "Đừng đoán lý do thua lỗ. Khám phá chính xác những gì Lunar Wolf phân tích trên biểu đồ của bạn:",

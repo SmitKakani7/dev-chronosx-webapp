@@ -993,7 +993,7 @@
     "expiringToday": "Kedaluwarsa Hari Ini",
     "cycle": "siklus",
     "installApp": "Instal Aplikasi",
-    "installChronosXApp": "Instal Aplikasi Lunar Wolf",
+    "installLunarWolfApp": "Instal Aplikasi Lunar Wolf",
     "daysActive": "Hari Aktif"
   },
   "profile": {
@@ -1911,7 +1911,7 @@
     "howItWorksTitle2": "LANGKAH",
     "howItWorksSubtitle": "Bagaimana Lunar Wolf AI Past Trade Analyzer meninjau dan meningkatkan eksekusi Anda.",
     "startAnalyzingNow": "MULAI MENGANALISIS SEKARANG",
-    "exploreChronosX": "JELAJAHI LUNAR WOLF",
+    "exploreLunarWolf": "JELAJAHI LUNAR WOLF",
     "valueDriversBadge": "✦ NILAI UTAMA",
     "whatYoullGet": "APA YANG AKAN ANDA DAPATKAN",
     "whatYoullGetDesc": "Berhentilah menebak mengapa Anda rugi. Temukan dengan tepat apa yang dianalisis Lunar Wolf pada grafik Anda:",

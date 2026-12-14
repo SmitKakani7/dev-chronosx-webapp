@@ -15,7 +15,8 @@
 }
 
 .heroBentoCard {
-    background: linear-gradient(160deg, rgba(18, 14, 10, 0.85) 0%, rgba(8, 7, 5, 0.95) 100%);
+    background: linear-gradient(160deg, rgba(var(--palette-surface-elevated-rgb), 0.85) 0%, rgba(var(--palette-page-dark-rgb), 0.95) 100%);
+    box-shadow: var(--shadow-card);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
     border-radius: 16px;
     padding: 20px 18px;
@@ -27,7 +28,7 @@
 
     &:hover {
         border-color: rgba(var(--palette-emerald-rgb), 0.55);
-        background: linear-gradient(160deg, rgba(26, 21, 14, 0.96) 0%, rgba(14, 12, 9, 0.98) 100%);
+        background: linear-gradient(160deg, rgba(var(--palette-navy-deep-rgb), 0.96) 0%, rgba(var(--palette-surface-rgb), 0.98) 100%);
         transform: translateY(-2px);
     }
 }
@@ -139,7 +140,8 @@
 
 .stepCard {
     flex: 1;
-    background: linear-gradient(160deg, rgba(18, 14, 10, 0.9) 0%, rgba(8, 7, 5, 0.98) 100%);
+    background: linear-gradient(160deg, rgba(var(--palette-surface-elevated-rgb), 0.9) 0%, rgba(var(--palette-page-dark-rgb), 0.98) 100%);
+    box-shadow: var(--shadow-card);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
     border-radius: 18px;
     padding: 28px 24px;
@@ -150,9 +152,9 @@
 
     &:hover {
         border-color: rgba(var(--palette-emerald-rgb), 0.55);
-        background: linear-gradient(160deg, rgba(26, 21, 14, 0.96) 0%, rgba(14, 12, 9, 0.98) 100%);
+        background: linear-gradient(160deg, rgba(var(--palette-navy-deep-rgb), 0.96) 0%, rgba(var(--palette-surface-rgb), 0.98) 100%);
         transform: translateY(-3px);
-        box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.65), 0 0 20px rgba(var(--palette-emerald-rgb), 0.1);
+        box-shadow: var(--shadow-card-accent);
     }
 }
 

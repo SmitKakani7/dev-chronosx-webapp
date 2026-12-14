@@ -1,5 +1,6 @@
 'use client';
 
+import { getStoredValue } from '@/lib/lunarWolfStorage';
 import React, { useState, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from '@/components/toast';
@@ -368,9 +369,9 @@ export default function CustomBotBuilderView() {
             };
 
             try {
-                const current = JSON.parse(localStorage.getItem('chronosx_user_bots') || '[]');
+                const current = JSON.parse(getStoredValue(localStorage, 'lunarwolf_user_bots') || '[]');
                 current.unshift(newBot);
-                localStorage.setItem('chronosx_user_bots', JSON.stringify(current));
+                localStorage.setItem('lunarwolf_user_bots', JSON.stringify(current));
             } catch (storageErr) {
                 console.warn('LocalStorage save notice:', storageErr);
             }

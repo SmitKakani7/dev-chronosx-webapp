@@ -38,7 +38,7 @@
     gap: 12px;
     padding: 6px 8px 6px 16px;
     border-radius: 999px;
-    background: rgba(18, 15, 10, 0.9);
+    background: rgba(var(--palette-surface-elevated-rgb), 0.9);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
     box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.6), inset 0 0 12px rgba(var(--palette-emerald-rgb), 0.1);
     backdrop-filter: blur(14px);
@@ -189,8 +189,8 @@
     gap: 10px;
     padding: 15px 32px;
     border-radius: 9999px;
-    background: var(--brand-primary);
-    color: var(--button-primary-text);
+    background: var(--button-cta-bg);
+    color: var(--button-cta-text);
     font-family: var(--font-roboto-sans);
     font-size: 14px;
     font-weight: 800;
@@ -198,7 +198,7 @@
     text-transform: uppercase;
     border: 1px solid var(--brand-primary);
     cursor: pointer;
-    box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.35);
+    box-shadow: var(--button-primary-shadow);
     transition: all 0.25s ease;
 
     span {
@@ -208,10 +208,10 @@
     }
 
     &:hover {
-        background: var(--button-primary-hover);
-        border-color: var(--button-primary-hover);
+        background: var(--button-cta-hover-bg);
+        border-color: var(--color-border-medium);
         transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(var(--palette-emerald-rgb), 0.5);
+        box-shadow: var(--button-primary-hover-shadow);
     }
 
     @include respond-to('sm') {
@@ -228,7 +228,7 @@
     gap: 8px;
     padding: 14px 28px;
     border-radius: 999px;
-    background: rgba(var(--palette-white-rgb), 0.03);
+    background: var(--button-secondary-bg);
     color: #E5E7EB;
     font-family: var(--font-roboto-sans);
     font-size: 14px;
@@ -246,7 +246,7 @@
     }
 
     &:hover {
-        background: rgba(var(--palette-emerald-rgb), 0.1);
+        background: var(--button-secondary-hover-bg);
         border-color: rgba(var(--palette-emerald-rgb), 0.6);
         color: var(--brand-primary);
         transform: translateY(-2px);
@@ -279,7 +279,7 @@
     gap: 16px;
     padding: 18px 22px;
     border-radius: 16px;
-    background: rgba(18, 15, 10, 0.75);
+    background: rgba(var(--palette-surface-elevated-rgb), 0.75);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
     box-shadow: 0 6px 25px rgba(var(--palette-black-rgb), 0.45), inset 0 0 12px rgba(var(--palette-emerald-rgb), 0.03);
     backdrop-filter: blur(16px);

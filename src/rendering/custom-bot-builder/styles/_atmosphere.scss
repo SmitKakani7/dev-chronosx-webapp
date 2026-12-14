@@ -18,7 +18,7 @@
   transform: translateX(-50%);
   width: 900px;
   height: 500px;
-  background: radial-gradient(ellipse at center, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(13, 148, 136, 0.08) 45%, rgba(6, 11, 14, 0) 70%);
+  background: radial-gradient(ellipse at center, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(var(--palette-emerald-600-rgb), 0.08) 45%, transparent 70%);
   filter: blur(80px);
   pointer-events: none;
   z-index: 1;

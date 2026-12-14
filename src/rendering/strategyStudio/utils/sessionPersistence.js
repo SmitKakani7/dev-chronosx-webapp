@@ -1,6 +1,8 @@
 'use client';
 
-const BOT_SESSION_STORAGE_KEY = 'chronosx_ai_bot_studio_session';
+import { getStoredValue, removeStoredValue } from '@/lib/lunarWolfStorage';
+
+const BOT_SESSION_STORAGE_KEY = 'lunarwolf_ai_bot_studio_session';
 
 /**
  * Strips heavy chart candle arrays before storing in localStorage
@@ -83,7 +85,7 @@ export function saveStudioSession(sessionState) {
 
         if (sessionId && messages && messages.length > 0) {
             try {
-                const historyRaw = localStorage.getItem('chronosx_ai_bot_studio_history');
+                const historyRaw = getStoredValue(localStorage, 'lunarwolf_ai_bot_studio_history');
                 let historyList = historyRaw ? JSON.parse(historyRaw) : [];
                 if (!Array.isArray(historyList)) historyList = [];
                 const firstUserMsg = messages.find(m => m.role === 'user' || m.sender === 'user')?.text || 'Strategy Studio Chat';
@@ -103,7 +105,7 @@ export function saveStudioSession(sessionState) {
                 } else {
                     historyList.unshift(entry);
                 }
-                localStorage.setItem('chronosx_ai_bot_studio_history', JSON.stringify(historyList.slice(0, 50)));
+                localStorage.setItem('lunarwolf_ai_bot_studio_history', JSON.stringify(historyList.slice(0, 50)));
             } catch (_) {}
         }
     } catch (err) {
@@ -117,7 +119,7 @@ export function saveStudioSession(sessionState) {
 export function loadStudioSession() {
     if (typeof window === 'undefined') return null;
     try {
-        const raw = localStorage.getItem(BOT_SESSION_STORAGE_KEY);
+        const raw = getStoredValue(localStorage, BOT_SESSION_STORAGE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
@@ -135,7 +137,7 @@ export function loadStudioSession() {
 export function clearStudioSession() {
     if (typeof window === 'undefined') return;
     try {
-        localStorage.removeItem(BOT_SESSION_STORAGE_KEY);
+        removeStoredValue(localStorage, BOT_SESSION_STORAGE_KEY);
     } catch (err) {
         console.warn('Could not clear Bot Studio session from localStorage:', err);
     }

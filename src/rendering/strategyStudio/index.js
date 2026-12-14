@@ -1,4 +1,5 @@
 'use client';
+import { getStoredValue } from '@/lib/lunarWolfStorage';
 import { toast } from '@/components/toast';
 import { openCreditsModal, refreshCreditsFromServer } from '@/lib/credits';
 import { usePathname } from 'next/navigation';
@@ -100,7 +101,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
     const [chatWidthPercent, setChatWidthPercent] = useState(() => {
         if (typeof window !== 'undefined') {
             try {
-                const saved = localStorage.getItem('chronosx_ai_bot_studio_chat_width');
+                const saved = getStoredValue(localStorage, 'lunarwolf_ai_bot_studio_chat_width');
                 if (saved) {
                     const parsed = parseFloat(saved);
                     if (!isNaN(parsed) && parsed >= 22 && parsed <= 58) return parsed;
@@ -183,7 +184,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
     useEffect(() => {
         if (typeof window !== 'undefined' && chatWidthPercent) {
             try {
-                localStorage.setItem('chronosx_ai_bot_studio_chat_width', String(chatWidthPercent));
+                localStorage.setItem('lunarwolf_ai_bot_studio_chat_width', String(chatWidthPercent));
             } catch (_) {}
         }
     }, [chatWidthPercent]);

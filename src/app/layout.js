@@ -99,7 +99,7 @@ export default async function RootLayout({ children }) {
   let initialTheme = 'dark';
   try {
     const headerStore = await headers();
-    const headerLang = headerStore.get('x-chronosx-lang');
+    const headerLang = headerStore.get('x-lunarwolf-lang');
     const cookieStore = await cookies();
     const cookieTheme = cookieStore.get('theme')?.value;
     if (cookieTheme === 'light' || cookieTheme === 'dark') {

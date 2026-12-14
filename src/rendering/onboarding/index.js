@@ -123,7 +123,7 @@ export default function Onboarding() {
         };
 
         if (typeof window !== 'undefined') {
-            localStorage.setItem('chronosx_onboarding', JSON.stringify(onboardingData));
+            localStorage.setItem('lunarwolf_onboarding', JSON.stringify(onboardingData));
             setOnboardingCompletedInSession();
         }
 

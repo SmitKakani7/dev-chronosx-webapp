@@ -1,7 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 
-test.describe('ChronosX Localization & Navigation Tests', () => {
+test.describe('Lunar Wolf Localization & Navigation Tests', () => {
   test('should render home page and check brand title', async ({ page }) => {
     await page.goto('/');
     // Check page title contains Chronos

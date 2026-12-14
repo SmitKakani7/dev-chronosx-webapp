@@ -1,5 +1,6 @@
 'use client';
 
+import { getStoredValue } from '@/lib/lunarWolfStorage';
 import CommonSectionHeader from '@/components/CommonSectionHeader';
 import React, { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -90,7 +91,7 @@ export default function Profile() {
     const [tradingProfileData, setTradingProfileData] = useState(() => {
         try {
             if (typeof window !== 'undefined') {
-                const cached = localStorage.getItem('chronosx_trading_profile_data');
+                const cached = getStoredValue(localStorage, 'lunarwolf_trading_profile_data');
                 return cached ? JSON.parse(cached) : null;
             }
         } catch (_) {}
@@ -178,7 +179,7 @@ export default function Profile() {
         }
 
         try {
-            const cachedOnboarding = localStorage.getItem('chronosx_onboarding');
+            const cachedOnboarding = getStoredValue(localStorage, 'lunarwolf_onboarding');
             if (cachedOnboarding) {
                 setOnboardingData(JSON.parse(cachedOnboarding));
             }
@@ -265,7 +266,7 @@ export default function Profile() {
                             };
                             setOnboardingData(surveyObj);
                             try {
-                                localStorage.setItem('chronosx_onboarding', JSON.stringify(surveyObj));
+                                localStorage.setItem('lunarwolf_onboarding', JSON.stringify(surveyObj));
                             } catch (_) {}
                         }
                     }
@@ -339,7 +340,7 @@ export default function Profile() {
                 if (tData) {
                     setTradingProfileData(tData);
                     try {
-                        localStorage.setItem('chronosx_trading_profile_data', JSON.stringify(tData));
+                        localStorage.setItem('lunarwolf_trading_profile_data', JSON.stringify(tData));
                     } catch (_) {}
                 }
             } catch (analysisErr) {
@@ -674,7 +675,7 @@ export default function Profile() {
                 onSuccess={(updated) => {
                     setTradingProfileData(updated);
                     try {
-                        localStorage.setItem('chronosx_trading_profile_data', JSON.stringify(updated));
+                        localStorage.setItem('lunarwolf_trading_profile_data', JSON.stringify(updated));
                     } catch (_) {}
                 }}
                 initialPreferences={tradingProfileData?.preferences}

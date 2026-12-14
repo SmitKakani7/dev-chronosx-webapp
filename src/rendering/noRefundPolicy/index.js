@@ -121,7 +121,7 @@ export default function NoRefundPolicy() {
                     <section>
                         <h2>{t('noRefundPolicy.sec12Title', '12. Contact Us')}</h2>
                         <p>{t('noRefundPolicy.sec12P1', 'If you have a billing question, believe you were charged incorrectly, or need assistance with your account, please contact Lunar Wolf Support.')}</p>
-                        <p><strong>{(t('noRefundPolicy.sec12Email', 'Email:') || 'Email:').replace(/(?:support@chronosx\.com|contact@lunarwolf\.ai)/gi, '').trim() || 'Email:'}</strong> <a href="mailto:contact@lunarwolf.ai">contact@lunarwolf.ai</a></p>
+                        <p><strong>{(t('noRefundPolicy.sec12Email', 'Email:') || 'Email:').replace(/contact@lunarwolf\.ai/gi, '').trim() || 'Email:'}</strong> <a href="mailto:contact@lunarwolf.ai">contact@lunarwolf.ai</a></p>
                         <p>{t('noRefundPolicy.sec12P2', 'Please include your registered email address and relevant transaction details so we can locate your account and investigate the matter.')}</p>
                     </section>
                 </div>
