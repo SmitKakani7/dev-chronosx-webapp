@@ -134,11 +134,13 @@
 
 /* Greeting Hero Text */
 .greetingTitleLarge {
+    font-family: var(--font-roboto-sans);
     font-size: clamp(26px, 4vw, 42px);
-    font-weight: 800;
+    font-weight: 300;
+    text-transform: uppercase;
     color: var(--text-on-dark);
-    letter-spacing: -0.025em;
-    line-height: 1.15;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
     margin: 0;
 
     @media (max-width: 768px) {
@@ -147,15 +149,17 @@
 
     [data-theme="light"] & {
         color: var(--text-on-light);
+        font-weight: 400;
     }
 }
 
 .greetingSubName {
+    font-family: var(--font-roboto-sans);
     font-size: clamp(22px, 3.5vw, 36px);
-    font-weight: 700;
+    font-weight: 600;
     color: var(--palette-slate-500);
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+    letter-spacing: 0.01em;
+    line-height: 1.22;
     margin: 4px 0 28px 0;
 
     @media (max-width: 768px) {
@@ -185,7 +189,7 @@
     box-shadow: none;
     color: var(--text-on-dark);
     font-size: 15px;
-    font-family: inherit;
+    font-family:var(--font-roboto-sans);
     resize: none;
     line-height: 1.5;
     box-sizing: border-box;
@@ -387,7 +391,7 @@
     border: 1px solid rgba(var(--palette-white-rgb), 0.08);
     cursor: pointer;
     transition: all 0.2s ease;
-    font-family: inherit;
+    font-family:var(--font-roboto-sans);
 
     &:hover:not(:disabled) {
         background: rgba(var(--palette-emerald-rgb), 0.15);
@@ -551,7 +555,7 @@
     text-align: left;
     transition: all 0.18s ease;
     width: 100%;
-    font-family: inherit;
+    font-family:var(--font-roboto-sans);
 
     &:last-child {
         border-bottom: none;

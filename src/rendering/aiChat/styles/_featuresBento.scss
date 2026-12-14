@@ -87,7 +87,7 @@
     font-size: 26px;
     font-weight: 800;
     color: rgba(var(--palette-emerald-rgb), 0.25);
-    font-family: monospace;
+    font-family: var(--font-roboto-sans);
 }
 
 .featureBadgePill {

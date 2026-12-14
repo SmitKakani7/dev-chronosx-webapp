@@ -188,7 +188,7 @@ export function getChartConfig(width, height, isLight, isDark) {
             background: { type: 'solid', color: 'transparent' },
             textColor: isLight ? '#475569' : '#94A3B8',
             fontSize: 11,
-            fontFamily: "'Inter', sans-serif",
+            fontFamily: '"Roboto", "Roboto Fallback", sans-serif',
             attributionLogo: false,
         },
         grid: {

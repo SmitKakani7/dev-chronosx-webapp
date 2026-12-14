@@ -202,7 +202,7 @@ $tz-spring-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
     color: var(--text-on-dark);
     font-size: 14.5px;
     line-height: 22px;
-    font-family: inherit;
+    font-family:var(--font-roboto-sans);
     box-sizing: border-box;
     z-index: 1;
     overflow-y: auto;

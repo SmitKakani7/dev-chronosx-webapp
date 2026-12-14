@@ -18,10 +18,12 @@
     /* Section Headings */
     .sectionTitle {
         color: var(--text-on-light);
+        font-weight: 400;
     }
 
     .sectionSubtitle {
         color: var(--palette-slate-600);
+        font-weight: 400;
     }
 
     .sectionBadge {
@@ -61,7 +63,7 @@
 
             .pillTag {
                 color: var(--palette-emerald-700);
-                font-weight: 800;
+                font-weight: 600;
                 background: transparent;
                 background-color: transparent;
                 border: none;
@@ -94,6 +96,7 @@
 
     .heroMainTitle {
         color: var(--text-on-light);
+        font-weight: 400;
     }
 
     .heroTagline {
@@ -102,6 +105,7 @@
 
     .heroDesc {
         color: var(--palette-slate-600);
+        font-weight: 400;
     }
 
     .heroSecondaryBtn {

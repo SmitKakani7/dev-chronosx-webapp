@@ -253,7 +253,7 @@ export function useTradeAnalysisExport() {
                 max-width: 700px;
                 background-color: #FFFFFF;
                 color: #0F172A;
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                font-family: "Roboto", "Roboto Fallback", sans-serif;
                 padding: 16px 20px;
                 box-sizing: border-box;
                 margin: 0 auto;

@@ -3,7 +3,7 @@
     margin: 0 auto;
     padding: 14px 16px 36px;
     color: var(--text-on-dark);
-    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
     width: 100%;
     box-sizing: border-box;
 
@@ -93,7 +93,7 @@
             font-weight: 800;
             margin: 0 0 4px;
             color: var(--text-on-dark);
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             letter-spacing: -0.3px;
             word-break: break-word;
 
@@ -299,7 +299,7 @@
             font-weight: 700;
             margin: 0;
             color: var(--text-on-dark);
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
 
             @include respond-to('sm') {
                 font-size: 17px;
@@ -382,7 +382,7 @@
         padding: 0 14px;
         font-size: 14px;
         color: var(--text-on-dark);
-        font-family: inherit;
+        font-family:var(--font-roboto-sans);
         outline: none;
         transition: all 0.2s ease;
         box-sizing: border-box;
@@ -429,7 +429,7 @@
         padding: 0 14px;
         font-size: 14px;
         color: var(--text-on-dark);
-        font-family: inherit;
+        font-family:var(--font-roboto-sans);
         display: flex;
         align-items: center;
         justify-content: space-between;

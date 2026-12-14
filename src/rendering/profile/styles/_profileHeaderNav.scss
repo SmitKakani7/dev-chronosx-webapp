@@ -70,7 +70,7 @@ $danger: var(--palette-red-500);
             color: var(--text-on-dark);
             font-size: 26px;
             font-weight: 700;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             margin: 0 0 2px;
             letter-spacing: 0.2px;
         }
@@ -78,7 +78,7 @@ $danger: var(--palette-red-500);
         p {
             color: rgba(var(--palette-white-rgb), 0.65);
             font-size: 14px;
-            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             margin: 0;
         }
     }
@@ -182,7 +182,7 @@ $danger: var(--palette-red-500);
     font-size: 15px;
     font-weight: 500;
     line-height: 1.2;
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     text-align: left;

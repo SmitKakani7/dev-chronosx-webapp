@@ -71,7 +71,7 @@
 
   p {
     font-size: 20px;
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
     color: #fff;
     opacity: 0.65;
     max-width: 799px;
@@ -142,7 +142,7 @@
       font-weight: 600;
       margin: 0 0 8px 0;
       text-transform: uppercase;
-      font-family: var(--font-inter-sans), "Inter", sans-serif;
+      font-family: var(--font-roboto-sans);
 
       @include respond-to("sm") {
         font-size: 14px;
@@ -155,7 +155,7 @@
       line-height: 1.45;
       margin: 0;
       font-weight: 300;
-      font-family: var(--font-inter-sans), "Inter", sans-serif;
+      font-family: var(--font-roboto-sans);
 
       @include respond-to("sm") {
         font-size: 14px;

@@ -56,7 +56,7 @@
     width: 100%;
     background: #030303;
     color: var(--palette-blue-400);
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-family: var(--font-roboto-sans);
     font-size: 12px;
     border: none;
     border-radius: 8px;
@@ -194,7 +194,7 @@
             box-sizing: border-box;
             transition: all 0.2s;
             appearance: textfield;
-            font-family: inherit;
+            font-family:var(--font-roboto-sans);
 
             &:focus {
                 background: rgba(18, 34, 26, 0.75);

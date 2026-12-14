@@ -1,5 +1,5 @@
 import { headers, cookies } from "next/headers";
-import { Inter, Roboto } from "next/font/google";
+import { Roboto } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { ToastProvider } from "@/components/toast";
@@ -10,16 +10,7 @@ import ClientOnlyWidgets from "@/components/ClientOnlyWidgets";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { normalizeLocale, SUPPORTED_LOCALES, RTL_LOCALES } from "@/locales";
 
-const interSans = Inter({
-  fallback: ["Noto Sans Thai", "Noto Sans Khmer", "system-ui", "sans-serif"],
-  variable: "--font-inter-sans",
-  subsets: ["latin"],
-  weight: "variable",
-  display: 'swap',
-});
-
 const robotoSans = Roboto({
-  fallback: ["Noto Sans Thai", "Noto Sans Khmer", "system-ui", "sans-serif"],
   variable: "--font-roboto-sans",
   subsets: ["latin"],
   weight: "variable",
@@ -166,7 +157,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang={lang} dir={dir} data-theme={initialTheme} className={`${initialTheme} ${interSans.variable} ${robotoSans.variable}`} suppressHydrationWarning>
+    <html lang={lang} dir={dir} data-theme={initialTheme} className={`${initialTheme} ${robotoSans.variable}`} suppressHydrationWarning>
       <head>
         {/* Thai & Khmer glyph coverage (unicode-range: only downloaded when those scripts render) */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />

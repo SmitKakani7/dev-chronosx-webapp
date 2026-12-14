@@ -258,25 +258,29 @@
 
 /* Big Impressive Heading */
 .bigHeading {
-  font-family: var(--font-inter-sans), "Inter"-Bold, sans-serif;
+  font-family: var(--font-roboto-sans);
   font-size: clamp(30px, 4.8vw, 54px);
-  font-weight: 800;
-  line-height: 1.15;
+  font-weight: 300;
+  line-height: 1.2;
+  text-transform: uppercase;
   color: var(--text-on-dark);
   margin: 0 0 16px;
-  letter-spacing: -0.6px;
+  letter-spacing: 0.01em;
 
   .emeraldGradient {
     background: linear-gradient(135deg, var(--brand-primary) 0%, #00d3f2 55%, #81d9ff 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-block;
+    font-weight: 600;
     filter: drop-shadow(0 0 20px rgba(var(--palette-emerald-rgb), 0.35));
   }
 }
 
 .subtext {
+  font-family: var(--font-roboto-sans);
   font-size: clamp(13.5px, 1.6vw, 16px);
+  font-weight: 300;
   line-height: 1.6;
   color: var(--palette-slate-400);
   max-width: 620px;

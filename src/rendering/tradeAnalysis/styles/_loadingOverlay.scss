@@ -94,11 +94,11 @@
     .loadingHeaderArea {
         h3 {
             font-size: 19px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-on-dark);
             margin: 0 0 6px 0;
-            letter-spacing: -0.02em;
-            font-family: 'Inter', -apple-system, sans-serif;
+            letter-spacing: 0.01em;
+            font-family: var(--font-roboto-sans);
         }
 
         p {
@@ -176,7 +176,7 @@
             color: var(--brand-primary);
             min-width: 36px;
             text-align: right;
-            font-family: monospace, sans-serif;
+            font-family: var(--font-roboto-sans);
         }
     }
 

@@ -188,7 +188,7 @@
             font-weight: 700;
             margin: 0;
             color: var(--brand-primary);
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             text-transform: uppercase;
             letter-spacing: 0.5px;
 
@@ -262,7 +262,7 @@
             font-size: 36px;
             font-weight: 800;
             color: var(--brand-primary);
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             letter-spacing: -0.5px;
             word-break: break-word;
 
@@ -327,7 +327,7 @@
             span:last-child {
                 font-weight: 700;
                 color: var(--text-on-dark);
-                font-family: monospace;
+                font-family: var(--font-roboto-sans);
                 font-size: 14px;
 
                 @include respond-to('sm') {

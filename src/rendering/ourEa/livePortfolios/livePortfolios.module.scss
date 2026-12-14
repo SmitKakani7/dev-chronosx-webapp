@@ -36,7 +36,7 @@
             text-transform: capitalize;
             font-size: 36px;
             font-weight: 400;
-            font-family: var(--font-inter-sans);
+            font-family: var(--font-roboto-sans);
             margin: 0 0 16px;
 
             @include respond-to("sm") {
@@ -46,7 +46,7 @@
 
         p {
             font-size: 20px;
-            font-family: var(--font-inter-sans);
+            font-family: var(--font-roboto-sans);
             color: #fff;
             opacity: .6;
             background: #040709;
@@ -93,7 +93,7 @@
 
                 button {
                     color: #0c0c0c;
-                    font-family: var(--font-inter-sans);
+                    font-family: var(--font-roboto-sans);
                     text-align: center;
                     background: #fff;
                     border: none;
@@ -161,7 +161,7 @@
                     p {
                         font-size: 14px;
                         color: #00b3ff;
-                        font-family: var(--font-inter-sans);
+                        font-family: var(--font-roboto-sans);
                         margin: 0;
                         font-weight: 500;
 
@@ -180,7 +180,7 @@
                         span {
                             color: #777;
                             font-size: 16px;
-                            font-family: var(--font-inter-sans);
+                            font-family: var(--font-roboto-sans);
                             font-weight: 500;
                             margin: 0;
                         }

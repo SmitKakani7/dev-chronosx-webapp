@@ -159,7 +159,7 @@
     color: var(--text-on-dark);
     margin: 0 0 10px;
     letter-spacing: -0.4px;
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
     line-height: 1.25;
 
     :global(html.light) &,
@@ -180,7 +180,7 @@
     line-height: 1.55;
     margin: 0 0 24px;
     max-width: 440px;
-    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
 
     :global(html.light) &,
     :global(html[data-theme='light']) &,
@@ -307,7 +307,7 @@
     cursor: pointer;
     border-radius: 9999px;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    font-family: inherit;
+    font-family:var(--font-roboto-sans);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -355,7 +355,7 @@
     margin-top: 12px;
     border-radius: 9999px;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    font-family: inherit;
+    font-family:var(--font-roboto-sans);
     display: inline-flex;
     align-items: center;
     justify-content: center;

@@ -32,14 +32,14 @@
         padding: 10px 12px;
         border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.04);
         color: var(--text-on-dark);
-        font-family: monospace;
+        font-family: var(--font-roboto-sans);
 
         @include respond-to('sm') {
             padding: 7px 8px;
         }
 
         &:first-child {
-            font-family: inherit;
+            font-family:var(--font-roboto-sans);
             font-weight: 600;
             color: rgba(var(--palette-white-rgb), 0.85);
         }

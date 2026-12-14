@@ -112,7 +112,7 @@
             text-transform: uppercase;
             letter-spacing: 0.6px;
             color: rgba(var(--palette-white-rgb), 0.5);
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             background: transparent;
             border: none;
         }
@@ -128,7 +128,7 @@
             font-size: 13px;
             font-weight: 500;
             transition: all 0.15s ease;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             border: none;
 
             svg {
@@ -185,7 +185,7 @@
             font-size: 17px;
             font-weight: 700;
             margin: 0 0 6px 0;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
         }
 
         p {
@@ -193,7 +193,7 @@
             font-size: 14px;
             margin: 0 0 18px 0;
             line-height: 1.45;
-            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
         }
 
         .confirmActions {

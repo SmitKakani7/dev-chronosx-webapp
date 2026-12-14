@@ -42,7 +42,7 @@
             font-size: 17px;
             font-weight: 700;
             color: var(--text-on-dark);
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             letter-spacing: -0.01em;
         }
     }
@@ -180,7 +180,7 @@
                 color: var(--text-on-dark);
                 font-size: 16px;
                 font-weight: 700;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 margin: 0;
                 line-height: 1.35;
                 display: flex;
@@ -210,7 +210,7 @@
                     border-radius: 6px;
                     font-size: 11px;
                     font-weight: 600;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                 }
             }
         }
@@ -236,7 +236,7 @@
                     font-size: clamp(17px, 1.4vw, 22px);
                     font-weight: 800;
                     color: var(--text-on-dark);
-                    font-family: var(--font-inter-sans), "Inter", -apple-system, sans-serif;
+                    font-family: var(--font-roboto-sans);
                     letter-spacing: -0.4px;
                     line-height: 1.15;
                     font-variant-numeric: tabular-nums;
@@ -246,7 +246,7 @@
                 .changeMeta {
                     font-size: clamp(10.5px, 0.9vw, 12px);
                     font-weight: 600;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     display: inline-flex;
                     align-items: center;
                     gap: 3px;
@@ -303,7 +303,7 @@
                     font-size: 13px;
                     font-weight: 600;
                     color: var(--palette-slate-400);
-                    font-family: var(--font-inter-sans), "Inter", -apple-system, sans-serif;
+                    font-family: var(--font-roboto-sans);
                     white-space: nowrap;
                     flex-shrink: 0;
                 }
@@ -311,7 +311,7 @@
                 .directionBadgePill {
                     font-size: 11px;
                     font-weight: 800;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     padding: 2.5px 12px;
                     border-radius: 9999px;
                     letter-spacing: 0.04em;
@@ -337,7 +337,7 @@
                     color: var(--palette-emerald-300);
                     font-size: 11.5px;
                     font-weight: 600;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     padding: 2.5px 10px;
                     border-radius: 9999px;
                     white-space: nowrap;
@@ -350,7 +350,7 @@
                     font-size: 13px;
                     font-weight: 700;
                     color: var(--palette-slate-50);
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     white-space: nowrap;
                     flex-shrink: 0;
                 }
@@ -358,7 +358,7 @@
                 .volumeBadgePill {
                     font-size: 10.5px;
                     font-weight: 700;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     color: var(--palette-emerald-300);
                     background: rgba(var(--palette-emerald-500-rgb), 0.12);
                     border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
@@ -400,7 +400,7 @@
                             font-size: 13.5px;
                             font-weight: 700;
                             color: var(--text-on-dark);
-                            font-family: var(--font-inter-sans), "Inter", sans-serif;
+                            font-family: var(--font-roboto-sans);
                         }
                     }
 
@@ -408,7 +408,7 @@
                         font-size: 15px;
                         font-weight: 800;
                         color: var(--palette-emerald-500);
-                        font-family: var(--font-inter-sans), "Inter", sans-serif;
+                        font-family: var(--font-roboto-sans);
                         font-variant-numeric: tabular-nums;
                     }
                 }
@@ -439,7 +439,7 @@
                     justify-content: space-between;
                     font-size: 11.5px;
                     font-weight: 600;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
 
                     .rrRiskLabel {
                         color: var(--palette-red-400);
@@ -486,7 +486,7 @@
                         font-size: 13px;
                         font-weight: 700;
                         color: var(--text-on-dark);
-                        font-family: var(--font-inter-sans), "Inter", sans-serif;
+                        font-family: var(--font-roboto-sans);
                     }
                 }
 
@@ -514,7 +514,7 @@
                             font-size: 11px;
                             font-weight: 500;
                             color: var(--palette-slate-400);
-                            font-family: var(--font-inter-sans), "Inter", sans-serif;
+                            font-family: var(--font-roboto-sans);
                             white-space: nowrap;
                             text-overflow: ellipsis;
                             overflow: hidden;
@@ -524,7 +524,7 @@
                             font-size: clamp(13px, 1.05vw, 15px);
                             font-weight: 800;
                             color: var(--text-on-dark);
-                            font-family: var(--font-inter-sans), "Inter", sans-serif;
+                            font-family: var(--font-roboto-sans);
                             font-variant-numeric: tabular-nums;
                             white-space: nowrap;
                         }
@@ -565,7 +565,7 @@
                         font-size: 13.5px;
                         font-weight: 700;
                         color: var(--text-on-dark);
-                        font-family: var(--font-inter-sans), "Inter", sans-serif;
+                        font-family: var(--font-roboto-sans);
                     }
                 }
 
@@ -593,7 +593,7 @@
                         color: var(--palette-slate-300);
                         font-size: 12px;
                         font-weight: 600;
-                        font-family: var(--font-inter-sans), "Inter", sans-serif;
+                        font-family: var(--font-roboto-sans);
                     }
 
                     .contextTrendBadge {
@@ -604,7 +604,7 @@
                         border-radius: 8px;
                         font-size: 12px;
                         font-weight: 700;
-                        font-family: var(--font-inter-sans), "Inter", sans-serif;
+                        font-family: var(--font-roboto-sans);
 
                         &.uptrendBadge {
                             background: rgba(var(--palette-emerald-500-rgb), 0.14);
@@ -649,7 +649,7 @@
                 font-size: 13px;
                 font-weight: 600;
                 color: var(--palette-slate-400);
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 flex-shrink: 0;
             }
 
@@ -662,7 +662,7 @@
                 .tagPillBadge {
                     font-size: 12px;
                     font-weight: 600;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     color: var(--palette-emerald-300);
                     background: rgba(var(--palette-emerald-500-rgb), 0.12);
                     border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);

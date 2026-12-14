@@ -9,7 +9,7 @@
     color: var(--text-on-dark);
     position: relative;
     overflow: hidden;
-    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
     box-sizing: border-box;
 
     @include blog-detail-light-theme;
@@ -143,10 +143,12 @@
 
     h1 {
         font-size: 38px;
-        font-weight: 800;
-        line-height: 1.3;
+        font-weight: 300;
+        line-height: 1.25;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
         margin: 0 0 24px;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         color: var(--text-on-dark);
         word-break: break-word;
 
@@ -406,7 +408,7 @@
         font-weight: 700;
         color: var(--text-on-dark);
         margin: 36px 0 16px;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         border-left: 3px solid var(--brand-primary);
         padding-left: 12px;
 
@@ -580,7 +582,7 @@
             font-weight: 700;
             color: var(--text-on-dark);
             margin: 0 0 10px;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
 
             @include respond-to('sm') {
                 font-size: 16px;

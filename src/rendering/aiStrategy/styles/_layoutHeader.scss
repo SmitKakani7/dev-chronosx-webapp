@@ -20,7 +20,7 @@
         h2 {
             font-size: 26px;
             font-weight: 700;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             color: var(--text-on-dark);
             margin: 0 0 4px;
             letter-spacing: 0.2px;
@@ -29,7 +29,7 @@
         p {
             font-size: 14px;
             color: rgba(var(--palette-white-rgb), 0.65);
-            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             margin: 0;
             max-width: 700px;
         }
@@ -81,7 +81,7 @@
             .selectedText {
                 color: var(--brand-primary);
                 font-weight: 700;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 font-size: 14px;
             }
 
@@ -212,7 +212,7 @@
     color: var(--text-on-dark);
     font-size: 14px;
     font-weight: 600;
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
     white-space: nowrap;
     flex-shrink: 0;
     user-select: none;
@@ -246,7 +246,7 @@
     border-radius: 9999px;
     font-size: 13px;
     font-weight: 500;
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
     white-space: nowrap;
     cursor: pointer;
     background: #081016;
@@ -267,7 +267,7 @@
         background: #00d3f2;
         color: #040709;
         font-weight: 700;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         border-color: #00d3f2;
         box-shadow: 0 0 14px rgba(0, 229, 163, 0.4);
         transform: translateY(-1px);

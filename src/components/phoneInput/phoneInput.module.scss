@@ -13,7 +13,7 @@
     font-size: 14px;
     line-height: 18px;
     padding: 0 0 8px;
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
 }
 
 .wrapper {
@@ -72,7 +72,7 @@
         font-weight: 400;
         color: var(--text-on-dark);
         line-height: 24px;
-        font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
 
         &::placeholder {
             color: rgba(var(--palette-white-rgb), 0.35);
@@ -196,7 +196,7 @@
                 outline: none;
                 color: var(--text-on-dark);
                 font-size: 14px;
-                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
 
                 &::placeholder {
                     color: rgba(var(--palette-white-rgb), 0.4);
@@ -263,7 +263,7 @@
                 text-align: center;
                 color: rgba(var(--palette-white-rgb), 0.45);
                 font-size: 13px;
-                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
             }
 
             .countryItem {
@@ -292,7 +292,7 @@
 
                     .countryName {
                         color: var(--text-on-dark);
-                        font-family: var(--font-inter-sans), "Inter", sans-serif;
+                        font-family: var(--font-roboto-sans);
                     }
 
                     .callingCode {
@@ -325,7 +325,7 @@
                     flex: 1;
                     color: rgba(var(--palette-white-rgb), 0.85);
                     font-size: 14px;
-                    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
@@ -334,7 +334,7 @@
                 .callingCode {
                     color: rgba(var(--palette-emerald-rgb), 0.85);
                     font-size: 13px;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     flex-shrink: 0;
                 }
             }

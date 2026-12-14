@@ -39,7 +39,7 @@
     color: var(--text-on-dark);
     font-size: 32px;
     font-weight: 800;
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     margin-bottom: 8px;
     letter-spacing: -0.5px;
 
@@ -593,7 +593,7 @@
     .goldQuoteIcon {
         color: var(--brand-primary);
         font-size: 20px;
-        font-family: serif;
+        font-family: var(--font-roboto-sans);
     }
 
     p {

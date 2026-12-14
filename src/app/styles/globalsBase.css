@@ -29,13 +29,15 @@ input,
 select,
 ::placeholder,
 textarea {
-  font-family: var(--font-inter-sans), var(--font-roboto-sans), "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-roboto-sans);
 }
 
 body,
 button,
 a {
-  font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+  font-family: var(--font-roboto-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 
@@ -70,7 +72,11 @@ p {
 }
 
 :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--font-inter-sans), var(--font-roboto-sans), "Inter", "Roboto", sans-serif;
+  font-family: var(--font-roboto-sans);
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -109,7 +115,7 @@ html.lenis body {
 }
 
 .heading {
-  font-family: var(--font-inter-sans), "Inter", sans-serif;
+  font-family: var(--font-roboto-sans);
 }
 
 .container {
@@ -119,7 +125,7 @@ html.lenis body {
 }
 
 .asas {
-  font-family: var(--font-inter-sans), "Inter", sans-serif;
+  font-family: var(--font-roboto-sans);
 }
 
 .container-xs {

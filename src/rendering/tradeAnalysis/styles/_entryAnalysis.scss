@@ -69,11 +69,11 @@
 
                 h3 {
                     font-size: 19px;
-                    font-weight: 700;
+                    font-weight: 600;
                     color: var(--text-on-dark);
                     margin: 0;
-                    letter-spacing: -0.02em;
-                    font-family: 'Inter', -apple-system, sans-serif;
+                    letter-spacing: 0.01em;
+                    font-family: var(--font-roboto-sans);
                 }
 
                 .qualityBadge {
@@ -202,11 +202,11 @@
 
             .kpiValue {
                 font-size: 20px;
-                font-weight: 800;
+                font-weight: 600;
                 color: var(--text-on-dark);
-                letter-spacing: -0.02em;
+                letter-spacing: 0.01em;
                 margin: 2px 0;
-                font-family: 'Inter', sans-serif;
+                font-family: var(--font-roboto-sans);
 
                 &.greenText {
                     color: var(--palette-emerald-500);

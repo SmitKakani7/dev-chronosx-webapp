@@ -57,7 +57,7 @@ $danger: var(--palette-red-400);
                 color: rgba(var(--palette-white-rgb), 0.7);
                 font-size: 13px;
                 font-weight: 600;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 cursor: pointer;
                 display: flex;
                 align-items: center;
@@ -184,7 +184,7 @@ $danger: var(--palette-red-400);
             color: var(--text-on-dark);
             font-size: 18px;
             font-weight: 700;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             margin: 0;
         }
 

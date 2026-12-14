@@ -190,7 +190,7 @@ export function renderCandlestickSvgHtml(symbol, visualData, sourceDomElement = 
         const yPos = getY(priceVal);
         yGridSvg += `
             <line x1="${chartL}" y1="${yPos}" x2="${chartR}" y2="${yPos}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" />
-            <text x="${chartL - 6}" y="${yPos + 3}" text-anchor="end" font-size="8.5" font-family="monospace" fill="#64748B" font-weight="600">${fmtPrice(priceVal)}</text>
+            <text x="${chartL - 6}" y="${yPos + 3}" text-anchor="end" font-size="8.5" font-family="Roboto, sans-serif" fill="#64748B" font-weight="600">${fmtPrice(priceVal)}</text>
         `;
     }
 

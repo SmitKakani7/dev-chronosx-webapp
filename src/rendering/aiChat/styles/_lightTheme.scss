@@ -18,10 +18,12 @@
     /* Section Headings */
     .sectionTitle {
         color: var(--text-on-light);
+        font-weight: 400;
     }
 
     .sectionSubtitle {
         color: var(--palette-slate-600);
+        font-weight: 400;
     }
 
     .sectionBadge {
@@ -50,23 +52,25 @@
 
         .pillText {
             color: var(--text-on-light);
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .pillBadge {
             background: rgba(var(--palette-emerald-600-rgb), 0.1);
             border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.25);
             color: var(--palette-emerald-600);
-            font-weight: 800;
+            font-weight: 600;
         }
     }
 
     .heroMainTitle {
         color: var(--text-on-light);
+        font-weight: 400;
     }
 
     .heroSubtitle {
         color: var(--palette-slate-600);
+        font-weight: 400;
     }
 
     .heroSecondaryBtn {

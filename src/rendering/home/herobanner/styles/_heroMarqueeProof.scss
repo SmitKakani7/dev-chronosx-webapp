@@ -109,7 +109,7 @@
         }
 
         .tickerFallbackChar {
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             font-size: 13px;
             font-weight: 800;
             color: var(--palette-emerald-mint);
@@ -129,7 +129,7 @@
         gap: 6px;
 
         .tickerCardName {
-            font-family: var(--font-inter-sans), sans-serif;
+            font-family: var(--font-roboto-sans);
             font-size: 13px;
             font-weight: 700;
             color: var(--text-on-dark);
@@ -138,7 +138,7 @@
         }
 
         .tickerCardSymbol {
-            font-family: monospace, sans-serif;
+            font-family: var(--font-roboto-sans);
             font-size: 9px;
             font-weight: 700;
             color: #9CA3AF;
@@ -146,7 +146,7 @@
         }
 
         .tickerSignalPill {
-            font-family: monospace, sans-serif;
+            font-family: var(--font-roboto-sans);
             font-size: 8px;
             font-weight: 800;
             color: var(--palette-emerald-mint);
@@ -166,7 +166,7 @@
         gap: 8px;
 
         .tickerPrice {
-            font-family: monospace, sans-serif;
+            font-family: var(--font-roboto-sans);
             font-size: 13px;
             font-weight: 800;
             color: var(--text-on-dark);
@@ -185,7 +185,7 @@
         }
 
         .tickerChange {
-            font-family: monospace, sans-serif;
+            font-family: var(--font-roboto-sans);
             font-size: 9.5px;
             font-weight: 800;
             padding: 1px 5px;
@@ -281,7 +281,7 @@
                 align-items: center;
                 justify-content: center;
                 color: #040300;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 font-size: 9.5px;
                 font-weight: 700;
                 box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.4);
@@ -318,7 +318,7 @@
 
                 .scoreText {
                     color: var(--text-on-dark);
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     font-size: 13px;
                     font-weight: 700;
                 }
@@ -327,7 +327,7 @@
             .verifiedSub {
                 color: rgba(var(--palette-white-rgb), 0.6);
                 font-size: 12px;
-                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
             }
         }
 
@@ -363,7 +363,7 @@
 
                 .speedLabel {
                     color: var(--text-on-dark);
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     font-size: 12px;
                     font-weight: 600;
                 }
@@ -372,7 +372,7 @@
             .speedSub {
                 color: var(--brand-primary);
                 font-size: 11px;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
             }
         }
     }

@@ -286,11 +286,11 @@
     margin-bottom: 8px;
 
     .glitch404 {
-        font-family: var(--font-inter-sans), var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         font-size: clamp(80px, 16vw, 170px);
-        font-weight: 900;
-        letter-spacing: -0.05em;
-        line-height: 0.9;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        line-height: 0.95;
         margin: 0;
         color: var(--brand-primary);
         background: none;
@@ -331,10 +331,11 @@
 
 /* Heading & Description */
 .heading {
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     font-size: clamp(28px, 4.5vw, 42px);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
     color: var(--text-on-dark);
     margin: 12px 0 16px 0;
     line-height: 1.2;
@@ -344,12 +345,14 @@
     :global([data-theme='light']) &,
     :global(.light) & {
         color: var(--text-on-light);
+        font-weight: 400;
     }
 
     .goldGradient {
         color: var(--brand-primary);
         background: none;
         -webkit-text-fill-color: initial;
+        font-weight: 600;
 
         :global(html.light) &,
         :global(html[data-theme='light']) &,

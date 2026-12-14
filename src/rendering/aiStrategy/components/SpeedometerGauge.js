@@ -200,12 +200,12 @@ export default function SpeedometerGauge({
                         mode === 'numeric' ? (
                             <>
                                 {/* TECHNICAL SCORE: Dynamic Scale Markers based on customMax */}
-                                <text x={cx - r - 16} y={cy} textAnchor="end" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore <= 10 ? '#EF4444' : defaultTextColor} fontFamily="monospace">0</text>
-                                <text x="120" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 10 && animatedScore <= 30 ? '#F97316' : defaultTextColor} fontFamily="monospace">{customMax === 100 ? 20 : Math.round(customMax * 0.2)}</text>
-                                <text x="160" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 30 && animatedScore <= 50 ? '#EAB308' : defaultTextColor} fontFamily="monospace">{customMax === 100 ? 40 : Math.round(customMax * 0.4)}</text>
-                                <text x="230" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 50 && animatedScore <= 70 ? '#84CC16' : defaultTextColor} fontFamily="monospace">{customMax === 100 ? 60 : Math.round(customMax * 0.6)}</text>
-                                <text x="270" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 70 && animatedScore <= 90 ? '#10B981' : defaultTextColor} fontFamily="monospace">{customMax === 100 ? 80 : Math.round(customMax * 0.8)}</text>
-                                <text x={cx + r + 16} y={cy} textAnchor="start" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore > 90 ? '#00B7FF' : defaultTextColor} fontFamily="monospace">{customMax}</text>
+                                <text x={cx - r - 16} y={cy} textAnchor="end" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore <= 10 ? '#EF4444' : defaultTextColor} fontFamily="var(--font-roboto-sans)">0</text>
+                                <text x="120" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 10 && animatedScore <= 30 ? '#F97316' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax === 100 ? 20 : Math.round(customMax * 0.2)}</text>
+                                <text x="160" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 30 && animatedScore <= 50 ? '#EAB308' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax === 100 ? 40 : Math.round(customMax * 0.4)}</text>
+                                <text x="230" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 50 && animatedScore <= 70 ? '#84CC16' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax === 100 ? 60 : Math.round(customMax * 0.6)}</text>
+                                <text x="270" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 70 && animatedScore <= 90 ? '#10B981' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax === 100 ? 80 : Math.round(customMax * 0.8)}</text>
+                                <text x={cx + r + 16} y={cy} textAnchor="start" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore > 90 ? '#00B7FF' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax}</text>
                             </>
                         ) : (
                             <>
@@ -357,7 +357,7 @@ export default function SpeedometerGauge({
                         fontWeight="800"
                         fill={activeColor}
                         letterSpacing="0.8px"
-                        fontFamily="'Inter', sans-serif"
+                        fontFamily="var(--font-roboto-sans)"
                     >
                         {statusText || ({
                             'STRONG BEARISH': t('aiStrategy.speedometerGauge.strongBearishCaps', 'STRONG BEARISH'),
@@ -376,7 +376,7 @@ export default function SpeedometerGauge({
                         x={cx}
                         y={cy + 52}
                         textAnchor="middle"
-                        fontFamily="monospace"
+                        fontFamily="var(--font-roboto-sans)"
                     >
                         <tspan fontSize="20" fontWeight="800" fill={textPrimary}>{displayScore}</tspan>
                         <tspan fontSize="14" fontWeight="600" fill={defaultTextColor}>/{customMax}</tspan>
@@ -391,7 +391,7 @@ export default function SpeedometerGauge({
                             fontSize="11.5"
                             fontWeight="700"
                             letterSpacing="0.5px"
-                            fontFamily="'Inter', sans-serif"
+                            fontFamily="var(--font-roboto-sans)"
                         >
                             <tspan fill={defaultTextColor}>{t('aiStrategy.speedometerGauge.confidence', 'CONFIDENCE')}: </tspan>
                             <tspan fill={activeColor} fontWeight="800">{confidence}</tspan>

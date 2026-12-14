@@ -100,15 +100,17 @@
 }
 
 .heroMainTitle {
+    font-family: var(--font-roboto-sans);
     font-size: 52px;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
     color: var(--text-on-dark);
     margin-bottom: 22px;
 
     @include respond-to('md') {
-        font-size: 42px;
+        font-size: 38px;
     }
 
     @include respond-to('sm') {
@@ -117,9 +119,11 @@
 }
 
 .heroSubtitle {
-    font-size: 18px;
+    font-family: var(--font-roboto-sans);
+    font-size: 17px;
+    font-weight: 300;
     line-height: 1.65;
-    color: #B3B3B3;
+    color: rgba(var(--palette-white-rgb), 0.72);
     max-width: 860px;
     margin: 0 auto 36px auto;
 
@@ -156,7 +160,7 @@
     border-radius: 9999px;
     background: var(--brand-primary);
     color: var(--button-primary-text);
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
     font-size: 14px;
     font-weight: 800;
     letter-spacing: 0.05em;
@@ -167,7 +171,7 @@
     transition: all 0.25s cubic-bezier(0.2, 0, 0.38, 0.9);
 
     span {
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         font-weight: 800;
         letter-spacing: 0.05em;
     }
@@ -196,7 +200,7 @@
     background: rgba(var(--palette-white-rgb), 0.04);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
     color: var(--brand-primary);
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
     font-size: 14px;
     font-weight: 800;
     letter-spacing: 0.04em;
@@ -206,7 +210,7 @@
     transition: all 0.3s ease;
 
     span {
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         font-weight: 800;
     }
 

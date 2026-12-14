@@ -12,7 +12,7 @@
     padding: 140px 0 100px 0;
     overflow: hidden;
     position: relative;
-    font-family: var(--font-inter-sans);
+    font-family: var(--font-roboto-sans);
 
     > :global(.container-sm5) {
         width: 100%;
@@ -61,34 +61,36 @@
 
     h1 {
         color: #FFF;
-        font-size: 60px;
-        font-weight: 500;
+        font-size: 54px;
+        font-weight: 300;
         text-align: center;
-        line-height: 130%;
-        font-family: var(--font-inter-sans);
+        line-height: 1.2;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        font-family: var(--font-roboto-sans);
 
         @include respond-to("md") {
-            font-size: 42px;
+            font-size: 38px;
         }
 
         @include respond-to("sm") {
-            font-size: 30px;
+            font-size: 28px;
         }
 
         span {
-            font-style: italic;
+            font-style: normal;
             font-weight: 600;
         }
     }
 
     h2 {
-        color: #FFF;
-        font-size: 24px;
-        font-weight: 400;
-        line-height: 130%;
+        color: rgba(var(--palette-white-rgb), 0.78);
+        font-size: 20px;
+        font-weight: 300;
+        line-height: 1.5;
         margin: 16px 0 32px 0;
         text-align: center;
-        font-family: var(--font-inter-sans);
+        font-family: var(--font-roboto-sans);
 
         @include respond-to("sm") {
             font-size: 18px;

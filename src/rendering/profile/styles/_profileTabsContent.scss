@@ -30,7 +30,7 @@
             color: var(--text-on-dark);
             font-size: 17px;
             font-weight: 700;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             margin: 0 0 4px;
 
             @include respond-to('sm') {
@@ -88,7 +88,7 @@
             color: var(--text-on-dark);
             font-size: 17px;
             font-weight: 700;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             margin: 0 0 4px;
 
             [data-theme='light'] &,
@@ -166,7 +166,7 @@
                 color: var(--text-on-dark);
                 font-size: 15px;
                 font-weight: 700;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 margin: 0;
             }
 
@@ -187,7 +187,7 @@
         padding: 10px 20px;
         font-size: 13px;
         font-weight: 600;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         cursor: pointer;
         white-space: nowrap;
         transition: all 0.2s ease;
@@ -254,7 +254,7 @@
                 color: var(--text-on-dark);
                 font-size: 14px;
                 font-weight: 600;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
             }
 
             .timelineTime {
@@ -279,7 +279,7 @@
                 border-radius: 5px;
                 padding: 1px 7px;
                 font-size: 11px;
-                font-family: monospace, sans-serif;
+                font-family: var(--font-roboto-sans);
                 color: rgba(var(--palette-white-rgb), 0.6);
             }
         }
@@ -438,7 +438,7 @@
                     color: var(--text-on-dark);
                     font-size: 14px;
                     font-weight: 600;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     letter-spacing: -0.1px;
                 }
 
@@ -452,7 +452,7 @@
                 .activityTimeText {
                     color: rgba(var(--palette-white-rgb), 0.5);
                     font-size: 13px;
-                    font-family: monospace, sans-serif;
+                    font-family: var(--font-roboto-sans);
                     font-weight: 500;
                 }
             }
@@ -558,7 +558,7 @@
                     color: var(--text-on-dark);
                     font-size: 14px;
                     font-weight: 700;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                 }
 
                 .timelineTime {
@@ -583,7 +583,7 @@
                     border-radius: 4px;
                     font-size: 11px;
                     font-weight: 600;
-                    font-family: monospace;
+                    font-family: var(--font-roboto-sans);
                 }
             }
         }

@@ -36,19 +36,25 @@
 }
 
 .heroTitle {
+    font-family: var(--font-roboto-sans);
     font-size: clamp(30px, 4.4vw, 52px);
-    font-weight: 800;
-    line-height: 1.15;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
     margin: 0 auto 20px;
     max-width: 860px;
 
     .accent {
         color: var(--brand-primary);
+        font-weight: 600;
     }
 }
 
 .heroSubtitle {
-    font-size: 17px;
+    font-family: var(--font-roboto-sans);
+    font-size: 16.5px;
+    font-weight: 300;
     line-height: 1.6;
     color: var(--palette-slate-300);
     max-width: 680px;
@@ -119,16 +125,21 @@
 }
 
 .sectionTitle {
-    font-size: clamp(24px, 3vw, 36px);
-    font-weight: 700;
+    font-family: var(--font-roboto-sans);
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
     margin: 0 0 12px;
 }
 
 .sectionDesc {
-    color: var(--palette-slate-400);
+    color: rgba(var(--palette-white-rgb), 0.68);
+    font-family: var(--font-roboto-sans);
+    font-weight: 300;
     max-width: 600px;
     margin: 0 auto;
-    font-size: 15px;
+    font-size: 15.5px;
 
     :global([data-theme='light']) & {
         color: var(--palette-slate-500);

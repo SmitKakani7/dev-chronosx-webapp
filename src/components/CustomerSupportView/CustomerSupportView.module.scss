@@ -165,7 +165,7 @@
 }
 
 .infoTitle {
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     font-size: 22px;
     font-weight: 800;
     color: var(--text-on-dark);
@@ -219,7 +219,7 @@
     color: var(--brand-primary);
     font-size: 11.5px;
     font-weight: 800;
-    font-family: var(--font-mono, monospace);
+    font-family: var(--font-roboto-sans);
     flex-shrink: 0;
     box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.15);
 }
@@ -381,7 +381,7 @@
 }
 
 .formTitle {
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     font-size: 21px;
     font-weight: 800;
     color: var(--text-on-dark);

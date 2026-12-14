@@ -44,10 +44,10 @@
     .badgeText {
       color: var(--brand-primary);
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      font-family: var(--font-inter-sans), sans-serif;
+      font-family: var(--font-roboto-sans);
       white-space: nowrap;
 
       @include respond-to("sm") {
@@ -64,7 +64,7 @@
 
       .badgeText {
         color: var(--palette-emerald-600);
-        font-weight: 800;
+        font-weight: 600;
       }
     }
   }
@@ -73,11 +73,12 @@
      TITLE STYLING
      ---------------------------------------------------- */
   .title {
-    font-family: var(--font-inter-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 45px;
-    font-weight: 900;
-    line-height: 1.14;
-    letter-spacing: -1.3px;
+    font-family: var(--font-roboto-sans);
+    font-size: 42px;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
     color: var(--text-on-dark);
     margin: 0;
     -webkit-font-smoothing: antialiased;
@@ -86,25 +87,25 @@
     transition: color 0.3s ease;
 
     @include respond-to("md") {
-      font-size: 34px;
-      letter-spacing: -0.8px;
+      font-size: 32px;
+      letter-spacing: 0.01em;
     }
 
     @include respond-to("sm") {
-      font-size: 28px;
-      line-height: 1.18;
-      letter-spacing: -0.5px;
+      font-size: 26px;
+      line-height: 1.24;
+      letter-spacing: 0.01em;
     }
 
     @media (max-width: 420px) {
-      font-size: 26px;
-      line-height: 1.22;
-      letter-spacing: -0.4px;
+      font-size: 24px;
+      line-height: 1.26;
+      letter-spacing: 0.01em;
     }
 
     .title1 {
       color: var(--text-on-dark);
-      font-weight: 900;
+      font-weight: 300;
       -webkit-text-fill-color: var(--text-on-dark);
       background: none;
       -webkit-background-clip: initial;
@@ -120,7 +121,7 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
       display: inline;
-      font-weight: 900;
+      font-weight: 600;
     }
 
     :global(html.light) &,
@@ -128,11 +129,11 @@
     :global([data-theme='light']) &,
     :global(.light) & {
       color: var(--text-on-light);
-      font-weight: 900;
+      font-weight: 400;
 
       .title1 {
         color: var(--text-on-light);
-        font-weight: 900;
+        font-weight: 400;
         -webkit-text-fill-color: var(--text-on-light);
         background: none;
         -webkit-background-clip: initial;
@@ -146,7 +147,7 @@
         -webkit-text-fill-color: transparent;
         background-clip: text;
         display: inline;
-        font-weight: 900;
+        font-weight: 600;
       }
     }
   }
@@ -155,12 +156,12 @@
      DESCRIPTION PARAGRAPH
      ---------------------------------------------------- */
   .description {
-    color: var(--palette-slate-400);
+    color: rgba(var(--palette-white-rgb), 0.72);
     font-size: 16px;
     line-height: 1.62;
     margin: 14px 0 0 0;
-    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", var(--font-inter-sans), sans-serif;
-    font-weight: 400;
+    font-family: var(--font-roboto-sans);
+    font-weight: 300;
     transition: color 0.3s ease;
 
     @include respond-to("sm") {
@@ -170,8 +171,8 @@
     }
 
     :global(html.light) & {
-      color: var(--palette-slate-700);
-      font-weight: 500;
+      color: var(--palette-slate-600);
+      font-weight: 400;
     }
   }
 

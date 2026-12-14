@@ -190,18 +190,19 @@
         }
 
         .heroTitle {
-            font-size: 26px;
-            font-weight: 800;
+            font-size: 28px;
+            font-weight: 300;
             color: var(--text-on-dark);
-            letter-spacing: -0.4px;
+            letter-spacing: 0.01em;
             line-height: 1.25;
+            text-transform: uppercase;
             margin: 0;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
 
             .gradientText {
                 color: var(--brand-primary);
                 display: inline;
-                font-weight: 800;
+                font-weight: 600;
 
                 :global(html.light) &,
                 :global(html[data-theme='light']) &,
@@ -287,7 +288,7 @@
                         font-size: 12.5px;
                         font-weight: 700;
                         white-space: nowrap;
-                        font-family: var(--font-inter-sans), "Inter", sans-serif;
+                        font-family: var(--font-roboto-sans);
                     }
 
                     .metricLbl {
@@ -334,7 +335,7 @@
                     letter-spacing: 0.8px;
                     color: var(--palette-slate-400);
                     text-transform: uppercase;
-                    font-family: monospace;
+                    font-family: var(--font-roboto-sans);
                 }
 
                 .liveBadge {

@@ -134,7 +134,7 @@ export default function InteractiveCandlestickChart() {
                 background: { type: 'solid', color: '#FFFFFF' },
                 textColor: '#475569',
                 fontSize: 12,
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: '"Roboto", "Roboto Fallback", sans-serif',
                 attributionLogo: false,
             },
             grid: {

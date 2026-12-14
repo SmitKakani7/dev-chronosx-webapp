@@ -59,13 +59,17 @@
 }
 
 .ctaHeadline {
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
-  font-weight: 800;
+  font-family: var(--font-roboto-sans);
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   color: var(--text-on-dark);
   margin-bottom: 18px;
 
   @media (max-width: 576px) {
-    font-size: 1.85rem;
+    font-size: 1.75rem;
     margin-bottom: 14px;
   }
 
@@ -73,14 +77,17 @@
   :global(html[data-theme='light']) &,
   :global([data-theme='light']) & {
     color: var(--text-on-light);
+    font-weight: 400;
   }
 }
 
 .ctaSub {
   max-width: 680px;
   margin: 0 auto 40px;
-  font-size: 1.125rem;
-  color: rgba(var(--palette-white-rgb), 0.78);
+  font-family: var(--font-roboto-sans);
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: rgba(var(--palette-white-rgb), 0.74);
   line-height: 1.65;
 
   @media (max-width: 768px) {

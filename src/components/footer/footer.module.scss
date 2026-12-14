@@ -3,7 +3,7 @@
 @use '../../scss/font/font.scss' as *;
 
 .footer {
-    font-family: var(--font-inter-sans), var(--font-roboto-sans), "Inter", "Roboto", sans-serif;
+    font-family: var(--font-roboto-sans);
     padding: 30px 0 40px 0;
     position: relative;
     background: var(--bg-page-dark);
@@ -11,7 +11,7 @@
     border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
 
     a {
-        font-family: inherit;
+        font-family:var(--font-roboto-sans);
     }
 
     @include respond-to("md") {
@@ -108,11 +108,11 @@
         }
 
         .signatureTypography {
-            font-family: var(--font-inter-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: var(--font-roboto-sans);
             font-size: clamp(42px, 11.8vw, 168px);
-            font-weight: 900;
-            letter-spacing: -0.04em;
-            line-height: 0.92;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 0.94;
             margin: 0;
             text-align: center;
             width: 100%;
@@ -124,8 +124,8 @@
             text-rendering: optimizeLegibility;
 
             @include respond-to("sm") {
-                letter-spacing: -0.03em;
-                line-height: 0.95;
+                letter-spacing: 0.01em;
+                line-height: 0.96;
             }
         }
 
@@ -238,13 +238,14 @@
             }
 
             .brandDesc {
-                color: #9c9a96;
+                color: rgba(var(--palette-white-rgb), 0.68);
+                font-family: var(--font-roboto-sans);
                 font-size: 14.5px;
                 line-height: 1.65;
                 margin: 0 0 18px 0;
                 max-width: 330px;
                 text-align: start;
-                font-weight: 400;
+                font-weight: 300;
             }
 
             .statusBadge {
@@ -257,7 +258,7 @@
                 border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
                 color: var(--palette-emerald-500);
                 font-size: 12px;
-                font-weight: 700;
+                font-weight: 600;
                 letter-spacing: 0.4px;
 
                 span {
@@ -283,12 +284,12 @@
 
             h4 {
                 color: var(--palette-emerald-mint);
-                font-size: 14px;
-                font-weight: 800;
-                letter-spacing: 1.2px;
+                font-size: 13.5px;
+                font-weight: 600;
+                letter-spacing: 1.4px;
                 text-transform: uppercase;
                 margin: 0 0 20px 0;
-                font-family: var(--font-inter-sans), sans-serif;
+                font-family: var(--font-roboto-sans);
                 position: relative;
                 text-align: start;
 

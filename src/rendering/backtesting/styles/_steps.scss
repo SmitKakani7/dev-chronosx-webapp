@@ -87,10 +87,11 @@
 }
 
 .stepNumber {
+  font-family: var(--font-roboto-sans);
   font-size: 32px;
-  font-weight: 900;
+  font-weight: 600;
   color: rgba(var(--palette-emerald-rgb), 0.5);
-  letter-spacing: -1px;
+  letter-spacing: 0.02em;
   transition: all 0.3s ease;
 
   @media (max-width: 576px) {

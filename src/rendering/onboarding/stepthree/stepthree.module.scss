@@ -60,18 +60,20 @@
 
     .mainTitle {
         font-size: 34px;
-        font-weight: 700;
+        font-weight: 300;
+        text-transform: uppercase;
         color: var(--text-on-dark);
-        line-height: 1.15;
+        line-height: 1.2;
         margin: 0 0 10px 0;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
-        letter-spacing: -0.5px;
+        font-family: var(--font-roboto-sans);
+        letter-spacing: 0.01em;
 
         :global(html.light) &,
         :global(html[data-theme='light']) &,
         :global([data-theme='light']) &,
         :global(.light) & {
             color: var(--text-on-light);
+            font-weight: 400;
         }
 
         @include respond-to('lg') {
@@ -88,6 +90,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: inline;
+            font-weight: 600;
 
             :global(html.light) &,
             :global(html[data-theme='light']) &,
@@ -106,7 +109,7 @@
         font-size: 14.5px;
         line-height: 1.5;
         margin: 0;
-        font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
 
         :global(html.light) &,
         :global(html[data-theme='light']) &,
@@ -346,7 +349,7 @@
                 font-size: 15px;
                 font-weight: 700;
                 margin: 0 0 3px 0;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
             }
 
             .marketDesc {
@@ -354,7 +357,7 @@
                 font-size: 12px;
                 line-height: 1.4;
                 margin: 0;
-                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
             }
         }
 
@@ -374,7 +377,7 @@
     margin-top: 24px;
     color: rgba(var(--palette-white-rgb), 0.5);
     font-size: 13px;
-    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
 
     svg {
         color: var(--brand-primary);

@@ -254,13 +254,13 @@ export default function BeforeAfterComparison() {
 
               {/* Dotted Level Lines with Volume Labels Across Chart */}
               <line x1={padding.left + 40 * candleWidth} y1={priceToY(576)} x2={width - padding.right + 10} y2={priceToY(576)} stroke="#EF5350" strokeDasharray="3 3" strokeWidth="1.2" />
-              <text x={width - padding.right + 15} y={priceToY(576) + 4} fill="#EF5350" fontSize="10" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold">576.825K (100%)</text>
+              <text x={width - padding.right + 15} y={priceToY(576) + 4} fill="#EF5350" fontSize="10" fontFamily="var(--font-roboto-sans)" fontWeight="bold">576.825K (100%)</text>
 
               <line x1={padding.left + 40 * candleWidth} y1={priceToY(495)} x2={width - padding.right + 10} y2={priceToY(495)} stroke="#38BDF8" strokeDasharray="3 3" strokeWidth="1.2" />
-              <text x={width - padding.right + 15} y={priceToY(495) + 4} fill="#38BDF8" fontSize="10" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold">404.007K (77%)</text>
+              <text x={width - padding.right + 15} y={priceToY(495) + 4} fill="#38BDF8" fontSize="10" fontFamily="var(--font-roboto-sans)" fontWeight="bold">404.007K (77%)</text>
 
               <line x1={padding.left + 40 * candleWidth} y1={priceToY(462)} x2={width - padding.right + 10} y2={priceToY(462)} stroke="#38BDF8" strokeDasharray="3 3" strokeWidth="1.2" />
-              <text x={width - padding.right + 15} y={priceToY(462) + 4} fill="#38BDF8" fontSize="10" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold">1.431M (22%)</text>
+              <text x={width - padding.right + 15} y={priceToY(462) + 4} fill="#38BDF8" fontSize="10" fontFamily="var(--font-roboto-sans)" fontWeight="bold">1.431M (22%)</text>
 
               {/* Current Price Dotted Baseline */}
               <line x1={0} y1={priceToY(currentPrice)} x2={width - padding.right} y2={priceToY(currentPrice)} stroke="#EF4444" strokeDasharray="3 3" strokeWidth="1.2" />
@@ -289,67 +289,67 @@ export default function BeforeAfterComparison() {
               <g transform={`translate(${padding.left + 2 * candleWidth - 40}, ${priceToY(545) - 40})`} filter="url(#sellBadgeGlow)">
                 <rect width="80" height="27" rx="6" fill="url(#sellBadgeGrad)" stroke="rgba(255, 255, 255, 0.28)" strokeWidth="0.8" />
                 <polygon points="40,32 35,27 45,27" fill="#BE123C" />
-                <text x="40" y="11.5" fill="#FFFFFF" fontSize="8" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="800" letterSpacing="0.6" textAnchor="middle">{t('homeSections.comparison.sellSignal', 'SELL SIGNAL')}</text>
-                <text x="40" y="22.5" fill="#81D9FF" fontSize="9.5" fontFamily="system-ui, -apple-system, monospace" fontWeight="800" textAnchor="middle">$545.00</text>
+                <text x="40" y="11.5" fill="#FFFFFF" fontSize="8" fontFamily="var(--font-roboto-sans)" fontWeight="800" letterSpacing="0.6" textAnchor="middle">{t('homeSections.comparison.sellSignal', 'SELL SIGNAL')}</text>
+                <text x="40" y="22.5" fill="#81D9FF" fontSize="9.5" fontFamily="var(--font-roboto-sans)" fontWeight="800" textAnchor="middle">$545.00</text>
               </g>
               <line x1={padding.left + 2 * candleWidth} y1={priceToY(472)} x2={padding.left + 8 * candleWidth} y2={priceToY(472)} stroke="#EF5350" strokeDasharray="3 3" strokeWidth="1" />
               <circle cx={padding.left + 7.5 * candleWidth} cy={priceToY(472)} r="3.5" fill="#EF5350" />
-              <text x={padding.left + 7.5 * candleWidth - 6} y={priceToY(472) - 6} fill="#EF5350" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold">TP1</text>
+              <text x={padding.left + 7.5 * candleWidth - 6} y={priceToY(472) - 6} fill="#EF5350" fontSize="9" fontFamily="var(--font-roboto-sans)" fontWeight="bold">TP1</text>
 
               <line x1={padding.left + 8 * candleWidth} y1={priceToY(430)} x2={padding.left + 16 * candleWidth} y2={priceToY(430)} stroke="#EF5350" strokeDasharray="3 3" strokeWidth="1" />
               <circle cx={padding.left + 15.5 * candleWidth} cy={priceToY(430)} r="3.5" fill="#EF5350" />
-              <text x={padding.left + 15.5 * candleWidth - 6} y={priceToY(430) + 12} fill="#EF5350" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold">TP2</text>
+              <text x={padding.left + 15.5 * candleWidth - 6} y={priceToY(430) + 12} fill="#EF5350" fontSize="9" fontFamily="var(--font-roboto-sans)" fontWeight="bold">TP2</text>
 
               <circle cx={padding.left + 26 * candleWidth} cy={priceToY(405)} r="3.5" fill="#EF5350" />
-              <text x={padding.left + 26 * candleWidth - 6} y={priceToY(405) + 12} fill="#EF5350" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold">TP3</text>
+              <text x={padding.left + 26 * candleWidth - 6} y={priceToY(405) + 12} fill="#EF5350" fontSize="9" fontFamily="var(--font-roboto-sans)" fontWeight="bold">TP3</text>
 
               {/* SIGNAL 2 (BOTTOM 1 LONG): Buy Signal $410.00 */}
               <g transform={`translate(${padding.left + 27 * candleWidth - 40}, ${priceToY(410) + 10})`} filter="url(#buyBadgeGlow)">
                 <polygon points="40,-5 35,0 45,0" fill="#10B981" />
                 <rect width="80" height="27" rx="6" fill="url(#buyBadgeGrad)" stroke="rgba(255, 255, 255, 0.28)" strokeWidth="0.8" />
-                <text x="40" y="11.5" fill="#FFFFFF" fontSize="8" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="800" letterSpacing="0.6" textAnchor="middle">{t('homeSections.comparison.buySignal', 'BUY SIGNAL')}</text>
-                <text x="40" y="22.5" fill="#E6FFFA" fontSize="9.5" fontFamily="system-ui, -apple-system, monospace" fontWeight="800" textAnchor="middle">$410.00</text>
+                <text x="40" y="11.5" fill="#FFFFFF" fontSize="8" fontFamily="var(--font-roboto-sans)" fontWeight="800" letterSpacing="0.6" textAnchor="middle">{t('homeSections.comparison.buySignal', 'BUY SIGNAL')}</text>
+                <text x="40" y="22.5" fill="#E6FFFA" fontSize="9.5" fontFamily="var(--font-roboto-sans)" fontWeight="800" textAnchor="middle">$410.00</text>
               </g>
 
               <line x1={padding.left + 27 * candleWidth} y1={priceToY(500)} x2={padding.left + 32 * candleWidth} y2={priceToY(500)} stroke="#26A69A" strokeDasharray="3 3" strokeWidth="1" />
               <circle cx={padding.left + 31.5 * candleWidth} cy={priceToY(500)} r="3.5" fill="#26A69A" />
-              <text x={padding.left + 31.5 * candleWidth - 6} y={priceToY(500) - 6} fill="#26A69A" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold">TP1</text>
+              <text x={padding.left + 31.5 * candleWidth - 6} y={priceToY(500) - 6} fill="#26A69A" fontSize="9" fontFamily="var(--font-roboto-sans)" fontWeight="bold">TP1</text>
 
               <line x1={padding.left + 32 * candleWidth} y1={priceToY(542)} x2={padding.left + 37 * candleWidth} y2={priceToY(542)} stroke="#26A69A" strokeDasharray="3 3" strokeWidth="1" />
               <circle cx={padding.left + 36.5 * candleWidth} cy={priceToY(542)} r="3.5" fill="#26A69A" />
-              <text x={padding.left + 36.5 * candleWidth - 6} y={priceToY(542) - 6} fill="#26A69A" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold">TP2</text>
+              <text x={padding.left + 36.5 * candleWidth - 6} y={priceToY(542) - 6} fill="#26A69A" fontSize="9" fontFamily="var(--font-roboto-sans)" fontWeight="bold">TP2</text>
 
               <line x1={padding.left + 37 * candleWidth} y1={priceToY(576)} x2={padding.left + 42 * candleWidth} y2={priceToY(576)} stroke="#26A69A" strokeDasharray="3 3" strokeWidth="1" />
               <circle cx={padding.left + 41.5 * candleWidth} cy={priceToY(576)} r="3.5" fill="#26A69A" />
-              <text x={padding.left + 41.5 * candleWidth - 6} y={priceToY(576) - 6} fill="#26A69A" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold">TP3</text>
+              <text x={padding.left + 41.5 * candleWidth - 6} y={priceToY(576) - 6} fill="#26A69A" fontSize="9" fontFamily="var(--font-roboto-sans)" fontWeight="bold">TP3</text>
 
               {/* SIGNAL 3 (TOP PEAK SHORT): Sell Signal $585.00 */}
               <g transform={`translate(${padding.left + 42 * candleWidth - 40}, ${priceToY(585) - 40})`} filter="url(#sellBadgeGlow)">
                 <rect width="80" height="27" rx="6" fill="url(#sellBadgeGrad)" stroke="rgba(255, 255, 255, 0.28)" strokeWidth="0.8" />
                 <polygon points="40,32 35,27 45,27" fill="#BE123C" />
-                <text x="40" y="11.5" fill="#FFFFFF" fontSize="8" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="800" letterSpacing="0.6" textAnchor="middle">{t('homeSections.comparison.sellSignal', 'SELL SIGNAL')}</text>
-                <text x="40" y="22.5" fill="#81D9FF" fontSize="9.5" fontFamily="system-ui, -apple-system, monospace" fontWeight="800" textAnchor="middle">$585.00</text>
+                <text x="40" y="11.5" fill="#FFFFFF" fontSize="8" fontFamily="var(--font-roboto-sans)" fontWeight="800" letterSpacing="0.6" textAnchor="middle">{t('homeSections.comparison.sellSignal', 'SELL SIGNAL')}</text>
+                <text x="40" y="22.5" fill="#81D9FF" fontSize="9.5" fontFamily="var(--font-roboto-sans)" fontWeight="800" textAnchor="middle">$585.00</text>
               </g>
 
               <line x1={padding.left + 42 * candleWidth} y1={priceToY(536)} x2={padding.left + 46 * candleWidth} y2={priceToY(536)} stroke="#EF5350" strokeDasharray="3 3" strokeWidth="1" />
               <circle cx={padding.left + 45.5 * candleWidth} cy={priceToY(536)} r="3.5" fill="#EF5350" />
-              <text x={padding.left + 45.5 * candleWidth - 6} y={priceToY(536) + 12} fill="#EF5350" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold">TP1</text>
+              <text x={padding.left + 45.5 * candleWidth - 6} y={priceToY(536) + 12} fill="#EF5350" fontSize="9" fontFamily="var(--font-roboto-sans)" fontWeight="bold">TP1</text>
 
               <line x1={padding.left + 46 * candleWidth} y1={priceToY(495)} x2={padding.left + 48 * candleWidth} y2={priceToY(495)} stroke="#EF5350" strokeDasharray="3 3" strokeWidth="1" />
               <circle cx={padding.left + 47.5 * candleWidth} cy={priceToY(495)} r="3.5" fill="#EF5350" />
-              <text x={padding.left + 47.5 * candleWidth - 6} y={priceToY(495) + 12} fill="#EF5350" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold">TP2</text>
+              <text x={padding.left + 47.5 * candleWidth - 6} y={priceToY(495) + 12} fill="#EF5350" fontSize="9" fontFamily="var(--font-roboto-sans)" fontWeight="bold">TP2</text>
 
               {/* SIGNAL 4 (V-REVERSAL LONG): Buy Signal $462.00 */}
               <g transform={`translate(${padding.left + 50 * candleWidth - 40}, ${priceToY(460) + 10})`} filter="url(#buyBadgeGlow)">
                 <polygon points="40,-5 35,0 45,0" fill="#10B981" />
                 <rect width="80" height="27" rx="6" fill="url(#buyBadgeGrad)" stroke="rgba(255, 255, 255, 0.28)" strokeWidth="0.8" />
-                <text x="40" y="11.5" fill="#FFFFFF" fontSize="8" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="800" letterSpacing="0.6" textAnchor="middle">{t('homeSections.comparison.buySignal', 'BUY SIGNAL')}</text>
-                <text x="40" y="22.5" fill="#E6FFFA" fontSize="9.5" fontFamily="system-ui, -apple-system, monospace" fontWeight="800" textAnchor="middle">$462.00</text>
+                <text x="40" y="11.5" fill="#FFFFFF" fontSize="8" fontFamily="var(--font-roboto-sans)" fontWeight="800" letterSpacing="0.6" textAnchor="middle">{t('homeSections.comparison.buySignal', 'BUY SIGNAL')}</text>
+                <text x="40" y="22.5" fill="#E6FFFA" fontSize="9.5" fontFamily="var(--font-roboto-sans)" fontWeight="800" textAnchor="middle">$462.00</text>
               </g>
 
               <line x1={padding.left + 50 * candleWidth} y1={priceToY(555)} x2={padding.left + 55 * candleWidth} y2={priceToY(555)} stroke="#26A69A" strokeDasharray="3 3" strokeWidth="1" />
               <circle cx={padding.left + 54.5 * candleWidth} cy={priceToY(555)} r="3.5" fill="#26A69A" />
-              <text x={padding.left + 54.5 * candleWidth - 6} y={priceToY(555) - 6} fill="#26A69A" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="bold">TP1</text>
+              <text x={padding.left + 54.5 * candleWidth - 6} y={priceToY(555) - 6} fill="#26A69A" fontSize="9" fontFamily="var(--font-roboto-sans)" fontWeight="bold">TP1</text>
             </svg>
 
             {/* MTF Telemetry & Backtest Table HUD Overlay */}

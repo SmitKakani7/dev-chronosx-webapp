@@ -40,7 +40,7 @@
         font-weight: 500;
         text-align: center;
         line-height: 130%;
-        font-family: var(--font-inter-sans);
+        font-family: var(--font-roboto-sans);
 
         @include respond-to("md") {
             font-size: 40px;
@@ -63,7 +63,7 @@
         font-weight: 400;
         line-height: 130%;
         margin: 16px 0 40px 0;
-        font-family: var(--font-inter-sans);
+        font-family: var(--font-roboto-sans);
         text-align: center;
 
         @include respond-to("sm") {
@@ -120,7 +120,7 @@
         color: #CACACA;
         text-align: center;
         font-size: 16px;
-        font-family: var(--font-inter-sans);
+        font-family: var(--font-roboto-sans);
         font-weight: 400;
         line-height: 130%;
     }

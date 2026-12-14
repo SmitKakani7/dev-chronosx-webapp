@@ -55,14 +55,16 @@
 }
 
 .heroTitle {
-  font-size: clamp(2.2rem, 5vw, 4.2rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-family: var(--font-roboto-sans);
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   margin-bottom: 24px;
 
   @media (max-width: 576px) {
-    font-size: 2rem;
+    font-size: 1.85rem;
     margin-bottom: 16px;
   }
 
@@ -72,6 +74,7 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline;
+    font-weight: 600;
   }
 
   :global(html.light) &,

@@ -88,7 +88,7 @@
         .dropdownHeaderTag {
             color: var(--palette-emerald-700);
             border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
-            font-weight: 800;
+            font-weight: 600;
         }
 
         .dropdownGrid {
@@ -158,7 +158,7 @@
                     .itemTitleRow {
                         .itemTitle {
                             color: var(--text-on-light);
-                            font-weight: 700;
+                            font-weight: 600;
                             transition: color 0.2s ease;
                         }
 

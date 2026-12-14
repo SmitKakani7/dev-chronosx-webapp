@@ -106,11 +106,12 @@
     }
 
     h2 {
-      font-family: var(--font-inter-sans), sans-serif;
-      font-size: 45px;
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -1.2px;
+      font-family: var(--font-roboto-sans);
+      font-size: 42px;
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
       color: var(--text-on-dark);
       margin: 0 0 16px 0;
 
@@ -119,25 +120,27 @@
         background: none;
         -webkit-text-fill-color: initial;
         display: inline;
+        font-weight: 600;
       }
 
       @include respond-to("tab") {
-        font-size: 34px;
-        letter-spacing: -0.8px;
+        font-size: 32px;
+        letter-spacing: 0.01em;
       }
 
       @include respond-to("sm") {
-        font-size: 28px;
+        font-size: 26px;
       }
     }
 
     .subtext {
-      color: #9c9a96;
-      font-size: 17px;
-      line-height: 1.5;
+      color: rgba(var(--palette-white-rgb), 0.72);
+      font-family: var(--font-roboto-sans);
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.6;
       margin: 0;
       max-width: 600px;
-      @include font-normal;
 
       @include respond-to("tab") {
         font-size: 15px;

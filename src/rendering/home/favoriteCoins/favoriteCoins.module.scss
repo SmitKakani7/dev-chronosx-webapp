@@ -106,7 +106,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-family: monospace, sans-serif;
+      font-family: var(--font-roboto-sans);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 1.4px;
@@ -129,11 +129,12 @@
     }
 
     .title {
-      font-family: var(--font-inter-sans), sans-serif;
-      font-size: 50px;
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -1.2px;
+      font-family: var(--font-roboto-sans);
+      font-size: 44px;
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
       color: var(--text-on-dark);
       margin: 0 0 18px 0;
 
@@ -142,24 +143,26 @@
         background: none;
         -webkit-text-fill-color: initial;
         display: inline;
+        font-weight: 600;
       }
 
       @include respond-to("tab") {
-        font-size: 36px;
-        letter-spacing: -0.8px;
+        font-size: 34px;
+        letter-spacing: 0.01em;
       }
 
       @include respond-to("sm") {
-        font-size: 28px;
+        font-size: 26px;
       }
     }
 
     .subtitle {
-      color: #9CA3AF;
-      font-size: 17px;
+      color: rgba(var(--palette-white-rgb), 0.72);
+      font-family: var(--font-roboto-sans);
+      font-size: 16px;
+      font-weight: 300;
       line-height: 1.6;
       margin: 0;
-      @include font-normal;
 
       @include respond-to("tab") {
         font-size: 14.5px;
@@ -308,7 +311,7 @@
       }
 
       .fallbackChar {
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         font-size: 15px;
         font-weight: 800;
         color: var(--palette-emerald-mint);
@@ -332,7 +335,7 @@
           gap: 6px;
 
           .assetName {
-            font-family: var(--font-inter-sans), sans-serif;
+            font-family: var(--font-roboto-sans);
             font-size: 14px;
             font-weight: 700;
             color: var(--text-on-dark);
@@ -340,7 +343,7 @@
           }
 
           .tvSymbol {
-            font-family: monospace, sans-serif;
+            font-family: var(--font-roboto-sans);
             font-size: 9.5px;
             font-weight: 700;
             color: #9CA3AF;
@@ -349,7 +352,7 @@
         }
 
         .signalTag {
-          font-family: monospace, sans-serif;
+          font-family: var(--font-roboto-sans);
           font-size: 8.5px;
           font-weight: 800;
           color: var(--palette-emerald-mint);
@@ -371,7 +374,7 @@
           display: flex;
           align-items: center;
           gap: 8px;
-          font-family: monospace, sans-serif;
+          font-family: var(--font-roboto-sans);
 
           .priceText {
             font-size: 14px;

@@ -9,15 +9,18 @@
 
     .title {
       color: var(--text-on-light);
+      font-weight: 400;
 
       span {
         color: var(--palette-emerald-600);
         -webkit-text-fill-color: var(--palette-emerald-600);
+        font-weight: 600;
       }
     }
 
     .desc {
-      color: var(--palette-slate-800);
+      color: var(--palette-slate-600);
+      font-weight: 400;
     }
 
     .sub {

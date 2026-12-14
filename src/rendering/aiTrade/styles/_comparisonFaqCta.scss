@@ -359,16 +359,19 @@
 }
 
 .ctaTitle {
-    font-size: 44px;
-    font-weight: 800;
-    line-height: 1.15;
+    font-family: var(--font-roboto-sans);
+    font-size: 42px;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
     color: var(--text-on-dark);
     margin-bottom: 16px;
     position: relative;
     z-index: 1;
 
     @include respond-to('md') {
-        font-size: 36px;
+        font-size: 32px;
     }
 
     @include respond-to('sm') {
@@ -377,9 +380,11 @@
 }
 
 .ctaDesc {
-    font-size: 17px;
+    font-family: var(--font-roboto-sans);
+    font-size: 16px;
+    font-weight: 300;
     line-height: 1.6;
-    color: #C5C5C5;
+    color: rgba(var(--palette-white-rgb), 0.72);
     max-width: 680px;
     margin: 0 auto 34px auto;
     position: relative;

@@ -30,7 +30,7 @@ $danger: var(--palette-red-400);
         color: #040300;
         font-size: 13px;
         font-weight: 700;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         cursor: pointer;
         transition: all 0.25s ease;
         box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.35);
@@ -112,7 +112,7 @@ $danger: var(--palette-red-400);
                 color: var(--text-on-dark);
                 font-size: 22px;
                 font-weight: 700;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 line-height: 1.2;
 
                 .unitText {
@@ -125,14 +125,14 @@ $danger: var(--palette-red-400);
                 color: var(--brand-primary);
                 font-size: 26px;
                 font-weight: 700;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 line-height: 1.2;
             }
             .kpiValueAmber {
                 color: var(--palette-amber-500);
                 font-size: 22px;
                 font-weight: 700;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 line-height: 1.2;
             }
             .kpiSub {
@@ -177,7 +177,7 @@ $danger: var(--palette-red-400);
                 color: rgba(var(--palette-white-rgb), 0.65);
                 font-size: 13px;
                 font-weight: 600;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 cursor: pointer;
                 transition: all 0.2s ease;
                 white-space: nowrap;
@@ -192,7 +192,7 @@ $danger: var(--palette-red-400);
                     border-radius: 9999px;
                     font-size: 11px;
                     font-weight: 700;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     line-height: 1;
                     background: rgba(var(--palette-white-rgb), 0.08);
                     color: rgba(var(--palette-white-rgb), 0.85);
@@ -266,7 +266,7 @@ $danger: var(--palette-red-400);
                         font-size: 32px;
                         font-weight: 800;
                         color: var(--brand-primary);
-                        font-family: var(--font-inter-sans), "Inter", sans-serif;
+                        font-family: var(--font-roboto-sans);
                         line-height: 1;
                     }
                 }
@@ -345,7 +345,7 @@ $danger: var(--palette-red-400);
                         font-size: 13.5px;
                         font-weight: 700;
                         color: var(--text-on-dark);
-                        font-family: var(--font-inter-sans), "Inter", sans-serif;
+                        font-family: var(--font-roboto-sans);
                     }
                 }
                 .slabTableWrap {
@@ -435,7 +435,7 @@ $danger: var(--palette-red-400);
                 font-size: 16px;
                 font-weight: 700;
                 margin: 0;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
             }
             .faqGrid {
                 display: grid;
@@ -487,7 +487,7 @@ $danger: var(--palette-red-400);
                     font-size: 18px;
                     font-weight: 700;
                     margin: 0;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                 }
 
                 p {
@@ -517,7 +517,7 @@ $danger: var(--palette-red-400);
                     outline: none;
                     color: var(--text-on-dark);
                     font-size: 13px;
-                    font-family: 'Consolas', 'Menlo', 'Monaco', 'Courier New', Courier, monospace;
+                    font-family: var(--font-roboto-sans);
                     width: 100%;
                 }
                 .copyBtn {
@@ -531,7 +531,7 @@ $danger: var(--palette-red-400);
                     border-radius: 8px;
                     font-size: 13px;
                     font-weight: 700;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     cursor: pointer;
                     white-space: nowrap;
                     transition: all 0.2s ease;
@@ -569,7 +569,7 @@ $danger: var(--palette-red-400);
                         padding: 4px 10px;
                         border-radius: 6px;
                         color: var(--brand-primary);
-                        font-family: 'Consolas', 'Menlo', 'Monaco', 'Courier New', Courier, monospace;
+                        font-family: var(--font-roboto-sans);
                         font-weight: 700;
                         font-size: 13px;
                         letter-spacing: 0.5px;

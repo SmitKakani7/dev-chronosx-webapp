@@ -152,7 +152,7 @@
 }
 
 .invoiceCol {
-    font-family: monospace;
+    font-family: var(--font-roboto-sans);
     font-weight: 700;
     color: var(--text-on-dark);
 }
@@ -197,7 +197,7 @@
     display: block;
     font-size: 0.68rem;
     color: rgba(var(--palette-white-rgb), 0.45);
-    font-family: monospace;
+    font-family: var(--font-roboto-sans);
     margin-top: 2px;
 }
 

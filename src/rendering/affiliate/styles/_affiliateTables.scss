@@ -58,7 +58,7 @@ $danger: var(--palette-red-400);
                     font-size: 19px;
                     font-weight: 700;
                     margin: 0;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     letter-spacing: -0.2px;
 
                     [data-theme='light'] &, :global(html.light) &, :global([data-theme='light']) &, :global(.light) &, :global(.isLight) & {
@@ -239,7 +239,7 @@ $danger: var(--palette-red-400);
                     }
 
                     .monoId {
-                        font-family: monospace;
+                        font-family: var(--font-roboto-sans);
                         color: rgba(var(--palette-white-rgb), 0.6);
                     }
 
@@ -260,7 +260,7 @@ $danger: var(--palette-red-400);
                         display: flex;
                         align-items: center;
                         gap: 6px;
-                        font-family: monospace;
+                        font-family: var(--font-roboto-sans);
                         font-size: 12px;
 
                         .miniCopyIconBtn {
@@ -396,7 +396,7 @@ $danger: var(--palette-red-400);
                         color: var(--brand-primary);
                         text-decoration: none;
                         font-size: 12px;
-                        font-family: monospace;
+                        font-family: var(--font-roboto-sans);
 
                         &:hover {
                             text-decoration: underline;
@@ -530,7 +530,7 @@ $danger: var(--palette-red-400);
                     font-size: 15px;
                     font-weight: 700;
                     margin: 0;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     line-height: 1.3;
                 }
 

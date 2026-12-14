@@ -247,7 +247,7 @@
         border-radius: 14px;
         overflow: visible;
         touch-action: pan-y;
-        font-family: 'Inter', system-ui, sans-serif;
+        font-family: var(--font-roboto-sans);
         box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.2);
 
         &.lightThemePane {
@@ -478,7 +478,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        font-family: var(--font-roboto), var(--font-inter-sans), monospace;
+        font-family: var(--font-roboto-sans);
         font-size: 13px;
         font-weight: 700;
         letter-spacing: 0.2px;

@@ -69,7 +69,7 @@
                     color: var(--text-on-dark);
                     font-size: 16px;
                     font-weight: 700;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     margin: 0 0 2px;
 
                     [data-theme='light'] &,
@@ -99,7 +99,7 @@
             padding: 8px 18px;
             font-size: 13px;
             font-weight: 600;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             cursor: pointer;
             transition: all 0.2s ease;
             flex-shrink: 0;
@@ -157,7 +157,7 @@
                 font-size: 26px;
                 font-weight: 700;
                 color: var(--brand-primary);
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 letter-spacing: 1px;
                 text-transform: uppercase;
                 user-select: none;
@@ -192,7 +192,7 @@
                 color: var(--text-on-dark);
                 font-size: 20px;
                 font-weight: 700;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 margin: 0;
 
                 [data-theme='light'] &,
@@ -246,7 +246,7 @@
             .uidBadge {
                 color: rgba(var(--palette-white-rgb), 0.55);
                 font-size: 12px;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 background: rgba(var(--palette-white-rgb), 0.05);
                 border: 1px solid rgba(var(--palette-white-rgb), 0.08);
                 padding: 2px 8px;
@@ -325,7 +325,7 @@
                 color: var(--text-on-dark);
                 font-size: 14px;
                 font-weight: 600;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 word-break: break-word;
             }
         }

@@ -47,7 +47,7 @@
                 .badgeText {
                     color: rgba(var(--palette-white-rgb), 0.92);
                     font-size: 14px;
-                    font-family: var(--font-inter-sans), sans-serif;
+                    font-family: var(--font-roboto-sans);
                     font-weight: 500;
                     display: flex;
                     align-items: center;
@@ -64,11 +64,11 @@
 
     // High Impact Centered Headline with Candlesticks SVG Icon
     .heroTitle {
-        font-family: var(--font-inter-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        font-size: clamp(32px, 4.4vw, 54px);
-        line-height: 1.14;
-        font-weight: 400;
-        letter-spacing: -0.02em;
+        font-family: var(--font-roboto-sans);
+        font-size: clamp(32px, 4.4vw, 56px);
+        line-height: 1.18;
+        font-weight: 300;
+        letter-spacing: 0.01em;
         color: var(--text-on-dark);
         margin: 0 0 20px 0;
         text-align: center;
@@ -121,7 +121,7 @@
 
         @include respond-to("tab") {
             font-size: 38px;
-            letter-spacing: -0.8px;
+            letter-spacing: 0.01em;
 
             .titleLine2 {
                 gap: 10px;
@@ -135,8 +135,8 @@
 
         @include respond-to("sm") {
             font-size: 26px;
-            letter-spacing: -0.5px;
-            line-height: 1.22;
+            letter-spacing: 0.01em;
+            line-height: 1.24;
             margin-bottom: 16px;
 
             .titleLine1 {
@@ -156,9 +156,10 @@
 
     // Centered Hero Description
     .heroDesc {
-        color: var(--text-on-dark);
-        font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+        color: rgba(var(--palette-white-rgb), 0.74);
+        font-family: var(--font-roboto-sans);
         font-size: 16px;
+        font-weight: 300;
         line-height: 1.6;
         margin: 0 auto 34px auto;
         max-width: 680px;
@@ -291,7 +292,7 @@
 
             .trustHighlight {
                 color: var(--text-on-dark);
-                font-family: var(--font-inter, sans-serif);
+                font-family: var(--font-roboto-sans);
                 font-size: 13px;
                 font-weight: 500;
                 letter-spacing: -0.1px;
@@ -300,7 +301,7 @@
 
             .trustSub {
                 color: rgba(var(--palette-white-rgb), 0.68);
-                font-family: var(--font-inter, sans-serif);
+                font-family: var(--font-roboto-sans);
                 font-size: 12px;
                 font-weight: 400;
                 white-space: nowrap;
@@ -522,7 +523,7 @@
         font-weight: 700;
         color: var(--text-on-dark);
         line-height: 1.25;
-        font-family: var(--font-inter, sans-serif);
+        font-family: var(--font-roboto-sans);
         letter-spacing: 0.1px;
 
         @include respond-to("sm") {
@@ -539,7 +540,7 @@
         padding: 2px 7px;
         border-radius: 4px;
         letter-spacing: 0.6px;
-        font-family: var(--font-inter, sans-serif);
+        font-family: var(--font-roboto-sans);
         line-height: 1.2;
         text-transform: uppercase;
         white-space: nowrap;
@@ -557,7 +558,7 @@
         line-height: 1.45;
         color: var(--palette-slate-400);
         font-weight: 400;
-        font-family: var(--font-inter, sans-serif);
+        font-family: var(--font-roboto-sans);
 
         @include respond-to("sm") {
             font-size: 12px;

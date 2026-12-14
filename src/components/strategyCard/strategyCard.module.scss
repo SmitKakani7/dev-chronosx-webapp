@@ -358,7 +358,7 @@
         .periodPnl {
             color: var(--brand-primary);
             font-weight: 700;
-            font-family: inherit;
+            font-family:var(--font-roboto-sans);
 
             .periodReturn {
                 color: var(--palette-emerald-500);

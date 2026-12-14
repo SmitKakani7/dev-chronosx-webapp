@@ -50,10 +50,12 @@
     /* Section Headings */
     .sectionTitle {
         color: var(--text-on-light);
+        font-weight: 400;
     }
 
     .sectionSubtitle {
         color: var(--palette-slate-600);
+        font-weight: 400;
     }
 
     .sectionBadge {
@@ -65,10 +67,12 @@
     /* 1. Hero Section */
     .heroMainTitle {
         color: var(--text-on-light);
+        font-weight: 400;
     }
 
     .heroSubtitle {
         color: var(--palette-slate-600);
+        font-weight: 400;
     }
 
     .heroSecondaryBtn {

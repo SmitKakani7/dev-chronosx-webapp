@@ -216,11 +216,11 @@
 
     .metricValue {
         font-size: 1.65rem;
-        font-weight: 800;
+        font-weight: 600;
         color: var(--text-on-dark);
-        letter-spacing: -0.02em;
+        letter-spacing: 0.01em;
         margin: 0;
-        font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+        font-family: var(--font-roboto-sans);
         line-height: 1.2;
 
         .unit {

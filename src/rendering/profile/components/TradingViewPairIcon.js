@@ -134,14 +134,14 @@ export const FLAG_ICONS = {
     US30: (
         <svg viewBox="0 0 20 20" width="100%" height="100%" fill="none">
             <circle cx="10" cy="10" r="10" fill="#1E3A8A" />
-            <text x="10" y="13.5" textAnchor="middle" fill="#60A5FA" fontSize="8" fontWeight="900" fontFamily="sans-serif">30</text>
+            <text x="10" y="13.5" textAnchor="middle" fill="#60A5FA" fontSize="8" fontWeight="900" fontFamily="var(--font-roboto-sans)">30</text>
         </svg>
     ),
     // Nasdaq 100 (NAS100)
     NAS100: (
         <svg viewBox="0 0 20 20" width="100%" height="100%" fill="none">
             <circle cx="10" cy="10" r="10" fill="#0369A1" />
-            <text x="10" y="13.5" textAnchor="middle" fill="#38BDF8" fontSize="7" fontWeight="900" fontFamily="sans-serif">100</text>
+            <text x="10" y="13.5" textAnchor="middle" fill="#38BDF8" fontSize="7" fontWeight="900" fontFamily="var(--font-roboto-sans)">100</text>
         </svg>
     ),
     // Global / Overlap

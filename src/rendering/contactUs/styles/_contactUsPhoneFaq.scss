@@ -86,7 +86,7 @@
         outline: none;
         color: var(--text-on-dark);
         font-size: 14.5px;
-        font-family: inherit;
+        font-family:var(--font-roboto-sans);
         height: 100%;
         padding: 0;
         margin: 0;
@@ -145,7 +145,7 @@
         outline: none;
         color: var(--text-on-dark);
         font-size: 14.5px;
-        font-family: inherit;
+        font-family:var(--font-roboto-sans);
         resize: vertical;
         min-height: 110px;
         line-height: 1.6;
@@ -186,7 +186,7 @@
     padding: 14px 32px;
     font-size: 15px;
     font-weight: 700;
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -272,7 +272,7 @@
     color: var(--text-on-dark);
     font-size: 26px;
     font-weight: 700;
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     margin-bottom: 12px;
 
     :global(html.light) &,
@@ -400,7 +400,7 @@
     color: var(--text-on-dark);
     font-size: 28px;
     font-weight: 800;
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     margin-bottom: 10px;
     letter-spacing: -0.5px;
 
@@ -434,7 +434,7 @@
     border-radius: 14px;
     font-size: 15px;
     font-weight: 800;
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     text-decoration: none;
     box-shadow: 0 6px 25px rgba(var(--palette-emerald-rgb), 0.35);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);

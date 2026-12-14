@@ -71,7 +71,7 @@
             font-size: 18px;
             font-weight: 700;
             color: var(--text-on-dark);
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             letter-spacing: 0.2px;
             white-space: nowrap;
             overflow: hidden;
@@ -262,7 +262,7 @@
             color: var(--brand-primary);
             font-size: 14px;
             font-weight: 600;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             white-space: nowrap;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -425,7 +425,7 @@
                 font-size: 13.5px;
                 font-weight: 700;
                 color: var(--text-on-dark);
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
 
                 [data-theme='light'] &,
                 :global(html.light) & {
@@ -449,7 +449,7 @@
                 font-size: 11px;
                 color: rgba(var(--palette-white-rgb), 0.65);
                 line-height: 1.35;
-                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
 
                 [data-theme='light'] &,
                 :global(html.light) & {
@@ -525,7 +525,7 @@
             color: var(--brand-primary);
             font-size: 13px;
             font-weight: 600;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             cursor: pointer;
             transition: all 0.2s ease;
             box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.35);

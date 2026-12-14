@@ -147,7 +147,7 @@
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
     color: #D1D5DB;
     cursor: pointer;
-    font-family: inherit;
+    font-family:var(--font-roboto-sans);
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     box-shadow: 0 4px 14px rgba(var(--palette-black-rgb), 0.3);
 

@@ -42,27 +42,27 @@ export default function DedicatedChartRenderer({ chartData }) {
           
           {/* Top TP Level Line & Label */}
           <line x1="52" y1="22" x2="385" y2="22" stroke="#10B981" strokeWidth="1" strokeDasharray="3 3" opacity="0.65" />
-          <text x="48" y="25" fill="#10B981" fontSize="8" fontWeight="700" textAnchor="end" fontFamily="sans-serif">
+          <text x="48" y="25" fill="#10B981" fontSize="8" fontWeight="700" textAnchor="end" fontFamily="var(--font-roboto-sans)">
             {yTicks?.[0] || "2,768.0"}
           </text>
           <rect x="390" y="14" width="62" height="15" rx="3" fill="rgba(16, 185, 129, 0.15)" stroke="rgba(16, 185, 129, 0.5)" />
-          <text x="421" y="25" fill="#10B981" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">{t('aiAnalyst.dedicatedChartRenderer.tpTarget', 'TP TARGET')}</text>
+          <text x="421" y="25" fill="#10B981" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="var(--font-roboto-sans)">{t('aiAnalyst.dedicatedChartRenderer.tpTarget', 'TP TARGET')}</text>
 
           {/* Mid Entry Level Line & Label */}
           <line x1="52" y1="64" x2="385" y2="64" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.8" />
-          <text x="48" y="67" fill="#38BDF8" fontSize="8" fontWeight="700" textAnchor="end" fontFamily="sans-serif">
+          <text x="48" y="67" fill="#38BDF8" fontSize="8" fontWeight="700" textAnchor="end" fontFamily="var(--font-roboto-sans)">
             {yTicks?.[1] || "2,748.5"}
           </text>
           <rect x="390" y="56" width="62" height="15" rx="3" fill="rgba(56, 189, 248, 0.15)" stroke="rgba(56, 189, 248, 0.5)" />
-          <text x="421" y="67" fill="#38BDF8" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">{t('aiAnalyst.dedicatedChartRenderer.entry', 'ENTRY')}</text>
+          <text x="421" y="67" fill="#38BDF8" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="var(--font-roboto-sans)">{t('aiAnalyst.dedicatedChartRenderer.entry', 'ENTRY')}</text>
 
           {/* Bottom SL Level Line & Label */}
           <line x1="52" y1="106" x2="385" y2="106" stroke="#EF4444" strokeWidth="1" strokeDasharray="3 3" opacity="0.65" />
-          <text x="48" y="109" fill="#EF4444" fontSize="8" fontWeight="700" textAnchor="end" fontFamily="sans-serif">
+          <text x="48" y="109" fill="#EF4444" fontSize="8" fontWeight="700" textAnchor="end" fontFamily="var(--font-roboto-sans)">
             {yTicks?.[2] || "2,741.0"}
           </text>
           <rect x="390" y="98" width="62" height="15" rx="3" fill="rgba(239, 68, 68, 0.15)" stroke="rgba(239, 68, 68, 0.5)" />
-          <text x="421" y="109" fill="#EF4444" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">{t('aiAnalyst.dedicatedChartRenderer.stopLoss', 'STOP LOSS')}</text>
+          <text x="421" y="109" fill="#EF4444" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="var(--font-roboto-sans)">{t('aiAnalyst.dedicatedChartRenderer.stopLoss', 'STOP LOSS')}</text>
 
           {/* 2. X-AXIS TIMESTAMPS (BOTTOM 124 to 142) */}
           <line x1="52" y1="124" x2="450" y2="124" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
@@ -71,7 +71,7 @@ export default function DedicatedChartRenderer({ chartData }) {
             return (
               <g key={idx}>
                 <line x1={xPos} y1="124" x2={xPos} y2="128" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-                <text x={xPos} y="137" fill="#64748B" fontSize="7.5" fontWeight="500" textAnchor="middle" fontFamily="sans-serif">
+                <text x={xPos} y="137" fill="#64748B" fontSize="7.5" fontWeight="500" textAnchor="middle" fontFamily="var(--font-roboto-sans)">
                   {tick}
                 </text>
               </g>

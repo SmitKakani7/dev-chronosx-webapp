@@ -76,17 +76,20 @@
 }
 
 .title {
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.04em;
-  color: rgba(var(--palette-white-rgb), 0.68);
+  font-family: var(--font-roboto-sans);
+  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: rgba(var(--palette-white-rgb), 0.85);
   margin: 0;
 }
 
 .highlight {
-  color: var(--text-on-dark);
-  text-shadow: 0 0 24px rgba(var(--palette-white-rgb), 0.28);
+  color: var(--brand-primary);
+  font-weight: 600;
+  text-shadow: 0 0 24px rgba(var(--palette-emerald-rgb), 0.25);
 }
 
 .titleLineBreak {
@@ -97,10 +100,12 @@
 .subtitle {
   margin: 20px auto 0;
   max-width: 576px;
+  font-family: var(--font-roboto-sans);
   font-size: 16px;
+  font-weight: 300;
   line-height: 1.62;
-  letter-spacing: -0.003em;
-  color: rgba(var(--palette-white-rgb), 0.55);
+  letter-spacing: 0.01em;
+  color: rgba(var(--palette-white-rgb), 0.68);
 
   @media (min-width: 640px) {
     font-size: 18px;

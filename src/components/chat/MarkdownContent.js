@@ -122,7 +122,7 @@ export const MarkdownContent = ({ content }) => {
 
           // ── 8. Code & Badges ───────────────────────────────────────────
           code: ({ children }) => (
-            <code className="bg-[#0D1117] text-emerald-300 px-1.5 py-0.5 rounded text-xs border border-gray-800 font-mono" style={{ background: '#0D1117', color: '#81D9FF', padding: '2px 6px', borderRadius: '4px', fontSize: '12px', border: '1px solid rgba(255,255,255,0.1)', fontFamily: 'monospace' }}>
+            <code className="bg-[#0D1117] text-emerald-300 px-1.5 py-0.5 rounded text-xs border border-gray-800 font-mono" style={{ background: '#0D1117', color: '#81D9FF', padding: '2px 6px', borderRadius: '4px', fontSize: '12px', border: '1px solid rgba(255,255,255,0.1)', fontFamily: '"Roboto", "Roboto Fallback", sans-serif' }}>
               {children}
             </code>
           ),

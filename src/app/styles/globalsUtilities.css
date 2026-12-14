@@ -201,7 +201,7 @@ html[data-theme="light"] .apexcharts-toolbar > div:not(.apexcharts-menu).apexcha
   color: var(--text-on-dark);
   font-size: 12px;
   font-weight: 600;
-  font-family: inherit;
+  font-family:var(--font-roboto-sans);
   padding: 8px 16px;
   line-height: 1.4;
   cursor: pointer;

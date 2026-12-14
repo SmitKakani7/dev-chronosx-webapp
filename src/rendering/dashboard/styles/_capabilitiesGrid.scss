@@ -145,7 +145,7 @@
                 color: var(--text-on-dark);
                 font-size: 16px;
                 font-weight: 700;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 margin: 0;
 
                 @include respond-to('sm') {
@@ -270,7 +270,7 @@
                         color: var(--text-on-dark);
                         font-size: 14px;
                         font-weight: 700;
-                        font-family: var(--font-inter-sans), "Inter", sans-serif;
+                        font-family: var(--font-roboto-sans);
                         white-space: nowrap;
                         overflow: hidden;
                         text-overflow: ellipsis;
@@ -318,7 +318,7 @@
                     .actTime {
                         color: rgba(var(--palette-white-rgb), 0.45);
                         font-size: 11px;
-                        font-family: monospace;
+                        font-family: var(--font-roboto-sans);
                         margin-left: 4px;
 
                         @include respond-to('sm') {
@@ -335,7 +335,7 @@
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
-                    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
 
                     @include respond-to('sm') {
                         font-size: 12px;
@@ -543,7 +543,7 @@
                 font-size: 16px;
                 font-weight: 700;
                 margin: 0;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
 
                 @include respond-to('sm') {
                     font-size: 15px;
@@ -677,7 +677,7 @@
                 color: var(--text-on-dark);
                 font-size: 14px;
                 font-weight: 700;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 margin: 0;
                 line-height: 1.3;
             }

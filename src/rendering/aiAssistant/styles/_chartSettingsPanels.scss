@@ -86,7 +86,7 @@
         font-size: 14px;
         font-weight: 500;
         letter-spacing: 0.3px;
-        font-family: var(--font-inter-sans), var(--font-roboto), sans-serif;
+        font-family: var(--font-roboto-sans);
         pointer-events: none;
         animation: fadeInOverlay 0.15s ease-out;
 
@@ -153,7 +153,7 @@
 
         .livePrice {
             color: var(--brand-primary);
-            font-family: monospace;
+            font-family: var(--font-roboto-sans);
         }
 
         .bullishTag {

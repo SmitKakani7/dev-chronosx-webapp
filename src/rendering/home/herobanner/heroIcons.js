@@ -52,7 +52,7 @@ export const AiChipIcon = ({ className, width = 36, height = 36 }) => (
     <path d="M16 38V44M24 38V44M32 38V44" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" />
     <path d="M4 16H10M4 24H10M4 32H10" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" />
     <path d="M38 16H44M38 24H44M38 32H44" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" />
-    <text x="24" y="28.5" fill="#FFFFFF" fontSize="11" fontWeight="800" textAnchor="middle" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.5">AI</text>
+    <text x="24" y="28.5" fill="#FFFFFF" fontSize="11" fontWeight="800" textAnchor="middle" fontFamily="var(--font-roboto-sans)" letterSpacing="0.5">AI</text>
   </svg>
 );
 

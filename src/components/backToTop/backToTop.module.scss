@@ -131,7 +131,7 @@
     pointer-events: none;
     z-index: 10;
     border: 1px solid rgba(var(--palette-white-rgb), 0.1);
-    font-family: inherit;
+    font-family:var(--font-roboto-sans);
 
     &::after {
         content: '';

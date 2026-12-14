@@ -269,7 +269,7 @@
             color: rgba(var(--palette-white-rgb), 0.42);
             padding: 6px 12px 4px;
             user-select: none;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
 
             :global(html.light) & {
                 color: rgba(var(--palette-slate-900-rgb), 0.55);
@@ -340,7 +340,7 @@
                 font-weight: 500;
                 line-height: 1.2;
                 transition: all 0.2s ease;
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
                 white-space: nowrap;
                 background: transparent;
                 border: none;
@@ -484,7 +484,7 @@
                     font-weight: 500;
                     line-height: 1.2;
                     transition: all 0.2s ease;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     white-space: nowrap;
                     background: transparent;
                     border: none;

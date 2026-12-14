@@ -63,7 +63,7 @@ $danger: var(--palette-red-400);
                         font-size: 18px;
                         font-weight: 700;
                         margin: 0;
-                        font-family: var(--font-inter-sans), "Inter", sans-serif;
+                        font-family: var(--font-roboto-sans);
                     }
 
                     p {
@@ -112,7 +112,7 @@ $danger: var(--palette-red-400);
                         color: var(--brand-primary);
                         font-size: 15px;
                         font-weight: 700;
-                        font-family: var(--font-inter-sans), "Inter", sans-serif;
+                        font-family: var(--font-roboto-sans);
                     }
                 }
 
@@ -184,7 +184,7 @@ $danger: var(--palette-red-400);
                                 color: var(--brand-primary);
                                 font-weight: 700;
                                 font-size: 11px;
-                                font-family: monospace;
+                                font-family: var(--font-roboto-sans);
                             }
 
                             &.assetActive {
@@ -322,7 +322,7 @@ $danger: var(--palette-red-400);
                     color: #040300;
                     font-size: 14px;
                     font-weight: 700;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     cursor: pointer;
                     transition: all 0.2s ease;
                     box-shadow: 0 4px 20px rgba(var(--palette-emerald-rgb), 0.3);
@@ -397,13 +397,13 @@ $danger: var(--palette-red-400);
 
                 .qrCodeText {
                     color: var(--brand-primary);
-                    font-family: 'Consolas', 'Menlo', 'Monaco', 'Courier New', Courier, monospace;
+                    font-family: var(--font-roboto-sans);
                     font-size: 14px;
                     font-weight: 700;
                     letter-spacing: 0.5px;
 
                     .qrCodeValue {
-                        font-family: 'Consolas', 'Menlo', 'Monaco', 'Courier New', Courier, monospace;
+                        font-family: var(--font-roboto-sans);
                         font-weight: 700;
                     }
                 }
@@ -419,7 +419,7 @@ $danger: var(--palette-red-400);
                 cursor: pointer;
 
                 .btnCodeValue {
-                    font-family: 'Consolas', 'Menlo', 'Monaco', 'Courier New', Courier, monospace;
+                    font-family: var(--font-roboto-sans);
                     font-weight: 700;
                     letter-spacing: 0.5px;
                 }

@@ -12,7 +12,7 @@
         font-size: 14px;
         line-height: 18px;
         padding: 0 0 8px;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
     }
 
     .trigger {
@@ -92,7 +92,7 @@
         .selectedValue {
             font-size: 15px;
             color: var(--text-on-dark);
-            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -227,7 +227,7 @@
             &.selected {
                 background: rgba(var(--palette-emerald-rgb), 0.18);
                 color: var(--brand-primary);
-                font-family: var(--font-inter-sans), "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
             }
 
             .itemFlag {

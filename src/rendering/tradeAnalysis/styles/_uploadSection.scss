@@ -359,7 +359,7 @@
     .dragDropText {
         font-size: 12px;
         color: $textDim;
-        font-family: 'JetBrains Mono', monospace;
+        font-family: var(--font-roboto-sans);
     }
 
     .securityNotice {

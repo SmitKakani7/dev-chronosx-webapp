@@ -346,10 +346,10 @@
 /* Big Fancy Shadow / Watermark Number */
 .capabilityBigNum {
     font-size: 38px;
-    font-weight: 900;
+    font-weight: 600;
     line-height: 1;
-    font-family: 'Space Grotesk', var(--font-display), monospace, sans-serif;
-    letter-spacing: -1.5px;
+    font-family: var(--font-roboto-sans);
+    letter-spacing: 0.02em;
     color: transparent;
     background: linear-gradient(180deg, rgba(var(--palette-emerald-rgb), 0.55) 0%, rgba(var(--palette-emerald-rgb), 0.08) 100%);
     -webkit-background-clip: text;

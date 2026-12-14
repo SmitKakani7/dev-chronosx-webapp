@@ -49,9 +49,9 @@
                 h3 {
                     color: var(--text-on-dark);
                     font-size: 16px;
-                    font-weight: 700;
+                    font-weight: 600;
                     margin: 0;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
 
                     @include respond-to('sm') {
                         font-size: 15px;
@@ -256,7 +256,7 @@
                 flex: 0.95;
                 min-width: 0;
                 text-align: right;
-                font-family: var(--font-inter-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                font-family: var(--font-roboto-sans);
                 font-variant-numeric: tabular-nums;
                 font-feature-settings: "tnum";
                 font-size: 13px;
@@ -455,7 +455,7 @@
                 }
 
                 .changePill {
-                    font-family: var(--font-inter-sans), "Inter", var(--font-inter-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                    font-family: var(--font-roboto-sans);
                     font-variant-numeric: tabular-nums;
                     font-feature-settings: "tnum";
                     font-size: 10.5px;
@@ -534,7 +534,7 @@
                     color: var(--text-on-light);
                     font-size: 16px;
                     font-weight: 700;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                 }
             }
         }

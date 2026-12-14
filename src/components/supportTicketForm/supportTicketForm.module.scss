@@ -105,7 +105,7 @@
     border-radius: 12px;
     color: var(--text-on-dark);
     font-size: 14.5px;
-    font-family: inherit;
+    font-family:var(--font-roboto-sans);
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 
@@ -163,7 +163,7 @@
         outline: none;
         color: var(--text-on-dark);
         font-size: 14.5px;
-        font-family: inherit;
+        font-family:var(--font-roboto-sans);
         height: 100%;
 
         &::placeholder {
@@ -371,7 +371,7 @@
 }
 
 .successTitle {
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     font-size: 24px;
     font-weight: 800;
     margin: 0 0 10px;

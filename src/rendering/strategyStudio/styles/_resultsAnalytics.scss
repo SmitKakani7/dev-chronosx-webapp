@@ -492,7 +492,7 @@
     }
 
     :global(.apexcharts-point-annotations text) {
-        font-family: inherit;
+        font-family:var(--font-roboto-sans);
         filter: drop-shadow(0 0 3px rgba(var(--palette-black-rgb), 0.9));
         cursor: default;
     }

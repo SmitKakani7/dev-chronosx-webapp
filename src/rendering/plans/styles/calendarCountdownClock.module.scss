@@ -72,11 +72,11 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', monospace;
+        font-family: var(--font-roboto-sans);
         font-size: 2.85rem;
-        font-weight: 800;
+        font-weight: 600;
         color: var(--text-on-dark);
-        letter-spacing: -0.02em;
+        letter-spacing: 0.01em;
 
         @media (max-width: 640px) {
             font-size: 2rem;

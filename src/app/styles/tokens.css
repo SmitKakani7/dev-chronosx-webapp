@@ -5,12 +5,14 @@
    ========================================================================== */
 
 :root {
-  /* --- Typography Aliases (Lunar Wolf: Inter + Roboto) --- */
-  --font-inter: var(--font-inter-sans), "Inter", sans-serif;
-  --font-roboto: var(--font-roboto-sans), "Roboto", sans-serif;
-  --font-plus-jakarta: var(--font-inter-sans), "Inter", sans-serif;
-  --font-anton: var(--font-inter-sans), "Inter", sans-serif;
-  --font-syne: var(--font-inter-sans), "Inter", sans-serif;
+  /* --- Typography Aliases & Lunar Wolf Scale (Roboto Only) --- */
+  --font-roboto-sans: "Roboto", "Roboto Fallback";
+  --lw-heading-weight: 300;
+  --lw-heading-accent-weight: 600;
+  --lw-heading-tracking: 0.01em;
+  --lw-heading-line-height: 1.2;
+  --lw-body-weight: 300;
+  --lw-body-line-height: 1.65;
 
   /* --- Layer 1: Lunar Wolf Palette --- */
   --palette-white: #ffffff;

@@ -20,7 +20,7 @@ export default function GlobalError({ error, reset }) {
         padding: 0,
         backgroundColor: '#040709',
         color: '#FFFFFF',
-        fontFamily: 'Inter, Roboto, system-ui, -apple-system, sans-serif',
+        fontFamily: '"Roboto", "Roboto Fallback", sans-serif',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -51,12 +51,12 @@ export default function GlobalError({ error, reset }) {
             {getTranslation(lang, 'errors.global.tag', 'AUTO-RECONNECTING • LIVE SYNC')}
           </div>
 
-          <h1 style={{ fontSize: '36px', fontWeight: '400', margin: '0 0 16px 0', color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: '36px', fontWeight: '300', letterSpacing: '0.01em', textTransform: 'uppercase', margin: '0 0 16px 0', color: '#FFFFFF' }}>
             {getTranslation(lang, 'errors.boundary.headingPrefix', 'We Will')}{' '}
             <span style={{ color: '#81D9FF', fontWeight: '600' }}>{getTranslation(lang, 'errors.boundary.headingHighlight', 'Connect Soon')}</span>
           </h1>
 
-          <p style={{ color: '#99A1AF', fontSize: '15px', lineHeight: '1.6', marginBottom: '32px' }}>
+          <p style={{ color: '#99A1AF', fontSize: '15px', fontWeight: '300', lineHeight: '1.6', marginBottom: '32px' }}>
             {getTranslation(lang, 'errors.global.desc', 'Establishing a secure connection with the live telemetry engine. Your session and settings are safely preserved.')}
           </p>
 

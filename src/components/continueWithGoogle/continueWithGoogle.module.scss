@@ -83,7 +83,7 @@
         background: transparent;
         border: none;
         border-radius: 9999px;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
 
         :global(html.light) &,
         :global(html[data-theme='light']) & {

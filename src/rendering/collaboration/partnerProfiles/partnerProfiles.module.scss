@@ -177,7 +177,7 @@
         background: #02080C;
         text-align: left;
         cursor: pointer;
-        font-family: var(--font-inter-sans);
+        font-family: var(--font-roboto-sans);
         transition: border-color .3s ease-in-out, box-shadow .3s ease-in-out, background .3s ease-in-out;
 
         @include respond-to("md") {

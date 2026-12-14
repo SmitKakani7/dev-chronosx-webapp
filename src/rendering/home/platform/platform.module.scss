@@ -58,34 +58,37 @@
 
         h2 {
             @include heading-white-gradient;
-            font-size: 56px;
-            font-weight: 400;
-            line-height: 1.15;
+            font-size: 46px;
+            font-weight: 300;
+            line-height: 1.2;
+            letter-spacing: 0.01em;
             text-transform: uppercase;
             margin: 20px 0 16px 0;
-            font-family: var(--font-inter-sans);
+            font-family: var(--font-roboto-sans);
 
             @include respond-to("tab") {
-                font-size: 38px;
+                font-size: 34px;
             }
 
             @include respond-to("sm") {
-                font-size: 28px;
+                font-size: 26px;
             }
 
             span {
                 @include heading-gold-gradient;
+                font-weight: 600;
                 display: inline-block;
             }
         }
 
         p {
-            color: #9c9a96;
-            font-size: 18px;
-            line-height: 1.6;
+            color: rgba(var(--palette-white-rgb), 0.72);
+            font-size: 16px;
+            line-height: 1.65;
             margin: 0;
             max-width: 760px;
-            @include font-medium;
+            font-family: var(--font-roboto-sans);
+            font-weight: 300;
 
             @include respond-to("sm") {
                 font-size: 15px;

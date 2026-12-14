@@ -598,7 +598,7 @@ const customMarkdownComponents = {
                         border: '1px solid rgba(51, 65, 85, 0.8)',
                         padding: '2px 6px',
                         borderRadius: '4px',
-                        fontFamily: 'monospace',
+                        fontFamily: '"Roboto", "Roboto Fallback", sans-serif',
                         fontSize: '12.5px'
                     }}
                     {...props}

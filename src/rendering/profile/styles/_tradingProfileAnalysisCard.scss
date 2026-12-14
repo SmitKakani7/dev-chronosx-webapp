@@ -64,7 +64,7 @@
         margin: 0;
         font-size: 16px;
         font-weight: 700;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         color: var(--text-on-dark);
 
         [data-theme='light'] & {
@@ -94,7 +94,7 @@
     color: var(--button-primary-text);
     font-size: 13px;
     font-weight: 700;
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
     cursor: pointer;
     box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.35);
     transition: all 0.2s ease;
@@ -175,7 +175,7 @@
     .tileValue {
         font-size: 15px;
         font-weight: 700;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         color: var(--text-on-dark);
 
         [data-theme='light'] &,
@@ -188,7 +188,7 @@
         font-size: 11px;
         color: var(--brand-primary);
         font-weight: 600;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
     }
 
     [data-theme='light'] &,

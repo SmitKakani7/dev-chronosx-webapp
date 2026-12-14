@@ -45,7 +45,7 @@
                     font-size: 14px;
                     font-weight: 700;
                     letter-spacing: 0.5px;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                 }
 
                 .domainSubtitle {
@@ -194,7 +194,7 @@
                         font-size: 12px;
                         font-weight: 700;
                         color: var(--text-on-dark);
-                        font-family: monospace;
+                        font-family: var(--font-roboto-sans);
                     }
 
                     .macdActionTag {
@@ -231,7 +231,7 @@
                         font-size: 9.5px;
                         color: var(--palette-slate-400);
                         transform: translateX(-50%);
-                        font-family: monospace;
+                        font-family: var(--font-roboto-sans);
                     }
                 }
 
@@ -263,7 +263,7 @@
                     justify-content: space-between;
                     font-size: 10px;
                     color: var(--palette-slate-400);
-                    font-family: monospace;
+                    font-family: var(--font-roboto-sans);
                 }
 
                 .stochRow {
@@ -295,7 +295,7 @@
                     .stochValue {
                         width: 24px;
                         text-align: right;
-                        font-family: monospace;
+                        font-family: var(--font-roboto-sans);
                         font-size: 11px;
                         color: var(--text-on-dark);
                         font-weight: 700;
@@ -334,7 +334,7 @@
                         font-size: 14px;
                         font-weight: 700;
                         color: var(--text-on-dark);
-                        font-family: monospace;
+                        font-family: var(--font-roboto-sans);
                     }
                 }
 
@@ -368,7 +368,7 @@
                         font-size: 12px;
                         font-weight: 700;
                         color: var(--text-on-dark);
-                        font-family: monospace;
+                        font-family: var(--font-roboto-sans);
                     }
                 }
             }
@@ -432,7 +432,7 @@
                     font-weight: 800;
                     letter-spacing: 0.8px;
                     color: var(--text-on-dark);
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                     text-transform: uppercase;
                 }
 
@@ -446,7 +446,7 @@
                     border-radius: 4px;
                     letter-spacing: 0.5px;
                     text-transform: uppercase;
-                    font-family: var(--font-inter-sans), "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
                 }
             }
 
@@ -469,7 +469,7 @@
                     font-size: 13px;
                     line-height: 1.55;
                     color: rgba(var(--palette-white-rgb), 0.82);
-                    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", "Inter", sans-serif;
+                    font-family: var(--font-roboto-sans);
 
                     &::marker {
                         display: none;

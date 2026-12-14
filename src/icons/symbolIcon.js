@@ -42,7 +42,7 @@ function renderBadgeContent(code, cx, cy, r) {
     return (
       <g key={idPrefix}>
         <circle cx={cx} cy={cy} r={r} fill="#1E293B" stroke="#475569" strokeWidth="1" />
-        <text x={cx} y={cy + 4} fontSize="11" fontWeight="bold" fill="#94A3B8" textAnchor="middle" fontFamily="sans-serif">∅</text>
+        <text x={cx} y={cy + 4} fontSize="11" fontWeight="bold" fill="#94A3B8" textAnchor="middle" fontFamily="var(--font-roboto-sans)">∅</text>
       </g>
     );
   }
@@ -52,7 +52,7 @@ function renderBadgeContent(code, cx, cy, r) {
     return (
       <g key={idPrefix}>
         <circle cx={cx} cy={cy} r={r} fill="#00B7FF" stroke="#10B981" strokeWidth="1" />
-        <text x={cx} y={cy + 3.5} fontSize="9" fontWeight="800" fill="#040709" textAnchor="middle" fontFamily="sans-serif">ALL</text>
+        <text x={cx} y={cy + 3.5} fontSize="9" fontWeight="800" fill="#040709" textAnchor="middle" fontFamily="var(--font-roboto-sans)">ALL</text>
       </g>
     );
   }
@@ -240,7 +240,7 @@ function renderBadgeContent(code, cx, cy, r) {
       <g key={idPrefix}>
         <circle cx={cx} cy={cy} r={r} fill="#78909C" />
         <circle cx={cx} cy={cy} r={r - 2.5} stroke="#CFD8DC" strokeWidth="1.2" fill="none" />
-        <text x={cx} y={cy + 3.8} fontSize="9" fontWeight="bold" fill="#FFFFFF" textAnchor="middle" fontFamily="sans-serif">Ag</text>
+        <text x={cx} y={cy + 3.8} fontSize="9" fontWeight="bold" fill="#FFFFFF" textAnchor="middle" fontFamily="var(--font-roboto-sans)">Ag</text>
       </g>
     );
   }
@@ -250,7 +250,7 @@ function renderBadgeContent(code, cx, cy, r) {
     return (
       <g key={idPrefix}>
         <circle cx={cx} cy={cy} r={r} fill="#F7931A" />
-        <text x={cx} y={cy + 4.5} fontSize="13" fontWeight="bold" fill="#FFFFFF" textAnchor="middle" fontFamily="sans-serif">₿</text>
+        <text x={cx} y={cy + 4.5} fontSize="13" fontWeight="bold" fill="#FFFFFF" textAnchor="middle" fontFamily="var(--font-roboto-sans)">₿</text>
       </g>
     );
   }
@@ -271,7 +271,7 @@ function renderBadgeContent(code, cx, cy, r) {
     return (
       <g key={idPrefix}>
         <circle cx={cx} cy={cy} r={r} fill="#00B7FF" />
-        <text x={cx} y={cy + 3.8} fontSize="8" fontWeight="bold" fill="#000000" textAnchor="middle" fontFamily="sans-serif">SOL</text>
+        <text x={cx} y={cy + 3.8} fontSize="8" fontWeight="bold" fill="#000000" textAnchor="middle" fontFamily="var(--font-roboto-sans)">SOL</text>
       </g>
     );
   }
@@ -281,7 +281,7 @@ function renderBadgeContent(code, cx, cy, r) {
     return (
       <g key={idPrefix}>
         <circle cx={cx} cy={cy} r={r} fill="#23292F" />
-        <text x={cx} y={cy + 3.8} fontSize="8" fontWeight="bold" fill="#3B82F6" textAnchor="middle" fontFamily="sans-serif">XRP</text>
+        <text x={cx} y={cy + 3.8} fontSize="8" fontWeight="bold" fill="#3B82F6" textAnchor="middle" fontFamily="var(--font-roboto-sans)">XRP</text>
       </g>
     );
   }
@@ -291,7 +291,7 @@ function renderBadgeContent(code, cx, cy, r) {
     return (
       <g key={idPrefix}>
         <circle cx={cx} cy={cy} r={r} fill="#374151" />
-        <text x={cx} y={cy + 3.8} fontSize="8" fontWeight="bold" fill="#38BDF8" textAnchor="middle" fontFamily="sans-serif">OIL</text>
+        <text x={cx} y={cy + 3.8} fontSize="8" fontWeight="bold" fill="#38BDF8" textAnchor="middle" fontFamily="var(--font-roboto-sans)">OIL</text>
       </g>
     );
   }
@@ -308,7 +308,7 @@ function renderBadgeContent(code, cx, cy, r) {
           </linearGradient>
         </defs>
         <circle cx={cx} cy={cy} r={r} fill={`url(#goldGrad-${idPrefix})`} />
-        <text x={cx} y={cy + 3.5} fontSize="9" fontWeight="900" fill="#451A03" textAnchor="middle" fontFamily="system-ui, sans-serif">
+        <text x={cx} y={cy + 3.5} fontSize="9" fontWeight="900" fill="#451A03" textAnchor="middle" fontFamily="var(--font-roboto-sans)">
           Au
         </text>
       </g>
@@ -319,7 +319,7 @@ function renderBadgeContent(code, cx, cy, r) {
   return (
     <g key={idPrefix}>
       <circle cx={cx} cy={cy} r={r} fill="#10B981" />
-      <text x={cx} y={cy + 4.5} fontSize="11" fontWeight="bold" fill="#FFFFFF" textAnchor="middle" fontFamily="sans-serif">
+      <text x={cx} y={cy + 4.5} fontSize="11" fontWeight="bold" fill="#FFFFFF" textAnchor="middle" fontFamily="var(--font-roboto-sans)">
         {c.charAt(0) || '$'}
       </text>
     </g>

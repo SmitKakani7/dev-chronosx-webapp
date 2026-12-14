@@ -112,14 +112,14 @@
         font-weight: 700;
         color: var(--text-on-dark);
         letter-spacing: 0.2px;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
     }
 
     p {
         margin: 0;
         color: rgba(var(--palette-white-rgb), 0.65);
         font-size: 13.5px;
-        font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         text-align: justify;
         text-justify: inter-word;
     }
@@ -140,7 +140,7 @@
     transition: all 0.2s ease;
     letter-spacing: 0.3px;
     text-transform: uppercase;
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
     flex-shrink: 0;
 
     &:hover:not(:disabled) {
@@ -271,7 +271,7 @@
     color: var(--text-on-dark);
     margin: 0 0 8px;
     letter-spacing: -0.01em;
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
 }
 
 .deleteConfirmMessage {
@@ -279,7 +279,7 @@
     color: rgba(var(--palette-white-rgb), 0.7);
     line-height: 1.55;
     margin: 0 0 24px;
-    font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
     max-width: 360px;
 }
 
@@ -306,7 +306,7 @@
     cursor: pointer;
     transition: all 0.2s ease;
     width: 100%;
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
 
     &:hover {
         background: rgba(var(--palette-white-rgb), 0.12);
@@ -327,7 +327,7 @@
     box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
     transition: all 0.2s ease;
     width: 100%;
-    font-family: var(--font-inter-sans), "Inter", sans-serif;
+    font-family: var(--font-roboto-sans);
 
     &:hover {
         background: linear-gradient(135deg, var(--palette-red-400) 0%, var(--palette-red-500) 100%);

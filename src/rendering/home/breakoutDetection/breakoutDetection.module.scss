@@ -272,11 +272,12 @@
     }
 
     h2 {
-      font-family: var(--font-inter-sans), sans-serif;
-      font-size: 45px;
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -1.2px;
+      font-family: var(--font-roboto-sans);
+      font-size: 42px;
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
       color: var(--text-on-dark);
       margin: 0 0 14px 0;
 
@@ -286,15 +287,16 @@
         background: none;
         -webkit-text-fill-color: initial;
         display: inline;
+        font-weight: 600;
       }
 
       @include respond-to("tab") {
-        font-size: 34px;
-        letter-spacing: -0.8px;
+        font-size: 32px;
+        letter-spacing: 0.01em;
       }
 
       @include respond-to("sm") {
-        font-size: 28px;
+        font-size: 26px;
       }
     }
 
@@ -339,7 +341,7 @@
         display: flex;
         align-items: center;
         gap: 9px;
-        font-family: monospace, sans-serif;
+        font-family: var(--font-roboto-sans);
         font-size: 14px;
         font-weight: 800;
         color: var(--palette-emerald-mint);
@@ -356,7 +358,7 @@
       }
 
       .statusTag {
-        font-family: monospace, sans-serif;
+        font-family: var(--font-roboto-sans);
         font-size: 13px;
         font-weight: 700;
         color: #9CA3AF;
@@ -410,7 +412,7 @@
 
   .resistanceLabel {
     fill: var(--palette-emerald-mint);
-    font-family: monospace, sans-serif;
+    font-family: var(--font-roboto-sans);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.6px;
@@ -483,7 +485,7 @@
       margin-bottom: 6px;
 
       .toastBadge {
-        font-family: monospace, sans-serif;
+        font-family: var(--font-roboto-sans);
         font-size: 10.5px;
         font-weight: 800;
         letter-spacing: 0.8px;
@@ -495,7 +497,7 @@
       }
 
       .toastTime {
-        font-family: monospace, sans-serif;
+        font-family: var(--font-roboto-sans);
         font-size: 10.5px;
         font-weight: 700;
         color: var(--palette-emerald-300);
@@ -512,7 +514,7 @@
     }
 
     .toastSubtitle {
-      font-family: monospace, sans-serif;
+      font-family: var(--font-roboto-sans);
       font-size: 12px;
       font-weight: 600;
       color: #D1D5DB;
@@ -605,7 +607,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-family: monospace, sans-serif;
+        font-family: var(--font-roboto-sans);
         font-size: 21px;
         font-weight: 800;
         color: var(--palette-emerald-mint);

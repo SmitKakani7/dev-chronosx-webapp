@@ -390,7 +390,7 @@ export default function MiniCandlestickChart({
                     y={item.y}
                     fill="#94A3B8"
                     fontSize="9.5"
-                    fontFamily="'Inter', -apple-system, sans-serif"
+                    fontFamily="var(--font-roboto-sans)"
                     fontWeight="500"
                     textAnchor="start"
                 >
@@ -427,7 +427,7 @@ export default function MiniCandlestickChart({
                     fill="#05080A"
                     fontSize="9.5"
                     fontWeight="800"
-                    fontFamily="'Inter', -apple-system, sans-serif"
+                    fontFamily="var(--font-roboto-sans)"
                     textAnchor="middle"
                 >
                     {badgeText}
@@ -450,7 +450,7 @@ export default function MiniCandlestickChart({
                 y={indTop + 8}
                 fill="#94A3B8"
                 fontSize="8.5"
-                fontFamily="'Inter', sans-serif"
+                fontFamily="var(--font-roboto-sans)"
                 fontWeight="600"
             >
                 Indicator: <tspan fill="#10B981">{displayIndicator}</tspan>
@@ -492,7 +492,7 @@ export default function MiniCandlestickChart({
                 y={indTop + 9}
                 fill="#64748B"
                 fontSize="8.5"
-                fontFamily="'Inter', -apple-system, sans-serif"
+                fontFamily="var(--font-roboto-sans)"
             >
                 1.00
             </text>
@@ -501,7 +501,7 @@ export default function MiniCandlestickChart({
                 y={indMidY + 3}
                 fill="#64748B"
                 fontSize="8.5"
-                fontFamily="'Inter', -apple-system, sans-serif"
+                fontFamily="var(--font-roboto-sans)"
             >
                 0.00
             </text>
@@ -510,7 +510,7 @@ export default function MiniCandlestickChart({
                 y={indBottom - 1}
                 fill="#64748B"
                 fontSize="8.5"
-                fontFamily="'Inter', -apple-system, sans-serif"
+                fontFamily="var(--font-roboto-sans)"
             >
                 -1.20
             </text>
@@ -533,7 +533,7 @@ export default function MiniCandlestickChart({
                     y={xAxisY + 13}
                     fill="#64748B"
                     fontSize="9"
-                    fontFamily="'Inter', -apple-system, sans-serif"
+                    fontFamily="var(--font-roboto-sans)"
                     textAnchor="middle"
                 >
                     {lbl.text}

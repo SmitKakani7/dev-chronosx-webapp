@@ -294,7 +294,7 @@
     padding: 10px 14px;
     color: var(--text-on-dark);
     font-size: 13px;
-    font-family: inherit;
+    font-family:var(--font-roboto-sans);
     outline: none;
     transition: all 0.2s ease;
     box-sizing: border-box;
@@ -415,7 +415,7 @@
     padding: 12px 14px;
     color: var(--text-on-dark);
     font-size: 13px;
-    font-family: inherit;
+    font-family:var(--font-roboto-sans);
     outline: none;
     line-height: 1.45;
     box-sizing: border-box;

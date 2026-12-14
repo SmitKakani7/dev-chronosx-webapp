@@ -163,11 +163,12 @@
     }
 
     h2 {
-      font-family: var(--font-inter-sans), sans-serif;
-      font-size: 45px;
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -1.2px;
+      font-family: var(--font-roboto-sans);
+      font-size: 42px;
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
       color: var(--text-on-dark);
       margin: 0;
 
@@ -176,25 +177,27 @@
         background: none;
         -webkit-text-fill-color: initial;
         display: inline;
+        font-weight: 600;
       }
 
       @include respond-to("tab") {
-        font-size: 34px;
-        letter-spacing: -0.8px;
+        font-size: 32px;
+        letter-spacing: 0.01em;
       }
 
       @include respond-to("sm") {
-        font-size: 28px;
+        font-size: 26px;
       }
     }
 
     .subtext {
-      color: #9E9C96;
+      color: rgba(var(--palette-white-rgb), 0.72);
       font-size: 16px;
       line-height: 1.65;
       margin: 0;
       max-width: 640px;
-      @include font-normal;
+      font-family: var(--font-roboto-sans);
+      font-weight: 300;
 
       @include respond-to("tab") {
         font-size: 14.5px;
@@ -236,7 +239,7 @@
       position: absolute;
       top: 20px;
       left: 24px;
-      font-family: monospace, sans-serif;
+      font-family: var(--font-roboto-sans);
       font-size: 11px;
       @include font-bold;
       letter-spacing: 1px;
@@ -265,7 +268,7 @@
       position: absolute;
       top: 20px;
       right: 24px;
-      font-family: monospace, sans-serif;
+      font-family: var(--font-roboto-sans);
       font-size: 11px;
       @include font-bold;
       letter-spacing: 1px;
@@ -317,7 +320,7 @@
       .hudTableHeader {
         display: grid;
         grid-template-columns: 32px 1fr 50px;
-        font-family: monospace, sans-serif;
+        font-family: var(--font-roboto-sans);
         font-size: 8.5px;
         @include font-bold;
         color: var(--palette-slate-500);
@@ -329,7 +332,7 @@
         display: grid;
         grid-template-columns: 32px 1fr 50px;
         align-items: center;
-        font-family: monospace, sans-serif;
+        font-family: var(--font-roboto-sans);
         font-size: 9px;
         color: var(--palette-slate-300);
         padding: 1px 0;
@@ -370,7 +373,7 @@
       gap: 4px;
 
       .btHeader {
-        font-family: monospace, sans-serif;
+        font-family: var(--font-roboto-sans);
         font-size: 8.5px;
         @include font-bold;
         color: var(--brand-primary);
@@ -384,14 +387,14 @@
 
         .btLabel {
           display: block;
-          font-family: monospace, sans-serif;
+          font-family: var(--font-roboto-sans);
           font-size: 8px;
           color: var(--palette-slate-500);
         }
 
         .btVal {
           display: block;
-          font-family: monospace, sans-serif;
+          font-family: var(--font-roboto-sans);
           font-size: 9.5px;
           @include font-bold;
           color: var(--palette-emerald-300);
@@ -408,7 +411,7 @@
       .tsHeader {
         display: flex;
         justify-content: space-between;
-        font-family: monospace, sans-serif;
+        font-family: var(--font-roboto-sans);
         font-size: 8px;
         color: var(--palette-slate-500);
 
@@ -433,7 +436,7 @@
       }
 
       .tsScore {
-        font-family: monospace, sans-serif;
+        font-family: var(--font-roboto-sans);
         font-size: 8.5px;
         @include font-bold;
         color: var(--palette-blue-400);
@@ -494,9 +497,9 @@
     box-shadow: 0 4px 18px rgba(var(--palette-black-rgb), 0.7);
 
     span {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: var(--font-roboto-sans);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--palette-emerald-mint);
       letter-spacing: 0.6px;
       text-transform: uppercase;

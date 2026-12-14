@@ -85,7 +85,7 @@
             font-size: 17.5px;
             font-weight: 700;
             color: var(--text-on-dark);
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
             letter-spacing: -0.2px;
         }
 
@@ -93,7 +93,7 @@
             margin: 0;
             font-size: 12.5px;
             color: #9CA3AF;
-            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
         }
     }
 }
@@ -145,7 +145,7 @@
         font-size: 13.5px;
         line-height: 1.6;
         margin: 0;
-        font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
     }
 
     .sectionBlock {
@@ -158,7 +158,7 @@
             font-size: 14px;
             font-weight: 700;
             margin: 0;
-            font-family: var(--font-inter-sans), "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
         }
 
         p {
@@ -166,7 +166,7 @@
             font-size: 13px;
             line-height: 1.55;
             margin: 0;
-            font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+            font-family: var(--font-roboto-sans);
         }
 
         .strongText {
@@ -186,7 +186,7 @@
                 color: #9CA3AF;
                 font-size: 12.8px;
                 line-height: 1.5;
-                font-family: var(--font-roboto-sans), var(--font-inter-sans), "Roboto", "Inter", sans-serif;
+                font-family: var(--font-roboto-sans);
             }
         }
     }
@@ -207,7 +207,7 @@
         border-radius: 8px;
         font-size: 13.5px;
         font-weight: 700;
-        font-family: var(--font-inter-sans), "Inter", sans-serif;
+        font-family: var(--font-roboto-sans);
         cursor: pointer;
         transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.35);

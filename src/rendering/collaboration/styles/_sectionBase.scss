@@ -4,7 +4,7 @@
 @mixin section-shell($padding: 120px 0) {
     position: relative;
     overflow: hidden;
-    font-family: var(--font-inter-sans);
+    font-family: var(--font-roboto-sans);
     padding: $padding;
 
     @include respond-to("md") {
@@ -44,33 +44,36 @@
 @mixin section-title($align: center) {
     h2 {
         color: #FFF;
-        font-size: 52px;
-        font-weight: 500;
-        line-height: 130%;
+        font-size: 46px;
+        font-weight: 300;
+        line-height: 1.2;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
         text-align: $align;
-        font-family: var(--font-inter-sans);
+        font-family: var(--font-roboto-sans);
         margin: 0 0 20px 0;
 
         @include respond-to("md") {
-            font-size: 40px;
+            font-size: 36px;
         }
 
         @include respond-to("sm") {
-            font-size: 30px;
+            font-size: 28px;
             margin: 0 0 16px 0;
         }
 
         span {
-            font-style: italic;
+            font-style: normal;
             font-weight: 600;
         }
     }
 
     p {
-        color: #CACACA;
+        color: rgba(var(--palette-white-rgb), 0.74);
+        font-family: var(--font-roboto-sans);
         font-size: 16px;
-        font-weight: 400;
-        line-height: 130%;
+        font-weight: 300;
+        line-height: 1.6;
         text-align: $align;
         max-width: 850px;
         margin: 0 auto 12px auto;
@@ -145,7 +148,7 @@
         border: 1px solid #fff;
         cursor: pointer;
         transition: .3s ease-in-out;
-        font-family: var(--font-inter-sans);
+        font-family: var(--font-roboto-sans);
 
         &.fill {
             border: 1px solid #2C505B;

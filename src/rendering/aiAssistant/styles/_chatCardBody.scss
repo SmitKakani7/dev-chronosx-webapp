@@ -221,7 +221,7 @@
                         margin: 0 0 8px;
                         letter-spacing: -0.3px;
                         line-height: 1.25;
-                        font-family: var(--font-inter-sans), var(--font-roboto), sans-serif;
+                        font-family: var(--font-roboto-sans);
 
                         @include respond-to('tab') {
                             font-size: 20px;

@@ -146,7 +146,7 @@
 
 .pillTag {
     color: var(--brand-primary);
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.8px;
@@ -187,15 +187,16 @@
 .mainTitle {
     color: var(--text-on-dark);
     font-size: 48px;
-    font-weight: 800;
-    line-height: 1.15;
-    font-family: var(--font-inter-sans), sans-serif;
+    font-weight: 300;
+    line-height: 1.2;
+    font-family: var(--font-roboto-sans);
     margin-bottom: 18px;
-    letter-spacing: -1px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
 
     @include respond-to('md') {
-        font-size: 38px;
-        letter-spacing: -0.6px;
+        font-size: 36px;
+        letter-spacing: 0.01em;
     }
 
     @include respond-to('sm') {
@@ -210,11 +211,14 @@
     background: none;
     -webkit-text-fill-color: initial;
     display: inline-block;
+    font-weight: 600;
 }
 
 .mainSubtitle {
     color: rgba(var(--palette-white-rgb), 0.72);
+    font-family: var(--font-roboto-sans);
     font-size: 17px;
+    font-weight: 300;
     line-height: 1.65;
     max-width: 780px;
     margin: 0;
@@ -273,7 +277,7 @@
 }
 
 .metricNumber {
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     font-size: 36px;
     font-weight: 800;
     line-height: 1.1;
@@ -321,11 +325,13 @@
 
 .sectionTitle {
     color: var(--text-on-dark);
-    font-size: 34px;
-    font-weight: 800;
-    font-family: var(--font-inter-sans), sans-serif;
+    font-size: 36px;
+    font-weight: 300;
+    line-height: 1.2;
+    font-family: var(--font-roboto-sans);
     margin-bottom: 10px;
-    letter-spacing: -0.5px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
 
     @include respond-to('sm') {
         font-size: 26px;
@@ -333,8 +339,11 @@
 }
 
 .sectionSubtitle {
-    color: rgba(var(--palette-white-rgb), 0.65);
+    color: rgba(var(--palette-white-rgb), 0.68);
+    font-family: var(--font-roboto-sans);
     font-size: 16px;
+    font-weight: 300;
+    line-height: 1.6;
     max-width: 640px;
     margin: 0 auto;
 
@@ -398,7 +407,7 @@
     color: var(--text-on-dark);
     font-size: 26px;
     font-weight: 700;
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     margin-bottom: 14px;
 }
 
@@ -524,7 +533,7 @@
     color: var(--text-on-dark);
     font-size: 17px;
     font-weight: 700;
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     margin-bottom: 10px;
 }
 
@@ -628,7 +637,7 @@
     color: var(--text-on-dark);
     font-size: 19px;
     font-weight: 700;
-    font-family: var(--font-inter-sans), sans-serif;
+    font-family: var(--font-roboto-sans);
     margin-bottom: 8px;
 }
 

@@ -335,7 +335,7 @@
     color: var(--palette-slate-400);
     max-height: 250px;
     overflow: auto;
-    font-family: monospace;
+    font-family: var(--font-roboto-sans);
 }
 
 /* Light Theme Overrides */

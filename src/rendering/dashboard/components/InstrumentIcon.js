@@ -137,7 +137,7 @@ const SilverDisc = ({ overlap = false }) => (
         <svg viewBox="0 0 32 32" width="100%" height="100%">
             <circle cx="16" cy="16" r="16" fill="#94A3B8" />
             <circle cx="16" cy="16" r="13" fill="#CBD5E1" />
-            <text x="16" y="20" fill="#334155" fontSize="10.5" fontWeight="900" textAnchor="middle" fontFamily="sans-serif">Ag</text>
+            <text x="16" y="20" fill="#334155" fontSize="10.5" fontWeight="900" textAnchor="middle" fontFamily="var(--font-roboto-sans)">Ag</text>
         </svg>
     </div>
 );
