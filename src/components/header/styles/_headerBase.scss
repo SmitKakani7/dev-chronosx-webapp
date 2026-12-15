@@ -38,6 +38,11 @@
 
     // Header Container styling
     :global(.container) {
+        width: 100%;
+        max-width: 1520px;
+        margin: 0 auto;
+        padding: 0 24px;
+
         @media (max-width: 1220px) {
             max-width: 100%;
             padding-left: 0;

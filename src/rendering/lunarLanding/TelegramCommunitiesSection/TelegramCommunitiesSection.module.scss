@@ -3,11 +3,20 @@
 @keyframes broadcastRipple {
   0% {
     transform: translate(-50%, -50%) scale(0.86);
-    opacity: 0.75;
+    opacity: 0.78;
   }
   100% {
-    transform: translate(-50%, -50%) scale(1.38);
+    transform: translate(-50%, -50%) scale(1.42);
     opacity: 0;
+  }
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
@@ -19,7 +28,7 @@
   }
 
   @include respond-to("sm") {
-    padding: 52px 0;
+    padding: 54px 0;
   }
 }
 
@@ -33,7 +42,7 @@
 
 .skyMoon {
   position: absolute;
-  top: 6%;
+  top: 5%;
   left: 50%;
   transform: translateX(-50%);
   width: 340px;
@@ -54,7 +63,7 @@
 .panoramicCenter {
   position: relative;
   z-index: 2;
-  max-width: 1120px;
+  max-width: 1100px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -63,10 +72,10 @@
 
   h2 {
     font-family: var(--font-roboto-sans);
-    font-size: clamp(28px, 3.2vw, 42px);
+    font-size: clamp(28px, 3.2vw, 44px);
     font-weight: 300;
     text-transform: uppercase;
-    line-height: 1.2;
+    line-height: 1.18;
     letter-spacing: 0.01em;
     color: var(--text-on-dark);
     margin: 0 0 14px;
@@ -87,13 +96,25 @@
   }
 }
 
+/* Telegram Beacon */
 .beaconEmblem {
   position: relative;
-  width: 110px;
-  height: 110px;
+  width: 114px;
+  height: 114px;
   display: grid;
   place-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
+}
+
+.orbitRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px dashed rgba(129, 217, 255, 0.34);
+  animation: slowOrbit 18s linear infinite;
 }
 
 .rippleOuter,
@@ -101,19 +122,14 @@
   position: absolute;
   top: 50%;
   left: 50%;
+  width: 108px;
+  height: 108px;
   border-radius: 50%;
   border: 1px solid rgba(129, 217, 255, 0.45);
   animation: broadcastRipple 3.4s ease-out infinite;
 }
 
-.rippleOuter {
-  width: 108px;
-  height: 108px;
-}
-
 .rippleMid {
-  width: 108px;
-  height: 108px;
   animation-delay: 1.7s;
 }
 
@@ -126,12 +142,16 @@
   display: grid;
   place-items: center;
   color: #ffffff;
-  background: linear-gradient(255deg, #3d95c0 0%, #355eb1 100%);
-  box-shadow: 0 0 38px rgba(0, 183, 255, 0.5);
+  background: linear-gradient(145deg, #38bdf8 0%, #2563eb 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 40px rgba(0, 183, 255, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-roboto-sans);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
@@ -145,7 +165,17 @@
   :global(html.light) &,
   :global([data-theme="light"]) & {
     color: var(--palette-emerald-700);
+    background: rgba(var(--palette-emerald-rgb), 0.08);
+    border-color: rgba(var(--palette-emerald-rgb), 0.25);
   }
+}
+
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
 }
 
 .desc {
@@ -163,7 +193,13 @@
 }
 
 .ctaWrap {
-  margin-bottom: 52px;
+  margin-bottom: 56px;
+}
+
+.ctaBtn {
+  padding: 14px 30px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(53, 94, 177, 0.42);
 }
 
 /* Open Horizontal Connected Nodes (No Box Cards) */
@@ -172,21 +208,21 @@
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  gap: 36px;
 
   @include respond-to("md") {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 32px;
   }
 }
 
 .trackLine {
   position: absolute;
-  top: 20px;
+  top: 24px;
   left: 16%;
   right: 16%;
   height: 1px;
-  background: linear-gradient(90deg, rgba(129, 217, 255, 0.12), rgba(129, 217, 255, 0.48), rgba(129, 217, 255, 0.12));
+  background: linear-gradient(90deg, rgba(129, 217, 255, 0.1), rgba(129, 217, 255, 0.5), rgba(129, 217, 255, 0.1));
   z-index: 0;
 
   @include respond-to("md") {
@@ -200,12 +236,29 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 0 12px;
+  transition: transform 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+
+    .nodeBadge {
+      border-color: #81d9ff;
+      background: rgba(0, 183, 255, 0.18);
+      box-shadow: 0 0 26px rgba(0, 183, 255, 0.38);
+    }
+
+    .nodeUnderline {
+      width: 64px;
+      opacity: 1;
+    }
+  }
 
   h3 {
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 600;
     color: var(--text-on-dark);
-    margin: 14px 0 6px;
+    margin: 16px 0 8px;
 
     :global(html.light) &,
     :global([data-theme="light"]) & {
@@ -214,9 +267,10 @@
   }
 
   p {
-    font-size: 13.5px;
-    line-height: 1.55;
-    color: rgba(var(--palette-white-rgb), 0.7);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(var(--palette-white-rgb), 0.72);
     margin: 0;
     max-width: 30ch;
 
@@ -227,22 +281,59 @@
   }
 }
 
-.nodeNum {
-  width: 40px;
-  height: 40px;
+.nodeOrbit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nodeBadge {
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 13px;
-  font-weight: 700;
   color: #81d9ff;
   background: #07121f;
   border: 1px solid rgba(129, 217, 255, 0.42);
-  box-shadow: 0 0 20px rgba(0, 183, 255, 0.24);
+  box-shadow: 0 0 22px rgba(0, 183, 255, 0.24);
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 
   :global(html.light) &,
   :global([data-theme="light"]) & {
     background: var(--bg-surface-light);
     color: var(--palette-emerald-700);
+    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  }
+}
+
+.nodeNum {
+  position: absolute;
+  top: -4px;
+  right: -10px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+  padding: 2px 6px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+}
+
+.nodeUnderline {
+  display: block;
+  width: 28px;
+  height: 2px;
+  border-radius: 999px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, #355eb1 0%, #81d9ff 100%);
+  opacity: 0.5;
+  transition: width 0.28s ease, opacity 0.28s ease;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: linear-gradient(90deg, var(--palette-emerald-600) 0%, #38bdf8 100%);
   }
 }

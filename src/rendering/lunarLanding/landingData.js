@@ -211,7 +211,6 @@ export const COMPETITIONS_CONTENT = {
   title2: 'Compete.',
   description: 'Join exciting trading competitions in the Lunar Arena, test your execution against live leaderboards, and showcase disciplined risk-adjusted performance.',
   leaderboardTitle: 'Leaderboard – Top 3',
-  cta: { label: 'Explore Competitions', href: '/lunar-arena' },
   highlights: [
     { value: 'Top 3', label: 'Verified Standings' },
     { value: 'Multi-Pair', label: 'EUR/USD & XAU/USD' },
