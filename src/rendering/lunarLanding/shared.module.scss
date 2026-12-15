@@ -15,7 +15,8 @@
     padding: 56px 0;
   }
 
-  :global(.container) {
+  :global(.container),
+  :global(.container-xl) {
     position: relative;
     z-index: 2;
   }
