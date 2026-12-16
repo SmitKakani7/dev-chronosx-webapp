@@ -1,402 +1,357 @@
-﻿"use client";
+"use client";
 import React from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import SectionHeader from '@/components/sectionHeader';
 import { useLanguage } from '@/context/LanguageContext';
-import { authNavigate } from '@/lib/authRedirect';
-import CommonCta from '@/components/commonCta';
+import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
+import SectionHeader from '@/components/sectionHeader';
 import styles from './aboutUs.module.scss';
 
-// Institutional Metrics
-const getMetrics = (t) => [
-    { value: '$4.2B+', label: t('aboutUs.metrics.volumeAnalyzed', 'Volume Analyzed'), sub: t('aboutUs.metrics.processedAcrossGlobalFx', 'Processed across global FX & metals') },
-    { value: '99.99%', label: t('aboutUs.metrics.engineUptime', 'Engine Uptime'), sub: t('aboutUs.metrics.institutionalHighAvailabilitySla', 'Institutional high-availability SLA') },
-    { value: '< 12ms', label: t('aboutUs.metrics.signalLatency', 'Signal Latency'), sub: t('aboutUs.metrics.ultraLowLatencyExecution', 'Ultra-low latency execution speed') },
-    { value: '35,000+', label: t('aboutUs.metrics.activeTraders', 'Active Traders'), sub: t('aboutUs.metrics.across120CountriesWorldwide', 'Across 120+ countries worldwide') }
+const PILLAR_ICONS = [
+  // 01 Automated EA Solutions
+  (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <rect x="9" y="9" width="6" height="6" rx="1" />
+      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+    </svg>
+  ),
+  // 02 AI Trading Intelligence
+  (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 3v18h18" />
+      <path d="m7 14 4-4 3 3 5-5" />
+      <path d="M16 8h3v3" />
+    </svg>
+  ),
+  // 03 Education & Professional Courses
+  (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+    </svg>
+  ),
+  // 04 Algorithmic Collaborations
+  (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="5" r="3" />
+      <circle cx="5" cy="19" r="3" />
+      <circle cx="19" cy="19" r="3" />
+      <path d="M10.5 7.5 6.5 16.5M13.5 7.5l4 9M8 19h8" />
+    </svg>
+  ),
 ];
 
-// Core Technology Pillars
-const getTechPillars = (t) => [
-    {
-        id: 'vision',
-        title: t('aboutUs.pillars.deepNeuralVisionOcr', 'Deep Neural Vision & OCR'),
-        desc: t('aboutUs.pillars.proprietaryComputerVisionModels', 'Proprietary computer vision models that analyze live charts in milliseconds, detecting liquidity sweeps, break of structure, and high-probability harmonic formations.'),
-        badge: t('aboutUs.pillars.ocrVision', 'OCR VISION'),
-        badgeColor: 'gold',
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                <circle cx="12" cy="12" r="3" />
-            </svg>
-        )
-    },
-    {
-        id: 'signals',
-        title: t('aboutUs.pillars.quantumSignalEnsemble', 'Quantum Signal Ensemble'),
-        desc: t('aboutUs.pillars.consensusEngineMergingReal', 'Consensus engine merging real-time macro fundamentals, statistical arbitrage, and order flow metrics to generate precise entry, SL, and multi-tier TP targets.'),
-        badge: t('aboutUs.pillars.multiModel', 'MULTI-MODEL'),
-        badgeColor: 'cyan',
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-            </svg>
-        )
-    },
-    {
-        id: 'security',
-        title: t('aboutUs.pillars.zeroKnowledgeSecurity', 'Zero-Knowledge Security'),
-        desc: t('aboutUs.pillars.nonCustodialArchitectureWith', 'Non-custodial architecture with 256-bit TLS encryption. Your trading credentials, strategies, and analytical queries remain private and protected at all times.'),
-        badge: t('aboutUs.pillars.enterprise', 'ENTERPRISE'),
-        badgeColor: 'emerald',
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-            </svg>
-        )
-    },
-    {
-        id: 'infrastructure',
-        title: t('aboutUs.pillars.globalEdgeRouting', 'Global Edge Routing'),
-        desc: t('aboutUs.pillars.crossConnectedServerNodes', 'Cross-connected server nodes co-located near primary liquidity centers in London, New York, Dubai, and Singapore for zero-lag data propagation.'),
-        badge: t('aboutUs.pillars.lowLatency', 'LOW LATENCY'),
-        badgeColor: 'purple',
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="2" y1="12" x2="22" y2="12" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-        )
-    }
-];
-
-// Timeline Milestones
-const getTimeline = (t) => [
-    {
-        year: '2024',
-        title: t('aboutUs.timeline.genesisDeepModelTraining', 'Genesis & Deep Model Training'),
-        desc: t('aboutUs.timeline.lunarWolfWasFoundedBy', 'Lunar Wolf was founded by quantitative engineers and market makers. Initial deep neural models trained on over a decade of institutional tick-level market data.')
-    },
-    {
-        year: '2025',
-        title: t('aboutUs.timeline.neuralOcrVisionReal', 'Neural OCR Vision & Real-Time Engine'),
-        desc: t('aboutUs.timeline.launchedAutomatedMultiTimeframe', 'Launched automated multi-timeframe OCR pattern detection, live Telegram broadcast signals, and real-time economic calendar intelligence.')
-    },
-    {
-        year: '2026',
-        title: t('aboutUs.timeline.conversationalCopilotInstitutionalDesk', 'Conversational Copilot & Institutional Desk'),
-        desc: t('aboutUs.timeline.rolledOutInstitutionalWebhook', 'Rolled out institutional webhook bridges for, conversational AI assistant, and custom algorithmic indicator engineering for prop firms.')
-    }
-];
-
-// Executive & Quant Leadership
-const getLeadership = (t) => [
-    {
-        name: 'Dr. Aris Thorne',
-        role: t('aboutUs.leadership.chiefAiScientistCo', 'Chief AI Scientist & Co-Founder'),
-        bio: t('aboutUs.leadership.phDInDeep', 'Ph.D. in Deep Reinforcement Learning from Imperial College. 12+ years developing algorithmic market models for tier-1 quantitative funds.'),
-        tag: t('aboutUs.leadership.aiResearch', 'AI RESEARCH')
-    },
-    {
-        name: 'Elena Rostova',
-        role: t('aboutUs.leadership.headOfQuantitativeStrategy', 'Head of Quantitative Strategy'),
-        bio: t('aboutUs.leadership.formerSeniorFxStructurer', 'Former Senior FX Structurer at leading European investment banks. Specializes in statistical arbitrage and risk-weighted execution algorithms.'),
-        tag: t('aboutUs.leadership.quantDesk', 'QUANT DESK')
-    },
-    {
-        name: 'Marcus Vance',
-        role: t('aboutUs.leadership.vpOfDistributedInfrastructure', 'VP of Distributed Infrastructure'),
-        bio: t('aboutUs.leadership.exTelecomsAndHigh', 'Ex-telecoms and high-frequency trading infrastructure architect. Oversees Lunar Wolf zero-latency global edge network and bridge stability.'),
-        tag: t('aboutUs.leadership.infrastructure', 'INFRASTRUCTURE')
-    },
-    {
-        name: 'Sophia Lin',
-        role: t('aboutUs.leadership.chiefProductOfficer', 'Chief Product Officer'),
-        bio: t('aboutUs.leadership.productVisionaryDedicatedTo', 'Product visionary dedicated to democratizing institutional fintech UX. Passionate about empowering retail traders with intuitive AI copilots.'),
-        tag: t('aboutUs.leadership.product', 'PRODUCT')
-    }
-];
-
-// Global Hubs & Registered Corporate Entity
-const getGlobalHubs = (t) => [
-    { city: 'London', role: t('aboutUs.hubs.fintechQuantEngineDesk', 'Fintech & Quant Engine Desk'), timezone: 'UTC+0 (GMT)' },
-    { city: 'New York', role: t('aboutUs.hubs.marketIntelligenceMlOperations', 'Market Intelligence & ML Operations'), timezone: 'UTC-5 (EST)' },
-    { city: 'Dubai (HQ)', role: 'Lunar Wolf Financial Technologies FZ-LLC, Dubai Silicon Oasis, IFZA Building A1, UAE', timezone: 'UTC+4 (GST)' },
-    { city: 'Singapore', role: t('aboutUs.hubs.apacUltraLowLatency', 'APAC Ultra-Low Latency Gateway'), timezone: 'UTC+8 (SGT)' }
+const APPROACH_ICONS = [
+  // Technology First
+  (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+    </svg>
+  ),
+  // Continuous Innovation
+  (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      <path d="M19 3v4M21 5h-4" />
+    </svg>
+  ),
+  // Collaboration
+  (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </svg>
+  ),
+  // Knowledge & Growth
+  (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+    </svg>
+  ),
 ];
 
 export default function AboutUs() {
-    const router = useRouter();
-    const { t } = useLanguage();
-    const METRICS = getMetrics(t);
-    const TECH_PILLARS = getTechPillars(t);
-    const TIMELINE = getTimeline(t);
-    const LEADERSHIP = getLeadership(t);
-    const GLOBAL_HUBS = getGlobalHubs(t);
+  const { t } = useLanguage();
 
-    return (
-        <div className={styles.aboutPage}>
-            {/* Ambient Atmosphere Glows */}
-            <div className={styles.ambientGlowTop} aria-hidden="true" />
-            <div className={styles.ambientGlowCenter} aria-hidden="true" />
-            <div className={styles.ambientGlowBottom} aria-hidden="true" />
-            <div className={styles.gridOverlay} aria-hidden="true" />
+  const pillars = [
+    {
+      num: '01',
+      href: '/our-ea',
+      title: t('aboutUs.pillars.p1Title', '01. Automated EA Solutions'),
+      tagline: t('aboutUs.pillars.p1Tagline', 'Automation. Precision. Structured Execution.'),
+      desc: t('aboutUs.pillars.p1Desc', 'Discover automated trading solutions designed to execute predefined strategies through supported trading platforms. Our Expert Advisors focus on systematic execution, strategy logic, and structured risk management.'),
+      items: [
+        t('aboutUs.pillars.p1Item1', 'Automated Forex trading systems'),
+        t('aboutUs.pillars.p1Item2', 'Strategy-based execution solutions'),
+        t('aboutUs.pillars.p1Item3', 'Risk-aware trading frameworks'),
+        t('aboutUs.pillars.p1Item4', 'Continuous strategy testing and refinement'),
+      ],
+    },
+    {
+      num: '02',
+      href: '/intelligence',
+      title: t('aboutUs.pillars.p4Title', '02. AI Trading Intelligence'),
+      tagline: t('aboutUs.pillars.p4Tagline', 'Smarter Insights. Better-Informed Decisions.'),
+      desc: t('aboutUs.pillars.p4Desc', 'We integrate artificial intelligence into trading workflows to simplify market analysis and provide technology-driven insights. Our AI-powered tools help traders analyze charts, understand market conditions, and explore potential trading opportunities.'),
+      items: [
+        t('aboutUs.pillars.p4Item1', 'AI-powered chart analysis'),
+        t('aboutUs.pillars.p4Item2', 'Intelligent market insights'),
+        t('aboutUs.pillars.p4Item3', 'AI trading signals'),
+        t('aboutUs.pillars.p4Item4', 'Automated strategy analysis and optimization tools'),
+      ],
+    },
+    {
+      num: '03',
+      href: '/education',
+      title: t('aboutUs.pillars.p3Title', '03. Education & Professional Courses'),
+      tagline: t('aboutUs.pillars.p3Tagline', 'Learn the Market. Develop Your Skills.'),
+      desc: t('aboutUs.pillars.p3Desc', 'We believe knowledge is an essential part of every trading journey. Our educational initiatives are designed to help individuals understand financial markets, trading concepts, strategies, and technology through structured learning experiences.'),
+      items: [
+        t('aboutUs.pillars.p3Item1', 'Forex trading education'),
+        t('aboutUs.pillars.p3Item2', 'Trading strategy development'),
+        t('aboutUs.pillars.p3Item3', 'Algorithmic trading learning'),
+        t('aboutUs.pillars.p3Item4', 'Professional courses and practical guidance'),
+      ],
+    },
+    {
+      num: '04',
+      href: '/collaboration',
+      title: t('aboutUs.pillars.p2Title', '04. Algorithmic Collaborations'),
+      tagline: t('aboutUs.pillars.p2Tagline', 'Collaborate. Innovate. Build Algorithms.'),
+      desc: t('aboutUs.pillars.p2Desc', 'We create opportunities for traders, developers, and trading businesses to collaborate on algorithmic trading solutions. From customized algorithms to flexible collaboration models, we support different algorithm development requirements.'),
+      items: [
+        t('aboutUs.pillars.p2Item1', 'Custom algorithm development'),
+        t('aboutUs.pillars.p2Item2', 'Arbitrage algorithm solutions'),
+        t('aboutUs.pillars.p2Item3', 'Algorithm rental opportunities'),
+        t('aboutUs.pillars.p2Item4', 'Introducing Broker (IB) collaborations'),
+      ],
+    },
+  ];
 
-            <div className="container-xs">
-                {/* 1. Hero Header Section */}
-                <motion.header
-                    className={styles.heroSection}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                >
-                    <SectionHeader
-                        as="h1"
-                        badge={t('aboutUs.heroBadge', 'INSTITUTIONAL AI // EST. 2024')}
-                        title1={t('aboutUs.heroTitle1', 'Pioneering the Future of')}
-                        title2={t('aboutUs.heroTitle2', 'Algorithmic Intelligence & Market Vision')}
-                        description={t('aboutUs.heroSubtitle', 'Lunar Wolf was forged by quantitative researchers, deep learning engineers, and veteran market makers to eliminate retail information asymmetry by delivering institutional-grade neural intelligence to traders worldwide.')}
-                        align="center"
-                    />
-                </motion.header>
+  const principles = [
+    {
+      title: t('aboutUs.approach.p1Title', 'Technology First'),
+      desc: t('aboutUs.approach.p1Desc', 'Embracing modern technologies to develop smarter trading solutions.'),
+    },
+    {
+      title: t('aboutUs.approach.p2Title', 'Continuous Innovation'),
+      desc: t('aboutUs.approach.p2Desc', 'Constantly exploring new ideas, strategies, and development opportunities.'),
+    },
+    {
+      title: t('aboutUs.approach.p3Title', 'Collaboration'),
+      desc: t('aboutUs.approach.p3Desc', 'Building meaningful partnerships with traders, developers, and businesses.'),
+    },
+    {
+      title: t('aboutUs.approach.p4Title', 'Knowledge & Growth'),
+      desc: t('aboutUs.approach.p4Desc', 'Encouraging continuous learning and deeper understanding of trading technology.'),
+    },
+  ];
 
-                {/* 2. Institutional Metrics Strip */}
-                <motion.section
-                    className={styles.metricsSection}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    aria-label={t('aboutUs.keyMetrics', 'Key Institutional Metrics')}
-                >
-                    <div className={styles.metricsGrid}>
-                        {METRICS.map((metric, index) => (
-                            <motion.div
-                                key={metric.label}
-                                className={styles.metricCard}
-                                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                                initial={{ opacity: 0, y: 16 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.4, delay: 0.1 + index * 0.08 }}
-                            >
-                                <div className={styles.metricNumber}>{metric.value}</div>
-                                <div className={styles.metricLabel}>{metric.label}</div>
-                                <div className={styles.metricSub}>{metric.sub}</div>
-                            </motion.div>
-                        ))}
-                    </div>
-                </motion.section>
+  const audiences = [
+    {
+      audience: t('aboutUs.serve.row1Audience', 'Individual Traders'),
+      explore: t('aboutUs.serve.row1Explore', 'Automated EAs, AI tools and education'),
+    },
+    {
+      audience: t('aboutUs.serve.row2Audience', 'Algo Developers'),
+      explore: t('aboutUs.serve.row2Explore', 'Custom algorithm development and collaborations'),
+    },
+    {
+      audience: t('aboutUs.serve.row3Audience', 'Trading Businesses'),
+      explore: t('aboutUs.serve.row3Explore', 'Algorithmic solutions and partnership opportunities'),
+    },
+    {
+      audience: t('aboutUs.serve.row4Audience', 'Aspiring Traders'),
+      explore: t('aboutUs.serve.row4Explore', 'Trading courses, learning resources and skill development'),
+    },
+  ];
 
-                {/* 3. Mission & Vision Bento Cards */}
-                <section className={styles.missionSection}>
-                    <SectionHeader
-                        badge={t('aboutUs.missionBadge', 'PURPOSE & PHILOSOPHY')}
-                        title1={t('aboutUs.missionTitle1', 'Built for Precision.')}
-                        title2={t('aboutUs.missionTitle2', 'Powered by Data.')}
-                        description={t('aboutUs.missionSubtitle', 'We bridge the gap between complex quantitative models and everyday trading execution.')}
-                        align="center"
-                    />
+  const scrollToPillars = () => {
+    document.getElementById('what-we-do')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
-                    <div className={styles.missionGrid}>
-                        <motion.div
-                            className={styles.missionCard}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5 }}
-                        >
-                            <div className={styles.missionCardIcon}>
-                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2">
-                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                                </svg>
-                            </div>
-                            <h3 className={styles.missionCardTitle}>{t('aboutUs.missionTitle', 'Our Mission')}</h3>
-                            <p className={styles.missionCardDesc}>
-                                {t('aboutUs.missionBody', 'To democratize hedge-fund caliber machine learning tools. We believe every trader deserves access to instant chart OCR vision, high-probability pattern detection, and autonomous risk management without paying prohibitive institutional software fees.')}
-                            </p>
-                            <div className={styles.missionHighlight}>
-                                <span className={styles.checkIcon}>✓</span>
-                                <span>{t('aboutUs.missionDesc', 'Zero information asymmetry for all traders')}</span>
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            className={styles.missionCard}
-                            initial={{ opacity: 0, x: 20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5 }}
-                        >
-                            <div className={styles.missionCardIcon}>
-                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2">
-                                    <circle cx="12" cy="12" r="10" />
-                                    <path d="m4.93 4.93 4.24 4.24" />
-                                    <path d="m14.83 9.17 4.24-4.24" />
-                                    <path d="m14.83 14.83 4.24 4.24" />
-                                    <path d="m9.17 14.83-4.24 4.24" />
-                                    <circle cx="12" cy="12" r="4" />
-                                </svg>
-                            </div>
-                            <h3 className={styles.missionCardTitle}>{t('aboutUs.visionTitle', 'Our Vision')}</h3>
-                            <p className={styles.missionCardDesc}>
-                                {t('aboutUs.visionBody', 'A unified financial technology ecosystem where human trading intuition is seamlessly augmented by real-time neural networks. By eliminating emotional bias, we enable traders to achieve superior risk-adjusted consistency across dynamic market cycles.')}
-                            </p>
-                            <div className={styles.missionHighlight}>
-                                <span className={styles.checkIcon}>✓</span>
-                                <span>{t('aboutUs.visionDesc', 'Augmented human intelligence with AI precision')}</span>
-                            </div>
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* 4. Core Technology Pillars */}
-                <section className={styles.pillarsSection}>
-                    <SectionHeader
-                        badge={t('aboutUs.techBadge', 'TECHNOLOGY STACK')}
-                        title1={t('aboutUs.techTitle1', 'The Lunar Wolf')}
-                        title2={t('aboutUs.techTitle2', 'Architecture')}
-                        description={t('aboutUs.techSubtitle', 'Engineered from the ground up for speed, predictive accuracy, and institutional resilience.')}
-                        align="center"
-                    />
-
-                    <div className={styles.pillarsGrid}>
-                        {TECH_PILLARS.map((pillar, idx) => (
-                            <motion.div
-                                key={pillar.id}
-                                className={styles.pillarCard}
-                                whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                            >
-                                <div className={styles.pillarHeader}>
-                                    <div className={styles.pillarIconBox}>
-                                        {pillar.icon}
-                                    </div>
-                                    <span className={`${styles.pillarBadge} ${styles[pillar.badgeColor]}`}>
-                                        {pillar.badge}
-                                    </span>
-                                </div>
-                                <h3 className={styles.pillarTitle}>{pillar.title}</h3>
-                                <p className={styles.pillarDesc}>{pillar.desc}</p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </section>
-
-                {/* 5. Evolutionary Timeline */}
-                <section className={styles.timelineSection}>
-                    <SectionHeader
-                        badge={t('aboutUs.timelineBadge', 'MILESTONES')}
-                        title1={t('aboutUs.timelineTitle1', 'Our Evolutionary')}
-                        title2={t('aboutUs.timelineTitle2', 'Journey')}
-                        description={t('aboutUs.timelineSubtitle', 'From deep learning research labs to a global AI financial technology platform.')}
-                        align="center"
-                    />
-
-                    <div className={styles.timelineWrapper}>
-                        <div className={styles.timelineTrack} />
-                        <div className={styles.timelineList}>
-                            {TIMELINE.map((item, index) => (
-                                <motion.div
-                                    key={item.year}
-                                    className={styles.timelineItem}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                                >
-                                    <div className={styles.timelineDot}>
-                                        <span className={styles.dotInner} />
-                                    </div>
-                                    <div className={styles.timelineCard}>
-                                        <div className={styles.timelineYear}>{item.year}</div>
-                                        <h3 className={styles.timelineTitle}>{item.title}</h3>
-                                        <p className={styles.timelineDesc}>{item.desc}</p>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* 6. Executive & Quant Leadership */}
-                <section className={styles.teamSection}>
-                    <SectionHeader
-                        badge={t('aboutUs.leadershipBadge', 'EXECUTIVE LEADERSHIP')}
-                        title1={t('aboutUs.leadershipTitle1', 'Guided by Quantitative')}
-                        title2={t('aboutUs.leadershipTitle2', 'Visionaries')}
-                        description={t('aboutUs.leadershipSubtitle', 'Our leadership team combines decades of deep tech research and top-tier financial markets expertise.')}
-                        align="center"
-                    />
-
-                    <div className={styles.teamGrid}>
-                        {LEADERSHIP.map((member, index) => (
-                            <motion.div
-                                key={member.name}
-                                className={styles.teamCard}
-                                whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.4, delay: index * 0.08 }}
-                            >
-                                <div className={styles.teamCardHeader}>
-                                    <div className={styles.avatarPlaceholder}>
-                                        <span>{member.name.split(' ').map(n => n[0]).join('')}</span>
-                                    </div>
-                                    <span className={styles.teamTag}>{member.tag}</span>
-                                </div>
-                                <h3 className={styles.memberName}>{member.name}</h3>
-                                <div className={styles.memberRole}>{member.role}</div>
-                                <p className={styles.memberBio}>{member.bio}</p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </section>
-
-                {/* 7. Global Financial Hubs */}
-                <section className={styles.hubsSection}>
-                    <div className={styles.hubsCard}>
-                        <div className={styles.hubsHeader}>
-                            <div className={styles.hubsBadge}>
-                                <span>{t('aboutUs.hubsBadge', 'STRATEGIC GLOBAL PRESENCE')}</span>
-                            </div>
-                            <h2 className={styles.hubsTitle}>{t('aboutUs.hubsTitle', 'Operating Across Primary Financial Centers')}</h2>
-                            <p className={styles.hubsSubtitle}>
-                                {t('aboutUs.hubsSubtitle', 'Connected 24/7 across Asian, European, and American market trading sessions.')}
-                            </p>
-                        </div>
-
-                        <div className={styles.hubsGrid}>
-                            {GLOBAL_HUBS.map((hub) => (
-                                <div key={hub.city} className={styles.hubItem}>
-                                    <div className={styles.hubCityRow}>
-                                        <span className={styles.hubCity}>{hub.city}</span>
-                                        <span className={styles.hubTz}>{hub.timezone}</span>
-                                    </div>
-                                    <p className={styles.hubRole}>{hub.role}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+  return (
+    <div className={styles.aboutPage}>
+      {/* 1. Hero Section */}
+      <section className={styles.heroSection}>
+        <WolfSectionBackdrop orbPattern="center-halo" wolfMotif="howl-right" withSmoke />
+        <div className="container-xl">
+          <motion.div
+            className={styles.heroContent}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            <span className={styles.eyebrow}>{t('aboutUs.heroBadge', 'ABOUT LUNAR WOLF')}</span>
+            <h1>
+              {t('aboutUs.heroTitle1', 'Beyond Trading.')}{' '}
+              <span>{t('aboutUs.heroTitle2', 'Building a Smarter Trading Ecosystem.')}</span>
+            </h1>
+            <p className={styles.heroLead}>
+              {t('aboutUs.heroLead', 'Lunar Wolf is a multi-dimensional trading technology ecosystem bringing together automated trading solutions, algorithmic collaborations, advanced AI-powered market intelligence, and professional trading education.')}
+            </p>
+            <p className={styles.heroSub}>
+              {t('aboutUs.heroSub', 'From developing automated trading systems to collaborating on algorithmic strategies and empowering traders through education, we are focused on making trading technology more accessible, structured, and intelligent.')}
+            </p>
+            <div className={styles.heroCtaWrap}>
+              <button type="button" onClick={scrollToPillars} className={styles.primaryBtn}>
+                <span>{t('aboutUs.heroCta', 'Explore Our Ecosystem')}</span>
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
-            {/* 8. Bottom Call to Action Banner (Common CTA) */}
-            <CommonCta
-                badge={t('aboutUs.ctaBadge', 'ENTERPRISE FINANCIAL INTELLIGENCE')}
-                title1={t('aboutUs.ctaTitle1', 'Experience the Power of')}
-                title2={t('aboutUs.ctaTitle2', 'Lunar Wolf AI Today')}
-                description={t('aboutUs.ctaDesc', 'Join thousands of elite traders leveraging automated chart pattern recognition, predictive signals, and conversational market copilot.')}
-                primaryBtnText={t('aboutUs.ctaPrimary', 'GET STARTED FREE')}
-                primaryBtnAction="/dashboard"
-                secondaryBtnText={t('aboutUs.ctaSecondary', 'CONTACT DESK')}
-                secondaryBtnAction="/contact-us"
-            />
-
+          </motion.div>
         </div>
-    );
+      </section>
+
+      {/* 2. Who We Are */}
+      <section className={styles.whoWeAreSection}>
+        <div className="container-xl">
+          <div className={styles.whoWeAreGrid}>
+            <div className={styles.whoLeft}>
+              <span className={styles.eyebrow}>{t('aboutUs.whoBadge', 'WHO WE ARE')}</span>
+              <h2>
+                {t('aboutUs.whoTitle1', 'More Than a Trading Platform.')}{' '}
+                <span>{t('aboutUs.whoTitle2', 'An Ecosystem Built Around Possibilities.')}</span>
+              </h2>
+            </div>
+            <div className={styles.whoRight}>
+              <p>{t('aboutUs.whoP1', 'At Lunar Wolf, we believe the future of trading lies at the intersection of technology, innovation, automation, and knowledge.')}</p>
+              <p>{t('aboutUs.whoP2', 'We bring together different aspects of the trading industry under one ecosystem. Whether someone is looking for automated trading solutions, customized algorithmic development, AI-powered market tools, or professional trading education, Lunar Wolf aims to provide solutions that support different trading needs.')}</p>
+              <p>{t('aboutUs.whoP3', 'Our approach combines technological development, strategic collaboration, continuous learning, and intelligent trading solutions to create an ecosystem that evolves with the financial markets.')}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. What We Do – Four Core Pillars */}
+      <section id="what-we-do" className={styles.pillarsSection}>
+        <WolfSectionBackdrop orbPattern="diagonal-tr" withSmoke />
+        <div className="container-xl">
+          <SectionHeader
+            badge={t('aboutUs.pillarsBadge', 'WHAT WE DO')}
+            title1={t('aboutUs.pillarsTitle1', 'Four Core ')}
+            title2={t('aboutUs.pillarsTitle2', 'Pillars')}
+          />
+
+          <div className={styles.pillarsGrid}>
+            {pillars.map((pillar, idx) => (
+              <motion.article
+                key={pillar.num}
+                className={styles.pillarCard}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+              >
+                <div className={styles.pillarTop}>
+                  <span className={styles.pillarIcon}>{PILLAR_ICONS[idx]}</span>
+                  <Link href={pillar.href} className={styles.pillarArrow} aria-label={pillar.title}>
+                    ↗
+                  </Link>
+                </div>
+                <h3>{pillar.title}</h3>
+                <span className={styles.pillarTagline}>{pillar.tagline}</span>
+                <p className={styles.pillarDesc}>{pillar.desc}</p>
+                <ul className={styles.pillarList}>
+                  {pillar.items.map((item) => (
+                    <li key={item}>
+                      <span className={styles.bulletDot} aria-hidden="true">✦</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Our Vision & Mission */}
+      <section className={styles.visionMissionSection}>
+        <div className="container-xl">
+          <div className={styles.vmGrid}>
+            <div className={styles.vmBlock}>
+              <span className={styles.eyebrow}>{t('aboutUs.visionLabel', 'OUR VISION')}</span>
+              <h3>{t('aboutUs.visionTitle', 'Shaping the Future of Intelligent Trading.')}</h3>
+              <p>{t('aboutUs.visionDesc', 'To build a comprehensive trading ecosystem where automation, algorithmic innovation, artificial intelligence, and education come together to create new possibilities for traders and trading businesses worldwide.')}</p>
+            </div>
+            <div className={styles.vmDivider} aria-hidden="true" />
+            <div className={styles.vmBlock}>
+              <span className={styles.eyebrow}>{t('aboutUs.missionLabel', 'OUR MISSION')}</span>
+              <h3>{t('aboutUs.missionTitle', 'Making Trading Technology More Accessible.')}</h3>
+              <p>{t('aboutUs.missionDesc', 'Our mission is to develop innovative trading solutions, encourage meaningful algorithmic collaborations, provide valuable educational opportunities, and integrate intelligent technologies that support more informed and structured trading experiences.')}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Our Approach */}
+      <section className={styles.approachSection}>
+        <div className="container-xl">
+          <SectionHeader
+            badge={t('aboutUs.approachBadge', 'THE LUNAR WOLF PHILOSOPHY')}
+            title1={t('aboutUs.approachTitle1', 'Innovation That Goes')}
+            title2={t('aboutUs.approachTitle2', 'Beyond Conventional Trading.')}
+            description={t('aboutUs.approachSubtitle', 'We focus on four principles that guide the way we develop and deliver our solutions.')}
+          />
+          <div className={styles.approachGrid}>
+            {principles.map((p, idx) => (
+              <div key={p.title} className={styles.approachItem}>
+                <span className={styles.approachIcon}>{APPROACH_ICONS[idx]}</span>
+                <h4>{p.title}</h4>
+                <p>{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Who We Serve */}
+      <section className={styles.serveSection}>
+        <div className="container-xl">
+          <SectionHeader
+            badge={t('aboutUs.serveBadge', 'WHO WE SERVE')}
+            title1={t('aboutUs.serveTitle1', 'Solutions for Every Side')}
+            title2={t('aboutUs.serveTitle2', 'of the Trading Journey.')}
+            description={t('aboutUs.serveSubtitle', 'Lunar Wolf brings together different solutions for different participants in the trading ecosystem.')}
+          />
+          <div className={styles.serveTable}>
+            <div className={styles.serveHeader}>
+              <span>{t('aboutUs.serveColAudience', 'Audience')}</span>
+              <span>{t('aboutUs.serveColExplore', 'What they can explore')}</span>
+            </div>
+            {audiences.map((row) => (
+              <div key={row.audience} className={styles.serveRow}>
+                <strong>{row.audience}</strong>
+                <span>{row.explore}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Final CTA Section */}
+      <section className={styles.finalCtaSection}>
+        <WolfSectionBackdrop orbPattern="center-halo" wolfMotif="pack-horizon" withSmoke />
+        <div className="container-xl">
+          <div className={styles.finalCtaBox}>
+            <span className={styles.eyebrow}>{t('aboutUs.ctaBadge', 'JOIN THE LUNAR WOLF ECOSYSTEM')}</span>
+            <h2>
+              {t('aboutUs.ctaTitle1', 'Your Trading Journey. Our Technology.')}{' '}
+              <span>{t('aboutUs.ctaTitle2', 'Endless Possibilities.')}</span>
+            </h2>
+            <p>{t('aboutUs.ctaDesc', 'Whether you want to automate your strategies, collaborate on algorithmic solutions, develop your trading knowledge, or explore AI-powered trading technology, Lunar Wolf brings opportunities together under one ecosystem.')}</p>
+            <Link href="/" className={styles.primaryBtn}>
+              <span>{t('aboutUs.ctaButton', 'Explore Lunar Wolf')}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

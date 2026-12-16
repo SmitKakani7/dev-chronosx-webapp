@@ -409,10 +409,10 @@ export default function MarketIntelligence() {
 
         {/* Section Header */}
         <SectionHeader
-          badge={t('homeSections.marketIntelligence.badge', 'LUNAR WOLF CORE ENGINE')}
-          title1={t('homeSections.marketIntelligence.title1', 'Three Layers of Market')}
-          title2={t('homeSections.marketIntelligence.title2', 'Intelligence.')}
-          description={t('homeSections.marketIntelligence.description', 'Lunar Wolf stacks multi-timeframe trend alignment, smart money liquidity flow, and AI execution filters into one synchronized institutional engine.')}
+          badge={t('homeSections.marketIntelligence.badge', 'LUNAR WOLF INTELLIGENCE ENGINE')}
+          title1={t('homeSections.marketIntelligence.title1', 'Decode the Market.')}
+          title2={t('homeSections.marketIntelligence.title2', 'Identify the Opportunity.')}
+          description={t('homeSections.marketIntelligence.description', 'Lunar Wolf combines multi-timeframe market analysis, institutional order-flow intelligence, and advanced signal filtering to help traders identify high-probability market opportunities with greater precision.')}
         />
 
         {/* 3-Column Interactive Moving Cards with Hover Flip */}
@@ -451,27 +451,27 @@ export default function MarketIntelligence() {
               {/* BACK: Deep Specifications */}
               <div className={`${styles.cardFace} ${styles.cardBack}`}>
                 <div className={styles.backHeader}>
-                  <span className={styles.backLayerTag}>{t('homeSections.marketIntelligence.layer1Tag', 'LAYER 01 — TIMEFRAME CONFLUENCE')}</span>
+                  <span className={styles.backLayerTag}>{t('homeSections.marketIntelligence.layer1Tag', 'LAYER 01 – MULTI-TIMEFRAME MARKET STRUCTURE')}</span>
                   <span className={styles.flipHint}>{t('homeSections.marketIntelligence.hoverPreview', 'Hover to preview')}</span>
                 </div>
 
-                <h3 className={styles.backTitle}>{t('homeSections.marketIntelligence.card1BackTitle', 'Multi-Timeframe Trend Cascade')}</h3>
+                <h3 className={styles.backTitle}>{t('homeSections.marketIntelligence.card1BackTitle', 'Intelligent Trend Alignment')}</h3>
                 <p className={styles.backDesc}>
-                  {t('homeSections.marketIntelligence.card1BackDesc', 'Simultaneously cross-examines 15m, 1H, 4H, and Daily market cycles in real time. Eliminates counter-trend fakeouts by requiring macro trend alignment before confirming any setup.')}
+                  {t('homeSections.marketIntelligence.card1BackDesc', 'Analyze market direction across multiple timeframes to identify trend consistency, structural shifts, and potential reversal zones before considering an entry.')}
                 </p>
 
                 <div className={styles.specList}>
                   <div className={styles.specItem}>
                     <span className={styles.specDot}>✦</span>
-                    <span>{t('homeSections.marketIntelligence.card1Spec1', '4-Timeframe Cascade Structure Sync (15M / 1H / 4H / 1D)')}</span>
+                    <span>{t('homeSections.marketIntelligence.card1Spec1', 'Multi-timeframe trend synchronization (15M / 1H / 4H / 1D)')}</span>
                   </div>
                   <div className={styles.specItem}>
                     <span className={styles.specDot}>✦</span>
-                    <span>{t('homeSections.marketIntelligence.card1Spec2', '100% Non-Repainting Confirmation Engine')}</span>
+                    <span>{t('homeSections.marketIntelligence.card1Spec2', 'Market structure and directional bias analysis')}</span>
                   </div>
                   <div className={styles.specItem}>
                     <span className={styles.specDot}>✦</span>
-                    <span>{t('homeSections.marketIntelligence.card1Spec3', 'False-Breakout Noise Rejection Filter')}</span>
+                    <span>{t('homeSections.marketIntelligence.card1Spec3', 'False breakout and counter-trend filtering')}</span>
                   </div>
                 </div>
 
@@ -520,27 +520,27 @@ export default function MarketIntelligence() {
               {/* BACK: Deep Specifications */}
               <div className={`${styles.cardFace} ${styles.cardBack}`}>
                 <div className={styles.backHeader}>
-                  <span className={styles.backLayerTag}>{t('homeSections.marketIntelligence.layer2Tag', 'LAYER 02 — SMART MONEY FLOW')}</span>
+                  <span className={styles.backLayerTag}>{t('homeSections.marketIntelligence.layer2Tag', 'LAYER 02 – INSTITUTIONAL ORDER FLOW')}</span>
                   <span className={styles.flipHint}>{t('homeSections.marketIntelligence.hoverPreview', 'Hover to preview')}</span>
                 </div>
 
-                <h3 className={styles.backTitle}>{t('homeSections.marketIntelligence.card2BackTitle', 'Institutional Order Flow & Liquidity')}</h3>
+                <h3 className={styles.backTitle}>{t('homeSections.marketIntelligence.card2BackTitle', 'Smart Money & Liquidity Mapping')}</h3>
                 <p className={styles.backDesc}>
-                  {t('homeSections.marketIntelligence.card2BackDesc', 'Tracks institutional accumulation, liquidity stop-runs, and algorithmic price imbalances. Identifies high-conviction Order Blocks (OB) and Fair Value Gaps (FVG) where institutions step in.')}
+                  {t('homeSections.marketIntelligence.card2BackDesc', 'Understand how price interacts with liquidity zones, fair value gaps, and institutional order-flow areas to identify potential trading opportunities.')}
                 </p>
 
                 <div className={styles.specList}>
                   <div className={styles.specItem}>
                     <span className={styles.specDot}>✦</span>
-                    <span>{t('homeSections.marketIntelligence.card2Spec1', 'Graded Institutional Order Block (OB) Validation')}</span>
+                    <span>{t('homeSections.marketIntelligence.card2Spec1', 'Liquidity sweep and displacement detection')}</span>
                   </div>
                   <div className={styles.specItem}>
                     <span className={styles.specDot}>✦</span>
-                    <span>{t('homeSections.marketIntelligence.card2Spec2', 'Fair Value Gap (FVG) Mitigation Detection')}</span>
+                    <span>{t('homeSections.marketIntelligence.card2Spec2', 'Fair Value Gap (FVG) identification')}</span>
                   </div>
                   <div className={styles.specItem}>
                     <span className={styles.specDot}>✦</span>
-                    <span>{t('homeSections.marketIntelligence.card2Spec3', 'Liquidity Sweep & Stop-Hunt Tracking')}</span>
+                    <span>{t('homeSections.marketIntelligence.card2Spec3', 'Order Block and market imbalance analysis')}</span>
                   </div>
                 </div>
 
@@ -587,27 +587,27 @@ export default function MarketIntelligence() {
               {/* BACK: Deep Specifications */}
               <div className={`${styles.cardFace} ${styles.cardBack}`}>
                 <div className={styles.backHeader}>
-                  <span className={styles.backLayerTag}>{t('homeSections.marketIntelligence.layer3Tag', 'LAYER 03 — EXECUTION TIMING')}</span>
+                  <span className={styles.backLayerTag}>{t('homeSections.marketIntelligence.layer3Tag', 'LAYER 03 – AI-POWERED SIGNAL INTELLIGENCE')}</span>
                   <span className={styles.flipHint}>{t('homeSections.marketIntelligence.hoverPreview', 'Hover to preview')}</span>
                 </div>
 
-                <h3 className={styles.backTitle}>{t('homeSections.marketIntelligence.card3BackTitle', 'Momentum & Volumetric Squeeze')}</h3>
+                <h3 className={styles.backTitle}>{t('homeSections.marketIntelligence.card3BackTitle', 'Precision Signal Confirmation')}</h3>
                 <p className={styles.backDesc}>
-                  {t('homeSections.marketIntelligence.card3BackDesc', 'Monitors momentum exhaustion, volatility expansion bands, and real-time volume pulses to pinpoint optimal entry timing with asymmetric risk-to-reward.')}
+                  {t('homeSections.marketIntelligence.card3BackDesc', 'Filter market noise with intelligent indicator analysis and momentum confirmation to identify potential buy and sell opportunities.')}
                 </p>
 
                 <div className={styles.specList}>
                   <div className={styles.specItem}>
                     <span className={styles.specDot}>✦</span>
-                    <span>{t('homeSections.marketIntelligence.card3Spec1', 'Dynamic Volatility Squeeze Bands (Expansion / Compression)')}</span>
+                    <span>{t('homeSections.marketIntelligence.card3Spec1', 'Advanced momentum and trend filtering')}</span>
                   </div>
                   <div className={styles.specItem}>
                     <span className={styles.specDot}>✦</span>
-                    <span>{t('homeSections.marketIntelligence.card3Spec2', 'Institutional Volume Pulse Engine')}</span>
+                    <span>{t('homeSections.marketIntelligence.card3Spec2', 'Overbought and oversold condition analysis')}</span>
                   </div>
                   <div className={styles.specItem}>
                     <span className={styles.specDot}>✦</span>
-                    <span>{t('homeSections.marketIntelligence.card3Spec3', 'Automated TP/SL Mapping with Minimum 1:2.5+ R:R Filter')}</span>
+                    <span>{t('homeSections.marketIntelligence.card3Spec3', 'Multi-condition signal confirmation')}</span>
                   </div>
                 </div>
 
