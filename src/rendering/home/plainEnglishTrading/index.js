@@ -1,399 +1,412 @@
-'use client'
+"use client";
+import React from 'react';
+import { motion } from 'framer-motion';
+import { useRouter } from 'next/navigation';
+import styles from './plainEnglishTrading.module.scss';
+import { authNavigate } from '@/lib/authRedirect';
+import { useLanguage } from '@/context/LanguageContext';
+import SectionHeader from '@/components/sectionHeader';
 
-import React, { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { motion } from 'framer-motion'
-import { authNavigate } from '@/lib/authRedirect'
-import SectionHeader from '@/components/sectionHeader'
-import { useLanguage } from '@/context/LanguageContext'
-import styles from './plainEnglishTrading.module.scss'
-
-const getFeatureCards = (t) => [
-  {
-    id: 'chat',
-    colStart: 1,
-    rowStart: 1,
-    text: t('homeSections.plainEnglishTrading.card_chat', 'Chat naturally in English, Hindi, Gujarati, Arabic, Spanish, and more — AI turns your idea into structured rules.'),
-  },
-  {
-    id: 'agents',
-    colStart: 9,
-    rowStart: 1,
-    text: t('homeSections.plainEnglishTrading.card_agents', 'Backtest across major FX pairs and Gold on multiple timeframes, then export ready-to-run trading bots.'),
-  },
-  {
-    id: 'copy',
-    colStart: 4,
-    rowStart: 3,
-    text: t('homeSections.plainEnglishTrading.card_copy', 'Start in chat or clone verified bot templates and predefined strategies, customize any indicator rule, and save to your library.'),
-  },
-  {
-    id: 'auditor',
-    colStart: 8,
-    rowStart: 4,
-    text: t('homeSections.plainEnglishTrading.card_auditor', 'Built-in validation checks pair limits, lot sizes, indicator ranges, TP/SL safeguards, and slippage before every run.'),
-  },
-]
-
-// 10x5 board = 50 cells. Indices with subtle tile gradient and/or static chess piece silhouettes.
-const TILE_CELLS = new Set([2, 4, 6, 17, 19, 20, 21, 25, 28, 32, 35, 44, 48, 49])
-
-const STATIC_PIECES = {
-  2: 'bishop',
-  6: 'queen',
-  19: 'knight',
-  21: 'rook',
-  25: 'pawn',
-  28: 'queen',
-  44: 'king',
-  49: 'knight',
-}
-
-// Smoothly gliding pieces moving one by one with authentic chess moves (Queen straight/diag, Knight 2.5 L-shape, Bishop diagonal)
-const PIECE_PATHS = [
-  // Queen: straight & diagonal across empty open squares
-  [
-    { left: '65%', top: '50%' },
-    { left: '75%', top: '30%' },
-    { left: '75%', top: '10%' },
-  ],
-  // Knight (Horse): 2.5-step L-shape moves across open squares
-  [
-    { left: '35%', top: '90%' },
-    { left: '25%', top: '50%' },
-    { left: '45%', top: '30%' },
-    { left: '55%', top: '70%' },
-  ],
-  // Bishop: diagonal moves across open squares
-  [
-    { left: '55%', top: '90%' },
-    { left: '65%', top: '70%' },
-    { left: '75%', top: '50%' },
-  ],
-]
-
-function SparkleIcon({ className }) {
-  return (
-    <svg
-      width="28"
-      height="26"
-      viewBox="0 0 28 26"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M16.048 9.84227L25.9954 6.23344L27.5 10.0063L17.1347 13.8612L23.3204 23.7855L19.8096 26L13.9582 16.7319L8.27399 26L4.67957 23.7855L10.8653 13.8612L0.5 10.0063L2.00464 6.23344L11.8684 9.84227V0H16.048V9.84227Z"
-        fill="currentColor"
-      />
+const FEATURE_ICONS = [
+  // 01 AI Strategy Creation (</>)
+  (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polyline points="16 18 22 12 16 6" />
+      <polyline points="8 6 2 12 8 18" />
+      <line x1="14" y1="4" x2="10" y2="20" />
     </svg>
-  )
-}
-
-function SmoothArrowIcon({ className }) {
-  return (
-    <svg
-      width="40"
-      height="32"
-      viewBox="0 0 40 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M4 16H34M34 16L22 5M34 16L22 27"
-        stroke="currentColor"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+  ),
+  // 02 Visual Bot Customization (Sliders)
+  (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7" />
+      <line x1="4" y1="12" x2="20" y2="12" />
+      <line x1="4" y1="17" x2="20" y2="17" />
+      <circle cx="9" cy="7" r="2.2" fill="currentColor" />
+      <circle cx="15" cy="12" r="2.2" fill="currentColor" />
+      <circle cx="10" cy="17" r="2.2" fill="currentColor" />
     </svg>
-  )
-}
+  ),
+  // 03 Historical Backtesting (Rising Trend Chart)
+  (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 3v18h18" />
+      <path d="m7 14 4-4 3 3 5-5" />
+      <path d="M16 8h3v3" />
+    </svg>
+  ),
+  // 04 Smart Risk Validation (Shield Check)
+  (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  ),
+];
 
-function ChessDefs() {
+const CANDLESTICK_BARS = [
+  { x: 24, y: 268, h: 36, w: 7 },
+  { x: 52, y: 248, h: 48, w: 7 },
+  { x: 80, y: 256, h: 32, w: 7 },
+  { x: 108, y: 232, h: 52, w: 7 },
+  { x: 136, y: 242, h: 34, w: 7 },
+  { x: 164, y: 214, h: 46, w: 7 },
+  { x: 192, y: 224, h: 30, w: 7 },
+  { x: 968, y: 174, h: 44, w: 7 },
+  { x: 996, y: 148, h: 54, w: 7 },
+  { x: 1024, y: 156, h: 36, w: 7 },
+  { x: 1052, y: 122, h: 58, w: 7 },
+  { x: 1080, y: 130, h: 40, w: 7 },
+  { x: 1108, y: 94, h: 62, w: 7 },
+  { x: 1136, y: 74, h: 50, w: 7 },
+  { x: 1164, y: 46, h: 64, w: 7 },
+];
+
+const SPARKLES = [
+  { left: '22%', top: '30%', delay: '0s' },
+  { left: '76%', top: '26%', delay: '0.7s' },
+  { left: '28%', top: '66%', delay: '1.4s' },
+  { left: '72%', top: '62%', delay: '2.1s' },
+  { left: '48%', top: '16%', delay: '1.1s' },
+];
+
+function CenterChessStage() {
   return (
-    <svg width="0" height="0" style={{ position: 'absolute', pointerEvents: 'none' }} aria-hidden="true">
-      <defs>
-        <linearGradient id="chess3d-metal" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#08090a" />
-          <stop offset=".19" stopColor="#34383a" />
-          <stop offset=".38" stopColor="#777b7d" />
-          <stop offset=".52" stopColor="#292d2f" />
-          <stop offset=".78" stopColor="#090a0b" />
-          <stop offset="1" stopColor="#424648" />
-        </linearGradient>
-        <linearGradient id="chess3d-dark" x1="0" y1="0" x2=".8" y2="1">
-          <stop stopColor="#55595b" />
-          <stop offset=".25" stopColor="#202426" />
-          <stop offset=".7" stopColor="#08090a" />
-          <stop offset="1" stopColor="#34383a" />
-        </linearGradient>
-        <linearGradient id="chess3d-shine" x1="0" y1="0" x2="1" y2="0">
-          <stop stopColor="#090a0b" />
-          <stop offset=".3" stopColor="#686d70" />
-          <stop offset=".48" stopColor="#303437" />
-          <stop offset=".8" stopColor="#090a0b" />
-          <stop offset="1" stopColor="#45494b" />
-        </linearGradient>
-        <radialGradient id="chess3d-ball" cx="32%" cy="25%" r="75%">
-          <stop stopColor="#929698" />
-          <stop offset=".22" stopColor="#44494b" />
-          <stop offset=".58" stopColor="#151719" />
-          <stop offset="1" stopColor="#050607" />
-        </radialGradient>
-        <linearGradient id="chess3d-base" x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="#666b6d" />
-          <stop offset=".16" stopColor="#292d30" />
-          <stop offset=".48" stopColor="#090a0b" />
-          <stop offset=".78" stopColor="#202426" />
-          <stop offset="1" stopColor="#55595b" />
-        </linearGradient>
-        <filter id="chess3d-shadow" x="-30%" y="-30%" width="160%" height="170%">
-          <feGaussianBlur stdDeviation="3" />
-        </filter>
-        <g id="chess3d-baseShape">
-          <ellipse cx="60" cy="184" rx="48" ry="5" fill="#000" opacity=".25" filter="url(#chess3d-shadow)" />
-          <path d="M12 172 C14 165 26 161 38 160 C42 154 49 151 60 151 C71 151 78 154 82 160 C94 161 106 165 108 172 L106 181 C92 187 28 187 14 181Z" fill="url(#chess3d-base)" />
-          <path d="M16 173 C29 166 91 166 104 173" fill="none" stroke="#74797b" strokeWidth="2" opacity=".55" />
-          <path d="M22 180 C36 184 84 184 98 180" fill="none" stroke="#050607" strokeWidth="3" />
-          <path d="M30 160 C34 151 46 147 60 147 C74 147 86 151 90 160 C81 165 39 165 30 160Z" fill="url(#chess3d-shine)" />
-          <path d="M38 153 C45 148 75 148 82 153" fill="none" stroke="#74797b" strokeWidth="1.5" opacity=".5" />
+    <div className={styles.centerStage} aria-hidden="true">
+      <div className={styles.centerAura} />
+      <div className={styles.holoVerticalRays} />
+
+      {SPARKLES.map((s, i) => (
+        <span
+          key={i}
+          className={styles.sparkleDot}
+          style={{ left: s.left, top: s.top, animationDelay: s.delay }}
+        />
+      ))}
+
+      <svg className={styles.chessHeroSvg} viewBox="0 0 360 360" fill="none">
+        <defs>
+          <radialGradient id="pedestalGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.52" />
+            <stop offset="60%" stopColor="#0ea5e9" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="holoKingGrad" x1="180" y1="54" x2="180" y2="262" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#ecfeff" stopOpacity="0.95" />
+            <stop offset="32%" stopColor="#38bdf8" stopOpacity="0.72" />
+            <stop offset="72%" stopColor="#0284c7" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="#082f49" stopOpacity="0.85" />
+          </linearGradient>
+          <linearGradient id="holoPawnGrad" x1="0" y1="155" x2="0" y2="245" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.78" />
+            <stop offset="100%" stopColor="#0c4a6e" stopOpacity="0.55" />
+          </linearGradient>
+          <linearGradient id="orbitStrokeA" x1="60" y1="130" x2="300" y2="190" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.15" />
+            <stop offset="50%" stopColor="#e0f2fe" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.15" />
+          </linearGradient>
+        </defs>
+
+        {/* Subtle Isometric Perspective Floor Grid */}
+        <g opacity="0.22" stroke="#38bdf8" strokeWidth="0.8">
+          <line x1="40" y1="276" x2="180" y2="206" />
+          <line x1="70" y1="292" x2="210" y2="222" />
+          <line x1="100" y1="308" x2="240" y2="238" />
+          <line x1="130" y1="324" x2="270" y2="254" />
+          <line x1="320" y1="276" x2="180" y2="206" />
+          <line x1="290" y1="292" x2="150" y2="222" />
+          <line x1="260" y1="308" x2="120" y2="238" />
+          <line x1="230" y1="324" x2="90" y2="254" />
         </g>
-        <symbol id="chess3d-king" viewBox="0 0 120 190">
-          <use href="#chess3d-baseShape" />
-          <path d="M39 148 C47 128 49 106 49 82 C49 75 44 69 43 65 L77 65 C76 71 71 76 71 82 C71 106 73 128 81 148 C70 154 50 154 39 148Z" fill="url(#chess3d-metal)" />
-          <path d="M46 141 C52 116 52 93 52 81" fill="none" stroke="#858a8c" strokeWidth="2" opacity=".4" />
-          <path d="M36 65 C36 59 46 55 60 55 C74 55 84 59 84 65 C84 72 74 75 60 75 C46 75 36 72 36 65Z" fill="url(#chess3d-shine)" />
-          <path d="M43 60 C51 55 69 55 77 60" fill="none" stroke="#8c9193" strokeWidth="2" opacity=".6" />
-          <path d="M43 56 C40 45 44 33 49 27 L71 27 C76 33 80 45 77 56 C68 64 52 64 43 56Z" fill="url(#chess3d-dark)" />
-          <circle cx="60" cy="23" r="12" fill="url(#chess3d-ball)" />
-          <path d="M56 2 H64 V13 H76 V20 H64 V34 H56 V20 H44 V13 H56Z" fill="url(#chess3d-metal)" />
-          <path d="M58 3 H62 V13" fill="none" stroke="#b0b4b6" strokeWidth="1.4" opacity=".5" />
-        </symbol>
-        <symbol id="chess3d-queen" viewBox="0 0 120 190">
-          <use href="#chess3d-baseShape" />
-          <path d="M39 148 C47 128 49 105 49 83 C49 76 44 70 43 65 H77 C76 72 71 77 71 83 C71 105 73 128 81 148 C70 154 50 154 39 148Z" fill="url(#chess3d-metal)" />
-          <path d="M36 65 C36 59 46 55 60 55 C74 55 84 59 84 65 C84 72 74 75 60 75 C46 75 36 72 36 65Z" fill="url(#chess3d-shine)" />
-          <path d="M43 56 C38 48 38 36 43 29 L51 38 L60 24 L69 38 L77 29 C82 36 82 48 77 56 C68 64 52 64 43 56Z" fill="url(#chess3d-dark)" />
-          <path d="M42 39 L49 45 M78 39 L71 45 M60 29 L60 48" stroke="#83888a" strokeWidth="1.5" opacity=".5" fill="none" />
-          <circle cx="60" cy="21" r="9" fill="url(#chess3d-ball)" />
-        </symbol>
-        <symbol id="chess3d-bishop" viewBox="0 0 120 190">
-          <use href="#chess3d-baseShape" />
-          <path d="M39 148 C47 128 49 105 49 83 C49 76 44 70 43 65 H77 C76 72 71 77 71 83 C71 105 73 128 81 148 C70 154 50 154 39 148Z" fill="url(#chess3d-metal)" />
-          <path d="M36 65 C36 59 46 55 60 55 C74 55 84 59 84 65 C84 72 74 75 60 75 C46 75 36 72 36 65Z" fill="url(#chess3d-shine)" />
-          <path d="M60 20 C53 34 42 45 42 51 C42 63 50 69 60 69 C70 69 78 63 78 51 C78 45 67 34 60 20Z" fill="url(#chess3d-dark)" />
-          <path d="M60 26 C56 37 50 45 50 51" stroke="#888d8f" strokeWidth="2" opacity=".55" fill="none" />
-          <circle cx="60" cy="19" r="4" fill="url(#chess3d-ball)" />
-          <path d="M51 35 L68 54" stroke="#08090a" strokeWidth="3" opacity=".9" />
-        </symbol>
-        <symbol id="chess3d-knight" viewBox="0 0 120 190">
-          <use href="#chess3d-baseShape" />
-          {/* Collar */}
-          <path d="M36 148 C36 142 46 138 60 138 C74 138 84 142 84 148 C84 154 74 157 60 157 C46 157 36 154 36 148Z" fill="url(#chess3d-shine)" />
-          {/* Sculpted Horse Neck & Head */}
+
+        {/* Beveled Isometric Chessboard Pedestal */}
+        <polygon
+          points="180,214 318,266 180,318 42,266"
+          fill="rgba(7, 26, 46, 0.85)"
+          stroke="rgba(103, 232, 249, 0.65)"
+          strokeWidth="1.6"
+        />
+        <polygon
+          points="180,225 292,266 180,307 68,266"
+          fill="url(#pedestalGlow)"
+          stroke="rgba(125, 211, 252, 0.4)"
+          strokeWidth="1"
+        />
+        {/* Board Corner Nodes */}
+        {[
+          [180, 214],
+          [318, 266],
+          [180, 318],
+          [42, 266],
+        ].map(([cx, cy], idx) => (
+          <circle key={idx} cx={cx} cy={cy} r="3.2" fill="#a5f3fc" className={styles.nodePulse} />
+        ))}
+
+        <ellipse cx="180" cy="264" rx="86" ry="26" stroke="#22d3ee" strokeOpacity="0.55" strokeWidth="1.4" className={styles.baseRingPulse} />
+        <ellipse cx="180" cy="264" rx="56" ry="17" stroke="#bae6fd" strokeOpacity="0.92" strokeWidth="1.6" />
+
+        {/* Flanking Holographic Pawns */}
+        {[
+          { x: 102, y: 248, s: 0.86 },
+          { x: 132, y: 232, s: 0.72 },
+          { x: 228, y: 232, s: 0.72 },
+          { x: 258, y: 248, s: 0.86 },
+        ].map((p, i) => (
+          <g key={i} transform={`translate(${p.x}, ${p.y}) scale(${p.s})`} opacity={p.s > 0.8 ? 0.9 : 0.6}>
+            <ellipse cx="0" cy="0" rx="18" ry="6" fill="rgba(8,47,73,0.75)" stroke="#67e8f9" strokeOpacity="0.55" />
+            <path d="M-13 -2 C-11 -18, -6 -32, -5 -44 L5 -44 C6 -32, 11 -18, 13 -2 Z" fill="url(#holoPawnGrad)" stroke="#a5f3fc" strokeOpacity="0.55" />
+            <circle cx="0" cy="-53" r="10" fill="url(#holoPawnGrad)" stroke="#cffafe" strokeOpacity="0.7" />
+          </g>
+        ))}
+
+        {/* Levitating Holographic King Piece */}
+        <g className={styles.kingFloatGroup}>
+          <path d="M180 46 V68 M171 55 H189" stroke="#ecfeff" strokeWidth="3.5" strokeLinecap="round" />
           <path
-            d="M40 144 C40 122 44 104 42 88 C36 88 28 92 24 88 C20 84 22 76 28 69 C34 62 40 56 44 46 L46 28 L55 37 C62 36 72 40 78 52 C85 66 86 88 82 114 C80 126 80 136 80 144 C70 149 50 149 40 144Z"
-            fill="url(#chess3d-dark)"
+            d="M160 74 L180 66 L200 74 L194 96 H166 Z"
+            fill="url(#holoKingGrad)"
+            stroke="#cffafe"
+            strokeWidth="1.5"
           />
-          {/* Metallic Front/Chest Highlight */}
+          <ellipse cx="180" cy="99" rx="19" ry="5" fill="rgba(14,116,144,0.7)" stroke="#a5f3fc" strokeWidth="1.3" />
           <path
-            d="M42 144 C44 124 48 106 46 88 C52 86 58 88 62 96 C66 106 66 124 64 146 C55 148 47 147 42 144Z"
-            fill="url(#chess3d-metal)"
+            d="M163 103 C166 142, 156 196, 146 238 H214 C204 196, 194 142, 197 103 Z"
+            fill="url(#holoKingGrad)"
+            stroke="#bae6fd"
+            strokeWidth="1.6"
           />
-          {/* Mane Ridge Highlight */}
-          <path
-            d="M55 37 C65 44 74 58 78 78 C81 94 80 112 77 132"
-            fill="none"
-            stroke="#8a8f91"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            opacity="0.55"
-          />
-          {/* Eye & Bridle Detail */}
-          <circle cx="43" cy="61" r="2.6" fill="#c1c5c6" />
-          <path d="M27 83 C32 82 36 80 39 77" fill="none" stroke="#8a8f91" strokeWidth="1.6" strokeLinecap="round" opacity="0.5" />
-        </symbol>
-        <symbol id="chess3d-rook" viewBox="0 0 120 190">
-          <use href="#chess3d-baseShape" />
-          <path d="M39 148 C47 128 49 105 49 83 C49 76 44 70 43 65 H77 C76 72 71 77 71 83 C71 105 73 128 81 148 C70 154 50 154 39 148Z" fill="url(#chess3d-metal)" />
-          <path d="M36 65 C36 59 46 55 60 55 C74 55 84 59 84 65 C84 72 74 75 60 75 C46 75 36 72 36 65Z" fill="url(#chess3d-shine)" />
-          <path d="M40 55 L40 28 Q40 25 44 25 H50 V36 H56 V24 H64 V36 H70 V25 H76 Q80 25 80 28 V55 C70 62 50 62 40 55Z" fill="url(#chess3d-dark)" />
-          <path d="M43 30 V51 M57 29 V50 M73 30 V51" stroke="#777d80" strokeWidth="2" opacity=".5" />
-          <path d="M40 54 Q60 62 80 54" fill="none" stroke="#858a8d" strokeWidth="2" />
-        </symbol>
-        <symbol id="chess3d-pawn" viewBox="0 0 120 190">
-          <use href="#chess3d-baseShape" />
-          <path d="M39 148 C47 128 49 105 49 83 C49 76 44 70 43 65 H77 C76 72 71 77 71 83 C71 105 73 128 81 148 C70 154 50 154 39 148Z" fill="url(#chess3d-metal)" />
-          <path d="M36 65 C36 59 46 55 60 55 C74 55 84 59 84 65 C84 72 74 75 60 75 C46 75 36 72 36 65Z" fill="url(#chess3d-shine)" />
-          <path d="M48 56 C48 48 52 41 55 37 C52 32 50 27 50 22 C50 11 70 11 70 22 C70 27 68 32 65 37 C68 41 72 48 72 56 C66 63 54 63 48 56Z" fill="url(#chess3d-dark)" />
-          <circle cx="60" cy="19" r="17" fill="url(#chess3d-ball)" />
-          <ellipse cx="54" cy="13" rx="6" ry="3" fill="#a6abad" opacity=".2" />
-        </symbol>
-      </defs>
-    </svg>
-  )
+          {/* Inner Holo Spine Highlight */}
+          <line x1="180" y1="106" x2="180" y2="234" stroke="rgba(236, 254, 255, 0.36)" strokeWidth="1.2" strokeDasharray="3 4" />
+          <ellipse cx="180" cy="241" rx="38" ry="10" fill="rgba(12,74,110,0.8)" stroke="#a5f3fc" strokeWidth="1.5" />
+          <ellipse cx="180" cy="252" rx="44" ry="12" fill="rgba(8,47,73,0.9)" stroke="#38bdf8" strokeWidth="1.8" />
+        </g>
+
+        {/* Dual Crossing 3D Orbital Rings + Traveling Comets */}
+        <g transform="rotate(-16 180 152)">
+          <ellipse cx="180" cy="152" rx="92" ry="23" stroke="url(#orbitStrokeA)" strokeWidth="2.1" className={styles.kingOrbitRing} />
+          <ellipse cx="180" cy="152" rx="92" ry="23" stroke="#ecfeff" strokeWidth="2.6" strokeDasharray="24 340" strokeLinecap="round" className={styles.orbitComet} />
+        </g>
+        <g transform="rotate(16 180 158)">
+          <ellipse cx="180" cy="158" rx="88" ry="21" stroke="rgba(56, 189, 248, 0.45)" strokeWidth="1.6" />
+          <ellipse cx="180" cy="158" rx="88" ry="21" stroke="#67e8f9" strokeWidth="2.4" strokeDasharray="20 330" strokeLinecap="round" className={styles.orbitCometReverse} />
+        </g>
+
+        {/* Floating Micro-Telemetry Widgets around Pedestal */}
+        {/* Bottom-left Mini Equity Curve */}
+        <g transform="translate(54, 294)" opacity="0.85">
+          <rect x="0" y="0" width="52" height="32" rx="6" fill="rgba(7, 26, 46, 0.85)" stroke="rgba(56, 189, 248, 0.45)" />
+          <path d="M6 24 L16 18 L25 20 L35 11 L46 8" stroke="#34d399" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+
+        {/* Bottom-right Mini Radar Gauge */}
+        <g transform="translate(278, 304)" opacity="0.85">
+          <circle cx="0" cy="0" r="16" fill="rgba(7, 26, 46, 0.85)" stroke="rgba(56, 189, 248, 0.45)" />
+          <path d="M0 0 L0 -12 A12 12 0 0 1 11 4 Z" fill="rgba(56, 189, 248, 0.55)" />
+        </g>
+
+        {/* Top-right Neural Constellation */}
+        <g transform="translate(274, 96)" opacity="0.78">
+          <line x1="0" y1="12" x2="18" y2="0" stroke="rgba(125, 211, 252, 0.5)" />
+          <line x1="18" y1="0" x2="28" y2="18" stroke="rgba(125, 211, 252, 0.5)" />
+          <line x1="0" y1="12" x2="28" y2="18" stroke="rgba(125, 211, 252, 0.5)" />
+          <circle cx="0" cy="12" r="2.6" fill="#67e8f9" />
+          <circle cx="18" cy="0" r="2.6" fill="#34d399" />
+          <circle cx="28" cy="18" r="2.6" fill="#67e8f9" />
+        </g>
+      </svg>
+    </div>
+  );
 }
 
-function ChessPieceGlyph({ type, className }) {
-  return (
-    <svg viewBox="0 0 120 190" className={className} aria-hidden="true">
-      <use href={`#chess3d-${type}`} />
-    </svg>
-  )
-}
+const cardContainerVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1 } },
+};
 
-function CtaCard({ className }) {
-  const router = useRouter()
-  const { t } = useLanguage()
-  return (
-    <button
-      type="button"
-      onClick={() => authNavigate(router, '/bot-builder')}
-      className={`${styles.ctaCard} ${className || ''}`}
-      style={{ border: 0, cursor: 'pointer' }}
-    >
-      <div className={styles.ctaIconWrap}>
-        <SmoothArrowIcon className={styles.ctaIconStatic} />
-        <div className={styles.ctaMarquee} aria-hidden="true">
-          {Array.from({ length: 10 }).map((_, idx) => (
-            <SmoothArrowIcon key={idx} className={styles.ctaIconMarquee} />
-          ))}
-        </div>
-      </div>
-      <span className={styles.ctaLabel}>
-        {t('homeSections.plainEnglishTrading.ctaLine1', 'Explore')}
-        <br />
-        {t('homeSections.plainEnglishTrading.ctaLine2', 'the platform')}
-      </span>
-    </button>
-  )
-}
+const cardItemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 export default function PlainEnglishTrading() {
-  const { t } = useLanguage()
-  const FEATURE_CARDS = getFeatureCards(t)
-  const [tick, setTick] = useState(0)
+  const router = useRouter();
+  const { t } = useLanguage();
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTick((prev) => prev + 1)
-    }, 1800)
-    return () => clearInterval(interval)
-  }, [])
+  const leftCards = [
+    {
+      id: 'ai-strategy-creation',
+      icon: FEATURE_ICONS[0],
+      showLangChips: true,
+      title: t('homeSections.plainEnglishTrading.feature1Title', 'AI Strategy Creation'),
+      desc: t(
+        'homeSections.plainEnglishTrading.feature1Desc',
+        'Describe your trading idea in natural language and let AI convert it into structured trading rules.'
+      ),
+    },
+    {
+      id: 'historical-backtesting',
+      icon: FEATURE_ICONS[2],
+      title: t('homeSections.plainEnglishTrading.feature3Title', 'Historical Backtesting'),
+      desc: t(
+        'homeSections.plainEnglishTrading.feature3Desc',
+        'Test your trading bots across historical FX pairs, Gold and multiple timeframes.'
+      ),
+    },
+  ];
 
-  // Move one piece at a time in sequence: tick 0 -> piece 0, tick 1 -> piece 1, tick 2 -> piece 2
-  const activePositions = PIECE_PATHS.map((path, idx) => {
-    const movesCount = Math.floor((tick + (2 - idx)) / 3)
-    return path[movesCount % path.length]
-  })
+  const rightCards = [
+    {
+      id: 'visual-bot-customization',
+      icon: FEATURE_ICONS[1],
+      title: t('homeSections.plainEnglishTrading.feature2Title', 'Visual Bot Customization'),
+      desc: t(
+        'homeSections.plainEnglishTrading.feature2Desc',
+        'Customize indicators, entry conditions, stop-loss, take-profit and execution rules without coding.'
+      ),
+    },
+    {
+      id: 'smart-risk-validation',
+      icon: FEATURE_ICONS[3],
+      title: t('homeSections.plainEnglishTrading.feature4Title', 'Smart Risk Validation'),
+      desc: t(
+        'homeSections.plainEnglishTrading.feature4Desc',
+        'Validate lot sizes, position limits, indicator ranges and risk parameters before every run.'
+      ),
+    },
+  ];
+
+
+
+  const renderCard = (card) => (
+    <motion.button
+      key={card.id}
+      type="button"
+      variants={cardItemVariants}
+     
+      className={styles.featureCard}
+    >
+      <span className={styles.cardShimmer} aria-hidden="true" />
+      <div className={styles.iconColumn}>
+        <span className={styles.iconGlyph}>{card.icon}</span>
+      </div>
+      <div className={styles.cardBody}>
+        <h3>{card.title}</h3>
+        <p>{card.desc}</p>
+      </div>
+      <span className={styles.arrowOrbit} aria-hidden="true">
+        <span className={styles.arrowRing} />
+        <span className={styles.arrowGlyph}>→</span>
+      </span>
+    </motion.button>
+  );
 
   return (
     <section className={styles.section} aria-labelledby="plain-english-heading">
-      <ChessDefs />
-      {/* Subtle monochrome grain & soft ambient glow */}
-      <div className={styles.grainOverlay} aria-hidden="true" />
+      {/* Diagonal Volumetric Light Beam */}
+      <div className={styles.diagonalBeam} aria-hidden="true" />
+
+      {/* Background Candlesticks + Animated Flowing Trend Waves */}
+      <svg className={styles.candlestickBg} viewBox="0 0 1200 340" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="bgWaveGrad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.15" />
+            <stop offset="35%" stopColor="#67e8f9" stopOpacity="0.75" />
+            <stop offset="70%" stopColor="#38bdf8" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#34d399" stopOpacity="0.85" />
+          </linearGradient>
+        </defs>
+        {CANDLESTICK_BARS.map((bar, idx) => (
+          <g key={idx} className={styles.candleBar} style={{ animationDelay: `${(idx % 6) * 0.45}s` }}>
+            <line x1={bar.x + bar.w / 2} y1={bar.y - 16} x2={bar.x + bar.w / 2} y2={bar.y + bar.h + 16} stroke="rgba(56, 189, 248, 0.28)" strokeWidth="1.4" />
+            <rect x={bar.x} y={bar.y} width={bar.w} height={bar.h} rx="2" fill="rgba(56, 189, 248, 0.25)" />
+          </g>
+        ))}
+        {/* Flowing glowing wave lines */}
+        <path
+          d="M0 286 C85 240, 150 318, 250 264 C350 210, 420 295, 540 278"
+          stroke="url(#bgWaveGrad)"
+          strokeWidth="1.8"
+          pathLength="100"
+          className={styles.waveFlow}
+        />
+        <path
+          d="M840 250 C925 220, 995 168, 1075 130 C1125 106, 1165 78, 1200 54"
+          stroke="url(#bgWaveGrad)"
+          strokeWidth="1.8"
+          pathLength="100"
+          className={styles.waveFlow}
+        />
+      </svg>
+
       <div className={styles.ambientGlow} aria-hidden="true" />
 
       <div className={styles.container}>
-        <SectionHeader
-          badge={t('homeSections.plainEnglishTrading.badge', 'MULTILINGUAL AI BOT BUILDER')}
-          title1={t('homeSections.plainEnglishTrading.title1', 'Build bots in your language,')}
-          title2={t('homeSections.plainEnglishTrading.title2', 'with zero code and real backtests')}
-          description={t('homeSections.plainEnglishTrading.description', 'Describe your strategy in any supported language, fine-tune rules in the visual form, and let Lunar Wolf backtest it on real historical data.')}
-        />
+        <div className={styles.headerWrap}>
+          <SectionHeader
+            badge={t('homeSections.plainEnglishTrading.badge', 'INTELLIGENT AI TRADING BOT BUILDER')}
+            title1={t('homeSections.plainEnglishTrading.title1', 'Build Smarter Bots.')}
+            title2={t('homeSections.plainEnglishTrading.title2', 'Trade Your Strategy.')}
+            description={t(
+              'homeSections.plainEnglishTrading.description',
+              'Turn your trading ideas into automated strategies without writing a single line of code. Describe your strategy in your preferred language, customize trading rules visually, and validate bot performance with historical backtesting before deployment.'
+            )}
+          />
+          <div className={styles.titleEnergyAura} aria-hidden="true" />
+        </div>
 
-        {/* Desktop 10x5 Architectural Chess & Circuit Board */}
+        {/* 3-Column Showcase: 2 Left Cards | Center Holographic Chess King | 2 Right Cards */}
         <motion.div
-          className={styles.desktopBoard}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          className={styles.showcaseGrid}
+          variants={cardContainerVariants}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* 10x5 Background Grid */}
-          <div className={styles.gridBackground} aria-hidden="true">
-            {Array.from({ length: 50 }).map((_, index) => {
-              const isTile = TILE_CELLS.has(index)
-              const pieceType = STATIC_PIECES[index]
-              const isLastCol = (index + 1) % 10 === 0
-              const isLastRow = index >= 40
-              return (
-                <div
-                  key={index}
-                  className={`${styles.gridCell} ${isTile ? styles.investTile : ''} ${
-                    isLastCol ? styles.noBorderRight : ''
-                  } ${isLastRow ? styles.noBorderBottom : ''}`}
-                >
-                  {pieceType && <ChessPieceGlyph type={pieceType} className={styles.staticPiece} />}
-                </div>
-              )
-            })}
-          </div>
-
-          {/* Gliding monochrome pieces */}
-          <div className={styles.glidingLayer} aria-hidden="true">
-            {activePositions.map((pos, idx) => (
-              <div
-                key={idx}
-                className={styles.glidingPieceWrap}
-                style={{ left: pos.left, top: pos.top }}
-              >
-                <ChessPieceGlyph
-                  type={idx === 0 ? 'queen' : idx === 1 ? 'knight' : 'bishop'}
-                  className={styles.glidingPiece}
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Overlay Cards */}
-          <div className={styles.cardsOverlay}>
-            {FEATURE_CARDS.map((card) => (
-              <div
-                key={card.id}
-                className={styles.cardSlot}
-                style={{ gridColumnStart: card.colStart, gridRowStart: card.rowStart }}
-              >
-                <div className={styles.glassCard}>
-                  <span className={styles.cardTopGlow} aria-hidden="true" />
-                  <SparkleIcon className={styles.cardIcon} />
-                  <p className={styles.cardText}>{card.text}</p>
-                </div>
-              </div>
-            ))}
-
-            <div
-              className={styles.cardSlot}
-              style={{ gridColumnStart: 1, gridRowStart: 4 }}
-            >
-              <CtaCard className={styles.desktopCta} />
-            </div>
-          </div>
+          <div className={styles.cardCol}>{leftCards.map(renderCard)}</div>
+          <motion.div variants={cardItemVariants}>
+            <CenterChessStage />
+          </motion.div>
+          <div className={styles.cardCol}>{rightCards.map(renderCard)}</div>
         </motion.div>
 
-        {/* Mobile / Tablet Responsive Grid */}
-        <div className={styles.mobileGrid}>
-          {FEATURE_CARDS.map((card, idx) => (
-            <motion.div
-              key={card.id}
-              className={styles.mobileGlassCard}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-            >
-              <span className={styles.cardTopGlow} aria-hidden="true" />
-              <SparkleIcon className={styles.mobileCardIcon} />
-              <p className={styles.mobileCardText}>{card.text}</p>
-            </motion.div>
-          ))}
-          <CtaCard className={styles.mobileCta} />
-        </div>
+        {/* Bottom Centered Pill CTA Bar with Sweeping Energy Wave */}
+        <motion.div
+          className={styles.bottomCtaBar}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className={styles.ctaWaveLine} aria-hidden="true" />
+
+          <div className={styles.ctaBarLeft}>
+            <span className={styles.trophyBox} aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+            </span>
+            <div className={styles.ctaBarCopy}>
+              <strong>{t('homeSections.plainEnglishTrading.title1', 'Build Smarter Bots.')}</strong>
+              <span>{t('homeSections.plainEnglishTrading.title2', 'Trade Your Strategy.')}</span>
+            </div>
+          </div>
+
+          <button type="button" className={styles.ctaPillBtn}>
+            <span>{t('homeSections.plainEnglishTrading.ctaLabel', 'Explore AI Bot Builder')}</span>
+            <span className={styles.ctaArrow} aria-hidden="true">→</span>
+          </button>
+        </motion.div>
       </div>
     </section>
-  )
+  );
 }

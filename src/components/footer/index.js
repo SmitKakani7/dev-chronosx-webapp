@@ -103,21 +103,23 @@ export default function Footer({ children }) {
             </div>
           </div>
 
-          {/* 1. Products Column */}
+          {/* 1. Automate EA Column */}
           <div className={styles.navCol}>
-            <h4>{t('footer.productsTitle', 'PRODUCTS')}</h4>
+            <h4>{t('header.automateEaTab', 'Automate EA')}</h4>
+            <ul>
+              <li><Link href="/our-ea">{t('header.automateEa.ourEa.title', 'Our EA')}</Link></li>
+              <li><Link href="/collaboration">{t('header.automateEa.collaboration.title', 'Collaboration')}</Link></li>
+            </ul>
+          </div>
+
+          {/* 2. Intelligence Column */}
+          <div className={styles.navCol}>
+            <h4>{t('header.intelligenceTab', 'Intelligence')}</h4>
             <ul>
               <li><Link href="/ai-chart-scanner">{t('header.products.chartScanner.title', 'AI Chart Scanner')}</Link></li>
               <li><Link href="/ai-market-assistant">{t('header.products.marketAssistant.title', 'AI Market Assistant')}</Link></li>
               <li><Link href="/ai-risk-management">{t('header.products.riskManagement.title', 'AI Risk Management')}</Link></li>
               <li><Link href="/ai-trading-signal">{t('header.products.strategyHub.title', 'AI Trading Signal')}</Link></li>
-            </ul>
-          </div>
-
-          {/* 2. Trading Tools Column */}
-          <div className={styles.navCol}>
-            <h4>{t('footer.tradingToolsTitle', 'TRADING TOOLS')}</h4>
-            <ul>
               <li><Link href="/ai-trade-advisor">{t('header.tradingTools.tradeAudit.title', 'AI Past Trade Analyzer')}</Link></li>
               <li><Link href="/custom-bot-builder">{t('header.tradingTools.strategyCreate.title', 'AI Trading Bot Builder')}</Link></li>
               <li><Link href="/backtesting">{t('footer.quantBacktesting', 'Backtesting')}</Link></li>
@@ -129,20 +131,25 @@ export default function Footer({ children }) {
             <h4>{t('footer.companyTitle', 'COMPANY')}</h4>
             <ul>
               <li><Link href="/about-us">{t('header.company.aboutUs.title', 'About Us')}</Link></li>
-              {hasPlansPermission && (
-                <li><Link href="/plans">{t('footer.pricingPlans', 'Pricing Plans')}</Link></li>
-              )}
-              <li><Link href="/blog">{t('footer.researchBlogs', 'Research & Blogs')}</Link></li>
-              <li><Link href="/market-news">{t('header.company.news.title', 'Market News')}</Link></li>
-              <li><Link href="/forex-calculator">{t('header.company.forexCalculator.title', 'Forex Calculator')}</Link></li>
+              <li><Link href="/affiliate-program">{t('header.company.affiliate.title', 'Affiliate Program')}</Link></li>
               <li><Link href="/economic-calendar">{t('header.company.economicCalendar.title', 'Economic Calendar')}</Link></li>
-              <li><Link href="/white-label">{t('footer.whiteLabel', 'White Label')}</Link></li>
-              <li><Link href="/contact-us">{t('footer.contactUs', 'Contact Us')}</Link></li>
-              <li><Link href="/customer-support">{t('footer.customerSupport', 'Customer Support')}</Link></li>
+              <li><Link href="/market-news">{t('header.company.news.title', 'News')}</Link></li>
+              <li><Link href="/forex-calculator">{t('header.company.forexCalculator.title', 'Forex Calculator')}</Link></li>
+              <li><Link href="/blog">{t('header.company.blog.title', 'Blog')}</Link></li>
+              <li><Link href="/customer-support">{t('header.company.support.title', 'Customer Support')}</Link></li>
             </ul>
           </div>
 
-          {/* 4. Legal Column */}
+          {/* 4. Community & Education Column */}
+          {/* <div className={styles.navCol}>
+            <h4>{t('footer.communityEducationTitle', 'Community & Education')}</h4>
+            <ul>
+              <li><Link href="/community">{t('header.communityTab', 'Community')}</Link></li>
+              <li><Link href="/education">{t('header.educationTab', 'Education')}</Link></li>
+            </ul>
+          </div> */}
+
+          {/* 5. Legal Column */}
           <div className={styles.navCol}>
             <h4>{t('footer.legalTitle', 'LEGAL')}</h4>
             <ul>

@@ -219,14 +219,6 @@
   gap: 7px;
 }
 
-.liveMiniDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
-}
-
 /* Subheader Caption Row */
 .podiumCaptionRow {
   display: flex;
@@ -258,13 +250,7 @@
   }
 }
 
-.pulseDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
-}
+
 
 .liveTag {
   display: inline-flex;

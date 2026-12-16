@@ -12,27 +12,27 @@ export default function TeamUp() {
   const pillars = [
     {
       icon: '/assets/icons/hex-chart.svg?v=2',
-      title: t('homeSections.teamUp.pillar1Title', 'Tier-1 Liquidity Access'),
-      stat: t('homeSections.teamUp.pillar1Stat', 'FROM 0.0 PIPS'),
-      desc: t('homeSections.teamUp.pillar1Desc', 'Tap directly into deep institutional order books with raw spreads and zero hidden markups.')
+      title: t('homeSections.teamUp.pillar1Title', '01. Deep Liquidity Connectivity'),
+      stat: t('homeSections.teamUp.pillar1Stat', '01'),
+      desc: t('homeSections.teamUp.pillar1Desc', 'Access institutional liquidity networks designed to support competitive pricing, efficient order execution, and seamless market connectivity.')
     },
     {
       icon: '/assets/icons/hex-shield.svg?v=2',
-      title: t('homeSections.teamUp.pillar2Title', 'Regulated Broker Partners'),
-      stat: t('homeSections.teamUp.pillar2Stat', 'FCA · ASIC · CySEC'),
-      desc: t('homeSections.teamUp.pillar2Desc', 'Connect seamlessly to fully licensed brokerages featuring segregated client accounts and top-tier compliance.')
+      title: t('homeSections.teamUp.pillar2Title', '02. Trusted Broker Ecosystem'),
+      stat: t('homeSections.teamUp.pillar2Stat', '02'),
+      desc: t('homeSections.teamUp.pillar2Desc', 'Connect with established brokerage partners through integrated trading infrastructure and broker-supported account environments.')
     },
     {
       icon: '/assets/icons/hex-speed.svg?v=2',
-      title: t('homeSections.teamUp.pillar3Title', 'Ultra-Low Latency Routing'),
-      stat: t('homeSections.teamUp.pillar3Stat', '< 12MS LATENCY'),
-      desc: t('homeSections.teamUp.pillar3Desc', 'High-speed fiber cross-connects co-located at London (LD4) and New York (NY4) financial data centers.')
+      title: t('homeSections.teamUp.pillar3Title', '03. Intelligent Execution Technology'),
+      stat: t('homeSections.teamUp.pillar3Stat', '03'),
+      desc: t('homeSections.teamUp.pillar3Desc', 'Leverage optimized order routing and advanced execution systems designed to minimize unnecessary delays and improve execution efficiency.')
     },
     {
       icon: '/assets/icons/hex-users.svg?v=2',
-      title: t('homeSections.teamUp.pillar4Title', 'Institutional Scale & Uptime'),
-      stat: t('homeSections.teamUp.pillar4Stat', '$4.2B+ ANALYZED'),
-      desc: t('homeSections.teamUp.pillar4Desc', 'Enterprise-grade AI analytical engine with 99.99% uptime, processing high-volume tick data across global sessions.')
+      title: t('homeSections.teamUp.pillar4Title', '04. Enterprise-Grade Infrastructure'),
+      stat: t('homeSections.teamUp.pillar4Stat', '04'),
+      desc: t('homeSections.teamUp.pillar4Desc', 'Experience robust trading infrastructure with continuous system monitoring, scalable architecture, and reliable platform operations.')
     }
   ];
 
@@ -53,10 +53,10 @@ export default function TeamUp() {
           >
             <SectionHeader
               align="left"
-              badge={t('homeSections.teamUp.badge', 'INSTITUTIONAL INFRASTRUCTURE')}
-              title1={t('homeSections.teamUp.title1', 'Direct Market Access to')}
-              title2={t('homeSections.teamUp.title2', 'World-Class Liquidity.')}
-              description={t('homeSections.teamUp.description', 'Direct connectivity to Tier-1 institutional liquidity providers, high-speed matching engines, and regulated broker bridges—ensuring unmatched speed, ultra-tight spreads, and zero-compromise execution.')}
+              badge={t('homeSections.teamUp.badge', 'INSTITUTIONAL-GRADE TRADING INFRASTRUCTURE')}
+              title1={t('homeSections.teamUp.title1', 'Trade with Institutional Power.')}
+              title2={t('homeSections.teamUp.title2', 'Execute with Precision.')}
+              description={t('homeSections.teamUp.description', 'Lunar Wolf connects advanced trading technology with professional market infrastructure, combining deep liquidity access, intelligent execution systems, and broker connectivity to deliver a seamless trading environment.')}
             />
           </motion.div>
 
@@ -98,9 +98,9 @@ export default function TeamUp() {
               transition={{ duration: 0.3 }}
             >
               <div className={styles.bannerInfo}>
-                <span className={styles.verifiedTag}>{t('homeSections.teamUp.vaultTag', 'ENTERPRISE SECURITY VAULT')}</span>
-                <h4>{t('homeSections.teamUp.vaultTitle', '100% NON-CUSTODIAL & SEGREGATED')}</h4>
-                <p>{t('homeSections.teamUp.vaultBody', 'You maintain 100% custody of your trading capital. Lunar Wolf operates purely as an analytical AI layer and bridge. We never hold, manage, or custody user funds—your capital remains securely deposited with your regulated broker.')}</p>
+                <span className={styles.verifiedTag}>{t('homeSections.teamUp.vaultTag', 'CAPITAL SECURITY')}</span>
+                <h4>{t('homeSections.teamUp.vaultTitle', 'Your Capital. Your Control. Your Broker.')}</h4>
+                <p>{t('homeSections.teamUp.vaultBody', 'Lunar Wolf operates as a technology and analytics platform. Trading funds remain with your selected broker, while Lunar Wolf provides the tools and infrastructure to support your trading activities.')}</p>
               </div>
               <div className={styles.shieldVisual}>
                 <svg width="100" height="90" viewBox="0 0 100 90" fill="none" className={styles.shieldSvg} aria-hidden="true">

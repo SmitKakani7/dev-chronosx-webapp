@@ -3,7 +3,6 @@ import { headers, cookies } from "next/headers";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import LunarLanding from "@/rendering/lunarLanding";
-import LandingFooterLinks from "@/rendering/lunarLanding/LandingFooterLinks";
 import ArabicMetaPixel from "@/components/ArabicMetaPixel";
 
 export const metadata = {
@@ -94,9 +93,7 @@ export default async function Home() {
       />
       <Header />
       <LunarLanding />
-      <Footer>
-        <LandingFooterLinks />
-      </Footer>
+      <Footer />
     </>
   );
 }

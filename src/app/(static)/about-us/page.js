@@ -1,14 +1,14 @@
 import AboutUs from '@/rendering/aboutUs';
 
 export const metadata = {
-    title: 'About Us — Institutional AI Market Infrastructure',
-    description: 'Learn about Lunar Wolf, our quantitative research team, deep learning chart vision models, and institutional trading architecture.',
+    title: 'About Us — Building a Smarter Trading Ecosystem',
+    description: 'Lunar Wolf is a multi-dimensional trading technology ecosystem bringing together automated EA solutions, algorithmic collaborations, AI trading intelligence, and professional education.',
     alternates: {
         canonical: 'https://lunarwolf.ai/about-us',
     },
     openGraph: {
-        title: 'About Us — Institutional AI Market Infrastructure | Lunar Wolf',
-        description: 'Learn about Lunar Wolf, our quantitative research team, deep learning chart vision models, and institutional trading architecture.',
+        title: 'About Us — Building a Smarter Trading Ecosystem | Lunar Wolf',
+        description: 'Lunar Wolf is a multi-dimensional trading technology ecosystem bringing together automated EA solutions, algorithmic collaborations, AI trading intelligence, and professional education.',
         url: 'https://lunarwolf.ai/about-us',
         siteName: 'Lunar Wolf',
         images: [
