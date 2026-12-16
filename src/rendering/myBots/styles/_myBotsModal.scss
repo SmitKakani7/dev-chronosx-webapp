@@ -5,7 +5,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(2, 6, 4, 0.82);
+    background: rgba(var(--palette-page-dark-rgb), 0.84);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     display: flex;
@@ -130,7 +130,7 @@
 
 .modalCardOption {
     position: relative;
-    background: rgba(16, 24, 20, 0.7);
+    background: rgba(var(--palette-surface-rgb), 0.76);
     background-image: radial-gradient(circle at 50% 0%, rgba(var(--palette-emerald-rgb), 0.12) 0%, transparent 70%);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.24);
     border-radius: 24px;
@@ -154,7 +154,7 @@
     }
 
     &:hover {
-        background: rgba(18, 30, 24, 0.9);
+        background: rgba(var(--palette-surface-elevated-rgb), 0.92);
         background-image: radial-gradient(circle at 50% 0%, rgba(var(--palette-emerald-rgb), 0.22) 0%, transparent 70%);
         border-color: var(--brand-primary);
         transform: translateY(-5px);
@@ -165,7 +165,7 @@
         }
 
         .modalIllustrationImg {
-            filter: drop-shadow(0 12px 30px rgba(var(--palette-emerald-rgb), 0.75));
+            filter: var(--tool-artwork-tone) drop-shadow(0 12px 30px rgba(var(--palette-emerald-rgb), 0.75));
             transform: scale(1.08) translateY(-3px);
         }
 
@@ -258,7 +258,7 @@
     width: 116px;
     height: 116px;
     object-fit: contain;
-    filter: drop-shadow(0 10px 24px rgba(var(--palette-emerald-rgb), 0.5));
+    filter: var(--tool-artwork-tone) drop-shadow(0 10px 24px rgba(var(--palette-emerald-rgb), 0.5));
     transition: filter 0.28s ease, transform 0.28s ease;
 
     @media (max-width: 860px) {

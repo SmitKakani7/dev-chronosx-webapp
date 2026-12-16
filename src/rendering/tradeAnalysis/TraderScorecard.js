@@ -79,13 +79,14 @@ function CategoryRadarChart({ data }) {
             <svg viewBox={`0 0 ${size} ${size}`} className={styles.radarSvg}>
                 <defs>
                     <radialGradient id="scorecardRadarGlow" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.45" />
-                        <stop offset="70%" stopColor="#10B981" stopOpacity="0.2" />
-                        <stop offset="100%" stopColor="#059669" stopOpacity="0.05" />
+                        <stop offset="0%" stopColor="var(--palette-emerald-bright, #69CDFF)" stopOpacity="0.45" />
+                        <stop offset="65%" stopColor="var(--brand-primary, #00B7FF)" stopOpacity="0.22" />
+                        <stop offset="100%" stopColor="var(--palette-purple-600, #355EB1)" stopOpacity="0.06" />
                     </radialGradient>
                     <linearGradient id="radarStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#34D399" />
-                        <stop offset="100%" stopColor="#10B981" />
+                        <stop offset="0%" stopColor="var(--palette-blue-400, #38BDF8)" />
+                        <stop offset="50%" stopColor="var(--brand-primary, #00B7FF)" />
+                        <stop offset="100%" stopColor="var(--palette-emerald-600, #0284C7)" />
                     </linearGradient>
                     <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
                         <feGaussianBlur stdDeviation="3" result="blur" />
@@ -115,7 +116,7 @@ function CategoryRadarChart({ data }) {
                 <line x1={cx} y1={cy - radius} x2={cx} y2={cy + radius} className={styles.radarAxisLine} />
                 <line x1={cx - radius} y1={cy} x2={cx + radius} y2={cy} className={styles.radarAxisLine} />
 
-                {/* Active Score Polygon with Emerald Fill & Glow */}
+                {/* Active Score Polygon with Lunar Blue Fill & Glow */}
                 <polygon
                     points={polygonPointsStr}
                     fill="url(#scorecardRadarGlow)"
@@ -178,9 +179,9 @@ function OverallScoreGauge({ score = 78.5, grade = 'B+', tier = 'ADVANCED', desc
                 <svg viewBox="0 0 200 200" className={styles.gaugeSvg}>
                     <defs>
                         <linearGradient id="gaugeEmeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#34D399" />
-                            <stop offset="50%" stopColor="#00B7FF" />
-                            <stop offset="100%" stopColor="#059669" />
+                            <stop offset="0%" stopColor="var(--palette-blue-400, #38BDF8)" />
+                            <stop offset="50%" stopColor="var(--brand-primary, #00B7FF)" />
+                            <stop offset="100%" stopColor="var(--palette-purple-600, #355EB1)" />
                         </linearGradient>
                         <filter id="gaugeGlow" x="-20%" y="-20%" width="140%" height="140%">
                             <feGaussianBlur stdDeviation="4" result="blur" />

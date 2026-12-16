@@ -63,149 +63,69 @@
 
 .brokersGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: 14px;
     width: 100%;
 }
 
 .brokerSelectCard {
-    background: var(--bg-surface-light);
-    border: 1px solid var(--palette-slate-200);
+    min-inline-size: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 14px;
-    padding: 16px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     gap: 12px;
+    color: var(--text-primary);
+    font: inherit;
+    text-align: start;
     cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 
     &:hover {
-        border-color: var(--palette-emerald-500);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(var(--palette-emerald-500-rgb), 0.15);
-    }
+        background: var(--color-surface-elevated);
+        border-color: var(--color-primary);
+        box-shadow: var(--shadow-card-accent);
 
-    :global(.dark) & {
-        background: rgba(4, 16, 11, 0.7);
-        border-color: rgba(var(--palette-emerald-rgb), 0.25);
-        box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.3);
-
-        &:hover {
-            border-color: rgba(0, 183, 255, 0.6);
-            background: rgba(6, 24, 17, 0.9);
-            box-shadow: 0 8px 28px rgba(0, 183, 255, 0.2);
+        .cardConnectBtn {
+            background: var(--button-cta-hover-bg);
         }
     }
 
-    .cardLogoArea {
-        height: 54px;
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        padding: 10px 14px;
-        border-radius: 10px;
-        transition: background 0.25s ease, border-color 0.25s ease;
-
-        &.hasLightBg {
-            background: linear-gradient(135deg, var(--bg-surface-light) 0%, var(--palette-slate-50) 100%);
-            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
-            box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.06);
-
-            .cardFallbackLogo {
-                color: var(--text-on-light);
-            }
-        }
-
-        &.hasDarkBg {
-            background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, rgba(var(--palette-page-dark-rgb), 0.6) 100%), #081016;
-            border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
-
-            .cardFallbackLogo {
-                color: var(--text-on-dark);
-            }
-        }
-
-        .cardLogoImg {
-            max-height: 32px;
-            max-width: 150px;
-            object-fit: contain;
-        }
-
-        .cardFallbackLogo {
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--text-on-light);
-            :global(.dark) & { color: var(--text-on-dark); }
-        }
+    &:focus-visible {
+        outline: 2px solid var(--color-border-focus);
+        outline-offset: 2px;
     }
+}
 
-    .cardInfo {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        flex: 1;
+.cardInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
 
-        .cardTitleLine {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+.cardBrokerName {
+    font-size: 15px;
+    font-weight: 700;
+}
 
-            .cardBrokerName {
-                font-size: 15px;
-                font-weight: 700;
-                color: var(--text-on-light);
-                :global(.dark) & { color: var(--text-on-dark); }
-            }
+.cardBrokerDesc {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
 
-            .cardLiveTag {
-                font-size: 10px;
-                font-weight: 800;
-                padding: 2px 6px;
-                border-radius: 4px;
-                background: rgba(var(--palette-emerald-500-rgb), 0.15);
-                color: var(--palette-emerald-600);
-                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
-
-                :global(.dark) & {
-                    background: rgba(0, 183, 255, 0.15);
-                    color: #00d3f2;
-                    border-color: rgba(0, 183, 255, 0.3);
-                }
-            }
-        }
-
-        .cardBrokerDesc {
-            font-size: 12px;
-            color: var(--palette-slate-500);
-            line-height: 1.4;
-            :global(.dark) & { color: rgba(var(--palette-white-rgb), 0.6); }
-        }
-    }
-
-    .cardConnectBtn {
-        margin-top: auto;
-        padding: 8px 12px;
-        border-radius: 8px;
-        background: linear-gradient(135deg, var(--palette-emerald-500) 0%, var(--palette-emerald-600) 100%);
-        border: none;
-        color: var(--text-on-dark);
-        font-size: 12.5px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.15s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        &:hover {
-            filter: brightness(1.08);
-        }
-
-        :global(.dark) & {
-            background: linear-gradient(135deg, #00d3f2 0%, var(--palette-emerald-500) 100%);
-            color: #040709;
-        }
-    }
+.cardConnectBtn {
+    min-block-size: 36px;
+    display: grid;
+    place-items: center;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--button-cta-bg);
+    color: var(--button-cta-text);
+    font-size: 12.5px;
+    font-weight: 700;
 }

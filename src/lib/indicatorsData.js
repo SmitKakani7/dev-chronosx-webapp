@@ -264,7 +264,7 @@ function normalizeIndicatorRow(row) {
 let cachedIndicators = null;
 
 /**
- * Fetches technical indicators from Supabase table ('bot_indicators' or 'indicators')
+ * Fetches technical indicators from Supabase table ('bot_indicators')
  * Filters out disabled/inactive indicators so only active bots appear in app.
  * Falls back to DEFAULT_INDICATOR_DEFINITIONS if Supabase is unavailable.
  */
@@ -279,23 +279,11 @@ export async function fetchIndicatorsFromSupabase(forceRefresh = false) {
     }
 
     try {
-        // Query 'bot_indicators' table first (primary Supabase table)
-        let { data, error } = await supabase
+        // Query 'bot_indicators' table (ordered by sort_order)
+        const { data, error } = await supabase
             .from('bot_indicators')
             .select('*')
             .order('sort_order', { ascending: true, nullsFirst: false });
-
-        // Fallback to 'indicators' table if needed
-        if (error || !data || data.length === 0) {
-            const fallbackResult = await supabase
-                .from('indicators')
-                .select('*')
-                .order('display_order', { ascending: true, nullsFirst: false });
-            if (!fallbackResult.error && fallbackResult.data && fallbackResult.data.length > 0) {
-                data = fallbackResult.data;
-                error = null;
-            }
-        }
 
         if (error || !data || data.length === 0) {
             cachedIndicators = DEFAULT_INDICATOR_DEFINITIONS;

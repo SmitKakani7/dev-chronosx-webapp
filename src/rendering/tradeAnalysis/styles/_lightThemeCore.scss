@@ -326,7 +326,7 @@
         }
 
         .bannerGraphicRight .brainImg {
-            filter: drop-shadow(0 8px 24px rgba(var(--palette-emerald-rgb), 0.25));
+            filter: var(--tool-artwork-tone) drop-shadow(0 8px 24px rgba(var(--palette-emerald-rgb), 0.25));
         }
     }
 

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import styles from './brokerCard.module.scss';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
-import { useLogoLuminance } from '@/lib/useLogoLuminance';
+import BrokerLogoPanel from '@/components/brokerLogoPanel';
 
 const ExternalLinkIcon = () => (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -48,7 +48,6 @@ export default function BrokerCard({ broker, detailHref, showHighlights = true, 
     const { t, tDynamic, language } = useLanguage();
     const { theme } = useTheme();
     const isLight = theme === 'light';
-    const isDarkLogo = useLogoLuminance(broker);
     if (!broker) return null;
 
     const href = detailHref || (isPublic ? `/supported-brokers/${broker.id}` : `/brokers/${broker.id}`);
@@ -139,55 +138,8 @@ export default function BrokerCard({ broker, detailHref, showHighlights = true, 
             data-component="broker-card"
         >
 
-            <div className={`${styles.bannerHeader} ${isDarkLogo ? styles.hasLightBg : styles.hasDarkBg}`}>
-                {broker.logo ? (
-                    <div className={styles.logoWrapper}>
-                        <img src={broker.logo} alt={name || 'Broker Logo'} />
-                    </div>
-                ) : (
-                    <div className={styles.logoWrapper}>
-                        <span className={styles.fallbackLogoText}>{name}</span>
-                    </div>
-                )}
-                <svg className={styles.chartGraphic} viewBox="0 0 400 120" fill="none" preserveAspectRatio="none">
-                    <line x1="0" y1="30" x2="400" y2="30" stroke="rgba(0, 183, 255,0.08)" strokeDasharray="3 3" />
-                    <line x1="0" y1="60" x2="400" y2="60" stroke="rgba(0, 183, 255,0.08)" strokeDasharray="3 3" />
-                    <line x1="0" y1="90" x2="400" y2="90" stroke="rgba(0, 183, 255,0.08)" strokeDasharray="3 3" />
-
-                    <rect x="220" y="50" width="4" height="25" fill="#10B981" opacity="0.6" />
-                    <line x1="222" y1="40" x2="222" y2="85" stroke="#10B981" strokeWidth="1.5" opacity="0.6" />
-
-                    <rect x="240" y="40" width="4" height="30" fill="#00B7FF" opacity="0.7" />
-                    <line x1="242" y1="30" x2="242" y2="80" stroke="#00B7FF" strokeWidth="1.5" opacity="0.7" />
-
-                    <rect x="260" y="55" width="4" height="20" fill="#81D9FF" opacity="0.6" />
-                    <line x1="262" y1="45" x2="262" y2="85" stroke="#81D9FF" strokeWidth="1.5" opacity="0.6" />
-
-                    <rect x="280" y="35" width="4" height="40" fill="#00B7FF" opacity="0.8" />
-                    <line x1="282" y1="20" x2="282" y2="85" stroke="#00B7FF" strokeWidth="1.5" opacity="0.8" />
-
-                    <rect x="300" y="45" width="4" height="25" fill="#10B981" opacity="0.7" />
-                    <line x1="302" y1="35" x2="302" y2="80" stroke="#10B981" strokeWidth="1.5" opacity="0.7" />
-
-                    <rect x="320" y="25" width="4" height="45" fill="#00B7FF" opacity="0.9" />
-                    <line x1="322" y1="15" x2="322" y2="80" stroke="#00B7FF" strokeWidth="1.5" opacity="0.9" />
-
-                    <rect x="340" y="35" width="4" height="30" fill="#81D9FF" opacity="0.8" />
-                    <line x1="342" y1="25" x2="342" y2="75" stroke="#81D9FF" strokeWidth="1.5" opacity="0.8" />
-
-                    <rect x="360" y="15" width="4" height="50" fill="#00B7FF" opacity="0.95" />
-                    <line x1="362" y1="5" x2="362" y2="75" stroke="#00B7FF" strokeWidth="1.5" opacity="0.95" />
-
-                    <path d="M 200 80 Q 240 60, 270 45 T 330 25 T 380 10" fill="none" stroke="#00B7FF" strokeWidth="2.5" />
-                    <path d="M 200 80 Q 240 60, 270 45 T 330 25 T 380 10 L 380 120 L 200 120 Z" fill={`url(#brokerGrad_${broker.id || 'def'})`} opacity="0.25" />
-                    
-                    <defs>
-                        <linearGradient id={`brokerGrad_${broker.id || 'def'}`} x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stopColor="#00B7FF" />
-                            <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
-                        </linearGradient>
-                    </defs>
-                </svg>
+            <div className={styles.bannerHeader}>
+                <BrokerLogoPanel broker={broker} name={name} />
             </div>
 
             {/* Title & Description */}

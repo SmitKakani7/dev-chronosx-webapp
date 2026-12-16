@@ -255,8 +255,8 @@
             min-height: 38px;
             box-sizing: border-box;
             gap: 8px;
-            background: var(--brand-primary)38;
-            border: 1px solid transparent;
+            background: rgba(var(--palette-surface-rgb), 0.95);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
             border-radius: 10px;
             padding: 0 16px;
             color: var(--brand-primary);
@@ -290,12 +290,11 @@
                     text-overflow: ellipsis;
                 }
             }
-            user-select: none;
 
             &:hover,
             &.creditsOpen {
                 border-color: rgba(107, 197, 224, 0.7);
-                background: rgba(6, 24, 18, 0.95);
+                background: rgba(var(--palette-emerald-rgb), 0.14);
                 box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.3);
             }
 

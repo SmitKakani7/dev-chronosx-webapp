@@ -11,168 +11,80 @@
   justify-content: center;
 }
 
-.installBtn {
-  width: 100%;
+.installBtn,
+.collapsedBtn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 9px 12px;
-  background: linear-gradient(135deg, rgba(12, 220, 182) 0%, rgb(0, 183, 255, 0.8) 100%);
-  border: 1px solid transparent;
+  background: var(--button-cta-bg);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 10px;
-  color: var(--text-on-dark);
+  color: var(--button-cta-text);
+  box-shadow: var(--button-primary-shadow);
   cursor: pointer;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  font-family: var(--font-roboto-sans);
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(var(--palette-emerald-rgb), 0.6), transparent);
-  }
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    background: linear-gradient(135deg, rgb(12 220 182) 0%, rgb(24 201 139) 100%);
-    border: 1px solid transparent;
-
+    background: var(--button-cta-hover-bg);
+    border-color: var(--color-border-medium);
+    box-shadow: var(--button-primary-hover-shadow);
   }
 
-  &:active {  
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+
+  &:active {
     transform: scale(0.98);
-  }
-
-  /* Light Theme */
-  :global(html.light) &,
-  :global([data-theme='light']) & {
-    background: linear-gradient(135deg, rgba(12, 220, 182) 0%, rgb(0, 183, 255, 0.8) 100%);
-    border: 1px solid transparent;
-    color: #040709;
-    box-shadow: 0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.08);
-
-    &::before {
-      background: linear-gradient(90deg, transparent, rgba(var(--palette-emerald-500-rgb), 0.4), transparent);
-    }
-
-    .btnText {
-      color: var(--palette-emerald-800);
-    }
-
-    .downloadIcon {
-      color: var(--palette-emerald-800);
-      filter: none;
-    }
-
-    &:hover {
-      background: linear-gradient(135deg, rgba(12, 220, 182) 0%, var(--brand-primary) 100%);
-      border: 1px solid transparent;
-      box-shadow: 0 4px 14px rgba(var(--palette-emerald-500-rgb), 0.2);
-
-      .btnText {
-        color: var(--palette-emerald-800);
-      }
-
-      .downloadIcon {
-        color: var(--palette-emerald-800);
-      }
-    }
   }
 }
 
+.installBtn {
+  width: 100%;
+  gap: 8px;
+  padding: 9px 12px;
+  font-family: var(--font-roboto-sans);
+}
+
 .downloadIcon {
-  color: var(--text-on-dark);
   flex-shrink: 0;
-  transition: transform 0.2s ease, color 0.2s ease;
-  filter: drop-shadow(0 0 4px rgba(var(--palette-emerald-rgb), 0.5));
 }
 
 .btnText {
   font-size: 13px;
   font-weight: 700;
-  color: var(--text-on-dark);
   letter-spacing: -0.1px;
-  transition: color 0.2s ease;
 }
 
 .collapsedBtn {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(8, 24, 17, 0.6) 100%);
-  border: 1px solid rgba(var(--palette-emerald-rgb), 0.32);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--brand-primary);
-  cursor: pointer;
-  transition: all 0.22s ease;
   position: relative;
 
-  &:hover {
-    background: rgba(var(--palette-emerald-rgb), 0.25);
-    border-color: rgba(var(--palette-emerald-rgb), 0.6);
-    box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.3);
-    transform: scale(1.05);
-
-    .tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(0);
-    }
-  }
-
-  &:active {
-    transform: scale(0.96);
-  }
-
-  /* Light Theme */
-  :global(html.light) &,
-  :global([data-theme='light']) & {
-    background: rgba(var(--palette-emerald-rgb), 0.12);
-    border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
-    color: var(--palette-emerald-600);
-
-    &:hover {
-      background: rgba(var(--palette-emerald-rgb), 0.22);
-      border-color: rgba(var(--palette-emerald-500-rgb), 0.6);
-      box-shadow: 0 4px 14px rgba(var(--palette-emerald-500-rgb), 0.2);
-    }
+  &:is(:hover, :focus-visible) .tooltip {
+    opacity: 1;
+    visibility: visible;
   }
 }
 
 .tooltip {
   position: absolute;
-  left: calc(100% + 12px);
+  inset-inline-start: calc(100% + 12px);
   top: 50%;
-  transform: translateY(-50%) translateX(-6px);
-  background: rgba(10, 26, 19, 0.94);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+  transform: translateY(-50%);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   padding: 5px 10px;
-  color: var(--text-on-dark);
+  color: var(--text-primary);
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
   opacity: 0;
   visibility: hidden;
-  transition: all 0.2s ease;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
   pointer-events: none;
   z-index: 100;
-  box-shadow: 0 6px 20px rgba(var(--palette-black-rgb), 0.5);
-
-  /* Light Theme */
-  :global(html.light) &,
-  :global([data-theme='light']) & {
-    background: var(--bg-surface-light);
-    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
-    color: var(--text-on-light);
-    box-shadow: 0 6px 20px rgba(var(--palette-slate-900-rgb), 0.15);
-  }
+  box-shadow: var(--shadow-card);
 }
