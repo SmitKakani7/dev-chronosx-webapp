@@ -289,9 +289,9 @@
 
     &.bullish,
     &.strong_bullish {
-        background: rgba(var(--palette-emerald-500-rgb), 0.15);
-        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
-        color: var(--palette-emerald-500);
+        background: rgba(var(--color-bullish-rgb), 0.15);
+        border: 1px solid rgba(var(--color-bullish-rgb), 0.35);
+        color: var(--color-bullish);
     }
 
     &.bearish,
@@ -395,9 +395,9 @@
 
     &.bullish,
     &.strong_bullish {
-        background: rgba(var(--palette-emerald-500-rgb), 0.18);
-        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.45);
-        color: var(--palette-emerald-500);
+        background: rgba(var(--color-bullish-rgb), 0.18);
+        border: 1px solid rgba(var(--color-bullish-rgb), 0.45);
+        color: var(--color-bullish);
     }
 
     &.bearish,
@@ -569,10 +569,10 @@
 
     &.bullish,
     &.strong_bullish {
-        border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+        border-color: rgba(var(--color-bullish-rgb), 0.3);
 
         .indVal {
-            color: var(--palette-emerald-500);
+            color: var(--color-bullish);
         }
     }
 

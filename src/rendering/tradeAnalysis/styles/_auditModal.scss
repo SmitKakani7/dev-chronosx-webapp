@@ -143,8 +143,8 @@
                 .greenPill {
                     font-size: 11px;
                     font-weight: 800;
-                    color: var(--palette-emerald-300);
-                    background: rgba(var(--palette-emerald-500-rgb), 0.15);
+                    color: var(--color-bullish);
+                    background: rgba(var(--color-bullish-rgb), 0.15);
                     padding: 2px 6px;
                     border-radius: 4px;
                     width: fit-content;
@@ -163,7 +163,7 @@
                 .detailValueGreen {
                     font-size: 14px;
                     font-weight: 800;
-                    color: var(--palette-emerald-300);
+                    color: var(--color-bullish);
                 }
 
                 .detailValueRed {
@@ -318,7 +318,7 @@
                         gap: 2px;
 
                         .scoreGreen {
-                            color: var(--palette-emerald-300);
+                            color: var(--color-bullish);
                             font-size: 15px;
                             font-weight: 800;
                         }

@@ -256,13 +256,13 @@
             }
 
             &.bullish {
-              color: var(--palette-emerald-500);
+              color: var(--color-bullish);
 
               :global(html.light) &,
               :global(html[data-theme='light']) &,
               :global([data-theme='light']) &,
               :global(.light) & {
-                color: var(--palette-emerald-600);
+                color: var(--color-bullish);
               }
             }
 

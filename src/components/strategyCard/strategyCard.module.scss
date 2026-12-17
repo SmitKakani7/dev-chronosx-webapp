@@ -161,7 +161,7 @@
         display: block;
 
         &.pipsPositive {
-            color: var(--brand-primary);
+            color: var(--color-bullish);
         }
 
         &.pipsNegative {
@@ -356,12 +356,12 @@
         }
 
         .periodPnl {
-            color: var(--brand-primary);
+            color: var(--color-bullish);
             font-weight: 700;
             font-family:var(--font-roboto-sans);
 
             .periodReturn {
-                color: var(--palette-emerald-500);
+                color: var(--color-bullish);
                 font-size: 11.5px;
                 font-weight: 500;
             }

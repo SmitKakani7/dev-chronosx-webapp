@@ -101,12 +101,12 @@
         text-overflow: ellipsis;
         min-width: 0;
 
-        &.positive { color: var(--palette-emerald-500); }
+        &.positive { color: var(--color-bullish); }
         &.negative { color: var(--palette-rose-500); }
 
         [data-theme='light'] & {
             color: var(--text-on-light);
-            &.positive { color: var(--palette-emerald-600); }
+            &.positive { color: var(--color-bullish); }
             &.negative { color: #E11D48; }
         }
     }
@@ -140,7 +140,7 @@
         .kpiValue {
             color: var(--text-on-light);
 
-            &.positive { color: var(--palette-emerald-600); }
+            &.positive { color: var(--color-bullish); }
             &.negative { color: #E11D48; }
         }
     }

@@ -272,8 +272,8 @@
                 }
 
                 &.priceUp {
-                    color: var(--palette-emerald-500);
-                    text-shadow: 0 0 8px rgba(var(--palette-emerald-500-rgb), 0.5);
+                    color: var(--color-bullish);
+                    text-shadow: 0 0 8px rgba(var(--color-bullish-rgb), 0.5);
                 }
 
                 &.priceDown {
@@ -326,7 +326,7 @@
                 }
 
                 &.flashUp {
-                    background: rgba(var(--palette-emerald-500-rgb), 0.08);
+                    background: rgba(var(--color-bullish-rgb), 0.08);
                 }
 
                 &.flashDown {
@@ -467,9 +467,9 @@
                     letter-spacing: 0.1px;
 
                     &.pillPositive {
-                        color: var(--palette-emerald-500);
-                        background: rgba(var(--palette-emerald-500-rgb), 0.12);
-                        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);
+                        color: var(--color-bullish);
+                        background: rgba(var(--color-bullish-rgb), 0.12);
+                        border: 1px solid rgba(var(--color-bullish-rgb), 0.25);
                     }
 
                     &.pillNegative {

@@ -450,14 +450,14 @@
         transition: all 0.2s ease;
 
         &.trendUpBtn {
-            color: var(--palette-emerald-500);
-            background: rgba(var(--palette-emerald-500-rgb), 0.1);
-            border-color: rgba(var(--palette-emerald-500-rgb), 0.25);
+            color: var(--color-bullish);
+            background: rgba(var(--color-bullish-rgb), 0.1);
+            border-color: rgba(var(--color-bullish-rgb), 0.25);
 
             &:hover {
-                background: rgba(var(--palette-emerald-500-rgb), 0.2);
-                border-color: var(--palette-emerald-500);
-                color: #22c55e;
+                background: rgba(var(--color-bullish-rgb), 0.2);
+                border-color: var(--color-bullish);
+                color: var(--palette-semantic-green-bright);
             }
         }
 
@@ -489,19 +489,19 @@
         padding: 0;
 
         &.badgeUp {
-            color: var(--palette-emerald-500);
+            color: var(--color-bullish);
             background: transparent;
             background-color: transparent;
             border: none;
             box-shadow: none;
 
-            .livePriceText { color: var(--palette-emerald-500); }
-            .liveDirectionTag { color: var(--palette-emerald-500); font-size: 11px; }
-            .livePctTag { color: var(--palette-emerald-500); }
+            .livePriceText { color: var(--color-bullish); }
+            .liveDirectionTag { color: var(--color-bullish); font-size: 11px; }
+            .livePctTag { color: var(--color-bullish); }
 
             svg {
-                color: var(--palette-emerald-500);
-                stroke: var(--palette-emerald-500);
+                color: var(--color-bullish);
+                stroke: var(--color-bullish);
             }
         }
 

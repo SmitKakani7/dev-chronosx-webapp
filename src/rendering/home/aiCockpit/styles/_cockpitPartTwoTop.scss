@@ -277,7 +277,7 @@
         }
 
         &.priceGreen {
-          color: var(--palette-emerald-300);
+          color: var(--color-bullish);
         }
 
         &.priceRed {
@@ -285,7 +285,7 @@
         }
 
         &.flashUp {
-          color: var(--palette-emerald-300);
+          color: var(--color-bullish);
         }
 
         &.flashDown {
@@ -308,7 +308,7 @@
           font-family: var(--font-roboto-sans);
           font-size: 14px;
           font-weight: 600;
-          color: var(--palette-emerald-500);
+          color: var(--color-bullish);
           display: inline-flex;
           align-items: center;
           gap: 4px;

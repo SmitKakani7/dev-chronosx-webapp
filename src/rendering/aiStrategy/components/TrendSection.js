@@ -108,7 +108,7 @@ export default function TrendSection({
                                 <span
                                     className={styles.rowAction}
                                     style={{
-                                        color: chip.action?.toLowerCase().includes('bull') ? '#00B7FF' : '#EF4444',
+                                        color: chip.action?.toLowerCase().includes('bull') ? '#10B981' : '#EF4444',
                                     }}
                                 >
                                     {chip.action || t('aiStrategy.trendSection.bullish', 'Bullish')}

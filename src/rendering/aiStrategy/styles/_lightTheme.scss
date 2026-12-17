@@ -209,7 +209,7 @@
             border-left: 3px solid transparent;
 
             &.rowBullish {
-                background: var(--palette-emerald-100);
+                background: #ECFDF5;
                 border-color: #DCFCE7;
 
                 &:hover {
@@ -218,7 +218,7 @@
 
                 &.quoteActiveItem {
                     background: #DCFCE7;
-                    border-left: 3px solid var(--palette-emerald-500);
+                    border-left: 3px solid var(--color-bullish);
                     border-color: #86EFAC;
                 }
             }
@@ -260,7 +260,7 @@
 
                 .quoteChangePct {
                     &.pctUp {
-                        color: var(--palette-emerald-600);
+                        color: var(--color-bullish);
                     }
 
                     &.pctDown {
@@ -279,7 +279,7 @@
                 }
 
                 .quoteAskPrice {
-                    color: var(--palette-emerald-600);
+                    color: var(--color-bullish);
                 }
             }
 

@@ -353,14 +353,14 @@
   }
 
   &.positive {
-    color: var(--brand-primary);
+    color: var(--color-bullish);
   }
 
   :global(html.light) & {
     color: var(--text-on-light);
 
     &.positive {
-      color: var(--palette-emerald-600);
+      color: var(--color-bullish);
     }
   }
 }

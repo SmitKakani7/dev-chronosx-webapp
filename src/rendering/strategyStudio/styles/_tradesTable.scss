@@ -177,8 +177,8 @@
 }
 
 .badgeBuy {
-    background: rgba(var(--palette-emerald-500-rgb), 0.18);
-    color: var(--palette-emerald-500);
+    background: rgba(var(--color-bullish-rgb), 0.18);
+    color: var(--color-bullish);
     font-size: 10px;
     font-weight: 700;
     padding: 3px 8px;
@@ -206,8 +206,8 @@
     border: none;
 
     &.target {
-        background: rgba(var(--palette-emerald-500-rgb), 0.22);
-        color: var(--palette-emerald-500);
+        background: rgba(var(--color-bullish-rgb), 0.22);
+        color: var(--color-bullish);
     }
     &.stoploss {
         background: rgba(244, 63, 94, 0.22);
@@ -246,7 +246,7 @@
 }
 
 .pnlWin {
-    color: var(--palette-emerald-500);
+    color: var(--color-bullish);
     font-weight: 700;
 }
 

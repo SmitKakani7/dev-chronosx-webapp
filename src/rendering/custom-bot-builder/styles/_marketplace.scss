@@ -278,7 +278,7 @@
       color: var(--text-on-dark);
 
       &.positiveReturn {
-        color: var(--brand-primary);
+        color: var(--color-bullish);
         font-weight: 700;
       }
     }
@@ -325,7 +325,7 @@
         color: var(--text-on-light);
 
         &.positiveReturn {
-          color: var(--palette-emerald-600);
+          color: var(--color-bullish);
         }
       }
     }

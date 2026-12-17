@@ -258,9 +258,9 @@
                 .scoreTag {
                     &.bullish,
                     &.strong_bullish {
-                        background: var(--palette-emerald-100);
-                        color: var(--palette-emerald-600);
-                        border-color: rgba(var(--palette-emerald-600-rgb), 0.3);
+                        background: rgba(var(--color-bullish-rgb), 0.12);
+                        color: var(--color-bullish);
+                        border-color: rgba(var(--color-bullish-rgb), 0.3);
                     }
 
                     &.bearish,
@@ -305,9 +305,9 @@
                 .biasBadge {
                     &.bullish,
                     &.strong_bullish {
-                        background: var(--palette-emerald-100);
-                        color: var(--palette-emerald-600);
-                        border-color: rgba(var(--palette-emerald-600-rgb), 0.35);
+                        background: rgba(var(--color-bullish-rgb), 0.12);
+                        color: var(--color-bullish);
+                        border-color: rgba(var(--color-bullish-rgb), 0.35);
                     }
 
                     &.bearish,
@@ -400,9 +400,9 @@
 
                     &.bullish,
                     &.strong_bullish {
-                        border-color: rgba(var(--palette-emerald-600-rgb), 0.3);
+                        border-color: rgba(var(--color-bullish-rgb), 0.3);
                         .indVal {
-                            color: var(--palette-emerald-600);
+                            color: var(--color-bullish);
                         }
                     }
 

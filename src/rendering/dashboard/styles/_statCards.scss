@@ -576,7 +576,7 @@
             font-family: var(--font-roboto-sans);
 
             .priceUp {
-                color: var(--palette-emerald-300);
+                color: var(--color-bullish);
                 font-size: 12px;
                 font-weight: 700;
                 margin-left: 6px;
@@ -643,7 +643,7 @@
                 font-family: var(--font-roboto-sans);
 
                 &.valGreen {
-                    color: var(--palette-emerald-300);
+                    color: var(--color-bullish);
                 }
 
                 &.valRed {

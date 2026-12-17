@@ -209,7 +209,7 @@
                 font-family: var(--font-roboto-sans);
 
                 &.greenText {
-                    color: var(--palette-emerald-500);
+                    color: var(--color-bullish);
                 }
 
                 &.amberText {
@@ -522,7 +522,7 @@
 }
 
 .profitCell {
-    color: var(--palette-emerald-500);
+    color: var(--color-bullish);
     font-weight: 700;
 }
 

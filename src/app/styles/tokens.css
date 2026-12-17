@@ -45,6 +45,9 @@
   --palette-cyan-soft: #97d5ff;
   --palette-semantic-green: #10b981;
   --palette-semantic-green-dark: #16a34a;
+  --palette-semantic-green-bright: #22c55e;
+  --palette-semantic-green-rgb: 16, 185, 129;
+  --palette-semantic-green-dark-rgb: 22, 163, 74;
 
   --palette-slate-50: #f4f8fb;
   --palette-slate-100: #edf4fa;
@@ -171,7 +174,9 @@ html[data-theme="dark"] {
   --color-info-subtle: rgba(56, 189, 248, 0.14);
 
   --color-bullish: var(--palette-semantic-green);
+  --color-bullish-rgb: 16, 185, 129;
   --color-bearish: var(--palette-rose-500);
+  --color-bearish-rgb: 244, 63, 94;
   --color-chart-grid: rgba(var(--palette-white-rgb), 0.05);
   --color-chart-text: var(--palette-slate-400);
 
@@ -259,7 +264,9 @@ html[data-theme="light"] {
   --color-info-subtle: rgba(2, 132, 199, 0.12);
 
   --color-bullish: var(--palette-semantic-green-dark);
+  --color-bullish-rgb: 22, 163, 74;
   --color-bearish: var(--palette-red-500);
+  --color-bearish-rgb: 239, 68, 68;
   --color-chart-grid: rgba(var(--palette-slate-900-rgb), 0.08);
   --color-chart-text: var(--palette-slate-600);
 

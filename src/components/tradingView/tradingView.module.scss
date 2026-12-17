@@ -560,7 +560,7 @@ div.chartWrapper :global(div.tradingview-widget-copyright) {
         }
 
         &.priceUp {
-            color: var(--brand-primary);
+            color: var(--color-bullish);
         }
 
         &.priceDown {
@@ -580,7 +580,7 @@ div.chartWrapper :global(div.tradingview-widget-copyright) {
     .changeBadgeUp {
         font-size: 12px;
         font-weight: 700;
-        color: var(--brand-primary);
+        color: var(--color-bullish);
     }
 
     .changeBadgeDown {
@@ -595,7 +595,7 @@ div.chartWrapper :global(div.tradingview-widget-copyright) {
         opacity: 0.85;
 
         &.changeTextUp {
-            color: var(--brand-primary);
+            color: var(--color-bullish);
         }
 
         &.changeTextDown {

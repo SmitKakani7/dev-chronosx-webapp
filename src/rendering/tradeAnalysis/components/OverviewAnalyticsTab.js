@@ -263,10 +263,12 @@ export default function OverviewAnalyticsTab({
                                     <td>{summary.buy_stats?.trades ?? summary.buy_trades_count ?? trades.filter(t => (t.side || '').toUpperCase() === 'BUY').length}</td>
                                     <td>{summary.buy_stats?.win_rate ?? '100.0'}%</td>
                                     <td>+$0.00</td>
-                                    <td className={styles.profitCell}>
+                                    <td className={Number(summary.buy_stats?.net_profit ?? summary.buy_net_pnl ?? 0) >= 0 ? styles.profitCell : styles.lossCell}>
                                         {formatCurrency(summary.buy_stats?.net_profit ?? summary.buy_net_pnl ?? 0)}
                                     </td>
-                                    <td>{formatCurrency(summary.buy_stats?.avg_profit_per_trade ?? ((summary.buy_stats?.trades || 1) ? (summary.buy_stats?.net_profit || 0) / (summary.buy_stats?.trades || 1) : 0))}</td>
+                                    <td className={Number(summary.buy_stats?.avg_profit_per_trade ?? ((summary.buy_stats?.trades || 1) ? (summary.buy_stats?.net_profit || 0) / (summary.buy_stats?.trades || 1) : 0)) >= 0 ? styles.profitCell : styles.lossCell}>
+                                        {formatCurrency(summary.buy_stats?.avg_profit_per_trade ?? ((summary.buy_stats?.trades || 1) ? (summary.buy_stats?.net_profit || 0) / (summary.buy_stats?.trades || 1) : 0))}
+                                    </td>
                                     <td>
                                         <button
                                             type="button"
@@ -291,10 +293,12 @@ export default function OverviewAnalyticsTab({
                                     <td>{summary.sell_stats?.trades ?? summary.sell_trades_count ?? trades.filter(t => (t.side || '').toUpperCase() === 'SELL').length}</td>
                                     <td>{summary.sell_stats?.win_rate ?? '100.0'}%</td>
                                     <td>+$0.00</td>
-                                    <td className={styles.profitCell}>
+                                    <td className={Number(summary.sell_stats?.net_profit ?? summary.sell_net_pnl ?? 0) >= 0 ? styles.profitCell : styles.lossCell}>
                                         {formatCurrency(summary.sell_stats?.net_profit ?? summary.sell_net_pnl ?? 0)}
                                     </td>
-                                    <td>{formatCurrency(summary.sell_stats?.avg_profit_per_trade ?? ((summary.sell_stats?.trades || 1) ? (summary.sell_stats?.net_profit || 0) / (summary.sell_stats?.trades || 1) : 0))}</td>
+                                    <td className={Number(summary.sell_stats?.avg_profit_per_trade ?? ((summary.sell_stats?.trades || 1) ? (summary.sell_stats?.net_profit || 0) / (summary.sell_stats?.trades || 1) : 0)) >= 0 ? styles.profitCell : styles.lossCell}>
+                                        {formatCurrency(summary.sell_stats?.avg_profit_per_trade ?? ((summary.sell_stats?.trades || 1) ? (summary.sell_stats?.net_profit || 0) / (summary.sell_stats?.trades || 1) : 0))}
+                                    </td>
                                     <td>
                                         <button
                                             type="button"
@@ -332,7 +336,7 @@ export default function OverviewAnalyticsTab({
                                 </div>
                                 <div className={styles.mobileCardMetric}>
                                     <span className={styles.metricLabel}>{t('tradeAnalysis.netProfitHeader', 'Net Profit')}</span>
-                                    <span className={`${styles.metricVal} ${styles.profitCell}`}>{formatCurrency(summary.buy_stats?.net_profit ?? summary.buy_net_pnl ?? 0)}</span>
+                                    <span className={`${styles.metricVal} ${Number(summary.buy_stats?.net_profit ?? summary.buy_net_pnl ?? 0) >= 0 ? styles.profitCell : styles.lossCell}`}>{formatCurrency(summary.buy_stats?.net_profit ?? summary.buy_net_pnl ?? 0)}</span>
                                 </div>
                                 <div className={styles.mobileCardMetric}>
                                     <span className={styles.metricLabel}>{t('tradeAnalysis.grossProfitHeader', 'Gross Profit')}</span>
@@ -340,7 +344,7 @@ export default function OverviewAnalyticsTab({
                                 </div>
                                 <div className={styles.mobileCardMetric}>
                                     <span className={styles.metricLabel}>{t('tradeAnalysis.avgProfitHeader', 'Avg Profit/Trade')}</span>
-                                    <span className={styles.metricVal}>{formatCurrency(summary.buy_stats?.avg_profit_per_trade ?? ((summary.buy_stats?.trades || 1) ? (summary.buy_stats?.net_profit || 0) / (summary.buy_stats?.trades || 1) : 0))}</span>
+                                    <span className={`${styles.metricVal} ${Number(summary.buy_stats?.avg_profit_per_trade ?? ((summary.buy_stats?.trades || 1) ? (summary.buy_stats?.net_profit || 0) / (summary.buy_stats?.trades || 1) : 0)) >= 0 ? styles.profitCell : styles.lossCell}`}>{formatCurrency(summary.buy_stats?.avg_profit_per_trade ?? ((summary.buy_stats?.trades || 1) ? (summary.buy_stats?.net_profit || 0) / (summary.buy_stats?.trades || 1) : 0))}</span>
                                 </div>
                             </div>
                             <button
@@ -383,7 +387,7 @@ export default function OverviewAnalyticsTab({
                                 </div>
                                 <div className={styles.mobileCardMetric}>
                                     <span className={styles.metricLabel}>{t('tradeAnalysis.avgProfitHeader', 'Avg Profit/Trade')}</span>
-                                    <span className={styles.metricVal}>{formatCurrency(summary.sell_stats?.avg_profit_per_trade ?? ((summary.sell_stats?.trades || 1) ? (summary.sell_stats?.net_profit || 0) / (summary.sell_stats?.trades || 1) : 0))}</span>
+                                    <span className={`${styles.metricVal} ${Number(summary.sell_stats?.avg_profit_per_trade ?? ((summary.sell_stats?.trades || 1) ? (summary.sell_stats?.net_profit || 0) / (summary.sell_stats?.trades || 1) : 0)) >= 0 ? styles.profitCell : styles.lossCell}`}>{formatCurrency(summary.sell_stats?.avg_profit_per_trade ?? ((summary.sell_stats?.trades || 1) ? (summary.sell_stats?.net_profit || 0) / (summary.sell_stats?.trades || 1) : 0))}</span>
                                 </div>
                             </div>
                             <button

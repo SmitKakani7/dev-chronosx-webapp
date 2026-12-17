@@ -114,11 +114,11 @@ export default function SidebarStatsColumn({
                         </tr>
                         <tr>
                             <td>{t('tradeAnalysis.avgProfitPerTrade', 'Average Profit/Trade')}</td>
-                            <td className={styles.greenText}>{formatCurrency(avgProfitPerTrade)}</td>
+                            <td className={Number(avgProfitPerTrade) >= 0 ? styles.greenText : styles.redText}>{formatCurrency(avgProfitPerTrade)}</td>
                         </tr>
                         <tr>
                             <td>{t('tradeAnalysis.avgWinningTrade', 'Average Winning Trade')}</td>
-                            <td className={styles.greenText}>{formatCurrency(avgWinningTrade)}</td>
+                            <td className={Number(avgWinningTrade) >= 0 ? styles.greenText : styles.redText}>{formatCurrency(avgWinningTrade)}</td>
                         </tr>
                         <tr>
                             <td>{t('tradeAnalysis.avgLosingTrade', 'Average Losing Trade')}</td>
@@ -126,7 +126,7 @@ export default function SidebarStatsColumn({
                         </tr>
                         <tr>
                             <td>{t('tradeAnalysis.bestTrade', 'Best Trade')}</td>
-                            <td className={styles.greenText}>{formatCurrency(largestWin)}</td>
+                            <td className={Number(largestWin) >= 0 ? styles.greenText : styles.redText}>{formatCurrency(largestWin)}</td>
                         </tr>
                         <tr>
                             <td>{t('tradeAnalysis.worstTrade', 'Worst Trade')}</td>

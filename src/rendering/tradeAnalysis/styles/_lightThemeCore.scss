@@ -367,7 +367,7 @@
                         color: var(--text-on-light);
 
                         &.green {
-                            color: var(--palette-emerald-700);
+                            color: var(--color-bullish);
                         }
 
                         &.red {
@@ -376,8 +376,8 @@
                     }
 
                     .pillBadge.green {
-                        background: rgba(var(--palette-emerald-500-rgb), 0.14);
-                        color: var(--palette-emerald-700);
+                        background: rgba(var(--color-bullish-rgb), 0.14);
+                        color: var(--color-bullish);
                     }
                 }
             }
@@ -455,7 +455,7 @@
                     }
 
                     &.greenText {
-                        color: var(--palette-emerald-700);
+                        color: var(--color-bullish);
                     }
 
                     &.redText {
@@ -504,7 +504,7 @@
                         color: var(--text-on-light);
 
                         &.profitCell {
-                            color: var(--palette-emerald-700);
+                            color: var(--color-bullish);
                         }
 
                         &.lossCell {

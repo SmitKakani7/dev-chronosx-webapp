@@ -191,15 +191,15 @@
         user-select: none;
 
         &.rowBullish {
-            background: rgba(var(--palette-emerald-500-rgb), 0.08);
+            background: rgba(var(--color-bullish-rgb), 0.08);
 
             &:hover {
-                background: rgba(var(--palette-emerald-500-rgb), 0.15);
+                background: rgba(var(--color-bullish-rgb), 0.15);
             }
 
             &.quoteActiveItem {
-                background: rgba(var(--palette-emerald-500-rgb), 0.2);
-                border-left: 3px solid var(--brand-primary);
+                background: rgba(var(--color-bullish-rgb), 0.2);
+                border-left: 3px solid var(--color-bullish);
             }
         }
 
@@ -278,7 +278,7 @@
             transition: color 0.2s ease;
 
             &.priceUp {
-                color: var(--brand-primary);
+                color: var(--color-bullish);
             }
 
             &.priceDown {
@@ -299,7 +299,7 @@
             font-family: var(--font-roboto-sans);
 
             &.pctUp {
-                color: var(--brand-primary);
+                color: var(--color-bullish);
             }
 
             &.pctDown {
@@ -372,7 +372,7 @@
 
 @keyframes tickGreen {
     0% {
-        background-color: rgba(var(--palette-emerald-rgb), 0.35);
+        background-color: rgba(var(--color-bullish-rgb), 0.35);
     }
 
     100% {

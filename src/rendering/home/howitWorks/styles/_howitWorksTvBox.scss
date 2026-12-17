@@ -373,8 +373,8 @@
           border-radius: 2px;
 
           &.green {
-            background: var(--palette-emerald-300);
-            box-shadow: 0 0 8px rgba(105, 205, 255, 0.4);
+            background: var(--color-bullish);
+            box-shadow: 0 0 8px rgba(var(--color-bullish-rgb), 0.4);
           }
 
           &.red {
@@ -488,7 +488,7 @@
         }
 
         .green {
-          color: var(--palette-emerald-300);
+          color: var(--color-bullish);
         }
 
         .gold {

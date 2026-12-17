@@ -51,7 +51,7 @@
 
             .kpiValue {
                 color: var(--text-on-light);
-                &.greenText { color: var(--palette-emerald-700); }
+                &.greenText { color: var(--color-bullish); }
                 &.amberText { color: #0284C7; }
                 &.redText { color: var(--palette-red-600); }
             }
@@ -178,7 +178,7 @@
                 }
                 span.statVal {
                     color: var(--text-on-light);
-                    &.green { color: var(--palette-emerald-700); }
+                    &.green { color: var(--color-bullish); }
                     &.red { color: var(--palette-red-600); }
                     &.gold { color: var(--palette-emerald-700); }
                 }
@@ -210,7 +210,7 @@
                         &:last-child {
                             color: var(--text-on-light);
                         }
-                        &.greenText { color: var(--palette-emerald-700); }
+                        &.greenText { color: var(--color-bullish); }
                         &.redText { color: var(--palette-red-600); }
                     }
                 }
@@ -358,7 +358,7 @@
                     color: var(--text-on-light);
                 }
                 .detailValueGreen {
-                    color: var(--palette-emerald-700);
+                    color: var(--color-bullish);
                 }
                 .detailValueRed {
                     color: var(--palette-red-600);
@@ -425,7 +425,7 @@
                     color: var(--palette-slate-500);
                 }
                 .subScoreValueBox {
-                    .scoreGreen { color: var(--palette-emerald-700); }
+                    .scoreGreen { color: var(--color-bullish); }
                     .scoreAmber { color: #0284C7; }
                     .scoreRed { color: var(--palette-red-600); }
                     .subScoreDenom { color: var(--palette-slate-400); }
