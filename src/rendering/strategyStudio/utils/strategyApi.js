@@ -515,6 +515,31 @@ export const interactiveCopilotApi = {
             return { ok: false, status: 0, body: { success: false, error: err.message || 'Failed to fetch' } };
         }
     },
+
+    /**
+     * Delete an interactive chat session
+     * DELETE /api/v1/backtest/interactive-sessions/<session_id>
+     */
+    deleteSession: async (sessionId) => {
+        if (!sessionId) {
+            return { ok: false, status: 400, body: { success: false, error: 'Session ID is required' } };
+        }
+        try {
+            const base = getInteractiveApiBase();
+            const res = await fetch(`${base}/interactive-sessions/${encodeURIComponent(sessionId)}`, {
+                method: 'DELETE',
+                headers: getAuthHeaders(),
+            });
+            const body = await res.json().catch(() => ({
+                success: res.ok,
+                error: res.ok ? undefined : `HTTP ${res.status}`,
+            }));
+            const succeeded = res.ok && body?.success !== false;
+            return { ok: succeeded, status: res.status, body };
+        } catch (err) {
+            return { ok: false, status: 0, body: { success: false, error: err.message || 'Failed to delete session' } };
+        }
+    },
 };
 
 export { categorizeChatError } from '@/components/interactiveError';

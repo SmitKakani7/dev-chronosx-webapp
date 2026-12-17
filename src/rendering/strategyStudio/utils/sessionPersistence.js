@@ -132,6 +132,30 @@ export function loadStudioSession() {
 }
 
 /**
+ * Remove a deleted session from cached Bot Studio history & active session snapshot.
+ */
+export function removeStudioHistoryEntry(sessionId) {
+    if (typeof window === 'undefined' || !sessionId) return;
+    try {
+        const raw = getStoredValue(localStorage, 'lunarwolf_ai_bot_studio_history');
+        if (raw) {
+            const list = JSON.parse(raw);
+            if (Array.isArray(list)) {
+                const filtered = list.filter((item) => (item?.session_id || item?.id) !== sessionId);
+                localStorage.setItem('lunarwolf_ai_bot_studio_history', JSON.stringify(filtered));
+            }
+        }
+    } catch (_) {}
+
+    try {
+        const active = loadStudioSession();
+        if (active?.sessionId === sessionId) {
+            clearStudioSession();
+        }
+    } catch (_) {}
+}
+
+/**
  * Clear the persisted Bot Builder session state from localStorage
  */
 export function clearStudioSession() {

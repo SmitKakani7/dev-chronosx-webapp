@@ -260,7 +260,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
         e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
     }, []);
 
-    const handleNewChatAction = useCallback(() => {
+    const resetWorkspaceState = useCallback(() => {
         clearStudioSession();
         toolbarDirtyRef.current = false;
         setIsBacktestPanelOpen(false);
@@ -269,9 +269,13 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
         setBacktestResults(null);
         setBacktestRoundTrips([]);
         setActiveBacktestMsgId(null);
-        setIsHistoryOpen(false);
         newChat();
     }, [newChat]);
+
+    const handleNewChatAction = useCallback(() => {
+        resetWorkspaceState();
+        setIsHistoryOpen(false);
+    }, [resetWorkspaceState]);
 
     const handleSelectBacktestResult = useCallback((btRes, msgId = null) => {
         if (!btRes) return;
@@ -766,9 +770,11 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                     }
                     setIsHistoryOpen(false);
                 }}
-                onDeleteSession={(sid, e) => {
-                    if (e) e.stopPropagation();
+                onDeleteSession={(sid) => {
                     setHistoryList((prev) => prev.filter((item) => (item.session_id || item.id) !== sid));
+                    if (sid && sid === sessionId) {
+                        resetWorkspaceState();
+                    }
                 }}
                 onNewChat={handleNewChatAction}
             />

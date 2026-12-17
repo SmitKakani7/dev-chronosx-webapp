@@ -1,9 +1,13 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import styles from '../styles/strategyStudio.module.scss';
 import { useLanguage } from '@/context/LanguageContext';
 import { formatDateTime } from '@/lib/i18n';
+import ConfirmModal from '@/components/confirmModal';
+import { toast } from '@/components/toast';
+import { interactiveCopilotApi } from '../utils/strategyApi';
+import { removeStudioHistoryEntry } from '../utils/sessionPersistence';
 
 export const TrashBinIcon = ({ size = 15, color = 'currentColor' }) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -70,6 +74,59 @@ export default function ChatHistoryDrawer({
 }) {
     const { t } = useLanguage();
     const [searchQuery, setSearchQuery] = useState('');
+    const [pendingDelete, setPendingDelete] = useState(null);
+    const [isDeleting, setIsDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState('');
+
+    useEffect(() => {
+        if (!isOpen) {
+            setPendingDelete(null);
+            setIsDeleting(false);
+            setDeleteError('');
+        }
+    }, [isOpen]);
+
+    const handleRequestDelete = useCallback((e, sessionId, title) => {
+        if (e) e.stopPropagation();
+        if (!sessionId) return;
+        setDeleteError('');
+        setPendingDelete({ id: sessionId, title });
+    }, []);
+
+    const handleCloseDeleteModal = useCallback(() => {
+        if (isDeleting) return;
+        setPendingDelete(null);
+        setDeleteError('');
+    }, [isDeleting]);
+
+    const handleConfirmDelete = useCallback(async () => {
+        if (!pendingDelete?.id || isDeleting) return;
+        setIsDeleting(true);
+        setDeleteError('');
+
+        const targetId = pendingDelete.id;
+        const res = await interactiveCopilotApi.deleteSession(targetId);
+        setIsDeleting(false);
+
+        if (res?.ok) {
+            removeStudioHistoryEntry(targetId);
+            onDeleteSession?.(targetId);
+            setPendingDelete(null);
+            toast.success(
+                res.body?.message ||
+                    t('strategyStudio.deleteSuccess', 'Chat session deleted successfully')
+            );
+            return;
+        }
+
+        const errMsg =
+            res?.body?.error ||
+            res?.body?.detail ||
+            res?.body?.message ||
+            t('strategyStudio.deleteError', 'Failed to delete chat session');
+        setDeleteError(errMsg);
+        toast.error(errMsg);
+    }, [pendingDelete, isDeleting, onDeleteSession, t]);
 
     const filteredList = useMemo(() => {
         if (!searchQuery.trim()) return historyList;
@@ -83,12 +140,13 @@ export default function ChatHistoryDrawer({
     if (!isOpen) return null;
 
     return (
-        <div
-            className={styles.historyDrawerOverlay}
-            onClick={onClose}
-            data-lenis-prevent="true"
-            onWheel={(e) => e.stopPropagation()}
-        >
+        <>
+            <div
+                className={styles.historyDrawerOverlay}
+                onClick={onClose}
+                data-lenis-prevent="true"
+                onWheel={(e) => e.stopPropagation()}
+            >
             <div
                 className={styles.historyDrawerContent}
                 onClick={(e) => e.stopPropagation()}
@@ -217,7 +275,7 @@ export default function ChatHistoryDrawer({
                                         <button
                                             type="button"
                                             className={styles.historyDeleteBtn}
-                                            onClick={(e) => onDeleteSession(sessionId, e)}
+                                            onClick={(e) => handleRequestDelete(e, sessionId, title)}
                                             title={t('strategyStudio.deleteChat', 'Delete chat')}
                                         >
                                             <TrashBinIcon size={14} />
@@ -230,5 +288,24 @@ export default function ChatHistoryDrawer({
                 </div>
             </div>
         </div>
+
+            <ConfirmModal
+                isOpen={Boolean(pendingDelete)}
+                onClose={handleCloseDeleteModal}
+                onConfirm={handleConfirmDelete}
+                title={t('strategyStudio.deleteChatConfirmTitle', 'Delete Chat Session')}
+                description={t(
+                    'strategyStudio.deleteChatConfirmDesc',
+                    'Are you sure you want to delete this chat session? This action cannot be undone.'
+                )}
+                itemLabel={pendingDelete?.title || pendingDelete?.id || ''}
+                confirmText={t('strategyStudio.deleteChatBtn', 'Delete')}
+                loadingText={t('strategyStudio.deletingChat', 'Deleting...')}
+                cancelText={t('common.cancel', 'Cancel')}
+                isLoading={isDeleting}
+                variant="danger"
+                errorMessage={deleteError}
+            />
+        </>
     );
 }
