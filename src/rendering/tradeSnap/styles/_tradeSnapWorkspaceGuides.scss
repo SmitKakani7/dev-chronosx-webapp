@@ -421,12 +421,12 @@ $success: var(--palette-emerald-500);
                 gap: 5px;
                 padding: 6px 14px;
                 border-radius: 9999px;
-                background: var(--brand-primary);
-                color: var(--button-primary-text);
+                background: var(--button-cta-bg);
+                color: var(--button-cta-text);
                 font-weight: 700;
                 font-size: 11px;
                 font-family: var(--font-roboto-sans);
-                border: none;
+                border: 1px solid rgba(255, 255, 255, 0.12);
                 cursor: pointer;
                 transition: all 0.2s ease;
                 white-space: nowrap;
@@ -437,9 +437,10 @@ $success: var(--palette-emerald-500);
                 }
 
                 &:hover {
-                    background: var(--button-primary-hover);
+                    background: var(--button-cta-hover-bg);
+                    border-color: rgba(255, 255, 255, 0.22);
                     transform: translateY(-1px);
-                    box-shadow: 0 4px 12px rgba(var(--palette-emerald-rgb), 0.4);
+                    box-shadow: 0 4px 14px rgba(61, 149, 192, 0.4);
                 }
 
                 svg {
@@ -719,11 +720,11 @@ $success: var(--palette-emerald-500);
             }
 
             .guideQuickStartBtn {
-                background: var(--palette-emerald-600);
-                color: var(--text-on-dark);
+                background: var(--button-cta-bg);
+                color: var(--button-cta-text);
 
                 &:hover {
-                    background: var(--palette-emerald-700);
+                    background: var(--button-cta-hover-bg);
                 }
             }
         }

@@ -45,7 +45,8 @@
 /* Full-screen panel (no 2-col grid — takes entire viewport) */
 .backtestPanel {
   position: relative;
-  background: rgba(10, 18, 14, 0.85);
+  background: rgba(10, 17, 26, 0.92);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
   backdrop-filter: blur(24px);
   border-radius: 14px;
   overflow: hidden;

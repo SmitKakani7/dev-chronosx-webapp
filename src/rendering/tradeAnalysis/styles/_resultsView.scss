@@ -443,8 +443,8 @@
     max-width: 100%;
     overflow: visible;
 
-    background: rgba(var(--palette-white-rgb), 0.03);
-    border: 1px solid rgba(var(--palette-white-rgb), 0.06);
+    background: #081016;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 12px;
 
     @include respond-to('sm') {
@@ -487,8 +487,9 @@
 
         &.active {
             font-weight: 700;
-            background: rgba(var(--palette-emerald-rgb), 0.2);
-            color: var(--text-on-dark);
+            background: var(--button-cta-bg);
+            color: var(--button-cta-text);
+            box-shadow: 0 4px 14px rgba(53, 94, 177, 0.3);
         }
     }
 }

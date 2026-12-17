@@ -60,13 +60,13 @@
     gap: 8px;
     padding: 11px 26px;
     border-radius: 12px;
-    background: var(--brand-primary);
-    color: var(--button-primary-text);
+    background: var(--button-cta-bg);
+    color: var(--button-cta-text);
     font-size: 14px;
     font-weight: 700;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     cursor: pointer;
-    box-shadow: 0 2px 14px rgba(var(--palette-emerald-rgb), 0.35);
+    box-shadow: 0 4px 14px rgba(53, 94, 177, 0.32);
     transition: all 0.2s ease;
 
     &:disabled {
@@ -84,8 +84,9 @@
     }
 
     &:not(:disabled):hover {
-        background: #00D3F2;
+        background: var(--button-cta-hover-bg);
+        border-color: rgba(255, 255, 255, 0.22);
         transform: translateY(-1px);
-        box-shadow: 0 4px 20px rgba(var(--palette-emerald-rgb), 0.5);
+        box-shadow: 0 6px 20px rgba(61, 149, 192, 0.44);
     }
 }

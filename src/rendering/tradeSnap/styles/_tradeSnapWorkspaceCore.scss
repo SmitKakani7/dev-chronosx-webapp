@@ -343,19 +343,19 @@ $success: var(--palette-emerald-500);
     .btnPrimary,
     .btnAnalyze {
         padding: 10px 24px;
-        background: var(--brand-primary);
-        color: var(--button-primary-text);
+        background: var(--button-cta-bg);
+        color: var(--button-cta-text);
         font-weight: 700;
         font-family: var(--font-roboto-sans);
         border-radius: 9999px;
-        border: 1px solid var(--brand-primary);
-        box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 4px 16px rgba(53, 94, 177, 0.35);
 
         &:hover:not(:disabled) {
             transform: translateY(-1px);
-            background: var(--button-primary-hover);
-            border-color: var(--button-primary-hover);
-            box-shadow: 0 6px 22px rgba(var(--palette-emerald-rgb), 0.45);
+            background: var(--button-cta-hover-bg);
+            border-color: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 6px 22px rgba(61, 149, 192, 0.45);
         }
 
         &:active:not(:disabled) {
@@ -388,7 +388,7 @@ $success: var(--palette-emerald-500);
         }
 
         svg {
-            color: var(--button-primary-text);
+            color: var(--button-cta-text);
         }
     }
 

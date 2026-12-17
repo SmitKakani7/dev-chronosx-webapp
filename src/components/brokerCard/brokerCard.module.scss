@@ -186,11 +186,11 @@ $success: var(--palette-emerald-300);
             align-items: center;
             justify-content: center;
             gap: 4px;
-            background: linear-gradient(255deg, #3d95c0 0%, #355eb1 100%);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            background: var(--button-cta-bg);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 40px;
             padding: 8px 10px;
-            color: #ffffff;
+            color: var(--button-cta-text);
             font-size: 11.5px;
             font-weight: 700;
             font-family: var(--font-roboto-sans);
@@ -206,8 +206,9 @@ $success: var(--palette-emerald-300);
             }
 
             &:hover {
-                background: linear-gradient(255deg, #48a4d1 0%, #3f6bc4 100%);
-                border-color: rgba(255, 255, 255, 0.2);
+                background: var(--button-cta-hover-bg);
+                border-color: rgba(255, 255, 255, 0.22);
+                color: var(--button-cta-text);
                 transform: translateY(-1px);
                 box-shadow: 0 6px 22px rgba(61, 149, 192, 0.42);
             }

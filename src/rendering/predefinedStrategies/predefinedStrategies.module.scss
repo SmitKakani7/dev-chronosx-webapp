@@ -85,10 +85,16 @@
                 }
 
                 &.filterBtnActive {
-                    background: rgba(var(--palette-emerald-rgb), 0.15);
-                    border-color: rgba(var(--palette-emerald-rgb), 0.45);
-                    color: var(--brand-primary);
-                    font-weight: 600;
+                    background: var(--button-cta-bg);
+                    border-color: rgba(255, 255, 255, 0.16);
+                    color: var(--button-cta-text);
+                    font-weight: 700;
+                    box-shadow: 0 4px 14px rgba(53, 94, 177, 0.32);
+
+                    &:hover {
+                        background: var(--button-cta-hover-bg);
+                        color: var(--button-cta-text);
+                    }
                 }
             }
         }

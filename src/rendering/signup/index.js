@@ -273,33 +273,13 @@ const Signup = () => {
     };
 
     const handleEmailOtpSuccess = async () => {
-        let uid = '';
-        const cleanEmail = (form.email || '').trim().toLowerCase();
-        const cleanPassword = form.password || '';
-
-        if (cleanEmail && cleanPassword) {
-            try {
-                const loginRes = await authApi.login(cleanEmail, cleanPassword);
-                const sessionUser = persistAuthSession(loginRes);
-                uid = sessionUser?.id || getStoredUserId();
-            } catch (loginErr) {
-                console.warn('Auto-login after email OTP verification:', loginErr);
-            }
-        }
-
-        const currentUid = uid || getStoredUserId();
-        const targetPhone = form.phone_number || phoneNumber;
-
-        // Exit email OTP screen
-        setSuccess(false);
-
-        // TEMPORARILY COMMENTED: Phone verification on auth screen — redirect to onboarding/dashboard directly
-        // setPendingPhoneUserId(currentUid || 'pending_user');
-        // setPhoneNumber(targetPhone || '');
         if (typeof window !== 'undefined') {
             sessionStorage.removeItem('skipPhoneVerification');
             localStorage.removeItem('skipPhoneVerification');
-            window.location.assign(resolvePostAuthTarget(redirectTo));
+            const loginTarget = redirectTo ? `/login?redirect=${encodeURIComponent(redirectTo)}` : '/login';
+            window.location.assign(loginTarget);
+        } else {
+            router.push('/login');
         }
     };
 

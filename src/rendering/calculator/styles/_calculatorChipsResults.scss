@@ -113,10 +113,10 @@
     .calculateBtn {
         width: 100%;
         height: 48px;
-        background: var(--brand-primary);
-        border: 1px solid var(--brand-primary);
+        background: var(--button-cta-bg);
+        border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 9999px;
-        color: var(--button-primary-text);
+        color: var(--button-cta-text);
         font-size: 15px;
         font-weight: 700;
         cursor: pointer;
@@ -124,7 +124,7 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 4px 18px rgba(53, 94, 177, 0.32);
         transition: all 0.22s ease;
 
         @include respond-to('sm') {
@@ -134,10 +134,10 @@
         }
 
         &:hover {
-            background: var(--button-primary-hover);
-            border-color: var(--button-primary-hover);
+            background: var(--button-cta-hover-bg);
+            border-color: rgba(255, 255, 255, 0.22);
             transform: translateY(-1px);
-            box-shadow: 0 8px 24px rgba(var(--palette-emerald-rgb), 0.4);
+            box-shadow: 0 8px 24px rgba(61, 149, 192, 0.42);
         }
 
         &:active {

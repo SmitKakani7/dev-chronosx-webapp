@@ -80,14 +80,15 @@ $danger: var(--palette-red-400);
                 }
 
                 &.active {
-                    background: rgba(var(--palette-emerald-rgb), 0.16);
-                    border-color: rgba(var(--palette-emerald-rgb), 0.5);
-                    color: var(--brand-primary);
+                    background: var(--button-cta-bg);
+                    border-color: rgba(255, 255, 255, 0.16);
+                    color: var(--button-cta-text);
                     font-weight: 700;
+                    box-shadow: 0 4px 14px rgba(53, 94, 177, 0.3);
 
                     .tabBadge {
-                        background: rgba(var(--palette-emerald-rgb), 0.25);
-                        color: var(--text-on-dark);
+                        background: rgba(var(--palette-black-rgb), 0.22);
+                        color: var(--button-cta-text);
                     }
                 }
             }

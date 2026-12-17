@@ -232,11 +232,11 @@
         }
 
         &.activeTab {
-            background: var(--brand-primary);
-            border-color: var(--brand-primary);
-            color: var(--button-primary-text);
+            background: var(--button-cta-bg);
+            border-color: rgba(255, 255, 255, 0.16);
+            color: var(--button-cta-text);
             font-weight: 700;
-            box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.3);
+            box-shadow: 0 4px 16px rgba(53, 94, 177, 0.32);
         }
     }
 }

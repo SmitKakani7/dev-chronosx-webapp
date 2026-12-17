@@ -166,13 +166,13 @@
             width: 100%;
 
             .viewTradesBtn {
-                background: var(--brand-primary);
-                border: 1px solid var(--brand-primary);
-                color: var(--button-primary-text);
+                background: var(--button-cta-bg);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                color: var(--button-cta-text);
                 padding: 9px 20px;
                 border-radius: 9999px;
                 font-size: 12.5px;
-                font-weight: 800;
+                font-weight: 700;
                 letter-spacing: 0.5px;
                 text-transform: uppercase;
                 cursor: pointer;
@@ -182,13 +182,13 @@
                 gap: 7px;
                 white-space: nowrap;
                 flex-shrink: 0;
-                box-shadow: 0 4px 14px rgba(var(--palette-emerald-rgb), 0.3);
+                box-shadow: 0 4px 16px rgba(53, 94, 177, 0.3);
                 transition: all 0.2s ease;
 
                 &:hover {
-                    background: var(--button-primary-hover);
-                    border-color: var(--button-primary-hover);
-                    box-shadow: 0 6px 18px rgba(var(--palette-emerald-rgb), 0.4);
+                    background: var(--button-cta-hover-bg);
+                    border-color: rgba(255, 255, 255, 0.22);
+                    box-shadow: 0 6px 20px rgba(61, 149, 192, 0.42);
                     transform: translateY(-1px);
                 }
             }
