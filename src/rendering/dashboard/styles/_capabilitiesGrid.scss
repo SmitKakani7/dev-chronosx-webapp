@@ -601,7 +601,7 @@
         }
 
         &:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px);
             background:
                 radial-gradient(ellipse 80% 90% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.22) 0%, rgba(var(--palette-emerald-500-rgb), 0.08) 55%, transparent 80%),
                 radial-gradient(ellipse 70% 70% at 0% 100%, rgba(0, 211, 242, 0.14) 0%, transparent 70%),
@@ -610,11 +610,10 @@
             box-shadow: 0 12px 28px rgba(var(--palette-black-rgb), 0.6), 0 0 20px rgba(var(--palette-emerald-rgb), 0.2);
 
             .toolCardTop .toolIconBadge {
-                background: rgba(var(--palette-emerald-rgb), 0.2);
-                border-color: var(--brand-primary);
-                color: var(--text-on-dark);
-                box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.35);
-                transform: scale(1.04);
+                background: rgba(var(--palette-emerald-rgb), 0.16);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                color: var(--brand-primary);
+                box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.25);
             }
 
             .toolCardFooter {
