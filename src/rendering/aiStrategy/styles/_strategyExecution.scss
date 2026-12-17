@@ -124,22 +124,28 @@
         transform: translateY(-2px);
     }
 
-    /* Buy Card: Directional Green Accent Border on Left Edge */
+    /* Buy Card: Directional Green Accent Border & Subtle Green Shading */
     &.activeBuy {
-        border-color: rgba(var(--palette-emerald-rgb), 0.25);
-        border-left: 4px solid var(--palette-emerald-500);
-        box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.6), -3px 0 16px rgba(var(--palette-emerald-500-rgb), 0.2), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
+        background:
+            radial-gradient(ellipse 25% 85% at 0% 50%, rgba(var(--color-bullish-rgb), 0.16) 0%, rgba(var(--color-bullish-rgb), 0.05) 50%, transparent 75%),
+            #0a111a;
+        border-color: rgba(var(--color-bullish-rgb), 0.28);
+        border-left: 4px solid var(--color-bullish);
+        box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.6), -3px 0 16px rgba(var(--color-bullish-rgb), 0.22), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
 
         &:hover {
-            border-color: rgba(var(--palette-emerald-rgb), 0.45);
-            border-left: 4px solid var(--palette-emerald-300);
-            box-shadow: 0 14px 40px rgba(var(--palette-black-rgb), 0.8), -5px 0 22px rgba(var(--palette-emerald-500-rgb), 0.3), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.08);
+            border-color: rgba(var(--color-bullish-rgb), 0.45);
+            border-left: 4px solid var(--palette-semantic-green-bright);
+            box-shadow: 0 14px 40px rgba(var(--palette-black-rgb), 0.8), -5px 0 22px rgba(var(--color-bullish-rgb), 0.32), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.08);
             transform: translateY(-2px);
         }
     }
 
     /* Sell Card: Directional Red Accent Border on Left Edge */
     &.activeSell {
+        background:
+            radial-gradient(ellipse 25% 85% at 0% 50%, rgba(239, 68, 68, 0.14) 0%, rgba(239, 68, 68, 0.04) 50%, transparent 75%),
+            #0a111a;
         border-color: rgba(239, 68, 68, 0.25);
         border-left: 4px solid var(--palette-red-500);
         box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.6), -3px 0 16px rgba(239, 68, 68, 0.2), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
@@ -319,9 +325,9 @@
                     flex-shrink: 0;
 
                     &.buyPill {
-                        background: rgba(var(--palette-emerald-500-rgb), 0.16);
-                        color: var(--palette-emerald-300);
-                        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
+                        background: rgba(var(--color-bullish-rgb), 0.16);
+                        color: var(--color-bullish);
+                        border: 1px solid rgba(var(--color-bullish-rgb), 0.35);
                     }
 
                     &.sellPill {
@@ -392,7 +398,7 @@
                         gap: 7px;
 
                         .rrShieldIcon {
-                            color: var(--palette-emerald-500);
+                            color: var(--color-bullish);
                             flex-shrink: 0;
                         }
 
@@ -407,7 +413,7 @@
                     .rrRatioValue {
                         font-size: 15px;
                         font-weight: 800;
-                        color: var(--palette-emerald-500);
+                        color: var(--color-bullish);
                         font-family: var(--font-roboto-sans);
                         font-variant-numeric: tabular-nums;
                     }
@@ -427,7 +433,7 @@
                     }
 
                     .rrRewardBar {
-                        background: var(--palette-emerald-500);
+                        background: var(--color-bullish);
                         border-radius: 4px;
                         height: 100%;
                     }
@@ -446,7 +452,7 @@
                     }
 
                     .rrRewardLabel {
-                        color: var(--palette-emerald-300);
+                        color: var(--color-bullish);
                     }
                 }
             }

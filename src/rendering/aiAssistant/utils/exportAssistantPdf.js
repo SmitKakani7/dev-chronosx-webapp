@@ -1,5 +1,6 @@
 import { toast } from '@/components/toast';
 import { tr, formatTime } from '@/lib/i18n';
+import { cleanUserPromptText, formatHistoryTimestamp } from '@/utils/chatParser';
 import { renderRadarSvgHtml, renderCandlestickSvgHtml } from './pdfChartGenerators';
 import {
     renderRiskNoticePdf,
@@ -31,8 +32,10 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
         const { getPdfLogoDataUrl } = await import('@/lib/pdfLogoHelper');
         const logoDataUrl = getPdfLogoDataUrl(false);
 
-        // Resolve authentic instrument symbol
-        const promptText = String(msg.user_prompt || msg.prompt || msg.question || msg.userMsgText || '').toUpperCase();
+        // Resolve clean question text for instrument lookup & PDF Question section
+        const rawQuestion = msg.user_prompt || msg.prompt || msg.question || msg.userMsgText || '';
+        const cleanQuestion = cleanUserPromptText(rawQuestion);
+        const promptText = String(cleanQuestion).toUpperCase();
         const promptMatch = promptText.match(/\b(XAUUSD|XAU\/USD|GOLD|EURUSD|EUR\/USD|GBPUSD|GBP\/USD|USDJPY|USD\/JPY|AUDUSD|AUD\/USD|USDCAD|USD\/CAD|USDCHF|USD\/CHF|NZDUSD|NZD\/USD|GBPJPY|GBP\/JPY|EURJPY|EUR\/JPY|EURGBP|EUR\/GBP|BTCUSD|BTC\/USD|ETHUSD|ETH\/USD|US30|NAS100)\b/i);
 
         let pair = 'XAU/USD';
@@ -237,9 +240,43 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
         const newsHtml = renderMacroNewsPdf(msg.news, parseInline);
         const calendarHtml = renderCalendarPdf(msg.economic_calendar, parseInline);
 
+        const escapePdfHtml = (text) => String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
+        const questionTimeStr = formatHistoryTimestamp(msg.user_time, { timeOnly: true });
+        const answerTimeStr = formatHistoryTimestamp(msg.time || msg.created_at, { timeOnly: true });
+        const questionHtml = cleanQuestion ? `
+            <div class="pdfBlock pdfQuestionCard" style="background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 3.5px solid #0284C7; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid; width: 100%; box-sizing: border-box;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px;">
+                    <span style="display: inline-block; background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; font-size: 8.5px; font-weight: 800; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">
+                        ${tr('aiAssistant.exportAssistantPdf.questionLabel', 'Question')}
+                    </span>
+                    ${questionTimeStr ? `<span style="font-size: 8.5px; color: #64748B; font-weight: 500;">${escapePdfHtml(questionTimeStr)}</span>` : ''}
+                </div>
+                <div style="font-size: 10.5px; line-height: 1.55; color: #0F172A; font-weight: 600;">
+                    ${escapePdfHtml(cleanQuestion).replace(/\r?\n/g, '<br />')}
+                </div>
+            </div>
+        ` : '';
+
+        const answerHeaderHtml = `
+            <div class="pdfBlock" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 8px 0; page-break-inside: avoid; break-inside: avoid; width: 100%;">
+                <span style="display: inline-block; background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; font-size: 8.5px; font-weight: 800; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">
+                    ${tr('aiAssistant.exportAssistantPdf.answerLabel', 'Answer')}
+                </span>
+                ${answerTimeStr ? `<span style="font-size: 8.5px; color: #64748B; font-weight: 500;">${escapePdfHtml(answerTimeStr)}</span>` : ''}
+            </div>
+        `;
+
         let mainBodyContent = '';
         if (isVisionAnalysis && sections) {
             mainBodyContent = `
+                ${questionHtml}
+                ${questionHtml ? answerHeaderHtml : ''}
                 ${riskNoticeHtml}
                 ${overviewStripHtml}
                 ${executiveSummaryHtml || ((sections.overall_summary || msg.textSummary) ? `
@@ -284,7 +321,10 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
                 ${calendarHtml}
             `;
         } else {
+            const hasStructuredBlocks = Boolean(riskNoticeHtml || overviewStripHtml || executiveSummaryHtml || tradeDecisionHtml || liveIndicatorsHtml || patternsAndLevelsHtml);
             mainBodyContent = `
+                ${questionHtml}
+                ${(questionHtml && (!contentText || hasStructuredBlocks)) ? answerHeaderHtml : ''}
                 ${riskNoticeHtml}
                 ${overviewStripHtml}
                 ${executiveSummaryHtml}
@@ -292,7 +332,15 @@ export async function exportAssistantMessageToPdf(msg, defaultPair = 'XAU/USD', 
                 ${liveIndicatorsHtml}
                 ${patternsAndLevelsHtml}
                 ${contentText ? `
-                <div class="pdfSectionCard" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; width: 100%; box-sizing: border-box;">
+                <div class="pdfSectionCard" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3.5px solid #10B981; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; width: 100%; box-sizing: border-box;">
+                    ${!hasStructuredBlocks ? `
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px;">
+                        <span style="display: inline-block; background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; font-size: 8.5px; font-weight: 800; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            ${tr('aiAssistant.exportAssistantPdf.answerLabel', 'Answer')}
+                        </span>
+                        ${answerTimeStr ? `<span style="font-size: 8.5px; color: #64748B; font-weight: 500;">${escapePdfHtml(answerTimeStr)}</span>` : ''}
+                    </div>
+                    ` : ''}
                     <div class="pdfNarrativeText">${formatMarkdownToHtml(contentText)}</div>
                 </div>
                 ` : ''}

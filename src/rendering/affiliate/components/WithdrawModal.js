@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeContext';
-import { WalletCryptoIcon, CloseIcon } from './AffiliateIcons';
+import { WalletCryptoIcon, CloseIcon, QrCodeIcon, CopyIcon } from './AffiliateIcons';
 import { validateWalletAddress } from '@/services/affiliateService';
 import { useServerText } from '@/lib/i18n';
 
@@ -230,8 +230,8 @@ export function QrModal({
 }) {
     const { theme } = useTheme();
     const isLight = theme === 'light';
-    const qrBgColor = isLight ? 'FFFFFF' : '040D09';
-    const qrColor = isLight ? '0F172A' : '18C98B';
+    const qrBgColor = isLight ? 'FFFFFF' : '040709';
+    const qrColor = isLight ? '0F172A' : 'FFFFFF';
 
     return (
         <AnimatePresence>
@@ -240,24 +240,40 @@ export function QrModal({
                     <motion.div
                         className={styles.qrModalCard}
                         onClick={(e) => e.stopPropagation()}
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.9 }}
+                        initial={{ opacity: 0, scale: 0.94, y: 8 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.94, y: 8 }}
+                        transition={{ duration: 0.18 }}
                     >
                         <div className={styles.modalHeader}>
-                            <h3>{t('affiliate.scanQrTitle', 'Scan to Join via Referral')}</h3>
-                            <button type="button" className={styles.modalCloseBtn} onClick={() => setShowQrModal(false)}>
+                            <div className={styles.qrHeaderTitle}>
+                                <span className={styles.qrModalIcon}>
+                                    <QrCodeIcon />
+                                </span>
+                                <h3>{t('affiliate.scanQrTitle', 'Scan to Join via Referral')}</h3>
+                            </div>
+                            <button
+                                type="button"
+                                className={styles.modalCloseBtn}
+                                onClick={() => setShowQrModal(false)}
+                                aria-label={t('common.close', 'Close')}
+                            >
                                 <CloseIcon />
                             </button>
                         </div>
 
                         <div className={styles.qrBox}>
-                            <img
-                                src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(referralUrl)}&color=${qrColor}&bgcolor=${qrBgColor}&margin=10`}
-                                alt={t('affiliate.withdrawModal.qrAlt', 'Referral QR Code')}
-                                className={styles.qrImage}
-                            />
-                            <span className={styles.qrCodeText}>{t('affiliate.codePrefix', 'Code:')} <span className={styles.qrCodeValue}>{referralCode}</span></span>
+                            <div className={styles.qrFrame}>
+                                <img
+                                    src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(referralUrl)}&color=${qrColor}&bgcolor=${qrBgColor}&margin=10`}
+                                    alt={t('affiliate.withdrawModal.qrAlt', 'Referral QR Code')}
+                                    className={styles.qrImage}
+                                />
+                            </div>
+                            <span className={styles.qrCodeText}>
+                                {t('affiliate.codePrefix', 'Code:')}{' '}
+                                <span className={styles.qrCodeValue}>{referralCode}</span>
+                            </span>
                         </div>
 
                         <button
@@ -265,7 +281,10 @@ export function QrModal({
                             className={styles.modalSubmitBtn}
                             onClick={handleCopyLink}
                         >
-                            {t('affiliate.copyLink', 'Copy Link')} (<span className={styles.btnCodeValue}>{referralCode}</span>)
+                            <CopyIcon />
+                            <span>
+                                {t('affiliate.copyLink', 'Copy Link')} (<span className={styles.btnCodeValue}>{referralCode}</span>)
+                            </span>
                         </button>
                     </motion.div>
                 </div>

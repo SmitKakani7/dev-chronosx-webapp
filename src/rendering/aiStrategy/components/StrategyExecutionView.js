@@ -321,6 +321,7 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
                                         </div>
                                     </div>
                                     <div className={styles.cardFooterActions}>
+                                        {/*
                                         {isNotifyMeVisible && (
                                             <NotifyMeButton
                                                 symbol={(item.symbol || meta.short || '').replace('/', '').toUpperCase()}
@@ -343,6 +344,7 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
                                                 )}
                                             />
                                         )}
+                                        */}
                                         <button
                                             type="button"
                                             className={styles.viewTradeDetailBtn}

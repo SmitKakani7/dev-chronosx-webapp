@@ -5,7 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { getBidiProps, bidiMarkdownComponents } from '@/lib/bidi';
-import { parseChatMessage, stripEmojis, formatHistoryTimestamp } from '@/utils/chatParser';
+import { parseChatMessage, stripEmojis, formatHistoryTimestamp, cleanUserPromptText, resolvePrecedingUserQuestion } from '@/utils/chatParser';
 import WelcomeActionView from './WelcomeActionView';
 import ClarificationOptionButtons from './ClarificationOptionButtons';
 import ClarificationChipsView, { resolveCtaButtons } from './ClarificationChipsView';
@@ -209,20 +209,15 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 <img src={msg.attachment?.url || msg.image_url} alt={t('aiAssistant.chatMessageList.attachedChart', 'Attached Chart')} />
                                             </div>
                                         )}
-                                        {(() => {
-                                            const raw = msg.content || '';
-                                            if (typeof raw !== 'string') return raw;
-                                            const tagMatch = raw.match(/^\[(?:Deep Market Analysis|Macro News & Events)[^\]]*\]\s*(.+)$/i);
-                                            if (tagMatch) {
-                                                return tagMatch[1].trim();
-                                            }
-                                            return raw.replace(/^\[((?:Deep Market Analysis|Macro News & Events)[^\]]*)\]$/i, '$1');
-                                        })()}
+                                        {cleanUserPromptText(msg.content || '')}
                                     </>
                                 ) : (() => {
-                                    const userMsg = index > 0 ? chatMessages[index - 1] : null;
-                                    const userPrompt = userMsg?.role === 'user' ? (userMsg.content || userMsg.text) : '';
-                                    const enrichedMsg = { ...msg, user_prompt: msg.user_prompt || userPrompt };
+                                    const { userMsg, userPrompt } = resolvePrecedingUserQuestion(all, index, msg, isChatErrorMessage);
+                                    const enrichedMsg = {
+                                        ...msg,
+                                        user_prompt: userPrompt,
+                                        user_time: msg.user_time || userMsg?.time || userMsg?.created_at || null,
+                                    };
 
                                     const isError =
                                         (msg.role === 'error' || msg.isError === true) ||
@@ -682,7 +677,11 @@ const ChatMessageList = React.memo(function ChatMessageList({
                                                 <div className={styles.downloadReportRow} style={{ marginTop: 12 }}>
                                                     <button
                                                         type="button"
-                                                        onClick={() => exportAssistantMessageToPdf(msg, selectedPair)}
+                                                        onClick={() => exportAssistantMessageToPdf({
+                                                            ...enrichedMsg,
+                                                            content: isContentDuplicateOfShort ? '' : (finalRenderableContent || displayContent || enrichedMsg.content),
+                                                            fullReport: deepAnalysisReport || enrichedMsg.fullReport,
+                                                        }, selectedPair)}
                                                         className={styles.downloadFullReportBtn}
                                                     >
                                                         <DownloadIcon size={14} />

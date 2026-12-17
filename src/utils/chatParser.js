@@ -214,4 +214,52 @@ export function formatHistoryTimestamp(dateStr, options = {}) {
   }
 }
 
+/**
+ * Strips internal UI mode bracket prefixes from a user prompt while keeping plain labels intact.
+ *
+ * @param {string} raw
+ * @returns {string}
+ */
+export function cleanUserPromptText(raw) {
+  if (typeof raw !== 'string') return raw ? String(raw) : '';
+  const tagMatch = raw.match(/^\[(?:Deep Market Analysis|Macro News & Events)[^\]]*\]\s*(.+)$/i);
+  if (tagMatch) {
+    return tagMatch[1].trim();
+  }
+  return raw.replace(/^\[((?:Deep Market Analysis|Macro News & Events)[^\]]*)\]$/i, '$1').trim();
+}
+
+/**
+ * Resolves the nearest preceding user question message and cleaned prompt text for an assistant reply.
+ *
+ * @param {Array} messages
+ * @param {number} index
+ * @param {object} assistantMsg
+ * @param {Function} [isErrorFn]
+ * @returns {{ userMsg: object|null, userPrompt: string }}
+ */
+export function resolvePrecedingUserQuestion(messages = [], index = -1, assistantMsg = null, isErrorFn = null) {
+  let userMsg = null;
+  if (Array.isArray(messages) && index > 0) {
+    for (let i = index - 1; i >= 0; i--) {
+      const candidate = messages[i];
+      if (!candidate) continue;
+      if (candidate.role === 'user') {
+        userMsg = candidate;
+        break;
+      }
+      const isErr = typeof isErrorFn === 'function' ? isErrorFn(candidate) : Boolean(candidate.isError);
+      if (candidate.role === 'assistant' && !isErr) {
+        break;
+      }
+    }
+  }
+  const fallbackText = userMsg ? (userMsg.content || userMsg.text || '') : '';
+  const rawPrompt = assistantMsg?.user_prompt || assistantMsg?.prompt || assistantMsg?.question || assistantMsg?.userMsgText || fallbackText;
+  return {
+    userMsg,
+    userPrompt: cleanUserPromptText(rawPrompt),
+  };
+}
+
 export default parseChatMessage;

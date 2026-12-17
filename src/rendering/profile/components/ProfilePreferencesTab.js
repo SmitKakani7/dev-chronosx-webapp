@@ -212,7 +212,7 @@ export default function ProfilePreferencesTab({ t: tProp }) {
                 </p>
             </div>
 
-            {/* 1. Appearance / Theme */}
+            {/* 1. Appearance / Theme (commented out)
             <div className={styles.prefSection}>
                 <div className={styles.sectionHeader}>
                     <div className={styles.sectionIconWrap}>
@@ -228,7 +228,7 @@ export default function ProfilePreferencesTab({ t: tProp }) {
                 </div>
 
                 <div className={styles.themeGrid}>
-                    {/* Dark Theme Card */}
+                    // Dark Theme Card
                     <div
                         className={`${styles.themeCard} ${theme === 'dark' ? styles.themeActive : ''}`}
                         onClick={(e) => handleThemeSelect('dark', e)}
@@ -254,7 +254,7 @@ export default function ProfilePreferencesTab({ t: tProp }) {
                         </div>
                     </div>
 
-                    {/* Light Theme Card */}
+                    // Light Theme Card
                     <div
                         className={`${styles.themeCard} ${theme === 'light' ? styles.themeActive : ''}`}
                         onClick={(e) => handleThemeSelect('light', e)}
@@ -281,6 +281,7 @@ export default function ProfilePreferencesTab({ t: tProp }) {
                     </div>
                 </div>
             </div>
+            */}
 
             {/* 2. Platform Language */}
             <div className={styles.prefSection}>
@@ -324,7 +325,7 @@ export default function ProfilePreferencesTab({ t: tProp }) {
                 </div>
             </div>
 
-            {/* 3. Trading & Regional Parameters */}
+            {/* 3. Trading & Regional Parameters (commented out)
             <div className={styles.prefSection}>
                 <div className={styles.sectionHeader}>
                     <div className={styles.sectionIconWrap}>
@@ -340,7 +341,7 @@ export default function ProfilePreferencesTab({ t: tProp }) {
                 </div>
 
                 <div className={styles.prefList}>
-                    {/* Timezone Selection */}
+                    // Timezone Selection
                     <div className={`${styles.prefRow} ${styles.prefRowSelect}`}>
                         <div className={styles.prefRowLeft}>
                             <div className={styles.rowIcon}>
@@ -363,7 +364,7 @@ export default function ProfilePreferencesTab({ t: tProp }) {
                         </div>
                     </div>
 
-                    {/* Currency Display Preference */}
+                    // Currency Display Preference
                     <div className={`${styles.prefRow} ${styles.prefRowSelect}`}>
                         <div className={styles.prefRowLeft}>
                             <div className={styles.rowIcon}>
@@ -386,7 +387,7 @@ export default function ProfilePreferencesTab({ t: tProp }) {
                         </div>
                     </div>
 
-                    {/* Sound Effects Toggle */}
+                    // Sound Effects Toggle
                     <div className={styles.prefRow}>
                         <div className={styles.prefRowLeft}>
                             <div className={styles.rowIcon}>
@@ -408,7 +409,7 @@ export default function ProfilePreferencesTab({ t: tProp }) {
                         </div>
                     </div>
 
-                    {/* AI Email Alerts */}
+                    // AI Email Alerts
                     <div className={styles.prefRow}>
                         <div className={styles.prefRowLeft}>
                             <div className={styles.rowIcon}>
@@ -431,6 +432,7 @@ export default function ProfilePreferencesTab({ t: tProp }) {
                     </div>
                 </div>
             </div>
+            */}
         </div>
     );
 }

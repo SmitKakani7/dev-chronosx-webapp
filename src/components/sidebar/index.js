@@ -276,7 +276,7 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
         </div>
 
         {/* Install App Button */}
-        <SidebarInstallButton isCollapsed={isCollapsed} />
+        {/* <SidebarInstallButton isCollapsed={isCollapsed} /> */}
 
         {/* Navigation Menu List */}
         <div 

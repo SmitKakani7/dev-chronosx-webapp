@@ -481,7 +481,7 @@ const Topbar = ({ onMenuClick }) => {
           <LanguageToggle />
 
           {/* Light / Dark Theme Toggle */}
-          <ThemeToggle />
+          {/* <ThemeToggle /> */}
 
           {/* Credits Badge with 2-Option Dropdown */}
           <div className={styles.creditsWrapper} ref={creditsMenuRef}>
