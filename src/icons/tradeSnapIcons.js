@@ -9,10 +9,12 @@ export function MonitorIcon({ className }) {
 
 export function MonitorOffIcon({ className }) {
     return (
-        <svg className={className} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M8 21h8M12 17v4M2 2l20 20" strokeLinecap="round" />
-            <path d="M9.88 9.88A3 3 0 0112 8h8a2 2 0 012 2v6" />
-            <path d="M5 7h.01M2 2l20 20" />
+        <svg className={className} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 17v4" />
+            <path d="M8 21h8" />
+            <path d="M17 17H4a2 2 0 0 1-2-2V5c0-.55.22-1.05.59-1.41" />
+            <path d="M8.6 3H20a2 2 0 0 1 2 2v10a2 2 0 0 1-.59 1.41" />
+            <path d="m2 2 20 20" />
         </svg>
     );
 }

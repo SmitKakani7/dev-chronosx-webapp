@@ -33,7 +33,7 @@ const FAQS = [
     },
     {
         qKey: 'whiteLabel.faq.q7', q: 'Can I integrate it with my existing broker or trading infrastructure?',
-        aKey: 'whiteLabel.faq.a7', a: 'Yes. We support custom API endpoints, Webhook signals to MetaTrader 4/5 or cTrader, and authentication bridging to connect seamlessly with your existing infrastructure.'
+        aKey: 'whiteLabel.faq.a7', a: 'Yes. We support custom API endpoints, Webhook signals to MetaTrader 4/5, and authentication bridging to connect seamlessly with your existing infrastructure.'
     },
     {
         qKey: 'whiteLabel.faq.q8', q: 'How do I get started?',

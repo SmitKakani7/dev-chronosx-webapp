@@ -13,7 +13,7 @@ export default function TradeSnapGuidePanel({ onStartSharing, t: parentT }) {
             num: '01',
             title: t('tradeSnap.guideStep1Title', 'Open Your Chart'),
             desc: t('tradeSnap.guideStep1Desc', 'Launch TradingView, Broker, Binance, or any brokerage chart on your screen.'),
-            tags: ['TradingView', 'MT5', 'Binance', 'cTrader'],
+            tags: ['TradingView', 'MT5', 'Binance'],
             icon: (
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
