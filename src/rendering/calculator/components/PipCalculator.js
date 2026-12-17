@@ -14,14 +14,31 @@ export default function PipCalculator({ onCopy, copied }) {
     const [pipLots, setPipLots] = useState('1.0');
     const [pipCurrency, setPipCurrency] = useState('USD');
     const [customPipSize, setCustomPipSize] = useState('');
+    const [appliedPip, setAppliedPip] = useState({
+        pair: 'XAU/USD',
+        amount: '10',
+        lots: '1.0',
+        currency: 'USD',
+        customPipSize: '',
+    });
 
     const pairOptions = Object.keys(PAIRS_CONFIG);
 
+    const handleCalculate = () => {
+        setAppliedPip({
+            pair: pipPair,
+            amount: pipAmount,
+            lots: pipLots,
+            currency: pipCurrency,
+            customPipSize,
+        });
+    };
+
     const pipResult = useMemo(() => {
-        const pairData = PAIRS_CONFIG[pipPair] || PAIRS_CONFIG['EUR/USD'];
-        const lots = parseFloat(pipLots) || 0;
-        const pips = parseFloat(pipAmount) || 0;
-        const pipSize = customPipSize ? parseFloat(customPipSize) : pairData.pipSize;
+        const pairData = PAIRS_CONFIG[appliedPip.pair] || PAIRS_CONFIG['EUR/USD'];
+        const lots = parseFloat(appliedPip.lots) || 0;
+        const pips = parseFloat(appliedPip.amount) || 0;
+        const pipSize = appliedPip.customPipSize ? parseFloat(appliedPip.customPipSize) : pairData.pipSize;
         const contractSize = pairData.contractSize;
         const quoteCurrency = pairData.quote || 'USD';
 
@@ -30,7 +47,7 @@ export default function PipCalculator({ onCopy, copied }) {
 
         // 2. Convert from quote currency to selected account base currency
         const quoteToUsd = RATES_TO_USD[quoteCurrency] ?? 1.0;
-        const accToUsd = RATES_TO_USD[pipCurrency] ?? 1.0;
+        const accToUsd = RATES_TO_USD[appliedPip.currency] ?? 1.0;
         const conversionFactor = quoteToUsd / accToUsd;
 
         const onePipVal = rawOnePipInQuote * conversionFactor;
@@ -43,7 +60,7 @@ export default function PipCalculator({ onCopy, copied }) {
             pipSize,
             quoteCurrency,
         };
-    }, [pipPair, pipLots, pipAmount, customPipSize, pipCurrency]);
+    }, [appliedPip]);
 
     return (
         <div className={styles.calculatorCardGrid}>
@@ -142,7 +159,7 @@ export default function PipCalculator({ onCopy, copied }) {
                 </div>
 
                 <div className={styles.actionBtnRow}>
-                    <button type="button" className={styles.calculateBtn}>
+                    <button type="button" className={styles.calculateBtn} onClick={handleCalculate}>
                         <span>{t('calculator.calcPipValue', 'Calculate Pip Value')}</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                     </button>
@@ -156,7 +173,7 @@ export default function PipCalculator({ onCopy, copied }) {
                         <button
                             type="button"
                             className={styles.copyBtn}
-                            onClick={() => onCopy(`${pipCurrency} ${pipResult.total.toFixed(2)}`)}
+                            onClick={() => onCopy(`${appliedPip.currency} ${pipResult.total.toFixed(2)}`)}
                         >
                             {copied ? (
                                 <>
@@ -173,12 +190,12 @@ export default function PipCalculator({ onCopy, copied }) {
                     </div>
 
                     <div className={styles.primaryResultBlock}>
-                        <div className={styles.resultLabel}>{t('calculator.pipCalculator.totalForPips', 'Total Pip Value ({{n}} Pips)', { n: pipAmount })}</div>
+                        <div className={styles.resultLabel}>{t('calculator.pipCalculator.totalForPips', 'Total Pip Value ({{n}} Pips)', { n: appliedPip.amount })}</div>
                         <div className={styles.resultValue}>
-                            {pipCurrency} {formatNumber(pipResult.total, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            {appliedPip.currency} {formatNumber(pipResult.total, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
                         <div className={styles.resultSubtext}>
-                            {t('calculator.pipCalculator.onePip', '1 Pip = {{currency}} {{value}}', { currency: pipCurrency, value: pipResult.onePip.toFixed(2) })}
+                            {t('calculator.pipCalculator.onePip', '1 Pip = {{currency}} {{value}}', { currency: appliedPip.currency, value: pipResult.onePip.toFixed(2) })}
                         </div>
                     </div>
 
@@ -189,7 +206,7 @@ export default function PipCalculator({ onCopy, copied }) {
                         </div>
                         <div className={styles.breakdownItem}>
                             <span>{t('calculator.singlePipValue', 'Single Pip Value')}</span>
-                            <span>{pipCurrency} {pipResult.onePip.toFixed(2)}</span>
+                            <span>{appliedPip.currency} {pipResult.onePip.toFixed(2)}</span>
                         </div>
                         <div className={styles.breakdownItem}>
                             <span>{t('calculator.decimalIncrement', 'Decimal Increment')}</span>

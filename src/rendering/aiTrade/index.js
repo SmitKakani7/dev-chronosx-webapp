@@ -138,7 +138,7 @@ ${t('aiTrade.index.copyRationale', 'Trade Rationale:')} ${selectedPreset.rationa
                 badge={t('aiTrade.ctaBadge', 'INSTITUTIONAL PRECISION OCR')}
                 title1={t('aiTrade.ctaTitle1', 'Transform Any Chart Into')}
                 title2={t('aiTrade.ctaTitle2', 'Actionable Trade Plans')}
-                description={t('aiTrade.ctaDesc', 'Upload screenshots from TradingView, MT4/5, or any mobile broker app. Get high-conviction trade signals with exact Entry, SL, and multi-TP setups.')}
+                description={t('aiTrade.ctaDesc', 'Upload screenshots from TradingView, MT5/5, or any mobile broker app. Get high-conviction trade signals with exact Entry, SL, and multi-TP setups.')}
                 primaryBtnText={t('aiTrade.startScanningNow', 'START SCANNING NOW')}
                 primaryBtnAction="/chart-scanner"
                 primaryBtnIcon={

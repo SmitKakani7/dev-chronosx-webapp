@@ -118,6 +118,43 @@ const SUPPORTED_LOCALES = new Set([
     'filipino', 'thai', 'malay', 'khmer', 'darija',
 ]);
 
+const USER_PANEL_ROUTES = [
+    '/affiliate',
+    '/ai-bot-builder',
+    '/backtest',
+    '/bot-builder',
+    '/bot-library',
+    '/broker',
+    '/brokers',
+    '/browse-bots',
+    '/calculator',
+    '/calendar',
+    '/chart-scanner',
+    '/credit-history',
+    '/dashboard',
+    '/live-scanner',
+    '/manual-bot-builder',
+    '/market-assistant',
+    '/my-bots',
+    '/news',
+    '/predefined-strategies',
+    '/profile',
+    '/risk-management',
+    '/settings',
+    '/signal-terminal',
+    '/strategy-core',
+    '/strategy-hub',
+    '/strategy-signal',
+    '/strategy-studio',
+    '/subscription-plans',
+    '/support',
+    '/technical-support',
+    '/tools',
+    '/trade-advisor',
+    '/trade-audit',
+    '/trading-signal',
+];
+
 function splitLocalePath(path) {
     const clean = (path || '/').split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
     const parts = clean.split('/').filter(Boolean);
@@ -128,6 +165,23 @@ function splitLocalePath(path) {
         };
     }
     return { locale: null, route: clean };
+}
+
+function isUserPanelPath(path) {
+    if (!path) return false;
+    const { route } = splitLocalePath(path);
+    if (!route || route === '/') return false;
+    return USER_PANEL_ROUTES.some((prefix) => route === prefix || route.startsWith(`${prefix}/`));
+}
+
+function isUserPanelNavigation(fromPath, toPath) {
+    if (isUserPanelPath(fromPath) || isUserPanelPath(toPath)) {
+        return true;
+    }
+    if (typeof document !== 'undefined' && document.querySelector('.user-layout')) {
+        return true;
+    }
+    return false;
 }
 
 function isSameRouteTarget(currentPath, targetPath) {
@@ -246,6 +300,7 @@ export default function PageLoader() {
     useEffect(() => {
         if (pathname === prevPathnameRef.current) return;
 
+        const previousPath = prevPathnameRef.current;
         prevPathnameRef.current = pathname;
         currentPathRef.current = pathname;
 
@@ -258,8 +313,8 @@ export default function PageLoader() {
             awaitingPathChangeRef.current = false;
             const elapsed = Date.now() - navStartTimeRef.current;
             scheduleMoveAndDone(CENTER_DURATION_MS - elapsed);
-        } else {
-            // Route changed programmatically (router.push) or via browser history
+        } else if (!isUserPanelNavigation(previousPath, pathname)) {
+            // Route changed programmatically (router.push) or via browser history outside User Panel
             startCenterPhase({ awaitPathChange: false });
         }
     }, [pathname]);
@@ -299,12 +354,19 @@ export default function PageLoader() {
             if (targetUrl.origin !== window.location.origin) return;
 
             const currentPath = currentPathRef.current || window.location.pathname;
+            if (isUserPanelNavigation(currentPath, targetUrl.pathname)) {
+                return;
+            }
             if (!isSameRouteTarget(currentPath, targetUrl.pathname)) {
                 startCenterPhase({ awaitPathChange: true });
             }
         };
 
-        const handleStartLoading = () => {
+        const handleStartLoading = (e) => {
+            const currentPath = currentPathRef.current || window.location.pathname;
+            if (isUserPanelNavigation(currentPath, e?.detail?.targetPath)) {
+                return;
+            }
             startCenterPhase({ awaitPathChange: true });
         };
 

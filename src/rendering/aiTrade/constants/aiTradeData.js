@@ -290,7 +290,7 @@ export const FAQS = [
     },
     {
         question: "Can I upload charts from mobile broker apps?",
-        answer: "Yes, absolutely. You can take a screenshot directly on your smartphone (iOS/Android) from MT4,, TradingView, or proprietary broker apps and upload it directly."
+        answer: "Yes, absolutely. You can take a screenshot directly on your smartphone (iOS/Android) from MT5,, TradingView, or proprietary broker apps and upload it directly."
     },
     {
         question: "How many targets (Take-Profits) are provided per setup?",

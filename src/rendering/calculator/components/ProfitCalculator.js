@@ -11,38 +11,62 @@ export default function ProfitCalculator({ onCopy, copied }) {
     const { t } = useLanguage();
     const defaultPairData = PAIRS_CONFIG['XAU/USD'] || {};
     const defaultP = defaultPairData.defaultPrice || 4308.18;
+    const initialOpen = String(defaultP);
+    const initialClose = String((defaultP * 1.005).toFixed(2));
+    const initialSl = String((defaultP * 0.997).toFixed(2));
     const [profitPair, setProfitPair] = useState('XAU/USD');
     const [profitOrderType, setProfitOrderType] = useState('buy'); // 'buy' | 'sell'
     const [profitLots, setProfitLots] = useState('1.0');
-    const [profitOpenPrice, setProfitOpenPrice] = useState(String(defaultP));
-    const [profitClosePrice, setProfitClosePrice] = useState(String((defaultP * 1.005).toFixed(2)));
-    const [profitStopLoss, setProfitStopLoss] = useState(String((defaultP * 0.997).toFixed(2)));
+    const [profitOpenPrice, setProfitOpenPrice] = useState(initialOpen);
+    const [profitClosePrice, setProfitClosePrice] = useState(initialClose);
+    const [profitStopLoss, setProfitStopLoss] = useState(initialSl);
     const [profitCurrency, setProfitCurrency] = useState('USD');
+    const [appliedProfit, setAppliedProfit] = useState({
+        pair: 'XAU/USD',
+        orderType: 'buy',
+        lots: '1.0',
+        openPrice: initialOpen,
+        closePrice: initialClose,
+        stopLoss: initialSl,
+        currency: 'USD',
+    });
 
     const pairOptions = Object.keys(PAIRS_CONFIG);
 
+    const handleCalculate = () => {
+        setAppliedProfit({
+            pair: profitPair,
+            orderType: profitOrderType,
+            lots: profitLots,
+            openPrice: profitOpenPrice,
+            closePrice: profitClosePrice,
+            stopLoss: profitStopLoss,
+            currency: profitCurrency,
+        });
+    };
+
     const profitResult = useMemo(() => {
-        const pairData = PAIRS_CONFIG[profitPair] || PAIRS_CONFIG['EUR/USD'];
-        const lots = parseFloat(profitLots) || 0;
-        const open = parseFloat(profitOpenPrice) || 0;
-        const close = parseFloat(profitClosePrice) || 0;
-        const sl = parseFloat(profitStopLoss) || 0;
+        const pairData = PAIRS_CONFIG[appliedProfit.pair] || PAIRS_CONFIG['EUR/USD'];
+        const lots = parseFloat(appliedProfit.lots) || 0;
+        const open = parseFloat(appliedProfit.openPrice) || 0;
+        const close = parseFloat(appliedProfit.closePrice) || 0;
+        const sl = parseFloat(appliedProfit.stopLoss) || 0;
         const contractSize = pairData.contractSize;
         const pipSize = pairData.pipSize;
         const quoteCurrency = pairData.quote || 'USD';
 
-        const diff = profitOrderType === 'buy' ? close - open : open - close;
+        const diff = appliedProfit.orderType === 'buy' ? close - open : open - close;
         const pips = pipSize > 0 ? diff / pipSize : 0;
         const rawProfitInQuote = diff * lots * contractSize;
 
         // Convert quote currency to selected account currency
         const quoteToUsd = RATES_TO_USD[quoteCurrency] ?? 1.0;
-        const accToUsd = RATES_TO_USD[profitCurrency] ?? 1.0;
+        const accToUsd = RATES_TO_USD[appliedProfit.currency] ?? 1.0;
         const conversionFactor = quoteToUsd / accToUsd;
 
         const profit = rawProfitInQuote * conversionFactor;
 
-        const riskDiff = profitOrderType === 'buy' ? open - sl : sl - open;
+        const riskDiff = appliedProfit.orderType === 'buy' ? open - sl : sl - open;
         const rawRiskInQuote = riskDiff > 0 ? riskDiff * lots * contractSize : 0;
         const riskAmount = rawRiskInQuote * conversionFactor;
         const riskRewardRatio = riskAmount > 0 && profit > 0 ? (profit / riskAmount).toFixed(2) : null;
@@ -54,7 +78,7 @@ export default function ProfitCalculator({ onCopy, copied }) {
             riskRewardRatio,
             isProfit: profit >= 0,
         };
-    }, [profitPair, profitOrderType, profitLots, profitOpenPrice, profitClosePrice, profitStopLoss, profitCurrency]);
+    }, [appliedProfit]);
 
     return (
         <div className={styles.calculatorCardGrid}>
@@ -160,7 +184,7 @@ export default function ProfitCalculator({ onCopy, copied }) {
                 </div>
 
                 <div className={styles.actionBtnRow}>
-                    <button type="button" className={styles.calculateBtn}>
+                    <button type="button" className={styles.calculateBtn} onClick={handleCalculate}>
                         <span>{t('calculator.calcProfitLoss', 'Calculate Profit & Loss')}</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                     </button>
@@ -174,7 +198,7 @@ export default function ProfitCalculator({ onCopy, copied }) {
                         <button
                             type="button"
                             className={styles.copyBtn}
-                            onClick={() => onCopy(`${profitCurrency} ${profitResult.profit.toFixed(2)}`)}
+                            onClick={() => onCopy(`${appliedProfit.currency} ${profitResult.profit.toFixed(2)}`)}
                         >
                             {copied ? (
                                 <>
@@ -193,7 +217,7 @@ export default function ProfitCalculator({ onCopy, copied }) {
                     <div className={styles.primaryResultBlock}>
                         <div className={styles.resultLabel}>{t('calculator.expectedNetReturn', 'Expected Net Return')}</div>
                         <div className={`${styles.resultValue} ${profitResult.isProfit ? styles.positive : styles.negative}`}>
-                            {profitResult.isProfit ? '+' : ''}{profitCurrency} {formatNumber(profitResult.profit, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            {profitResult.isProfit ? '+' : ''}{appliedProfit.currency} {formatNumber(profitResult.profit, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
                         <div className={styles.resultSubtext}>
                             {profitResult.isProfit ? t('calculator.profitCalculator.gainPips', 'Gain: {{pips}} Pips', { pips: `${profitResult.pips >= 0 ? '+' : ''}${profitResult.pips.toFixed(1)}` }) : t('calculator.profitCalculator.lossPips', 'Loss: {{pips}} Pips', { pips: `${profitResult.pips >= 0 ? '+' : ''}${profitResult.pips.toFixed(1)}` })}
@@ -214,7 +238,7 @@ export default function ProfitCalculator({ onCopy, copied }) {
                         {profitResult.riskAmount > 0 && (
                             <div className={styles.breakdownItem}>
                                 <span>{t('calculator.maxCapitalAtRisk', 'Max Capital at Risk')}</span>
-                                <span style={{ color: '#FF7070' }}>{profitCurrency} {profitResult.riskAmount.toFixed(2)}</span>
+                                <span style={{ color: '#FF7070' }}>{appliedProfit.currency} {profitResult.riskAmount.toFixed(2)}</span>
                             </div>
                         )}
                     </div>

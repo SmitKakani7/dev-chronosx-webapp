@@ -10,14 +10,29 @@ export default function FibonacciCalculator() {
     const { t } = useLanguage();
     const pairOptions = Object.keys(PAIRS_CONFIG);
     const defaultP = PAIRS_CONFIG['XAU/USD']?.defaultPrice || 4308.18;
+    const initialHigh = String((defaultP * 1.01).toFixed(2));
+    const initialLow = String((defaultP * 0.99).toFixed(2));
     const [fibPair, setFibPair] = useState('XAU/USD');
     const [fibTrend, setFibTrend] = useState('up'); // 'up' (Bullish) | 'down' (Bearish)
-    const [fibHigh, setFibHigh] = useState(String((defaultP * 1.01).toFixed(2)));
-    const [fibLow, setFibLow] = useState(String((defaultP * 0.99).toFixed(2)));
+    const [fibHigh, setFibHigh] = useState(initialHigh);
+    const [fibLow, setFibLow] = useState(initialLow);
+    const [appliedFib, setAppliedFib] = useState({
+        trend: 'up',
+        high: initialHigh,
+        low: initialLow,
+    });
+
+    const handleCalculate = () => {
+        setAppliedFib({
+            trend: fibTrend,
+            high: fibHigh,
+            low: fibLow,
+        });
+    };
 
     const fibResult = useMemo(() => {
-        const high = parseFloat(fibHigh) || 0;
-        const low = parseFloat(fibLow) || 0;
+        const high = parseFloat(appliedFib.high) || 0;
+        const low = parseFloat(appliedFib.low) || 0;
         const diff = high - low;
 
         const retracements = [
@@ -38,14 +53,14 @@ export default function FibonacciCalculator() {
         ];
 
         const calculatedRetracements = retracements.map(item => {
-            const price = fibTrend === 'up'
+            const price = appliedFib.trend === 'up'
                 ? high - (diff * item.ratio)
                 : low + (diff * item.ratio);
             return { ...item, price };
         });
 
         const calculatedExtensions = extensions.map(item => {
-            const price = fibTrend === 'up'
+            const price = appliedFib.trend === 'up'
                 ? low + (diff * item.ratio)
                 : high - (diff * item.ratio);
             return { ...item, price };
@@ -56,7 +71,7 @@ export default function FibonacciCalculator() {
             retracements: calculatedRetracements,
             extensions: calculatedExtensions,
         };
-    }, [fibTrend, fibHigh, fibLow]);
+    }, [appliedFib]);
 
     return (
         <div className={styles.calculatorCardGrid}>
@@ -127,7 +142,7 @@ export default function FibonacciCalculator() {
                 </div>
 
                 <div className={styles.actionBtnRow}>
-                    <button type="button" className={styles.calculateBtn}>
+                    <button type="button" className={styles.calculateBtn} onClick={handleCalculate}>
                         <span>{t('calculator.computeFibLevels', 'Compute Fibonacci Levels')}</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                     </button>

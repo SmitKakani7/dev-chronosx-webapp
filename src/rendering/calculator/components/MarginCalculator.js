@@ -9,19 +9,37 @@ import { formatNumber } from '@/lib/i18n';
 
 export default function MarginCalculator({ onCopy, copied }) {
     const { t } = useLanguage();
+    const initialMarginPrice = String(PAIRS_CONFIG['XAU/USD']?.defaultPrice || '4308.18');
     const [marginPair, setMarginPair] = useState('XAU/USD');
     const [marginLots, setMarginLots] = useState('1.0');
     const [marginLeverage, setMarginLeverage] = useState(100);
     const [marginCurrency, setMarginCurrency] = useState('USD');
-    const [marginPrice, setMarginPrice] = useState(String(PAIRS_CONFIG['XAU/USD']?.defaultPrice || '4308.18'));
+    const [marginPrice, setMarginPrice] = useState(initialMarginPrice);
+    const [appliedMargin, setAppliedMargin] = useState({
+        pair: 'XAU/USD',
+        lots: '1.0',
+        leverage: 100,
+        currency: 'USD',
+        price: initialMarginPrice,
+    });
 
     const pairOptions = Object.keys(PAIRS_CONFIG);
 
+    const handleCalculate = () => {
+        setAppliedMargin({
+            pair: marginPair,
+            lots: marginLots,
+            leverage: marginLeverage,
+            currency: marginCurrency,
+            price: marginPrice,
+        });
+    };
+
     const marginResult = useMemo(() => {
-        const pairData = PAIRS_CONFIG[marginPair] || PAIRS_CONFIG['EUR/USD'];
-        const lots = parseFloat(marginLots) || 0;
-        const leverage = parseInt(marginLeverage, 10) || 100;
-        const price = parseFloat(marginPrice) || pairData.defaultPrice;
+        const pairData = PAIRS_CONFIG[appliedMargin.pair] || PAIRS_CONFIG['EUR/USD'];
+        const lots = parseFloat(appliedMargin.lots) || 0;
+        const leverage = parseInt(appliedMargin.leverage, 10) || 100;
+        const price = parseFloat(appliedMargin.price) || pairData.defaultPrice;
         const contractSize = pairData.contractSize;
 
         // Base currency (e.g. EUR in EUR/USD) vs Account Currency
@@ -29,7 +47,7 @@ export default function MarginCalculator({ onCopy, copied }) {
         const rawRequiredMarginInUSD = notionalInQuoteOrUSD / leverage;
 
         // Convert required margin to selected account base currency
-        const accToUsd = RATES_TO_USD[marginCurrency] ?? 1.0;
+        const accToUsd = RATES_TO_USD[appliedMargin.currency] ?? 1.0;
         const requiredMargin = rawRequiredMarginInUSD / accToUsd;
         const notionalValue = notionalInQuoteOrUSD / accToUsd;
         const marginPct = (1 / leverage) * 100;
@@ -40,7 +58,7 @@ export default function MarginCalculator({ onCopy, copied }) {
             marginPct,
             leverage,
         };
-    }, [marginPair, marginLots, marginLeverage, marginPrice, marginCurrency]);
+    }, [appliedMargin]);
 
     return (
         <div className={styles.calculatorCardGrid}>
@@ -117,7 +135,7 @@ export default function MarginCalculator({ onCopy, copied }) {
                 </div>
 
                 <div className={styles.actionBtnRow}>
-                    <button type="button" className={styles.calculateBtn}>
+                    <button type="button" className={styles.calculateBtn} onClick={handleCalculate}>
                         <span>{t('calculator.calcRequiredMargin', 'Calculate Required Margin')}</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                     </button>
@@ -131,7 +149,7 @@ export default function MarginCalculator({ onCopy, copied }) {
                         <button
                             type="button"
                             className={styles.copyBtn}
-                            onClick={() => onCopy(`${marginCurrency} ${marginResult.requiredMargin.toFixed(2)}`)}
+                            onClick={() => onCopy(`${appliedMargin.currency} ${marginResult.requiredMargin.toFixed(2)}`)}
                         >
                             {copied ? (
                                 <>
@@ -149,10 +167,10 @@ export default function MarginCalculator({ onCopy, copied }) {
 
                     <div className={styles.primaryResultBlock}>
                         <div className={styles.resultLabel}>
-                            {t('calculator.marginCalculator.requiredFor', 'Required Margin ({{lots}} Lot @ 1:{{leverage}})', { lots: marginLots, leverage: marginLeverage })}
+                            {t('calculator.marginCalculator.requiredFor', 'Required Margin ({{lots}} Lot @ 1:{{leverage}})', { lots: appliedMargin.lots, leverage: appliedMargin.leverage })}
                         </div>
                         <div className={styles.resultValue}>
-                            {marginCurrency} {formatNumber(marginResult.requiredMargin, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            {appliedMargin.currency} {formatNumber(marginResult.requiredMargin, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
                         <div className={styles.resultSubtext}>
                             {t('calculator.marginCalculator.marginRate', 'Margin Rate: {{pct}}%', { pct: marginResult.marginPct.toFixed(2) })}
@@ -162,7 +180,7 @@ export default function MarginCalculator({ onCopy, copied }) {
                     <div className={styles.breakdownList}>
                         <div className={styles.breakdownItem}>
                             <span>{t('calculator.notionalPositionValue', 'Notional Position Value')}</span>
-                            <span>{marginCurrency} {formatNumber(marginResult.notionalValue, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            <span>{appliedMargin.currency} {formatNumber(marginResult.notionalValue, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                         </div>
                         <div className={styles.breakdownItem}>
                             <span>{t('calculator.effectiveLeverage', 'Effective Leverage')}</span>

@@ -21,7 +21,7 @@ import {
   BotLibraryIcon,
   SubCalendarIcon,
   SubCalculatorIcon,
-  EducationIcon,
+  // EducationIcon,
   SupportTicketIcon,
 } from '@/icons/sidebarIcons';
 
@@ -77,7 +77,7 @@ export const getNavSections = (t) => [
         subItems: [
           { label: t('nav.economicCalendar', 'Economic Calendar'), href: "/calendar", icon: SubCalendarIcon },
           { label: t('nav.forexCalculator', 'Forex Calculator'), href: "/calculator", icon: SubCalculatorIcon },
-          { label: t('nav.education', 'Education'), href: "https://edufins.com", icon: EducationIcon, isExternal: true },
+          // { label: t('nav.education', 'Education'), href: "https://edufins.com", icon: EducationIcon, isExternal: true },
         ]
       },
       { label: t('nav.plans', 'Subscription Plans'), href: "/subscription-plans", icon: CrownIcon },

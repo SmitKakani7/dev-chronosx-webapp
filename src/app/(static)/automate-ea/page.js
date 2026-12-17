@@ -22,7 +22,7 @@ export default function AutomateEaPage() {
           desc: 'Automatic drawdown limits, spread filters, and lot sizing protect capital during high-impact volatility.',
         },
         {
-          title: 'MT4 / MT5 Bridge Ready',
+          title: 'MT5 Bridge Ready',
           desc: 'Connect regulated brokerage accounts seamlessly with sub-second execution telemetry.',
         },
       ]}

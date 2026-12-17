@@ -11,7 +11,7 @@ export const brokerList = [
         description: 'A regulated global broker offering Forex, CFDs, stocks, commodities, indices, cryptocurrencies and multiple trading platforms.',
         features: [
             'Forex and CFD trading',
-            'MT4 and MT5 platforms',
+            'MT5 and MT5 platforms',
             'WebTrader and mobile trading',
             'Multiple global regulatory entities'
         ],
@@ -22,7 +22,7 @@ export const brokerList = [
         description_ar: 'وسيط عالمي منظم يوفر تداول الفوركس والعقود مقابل الفروقات والأسهم والسلع والمؤشرات والعملات المشفرة ومنصات تداول متعددة.',
         features_ar: [
             'تداول الفوركس والعقود مقابل الفروقات',
-            'منصات MT4 وMT5',
+            'منصات MT5 وMT5',
             'التداول عبر الويب والهاتف المحمول',
             'جهات تنظيمية عالمية متعددة'
         ],
@@ -31,7 +31,7 @@ export const brokerList = [
         description_ph: 'Isang pandaigdigang regulated broker na nag-aalok ng Forex, CFDs, stocks, commodities, indices, cryptocurrencies at maraming trading platforms.',
         features_ph: [
             'Forex at CFD trading',
-            'MT4 at MT5 platforms',
+            'MT5 at MT5 platforms',
             'WebTrader at mobile trading',
             'Maramihang global regulatory entities'
         ]
@@ -45,7 +45,7 @@ export const brokerList = [
         description: 'Global online broker providing Forex and CFD trading with access to multiple financial markets and trading platforms.',
         features: [
             'Forex and CFD trading',
-            'MT4 and MT5 platforms',
+            'MT5 and MT5 platforms',
             'Competitive trading conditions',
             'Multiple financial markets'
         ],
@@ -56,7 +56,7 @@ export const brokerList = [
         description_ar: 'وسيط عالمي عبر الإنترنت يوفر تداول الفوركس والعقود مقابل الفروقات مع إمكانية الوصول إلى أسواق مالية متعددة ومنصات تداول مختلفة.',
         features_ar: [
             'تداول الفوركس والعقود مقابل الفروقات',
-            'منصات MT4 وMT5',
+            'منصات MT5 وMT5',
             'شروط تداول تنافسية',
             'أسواق مالية متعددة'
         ],
@@ -65,7 +65,7 @@ export const brokerList = [
         description_ph: 'Isang global online broker na nagbibigay ng Forex at CFD trading na may access sa maraming financial markets at trading platforms.',
         features_ph: [
             'Forex at CFD trading',
-            'MT4 at MT5 platforms',
+            'MT5 at MT5 platforms',
             'Competitive trading conditions',
             'Maramihang financial markets'
         ]
@@ -77,31 +77,31 @@ export const brokerList = [
         subtitle: 'Global Forex & CFD Broker',
         logo: 'https://multibankfx.com/favicon.ico',
         category: 'Brokers',
-        description: 'Global financial broker offering Forex and CFD trading across multiple markets with access to MT4 and MT5 platforms.',
+        description: 'Global financial broker offering Forex and CFD trading across multiple markets with access to MT5 and MT5 platforms.',
         features: [
             '55+ Forex currency pairs',
             'Up to 1000:1 leverage',
-            'MT4 and MT5 platforms',
+            'MT5 and MT5 platforms',
             'Forex and CFD markets'
         ],
         highlights: [],
         websiteUrl: 'https://multibankfx.com/en',
         name_ar: 'مجموعة مالتي بنك',
         subtitle_ar: 'وسيط عالمي للفوركس والعقود مقابل الفروقات',
-        description_ar: 'وسيط مالي عالمي يوفر تداول الفوركس والعقود مقابل الفروقات عبر أسواق متعددة مع إمكانية الوصول إلى منصات MT4 وMT5.',
+        description_ar: 'وسيط مالي عالمي يوفر تداول الفوركس والعقود مقابل الفروقات عبر أسواق متعددة مع إمكانية الوصول إلى منصات MT5 وMT5.',
         features_ar: [
             'أكثر من 55 زوجاً من العملات',
             'رافعة مالية تصل إلى 1:1000',
-            'منصات MT4 وMT5',
+            'منصات MT5 وMT5',
             'أسواق الفوركس والعقود مقابل الفروقات'
         ],
         name_ph: 'MultiBank Group',
         subtitle_ph: 'Global na Forex at CFD Broker',
-        description_ph: 'Isang pandaigdigang financial broker na nag-aalok ng Forex at CFD trading sa maraming markets na may access sa MT4 at MT5 platforms.',
+        description_ph: 'Isang pandaigdigang financial broker na nag-aalok ng Forex at CFD trading sa maraming markets na may access sa MT5 at MT5 platforms.',
         features_ph: [
             '55+ Forex currency pairs',
             'Hanggang 1:1000 leverage',
-            'MT4 at MT5 platforms',
+            'MT5 at MT5 platforms',
             'Forex at CFD markets'
         ]
     },
@@ -117,7 +117,7 @@ export const brokerList = [
             'Forex trading',
             'Indices and commodities CFDs',
             'Cryptocurrency and stock CFDs',
-            'MT4 and MT5 platforms'
+            'MT5 and MT5 platforms'
         ],
         highlights: [],
         websiteUrl: 'https://blueberrymarkets.com/',
@@ -132,7 +132,7 @@ export const brokerList = [
             'Forex trading',
             'Indices and commodities CFDs',
             'Cryptocurrency and stock CFDs',
-            'MT4 and MT5 platforms'
+            'MT5 and MT5 platforms'
         ],
         highlights: [],
         websiteUrl: 'https://blueberrymarkets.com/',
@@ -143,7 +143,7 @@ export const brokerList = [
             'تداول الفوركس',
             'عقود الفروقات على المؤشرات والسلع',
             'عقود الفروقات على العملات المشفرة والأسهم',
-            'منصات MT4 وMT5'
+            'منصات MT5 وMT5'
         ],
         name_ph: 'Blueberry Markets',
         subtitle_ph: 'Online Forex at CFD Broker',
@@ -152,7 +152,7 @@ export const brokerList = [
             'Forex trading',
             'Indices at commodities CFDs',
             'Cryptocurrency at stock CFDs',
-            'MT4 at MT5 platforms'
+            'MT5 at MT5 platforms'
         ]
     }
 ];

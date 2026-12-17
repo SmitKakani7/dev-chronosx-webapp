@@ -10,12 +10,33 @@ export default function PivotCalculator() {
     const { t } = useLanguage();
     const pairOptions = Object.keys(PAIRS_CONFIG);
     const defaultP = PAIRS_CONFIG['XAU/USD']?.defaultPrice || 4308.18;
+    const initialHigh = String((defaultP * 1.008).toFixed(2));
+    const initialLow = String((defaultP * 0.992).toFixed(2));
+    const initialClose = String((defaultP * 1.002).toFixed(2));
+    const initialOpen = String(defaultP.toFixed(2));
     const [pivotPair, setPivotPair] = useState('XAU/USD');
     const [pivotType, setPivotType] = useState('standard'); // 'standard' | 'fibonacci' | 'camarilla' | 'woodie'
-    const [pivotHigh, setPivotHigh] = useState(String((defaultP * 1.008).toFixed(2)));
-    const [pivotLow, setPivotLow] = useState(String((defaultP * 0.992).toFixed(2)));
-    const [pivotClose, setPivotClose] = useState(String((defaultP * 1.002).toFixed(2)));
-    const [pivotOpen, setPivotOpen] = useState(String(defaultP.toFixed(2)));
+    const [pivotHigh, setPivotHigh] = useState(initialHigh);
+    const [pivotLow, setPivotLow] = useState(initialLow);
+    const [pivotClose, setPivotClose] = useState(initialClose);
+    const [pivotOpen, setPivotOpen] = useState(initialOpen);
+    const [appliedPivot, setAppliedPivot] = useState({
+        type: 'standard',
+        high: initialHigh,
+        low: initialLow,
+        close: initialClose,
+        open: initialOpen,
+    });
+
+    const handleCalculate = () => {
+        setAppliedPivot({
+            type: pivotType,
+            high: pivotHigh,
+            low: pivotLow,
+            close: pivotClose,
+            open: pivotOpen,
+        });
+    };
 
     const PIVOT_MODELS = [
         { value: 'standard', label: t('calculator.modelStandard', 'Standard Floor Pivot') },
@@ -24,13 +45,13 @@ export default function PivotCalculator() {
     ];
 
     const pivotResult = useMemo(() => {
-        const h = parseFloat(pivotHigh) || 0;
-        const l = parseFloat(pivotLow) || 0;
-        const c = parseFloat(pivotClose) || 0;
-        const o = parseFloat(pivotOpen) || 0;
+        const h = parseFloat(appliedPivot.high) || 0;
+        const l = parseFloat(appliedPivot.low) || 0;
+        const c = parseFloat(appliedPivot.close) || 0;
+        const o = parseFloat(appliedPivot.open) || 0;
         const range = h - l;
 
-        if (pivotType === 'fibonacci') {
+        if (appliedPivot.type === 'fibonacci') {
             const pp = (h + l + c) / 3;
             return {
                 pp,
@@ -43,7 +64,7 @@ export default function PivotCalculator() {
             };
         }
 
-        if (pivotType === 'camarilla') {
+        if (appliedPivot.type === 'camarilla') {
             const pp = (h + l + c) / 3;
             return {
                 pp,
@@ -58,7 +79,7 @@ export default function PivotCalculator() {
             };
         }
 
-        if (pivotType === 'woodie') {
+        if (appliedPivot.type === 'woodie') {
             const pp = (h + l + (2 * o)) / 4;
             return {
                 pp,
@@ -81,7 +102,7 @@ export default function PivotCalculator() {
         const s3 = l - 2 * (h - pp);
 
         return { pp, r1, r2, r3, s1, s2, s3 };
-    }, [pivotType, pivotHigh, pivotLow, pivotClose, pivotOpen]);
+    }, [appliedPivot]);
 
     return (
         <div className={styles.calculatorCardGrid}>
@@ -167,7 +188,7 @@ export default function PivotCalculator() {
                 </div>
 
                 <div className={styles.actionBtnRow}>
-                    <button type="button" className={styles.calculateBtn}>
+                    <button type="button" className={styles.calculateBtn} onClick={handleCalculate}>
                         <span>{t('calculator.calculateBtn', 'Calculate Pivot Levels')}</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                     </button>
@@ -177,7 +198,7 @@ export default function PivotCalculator() {
             <div className={styles.resultsCard}>
                 <div>
                     <div className={styles.resultHeader}>
-                        <h3>{t('calculator.pivotCalculator.title', '{{type}} Pivot Levels', { type: pivotType.toUpperCase() })}</h3>
+                        <h3>{t('calculator.pivotCalculator.title', '{{type}} Pivot Levels', { type: appliedPivot.type.toUpperCase() })}</h3>
                     </div>
 
                     <table className={styles.levelsTable}>

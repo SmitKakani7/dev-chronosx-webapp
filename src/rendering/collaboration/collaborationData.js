@@ -8,7 +8,7 @@ export const COLLABORATION_TYPES = [
     'Other',
 ];
 
-export const TRADING_PLATFORMS = ['MT4', 'MT5', 'Other'];
+export const TRADING_PLATFORMS = ['MT5', 'MT5', 'Other'];
 
 export const ENQUIRY_SECTION_ID = 'collaboration-enquiry';
 export const ECOSYSTEM_SECTION_ID = 'collaboration-ecosystem';
@@ -69,7 +69,7 @@ export const COLLABORATION_MODELS = [
                 heading: 'Our Development Capabilities',
                 items: [
                     'Custom Expert Advisor development.',
-                    'MT4 and MT5 automation.',
+                    'MT5 and MT5 automation.',
                     'Custom entry and exit conditions.',
                     'Stop-loss and take-profit configurations.',
                     'Risk management implementation.',
