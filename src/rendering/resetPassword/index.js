@@ -87,11 +87,6 @@ const ResetPassword = () => {
 
     return (
         <div className={styles.page}>
-            {/* Ambient Background Glows */}
-            <div className={styles.ambientGlowTop} aria-hidden="true" />
-            <div className={styles.ambientGlowBottom} aria-hidden="true" />
-            <div className={styles.gridOverlay} aria-hidden="true" />
-
             <div className={styles.authContainer}>
                 <div className={styles.authCard}>
                     {/* Redesigned Logo */}
@@ -148,12 +143,13 @@ const ResetPassword = () => {
                                         maxLength={50}
                                         autoComplete="new-password"
                                     />
-                                    <Button
+                                    <button
                                         type="submit"
-                                        text={loading ? t('auth.resettingPasswordBtn', 'Resetting...') : t('auth.resetPasswordHeader', 'Reset Password')}
-                                        icon={ArrowIcon}
+                                        className={styles.submitBtn}
                                         disabled={loading}
-                                    />
+                                    >
+                                        {loading ? t('auth.resettingPasswordBtn', 'Resetting...') : t('auth.resetPasswordHeader', 'Reset Password')}
+                                    </button>
                                 </div>
                             </form>
                             <div className={styles.accountText}>

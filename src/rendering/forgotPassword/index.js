@@ -130,11 +130,6 @@ const ForgotPassword = () => {
 
     return (
         <div className={styles.page}>
-            {/* Ambient Background Glows */}
-            <div className={styles.ambientGlowTop} aria-hidden="true" />
-            <div className={styles.ambientGlowBottom} aria-hidden="true" />
-            <div className={styles.gridOverlay} aria-hidden="true" />
-
             <div className={styles.authContainer}>
                 {step === 'otp' ? (
                     <EmailOtpVerification
@@ -180,12 +175,13 @@ const ForgotPassword = () => {
                                             maxLength={100}
                                             autoComplete="email"
                                         />
-                                        <Button
+                                        <button
                                             type="submit"
-                                            text={loading ? t('auth.sending', 'Sending...') : t('auth.sendResetCode', 'Send Reset Code')}
-                                            icon={ArrowIcon}
+                                            className={styles.submitBtn}
                                             disabled={loading}
-                                        />
+                                        >
+                                            {loading ? t('auth.sending', 'Sending...') : t('auth.sendResetCode', 'Send Reset Code')}
+                                        </button>
                                     </div>
                                 </form>
                                 <div className={styles.accountText}>
@@ -230,12 +226,13 @@ const ForgotPassword = () => {
                                             error={passwordErrors.confirm_password}
                                             autoComplete="new-password"
                                         />
-                                        <Button
+                                        <button
                                             type="submit"
-                                            text={loading ? t('auth.resetting', 'Resetting...') : t('auth.updatePasswordBtn', 'Update Password')}
-                                            icon={ArrowIcon}
+                                            className={styles.submitBtn}
                                             disabled={loading}
-                                        />
+                                        >
+                                            {loading ? t('auth.resetting', 'Resetting...') : t('auth.updatePasswordBtn', 'Update Password')}
+                                        </button>
                                     </div>
                                 </form>
                                 <div className={styles.accountText}>

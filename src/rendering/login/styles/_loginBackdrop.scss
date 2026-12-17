@@ -1,0 +1,7 @@
+.loginpage {
+    @include backdrop.moonlit-scene;
+
+    .formInnerContainer {
+        @include backdrop.glass-form;
+    }
+}

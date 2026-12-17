@@ -345,18 +345,11 @@ const Signup = () => {
             {/* Interactive Mouse Move Emerald Glow Follower */}
             <PointerGlow color="rgba(0, 183, 255, 0.35)" size={250} />
 
-            {/* Ambient Background Glows */}
-            <div className={styles.ambientGlowTop} aria-hidden="true" />
-            <div className={styles.ambientGlowBottom} aria-hidden="true" />
-            <div className={styles.gridOverlay} aria-hidden="true" />
-
             <div className={styles.authContainer}>
                 <div className={styles.splitAuthCard}>
 
                     {/* ════════════ LEFT HERO PANEL (MATCHING REFERENCE DESIGN) ════════════ */}
                     <div className={styles.leftStepperPanel}>
-                        <div className={styles.auroraGlow} aria-hidden="true" />
-
                         <div className={styles.leftContentWrapper}>
                             {/* Top Aura Area */}
                             <div className={styles.topAuraSpacer} aria-hidden="true" />

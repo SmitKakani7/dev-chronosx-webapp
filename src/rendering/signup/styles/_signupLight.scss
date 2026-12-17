@@ -2,8 +2,6 @@
 :global(html.light) .signuppage,
 :global(html[data-theme='light']) .signuppage,
 :global([data-theme='light']) .signuppage {
-    background: var(--palette-slate-50);
-
     .authCardSingle {
         background: var(--bg-surface-light);
         border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
@@ -38,22 +36,7 @@
         }
     }
 
-    .splitAuthCard {
-        background: var(--bg-surface-light);
-        border: none;
-        box-shadow: 0 20px 45px rgba(var(--palette-slate-900-rgb), 0.06);
-    }
-
     .leftStepperPanel {
-        background: radial-gradient(circle at 50% 8%, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(var(--palette-emerald-500-rgb), 0.07) 35%, var(--palette-emerald-100) 75%), var(--palette-emerald-100);
-        border: none;
-        box-shadow: none;
-
-        .auroraGlow {
-            background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.28) 0%, rgba(var(--palette-emerald-500-rgb), 0.1) 45%, transparent 75%);
-            opacity: 0.6;
-        }
-
         .leftTitle {
             color: var(--text-on-light);
 
@@ -138,8 +121,6 @@
     }
 
     .rightFormPanel {
-        background: var(--bg-surface-light);
-
         .formTitle {
             color: var(--text-on-light);
         }

@@ -1,24 +1,7 @@
 /* Light Theme overrides */
 :global(html.light) .loginpage,
 :global(html[data-theme='light']) .loginpage {
-    background: var(--palette-slate-50);
-
-    .splitAuthCard {
-        background: var(--bg-surface-light);
-        border: none;
-        box-shadow: 0 20px 45px rgba(var(--palette-slate-900-rgb), 0.06);
-    }
-
     .leftStepperPanel {
-        background: radial-gradient(circle at 50% 8%, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(var(--palette-emerald-500-rgb), 0.07) 35%, var(--palette-emerald-100) 75%), var(--palette-emerald-100);
-        border: none;
-        box-shadow: none;
-
-        .auroraGlow {
-            background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.28) 0%, rgba(var(--palette-emerald-500-rgb), 0.1) 45%, transparent 75%);
-            opacity: 0.6;
-        }
-
         .leftTitle {
             color: var(--text-on-light);
 
@@ -52,7 +35,7 @@
                 }
 
                 .featurePillDesc {
-                    color: var(--palette-slate-500);
+                    color: var(--palette-slate-600);
                 }
 
                 .featureBadge {
@@ -63,25 +46,14 @@
 
                 &:hover,
                 &.activePill {
-                    background: var(--palette-emerald-900);
-                    border: 1.5px solid var(--palette-emerald-500);
-                    box-shadow: 0 10px 25px rgba(6, 78, 59, 0.4), 0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.2);
-                    transform: translateY(-2px) scale(1.015);
+                    background: rgb(224 243 253 / 95%);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.45);
+                    box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.1);
 
                     .featureIconBox {
                         background: var(--bg-surface-light);
-                        border-color: var(--palette-white);
+                        border-color: rgba(var(--palette-emerald-rgb), 0.45);
                         color: var(--palette-emerald-700);
-                        box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.15);
-                    }
-
-                    .featurePillText {
-                        color: var(--text-on-dark);
-                        font-weight: 700;
-                    }
-
-                    .featurePillDesc {
-                        color: var(--palette-emerald-light);
                     }
 
                     .featureBadge {
@@ -103,8 +75,6 @@
     }
 
     .rightFormPanel {
-        background: var(--bg-surface-light);
-
         .formTitle {
             color: var(--text-on-light);
         }
