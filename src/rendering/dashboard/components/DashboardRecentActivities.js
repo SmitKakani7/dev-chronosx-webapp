@@ -94,7 +94,7 @@ export default function DashboardRecentActivities({
                             const isScanner = item.type === 'analysis' || item.type === 'blog';
                             return (
                                 <div
-                                    key={`${item.type}-${item.id}`}
+                                    key={`${item.type}-${item.id}-${index}`}
                                     className={styles.activityRowItem}
                                     onClick={() => openRecent(item)}
                                 >
