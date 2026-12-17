@@ -408,13 +408,15 @@
     }
 
     :global(.dark) & {
-        background: #111111;
-        border: 1px solid #222222;
-        color: #00d3f2;
+        background: rgba(var(--palette-emerald-rgb), 0.1);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+        color: var(--brand-primary);
 
         &:hover {
-            background: #1a1a1a;
-            border-color: #00d3f2;
+            background: rgba(var(--palette-emerald-rgb), 0.18);
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+            box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.2);
         }
     }
 }
@@ -464,9 +466,9 @@
 
 .submitBtn {
     width: 100%;
-    background: linear-gradient(135deg, var(--palette-emerald-500) 0%, var(--palette-emerald-600) 100%);
-    color: var(--text-on-dark);
-    border: none;
+    background: var(--button-cta-bg);
+    color: var(--button-cta-text);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.12);
     border-radius: 12px;
     padding: 11px 16px;
     font-size: 13.5px;
@@ -478,11 +480,12 @@
     gap: 10px;
     transition: all 0.2s ease;
     font-family:var(--font-roboto-sans);
-    box-shadow: 0 4px 14px rgba(var(--palette-emerald-500-rgb), 0.25);
+    box-shadow: 0 4px 18px rgba(53, 94, 177, 0.32);
 
     &:hover:not(:disabled) {
-        background: linear-gradient(135deg, var(--palette-emerald-600) 0%, var(--palette-emerald-700) 100%);
-        box-shadow: 0 6px 18px rgba(var(--palette-emerald-500-rgb), 0.35);
+        background: var(--button-cta-hover-bg);
+        border-color: rgba(var(--palette-white-rgb), 0.22);
+        box-shadow: 0 6px 24px rgba(61, 149, 192, 0.45);
         transform: translateY(-1px);
     }
 
@@ -492,9 +495,16 @@
     }
 
     :global(.dark) & {
-        background: linear-gradient(135deg, #00d3f2 0%, var(--palette-emerald-600) 100%);
-        color: #040709;
-        box-shadow: 0 4px 14px rgba(0, 183, 255, 0.3);
+        background: var(--button-cta-bg);
+        color: var(--button-cta-text);
+        border-color: rgba(var(--palette-white-rgb), 0.12);
+        box-shadow: 0 4px 18px rgba(53, 94, 177, 0.32);
+
+        &:hover:not(:disabled) {
+            background: var(--button-cta-hover-bg);
+            border-color: rgba(var(--palette-white-rgb), 0.22);
+            box-shadow: 0 6px 24px rgba(61, 149, 192, 0.45);
+        }
     }
 }
 
