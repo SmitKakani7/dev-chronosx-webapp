@@ -559,7 +559,12 @@ const Login = () => {
                                                 className={styles.submitBtn}
                                                 disabled={loading}
                                             >
-                                                {loading ? t('auth.login.loggingIn', 'Logging in...') : t('auth.login.submitBtn', 'Log In')}
+                                                <span>{loading ? t('auth.login.loggingIn', 'Logging in...') : t('auth.login.submitBtn', 'Log In')}</span>
+                                                {!loading && (
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                                        <path d="M5 12h14M12 5l7 7-7 7" />
+                                                    </svg>
+                                                )}
                                             </button>
                                         </div>
                                     </form>

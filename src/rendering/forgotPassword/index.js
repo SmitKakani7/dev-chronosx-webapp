@@ -180,7 +180,12 @@ const ForgotPassword = () => {
                                             className={styles.submitBtn}
                                             disabled={loading}
                                         >
-                                            {loading ? t('auth.sending', 'Sending...') : t('auth.sendResetCode', 'Send Reset Code')}
+                                            <span>{loading ? t('auth.sending', 'Sending...') : t('auth.sendResetCode', 'Send Reset Code')}</span>
+                                            {!loading && (
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                                </svg>
+                                            )}
                                         </button>
                                     </div>
                                 </form>
@@ -231,7 +236,12 @@ const ForgotPassword = () => {
                                             className={styles.submitBtn}
                                             disabled={loading}
                                         >
-                                            {loading ? t('auth.resetting', 'Resetting...') : t('auth.updatePasswordBtn', 'Update Password')}
+                                            <span>{loading ? t('auth.resetting', 'Resetting...') : t('auth.updatePasswordBtn', 'Update Password')}</span>
+                                            {!loading && (
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                                </svg>
+                                            )}
                                         </button>
                                     </div>
                                 </form>

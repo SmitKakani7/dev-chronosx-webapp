@@ -564,6 +564,10 @@
             height: 46px;
             margin-top: 6px;
             border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             background: var(--bg-surface-light);
             color: var(--palette-black);
             font-size: 15px;
@@ -576,12 +580,22 @@
                 0 4px 14px rgba(var(--palette-black-rgb), 0.4),
                 0 0 20px rgba(var(--palette-emerald-rgb), 0.25);
 
+            svg {
+                transition: transform 0.2s ease;
+            }
+
             &:hover:not(:disabled) {
-                background: var(--brand-primary);
-                color: #030303;
+                background: #e8f7ff;
+                color: var(--palette-black);
                 border-color: var(--brand-primary);
-                box-shadow: 0 0 24px rgba(var(--palette-emerald-rgb), 0.6);
+                box-shadow:
+                    0 6px 22px rgba(var(--palette-black-rgb), 0.45),
+                    0 0 26px rgba(var(--palette-emerald-rgb), 0.5);
                 transform: translateY(-1px);
+
+                svg {
+                    transform: translateX(3px);
+                }
             }
 
             &:active:not(:disabled) {

@@ -3,20 +3,22 @@ import { tryRefreshToken } from '@/lib/api';
 const BASE_URL = `${(process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '')}/api/v1`;
 
 function getAuthHeaders() {
+    const baseHeaders = {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'ngrok-skip-browser-warning': 'true'
+    };
+
     if (typeof window !== 'undefined') {
         const token = localStorage.getItem('access_token');
         if (token) {
             return {
-                Authorization: `Bearer ${token}`,
-                'Content-Type': 'application/json',
-                Accept: 'application/json'
+                ...baseHeaders,
+                Authorization: `Bearer ${token}`
             };
         }
     }
-    return {
-        'Content-Type': 'application/json',
-        Accept: 'application/json'
-    };
+    return baseHeaders;
 }
 
 /**

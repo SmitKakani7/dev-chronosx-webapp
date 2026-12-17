@@ -186,9 +186,10 @@
             border-color: var(--palette-slate-900);
 
             &:hover:not(:disabled) {
-                background: var(--brand-primary);
-                color: #030303;
+                background: var(--palette-slate-800);
+                color: var(--text-on-dark);
                 border-color: var(--brand-primary);
+                box-shadow: 0 6px 20px rgba(var(--palette-emerald-rgb), 0.28);
             }
         }
 
