@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '@/lib/supabaseClient';
 import { useLanguage } from '@/context/LanguageContext';
+import ConstructionIcon from './ConstructionIcon';
 import styles from './maintenanceGuard.module.scss';
 
 let statusInFlightPromise = null;
@@ -192,14 +193,7 @@ export default function MaintenanceGuard() {
             <div className={styles.radarRing2} />
             
             <div className={styles.coreReactor}>
-              <Image
-                src="/assets/images/construction.png"
-                alt={t('maintenance.imageAlt', 'Under Maintenance')}
-                width={56}
-                height={56}
-                priority
-                className={styles.constructionIcon}
-              />
+              <ConstructionIcon label={t('maintenance.imageAlt', 'Under Maintenance')} />
             </div>
           </div>
 

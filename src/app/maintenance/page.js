@@ -5,6 +5,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
+import ConstructionIcon from '@/components/maintenanceGuard/ConstructionIcon';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from './maintenance.module.scss';
 import { supabase } from '@/lib/supabaseClient';
@@ -181,14 +182,7 @@ export default function MaintenancePage() {
             <div className={styles.radarRing2} />
             
             <div className={styles.coreReactor}>
-              <Image
-                src="/assets/images/construction.png"
-                alt={t('maintenance.page.iconAlt', 'Under Maintenance')}
-                width={56}
-                height={56}
-                priority
-                className={styles.constructionIcon}
-              />
+              <ConstructionIcon label={t('maintenance.page.iconAlt', 'Under Maintenance')} />
             </div>
           </div>
 
