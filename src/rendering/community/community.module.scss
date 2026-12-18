@@ -31,48 +31,35 @@
   }
 }
 
-/* ── Dynamic Community Cards Grid ── */
+/* ── Dynamic Community Cards Flex Layout ── */
 .communitiesGrid {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 24px;
   margin-top: 48px;
-}
-
-.cardsSingle {
-  grid-template-columns: minmax(0, 620px);
-  justify-content: center;
-}
-
-.cardsTwo {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  @include respond-to("md") {
-    grid-template-columns: 1fr;
-  }
-}
-
-.cardsThree {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  @include respond-to("lg") {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @include respond-to("sm") {
-    grid-template-columns: 1fr;
-  }
 }
 
 .communityCard {
   position: relative;
   display: flex;
   flex-direction: column;
+  flex: 0 1 calc((100% - 48px) / 3);
+  min-width: 0;
   padding: 28px 26px;
   border-radius: 22px;
   background: linear-gradient(155deg, rgba(13, 25, 42, 0.9) 0%, rgba(6, 12, 22, 0.96) 100%);
   border: 1px solid rgba(129, 217, 255, 0.24);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(129, 217, 255, 0.16);
   transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+
+  @include respond-to("lg") {
+    flex: 0 1 calc((100% - 24px) / 2);
+  }
+
+  @include respond-to("sm") {
+    flex: 1 1 100%;
+  }
 
   &:hover {
     transform: translateY(-4px);

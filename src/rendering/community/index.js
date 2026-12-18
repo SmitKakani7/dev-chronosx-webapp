@@ -120,13 +120,6 @@ export default function CommunityView({ communities: ssrCommunities }) {
 
   const activeCommunities = communities.filter((item) => item && item.is_active !== false);
 
-  const gridClass =
-    activeCommunities.length === 1
-      ? styles.cardsSingle
-      : activeCommunities.length === 2
-      ? styles.cardsTwo
-      : styles.cardsThree;
-
   return (
     <div className={styles.pageWrapper}>
       <section className={styles.heroSection}>
@@ -142,7 +135,7 @@ export default function CommunityView({ communities: ssrCommunities }) {
 
           {/* Dynamic Communities Cards from GET /api/v1/communities (hidden when empty) */}
           {activeCommunities.length > 0 && (
-            <div className={`${styles.communitiesGrid} ${gridClass}`}>
+            <div className={styles.communitiesGrid}>
               {activeCommunities.map((card) => {
                 const features = Array.isArray(card.features)
                   ? card.features.filter((f) => typeof f === 'string' && f.trim().length > 0)

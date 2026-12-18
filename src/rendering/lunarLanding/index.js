@@ -1,5 +1,6 @@
 import React from 'react';
 import BrokersSection from '@/rendering/home/brokersSection';
+import Testimonials from '@/rendering/home/testimonials';
 import HeroSection from './HeroSection';
 import EcosystemOverview from './EcosystemOverview';
 import AutomatedEaSection from './AutomatedEaSection';
@@ -24,6 +25,7 @@ export default function LunarLanding() {
       <TradingCompetitionsSection />
       <TelegramCommunitiesSection />
       <CoursesSection />
+      <Testimonials />
       <FinalCtaSection />
     </main>
   );
