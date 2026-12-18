@@ -17,20 +17,24 @@
                 align-items: center;
                 gap: 8px 10px;
                 padding: 7.5px 4px;
-                border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.05);
+                border-bottom: 1px solid var(--color-border-subtle);
                 transition: background 0.15s ease;
+
+                &:nth-child(odd) {
+                    background: var(--analysis-cell-stripe, var(--bg-subtle));
+                }
 
                 &:last-child {
                     border-bottom: none;
                 }
 
                 &:hover {
-                    background: rgba(var(--palette-white-rgb), 0.02);
+                    background: var(--color-hover-bg);
                 }
 
                 .rowName {
                     font-size: 13px;
-                    color: var(--palette-slate-400);
+                    color: var(--text-secondary);
                     font-weight: 600;
                     white-space: nowrap;
                     overflow: hidden;

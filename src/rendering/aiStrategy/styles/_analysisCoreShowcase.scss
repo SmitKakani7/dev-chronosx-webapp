@@ -8,7 +8,7 @@
         padding: 10px 0 24px;
         margin-bottom: 0;
         box-shadow: none;
-        border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
+        border-bottom: 1px solid var(--analysis-section-divider, var(--color-border));
 
         .scoreShowcaseContentGrid {
             display: grid;
@@ -37,8 +37,8 @@
             width: 100%;
 
             .pillarSummaryRow {
-                background: rgba(var(--palette-white-rgb), 0.02);
-                border: 1px solid rgba(var(--palette-white-rgb), 0.06);
+                background: var(--analysis-card-surface, var(--bg-subtle));
+                border: 1px solid var(--color-border-subtle);
                 border-radius: 10px;
                 padding: 12px 16px;
                 display: grid;
@@ -48,8 +48,33 @@
                 transition: all 0.2s ease;
 
                 &:hover {
-                    background: rgba(var(--palette-white-rgb), 0.04);
-                    border-color: rgba(var(--palette-emerald-rgb), 0.25);
+                    background: var(--color-card-hover);
+                    border-color: var(--color-border);
+                }
+
+                :global(html[data-theme='dark']) & {
+                    --pillar-accent-rgb: var(--color-bullish-rgb);
+                    --pillar-accent-opacity: 0.1;
+                    background:
+                        linear-gradient(105deg, rgba(var(--pillar-accent-rgb), var(--pillar-accent-opacity)), transparent 54%),
+                        var(--analysis-card-surface);
+                    box-shadow: inset 2px 0 rgba(var(--pillar-accent-rgb), 0.55), var(--analysis-card-highlight);
+
+                    &:has(.momentumBadge) {
+                        --pillar-accent-rgb: var(--color-accent-rgb);
+                    }
+
+                    &:has(.structureBadge) {
+                        --pillar-accent-rgb: var(--color-info-rgb);
+                    }
+
+                    &:hover {
+                        --pillar-accent-opacity: 0.16;
+                    }
+
+                    .pillarIconWrap {
+                        background: rgba(var(--pillar-accent-rgb), 0.14);
+                    }
                 }
 
                 @media (max-width: 680px) {
@@ -67,7 +92,7 @@
                         width: 26px;
                         height: 26px;
                         border-radius: 6px;
-                        background: rgba(var(--palette-white-rgb), 0.04);
+                        background: var(--color-primary-subtle);
                         display: flex;
                         align-items: center;
                         justify-content: center;
@@ -96,7 +121,7 @@
                     .pillarTrack {
                         width: 100%;
                         height: 6px;
-                        background: rgba(var(--palette-white-rgb), 0.08);
+                        background: var(--color-border-medium);
                         border-radius: 9999px;
                         overflow: hidden;
 
@@ -163,8 +188,8 @@
                 align-items: center;
                 justify-content: space-between;
                 padding: 10px 14px;
-                background: rgba(var(--palette-black-rgb), 0.35);
-                border: 1px solid rgba(var(--palette-white-rgb), 0.05);
+                background: var(--analysis-card-surface, var(--bg-subtle));
+                border: 1px solid var(--color-border-subtle);
                 border-radius: 8px;
                 margin-top: 2px;
 
@@ -198,6 +223,20 @@
 
     /* Speedometer Gauge Styles */
     .speedometerContainer {
+        background: var(--analysis-card-surface, var(--bg-subtle));
+        border-radius: 10px;
+        box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+
+        :global(html[data-theme='dark']) & {
+            background:
+                radial-gradient(ellipse at 50% 28%, rgba(var(--palette-cyan-glow-rgb), 0.1), transparent 70%),
+                linear-gradient(155deg, rgba(var(--palette-white-rgb), 0.045), transparent 43%, rgba(var(--palette-black-rgb), 0.19)),
+                var(--analysis-card-surface);
+            box-shadow:
+                inset 0 0 0 1px var(--color-border-subtle),
+                var(--analysis-card-highlight),
+                0 6px 16px rgba(var(--palette-black-rgb), 0.25);
+        }
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -460,8 +499,8 @@
         }
 
         .aiHeadlineBanner {
-            background: rgba(var(--palette-emerald-rgb), 0.08);
-            border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+            background: var(--analysis-quote-surface, var(--color-primary-subtle));
+            border: 1px solid var(--color-border);
             border-left: 3px solid var(--brand-primary);
             padding: 12px 16px;
             border-radius: 6px;
@@ -500,8 +539,9 @@
             }
 
             .aiInsightCard {
-                background: rgba(var(--palette-black-rgb), 0.4);
-                border: 1px solid rgba(var(--palette-white-rgb), 0.06);
+                background: var(--analysis-card-surface, var(--bg-subtle));
+                box-shadow: var(--analysis-card-highlight, none);
+                border: 1px solid var(--color-border-subtle);
                 border-radius: 8px;
                 padding: 12px 14px;
                 display: flex;
@@ -523,13 +563,13 @@
                         font-size: 11px;
                         font-weight: 700;
                         letter-spacing: 0.5px;
-                        color: rgba(var(--palette-white-rgb), 0.7);
+                        color: var(--text-secondary);
                     }
                 }
 
                 .insightParagraph {
                     font-size: 12px;
-                    color: rgba(var(--palette-white-rgb), 0.85);
+                    color: var(--text-primary);
                     line-height: 1.5;
                     margin: 0;
                 }
