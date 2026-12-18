@@ -91,15 +91,15 @@
     }
 
     &.signalSell {
-        background: rgba(239, 68, 68, 0.15);
-        border: 1px solid rgba(239, 68, 68, 0.35);
-        color: var(--palette-red-500);
+        background: var(--color-status-bearish-subtle);
+        border: 1px solid var(--color-status-bearish-border);
+        color: var(--color-status-bearish);
     }
 
     &.signalNeutral {
-        background: rgba(var(--palette-white-rgb), 0.08);
-        border: 1px solid rgba(var(--palette-white-rgb), 0.15);
-        color: #D1D5DB;
+        background: var(--color-status-neutral-subtle);
+        border: 1px solid var(--color-status-neutral-border);
+        color: var(--color-status-neutral);
     }
 }
 

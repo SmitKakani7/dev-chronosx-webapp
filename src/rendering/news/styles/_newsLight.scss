@@ -151,15 +151,15 @@
                 }
 
                 &.bearish {
-                    background: rgba(239, 68, 68, 0.12);
-                    color: var(--palette-red-600);
-                    border: 1px solid rgba(239, 68, 68, 0.3);
+                    background: var(--color-status-bearish-subtle);
+                    color: var(--color-status-bearish);
+                    border: 1px solid var(--color-status-bearish-border);
                 }
 
                 &.neutral {
-                    background: var(--palette-slate-100);
-                    color: var(--palette-slate-600);
-                    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+                    background: var(--color-status-neutral-subtle);
+                    color: var(--color-status-neutral);
+                    border: 1px solid var(--color-status-neutral-border);
                 }
             }
         }

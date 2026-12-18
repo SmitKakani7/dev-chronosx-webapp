@@ -2,6 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
+import { getMarketStatusBadgeStyle, getMarketStatusColor } from '@/lib/marketStatusColors';
 import styles from './tradeSnap.module.scss';
 import { ClockIcon, ChartIcon, EyeIcon } from '@/icons/tradeSnapIcons';
 import { tr, useServerText } from '@/lib/i18n';
@@ -96,6 +97,7 @@ export default function AnalysisResultItem({
                     </div>
                     <div
                         className={`${styles.signalPill} ${isBuy ? styles.signalBuy : isSell ? styles.signalSell : styles.signalNeutral}`}
+                        style={getMarketStatusBadgeStyle(getMarketStatusColor(call))}
                     >
                         {isBuy && <img src="/assets/images/bull.png" alt={t('tradeSnap.analysisResultItem.bull', 'Bull')} className={styles.miniSignalImg} />}
                         {isSell && <img src="/assets/images/bear.png" alt={t('tradeSnap.analysisResultItem.bear', 'Bear')} className={styles.miniSignalImg} />}

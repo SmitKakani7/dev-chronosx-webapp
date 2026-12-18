@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { getMarketStatusBadgeStyle } from '@/lib/marketStatusColors';
 import styles from '../aiStrategy.module.scss';
 import { CircleCheckIcon, getScoreColor, IndicatorIcon } from '@/icons/analysisIcons';
 
@@ -49,11 +50,7 @@ export default function EvidenceSection({
                                 </div>
                                 <span
                                     className={styles.evidenceActionPill}
-                                    style={{
-                                        color: itemColor,
-                                        backgroundColor: `${itemColor}15`,
-                                        borderColor: `${itemColor}35`
-                                    }}
+                                    style={getMarketStatusBadgeStyle(itemColor)}
                                 >
                                     {data.label}
                                 </span>

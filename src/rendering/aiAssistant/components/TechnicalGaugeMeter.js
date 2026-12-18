@@ -8,6 +8,7 @@ import {
     describeArc,
     TECHNICAL_I18N,
 } from '../utils/technicalGauge';
+import { getMarketSignalColor, getMarketStatusBadgeStyle } from '@/lib/marketStatusColors';
 import styles from '../aiAssistant.module.scss';
 
 export default function TechnicalGaugeMeter({
@@ -236,18 +237,13 @@ export default function TechnicalGaugeMeter({
                         <div className={styles.indicatorsListDrawer}>
                             {data.indicators.map((ind, idx) => {
                                 const sig = String(ind?.signal || 'NEUTRAL').toUpperCase();
-                                const sigColor = palette[sig] || palette.NEUTRAL;
                                 return (
                                     <div key={idx} className={styles.indicatorRow}>
                                         <div className={styles.indicatorHeaderRow}>
                                             <span className={styles.indicatorName} title={ind.name}>{ind.name}</span>
                                             <span
                                                 className={styles.indicatorSignalBadge}
-                                                style={{
-                                                    backgroundColor: `${sigColor}22`,
-                                                    color: sigColor,
-                                                    borderColor: `${sigColor}44`,
-                                                }}
+                                                style={getMarketStatusBadgeStyle(getMarketSignalColor(sig))}
                                             >
                                                 {sig}
                                             </span>

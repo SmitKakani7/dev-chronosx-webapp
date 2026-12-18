@@ -248,8 +248,8 @@
         flex-shrink: 0;
 
         &.verdictBullish { background: rgba(var(--color-bullish-rgb), 0.16); color: var(--color-bullish); border: 1px solid rgba(var(--color-bullish-rgb), 0.4); }
-        &.verdictBearish { background: rgba(239, 68, 68, 0.16); color: var(--palette-red-500); border: 1px solid rgba(239, 68, 68, 0.4); }
-        &.verdictNeutral { background: rgba(59, 130, 246, 0.16); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.4); }
+        &.verdictBearish { background: var(--color-status-bearish-subtle); color: var(--color-status-bearish); border: 1px solid var(--color-status-bearish-border); }
+        &.verdictNeutral { background: var(--color-status-neutral-subtle); color: var(--color-status-neutral); border: 1px solid var(--color-status-neutral-border); }
     }
 
     @container headerstrip (max-width: 440px) {
@@ -374,11 +374,11 @@
             }
 
             &.signalBearish {
-                color: var(--palette-red-500);
+                color: var(--color-status-bearish);
             }
 
             &.signalNeutral {
-                color: var(--palette-slate-400);
+                color: var(--color-status-neutral);
             }
         }
     }
@@ -593,13 +593,13 @@
             }
 
             &.sentimentBearish {
-                background: rgba(239, 68, 68, 0.15);
-                color: var(--palette-red-500);
+                background: var(--color-status-bearish-subtle);
+                color: var(--color-status-bearish);
             }
 
             &.sentimentNeutral {
-                background: rgba(59, 130, 246, 0.15);
-                color: #60A5FA;
+                background: var(--color-status-neutral-subtle);
+                color: var(--color-status-neutral);
             }
         }
 

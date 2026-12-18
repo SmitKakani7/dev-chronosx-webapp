@@ -3,6 +3,7 @@
 import { useState, useCallback } from 'react';
 import { toast } from '@/components/toast';
 import { tr, formatDate } from '@/lib/i18n';
+import { inlinePdfGaugeColors } from '../utils/inlinePdfGaugeColors';
 
 export function useTradeSnapExport() {
     const [isExporting, setIsExporting] = useState(false);
@@ -137,6 +138,8 @@ export function useTradeSnapExport() {
                         clonedDoc.querySelectorAll('[class*="gaugeNeedleGroup"]').forEach((g) => {
                             g.style.color = '#0F172A';
                         });
+                        inlinePdfGaugeColors(target);
+
                         // 7. Inject dedicated print/PDF page-break styles into cloned document
                         const styleEl = clonedDoc.createElement('style');
                         styleEl.innerHTML = `

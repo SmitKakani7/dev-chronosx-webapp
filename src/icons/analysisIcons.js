@@ -1,5 +1,6 @@
 'use client';
 
+import { getMarketStatusColor, MARKET_STATUS_COLORS } from '@/lib/marketStatusColors';
 import styles from '@/rendering/aiStrategy/aiStrategy.module.scss';
 
 // SVG Icon Components
@@ -130,10 +131,12 @@ export const TrendBoxIcon = ({ isBullish }) => (
 
 // Helper functions for parsing colors and values
 export function getScoreColor(label = '') {
-    const l = label.toLowerCase();
-    if (l.includes('bullish') || l.includes('buying') || l.includes('buy') || l.includes('oversold')) return '#10b981';
-    if (l.includes('bearish') || l.includes('selling') || l.includes('sell') || l.includes('overbought')) return '#ef4444';
-    return '#38BDF8'; // Neutral / Ranging
+    const statusColor = getMarketStatusColor(label);
+    if (statusColor) return statusColor;
+    const l = String(label ?? '').toLowerCase();
+    if (l.includes('bullish') || l.includes('buying') || l.includes('buy') || l.includes('oversold')) return MARKET_STATUS_COLORS.bullish;
+    if (l.includes('selling') || l.includes('sell') || l.includes('overbought')) return MARKET_STATUS_COLORS.bearish;
+    return 'var(--color-info)';
 }
 
 export function formatValue(val) {

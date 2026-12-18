@@ -4,6 +4,7 @@ import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from '../aiStrategy.module.scss';
 import { IndicatorIcon, CircleCheckIcon, formatValue } from '@/icons/analysisIcons';
+import { getMarketStatusBadgeStyle, getMarketStatusColor, MARKET_STATUS_COLORS } from '@/lib/marketStatusColors';
 
 export default function MomentumSection({
     momentumIndicators = {},
@@ -55,18 +56,12 @@ export default function MomentumSection({
     const stochK = Math.round(Number(momentum.stoch_k || stochKChip?.value || 91));
     const stochD = Math.round(Number(momentum.stoch_d || 87));
 
-    const getActionStyle = (action = '') => {
-        const lower = action.toLowerCase();
-        if (lower.includes('overbought')) {
-            return { color: '#F43F5E', borderColor: 'rgba(244, 63, 94, 0.35)', background: 'rgba(244, 63, 94, 0.12)' };
-        }
-        if (lower.includes('oversold')) {
-            return { color: '#38BDF8', borderColor: 'rgba(56, 189, 248, 0.35)', background: 'rgba(56, 189, 248, 0.12)' };
-        }
-        if (lower.includes('bull') || lower.includes('buy')) {
-            return { color: '#10B981', borderColor: 'rgba(16, 185, 129, 0.35)', background: 'rgba(16, 185, 129, 0.12)' };
-        }
-        return { color: '#EAB308', borderColor: 'rgba(234, 179, 8, 0.35)', background: 'rgba(234, 179, 8, 0.12)' };
+    const getActionColor = (action) => {
+        const lower = String(action).toLowerCase();
+        if (lower.includes('overbought')) return 'var(--palette-rose-500)';
+        if (lower.includes('oversold')) return 'var(--color-info)';
+        if (lower.includes('bull') || lower.includes('buy')) return MARKET_STATUS_COLORS.bullish;
+        return getMarketStatusColor(action, MARKET_STATUS_COLORS.neutral);
     };
 
     return (
@@ -74,7 +69,7 @@ export default function MomentumSection({
             {/* Header */}
             <div className={styles.domainHeaderRow}>
                 <div className={styles.domainTitleGroup}>
-                    <div className={styles.domainIconWrap} style={{ color: '#00B7FF', background: 'rgba(0, 183, 255, 0.1)', borderColor: 'rgba(0, 183, 255, 0.25)' }}>
+                    <div className={styles.domainIconWrap} style={getMarketStatusBadgeStyle('var(--color-primary)')}>
                         <IndicatorIcon type="momentum" />
                     </div>
                     <div>
@@ -84,11 +79,7 @@ export default function MomentumSection({
                 </div>
                 <div
                     className={styles.domainSentimentBadge}
-                    style={{
-                        color: '#00B7FF',
-                        borderColor: 'rgba(0, 183, 255, 0.35)',
-                        background: 'rgba(0, 183, 255, 0.1)'
-                    }}
+                    style={getMarketStatusBadgeStyle('var(--color-primary)')}
                 >
                     {t('aiStrategy.momentumSection.badge', 'RSI • MACD • STOCH')}
                 </div>
@@ -102,7 +93,7 @@ export default function MomentumSection({
                     <div className={styles.visualSliderBlock}>
                         <div className={styles.sliderHeaderRow}>
                             <span className={styles.sliderName}>
-                                RSI (14) <span style={{ color: '#10B981' }}>{t('aiStrategy.momentumSection.overbought', 'Overbought (>70)')}</span>
+                                RSI (14) <span style={{ color: MARKET_STATUS_COLORS.bullish }}>{t('aiStrategy.momentumSection.overbought', 'Overbought (>70)')}</span>
                             </span>
                             <span className={styles.sliderValueText}>{rsiVal.toFixed(2)}</span>
                         </div>
@@ -122,7 +113,7 @@ export default function MomentumSection({
                     <div className={styles.visualSliderBlock}>
                         <div className={styles.sliderHeaderRow}>
                             <span className={styles.sliderName}>MACD (12, 26, 9)</span>
-                            <span className={styles.macdActionTag} style={{ color: '#10B981' }}>{t('aiStrategy.momentumSection.bullish', 'Bullish')}</span>
+                            <span className={styles.macdActionTag} style={{ color: MARKET_STATUS_COLORS.bullish }}>{t('aiStrategy.momentumSection.bullish', 'Bullish')}</span>
                         </div>
                         <div className={styles.macdTrack}>
                             <div className={styles.macdZeroLine} />
@@ -131,7 +122,7 @@ export default function MomentumSection({
                                 style={{
                                     width: '22%',
                                     left: '50%',
-                                    background: '#10B981'
+                                    background: MARKET_STATUS_COLORS.bullish
                                 }}
                             />
                         </div>
@@ -165,14 +156,13 @@ export default function MomentumSection({
                 <div className={styles.seamlessListColumn}>
                     <div className={styles.cleanIndicatorsListTable}>
                         {momentumChips.map((chip, i) => {
-                            const actStyle = getActionStyle(chip.action);
                             return (
                                 <div key={i} className={styles.indicatorTableRow}>
                                     <span className={styles.rowName}>{chip.label}</span>
                                     <span className={styles.rowValue}>{formatValue(chip.value)}</span>
                                     <span
                                         className={styles.rowAction}
-                                        style={{ color: actStyle.color }}
+                                        style={{ color: getActionColor(chip.action) }}
                                     >
                                         {chip.action || t('aiStrategy.momentumSection.bullish', 'Bullish')}
                                     </span>
@@ -194,7 +184,7 @@ export default function MomentumSection({
                     <ul className={styles.domainEvidenceList}>
                         {evidenceList.map((item, idx) => (
                             <li key={idx} className={styles.domainEvidenceItem}>
-                                <CircleCheckIcon color="#00B7FF" />
+                                <CircleCheckIcon color="var(--color-primary)" />
                                 <span>{typeof item === 'string' ? item : item.text || item.description}</span>
                             </li>
                         ))}

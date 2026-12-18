@@ -189,8 +189,8 @@
         }
 
         .signalNeutral {
-            background: #2d2d34;
-            color: var(--text-on-dark);
+            background: var(--color-status-neutral-subtle);
+            color: var(--color-status-neutral);
         }
 
         .detailBox {

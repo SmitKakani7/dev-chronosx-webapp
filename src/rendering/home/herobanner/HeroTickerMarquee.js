@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { navigateFeature } from '@/lib/authRedirect';
 import { useLiveTickerPrices } from '@/lib/useLiveTickerPrices';
+import { getMarketStatusColor } from '@/lib/marketStatusColors';
 import styles from './herobanner.module.scss';
 
 // Official TradingView Country Flags & Currency Logos (Real-time baseline quotes)
@@ -174,7 +175,7 @@ const TickerCard = React.memo(function TickerCard({ item, flashDir, onClick }) {
         <div className={styles.tickerCardTop}>
           <span className={styles.tickerCardName}>{item.name}</span>
           <span className={styles.tickerCardSymbol}>{item.symbol}</span>
-          <span className={styles.tickerSignalPill}>{signalMap[item.signal] || item.signal}</span>
+          <span className={styles.tickerSignalPill} style={{ color: getMarketStatusColor(item.signal) }}>{signalMap[item.signal] || item.signal}</span>
         </div>
         <div className={styles.tickerCardBottom}>
           <span className={`${styles.tickerPrice} ${flashDir === 'up' ? styles.flashUp : flashDir === 'down' ? styles.flashDown : ''}`}>
