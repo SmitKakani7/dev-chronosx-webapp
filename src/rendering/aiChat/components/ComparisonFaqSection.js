@@ -94,7 +94,7 @@ export default function ComparisonFaqSection({ openFaq, setOpenFaq }) {
 
             {/* 7. FREQUENTLY ASKED QUESTIONS (FAQ SECTION) */}
             <section className={styles.faqSection}>
-                <div className="container-xs4">
+                <div className="container">
                     <SectionHeader
                         badge={t('aiChat.faqBadge', 'FREQUENTLY ASKED QUESTIONS')}
                         title1={t('aiChat.faqTitle1', 'ANSWERS TO')}

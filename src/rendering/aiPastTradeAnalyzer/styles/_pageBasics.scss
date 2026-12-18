@@ -1,4 +1,6 @@
 .pageWrapper {
+    @include page-layout;
+
     position: relative;
     padding: 0;
     min-height: 100vh;

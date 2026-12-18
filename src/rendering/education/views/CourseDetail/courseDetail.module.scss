@@ -1,0 +1,103 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../styles/glass' as *;
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-areas:
+    "header enroll"
+    "content enroll";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 5vw, 68px);
+
+  @include respond-to("md") {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "header"
+      "enroll"
+      "content";
+  }
+}
+
+.header {
+  grid-area: header;
+}
+
+.meta {
+  margin-top: 22px;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+}
+
+.enroll {
+  @include glass;
+  grid-area: enroll;
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  padding: 10px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  @include respond-to("md") {
+    position: static;
+    margin-top: 32px;
+  }
+
+  @media (min-width: 641px) and (max-width: 1024px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+.enrollBody {
+  display: grid;
+  gap: 14px;
+  padding: 20px 14px 14px;
+}
+
+.content {
+  grid-area: content;
+  display: grid;
+  gap: 52px;
+  align-content: start;
+  margin-top: 52px;
+}
+
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to("sm") {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  li {
+    display: flex;
+    gap: 11px;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--edu-accent);
+  }
+}
+
+.curriculum {
+  margin-top: 20px;
+}

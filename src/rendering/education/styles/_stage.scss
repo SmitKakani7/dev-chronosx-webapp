@@ -1,0 +1,12 @@
+// Sections that hold still while the page scrolls through them. Keep in step with
+// PINNED_QUERY in useScrollTimeline.js.
+@mixin pinned {
+  @media (min-width: 1025px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin full-bleed {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}

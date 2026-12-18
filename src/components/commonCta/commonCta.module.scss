@@ -11,7 +11,7 @@
     .bannerCardFull {
         position: relative;
         width: 100%;
-        padding: 95px 0 90px 0;
+        padding: var(--page-section-space, 95px) 0 var(--page-section-space, 90px);
         background: radial-gradient(120% 120% at 50% 0%, #0F203B 0%, #040709 55%, var(--palette-page-darker) 100%);
         border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
         box-shadow: 0 30px 90px rgba(var(--palette-black-rgb), 0.95), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.35);
@@ -23,11 +23,11 @@
         transition: all 0.35s ease;
 
         @include respond-to("tab") {
-            padding: 70px 0 65px 0;
+            padding: var(--page-section-space, 70px) 0 var(--page-section-space, 65px);
         }
 
         @include respond-to("sm") {
-            padding: 50px 0 45px 0;
+            padding: var(--page-section-space, 50px) 0 var(--page-section-space, 45px);
         }
 
         .cardShimmerTop {
@@ -59,6 +59,8 @@
         }
 
         .content {
+            /* Keep the standard title size: a larger one runs into the wolf on the right */
+            --page-h2: initial;
             position: relative;
             z-index: 3;
             display: flex;

@@ -2,30 +2,22 @@
 .auditSection {
     position: relative;
     z-index: 2;
-    padding: 95px 0;
-
-    @include respond-to('md') {
-        padding: 70px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 60px 0;
-    }
+    @include section-space;
 }
 
 .auditLayout {
     display: grid;
-    grid-template-columns: 1fr 1.45fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
     gap: 36px;
     align-items: flex-start;
 
     @include respond-to('lg') {
-        grid-template-columns: 1fr 1.35fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
         gap: 28px;
     }
 
     @include respond-to('md') {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 40px;
     }
 }
@@ -37,15 +29,11 @@
 
 .columnTitle {
     color: var(--text-on-dark);
-    font-size: 32px;
+    font-size: var(--page-h2);
     font-weight: 800;
     font-family: var(--font-roboto-sans);
     margin-bottom: 8px;
     letter-spacing: -0.5px;
-
-    @include respond-to('sm') {
-        font-size: 26px;
-    }
 }
 
 .columnSubtitle {
@@ -478,12 +466,12 @@
 /* Bento Grid: What Went Wrong vs How to Improve */
 .auditBentoGrid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 18px;
 
     @include respond-to('sm') {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

@@ -1,0 +1,425 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../styles/stage' as *;
+
+$ease: cubic-bezier(0.16, 0.8, 0.2, 1);
+// The splash loader covers the page for about two seconds on first load.
+$entrance: 1.8s;
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+// Path lengths are normalised to 100, so a dash of --length travels from above the top to past the end.
+@keyframes glint {
+  0% {
+    stroke-dashoffset: calc(var(--length) * 1px);
+    opacity: 0;
+  }
+
+  15%,
+  70% {
+    opacity: calc(var(--strength) * var(--dim));
+  }
+
+  100% {
+    stroke-dashoffset: calc(var(--length) * 1px - 100px);
+    opacity: 0;
+  }
+}
+
+// A faint upright line that fades out at both ends.
+@mixin divider {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.2) 25% 75%, transparent);
+}
+
+// The photo is dark in both themes, so the hero keeps light text on it in both.
+.hero {
+  --text-primary: #ffffff;
+  --text-secondary: rgba(232, 243, 252, 0.86);
+  --text-muted: rgba(214, 231, 245, 0.74);
+  --edu-accent: #8fdcff;
+  --edu-line: rgba(255, 255, 255, 0.13);
+  --edu-line-strong: rgba(255, 255, 255, 0.3);
+  --edu-inset: rgba(255, 255, 255, 0.07);
+  --edu-inset-hover: rgba(255, 255, 255, 0.14);
+  --edu-glass: rgba(10, 20, 34, 0.5);
+  --edu-edge: rgba(190, 234, 255, 0.55);
+  --edu-edge-low: rgba(190, 234, 255, 0.26);
+  --edu-edge-inner: rgba(120, 205, 255, 0.2);
+
+  position: relative;
+  @include full-bleed;
+  display: flex;
+  // One screen, so the cards are always in view.
+  min-height: clamp(700px, 100svh, 1400px);
+  // Pulled up behind the header so the photo has no visible top edge.
+  margin-top: -132px;
+  padding: 150px 0 48px;
+  color: var(--text-primary);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+
+  // Fading a dark photo into a white page looks smoky; end it on a clean curve.
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    border-radius: 0 0 40px 40px;
+  }
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  background: #01040b;
+  mask-image: linear-gradient(#000 92%, transparent 100%);
+
+  // Softens the light streaks under the words so they stay readable.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #8095ab 0%, #8095ab 34%, #ffffff 58%);
+    // Multiplied, so the streaks darken without going grey.
+    mix-blend-mode: multiply;
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    mask-image: none;
+  }
+}
+
+// The photo fills the whole hero. It is held to the top right, so any overflow is cut
+// from the left and bottom and never from the face.
+.media,
+.streaks {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: max(100cqw, 100cqh * 1671 / 941);
+  aspect-ratio: 1671 / 941;
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+// Kept outside .photo: inside, every frame would redraw its masks and blending.
+.streaks {
+  path {
+    stroke-dasharray: var(--length) 200;
+    stroke-linecap: round;
+    animation: glint var(--duration) linear var(--delay) infinite;
+  }
+}
+
+.glow {
+  --length: 20;
+  --strength: 0.28;
+  stroke: #2fbcff;
+  stroke-width: 9;
+}
+
+.core {
+  --length: 13;
+  --strength: 0.95;
+  stroke: #d6f5ff;
+  stroke-width: 2.4;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: min(54%, 680px);
+  margin: auto 0;
+
+  > * {
+    animation: rise 1s $ease ($entrance + 0.3s) backwards;
+  }
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-roboto-sans);
+  font-size: clamp(44px, 5.4vw, 88px);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+
+  span,
+  strong {
+    display: block;
+    white-space: nowrap;
+  }
+
+  strong {
+    padding-bottom: 0.06em;
+    background: linear-gradient(95deg, #ffffff 20%, #8fdcff 100%);
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+  }
+}
+
+.lead {
+  max-width: 46ch;
+  margin: 20px 0 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+  gap: 16px;
+  animation: rise 1s $ease ($entrance + 0.6s) backwards;
+}
+
+.card {
+  margin: 0;
+  padding: 24px 28px;
+  border: 1px solid rgba(150, 220, 255, 0.24);
+  border-radius: 26px;
+  // Liquid glass: a soft reflection from above, blue light pooling at the foot, a clear tint.
+  background:
+    radial-gradient(70% 60% at 18% 0%, rgba(214, 241, 255, 0.2), transparent 100%),
+    radial-gradient(80% 70% at 85% 100%, rgba(0, 150, 255, 0.2), transparent 100%),
+    rgba(8, 22, 40, 0.42);
+  box-shadow:
+    inset 0 1.5px 1px var(--edu-edge),
+    inset 0 -1px 1px var(--edu-edge-low),
+    inset 0 10px 24px -8px var(--edu-edge-inner),
+    0 20px 50px rgba(0, 8, 20, 0.45);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+
+  div {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+  }
+
+  div + div::before {
+    @include divider;
+    left: 0;
+  }
+
+  dt {
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    font-size: clamp(36px, 3.4vw, 52px);
+    font-weight: 400;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.highlights {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 48px;
+  list-style: none;
+
+  &::before {
+    @include divider;
+    top: 24px;
+    bottom: 24px;
+    left: 50%;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--edu-line);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(143, 220, 255, 0.26), rgba(0, 120, 220, 0.12));
+  box-shadow: inset 0 1px 1px var(--edu-edge), inset 0 5px 10px var(--edu-edge-inner);
+  color: var(--edu-accent);
+}
+
+// Short laptop screens: keep everything above the fold.
+@media (min-width: 1025px) and (max-height: 800px) {
+  .hero {
+    min-height: max(640px, 100svh);
+    padding: 100px 0 24px;
+  }
+
+  .inner {
+    gap: 20px;
+  }
+
+  .headline {
+    font-size: clamp(44px, 4.8vw, 72px);
+  }
+
+  .card {
+    padding-block: 20px;
+  }
+}
+
+// Words first, then the whole portrait, then the cards just over its bottom edge.
+@include respond-to("md") {
+  .hero {
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 40px;
+    background: #01040b;
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      border-radius: 0 0 32px 32px;
+    }
+  }
+
+  .inner {
+    display: contents;
+  }
+
+  .copy,
+  .cards {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding: 0 16px;
+  }
+
+  .copy {
+    max-width: 640px;
+  }
+
+  .backdrop {
+    position: relative;
+    inset: auto;
+    order: 1;
+    width: 100%;
+    height: calc(100vw * 941 / 1671);
+    margin-top: 8px;
+  }
+
+  .photo {
+    mask-image: none;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .media {
+    // Blends into the dark sections above and below it.
+    mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent);
+  }
+
+  // The photo is much smaller here, so the lines are drawn thicker to stay visible.
+  // No words sit on it either, so every line shows.
+  .streaks path {
+    --dim: 1;
+  }
+
+  .glow {
+    stroke-width: 16;
+  }
+
+  .core {
+    stroke-width: 5;
+  }
+
+  .cards {
+    order: 2;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: -20px;
+  }
+}
+
+@include respond-to("tab") {
+  .hero {
+    margin-top: -108px;
+    padding-top: 124px;
+  }
+}
+
+@include respond-to("sm") {
+  .headline {
+    font-size: clamp(40px, 12.4vw, 64px);
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .highlights {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy > *,
+  .cards {
+    animation: none;
+  }
+
+  .streaks {
+    display: none;
+  }
+}

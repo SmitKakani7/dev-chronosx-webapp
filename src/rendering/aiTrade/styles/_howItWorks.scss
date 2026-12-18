@@ -4,25 +4,21 @@
 .howItWorksSection {
     position: relative;
     z-index: 2;
-    padding: 80px 0;
-
-    @include respond-to('md') {
-        padding: 65px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 60px 0;
-    }
+    @include section-space;
 }
 
 .stepsGrid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
 
     @include respond-to('md') {
-        grid-template-columns: 1fr;
+        @include two-column-grid;
         gap: 20px;
+    }
+
+    @include respond-to('sm') {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

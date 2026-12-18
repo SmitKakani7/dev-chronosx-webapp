@@ -95,7 +95,7 @@ export default function StrategyComparisonFaq({
 
             {/* FAQ Section */}
             <section className={styles.faqSection}>
-                <div className="container-xs4">
+                <div className="container">
                     <SectionHeader
                         badge={t('strategyPage.faqBadge', 'FREQUENTLY ASKED QUESTIONS')}
                         title1={t('strategyPage.faqTitle1', 'ANSWERS TO')}

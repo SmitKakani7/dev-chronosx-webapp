@@ -1,0 +1,257 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../styles/glass' as *;
+@use '../../styles/stage' as *;
+
+.section {
+  position: relative;
+  padding-top: var(--edu-section-gap);
+}
+
+.stage {
+  position: relative;
+
+  // Light spilling from the screen onto the floor.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 10% calc(50% - 50vw) 0;
+    background: radial-gradient(46% 50% at 50% 62%, var(--edu-spill), transparent 72%);
+    pointer-events: none;
+  }
+
+  --edu-spill: rgba(18, 46, 72, 0.75);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    --edu-spill: rgba(208, 229, 243, 0.9);
+  }
+}
+
+// Extra height for the board to hold still in: one step of scroll per lesson.
+.track {
+  position: relative;
+
+  @include pinned {
+    &::after {
+      content: '';
+      display: block;
+      height: calc(var(--count) * 20vh);
+    }
+  }
+}
+
+.board {
+  position: relative;
+
+  @include pinned {
+    position: sticky;
+    // Centred, but never under the site header.
+    top: max(96px, calc(50vh - 280px));
+  }
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 31%, 400px);
+  // The lesson list takes up any spare height, so the exercise below it has no empty gap.
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    'player curriculum'
+    'player remember';
+  gap: 16px;
+
+  // Coloured light behind the panels. Without it clear glass has nothing to show.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -120px -190px;
+    background:
+      radial-gradient(34% 46% at 16% 22%, var(--edu-light-a), transparent 100%),
+      radial-gradient(38% 50% at 58% 92%, var(--edu-light-b), transparent 100%),
+      radial-gradient(26% 46% at 84% 36%, var(--edu-light-a), transparent 100%);
+    // Dies away before the box ends, so no straight edge shows.
+    mask-image: radial-gradient(50% 50%, #000 45%, transparent 100%);
+    pointer-events: none;
+  }
+
+  --edu-light-a: rgba(0, 132, 235, 0.5);
+  --edu-light-b: rgba(0, 183, 255, 0.36);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    --edu-light-a: rgba(94, 190, 250, 0.5);
+    --edu-light-b: rgba(120, 214, 255, 0.5);
+  }
+}
+
+.player {
+  grid-area: player;
+}
+
+.curriculum,
+.remember {
+  @include glass-gloss;
+  position: relative;
+  padding: 20px 22px;
+
+  h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: var(--font-inter);
+    font-size: 17px;
+    font-weight: 650;
+  }
+}
+
+.curriculum {
+  grid-area: curriculum;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+  transition: border-color 0.5s ease;
+
+  &[data-complete] {
+    border-color: var(--edu-action);
+  }
+
+  ul {
+    display: grid;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+  }
+
+  li + li {
+    border-top: 1px solid var(--edu-line);
+  }
+
+  button {
+    @include focus-ring;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.35;
+    text-align: start;
+    cursor: pointer;
+
+    > span:last-child {
+      display: flex;
+      flex: 1;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  }
+
+  small {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+
+  p {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tick {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--edu-line-strong);
+  border-radius: 50%;
+  color: transparent;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.2s ease;
+
+  [aria-pressed='true'] > & {
+    border-color: var(--edu-action);
+    background: var(--edu-action);
+    color: var(--text-on-brand);
+  }
+}
+
+.remember {
+  grid-area: remember;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  p {
+    margin: 10px 0 14px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  a {
+    margin-top: auto;
+  }
+}
+
+.ring {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+
+  svg circle {
+    transition: stroke-dasharray 0.6s ease;
+  }
+
+  > span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+
+    svg {
+      color: var(--edu-accent);
+    }
+  }
+}
+
+@include respond-to("md") {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas:
+      'player player'
+      'curriculum remember';
+  }
+}
+
+@include respond-to("sm") {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'player' 'curriculum' 'remember';
+  }
+}

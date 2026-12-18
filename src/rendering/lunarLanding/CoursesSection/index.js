@@ -91,7 +91,7 @@ export default function CoursesSection() {
         {/* 4 Illustrated Academy Track Modules */}
         <div className={styles.academyGrid}>
           {COURSES_CONTENT.categories.map((course, idx) => (
-            <Link key={course.title} href={COURSES_CONTENT.cta.href} className={styles.academyCard}>
+            <Link key={course.title} href={course.href} className={styles.academyCard}>
               <div className={styles.cardMeta}>
                 <span className={styles.trackTag}>{course.tag}</span>
                 <div className={styles.cardMetaRight}>

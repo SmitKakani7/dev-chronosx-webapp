@@ -57,7 +57,7 @@ export default function StepsPillarsSection() {
 
             {/* 2. 3 SIMPLE STEPS */}
             <section className={styles.stepsSection}>
-                <div className="container">
+                <div>
                     <SectionHeader
                         badge={t('tradeAudit.howItWorksBadge', 'HOW IT WORKS')}
                         title1={t('tradeAudit.howItWorksTitle1', '3 SIMPLE')}

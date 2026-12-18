@@ -5,21 +5,11 @@
 .demoSection {
     position: relative;
     z-index: 2;
-    padding: 80px 0;
-
-    @include respond-to('md') {
-        padding: 65px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 60px 0;
-    }
+    @include section-space;
 }
 
 .terminalCockpit,
 .chatTerminalCard {
-    max-width: 1080px;
-    margin: 0 auto;
     border-radius: 20px;
     background: rgba(var(--palette-surface-rgb), 0.95);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
@@ -397,7 +387,7 @@
 /* Telemetry Grid */
 .telemetryGrid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     padding: 16px;
     border-radius: 12px;
@@ -405,7 +395,7 @@
     border: 1px solid rgba(var(--palette-white-rgb), 0.06);
 
     @include respond-to('sm') {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 10px;
     }
 }
