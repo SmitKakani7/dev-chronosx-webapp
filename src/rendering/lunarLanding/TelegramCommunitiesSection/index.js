@@ -73,9 +73,7 @@ export default function TelegramCommunitiesSection() {
 
           <div className={styles.ctaWrap}>
             <Link
-              href={COMMUNITIES_CONTENT.cta.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/community"
               className={`${shared.primaryBtn} ${styles.ctaBtn}`}
             >
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
