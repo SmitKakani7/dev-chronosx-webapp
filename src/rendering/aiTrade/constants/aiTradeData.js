@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 
 // Top Feature Highlights Badges Data (3-4 Badges)
 export const TOP_HIGHLIGHTS = [
@@ -278,7 +278,7 @@ export const COMPARISON_DATA = [
 export const FAQS = [
     {
         question: "What types of chart screenshots can I upload?",
-        answer: "You can upload screenshots from any charting platform including TradingView, MetaTrader 4, MetaTrader 5, cTrader, or mobile broker apps in PNG, JPG, or WEBP format."
+        answer: "You can upload screenshots from any charting platform including TradingView, MetaTrader 4, MetaTrader 5, or mobile broker apps in PNG, JPG, or WEBP format."
     },
     {
         question: "How does AI Trade ensure accuracy?",
