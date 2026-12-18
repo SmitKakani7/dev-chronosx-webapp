@@ -27,7 +27,8 @@ export default function CommonCta({
   secondaryBtnText,
   secondaryBtnAction,
   secondaryBtnIcon,
-  className = ""
+  className = "",
+  wolfMotif = 'cyber-right',
 }) {
   const router = useRouter();
   const { t } = useLanguage();
@@ -94,8 +95,7 @@ export default function CommonCta({
         {/* Top ambient glow shimmer line */}
         <div className={styles.cardShimmerTop} />
 
-        {/* Lunar Wolf Volumetric Backdrop & Right Cyber Wolf */}
-        <WolfSectionBackdrop orbPattern="center-halo" wolfMotif="cyber-right" withSmoke />
+        <WolfSectionBackdrop orbPattern="center-halo" wolfMotif={wolfMotif} withSmoke />
 
         {/* Dynamic Pointer Following Radial Glow */}
         <motion.div

@@ -403,6 +403,7 @@ export default function PageLoader() {
                     ref={loaderRef}
                     key={cycleId}
                     className={styles.loader}
+                    data-page-loader="true"
                     initial={{ opacity: 1 }}
                     animate={{ opacity: 1 }}
                     exit={{

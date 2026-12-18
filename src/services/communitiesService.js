@@ -59,10 +59,10 @@ export async function fetchActiveCommunities() {
   return inflightRequest;
 }
 
-/** Client-side fetch fallback when SSR data is not passed as a prop. */
+/** Refresh the community cards on the client. A failed refresh returns null. */
 export async function fetchActiveCommunitiesClient() {
   const url = getCommunitiesUrl();
-  if (!url) return [];
+  if (!url) return null;
 
   try {
     const res = await fetch(url, {
@@ -72,10 +72,10 @@ export async function fetchActiveCommunitiesClient() {
         'ngrok-skip-browser-warning': 'true',
       },
     });
-    if (!res.ok) return [];
-    const json = await res.json().catch(() => null);
-    return normalizeCommunities(json);
+    if (!res.ok) return null;
+    const json = await res.json();
+    return Array.isArray(json?.data) ? normalizeCommunities(json) : null;
   } catch {
-    return [];
+    return null;
   }
 }

@@ -1,0 +1,130 @@
+.backdrop {
+  display: none;
+  position: absolute;
+  inset: 0;
+  justify-content: space-between;
+  overflow: clip;
+  pointer-events: none;
+
+  @media (min-width: 1360px) {
+    display: flex;
+  }
+}
+
+.side {
+  --light-top: 15%;
+  --light-delay: 0ms;
+  --light-drift: -58px;
+
+  position: relative;
+  width: min(365px, calc((100% - var(--community-grid-width)) / 2 - 18px));
+  overflow: clip;
+
+  &:last-child {
+    --light-top: 22%;
+    --light-delay: 360ms;
+    --light-drift: -42px;
+
+    transform: scaleX(-1);
+  }
+}
+
+.light {
+  position: absolute;
+  top: min(var(--light-top), 320px);
+  inset-inline: 0;
+  height: clamp(380px, 35vw, 670px);
+  background: radial-gradient(
+    ellipse 59% 52% at 40% 50%,
+    var(--color-accent-subtle),
+    transparent 92%
+  );
+}
+
+.ribbon {
+  --ribbon-opacity: 0.82;
+  --ribbon-delay: 0ms;
+
+  position: absolute;
+  inset: 4% 9% 4% 3%;
+  border-radius: 62% 38% 61% 39% / 36% 56% 44% 64%;
+  background: linear-gradient(
+    103deg,
+    transparent 18%,
+    var(--color-primary-subtle) 31%,
+    color-mix(in srgb, var(--community-accent) 53%, transparent) 43%,
+    color-mix(in srgb, var(--brand-primary) 36%, transparent) 47%,
+    rgba(var(--palette-cta-blue-rgb), 0.24) 61%,
+    transparent 80%
+  );
+  mask-image: linear-gradient(180deg, transparent, var(--palette-black) 26% 68%, transparent);
+  opacity: var(--ribbon-opacity);
+  rotate: -7deg;
+
+  @supports (clip-path: shape(from 0% 0%, line to 100% 100%, close)) {
+    clip-path: shape(
+      from 45% 0%,
+      curve to 57% 43% with 84% 11% / 92% 23%,
+      curve to 42% 100% with 14% 68% / 18% 83%,
+      curve to 30% 48% with 6% 80% / 2% 64%,
+      curve to 45% 0% with 57% 30% / 64% 14%,
+      close
+    );
+  }
+
+  & + & {
+    --ribbon-opacity: 0.68;
+    --ribbon-delay: 220ms;
+
+    inset: 12% 15% 0 8%;
+    background: linear-gradient(
+      108deg,
+      transparent 22%,
+      rgba(var(--palette-cta-blue-rgb), 0.25) 37%,
+      var(--color-primary-glow) 52%,
+      var(--color-primary-subtle) 65%,
+      transparent 83%
+    );
+    rotate: 12deg;
+  }
+}
+
+@keyframes unfoldRibbon {
+  from {
+    opacity: calc(var(--ribbon-opacity) * 0.55);
+    translate: -16px 30px;
+    scale: 0.9 0.95;
+  }
+
+  58% {
+    opacity: calc(var(--ribbon-opacity) * 1.15);
+    translate: 7px -5px;
+  }
+}
+
+@keyframes driftLight {
+  from {
+    translate: 0 16px;
+  }
+
+  to {
+    translate: 0 var(--light-drift);
+  }
+}
+
+@media (min-width: 1360px) and (prefers-reduced-motion: no-preference) {
+  .ribbon {
+    animation: unfoldRibbon 3.45s var(--community-ease) calc(var(--light-delay) + var(--ribbon-delay)) backwards;
+
+    :global(body:has([data-page-loader])) & {
+      animation-play-state: paused;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .light {
+      animation: driftLight linear both;
+      animation-timeline: view();
+    }
+  }
+}

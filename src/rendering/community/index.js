@@ -1,10 +1,9 @@
 "use client";
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import SectionHeader from '@/components/sectionHeader';
-import WolfSectionBackdrop from '@/components/wolfSectionBackdrop';
 import CommonCta from '@/components/commonCta';
 import { fetchActiveCommunitiesClient } from '@/services/communitiesService';
+import CommunityBackdrop from './CommunityBackdrop';
 import styles from './community.module.scss';
 
 function PlatformIcon({ platform, size = 24 }) {
@@ -88,21 +87,6 @@ function PlatformIcon({ platform, size = 24 }) {
   );
 }
 
-const HIGHLIGHTS = [
-  {
-    title: 'Trader Discussions',
-    desc: 'Collaborate on technical setups, macro catalysts, and automated trading workflows across global sessions.',
-  },
-  {
-    title: 'Shared Playbooks',
-    desc: 'Explore community-tested strategy templates and adapt indicator rules to your trading style.',
-  },
-  {
-    title: 'Partner & Affiliate Network',
-    desc: 'Grow alongside the Lunar Wolf ecosystem with transparent referral and IB partnership programs.',
-  },
-];
-
 export default function CommunityView({ communities: ssrCommunities }) {
   const [communities, setCommunities] = useState(() =>
     Array.isArray(ssrCommunities) ? ssrCommunities : []
@@ -111,7 +95,7 @@ export default function CommunityView({ communities: ssrCommunities }) {
   useEffect(() => {
     let active = true;
     fetchActiveCommunitiesClient().then((list) => {
-      if (active) setCommunities(list);
+      if (active && list !== null) setCommunities(list);
     });
     return () => {
       active = false;
@@ -122,16 +106,16 @@ export default function CommunityView({ communities: ssrCommunities }) {
 
   return (
     <div className={styles.pageWrapper}>
-      <section className={styles.heroSection}>
-        <WolfSectionBackdrop orbPattern="diagonal-tr" wolfMotif="cyber-right" />
-        <div className="container">
-          <SectionHeader
-            align="center"
-            badge="GLOBAL NETWORK"
-            title1="Lunar Wolf"
-            title2="Community."
-            description="Connect with active forex, gold, and quantitative traders sharing strategy playbooks, market setups, and execution insights."
-          />
+      <section className={styles.heroSection} aria-labelledby="community-title">
+        <CommunityBackdrop />
+        <div className={`container ${styles.heroContent}`}>
+          <header className={styles.intro}>
+            <p className={styles.eyebrow}>Global Network</p>
+            <h1 id="community-title">Lunar Wolf <strong>Community</strong></h1>
+            <p className={styles.lead}>
+              Connect with active forex, gold, and quantitative traders sharing strategy playbooks, market setups, and execution insights.
+            </p>
+          </header>
 
           {/* Dynamic Communities Cards from GET /api/v1/communities (hidden when empty) */}
           {activeCommunities.length > 0 && (
@@ -152,7 +136,7 @@ export default function CommunityView({ communities: ssrCommunities }) {
                       )}
                     </div>
 
-                    <h3>{card.title}</h3>
+                    <h2>{card.title}</h2>
 
                     {card.description && (
                       <p className={styles.cardDesc}>{card.description}</p>
@@ -178,7 +162,7 @@ export default function CommunityView({ communities: ssrCommunities }) {
                       >
                         <PlatformIcon platform={card.platform} size={17} />
                         <span>Join Our Community</span>
-                        <span aria-hidden="true">→</span>
+                        <span className={styles.joinArrow} aria-hidden="true">→</span>
                       </Link>
                     </div>
                   </article>
@@ -186,21 +170,11 @@ export default function CommunityView({ communities: ssrCommunities }) {
               })}
             </div>
           )}
-
-          {/* Community Highlights */}
-          <div className={styles.highlightsGrid}>
-            {HIGHLIGHTS.map((item, idx) => (
-              <div key={item.title} className={styles.highlightCard}>
-                <span className={styles.cardIndex}>{String(idx + 1).padStart(2, '0')}</span>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
       <CommonCta
+        className={styles.cta}
         title1="Ready to Bring AI to"
         title2="Your Trading Desk?"
         description="Experience institutional-grade AI chart intelligence, pattern detection, and quantitative strategies in just a few minutes."
