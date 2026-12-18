@@ -1,0 +1,38 @@
+.slot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.poster,
+.live {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.9s ease;
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.posterHidden {
+  opacity: 0;
+}
+
+.live {
+  opacity: 0;
+}
+
+.liveReady {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster,
+  .live {
+    transition: none;
+  }
+}

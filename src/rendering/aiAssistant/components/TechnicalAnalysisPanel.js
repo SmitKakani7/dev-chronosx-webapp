@@ -7,6 +7,7 @@ import TechnicalGaugeMeter from './TechnicalGaugeMeter';
 import CategoryIndicatorsExplorer from './CategoryIndicatorsExplorer';
 import TechnicalMtfOverview from './TechnicalMtfOverview';
 import { TECHNICAL_I18N, GAUGE_COLORS } from '../utils/technicalGauge';
+import { getMarketSignalColor, getMarketStatusBadgeStyle, getMarketStatusColor, MARKET_STATUS_COLORS } from '@/lib/marketStatusColors';
 import styles from '../aiAssistant.module.scss';
 
 export default function TechnicalAnalysisPanel({
@@ -80,19 +81,15 @@ export default function TechnicalAnalysisPanel({
     const isOpen = Boolean(market_session.is_open || market_session.status === 'open');
     const isForming = Boolean(market_session.is_forming_candle);
 
-    // Color helper for market condition states
-    const getConditionTagStyle = (state = '') => {
+    const getConditionTagColor = (state) => {
+        const statusColor = getMarketStatusColor(state);
+        if (statusColor) return statusColor;
+
         const s = String(state).toLowerCase();
-        if (s.includes('squeeze') || s.includes('low')) {
-            return { color: palette.NEUTRAL, bg: `${palette.NEUTRAL}22`, border: `${palette.NEUTRAL}44` };
-        }
-        if (s.includes('expansion') || s.includes('choppy') || s.includes('high')) {
-            return { color: '#FB923C', bg: 'rgba(251, 146, 60, 0.15)', border: 'rgba(251, 146, 60, 0.35)' };
-        }
-        if (s.includes('trending')) {
-            return { color: palette.BUY, bg: `${palette.BUY}22`, border: `${palette.BUY}44` };
-        }
-        return { color: palette.UNAVAILABLE, bg: 'rgba(148, 163, 184, 0.12)', border: 'rgba(148, 163, 184, 0.25)' };
+        if (s.includes('squeeze') || s.includes('low')) return MARKET_STATUS_COLORS.neutral;
+        if (s.includes('expansion') || s.includes('choppy') || s.includes('high')) return 'var(--color-warning)';
+        if (s.includes('trending')) return MARKET_STATUS_COLORS.bullish;
+        return 'var(--text-muted)';
     };
 
     // Color helper for pivot levels
@@ -241,7 +238,6 @@ export default function TechnicalAnalysisPanel({
                     </div>
                     <div className={styles.conditionChipsWrap}>
                         {market_conditions.metrics.map((m, idx) => {
-                            const tagStyle = getConditionTagStyle(m.state);
                             return (
                                 <div key={idx} className={styles.conditionChip}>
                                     <span className={styles.conditionName}>{m.name}:</span>
@@ -249,11 +245,7 @@ export default function TechnicalAnalysisPanel({
                                     {m.state && (
                                         <span
                                             className={styles.conditionStateBadge}
-                                            style={{
-                                                color: tagStyle.color,
-                                                backgroundColor: tagStyle.bg,
-                                                borderColor: tagStyle.border,
-                                            }}
+                                            style={getMarketStatusBadgeStyle(getConditionTagColor(m.state))}
                                         >
                                             {m.state}
                                         </span>
@@ -336,11 +328,7 @@ export default function TechnicalAnalysisPanel({
                         <span className={styles.tradePlanTitle}>{dict.tradeSetup}</span>
                         <span
                             className={styles.tradeActionBadge}
-                            style={{
-                                color: trade_plan.action === 'BUY' ? palette.BUY : trade_plan.action === 'SELL' ? palette.SELL : palette.NEUTRAL,
-                                backgroundColor: trade_plan.action === 'BUY' ? `${palette.BUY}20` : trade_plan.action === 'SELL' ? `${palette.SELL}20` : `${palette.NEUTRAL}20`,
-                                borderColor: trade_plan.action === 'BUY' ? `${palette.BUY}50` : trade_plan.action === 'SELL' ? `${palette.SELL}50` : `${palette.NEUTRAL}50`,
-                            }}
+                            style={getMarketStatusBadgeStyle(getMarketSignalColor(trade_plan.action))}
                         >
                             {trade_plan.action}
                         </span>

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { getMarketSignalColor, getMarketStatusColor } from '@/lib/marketStatusColors';
 import styles from '../aiAssistant.module.scss';
 
 /**
@@ -150,14 +151,13 @@ export default function TechnicalMtfOverview({
                                 {tfKeys.map((tf) => {
                                     const row = perTfValues[tf] || {};
                                     const sig = String(row.overall_signal || row.status || '—').toUpperCase();
-                                    const sigColor = sig.includes('BUY') ? palette.BUY : sig.includes('SELL') ? palette.SELL : palette.NEUTRAL;
                                     return (
                                         <tr key={tf}>
                                             <td className={styles.pivotKeyCell}>{tf}</td>
                                             <td className={styles.pivotSigCell}>{formatRole(tf) || '—'}</td>
-                                            <td className={styles.pivotRoleCell} style={{ color: sigColor }}>{sig}</td>
+                                            <td className={styles.pivotRoleCell} style={{ color: getMarketSignalColor(sig) }}>{sig}</td>
                                             <td className={styles.pivotPriceCell}>{row.rsi_14 ?? '—'}</td>
-                                            <td className={styles.pivotSigCell}>{row.trend_state || '—'}</td>
+                                            <td className={styles.pivotSigCell} style={{ color: getMarketStatusColor(row.trend_state) }}>{row.trend_state || '—'}</td>
                                         </tr>
                                     );
                                 })}

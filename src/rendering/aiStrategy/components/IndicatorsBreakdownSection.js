@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { getMarketStatusBadgeStyle, getMarketStatusColor, MARKET_STATUS_COLORS } from '@/lib/marketStatusColors';
 import styles from '../aiStrategy.module.scss';
 import { useLanguage } from '@/context/LanguageContext';
 import {
@@ -18,6 +19,8 @@ export default function IndicatorsBreakdownSection({
     const { t } = useLanguage();
     const isBullish = trendAnalysis.direction?.toLowerCase().includes('bull') || trendAnalysis.direction?.toLowerCase().includes('buy');
 
+    const directionColor = getMarketStatusColor(trendAnalysis.direction || 'Neutral', isBullish ? MARKET_STATUS_COLORS.bullish : MARKET_STATUS_COLORS.bearish);
+
     return (
         <div className={styles.indicatorsBreakdownGrid}>
             {/* 1. TREND ANALYSIS CARD */}
@@ -34,11 +37,7 @@ export default function IndicatorsBreakdownSection({
                     </div>
                     <span
                         className={styles.directionStatusPill}
-                        style={{
-                            color: isBullish ? '#10b981' : '#ef4444',
-                            backgroundColor: isBullish ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)',
-                            borderColor: isBullish ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'
-                        }}
+                        style={getMarketStatusBadgeStyle(directionColor)}
                     >
                         {trendAnalysis.direction || t('aiStrategy.indicatorsBreakdownSection.neutral', 'Neutral')}
                     </span>
@@ -146,7 +145,7 @@ export default function IndicatorsBreakdownSection({
                         <div className={styles.sliderLabelRow}>
                             <div className={styles.rsiNameWithStatus}>
                                 <span className={styles.sliderName}>RSI (14)</span>
-                                <span className={styles.sliderStatusLabel}>
+                                <span className={styles.sliderStatusLabel} style={{ color: momentum.rsi?.value < 30 || momentum.rsi?.value > 70 ? undefined : getMarketStatusColor('Neutral') }}>
                                     {momentum.rsi?.value < 30 ? t('aiStrategy.indicatorsBreakdownSection.oversold', 'Oversold (<30)') : momentum.rsi?.value > 70 ? t('aiStrategy.indicatorsBreakdownSection.overbought', 'Overbought (>70)') : t('aiStrategy.indicatorsBreakdownSection.neutralDynamic', 'Neutral Dynamic')}
                                 </span>
                             </div>
@@ -174,7 +173,7 @@ export default function IndicatorsBreakdownSection({
                                 <span className={styles.macdTitle}>MACD ({momentum.macd.params || '12, 26, 9'})</span>
                                 <span
                                     className={styles.macdLabelValue}
-                                    style={{ color: getScoreColor(momentum.macd.direction) }}
+                                    style={{ color: getScoreColor(momentum.macd.direction || 'Neutral') }}
                                 >
                                     {momentum.macd.direction || t('aiStrategy.indicatorsBreakdownSection.neutral', 'Neutral')}
                                 </span>

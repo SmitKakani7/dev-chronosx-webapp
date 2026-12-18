@@ -245,24 +245,28 @@ export const COURSES_CONTENT = {
     {
       tag: 'FOUNDATION',
       title: 'Forex Trading Courses',
+      href: '/education/categories/forex',
       desc: 'Master price structure, liquidity sessions, and disciplined FX risk management.',
       topics: ['Market Sessions', 'Price Action', 'Drawdown Control'],
     },
     {
       tag: 'AUTOMATION',
       title: 'Algo Trading Courses',
+      href: '/education/categories/algo',
       desc: 'Design, test, and deploy rule-based Expert Advisors for MetaTrader 5.',
       topics: ['MT5 Architecture', 'Backtesting Rigor', 'Execution Logic'],
     },
     {
       tag: 'QUANTITATIVE',
       title: 'Arbitrage Courses',
+      href: '/education/categories/arbitrage',
       desc: 'Understand cross-venue pricing inefficiencies, spread dynamics, and latency.',
       topics: ['Spread Mechanics', 'Latency Control', 'Hedging Models'],
     },
     {
       tag: 'NEURAL AI',
       title: 'AI Trading Courses',
+      href: '/education/categories/ai',
       desc: 'Apply neural chart scanning, sentiment models, and AI risk audits in practice.',
       topics: ['AI Chart Vision', 'Signal Filtering', 'Strategy Validation'],
     },

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { authNavigate, navigateFeature } from '@/lib/authRedirect';
 import { useLiveTickerPrices } from '@/lib/useLiveTickerPrices';
+import { getMarketStatusColor } from '@/lib/marketStatusColors';
 import styles from './favoriteCoins.module.scss';
 import SectionHeader from '@/components/sectionHeader';
 
@@ -269,7 +270,8 @@ export default function FavoriteCoins() {
     price: item.price,
     change: item.change,
     isUp: item.isUp,
-    signal: signalMap[item.signal] || item.signal
+    signal: signalMap[item.signal] || item.signal,
+    signalColor: getMarketStatusColor(item.signal)
   });
 
   return (
@@ -306,7 +308,7 @@ export default function FavoriteCoins() {
                       <span className={styles.assetName}>{item.name}</span>
                       <span className={styles.tvSymbol}>{item.symbol}</span>
                     </div>
-                    <span className={styles.signalTag}>{data.signal}</span>
+                    <span className={styles.signalTag} style={{ color: data.signalColor }}>{data.signal}</span>
                   </div>
                   <div className={styles.bottomRow}>
                     <div className={styles.priceGroup}>
@@ -344,7 +346,7 @@ export default function FavoriteCoins() {
                       <span className={styles.assetName}>{item.name}</span>
                       <span className={styles.tvSymbol}>{item.symbol}</span>
                     </div>
-                    <span className={styles.signalTag}>{data.signal}</span>
+                    <span className={styles.signalTag} style={{ color: data.signalColor }}>{data.signal}</span>
                   </div>
                   <div className={styles.bottomRow}>
                     <div className={styles.priceGroup}>

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { getMarketStatusBadgeStyle, getMarketStatusColor, MARKET_STATUS_COLORS } from '@/lib/marketStatusColors';
 import styles from '../aiStrategy.module.scss';
 import SpeedometerGauge from './SpeedometerGauge';
 import { IndicatorIcon, CircleCheckIcon, formatValue } from '@/icons/analysisIcons';
@@ -53,7 +54,8 @@ export default function TrendSection({
     const sentimentLabel = String(rawSentiment).toUpperCase();
     const isBull = sentimentLabel.includes('BULL');
     const isBear = sentimentLabel.includes('BEAR');
-    const badgeColor = isBull ? '#10B981' : isBear ? '#EF4444' : '#EAB308';
+    const fallbackColor = isBull ? MARKET_STATUS_COLORS.bullish : isBear ? MARKET_STATUS_COLORS.bearish : MARKET_STATUS_COLORS.neutral;
+    const badgeColor = getMarketStatusColor(sentimentLabel, fallbackColor);
 
     // Compute realistic score (19/25 for Bullish, 25/25 for Strong Bullish, 12/25 for Neutral)
     const effectiveScore = trendScore !== undefined && trendScore !== null
@@ -75,11 +77,7 @@ export default function TrendSection({
                 </div>
                 <div
                     className={styles.domainSentimentBadge}
-                    style={{
-                        color: badgeColor,
-                        borderColor: `${badgeColor}55`,
-                        background: `${badgeColor}18`
-                    }}
+                    style={getMarketStatusBadgeStyle(badgeColor)}
                 >
                     {sentimentLabel}
                 </div>
@@ -108,7 +106,7 @@ export default function TrendSection({
                                 <span
                                     className={styles.rowAction}
                                     style={{
-                                        color: chip.action?.toLowerCase().includes('bull') ? '#10B981' : '#EF4444',
+                                        color: getMarketStatusColor(chip.action, String(chip.action).toLowerCase().includes('bull') ? MARKET_STATUS_COLORS.bullish : MARKET_STATUS_COLORS.bearish),
                                     }}
                                 >
                                     {chip.action || t('aiStrategy.trendSection.bullish', 'Bullish')}

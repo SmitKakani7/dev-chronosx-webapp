@@ -437,13 +437,13 @@
                     }
 
                     &.bearish {
-                        background: rgba(239, 68, 68, 0.2);
-                        color: var(--palette-red-400);
+                        background: var(--color-status-bearish-subtle);
+                        color: var(--color-status-bearish);
                     }
 
                     &.neutral {
-                        background: rgba(14, 165, 233, 0.2);
-                        color: var(--palette-blue-400);
+                        background: var(--color-status-neutral-subtle);
+                        color: var(--color-status-neutral);
                     }
                 }
             }

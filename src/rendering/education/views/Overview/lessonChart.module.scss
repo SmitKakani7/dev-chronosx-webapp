@@ -1,0 +1,134 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+}
+
+.prices {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+
+  b {
+    font-weight: 500;
+  }
+}
+
+.gridline {
+  stroke: var(--edu-line);
+  stroke-width: 0.6;
+  opacity: 0.6;
+}
+
+.frame {
+  fill: none;
+  stroke: var(--edu-line-strong);
+  stroke-width: 0.7;
+}
+
+.axis {
+  fill: var(--text-muted);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.up {
+  color: var(--color-bullish);
+}
+
+.down {
+  color: var(--color-bearish);
+}
+
+.up,
+.down {
+  rect {
+    fill: currentColor;
+  }
+
+  line {
+    stroke: currentColor;
+    stroke-width: 1;
+  }
+}
+
+.chart .priceLine {
+  stroke-width: 0.7;
+  stroke-dasharray: 2 2;
+  opacity: 0.7;
+}
+
+.priceTag {
+  fill: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.path {
+  fill: none;
+  stroke: var(--edu-accent);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  opacity: 0.6;
+}
+
+.swing {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+
+  &[data-on] {
+    opacity: 1;
+  }
+
+  circle {
+    fill: var(--edu-solid);
+    stroke: var(--edu-accent);
+    stroke-width: 1.5;
+  }
+
+  text {
+    fill: var(--text-primary);
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+}
+
+@include respond-to("sm") {
+  .period {
+    display: none;
+  }
+
+  .prices {
+    gap: 7px;
+    margin-left: 0;
+    font-size: 12px;
+  }
+
+  .axis,
+  .priceTag {
+    font-size: 17px;
+  }
+
+  .swing text {
+    font-size: 19px;
+  }
+}

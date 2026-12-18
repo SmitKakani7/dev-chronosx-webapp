@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { getMarketStatusBadgeStyle, MARKET_STATUS_COLORS } from '@/lib/marketStatusColors';
 import styles from '../aiStrategy.module.scss';
 import { IndicatorIcon, CircleCheckIcon, formatValue } from '@/icons/analysisIcons';
 
@@ -50,7 +51,7 @@ export default function StructureSection({
             {/* Header */}
             <div className={styles.domainHeaderRow}>
                 <div className={styles.domainTitleGroup}>
-                    <div className={styles.domainIconWrap} style={{ color: '#00B7FF', background: 'rgba(0, 183, 255, 0.1)', borderColor: 'rgba(0, 183, 255, 0.25)' }}>
+                    <div className={styles.domainIconWrap} style={getMarketStatusBadgeStyle('var(--color-primary)')}>
                         <IndicatorIcon type="structure" />
                     </div>
                     <div>
@@ -60,11 +61,7 @@ export default function StructureSection({
                 </div>
                 <div
                     className={styles.domainSentimentBadge}
-                    style={{
-                        color: '#00B7FF',
-                        borderColor: 'rgba(0, 183, 255, 0.35)',
-                        background: 'rgba(0, 183, 255, 0.1)'
-                    }}
+                    style={getMarketStatusBadgeStyle(MARKET_STATUS_COLORS.neutral)}
                 >
                     {t('aiStrategy.structureSection.neutralScore', 'NEUTRAL • {{score}}/{{max}}', { score: structureScore, max: maxScore })}
                 </div>
@@ -77,19 +74,19 @@ export default function StructureSection({
                     <div className={styles.structureScoreCard}>
                         <div className={styles.structScoreCardTop}>
                             <span className={styles.structCardHeading}>{t('aiStrategy.structureSection.marketStructure', 'Market Structure')}</span>
-                            <span className={styles.structCardFraction}>{structureScore} <span style={{ color: 'rgba(255,255,255,0.4)' }}>/ {maxScore}</span></span>
+                            <span className={styles.structCardFraction}>{structureScore} <span style={{ color: 'var(--text-muted)' }}>/ {maxScore}</span></span>
                         </div>
                         <div className={styles.structProgressTrack}>
                             <div
                                 className={styles.structProgressFill}
                                 style={{
                                     width: `${progressPct}%`,
-                                    background: 'linear-gradient(90deg, #10B981 0%, #00B7FF 100%)'
+                                    background: 'linear-gradient(90deg, var(--color-bullish), var(--color-primary))'
                                 }}
                             />
                         </div>
                         <div className={styles.structScoreCardBottom}>
-                            <span className={styles.structSentimentTag} style={{ color: '#00B7FF' }}>{t('aiStrategy.neutralConfluence', 'NEUTRAL CONFLUENCE')}</span>
+                            <span className={styles.structSentimentTag} style={{ color: MARKET_STATUS_COLORS.neutral }}>{t('aiStrategy.neutralConfluence', 'NEUTRAL CONFLUENCE')}</span>
                             <span className={styles.structPctText}>{progressPct}%</span>
                         </div>
                     </div>
@@ -105,7 +102,7 @@ export default function StructureSection({
                                 <span
                                     className={styles.rowAction}
                                     style={{
-                                        color: lvl.type === 'support' ? '#18C98B' : lvl.type === 'resistance' ? '#EF4444' : '#18C98B'
+                                        color: lvl.type === 'resistance' ? MARKET_STATUS_COLORS.bearish : MARKET_STATUS_COLORS.bullish
                                     }}
                                 >
                                     {lvl.type === 'support' ? t('aiStrategy.structureSection.support', 'Support') : lvl.type === 'resistance' ? t('aiStrategy.structureSection.resistance', 'Resistance') : t('aiStrategy.structureSection.pivotP', 'Pivot (P)')}
@@ -127,7 +124,7 @@ export default function StructureSection({
                     <ul className={styles.domainEvidenceList}>
                         {evidenceList.map((item, idx) => (
                             <li key={idx} className={styles.domainEvidenceItem}>
-                                <CircleCheckIcon color="#00B7FF" />
+                                <CircleCheckIcon color="var(--color-primary)" />
                                 <span>{typeof item === 'string' ? item : item.text || item.description}</span>
                             </li>
                         ))}

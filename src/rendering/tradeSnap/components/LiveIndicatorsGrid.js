@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import { getMarketStatusColor } from '@/lib/marketStatusColors';
 import styles from '../aiSnapDashboard.module.scss';
 import { ActivityIcon, TrendingUpIcon, TrendingDownIcon } from '@/icons/aiSnapIcons';
 import { useLanguage } from '@/context/LanguageContext';
@@ -28,7 +29,7 @@ export default function LiveIndicatorsGrid({ liveIndicators, marketAssessment, a
                 </div>
                 {marketAssessment?.strength && (
                     <span className={styles.strengthBadge}>
-                        {t('tradeSnap.liveIndicatorsGrid.marketStrength', 'Market Strength:')} <strong>{getTradeSnapText(marketAssessment.strength, activeLang)}</strong> ({(marketAssessment.momentum ? getTradeSnapText(marketAssessment.momentum, activeLang) : t('tradeSnap.liveIndicatorsGrid.normal', 'Normal'))} {t('tradeSnap.liveIndicatorsGrid.momentum', 'Momentum')})
+                        {t('tradeSnap.liveIndicatorsGrid.marketStrength', 'Market Strength:')} <strong>{getTradeSnapText(marketAssessment.strength, activeLang)}</strong> (<span style={{ color: getMarketStatusColor(marketAssessment.momentum) }}>{marketAssessment.momentum ? getTradeSnapText(marketAssessment.momentum, activeLang) : t('tradeSnap.liveIndicatorsGrid.normal', 'Normal')}</span> {t('tradeSnap.liveIndicatorsGrid.momentum', 'Momentum')})
                     </span>
                 )}
             </div>

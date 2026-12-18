@@ -1,23 +1,14 @@
 'use client';
 
 import React from 'react';
+import { getMarketSignalColor, getMarketStatusBadgeStyle, getMarketStatusColor } from '@/lib/marketStatusColors';
 import styles from '../aiAssistant.module.scss';
 
-function getSignalBadgeColors(signal, isDark) {
+function getSignalBadgeLabel(signal) {
     const sig = String(signal || 'NEUTRAL').toUpperCase();
-    if (sig === 'BUY' || sig === 'STRONG_BUY') {
-        return isDark
-            ? { sig: 'BUY', color: '#18C98B', bg: 'rgba(16, 185, 129, 0.14)', border: 'rgba(24, 201, 139, 0.55)' }
-            : { sig: 'BUY', color: '#059669', bg: '#ECFDF5', border: '#A7F3D0' };
-    }
-    if (sig === 'SELL' || sig === 'STRONG_SELL') {
-        return isDark
-            ? { sig: 'SELL', color: '#EF4444', bg: 'rgba(239, 68, 68, 0.14)', border: 'rgba(239, 68, 68, 0.55)' }
-            : { sig: 'SELL', color: '#DC2626', bg: '#FEF2F2', border: '#FECACA' };
-    }
-    return isDark
-        ? { sig: 'NEUTRAL', color: '#FACC15', bg: 'rgba(250, 204, 21, 0.12)', border: 'rgba(250, 204, 21, 0.50)' }
-        : { sig: 'NEUTRAL', color: '#D97706', bg: '#FFFBEB', border: '#FDE68A' };
+    if (sig === 'BUY' || sig === 'STRONG_BUY') return 'BUY';
+    if (sig === 'SELL' || sig === 'STRONG_SELL') return 'SELL';
+    return getMarketStatusColor(sig) ? sig : 'NEUTRAL';
 }
 
 function getIndicatorSubtitle(name = '') {
@@ -99,7 +90,7 @@ export default function CategoryIndicatorsExplorer({
 
     const safeIdx = selectedIndex >= 0 && selectedIndex < indicators.length ? selectedIndex : 0;
     const activeInd = indicators[safeIdx];
-    const badge = getSignalBadgeColors(activeInd?.signal, isDark);
+    const badgeLabel = getSignalBadgeLabel(activeInd?.signal);
     const { primaryValue, supportingPairs } = parseIndicatorMetrics(activeInd);
     const subtitle = activeInd?.description || activeInd?.subtitle || getIndicatorSubtitle(activeInd?.name);
 
@@ -278,19 +269,9 @@ export default function CategoryIndicatorsExplorer({
                         )}
                         <span
                             className={styles.indicatorDetailSignalBadge}
-                            style={{
-                                fontSize: 11,
-                                fontWeight: 700,
-                                padding: '4px 11px',
-                                borderRadius: 7,
-                                border: `1px solid ${badge.border}`,
-                                color: badge.color,
-                                backgroundColor: badge.bg,
-                                letterSpacing: '0.4px',
-                                textTransform: 'uppercase',
-                            }}
+                            style={getMarketStatusBadgeStyle(getMarketSignalColor(badgeLabel))}
                         >
-                            {badge.sig}
+                            {badgeLabel}
                         </span>
                     </div>
 

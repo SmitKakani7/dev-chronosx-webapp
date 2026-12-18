@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useId } from 'react';
+import { getMarketStatusColor, MARKET_STATUS_COLORS } from '@/lib/marketStatusColors';
 import styles from '../aiStrategy.module.scss';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
@@ -20,10 +21,10 @@ export default function SpeedometerGauge({
     const { t } = useLanguage();
     const isDark = theme !== 'light';
 
-    const trackColor = isDark ? '#1F242C' : '#E2E8F0';
-    const needleColor = isDark ? '#FFFFFF' : '#1E293B';
-    const defaultTextColor = isDark ? '#94A3B8' : '#64748B';
-    const textPrimary = isDark ? '#FFFFFF' : '#0F172A';
+    const trackColor = 'var(--color-border-medium)';
+    const needleColor = 'var(--text-primary)';
+    const defaultTextColor = 'var(--text-muted)';
+    const textPrimary = 'var(--text-primary)';
 
     const rawTargetScore = Math.max(0, Math.min(customMax, Number(score) || 0));
     // Normalize to 0-100 scale
@@ -89,57 +90,57 @@ export default function SpeedometerGauge({
     // Determine Bullish / Bearish Sentiment State
     let activeZone = 'neutral';
     let activeName = 'NEUTRAL';
-    let activeColor = '#EAB308';
+    let activeColor = MARKET_STATUS_COLORS.neutral;
 
     if (normalizedLabel.includes('STRONG') && (normalizedLabel.includes('BEAR') || normalizedLabel.includes('SELL'))) {
         activeZone = 'strong_bearish';
         activeName = 'STRONG BEARISH';
-        activeColor = '#EF4444';
+        activeColor = MARKET_STATUS_COLORS.bearish;
     } else if (normalizedLabel.includes('BEAR') || normalizedLabel.includes('SELL')) {
         activeZone = 'bearish';
         activeName = 'BEARISH';
-        activeColor = '#EF4444';
+        activeColor = MARKET_STATUS_COLORS.bearish;
     } else if (normalizedLabel.includes('STRONG') && (normalizedLabel.includes('BULL') || normalizedLabel.includes('BUY'))) {
         activeZone = 'strong_bullish';
         activeName = 'STRONG BULLISH';
-        activeColor = '#00B7FF';
+        activeColor = MARKET_STATUS_COLORS.bullish;
     } else if (normalizedLabel.includes('BULL') || normalizedLabel.includes('BUY')) {
         activeZone = 'bullish';
         activeName = 'BULLISH';
-        activeColor = '#00B7FF';
+        activeColor = MARKET_STATUS_COLORS.bullish;
     } else if (normalizedLabel.includes('MODERATE') || normalizedLabel.includes('MEDIUM')) {
         activeZone = 'neutral';
         activeName = 'MODERATE RISK';
-        activeColor = '#EAB308';
+        activeColor = MARKET_STATUS_COLORS.neutral;
     } else if (normalizedLabel.includes('HIGH') && normalizedLabel.includes('RISK')) {
         activeZone = 'strong_bearish';
         activeName = 'HIGH RISK';
-        activeColor = '#EF4444';
+        activeColor = MARKET_STATUS_COLORS.bearish;
     } else if (normalizedLabel.includes('LOW') && normalizedLabel.includes('RISK')) {
         activeZone = 'strong_bullish';
         activeName = 'LOW RISK';
-        activeColor = '#00B7FF';
+        activeColor = 'var(--color-primary)';
     } else {
         if (animatedScore < 20) {
             activeZone = 'strong_bearish';
             activeName = 'STRONG BEARISH';
-            activeColor = '#EF4444';
+            activeColor = MARKET_STATUS_COLORS.bearish;
         } else if (animatedScore < 40) {
             activeZone = 'bearish';
             activeName = 'BEARISH';
-            activeColor = '#EF4444';
+            activeColor = MARKET_STATUS_COLORS.bearish;
         } else if (animatedScore <= 60) {
             activeZone = 'neutral';
             activeName = 'NEUTRAL';
-            activeColor = '#EAB308';
+            activeColor = MARKET_STATUS_COLORS.neutral;
         } else if (animatedScore <= 80) {
             activeZone = 'bullish';
             activeName = 'BULLISH';
-            activeColor = '#00B7FF';
+            activeColor = MARKET_STATUS_COLORS.bullish;
         } else {
             activeZone = 'strong_bullish';
             activeName = 'STRONG BULLISH';
-            activeColor = '#00B7FF';
+            activeColor = MARKET_STATUS_COLORS.bullish;
         }
     }
 
@@ -188,11 +189,11 @@ export default function SpeedometerGauge({
                     <defs>
                         {/* Rich Multi-zone Gradient Arc: Red (Bearish) to Theme Green (Bullish) */}
                         <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#EF4444" />
-                            <stop offset="25%" stopColor="#F97316" />
-                            <stop offset="50%" stopColor="#EAB308" />
-                            <stop offset="75%" stopColor="#10B981" />
-                            <stop offset="100%" stopColor="#00B7FF" />
+                            <stop offset="0%" stopColor="var(--color-status-bearish)" />
+                            <stop offset="25%" stopColor="var(--palette-amber-600)" />
+                            <stop offset="50%" stopColor="var(--color-status-neutral)" />
+                            <stop offset="75%" stopColor="var(--color-bullish)" />
+                            <stop offset="100%" stopColor="var(--color-primary)" />
                         </linearGradient>
                     </defs>
 
@@ -200,12 +201,12 @@ export default function SpeedometerGauge({
                         mode === 'numeric' ? (
                             <>
                                 {/* TECHNICAL SCORE: Dynamic Scale Markers based on customMax */}
-                                <text x={cx - r - 16} y={cy} textAnchor="end" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore <= 10 ? '#EF4444' : defaultTextColor} fontFamily="var(--font-roboto-sans)">0</text>
-                                <text x="120" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 10 && animatedScore <= 30 ? '#F97316' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax === 100 ? 20 : Math.round(customMax * 0.2)}</text>
-                                <text x="160" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 30 && animatedScore <= 50 ? '#EAB308' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax === 100 ? 40 : Math.round(customMax * 0.4)}</text>
-                                <text x="230" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 50 && animatedScore <= 70 ? '#84CC16' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax === 100 ? 60 : Math.round(customMax * 0.6)}</text>
-                                <text x="270" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 70 && animatedScore <= 90 ? '#10B981' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax === 100 ? 80 : Math.round(customMax * 0.8)}</text>
-                                <text x={cx + r + 16} y={cy} textAnchor="start" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore > 90 ? '#00B7FF' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax}</text>
+                                <text x={cx - r - 16} y={cy} textAnchor="end" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore <= 10 ? 'var(--color-status-bearish)' : defaultTextColor} fontFamily="var(--font-roboto-sans)">0</text>
+                                <text x="120" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 10 && animatedScore <= 30 ? 'var(--palette-amber-600)' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax === 100 ? 20 : Math.round(customMax * 0.2)}</text>
+                                <text x="160" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 30 && animatedScore <= 50 ? 'var(--color-status-neutral)' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax === 100 ? 40 : Math.round(customMax * 0.4)}</text>
+                                <text x="230" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 50 && animatedScore <= 70 ? 'var(--palette-semantic-green-bright)' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax === 100 ? 60 : Math.round(customMax * 0.6)}</text>
+                                <text x="270" y="66" textAnchor="middle" fontSize="13" fontWeight="700" fill={animatedScore > 70 && animatedScore <= 90 ? 'var(--color-bullish)' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax === 100 ? 80 : Math.round(customMax * 0.8)}</text>
+                                <text x={cx + r + 16} y={cy} textAnchor="start" dominantBaseline="central" fontSize="13" fontWeight="700" fill={animatedScore > 90 ? 'var(--color-primary)' : defaultTextColor} fontFamily="var(--font-roboto-sans)">{customMax}</text>
                             </>
                         ) : (
                             <>
@@ -217,7 +218,7 @@ export default function SpeedometerGauge({
                                     dominantBaseline="central"
                                     fontSize="11.5"
                                     fontWeight={activeZone === 'strong_bearish' ? '800' : '700'}
-                                    fill={activeZone === 'strong_bearish' ? '#EF4444' : defaultTextColor}
+                                    fill={activeZone === 'strong_bearish' ? 'var(--color-status-bearish)' : defaultTextColor}
                                     letterSpacing="0.2px"
                                 >
                                     {t('aiStrategy.speedometerGauge.strongBearish', 'Strong Bearish')}
@@ -229,7 +230,7 @@ export default function SpeedometerGauge({
                                     textAnchor="middle"
                                     fontSize="12.5"
                                     fontWeight={activeZone === 'bearish' ? '800' : '700'}
-                                    fill={activeZone === 'bearish' ? '#EF4444' : defaultTextColor}
+                                    fill={activeZone === 'bearish' ? 'var(--color-status-bearish)' : defaultTextColor}
                                 >
                                     {t('aiStrategy.speedometerGauge.bearish', 'Bearish')}
                                 </text>
@@ -240,7 +241,7 @@ export default function SpeedometerGauge({
                                     textAnchor="middle"
                                     fontSize="13"
                                     fontWeight={activeZone === 'neutral' ? '800' : '700'}
-                                    fill={activeZone === 'neutral' ? '#EAB308' : defaultTextColor}
+                                    fill={activeZone === 'neutral' ? MARKET_STATUS_COLORS.neutral : defaultTextColor}
                                 >
                                     {t('aiStrategy.speedometerGauge.neutral', 'Neutral')}
                                 </text>
@@ -251,7 +252,7 @@ export default function SpeedometerGauge({
                                     textAnchor="middle"
                                     fontSize="12.5"
                                     fontWeight={activeZone === 'bullish' ? '800' : '700'}
-                                    fill={activeZone === 'bullish' ? '#18C98B' : defaultTextColor}
+                                    fill={activeZone === 'bullish' ? 'var(--color-bullish)' : defaultTextColor}
                                 >
                                     {t('aiStrategy.speedometerGauge.bullish', 'Bullish')}
                                 </text>
@@ -263,7 +264,7 @@ export default function SpeedometerGauge({
                                     dominantBaseline="central"
                                     fontSize="11.5"
                                     fontWeight={activeZone === 'strong_bullish' ? '800' : '700'}
-                                    fill={activeZone === 'strong_bullish' ? '#18C98B' : defaultTextColor}
+                                    fill={activeZone === 'strong_bullish' ? 'var(--color-bullish)' : defaultTextColor}
                                     letterSpacing="0.2px"
                                 >
                                     {t('aiStrategy.speedometerGauge.strongBullish', 'Strong Bullish')}
@@ -291,7 +292,7 @@ export default function SpeedometerGauge({
                         strokeDasharray={`${filledLength} ${arcCircumference}`}
                         style={{
                             transition: 'stroke-dasharray 0.85s cubic-bezier(0.16, 1, 0.3, 1)',
-                            filter: `drop-shadow(0 0 8px ${activeColor}66)`
+                            filter: `drop-shadow(0 0 8px color-mix(in srgb, ${activeColor} 40%, transparent))`
                         }}
                     />
 
@@ -317,8 +318,8 @@ export default function SpeedometerGauge({
                             strokeLinecap="round"
                             style={{
                                 filter: isDark
-                                    ? 'drop-shadow(0 0 5px rgba(255, 255, 255, 0.8))'
-                                    : 'drop-shadow(0 0 3px rgba(0, 0, 0, 0.35))'
+                                    ? 'drop-shadow(0 0 5px rgba(var(--palette-white-rgb), 0.8))'
+                                    : 'drop-shadow(0 0 3px rgba(var(--palette-black-rgb), 0.35))'
                             }}
                         />
 
@@ -336,15 +337,15 @@ export default function SpeedometerGauge({
                             fill={activeColor}
                             style={{
                                 filter: isDark
-                                    ? `drop-shadow(0 0 6px ${activeColor}99)`
-                                    : 'drop-shadow(0 0 2px rgba(0, 0, 0, 0.2))'
+                                    ? `drop-shadow(0 0 6px color-mix(in srgb, ${activeColor} 60%, transparent))`
+                                    : 'drop-shadow(0 0 2px rgba(var(--palette-black-rgb), 0.2))'
                             }}
                         />
                         <circle
                             cx="0"
                             cy="0"
                             r="2.6"
-                            fill={isDark ? '#FFFFFF' : '#0F172A'}
+                            fill={'var(--text-primary)'}
                         />
                     </g>
 
@@ -355,7 +356,7 @@ export default function SpeedometerGauge({
                         textAnchor="middle"
                         fontSize="17.5"
                         fontWeight="800"
-                        fill={activeColor}
+                        fill={getMarketStatusColor(statusText || activeName, activeColor)}
                         letterSpacing="0.8px"
                         fontFamily="var(--font-roboto-sans)"
                     >

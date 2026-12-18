@@ -1,0 +1,32 @@
+@use '../breakpoints/breakpoints.scss' as *;
+
+/* Shared rhythm for public pages. Horizontal width comes from the global .container. */
+@mixin page-layout {
+    --page-h1: clamp(32px, 4.3vw, 54px);
+    --page-h2: clamp(27px, 3.4vw, 48px);
+    --page-top-space: 132px;
+    --page-section-space: 88px;
+
+    @include respond-to('tab') {
+        --page-top-space: 108px;
+        --page-section-space: 60px;
+    }
+}
+
+/* First section: clears the fixed header */
+@mixin first-section-space {
+    padding: var(--page-top-space) 0 var(--page-section-space);
+}
+
+@mixin section-space {
+    padding: var(--page-section-space) 0;
+}
+
+/* 3-card grid on tablet: two columns, with an odd last card filling its row */
+@mixin two-column-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}

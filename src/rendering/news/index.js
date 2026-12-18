@@ -286,7 +286,7 @@ export default function MarketNews() {
                                                 <span key={p} className={styles.tickerTag}>{p}</span>
                                             ))}
                                             {item.usd_bias && (
-                                                <span className={`${styles.biasTag} ${usdDirection === 'bullish' ? styles.bullish : usdDirection === 'bearish' ? styles.bearish : styles.neutral}`}>
+                                                <span className={`${styles.biasTag} ${usdDirection === 'bullish' ? styles.bullish : usdDirection?.includes('bearish') ? styles.bearish : styles.neutral}`}>
                                                     {t('news.index.usdBias', 'USD: {{bias}}', { bias: item.usd_bias })}
                                                 </span>
                                             )}

@@ -1,0 +1,129 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../styles/glass' as *;
+
+.section {
+  --edu-aura: rgba(12, 32, 48, 0.9);
+  --edu-aura-2: rgba(12, 26, 46, 0.9);
+  position: relative;
+  padding-top: var(--edu-section-gap);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(50% - 50vw) -200px;
+    background:
+      radial-gradient(760px 620px at 86% 34%, var(--edu-aura), transparent 70%),
+      radial-gradient(820px 620px at 8% 66%, var(--edu-aura-2), transparent 70%);
+    pointer-events: none;
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    --edu-aura: rgba(230, 241, 249, 0.9);
+    --edu-aura-2: rgba(233, 240, 250, 0.9);
+  }
+}
+
+// The learning path comes first, so the test keeps a full section gap above it.
+.head {
+  padding-top: var(--edu-section-gap);
+}
+
+.cockpit {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 24px;
+  perspective: 1600px;
+}
+
+.console {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+// Same surface and height as the test console beside it.
+.profile {
+  @include glass(16px);
+  background: var(--edu-panel);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+
+  h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 650;
+  }
+}
+
+.radar {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: auto;
+  overflow: visible;
+
+  text {
+    fill: var(--text-primary);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  tspan {
+    fill: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 400;
+  }
+}
+
+.ringLine {
+  fill: none;
+  stroke: var(--edu-line);
+}
+
+.milestones {
+  display: grid;
+  gap: 2px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px solid var(--edu-line);
+    color: var(--text-muted);
+    font-size: 15.5px;
+    transition: color 0.4s ease;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &[data-on] {
+      color: var(--text-primary);
+
+      svg {
+        color: var(--edu-accent);
+      }
+    }
+  }
+}
+
+@include respond-to("md") {
+  .cockpit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .profile {
+    padding: 26px 22px;
+  }
+}

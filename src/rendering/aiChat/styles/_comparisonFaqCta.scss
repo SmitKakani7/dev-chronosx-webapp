@@ -4,20 +4,10 @@
 .comparisonSection {
     position: relative;
     z-index: 2;
-    padding: 80px 0;
-
-    @include respond-to('md') {
-        padding: 65px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 60px 0;
-    }
+    @include section-space;
 }
 
 .tableCard {
-    max-width: 1080px;
-    margin: 0 auto;
     border-radius: 20px;
     background: rgba(var(--palette-surface-rgb), 0.9);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
@@ -32,6 +22,7 @@
 
 .comparisonTable {
     width: 100%;
+    min-width: 580px;
     border-collapse: collapse;
     text-align: left;
 
@@ -187,15 +178,7 @@
 .faqSection {
     position: relative;
     z-index: 2;
-    padding: 80px 0;
-
-    @include respond-to('md') {
-        padding: 65px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 60px 0;
-    }
+    @include section-space;
 }
 
 .faqAccordion {

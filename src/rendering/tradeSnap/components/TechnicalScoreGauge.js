@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import { motion } from 'framer-motion';
+import { getMarketStatusColor, MARKET_STATUS_COLORS } from '@/lib/marketStatusColors';
 import styles from '../aiSnapDashboard.module.scss';
 import { GaugeIcon } from '@/icons/aiSnapIcons';
 import { useTheme } from '@/context/ThemeContext';
@@ -44,17 +45,12 @@ export default function TechnicalScoreGauge({ technicalScore, marketAssessment, 
 
     const verdictText = getVerdictText();
 
-    const getVerdictColor = () => {
-        if (isStrongBuy || isBuy) return '#10B981'; // Emerald Green
-        if (isStrongSell || isSell) return '#EF4444'; // Red
-        return '#38BDF8'; // Sky Cyan Neutral
-    };
+    const scoreColor = isStrongBuy || isBuy ? MARKET_STATUS_COLORS.bullish : isStrongSell || isSell ? MARKET_STATUS_COLORS.bearish : MARKET_STATUS_COLORS.neutral;
+    const verdictColor = getMarketStatusColor(verdictText, scoreColor);
 
-    const verdictColor = getVerdictColor();
-
-    const trackColor = isDark ? '#2A2E39' : '#E2E8F0';
-    const needleColor = isDark ? '#FFFFFF' : '#1E293B';
-    const defaultTextColor = isDark ? '#6B7280' : '#94A3B8';
+    const trackColor = 'var(--color-border-medium)';
+    const needleColor = 'var(--text-primary)';
+    const defaultTextColor = 'var(--text-muted)';
 
     return (
         <div className={styles.scoreGaugeCard}>
@@ -69,11 +65,11 @@ export default function TechnicalScoreGauge({ technicalScore, marketAssessment, 
                     <defs>
                         {/* Platform Gradient */}
                         <linearGradient id="refGaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#EF4444" />
-                            <stop offset="35%" stopColor="#F87171" />
-                            <stop offset="50%" stopColor="#38BDF8" />
-                            <stop offset="75%" stopColor="#34D399" />
-                            <stop offset="100%" stopColor="#10B981" />
+                            <stop offset="0%" stopColor="var(--color-status-bearish)" />
+                            <stop offset="35%" stopColor="var(--palette-red-400)" />
+                            <stop offset="50%" stopColor="var(--color-status-neutral)" />
+                            <stop offset="75%" stopColor="var(--palette-semantic-green-bright)" />
+                            <stop offset="100%" stopColor="var(--color-bullish)" />
                         </linearGradient>
 
                         <filter id="needleGlow" x="-50%" y="-50%" width="200%" height="200%">
@@ -109,7 +105,7 @@ export default function TechnicalScoreGauge({ technicalScore, marketAssessment, 
                     <text
                         x="50"
                         y="122"
-                        fill={isStrongSell ? '#EF4444' : defaultTextColor}
+                        fill={isStrongSell ? MARKET_STATUS_COLORS.bearish : defaultTextColor}
                         fontSize="11"
                         fontWeight={isStrongSell ? '700' : '500'}
                         textAnchor="end"
@@ -121,7 +117,7 @@ export default function TechnicalScoreGauge({ technicalScore, marketAssessment, 
                     <text
                         x="68"
                         y="52"
-                        fill={isSell ? '#F87171' : defaultTextColor}
+                        fill={isSell ? MARKET_STATUS_COLORS.bearish : defaultTextColor}
                         fontSize="11"
                         fontWeight={isSell ? '700' : '500'}
                         textAnchor="middle"
@@ -133,7 +129,7 @@ export default function TechnicalScoreGauge({ technicalScore, marketAssessment, 
                     <text
                         x="140"
                         y="22"
-                        fill={isNeutral ? '#38BDF8' : defaultTextColor}
+                        fill={isNeutral ? MARKET_STATUS_COLORS.neutral : defaultTextColor}
                         fontSize="11"
                         fontWeight={isNeutral ? '700' : '500'}
                         textAnchor="middle"
@@ -145,7 +141,7 @@ export default function TechnicalScoreGauge({ technicalScore, marketAssessment, 
                     <text
                         x="212"
                         y="52"
-                        fill={isBuy ? '#34D399' : defaultTextColor}
+                        fill={isBuy ? MARKET_STATUS_COLORS.bullish : defaultTextColor}
                         fontSize="11"
                         fontWeight={isBuy ? '700' : '500'}
                         textAnchor="middle"
@@ -157,7 +153,7 @@ export default function TechnicalScoreGauge({ technicalScore, marketAssessment, 
                     <text
                         x="230"
                         y="122"
-                        fill={isStrongBuy ? '#10B981' : defaultTextColor}
+                        fill={isStrongBuy ? MARKET_STATUS_COLORS.bullish : defaultTextColor}
                         fontSize="11"
                         fontWeight={isStrongBuy ? '700' : '500'}
                         textAnchor="start"
@@ -187,7 +183,7 @@ export default function TechnicalScoreGauge({ technicalScore, marketAssessment, 
                             stroke={needleColor}
                             strokeWidth="2.8"
                             strokeLinecap="round"
-                            style={{ filter: isDark ? 'drop-shadow(0 0 5px rgba(255, 255, 255, 0.8))' : 'drop-shadow(0 0 3px rgba(0, 0, 0, 0.3))' }}
+                            style={{ filter: isDark ? 'drop-shadow(0 0 5px rgba(var(--palette-white-rgb), 0.8))' : 'drop-shadow(0 0 3px rgba(var(--palette-black-rgb), 0.3))' }}
                         />
                         {/* Sleek needle tip pointer */}
                         <polygon
@@ -201,14 +197,14 @@ export default function TechnicalScoreGauge({ technicalScore, marketAssessment, 
                             cy="0"
                             r="6"
                             fill={verdictColor}
-                            style={{ filter: isDark ? 'drop-shadow(0 0 6px rgba(0, 183, 255, 0.6))' : 'none' }}
+                            style={{ filter: isDark ? `drop-shadow(0 0 6px color-mix(in srgb, ${verdictColor} 60%, transparent))` : 'none' }}
                         />
                         <circle
                             cx="0"
                             cy="0"
                             r="2.5"
                             className={styles.gaugePivotDot}
-                            fill={isDark ? '#FFFFFF' : '#0F172A'}
+                            fill={needleColor}
                         />
                     </g>
                 </svg>

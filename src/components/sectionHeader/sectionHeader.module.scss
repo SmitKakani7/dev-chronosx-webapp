@@ -73,8 +73,10 @@
      TITLE STYLING
      ---------------------------------------------------- */
   .title {
+    /* Pages using the page-layout mixin supply fluid sizes; others keep the fallbacks */
+    --title-size: var(--page-h2);
     font-family: var(--font-roboto-sans);
-    font-size: 42px;
+    font-size: var(--title-size, 42px);
     font-weight: 300;
     line-height: 1.2;
     letter-spacing: 0.01em;
@@ -87,20 +89,24 @@
     transition: color 0.3s ease;
 
     @include respond-to("md") {
-      font-size: 32px;
+      font-size: var(--title-size, 32px);
       letter-spacing: 0.01em;
     }
 
     @include respond-to("sm") {
-      font-size: 26px;
+      font-size: var(--title-size, 26px);
       line-height: 1.24;
       letter-spacing: 0.01em;
     }
 
     @media (max-width: 420px) {
-      font-size: 24px;
+      font-size: var(--title-size, 24px);
       line-height: 1.26;
       letter-spacing: 0.01em;
+    }
+
+    &:is(h1) {
+      --title-size: var(--page-h1);
     }
 
     .title1 {

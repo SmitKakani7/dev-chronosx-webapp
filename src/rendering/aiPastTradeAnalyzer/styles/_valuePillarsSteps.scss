@@ -1,16 +1,19 @@
 /* 1.7 3 VALUE PILLAR BENTO CARDS (Below Cockpit) */
 .heroBentoRow {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     width: 100%;
-    max-width: 1140px;
-    margin: 40px auto 90px auto;
+    margin: 40px 0 var(--page-section-space);
 
     @include respond-to('md') {
-        grid-template-columns: 1fr;
+        @include two-column-grid;
         gap: 12px;
-        margin: 30px auto 60px auto;
+        margin-top: 30px;
+    }
+
+    @include respond-to('sm') {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -66,15 +69,7 @@
 .stepsSection {
     position: relative;
     z-index: 2;
-    padding: 95px 0;
-
-    @include respond-to('md') {
-        padding: 70px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 60px 0;
-    }
+    @include section-space;
 }
 
 .sectionHeaderCenter {
@@ -133,7 +128,7 @@
 
     @include respond-to('md') {
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 20px;
     }
 }

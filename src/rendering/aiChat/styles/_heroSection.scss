@@ -4,16 +4,8 @@
 .heroSection {
     position: relative;
     z-index: 2;
-    padding: 140px 0 75px 0;
+    @include first-section-space;
     overflow: hidden;
-
-    @include respond-to('md') {
-        padding: 110px 0 55px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 95px 0 45px 0;
-    }
 }
 
 .heroCenterWrapper {
@@ -21,8 +13,6 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    max-width: 1140px;
-    margin: 0 auto;
 }
 
 /* Status Pill */
@@ -261,15 +251,17 @@
 /* 2. Top Banner / Value Proposition Badges (3 Cards) */
 .valueBadgesRow {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
     width: 100%;
-    max-width: 1140px;
-    margin: 0 auto;
 
     @include respond-to('md') {
-        grid-template-columns: 1fr;
+        @include two-column-grid;
         gap: 14px;
+    }
+
+    @include respond-to('sm') {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

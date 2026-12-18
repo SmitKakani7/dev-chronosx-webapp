@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, memo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTradingViewWatchlistQuotes } from '@/components/tradingView';
+import { getMarketStatusColor } from '@/lib/marketStatusColors';
 import styles from './dashboard.module.scss';
 
 const PAIRS = [
@@ -210,7 +211,7 @@ const WatchlistItem = memo(({ pair, onClick, scoreData, quote }) => {
                 <div className={styles.itemSymbolMeta}>
                     <span className={styles.itemSymbolName}>{pair}</span>
                     {isScoreLoaded ? (
-                        <span className={styles.itemSymbolLabel}>{scoreLabel}</span>
+                        <span className={styles.itemSymbolLabel} style={{ color: getMarketStatusColor(scoreLabel) }}>{scoreLabel}</span>
                     ) : (
                         <div className={styles.skeletonScoreLabel} />
                     )}

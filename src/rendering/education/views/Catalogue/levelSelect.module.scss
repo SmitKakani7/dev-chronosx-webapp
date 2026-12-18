@@ -1,0 +1,104 @@
+@use '../../styles/glass' as *;
+
+.root {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.trigger {
+  @include glass-inset(999px);
+  @include focus-ring;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  // Wide enough for the longest level, so the bar doesn't shift when one is picked.
+  width: 152px;
+  height: 44px;
+  padding: 0 14px 0 18px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  svg {
+    flex-shrink: 0;
+    color: var(--edu-accent);
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    border-color: var(--edu-line-strong);
+  }
+
+  &[aria-expanded='true'] {
+    border-color: var(--edu-accent);
+
+    svg {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1;
+  width: 190px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--edu-solid);
+  border: 1px solid var(--edu-line-strong);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+
+  &:not([hidden]) {
+    animation: reveal 0.16s ease-out;
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &[aria-selected='true'] {
+    color: var(--edu-accent);
+    font-weight: 600;
+  }
+}
+
+.active {
+  background: color-mix(in srgb, var(--edu-accent) 14%, transparent);
+  color: var(--text-primary);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger svg {
+    transition: none;
+  }
+
+  .list:not([hidden]) {
+    animation: none;
+  }
+}

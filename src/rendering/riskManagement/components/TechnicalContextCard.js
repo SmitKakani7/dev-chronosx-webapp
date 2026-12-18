@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { getMarketStatusColor } from '@/lib/marketStatusColors';
 import styles from './technicalContextCard.module.scss';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -38,6 +39,7 @@ export default function TechnicalContextCard({ data, calculationResult, symbol }
             ? Math.min(68, Math.max(42, 44 + rawRr * 4.2))
             : Math.min(58, Math.max(32, 56 - rawRr * 4.2)));
 
+    const rsiStatusColor = getMarketStatusColor(data?.rsi_status || (rsi >= 30 && rsi <= 70 ? 'Neutral' : ''));
     const rsiStatus = data?.rsi_status || (rsi > 70 ? t('riskManagement.technicalContextCard.overbought', 'Overbought') : rsi < 30 ? t('riskManagement.technicalContextCard.oversold', 'Oversold') : t('riskManagement.technicalContextCard.neutral', 'Neutral'));
     const clampedRsi = Math.min(Math.max(rsi, 2), 98);
 
@@ -93,7 +95,7 @@ export default function TechnicalContextCard({ data, calculationResult, symbol }
                 </div>
 
                 <div className={styles.headerRight}>
-                    <span className={styles.contextBadge}>
+                    <span className={styles.contextBadge} style={{ color: getMarketStatusColor(trend) }}>
                         {t('riskManagement.technicalContextCard.trend', 'TREND: {{value}}', { value: String(trend).toUpperCase() === 'BULLISH' ? t('riskManagement.technicalContextCard.bullish', 'BULLISH') : String(trend).toUpperCase() === 'BEARISH' ? t('riskManagement.technicalContextCard.bearish', 'BEARISH') : trend })}
                     </span>
                     <span className={styles.contextBadge}>
@@ -109,11 +111,11 @@ export default function TechnicalContextCard({ data, calculationResult, symbol }
                         <div className={styles.rsiCurrent}>
                             {t('riskManagement.technicalContextCard.rsiCurrent', 'RSI (14 Momentum) Current:')} <strong>{rsi}</strong>
                         </div>
-                        <div className={styles.rsiNeutralRange}>
+                        <div className={styles.rsiNeutralRange} style={{ color: getMarketStatusColor('Neutral') }}>
                             {t('riskManagement.technicalContextCard.neutralRange', 'Neutral (30–70)')}
                         </div>
                         <div className={styles.rsiOverboughtInfo}>
-                            <span className={styles.neutralPct}>
+                            <span className={styles.neutralPct} style={{ color: rsiStatusColor }}>
                                 {rsi}% ({rsiStatus})
                             </span>
                             <span className={styles.overboughtTag}>

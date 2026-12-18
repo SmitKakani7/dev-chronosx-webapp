@@ -265,15 +265,15 @@
 
                     &.bearish,
                     &.strong_bearish {
-                        background: #FEF2F2;
-                        color: var(--palette-red-600);
-                        border-color: rgba(220, 38, 38, 0.3);
+                        background: var(--color-status-bearish-subtle);
+                        color: var(--color-status-bearish);
+                        border-color: var(--color-status-bearish-border);
                     }
 
                     &.neutral {
-                        background: #F0F9FF;
-                        color: #0284C7;
-                        border-color: rgba(2, 132, 199, 0.3);
+                        background: var(--color-status-neutral-subtle);
+                        color: var(--color-status-neutral);
+                        border-color: var(--color-status-neutral-border);
                     }
                 }
             }
@@ -312,15 +312,15 @@
 
                     &.bearish,
                     &.strong_bearish {
-                        background: #FEF2F2;
-                        color: var(--palette-red-600);
-                        border-color: rgba(220, 38, 38, 0.35);
+                        background: var(--color-status-bearish-subtle);
+                        color: var(--color-status-bearish);
+                        border-color: var(--color-status-bearish-border);
                     }
 
                     &.neutral {
-                        background: #F0F9FF;
-                        color: #0284C7;
-                        border-color: rgba(2, 132, 199, 0.35);
+                        background: var(--color-status-neutral-subtle);
+                        color: var(--color-status-neutral);
+                        border-color: var(--color-status-neutral-border);
                     }
                 }
 
@@ -408,16 +408,16 @@
 
                     &.bearish,
                     &.strong_bearish {
-                        border-color: rgba(220, 38, 38, 0.3);
+                        border-color: var(--color-status-bearish-border);
                         .indVal {
-                            color: var(--palette-red-600);
+                            color: var(--color-status-bearish);
                         }
                     }
 
                     &.neutral {
-                        border-color: rgba(2, 132, 199, 0.3);
+                        border-color: var(--color-status-neutral-border);
                         .indVal {
-                            color: #0284C7;
+                            color: var(--color-status-neutral);
                         }
                     }
                 }

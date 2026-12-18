@@ -1,0 +1,143 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../styles/glass' as *;
+
+.toolbar {
+  @include glass(24px);
+  // Keeps the open level list above the course cards.
+  position: relative;
+  z-index: 2;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 36px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  @include glass-inset(999px);
+  @include focus-ring;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 17px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    color: var(--text-primary);
+    border-color: var(--edu-line-strong);
+  }
+}
+
+.chipActive,
+.chipActive:hover {
+  color: var(--text-on-brand);
+  background: var(--edu-action);
+  border-color: transparent;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+
+  @include respond-to("sm") {
+    width: 100%;
+  }
+}
+
+.search {
+  @include glass-inset(999px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  color: var(--text-muted);
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:focus-within {
+    border-color: var(--brand-primary);
+  }
+
+  @include respond-to("sm") {
+    flex: 1;
+  }
+
+  input {
+    width: 190px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    // Keeps app-wide input styling from drawing a box inside the pill.
+    background: transparent !important;
+    font-size: 15px;
+    color: var(--text-primary);
+
+    &::placeholder {
+      color: var(--text-muted);
+      opacity: 1;
+    }
+
+    @include respond-to("sm") {
+      width: 100%;
+      // 16px stops iOS from zooming the page on focus.
+      font-size: 16px;
+    }
+  }
+}
+
+.count {
+  margin: 28px 0 14px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+// Subject pages open on the subject's 3D object.
+.subjectHead {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 360px;
+  margin-bottom: 8px;
+
+  > *:not(.subjectScene) {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+  }
+
+  @include respond-to("md") {
+    min-height: 0;
+  }
+}
+
+.subjectScene {
+  inset: -110px calc(50% - 50vw) -40px 46%;
+
+  @include respond-to("md") {
+    position: relative;
+    inset: auto;
+    order: 1;
+    width: 100vw;
+    height: min(62vw, 400px);
+    margin: 0 calc(50% - 50vw);
+  }
+}

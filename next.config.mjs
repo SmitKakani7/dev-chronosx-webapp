@@ -35,6 +35,8 @@ const nextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
+    // 75 is the default; 90 is for large hero photos, where 75 looks soft.
+    qualities: [75, 90],
   },
   async rewrites() {
     const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || 'https://thirsty-spoiler-cartel.ngrok-free.dev').replace(/\/+$/, '');
