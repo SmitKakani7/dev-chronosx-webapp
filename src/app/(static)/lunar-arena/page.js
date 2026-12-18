@@ -1,31 +1,46 @@
-import LunarSectionPage from '@/rendering/lunarSectionPage';
+import Image from 'next/image';
+import CommonCta from '@/components/commonCta';
+import styles from './lunarArena.module.scss';
 
 export const metadata = {
-  title: 'Lunar Arena — Live Strategy Leaderboard & Backtesting | Lunar Wolf',
-  description: 'Benchmark automated trading strategies, compare verified performance metrics, and compete in the Lunar Arena.',
+  title: 'Lunar Arena — Coming Soon | Lunar Wolf',
+  description: 'Lunar Arena is coming soon.',
 };
 
 export default function LunarArenaPage() {
   return (
-    <LunarSectionPage
-      badge="PERFORMANCE ARENA"
-      title1="Lunar"
-      title2="Arena."
-      description="Compare verified strategy performance, tick-level backtest metrics, Sharpe ratios, and live execution consistency across top models."
-      highlights={[
-        {
-          title: 'Verified Strategy Benchmarks',
-          desc: 'Inspect win rate, profit factor, max drawdown, and cumulative equity curves side by side.',
-        },
-        {
-          title: 'Historical Tick Simulation',
-          desc: 'Stress-test strategies across multiple market regimes before deploying live capital.',
-        },
-        {
-          title: 'Top Model Rankings',
-          desc: 'Discover high-conviction setups ranked by risk-adjusted return and drawdown resilience.',
-        },
-      ]}
-    />
+    <>
+      <section className={styles.hero} aria-labelledby="lunar-arena-title">
+        <div className={styles.launchPanel}>
+          <div className={styles.content}>
+            <p className={styles.status}>Coming Soon</p>
+            <h1 id="lunar-arena-title" className={styles.title}>Lunar Arena</h1>
+            <p className={styles.description}>
+              A new space to compare automated trading strategies and explore verified performance.
+            </p>
+          </div>
+
+          <div className={styles.artwork} aria-hidden="true">
+            <div className={styles.orbits}>
+              <div className={styles.moon}>
+                <Image
+                  src="/assets/images/wolf-moon.webp"
+                  alt=""
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 720px) 150px, 240px"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CommonCta
+        title1="Ready to Bring AI to"
+        title2="Your Trading Desk?"
+        description="Experience institutional-grade AI chart intelligence, pattern detection, and quantitative strategies in just a few minutes."
+      />
+    </>
   );
 }
