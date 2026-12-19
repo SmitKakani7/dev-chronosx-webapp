@@ -92,6 +92,17 @@ export const brokerCreditsApi = {
     },
 
     /**
+     * GET /api/v1/broker/fifo/mt5-data
+     */
+    async getFifoMt5Data() {
+        const res = await apiRequest('/broker/fifo/mt5-data', {
+            method: 'GET',
+            headers: getAuthHeaders(),
+        });
+        return res?.data ?? res ?? null;
+    },
+
+    /**
      * POST /api/v1/broker/link-account
      * Leave request_type as null (recommended) so backend selects the next step.
      */

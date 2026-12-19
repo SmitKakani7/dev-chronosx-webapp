@@ -12,6 +12,7 @@ import { captureUtmParameters } from '@/lib/utm';
 import { getStoredUserId, setPhoneSavedInSession } from '@/lib/authSession';
 import { dashboardApi, profileApi } from '@/lib/api';
 import { useBrokerNotifications } from '@/hooks/useBrokerNotifications';
+import { dispatchBrokerStatusRefresh } from '@/services/brokerCreditsService';
 import { supabase } from '@/lib/supabaseClient';
 import { fetchVisibleTabNames, checkPermissionInSet } from '@/lib/useTabPermission';
 import PhoneNumberModal from '@/components/phoneNumberModal';
@@ -494,6 +495,7 @@ const layout = ({ children }) => {
                                     notifyCreditsUpdated(creditsVal);
                                 }
                                 refreshCreditsFromServer(true);
+                                dispatchBrokerStatusRefresh({ broker: 'FIFO Markets' });
                             }}
                         />
                     )}

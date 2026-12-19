@@ -20,10 +20,15 @@
     cursor: pointer;
     transition: all 0.2s ease;
 
-    &:hover,
+    &:hover:not(:disabled),
     &.accountTriggerOpen {
         border-color: var(--brand-primary);
         background: rgba(var(--palette-emerald-rgb), 0.12);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
     }
 }
 
@@ -137,46 +142,6 @@
     white-space: nowrap;
 }
 
-.syncLotBtn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 32px;
-    padding: 0 12px;
-    border-radius: 8px;
-    border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
-    background: rgba(var(--palette-emerald-rgb), 0.16);
-    color: var(--brand-primary);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-
-    &:hover:not(:disabled) {
-        background: var(--brand-primary);
-        color: var(--button-primary-text);
-    }
-
-    &:disabled {
-        opacity: 0.55;
-        cursor: not-allowed;
-    }
-}
-
-.spinIcon {
-    animation: fifoSpin 1s linear infinite;
-}
-
-@keyframes fifoSpin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
 .footerActions {
     display: flex;
     align-items: center;
@@ -228,16 +193,6 @@
     }
 }
 
-.noticeText {
-    font-size: 11.5px;
-    line-height: 1.35;
-    padding: 7px 10px;
-    border-radius: 8px;
-    background: rgba(var(--palette-emerald-rgb), 0.1);
-    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
-    color: var(--brand-primary);
-}
-
 .errorText {
     font-size: 11.5px;
     line-height: 1.35;
@@ -284,4 +239,252 @@
     .errorText {
         color: #b91c1c;
     }
+
+    .unlockCard {
+        background: rgba(255, 255, 255, 0.72);
+        border-color: rgba(var(--palette-emerald-rgb), 0.35);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .unlockTitle,
+    .unlockSectionLabel {
+        color: var(--text-on-light);
+    }
+
+    .unlockSubtitle,
+    .unlockList,
+    .unlockRewardDesc {
+        color: var(--palette-slate-600);
+    }
+
+    .unlockRewardBox {
+        background: rgba(var(--palette-emerald-rgb), 0.08);
+        border-color: rgba(var(--palette-emerald-rgb), 0.25);
+    }
+}
+
+.statsBlurContainer {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.blurredStats {
+    filter: blur(4px);
+    opacity: 0.72;
+    pointer-events: none;
+    user-select: none;
+    transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.unlockOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(6, 12, 20, 0.18);
+    cursor: pointer;
+    border-radius: 14px;
+    transition: background 0.2s ease;
+
+    &:hover .unlockCard {
+        border-color: rgba(var(--palette-emerald-rgb), 0.65);
+        box-shadow: 0 14px 34px rgba(var(--palette-black-rgb), 0.68), 0 0 22px rgba(var(--palette-emerald-rgb), 0.22);
+        transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--brand-primary);
+        outline-offset: 2px;
+    }
+}
+
+.unlockCard {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    background: rgba(8, 15, 24, 0.56);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.38);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 10px 28px rgba(var(--palette-black-rgb), 0.55), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.08);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    overflow-y: auto;
+}
+
+.unlockHeader {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.unlockIconBadge {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: rgba(var(--palette-emerald-rgb), 0.16);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    color: var(--brand-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.25);
+}
+
+.unlockTitleGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.unlockTitle {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-on-dark);
+    font-family: var(--font-roboto-sans);
+    line-height: 1.25;
+}
+
+.unlockSubtitle {
+    margin: 0;
+    font-size: 11.5px;
+    color: rgba(var(--palette-white-rgb), 0.72);
+    line-height: 1.4;
+}
+
+.unlockSection {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.unlockSectionLabel {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-primary);
+    font-family: var(--font-roboto-sans);
+}
+
+.unlockList {
+    margin: 0;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11.5px;
+    color: rgba(var(--palette-white-rgb), 0.8);
+    line-height: 1.38;
+
+    li::marker {
+        color: var(--brand-primary);
+    }
+}
+
+.unlockRewardBox {
+    background: rgba(var(--palette-emerald-rgb), 0.08);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.24);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.syncDepositBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.14);
+    background: var(--button-cta-bg);
+    color: var(--button-cta-text);
+    font-size: 12px;
+    font-weight: 700;
+    font-family: var(--font-roboto-sans);
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(53, 94, 177, 0.28);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+        background: var(--button-cta-hover-bg);
+        border-color: rgba(var(--palette-white-rgb), 0.24);
+        box-shadow: 0 4px 16px rgba(61, 149, 192, 0.42);
+        transform: translateY(-1px);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+.spinIcon {
+    animation: fifoSpin 1s linear infinite;
+}
+
+@keyframes fifoSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.unlockRewardDesc {
+    margin: 0;
+    font-size: 11px;
+    color: rgba(var(--palette-white-rgb), 0.78);
+    line-height: 1.38;
+}
+
+.unlockCtaBtn {
+    width: 100%;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 9999px;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.14);
+    background: var(--button-cta-bg);
+    color: var(--button-cta-text);
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: var(--font-roboto-sans);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(53, 94, 177, 0.32);
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: var(--button-cta-hover-bg);
+        border-color: rgba(var(--palette-white-rgb), 0.24);
+        box-shadow: 0 6px 20px rgba(61, 149, 192, 0.45);
+        transform: translateY(-1px);
+
+        .unlockCtaArrow {
+            transform: translateX(2px);
+        }
+    }
+}
+
+.unlockCtaArrow {
+    transition: transform 0.2s ease;
 }

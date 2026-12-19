@@ -9,6 +9,7 @@ import {
     resolveBrokerName,
     extractBrokerError,
     BROKER_STATUS_REFRESH_EVENT,
+    dispatchBrokerStatusRefresh,
 } from '@/services/brokerCreditsService';
 import { getStoredUser } from '@/lib/authSession';
 import { notifyCreditsUpdated, refreshCreditsFromServer } from '@/lib/credits';
@@ -183,6 +184,7 @@ export function useBrokerCredits({
         if (!enabled || !brokerName) return;
 
         const handleRefresh = (evt) => {
+            if (evt?.detail?.source === 'submitManualRequest') return;
             const targetBroker = evt?.detail?.broker_name;
             if (
                 !targetBroker ||
@@ -278,6 +280,7 @@ export function useBrokerCredits({
 
             // Refresh request history in background
             loadRequests();
+            dispatchBrokerStatusRefresh({ broker_name: brokerName, source: 'submitManualRequest' });
             return res;
         } catch (err) {
             const { message, status: httpStatus } = extractBrokerError(

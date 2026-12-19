@@ -592,34 +592,6 @@ const Topbar = ({ onMenuClick }) => {
             )}
           </div>
 
-          {/* Sync Trading Lots Button (Phase 3 only — after welcome & deposit) */}
-          {isPhase3 && (
-            <button
-              type="button"
-              className={styles.syncCreditsBtn}
-              onClick={handleSyncLots}
-              disabled={isSyncingLots}
-              title={isSyncingLots ? t('topbar.syncingLots', 'Syncing trading lots...') : t('topbar.syncLots', 'Sync trading lot credits')}
-              aria-label={t('topbar.syncLots', 'Sync trading lot credits')}
-            >
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={isSyncingLots ? styles.spinning : ''}
-              >
-                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
-              </svg>
-              <span className={styles.syncBtnLabel}>
-                {isSyncingLots ? t('topbar.syncingLots', 'Syncing Lots...') : t('topbar.syncLotsBtn', 'Sync Lots')}
-              </span>
-            </button>
-          )}
         </div>
       </div>
 

@@ -307,10 +307,7 @@ export default function Dashboard() {
                     setActiveHoverPoint={setActiveHoverPoint}
                 />
 
-                <DashboardFifoBrokerCard
-                    stats={stats}
-                    router={router}
-                />
+                <DashboardFifoBrokerCard />
             </div>
 
             {/* Featured Brokers Row — Immediately visible without scrolling */}
