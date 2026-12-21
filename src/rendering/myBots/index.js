@@ -72,7 +72,8 @@ export default function MyBots() {
             const uid = getStoredUserId() || 'test_user';
             const headers = {
                 'Accept': 'application/json',
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'ngrok-skip-browser-warning': 'true',
             };
             if (typeof window !== 'undefined') {
                 const token = localStorage.getItem('access_token');
@@ -190,7 +191,10 @@ export default function MyBots() {
         if (sid) {
             try {
                 const apiBase = resolveBacktestApiBase();
-                const headers = { 'Accept': 'application/json' };
+                const headers = {
+                    'Accept': 'application/json',
+                    'ngrok-skip-browser-warning': 'true',
+                };
                 if (typeof window !== 'undefined') {
                     const token = localStorage.getItem('access_token');
                     if (token) {

@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
-import { supabase } from '@/lib/supabaseClient';
 import { fetchVisibleTabNames, getVisibleTabNamesSync } from '@/lib/useTabPermission';
 import styles from '../dashboard.module.scss';
 

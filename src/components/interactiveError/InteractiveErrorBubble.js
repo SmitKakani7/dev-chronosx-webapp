@@ -55,7 +55,7 @@ export function InteractiveErrorBubble({
 
     const handlePrimaryClick = () => {
         if (isCredits) {
-            openCreditsModal();
+            router.push(error?.actionUrl || '/subscription-plans');
         } else if (onRetry && error?.retryPayload) {
             onRetry(error.retryPayload);
         } else if (onRetry) {
@@ -114,7 +114,7 @@ export function InteractiveErrorBubble({
                         <button
                             type="button"
                             className={styles.errorSecondaryBtn}
-                            onClick={() => router.push(error?.actionUrl || '/brokers')}
+                            onClick={() => openCreditsModal()}
                         >
                             <span>Associated Brokers</span>
                         </button>

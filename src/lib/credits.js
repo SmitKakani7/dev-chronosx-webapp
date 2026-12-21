@@ -64,23 +64,17 @@ export async function refreshCreditsFromServer(forceRefresh = true) {
     if (!userId) return null;
 
     try {
-        const { dashboardApi } = await import('@/lib/api');
+        const { dashboardApi, creditsApi } = await import('@/lib/api');
         const res = await dashboardApi.getStats(userId, '7D', forceRefresh);
         let credits = extractAvailableCredits(res) ?? res?.data?.available_credits ?? null;
 
-        // Fallback: directly query Supabase users row for latest updated available_credits
+        // Fallback: query backend GET /api/v1/credits/balance
         if ((credits === null || credits === undefined) && typeof window !== 'undefined') {
             try {
-                const { supabase } = await import('@/lib/supabaseClient');
-                if (supabase) {
-                    const { data } = await supabase
-                        .from('users')
-                        .select('available_credits')
-                        .eq('id', userId)
-                        .maybeSingle();
-                    if (data?.available_credits !== undefined && data?.available_credits !== null) {
-                        credits = Number(data.available_credits);
-                    }
+                const balanceData = await creditsApi.getBalance();
+                const bal = extractAvailableCredits(balanceData);
+                if (bal !== undefined && bal !== null) {
+                    credits = Number(bal);
                 }
             } catch (_) {}
         }

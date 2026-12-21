@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabaseClient';
+import { publicApi } from '@/lib/api';
 
 export const SOCIAL_PLATFORM_META = {
     x: {
@@ -128,21 +128,15 @@ function mapDatabaseRowsToSocialLinks(rows) {
 }
 
 export async function fetchActiveSocialLinks() {
-    if (!supabase) return DEFAULT_SOCIAL_LINKS;
     try {
-        const { data, error } = await supabase
-            .from('social_links')
-            .select('platform, label, url, is_active, sort_order')
-            .eq('is_active', true)
-            .not('platform', 'in', '("email","contact_email","support_email","phone","contact_phone","tel","address","contact_address","office_address","location")')
-            .order('sort_order', { ascending: true });
-
-        if (error || !data || data.length === 0) {
+        const data = await publicApi.getSocialLinks();
+        const rows = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
+        if (rows.length === 0) {
             return DEFAULT_SOCIAL_LINKS;
         }
-        return mapDatabaseRowsToSocialLinks(data);
+        return mapDatabaseRowsToSocialLinks(rows);
     } catch (err) {
-        console.warn('Failed to load social links from Supabase, using defaults:', err);
+        console.warn('Failed to load social links from backend API, using defaults:', err);
         return DEFAULT_SOCIAL_LINKS;
     }
 }
@@ -168,28 +162,8 @@ export function useSocialLinks() {
 
         loadLinks();
 
-        // Optional realtime subscription when Supabase is available
-        let channel = null;
-        if (supabase) {
-            try {
-                channel = supabase
-                    .channel('public:social_links')
-                    .on(
-                        'postgres_changes',
-                        { event: '*', schema: 'public', table: 'social_links' },
-                        () => {
-                            loadLinks();
-                        }
-                    )
-                    .subscribe();
-            } catch (_) {}
-        }
-
         return () => {
             isMounted = false;
-            if (channel && supabase) {
-                supabase.removeChannel(channel);
-            }
         };
     }, []);
 

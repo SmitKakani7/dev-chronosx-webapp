@@ -23,7 +23,6 @@ import PhoneInput from '@/components/phoneInput';
 import FirebasePhoneModal from '@/components/firebasePhoneModal';
 import PointerGlow from '@/components/pointerGlow';
 import { isValidPhoneNumber } from 'react-phone-number-input';
-import { supabase } from '@/lib/supabaseClient';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 
@@ -318,30 +317,14 @@ const Login = () => {
 
     const handleOtpSuccess = async () => {
         setSavingPhone(true);
-        const activeUid = pendingPhoneUserId || getStoredUserId();
         try {
             let apiRes = null;
             try {
                 apiRes = await profileApi.updateProfile({
                     phone_number: phoneNumber,
-                    is_phone_verified: true
                 });
             } catch (apiErr) {
-                console.warn("profileApi.updateProfile fallback to direct update:", apiErr);
-            }
-
-            if (supabase && activeUid) {
-                try {
-                    await supabase
-                        .from('users')
-                        .update({
-                            phone_number: phoneNumber,
-                            is_phone_verified: true
-                        })
-                        .eq('id', activeUid);
-                } catch (dbErr) {
-                    console.warn("Supabase direct phone verification update error:", dbErr);
-                }
+                console.warn("profileApi.updateProfile warning:", apiErr);
             }
 
             let isOnboardingDone = localStorage.getItem('has_completed_onboarding') === 'true';

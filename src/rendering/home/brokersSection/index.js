@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
-import { fetchBrokers, brokerList } from '@/lib/brokersData';
+import { fetchBrokers } from '@/lib/brokersData';
 import SectionHeader from '@/components/sectionHeader';
 import BrokerCard from '@/components/brokerCard';
 import { BrokerCardSkeleton } from '@/components/brokerSkeleton';
@@ -23,13 +23,12 @@ export default function BrokersSection({ limit = 3 }) {
             try {
                 const data = await fetchBrokers();
                 if (isMounted) {
-                    const fallbackList = brokerList.filter((b) => b && b.is_active !== false);
-                    const source = (data && data.length > 0) ? data : fallbackList;
+                    const source = Array.isArray(data) ? data : [];
                     setBrokers(source.filter((b) => b && b.is_active !== false));
                 }
             } catch (err) {
                 if (isMounted) {
-                    setBrokers(brokerList.filter((b) => b && b.is_active !== false));
+                    setBrokers([]);
                 }
             } finally {
                 if (isMounted) setIsLoading(false);

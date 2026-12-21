@@ -2,11 +2,12 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import styles from './topbar.module.scss';
-import { dashboardApi } from '@/lib/api';
+import { creditsApi, dashboardApi } from '@/lib/api';
 import { getStoredUser, getStoredUserId, hydrateUserFromProfile } from '@/lib/authSession';
 import {
   CREDITS_UPDATED_EVENT,
   LOW_CREDITS_THRESHOLD,
+  extractAvailableCredits,
   notifyCreditsUpdated,
   openCreditsModal,
   refreshCreditsFromServer,
@@ -306,6 +307,12 @@ const Topbar = ({ onMenuClick }) => {
   const fetchCredits = async (uid, force = false) => {
     if (!uid) return;
     try {
+      const balData = await creditsApi.getBalance();
+      const bal = extractAvailableCredits(balData);
+      if (bal !== undefined && bal !== null) {
+        setCredits(bal);
+        return;
+      }
       const res = await dashboardApi.getStats(uid, '7D', force);
       if (res?.data?.available_credits !== undefined && res?.data?.available_credits !== null) {
         setCredits(res.data.available_credits);
@@ -385,37 +392,87 @@ const Topbar = ({ onMenuClick }) => {
     return () => window.removeEventListener(CREDITS_UPDATED_EVENT, onCreditsUpdated);
   }, []);
 
-  // Realtime Supabase channel for instant database credit changes
+  // WebSocket live updates for instant credit changes (`credits_updated`)
   useEffect(() => {
-    if (!userId) return;
-    let channel = null;
-    try {
-      const { supabase } = require('@/lib/supabaseClient');
-      if (supabase && typeof supabase.channel === 'function') {
-        channel = supabase
-          .channel(`user_credits_topbar_${userId}`)
-          .on(
-            'postgres_changes',
-            { event: 'UPDATE', schema: 'public', table: 'users', filter: `id=eq.${userId}` },
-            (payload) => {
-              const updatedCredits = payload?.new?.available_credits;
+    if (!userId || typeof window === 'undefined') return;
+    const rawBase = (process.env.NEXT_PUBLIC_BACKEND_URL || '').trim().replace(/\/+$/, '');
+    if (!rawBase) return;
+
+    let ws = null;
+    let reconnectTimer = null;
+    let reconnectAttempt = 0;
+    let isUnmounted = false;
+
+    const buildWsUrl = (token) => {
+      try {
+        const parsed = new URL(rawBase);
+        const wsProto = parsed.protocol === 'https:' ? 'wss:' : 'ws:';
+        return `${wsProto}//${parsed.host}/api/v1/notifications?token=${encodeURIComponent(token)}`;
+      } catch (_) {
+        const wsBase = rawBase.replace(/^https:\/\//i, 'wss://').replace(/^http:\/\//i, 'ws://');
+        return `${wsBase}/api/v1/notifications?token=${encodeURIComponent(token)}`;
+      }
+    };
+
+    const closeSocket = () => {
+      if (reconnectTimer) {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+      }
+      if (ws) {
+        try {
+          ws.onclose = null;
+          ws.onerror = null;
+          ws.onmessage = null;
+          ws.close();
+        } catch (_) {}
+        ws = null;
+      }
+    };
+
+    const connect = () => {
+      if (isUnmounted) return;
+      const token = localStorage.getItem('access_token');
+      if (!token) return;
+      try {
+        ws = new WebSocket(buildWsUrl(token));
+        ws.onopen = () => {
+          reconnectAttempt = 0;
+        };
+        ws.onmessage = (event) => {
+          try {
+            const parsed = typeof event.data === 'string' ? JSON.parse(event.data) : null;
+            if (!parsed || parsed.type === 'ping' || parsed.type === 'pong') return;
+            const eventType = String(parsed.event_type || parsed.type || '').toLowerCase().trim();
+            if (eventType === 'credits_updated') {
+              const updatedCredits = parsed?.data?.available_credits ?? parsed?.available_credits;
               if (updatedCredits !== undefined && updatedCredits !== null) {
                 setCredits(updatedCredits);
                 notifyCreditsUpdated(updatedCredits);
               }
             }
-          )
-          .subscribe();
-      }
-    } catch (_) {}
+          } catch (_) {}
+        };
+        ws.onclose = (evt) => {
+          ws = null;
+          if (isUnmounted) return;
+          if (evt && (evt.code === 1008 || evt.code === 4001 || evt.code === 4003)) return;
+          const delay = Math.min(30000, 2000 * Math.pow(2, reconnectAttempt));
+          reconnectAttempt = Math.min(reconnectAttempt + 1, 5);
+          reconnectTimer = setTimeout(connect, delay);
+        };
+      } catch (_) {}
+    };
+
+    connect();
+    window.addEventListener('auth:logout', closeSocket);
+    window.addEventListener('auth:unauthorized', closeSocket);
 
     return () => {
-      if (channel) {
-        try {
-          const { supabase } = require('@/lib/supabaseClient');
-          supabase?.removeChannel(channel);
-        } catch (_) {}
-      }
+      isUnmounted = true;
+      window.removeEventListener('auth:logout', closeSocket);
+      window.removeEventListener('auth:unauthorized', closeSocket);
+      closeSocket();
     };
   }, [userId]);
 

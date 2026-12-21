@@ -1,8 +1,8 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
 import styles from './broker.module.scss';
-import { fetchBrokers, brokerList } from '@/lib/brokersData';
+import { fetchBrokers } from '@/lib/brokersData';
 
 import BrokerCard from '@/components/brokerCard';
 import { BrokerCardSkeleton } from '@/components/brokerSkeleton';
@@ -28,12 +28,11 @@ export default function BrokerPage({ isPublic = false }) {
             try {
                 const data = await fetchBrokers();
                 if (isMounted) {
-                    const fallbackList = brokerList.filter((b) => b && b.is_active !== false);
-                    const source = (data && data.length > 0) ? data : fallbackList;
+                    const source = Array.isArray(data) ? data : [];
                     setBrokers(source.filter((b) => b && b.is_active !== false));
                 }
             } catch (_) {
-                if (isMounted) setBrokers(brokerList.filter((b) => b && b.is_active !== false));
+                if (isMounted) setBrokers([]);
             } finally {
                 if (isMounted) setIsLoading(false);
             }

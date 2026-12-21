@@ -8,7 +8,6 @@ import { motion } from 'framer-motion';
 import ConstructionIcon from '@/components/maintenanceGuard/ConstructionIcon';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from './maintenance.module.scss';
-import { supabase } from '@/lib/supabaseClient';
 
 export default function MaintenancePage() {
   const router = useRouter();
@@ -89,39 +88,20 @@ export default function MaintenancePage() {
     }
   }, [navigateToLastPage]);
 
-  // Supabase Realtime Listener for instant reactive recovery
+  // Refresh immediately when user returns to the tab/window
   useEffect(() => {
-    if (!supabase) return;
-    try {
-      const channel = supabase
-        .channel('realtime:maintenance_mode_sync')
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: 'system_settings' },
-          (payload) => {
-            const val = payload?.new?.value;
-            if (val !== undefined && val !== null) {
-              const raw = String(val).trim().toLowerCase();
-              const isEnabled = raw === 'true' || raw === '1' || raw === 'on' || raw.includes('"is_enabled":true') || raw.includes('"is_enabled": true');
-              if (!isEnabled) {
-                setSystemRecovered(true);
-                setTimeout(() => {
-                  navigateToLastPage();
-                }, 800);
-              }
-            }
-            checkHealth();
-          }
-        )
-        .subscribe();
-
-      return () => {
-        supabase.removeChannel(channel);
-      };
-    } catch (err) {
-      console.warn('[Maintenance] Supabase realtime error:', err);
-    }
-  }, [checkHealth, navigateToLastPage]);
+    const handleFocus = () => {
+      if (document.visibilityState === undefined || document.visibilityState === 'visible') {
+        checkHealth();
+      }
+    };
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleFocus);
+    return () => {
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleFocus);
+    };
+  }, [checkHealth]);
 
   // Periodic Auto-Polling
   useEffect(() => {

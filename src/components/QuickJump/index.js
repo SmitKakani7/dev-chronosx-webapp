@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from './quickJump.module.scss';
-import { supabase } from '@/lib/supabaseClient';
 import { fetchVisibleTabNames, getVisibleTabNamesSync } from '@/lib/useTabPermission';
 import { getQuickJumpSections, checkItemPermission } from './quickJumpItems';
 

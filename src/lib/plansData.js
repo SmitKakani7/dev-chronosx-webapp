@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabaseClient';
+import { creditsApi } from '@/lib/api';
 
 export const defaultSubscriptionPlans = [
     {
@@ -172,17 +172,10 @@ export const defaultSubscriptionPlans = [
 ];
 
 export async function fetchSubscriptionPlans() {
-    if (!supabase) {
-        return defaultSubscriptionPlans;
-    }
     try {
-        const { data, error } = await supabase
-            .from('subscription_plans')
-            .select('*')
-            .eq('is_active', true)
-            .order('display_order', { ascending: true });
-
-        if (error || !data || data.length === 0) {
+        const res = await creditsApi.getSubscriptionPlans();
+        const data = Array.isArray(res) ? res : (Array.isArray(res?.items) ? res.items : []);
+        if (data.length === 0) {
             return defaultSubscriptionPlans;
         }
 

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import Image from 'next/image';
@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
 import WhiteLabelCustomSelect from './WhiteLabelCustomSelect';
 import { toast } from '@/components/toast';
-import { supabase } from '@/lib/supabaseClient';
+import { publicApi } from '@/lib/api';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from '../whiteLabel.module.scss';
 
@@ -180,82 +180,18 @@ export default function WhiteLabelInquiryForm() {
         setIsSubmitting(true);
 
         try {
-            let submitted = false;
-
-            // Strategy 1: Server-side API Route (Secure & robust)
-            try {
-                const response = await fetch('/api/v1/white-label-inquiry', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        fullName: formData.fullName.trim(),
-                        companyName: formData.companyName.trim(),
-                        email: formData.email.trim(),
-                        phone: formData.phone.trim(),
-                        country: formData.country.trim(),
-                        website: formData.website.trim(),
-                        businessType: formData.businessType,
-                        activeUsers: formData.activeUsers,
-                        capabilities: formData.capabilities,
-                        message: formData.message.trim()
-                    })
-                });
-
-                const result = await response.json();
-                if (response.ok && result?.success) {
-                    submitted = true;
-                } else if (result?.error) {
-                    console.warn('API endpoint submission warning:', result.error);
-                }
-            } catch (apiErr) {
-                console.warn('API endpoint error, attempting client-side fallback:', apiErr);
-            }
-
-            // Strategy 2: Client-side Supabase RPC / insert fallback
-            if (!submitted && supabase) {
-                const { data: rpcData, error: rpcError } = await supabase.rpc('submit_white_label_inquiry', {
-                    p_full_name: formData.fullName.trim(),
-                    p_company_name: formData.companyName.trim(),
-                    p_email: formData.email.trim(),
-                    p_phone: formData.phone.trim(),
-                    p_country: formData.country.trim(),
-                    p_website: formData.website.trim(),
-                    p_business_type: formData.businessType,
-                    p_active_users: formData.activeUsers,
-                    p_capabilities: formData.capabilities,
-                    p_message: formData.message.trim()
-                });
-
-                if (!rpcError && rpcData?.success !== false) {
-                    submitted = true;
-                } else {
-                    console.warn('Direct RPC failed, trying direct table insert:', rpcError?.message || rpcData?.error);
-                    const { error: insertError } = await supabase
-                        .from('white_label_inquiries')
-                        .insert([{
-                            full_name: formData.fullName.trim(),
-                            company_name: formData.companyName.trim(),
-                            email: formData.email.trim(),
-                            phone: formData.phone.trim(),
-                            country: formData.country.trim(),
-                            website: formData.website.trim(),
-                            business_type: formData.businessType,
-                            active_users: formData.activeUsers,
-                            capabilities: formData.capabilities,
-                            message: formData.message.trim(),
-                            status: 'unread',
-                            created_at: new Date().toISOString()
-                        }]);
-
-                    if (!insertError) {
-                        submitted = true;
-                    }
-                }
-            }
-
-            if (!submitted) {
-                throw new Error(t('whiteLabel.inquiryForm.recordFailed', 'Failed to record inquiry in database. Please check your network or try again.'));
-            }
+            await publicApi.submitWhiteLabelInquiry({
+                full_name: formData.fullName.trim(),
+                company_name: formData.companyName.trim(),
+                email: formData.email.trim(),
+                phone: formData.phone.trim(),
+                country: formData.country.trim(),
+                website: formData.website.trim(),
+                business_type: formData.businessType,
+                active_users: formData.activeUsers,
+                capabilities: formData.capabilities,
+                message: formData.message.trim(),
+            });
 
             setIsSubmitting(false);
             setIsSubmitted(true);

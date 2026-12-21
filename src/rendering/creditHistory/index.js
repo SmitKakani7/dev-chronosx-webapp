@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from './creditHistory.module.scss';
 import Loader from '@/components/loader';
-import { supabase } from '@/lib/supabaseClient';
+import { creditsApi } from '@/lib/api';
 import { toast } from '@/components/toast';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -42,16 +42,25 @@ export default function CreditHistory({ embedMode = false }) {
         }
     }, [userId]);
 
-    const fetchCreditHistory = async (id) => {
+    const fetchCreditHistory = async () => {
         setLoading(true);
         try {
-            const { data, error } = await supabase
-                .from('credit_history')
-                .select('*')
-                .eq('user_id', id)
-                .order('created_at', { ascending: false });
-            if (error) throw error;
-            setCreditHistory(data || []);
+            const pageLimit = 200;
+            const res = await creditsApi.getHistory({ page: 1, limit: pageLimit });
+            let items = Array.isArray(res?.items)
+                ? res.items
+                : (Array.isArray(res) ? res : []);
+            const total = Number(res?.total || items.length);
+            if (total > items.length && items.length > 0) {
+                const totalPagesToFetch = Math.min(Math.ceil(total / pageLimit), 5);
+                for (let p = 2; p <= totalPagesToFetch; p += 1) {
+                    const nextRes = await creditsApi.getHistory({ page: p, limit: pageLimit });
+                    const nextItems = Array.isArray(nextRes?.items) ? nextRes.items : [];
+                    if (nextItems.length === 0) break;
+                    items = items.concat(nextItems);
+                }
+            }
+            setCreditHistory(items);
             setCurrentPage(1);
         } catch (err) {
             toast.error(err.message || 'Failed to load credit history.');

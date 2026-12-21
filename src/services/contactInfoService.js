@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabaseClient';
+import { publicApi } from '@/lib/api';
 
 export const DEFAULT_CONTACT_INFO = {
     email: {
@@ -108,23 +108,48 @@ function mapDatabaseRowsToContactInfo(rows) {
     return result;
 }
 
+function mapObjectToContactInfo(payload) {
+    const result = {
+        email: { ...DEFAULT_CONTACT_INFO.email },
+        phone: { ...DEFAULT_CONTACT_INFO.phone },
+        whatsapp: { ...DEFAULT_CONTACT_INFO.whatsapp },
+        address: { ...DEFAULT_CONTACT_INFO.address },
+    };
+
+    if (!payload || typeof payload !== 'object') return result;
+
+    const applyField = (key, stripPrefixRegex) => {
+        const rawEntry = payload[key];
+        if (!rawEntry) return;
+        const rawVal = typeof rawEntry === 'object' ? (rawEntry.value || rawEntry.url || '') : String(rawEntry);
+        const cleaned = stripPrefixRegex ? rawVal.replace(stripPrefixRegex, '') : rawVal;
+        const parsed = parseContactValueAndHelper(cleaned, DEFAULT_CONTACT_INFO[key].helper);
+        result[key] = {
+            platform: key,
+            label: (typeof rawEntry === 'object' && rawEntry.label) ? String(rawEntry.label).trim() : DEFAULT_CONTACT_INFO[key].label,
+            value: parsed.value || DEFAULT_CONTACT_INFO[key].value,
+            helper: (typeof rawEntry === 'object' && rawEntry.helper) ? String(rawEntry.helper).trim() : parsed.helper,
+        };
+    };
+
+    applyField('email', /^mailto:/i);
+    applyField('phone', /^tel:/i);
+    applyField('whatsapp', /^tel:/i);
+    applyField('address');
+
+    return result;
+}
+
 export async function fetchContactInfo() {
-    if (!supabase) return DEFAULT_CONTACT_INFO;
-
     try {
-        const { data, error } = await supabase
-            .from('social_links')
-            .select('platform, label, url, is_active, sort_order')
-            .in('platform', ['email', 'contact_email', 'phone', 'contact_phone', 'whatsapp', 'contact_whatsapp', 'address', 'contact_address', 'office_address'])
-            .eq('is_active', true);
-
-        if (error || !data || data.length === 0) {
-            return DEFAULT_CONTACT_INFO;
+        const data = await publicApi.getContactInfo();
+        if (!data) return DEFAULT_CONTACT_INFO;
+        if (Array.isArray(data)) {
+            return data.length > 0 ? mapDatabaseRowsToContactInfo(data) : DEFAULT_CONTACT_INFO;
         }
-
-        return mapDatabaseRowsToContactInfo(data);
+        return mapObjectToContactInfo(data);
     } catch (err) {
-        console.warn('Failed to load contact info from Supabase social_links, using defaults:', err);
+        console.warn('Failed to load contact info from backend API, using defaults:', err);
         return DEFAULT_CONTACT_INFO;
     }
 }
@@ -150,27 +175,8 @@ export function useContactInfo() {
 
         loadInfo();
 
-        let channel = null;
-        if (supabase) {
-            try {
-                channel = supabase
-                    .channel('public:contact_info_social_links')
-                    .on(
-                        'postgres_changes',
-                        { event: '*', schema: 'public', table: 'social_links' },
-                        () => {
-                            loadInfo();
-                        }
-                    )
-                    .subscribe();
-            } catch (_) {}
-        }
-
         return () => {
             isMounted = false;
-            if (channel && supabase) {
-                supabase.removeChannel(channel);
-            }
         };
     }, []);
 

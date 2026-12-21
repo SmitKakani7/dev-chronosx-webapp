@@ -26,7 +26,6 @@ import { authApi, profileApi } from '@/lib/api';
 import { trackUserSignup } from '@/lib/gtag';
 import { validateSignup } from '@/lib/validation';
 import { toast } from '@/components/toast';
-import { supabase } from '@/lib/supabaseClient';
 import { STANDARD_COUNTRIES } from '@/lib/countries';
 import { isValidPhoneNumber } from 'react-phone-number-input';
 import { getUtmParameters } from '@/lib/utm';
@@ -284,31 +283,15 @@ const Signup = () => {
     };
 
     const handleOtpSuccess = async (verifiedPhoneNumber) => {
-        const activeUid = pendingPhoneUserId || getStoredUserId();
         const finalPhone = verifiedPhoneNumber || phoneNumber;
         try {
             let apiRes = null;
             try {
                 apiRes = await profileApi.updateProfile({
                     phone_number: finalPhone,
-                    is_phone_verified: true
                 });
             } catch (apiErr) {
-                console.warn("profileApi.updateProfile fallback to direct update:", apiErr);
-            }
-
-            if (supabase && activeUid) {
-                try {
-                    await supabase
-                        .from('users')
-                        .update({
-                            phone_number: finalPhone,
-                            is_phone_verified: true
-                        })
-                        .eq('id', activeUid);
-                } catch (dbErr) {
-                    console.warn("Supabase direct phone verification update error:", dbErr);
-                }
+                console.warn("profileApi.updateProfile warning:", apiErr);
             }
 
             let isOnboardingDone = localStorage.getItem('has_completed_onboarding') === 'true';

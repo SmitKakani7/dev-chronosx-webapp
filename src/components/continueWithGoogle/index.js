@@ -13,7 +13,6 @@ import {
     isUserOnboardingCompleted,
 } from '@/lib/authSession';
 import { toast } from '@/components/toast';
-import { supabase } from '@/lib/supabaseClient';
 import { getUtmParameters } from '@/lib/utm';
 import PhoneInput from '@/components/phoneInput';
 import Button from '@/components/button';
@@ -238,22 +237,6 @@ const ContinueWithGoogle = ({ redirectTo = '/dashboard', onPendingPhone }) => {
                 last_name: lastName,
                 phone_number: phoneNumber,
             });
-
-            // Update Supabase users table directly to set is_phone_verified = true
-            const activeUid = stored.id || (typeof window !== 'undefined' ? localStorage.getItem('user_id') : null);
-            if (supabase && activeUid) {
-                try {
-                    await supabase
-                        .from('users')
-                        .update({
-                            phone_number: phoneNumber,
-                            is_phone_verified: true
-                        })
-                        .eq('id', activeUid);
-                } catch (dbErr) {
-                    console.warn("Supabase direct phone verification update error:", dbErr);
-                }
-            }
 
             // Update user in localStorage
             if (typeof window !== 'undefined') {

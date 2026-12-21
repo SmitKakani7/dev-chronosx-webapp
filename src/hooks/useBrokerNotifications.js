@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { dispatchBrokerStatusRefresh } from '@/services/brokerCreditsService';
-import { refreshCreditsFromServer } from '@/lib/credits';
+import { notifyCreditsUpdated, refreshCreditsFromServer } from '@/lib/credits';
 import { toast } from '@/components/toast';
 
 function buildNotificationsWsUrl(token) {
@@ -120,6 +120,16 @@ export function useBrokerNotifications(userId) {
                         }
 
                         window.dispatchEvent(new CustomEvent('notification:updated', { detail: notif }));
+
+                        if (notif.event_type === 'credits_updated') {
+                            const updatedCredits = notif.data?.available_credits;
+                            if (updatedCredits !== undefined && updatedCredits !== null) {
+                                notifyCreditsUpdated(updatedCredits);
+                            } else {
+                                refreshCreditsFromServer(true);
+                            }
+                            return;
+                        }
 
                         if (!isBrokerCreditEvent(notif)) return;
 

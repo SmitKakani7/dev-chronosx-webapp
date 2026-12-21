@@ -5,7 +5,6 @@ import { toast } from '@/components/toast';
 import { fxApi } from '@/lib/api';
 import { getStoredUserId } from '@/lib/authSession';
 import { syncCreditsAfterAction, notifyCreditsUpdated, refreshCreditsFromServer } from '@/lib/credits';
-import { historyDeletes } from '@/lib/historyDeletes';
 import { ALL_PAIRS, normalizeSymbol } from '@/rendering/aiAssistant/TradingViewChartPane';
 import { parseAssistantResponse, buildAssistantMessage, parseHistoryAnswer } from '@/rendering/aiAssistant/utils/chatResponseParser';
 import { categorizeChatError } from '@/components/interactiveError';
@@ -683,10 +682,7 @@ export function useCreateAiAssistantStore() {
 
         if (convId && activeUid) {
             try {
-                await Promise.allSettled([
-                    historyDeletes.deleteAiAssistantItem({ userId: activeUid, conversationId: convId }),
-                    fxApi.deleteQuestionHistoryItem(activeUid, convId)
-                ]);
+                await fxApi.deleteQuestionHistoryItem(activeUid, convId);
                 toast.success('History item deleted');
             } catch (err) {
                 console.warn('Backend delete history warning:', err);
