@@ -1,12 +1,12 @@
 /* ============================================================
-   FEATURED BROKERS CARDS ROW (Exact match to BrokerCard component)
+   FEATURED BROKERS & HUB BANNER CARDS ROW
    ============================================================ */
 
 .featuredBrokersSection {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     margin-top: 2px;
 }
 
@@ -81,16 +81,22 @@
     }
 }
 
-/* ── Broker Cards Responsive Grid (4 cards on bigger screens, 3 cards on <=1440px) ── */
+/* ── Banner Cards Responsive Grid ── */
 .featuredBrokersGrid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: 14px;
     width: 100%;
+
+    @media (min-width: 1025px) {
+        &.cols3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
 
     @media (max-width: 1440px) {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
+        gap: 12px;
     }
 
     @media (max-width: 1024px) {
@@ -100,6 +106,355 @@
 
     @media (max-width: 640px) {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 10px;
+    }
+}
+
+/* ── Unified Banner Card (Consistent with Quick Actions & Hero) ── */
+.hubCard {
+    background:
+        radial-gradient(ellipse 75% 90% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.14) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 55%, transparent 82%),
+        radial-gradient(ellipse 60% 60% at 0% 100%, rgba(0, 211, 242, 0.07) 0%, transparent 72%),
+        rgba(10, 17, 26, 0.8);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.4), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.06);
+    padding: 15px 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 11px;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+
+    @include respond-to('sm') {
+        padding: 13px 14px;
+        border-radius: 12px;
+    }
+
+    &:hover {
+        transform: translateY(-3px);
+        background:
+            radial-gradient(ellipse 80% 95% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.22) 0%, rgba(var(--palette-emerald-500-rgb), 0.08) 55%, transparent 82%),
+            radial-gradient(ellipse 70% 70% at 0% 100%, rgba(0, 211, 242, 0.12) 0%, transparent 72%),
+            rgba(10, 17, 26, 0.9);
+        border-color: rgba(var(--palette-emerald-rgb), 0.5);
+        box-shadow: 0 12px 28px rgba(var(--palette-black-rgb), 0.6), 0 0 20px rgba(var(--palette-emerald-rgb), 0.18);
+
+        .bannerIconBadge {
+            background: rgba(var(--palette-emerald-rgb), 0.18);
+            border-color: rgba(var(--palette-emerald-rgb), 0.4);
+            box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.25);
+        }
+
+        .bannerCtaArrow {
+            background: var(--brand-primary);
+            color: var(--button-primary-text);
+            transform: translateX(3px);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--brand-primary);
+        outline-offset: 2px;
+    }
+
+    .bannerTopRow {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .bannerIdentity {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .bannerIconBadge {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(var(--palette-emerald-rgb), 0.1);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.26);
+        color: var(--brand-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+    }
+
+    .bannerLogoBadge {
+        height: 42px;
+        min-width: 44px;
+        max-width: 126px;
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: rgba(var(--palette-white-rgb), 0.06);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.26);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        &.bannerLogoLight {
+            background: #eef4fa;
+            border-color: rgba(var(--palette-white-rgb), 0.25);
+        }
+
+        img {
+            display: block;
+            max-width: 102px;
+            height: 26px;
+            object-fit: contain;
+        }
+    }
+
+    .bannerLogoInitial {
+        color: var(--brand-primary);
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .bannerTitleGroup {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    .bannerCardTitle {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--text-on-dark);
+        margin: 0;
+        line-height: 1.25;
+        font-family: var(--font-roboto-sans);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .bannerSubtitle {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--brand-primary);
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .bannerTag {
+        font-size: 9.5px;
+        font-weight: 800;
+        color: rgba(var(--palette-white-rgb), 0.65);
+        background: rgba(var(--palette-white-rgb), 0.06);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.09);
+        border-radius: 4px;
+        padding: 2px 6px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .bannerDescription {
+        font-size: 12px;
+        line-height: 1.45;
+        color: rgba(var(--palette-white-rgb), 0.58);
+        margin: 0;
+        min-height: 35px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .bannerFooter {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 44px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(var(--palette-white-rgb), 0.06);
+    }
+
+    .brokerButtonsRow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .brokerVisitBtn {
+        flex: 1;
+        min-width: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        background: rgba(0, 183, 255, 0.12);
+        border: 1px solid rgba(0, 183, 255, 0.45);
+        border-radius: 9999px;
+        padding: 7px 12px;
+        color: #81D9FF;
+        font-size: 11.5px;
+        font-weight: 600;
+        font-family: var(--font-roboto-sans);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+
+        svg {
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            background: rgba(var(--palette-emerald-rgb), 0.18);
+            border-color: var(--brand-primary);
+            color: var(--text-on-dark);
+        }
+    }
+
+    .brokerDetailsBtn {
+        flex: 1.1;
+        min-width: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        background: var(--button-cta-bg);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 40px;
+        padding: 7px 12px;
+        color: var(--button-cta-text);
+        font-size: 11.5px;
+        font-weight: 700;
+        font-family: var(--font-roboto-sans);
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow: 0 4px 16px rgba(53, 94, 177, 0.3);
+        transition: all 0.2s ease;
+
+        svg {
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            background: var(--button-cta-hover-bg);
+            border-color: rgba(255, 255, 255, 0.22);
+            color: var(--button-cta-text);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(61, 149, 192, 0.42);
+        }
+    }
+
+    .bannerCtaRight {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+    }
+
+    .bannerCtaText {
+        color: var(--brand-primary);
+        font-size: 12px;
+        font-weight: 700;
+        transition: color 0.2s ease;
+    }
+
+    .bannerCtaArrow {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        color: var(--brand-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+    }
+}
+
+/* ── Banner Loading Skeleton ── */
+@keyframes bannerPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.85; }
+}
+
+.bannerSkeletonCard {
+    background: rgba(10, 17, 26, 0.8);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.16);
+    border-radius: 14px;
+    padding: 15px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: bannerPulse 1.4s ease-in-out infinite;
+
+    .bannerSkeletonTop {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+    }
+
+    .bannerSkeletonIcon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(var(--palette-white-rgb), 0.07);
+        flex-shrink: 0;
+    }
+
+    .bannerSkeletonMeta {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .bannerSkeletonTitle {
+        height: 14px;
+        width: 55%;
+        border-radius: 5px;
+        background: rgba(var(--palette-white-rgb), 0.08);
+    }
+
+    .bannerSkeletonSub {
+        height: 11px;
+        width: 40%;
+        border-radius: 5px;
+        background: rgba(var(--palette-white-rgb), 0.06);
+    }
+
+    .bannerSkeletonTag {
+        width: 56px;
+        height: 18px;
+        border-radius: 4px;
+        background: rgba(var(--palette-white-rgb), 0.06);
+    }
+
+    .bannerSkeletonDesc {
+        height: 32px;
+        width: 100%;
+        border-radius: 6px;
+        background: rgba(var(--palette-white-rgb), 0.05);
+    }
+
+    .bannerSkeletonFooter {
+        height: 22px;
+        width: 100%;
+        border-radius: 6px;
+        background: rgba(var(--palette-white-rgb), 0.05);
     }
 }

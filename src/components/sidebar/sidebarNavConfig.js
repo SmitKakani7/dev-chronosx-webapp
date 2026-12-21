@@ -23,6 +23,7 @@ import {
   SubCalculatorIcon,
   // EducationIcon,
   SupportTicketIcon,
+  CommunityIcon,
 } from '@/icons/sidebarIcons';
 
 export const BrandDarkLogo = "/assets/logo/darklogo.png";
@@ -83,6 +84,7 @@ export const getNavSections = (t) => [
       { label: t('nav.plans', 'Subscription Plans'), href: "/subscription-plans", icon: CrownIcon },
       { label: t('nav.broker', 'Associated Brokers'), href: "/brokers", icon: BrokerBankIcon },
       { label: t('nav.affiliate', 'Affiliate Program'), href: "/affiliate", icon: AffiliateIcon },
+      { label: t('nav.community', 'Community'), href: "/communities", icon: CommunityIcon },
       { label: t('nav.profile', 'Settings'), href: "/profile", icon: ProfileUserIcon },
       { label: t('nav.customerSupport', 'Customer Support'), href: "/support", icon: SupportTicketIcon },
     ]

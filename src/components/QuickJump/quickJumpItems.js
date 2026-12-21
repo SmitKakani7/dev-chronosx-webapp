@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {
     DashboardGridIcon,
     AiTradeSparkIcon,
@@ -19,6 +19,7 @@ import {
     BotLibraryIcon,
     BacktestIcon,
     SupportTicketIcon,
+    CommunityIcon,
 } from '@/icons/sidebarIcons';
 
 const HomeIcon = () => (
@@ -89,6 +90,14 @@ export const getQuickJumpSections = (t) => [
                 href: '/support',
                 keywords: ['support', 'ticket', 'help', 'customer', 'technical', 'contact', 'issue', 'query', 'bug'],
                 icon: <SupportTicketIcon />,
+            },
+            {
+                id: 'community',
+                title: t('nav.community', 'Community'),
+                subtitle: t('quickJump.communitySub', 'Connect with traders and join official community channels'),
+                href: '/communities',
+                keywords: ['community', 'telegram', 'discord', 'traders', 'network', 'group', 'channel'],
+                icon: <CommunityIcon />,
             },
         ],
     },
@@ -337,6 +346,7 @@ export function checkItemPermission(item, visibleTabNames) {
     if (item.id === 'home' || item.href === '/') return true;
     if (item.id === 'education' || item.isExternal || item.href?.includes('edufins')) return true;
     if (item.id === 'customer-support' || item.id === 'technical-support' || item.href === '/customer-support' || item.href === '/technical-support') return true;
+    if (item.id === 'community' || item.href === '/communities') return true;
     if (item.id === 'profile' || item.href === '/profile') return true;
 
     // Check by ID mapping

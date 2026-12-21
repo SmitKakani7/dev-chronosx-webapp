@@ -106,6 +106,7 @@ const ROUTE_TAB_MAP = {
     '/brokers': 'Associated Brokers',
     '/affiliate': 'Affiliate',
     '/dashboard/affiliate': 'Affiliate',
+    '/communities': 'Community',
     '/profile': 'Profile',
     '/settings': 'Profile',
     '/customer-support': 'Customer Support',
@@ -419,6 +420,7 @@ const layout = ({ children }) => {
                 !currentTabName ||
                 currentTabName === 'Dashboard' ||
                 currentTabName === 'Affiliate' ||
+                currentTabName === 'Community' ||
                 currentTabName === 'Profile' ||
                 currentTabName === 'Customer Support' ||
                 currentTabName === 'Technical Support'

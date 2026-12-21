@@ -76,6 +76,7 @@ const ROUTE_TITLE_MAP = {
   '/subscription-plans': 'nav.plans|Subscription Plans',
   '/broker': 'nav.broker|Associated Brokers',
   '/brokers': 'nav.broker|Associated Brokers',
+  '/communities': 'nav.community|Community',
   '/profile': 'nav.profile|Profile',
   '/settings': 'nav.settings|Settings',
   '/customer-support': 'nav.customerSupport|Customer Support',
