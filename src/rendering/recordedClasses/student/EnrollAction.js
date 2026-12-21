@@ -1,0 +1,66 @@
+'use client';
+import React from 'react';
+import { useLanguage } from '@/context/LanguageContext';
+import { useClassRoutes } from '../hooks/useClassRoutes';
+import Modal from '../shared/Modal';
+import { RcButton } from '../shared/ui';
+import { formatAccess, formatPrice, getFinalPrice } from '../utils/format';
+import { getResumeLesson, hasStarted } from '../utils/curriculum';
+import { ClassPrice } from './ClassCard';
+import styles from '../styles/student.module.scss';
+
+/** The one main action of a class, chosen by enrollment status and price. */
+export function EnrollAction({ cls, enroll }) {
+    const { t } = useLanguage();
+    const routes = useClassRoutes();
+    const status = cls.enrollment_status;
+
+    if (status === 'revoked') {
+        return (
+            <p className={styles.notice}>
+                {t('recordedClasses.enroll.revoked', 'Access removed — contact support')}
+            </p>
+        );
+    }
+
+    if (status === 'active') {
+        const lesson = getResumeLesson(cls.sections);
+        if (!lesson) return <p className={styles.notice}>{t('recordedClasses.enroll.noLessons', 'Lessons will appear here soon.')}</p>;
+        return (
+            <RcButton size="large" href={routes.lesson(cls.slug, lesson.id)}>
+                {hasStarted(cls.sections)
+                    ? t('recordedClasses.enroll.continue', 'Continue learning')
+                    : t('recordedClasses.enroll.start', 'Start learning')}
+            </RcButton>
+        );
+    }
+
+    if (enroll.unavailableMessage && !cls.is_free) return <p className={styles.notice}>{enroll.unavailableMessage}</p>;
+
+    const price = formatPrice(getFinalPrice(cls));
+    const isExpired = status === 'expired';
+    const label = cls.is_free
+        ? (isExpired ? t('recordedClasses.enroll.again', 'Enroll again') : t('recordedClasses.enroll.free', 'Enroll free'))
+        : (isExpired
+            ? t('recordedClasses.enroll.renew', 'Renew access ({{price}})', { price })
+            : t('recordedClasses.enroll.buy', 'Buy now ({{price}})', { price }));
+
+    return (
+        <RcButton size="large" isLoading={Boolean(enroll.enrollingId)} onClick={() => enroll.enroll(cls.id)}>{label}</RcButton>
+    );
+}
+
+/** Opened by a click on a locked lesson. */
+export function EnrollPrompt({ cls, enroll, onClose }) {
+    const { t } = useLanguage();
+    return (
+        <Modal title={t('recordedClasses.enroll.lockedTitle', 'This lesson is locked')} onClose={onClose}>
+            <div className={styles.enrollPrompt}>
+                <p>{t('recordedClasses.enroll.lockedText', 'Get access to “{{title}}” to watch every lesson.', { title: cls.title })}</p>
+                <ClassPrice cls={cls} />
+                <p className={styles.cardMeta}>{formatAccess(cls.access_duration_days)}</p>
+                <EnrollAction cls={cls} enroll={enroll} />
+            </div>
+        </Modal>
+    );
+}

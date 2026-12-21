@@ -1,8 +1,7 @@
 "use client";
 import React, { useRef } from 'react';
-import { getCourseProgress } from '@/hooks/useEducationProgress';
 import EduIcon from '../../components/EduIcon';
-import { LEARNING_PATH } from '../../constants';
+import { CATEGORIES } from '../../data/categories';
 import useScrollTimeline from '../../useScrollTimeline';
 import ui from '../../styles/ui.module.scss';
 import LearningPath from './LearningPath';
@@ -11,21 +10,7 @@ import TestConsole from './TestConsole';
 import usePracticeTest from './usePracticeTest';
 import styles from './examPrep.module.scss';
 
-const PLAN_LENGTH = 4;
 const PASS_SHARE = 0.75;
-
-/** Courses behind missed questions come first, then the usual order. */
-function getPlan(courses, missed) {
-  const steps = [
-    ...missed.map(({ courseSlug }) => ({ slug: courseSlug, reason: 'You missed a question here' })),
-    ...LEARNING_PATH,
-  ];
-  return steps
-    .filter((step, i) => steps.findIndex(({ slug }) => slug === step.slug) === i)
-    .map((step) => ({ ...step, course: courses.find(({ slug }) => slug === step.slug) }))
-    .filter(({ course }) => course)
-    .slice(0, PLAN_LENGTH);
-}
 
 function getScores(categories, marked, correct) {
   return categories.map(({ slug, name }) => {
@@ -35,14 +20,13 @@ function getScores(categories, marked, correct) {
   });
 }
 
-/** A working test: answers shape the skill profile, the study plan and the milestones. */
-export default function ExamPrep({ courses, categories, progress }) {
+/** A working test: answers shape the skill profile and the milestones. */
+export default function ExamPrep({ enrollments }) {
   const root = useRef(null);
   const test = usePracticeTest();
-  const { marked, correct, missed, total } = test;
-  const scores = getScores(categories, marked, correct);
-  const plan = getPlan(courses, missed);
-  const lessonsDone = courses.reduce((sum, course) => sum + getCourseProgress(course, progress).completed.length, 0);
+  const { marked, correct, total } = test;
+  const scores = getScores(CATEGORIES, marked, correct);
+  const lessonsDone = enrollments.reduce((sum, { progress }) => sum + (progress?.completed_lessons_count || 0), 0);
   const milestones = [
     { label: 'First right answer', isReached: correct.length > 0 },
     { label: 'Every subject tested', isReached: scores.every(({ share }) => share !== null) },
@@ -69,11 +53,11 @@ export default function ExamPrep({ courses, categories, progress }) {
 
   return (
     <section ref={root} className={styles.section} aria-labelledby="edu-exam">
-      <LearningPath plan={plan} progress={progress} isPersonal={missed.length > 0} />
+      <LearningPath />
 
       <div className={`${ui.head} ${styles.head}`} data-exam="head">
         <h2 id="edu-exam" className={ui.display}>Know where <strong>you stand</strong></h2>
-        <p className={ui.displayLead}>{total} questions across {categories.length} subjects. Your answers shape the path above as you go.</p>
+        <p className={ui.displayLead}>{total} questions across {CATEGORIES.length} subjects.</p>
       </div>
 
       <div className={styles.cockpit} data-exam="cockpit">

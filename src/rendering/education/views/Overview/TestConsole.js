@@ -64,7 +64,7 @@ function Result({ test }) {
         <ul>
           {missed.map((item) => (
             <li key={item.id}>
-              <Link href={`/education/courses/${item.courseSlug}/lessons/${item.lessonSlug}`}>
+              <Link href={`/education/categories/${item.categorySlug}`}>
                 <span>{item.prompt}</span>
                 <EduIcon name="arrow" size={18} className={ui.arrow} />
               </Link>

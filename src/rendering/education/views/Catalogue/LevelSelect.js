@@ -5,7 +5,7 @@ import EduIcon from '../../components/EduIcon';
 import { LEVEL_LABELS } from '../../constants';
 import styles from './levelSelect.module.scss';
 
-const OPTIONS = [['', 'All levels'], ...Object.entries(LEVEL_LABELS)];
+const OPTIONS = [['', 'Any level'], ...Object.entries(LEVEL_LABELS)];
 
 /** Level filter. Focus stays on the button; the arrow keys move through the open list. */
 export default function LevelSelect({ value, onChange }) {

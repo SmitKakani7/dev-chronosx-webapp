@@ -1,34 +1,41 @@
 "use client";
 import React from 'react';
 import Link from 'next/link';
+import { useApiData } from '@/rendering/recordedClasses/hooks/useApiData';
+import { formatDate } from '@/rendering/recordedClasses/utils/format';
+import { goToLogin } from '@/services/recordedClasses/client';
+import { studentClassesApi } from '@/services/recordedClasses/studentApi';
 import CourseCard from '../../components/CourseCard';
+import CourseImage from '../../components/CourseImage';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import EduIcon from '../../components/EduIcon';
 import ProgressBar from '../../components/ProgressBar';
 import ProgressRing from '../../components/ProgressRing';
-import { LEARNING_PATH, getCourseImage } from '../../constants';
-import { getCourseProgress, useEducationProgress } from '@/hooks/useEducationProgress';
+import { EmptyState, LoadError } from '../../components/Status';
+import { useMyCourses } from '../../hooks/useMyCourses';
+import { getActionLabel, getEnrollmentState } from '../../utils/enrollment';
 import ui from '../../styles/ui.module.scss';
 import styles from './myLearning.module.scss';
 
-function ContinuePanel({ course, state }) {
-  const lesson = course.sections.flatMap((section) => section.lessons).find((item) => item.slug === state.nextLesson);
+const SUGGESTED_COUNT = 3;
+const SUGGESTED_FETCH = 12;
 
+function ContinuePanel({ course, state }) {
   return (
     <section className={styles.resume} aria-labelledby="resume">
-      <img src={getCourseImage(course)} alt="" width="800" height="500" />
+      <CourseImage course={course} />
       <div className={styles.resumeBody}>
-        <span className={ui.tag}>{state.completed.length > 0 ? 'Continue learning' : 'Ready to start'}</span>
-        <h2 id="resume" className={ui.titleSmall}>{lesson.title}</h2>
-        <p className={ui.muted}>{course.title}</p>
+        <span className={ui.tag}>{state.hasStarted ? 'Continue learning' : 'Ready to start'}</span>
+        <h2 id="resume" className={ui.titleSmall}>{course.title}</h2>
+        <p className={ui.muted}>{course.short_description}</p>
         <ProgressBar
-          completed={state.completed.length}
+          completed={state.completed}
           total={state.total}
           percent={state.percent}
           label={`${course.title} progress`}
         />
-        <Link href={`/education/courses/${course.slug}/lessons/${lesson.slug}`} className={ui.btnPrimary}>
-          Open lesson
+        <Link href={state.resumeHref} className={ui.btnPrimary}>
+          {getActionLabel(state)}
           <EduIcon name="arrow" className={ui.arrow} />
         </Link>
       </div>
@@ -36,25 +43,25 @@ function ContinuePanel({ course, state }) {
   );
 }
 
-function EnrolledRow({ course, state }) {
-  const courseHref = `/education/courses/${course.slug}`;
-  const label = state.isCompleted ? 'Review course' : state.completed.length > 0 ? 'Continue' : 'Start learning';
+function EnrolledRow({ course, state, expiresAt }) {
+  const label = getActionLabel(state);
+  const access = expiresAt && `${state.isExpired ? 'Access ended' : 'Access until'} ${formatDate(expiresAt)}`;
 
   return (
     <li className={styles.row}>
-      <img src={getCourseImage(course)} alt="" width="800" height="500" loading="lazy" decoding="async" />
+      <CourseImage course={course} />
       <div className={styles.rowText}>
-        <h3 className={ui.h3}><Link href={courseHref}>{course.title}</Link></h3>
-        <p className={ui.muted}>{course.categoryName}</p>
+        <h3 className={ui.h3}><Link href={state.courseHref}>{course.title}</Link></h3>
+        <p className={ui.muted}>{[course.recorded_class_categories?.name, access].filter(Boolean).join(' · ')}</p>
       </div>
       <ProgressBar
-        completed={state.completed.length}
+        completed={state.completed}
         total={state.total}
         percent={state.percent}
         label={`${course.title} progress`}
       />
       <Link
-        href={state.isCompleted ? courseHref : `${courseHref}/lessons/${state.nextLesson}`}
+        href={state.resumeHref}
         className={ui.btnGlass}
         aria-label={`${label}: ${course.title}`}
       >
@@ -65,23 +72,24 @@ function EnrolledRow({ course, state }) {
   );
 }
 
-export default function MyLearning({ courses }) {
-  const { progress, isReady } = useEducationProgress();
-  const enrolled = courses
-    .map((course) => ({ course, state: getCourseProgress(course, progress) }))
-    .filter(({ state }) => state.isEnrolled)
-    .sort((a, b) => b.state.lastAccessedAt.localeCompare(a.state.lastAccessedAt));
+export default function MyLearning() {
+  const { items, byId, isSignedIn, isLoading, error, reload } = useMyCourses({ requireLogin: true });
+  const popular = useApiData('suggested', () => studentClassesApi.list({ sort: 'most_enrolled', limit: SUGGESTED_FETCH }));
 
-  const current = enrolled.find(({ state }) => !state.isCompleted);
+  const enrolled = items.map((item) => ({
+    course: item.class,
+    state: getEnrollmentState(item.class, item),
+    expiresAt: item.access_expires_at,
+  }));
+  const isReady = !isLoading && !error;
+  const open = enrolled.filter(({ state }) => state.isActive && !state.isCompleted);
+  const current = open.find(({ state }) => state.hasStarted) || open[0];
   // The current course already has its own panel, so it is not repeated below.
   const others = enrolled.filter((item) => item !== current);
-  const lessonsDone = enrolled.reduce((sum, { state }) => sum + state.completed.length, 0);
+  const lessonsDone = enrolled.reduce((sum, { state }) => sum + state.completed, 0);
   const lessonsTotal = enrolled.reduce((sum, { state }) => sum + state.total, 0);
   const overall = lessonsTotal ? Math.round((lessonsDone / lessonsTotal) * 100) : 0;
-  const suggested = LEARNING_PATH
-    .map(({ slug }) => courses.find((course) => course.slug === slug))
-    .filter((course) => course && !enrolled.some((item) => item.course === course))
-    .slice(0, 3);
+  const suggested = (popular.data || []).filter((course) => !byId[course.id]).slice(0, SUGGESTED_COUNT);
   const stats = [
     { label: 'Courses enrolled', value: enrolled.length },
     { label: 'Lessons completed', value: lessonsDone },
@@ -92,15 +100,25 @@ export default function MyLearning({ courses }) {
     <>
       <Breadcrumbs current="My learning" />
       <h1 className={ui.h1}>My <strong>learning</strong></h1>
-      <p className={ui.lead}>Your courses and progress, saved in this browser.</p>
+      <p className={ui.lead}>Your courses and progress.</p>
 
       <div className={styles.content}>
-        {!isReady && <div className={ui.skeleton} role="status" aria-label="Loading your courses" />}
+        {isLoading && <div className={ui.skeleton} role="status" aria-busy="true" aria-label="Loading your courses" />}
+        {!isLoading && error && <LoadError error={error} onRetry={reload} />}
 
-        {isReady && enrolled.length === 0 && (
+        {isSignedIn === false && (
+          <EmptyState title="Log in to see your courses" text="Your enrolled courses and progress are saved to your account.">
+            <button type="button" className={ui.btnPrimary} onClick={goToLogin}>
+              Log in
+              <EduIcon name="arrow" className={ui.arrow} />
+            </button>
+          </EmptyState>
+        )}
+
+        {isReady && isSignedIn && enrolled.length === 0 && (
           <div className={ui.empty}>
             <h2 className={ui.h2}>You have not enrolled in a course yet</h2>
-            <p>Enroll in a course, or mark any lesson as complete, and it will appear here.</p>
+            <p>Courses you enroll in or buy will appear here.</p>
             <div className={ui.actions}>
               <Link href="/education/courses" className={ui.btnPrimary}>
                 Browse courses
@@ -135,8 +153,8 @@ export default function MyLearning({ courses }) {
                   <h2 id="enrolled" className={ui.h2}>{current ? 'Your other' : 'Your'} <strong>courses</strong></h2>
                 </div>
                 <ul className={styles.enrolled}>
-                  {others.map(({ course, state }) => (
-                    <EnrolledRow key={course.slug} course={course} state={state} />
+                  {others.map(({ course, state, expiresAt }) => (
+                    <EnrolledRow key={course.id} course={course} state={state} expiresAt={expiresAt} />
                   ))}
                 </ul>
               </section>
@@ -149,13 +167,13 @@ export default function MyLearning({ courses }) {
             <div className={ui.sectionHead}>
               <h2 id="suggested" className={ui.h2}>Suggested <strong>for you</strong></h2>
               <Link href="/education/courses" className={ui.textLink}>
-                See all {courses.length} courses
+                See all courses
                 <EduIcon name="arrow" size={17} className={ui.arrow} />
               </Link>
             </div>
             <div className={ui.courseGrid}>
               {suggested.map((course) => (
-                <CourseCard key={course.slug} course={course} progress={progress} />
+                <CourseCard key={course.id} course={course} />
               ))}
             </div>
           </section>

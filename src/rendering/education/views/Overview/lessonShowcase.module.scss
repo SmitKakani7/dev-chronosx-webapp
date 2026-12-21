@@ -1,6 +1,5 @@
 @use '../../../../scss/breakpoints/breakpoints.scss' as *;
 @use '../../styles/glass' as *;
-@use '../../styles/stage' as *;
 
 .section {
   position: relative;
@@ -27,27 +26,12 @@
   }
 }
 
-// Extra height for the board to hold still in: one step of scroll per lesson.
 .track {
   position: relative;
-
-  @include pinned {
-    &::after {
-      content: '';
-      display: block;
-      height: calc(var(--count) * 20vh);
-    }
-  }
 }
 
 .board {
   position: relative;
-
-  @include pinned {
-    position: sticky;
-    // Centred, but never under the site header.
-    top: max(96px, calc(50vh - 280px));
-  }
 
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(300px, 31%, 400px);
@@ -128,8 +112,9 @@
     border-top: 1px solid var(--edu-line);
   }
 
-  button {
+  li a {
     @include focus-ring;
+    text-decoration: none;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -186,7 +171,7 @@
   color: transparent;
   transition: background 0.35s ease, border-color 0.35s ease, color 0.2s ease;
 
-  [aria-pressed='true'] > & {
+  [data-done] > & {
     border-color: var(--edu-action);
     background: var(--edu-action);
     color: var(--text-on-brand);

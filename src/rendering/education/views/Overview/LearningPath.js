@@ -1,24 +1,22 @@
 "use client";
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
-import { getCourseProgress } from '@/hooks/useEducationProgress';
 import EduIcon from '../../components/EduIcon';
 import LiquidGlass from '../../components/LiquidGlass';
-import { LEVEL_LABELS, getCourseImage } from '../../constants';
+import { LEVEL_LABELS } from '../../constants';
+import { CATEGORIES } from '../../data/categories';
+import { LEARNING_PATH, getShowcaseImage, getSubjectHref } from '../../data/showcase';
 import useScrollTimeline from '../../useScrollTimeline';
 import ui from '../../styles/ui.module.scss';
 import styles from './learningPath.module.scss';
 
-const getStatus = ({ isCompleted, isEnrolled, percent }, course) => {
-  if (isCompleted) return 'Completed';
-  return isEnrolled ? `${percent}% done` : `${LEVEL_LABELS[course.level]}, ${course.lessonSlugs.length} lessons`;
-};
+const getSubjectName = ({ category }) => CATEGORIES.find(({ slug }) => slug === category).name;
 
-/** Courses in the order they build on each other. The artwork follows the step being read. */
-export default function LearningPath({ plan, progress, isPersonal }) {
+/** Fixed steps in the order they build on each other. The artwork follows the step being read. */
+export default function LearningPath() {
   const root = useRef(null);
   const [active, setActive] = useState(0);
-  const { course: current } = plan[Math.min(active, plan.length - 1)];
+  const current = LEARNING_PATH[active];
 
   useScrollTimeline(root, ({ gsap, ScrollTrigger, pinned }) => {
     const rows = gsap.utils.toArray('[data-path="step"]', root.current);
@@ -40,7 +38,7 @@ export default function LearningPath({ plan, progress, isPersonal }) {
   return (
     <div ref={root} className={styles.path}>
       <div className={`${ui.head} ${ui.headRow}`}>
-        <h2 className={ui.display}>{isPersonal ? <>Your path, <strong>from your answers</strong></> : <>One path, <strong>four steps</strong></>}</h2>
+        <h2 className={ui.display}>One path, <strong>four steps</strong></h2>
         <Link href="/education/my-learning" className={ui.textLink}>
           My learning
           <EduIcon name="arrow" size={18} className={ui.arrow} />
@@ -50,33 +48,30 @@ export default function LearningPath({ plan, progress, isPersonal }) {
       <div className={styles.spread}>
         <div className={styles.view} data-path="view" aria-hidden="true">
           <div className={styles.art}>
-            {plan.map(({ slug, course }, i) => (
-              <img key={slug} src={getCourseImage(course)} alt="" width="800" height="500" loading="lazy" decoding="async" data-on={i === active || undefined} />
+            {LEARNING_PATH.map((step, i) => (
+              <img key={step.slug} src={getShowcaseImage(step)} alt="" width="800" height="500" loading="lazy" decoding="async" data-on={i === active || undefined} />
             ))}
           </div>
           <LiquidGlass className={styles.caption} bezel={22} strength={52}>
             <strong>{current.title}</strong>
-            <span>{current.categoryName}, {current.totalReadMinutes} min read</span>
+            <span>{getSubjectName(current)}, {current.readMinutes} min read</span>
           </LiquidGlass>
         </div>
 
         <ol className={styles.steps}>
-          {plan.map(({ slug, reason, course }, i) => {
-            const state = getCourseProgress(course, progress);
-            return (
-              <li key={i} data-path="step" data-on={i === active || undefined} onPointerEnter={() => setActive(i)}>
-                <Link href={`/education/courses/${slug}`} onFocus={() => setActive(i)}>
-                  <span className={styles.index}>{state.isCompleted ? <EduIcon name="check" size={20} /> : i + 1}</span>
-                  <span className={styles.text}>
-                    <strong>{reason}</strong>
-                    <span>{course.title}</span>
-                    <small>{getStatus(state, course)}</small>
-                  </span>
-                  <img src={getCourseImage(course)} alt="" width="800" height="500" loading="lazy" decoding="async" />
-                </Link>
-              </li>
-            );
-          })}
+          {LEARNING_PATH.map((step, i) => (
+            <li key={step.slug} data-path="step" data-on={i === active || undefined} onPointerEnter={() => setActive(i)}>
+              <Link href={getSubjectHref(step.category)} onFocus={() => setActive(i)}>
+                <span className={styles.index}>{i + 1}</span>
+                <span className={styles.text}>
+                  <strong>{step.reason}</strong>
+                  <span>{step.title}</span>
+                  <small>{LEVEL_LABELS[step.level]}, {step.lessons} lessons</small>
+                </span>
+                <img src={getShowcaseImage(step)} alt="" width="800" height="500" loading="lazy" decoding="async" />
+              </Link>
+            </li>
+          ))}
         </ol>
       </div>
     </div>

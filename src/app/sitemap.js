@@ -1,18 +1,15 @@
-import { getCategories, getCourses } from '@/services/educationService';
+import { getAllCourses, getCategories } from '@/services/educationService';
 
 export default async function sitemap() {
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://lunarwolf.ai';
     const lastModified = new Date();
 
-    const [courses, categories] = await Promise.all([getCourses(), getCategories()]);
+    const [courses, categories] = await Promise.all([getAllCourses(), getCategories()]);
     const educationPaths = [
         '/education',
         '/education/courses',
-        ...categories.map((category) => `/education/categories/${category.slug}`),
-        ...courses.flatMap((course) => [
-            `/education/courses/${course.slug}`,
-            ...course.lessonSlugs.map((lesson) => `/education/courses/${course.slug}/lessons/${lesson}`),
-        ]),
+        ...categories.map((category) => `/education/categories/${encodeURIComponent(category.slug)}`),
+        ...courses.map((course) => `/education/courses/${encodeURIComponent(course.slug)}`),
     ];
 
     return [

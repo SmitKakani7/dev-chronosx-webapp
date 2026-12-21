@@ -1,75 +1,41 @@
-// Single access point for education content. Pages never import course data directly,
-// so moving to a backend only means changing the functions in this file.
-import { CATEGORIES } from '@/rendering/education/data/categories';
-import { FOREX_COURSES } from '@/rendering/education/data/forexCourses';
-import { ALGO_COURSES } from '@/rendering/education/data/algoCourses';
-import { ARBITRAGE_COURSES } from '@/rendering/education/data/arbitrageCourses';
-import { AI_COURSES } from '@/rendering/education/data/aiCourses';
+// Server-side reads for page metadata and the sitemap. The pages themselves load their data in
+// the browser (see services/recordedClasses). Never throws: a page must render when the API is down.
+import { BASE_URL } from '@/lib/apiClient';
+import { toCategories } from '@/rendering/education/utils/subjects';
 
-const COURSES = [...FOREX_COURSES, ...ALGO_COURSES, ...ARBITRAGE_COURSES, ...AI_COURSES];
-const WORDS_PER_MINUTE = 180;
+const REVALIDATE_SECONDS = 600;
+const TIMEOUT_MS = 5000;
+const PAGE_LIMIT = 20;
+const MAX_PAGES = 25;
 
-function getReadMinutes(lesson) {
-  const text = [lesson.summary, ...lesson.body, ...lesson.keyPoints, lesson.practice].join(' ');
-  return Math.max(1, Math.ceil(text.split(/\s+/).length / WORDS_PER_MINUTE));
-}
-
-/** Course without lesson bodies, so list and detail pages stay light. */
-function toSummary(course) {
-  const sections = course.sections.map((section) => ({
-    title: section.title,
-    lessons: section.lessons.map((lesson) => ({
-      slug: lesson.slug,
-      title: lesson.title,
-      summary: lesson.summary,
-      readMinutes: getReadMinutes(lesson),
-    })),
-  }));
-  const lessons = sections.flatMap((section) => section.lessons);
-
-  return {
-    ...course,
-    sections,
-    categoryName: CATEGORIES.find((category) => category.slug === course.categorySlug)?.name || '',
-    lessonSlugs: lessons.map((lesson) => lesson.slug),
-    totalReadMinutes: lessons.reduce((total, lesson) => total + lesson.readMinutes, 0),
-  };
-}
-
-export async function getCourses() {
-  return COURSES.map(toSummary);
+async function readPublic(path) {
+  try {
+    const response = await fetch(`${BASE_URL}${path}`, {
+      headers: { accept: 'application/json', 'ngrok-skip-browser-warning': 'true' },
+      next: { revalidate: REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getCourse(slug) {
-  const course = COURSES.find((item) => item.slug === slug);
-  return course ? toSummary(course) : null;
-}
-
-/** Courses to suggest after this one: same subject first, then the same level. */
-export async function getRelatedCourses(slug, limit = 3) {
-  const source = COURSES.find((course) => course.slug === slug);
-  if (!source) return [];
-  const score = (course) =>
-    (course.categorySlug === source.categorySlug ? 2 : 0) + (course.level === source.level ? 1 : 0);
-  return COURSES
-    .filter((course) => course !== source)
-    .sort((a, b) => score(b) - score(a))
-    .slice(0, limit)
-    .map(toSummary);
-}
-
-export async function getLesson(courseSlug, lessonSlug) {
-  const source = COURSES.find((item) => item.slug === courseSlug);
-  const lesson = source?.sections
-    .flatMap((section) => section.lessons)
-    .find((item) => item.slug === lessonSlug);
-  if (!lesson) return null;
-  return { course: toSummary(source), lesson: { ...lesson, readMinutes: getReadMinutes(lesson) } };
+  return (await readPublic(`/recorded-classes/${encodeURIComponent(slug)}`))?.data || null;
 }
 
 export async function getCategories() {
-  return CATEGORIES.map((category) => ({
-    ...category,
-    courseCount: COURSES.filter((course) => course.categorySlug === category.slug).length,
-  }));
+  return toCategories((await readPublic('/recorded-classes/categories'))?.data);
+}
+
+/** Every published course, for the sitemap. */
+export async function getAllCourses() {
+  const courses = [];
+  for (let page = 1; page <= MAX_PAGES; page += 1) {
+    const result = await readPublic(`/recorded-classes?page=${page}&limit=${PAGE_LIMIT}`);
+    courses.push(...(result?.data || []));
+    if (page >= (result?.meta?.pages || 0)) break;
+  }
+  return courses;
 }

@@ -10,7 +10,7 @@ import HeroStreaks from './HeroStreaks';
 import ui from '../../styles/ui.module.scss';
 import styles from './hero.module.scss';
 
-const PORTRAIT = '/assets/images/education/hero/student-lunar-wolf-hoodie-4k.webp';
+const PORTRAIT = '/assets/images/education/hero/student-lunar-wolf-hoodie-blond-v3-4k.webp';
 
 const HIGHLIGHTS = [
   { icon: 'candles', text: 'Read market structure and price action with confidence' },
@@ -19,7 +19,7 @@ const HIGHLIGHTS = [
   { icon: 'level', text: 'Track your progress and pick up where you left off' },
 ];
 
-export default function Hero({ facts, startHref }) {
+export default function Hero({ facts, isLoading, startHref }) {
   const root = useRef(null);
 
   // Scrolling lifts the words away. The portrait stays put so none of it slides out of view.
@@ -63,11 +63,11 @@ export default function Hero({ facts, startHref }) {
         </div>
 
         <div className={styles.cards}>
-          <LiquidGlass as="dl" className={classNames(styles.card, styles.facts)}>
+          <LiquidGlass as="dl" className={classNames(styles.card, styles.facts)} aria-busy={isLoading}>
             {facts.map((fact) => (
               <div key={fact.label}>
                 <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
+                <dd>{fact.value ?? '–'}</dd>
               </div>
             ))}
           </LiquidGlass>

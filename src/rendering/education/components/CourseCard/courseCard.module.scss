@@ -2,6 +2,15 @@
 
 $ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 
+@mixin clamp($lines) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  line-clamp: $lines;
+  overflow-wrap: anywhere;
+}
+
 // The photo runs on behind a pane of clear glass that rests on its lower edge.
 .card {
   position: relative;
@@ -106,6 +115,7 @@ $ease: cubic-bezier(0.2, 0.7, 0.1, 1);
   }
 
   h3 {
+    @include clamp(2);
     font-size: 20px;
   }
 }
@@ -140,10 +150,20 @@ $ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
 .desc {
+  @include clamp(3);
   margin: 8px 0 14px;
   font-size: 15px;
   line-height: 1.55;
   color: var(--text-secondary);
+}
+
+// Price on the left, lessons and length on the right. Wraps only when there is no room.
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
 }
 
 .footer {

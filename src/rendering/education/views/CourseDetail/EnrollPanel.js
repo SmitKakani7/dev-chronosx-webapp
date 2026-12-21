@@ -1,51 +1,47 @@
 "use client";
 import React from 'react';
-import Link from 'next/link';
-import EduIcon from '../../components/EduIcon';
+import { ClassPrice } from '@/rendering/recordedClasses/student/ClassCard';
+import { AccessInfo } from '@/rendering/recordedClasses/student/ClassPage';
+import { EnrollAction } from '@/rendering/recordedClasses/student/EnrollAction';
+import { flattenLessons, getLocalCompletion } from '@/rendering/recordedClasses/utils/curriculum';
+import CourseImage from '../../components/CourseImage';
 import ProgressBar from '../../components/ProgressBar';
-import { getCourseImage } from '../../constants';
 import ui from '../../styles/ui.module.scss';
 import styles from './courseDetail.module.scss';
 
-export default function EnrollPanel({ course, state, isReady, onEnroll }) {
-  const lessonHref = (slug) => `/education/courses/${course.slug}/lessons/${slug}`;
-  const hasStarted = state.completed.length > 0;
+export default function EnrollPanel({ course, enroll }) {
+  const lessons = flattenLessons(course.sections);
+  const completed = lessons.filter((lesson) => lesson.progress?.is_completed).length;
+  const isActive = course.enrollment_status === 'active';
+  const isFinished = lessons.length > 0 && completed === lessons.length;
 
   return (
     <aside className={styles.enroll} aria-label="Enrollment">
-      <img src={getCourseImage(course)} alt="" width="800" height="500" />
-      <div className={styles.enrollBody} aria-busy={!isReady}>
-        {state.isEnrolled ? (
+      {course.preview_video_url ? (
+        <video
+          className={styles.trailer}
+          src={course.preview_video_url}
+          poster={course.thumbnail_url || undefined}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label="Course trailer"
+        />
+      ) : <CourseImage course={course} loading="eager" />}
+      <div className={styles.enrollBody}>
+        {isActive ? (
           <>
-            <h2 className={ui.h3}>{state.isCompleted ? 'Course completed' : 'You are enrolled'}</h2>
+            <h2 className={ui.h3}>{isFinished ? 'Course completed' : 'You are enrolled'}</h2>
             <ProgressBar
-              completed={state.completed.length}
-              total={state.total}
-              percent={state.percent}
+              completed={completed}
+              total={lessons.length}
+              percent={Math.round(getLocalCompletion(course.sections))}
               label={`${course.title} progress`}
             />
-            <Link
-              href={lessonHref(state.isCompleted ? course.lessonSlugs[0] : state.nextLesson)}
-              className={`${ui.btnPrimary} ${ui.block}`}
-            >
-              {state.isCompleted ? 'Review from the start' : hasStarted ? 'Continue learning' : 'Start first lesson'}
-              <EduIcon name="arrow" className={ui.arrow} />
-            </Link>
           </>
-        ) : (
-          <>
-            <h2 className={ui.h3}>Add this course to My learning</h2>
-            <p className={ui.muted}>
-              Track finished lessons and pick up where you left off. Progress is saved in this browser.
-            </p>
-            <button type="button" className={`${ui.btnPrimary} ${ui.block}`} onClick={onEnroll} disabled={!isReady}>
-              Enroll
-            </button>
-            <Link href={lessonHref(course.lessonSlugs[0])} className={`${ui.btnGlass} ${ui.block}`}>
-              Read the first lesson
-            </Link>
-          </>
-        )}
+        ) : <ClassPrice cls={course} />}
+        <p className={ui.muted}><AccessInfo cls={course} /></p>
+        <EnrollAction cls={course} enroll={enroll} />
       </div>
     </aside>
   );

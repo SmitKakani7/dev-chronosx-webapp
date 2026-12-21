@@ -1,5 +1,4 @@
 import MyLearning from '@/rendering/education/views/MyLearning';
-import { getCourses } from '@/services/educationService';
 
 export const metadata = {
   title: 'My Learning',
@@ -7,6 +6,6 @@ export const metadata = {
   robots: { index: false, follow: true },
 };
 
-export default async function MyLearningPage() {
-  return <MyLearning courses={await getCourses()} />;
+export default function MyLearningPage() {
+  return <MyLearning />;
 }

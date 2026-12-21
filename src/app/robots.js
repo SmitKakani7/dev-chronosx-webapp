@@ -6,7 +6,7 @@ export default function robots() {
             {
                 userAgent: '*',
                 allow: '/',
-                disallow: ['/api/', '/dashboard/', '/profile/', '/credit-history/', '/onboarding/'],
+                disallow: ['/api/', '/dashboard/', '/profile/', '/credit-history/', '/onboarding/', '/admin/', '/my-recorded-classes'],
             },
         ],
         sitemap: `${baseUrl}/sitemap.xml`,

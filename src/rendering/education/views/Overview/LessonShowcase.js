@@ -1,6 +1,8 @@
 "use client";
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import Link from 'next/link';
+import { flattenLessons } from '@/rendering/recordedClasses/utils/curriculum';
+import { formatDuration, formatLessonCount } from '@/rendering/recordedClasses/utils/format';
 import EduIcon from '../../components/EduIcon';
 import LiquidGlass from '../../components/LiquidGlass';
 import ProgressRing from '../../components/ProgressRing';
@@ -9,13 +11,20 @@ import ui from '../../styles/ui.module.scss';
 import LessonPlayer from './LessonPlayer';
 import styles from './lessonShowcase.module.scss';
 
+// Enough to show how a course is built without a very long list.
+const MAX_LESSONS = 6;
+
 /** A lesson as it looks in the course: the walkthrough, with its lesson list and exercise beside it. */
 export default function LessonShowcase({ course, lesson }) {
   const root = useRef(null);
-  const lessons = course.sections.flatMap((section) => section.lessons);
-  const [done, setDone] = useState([]);
-  const percent = Math.round((done.length / lessons.length) * 100);
-  const isComplete = done.length === lessons.length;
+  const allLessons = flattenLessons(course.sections);
+  const lessons = allLessons.slice(0, MAX_LESSONS);
+  const courseHref = `/education/courses/${encodeURIComponent(course.slug)}`;
+  // Progress is the student's own; visitors without access only see the lesson list.
+  const isEnrolled = course.enrollment_status === 'active';
+  const done = allLessons.filter((item) => item.progress?.is_completed).length;
+  const percent = Math.round((done / allLessons.length) * 100);
+  const isComplete = isEnrolled && done === allLessons.length;
 
   useScrollTimeline(root, ({ gsap, pinned }) => {
     gsap.utils.toArray('[data-show="title"], [data-show="player"]', root.current).forEach((element) => {
@@ -36,46 +45,17 @@ export default function LessonShowcase({ course, lesson }) {
           : { trigger: element, start: 'top 95%', end: 'top 70%', scrub: 0.5 },
       });
     });
-
-    // Then the board holds still while each bit of scroll ticks off one lesson, and back again.
-    const [track] = gsap.utils.toArray('[data-show="track"]', root.current);
-    const board = track.firstElementChild;
-    const counter = { value: 0 };
-    let counted = 0;
-    gsap.to(counter, {
-      value: lessons.length,
-      ease: 'none',
-      onUpdate: () => {
-        const next = Math.round(counter.value);
-        if (next === counted) return;
-        counted = next;
-        setDone(lessons.slice(0, next).map((item) => item.slug));
-      },
-      scrollTrigger: pinned
-        ? {
-          trigger: track,
-          start: () => `top ${parseFloat(getComputedStyle(board).top)}px`,
-          end: () => `+=${track.offsetHeight - board.offsetHeight}`,
-          scrub: 0.4,
-          invalidateOnRefresh: true,
-        }
-        : { trigger: '[data-show="curriculum"]', start: 'top 60%', end: 'top 12%', scrub: 0.4 },
-    });
   });
-
-  const handleToggle = (slug) => {
-    setDone((current) => (current.includes(slug) ? current.filter((item) => item !== slug) : [...current, slug]));
-  };
 
   return (
     <section ref={root} className={styles.section} aria-labelledby="edu-lesson">
       <div className={styles.stage}>
         <div className={ui.head} data-show="title">
           <h2 id="edu-lesson" className={ui.display}>Inside a <strong>lesson</strong></h2>
-          <p className={ui.displayLead}>Watch the idea, keep what matters, then try it on your own chart.</p>
+          <p className={ui.displayLead}>Watch a free lesson before you enroll.</p>
         </div>
 
-        <div className={styles.track} data-show="track" style={{ '--count': lessons.length }}>
+        <div className={styles.track}>
           <div className={styles.board}>
             <div className={styles.player} data-show="player">
               <LessonPlayer course={course} lesson={lesson} />
@@ -85,22 +65,22 @@ export default function LessonShowcase({ course, lesson }) {
               <div className={styles.summary}>
                 <div>
                   <h3>Course lessons</h3>
-                  <p>{isComplete ? 'Course complete' : `${done.length} of ${lessons.length} complete`}</p>
+                  <p>{isComplete ? 'Course complete' : isEnrolled ? `${done} of ${allLessons.length} complete` : formatLessonCount(allLessons.length)}</p>
                 </div>
-                <div className={styles.ring}>
+                {isEnrolled && <div className={styles.ring}>
                   <ProgressRing percent={percent} size={56} />
                   <span>{isComplete ? <EduIcon name="trophy" size={22} /> : `${percent}%`}</span>
-                </div>
+                </div>}
               </div>
               <ul>
                 {lessons.map((item) => {
-                  const isDone = done.includes(item.slug);
+                  const isDone = Boolean(item.progress?.is_completed);
                   return (
-                    <li key={item.slug}>
-                      <button type="button" aria-pressed={isDone} onClick={() => handleToggle(item.slug)}>
+                    <li key={item.id}>
+                      <Link href={item.is_locked ? courseHref : `${courseHref}/lessons/${item.id}`} data-done={isDone || undefined}>
                         <span className={styles.tick}><EduIcon name="check" size={15} /></span>
-                        <span>{item.title}<small>{item.readMinutes} min read</small></span>
-                      </button>
+                        <span>{item.title}<small>{formatDuration(item.duration_seconds)}</small></span>
+                      </Link>
                     </li>
                   );
                 })}
@@ -108,9 +88,9 @@ export default function LessonShowcase({ course, lesson }) {
             </LiquidGlass>
 
             <LiquidGlass className={styles.remember} data-show="remember">
-              <h3>Try it yourself</h3>
-              <p>{lesson.practice}</p>
-              <Link href={`/education/courses/${course.slug}/lessons/${lesson.slug}`} className={ui.textLink}>
+              <h3>In this lesson</h3>
+              <p>{lesson.description || course.short_description}</p>
+              <Link href={`${courseHref}/lessons/${lesson.id}`} className={ui.textLink}>
                 Open this lesson
                 <EduIcon name="arrow" size={18} className={ui.arrow} />
               </Link>

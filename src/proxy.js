@@ -38,6 +38,8 @@ const PROTECTED_PREFIXES = [
   "/settings",
   "/onboarding",
   "/steper",
+  "/my-recorded-classes",
+  "/admin",
 ];
 
 // Auth routes — already-logged-in users should be bounced to /dashboard or their intended redirect

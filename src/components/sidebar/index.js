@@ -15,6 +15,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import { getBidiProps } from '@/lib/bidi';
 import { fetchVisibleTabNames, getVisibleTabNamesSync, checkPermissionInSet } from '@/lib/useTabPermission';
+import { useAdminAccess } from '@/rendering/recordedClasses/hooks/useAdminAccess';
 import QuickJump from '@/components/QuickJump';
 import SidebarSubscriptionWidget from './SidebarSubscriptionWidget';
 import SidebarInstallButton from './SidebarInstallButton';
@@ -138,7 +139,8 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
     '/customer-support': 'Customer Support', '/technical-support': 'Customer Support', '/support': 'Customer Support',
   };
 
-  const rawSections = getNavSections(t);
+  const { status: classAdminStatus } = useAdminAccess();
+  const rawSections = getNavSections(t, { canManageClasses: classAdminStatus === 'allowed' });
   const navSections = useMemo(() => {
     if (tabsLoading || !visibleTabNames) return [];
 
@@ -181,6 +183,9 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
 
     return rawSections.map(section => {
       const filteredItems = section.items.map(item => {
+        // Not controlled by dashboard_tabs permissions
+        if (item.alwaysVisible) return item;
+
         const parentTabName = (ROUTE_TAB_MAP[item.href] || item.label || '').toLowerCase();
 
         // If item has sub-items (Tools, AI Trading Signal), filter sub-items individually

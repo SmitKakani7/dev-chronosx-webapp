@@ -1,21 +1,16 @@
-import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
+import { CourseGridSkeleton } from '@/rendering/education/components/Status';
 import Catalogue from '@/rendering/education/views/Catalogue';
-import { getCategories, getCourses } from '@/services/educationService';
-
-async function findCategory(params) {
-  const { slug } = await params;
-  const categories = await getCategories();
-  return { categories, category: categories.find((item) => item.slug === slug) };
-}
+import { findCategory } from '@/rendering/education/utils/subjects';
+import { getCategories } from '@/services/educationService';
 
 export async function generateMetadata({ params }) {
-  const { category } = await findCategory(params);
-  if (!category) return {};
-  return { title: `${category.name} Courses`, description: category.description };
+  const { slug } = await params;
+  const category = findCategory(await getCategories(), slug);
+  return { title: category ? `${category.name} Courses` : 'Trading Courses' };
 }
 
 export default async function CategoryPage({ params }) {
-  const { categories, category } = await findCategory(params);
-  if (!category) notFound();
-  return <Catalogue key={category.slug} courses={await getCourses()} categories={categories} category={category} />;
+  const { slug } = await params;
+  return <Suspense fallback={<CourseGridSkeleton />}><Catalogue key={slug} categorySlug={slug} /></Suspense>;
 }

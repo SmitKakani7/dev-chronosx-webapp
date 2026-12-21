@@ -21,7 +21,7 @@ import {
   BotLibraryIcon,
   SubCalendarIcon,
   SubCalculatorIcon,
-  // EducationIcon,
+  EducationIcon,
   SupportTicketIcon,
 } from '@/icons/sidebarIcons';
 
@@ -35,7 +35,7 @@ export const ChevronRightIcon = () => (
   </svg>
 );
 
-export const getNavSections = (t) => [
+export const getNavSections = (t, { canManageClasses = false } = {}) => [
   {
     title: t('sidebar.workspace', 'WORKSPACE'),
     items: [
@@ -63,6 +63,19 @@ export const getNavSections = (t) => [
           { label: t('nav.aiBotBuilder', 'AI Bot Builder'), href: "/ai-bot-builder", icon: AiBotSparkIcon },
           { label: t('nav.customBotBuilder', 'Custom Bot Builder'), href: "/manual-bot-builder", icon: CustomBotIcon },
           { label: t('nav.botLibrary', 'Browse Bots Library'), href: "/bot-library", icon: BotLibraryIcon },
+        ]
+      },
+      {
+        label: t('nav.education', 'Education'),
+        href: "/recorded-classes",
+        icon: EducationIcon,
+        alwaysVisible: true,
+        subItems: [
+          { label: t('nav.browseClasses', 'Browse Classes'), href: "/recorded-classes", icon: BotLibraryIcon },
+          { label: t('nav.myClasses', 'My Classes'), href: "/my-recorded-classes", icon: EducationIcon },
+          ...(canManageClasses
+            ? [{ label: t('nav.manageClasses', 'Manage Classes'), href: "/admin/recorded-classes", icon: ToolsIcon }]
+            : []),
         ]
       },
     ]
