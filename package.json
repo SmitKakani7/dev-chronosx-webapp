@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node server.js",
+    "dev": "next dev --webpack",
     "dev:tunnel": "node scripts/dev-tunnel.js",
     "build": "next build --webpack",
-    "start": "node server.js --prod",
+    "start": "next start",
     "test:e2e": "playwright test",
     "postinstall": "node scripts/patch-next-font.js"
   },
@@ -41,8 +41,7 @@
     "remark-gfm": "^4.0.1",
     "sass": "^1.100.0",
     "technicalindicators": "^3.1.0",
-    "three": "^0.187.0",
-    "ws": "^8.23.4"
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0"
