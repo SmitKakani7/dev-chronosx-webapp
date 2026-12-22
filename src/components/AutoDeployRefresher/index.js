@@ -14,11 +14,11 @@ export default function AutoDeployRefresher() {
     const isReloadingRef = useRef(false);
 
     useEffect(() => {
-        if (typeof window === 'undefined') return;
+        if (process.env.NODE_ENV !== 'production') return;
 
         const CHECK_INTERVAL_MS = 30000; // Check every 30 seconds
         let isMounted = true;
-        let timer = null;
+        let checkingVersion = false;
 
         const performHardReload = (reason = '') => {
             if (isReloadingRef.current) return;
@@ -54,8 +54,9 @@ export default function AutoDeployRefresher() {
         };
 
         const checkDeploymentVersion = async () => {
-            if (isReloadingRef.current || !navigator.onLine) return;
+            if (checkingVersion || isReloadingRef.current || !navigator.onLine) return;
 
+            checkingVersion = true;
             try {
                 const res = await fetch(`/api/version?_t=${Date.now()}`, {
                     method: 'GET',
@@ -81,6 +82,8 @@ export default function AutoDeployRefresher() {
                 }
             } catch (_) {
                 // Silently ignore network hiccups
+            } finally {
+                checkingVersion = false;
             }
         };
 
@@ -88,7 +91,7 @@ export default function AutoDeployRefresher() {
         checkDeploymentVersion();
 
         // 2. Periodic background polling
-        timer = setInterval(checkDeploymentVersion, CHECK_INTERVAL_MS);
+        const timer = setInterval(checkDeploymentVersion, CHECK_INTERVAL_MS);
 
         // 3. Instant check when user switches back to this tab
         const handleVisibilityChange = () => {
@@ -118,17 +121,14 @@ export default function AutoDeployRefresher() {
         window.addEventListener('unhandledrejection', handleUnhandledRejection);
 
         // 5. Service Worker controllerchange listener
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.addEventListener('controllerchange', () => {
-                if (!isReloadingRef.current) {
-                    performHardReload('Service worker updated');
-                }
-            });
-        }
+        const serviceWorker = navigator.serviceWorker;
+        const handleControllerChange = () => performHardReload('Service worker updated');
+        serviceWorker?.addEventListener('controllerchange', handleControllerChange);
 
         return () => {
             isMounted = false;
-            if (timer) clearInterval(timer);
+            clearInterval(timer);
+            serviceWorker?.removeEventListener('controllerchange', handleControllerChange);
             document.removeEventListener('visibilitychange', handleVisibilityChange);
             window.removeEventListener('focus', checkDeploymentVersion);
             window.removeEventListener('error', handleError);

@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Script from 'next/script';
 import styles from './continueWithGoogle.module.scss';
 import { authApi, profileApi, getClientGeoContext } from '@/lib/api';
 import {
@@ -20,13 +21,16 @@ import { isValidPhoneNumber } from 'react-phone-number-input';
 import FirebasePhoneModal from '@/components/firebasePhoneModal';
 
 const GoogleIcon = '/assets/icons/google.svg';
+const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+let identityClient;
+let activeCredentialHandler;
 
 const ContinueWithGoogle = ({ redirectTo = '/dashboard', onPendingPhone }) => {
     const router = useRouter();
     const [error, setError] = useState('');
     const [pending, setPending] = useState(false);
     const [loading, setLoading] = useState(false);
-    const initialized = useRef(false);
+    const [googleReady, setGoogleReady] = useState(false);
     const btnContainerRef = useRef(null);
     const redirectRef = useRef(redirectTo);
     const onboardingCompletedRef = useRef(null);
@@ -184,7 +188,6 @@ const ContinueWithGoogle = ({ redirectTo = '/dashboard', onPendingPhone }) => {
 
             if (isGooglePendingApproval(result)) {
                 setPending(true);
-                router.push("/dashboard")
                 toast.success(
                     result?.message ||
                         'Sign up successful! Your account is awaiting admin approval.'
@@ -275,83 +278,50 @@ const ContinueWithGoogle = ({ redirectTo = '/dashboard', onPendingPhone }) => {
     };
 
     useEffect(() => {
-        const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-        if (!clientId) return;
+        const client = window.google?.accounts?.id;
+        const container = btnContainerRef.current;
+        if (!googleReady || !client || !container) return;
 
-        const init = () => {
-            if (initialized.current) return;
-
-            const container = btnContainerRef.current;
-            if (!container) return;
-
-            initialized.current = true;
-
-            window.google.accounts.id.disableAutoSelect();
-
-            window.google.accounts.id.initialize({
-                client_id: clientId,
-                callback: (response) => callbackRef.current(response),
+        activeCredentialHandler = callbackRef;
+        const needsInitialization = identityClient !== client;
+        if (needsInitialization) {
+            client.disableAutoSelect();
+            client.initialize({
+                client_id: googleClientId,
+                callback: (response) => activeCredentialHandler?.current(response),
                 auto_select: false,
                 context: 'signin',
                 itp_support: true,
                 use_fedcm_for_prompt: true,
             });
+            identityClient = client;
+        }
 
-            container.innerHTML = '';
-            const containerWidth = container.offsetWidth || (container.parentElement ? container.parentElement.offsetWidth : 440) || 440;
-            const width = Math.max(240, Math.min(440, containerWidth));
+        container.replaceChildren();
+        const containerWidth = container.offsetWidth || container.parentElement?.offsetWidth || 440;
+        const width = Math.max(240, Math.min(440, containerWidth));
+        client.renderButton(container, {
+            type: 'standard',
+            theme: 'outline',
+            size: 'large',
+            text: 'continue_with',
+            shape: 'rectangular',
+            logo_alignment: 'left',
+            width,
+        });
 
-            window.google.accounts.id.renderButton(container, {
-                type: 'standard',
-                theme: 'outline',
-                size: 'large',
-                text: 'continue_with',
-                shape: 'rectangular',
-                logo_alignment: 'left',
-                width,
-            });
-
-            // Prompt Chrome Google One Tap for instant direct login if supported
+        if (needsInitialization) {
             try {
-                window.google.accounts.id.prompt((notification) => {
-                    if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-                        // Optional fallback logging
-                    }
-                });
+                client.prompt();
             } catch (promptErr) {
                 console.warn('Google One Tap prompt notice:', promptErr);
             }
-        };
-
-        if (window.google?.accounts?.id) {
-            init();
-        } else {
-            const scriptId = 'google-gsi-script';
-            if (!document.getElementById(scriptId)) {
-                const script = document.createElement('script');
-                script.id = scriptId;
-                script.src = 'https://accounts.google.com/gsi/client';
-                script.async = true;
-                script.defer = true;
-                script.onload = init;
-                script.onerror = () => {
-                    console.warn('[GoogleAuth] Google Identity Services script failed to load (blocked by network/DNS).');
-                };
-                document.head.appendChild(script);
-            } else {
-                let attempts = 0;
-                const interval = setInterval(() => {
-                    attempts++;
-                    if (window.google?.accounts?.id) {
-                        clearInterval(interval);
-                        init();
-                    } else if (attempts > 30) {
-                        clearInterval(interval);
-                    }
-                }, 100);
-            }
         }
-    }, []);
+
+        return () => {
+            if (activeCredentialHandler === callbackRef) activeCredentialHandler = null;
+        };
+    }, [googleReady]);
 
     const buttonLabel = loading
         ? 'Signing in...'
@@ -361,6 +331,14 @@ const ContinueWithGoogle = ({ redirectTo = '/dashboard', onPendingPhone }) => {
 
     return (
         <div className={styles.continueWithGoogle}>
+            {googleClientId && (
+                <Script
+                    id="google-gsi-script"
+                    src="https://accounts.google.com/gsi/client"
+                    onReady={() => setGoogleReady(true)}
+                    onError={() => console.warn('[GoogleAuth] Google Identity Services script failed to load.')}
+                />
+            )}
             {error && <p className={styles.error} role="alert">{error}</p>}
             {loading && (
                 <p className={styles.loading} role="status">
