@@ -28,7 +28,7 @@ const ExternalLinkIcon = () => (
 );
 
 /**
- * Compact horizontal banner card used in the dashboard Associated Brokers row
+ * Compact horizontal banner card used on the dashboard
  * for partner brokers as well as Education and Community shortcuts.
  */
 export default function DashboardHubCard({

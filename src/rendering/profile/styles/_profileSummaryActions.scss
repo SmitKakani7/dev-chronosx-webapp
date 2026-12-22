@@ -228,7 +228,6 @@
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
-                    gap: 4px;
                     background: rgba(var(--palette-emerald-rgb), 0.12);
                     border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
                     border-radius: 999px;
@@ -242,18 +241,9 @@
                     line-height: 1.2;
                     transition: all 0.2s ease;
 
-                    .verifArrow {
-                        font-size: 11px;
-                        transition: transform 0.15s ease;
-                    }
-
                     &:hover {
                         background: var(--brand-primary);
                         color: var(--button-primary-text);
-
-                        .verifArrow {
-                            transform: translateX(2px);
-                        }
                     }
                 }
             }

@@ -83,7 +83,7 @@ export default function DashboardFeaturedBrokers() {
                         </svg>
                     </div>
                     <h3 className={styles.featuredBrokersTitle}>
-                        {t('nav.broker', 'Associated Brokers')}
+                        {t('dashboard.tradingEcosystem', 'Trading Ecosystem')}
                     </h3>
                 </div>
 
