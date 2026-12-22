@@ -3,6 +3,10 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { toTradingViewSymbol } from './tradingViewSymbols';
 
+const TV_WS_PATH = '/api/tradingview/ws';
+const RECONNECT_BASE_MS = 1000;
+const RECONNECT_MAX_MS = 15000;
+
 /**
  * Normalizes symbols for quote lookup.
  */
@@ -34,8 +38,16 @@ function resolveQuote(quotes, symbol) {
 }
 
 /**
- * Fetch all standard watchlist pair quotes directly from our internal proxy route
- * connected to TradingView institutional scanner with sub-second cache.
+ * Builds the WebSocket URL for the current origin (ws:// on http, wss:// on https).
+ */
+function getTradingViewWsUrl() {
+    if (typeof window === 'undefined') return '';
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    return `${protocol}//${window.location.host}${TV_WS_PATH}`;
+}
+
+/**
+ * Fetch all standard watchlist pair quotes directly from our internal HTTP fallback route.
  */
 export async function fetchTradingViewWatchlistQuotes() {
     try {
@@ -61,14 +73,17 @@ export async function fetchTradingViewQuote(symbol = 'OANDA:XAUUSD') {
 }
 
 // ============================================================================
-// SINGLETON REAL-TIME PRICE ENGINE (Unified across Landing, Dashboard, Assistant, Signals)
+// SINGLETON REAL-TIME WEBSOCKET PRICE ENGINE
+// (Unified across Landing, Dashboard, Assistant, Signals)
 // ============================================================================
 
 const listeners = new Set();
 let sharedQuotes = {};
 let isEngineRunning = false;
-let pollingTimer = null;
-let isFetching = false;
+let wsInstance = null;
+let reconnectTimer = null;
+let reconnectAttempt = 0;
+let fallbackInFlight = false;
 
 function notifyListeners() {
     const snapshot = { ...sharedQuotes };
@@ -79,32 +94,151 @@ function notifyListeners() {
     });
 }
 
-async function doServerPoll() {
-    if (isFetching) return;
-    if (typeof document !== 'undefined' && document.hidden) return;
+function mergeQuotesMap(fresh) {
+    if (!fresh || typeof fresh !== 'object') return false;
+    let hasChanged = false;
+    Object.keys(fresh).forEach((key) => {
+        const q = fresh[key];
+        if (q && q.price) {
+            const current = sharedQuotes[key];
+            if (!current || current.price !== q.price || current.changePercent !== q.changePercent) {
+                hasChanged = true;
+            }
+            sharedQuotes[key] = { ...q };
+        }
+    });
+    return hasChanged;
+}
 
-    isFetching = true;
+function applySingleQuote(quote) {
+    if (!quote || !quote.price) return false;
+    const plain = cleanSymbolKey(quote.symbol);
+    const std = quote.symbol;
+    const tvSym = quote.tvSymbol;
+
+    const current = sharedQuotes[plain] || sharedQuotes[std];
+    const hasChanged = !current || current.price !== quote.price || current.changePercent !== quote.changePercent;
+
+    if (std) sharedQuotes[std] = { ...quote };
+    if (plain) sharedQuotes[plain] = { ...quote };
+    if (tvSym) sharedQuotes[tvSym] = { ...quote };
+
+    return hasChanged;
+}
+
+async function fetchHttpFallback() {
+    if (fallbackInFlight) return;
+    fallbackInFlight = true;
     try {
         const fresh = await fetchTradingViewWatchlistQuotes();
-        if (fresh && Object.keys(fresh).length > 0) {
-            let hasChanged = false;
-            Object.keys(fresh).forEach((key) => {
-                const q = fresh[key];
-                if (q && q.price) {
-                    const current = sharedQuotes[key];
-                    if (!current || current.price !== q.price || current.changePercent !== q.changePercent) {
-                        hasChanged = true;
-                    }
-                    sharedQuotes[key] = { ...q };
-                }
-            });
-            if (hasChanged) {
-                notifyListeners();
-            }
+        if (fresh && mergeQuotesMap(fresh)) {
+            notifyListeners();
         }
     } catch (_) {
     } finally {
-        isFetching = false;
+        fallbackInFlight = false;
+    }
+}
+
+function clearReconnectTimer() {
+    if (reconnectTimer) {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+    }
+}
+
+function scheduleReconnect() {
+    if (!isEngineRunning || reconnectTimer || typeof window === 'undefined') return;
+    const delay = Math.min(RECONNECT_BASE_MS * Math.pow(2, reconnectAttempt), RECONNECT_MAX_MS);
+    reconnectAttempt += 1;
+    reconnectTimer = setTimeout(() => {
+        reconnectTimer = null;
+        if (isEngineRunning) {
+            connectWebSocket();
+        }
+    }, delay);
+}
+
+function connectWebSocket() {
+    if (!isEngineRunning || typeof window === 'undefined') return;
+    if (wsInstance && (wsInstance.readyState === WebSocket.CONNECTING || wsInstance.readyState === WebSocket.OPEN)) {
+        return;
+    }
+
+    const wsUrl = getTradingViewWsUrl();
+    if (!wsUrl) return;
+
+    try {
+        const ws = new WebSocket(wsUrl);
+        wsInstance = ws;
+
+        ws.onopen = () => {
+            if (wsInstance !== ws) return;
+            reconnectAttempt = 0;
+            clearReconnectTimer();
+        };
+
+        ws.onmessage = (event) => {
+            if (wsInstance !== ws) return;
+            try {
+                const payload = JSON.parse(event.data);
+                if (!payload) return;
+
+                if (payload.type === 'snapshot' && payload.quotes) {
+                    const hasQuotes = Object.keys(payload.quotes).length > 0;
+                    if (hasQuotes) {
+                        if (mergeQuotesMap(payload.quotes)) {
+                            notifyListeners();
+                        }
+                    } else if (Object.keys(sharedQuotes).length === 0) {
+                        fetchHttpFallback();
+                    }
+                    return;
+                }
+
+                if (payload.type === 'tick' && payload.quote) {
+                    if (applySingleQuote(payload.quote)) {
+                        notifyListeners();
+                    }
+                }
+            } catch (_) {}
+        };
+
+        ws.onerror = () => {
+            if (wsInstance !== ws) return;
+            if (Object.keys(sharedQuotes).length === 0) {
+                fetchHttpFallback();
+            }
+        };
+
+        ws.onclose = () => {
+            if (wsInstance !== ws) return;
+            wsInstance = null;
+            if (isEngineRunning) {
+                scheduleReconnect();
+            }
+        };
+    } catch (_) {
+        wsInstance = null;
+        if (Object.keys(sharedQuotes).length === 0) {
+            fetchHttpFallback();
+        }
+        scheduleReconnect();
+    }
+}
+
+function handleVisibilityChange() {
+    if (typeof document === 'undefined' || !isEngineRunning) return;
+    if (!document.hidden) {
+        if (!wsInstance || wsInstance.readyState !== WebSocket.OPEN) {
+            clearReconnectTimer();
+            reconnectAttempt = 0;
+            connectWebSocket();
+        } else {
+            try {
+                wsInstance.send(JSON.stringify({ action: 'snapshot' }));
+            } catch (_) {}
+        }
     }
 }
 
@@ -112,20 +246,26 @@ function startEngine() {
     if (isEngineRunning || typeof window === 'undefined') return;
     isEngineRunning = true;
 
-    // Initial immediate poll
-    doServerPoll();
-
-    // Authoritative TradingView high-frequency sync loop (400ms interval)
-    pollingTimer = setInterval(doServerPoll, 400);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    connectWebSocket();
 }
 
 function stopEngine() {
     if (!isEngineRunning) return;
     isEngineRunning = false;
+    clearReconnectTimer();
+    reconnectAttempt = 0;
 
-    if (pollingTimer) {
-        clearInterval(pollingTimer);
-        pollingTimer = null;
+    if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+    }
+
+    if (wsInstance) {
+        const ws = wsInstance;
+        wsInstance = null;
+        try {
+            ws.close();
+        } catch (_) {}
     }
 }
 
@@ -157,8 +297,8 @@ function subscribeQuotes(callback) {
 
 /**
  * Real-Time TradingView Live Price Hook
- * Synchronizes external UI prices to the exact active quote on the TradingView chart.
- * Connected to the global singleton so ALL places show the exact same price at the exact same millisecond.
+ * Synchronizes external UI prices to the exact active quote on the TradingView chart
+ * via the singleton WebSocket connection (/api/tradingview/ws).
  */
 export function useTradingViewLivePrice(symbol = 'OANDA:XAUUSD', { fallbackPrice = null } = {}) {
     const [quote, setQuote] = useState(() => resolveQuote(sharedQuotes, symbol) || null);
@@ -218,7 +358,7 @@ export function useTradingViewLivePrice(symbol = 'OANDA:XAUUSD', { fallbackPrice
 }
 
 /**
- * Watchlist live price hook directly connected to TradingView singleton engine.
+ * Watchlist live price hook directly connected to TradingView WebSocket singleton engine.
  * Provides real-time synchronization across all pages with zero lag.
  */
 export function useTradingViewWatchlistQuotes() {
@@ -236,7 +376,13 @@ export function useTradingViewWatchlistQuotes() {
     }, []);
 
     const refreshQuotes = useCallback(() => {
-        doServerPoll();
+        if (wsInstance && wsInstance.readyState === WebSocket.OPEN) {
+            try {
+                wsInstance.send(JSON.stringify({ action: 'snapshot' }));
+                return;
+            } catch (_) {}
+        }
+        fetchHttpFallback();
     }, []);
 
     return { quotes, loading, refreshQuotes };

@@ -1,10 +1,8 @@
 /**
  * Persistent Server-Side WebSocket Bridge to TradingView Streaming Infrastructure
  *
- * Connects directly to TradingView's institutional chart WebSocket (wss://data.tradingview.com)
- * to receive raw tick-by-tick market prints identical to the embedded TradingView chart.
- *
- * Zero rate limits (429), sub-millisecond propagation, 100% tick-for-tick chart sync.
+ * Shared CommonJS singleton used by both the custom WebSocket server (server.js)
+ * and Next.js API routes (/api/tradingview/price).
  */
 
 const TV_SOCKET_URL = 'wss://data.tradingview.com/socket.io/websocket?from=chart/';
@@ -51,7 +49,7 @@ class TradingViewBridge {
             if (!WebSocketImpl) return;
             this.ws = new WebSocketImpl(TV_SOCKET_URL, {
                 headers: {
-                    'Origin': 'https://www.tradingview.com',
+                    Origin: 'https://www.tradingview.com',
                     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) LunarWolfApp'
                 }
             });
@@ -82,11 +80,11 @@ class TradingViewBridge {
                 const data = event.data;
                 if (typeof data !== 'string') return;
 
-                // Handle heartbeat ping
+                // Handle TradingView heartbeat ping
                 if (data.startsWith('~h~')) {
                     try {
                         this.ws.send(data);
-                    } catch (_) {}
+                    } catch (_) { }
                     return;
                 }
 
@@ -98,7 +96,7 @@ class TradingViewBridge {
                         if (msg.m === 'qsd' && msg.p && msg.p[1]) {
                             this._handleQuoteUpdate(msg.p[1]);
                         }
-                    } catch (_) {}
+                    } catch (_) { }
                 }
             };
 
@@ -120,7 +118,7 @@ class TradingViewBridge {
         try {
             const str = JSON.stringify(payload);
             this.ws.send(`~m~${str.length}~m~${str}`);
-        } catch (_) {}
+        } catch (_) { }
     }
 
     _scheduleReconnect() {
@@ -174,7 +172,7 @@ class TradingViewBridge {
         this.listeners.forEach((fn) => {
             try {
                 fn(quoteObj);
-            } catch (_) {}
+            } catch (_) { }
         });
     }
 
@@ -188,9 +186,12 @@ class TradingViewBridge {
     }
 }
 
-// Global server singleton across API routes
 if (!globalThis.__tvBridge) {
     globalThis.__tvBridge = new TradingViewBridge();
 }
 
-export const tvBridge = globalThis.__tvBridge;
+module.exports = {
+    tvBridge: globalThis.__tvBridge,
+    getSymbolAliases,
+    TRACKED_SYMBOLS
+};

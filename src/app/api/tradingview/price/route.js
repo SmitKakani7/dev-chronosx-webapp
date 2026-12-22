@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
-import { tvBridge } from './tvBridge';
+import tvBridgeModule from '@/server/tvBridge';
+
+const tvBridge = tvBridgeModule.tvBridge || globalThis.__tvBridge;
 
 // Sub-second in-memory cache to eliminate rate limits while ensuring real-time sync with TradingView charts
 let cachedQuotes = null;
