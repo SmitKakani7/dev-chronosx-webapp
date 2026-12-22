@@ -35,7 +35,8 @@ export const getBackendRootUrl = () => {
 export function getAuthHeaders() {
     const headers = {
         'Content-Type': 'application/json',
-        'Accept': 'application/json'
+        'Accept': 'application/json',
+        'ngrok-skip-browser-warning': 'true',
     };
     if (typeof window !== 'undefined') {
         const token = localStorage.getItem('access_token');

@@ -32,6 +32,7 @@ const PROTECTED_PREFIXES = [
   "/broker",
   "/brokers",
   "/affiliate",
+  "/communities",
   "/support",
   "/technical-support",
   "/profile",

@@ -4,11 +4,31 @@ import {
     getActiveRefreshPromise,
     request,
     getAuthHeaders,
+    unwrapApiResponse,
 } from '@/lib/apiClient';
+import {
+    systemApi,
+    publicApi,
+    userApi,
+    creditsApi,
+    brokersApi,
+    indicatorsApi,
+} from '@/lib/platformApi';
 import { getOrCreateDeviceId } from '@/lib/deviceId';
 import { getUtmParameters } from '@/lib/utm';
 
-export { clearAuthAndRedirect, tryRefreshToken, getActiveRefreshPromise };
+export {
+    clearAuthAndRedirect,
+    tryRefreshToken,
+    getActiveRefreshPromise,
+    unwrapApiResponse,
+    systemApi,
+    publicApi,
+    userApi,
+    creditsApi,
+    brokersApi,
+    indicatorsApi,
+};
 
 const DEFAULT_ROLE_ID = '44b71348-74d5-42ef-831a-be7c2da4882e';
 
@@ -391,16 +411,18 @@ export const profileApi = {
             headers: getAuthHeaders(),
         }),
 
-    updateProfile: ({ first_name = '', last_name = '', phone_number = '' } = {}) =>
-        request('/profile', {
+    updateProfile: (payload = {}) => {
+        const body = {};
+        if (payload.first_name !== undefined) body.first_name = payload.first_name;
+        if (payload.last_name !== undefined) body.last_name = payload.last_name;
+        if (payload.phone_number !== undefined) body.phone_number = payload.phone_number;
+        if (payload.region !== undefined) body.region = payload.region;
+        return request('/profile', {
             method: 'PUT',
             headers: getAuthHeaders(),
-            body: JSON.stringify({
-                first_name,
-                last_name,
-                phone_number,
-            }),
-        }),
+            body: JSON.stringify(body),
+        });
+    },
 
     changePassword: async ({ userId = '', email = '', currentPassword = '', newPassword = '' } = {}) => {
         let finalUserId = userId;

@@ -6,7 +6,7 @@ import { toast } from '@/components/toast';
 import PhoneInputLib from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 import { useLanguage } from '@/context/LanguageContext';
-import { supabase } from '@/lib/supabaseClient';
+import { publicApi } from '@/lib/api';
 import { useContactInfo } from '@/services/contactInfoService';
 import CommonCta from '@/components/commonCta';
 import ContactFaqSection from './components/ContactFaqSection';
@@ -74,67 +74,13 @@ export default function ContactUs() {
         setIsSubmitting(true);
 
         try {
-            let submitted = false;
-
-            // Strategy 1: Server-side API Route (Secure & bypasses any client-side RLS/adblock issues)
-            try {
-                const response = await fetch('/api/v1/contact', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        name: formData.name.trim(),
-                        email: formData.email.trim().toLowerCase(),
-                        country: formData.country.trim(),
-                        phone: formData.phone.trim(),
-                        message: formData.message.trim()
-                    })
-                });
-
-                const result = await response.json();
-                if (response.ok && result?.success) {
-                    submitted = true;
-                } else if (result?.error) {
-                    console.warn('API route submission warning:', result.error);
-                }
-            } catch (apiErr) {
-                console.warn('API route unreachable, falling back to direct Supabase submission:', apiErr);
-            }
-
-            // Strategy 2: Direct Client-Side Supabase RPC or Insert (if Strategy 1 did not complete)
-            if (!submitted && supabase) {
-                const { data: rpcData, error: rpcError } = await supabase.rpc('submit_contact_inquiry', {
-                    p_name: formData.name.trim(),
-                    p_email: formData.email.trim().toLowerCase(),
-                    p_country: formData.country.trim(),
-                    p_phone: formData.phone.trim(),
-                    p_message: formData.message.trim()
-                });
-
-                if (!rpcError) {
-                    submitted = true;
-                } else {
-                    console.warn('Direct RPC failed, trying direct table insert:', rpcError.message);
-                    const { error: insertError } = await supabase
-                        .from('contact_inquiries')
-                        .insert([
-                            {
-                                name: formData.name.trim(),
-                                email: formData.email.trim().toLowerCase(),
-                                country: formData.country.trim(),
-                                phone: formData.phone.trim(),
-                                message: formData.message.trim(),
-                                status: 'unread',
-                                created_at: new Date().toISOString()
-                            }
-                        ]);
-
-                    if (!insertError) {
-                        submitted = true;
-                    } else {
-                        console.error('Direct table insert also failed:', insertError.message);
-                    }
-                }
-            }
+            await publicApi.submitContact({
+                name: formData.name.trim(),
+                email: formData.email.trim().toLowerCase(),
+                country: formData.country.trim(),
+                phone: formData.phone.trim(),
+                message: formData.message.trim(),
+            });
 
             // Success Transition
             setIsSubmitting(false);

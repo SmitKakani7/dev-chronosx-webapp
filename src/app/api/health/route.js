@@ -6,7 +6,7 @@ import { getMaintenanceStatus } from '@/lib/maintenanceService';
  * and the maintenance mode auto-recovery system.
  */
 export async function GET(request) {
-  const maintenance = await getMaintenanceStatus();
+  const maintenance = await getMaintenanceStatus(true);
   const isMaintenance = maintenance.isActive;
 
   const { searchParams } = new URL(request.url);

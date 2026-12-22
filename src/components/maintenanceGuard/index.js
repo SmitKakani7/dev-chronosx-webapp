@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { supabase } from '@/lib/supabaseClient';
+import { systemApi } from '@/lib/api';
 import { useLanguage } from '@/context/LanguageContext';
 import ConstructionIcon from './ConstructionIcon';
 import styles from './maintenanceGuard.module.scss';
@@ -20,17 +20,8 @@ export default function MaintenanceGuard() {
   const { t } = useLanguage();
   const containerRef = useRef(null);
 
-  const evaluateMaintenance = (rawVal) => {
-    if (rawVal === undefined || rawVal === null) return false;
-    const s = String(rawVal).trim().toLowerCase();
-    if (s === 'true' || s === '1' || s === 'on') return true;
-    if (s.includes('"is_enabled":true') || s.includes('"is_enabled": true')) return true;
-    return false;
-  };
-
   const fetchStatus = useCallback(async (force = false) => {
     try {
-      if (!supabase) return;
       const now = Date.now();
       if (!force && now - lastStatusFetchTime < 15000 && !statusInFlightPromise) {
         setIsMaintenance(cachedStatus);
@@ -44,17 +35,11 @@ export default function MaintenanceGuard() {
 
       statusInFlightPromise = (async () => {
         try {
-          const { data, error } = await supabase
-            .from('system_settings')
-            .select('value')
-            .eq('key', 'maintenance_mode')
-            .single();
-
-          if (!error && data) {
-            const active = evaluateMaintenance(data.value);
-            cachedStatus = active;
+          const data = await systemApi.getMaintenance();
+          if (data && typeof data.is_maintenance === 'boolean') {
+            cachedStatus = data.is_maintenance;
             lastStatusFetchTime = Date.now();
-            return active;
+            return data.is_maintenance;
           }
         } catch (_) {}
         return cachedStatus;
@@ -68,37 +53,27 @@ export default function MaintenanceGuard() {
     }
   }, []);
 
-  // 1. Initial status fetch & Supabase Realtime Listener (instant sync without polling)
+  // 1. Initial status fetch & periodic/focus sync
   useEffect(() => {
     fetchStatus();
 
-    if (!supabase) return;
+    const handleFocusOrVisibility = () => {
+      if (document.visibilityState === undefined || document.visibilityState === 'visible') {
+        fetchStatus();
+      }
+    };
 
-    let channel = null;
-    try {
-      channel = supabase
-        .channel('realtime:global_maintenance_guard')
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: 'system_settings' },
-          (payload) => {
-            const row = payload?.new;
-            if (row && (row.key === 'maintenance_mode' || row.key === undefined)) {
-              const active = evaluateMaintenance(row.value);
-              cachedStatus = active;
-              setIsMaintenance(active);
-            }
-          }
-        )
-        .subscribe();
-    } catch (err) {
-      console.warn('[MaintenanceGuard] Realtime error:', err);
-    }
+    window.addEventListener('focus', handleFocusOrVisibility);
+    document.addEventListener('visibilitychange', handleFocusOrVisibility);
+
+    const backgroundPoll = setInterval(() => {
+      fetchStatus();
+    }, 45000);
 
     return () => {
-      if (channel && supabase) {
-        supabase.removeChannel(channel);
-      }
+      window.removeEventListener('focus', handleFocusOrVisibility);
+      document.removeEventListener('visibilitychange', handleFocusOrVisibility);
+      clearInterval(backgroundPoll);
     };
   }, [fetchStatus]);
 

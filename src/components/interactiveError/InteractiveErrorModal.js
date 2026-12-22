@@ -67,7 +67,7 @@ export function InteractiveErrorModal({
     const handlePrimaryClick = () => {
         if (isCredits) {
             onClose?.();
-            openCreditsModal();
+            router.push(error?.actionUrl || '/subscription-plans');
         } else if (onRetry && error?.retryPayload) {
             onClose?.();
             onRetry(error.retryPayload);
@@ -170,7 +170,7 @@ export function InteractiveErrorModal({
                                 className={styles.errorSecondaryBtn}
                                 onClick={() => {
                                     onClose?.();
-                                    router.push(error?.actionUrl || '/brokers');
+                                    openCreditsModal();
                                 }}
                             >
                                 Associated Brokers

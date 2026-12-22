@@ -95,8 +95,7 @@ export default function ProfileRightSidebar({
                                 className={styles.verifActionBtn}
                                 onClick={onVerifyPhoneClick}
                             >
-                                <span>{t('profile.verifyNow', 'Verify Now')}</span>
-                                <span className={styles.verifArrow} aria-hidden="true">→</span>
+                                {t('profile.verifyNow', 'Verify Now →')}
                             </button>
                         )}
                     </div>

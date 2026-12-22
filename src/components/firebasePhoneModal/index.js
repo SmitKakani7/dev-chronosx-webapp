@@ -5,13 +5,12 @@ import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 import styles from './firebasePhoneModal.module.scss';
 import { initRecaptcha, sendFirebaseSmsOtp, verifyFirebaseSmsOtp } from '@/lib/firebaseClient';
-import { authApi, profileApi } from '@/lib/api';
+import { profileApi, userApi } from '@/lib/api';
 import { toast } from '@/components/toast';
 import { getStoredUserId, getStoredUser, setPhoneSavedInSession, setPhoneVerifiedInSession } from '@/lib/authSession';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import Button from '@/components/button';
-import { supabase } from '@/lib/supabaseClient';
 import { getPdfLogoDataUrl } from '@/lib/pdfLogoHelper';
 import { localizeServerText, useServerText } from '@/lib/i18n';
 
@@ -204,33 +203,16 @@ export default function FirebasePhoneModal({
             const { idToken, phoneNumber: verifiedPhone } = await verifyFirebaseSmsOtp(confirmationResult, otpCode);
 
             const finalPhone = verifiedPhone || phone;
-            const userId = getStoredUserId() || '';
 
-            // 2. Call backend API: POST /api/v1/auth/verify-phone-firebase with id_token
-            try {
-                if (idToken) {
-                    await authApi.verifyPhoneFirebase(idToken, userId);
-                }
-            } catch (apiErr) {
-                console.warn('Backend verify-phone-firebase API notification:', apiErr);
+            // 2. Verify & persist phone via backend PUT /api/v1/users/me/phone
+            if (idToken) {
+                await userApi.updatePhone({
+                    phone_number: finalPhone,
+                    firebase_id_token: idToken,
+                });
             }
 
-            // 3. Fallback direct update in Supabase if user ID is known
-            if (supabase && userId) {
-                try {
-                    await supabase
-                        .from('users')
-                        .update({
-                            phone_number: finalPhone,
-                            is_phone_verified: true
-                        })
-                        .eq('id', userId);
-                } catch (dbErr) {
-                    console.warn('Supabase direct phone status update warning:', dbErr);
-                }
-            }
-
-            // 4. Update session storage & cookies & broadcast event
+            // 3. Update session storage & cookies & broadcast event
             setPhoneVerifiedInSession(finalPhone);
 
             // 5. Switch to animated success modal

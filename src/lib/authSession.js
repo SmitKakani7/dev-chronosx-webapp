@@ -72,12 +72,11 @@ export function getStoredUser() {
     return null;
 }
 
-import { supabase } from '@/lib/supabaseClient';
 import { trackUserLogin } from '@/lib/gtag';
 
 /**
  * Hydrate missing user identity fields (first_name, last_name, email, profile_picture)
- * from Supabase or backend API and update localStorage & fire user:updated event.
+ * from the backend API and update localStorage & fire user:updated event.
  */
 let inFlightHydrationPromise = null;
 
@@ -104,41 +103,24 @@ export async function hydrateUserFromProfile(userId, currentUser = null) {
         try {
             let profileData = null;
 
-            if (supabase) {
+            const token = localStorage.getItem('access_token');
+            const baseUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '');
+            if (token && baseUrl) {
                 try {
-                    const { data, error } = await supabase
-                        .from('users')
-                        .select('first_name, last_name, email, name, phone_number, profile_picture')
-                        .eq('id', uid)
-                        .maybeSingle();
-
-                    if (data && !error) {
-                        profileData = data;
+                    const res = await fetch(`${baseUrl}/api/v1/profile`, {
+                        headers: {
+                            'Content-Type': 'application/json',
+                            accept: 'application/json',
+                            Authorization: `Bearer ${token}`,
+                            'ngrok-skip-browser-warning': 'true',
+                        },
+                    });
+                    if (res.ok) {
+                        const resJson = await res.json();
+                        profileData = resJson?.data || resJson;
                     }
-                } catch (sbErr) {
-                    console.warn('Supabase profile hydration warning:', sbErr);
-                }
-            }
-
-            if (!profileData || (!profileData.first_name && !profileData.last_name && !profileData.name && !profileData.email)) {
-                const token = localStorage.getItem('access_token');
-                const baseUrl = process.env.NEXT_PUBLIC_BACKEND_URL ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1` : '';
-                if (token && baseUrl) {
-                    try {
-                        const res = await fetch(`${baseUrl}/profile`, {
-                            headers: {
-                                'Content-Type': 'application/json',
-                                Authorization: `Bearer ${token}`,
-                                'ngrok-skip-browser-warning': 'true',
-                            },
-                        });
-                        if (res.ok) {
-                            const resJson = await res.json();
-                            profileData = resJson?.data || resJson;
-                        }
-                    } catch (apiErr) {
-                        console.warn('Backend profile fetch error:', apiErr);
-                    }
+                } catch (apiErr) {
+                    console.warn('Backend profile fetch error:', apiErr);
                 }
             }
 
@@ -302,13 +284,15 @@ export function clearOnboardingInSession() {
 }
 
 /**
- * Primary source of truth: queries users.onboarding_completed from Supabase.
- * Checks by user ID and/or email to ensure robust match.
+ * Primary source of truth: queries onboarding & account status from the backend API.
  * Returns { exists: boolean, onboarding_completed: boolean, is_active: boolean, user: object|null }
  */
 export async function fetchUserOnboardingStatus(userId, email) {
-    if (!supabase) {
-        const localFlag = typeof window !== 'undefined' && localStorage.getItem('has_completed_onboarding') === 'true';
+    const localFlag = typeof window !== 'undefined' && localStorage.getItem('has_completed_onboarding') === 'true';
+    const token = typeof window !== 'undefined' ? localStorage.getItem('access_token') : null;
+    const baseUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '');
+
+    if (!token || !baseUrl) {
         return { exists: false, onboarding_completed: localFlag, is_active: true, user: null };
     }
     try {
@@ -318,17 +302,22 @@ export async function fetchUserOnboardingStatus(userId, email) {
             return { exists: false, onboarding_completed: false, is_active: true, user: null };
         }
 
-        let query = supabase.from('users').select('id, email, phone_number, is_phone_verified, is_active, onboarding_completed');
-        if (cleanUid && cleanEmail) {
-            query = query.or(`id.eq.${cleanUid},email.eq.${cleanEmail}`);
-        } else if (cleanUid) {
-            query = query.eq('id', cleanUid);
-        } else {
-            query = query.eq('email', cleanEmail);
+        const res = await fetch(`${baseUrl}/api/v1/users/me/onboarding`, {
+            headers: {
+                'Content-Type': 'application/json',
+                accept: 'application/json',
+                Authorization: `Bearer ${token}`,
+                'ngrok-skip-browser-warning': 'true',
+            },
+        });
+
+        if (!res.ok) {
+            return { exists: false, onboarding_completed: localFlag, is_active: true, user: null };
         }
 
-        const { data, error } = await query.maybeSingle();
-        if (error || !data) {
+        const resJson = await res.json().catch(() => null);
+        const data = resJson?.data ?? resJson;
+        if (!data || data.exists === false) {
             return { exists: false, onboarding_completed: false, is_active: true, user: null };
         }
 
@@ -337,15 +326,18 @@ export async function fetchUserOnboardingStatus(userId, email) {
         const isPhoneVerified = data.is_phone_verified === true;
 
         return {
-            exists: true,
+            exists: data.exists !== undefined ? Boolean(data.exists) : true,
             is_phone_verified: isPhoneVerified,
             onboarding_completed: isCompleted,
             is_active: isActive,
-            user: data,
+            user: {
+                ...data,
+                id: data.id || cleanUid || '',
+            },
         };
     } catch (e) {
         console.warn('fetchUserOnboardingStatus error:', e);
-        return { exists: false, onboarding_completed: false, is_active: true, user: null };
+        return { exists: false, onboarding_completed: localFlag, is_active: true, user: null };
     }
 }
 

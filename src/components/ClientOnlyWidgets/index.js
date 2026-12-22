@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import PageLoader from '@/components/pageLoader';
 import BackToTop from '@/components/backToTop';
-import WhatsappButton from '@/components/whatsappButton';
+// import WhatsappButton from '@/components/whatsappButton';
 import MaintenanceGuard from '@/components/maintenanceGuard';
 import NotificationPopup from '@/components/notificationPopup';
 import PwaInstaller from '@/components/pwa/PwaInstaller';
@@ -101,7 +101,7 @@ export default function ClientOnlyWidgets() {
             <MaintenanceGuard />
             <PageLoader />
             <BackToTop />
-            <WhatsappButton />
+            {/* <WhatsappButton /> */}
             {!isAuthRoute && (
                 <>
                     <PwaInstaller />

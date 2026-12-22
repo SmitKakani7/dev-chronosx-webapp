@@ -1,8 +1,8 @@
-import { supabase } from '@/lib/supabaseClient';
+import { creditsApi } from '@/lib/api';
 
 /**
  * Default per-hit credit costs per tool route.
- * Overridden dynamically by matching keys in Supabase `system_settings`.
+ * Overridden dynamically by matching keys from the backend `GET /credits/tool-costs` endpoint.
  */
 const ROUTE_CREDIT_CONFIG = [
     {
@@ -65,20 +65,16 @@ export async function fetchToolCreditSettings(force = false) {
     const map = new Map();
 
     try {
-        if (supabase) {
-            const { data, error } = await supabase
-                .from('system_settings')
-                .select('key, value')
-                .in('key', keys);
-
-            if (!error && Array.isArray(data)) {
-                data.forEach((row) => {
-                    const num = Number(row.value);
+        const data = await creditsApi.getToolCosts();
+        if (data && typeof data === 'object') {
+            keys.forEach((key) => {
+                if (data[key] !== undefined && data[key] !== null) {
+                    const num = Number(data[key]);
                     if (!Number.isNaN(num) && num >= 0) {
-                        map.set(row.key, num);
+                        map.set(key, num);
                     }
-                });
-            }
+                }
+            });
         }
     } catch (_) {
         // Fallback to defaults silently

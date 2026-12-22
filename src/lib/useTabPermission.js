@@ -1,10 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabaseClient';
+import { systemApi } from '@/lib/api';
 
 let cachedVisibleTabs = null;
+let lastFetchedAt = 0;
 let fetchPromise = null;
+let focusListenerAttached = false;
+const CACHE_TTL_MS = 30000;
 const listeners = new Set();
 
 export function normalizeTabName(name) {
@@ -192,76 +195,55 @@ export function getVisibleTabNamesSync() {
   return null;
 }
 
-let realtimeChannel = null;
-
-function initRealtimeSubscription() {
-  if (typeof window === 'undefined' || !supabase || realtimeChannel) return;
-  try {
-    realtimeChannel = supabase
-      .channel('realtime:dashboard_tabs_permissions')
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'dashboard_tabs' },
-        () => {
-          // Realtime push notification from Supabase on Admin toggle
-          fetchVisibleTabNames(true);
-        }
-      )
-      .subscribe();
-  } catch (err) {
-    console.warn('Realtime tab permission subscription error:', err);
-  }
+function ensureFocusRefreshListener() {
+  if (typeof window === 'undefined' || focusListenerAttached) return;
+  focusListenerAttached = true;
+  const onFocus = () => {
+    if (document.visibilityState === undefined || document.visibilityState === 'visible') {
+      if (Date.now() - lastFetchedAt > CACHE_TTL_MS) {
+        fetchVisibleTabNames(true);
+      }
+    }
+  };
+  window.addEventListener('focus', onFocus);
+  document.addEventListener('visibilitychange', onFocus);
 }
 
 export async function fetchVisibleTabNames(force = false) {
   if (force) {
     cachedVisibleTabs = null;
     fetchPromise = null;
+  } else if (cachedVisibleTabs && Date.now() - lastFetchedAt < CACHE_TTL_MS) {
+    return cachedVisibleTabs;
   }
   if (fetchPromise) return fetchPromise;
 
+  ensureFocusRefreshListener();
+
   fetchPromise = (async () => {
     try {
-      if (supabase) {
-        initRealtimeSubscription();
+      const rawTabs = await systemApi.getDashboardTabs();
 
-        let rawTabs = null;
-
-        // Directly query dashboard_tabs table for latest is_visible values
-        const { data: tableData, error: tableError } = await supabase
-          .from('dashboard_tabs')
-          .select('*')
-          .order('display_order', { ascending: true });
-
-        if (!tableError && Array.isArray(tableData) && tableData.length > 0) {
-          rawTabs = tableData;
-        } else {
-          const { data: rpcData, error: rpcError } = await supabase.rpc('get_visible_dashboard_tabs');
-          if (!rpcError && Array.isArray(rpcData)) {
-            rawTabs = rpcData;
-          }
+      if (Array.isArray(rawTabs)) {
+        const names = new Set(
+          rawTabs
+            .filter(t => {
+              if (typeof t === 'string') return true;
+              if (t?.is_visible === false || t?.is_visible === 0 || t?.is_visible === 'false') return false;
+              if (t?.is_active === false || t?.is_active === 0 || t?.is_active === 'false') return false;
+              return true;
+            })
+            .map(t => normalizeTabName(typeof t === 'string' ? t : (t?.name || t?.tab_name || '')))
+            .filter(Boolean)
+        );
+        cachedVisibleTabs = names;
+        lastFetchedAt = Date.now();
+        if (typeof window !== 'undefined') {
+          sessionStorage.setItem('visible_tab_names', JSON.stringify([...names]));
+          window.dispatchEvent(new CustomEvent('tab_permissions:updated', { detail: names }));
         }
-
-        if (Array.isArray(rawTabs)) {
-          const names = new Set(
-            rawTabs
-              .filter(t => {
-                if (typeof t === 'string') return true;
-                if (t?.is_visible === false || t?.is_visible === 0 || t?.is_visible === 'false') return false;
-                if (t?.is_active === false || t?.is_active === 0 || t?.is_active === 'false') return false;
-                return true;
-              })
-              .map(t => normalizeTabName(typeof t === 'string' ? t : (t?.name || t?.tab_name || '')))
-              .filter(Boolean)
-          );
-          cachedVisibleTabs = names;
-          if (typeof window !== 'undefined') {
-            sessionStorage.setItem('visible_tab_names', JSON.stringify([...names]));
-            window.dispatchEvent(new CustomEvent('tab_permissions:updated', { detail: names }));
-          }
-          listeners.forEach(fn => fn(cachedVisibleTabs));
-          return cachedVisibleTabs;
-        }
+        listeners.forEach(fn => fn(cachedVisibleTabs));
+        return cachedVisibleTabs;
       }
     } catch (e) {
       console.warn("Failed to fetch visible tab names:", e);

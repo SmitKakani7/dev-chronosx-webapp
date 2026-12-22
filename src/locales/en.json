@@ -43,6 +43,7 @@
     "botLibrary": "Browse Bots Library",
     "strategyStudio": "AI Bot Builder",
     "affiliate": "Affiliate Program",
+    "community": "Community",
     "landingPage": "Landing Page",
     "backtest": "Backtest",
     "strategySignal": "Strategy Signal",
@@ -842,6 +843,14 @@
     "viewCalendar": "View Calendar",
     "type": "Type",
     "viewAllBrokers": "View all brokers",
+    "educationBannerLabel": "ACADEMY",
+    "educationSubtitle": "Trading Academy & Guides",
+    "educationDescription": "Practical courses on market structure, risk management, backtesting, and AI chart analysis.",
+    "exploreEducation": "Explore Education",
+    "communityBannerLabel": "NETWORK",
+    "communitySubtitle": "Global Trader Network",
+    "communityDescription": "Connect with active forex, gold, and quantitative traders sharing strategy playbooks and setups.",
+    "openCommunity": "Open Community",
     "marketOverviewTitle": "Market Overview",
     "liveStream": "LIVE STREAM",
     "viewAllMarkets": "View All Markets",
@@ -1445,7 +1454,8 @@
     "creditHistorySub": "Review AI token usage, credits and transaction logs",
     "strategyStudioSub": "Interactive AI strategy and algorithmic bot builder",
     "educationSub": "Master trading fundamentals, psychology & markets at Edufins",
-    "customerSupportSub": "Raise a query for product or account help"
+    "customerSupportSub": "Raise a query for product or account help",
+    "communitySub": "Connect with traders and join official community channels"
   },
   "homeSections": {
     "hero": {
@@ -3436,5 +3446,20 @@
       "engineLine1": "Backtesting",
       "engineLine2": "Engine"
     }
+  },
+  "community": {
+    "badge": "GLOBAL NETWORK",
+    "titlePart1": "Lunar Wolf",
+    "titlePart2": "Community",
+    "subtitle": "Connect with active forex, gold, and quantitative traders sharing strategy playbooks, market setups, and execution insights.",
+    "channelSingular": "Channel",
+    "channelPlural": "Channels",
+    "searchPlaceholder": "Search community channels or topics...",
+    "clearSearch": "Clear search",
+    "joinCommunity": "Join Community",
+    "emptyTitle": "No community channels found",
+    "emptyFilterDesc": "No community channels match your current filter or search query.",
+    "emptyDefaultDesc": "Official Lunar Wolf community channels will appear here as soon as they are published.",
+    "resetFilters": "Reset Filters"
   }
 }

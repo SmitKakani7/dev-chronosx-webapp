@@ -6,7 +6,6 @@ import React, { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import styles from './profile.module.scss';
 import CreditHistory from '@/rendering/creditHistory';
-import { supabase } from '@/lib/supabaseClient';
 import { fetchVisibleTabNames, getVisibleTabNamesSync, checkPermissionInSet } from '@/lib/useTabPermission';
 import { toast } from '@/components/toast';
 import { isValidPhoneNumber } from 'react-phone-number-input';
@@ -210,83 +209,18 @@ export default function Profile() {
     const fetchProfile = async (id) => {
         setLoading(true);
         try {
-            if (supabase && id) {
-                try {
-                    const { data } = await supabase
-                        .from('users')
-                        .select('first_name, last_name, email, phone_number, is_phone_verified, referral_code, last_logins, created_at, experience_level, trading_styles, help_goals, preferred_markets, onboarding_completed, onboarding_completed_at, region')
-                        .eq('id', id)
-                        .maybeSingle();
-
-                    if (data) {
-                        if (typeof data.is_phone_verified === 'boolean') {
-                            setIsPhoneVerified(data.is_phone_verified);
-                        }
-                        const parsedDbLogins = parseLogins(data.last_logins);
-                        if (parsedDbLogins.length > 0) {
-                            setLastLogins(parsedDbLogins.slice(-5));
-                        }
-                        if (data.created_at) {
-                            const d = new Date(data.created_at);
-                            if (!isNaN(d.getTime())) {
-                                setUserCreatedAt(formatDate(d, { month: 'short', day: 'numeric', year: 'numeric' }));
-                            }
-                        }
-                        if (data.phone_number) setInitialPhone(data.phone_number);
-                        setForm((prev) => ({
-                            ...prev,
-                            first_name: data.first_name || prev.first_name || '',
-                            last_name: data.last_name || prev.last_name || '',
-                            email: data.email || prev.email || '',
-                            phone_number: data.phone_number || prev.phone_number || '',
-                            region: data.region || prev.region || '',
-                            referral_code: data.referral_code || prev.referral_code || id || '',
-                        }));
-
-                        if (data.experience_level || data.trading_styles || data.help_goals || data.preferred_markets || data.onboarding_completed) {
-                            const parseArr = (val) => {
-                                if (Array.isArray(val)) return val;
-                                if (typeof val === 'string') {
-                                    try {
-                                        const parsed = JSON.parse(val);
-                                        if (Array.isArray(parsed)) return parsed;
-                                    } catch (_) {}
-                                    return [val];
-                                }
-                                return [];
-                            };
-
-                            const surveyObj = {
-                                experience: data.experience_level || '',
-                                tradingStyles: parseArr(data.trading_styles),
-                                helpGoals: parseArr(data.help_goals),
-                                markets: parseArr(data.preferred_markets),
-                                completed: !!data.onboarding_completed,
-                                completedAt: data.onboarding_completed_at || null,
-                            };
-                            setOnboardingData(surveyObj);
-                            try {
-                                localStorage.setItem('lunarwolf_onboarding', JSON.stringify(surveyObj));
-                            } catch (_) {}
-                        }
-                    }
-
-                    const { count: refCount, error: countErr } = await supabase
-                        .from('users')
-                        .select('id', { count: 'exact', head: true })
-                        .eq('referred_by_id', id);
-
-                    if (!countErr && typeof refCount === 'number') {
-                        setReferralCount(refCount);
-                    }
-                } catch (sbErr) {
-                    console.warn('Supabase profile fetch error:', sbErr);
-                }
-            }
-
             const apiRes = await profileApi.getProfile();
             const profileData = apiRes?.data || apiRes || {};
             if (profileData) {
+                if (typeof profileData.is_phone_verified === 'boolean') {
+                    setIsPhoneVerified(profileData.is_phone_verified);
+                }
+                if (profileData.created_at) {
+                    const d = new Date(profileData.created_at);
+                    if (!isNaN(d.getTime())) {
+                        setUserCreatedAt(formatDate(d, { month: 'short', day: 'numeric', year: 'numeric' }));
+                    }
+                }
                 if (profileData.phone_number) setInitialPhone(profileData.phone_number);
                 setForm((prev) => ({
                     ...prev,
@@ -297,6 +231,33 @@ export default function Profile() {
                     region: profileData.region || prev.region || '',
                     referral_code: profileData.referral_code || prev.referral_code || id || '',
                 }));
+
+                if (profileData.experience_level || profileData.trading_styles || profileData.help_goals || profileData.preferred_markets || profileData.onboarding_completed) {
+                    const parseArr = (val) => {
+                        if (Array.isArray(val)) return val;
+                        if (typeof val === 'string') {
+                            try {
+                                const parsed = JSON.parse(val);
+                                if (Array.isArray(parsed)) return parsed;
+                            } catch (_) {}
+                            return [val];
+                        }
+                        return [];
+                    };
+
+                    const surveyObj = {
+                        experience: profileData.experience_level || '',
+                        tradingStyles: parseArr(profileData.trading_styles),
+                        helpGoals: parseArr(profileData.help_goals),
+                        markets: parseArr(profileData.preferred_markets),
+                        completed: !!profileData.onboarding_completed,
+                        completedAt: profileData.onboarding_completed_at || null,
+                    };
+                    setOnboardingData(surveyObj);
+                    try {
+                        localStorage.setItem('lunarwolf_onboarding', JSON.stringify(surveyObj));
+                    } catch (_) {}
+                }
 
                 const apiRefCount = profileData.referral_count ?? profileData.referred_count ?? profileData.total_referrals;
                 if (typeof apiRefCount === 'number') {
@@ -405,20 +366,6 @@ export default function Profile() {
             });
 
             const stored = getUserFromStorage() || {};
-            if (supabase && stored?.id) {
-                try {
-                    await supabase
-                        .from('users')
-                        .update({
-                            phone_number: form.phone_number,
-                            region: form.region.trim(),
-                            is_phone_verified: true
-                        })
-                        .eq('id', stored.id);
-                } catch (dbErr) {
-                    console.warn("Supabase direct phone update error:", dbErr);
-                }
-            }
 
             const updated = {
                 ...stored,

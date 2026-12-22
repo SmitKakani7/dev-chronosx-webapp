@@ -10,10 +10,9 @@ import { SubscriptionProvider } from '@/context/SubscriptionContext';
 import { extractAvailableCredits, CREDITS_UPDATED_EVENT, OPEN_CREDITS_MODAL_EVENT, LOW_CREDITS_THRESHOLD, notifyCreditsUpdated, refreshCreditsFromServer } from '@/lib/credits';
 import { captureUtmParameters } from '@/lib/utm';
 import { getStoredUserId, setPhoneSavedInSession } from '@/lib/authSession';
-import { dashboardApi, profileApi } from '@/lib/api';
+import { dashboardApi, profileApi, creditsApi } from '@/lib/api';
 import { useBrokerNotifications } from '@/hooks/useBrokerNotifications';
 import { dispatchBrokerStatusRefresh } from '@/services/brokerCreditsService';
-import { supabase } from '@/lib/supabaseClient';
 import { fetchVisibleTabNames, checkPermissionInSet } from '@/lib/useTabPermission';
 import PhoneNumberModal from '@/components/phoneNumberModal';
 import FeatureVisitTracker from '@/components/featureVisitTracker';
@@ -106,6 +105,7 @@ const ROUTE_TAB_MAP = {
     '/brokers': 'Associated Brokers',
     '/affiliate': 'Affiliate',
     '/dashboard/affiliate': 'Affiliate',
+    '/communities': 'Community',
     '/profile': 'Profile',
     '/settings': 'Profile',
     '/customer-support': 'Customer Support',
@@ -151,17 +151,14 @@ const layout = ({ children }) => {
                 return;
             }
 
-            if (activeUid && supabase) {
-                supabase
-                    .from('users')
-                    .select('risk_accepted_at')
-                    .eq('id', activeUid)
-                    .maybeSingle()
-                    .then(({ data }) => {
-                        if (data?.risk_accepted_at) {
+            if (activeUid) {
+                profileApi.getProfile()
+                    .then((res) => {
+                        const profile = res?.data || res || {};
+                        if (profile?.risk_accepted_at) {
                             try {
-                                if (acceptedKey) localStorage.setItem(acceptedKey, data.risk_accepted_at);
-                                localStorage.setItem('risk_disclosure_accepted_global', data.risk_accepted_at);
+                                if (acceptedKey) localStorage.setItem(acceptedKey, profile.risk_accepted_at);
+                                localStorage.setItem('risk_disclosure_accepted_global', profile.risk_accepted_at);
                             } catch { /* ignore */ }
                             setShowRiskModal(false);
                         } else {
@@ -272,38 +269,21 @@ const layout = ({ children }) => {
                     let isVerified = false;
                     let found = false;
 
-                    if (supabase) {
-                        const { data: dbUser } = await supabase
-                            .from('users')
-                            .select('phone_number, is_phone_verified')
-                            .eq('id', uid)
-                            .maybeSingle();
-
-                        if (dbUser) {
+                    try {
+                        const profileRes = await profileApi.getProfile();
+                        const profileData = profileRes?.data || profileRes || {};
+                        if (profileData && (profileData.id || profileData.email || profileData.phone_number !== undefined)) {
                             found = true;
-                            isVerified = dbUser.is_phone_verified === true;
-                            phoneNumber = dbUser.phone_number || '';
+                            isVerified = profileData.is_phone_verified === true;
+                            phoneNumber = profileData.phone_number || '';
                         }
-                    }
+                    } catch (_) {}
 
                     if (!found && typeof window !== 'undefined') {
                         try {
                             const cached = JSON.parse(localStorage.getItem('user') || '{}');
                             phoneNumber = cached.phone_number || '';
                             isVerified = Boolean(cached.is_phone_verified);
-                        } catch (_) {}
-                    }
-
-                    if (!(phoneNumber && String(phoneNumber).trim())) {
-                        try {
-                            const profileRes = await profileApi.getProfile();
-                            const profileData = profileRes?.data || profileRes || {};
-                            if (profileData?.phone_number) {
-                                phoneNumber = profileData.phone_number;
-                            }
-                            if (profileData?.is_phone_verified === true) {
-                                isVerified = true;
-                            }
                         } catch (_) {}
                     }
 
@@ -331,15 +311,12 @@ const layout = ({ children }) => {
                 } catch (err) {
                     console.warn("Failed to check initial credits on layout mount:", err);
                 }
-                if ((currentCredits === null || currentCredits === undefined) && supabase) {
+                if (currentCredits === null || currentCredits === undefined) {
                     try {
-                        const { data: userRow } = await supabase
-                            .from('users')
-                            .select('available_credits')
-                            .eq('id', uid)
-                            .maybeSingle();
-                        if (userRow?.available_credits !== undefined && userRow?.available_credits !== null) {
-                            currentCredits = userRow.available_credits;
+                        const balanceData = await creditsApi.getBalance();
+                        const bal = extractAvailableCredits(balanceData);
+                        if (bal !== undefined && bal !== null) {
+                            currentCredits = bal;
                         }
                     } catch (_) {}
                 }
@@ -419,6 +396,7 @@ const layout = ({ children }) => {
                 !currentTabName ||
                 currentTabName === 'Dashboard' ||
                 currentTabName === 'Affiliate' ||
+                currentTabName === 'Community' ||
                 currentTabName === 'Profile' ||
                 currentTabName === 'Customer Support' ||
                 currentTabName === 'Technical Support'

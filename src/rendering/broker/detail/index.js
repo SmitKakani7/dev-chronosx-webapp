@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import styles from './brokerDetail.module.scss';
 import { useLogoLuminance } from '@/lib/useLogoLuminance';
-import { fetchBrokerById, getBrokerById } from '@/lib/brokersData';
+import { fetchBrokerById } from '@/lib/brokersData';
 import { BrokerDetailSkeleton } from '@/components/brokerSkeleton';
 import BrokerCreditsCard from '@/components/brokerCredits/BrokerCreditsCard';
 import { useLanguage } from '@/context/LanguageContext';
@@ -56,17 +56,15 @@ export default function BrokerDetailPage({ brokerId, isPublicLanding = false }) 
             try {
                 const data = await fetchBrokerById(brokerId);
                 if (isMounted) {
-                    const found = data || getBrokerById(brokerId);
-                    if (found && found.is_active !== false) {
-                        setBroker(found);
+                    if (data && data.is_active !== false) {
+                        setBroker(data);
                     } else {
                         setBroker(null);
                     }
                 }
             } catch (_) {
                 if (isMounted) {
-                    const fallback = getBrokerById(brokerId);
-                    setBroker(fallback && fallback.is_active !== false ? fallback : null);
+                    setBroker(null);
                 }
             } finally {
                 if (isMounted) setIsLoading(false);

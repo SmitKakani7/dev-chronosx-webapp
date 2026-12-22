@@ -1,5 +1,4 @@
-import { apiRequest, getAuthHeaders } from '@/lib/api';
-import { supabase } from '@/lib/supabaseClient';
+import { apiRequest, getAuthHeaders, brokersApi } from '@/lib/api';
 
 export const BROKER_STATUS_REFRESH_EVENT = 'broker:status:refresh';
 
@@ -181,7 +180,7 @@ let settingsLoadedAt = 0;
 const SETTINGS_TTL_MS = 60000;
 
 /**
- * Read active_broker and credit amount settings from Supabase `system_settings`.
+ * Read active_broker and credit amount settings from backend `GET /brokers/credits-config`.
  * Returns null for missing values so UI falls back to generic copy without hard-coding amounts.
  */
 export async function fetchBrokerCreditSettings(force = false) {
@@ -200,69 +199,49 @@ export async function fetchBrokerCreditSettings(force = false) {
         fifoLotCredits: null,
     };
 
-    if (!supabase) return result;
-
     try {
-        const { data } = await supabase
-            .from('system_settings')
-            .select('key, value')
-            .in('key', [
-                'active_broker',
-                'credits_for_linking_account',
-                'welcome_credits',
-                'broker_welcome_credits',
-                'newera_welcome_credits',
-                'credits_deposit_threshold',
-                'deposit_threshold',
-                'broker_deposit_threshold',
-                'newera_deposit_threshold',
-                'credits_by_deposits',
-                'deposit_credits',
-                'broker_deposit_credits',
-                'newera_deposit_credits',
-                'trade_credits_per_lot',
-                'broker_trade_credits_per_lot',
-                'newera_trade_credits_per_lot',
-                'credits_per_lot',
-                'fifo_lot_unit',
-                'fifo_lot_credits',
-            ]);
-
-        if (Array.isArray(data)) {
-            const map = new Map();
-            data.forEach((row) => {
-                if (row?.key && row.value !== undefined && row.value !== null && String(row.value).trim() !== '') {
-                    map.set(String(row.key).trim(), String(row.value).trim());
+        const data = await brokersApi.getCreditsConfig();
+        if (data && typeof data === 'object') {
+            const pick = (...vals) => {
+                for (const v of vals) {
+                    if (v !== undefined && v !== null && String(v).trim() !== '') {
+                        return String(v).trim();
+                    }
                 }
-            });
+                return null;
+            };
 
-            result.activeBroker = map.get('active_broker') || null;
-            result.welcomeCredits =
-                map.get('credits_for_linking_account') ||
-                map.get('welcome_credits') ||
-                map.get('broker_welcome_credits') ||
-                map.get('newera_welcome_credits') ||
-                null;
-            result.depositThreshold =
-                map.get('credits_deposit_threshold') ||
-                map.get('deposit_threshold') ||
-                map.get('broker_deposit_threshold') ||
-                map.get('newera_deposit_threshold') ||
-                null;
-            result.depositCredits =
-                map.get('credits_by_deposits') ||
-                map.get('deposit_credits') ||
-                map.get('broker_deposit_credits') ||
-                map.get('newera_deposit_credits') ||
-                null;
-            result.tradeCreditsPerLot =
-                map.get('trade_credits_per_lot') ||
-                map.get('credits_per_lot') ||
-                map.get('broker_trade_credits_per_lot') ||
-                map.get('newera_trade_credits_per_lot') ||
-                null;
-            result.fifoLotUnit = map.get('fifo_lot_unit') || null;
-            result.fifoLotCredits = map.get('fifo_lot_credits') || null;
+            result.activeBroker = pick(data.active_broker, data.activeBroker);
+            result.welcomeCredits = pick(
+                data.welcome_credits,
+                data.welcomeCredits,
+                data.credits_for_linking_account,
+                data.broker_welcome_credits,
+                data.newera_welcome_credits
+            );
+            result.depositThreshold = pick(
+                data.deposit_threshold,
+                data.depositThreshold,
+                data.credits_deposit_threshold,
+                data.broker_deposit_threshold,
+                data.newera_deposit_threshold
+            );
+            result.depositCredits = pick(
+                data.deposit_credits,
+                data.depositCredits,
+                data.credits_by_deposits,
+                data.broker_deposit_credits,
+                data.newera_deposit_credits
+            );
+            result.tradeCreditsPerLot = pick(
+                data.trade_credits_per_lot,
+                data.tradeCreditsPerLot,
+                data.credits_per_lot,
+                data.broker_trade_credits_per_lot,
+                data.newera_trade_credits_per_lot
+            );
+            result.fifoLotUnit = pick(data.fifo_lot_unit, data.fifoLotUnit);
+            result.fifoLotCredits = pick(data.fifo_lot_credits, data.fifoLotCredits);
         }
 
         cachedSettings = result;

@@ -13,7 +13,7 @@ import {
     fetchUserOnboardingStatus,
     setOnboardingCompletedInSession
 } from '@/lib/authSession';
-import { supabase } from '@/lib/supabaseClient';
+import { userApi } from '@/lib/api';
 import PointerGlow from '@/components/pointerGlow';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -127,31 +127,16 @@ export default function Onboarding() {
             setOnboardingCompletedInSession();
         }
 
-        const storedUser = getStoredUser();
-        const userId = getStoredUserId() || storedUser?.id || '';
-        const email = storedUser?.email ? String(storedUser.email).trim().toLowerCase() : '';
-
-        if (supabase && (userId || email)) {
-            try {
-                let query = supabase.from('users').update({
-                    experience_level: experience,
-                    trading_styles: tradingStyles,
-                    help_goals: helpGoals,
-                    preferred_markets: markets,
-                    onboarding_completed: true,
-                    onboarding_completed_at: new Date().toISOString(),
-                });
-                if (userId && email) {
-                    query = query.or(`id.eq.${userId},email.eq.${email}`);
-                } else if (userId) {
-                    query = query.eq('id', userId);
-                } else {
-                    query = query.eq('email', email);
-                }
-                await query;
-            } catch (err) {
-                console.warn('Could not save onboarding preferences to Supabase:', err);
-            }
+        try {
+            await userApi.saveOnboarding({
+                experience_level: experience,
+                trading_styles: tradingStyles,
+                help_goals: helpGoals,
+                preferred_markets: markets,
+                onboarding_completed: true,
+            });
+        } catch (err) {
+            console.warn('Could not save onboarding preferences to backend:', err);
         }
     };
 

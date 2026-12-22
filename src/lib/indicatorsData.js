@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabaseClient';
+import { indicatorsApi } from '@/lib/api';
 
 export const DEFAULT_INDICATOR_DEFINITIONS = {
     ema_crossover: {
@@ -264,28 +264,20 @@ function normalizeIndicatorRow(row) {
 let cachedIndicators = null;
 
 /**
- * Fetches technical indicators from Supabase table ('bot_indicators')
+ * Fetches technical indicators from backend API (`GET /indicators`).
  * Filters out disabled/inactive indicators so only active bots appear in app.
- * Falls back to DEFAULT_INDICATOR_DEFINITIONS if Supabase is unavailable.
+ * Falls back to DEFAULT_INDICATOR_DEFINITIONS if the API is unavailable.
  */
 export async function fetchIndicatorsFromSupabase(forceRefresh = false) {
     if (cachedIndicators && !forceRefresh) {
         return cachedIndicators;
     }
 
-    if (!supabase) {
-        cachedIndicators = DEFAULT_INDICATOR_DEFINITIONS;
-        return DEFAULT_INDICATOR_DEFINITIONS;
-    }
-
     try {
-        // Query 'bot_indicators' table (ordered by sort_order)
-        const { data, error } = await supabase
-            .from('bot_indicators')
-            .select('*')
-            .order('sort_order', { ascending: true, nullsFirst: false });
+        const res = await indicatorsApi.getAll();
+        const data = Array.isArray(res) ? res : (Array.isArray(res?.items) ? res.items : []);
 
-        if (error || !data || data.length === 0) {
+        if (data.length === 0) {
             cachedIndicators = DEFAULT_INDICATOR_DEFINITIONS;
             return DEFAULT_INDICATOR_DEFINITIONS;
         }

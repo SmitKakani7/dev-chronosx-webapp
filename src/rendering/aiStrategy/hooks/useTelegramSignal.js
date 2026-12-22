@@ -9,8 +9,6 @@ import {
     disconnectTelegram,
 } from '@/services/telegramSignalService';
 
-import { supabase } from '@/lib/supabaseClient';
-
 /**
  * useTelegramSignal
  *
@@ -54,7 +52,7 @@ export function useTelegramSignal() {
     // Polling interval ref (used while modal is open)
     const pollRef = useRef(null);
 
-    // ── Load dynamic config and listen to Supabase updates ────────────────────
+    // ── Load dynamic config ───────────────────────────────────────────────────
     useEffect(() => {
         let isMounted = true;
         const loadConfig = async () => {
@@ -66,27 +64,8 @@ export function useTelegramSignal() {
 
         loadConfig();
 
-        let channel = null;
-        if (supabase) {
-            try {
-                channel = supabase
-                    .channel('public:notify_me_telegram_config')
-                    .on(
-                        'postgres_changes',
-                        { event: '*', schema: 'public', table: 'social_links' },
-                        () => {
-                            loadConfig();
-                        }
-                    )
-                    .subscribe();
-            } catch (_) {}
-        }
-
         return () => {
             isMounted = false;
-            if (channel && supabase) {
-                supabase.removeChannel(channel);
-            }
         };
     }, []);
 

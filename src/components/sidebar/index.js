@@ -135,7 +135,7 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
     '/calculator': 'Forex Calculator', '/forex-calculator': 'Forex Calculator', '/news': 'Market News',
     '/market-news': 'Market News', '/credit-history': 'Credit History', '/plans': 'Subscription Plans',
     '/subscription-plans': 'Subscription Plans', '/broker': 'Associated Brokers', '/brokers': 'Associated Brokers',
-    '/affiliate': 'Affiliate', '/dashboard/affiliate': 'Affiliate', '/profile': 'Profile', '/settings': 'Profile',
+    '/affiliate': 'Affiliate', '/dashboard/affiliate': 'Affiliate', '/communities': 'Community', '/profile': 'Profile', '/settings': 'Profile',
     '/customer-support': 'Customer Support', '/technical-support': 'Customer Support', '/support': 'Customer Support',
   };
 
@@ -148,8 +148,9 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
       const lowerLabel = (tabLabel || '').toLowerCase().trim();
       const mapped = (ROUTE_TAB_MAP[routeHref] || '').toLowerCase().trim();
 
-      // Affiliate & Education (Edufins external link) & Settings/Profile & Customer Support are always accessible
+      // Affiliate, Community, Education (Edufins external link), Settings/Profile & Customer Support are always accessible
       if (lowerLabel.includes('affiliate') || mapped.includes('affiliate')) return true;
+      if (lowerLabel === 'community' || mapped === 'community' || routeHref === '/communities') return true;
       if (lowerLabel.includes('education') || lowerLabel.includes('edufins') || routeHref?.includes('edufins')) return true;
       if (lowerLabel === 'profile' || lowerLabel === 'settings' || mapped === 'profile') return true;
       if (lowerLabel.includes('customer support') || lowerLabel.includes('technical support') || mapped.includes('customer support') || mapped.includes('technical support') || routeHref === '/customer-support' || routeHref === '/technical-support' || routeHref === '/support') return true;
@@ -201,15 +202,17 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
           return null;
         }
 
-        // Settings/Profile & Customer Support are always accessible
+        // Settings/Profile, Affiliate, Community & Customer Support are always accessible
         if (
           parentTabName.includes('profile') ||
           parentTabName.includes('settings') ||
           parentTabName.includes('affiliate') ||
+          parentTabName === 'community' ||
           parentTabName.includes('customer support') ||
           parentTabName.includes('technical support') ||
           item.href === '/affiliate' ||
           item.href === '/dashboard/affiliate' ||
+          item.href === '/communities' ||
           item.href === '/customer-support' ||
           item.href === '/technical-support' ||
           item.href === '/support'

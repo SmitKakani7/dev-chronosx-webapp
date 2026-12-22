@@ -110,9 +110,9 @@ export async function request(path, options = {}, _isRetry = false) {
 
 async function executeRequest(path, options = {}, _isRetry = false) {
     const isAuthEndpoint = path.startsWith('/auth/');
-    let { headers = {}, body, skipAuthRedirect = false, ...restOptions } = options;
+    let { headers = {}, body, skipAuthRedirect = false, skipAuth = false, ...restOptions } = options;
 
-    if (!isAuthEndpoint && !headers.Authorization && typeof window !== 'undefined') {
+    if (!skipAuth && !isAuthEndpoint && !headers.Authorization && typeof window !== 'undefined') {
         const token = localStorage.getItem('access_token');
         if (token) {
             headers = { ...headers, Authorization: `Bearer ${token}` };
@@ -163,7 +163,14 @@ async function executeRequest(path, options = {}, _isRetry = false) {
         }
         let errorMessage = null;
 
-        if (typeof data?.detail === 'string') {
+        if (Array.isArray(data?.detail)) {
+            errorMessage = data.detail
+                .map((item) => item?.msg || item?.message || (typeof item === 'string' ? item : ''))
+                .filter(Boolean)
+                .join(', ');
+        }
+
+        if (!errorMessage && typeof data?.detail === 'string') {
             try {
                 const jsonMatch = data.detail.match(/\{[\s\S]*\}/);
                 if (jsonMatch) {
@@ -221,4 +228,18 @@ async function executeRequest(path, options = {}, _isRetry = false) {
     if (credits !== null) notifyCreditsUpdated(credits);
 
     return data;
+}
+
+/**
+ * Unwrap standard `{ status, success, data }` envelope when `success === true`,
+ * returning `payload.data` if present or the payload itself.
+ */
+export function unwrapApiResponse(payload) {
+    if (payload && typeof payload === 'object' && payload.success === true && 'data' in payload) {
+        return payload.data;
+    }
+    if (payload && typeof payload === 'object' && 'data' in payload && !Array.isArray(payload)) {
+        return payload.data;
+    }
+    return payload;
 }

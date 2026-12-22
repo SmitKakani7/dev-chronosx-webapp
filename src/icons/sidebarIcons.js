@@ -258,6 +258,14 @@ export const SupportTicketIcon = ({ width = 20, height = 20, className = '', ...
     </svg>
 );
 
+export const CommunityIcon = ({ width = 20, height = 20, className = '', ...props }) => (
+    <svg width={width} height={height} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ flexShrink: 0 }} {...props}>
+        <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z" />
+        <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" />
+    </svg>
+);
+
+
 
 
 

@@ -136,6 +136,7 @@ export default function Footer({ children }) {
               <li><Link href="/market-news">{t('header.company.news.title', 'News')}</Link></li>
               <li><Link href="/forex-calculator">{t('header.company.forexCalculator.title', 'Forex Calculator')}</Link></li>
               <li><Link href="/blog">{t('header.company.blog.title', 'Blog')}</Link></li>
+              <li><Link href="/contact-us">{t('footer.contactUs', 'Contact Us')}</Link></li>
               <li><Link href="/customer-support">{t('header.company.support.title', 'Customer Support')}</Link></li>
             </ul>
           </div>

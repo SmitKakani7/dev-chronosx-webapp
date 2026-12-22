@@ -1,12 +1,10 @@
-import { supabase } from './supabaseClient';
-
 let cachedStatus = null;
 let lastFetchTime = 0;
 const CACHE_TTL_MS = 10000; // 10 seconds cache to prevent connection thrashing
 
 /**
  * Checks if the platform is currently under maintenance.
- * Reads boolean string ('true' / 'false') from Supabase system_settings in real-time.
+ * Reads maintenance status from the backend API (`GET /api/v1/system/maintenance`).
  */
 export async function getMaintenanceStatus(force = false) {
   const now = Date.now();
@@ -18,42 +16,45 @@ export async function getMaintenanceStatus(force = false) {
     process.env.MAINTENANCE_MODE === 'true' ||
     process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true';
 
-  let isSupabaseActive = false;
+  let isBackendMaintenance = false;
 
   try {
-    if (supabase) {
-      const queryPromise = supabase
-        .from('system_settings')
-        .select('value')
-        .eq('key', 'maintenance_mode')
-        .single();
-
-      const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('Maintenance query timeout')), 2500)
-      );
-
-      const { data, error } = await Promise.race([queryPromise, timeoutPromise]);
-
-      if (!error && data && data.value !== undefined && data.value !== null) {
-        const raw = String(data.value).trim().toLowerCase();
-        // Support direct boolean strings 'true' / 'false' as well as legacy JSON if any
-        if (raw === 'true' || raw === '1' || raw === 'on') {
-          isSupabaseActive = true;
-        } else if (raw.includes('"is_enabled":true') || raw.includes('"is_enabled": true')) {
-          isSupabaseActive = true;
+    const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '');
+    if (backendUrl) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 2500);
+      try {
+        const res = await fetch(`${backendUrl}/api/v1/system/maintenance`, {
+          cache: 'no-store',
+          signal: controller.signal,
+          headers: {
+            accept: 'application/json',
+            'ngrok-skip-browser-warning': 'true',
+          },
+        });
+        if (res.ok) {
+          const json = await res.json().catch(() => null);
+          const payload = json?.data ?? json;
+          if (payload && typeof payload.is_maintenance === 'boolean') {
+            isBackendMaintenance = payload.is_maintenance;
+          } else if (typeof json?.is_maintenance === 'boolean') {
+            isBackendMaintenance = json.is_maintenance;
+          }
         }
+      } finally {
+        clearTimeout(timeoutId);
       }
     }
   } catch (err) {
-    console.warn('[MaintenanceService] Error checking Supabase maintenance status:', err?.message || err);
+    console.warn('[MaintenanceService] Error checking backend maintenance status:', err?.message || err);
   }
 
-  const isActive = isEnvActive || isSupabaseActive;
+  const isActive = isEnvActive || isBackendMaintenance;
 
   cachedStatus = {
     isActive,
     isEnvActive,
-    isSupabaseActive,
+    isBackendMaintenance,
     timestamp: now
   };
 

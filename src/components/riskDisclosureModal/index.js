@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { supabase } from '@/lib/supabaseClient';
+import { userApi } from '@/lib/api';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from './riskDisclosureModal.module.scss';
 
@@ -50,15 +50,12 @@ export default function RiskDisclosureModal({ isOpen, onAccept, userId }) {
             localStorage.setItem('risk_disclosure_accepted_global', timestamp);
         } catch { /* ignore */ }
 
-        // 2. Sync to Supabase users table if available
-        if (userId && supabase) {
+        // 2. Sync to backend API
+        if (userId) {
             try {
-                await supabase
-                    .from('users')
-                    .update({ risk_accepted_at: timestamp })
-                    .eq('id', userId);
+                await userApi.acceptRiskDisclosure(timestamp);
             } catch (err) {
-                console.warn('Could not sync risk_accepted_at to users table:', err);
+                console.warn('Could not sync risk_accepted_at to backend:', err);
             }
         }
 
