@@ -12,7 +12,8 @@ if (isProdFlag) {
 const dev = process.env.NODE_ENV !== 'production';
 const hostname = process.env.HOST || 'localhost';
 const port = parseInt(process.env.PORT || '3000', 10);
-const TV_WS_PATH = '/api/tradingview/ws';
+const rawWsPath = (process.env.NEXT_PUBLIC_TRADINGVIEW_WS_PATH || process.env.TRADINGVIEW_WS_PATH || '/api/tradingview/ws').trim();
+const TV_WS_PATH = rawWsPath.startsWith('/') ? rawWsPath : `/${rawWsPath}`;
 
 const server = http.createServer();
 

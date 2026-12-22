@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { toTradingViewSymbol } from './tradingViewSymbols';
 
-const TV_WS_PATH = '/api/tradingview/ws';
+const DEFAULT_TV_WS_PATH = '/api/tradingview/ws';
 const RECONNECT_BASE_MS = 1000;
 const RECONNECT_MAX_MS = 15000;
 const FALLBACK_POLL_MS = 1500;
@@ -40,22 +40,29 @@ function resolveQuote(quotes, symbol) {
 }
 
 /**
- * Builds the WebSocket URL:
- * 1. Uses NEXT_PUBLIC_TRADINGVIEW_WS_URL if configured (external Node/backend WS server).
- * 2. Returns null on Vercel serverless when no external WS URL is set (Vercel does not run custom server.js).
- * 3. Otherwise connects to same-origin /api/tradingview/ws.
+ * Resolves the TradingView WebSocket URL from environment configuration (no host hardcoding):
+ * 1. If NEXT_PUBLIC_TRADINGVIEW_WS_ENABLED === 'false', disables WS and uses HTTP fallback immediately.
+ * 2. If NEXT_PUBLIC_TRADINGVIEW_WS_URL is set, connects directly to that endpoint (auto-upgrades ws:// to wss:// on HTTPS).
+ * 3. Otherwise connects to same-origin `${ws|wss}://${window.location.host}${NEXT_PUBLIC_TRADINGVIEW_WS_PATH || '/api/tradingview/ws'}`.
  */
 function getTradingViewWsUrl() {
-    const customUrl = process.env.NEXT_PUBLIC_TRADINGVIEW_WS_URL;
-    if (customUrl && customUrl.trim()) {
-        return customUrl.trim();
-    }
-    if (typeof window === 'undefined') return '';
-    if (window.location.hostname.endsWith('.vercel.app')) {
+    if (process.env.NEXT_PUBLIC_TRADINGVIEW_WS_ENABLED === 'false') {
         return '';
     }
+
+    const customUrl = (process.env.NEXT_PUBLIC_TRADINGVIEW_WS_URL || '').trim();
+    if (customUrl) {
+        if (typeof window !== 'undefined' && window.location.protocol === 'https:' && customUrl.startsWith('ws://')) {
+            return customUrl.replace(/^ws:\/\//, 'wss://');
+        }
+        return customUrl;
+    }
+
+    if (typeof window === 'undefined') return '';
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    return `${protocol}//${window.location.host}${TV_WS_PATH}`;
+    const wsPath = (process.env.NEXT_PUBLIC_TRADINGVIEW_WS_PATH || DEFAULT_TV_WS_PATH).trim();
+    const normalizedPath = wsPath.startsWith('/') ? wsPath : `/${wsPath}`;
+    return `${protocol}//${window.location.host}${normalizedPath}`;
 }
 
 /**
