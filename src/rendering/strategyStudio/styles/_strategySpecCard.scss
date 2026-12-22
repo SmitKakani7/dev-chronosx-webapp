@@ -7,14 +7,14 @@
     container-type: inline-size;
     overflow: hidden;
     box-sizing: border-box;
-    background: rgba(14, 24, 19, 0.95);
-    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+    background: #081016;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.26);
     border-radius: 14px;
     padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.4), 0 0 16px rgba(var(--palette-emerald-rgb), 0.12);
+    box-shadow: 0 10px 28px rgba(var(--palette-black-rgb), 0.55), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.06);
     transition: all 0.2s ease;
 
     [data-theme='light'] &,
@@ -167,19 +167,21 @@
 .specMetricCard {
     min-width: 0;
     overflow: hidden;
-    background: rgba(8, 16, 12, 0.85);
-    border: 1px solid rgba(var(--palette-white-rgb), 0.07);
+    background: #0f1926;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
     border-radius: 10px;
-    padding: 10px 12px;
+    padding: 11px 12px;
     display: flex;
     flex-direction: column;
     gap: 4px;
+    box-shadow: inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
     transition: all 0.2s ease;
 
     &:hover {
-        border-color: rgba(var(--palette-emerald-rgb), 0.3);
+        background: #14263b;
+        border-color: rgba(var(--palette-emerald-rgb), 0.38);
         transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(var(--palette-black-rgb), 0.25);
+        box-shadow: 0 4px 12px rgba(var(--palette-black-rgb), 0.3);
     }
 
     [data-theme='light'] &,
@@ -207,7 +209,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: var(--palette-slate-500);
+    color: var(--palette-slate-400);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -236,7 +238,7 @@
 
 .specMetricSub {
     font-size: 11px;
-    color: var(--palette-slate-400);
+    color: var(--palette-slate-300);
     display: flex;
     align-items: center;
     gap: 4px;
@@ -253,13 +255,14 @@
 
 /* Section Blocks (Entry Rules & Risk Management) */
 .specSectionBlock {
-    background: rgba(8, 16, 12, 0.7);
-    border: 1px solid rgba(var(--palette-white-rgb), 0.07);
+    background: #0f1926;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
     border-radius: 12px;
     padding: 14px 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
+    box-shadow: inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
 
     [data-theme='light'] &,
     :global(html.light) &,
@@ -326,8 +329,8 @@
 }
 
 .specRuleFlowCard {
-    background: rgba(16, 28, 22, 0.65);
-    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+    background: #0a111a;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
     border-radius: 10px;
     padding: 10px 12px;
     display: flex;
@@ -340,8 +343,8 @@
     transition: all 0.18s ease;
 
     &:hover {
-        border-color: rgba(var(--palette-emerald-rgb), 0.45);
-        background: rgba(var(--palette-emerald-rgb), 0.06);
+        border-color: rgba(var(--palette-emerald-rgb), 0.48);
+        background: rgba(20, 38, 59, 0.45);
     }
 
     [data-theme='light'] &,
@@ -371,8 +374,8 @@
     align-items: center;
     gap: 4px;
     padding: 5px 9px;
-    background: rgba(var(--palette-white-rgb), 0.05);
-    border: 1px solid rgba(var(--palette-white-rgb), 0.12);
+    background: #14263b;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.14);
     border-radius: 8px;
     color: var(--text-on-dark);
     font-size: 12px;
@@ -478,19 +481,22 @@
 .specRiskCard {
     min-width: 0;
     overflow: hidden;
-    background: rgba(8, 16, 12, 0.75);
-    border: 1px solid rgba(var(--palette-white-rgb), 0.07);
+    background: #0f1926;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
     border-radius: 10px;
-    padding: 10px 12px;
+    padding: 11px 12px;
     display: flex;
     flex-direction: column;
     gap: 6px;
+    box-shadow: inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
 
     &.riskSlCard {
+        border-color: rgba(var(--palette-amber-500-rgb), 0.22);
         border-left: 3px solid var(--palette-amber-500);
     }
 
     &.riskTpCard {
+        border-color: rgba(var(--palette-emerald-rgb), 0.24);
         border-left: 3px solid var(--brand-primary);
     }
 
@@ -545,7 +551,7 @@
 
 .specRiskDesc {
     font-size: 11px;
-    color: var(--palette-slate-500);
+    color: var(--palette-slate-400);
     line-height: 1.4;
 
     [data-theme='light'] &,

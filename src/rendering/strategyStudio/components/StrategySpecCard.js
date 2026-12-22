@@ -350,7 +350,7 @@ export default function StrategySpecCard({
                 </span>
 
                 {isLatest && (
-                    <span style={{ fontSize: '11px', color: '#64748b' }}>
+                    <span style={{ fontSize: '11px', color: '#94a3b8' }}>
                         {t('strategyStudio.strategySpecCard.clickRun', 'Click "Run Backtest" to simulate performance')}
                     </span>
                 )}

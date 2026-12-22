@@ -497,7 +497,7 @@
     min-height: 38px;
     box-sizing: border-box;
     padding: 0 16px;
-    background: rgba(14, 26, 20, 0.85);
+    background: rgba(15, 25, 38, 0.85);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
     border-radius: 10px;
     font-size: 13px;
@@ -535,11 +535,11 @@
 
         &:hover {
             background: var(--palette-emerald-100);
-            border-color: #16A34A;
-            color: #15803D;
+            border-color: var(--palette-emerald-600);
+            color: var(--palette-emerald-700);
 
             span {
-                color: #15803D;
+                color: var(--palette-emerald-700);
             }
         }
     }

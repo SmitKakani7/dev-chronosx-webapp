@@ -93,13 +93,14 @@
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
-        background: rgba(22, 167, 116, 0.205);
-        border: 1px solid rgba(var(--palette-emerald-rgb), 0.16);
+        background: rgba(10, 17, 26, 0.88);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.1);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         color: var(--palette-slate-50);
         text-align: justify;
         text-justify: inter-word;
+        box-shadow: 0 6px 20px rgba(var(--palette-black-rgb), 0.35), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
 
         strong, b {
             color: var(--text-on-dark);
@@ -123,8 +124,8 @@
     }
 
     &.userBubble {
-        background: rgba(14, 24, 19, 0.95);
-        border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+        background: rgba(15, 25, 38, 0.94);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
         color: var(--palette-slate-50);
         font-size: 14px;
         font-weight: 500;
@@ -405,7 +406,7 @@
     align-items: center;
     gap: 10px;
     padding: 8px 14px;
-    background: rgba(16, 28, 22, 0.9);
+    background: rgba(15, 25, 38, 0.9);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     border-radius: 12px;
     backdrop-filter: blur(12px);
@@ -534,7 +535,7 @@
 }
 
 .draftCard {
-    background: rgba(14, 26, 20, 0.85);
+    background: rgba(15, 25, 38, 0.85);
     border: 1px solid rgba(var(--palette-white-rgb), 0.05);
     border-radius: 12px;
     padding: 14px;
@@ -560,7 +561,7 @@
     color: var(--brand-primary);
 
     [data-theme='light'] & {
-        color: #15803D;
+        color: var(--palette-emerald-700);
     }
 }
 
@@ -571,7 +572,7 @@
 }
 
 .draftBadge {
-    background: rgba(20, 36, 28, 0.9);
+    background: rgba(15, 25, 38, 0.9);
     border: none;
     padding: 4px 10px;
     border-radius: 6px;
@@ -685,7 +686,7 @@
         color: var(--palette-emerald-600);
 
         &:hover:not(:disabled) {
-            background: #DCFCE7;
+            background: var(--palette-emerald-100);
             border-color: var(--palette-emerald-600);
             color: var(--palette-emerald-700);
             box-shadow: 0 4px 12px rgba(var(--palette-emerald-600-rgb), 0.15);
