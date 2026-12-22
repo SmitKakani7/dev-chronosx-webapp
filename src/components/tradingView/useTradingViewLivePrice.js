@@ -6,6 +6,8 @@ import { toTradingViewSymbol } from './tradingViewSymbols';
 const TV_WS_PATH = '/api/tradingview/ws';
 const RECONNECT_BASE_MS = 1000;
 const RECONNECT_MAX_MS = 15000;
+const FALLBACK_POLL_MS = 1500;
+const MAX_WS_HANDSHAKE_FAILURES = 2;
 
 /**
  * Normalizes symbols for quote lookup.
@@ -38,10 +40,20 @@ function resolveQuote(quotes, symbol) {
 }
 
 /**
- * Builds the WebSocket URL for the current origin (ws:// on http, wss:// on https).
+ * Builds the WebSocket URL:
+ * 1. Uses NEXT_PUBLIC_TRADINGVIEW_WS_URL if configured (external Node/backend WS server).
+ * 2. Returns null on Vercel serverless when no external WS URL is set (Vercel does not run custom server.js).
+ * 3. Otherwise connects to same-origin /api/tradingview/ws.
  */
 function getTradingViewWsUrl() {
+    const customUrl = process.env.NEXT_PUBLIC_TRADINGVIEW_WS_URL;
+    if (customUrl && customUrl.trim()) {
+        return customUrl.trim();
+    }
     if (typeof window === 'undefined') return '';
+    if (window.location.hostname.endsWith('.vercel.app')) {
+        return '';
+    }
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     return `${protocol}//${window.location.host}${TV_WS_PATH}`;
 }
@@ -83,7 +95,10 @@ let isEngineRunning = false;
 let wsInstance = null;
 let reconnectTimer = null;
 let reconnectAttempt = 0;
+let handshakeFailures = 0;
 let fallbackInFlight = false;
+let fallbackPollTimer = null;
+let usingHttpFallback = false;
 
 function notifyListeners() {
     const snapshot = { ...sharedQuotes };
@@ -140,6 +155,25 @@ async function fetchHttpFallback() {
     }
 }
 
+function startHttpFallbackPolling() {
+    if (fallbackPollTimer || typeof window === 'undefined' || !isEngineRunning) return;
+    usingHttpFallback = true;
+    fetchHttpFallback();
+    fallbackPollTimer = setInterval(() => {
+        if (!document.hidden && isEngineRunning) {
+            fetchHttpFallback();
+        }
+    }, FALLBACK_POLL_MS);
+}
+
+function stopHttpFallbackPolling() {
+    if (fallbackPollTimer) {
+        clearInterval(fallbackPollTimer);
+        fallbackPollTimer = null;
+    }
+    usingHttpFallback = false;
+}
+
 function clearReconnectTimer() {
     if (reconnectTimer) {
         clearTimeout(reconnectTimer);
@@ -148,7 +182,7 @@ function clearReconnectTimer() {
 }
 
 function scheduleReconnect() {
-    if (!isEngineRunning || reconnectTimer || typeof window === 'undefined') return;
+    if (!isEngineRunning || reconnectTimer || usingHttpFallback || typeof window === 'undefined') return;
     const delay = Math.min(RECONNECT_BASE_MS * Math.pow(2, reconnectAttempt), RECONNECT_MAX_MS);
     reconnectAttempt += 1;
     reconnectTimer = setTimeout(() => {
@@ -166,7 +200,12 @@ function connectWebSocket() {
     }
 
     const wsUrl = getTradingViewWsUrl();
-    if (!wsUrl) return;
+    if (!wsUrl) {
+        startHttpFallbackPolling();
+        return;
+    }
+
+    let didOpen = false;
 
     try {
         const ws = new WebSocket(wsUrl);
@@ -174,8 +213,11 @@ function connectWebSocket() {
 
         ws.onopen = () => {
             if (wsInstance !== ws) return;
+            didOpen = true;
+            handshakeFailures = 0;
             reconnectAttempt = 0;
             clearReconnectTimer();
+            stopHttpFallbackPolling();
         };
 
         ws.onmessage = (event) => {
@@ -214,22 +256,31 @@ function connectWebSocket() {
         ws.onclose = () => {
             if (wsInstance !== ws) return;
             wsInstance = null;
-            if (isEngineRunning) {
-                scheduleReconnect();
+            if (!isEngineRunning) return;
+
+            if (!didOpen) {
+                handshakeFailures += 1;
+                if (handshakeFailures >= MAX_WS_HANDSHAKE_FAILURES) {
+                    // Server does not support WS upgrade (e.g. serverless/proxy 404) — switch cleanly to HTTP fallback
+                    startHttpFallbackPolling();
+                    return;
+                }
             }
+            scheduleReconnect();
         };
     } catch (_) {
         wsInstance = null;
-        if (Object.keys(sharedQuotes).length === 0) {
-            fetchHttpFallback();
-        }
-        scheduleReconnect();
+        startHttpFallbackPolling();
     }
 }
 
 function handleVisibilityChange() {
     if (typeof document === 'undefined' || !isEngineRunning) return;
     if (!document.hidden) {
+        if (usingHttpFallback) {
+            fetchHttpFallback();
+            return;
+        }
         if (!wsInstance || wsInstance.readyState !== WebSocket.OPEN) {
             clearReconnectTimer();
             reconnectAttempt = 0;
@@ -254,7 +305,9 @@ function stopEngine() {
     if (!isEngineRunning) return;
     isEngineRunning = false;
     clearReconnectTimer();
+    stopHttpFallbackPolling();
     reconnectAttempt = 0;
+    handshakeFailures = 0;
 
     if (typeof document !== 'undefined') {
         document.removeEventListener('visibilitychange', handleVisibilityChange);
