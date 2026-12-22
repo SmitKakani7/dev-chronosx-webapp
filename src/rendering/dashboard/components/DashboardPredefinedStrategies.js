@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import PredefinedStrategyCard from '@/components/strategyCard';
+import { strategiesApi } from '@/lib/api';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from '../dashboard.module.scss';
 
@@ -26,12 +27,12 @@ export default function DashboardPredefinedStrategies() {
         let isMounted = true;
         async function fetchStrategies() {
             try {
-                const res = await fetch('/api/v1/strategies/predefined');
-                if (res.ok) {
-                    const json = await res.json();
-                    if (isMounted && Array.isArray(json?.strategies)) {
-                        setStrategies(json.strategies);
-                    }
+                const data = await strategiesApi.getPredefined();
+                const list = Array.isArray(data)
+                    ? data
+                    : (Array.isArray(data?.strategies) ? data.strategies : []);
+                if (isMounted) {
+                    setStrategies(list);
                 }
             } catch (err) {
                 console.warn('Failed to load predefined strategies:', err);

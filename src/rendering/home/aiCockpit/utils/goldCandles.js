@@ -1,4 +1,4 @@
-﻿import { parseCandleTimestamp } from '@/lib/chartStore';
+import { parseCandleTimestamp } from '@/lib/chartStore';
 
 /**
  * Authentic Gold (XAUUSD) Candlestick generator & fetcher.
@@ -51,28 +51,9 @@ export function generateFallbackGoldCandles(count = 60, basePrice = 4308.18) {
 }
 
 /**
- * Fetch real historical candles from Next.js internal API or backend, with graceful realistic fallback.
+ * Fetch real historical candles from backend API (with DB fallback on BE), with graceful realistic fallback.
  */
 export async function fetchGoldCandles(count = 60, fallbackBase = 4308.18) {
-  // 1. Try internal Next.js API route first (Supabase backed)
-  try {
-    const internalRes = await fetch(`/api/v1/chart/candles?symbol=XAUUSD&timeframe=1h`, {
-      headers: { 'accept': 'application/json' },
-      cache: 'no-store'
-    });
-    if (internalRes.ok) {
-      const json = await internalRes.json();
-      const rawList = Array.isArray(json) ? json : (json.candles || json.data || []);
-      if (Array.isArray(rawList) && rawList.length >= 10) {
-        console.info(`[GoldCandles] Loaded ${rawList.length} candles from Internal API (/api/v1/chart/candles)`);
-        return normalizeCandleList(rawList.slice(-count), count);
-      }
-    }
-  } catch (err) {
-    console.warn('[GoldCandles] Internal API fetch error:', err.message);
-  }
-
-  // 2. Try external backend URL from ENV
   const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '');
   if (backendUrl) {
     try {
@@ -80,19 +61,20 @@ export async function fetchGoldCandles(count = 60, fallbackBase = 4308.18) {
         headers: {
           'accept': 'application/json',
           'ngrok-skip-browser-warning': 'true'
-        }
+        },
+        cache: 'no-store'
       });
 
       if (res.ok) {
         const json = await res.json();
         const rawList = Array.isArray(json) ? json : (json.candles || json.data || []);
         if (Array.isArray(rawList) && rawList.length >= 10) {
-          console.info(`[GoldCandles] Loaded ${rawList.length} candles from External Backend (${backendUrl})`);
+          console.info(`[GoldCandles] Loaded ${rawList.length} candles from Backend (${backendUrl})`);
           return normalizeCandleList(rawList.slice(-count), count);
         }
       }
     } catch (err) {
-      console.warn('[GoldCandles] External backend fetch error:', err.message);
+      console.warn('[GoldCandles] Backend fetch error:', err.message);
     }
   }
 

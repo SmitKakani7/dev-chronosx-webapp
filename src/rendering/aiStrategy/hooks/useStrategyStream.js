@@ -347,11 +347,19 @@ export function useStrategyStream() {
 
         async function fetchAllPairSetups() {
             try {
+                const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '');
+                if (!backendUrl) return;
+
                 const results = await Promise.all(
                     STRATEGY_PAIRS.map(async (pair) => {
                         const cleanSym = pair.replace(/[^A-Z0-9]/gi, '');
                         try {
-                            const res = await fetch(`/api/v1/chart/candles?symbol=${cleanSym}&timeframe=1h&limit=30`);
+                            const res = await fetch(`${backendUrl}/api/v1/chart/candles?symbol=${cleanSym}&timeframe=1h&limit=30`, {
+                                headers: {
+                                    accept: 'application/json',
+                                    'ngrok-skip-browser-warning': 'true',
+                                },
+                            });
                             if (res.ok) {
                                 const data = await res.json();
                                 return createSetupFromRealCandles(pair, data);
