@@ -151,10 +151,31 @@
         transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
 
+    /* Staggered soft wave delay across the 3 ecosystem cards */
+    &:nth-child(2) .hubEdgeBeam::after {
+        animation-delay: 1.8s;
+    }
+
+    &:nth-child(3) .hubEdgeBeam::after {
+        animation-delay: 3.6s;
+    }
+
     /* Harmonious Sapphire-Cobalt accent (same Lunar Wolf palette as CTA gradient) */
     &.hubVariantEducation {
         &::before {
             background: linear-gradient(90deg, transparent 0%, #355eb1 35%, #60a5fa 50%, #38bdf8 65%, transparent 100%);
+        }
+
+        .hubEdgeBeam::after {
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(59, 130, 246, 0.28) 25%,
+                #dbeafe 52%,
+                #60a5fa 72%,
+                transparent 100%
+            );
+            box-shadow: 0 0 10px rgba(96, 165, 250, 0.72);
         }
 
         .bannerIconBadge {
@@ -179,6 +200,18 @@
     &.hubVariantCommunity {
         &::before {
             background: linear-gradient(90deg, transparent 0%, #0ea5e9 35%, #2dd4bf 50%, #34d399 65%, transparent 100%);
+        }
+
+        .hubEdgeBeam::after {
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(20, 184, 166, 0.28) 25%,
+                #ccfbf1 52%,
+                #2dd4bf 72%,
+                transparent 100%
+            );
+            box-shadow: 0 0 10px rgba(45, 212, 191, 0.72);
         }
 
         .bannerIconBadge {
@@ -219,10 +252,6 @@
 
         .bannerIconBadge {
             transform: translateY(-1px) scale(1.06);
-        }
-
-        .hubOrbitalDecor {
-            opacity: 0.78;
         }
 
         .bannerCtaText {
