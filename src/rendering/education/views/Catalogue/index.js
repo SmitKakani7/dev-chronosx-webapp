@@ -16,10 +16,11 @@ import { CATEGORIES } from '../../data/categories';
 import { useMyCourses } from '../../hooks/useMyCourses';
 import { findCategory, toCategories } from '../../utils/subjects';
 import LevelSelect from './LevelSelect';
+import ChipScroller from './ChipScroller';
 import ui from '../../styles/ui.module.scss';
 import styles from './catalogue.module.scss';
 
-const FILTERS = ['search', 'level'];
+const FILTERS = ['search', 'level', 'category'];
 
 function SearchBox({ value, onChange }) {
   const [text, setText] = useState(value);
@@ -85,8 +86,19 @@ export default function Catalogue({ categorySlug = null }) {
   const category = categorySlug ? findCategory(categories, categorySlug) : null;
   const isMissing = Boolean(categorySlug && categoryData.data && !category);
 
-  const params = { ...filters, category_id: category?.id, limit: COURSES_PER_PAGE };
-  const canLoad = !categorySlug || Boolean(category);
+  // On "All courses" a chip filters the list in place; on a subject page the subject is fixed.
+  const picked = !categorySlug && filters.category ? findCategory(categories, filters.category) : null;
+  const activeId = category?.id ?? picked?.id ?? null;
+  const isPickPending = Boolean(!categorySlug && filters.category && categoryData.loading);
+
+  const params = {
+    search: filters.search,
+    level: filters.level,
+    page: filters.page,
+    category_id: activeId || undefined,
+    limit: COURSES_PER_PAGE,
+  };
+  const canLoad = categorySlug ? Boolean(category) : !isPickPending;
   const { data: courses, meta, error, reload } = useApiData(
     canLoad ? JSON.stringify(params) : null,
     () => studentClassesApi.list(params),
@@ -134,29 +146,49 @@ export default function Catalogue({ categorySlug = null }) {
       </div>
 
       <div className={styles.toolbar}>
-        <nav className={styles.chips} aria-label="Course categories" aria-busy={categoryData.loading}>
-          <Link
-            href="/education/courses"
-            className={classNames(styles.chip, !categorySlug && styles.chipActive)}
-            aria-current={!categorySlug ? 'page' : undefined}
-          >
-            All
-          </Link>
+        <ChipScroller label="Course categories" busy={categoryData.loading}>
+          {categorySlug ? (
+            <Link href="/education/courses" className={styles.chip}>All</Link>
+          ) : (
+            <button
+              type="button"
+              className={classNames(styles.chip, !activeId && styles.chipActive)}
+              aria-pressed={!activeId}
+              onClick={() => setFilters({ category: '' })}
+            >
+              All
+            </button>
+          )}
           {categories.map((item) => {
-            const isActive = item.id === category?.id;
-            return (
+            const isActive = item.id === activeId;
+            const content = (
+              <>
+                <EduIcon name={item.icon} size={17} />
+                {item.name}
+              </>
+            );
+            return categorySlug ? (
               <Link
                 key={item.id}
                 href={`/education/categories/${encodeURIComponent(item.slug)}`}
                 className={classNames(styles.chip, isActive && styles.chipActive)}
                 aria-current={isActive ? 'page' : undefined}
               >
-                <EduIcon name={item.icon} size={17} />
-                {item.name}
+                {content}
               </Link>
+            ) : (
+              <button
+                key={item.id}
+                type="button"
+                className={classNames(styles.chip, isActive && styles.chipActive)}
+                aria-pressed={isActive}
+                onClick={() => setFilters({ category: item.slug })}
+              >
+                {content}
+              </button>
             );
           })}
-        </nav>
+        </ChipScroller>
 
         <div className={styles.filters}>
           <SearchBox value={filters.search} onChange={(search) => setFilters({ search })} />

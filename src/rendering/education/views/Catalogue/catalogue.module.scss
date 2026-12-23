@@ -1,39 +1,129 @@
-@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+﻿@use '../../../../scss/breakpoints/breakpoints.scss' as *;
 @use '../../styles/glass' as *;
 
 .toolbar {
-  @include glass(24px);
   // Keeps the open level list above the course cards.
   position: relative;
   z-index: 2;
-  padding: 12px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
+  gap: 16px;
   margin-top: 36px;
+
+  // Small screens: chips on one swipeable row, search and level below.
+  @include respond-to("tab") {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 24px;
+  }
 }
 
+// Fog: the chips fade out under an arrow, whatever the page behind them.
+$fog: 72px;
+
+.fadeStart {
+  mask-image: linear-gradient(to right, transparent, #000 $fog);
+}
+
+.fadeEnd {
+  mask-image: linear-gradient(to left, transparent, #000 $fog);
+}
+
+.fadeStart.fadeEnd {
+  mask-image: linear-gradient(to right, transparent, #000 $fog, #000 calc(100% - #{$fog}), transparent);
+}
+
+.chipScroller {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.scrollArrow {
+  @include focus-ring;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 64px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+}
+
+.scrollPrev {
+  left: 0;
+  justify-content: flex-start;
+
+  // The chevron points down, so it is turned to point left or right.
+  svg {
+    transform: rotate(90deg);
+  }
+}
+
+.scrollNext {
+  right: 0;
+  justify-content: flex-end;
+
+  svg {
+    transform: rotate(-90deg);
+  }
+}
+
+// One row that scrolls sideways when the subjects do not fit.
 .chips {
   display: flex;
-  flex-wrap: wrap;
+  flex: 1;
+  flex-wrap: nowrap;
   gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  // Room for the focus ring, which overflow would otherwise clip.
+  margin: -3px;
+  padding: 3px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .chip {
   @include glass-inset(999px);
   @include focus-ring;
+  appearance: none;
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 8px;
   min-height: 44px;
   padding: 0 17px;
+  font-family: inherit;
   font-size: 14.5px;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--text-secondary);
   text-decoration: none;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+
+  @include respond-to("sm") {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
 
   &:hover {
     color: var(--text-primary);
@@ -52,7 +142,7 @@
   display: flex;
   gap: 10px;
 
-  @include respond-to("sm") {
+  @include respond-to("tab") {
     width: 100%;
   }
 }
@@ -75,7 +165,7 @@
     border-color: var(--brand-primary);
   }
 
-  @include respond-to("sm") {
+  @include respond-to("tab") {
     flex: 1;
   }
 
@@ -95,8 +185,11 @@
       opacity: 1;
     }
 
-    @include respond-to("sm") {
+    @include respond-to("tab") {
       width: 100%;
+    }
+
+    @include respond-to("sm") {
       // 16px stops iOS from zooming the page on focus.
       font-size: 16px;
     }

@@ -10,12 +10,10 @@ import { SHOWCASE_COURSES, getShowcaseImage, getSubjectHref } from '../../data/s
 import ui from '../../styles/ui.module.scss';
 import styles from './subjectShowcase.module.scss';
 
-const pluralise = (total, noun) => `${total} ${noun}${total === 1 ? '' : 's'}`;
-
-const SUBJECTS = CATEGORIES.map((category) => {
-  const courses = SHOWCASE_COURSES.filter((course) => course.category === category.slug);
-  return { ...category, courses, lessonCount: courses.reduce((total, course) => total + course.lessons, 0) };
-});
+const SUBJECTS = CATEGORIES.map((category) => ({
+  ...category,
+  courses: SHOWCASE_COURSES.filter((course) => course.category === category.slug),
+}));
 
 /**
  * The four subjects, from fixed content.
@@ -68,10 +66,9 @@ export default function SubjectShowcase() {
         </div>
 
         <div className={styles.panels}>
-          {SUBJECTS.map(({ slug, name, intro, courses, lessonCount }, i) => (
+          {SUBJECTS.map(({ slug, name, intro, courses }, i) => (
             <div key={slug} className={styles.panel} data-on={i === index || undefined} inert={isPinned && i !== index}>
               <img className={styles.still} src={getSubjectPoster(slug)} alt="" loading="lazy" decoding="async" />
-              <small>{pluralise(courses.length, 'course')}, {pluralise(lessonCount, 'lesson')}</small>
               <h3>{name}</h3>
               <p>{intro}</p>
               <ul>
@@ -81,7 +78,7 @@ export default function SubjectShowcase() {
                       <img src={getShowcaseImage(course)} alt="" width={84} height={60} loading="lazy" decoding="async" />
                       <span>
                         {course.title}
-                        <small>{LEVEL_LABELS[course.level]}, {pluralise(course.lessons, 'lesson')}</small>
+                        <small>{LEVEL_LABELS[course.level]}</small>
                         <em>{course.description}</em>
                       </span>
                       <EduIcon name="arrow" size={18} className={ui.arrow} />
@@ -89,10 +86,6 @@ export default function SubjectShowcase() {
                   </li>
                 ))}
               </ul>
-              <Link href={getSubjectHref(slug)} className={ui.btnPrimary}>
-                Open {name}
-                <EduIcon name="arrow" size={18} className={ui.arrow} />
-              </Link>
             </div>
           ))}
         </div>
