@@ -42,6 +42,7 @@ export default function DashboardHubCard({
     broker = null,
     externalUrl = '',
     externalLabel = '',
+    variantClass = '',
 }) {
     const router = useRouter();
     const [failedLogo, setFailedLogo] = useState(null);
@@ -52,6 +53,21 @@ export default function DashboardHubCard({
 
     const cardContent = (
         <>
+            {!isBrokerCard && (
+                <svg
+                    className={styles.hubOrbitalDecor}
+                    data-decor="true"
+                    viewBox="0 0 120 120"
+                    fill="none"
+                    aria-hidden="true"
+                >
+                    <circle cx="72" cy="48" r="34" stroke="rgba(129, 217, 255, 0.22)" strokeWidth="1" strokeDasharray="4 6" />
+                    <circle cx="72" cy="48" r="50" stroke="rgba(53, 94, 177, 0.22)" strokeWidth="0.9" />
+                    <circle className={styles.orbitDotA} cx="42" cy="34" r="2" fill="#81d9ff" />
+                    <circle className={styles.orbitDotB} cx="96" cy="24" r="1.6" fill="#5eead4" />
+                    <circle className={styles.orbitDotC} cx="88" cy="78" r="1.8" fill="#60a5fa" />
+                </svg>
+            )}
             <div className={styles.bannerTopRow}>
                 <div className={styles.bannerIdentity}>
                     {isBrokerCard ? (
@@ -130,7 +146,7 @@ export default function DashboardHubCard({
             <div
                 role="link"
                 tabIndex={0}
-                className={styles.hubCard}
+                className={`${styles.hubCard} ${variantClass}`}
                 data-component="dashboard-banner-card"
                 onClick={() => router.push(href)}
                 onKeyDown={(e) => {
@@ -146,7 +162,7 @@ export default function DashboardHubCard({
     }
 
     return (
-        <Link href={href} className={styles.hubCard} data-component="dashboard-banner-card">
+        <Link href={href} className={`${styles.hubCard} ${variantClass}`} data-component="dashboard-banner-card">
             {cardContent}
         </Link>
     );

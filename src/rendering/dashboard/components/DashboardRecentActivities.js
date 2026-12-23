@@ -19,10 +19,12 @@ export default function DashboardRecentActivities({
         <div className={styles.feedColumn}>
             <div className={styles.feedHeader}>
                 <div className={styles.feedTitleWrap}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.2">
-                        <circle cx="12" cy="12" r="10" />
-                        <polyline points="12 6 12 12 16 14" />
-                    </svg>
+                    <div className={styles.feedHeaderIcon}>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                    </div>
                     <h3>{t('dashboard.recentActivityTitle', 'Recent Activity Feed')}</h3>
                 </div>
 
@@ -51,7 +53,7 @@ export default function DashboardRecentActivities({
                 </div>
             </div>
 
-            <div className={styles.feedCardContainer}>
+            <div className={`${styles.feedCardContainer} ${styles.lunarEdgeAccent}`}>
                 {loading ? (
                     <div className={styles.activityItemsList}>
                         {[1, 2, 3, 4, 5].map((idx) => (
@@ -77,7 +79,7 @@ export default function DashboardRecentActivities({
                 ) : recents.length === 0 ? (
                     <div className={styles.emptyFeed}>
                         <div className={styles.emptyIconCircle}>
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <circle cx="12" cy="12" r="10" />
                                 <polyline points="12 6 12 12 16 14" />
                             </svg>
@@ -95,7 +97,7 @@ export default function DashboardRecentActivities({
                             return (
                                 <div
                                     key={`${item.type}-${item.id}-${index}`}
-                                    className={styles.activityRowItem}
+                                    className={`${styles.activityRowItem} ${isScanner ? styles.rowScanner : styles.rowAssistant}`}
                                     onClick={() => openRecent(item)}
                                 >
                                     <div className={styles.actIndexBadge}>
@@ -105,7 +107,7 @@ export default function DashboardRecentActivities({
                                     <div className={styles.actContent}>
                                         <div className={styles.actHeaderRow}>
                                             <strong className={styles.actMainTitle}>{title}</strong>
-                                            <span className={styles.actTypeTag}>
+                                            <span className={`${styles.actTypeTag} ${!isScanner ? styles.tagAssistant : ''}`}>
                                                 {isScanner ? t('dashboard.tabScanner', 'AI Chart Scanner') : t('dashboard.tabAssistant', 'AI Market Assistant')}
                                             </span>
                                             {signal && (
