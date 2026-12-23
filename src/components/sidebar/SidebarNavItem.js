@@ -17,7 +17,8 @@ export default function SidebarNavItem({ item, pathname, onNavigate, isCollapsed
   }, [pathname]);
 
   const isParentActive = isNavItemActive(pathname, item.href, currentSearch);
-  const isAnySubActive = item.subItems?.some(sub => isNavItemActive(pathname, sub.href, currentSearch));
+  const isSubItemActive = (sub) => isNavItemActive(pathname, sub.href, currentSearch, sub.exactMatch);
+  const isAnySubActive = item.subItems?.some(isSubItemActive);
   const isActive = isParentActive || isAnySubActive;
 
   const [isOpen, setIsOpen] = useState(isActive);
@@ -52,7 +53,7 @@ export default function SidebarNavItem({ item, pathname, onNavigate, isCollapsed
               <div className={styles.flyoutHeader}>{item.label}</div>
               <div className={styles.flyoutList}>
                 {item.subItems.map(sub => {
-                  const isSubActive = isNavItemActive(pathname, sub.href, currentSearch);
+                  const isSubActive = isSubItemActive(sub);
                   const SubIcon = sub.icon;
                   if (sub.isExternal) {
                     return (
@@ -80,6 +81,7 @@ export default function SidebarNavItem({ item, pathname, onNavigate, isCollapsed
                       href={getLocalizedHref(sub.href, language)}
                       className={styles.flyoutLink}
                       data-active={isSubActive ? 'true' : undefined}
+                      aria-current={isSubActive ? 'page' : undefined}
                       onClick={(e) => {
                         e.stopPropagation();
                         onNavigate?.();
@@ -127,7 +129,10 @@ export default function SidebarNavItem({ item, pathname, onNavigate, isCollapsed
             <Icon />
           </div>
           <span>{item.label}</span>
-          <div
+          <button
+            type="button"
+            aria-label={item.label}
+            aria-expanded={isOpen}
             className={`${styles.chevron} ${isOpen ? styles.rotated : ''}`}
             onClick={(e) => {
               e.stopPropagation();
@@ -137,12 +142,12 @@ export default function SidebarNavItem({ item, pathname, onNavigate, isCollapsed
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="6 9 12 15 18 9" />
             </svg>
-          </div>
+          </button>
         </div>
         {isOpen && (
           <div className={styles.subItemsList}>
             {item.subItems.map(sub => {
-              const isSubActive = isNavItemActive(pathname, sub.href, currentSearch);
+              const isSubActive = isSubItemActive(sub);
               const SubIcon = sub.icon;
               if (sub.isExternal) {
                 return (
@@ -167,6 +172,7 @@ export default function SidebarNavItem({ item, pathname, onNavigate, isCollapsed
                   href={getLocalizedHref(sub.href, language)}
                   className={styles.subMenuLink}
                   data-active={isSubActive ? 'true' : undefined}
+                  aria-current={isSubActive ? 'page' : undefined}
                   onClick={onNavigate}
                 >
                   <div className={styles.subMenuIcon}>

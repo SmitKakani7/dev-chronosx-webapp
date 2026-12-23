@@ -4,6 +4,7 @@ import { getMaintenanceStatus } from "@/lib/maintenanceService";
 // Routes that require a logged-in user
 const PROTECTED_PREFIXES = [
   "/dashboard",
+  "/lunar-arena",
   "/risk-management",
   "/chart-scanner",
   "/trade-advisor",
@@ -283,7 +284,8 @@ export async function proxy(request) {
   }
 
   // --- 4. Protected Route & Auth Redirections ---
-  const isProtected = PROTECTED_PREFIXES.some((p) => normalizedPathname === p || normalizedPathname.startsWith(`${p}/`));
+  const showArenaOverview = !isLoggedIn && normalizedPathname === "/lunar-arena";
+  const isProtected = !showArenaOverview && PROTECTED_PREFIXES.some((p) => normalizedPathname === p || normalizedPathname.startsWith(`${p}/`));
   const isAuthRoute = AUTH_ROUTES.some((p) => normalizedPathname === p || normalizedPathname.startsWith(`${p}/`));
 
   if (isProtected && !isLoggedIn) {
@@ -307,7 +309,7 @@ export async function proxy(request) {
 
   // --- 5. Rewrite Localized Path to Canonical Next.js Page ---
   if (matchedLocale && !pathname.startsWith("/api/")) {
-    const targetUrl = new URL(normalizedPathname, request.url);
+    const targetUrl = new URL(showArenaOverview ? "/lunar-arena-overview" : normalizedPathname, request.url);
     targetUrl.search = request.nextUrl.search;
 
     const requestHeaders = new Headers(request.headers);

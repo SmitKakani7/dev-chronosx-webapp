@@ -175,6 +175,10 @@ export function checkPermissionInSet(set, tabName) {
     );
   }
 
+  if (target === 'lunar arena' || target === 'lunar_arena') {
+    return set.has('lunar arena') || set.has('lunar_arena');
+  }
+
   return set.has(target);
 }
 
