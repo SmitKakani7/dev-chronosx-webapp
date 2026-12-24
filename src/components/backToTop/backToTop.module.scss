@@ -1,0 +1,221 @@
+.backToTopWrapper {
+    position: fixed;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1), right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.aboveNotifAndWhatsapp {
+        /* Stacked cleanly directly above Notification Popup (bottom: 96px) + WhatsApp (bottom: 24px) */
+        bottom: 265px;
+        right: 29px;
+    }
+
+    &.aboveNotification {
+        /* Stacked cleanly directly above Notification Popup (bottom: 24px) */
+        bottom: 195px;
+        right: 29px;
+    }
+
+    &.aboveWhatsapp {
+        /* Stacked directly above the WhatsApp button */
+        bottom: 96px;
+        right: 29px;
+    }
+
+    &.standalone {
+        bottom: 24px;
+        right: 24px;
+    }
+}
+
+.backToTopBtn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    padding: 0;
+    margin: 0;
+    outline: none;
+    cursor: pointer;
+    background: rgba(18, 22, 26, 0.94);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1.5px solid rgba(var(--palette-white-rgb), 0.18);
+    box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.6), 0 0 16px rgba(var(--palette-white-rgb), 0.08);
+    color: var(--text-on-dark);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                box-shadow 0.3s ease,
+                background 0.3s ease,
+                border-color 0.3s ease,
+                color 0.2s ease;
+
+    &:hover {
+        transform: translateY(-3px) scale(1.05);
+        background: rgba(26, 32, 38, 0.98);
+        border-color: rgba(var(--palette-white-rgb), 0.5);
+        box-shadow: 0 8px 26px rgba(var(--palette-black-rgb), 0.7), 0 0 20px rgba(var(--palette-white-rgb), 0.2);
+        color: var(--text-on-dark);
+
+        .arrowIcon {
+            transform: translateY(-2px);
+            color: var(--text-on-dark);
+        }
+
+        .tooltip {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-10px);
+        }
+    }
+
+    &:active {
+        transform: scale(0.94);
+        box-shadow: 0 2px 10px rgba(var(--palette-black-rgb), 0.4);
+    }
+}
+
+.progressRing {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    pointer-events: none;
+}
+
+.progressRingTrack {
+    stroke: rgba(var(--palette-white-rgb), 0.12);
+}
+
+.progressRingIndicator {
+    stroke: var(--text-on-dark);
+    transition: stroke-dashoffset 0.15s ease-out;
+}
+
+.arrowIconWrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.arrowIcon {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+}
+
+/* Tooltip Styling */
+.tooltip {
+    position: absolute;
+    right: 100%;
+    white-space: nowrap;
+    background: rgba(var(--palette-slate-900-rgb), 0.95);
+    color: var(--text-on-dark);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(var(--palette-black-rgb), 0.25);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(0);
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    z-index: 10;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+    font-family:var(--font-roboto-sans);
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        margin-top: -5px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: transparent transparent transparent rgba(var(--palette-slate-900-rgb), 0.95);
+    }
+}
+
+/* Light Theme Styling — Theme Green Accent */
+:global(html.light) .backToTopBtn,
+:global([data-theme="light"]) .backToTopBtn,
+:global(html[data-theme="light"]) .backToTopBtn {
+    background: var(--bg-surface-light);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(var(--palette-emerald-rgb), 0.45);
+    box-shadow: 0 4px 18px rgba(var(--palette-slate-900-rgb), 0.08), 0 0 14px rgba(var(--palette-emerald-rgb), 0.15);
+    color: var(--brand-primary);
+
+    &:hover {
+        background: var(--palette-emerald-100);
+        border-color: var(--brand-primary);
+        box-shadow: 0 6px 24px rgba(var(--palette-emerald-rgb), 0.35);
+        color: var(--palette-emerald-700);
+
+        .arrowIcon {
+            color: var(--palette-emerald-700);
+        }
+    }
+
+    .progressRingTrack {
+        stroke: rgba(var(--palette-emerald-rgb), 0.16);
+    }
+
+    .progressRingIndicator {
+        stroke: var(--brand-primary);
+    }
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 480px) {
+    .backToTopWrapper {
+        &.aboveNotifAndWhatsapp {
+            bottom: 245px;
+            right: 20px;
+        }
+
+        &.aboveNotification {
+            bottom: 185px;
+            right: 20px;
+        }
+
+        &.aboveWhatsapp {
+            bottom: 84px;
+            right: 27px;
+        }
+
+        &.standalone {
+            bottom: 20px;
+            right: 20px;
+        }
+    }
+
+    .backToTopBtn {
+        width: 44px;
+        height: 44px;
+
+        .progressRing {
+            width: 44px;
+            height: 44px;
+        }
+    }
+
+    .arrowIcon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .tooltip {
+        display: none;
+    }
+}

@@ -1,0 +1,386 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+// Table Styles for Fibonacci & Pivot Points
+.levelsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+
+    @include respond-to('sm') {
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    th {
+        text-align: left;
+        padding: 8px 12px;
+        color: rgba(var(--palette-white-rgb), 0.5);
+        font-weight: 600;
+        border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.1);
+        font-size: 11px;
+        text-transform: uppercase;
+
+        @include respond-to('sm') {
+            padding: 6px 8px;
+            font-size: 10px;
+        }
+    }
+
+    td {
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.04);
+        color: var(--text-on-dark);
+        font-family: var(--font-roboto-sans);
+
+        @include respond-to('sm') {
+            padding: 7px 8px;
+        }
+
+        &:first-child {
+            font-family:var(--font-roboto-sans);
+            font-weight: 600;
+            color: rgba(var(--palette-white-rgb), 0.85);
+        }
+    }
+
+    .resistanceRow td {
+        color: #FF7070;
+    }
+
+    .pivotRow td {
+        color: var(--brand-primary);
+        font-weight: 700;
+        background: rgba(var(--palette-emerald-rgb), 0.05);
+    }
+
+    .supportRow td {
+        color: var(--palette-emerald-300);
+    }
+
+    .goldenRatio td {
+        color: var(--brand-primary);
+        font-weight: 700;
+        background: rgba(var(--palette-emerald-rgb), 0.08);
+    }
+}
+
+:global(html.light) .calculatorContainer,
+:global([data-theme='light']) .calculatorContainer {
+    color: var(--text-on-light);
+
+    .heroHeader {
+        border-bottom-color: rgba(var(--palette-emerald-rgb), 0.2);
+
+        .titleWrap {
+            .calcIconBadge {
+                background: var(--bg-surface-light);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                box-shadow: 0 4px 14px rgba(var(--palette-slate-900-rgb), 0.06);
+            }
+
+            h1 {
+                color: var(--text-on-light);
+            }
+
+            p {
+                color: var(--palette-slate-600);
+            }
+        }
+    }
+
+    .tabBarWrapper {
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.1);
+        box-shadow: 0 2px 10px rgba(var(--palette-black-rgb), 0.03);
+
+        @include respond-to('tab') {
+            background: var(--palette-slate-100);
+            border-color: rgba(var(--palette-slate-900-rgb), 0.1);
+            border-radius: 14px;
+        }
+
+        @include respond-to('sm') {
+            border-radius: 12px;
+        }
+
+        .tabBtn {
+            color: var(--palette-slate-500);
+
+            @include respond-to('tab') {
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+                color: var(--palette-slate-700);
+            }
+
+            &:hover {
+                color: var(--text-on-light);
+                background: var(--palette-slate-100);
+            }
+
+            &.activeTab {
+                background: var(--brand-primary);
+                border-color: var(--brand-primary);
+                color: var(--button-primary-text);
+                box-shadow: 0 4px 12px rgba(var(--palette-emerald-rgb), 0.25);
+            }
+        }
+    }
+
+    .formCard,
+    .resultsCard {
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.09);
+        box-shadow: 0 8px 30px rgba(var(--palette-slate-900-rgb), 0.05);
+
+        .cardHeader h2,
+        .resultHeader h3 {
+            color: var(--text-on-light);
+        }
+
+        .cardHeader span {
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border-color: rgba(var(--palette-emerald-rgb), 0.3);
+            color: var(--palette-emerald-600);
+        }
+
+        .inputGroup label {
+            color: var(--palette-slate-800);
+
+            .hint {
+                color: var(--palette-slate-500);
+            }
+        }
+
+        .inputGroup input,
+        .inputGroup select {
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-300);
+            color: var(--text-on-light);
+
+            &::placeholder {
+                color: var(--palette-slate-400);
+            }
+
+            &:focus {
+                border-color: var(--brand-primary);
+                background: var(--bg-surface-light);
+                box-shadow: 0 0 0 3px rgba(var(--palette-emerald-rgb), 0.15);
+            }
+        }
+
+        .customDropdown {
+            .dropdownTrigger {
+                background: var(--palette-slate-50);
+                border-color: var(--palette-slate-300);
+                color: var(--text-on-light);
+
+                .selectedLabel {
+                    color: var(--text-on-light);
+                }
+
+                .chevronIcon {
+                    color: var(--palette-emerald-600);
+                }
+
+                &:hover {
+                    border-color: var(--brand-primary);
+                    background: var(--bg-surface-light);
+                }
+
+                &.isOpen {
+                    border-color: var(--brand-primary);
+                    background: var(--bg-surface-light);
+                    box-shadow: 0 0 0 3px rgba(var(--palette-emerald-rgb), 0.15);
+                }
+            }
+
+            .dropdownMenu {
+                background: var(--bg-surface-light);
+                border: 1.5px solid rgba(var(--palette-emerald-rgb), 0.4);
+                box-shadow: 0 12px 36px rgba(var(--palette-slate-900-rgb), 0.14), 0 0 16px rgba(var(--palette-emerald-rgb), 0.08);
+                overscroll-behavior: contain;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                scrollbar-color: var(--brand-primary) transparent;
+
+                &::-webkit-scrollbar {
+                    width: 5px;
+                }
+
+                &::-webkit-scrollbar-track {
+                    background: transparent;
+                }
+
+                &::-webkit-scrollbar-thumb {
+                    background: rgba(var(--palette-emerald-rgb), 0.5);
+                    border-radius: 4px;
+
+                    &:hover {
+                        background: var(--brand-primary);
+                    }
+                }
+            }
+
+            .dropdownItem {
+                color: var(--palette-slate-700);
+                background: transparent;
+
+                &:hover {
+                    background: var(--palette-slate-100);
+                    color: var(--text-on-light);
+                }
+
+                &.isSelected {
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    color: var(--palette-emerald-600);
+
+                    .checkMark {
+                        color: var(--palette-emerald-600);
+                    }
+                }
+            }
+        }
+
+        .quickChips {
+            .chipBtn {
+                background: var(--palette-slate-50);
+                border-color: var(--palette-slate-300);
+                color: var(--palette-slate-700);
+                font-weight: 600;
+
+                &:hover {
+                    border-color: var(--brand-primary);
+                    color: var(--palette-emerald-600);
+                    background: rgba(var(--palette-emerald-rgb), 0.08);
+                }
+
+                &.activeChip {
+                    background: rgba(var(--palette-emerald-rgb), 0.18);
+                    border-color: var(--brand-primary);
+                    color: var(--palette-emerald-700);
+                    font-weight: 700;
+                }
+            }
+        }
+
+        .toggleSwitchRow {
+            background: var(--palette-slate-100);
+            border-color: var(--palette-slate-300);
+
+            .switchBtn {
+                color: var(--palette-slate-500);
+
+                &.buyActive {
+                    background: rgba(0, 230, 118, 0.18);
+                    color: var(--palette-emerald-600);
+                    border-color: rgba(0, 230, 118, 0.4);
+                }
+
+                &.sellActive {
+                    background: rgba(255, 82, 82, 0.18);
+                    color: var(--palette-red-600);
+                    border-color: rgba(255, 82, 82, 0.4);
+                }
+
+                &.goldActive {
+                    background: rgba(var(--palette-emerald-rgb), 0.18);
+                    color: var(--palette-emerald-600);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                }
+            }
+        }
+
+        .resultHeader {
+            border-bottom-color: rgba(var(--palette-slate-900-rgb), 0.08);
+
+            .copyBtn {
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+                color: var(--palette-emerald-700);
+                font-weight: 700;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+
+                svg {
+                    color: var(--palette-emerald-700);
+                }
+
+                &:hover {
+                    background: var(--palette-emerald-500);
+                    border-color: var(--palette-emerald-500);
+                    color: var(--text-on-dark);
+                    box-shadow: 0 2px 10px rgba(var(--palette-emerald-500-rgb), 0.25);
+
+                    svg {
+                        color: var(--text-on-dark);
+                    }
+                }
+            }
+        }
+
+        .breakdownList {
+            .breakdownItem {
+                background: var(--palette-slate-50);
+                border-color: var(--palette-slate-200);
+
+                span:first-child {
+                    color: var(--palette-slate-500);
+                }
+
+                span:last-child {
+                    color: var(--text-on-light);
+                }
+            }
+        }
+
+        .formulaNote {
+            border-top-color: var(--palette-slate-200);
+            color: var(--palette-slate-500);
+
+            strong {
+                color: var(--palette-slate-800);
+            }
+        }
+
+        .levelsTable {
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-200);
+
+            th {
+                background: var(--palette-slate-100);
+                color: var(--palette-slate-600);
+                border-bottom-color: var(--palette-slate-200);
+            }
+
+            td {
+                color: var(--text-on-light);
+                border-bottom-color: var(--palette-slate-200);
+
+                &:first-child {
+                    color: var(--palette-slate-800);
+                }
+            }
+
+            .resistanceRow td {
+                color: var(--palette-red-600);
+            }
+
+            .pivotRow td {
+                color: var(--palette-emerald-600);
+                background: rgba(var(--palette-emerald-rgb), 0.08);
+            }
+
+            .supportRow td {
+                color: #16A34A;
+            }
+
+            .goldenRatio td {
+                color: var(--palette-emerald-600);
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+            }
+        }
+    }
+}

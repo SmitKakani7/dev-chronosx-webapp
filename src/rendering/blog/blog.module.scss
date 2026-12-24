@@ -1,0 +1,98 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+.learningHub {
+    background: var(--bg-page-dark);
+    color: var(--text-on-dark);
+
+    :global(.container-lg) {
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding-inline: 20px;
+    }
+
+    :where(h1, h2, h3, h4, h5, h6, p) {
+        color: inherit;
+        font-family: inherit;
+    }
+}
+
+.noBlogsWrapper {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 180px 20px 100px;
+    background: radial-gradient(circle at center, rgba(10, 20, 40, 0.6) 0%, transparent 80%);
+    position: relative;
+    z-index: 1;
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .iconBox {
+        width: 120px;
+        height: 120px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 32px;
+        margin: 0 auto 40px auto;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+
+        @include respond-to("sm") {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            margin: 0 auto 20px auto;
+
+        }
+
+        svg {
+            width: 50px;
+            height: 50px;
+            color: #fff;
+            opacity: 0.5;
+
+            @include respond-to("sm") {
+                width: 34px;
+                height: 34px;
+            }
+        }
+    }
+
+    h2 {
+        font-size: 42px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 16px;
+        letter-spacing: -0.5px;
+
+        @include respond-to("md") {
+            font-size: 30px;
+        }
+    }
+
+    p {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.6);
+        max-width: 500px;
+        line-height: 1.6;
+
+        @include respond-to("md") {
+            font-size: 16px;
+        }
+    }
+
+}

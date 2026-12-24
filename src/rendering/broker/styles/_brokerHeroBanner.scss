@@ -1,0 +1,590 @@
+@keyframes pulseBeacon {
+    0% {
+        transform: scale(0.92);
+        box-shadow: 0 0 0 0 rgba(var(--palette-emerald-rgb), 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(var(--palette-emerald-rgb), 0);
+    }
+    100% {
+        transform: scale(0.92);
+        box-shadow: 0 0 0 0 rgba(var(--palette-emerald-rgb), 0);
+    }
+}
+
+/* ── Luxury Hero Infrastructure Banner ── */
+.brokerHeroBanner {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(135deg, rgba(8, 16, 22, 0.95) 0%, rgba(4, 13, 9, 0.98) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    border-radius: 20px;
+    padding: 26px 30px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(var(--palette-black-rgb), 0.45), 0 0 35px rgba(var(--palette-emerald-rgb), 0.08);
+
+    @include respond-to('sm') {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    /* Light Mode Overrides */
+    :global(html.light) &,
+    :global(html[data-theme='light']) &,
+    :global([data-theme='light']) &,
+    :global(.light) & {
+        background: linear-gradient(135deg, var(--bg-surface-light) 0%, var(--palette-slate-50) 100%);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 10px 35px rgba(var(--palette-slate-900-rgb), 0.06);
+
+        &::before {
+            background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.1) 0%, rgba(var(--palette-emerald-500-rgb), 0.02) 45%, transparent 70%);
+        }
+
+        &::after {
+            background-image: 
+                linear-gradient(to right, rgba(var(--palette-slate-900-rgb), 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(var(--palette-slate-900-rgb), 0.03) 1px, transparent 1px);
+        }
+
+        .heroLeftCol {
+            .hubBadge {
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                color: var(--palette-emerald-700);
+            }
+
+            .heroTitle {
+                color: var(--text-on-light);
+            }
+
+            .heroSubtitle {
+                color: var(--palette-slate-600);
+            }
+
+            .metricsGrid {
+                border-top-color: var(--palette-slate-200);
+
+                .metricCard {
+                    background: var(--palette-slate-50);
+                    border-color: var(--palette-slate-200);
+                    box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.02);
+
+                    &:hover {
+                        background: var(--bg-surface-light);
+                        border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                        box-shadow: 0 4px 12px rgba(var(--palette-emerald-rgb), 0.1);
+                        transform: translateY(-1px);
+                    }
+
+                    .metricIconWrap {
+                        background: rgba(var(--palette-emerald-rgb), 0.12);
+                        color: var(--palette-emerald-600);
+                    }
+
+                    .metricTexts {
+                        .metricVal {
+                            color: var(--text-on-light);
+                        }
+
+                        .metricLbl {
+                            color: var(--palette-emerald-600);
+                        }
+                    }
+                }
+            }
+        }
+
+        .heroRightCol {
+            .telemetryCard {
+                background: var(--bg-surface-light);
+                border-color: var(--palette-slate-300);
+                box-shadow: 0 8px 30px rgba(var(--palette-slate-900-rgb), 0.06);
+
+                .telemetryHeader {
+                    border-bottom-color: var(--palette-slate-100);
+
+                    .telemetryTag {
+                        color: var(--palette-slate-500);
+                    }
+                }
+
+                .telemetryStatsList {
+                    .telemetryStatRow {
+                        .rowLabel {
+                            color: var(--palette-slate-500);
+                        }
+
+                        .rowValue {
+                            color: var(--text-on-light);
+
+                            &.greenVal {
+                                color: var(--palette-emerald-600);
+                            }
+                        }
+                    }
+                }
+
+                .telemetryFooterNote {
+                    color: var(--palette-slate-400);
+                }
+            }
+        }
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -60px;
+        right: -60px;
+        width: 380px;
+        height: 380px;
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.15) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 45%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: 
+            linear-gradient(to right, rgba(var(--palette-white-rgb), 0.02) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(var(--palette-white-rgb), 0.02) 1px, transparent 1px);
+        background-size: 32px 32px;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .heroBannerContent {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        align-items: center;
+    }
+
+    /* Left Column: Title, Subtitle, 4 Micro Metrics */
+    .heroLeftCol {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        .hubBadge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--palette-emerald-rgb), 0.1);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+            border-radius: 9999px;
+            padding: 5px 14px;
+            width: fit-content;
+            color: var(--brand-primary);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .heroTitle {
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--text-on-dark);
+            letter-spacing: 0.01em;
+            line-height: 1.25;
+            text-transform: uppercase;
+            margin: 0;
+            font-family: var(--font-roboto-sans);
+
+            .gradientText {
+                color: var(--brand-primary);
+                display: inline;
+                font-weight: 600;
+
+                :global(html.light) &,
+                :global(html[data-theme='light']) &,
+                :global([data-theme='light']) &,
+                :global(.light) & {
+                    color: var(--palette-emerald-600);
+                    background: none;
+                    -webkit-text-fill-color: var(--palette-emerald-600);
+                }
+            }
+
+            @include respond-to('sm') {
+                font-size: 20px;
+            }
+        }
+
+        .heroSubtitle {
+            font-size: 13.5px;
+            color: rgba(var(--palette-white-rgb), 0.68);
+            line-height: 1.5;
+            margin: 0;
+
+            @include respond-to('sm') {
+                font-size: 13px;
+            }
+        }
+
+        /* 4 Micro Metrics Grid */
+        .metricsGrid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 4px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(var(--palette-white-rgb), 0.08);
+
+            @include respond-to('md') {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @include respond-to('sm') {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .metricCard {
+                background: rgba(var(--palette-white-rgb), 0.03);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.07);
+                border-radius: 12px;
+                padding: 9px 12px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: rgba(var(--palette-emerald-rgb), 0.06);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.28);
+                    transform: translateY(-1px);
+                }
+
+                .metricIconWrap {
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 8px;
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                    color: var(--brand-primary);
+                }
+
+                .metricTexts {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1px;
+                    overflow: hidden;
+
+                    .metricVal {
+                        color: var(--text-on-dark);
+                        font-size: 12.5px;
+                        font-weight: 700;
+                        white-space: nowrap;
+                        font-family: var(--font-roboto-sans);
+                    }
+
+                    .metricLbl {
+                        color: var(--brand-primary);
+                        font-size: 11px;
+                        font-weight: 600;
+                        white-space: nowrap;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Right Column: Telemetry Bridge Card */
+    .heroRightCol {
+        display: flex;
+        justify-content: flex-end;
+
+        @include respond-to('lg') {
+            justify-content: stretch;
+        }
+
+        .telemetryCard {
+            width: 100%;
+            background: rgba(6, 12, 16, 0.92);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.32);
+            border-radius: 16px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 8px 30px rgba(var(--palette-black-rgb), 0.5), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.08);
+
+            .telemetryHeader {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding-bottom: 10px;
+                border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.07);
+
+                .telemetryTag {
+                    font-size: 11px;
+                    font-weight: 700;
+                    letter-spacing: 0.8px;
+                    color: var(--palette-slate-400);
+                    text-transform: uppercase;
+                    font-family: var(--font-roboto-sans);
+                }
+
+                .liveBadge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 5px;
+                    font-size: 10px;
+                    font-weight: 700;
+                    color: var(--brand-primary);
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    padding: 2px 7px;
+                    border-radius: 9999px;
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+
+                    .liveDot {
+                        width: 6px;
+                        height: 6px;
+                        border-radius: 50%;
+                        background: var(--brand-primary);
+                        box-shadow: 0 0 8px var(--brand-primary);
+                        animation: pulseBeacon 1.8s infinite;
+                    }
+                }
+            }
+
+            .telemetryStatsList {
+                display: flex;
+                flex-direction: column;
+                gap: 7px;
+
+                .telemetryStatRow {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    font-size: 11.5px;
+
+                    .rowLabel {
+                        color: var(--palette-slate-400);
+                    }
+
+                    .rowValue {
+                        color: var(--text-on-dark);
+                        font-weight: 600;
+                        display: flex;
+                        align-items: center;
+                        gap: 4px;
+
+                        &.greenVal {
+                            color: var(--brand-primary);
+                        }
+                    }
+                }
+            }
+
+            .connectBridgeBtn {
+                width: 100%;
+                height: 36px;
+                border-radius: 9999px;
+                background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
+                border: none;
+                color: #040709;
+                font-size: 12.5px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                cursor: pointer;
+                box-shadow: 0 4px 14px rgba(var(--palette-emerald-rgb), 0.35);
+                transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+                &:hover {
+                    transform: translateY(-1px);
+                    box-shadow: 0 6px 20px rgba(var(--palette-emerald-rgb), 0.5);
+                    filter: brightness(1.08);
+                }
+
+                &:active {
+                    transform: translateY(0);
+                }
+            }
+
+            .telemetryFooterNote {
+                font-size: 10px;
+                color: var(--palette-slate-500);
+                text-align: center;
+                margin: 0;
+            }
+        }
+    }
+}
+
+/* ── Interactive Connect Modal for Brokers ── */
+.connectModalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(var(--palette-black-rgb), 0.78);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.connectModalCard {
+    background: #081016;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    border-radius: 20px;
+    padding: 24px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(var(--palette-black-rgb), 0.75), 0 0 30px rgba(var(--palette-emerald-rgb), 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+
+    [data-theme='light'] &,
+    :global(html.light) & {
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
+        box-shadow: 0 20px 50px rgba(var(--palette-slate-900-rgb), 0.15);
+    }
+}
+
+.connectModalHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-on-dark);
+        margin: 0;
+
+        [data-theme='light'] &,
+        :global(html.light) & {
+            color: var(--text-on-light);
+        }
+    }
+
+    p {
+        font-size: 12.5px;
+        color: var(--palette-slate-400);
+        margin: 4px 0 0;
+
+        [data-theme='light'] &,
+        :global(html.light) & {
+            color: var(--palette-slate-500);
+        }
+    }
+}
+
+.connectModalCloseBtn {
+    background: transparent;
+    border: none;
+    color: var(--palette-slate-400);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+
+    &:hover {
+        color: var(--text-on-dark);
+        background: rgba(var(--palette-white-rgb), 0.1);
+    }
+}
+
+.connectFormGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    label {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--palette-slate-400);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+
+        [data-theme='light'] &,
+        :global(html.light) & {
+            color: var(--palette-slate-600);
+        }
+    }
+
+    input, select {
+        width: 100%;
+        height: 38px;
+        background: rgba(var(--palette-white-rgb), 0.05);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.12);
+        border-radius: 10px;
+        color: var(--text-on-dark);
+        padding: 0 12px;
+        font-size: 13px;
+        outline: none;
+
+        &:focus {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.25);
+        }
+
+        [data-theme='light'] &,
+        :global(html.light) & {
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-300);
+            color: var(--text-on-light);
+        }
+    }
+}
+
+.modalActionsRow {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+
+    .btnCancel {
+        flex: 1;
+        height: 36px;
+        border-radius: 9999px;
+        background: rgba(var(--palette-white-rgb), 0.06);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.15);
+        color: var(--text-on-dark);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover {
+            background: rgba(var(--palette-white-rgb), 0.12);
+        }
+    }
+
+    .btnConfirm {
+        flex: 2;
+        height: 36px;
+        border-radius: 9999px;
+        background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
+        border: none;
+        color: #040709;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(var(--palette-emerald-rgb), 0.35);
+
+        &:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+    }
+}
+
+

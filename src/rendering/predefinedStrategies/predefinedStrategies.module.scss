@@ -1,0 +1,239 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+.predefinedStrategiesPage {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 40px;
+
+    .controlsBar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        background: #0A111A;
+        border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+        border-radius: 14px;
+        padding: 14px 18px;
+
+        @include respond-to('sm') {
+            padding: 12px 14px;
+            gap: 12px;
+        }
+
+        .searchBox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(var(--palette-white-rgb), 0.04);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+            border-radius: 10px;
+            padding: 8px 14px;
+            min-width: 260px;
+            color: rgba(var(--palette-white-rgb), 0.5);
+            transition: all 0.2s ease;
+
+            @include respond-to('sm') {
+                width: 100%;
+                min-width: 0;
+            }
+
+            &:focus-within {
+                border-color: rgba(var(--palette-emerald-rgb), 0.45);
+                background: rgba(var(--palette-emerald-rgb), 0.04);
+                color: var(--brand-primary);
+            }
+
+            input {
+                background: transparent;
+                border: none;
+                outline: none;
+                color: var(--text-on-dark);
+                font-size: 13px;
+                width: 100%;
+
+                &::placeholder {
+                    color: rgba(var(--palette-white-rgb), 0.4);
+                }
+            }
+        }
+
+        .filterPills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+
+            .filterBtn {
+                background: rgba(var(--palette-white-rgb), 0.04);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+                border-radius: 8px;
+                padding: 7px 14px;
+                font-size: 12.5px;
+                font-weight: 500;
+                color: rgba(var(--palette-white-rgb), 0.65);
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    color: var(--text-on-dark);
+                    background: rgba(var(--palette-white-rgb), 0.08);
+                }
+
+                &.filterBtnActive {
+                    background: var(--button-cta-bg);
+                    border-color: rgba(255, 255, 255, 0.16);
+                    color: var(--button-cta-text);
+                    font-weight: 700;
+                    box-shadow: 0 4px 14px rgba(53, 94, 177, 0.32);
+
+                    &:hover {
+                        background: var(--button-cta-hover-bg);
+                        color: var(--button-cta-text);
+                    }
+                }
+            }
+        }
+    }
+
+    .strategiesGrid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+
+        @media (min-width: 1024px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (min-width: 1600px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+    }
+
+    .skeletonCard {
+        min-height: 290px;
+        border-radius: 16px;
+        background: rgba(var(--palette-white-rgb), 0.03);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.06);
+        animation: pulseSkeleton 1.5s infinite ease-in-out;
+    }
+
+    .emptyState {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 20px;
+        text-align: center;
+        background: #0A111A;
+        border: 1px dashed rgba(var(--palette-white-rgb), 0.12);
+        border-radius: 16px;
+        gap: 12px;
+
+        .emptyIcon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(var(--palette-white-rgb), 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(var(--palette-white-rgb), 0.4);
+            margin-bottom: 4px;
+        }
+
+        h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-on-dark);
+            margin: 0;
+        }
+
+        p {
+            font-size: 13px;
+            color: rgba(var(--palette-white-rgb), 0.55);
+            margin: 0;
+            max-width: 400px;
+        }
+    }
+}
+
+@keyframes pulseSkeleton {
+    0%, 100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+:global([data-theme="light"]) {
+    .predefinedStrategiesPage {
+        .controlsBar {
+            background: var(--bg-surface-light);
+            border-color: var(--palette-slate-200);
+            box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
+
+            .searchBox {
+                background: var(--palette-slate-50);
+                border-color: var(--palette-slate-200);
+                color: var(--palette-slate-500);
+
+                input {
+                    color: var(--text-on-light);
+
+                    &::placeholder {
+                        color: var(--palette-slate-400);
+                    }
+                }
+            }
+
+            .filterPills {
+                .filterBtn {
+                    background: var(--palette-slate-50);
+                    border-color: var(--palette-slate-200);
+                    color: var(--palette-slate-500);
+
+                    &:hover {
+                        color: var(--text-on-light);
+                        background: var(--palette-slate-100);
+                    }
+
+                    &.filterBtnActive {
+                        background: #F0F9FF;
+                        border-color: var(--brand-primary);
+                        color: var(--palette-emerald-500);
+                    }
+                }
+            }
+        }
+
+        .skeletonCard {
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-200);
+        }
+
+        .emptyState {
+            background: var(--bg-surface-light);
+            border-color: var(--palette-slate-200);
+
+            .emptyIcon {
+                background: var(--palette-slate-100);
+                color: var(--palette-slate-500);
+            }
+
+            h4 {
+                color: var(--text-on-light);
+            }
+
+            p {
+                color: var(--palette-slate-500);
+            }
+        }
+    }
+}

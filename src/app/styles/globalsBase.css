@@ -1,0 +1,566 @@
+:root,
+html.dark,
+html[data-theme="dark"] {
+  --bg-global: var(--palette-page-dark);
+  --bg-surface: var(--palette-surface);
+  --bg-surface-elevated: var(--palette-surface-elevated);
+  --bg-card: rgba(15, 23, 29, 0.72);
+  --bg-card-solid: var(--palette-surface-elevated);
+  --bg-hover: rgba(var(--palette-emerald-rgb), 0.08);
+  --text-white: var(--palette-white);
+  --text-primary: var(--palette-white);
+  --text-secondary: #d1d5dc;
+  --text-muted: var(--palette-slate-400);
+  --text-dark: var(--palette-slate-900);
+  --primary-green: var(--brand-primary);
+  --primary-green-glow: rgba(var(--palette-cyan-glow-rgb), 0.45);
+  --primary-green-light: rgba(var(--palette-emerald-rgb), 0.12);
+  --accent-bullish: var(--palette-semantic-green);
+  --accent-bearish: var(--palette-rose-500);
+  --accent-gold: var(--palette-amber-500);
+  --border-color: rgba(51, 172, 224, 0.22);
+  --border-subtle: rgba(var(--palette-white-rgb), 0.09);
+  --border-focus: var(--brand-primary);
+  --color-scheme: dark;
+}
+
+html,
+input,
+select,
+::placeholder,
+textarea {
+  font-family: var(--font-roboto-sans);
+}
+
+body,
+button,
+a {
+  font-family: var(--font-roboto-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+body {
+  margin: 0;
+  background: var(--bg-global);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+}
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-roboto-sans);
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  text-decoration: none;
+}
+
+html {
+  background-color: var(--bg-global);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 1024px) {
+  .lenis.lenis-smooth [data-lenis-prevent]:not([role="dialog"]):not([class*="modal"]):not([class*="Modal"]) {
+    overscroll-behavior: auto;
+  }
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.heading {
+  font-family: var(--font-roboto-sans);
+}
+
+.container {
+  max-width: calc(1280px + 40px);
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.asas {
+  font-family: var(--font-roboto-sans);
+}
+
+.container-xs {
+  max-width: calc(1360px + 40px);
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.container-xl {
+  max-width: calc(1474px + 40px);
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.container-xs2 {
+  max-width: calc(1240px + 40px);
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.container-xs4 {
+  max-width: calc(960px + 40px);
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.container,
+.container-xs,
+.container-xl,
+.container-xs2,
+.container-xs4,
+.container-xs3 {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+
+  .container,
+  .container-xs,
+  .container-xl,
+  .container-xs2,
+  .container-xs4,
+  .container-xs3 {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .container,
+  .container-xs,
+  .container-xl,
+  .container-xs2,
+  .container-xs4,
+  .container-xs3 {
+    padding: 0 14px;
+  }
+}
+
+/* User Dashboard Layout */
+.user-layout {
+  display: flex;
+  background-color: var(--bg-page-dark);
+  min-height: 100vh;
+}
+
+html.light .user-layout,
+html.light .children-wrapper {
+  background-color: var(--palette-slate-50);
+}
+
+.sidebar-wrapper {
+  width: 250px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  left: 0;
+  flex-shrink: 0;
+  z-index: 1005;
+  overflow: visible;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: var(--bg-page-dark);
+}
+
+.sidebar-wrapper.collapsed {
+  width: 68px;
+}
+
+.children-wrapper {
+  width: calc(100% - 250px);
+  position: relative;
+  z-index: auto;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: var(--bg-page-dark);
+  min-height: 100vh;
+}
+
+.sidebar-wrapper.collapsed~.children-wrapper,
+.user-layout.collapsed .children-wrapper {
+  width: calc(100% - 68px);
+}
+
+@media (max-width: 1200px) {
+  .children-wrapper,
+  .sidebar-wrapper.collapsed~.children-wrapper,
+  .user-layout.collapsed .children-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    overflow: visible;
+    min-height: 100vh;
+    height: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+}
+
+/* PWA Standalone Mode Native Scrolling */
+@media all and (display-mode: standalone) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+    touch-action: pan-y;
+  }
+}
+
+.children-spacing {
+  padding: 16px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .children-spacing {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .children-spacing {
+    padding: 10px;
+  }
+}
+
+/* Responsive Table Wrappers & Touch Scrolling */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nsm7Bb-HzV7m-LgbsSe {
+  border: none;
+}
+
+.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-BPrWId {
+  font-weight: 500;
+  font-style: bold;
+  font-size: 16px;
+  text-align: center;
+}
+
+.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-bN97Pc-sM5MNb {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  align-items: center;
+  -webkit-flex-direction: row;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  flex-direction: row;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  height: 100%;
+  position: relative;
+  width: 100%;
+}
+
+/* Dark Mode Core Theme */
+html.dark,
+html.dark body {
+  background-color: var(--bg-page-dark);
+  color: var(--text-on-dark);
+}
+
+html.dark .children-wrapper {
+  background-color: var(--bg-page-dark);
+}
+
+/* Mixed Language (Arabic & English Bidi) Rules */
+.message,
+[dir="auto"],
+.bidi-auto {
+  unicode-bidi: plaintext;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+/* Force LTR direction and left alignment for English content inside RTL dashboard */
+[dir="rtl"] .message[lang="en"],
+[dir="rtl"] .message[data-lang="en"],
+.message.ltr,
+.bidi-ltr,
+[dir="auto"].bidi-ltr,
+[dir="auto"][data-dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Force RTL direction and right alignment for Arabic content */
+[dir="rtl"] .message[lang="ar"],
+[dir="rtl"] .message[data-lang="ar"],
+.message.rtl,
+.bidi-rtl,
+[dir="auto"].bidi-rtl,
+[dir="auto"][data-dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Table Cell Auto Directionality & Column Alignment */
+table th,
+table td,
+table td [dir="auto"],
+table td .bidi-auto,
+table td .bidi-ltr,
+table td .bidi-rtl,
+table th [dir="auto"],
+table th .bidi-auto,
+table th .bidi-ltr,
+table th .bidi-rtl {
+  text-align: start;
+  unicode-bidi: plaintext;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.auth-layout {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-page-dark);
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(25, 66, 75, 0.45) 0%, rgba(15, 32, 59, 0.25) 35%, transparent 65%),
+    radial-gradient(circle at 15% 85%, rgba(25, 66, 75, 0.40) 0%, rgba(15, 32, 59, 0.2) 35%, transparent 65%);
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Custom Sleek Thin Mint Green Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--palette-emerald-mint) 0%, var(--brand-primary) 50%, var(--palette-emerald-600) 100%);
+  border-radius: 99px;
+  box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.4);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--bg-surface-light) 0%, var(--brand-primary) 100%);
+  box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.7);
+}
+
+/* Scrollbar Standards */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-primary) transparent;
+}
+
+/* Branded Text Selection */
+::selection {
+  background-color: rgba(var(--palette-emerald-rgb), 0.45);
+  color: var(--text-on-dark);
+}
+
+::-moz-selection {
+  background-color: rgba(var(--palette-emerald-rgb), 0.45);
+  color: var(--text-on-dark);
+}
+
+/* Light Theme Scrollbars Across Everything in Light Mode */
+html.light,
+html.light *,
+html[data-theme="light"],
+html[data-theme="light"] *,
+[data-theme="light"],
+[data-theme="light"] *,
+.light,
+.light *,
+body.light-theme,
+body.light-theme * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--palette-emerald-500) transparent;
+}
+
+html.light ::-webkit-scrollbar-track,
+html.light *::-webkit-scrollbar-track,
+html[data-theme="light"] ::-webkit-scrollbar-track,
+html[data-theme="light"] *::-webkit-scrollbar-track,
+[data-theme="light"] ::-webkit-scrollbar-track,
+[data-theme="light"] *::-webkit-scrollbar-track,
+.light ::-webkit-scrollbar-track,
+.light *::-webkit-scrollbar-track,
+body.light-theme ::-webkit-scrollbar-track,
+body.light-theme *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.light ::-webkit-scrollbar-thumb,
+html.light *::-webkit-scrollbar-thumb,
+html[data-theme="light"] ::-webkit-scrollbar-thumb,
+html[data-theme="light"] *::-webkit-scrollbar-thumb,
+[data-theme="light"] ::-webkit-scrollbar-thumb,
+[data-theme="light"] *::-webkit-scrollbar-thumb,
+.light ::-webkit-scrollbar-thumb,
+.light *::-webkit-scrollbar-thumb,
+body.light-theme ::-webkit-scrollbar-thumb,
+body.light-theme *::-webkit-scrollbar-thumb {
+  background: var(--palette-emerald-500);
+  box-shadow: none;
+  border-radius: 99px;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover,
+html.light *::-webkit-scrollbar-thumb:hover,
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover,
+html[data-theme="light"] *::-webkit-scrollbar-thumb:hover,
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover,
+[data-theme="light"] *::-webkit-scrollbar-thumb:hover,
+.light ::-webkit-scrollbar-thumb:hover,
+.light *::-webkit-scrollbar-thumb:hover,
+body.light-theme ::-webkit-scrollbar-thumb:hover,
+body.light-theme *::-webkit-scrollbar-thumb:hover {
+  background: var(--palette-emerald-600);
+}
+
+/* ============================================================
+   LUNAR WOLF LIGHT MODE DESIGN SYSTEM - THEME TOKENS
+   ============================================================ */
+html.light,
+html[data-theme="light"] {
+  --bg-global: var(--palette-slate-50);
+  --bg-surface: var(--palette-white);
+  --bg-surface-elevated: var(--palette-slate-100);
+  --bg-card: var(--palette-white);
+  --bg-card-solid: var(--palette-white);
+  --bg-hover: rgba(var(--palette-emerald-600-rgb), 0.08);
+  --text-white: var(--palette-slate-900);
+  --text-primary: var(--palette-slate-900);
+  --text-secondary: var(--palette-slate-600);
+  --text-muted: var(--palette-slate-500);
+  --text-dark: var(--palette-slate-900);
+  --primary-green: var(--palette-emerald-600);
+  --primary-green-glow: rgba(var(--palette-emerald-600-rgb), 0.25);
+  --primary-green-light: rgba(var(--palette-emerald-600-rgb), 0.1);
+  --accent-bullish: var(--palette-semantic-green-dark);
+  --accent-bearish: var(--palette-red-500);
+  --accent-gold: var(--palette-amber-600);
+  --border-color: rgba(var(--palette-navy-deep-rgb), 0.14);
+  --border-subtle: rgba(var(--palette-slate-900-rgb), 0.06);
+  --border-focus: var(--palette-emerald-600);
+  --color-scheme: light;
+  color-scheme: light;
+  background-color: var(--palette-slate-50);
+}
+
+/* Global Canvas & Layout Containers */
+html.light body,
+html.light .user-layout,
+html.light .children-wrapper,
+html.light .sidebar-wrapper,
+html.light main {
+  background-color: var(--bg-global);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   CIRCULAR REVEAL THEME VIEW TRANSITIONS
+   ============================================================ */
+:root {
+  --theme-x: 90%;
+  --theme-y: 40px;
+  --theme-r: 150vmax;
+}
+
+::view-transition-group(root) {
+  animation-duration: 0.45s;
+}
+
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  animation: theme-circle-reveal 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  mix-blend-mode: normal;
+  z-index: 9999;
+}
+
+@keyframes theme-circle-reveal {
+  0% {
+    clip-path: circle(0px at var(--theme-x, 90%) var(--theme-y, 40px));
+  }
+  100% {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 90%) var(--theme-y, 40px));
+  }
+}
+
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+  transition-delay: 0s;
+}

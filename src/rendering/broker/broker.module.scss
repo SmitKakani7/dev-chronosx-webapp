@@ -1,0 +1,317 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+$primary: var(--brand-primary);
+$primaryDark: var(--palette-emerald-500);
+$bgDark: var(--palette-page-dark);
+$cardDark: #040709;
+$border: rgba(var(--palette-emerald-rgb), 0.35);
+$borderSubtle: rgba(var(--palette-emerald-rgb), 0.18);
+$text: var(--palette-white);
+$textMuted: rgba(var(--palette-white-rgb), 0.65);
+$success: var(--palette-emerald-300);
+$danger: var(--palette-red-400);
+
+.brokerPage {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: 24px;
+
+    &.publicContainer {
+        max-width: 1200px;
+        margin: 125px auto 80px;
+        padding: 0 24px 80px;
+
+        @include respond-to(sm) {
+            margin: 95px auto 50px;
+            padding: 0 16px 50px;
+        }
+    }
+
+    @import './styles/brokerHeroBanner';
+
+
+    /* 2. Controls Row: Category Tabs & Search */
+    .controlsRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+
+        .tabs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            max-width: 100%;
+
+            .tabBtn {
+                background: #0a111a;
+                border: 1px solid $borderSubtle;
+                border-radius: 9999px;
+                padding: 8px 18px;
+                color: rgba(var(--palette-white-rgb), 0.7);
+                font-size: 13px;
+                font-weight: 600;
+                font-family: var(--font-roboto-sans);
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                white-space: nowrap;
+                transition: all 0.2s ease;
+
+                .tabBadge {
+                    background: rgba(var(--palette-white-rgb), 0.08);
+                    border-radius: 99px;
+                    padding: 1px 7px;
+                    font-size: 10.5px;
+                    font-weight: 700;
+                }
+
+                &:hover {
+                    background: rgba(var(--palette-emerald-rgb), 0.08);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                    color: var(--brand-primary);
+                }
+
+                &.active {
+                    background: var(--button-cta-bg);
+                    border-color: rgba(255, 255, 255, 0.16);
+                    color: var(--button-cta-text);
+                    font-weight: 700;
+                    box-shadow: 0 4px 14px rgba(53, 94, 177, 0.3);
+
+                    .tabBadge {
+                        background: rgba(var(--palette-black-rgb), 0.22);
+                        color: var(--button-cta-text);
+                    }
+                }
+            }
+        }
+
+        .searchBox {
+            background: #0a111a;
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+            border-radius: 9999px;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 320px;
+            transition: all 0.2s ease;
+
+            @include respond-to('sm') {
+                max-width: 100%;
+            }
+
+            &:focus-within {
+                border-color: var(--brand-primary);
+                box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.2);
+            }
+
+            input {
+                background: transparent;
+                border: none;
+                outline: none;
+                color: var(--text-on-dark);
+                font-size: 13px;
+                width: 100%;
+
+                &::placeholder {
+                    color: rgba(var(--palette-white-rgb), 0.4);
+                }
+            }
+
+            .clearSearchBtn {
+                background: transparent;
+                border: none;
+                color: rgba(var(--palette-white-rgb), 0.5);
+                font-size: 12px;
+                cursor: pointer;
+                padding: 0;
+
+                &:hover {
+                    color: var(--text-on-dark);
+                }
+            }
+        }
+    }
+
+    /* 3. Brokers Cards Grid */
+    .brokersGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 20px;
+
+        @include respond-to('sm') {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+    }
+
+    /* Empty State */
+    .emptyState {
+        background: var(--bg-page-dark);
+        border: 1px solid $border;
+        border-radius: 16px;
+        padding: 48px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+        box-shadow: 0 4px 24px rgba(var(--palette-black-rgb), 0.5);
+
+        .emptyIconBox {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+
+        h3 {
+            color: var(--text-on-dark);
+            font-size: 18px;
+            font-weight: 700;
+            font-family: var(--font-roboto-sans);
+            margin: 0;
+        }
+
+        p {
+            color: rgba(var(--palette-white-rgb), 0.55);
+            font-size: 14px;
+            margin: 0;
+            max-width: 400px;
+        }
+
+        .resetFiltersBtn {
+            background: rgba(var(--palette-emerald-rgb), 0.15);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+            color: var(--brand-primary);
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: linear-gradient(180deg, var(--palette-emerald-500) 0%, var(--palette-emerald-600) 100%);
+                color: var(--text-on-dark);
+                border-color: var(--brand-primary);
+            }
+        }
+    }
+}
+
+:global(html.light) .brokerPage,
+:global([data-theme='light']) .brokerPage {
+    .controlsRow {
+        .tabs {
+            .tabBtn {
+                background: var(--bg-surface-light);
+                border: 1px solid var(--palette-slate-200);
+                color: var(--palette-slate-600);
+                box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
+
+                .tabBadge {
+                    background: var(--palette-slate-100);
+                    color: var(--palette-slate-600);
+                }
+
+                &:hover {
+                    background: var(--palette-slate-50);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                    color: var(--palette-emerald-600);
+
+                    .tabBadge {
+                        background: rgba(var(--palette-emerald-rgb), 0.15);
+                        color: var(--palette-emerald-700);
+                    }
+                }
+
+                &.active {
+                    background: var(--brand-primary);
+                    border-color: var(--brand-primary);
+                    color: var(--button-primary-text);
+                    box-shadow: 0 2px 8px rgba(var(--palette-emerald-rgb), 0.3);
+
+                    .tabBadge {
+                        background: rgba(var(--palette-page-dark-rgb), 0.16);
+                        color: var(--button-primary-text);
+                    }
+                }
+            }
+        }
+
+        .searchBox {
+            background: var(--bg-surface-light);
+            border: 1px solid var(--palette-slate-200);
+            box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
+
+            &:focus-within {
+                border-color: var(--brand-primary);
+                box-shadow: 0 0 0 3px rgba(var(--palette-emerald-rgb), 0.15);
+            }
+
+            input {
+                color: var(--text-on-light);
+
+                &::placeholder {
+                    color: var(--palette-slate-400);
+                }
+            }
+
+            .clearSearchBtn {
+                color: var(--palette-slate-400);
+
+                &:hover {
+                    color: var(--text-on-light);
+                }
+            }
+        }
+    }
+
+    .emptyState {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.05);
+
+        .emptyIconBox {
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border-color: rgba(var(--palette-emerald-rgb), 0.3);
+        }
+
+        h3 {
+            color: var(--text-on-light);
+        }
+
+        p {
+            color: var(--palette-slate-500);
+        }
+
+        .resetFiltersBtn {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: var(--button-primary-text);
+
+            &:hover {
+                background: var(--button-primary-hover);
+                border-color: var(--button-primary-hover);
+            }
+        }
+    }
+}

@@ -1,0 +1,13 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../scss/layout/layout.scss' as *;
+@use '../../scss/font/font.scss' as *;
+
+@import './styles/pageBasics';
+@import './styles/heroSection';
+@import './styles/quickPrompts';
+@import './styles/terminalCockpit';
+@import './styles/terminalTradeSetup';
+@import './styles/featuresBento';
+@import './styles/comparisonFaqCta';
+@import './styles/lightTheme';

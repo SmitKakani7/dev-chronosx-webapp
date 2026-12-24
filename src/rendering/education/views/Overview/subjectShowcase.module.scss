@@ -1,0 +1,320 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../styles/glass' as *;
+@use '../../styles/stage' as *;
+
+$ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+.section {
+  position: relative;
+  padding-top: var(--edu-section-gap);
+
+  @include pinned {
+    height: calc(var(--count) * 70vh + 100vh);
+    padding-top: 0;
+  }
+}
+
+.stage {
+  h2 {
+    margin-bottom: var(--edu-head-gap);
+    text-align: center;
+  }
+
+  @include pinned {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(24px, 3vw, 48px);
+    height: 100vh;
+    padding: 104px 0 24px;
+
+    > :not(.words) {
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      grid-column: 1 / -1;
+      margin-bottom: 0;
+    }
+  }
+}
+
+// The current subject's name, edge to edge behind everything. Names rise in and fly out upwards.
+.words {
+  --edu-word: rgba(129, 217, 255, 0.2);
+  display: none;
+  pointer-events: none;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    --edu-word: rgba(15, 32, 59, 0.12);
+  }
+
+  @include pinned {
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    display: block;
+    overflow: hidden;
+  }
+
+  span {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    padding: 0.1em 0.08em;
+    background: linear-gradient(180deg, var(--edu-word) 0%, transparent 96%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-family: var(--font-roboto-sans);
+    font-size: min(27vw, calc(150vw / var(--length)));
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    transition: transform 0.9s $ease, opacity 0.5s ease;
+
+    &[data-state='next'] {
+      opacity: 0;
+      transform: translate(-50%, 12%) scale(0.9);
+    }
+
+    &[data-state='past'] {
+      opacity: 0;
+      transform: translate(-50%, -112%) scale(1.08);
+    }
+  }
+}
+
+// The object has this side to itself, so nothing covers it.
+.view {
+  display: none;
+
+  @include pinned {
+    position: relative;
+    display: block;
+    // Out into the page margin and down to the fold, so the object can be large without being cut off.
+    height: calc(100% + 24px);
+    margin: 0 -24px -24px calc(-1 * clamp(40px, 50vw - 640px, 160px));
+
+    // Stills leave more room around the object than the live scene does.
+    picture {
+      transform: scale(1.25);
+    }
+  }
+}
+
+// Pinned, every panel shares one cell; otherwise they follow one another.
+.panels {
+  display: grid;
+  gap: 72px;
+
+  @include pinned {
+    gap: 0;
+    // As tall as the object beside it: the first line meets its top, the button its bottom.
+    height: 88%;
+  }
+}
+
+.still {
+  display: block;
+  width: min(100%, 620px);
+  margin: 0 auto 12px;
+  // Crops the still's empty sides, never the object itself.
+  aspect-ratio: 1.05;
+  object-fit: cover;
+
+  @include pinned {
+    display: none;
+  }
+}
+
+.panel {
+  @include pinned {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(24px);
+    transition: opacity 0.25s ease, transform 0.5s $ease, visibility 0s 0.25s;
+
+    &[data-on] {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition-delay: 0.12s, 0.12s, 0s;
+    }
+  }
+
+  > small {
+    color: var(--edu-accent);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  h3 {
+    margin: 8px 0 12px;
+    color: var(--text-primary);
+    font-family: var(--font-roboto-sans);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    max-width: 46ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  ul {
+    margin: 22px 0 28px;
+    padding: 0;
+    list-style: none;
+
+    // The course rows share whatever height the text leaves.
+    @include pinned {
+      display: grid;
+      flex: 1;
+      grid-auto-rows: 1fr;
+      width: 100%;
+      margin: 16px 0 20px;
+    }
+  }
+
+  li + li {
+    border-top: 1px solid var(--edu-line);
+  }
+
+  li a {
+    @include focus-ring;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 100%;
+    padding: 14px 0;
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 550;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: color 0.25s ease;
+
+    @include pinned {
+      padding: 8px 0;
+    }
+
+    > span {
+      flex: 1;
+      min-width: 0;
+    }
+
+    svg {
+      flex-shrink: 0;
+      color: var(--edu-accent);
+      transition: transform 0.3s $ease;
+    }
+
+    &:hover {
+      color: var(--edu-accent);
+
+      img {
+        border-color: var(--edu-accent);
+      }
+
+      svg {
+        transform: translateX(4px);
+      }
+    }
+
+    // The artwork is lit for a dark backdrop, so it keeps one in both themes.
+    img {
+      flex-shrink: 0;
+      width: 96px;
+      height: 64px;
+      box-sizing: border-box;
+      // The artwork fades to black, so the frame is what gives it an edge.
+      border: 1px solid color-mix(in srgb, var(--edu-accent) 38%, transparent);
+      border-radius: 12px;
+      background: #040b14;
+      object-fit: cover;
+      transition: border-color 0.25s ease;
+
+      @include pinned {
+        @media (min-height: 800px) {
+          width: clamp(140px, 18vh, 190px);
+          height: auto;
+          aspect-ratio: 1.45;
+        }
+      }
+    }
+
+    // Only where the column has room for it.
+    em {
+      display: none;
+      margin-top: 8px;
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.45;
+      text-wrap: pretty;
+
+      @include pinned {
+        @media (min-width: 1280px) and (min-height: 800px) {
+          display: block;
+        }
+      }
+    }
+
+    small {
+      display: block;
+      margin-top: 4px;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 400;
+    }
+  }
+}
+
+.courses {
+  position: relative;
+  padding-top: var(--edu-section-gap);
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@include respond-to("tab") {
+  .wall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@include respond-to("md") {
+  .panel p {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel li a,
+  .panel li img,
+  .panel li svg {
+    transition: none;
+  }
+}

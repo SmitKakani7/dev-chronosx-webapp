@@ -1,0 +1,504 @@
+"use client";
+import Sidebar from '@/components/sidebar';
+import Topbar from '@/components/topbar';
+import AuthGuard from '@/components/authGuard';
+import dynamic from 'next/dynamic';
+import React, { useState, useEffect, useRef } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { ToolStateProvider } from '@/context/toolState';
+import { SubscriptionProvider } from '@/context/SubscriptionContext';
+import { extractAvailableCredits, CREDITS_UPDATED_EVENT, OPEN_CREDITS_MODAL_EVENT, LOW_CREDITS_THRESHOLD, notifyCreditsUpdated, refreshCreditsFromServer } from '@/lib/credits';
+import { captureUtmParameters } from '@/lib/utm';
+import { getStoredUserId, setPhoneSavedInSession } from '@/lib/authSession';
+import { dashboardApi, profileApi, creditsApi } from '@/lib/api';
+import { useBrokerNotifications } from '@/hooks/useBrokerNotifications';
+import { dispatchBrokerStatusRefresh } from '@/services/brokerCreditsService';
+import { fetchVisibleTabNames, checkPermissionInSet } from '@/lib/useTabPermission';
+import PhoneNumberModal from '@/components/phoneNumberModal';
+import FeatureVisitTracker from '@/components/featureVisitTracker';
+import './layout.scss';
+
+const safeDynamic = (importFn) =>
+    dynamic(() => importFn().catch((err) => {
+        console.warn('Chunk load failed, fallback applied:', err);
+        return { default: () => null };
+    }), { ssr: false });
+
+const NeweraCreditsModal = safeDynamic(() => import('@/components/neweraCreditsModal'));
+const RiskDisclosureModal = safeDynamic(() => import('@/components/riskDisclosureModal'));
+const FirebasePhoneModal = safeDynamic(() => import('@/components/firebasePhoneModal'));
+const AccessDeniedScreen = safeDynamic(() => import('@/components/AccessDeniedScreen'));
+
+const TOOL_ROUTES = [
+    '/chart-scanner',
+    '/ai-chart-scanner',
+    '/trade-audit',
+    '/ai-trade-audit',
+    '/trade-advisor',
+    '/ai-trade-advisor',
+    '/market-assistant',
+    '/ai-market-assistant',
+    '/live-scanner',
+    '/live-market-scanner',
+    '/signal-terminal',
+    '/trading-signal',
+    '/ai-trading-signal',
+    '/strategy-hub',
+    '/ai-strategy-hub',
+    '/strategy-core',
+    '/ai-strategy-core',
+    '/strategy-signal',
+    '/predefined-strategies',
+    '/strategy-studio',
+    '/ai-strategy-studio',
+    '/ai-bot-builder',
+    '/bot-builder',
+    '/risk-management',
+];
+
+const ROUTE_TAB_MAP = {
+    '/dashboard': 'Dashboard',
+    '/risk-management': 'Risk Management',
+    '/chart-scanner': 'AI Chart Scanner',
+    '/ai-chart-scanner': 'AI Chart Scanner',
+    '/trade-audit': 'AI Past Trade Analyzer',
+    '/ai-trade-audit': 'AI Past Trade Analyzer',
+    '/trade-advisor': 'AI Past Trade Analyzer',
+    '/ai-trade-advisor': 'AI Past Trade Analyzer',
+    '/market-assistant': 'AI Market Assistant',
+    '/ai-market-assistant': 'AI Market Assistant',
+    '/live-scanner': 'Signal Terminal',
+    '/live-market-scanner': 'Signal Terminal',
+    '/signal-terminal': 'Signal Terminal',
+    '/trading-signal': 'AI Trading Signal',
+    '/ai-trading-signal': 'AI Trading Signal',
+    '/strategy-hub': 'AI Trading Signal',
+    '/ai-strategy-hub': 'AI Trading Signal',
+    '/strategy-core': 'AI Trading Signal',
+    '/ai-strategy-core': 'AI Trading Signal',
+    '/my-bots': 'My Bots',
+    '/ai-bot-builder': 'AI Bot Builder',
+    '/manual-bot-builder': 'Custom Bot Builder',
+    '/custom-bot-builder': 'Custom Bot Builder',
+    '/bot-library': 'Browse Bots Library',
+    '/browse-bots': 'Browse Bots Library',
+    '/bot-builder': 'AI Bot Builder',
+    '/strategy-studio': 'AI Bot Builder',
+    '/ai-strategy-studio': 'AI Bot Builder',
+    '/backtest': 'Backtest',
+    '/backtesting': 'Backtest',
+    '/strategy-hub/live': 'Signal Terminal',
+    '/strategy-hub/strategy': 'Strategy Signal',
+    '/strategy-signal': 'Strategy Signal',
+    '/predefined-strategies': 'Predefined Strategies',
+    '/tools': 'Tools',
+    '/calendar': 'Economic Calendar',
+    '/economic-calendar': 'Economic Calendar',
+    '/calculator': 'Forex Calculator',
+    '/forex-calculator': 'Forex Calculator',
+    '/news': 'Market News',
+    '/market-news': 'Market News',
+    '/credit-history': 'Credit History',
+    '/plans': 'Subscription Plans',
+    '/subscription-plans': 'Subscription Plans',
+    '/broker': 'Associated Brokers',
+    '/brokers': 'Associated Brokers',
+    '/affiliate': 'Affiliate',
+    '/dashboard/affiliate': 'Affiliate',
+    '/communities': 'Community',
+    '/profile': 'Profile',
+    '/settings': 'Profile',
+    '/customer-support': 'Customer Support',
+    '/technical-support': 'Customer Support',
+    '/support': 'Customer Support',
+    '/lunar-arena': 'Lunar Arena',
+};
+
+const layout = ({ children }) => {
+    const pathname = usePathname();
+    const router = useRouter();
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const [isCollapsed, setIsCollapsed] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
+    const [showCreditsModal, setShowCreditsModal] = useState(false);
+    const [selectedModalBroker, setSelectedModalBroker] = useState(null);
+    const [showRiskModal, setShowRiskModal] = useState(false);
+    const [userId, setUserId] = useState('');
+    const [isTabAllowed, setIsTabAllowed] = useState(true);
+    const [showPhoneVerifyModal, setShowPhoneVerifyModal] = useState(false);
+    const [userPhoneNumber, setUserPhoneNumber] = useState('');
+    const latestCreditsRef = useRef(null);
+    const dismissedTabRef = useRef(null);
+    const isManuallyOpenedCreditsModalRef = useRef(false);
+
+    // Real-time WebSocket notifications for broker verification & credit updates
+    useBrokerNotifications(userId);
+
+    // Check Risk Disclosure acceptance when user navigates to any Tool route
+    useEffect(() => {
+        const isTool = TOOL_ROUTES.some(r => pathname === r || pathname.startsWith(`${r}/`));
+        if (!isTool) {
+            setShowRiskModal(false);
+            return;
+        }
+
+        const activeUid = userId || getStoredUserId();
+        try {
+            const acceptedKey = activeUid ? `risk_disclosure_accepted_${activeUid}` : null;
+            const hasLocalAccepted = (acceptedKey && localStorage.getItem(acceptedKey)) || localStorage.getItem('risk_disclosure_accepted_global');
+
+            if (hasLocalAccepted) {
+                setShowRiskModal(false);
+                return;
+            }
+
+            if (activeUid) {
+                profileApi.getProfile()
+                    .then((res) => {
+                        const profile = res?.data || res || {};
+                        if (profile?.risk_accepted_at) {
+                            try {
+                                if (acceptedKey) localStorage.setItem(acceptedKey, profile.risk_accepted_at);
+                                localStorage.setItem('risk_disclosure_accepted_global', profile.risk_accepted_at);
+                            } catch { /* ignore */ }
+                            setShowRiskModal(false);
+                        } else {
+                            setShowRiskModal(true);
+                        }
+                    })
+                    .catch(() => {
+                        setShowRiskModal(true);
+                    });
+            } else {
+                setShowRiskModal(true);
+            }
+        } catch {
+            setShowRiskModal(true);
+        }
+    }, [pathname, userId]);
+
+    useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth <= 1200);
+        };
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
+
+    useEffect(() => {
+        try {
+            const stored = localStorage.getItem('sidebar_collapsed');
+            if (stored === 'true') {
+                setIsCollapsed(true);
+            }
+        } catch { /* ignore */ }
+    }, []);
+
+    const toggleCollapse = () => {
+        setIsCollapsed((prev) => {
+            const next = !prev;
+            try {
+                localStorage.setItem('sidebar_collapsed', String(next));
+            } catch { /* ignore */ }
+            return next;
+        });
+    };
+
+    const handleMenuClick = () => {
+        if (typeof window !== 'undefined' && window.innerWidth <= 1200) {
+            setIsSidebarOpen(true);
+        } else {
+            toggleCollapse();
+        }
+    };
+
+    const isOnBrokerRoute = (pathVal) => {
+        const clean = String(pathVal || '').split('?')[0].toLowerCase();
+        return /(^|\/)brokers?(\/|$)/.test(clean);
+    };
+
+    const handleCloseCreditsModal = () => {
+        isManuallyOpenedCreditsModalRef.current = false;
+        setShowCreditsModal(false);
+        dismissedTabRef.current = pathname;
+    };
+
+    const checkAndShowModalIfZero = (currentCredits, explicitPath = null) => {
+        if (currentCredits !== undefined && currentCredits !== null && currentCredits !== '') {
+            const numericCredits = Number(currentCredits);
+            if (Number.isNaN(numericCredits)) return;
+            latestCreditsRef.current = numericCredits;
+            // Never automatically close the modal if the user manually opened it
+            if (isManuallyOpenedCreditsModalRef.current) return;
+            const activePath = explicitPath || (typeof window !== 'undefined' ? window.location.pathname : pathname);
+            if (numericCredits < LOW_CREDITS_THRESHOLD && !isOnBrokerRoute(activePath)) {
+                // If user dismissed modal on this specific tab, do not re-show and irritate them
+                if (dismissedTabRef.current === activePath) return;
+                setShowCreditsModal(true);
+            } else {
+                setShowCreditsModal(false);
+            }
+        }
+    };
+
+    useEffect(() => {
+        // Reset dismissed record when navigating to another tab/route so it can trigger there
+        if (dismissedTabRef.current && dismissedTabRef.current !== pathname) {
+            dismissedTabRef.current = null;
+        }
+
+        if (isOnBrokerRoute(pathname)) {
+            setShowCreditsModal(false);
+        } else if (latestCreditsRef.current !== null && latestCreditsRef.current < LOW_CREDITS_THRESHOLD) {
+            if (dismissedTabRef.current !== pathname) {
+                setShowCreditsModal(true);
+            }
+        }
+    }, [pathname]);
+
+    useEffect(() => {
+        captureUtmParameters();
+        const uid = getStoredUserId();
+        setUserId(uid);
+
+        if (uid) {
+            const checkPhoneStatus = async () => {
+                if (!uid) return;
+                try {
+                    let phoneNumber = '';
+                    let isVerified = false;
+                    let found = false;
+
+                    try {
+                        const profileRes = await profileApi.getProfile();
+                        const profileData = profileRes?.data || profileRes || {};
+                        if (profileData && (profileData.id || profileData.email || profileData.phone_number !== undefined)) {
+                            found = true;
+                            isVerified = profileData.is_phone_verified === true;
+                            phoneNumber = profileData.phone_number || '';
+                        }
+                    } catch (_) {}
+
+                    if (!found && typeof window !== 'undefined') {
+                        try {
+                            const cached = JSON.parse(localStorage.getItem('user') || '{}');
+                            phoneNumber = cached.phone_number || '';
+                            isVerified = Boolean(cached.is_phone_verified);
+                        } catch (_) {}
+                    }
+
+                    const cleanPhone = phoneNumber ? String(phoneNumber).trim() : '';
+                    setUserPhoneNumber(cleanPhone);
+
+                    if (cleanPhone) {
+                        setPhoneSavedInSession(cleanPhone, isVerified);
+                        setShowPhoneVerifyModal(false);
+                        return;
+                    }
+
+                    setShowPhoneVerifyModal(true);
+                } catch (err) {
+                    console.warn("Failed to check user phone verification:", err);
+                }
+            };
+            checkPhoneStatus();
+
+            const checkInitialCredits = async () => {
+                let currentCredits = null;
+                try {
+                    const res = await dashboardApi.getStats(uid);
+                    currentCredits = extractAvailableCredits(res) ?? res?.data?.available_credits ?? null;
+                } catch (err) {
+                    console.warn("Failed to check initial credits on layout mount:", err);
+                }
+                if (currentCredits === null || currentCredits === undefined) {
+                    try {
+                        const balanceData = await creditsApi.getBalance();
+                        const bal = extractAvailableCredits(balanceData);
+                        if (bal !== undefined && bal !== null) {
+                            currentCredits = bal;
+                        }
+                    } catch (_) {}
+                }
+                checkAndShowModalIfZero(currentCredits);
+            };
+            checkInitialCredits();
+        }
+
+        let lastVisibilityCheckTime = Date.now();
+        const handleTabVisibilityChange = () => {
+            const now = Date.now();
+            if (document.visibilityState === 'visible' && (now - lastVisibilityCheckTime > 60000)) {
+                lastVisibilityCheckTime = now;
+                const activeUid = getStoredUserId();
+                if (activeUid) {
+                    dashboardApi.getStats(activeUid)
+                        .then((res) => {
+                            const currentCredits = res?.data?.available_credits;
+                            checkAndShowModalIfZero(currentCredits);
+                        })
+                        .catch((err) => {
+                            console.warn("Failed to check credits on tab switch:", err);
+                        });
+                }
+            }
+        };
+
+        const onCreditsUpdated = (e) => {
+            const currentCredits = e?.detail?.available_credits;
+            checkAndShowModalIfZero(currentCredits);
+        };
+
+        const onOpenCreditsModal = (e) => {
+            const activePath = typeof window !== 'undefined' ? window.location.pathname : pathname;
+            if (!isOnBrokerRoute(activePath)) {
+                dismissedTabRef.current = null;
+                isManuallyOpenedCreditsModalRef.current = true;
+                setSelectedModalBroker(e?.detail?.broker || null);
+                setShowCreditsModal(true);
+            }
+        };
+
+        window.addEventListener(CREDITS_UPDATED_EVENT, onCreditsUpdated);
+        window.addEventListener(OPEN_CREDITS_MODAL_EVENT, onOpenCreditsModal);
+        document.addEventListener('visibilitychange', handleTabVisibilityChange);
+        return () => {
+            window.removeEventListener(CREDITS_UPDATED_EVENT, onCreditsUpdated);
+            window.removeEventListener(OPEN_CREDITS_MODAL_EVENT, onOpenCreditsModal);
+            document.removeEventListener('visibilitychange', handleTabVisibilityChange);
+        };
+    }, []);
+
+    const handleCloseOrSkipPhoneModal = (savedPhone) => {
+        const cleanPhone = savedPhone ? String(savedPhone).trim() : '';
+        if (!cleanPhone) return;
+        setUserPhoneNumber(cleanPhone);
+        setPhoneSavedInSession(cleanPhone, false);
+        setShowPhoneVerifyModal(false);
+    };
+
+    const handlePhoneVerifySuccess = (verifiedPhone) => {
+        const cleanPhone = verifiedPhone ? String(verifiedPhone).trim() : userPhoneNumber;
+        setUserPhoneNumber(cleanPhone);
+        if (cleanPhone) {
+            setPhoneSavedInSession(cleanPhone, true);
+        }
+        setShowPhoneVerifyModal(false);
+    };
+
+    useEffect(() => {
+        const checkPermission = async () => {
+            const currentTabName = Object.entries(ROUTE_TAB_MAP).find(([route]) =>
+                pathname === route || (route !== '/' && pathname.startsWith(`${route}/`))
+            )?.[1];
+
+            if (
+                !currentTabName ||
+                currentTabName === 'Dashboard' ||
+                currentTabName === 'Affiliate' ||
+                currentTabName === 'Community' ||
+                currentTabName === 'Profile' ||
+                currentTabName === 'Customer Support' ||
+                currentTabName === 'Technical Support'
+            ) {
+                setIsTabAllowed(true);
+                return;
+            }
+
+            try {
+                const visibleNames = await fetchVisibleTabNames();
+                if (visibleNames) {
+                    const currentLower = (currentTabName || '').toLowerCase().trim();
+                    const isAllowed =
+                        checkPermissionInSet(visibleNames, currentLower) ||
+                        (currentLower === 'backtest' && checkPermissionInSet(visibleNames, 'ai bot builder'));
+                    setIsTabAllowed(isAllowed);
+                } else {
+                    setIsTabAllowed(true);
+                }
+            } catch (e) {
+                console.warn("Failed to check tab permissions:", e);
+                setIsTabAllowed(true);
+            }
+        };
+
+        checkPermission();
+    }, [pathname]);
+
+    if (!isTabAllowed) {
+        return (
+            <AuthGuard>
+                <AccessDeniedScreen />
+            </AuthGuard>
+        );
+    }
+
+    const effectiveCollapsed = isMobile ? false : isCollapsed;
+
+    return (
+        <AuthGuard>
+            <FeatureVisitTracker />
+            <SubscriptionProvider>
+                <ToolStateProvider>
+                    <div className={`user-layout ${effectiveCollapsed ? 'collapsed' : ''}`}>
+                        <div className={`sidebar-wrapper ${effectiveCollapsed ? 'collapsed' : ''} ${isSidebarOpen ? 'open' : ''}`}>
+                            <Sidebar
+                                onClose={() => setIsSidebarOpen(false)}
+                                isCollapsed={effectiveCollapsed}
+                                onToggleCollapse={toggleCollapse}
+                            />
+                        </div>
+                        {isSidebarOpen && (
+                            <div className='sidebar-overlay' onClick={() => setIsSidebarOpen(false)} />
+                        )}
+                        <div className='children-wrapper'>
+                            <Topbar onMenuClick={handleMenuClick} />
+                            <div className='children-spacing'>
+                                {children}
+                            </div>
+                        </div>
+                    </div>
+
+                    {showCreditsModal && (
+                        <NeweraCreditsModal
+                            broker={selectedModalBroker}
+                            onClose={() => {
+                                handleCloseCreditsModal();
+                                setSelectedModalBroker(null);
+                            }}
+                            onSuccess={(creditsVal) => {
+                                handleCloseCreditsModal();
+                                setSelectedModalBroker(null);
+                                if (creditsVal !== undefined && creditsVal !== null) {
+                                    notifyCreditsUpdated(creditsVal);
+                                }
+                                refreshCreditsFromServer(true);
+                                dispatchBrokerStatusRefresh({ broker: 'FIFO Markets' });
+                            }}
+                        />
+                    )}
+                    {showRiskModal && (
+                        <RiskDisclosureModal
+                            isOpen={showRiskModal}
+                            userId={userId}
+                            onAccept={() => setShowRiskModal(false)}
+                        />
+                    )}
+                    {showPhoneVerifyModal && (
+                        <FirebasePhoneModal
+                            isOpen={showPhoneVerifyModal}
+                            phoneNumber={userPhoneNumber}
+                            autoTriggerSend={false}
+                            onSuccess={handlePhoneVerifySuccess}
+                            onClose={handleCloseOrSkipPhoneModal}
+                            onSkip={handleCloseOrSkipPhoneModal}
+                        />
+                    )}
+                </ToolStateProvider>
+            </SubscriptionProvider>
+        </AuthGuard>
+    );
+}
+
+export default layout;

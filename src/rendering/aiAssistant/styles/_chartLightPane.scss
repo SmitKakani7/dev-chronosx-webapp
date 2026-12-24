@@ -1,0 +1,575 @@
+.lightThemePane {
+    background: var(--bg-surface-light);
+    color: var(--text-on-light);
+
+    .chartHeaderControls {
+        background: rgba(var(--palette-white-rgb), 0.95);
+        border-bottom-color: var(--palette-slate-300);
+        color: var(--text-on-light);
+
+        .livePriceText {
+            color: var(--text-on-light);
+        }
+
+        .iconControlBtn {
+            background: var(--bg-surface-light);
+            color: var(--text-on-light);
+            border-color: var(--palette-slate-300);
+
+            &:hover,
+            &.activeControl {
+                background: var(--palette-slate-100);
+                color: var(--brand-primary);
+            }
+        }
+    }
+
+    .insideChartControlPill {
+        background: rgba(var(--palette-white-rgb), 0.95);
+        border: 1px solid var(--palette-slate-300);
+        box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.08);
+        color: var(--text-on-light);
+
+        .pillSelect,
+        .pillSelectIcon,
+        .headerTitleBtn,
+        .pillTimeframeBtn,
+        .pillChartTypeBtn,
+        .pillIconBtn {
+            color: var(--text-on-light);
+
+            &:hover,
+            &.activeControl {
+                background: rgba(var(--palette-black-rgb), 0.06);
+                color: var(--brand-primary);
+            }
+        }
+
+        .pillDivider {
+            background: var(--palette-slate-300);
+        }
+
+        .selectArrow {
+            color: var(--palette-slate-500);
+        }
+    }
+
+    .dropdownMenuFloating {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-300);
+        box-shadow: 0 12px 36px rgba(var(--palette-black-rgb), 0.15);
+        color: var(--text-on-light);
+
+        .dropdownMenuItem {
+            color: var(--text-on-light);
+
+            &:hover {
+                background: var(--palette-slate-100);
+                color: var(--brand-primary);
+            }
+
+            &.activeItem {
+                background: var(--palette-slate-200);
+                color: var(--brand-primary);
+                font-weight: 700;
+            }
+
+            svg {
+                color: var(--palette-slate-500);
+            }
+        }
+    }
+
+    .tickerSearchDropdownMenu {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-300);
+        box-shadow: 0 16px 40px rgba(var(--palette-black-rgb), 0.15);
+        color: var(--text-on-light);
+
+        .searchIcon {
+            color: var(--palette-slate-500);
+        }
+
+        .tickerSearchInput {
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-300);
+            color: var(--text-on-light);
+
+            &::placeholder {
+                color: var(--palette-slate-400);
+            }
+
+            &:focus {
+                border-color: var(--brand-primary);
+            }
+        }
+
+        .categoryTabBtn {
+            color: var(--palette-slate-500);
+
+            &:hover {
+                background: var(--palette-slate-100);
+                color: var(--text-on-light);
+            }
+
+            &.activeTab {
+                background: var(--brand-primary);
+                color: var(--text-on-dark);
+            }
+        }
+
+        .tickerItemRow {
+            color: var(--text-on-light);
+
+            &:hover {
+                background: var(--palette-slate-100);
+            }
+
+            .tickerSymbolName {
+                color: var(--text-on-light);
+            }
+
+            .tickerSubName {
+                color: var(--palette-slate-500);
+            }
+        }
+    }
+
+    .indicatorWidgetPill {
+        background: rgba(var(--palette-white-rgb), 0.95);
+        border: 1px solid var(--palette-slate-300);
+        color: var(--text-on-light);
+        box-shadow: 0 4px 14px rgba(var(--palette-black-rgb), 0.08);
+
+        .indicatorWidgetTitle {
+            color: var(--text-on-light);
+        }
+
+        .indicatorActionBtn {
+            color: var(--palette-slate-500);
+
+            &:hover {
+                background: rgba(var(--palette-black-rgb), 0.06);
+                color: var(--brand-primary);
+            }
+        }
+
+        &:hover {
+            border-color: var(--brand-primary);
+            background: var(--bg-surface-light);
+        }
+    }
+
+    .timeframeBar {
+        background: var(--bg-surface-light);
+        border-top-color: var(--palette-slate-200);
+    }
+
+    .tfBtn {
+        color: var(--palette-slate-500);
+
+        &:hover {
+            color: var(--text-on-light);
+            background: var(--palette-slate-100);
+        }
+
+        &.activeTf {
+            background: var(--brand-primary);
+            color: var(--text-on-dark);
+        }
+    }
+}
+
+/* ==========================================================================
+   TradingView Style Indicator Settings Modal (Dark & Light Theme)
+   ========================================================================== */
+.indicatorModalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(var(--palette-black-rgb), 0.6);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    padding: 16px;
+}
+
+.indicatorModalCard {
+    width: 400px;
+    max-width: 95vw;
+    background: #0f1218;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.15);
+    border-radius: 0;
+    box-shadow: 0 20px 50px rgba(var(--palette-black-rgb), 0.85);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--text-on-dark);
+}
+
+.indicatorModalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.1);
+    background: #0f1218;
+
+    h3 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-on-dark);
+        letter-spacing: 0.3px;
+    }
+
+    .closeBtn {
+        background: transparent;
+        border: none;
+        color: var(--palette-slate-400);
+        cursor: pointer;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+        border-radius: 0;
+        transition: color 0.15s ease, background 0.15s ease;
+
+        &:hover {
+            color: var(--text-on-dark);
+            background: rgba(var(--palette-white-rgb), 0.1);
+        }
+    }
+}
+
+.indicatorModalTabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.1);
+    background: #0a0c10;
+}
+
+.indicatorTabBtn {
+    background: transparent;
+    border: none;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--palette-slate-400);
+    cursor: pointer;
+    position: relative;
+    border-radius: 0;
+    transition: all 0.15s ease;
+
+    &:hover {
+        color: var(--text-on-dark);
+    }
+
+    &.activeTab {
+        color: var(--brand-primary);
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--brand-primary);
+        }
+    }
+}
+
+.indicatorModalBody {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 380px;
+    overflow-y: auto;
+    background: #0f1218;
+}
+
+.settingFieldRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--palette-slate-300);
+    }
+
+    .settingInput,
+    .settingSelect {
+        background: #181d27;
+        border: 1px solid rgba(var(--palette-white-rgb), 0.18);
+        color: var(--text-on-dark);
+        padding: 6px 10px;
+        border-radius: 0;
+        font-size: 13px;
+        width: 120px;
+        outline: none;
+        transition: border-color 0.15s ease, background 0.15s ease;
+
+        &:focus {
+            border-color: var(--brand-primary);
+        }
+
+        option {
+            background: #181d27;
+            color: var(--text-on-dark);
+        }
+    }
+
+    .colorInputWrapper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 0;
+            cursor: pointer;
+            background: transparent;
+        }
+    }
+}
+
+.indicatorModalFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-top: 1px solid rgba(var(--palette-white-rgb), 0.1);
+    background: #0a0c10;
+
+    .resetBtn {
+        padding: 6px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--palette-slate-300);
+        background: rgba(var(--palette-white-rgb), 0.06);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.2);
+        border-radius: 0;
+        cursor: pointer;
+        transition: all 0.15s ease;
+
+        &:hover {
+            background: rgba(var(--palette-white-rgb), 0.12);
+            color: var(--text-on-dark);
+            border-color: rgba(var(--palette-white-rgb), 0.35);
+        }
+    }
+
+    .doneBtn,
+    .applyBtn {
+        padding: 6px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-on-dark);
+        background: var(--brand-primary);
+        border: 1px solid var(--brand-primary);
+        border-radius: 0;
+        cursor: pointer;
+        transition: all 0.15s ease;
+
+        &:hover {
+            background: var(--palette-emerald-500);
+            border-color: var(--palette-emerald-500);
+        }
+    }
+}
+
+/* ==========================================================================
+   Indicator Settings Modal — Light Theme Override
+   ========================================================================== */
+.lightIndicatorModal {
+    background: var(--bg-surface-light);
+    border: 1px solid var(--palette-slate-300);
+    box-shadow: 0 20px 40px rgba(var(--palette-black-rgb), 0.12);
+    color: var(--text-on-light);
+
+    .indicatorModalHeader {
+        background: var(--bg-surface-light);
+        border-bottom: 1px solid var(--palette-slate-200);
+
+        h3 {
+            color: var(--text-on-light);
+            font-weight: 700;
+        }
+
+        .closeBtn {
+            color: var(--palette-slate-500);
+
+            &:hover {
+                color: var(--text-on-light);
+                background: var(--palette-slate-100);
+            }
+        }
+    }
+
+    .indicatorModalTabs {
+        background: var(--palette-slate-50);
+        border-bottom: 1px solid var(--palette-slate-200);
+
+        .indicatorTabBtn {
+            color: var(--palette-slate-500);
+
+            &:hover {
+                color: var(--text-on-light);
+            }
+
+            &.activeTab {
+                color: var(--brand-primary);
+
+                &::after {
+                    background: var(--brand-primary);
+                }
+            }
+        }
+    }
+
+    .indicatorModalBody {
+        background: var(--bg-surface-light);
+
+        .settingFieldRow {
+            label {
+                color: var(--palette-slate-700);
+                font-weight: 500;
+            }
+
+            .settingInput,
+            .settingSelect {
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-300);
+                color: var(--text-on-light);
+
+                &:focus {
+                    border-color: var(--brand-primary);
+                    background: var(--bg-surface-light);
+                }
+
+                option {
+                    background: var(--bg-surface-light);
+                    color: var(--text-on-light);
+                }
+            }
+        }
+    }
+
+    .indicatorModalFooter {
+        background: var(--palette-slate-50);
+        border-top: 1px solid var(--palette-slate-200);
+
+        .resetBtn {
+            background: var(--bg-surface-light);
+            border: 1px solid var(--palette-slate-300);
+            color: var(--palette-slate-700);
+
+            &:hover {
+                background: var(--palette-slate-100);
+                border-color: var(--palette-slate-400);
+                color: var(--text-on-light);
+            }
+        }
+
+        .doneBtn,
+        .applyBtn {
+            background: var(--brand-primary);
+            color: var(--text-on-dark);
+            border: 1px solid var(--brand-primary);
+
+            &:hover {
+                background: var(--palette-emerald-500);
+            }
+        }
+    }
+}
+
+
+
+
+/* ==========================================================================
+   Chart Settings Modal — Light Theme Override
+   ========================================================================== */
+.lightSettingsModal {
+    background: var(--bg-surface-light);
+    border: 1px solid var(--palette-slate-300);
+    box-shadow: 0 20px 40px rgba(var(--palette-black-rgb), 0.12);
+    color: var(--text-on-light);
+
+    .settingsHeader {
+        background: var(--bg-surface-light);
+        border-bottom: 1px solid var(--palette-slate-200);
+
+        h3 {
+            color: var(--text-on-light);
+        }
+
+        .closeBtn {
+            color: var(--palette-slate-500);
+
+            &:hover {
+                color: var(--text-on-light);
+                background: var(--palette-slate-100);
+            }
+        }
+    }
+
+    .settingsBody {
+        background: var(--bg-surface-light);
+
+        .settingSection {
+            h4 {
+                color: var(--palette-slate-500);
+                border-bottom: 1px solid var(--palette-slate-200);
+            }
+
+            .settingRow {
+                label {
+                    color: var(--palette-slate-700);
+                }
+            }
+        }
+    }
+
+    .settingsFooter {
+        background: var(--palette-slate-50);
+        border-top: 1px solid var(--palette-slate-200);
+
+        .resetBtn {
+            background: var(--bg-surface-light);
+            border: 1px solid var(--palette-slate-300);
+            color: var(--palette-slate-700);
+
+            &:hover {
+                background: var(--palette-slate-100);
+                border-color: var(--palette-slate-400);
+                color: var(--text-on-light);
+            }
+        }
+
+        .applyBtn {
+            background: var(--brand-primary);
+            color: var(--text-on-dark);
+            border: 1px solid var(--brand-primary);
+
+            &:hover {
+                background: var(--palette-emerald-500);
+            }
+        }
+    }
+}

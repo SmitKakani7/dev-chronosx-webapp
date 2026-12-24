@@ -1,0 +1,419 @@
+/* ==========================================================================
+   AI Assistant / Copilot - Markdown & Backend Response Widgets Light Theme
+   Ensures AI-generated indicator cards, structure breakdown, metric boxes,
+   confluence pills, news feeds, and economic calendars display with crisp,
+   institutional contrast across all light theme selectors.
+   ========================================================================== */
+
+:global(html.light) .aiAssistant,
+:global(html[data-theme="light"]) .aiAssistant,
+.aiAssistant.isLight {
+    /* ── 1. Backend Response Widgets Light Theme ──────────────────────────── */
+    .executiveSummaryCard {
+        background: var(--palette-emerald-100);
+        border-color: rgba(var(--palette-emerald-500-rgb), 0.35);
+        box-shadow: 0 4px 14px rgba(var(--palette-emerald-500-rgb), 0.08);
+
+        .summaryHeader {
+            border-color: rgba(var(--palette-emerald-500-rgb), 0.2);
+
+            .summaryTitle {
+                color: var(--palette-emerald-800);
+            }
+
+            .summaryIcon {
+                background: rgba(var(--palette-emerald-500-rgb), 0.15);
+                color: var(--palette-emerald-600);
+                border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+            }
+
+            .summaryPill {
+                background: rgba(var(--palette-emerald-500-rgb), 0.15);
+                color: var(--palette-emerald-600);
+            }
+
+            .copySummaryBtn {
+                color: var(--palette-emerald-800);
+                background: var(--bg-surface-light);
+                border-color: var(--palette-emerald-light);
+
+                &:hover {
+                    background: var(--palette-emerald-50);
+                }
+            }
+        }
+
+        .summaryBody {
+            color: #1F2937;
+
+            p {
+                color: #1F2937;
+            }
+
+            ul li {
+                color: #1F2937;
+
+                strong {
+                    color: var(--palette-emerald-800);
+                }
+            }
+        }
+    }
+
+    .analysisHeaderStrip {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
+
+        .statItem {
+            .statLabel {
+                color: var(--palette-slate-500);
+            }
+
+            .statValue {
+                color: var(--text-on-light);
+            }
+        }
+    }
+
+    .liveIndicatorsGrid {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
+
+        .sectionTitleRow {
+            color: var(--palette-slate-600);
+            border-color: var(--palette-slate-200);
+        }
+
+        .indicatorCard {
+            background: var(--bg-surface-light);
+            border-color: var(--palette-slate-200);
+
+            .indicatorName {
+                color: var(--palette-slate-500);
+            }
+
+            .indicatorValue {
+                color: var(--text-on-light);
+            }
+        }
+    }
+
+    .patternsStrip {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
+
+        .patternsTitle {
+            color: var(--palette-slate-600);
+        }
+
+        .levelPill {
+            &.supportPill {
+                background: var(--palette-emerald-50);
+                color: var(--palette-emerald-700);
+                border-color: #81d9ff;
+            }
+
+            &.resistancePill {
+                background: #FEF2F2;
+                color: #B91C1C;
+                border-color: #FECACA;
+            }
+
+            &.patternPill {
+                background: var(--palette-emerald-50);
+                color: var(--palette-emerald-700);
+                border-color: #81d9ff;
+            }
+        }
+    }
+
+    .riskFlagsCard {
+        background: rgba(245, 158, 11, 0.08);
+        border-color: rgba(245, 158, 11, 0.4);
+
+        .riskHeader {
+            color: #B45309;
+        }
+
+        .riskList li {
+            color: #78350F;
+        }
+    }
+
+    .macroNewsCard {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
+
+        .newsHeader {
+            color: var(--palette-slate-600);
+            border-color: var(--palette-slate-200);
+        }
+
+        .newsItem {
+            background: var(--bg-surface-light);
+            border-color: var(--palette-slate-200);
+
+            .newsTitleLink {
+                color: var(--text-on-light);
+            }
+
+            .newsSource {
+                color: var(--palette-slate-500);
+            }
+
+            .newsSummary {
+                color: var(--palette-slate-700);
+            }
+        }
+    }
+
+    .calendarEventsCard {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
+
+        .calendarHeader {
+            color: var(--palette-slate-600);
+            border-color: var(--palette-slate-200);
+        }
+
+        .eventsTable {
+            th {
+                color: var(--palette-slate-500);
+                border-color: var(--palette-slate-200);
+                background: var(--palette-slate-100);
+            }
+
+            td {
+                color: var(--text-on-light);
+                border-color: var(--palette-slate-200);
+            }
+        }
+    }
+
+    .llmUsageBadge {
+        color: var(--palette-slate-400);
+    }
+
+    .detailedAnalysisSectionHeader {
+        &::after {
+            background: linear-gradient(90deg, rgba(var(--palette-black-rgb), 0.1) 0%, transparent 100%);
+        }
+
+        .detailedSectionPill {
+            background: var(--palette-slate-100);
+            color: var(--palette-slate-600);
+            border-color: var(--palette-slate-200);
+
+            svg {
+                color: #0284C7;
+            }
+        }
+    }
+
+    /* ── 2. Markdown Embedded Cards & Badges Light Theme ────────────────── */
+    .chatMarkdown,
+    .assistantMessage .chatMarkdown {
+        color: var(--text-on-light);
+
+        :global(div),
+        :global(section),
+        :global(article) {
+            &[style*="background"],
+            &[style*="Background"],
+            &[style*="border"],
+            &[style*="Border"] {
+                background: var(--palette-slate-50);
+                background-color: var(--palette-slate-50);
+                border-color: var(--palette-slate-200);
+                color: var(--text-on-light);
+                box-shadow: 0 1px 3px rgba(var(--palette-slate-900-rgb), 0.05);
+
+                h1, h2, h3, h4, h5, h6,
+                strong, b, [style*="font-weight"], [style*="bold"], [style*="uppercase"] {
+                    color: var(--text-on-light);
+
+                    &.signalBullishText,
+                    .signalBullishText {
+                        color: var(--palette-emerald-600);
+                        font-weight: 700;
+                    }
+
+                    &.signalBearishText,
+                    .signalBearishText {
+                        color: var(--palette-red-600);
+                        font-weight: 700;
+                    }
+
+                    &.signalWarningText,
+                    .signalWarningText {
+                        color: var(--palette-amber-600);
+                        font-weight: 700;
+                    }
+                }
+
+                .signalBullishText {
+                    color: var(--palette-emerald-600);
+                    font-weight: 700;
+                }
+
+                .signalBearishText {
+                    color: var(--palette-red-600);
+                    font-weight: 700;
+                }
+
+                .signalWarningText {
+                    color: var(--palette-amber-600);
+                    font-weight: 700;
+                }
+
+                :global(div)[style*="background"],
+                :global(div)[style*="Background"],
+                :global(div)[style*="border"],
+                :global(div)[style*="Border"] {
+                    background: var(--bg-surface-light);
+                    background-color: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--text-on-light);
+                    box-shadow: 0 1px 2px rgba(var(--palette-slate-900-rgb), 0.04);
+
+                    span, p, div, label {
+                        color: var(--palette-slate-600);
+                    }
+
+                    strong, b, [style*="font-size: 1"], [style*="font-size: 2"], [style*="font-size:1"], [style*="font-size:2"], [style*="bold"] {
+                        color: var(--text-on-light);
+                    }
+                }
+            }
+        }
+
+        :global(span),
+        :global(div) {
+            &[style*="var(--palette-emerald-500)"],
+            &[style*="var(--palette-emerald-600)"],
+            &[style*="var(--brand-primary)"],
+            &[style*="#22c55e"],
+            &[style*="#16a34a"],
+            &[style*="rgb(16, 185"],
+            &[style*="rgba(16, 185"],
+            &[style*="rgb(24, 201"],
+            &[style*="rgba(24, 201"] {
+                background: var(--palette-emerald-50);
+                background-color: var(--palette-emerald-50);
+                border-color: #81d9ff;
+                color: var(--palette-emerald-700);
+
+                * {
+                    color: var(--palette-emerald-700);
+                }
+            }
+
+            &[style*="var(--palette-red-500)"],
+            &[style*="var(--palette-red-600)"],
+            &[style*="#b91c1c"],
+            &[style*="var(--palette-red-400)"],
+            &[style*="rgb(239, 68"],
+            &[style*="rgba(239, 68"],
+            &[style*="rgb(220, 38"],
+            &[style*="rgba(220, 38"] {
+                background: #fef2f2;
+                background-color: #fef2f2;
+                border-color: #fecaca;
+                color: #b91c1c;
+
+                * {
+                    color: #b91c1c;
+                }
+            }
+
+            &[style*="#a855f7"],
+            &[style*="#9333ea"],
+            &[style*="var(--palette-purple-600)"],
+            &[style*="#c084fc"],
+            &[style*="rgb(168, 85"],
+            &[style*="rgba(168, 85"],
+            &[style*="rgb(147, 51"],
+            &[style*="rgba(147, 51"] {
+                background: #f5f3ff;
+                background-color: #f5f3ff;
+                border-color: #ddd6fe;
+                color: #6d28d9;
+
+                * {
+                    color: #6d28d9;
+                }
+            }
+
+            &[style*="var(--palette-amber-500)"],
+            &[style*="var(--palette-amber-600)"],
+            &[style*="#b45309"],
+            &[style*="#fbbf24"],
+            &[style*="rgb(245, 158"],
+            &[style*="rgba(245, 158"],
+            &[style*="rgb(217, 119"],
+            &[style*="rgba(217, 119"] {
+                background: #fffbeb;
+                background-color: #fffbeb;
+                border-color: #fde68a;
+                color: #b45309;
+
+                * {
+                    color: #b45309;
+                }
+            }
+        }
+    }
+
+    /* ── 9. Dynamic Decision Options & Follow-ups Light Theme ─────── */
+    .dynamicSectionHeader {
+        color: var(--palette-slate-600);
+        font-weight: 700;
+    }
+
+    .dynamicOptionCard {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        color: var(--palette-slate-800);
+        box-shadow: 0 2px 6px rgba(var(--palette-black-rgb), 0.04);
+
+        .dynamicOptionLabel {
+            color: var(--palette-slate-800);
+            font-weight: 600;
+        }
+
+        .dynamicOptionArrow {
+            color: var(--palette-emerald-500);
+            opacity: 0.85;
+        }
+
+        &:hover:not(:disabled) {
+            background: var(--palette-slate-50);
+            border-color: var(--palette-emerald-500);
+            color: var(--text-on-light);
+            box-shadow: 0 4px 12px rgba(var(--palette-emerald-500-rgb), 0.15);
+
+            .dynamicOptionLabel {
+                color: var(--text-on-light);
+            }
+
+            .dynamicOptionArrow {
+                color: var(--palette-emerald-500);
+                opacity: 1;
+                transform: translateX(2px);
+            }
+        }
+    }
+
+    .followUpChip {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        color: var(--palette-slate-700);
+        box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
+
+        &:hover:not(:disabled) {
+            background: var(--palette-slate-50);
+            color: var(--text-on-light);
+            border-color: var(--palette-emerald-500);
+        }
+    }
+}

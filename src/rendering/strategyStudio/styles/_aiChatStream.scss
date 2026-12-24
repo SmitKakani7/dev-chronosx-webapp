@@ -1,0 +1,553 @@
+/* ACTIVE CHAT VIEW (Tradezee Stream UI with Smooth Mouse Scroll) */
+.tradezeeChatViewContainer {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+
+    [data-theme='light'] & { background: transparent; }
+}
+
+.tradezeeChatScrollArea {
+    flex: 1 1 0%;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    scroll-behavior: smooth;
+    padding: 24px 20px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+}
+
+.tradezeeChatStream {
+    width: 100%;
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    pointer-events: auto;
+}
+
+/* Dedicated bottom spacer ensuring clean visual margin at bottom of stream */
+.chatBottomSpacer {
+    height: 36px;
+    min-height: 36px;
+    width: 100%;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.chatUserRow {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.chatUserBubble {
+    background: var(--brand-primary);
+    color: var(--button-primary-text);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 12px 18px;
+    border-radius: 16px 16px 4px 16px;
+    max-width: 78%;
+    box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.25);
+    word-break: break-word;
+}
+
+.chatAiRow {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.chatAiContentWrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 85%;
+    width: 100%;
+}
+
+.chatAiBubble {
+    background: rgba(14, 20, 26, 0.8);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+    border-radius: 16px 16px 16px 4px;
+    padding: 14px 18px;
+    color: var(--palette-slate-200);
+    font-size: 14px;
+    line-height: 1.6;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    word-break: break-word;
+    white-space: pre-wrap;
+    text-align: justify;
+    text-justify: inter-word;
+
+    p {
+        margin: 0 0 8px;
+        text-align: justify;
+        text-justify: inter-word;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    [data-theme='light'] & {
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
+        color: var(--palette-slate-800);
+    }
+}
+
+.chatLoadingBubble {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 20px;
+    background: rgba(14, 20, 26, 0.85);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+    border-radius: 14px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    [data-theme='light'] & {
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
+    }
+}
+
+.typingDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--palette-slate-400);
+    opacity: 0.35;
+    animation: typingBounce 1.4s ease-in-out infinite;
+
+    &:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+    &:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+}
+
+@keyframes typingBounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.35;
+    }
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+.chatSuggestionChipsRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+    background: transparent;
+    border: none;
+    padding: 0;
+
+    [data-theme='light'] & {
+        background: transparent;
+        border: none;
+        padding: 0;
+    }
+}
+
+.chatSuggestionChip {
+    background: transparent;
+    border: none;
+    border-radius: 9999px;
+    padding: 4px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--brand-primary);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family:var(--font-roboto-sans);
+    display: inline-flex;
+    align-items: center;
+
+    &:hover {
+        background: rgba(var(--palette-emerald-rgb), 0.15);
+        color: var(--text-on-dark);
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+        background: rgba(var(--palette-emerald-rgb), 0.25);
+    }
+
+    [data-theme='light'] & {
+        background: transparent;
+        border: none;
+        color: var(--palette-emerald-600);
+
+        &:hover {
+            background: rgba(var(--palette-emerald-600-rgb), 0.08);
+            color: var(--palette-emerald-900);
+            transform: translateY(-1px);
+        }
+    }
+}
+
+/* Blueprint Card in Chat */
+.chatBlueprintCard {
+    background: rgba(10, 17, 26, 0.9);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.4);
+
+    [data-theme='light'] & {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-black-rgb), 0.08);
+        box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.04);
+    }
+}
+
+.chatBlueprintHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-on-dark);
+
+    [data-theme='light'] & {
+        color: var(--palette-emerald-800);
+    }
+}
+
+.chatBlueprintParams {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chatBlueprintParamBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(var(--palette-emerald-rgb), 0.1);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--palette-slate-200);
+
+    strong {
+        color: var(--brand-primary);
+    }
+
+    [data-theme='light'] & {
+        background: var(--palette-emerald-100);
+        color: var(--palette-emerald-700);
+        strong {
+            color: var(--palette-emerald-700);
+        }
+    }
+}
+
+.chatBlueprintActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btnChatBlueprintPrimary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--brand-primary);
+    color: var(--button-primary-text);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: #1da9e8;
+        box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.4);
+    }
+}
+
+.btnChatBlueprintSecondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(var(--palette-emerald-rgb), 0.12);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    color: var(--brand-primary);
+    font-weight: 600;
+    font-size: 12px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: rgba(var(--palette-emerald-rgb), 0.22);
+    }
+}
+
+/* Pinned Bottom Input Bar for Chat */
+.tradezeeChatBottomBar {
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    padding: 20px 20px 24px 20px;
+    background: linear-gradient(180deg, rgba(4, 7, 9, 0) 0%, rgba(4, 7, 9, 0.6) 35%, rgba(4, 7, 9, 0.98) 100%);
+    display: flex;
+    justify-content: center;
+    z-index: 25;
+    box-sizing: border-box;
+    pointer-events: auto;
+
+    [data-theme='light'] & {
+        background: linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, rgba(248, 250, 252, 0.6) 35%, var(--palette-slate-50) 100%);
+    }
+}
+
+.tradezeeChatBottomCard {
+    width: 100%;
+    max-width: 860px;
+    background: var(--palette-black);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.32);
+    border-radius: 18px;
+    padding: 14px 18px 10px 18px;
+    box-sizing: border-box;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 20px 50px rgba(var(--palette-black-rgb), 0.75), 0 0 20px rgba(var(--palette-emerald-rgb), 0.08), inset 0 1px 1px 0 rgba(var(--palette-white-rgb), 0.06);
+    transition: all 0.25s ease;
+    pointer-events: auto;
+
+    &:focus-within {
+        border-color: var(--brand-primary);
+        box-shadow: 0 20px 50px rgba(var(--palette-black-rgb), 0.6), 0 0 32px rgba(var(--palette-emerald-rgb), 0.28), inset 0 1px 1px 0 rgba(var(--palette-emerald-rgb), 0.35);
+    }
+
+    [data-theme='light'] & {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-black-rgb), 0.1);
+        box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.06);
+
+        &:focus-within {
+            background: var(--bg-surface-light);
+            border-color: var(--palette-emerald-600);
+            box-shadow: 0 0 0 3px rgba(var(--palette-emerald-600-rgb), 0.12), 0 12px 32px rgba(var(--palette-black-rgb), 0.08);
+        }
+    }
+}
+
+/* ── Streaming Cursor Animation ── */
+.streamingCursorChar {
+    color: var(--brand-primary);
+    font-weight: 300;
+    animation: cursorBlink 0.8s ease-in-out infinite;
+    margin-left: 1px;
+
+    [data-theme='light'] & {
+        color: var(--palette-emerald-600);
+    }
+}
+
+@keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ── Chat Progress Steps Card ── */
+.chatProgressStepsCard {
+    background: rgba(10, 17, 26, 0.92);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.35);
+    animation: fadeInScale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 85%;
+
+    [data-theme='light'] & {
+        background: var(--palette-emerald-100);
+        border-color: #81d9ff;
+        box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.06);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.progressStepsHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brand-primary);
+    letter-spacing: -0.01em;
+
+    [data-theme='light'] & {
+        color: var(--palette-emerald-800);
+    }
+}
+
+.progressStepsList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.progressStep {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: stepSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes stepSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.progressStepActive {
+    background: rgba(var(--palette-emerald-rgb), 0.08);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+
+    .progressStepLabel {
+        color: var(--text-on-dark);
+    }
+
+    [data-theme='light'] & {
+        background: var(--palette-emerald-50);
+        border-color: #81d9ff;
+
+        .progressStepLabel {
+            color: var(--palette-emerald-800);
+        }
+    }
+}
+
+.progressStepDone {
+    .progressStepLabel {
+        color: var(--brand-primary);
+    }
+
+    [data-theme='light'] & {
+        .progressStepLabel {
+            color: var(--palette-emerald-600);
+        }
+    }
+}
+
+.progressStepPending {
+    opacity: 0.4;
+}
+
+.progressStepIcon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.progressSpinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(var(--palette-emerald-rgb), 0.25);
+    border-top-color: var(--brand-primary);
+    border-radius: 50%;
+    animation: progressSpin 0.7s linear infinite;
+}
+
+@keyframes progressSpin {
+    to { transform: rotate(360deg); }
+}
+
+.progressDotPending {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--palette-slate-600);
+
+    [data-theme='light'] & {
+        background: var(--palette-slate-300);
+    }
+}
+
+.progressStepLabel {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--palette-slate-400);
+    transition: color 0.2s ease;
+
+    [data-theme='light'] & {
+        color: var(--palette-slate-500);
+    }
+}

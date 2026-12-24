@@ -1,0 +1,575 @@
+/* ============================================================
+   FEATURED BROKERS & HUB BANNER CARDS ROW
+   ============================================================ */
+
+.featuredBrokersSection {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.featuredBrokersHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 33px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.featuredBrokersHeaderLeft {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .featuredBrokersIcon {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, rgba(0, 183, 255, 0.18) 0%, rgba(25, 66, 75, 0.36) 100%);
+        border: 1px solid rgba(107, 197, 224, 0.36);
+        color: #81d9ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 0 14px rgba(0, 183, 255, 0.18), inset 0 1px 0 rgba(186, 230, 253, 0.2);
+
+        [data-theme='light'] &,
+        :global(html.light) & {
+            background: rgba(var(--palette-emerald-rgb), 0.14);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+            color: var(--palette-emerald-600);
+            box-shadow: none;
+            border-radius: 9px;
+        }
+    }
+
+    .featuredBrokersTitle {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-on-dark);
+        margin: 0;
+        font-family: var(--font-roboto-sans);
+        line-height: 1.2;
+
+        @include respond-to('sm') {
+            font-size: 15px;
+        }
+
+        [data-theme='light'] &,
+        :global(html.light) & {
+            color: var(--text-on-light);
+        }
+    }
+}
+
+.viewAllBrokersLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--brand-primary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    padding: 4px 8px;
+    border-radius: 6px;
+
+    &:hover {
+        color: var(--palette-emerald-300);
+        background: rgba(var(--palette-emerald-rgb), 0.08);
+        transform: translateX(2px);
+    }
+}
+
+/* ── Banner Cards Responsive Grid ── */
+.featuredBrokersGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+
+    @media (min-width: 1025px) {
+        &.cols3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 1440px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    @media (max-width: 1024px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+/* ── Unified Banner Card (Consistent with Quick Actions & Hero) ── */
+.hubCard {
+    @include lunarCardSheen;
+    background:
+        radial-gradient(ellipse 75% 85% at 100% 0%, rgba(0, 183, 255, 0.13) 0%, rgba(25, 66, 75, 0.15) 48%, transparent 78%),
+        radial-gradient(ellipse 55% 60% at 0% 100%, rgba(53, 94, 177, 0.14) 0%, transparent 72%),
+        linear-gradient(160deg, #0c1927 0%, #071019 56%, #050a10 100%);
+    border: 1px solid rgba(107, 197, 224, 0.22);
+    border-radius: 16px;
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.5),
+        0 0 18px rgba(0, 183, 255, 0.06),
+        inset 0 1px 0 rgba(186, 230, 253, 0.12);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 11px;
+    text-decoration: none;
+    cursor: pointer;
+    animation: dashFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+
+    /* Centered hairline accent bar that expands cleanly on hover */
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent 0%, #00b7ff 45%, #81d9ff 55%, transparent 100%);
+        transform: scaleX(0.32);
+        transform-origin: center;
+        opacity: 0.7;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    /* Staggered soft wave delay across the 3 ecosystem cards */
+    &:nth-child(2) .hubEdgeBeam::after {
+        animation-delay: 1.8s;
+    }
+
+    &:nth-child(3) .hubEdgeBeam::after {
+        animation-delay: 3.6s;
+    }
+
+    /* Harmonious Sapphire-Cobalt accent (same Lunar Wolf palette as CTA gradient) */
+    &.hubVariantEducation {
+        &::before {
+            background: linear-gradient(90deg, transparent 0%, #355eb1 35%, #60a5fa 50%, #38bdf8 65%, transparent 100%);
+        }
+
+        .hubEdgeBeam::after {
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(59, 130, 246, 0.28) 25%,
+                #dbeafe 52%,
+                #60a5fa 72%,
+                transparent 100%
+            );
+            box-shadow: 0 0 10px rgba(96, 165, 250, 0.72);
+        }
+
+        .bannerIconBadge {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(53, 94, 177, 0.32) 100%);
+            border-color: rgba(96, 165, 250, 0.4);
+            color: #93c5fd;
+            box-shadow: 0 0 14px rgba(59, 130, 246, 0.18), inset 0 1px 0 rgba(191, 219, 254, 0.2);
+        }
+
+        .bannerSubtitle {
+            color: #7dd3fc;
+        }
+
+        .bannerTag {
+            color: #bfdbfe;
+            background: rgba(53, 94, 177, 0.28);
+            border-color: rgba(96, 165, 250, 0.28);
+        }
+    }
+
+    /* Harmonious Glacial-Teal accent (same Lunar Wolf palette as ambient aura) */
+    &.hubVariantCommunity {
+        &::before {
+            background: linear-gradient(90deg, transparent 0%, #0ea5e9 35%, #2dd4bf 50%, #34d399 65%, transparent 100%);
+        }
+
+        .hubEdgeBeam::after {
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(20, 184, 166, 0.28) 25%,
+                #ccfbf1 52%,
+                #2dd4bf 72%,
+                transparent 100%
+            );
+            box-shadow: 0 0 10px rgba(45, 212, 191, 0.72);
+        }
+
+        .bannerIconBadge {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.2) 0%, rgba(25, 66, 75, 0.38) 100%);
+            border-color: rgba(45, 212, 191, 0.38);
+            color: #5eead4;
+            box-shadow: 0 0 14px rgba(20, 184, 166, 0.18), inset 0 1px 0 rgba(153, 246, 228, 0.2);
+        }
+
+        .bannerSubtitle {
+            color: #5eead4;
+        }
+
+        .bannerTag {
+            color: #99f6e4;
+            background: rgba(25, 66, 75, 0.42);
+            border-color: rgba(45, 212, 191, 0.26);
+        }
+    }
+
+    @include respond-to('sm') {
+        padding: 13px 14px;
+        border-radius: 12px;
+    }
+
+    &:hover {
+        transform: translateY(-3px);
+        border-color: rgba(129, 217, 255, 0.48);
+        box-shadow:
+            0 16px 34px rgba(0, 0, 0, 0.6),
+            0 0 24px rgba(0, 183, 255, 0.18),
+            inset 0 1px 0 rgba(186, 230, 253, 0.18);
+
+        &::before {
+            transform: scaleX(1);
+            opacity: 1;
+        }
+
+        .bannerIconBadge {
+            transform: translateY(-1px) scale(1.06);
+        }
+
+        .bannerCtaText {
+            color: #e0f2fe;
+        }
+
+        .bannerCtaArrow {
+            background: var(--button-cta-bg);
+            border-color: rgba(186, 230, 253, 0.36);
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(0, 183, 255, 0.4);
+            transform: translateX(3px);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--brand-primary);
+        outline-offset: 2px;
+    }
+
+    .bannerTopRow {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .bannerIdentity {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .bannerIconBadge {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, rgba(0, 183, 255, 0.18) 0%, rgba(25, 66, 75, 0.34) 100%);
+        border: 1px solid rgba(107, 197, 224, 0.34);
+        color: #81d9ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.25s ease;
+    }
+
+    .bannerLogoBadge {
+        height: 42px;
+        min-width: 44px;
+        max-width: 126px;
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: rgba(var(--palette-white-rgb), 0.06);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.26);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        &.bannerLogoLight {
+            background: #eef4fa;
+            border-color: rgba(var(--palette-white-rgb), 0.25);
+        }
+
+        img {
+            display: block;
+            max-width: 102px;
+            height: 26px;
+            object-fit: contain;
+        }
+    }
+
+    .bannerLogoInitial {
+        color: var(--brand-primary);
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .bannerTitleGroup {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    .bannerCardTitle {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--text-on-dark);
+        margin: 0;
+        line-height: 1.25;
+        font-family: var(--font-roboto-sans);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .bannerSubtitle {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #7dd3fc;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .bannerTag {
+        font-size: 9.5px;
+        font-weight: 700;
+        color: #94a3b8;
+        background: rgba(var(--palette-white-rgb), 0.05);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.09);
+        border-radius: 5px;
+        padding: 3px 7px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .bannerDescription {
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #94a3b8;
+        margin: 0;
+        min-height: 36px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .bannerFooter {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 44px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(107, 197, 224, 0.12);
+    }
+
+    .brokerButtonsRow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .brokerVisitBtn {
+        flex: 1;
+        min-width: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        background: rgba(0, 183, 255, 0.1);
+        border: 1px solid rgba(107, 197, 224, 0.42);
+        border-radius: 9999px;
+        padding: 7px 12px;
+        color: #bae6fd;
+        font-size: 11.5px;
+        font-weight: 600;
+        font-family: var(--font-roboto-sans);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: all 0.22s ease;
+
+        svg {
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            background: rgba(0, 183, 255, 0.2);
+            border-color: #81d9ff;
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(0, 183, 255, 0.2);
+        }
+    }
+
+    .brokerDetailsBtn {
+        position: relative;
+        overflow: hidden;
+        flex: 1.1;
+        min-width: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        background: var(--button-cta-bg);
+        border: 1px solid rgba(186, 230, 253, 0.24);
+        border-radius: 40px;
+        padding: 7px 12px;
+        color: var(--button-cta-text);
+        font-size: 11.5px;
+        font-weight: 700;
+        font-family: var(--font-roboto-sans);
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow: 0 4px 18px rgba(53, 94, 177, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        transition: all 0.22s ease;
+
+        svg {
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            background: var(--button-cta-hover-bg);
+            border-color: rgba(186, 230, 253, 0.45);
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(61, 149, 192, 0.48), 0 0 16px rgba(0, 183, 255, 0.24);
+        }
+    }
+
+    .bannerCtaRight {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+    }
+
+    .bannerCtaText {
+        color: #81d9ff;
+        font-size: 12px;
+        font-weight: 700;
+        transition: color 0.2s ease;
+    }
+
+    .bannerCtaArrow {
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        background: rgba(0, 183, 255, 0.14);
+        border: 1px solid rgba(107, 197, 224, 0.3);
+        color: #81d9ff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.22s ease;
+        flex-shrink: 0;
+    }
+}
+
+/* ── Banner Loading Skeleton ── */
+@keyframes bannerPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.85; }
+}
+
+.bannerSkeletonCard {
+    background: rgba(10, 17, 26, 0.8);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.16);
+    border-radius: 14px;
+    padding: 15px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: bannerPulse 1.4s ease-in-out infinite;
+
+    .bannerSkeletonTop {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+    }
+
+    .bannerSkeletonIcon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(var(--palette-white-rgb), 0.07);
+        flex-shrink: 0;
+    }
+
+    .bannerSkeletonMeta {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .bannerSkeletonTitle {
+        height: 14px;
+        width: 55%;
+        border-radius: 5px;
+        background: rgba(var(--palette-white-rgb), 0.08);
+    }
+
+    .bannerSkeletonSub {
+        height: 11px;
+        width: 40%;
+        border-radius: 5px;
+        background: rgba(var(--palette-white-rgb), 0.06);
+    }
+
+    .bannerSkeletonTag {
+        width: 56px;
+        height: 18px;
+        border-radius: 4px;
+        background: rgba(var(--palette-white-rgb), 0.06);
+    }
+
+    .bannerSkeletonDesc {
+        height: 32px;
+        width: 100%;
+        border-radius: 6px;
+        background: rgba(var(--palette-white-rgb), 0.05);
+    }
+
+    .bannerSkeletonFooter {
+        height: 22px;
+        width: 100%;
+        border-radius: 6px;
+        background: rgba(var(--palette-white-rgb), 0.05);
+    }
+}

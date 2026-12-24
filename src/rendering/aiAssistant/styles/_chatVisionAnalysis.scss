@@ -1,0 +1,594 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.aiAssistant {
+    .chatSingleBody {
+        // Vision Analysis Accordions
+        .visionAnalysisContainer {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+
+            .visionAccordionList {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            // Shared structural styling
+            .visionAccordionCard {
+                border-radius: 10px;
+                overflow: hidden;
+                transition: all 0.2s ease;
+
+                .visionAccordionHeader {
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 12px 16px;
+                    border: none;
+                    cursor: pointer;
+                    text-align: left;
+
+                    .visionHeaderLeft {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        flex-wrap: wrap;
+
+                        .visionSectionIcon {
+                            display: flex;
+                            align-items: center;
+                        }
+
+                        .visionSectionTitle {
+                            font-family: var(--font-roboto-sans);
+                            font-size: 14px;
+                            font-weight: 700;
+                        }
+
+                        .visionTrendBadges {
+                            display: flex;
+                            gap: 6px;
+                        }
+                    }
+
+                    .visionChevron {
+                        transition: transform 0.25s ease;
+                        display: flex;
+                        align-items: center;
+
+                        &.visionChevronOpen {
+                            transform: rotate(180deg);
+                        }
+                    }
+                }
+
+                .visionAccordionCollapse {
+                    display: none;
+
+                    &.visionAccordionCollapseOpen {
+                        display: block;
+                    }
+
+                    .visionAccordionCollapseInner {
+                        padding: 0 16px 14px 16px;
+
+                        .visionAccordionBody {
+                            padding-top: 12px;
+                            font-size: 13px;
+                            line-height: 1.6;
+
+                            .visionSectionDetails {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+
+                                .visionBadgesRow {
+                                    display: flex;
+                                    flex-wrap: wrap;
+                                    gap: 6px;
+                                }
+
+                                .visionObservationText,
+                                .visionDescText,
+                                .visionPatternText,
+                                .visionSummaryText,
+                                .visionZoneText {
+                                    font-size: 13px;
+                                    margin: 0;
+                                }
+
+                                .visionSwingGrid {
+                                    display: grid;
+                                    grid-template-columns: repeat(2, 1fr);
+                                    gap: 8px;
+
+                                    .visionSwingBox {
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 6px;
+                                        padding: 6px 10px;
+                                        border-radius: 6px;
+
+                                        .visionSwingLabel {
+                                            font-size: 12px;
+                                        }
+                                    }
+                                }
+
+                                .visionLevelsGrid {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                                    gap: 10px;
+                                    width: 100%;
+                                }
+
+                                .visionActionsGrid {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                                    gap: 10px;
+                                    width: 100%;
+                                }
+
+                                .visionCardsGrid {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                                    gap: 8px;
+                                    width: 100%;
+                                }
+
+                                .visionLevelsGroup {
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: 6px;
+                                    height: 100%;
+
+                                    .visionGroupTitleGreen,
+                                    .visionGroupTitleRed {
+                                        font-size: 13px;
+                                        font-weight: 700;
+                                        margin: 0 0 4px 0;
+                                    }
+                                }
+
+                                .visionCardsCol {
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: 6px;
+                                    height: 100%;
+                                }
+
+                                .visionLevelCardGreen,
+                                .visionLevelCardRed,
+                                .visionZoneCard,
+                                .visionZoneCardGreen,
+                                .visionZoneCardRed,
+                                .visionActionCardGreen,
+                                .visionActionCardRed {
+                                    border-radius: 8px;
+                                    padding: 8px 12px;
+
+                                    .visionLevelInfo,
+                                    .visionZoneText,
+                                    .visionActionText {
+                                        font-size: 12px;
+                                        margin: 4px 0 0 0;
+                                    }
+                                }
+
+                                .visionZonesGrid {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                                    gap: 8px;
+                                }
+
+                                .visionFieldBlock {
+                                    border-radius: 6px;
+                                    padding: 8px 10px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // ==========================================
+            // DARK THEME STYLING
+            // ==========================================
+            :global(html.dark) &,
+            :global([data-theme='dark']) &,
+            :global(.dark) & {
+                .visionSummaryCard {
+                    background: linear-gradient(145deg, rgba(18, 16, 11, 0.95) 0%, rgba(8, 8, 8, 0.98) 100%);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                    border-radius: 12px;
+                    padding: 14px 18px;
+                    color: var(--palette-slate-200);
+                    box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.6);
+                }
+
+                .visionOverviewCard {
+                    background: #0f1926;
+                    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+                    border-radius: 10px;
+                    padding: 12px 16px;
+                    color: var(--palette-slate-300);
+                }
+
+                .visionWarningCard {
+                    background: rgba(14, 165, 233, 0.12);
+                    border: 1px solid rgba(14, 165, 233, 0.35);
+                    border-radius: 8px;
+                    padding: 10px 14px;
+                    color: var(--palette-blue-400);
+                }
+
+                .visionAccordionCard {
+                    background: #080808;
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+
+                    &.visionAccordionOpen {
+                        border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                        box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.6);
+                    }
+
+                    .visionAccordionHeader {
+                        background: transparent;
+                        color: var(--text-on-dark);
+
+                        &:hover {
+                            background: rgba(var(--palette-white-rgb), 0.02);
+                        }
+
+                        .visionSectionIcon,
+                        .visionSectionTitle {
+                            color: var(--brand-primary);
+                        }
+
+                        .visionChevron {
+                            color: rgba(var(--palette-white-rgb), 0.5);
+
+                            &.visionChevronOpen {
+                                color: var(--brand-primary);
+                            }
+                        }
+                    }
+
+                    .visionAccordionCollapseInner {
+                        border-top: 1px solid rgba(var(--palette-white-rgb), 0.05);
+
+                        .visionAccordionBody {
+                            color: var(--palette-slate-300);
+
+                            .visionObservationText,
+                            .visionDescText,
+                            .visionPatternText,
+                            .visionSummaryText,
+                            .visionZoneText {
+                                color: var(--palette-slate-300);
+                                strong { color: var(--text-on-dark); }
+                            }
+
+                            .visionObservationText {
+                                color: var(--brand-primary);
+                                strong { color: #7DD3FC; }
+                            }
+
+                            .visionSwingGrid .visionSwingBox {
+                                background: rgba(var(--palette-black-rgb), 0.4);
+                                border: 1px solid rgba(var(--palette-white-rgb), 0.06);
+                                .visionSwingLabel { color: rgba(var(--palette-white-rgb), 0.6); }
+                            }
+
+                            .visionLevelsGroup {
+                                .visionGroupTitleGreen { color: var(--palette-emerald-500); }
+                                .visionGroupTitleRed { color: var(--palette-red-500); }
+                            }
+
+                            .visionLevelCardGreen,
+                            .visionZoneCardGreen,
+                            .visionActionCardGreen {
+                                background: rgba(var(--palette-emerald-500-rgb), 0.06);
+                                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);
+                                .visionLevelInfo, .visionZoneText, .visionActionText {
+                                    color: var(--palette-slate-200);
+                                    strong { color: var(--text-on-dark); }
+                                }
+                            }
+
+                            .visionLevelCardRed,
+                            .visionZoneCardRed,
+                            .visionActionCardRed {
+                                background: rgba(239, 68, 68, 0.06);
+                                border: 1px solid rgba(239, 68, 68, 0.25);
+                                .visionLevelInfo, .visionZoneText, .visionActionText {
+                                    color: var(--palette-slate-200);
+                                    strong { color: var(--text-on-dark); }
+                                }
+                            }
+
+                            .visionZoneCard {
+                                background: rgba(var(--palette-emerald-rgb), 0.04);
+                                border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+                            }
+
+                            .visionFieldBlock {
+                                background: rgba(var(--palette-white-rgb), 0.03);
+                                border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+                            }
+                        }
+                    }
+                }
+            }
+
+            // ==========================================
+            // LIGHT THEME STYLING
+            // ==========================================
+            :global(html.light) &,
+            :global([data-theme='light']) &,
+            :global(.light) &,
+            :global(body.light-theme) & {
+                .visionSummaryCard {
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--palette-slate-800);
+                    box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
+
+                    .chatMarkdown {
+                        color: var(--palette-slate-800);
+                        p, li, span { color: var(--palette-slate-800); }
+                        strong { color: var(--text-on-light); }
+                    }
+                }
+
+                .visionOverviewCard {
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--palette-slate-700);
+                    .visionOverviewText, .chatMarkdown, p, span { color: var(--palette-slate-700); }
+                }
+
+                .visionWarningCard {
+                    background: #F0F9FF;
+                    border: 1px solid #BAE6FD;
+                    color: #0284C7;
+                }
+
+                .visionAccordionCard {
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
+                    box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
+
+                    &.visionAccordionOpen {
+                        border-color: var(--palette-emerald-500);
+                        box-shadow: 0 4px 16px rgba(var(--palette-emerald-500-rgb), 0.08);
+                    }
+
+                    .visionAccordionHeader {
+                        background: var(--bg-surface-light);
+                        color: var(--text-on-light);
+
+                        &:hover { background: var(--palette-slate-50); }
+                        .visionSectionIcon { color: var(--palette-emerald-600); }
+                        .visionSectionTitle { color: var(--text-on-light); }
+
+                        .visionChevron {
+                            color: var(--palette-slate-500);
+                            &.visionChevronOpen { color: var(--palette-emerald-600); }
+                        }
+                    }
+
+                    .visionAccordionCollapseInner {
+                        border-top: 1px solid var(--palette-slate-100);
+
+                        .visionAccordionBody {
+                            background: var(--bg-surface-light);
+                            color: var(--palette-slate-700);
+
+                            // Content text styles across all accordion sections
+                            .visionObservationText,
+                            .visionDescText,
+                            .visionPatternText,
+                            .visionSummaryText,
+                            .visionZoneText {
+                                color: var(--palette-slate-700);
+                                strong { color: var(--text-on-light); }
+                            }
+
+                            .visionObservationText {
+                                color: #0369A1;
+                                strong { color: #0C4A6E; }
+                            }
+
+                            .visionPatternText {
+                                color: var(--palette-emerald-600);
+                                strong { color: var(--palette-emerald-700); }
+                            }
+
+                            .visionSwingGrid .visionSwingBox {
+                                background: var(--palette-slate-50);
+                                border: 1px solid var(--palette-slate-200);
+                                .visionSwingLabel { color: var(--palette-slate-600); font-weight: 600; }
+                            }
+
+                            .visionLevelsGroup {
+                                .visionGroupTitleGreen { color: var(--palette-emerald-600); }
+                                .visionGroupTitleRed { color: var(--palette-red-600); }
+                            }
+
+                            // Applies to ALL cards (Support, Session, Candlestick, Chart Patterns)
+                            .visionLevelCardGreen,
+                            .visionZoneCardGreen,
+                            .visionActionCardGreen {
+                                background: var(--palette-emerald-100);
+                                border: 1px solid #BBF7D0;
+
+                                .visionLevelInfo,
+                                .visionZoneText,
+                                .visionActionText {
+                                    color: var(--palette-slate-700);
+                                    strong { color: var(--text-on-light); }
+                                }
+
+                                .visionActionTitleGreen { color: var(--palette-emerald-600); }
+                                .visionActionSub { color: var(--palette-slate-500); }
+                            }
+
+                            .visionLevelCardRed,
+                            .visionZoneCardRed,
+                            .visionActionCardRed {
+                                background: #FEF2F2;
+                                border: 1px solid #FECACA;
+
+                                .visionLevelInfo,
+                                .visionZoneText,
+                                .visionActionText {
+                                    color: var(--palette-slate-700);
+                                    strong { color: var(--text-on-light); }
+                                }
+
+                                .visionActionTitleRed { color: var(--palette-red-600); }
+                            }
+
+                            .visionZoneCard {
+                                background: var(--palette-slate-50);
+                                border: 1px solid var(--palette-slate-200);
+                                color: var(--palette-slate-700);
+                            }
+
+                            .visionCountBadge {
+                                background: var(--palette-slate-100);
+                                color: var(--palette-slate-600);
+                                border: 1px solid var(--palette-slate-200);
+                            }
+
+                            .visionFieldKey,
+                            .visionBlockHeading {
+                                color: var(--text-on-light);
+                                font-weight: 600;
+                            }
+
+                            .visionFieldValue,
+                            .visionBlockContent,
+                            .visionList li {
+                                color: var(--palette-slate-700);
+                            }
+
+                            .visionFieldBlock {
+                                background: var(--palette-slate-50);
+                                border: 1px solid var(--palette-slate-200);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Interactive clarification buttons
+        .clarificationOptionsGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+            width: 100%;
+
+            .clarificationOptionBtn {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                border-radius: 10px;
+                padding: 10px 14px;
+                cursor: pointer;
+                transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+                text-align: left;
+
+                .clarificationOptionIcon {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 8px;
+                    flex-shrink: 0;
+                }
+
+                .clarificationOptionText {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+
+                    .clarificationOptionLabel {
+                        font-family: var(--font-roboto-sans);
+                        font-size: 13px;
+                        font-weight: 600;
+                    }
+
+                    .clarificationOptionSub {
+                        font-size: 11px;
+                    }
+                }
+            }
+
+            :global(html.dark) &,
+            :global([data-theme='dark']) &,
+            :global(.dark) & {
+                .clarificationOptionBtn {
+                    background: linear-gradient(145deg, rgba(18, 16, 11, 0.9) 0%, rgba(8, 8, 8, 0.95) 100%);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                    color: var(--text-on-dark);
+                    box-shadow: 0 4px 12px rgba(var(--palette-black-rgb), 0.5);
+
+                    &:hover {
+                        border-color: var(--brand-primary);
+                        background: linear-gradient(145deg, rgba(28, 23, 14, 0.95) 0%, rgba(14, 12, 8, 0.98) 100%);
+                        transform: translateY(-2px);
+                        box-shadow: 0 6px 18px rgba(var(--palette-black-rgb), 0.7), 0 0 16px rgba(var(--palette-emerald-rgb), 0.15);
+                    }
+
+                    .clarificationOptionIcon {
+                        color: var(--brand-primary);
+                        background: rgba(var(--palette-emerald-rgb), 0.12);
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                    }
+
+                    .clarificationOptionText {
+                        .clarificationOptionLabel { color: var(--text-on-dark); }
+                        .clarificationOptionSub { color: rgba(var(--palette-white-rgb), 0.5); }
+                    }
+                }
+            }
+
+            :global(html.light) &,
+            :global([data-theme='light']) &,
+            :global(.light) &,
+            :global(body.light-theme) & {
+                .clarificationOptionBtn {
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--text-on-light);
+                    box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
+
+                    &:hover {
+                        border-color: var(--palette-emerald-500);
+                        background: var(--palette-slate-50);
+                        box-shadow: 0 4px 14px rgba(var(--palette-emerald-500-rgb), 0.12);
+                    }
+
+                    .clarificationOptionIcon {
+                        background: rgba(var(--palette-emerald-500-rgb), 0.1);
+                        border-color: rgba(var(--palette-emerald-500-rgb), 0.25);
+                        color: var(--palette-emerald-600);
+                    }
+
+                    .clarificationOptionText {
+                        .clarificationOptionLabel { color: var(--text-on-light); }
+                        .clarificationOptionSub { color: var(--palette-slate-500); }
+                    }
+                }
+            }
+        }
+    }
+}

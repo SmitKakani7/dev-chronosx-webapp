@@ -1,0 +1,192 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+
+.livePortfolios {
+    scroll-margin-top: 120px;
+
+    &.bgblack {
+        background-color: #000;
+    }
+
+    .headerAlignment {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 0 0 60px 0;
+
+        @include respond-to("sm") {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            padding: 0 0 40px 0;
+        }
+
+        img {
+            display: block;
+            max-width: 70px;
+
+            @include respond-to("sm") {
+                max-width: 40px;
+            }
+        }
+
+        h2 {
+            color: #fff;
+            text-transform: capitalize;
+            font-size: 36px;
+            font-weight: 400;
+            font-family: var(--font-roboto-sans);
+            margin: 0 0 16px;
+
+            @include respond-to("sm") {
+                font-size: 30px;
+            }
+        }
+
+        p {
+            font-size: 20px;
+            font-family: var(--font-roboto-sans);
+            color: #fff;
+            opacity: .6;
+            background: #040709;
+            max-width: 1160px;
+            font-weight: 300;
+
+            @include respond-to("sm") {
+                font-size: 16px;
+            }
+        }
+
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+
+        @include respond-to("md") {
+            grid-template-columns: 1fr;
+        }
+
+        .items {
+            border-radius: 12px;
+            border: 1px solid #33ace042;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 24px;
+
+            @include respond-to("sm") {
+                padding: 16px;
+            }
+
+            .image {
+                img {
+                    display: block;
+                    border-radius: 8px;
+                }
+            }
+
+            .buttonCenterAlignment {
+                padding: 14px 0 0 0;
+                display: flex;
+                justify-content: center;
+
+                button {
+                    color: #0c0c0c;
+                    font-family: var(--font-roboto-sans);
+                    text-align: center;
+                    background: #fff;
+                    border: none;
+                    border-radius: 48px;
+                    padding: 10px 24px;
+                    font-size: 14px;
+                    cursor: pointer;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 130%;
+                    transition: all .3s ease-in-out;
+                    display: block;
+                    box-shadow: inset 0 0 12px #6bc5e0cc;
+                }
+
+                a {
+                    text-decoration: none;
+                }
+            }
+
+            .imagegrid {
+                gap: 8px;
+                grid-template-columns: 160px 1fr;
+                display: grid;
+
+                .line {
+                    width: 100%;
+                    height: 1px;
+                    background: #fff;
+                    opacity: .1;
+                }
+
+                img {
+                    display: block;
+                    width: 100%;
+                }
+            }
+
+            .cardheader {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+                padding: 0 0 40px 0;
+
+                @include respond-to("sm") {
+                    grid-template-columns: 1fr;
+                    gap: 16px;
+                    padding: 0 0 20px 0;
+                }
+
+                .contentAlignment {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+
+                    .line {
+                        width: 2px;
+                        height: 100%;
+                        background: linear-gradient(180deg,
+                                rgba(0, 183, 255, 0) 0%,
+                                #00B7FF 50%,
+                                rgba(0, 183, 255, 0) 100%);
+                    }
+
+                    p {
+                        font-size: 14px;
+                        color: #00b3ff;
+                        font-family: var(--font-roboto-sans);
+                        margin: 0;
+                        font-weight: 500;
+
+                    }
+
+                    .icontext {
+                        display: flex;
+                        align-items: center;
+                        padding: 0 0 8px 0;
+                        gap: 6px;
+
+                        img {
+                            display: block;
+                        }
+
+                        span {
+                            color: #777;
+                            font-size: 16px;
+                            font-family: var(--font-roboto-sans);
+                            font-weight: 500;
+                            margin: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

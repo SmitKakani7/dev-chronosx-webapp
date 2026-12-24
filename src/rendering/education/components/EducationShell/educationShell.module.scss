@@ -1,0 +1,77 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+
+.shell {
+  --edu-glass: linear-gradient(150deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.035) 46%, rgba(255, 255, 255, 0.06) 100%), rgba(10, 18, 28, 0.46);
+  --edu-solid: #0d1620;
+  --edu-inset: rgba(255, 255, 255, 0.045);
+  --edu-inset-hover: rgba(255, 255, 255, 0.09);
+  --edu-line: rgba(255, 255, 255, 0.11);
+  --edu-line-strong: rgba(255, 255, 255, 0.28);
+  --edu-edge: rgba(255, 255, 255, 0.34);
+  --edu-edge-low: rgba(255, 255, 255, 0.1);
+  --edu-edge-inner: rgba(255, 255, 255, 0.035);
+  --edu-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+  --edu-accent: var(--brand-accent-text);
+  --edu-action: var(--brand-primary);
+  --edu-action-hover: #45cbff;
+  --edu-track: rgba(255, 255, 255, 0.13);
+  --edu-lift: #0d1c2b;
+  // Brand blues only, for the test and score cards.
+  --edu-panel: radial-gradient(120% 120% at 50% 0%, #12355c 0%, #0f203b 45%, #070d17 100%);
+
+  // Layout rules for every overview section. Change them here, not in a section:
+  // 1. Title: ui.display, one size everywhere. Intro line: ui.displayLead.
+  // 2. Heading block: ui.head (centred), or ui.head + ui.headRow when a link sits beside it.
+  // 3. Space above a section: --edu-section-gap. Space under its heading: --edu-head-gap.
+  // 4. Width: the page container. Sections don't set a narrower width of their own.
+  --edu-title-size: clamp(32px, 4vw, 56px);
+  --edu-lead-size: clamp(16px, 1.3vw, 18px);
+  --edu-section-gap: clamp(64px, 8vw, 112px);
+  --edu-head-gap: clamp(28px, 3vw, 40px);
+
+  position: relative;
+  // clip, not hidden: hidden would stop the sticky side panels from working.
+  overflow: clip;
+  background: var(--bg-page);
+  color: var(--text-primary);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    --edu-glass: linear-gradient(150deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.62) 50%, rgba(255, 255, 255, 0.8) 100%);
+    --edu-solid: #ffffff;
+    --edu-accent: var(--palette-emerald-700);
+    --edu-action: var(--palette-emerald-700);
+    --edu-inset: rgba(15, 32, 59, 0.035);
+    --edu-inset-hover: rgba(15, 32, 59, 0.07);
+    --edu-line: rgba(15, 32, 59, 0.11);
+    --edu-line-strong: rgba(15, 32, 59, 0.3);
+    --edu-edge: #ffffff;
+    --edu-edge-low: rgba(255, 255, 255, 0.8);
+    --edu-edge-inner: rgba(15, 32, 59, 0.04);
+    --edu-shadow: 0 18px 46px rgba(15, 32, 59, 0.1);
+    --edu-action-hover: #075985;
+    --edu-track: rgba(15, 32, 59, 0.12);
+    --edu-lift: #e6f1f9;
+    --edu-panel: radial-gradient(120% 120% at 50% 0%, #d9ecfb 0%, #eef6fd 45%, #ffffff 100%);
+  }
+}
+
+// One quiet lift of charcoal behind the top of the page.
+.backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1100px;
+  pointer-events: none;
+  background: radial-gradient(70% 70% at 76% 34%, var(--edu-lift), transparent 100%);
+}
+
+.inner {
+  position: relative;
+  padding-top: 132px;
+  padding-bottom: 104px;
+
+  @include respond-to("tab") {
+    padding-top: 108px;
+    padding-bottom: 72px;
+  }
+}

@@ -1,0 +1,645 @@
+/* ============================================================
+   LIGHT MODE STYLING OVERRIDES FOR AI CHAT
+   ============================================================ */
+:global(html.light) .pageWrapper,
+:global(html.light) .aiChatWrapper,
+:global(html.light) .mainWrapper {
+    background: var(--palette-slate-50);
+    color: var(--text-on-light);
+
+    .sectionDivider {
+        display: block;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.35) 50%, transparent 100%);
+        margin: 40px 0;
+    }
+
+    /* Section Headings */
+    .sectionTitle {
+        color: var(--text-on-light);
+        font-weight: 400;
+    }
+
+    .sectionSubtitle {
+        color: var(--palette-slate-600);
+        font-weight: 400;
+    }
+
+    .sectionBadge {
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+        color: var(--palette-emerald-700);
+    }
+
+    /* 1. Hero Section & Status Pill */
+    .statusPill {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.25);
+        box-shadow: 0 4px 18px rgba(var(--palette-emerald-600-rgb), 0.08);
+
+        .pulseDot {
+            background: var(--palette-emerald-600);
+
+            .pulseRing {
+                border-color: var(--palette-emerald-600);
+            }
+        }
+
+        .pillTag {
+            color: var(--palette-emerald-600);
+        }
+
+        .pillText {
+            color: var(--text-on-light);
+            font-weight: 600;
+        }
+
+        .pillBadge {
+            background: rgba(var(--palette-emerald-600-rgb), 0.1);
+            border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.25);
+            color: var(--palette-emerald-600);
+            font-weight: 600;
+        }
+    }
+
+    .heroMainTitle {
+        color: var(--text-on-light);
+        font-weight: 400;
+    }
+
+    .heroSubtitle {
+        color: var(--palette-slate-600);
+        font-weight: 400;
+    }
+
+    .heroSecondaryBtn {
+        background: var(--button-secondary-bg);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.15);
+        color: var(--text-on-light);
+        box-shadow: var(--button-secondary-shadow);
+
+        &:hover {
+            background: var(--button-secondary-hover-bg);
+            border-color: var(--brand-primary);
+            color: var(--palette-emerald-700);
+        }
+    }
+
+    /* 2. Top 3 Value Badges */
+    .valueBadgeCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 6px 20px rgba(var(--palette-slate-900-rgb), 0.05);
+
+        &:hover {
+            border-color: var(--brand-primary);
+            box-shadow: 0 10px 30px rgba(var(--palette-emerald-rgb), 0.12);
+        }
+
+        .badgeIconWrap {
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
+        }
+
+        .iconGreen {
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-500-rgb), 0.35);
+            color: var(--palette-emerald-700);
+        }
+
+        .iconAmber {
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
+        }
+
+        .badgeContent {
+            background: transparent;
+
+            h4 {
+                color: var(--text-on-light);
+                background: transparent;
+            }
+
+            p {
+                color: var(--palette-slate-500);
+                background: transparent;
+            }
+        }
+    }
+
+    /* 3. Pre-Built Quick Prompt Cards */
+    .promptCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        &:hover,
+        &.promptCardActive {
+            background: var(--bg-surface-light);
+            border-color: var(--brand-primary);
+            box-shadow: 0 8px 25px rgba(var(--palette-emerald-rgb), 0.14);
+        }
+
+        .promptIconWrap {
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.3);
+            color: var(--palette-emerald-700);
+        }
+
+        .promptCategory {
+            color: var(--text-on-light);
+        }
+
+        .promptText {
+            color: var(--palette-slate-600);
+        }
+
+        .promptBadge {
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            color: var(--palette-emerald-700);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+        }
+
+        .promptActionLink {
+            color: var(--palette-emerald-700);
+        }
+    }
+
+    /* 4. Live Interactive Chat Demo Cockpit */
+    .terminalCockpit,
+    .chatTerminalCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 15px 45px rgba(var(--palette-slate-900-rgb), 0.08);
+
+        .terminalHeader,
+        .terminalWindowBar {
+            background: var(--palette-slate-50);
+            border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+            .terminalBrand,
+            .terminalTitle {
+                color: var(--text-on-light);
+                font-weight: 700;
+            }
+
+            .terminalStatus,
+            .terminalLiveIndicator {
+                color: var(--palette-emerald-700);
+                font-weight: 800;
+            }
+
+            .termTabBtn {
+                background: var(--button-secondary-bg);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+                color: var(--palette-slate-600);
+
+                &:hover {
+                    color: var(--palette-emerald-700);
+                    border-color: var(--brand-primary);
+                }
+
+                &.termTabActive {
+                    background: var(--color-active-bg);
+                    color: var(--brand-primary);
+                    border-color: var(--brand-primary);
+                    font-weight: 700;
+                }
+            }
+        }
+
+        .chatStreamArea,
+        .terminalMessageStream {
+            background: #FAFAFA;
+        }
+
+        .traderAvatar {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
+            box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
+        }
+
+        .traderBubble {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+            box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.04);
+
+            .bubbleSender {
+                color: var(--palette-emerald-700);
+                font-weight: 700;
+            }
+
+            .bubbleText {
+                color: var(--text-on-light);
+            }
+        }
+
+        .aiAvatar {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
+            box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
+        }
+
+        .aiResponseCard {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+            box-shadow: 0 6px 25px rgba(var(--palette-slate-900-rgb), 0.05);
+
+            .aiCardHeader {
+                border-bottom: 1px solid var(--palette-slate-100);
+
+                .aiName {
+                    color: var(--text-on-light);
+                }
+
+                .aiTag {
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    color: var(--palette-emerald-700);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                }
+
+                .aiPairBadge {
+                    background: var(--palette-slate-100);
+                    color: var(--palette-slate-700);
+                    border: 1px solid var(--palette-slate-200);
+                }
+
+                .copyBtn {
+                    background: var(--button-secondary-bg);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--palette-slate-600);
+
+                    &:hover {
+                        background: var(--color-hover-bg);
+                        color: var(--brand-primary);
+                        border-color: var(--brand-primary);
+                    }
+                }
+            }
+
+            .setupTitleRow {
+                .setupTitleIconBox {
+                    background: var(--palette-emerald-100);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                    color: var(--palette-emerald-700);
+                }
+
+                .setupTitle {
+                    color: var(--text-on-light);
+                }
+            }
+
+            .telemetryGrid {
+                background: var(--palette-slate-100);
+                border: 1px solid var(--palette-slate-200);
+
+                .telLabel {
+                    color: var(--palette-slate-500);
+                    font-weight: 700;
+                }
+
+                .telVal {
+                    color: var(--text-on-light);
+                    font-weight: 700;
+                }
+
+                .telPrice {
+                    color: var(--palette-emerald-700);
+                    font-weight: 800;
+                }
+
+                .telBullish {
+                    color: var(--color-bullish);
+                    font-weight: 700;
+                }
+
+                .telNeutral {
+                    color: var(--color-status-neutral);
+                    font-weight: 700;
+                }
+            }
+
+            .tradePlanBox {
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                box-shadow: 0 4px 15px rgba(var(--palette-emerald-rgb), 0.05);
+
+                .planHeader {
+                    .targetIconBox {
+                        background: var(--palette-emerald-100);
+                        border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                        color: var(--palette-emerald-700);
+                    }
+
+                    h5 {
+                        color: var(--palette-emerald-700);
+                        font-weight: 800;
+                    }
+                }
+
+                .planRow {
+                    border-bottom: 1px dashed var(--palette-slate-200);
+
+                    .planKey {
+                        color: var(--palette-slate-600);
+                        font-weight: 600;
+                    }
+
+                    .planValHighlight {
+                        color: var(--palette-emerald-700);
+                        font-weight: 700;
+                    }
+
+                    .planValSl {
+                        color: var(--palette-red-600);
+                        font-weight: 700;
+                    }
+
+                    .planValTp {
+                        color: var(--palette-emerald-700);
+                        font-weight: 700;
+                    }
+
+                    .planValRrr {
+                        background: rgba(var(--palette-emerald-rgb), 0.14);
+                        color: var(--palette-emerald-700);
+                        font-weight: 800;
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                    }
+                }
+            }
+
+            .calcBreakdownBox {
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+
+                .calcHeader {
+                    .calcIconBox {
+                        background: var(--palette-emerald-100);
+                        border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                        color: var(--palette-emerald-700);
+                    }
+
+                    h5 {
+                        color: var(--palette-emerald-700);
+                    }
+                }
+
+                .calcItem {
+                    color: var(--palette-slate-600);
+
+                    strong {
+                        color: var(--text-on-light);
+                    }
+
+                    .lotHighlight {
+                        color: var(--palette-emerald-700);
+                    }
+                }
+            }
+
+            .indPill {
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
+
+                .indName {
+                    color: var(--palette-slate-500);
+                }
+
+                .indStatus {
+                    color: var(--palette-emerald-700);
+                    font-weight: 700;
+                }
+            }
+
+            .alertNoteBox {
+                background: #FEF2F2;
+                border: 1px solid #FECACA;
+                color: var(--palette-red-800);
+
+                .alertIconBox {
+                    background: #FEE2E2;
+                    color: var(--palette-red-600);
+                }
+
+                p strong {
+                    color: var(--palette-red-800);
+                }
+            }
+        }
+
+        .terminalInputBar {
+            background: var(--bg-surface-light);
+            border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+            .inputForm {
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.15);
+
+                &:focus-within {
+                    border-color: var(--brand-primary);
+                    box-shadow: 0 0 0 3px rgba(var(--palette-emerald-rgb), 0.15);
+                }
+
+                .inputPrefix {
+                    color: var(--palette-emerald-700);
+                }
+
+                .customChatInput,
+                .chatInputField {
+                    color: var(--text-on-light);
+                    background: transparent;
+
+                    &::placeholder {
+                        color: var(--palette-slate-400);
+                    }
+                }
+
+                .inputSubmitBtn,
+                .launchFullDeskBtn {
+                    font-weight: 700;
+                }
+            }
+        }
+    }
+
+    /* Direct traderBubble override for anywhere inside light mode */
+    .traderBubble {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        .bubbleSender {
+            color: var(--palette-emerald-700);
+            font-weight: 700;
+        }
+
+        .bubbleText {
+            color: var(--text-on-light);
+        }
+    }
+
+    /* 5. 3 Steps Section */
+    .stepCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        .stepNumBadge {
+            background: var(--palette-emerald-100);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
+        }
+
+        .stepTag {
+            background: transparent;
+            background-color: transparent;
+            color: var(--palette-slate-500);
+            border: none;
+            box-shadow: none;
+        }
+
+        .stepIconWrap {
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
+        }
+
+        .stepTitle {
+            color: var(--text-on-light);
+        }
+
+        .stepDesc {
+            color: var(--palette-slate-600);
+        }
+    }
+
+    /* 6. Key Features Grid */
+    .featureCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        .cardGlowHover {
+            background: radial-gradient(circle at 50% 0%, rgba(var(--palette-emerald-rgb), 0.08) 0%, transparent 70%);
+        }
+
+        .featureIconWrap {
+            background: var(--palette-emerald-100);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
+        }
+
+        .featureNum {
+            color: rgba(3, 105, 161, 0.45);
+        }
+
+        .featureBadgePill {
+            background: var(--palette-slate-100);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+            color: var(--palette-slate-600);
+        }
+
+        .featureCardTitle,
+        .featureTitle {
+            color: var(--text-on-light);
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .featureCardDesc,
+        .featureDesc {
+            color: var(--palette-slate-600);
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .featureCardStat,
+        .statBox {
+            background: transparent;
+            border: none;
+            border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+            box-shadow: none;
+
+            .statLabel {
+                color: var(--palette-slate-500);
+                background: transparent;
+                border: none;
+            }
+
+            .statVal,
+            .statValue {
+                color: var(--palette-emerald-700);
+                font-weight: 800;
+                background: transparent;
+                border: none;
+            }
+        }
+    }
+
+    /* 7. Comparison Table */
+    .tableCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 8px 30px rgba(var(--palette-slate-900-rgb), 0.05);
+
+        th {
+            background: var(--palette-slate-100);
+            color: var(--palette-slate-600);
+        }
+
+        td {
+            color: var(--palette-slate-800);
+            border-bottom-color: var(--palette-slate-100);
+        }
+
+        .genericText {
+            color: var(--palette-slate-500);
+        }
+
+        .chronosText {
+            color: var(--palette-emerald-700);
+            font-weight: 700;
+        }
+    }
+
+    /* 8. FAQs */
+    .faqItem,
+    .faqItemOpen {
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.03);
+
+        .faqQuestionBtn {
+            color: var(--text-on-light);
+            background: transparent;
+        }
+
+        .qText {
+            color: var(--text-on-light);
+        }
+
+        .faqAnswerWrapper {
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
+        }
+
+        .faqAnswerContent {
+            border-top: 1px solid var(--palette-slate-100);
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
+
+            p {
+                color: var(--palette-slate-600);
+            }
+        }
+    }
+}

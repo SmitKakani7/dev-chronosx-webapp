@@ -1,0 +1,79 @@
+// Shared glass recipe. The --edu-* values are set per theme in components/EducationShell.
+// Refraction is added by components/LiquidGlass; this is the pane itself: a thin tint,
+// a bright top-left rim, a fainter bottom-right one, and the shade the edge casts inwards.
+
+@mixin glass-rim {
+  box-shadow:
+    inset 1px 1px 0 var(--edu-edge),
+    inset -1px -1px 0 var(--edu-edge-low),
+    inset 0 0 18px var(--edu-edge-inner),
+    var(--edu-shadow);
+}
+
+@mixin glass($radius: 14px) {
+  background: var(--edu-glass);
+  border: 1px solid var(--edu-line);
+  border-radius: $radius;
+  @include glass-rim;
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+
+  @supports not (backdrop-filter: blur(1px)) {
+    background: var(--edu-solid);
+  }
+}
+
+// Glossier glass, for panels with light behind them: a reflection across the top, blue
+// light pooling at the foot, and a bright upper lip.
+@mixin glass-gloss($radius: 22px) {
+  --gloss-sheen: rgba(214, 241, 255, 0.2);
+  --gloss-pool: rgba(0, 150, 255, 0.2);
+  --gloss-tint: rgba(8, 22, 40, 0.5);
+  --gloss-border: rgba(150, 220, 255, 0.22);
+  --gloss-lip: rgba(190, 234, 255, 0.55);
+  --gloss-foot: rgba(190, 234, 255, 0.22);
+  --gloss-inner: rgba(120, 205, 255, 0.18);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    --gloss-sheen: rgba(255, 255, 255, 0.95);
+    --gloss-pool: rgba(56, 182, 250, 0.2);
+    --gloss-tint: rgba(255, 255, 255, 0.62);
+    --gloss-border: rgba(2, 132, 199, 0.18);
+    --gloss-lip: #ffffff;
+    --gloss-foot: rgba(255, 255, 255, 0.9);
+    --gloss-inner: rgba(255, 255, 255, 0.8);
+  }
+
+  border: 1px solid var(--gloss-border);
+  border-radius: $radius;
+  background:
+    radial-gradient(75% 42% at 22% 0%, var(--gloss-sheen), transparent 100%),
+    radial-gradient(85% 55% at 85% 100%, var(--gloss-pool), transparent 100%),
+    var(--gloss-tint);
+  box-shadow:
+    inset 0 1.5px 1px var(--gloss-lip),
+    inset 0 -1px 1px var(--gloss-foot),
+    inset 0 10px 24px -8px var(--gloss-inner),
+    var(--edu-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+
+  @supports not (backdrop-filter: blur(1px)) {
+    background: var(--edu-solid);
+  }
+}
+
+// For controls and rows that sit on top of a glass panel: no second blur.
+@mixin glass-inset($radius: 10px) {
+  background: var(--edu-inset);
+  border: 1px solid var(--edu-line);
+  border-radius: $radius;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 3px;
+  }
+}

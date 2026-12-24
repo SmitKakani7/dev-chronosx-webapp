@@ -1,0 +1,697 @@
+.aiAssistant {
+    :global(.dark) & {
+        .chartPaneContainer {
+            background: var(--palette-black);
+            border-color: rgba(var(--palette-white-rgb), 0.1);
+            box-shadow: none;
+        }
+
+        .chartHeaderControls {
+            background: var(--bg-page-dark);
+            border-bottom-color: rgba(var(--palette-white-rgb), 0.08);
+        }
+
+        .symbolSelectorBtn {
+            background: #2a2e39;
+            color: #d1d4dc;
+            border-color: rgba(var(--palette-white-rgb), 0.1);
+
+            &:hover {
+                background: #363c4e;
+                color: var(--text-on-dark);
+            }
+        }
+
+        .dropdownMenuFloating {
+            background: var(--bg-page-dark);
+            border-color: rgba(var(--palette-white-rgb), 0.18);
+            box-shadow: 0 12px 36px rgba(var(--palette-black-rgb), 0.85);
+        }
+
+        .dropdownMenuItem {
+            color: var(--palette-slate-200);
+
+            &:hover {
+                background: rgba(var(--palette-emerald-rgb), 0.15);
+                color: var(--brand-primary);
+            }
+
+            &.activeItem {
+                background: rgba(var(--palette-emerald-rgb), 0.2);
+                color: var(--brand-primary);
+            }
+        }
+
+        .timeframeBar {
+            background: var(--palette-black);
+        }
+
+        .tfBtn {
+            color: #787b86;
+
+            &:hover {
+                color: #d1d4dc;
+                background: rgba(var(--palette-white-rgb), 0.05);
+            }
+
+            &.activeTf {
+                background: var(--brand-primary);
+                color: var(--text-on-dark);
+            }
+        }
+
+        .chartTypeSelect,
+        .timeframeSelect {
+            background: #2a2e39;
+            color: #d1d4dc;
+            border-color: rgba(var(--palette-white-rgb), 0.1);
+
+            option {
+                background: #1e222d;
+                color: var(--text-on-dark);
+            }
+        }
+
+        .iconControlBtn {
+            background: var(--bg-page-dark);
+            color: #f3f4f6;
+            border-color: rgba(var(--palette-white-rgb), 0.4);
+
+            &:hover,
+            &.activeControl {
+                background: #363c4e;
+                color: var(--text-on-dark);
+            }
+        }
+
+        .settingsModalOverlay {
+            background: rgba(var(--palette-black-rgb), 0.65);
+        }
+
+        .settingsModalCard {
+            background: #0c0e12;
+            border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+            box-shadow: 0 16px 40px rgba(var(--palette-black-rgb), 0.8);
+        }
+
+        .settingsHeader {
+            border-bottom-color: rgba(var(--palette-white-rgb), 0.08);
+
+            h3 {
+                color: var(--text-on-dark);
+            }
+
+            .closeBtn {
+                color: #787b86;
+
+                &:hover {
+                    color: var(--text-on-dark);
+                }
+            }
+        }
+
+        .settingSection {
+            h4 {
+                color: #787b86;
+            }
+        }
+
+        .settingRow {
+            color: #d1d4dc;
+
+            input[type="color"] {
+                &::-webkit-color-swatch {
+                    border-color: rgba(var(--palette-white-rgb), 0.2);
+                }
+            }
+        }
+
+        .presetColorRow {
+            button {
+                border-color: rgba(var(--palette-white-rgb), 0.15);
+                color: var(--text-on-dark);
+            }
+        }
+
+        .toggleBtn {
+            background: #2a2e39;
+            border-color: rgba(var(--palette-white-rgb), 0.1);
+            color: #787b86;
+
+            &.activeToggle {
+                background: var(--brand-primary);
+                color: var(--text-on-dark);
+                border-color: var(--brand-primary);
+            }
+        }
+
+        .settingsFooter {
+            border-top-color: rgba(var(--palette-white-rgb), 0.08);
+        }
+
+        .resetBtn {
+            background: rgba(var(--palette-white-rgb), 0.06);
+            color: var(--palette-slate-400);
+            border-color: rgba(var(--palette-white-rgb), 0.12);
+
+            &:hover {
+                background: rgba(var(--palette-white-rgb), 0.12);
+                color: var(--text-on-dark);
+                border-color: rgba(var(--palette-white-rgb), 0.25);
+            }
+        }
+
+        .doneBtn {
+            background: var(--brand-primary);
+
+            &:hover {
+                background: var(--palette-emerald-500);
+            }
+        }
+
+        .livePriceOverlay {
+            background: rgba(30, 34, 45, 0.85);
+            border-color: rgba(var(--palette-white-rgb), 0.08);
+
+            .liveSymbol {
+                color: var(--text-on-dark);
+            }
+
+            .livePrice {
+                color: #00b0ff;
+            }
+        }
+
+        .chatCard {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+
+            .chatHeader {
+                border-bottom: none;
+                background: transparent;
+
+                .avatar {
+                    background: #252529;
+
+                    svg {
+                        color: var(--brand-primary);
+                    }
+                }
+
+                .headerInfo {
+                    h3 {
+                        color: var(--text-on-dark);
+                    }
+
+                    span {
+                        color: rgba(var(--palette-white-rgb), 0.5);
+                    }
+                }
+
+
+            }
+
+            .chatBody {
+                &::-webkit-scrollbar-thumb {
+                    background: rgba(var(--palette-emerald-rgb), 0.3);
+                }
+
+                .welcomeContainer {
+                    padding: 16px 12px 12px;
+                    max-width: 680px;
+                    width: 100%;
+                    margin: auto;
+
+                    &.welcomeContainerWide {
+                        max-width: 860px;
+                    }
+
+                    @media (max-height: 580px) {
+                        margin: 16px auto;
+                    }
+
+                    @include respond-to('tab') {
+                        padding: 8px 10px 4px;
+                        margin: 12px auto;
+                        max-width: 100%;
+                    }
+
+                    .welcomeHeroBadge {
+                        background: rgba(14, 26, 48, 0.85);
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                        box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.06);
+                        padding: 5px 14px;
+                        border-radius: 9999px;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 7px;
+                        font-size: 12px;
+                        font-weight: 600;
+                        margin-bottom: 12px;
+                        letter-spacing: 0.2px;
+
+                        @include respond-to('tab') {
+                            padding: 3px 10px;
+                            font-size: 11px;
+                            margin-bottom: 8px;
+                        }
+
+                        span {
+                            color: var(--brand-primary);
+                            background: none;
+                            -webkit-text-fill-color: initial;
+                        }
+                    }
+
+                    .welcomeTitle {
+                        font-size: 29px;
+                        font-weight: 800;
+                        color: var(--text-on-dark);
+                        margin: 0 0 10px;
+                        letter-spacing: -0.4px;
+                        line-height: 1.25;
+                        font-family: var(--font-roboto-sans);
+
+                        [data-theme='light'] &,
+                        :global(html.light) &,
+                        :global([data-theme='light']) &,
+                        :global(.isLight) & {
+                            color: var(--text-on-light);
+
+                            .titleGradient {
+                                color: var(--palette-emerald-600);
+                            }
+                        }
+
+                        @include respond-to('tab') {
+                            font-size: 20px;
+                            margin: 0 0 4px;
+                        }
+
+                        .titleGradient {
+                            color: var(--brand-primary);
+                            background: none;
+                            -webkit-text-fill-color: initial;
+                            filter: none;
+                        }
+                    }
+
+                    .welcomeSubtitle {
+                        font-size: 13px;
+                        color: rgba(var(--palette-white-rgb), 0.65);
+                        margin: 0 0 20px;
+                        line-height: 1.4;
+
+                        [data-theme='light'] &,
+                        :global(html.light) &,
+                        :global([data-theme='light']) &,
+                        :global(.isLight) & {
+                            color: var(--palette-slate-500);
+                        }
+
+                        @include respond-to('tab') {
+                            font-size: 11px;
+                            margin: 0 0 10px;
+                            line-height: 1.3;
+                        }
+                    }
+
+                    .welcomeActionCards {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 12px;
+                        width: 100%;
+                        max-width: 520px;
+                        margin: 0 auto;
+
+                        &.cardsHorizontalGrid {
+                            display: grid;
+                            grid-template-columns: repeat(3, minmax(0, 1fr));
+                            gap: clamp(10px, 1.4vw, 16px);
+                            max-width: 790px;
+                            width: 100%;
+                            margin: 0 auto;
+
+                            &:hover {
+                                .cardHorizontal {
+                                    opacity: 0.45;
+
+                                    &:hover {
+                                        opacity: 1;
+                                    }
+                                }
+                            }
+                        }
+
+                        @include respond-to('tab') {
+                            gap: 8px;
+                            max-width: 100%;
+                        }
+
+                        .welcomeActionCard {
+                            display: flex;
+                            align-items: center;
+                            gap: 16px;
+                            width: 100%;
+                            background: linear-gradient(165deg, rgba(14, 24, 36, 0.92) 0%, rgba(7, 13, 20, 0.96) 100%);
+                            border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+                            border-radius: 14px;
+                            padding: 15px 18px;
+                            cursor: pointer;
+                            text-align: left;
+                            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+                            box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.42), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.05);
+                            position: relative;
+                            overflow: hidden;
+
+                            &:hover {
+                                border-color: rgba(var(--palette-emerald-rgb), 0.5);
+                                background: linear-gradient(165deg, rgba(18, 32, 48, 0.95) 0%, rgba(9, 17, 26, 0.98) 100%);
+                                box-shadow: 0 12px 30px rgba(var(--palette-black-rgb), 0.55), 0 0 20px rgba(var(--palette-emerald-rgb), 0.14);
+                                transform: translateY(-2px);
+
+                                .cardArrow {
+                                    background: rgba(var(--palette-emerald-rgb), 0.18);
+                                    border-color: var(--brand-primary);
+                                    color: var(--brand-primary);
+                                    transform: translateX(2px);
+                                }
+                            }
+
+                            &.cardHorizontal:not(.deepCard) {
+                                display: flex;
+                                flex-direction: column;
+                                align-items: flex-start;
+                                justify-content: space-between;
+                                padding: clamp(14px, 1.8vw, 22px) clamp(12px, 1.6vw, 20px);
+                                border-radius: 16px;
+                                background: rgba(18, 22, 28, 0.30);
+                                border: 1px solid rgba(var(--palette-white-rgb), 0.07);
+                                backdrop-filter: blur(16px);
+                                -webkit-backdrop-filter: blur(16px);
+                                box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.25);
+                                min-height: clamp(130px, 14vw, 155px);
+                                text-align: left;
+                                opacity: 1;
+                                transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+                            }
+
+                            [data-theme='light'] &,
+                            :global(html.light) &,
+                            :global([data-theme='light']) &,
+                            :global(.isLight) & {
+                                background: var(--bg-surface-light);
+                                border: 1px solid var(--palette-slate-200);
+                                box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.04);
+
+                                &:hover {
+                                    background: var(--palette-emerald-100);
+                                    border-color: var(--palette-emerald-500);
+                                    box-shadow: 0 8px 24px rgba(var(--palette-emerald-500-rgb), 0.12);
+                                    transform: translateY(-2px);
+                                }
+
+                                .cardMainTitle {
+                                    color: var(--text-on-light);
+                                }
+
+                                .cardSubTitle {
+                                    color: var(--palette-slate-500);
+                                }
+
+                                .cardArrow {
+                                    background: var(--palette-emerald-50);
+                                    border-color: #81d9ff;
+                                    color: var(--palette-emerald-600);
+                                }
+                            }
+
+                            @include respond-to('tab') {
+                                padding: 8px 12px;
+                                gap: 10px;
+                            }
+
+                            &::after {
+                                content: '';
+                                position: absolute;
+                                top: 0;
+                                left: -100%;
+                                width: 50%;
+                                height: 100%;
+                                background: linear-gradient(90deg, transparent, rgba(var(--palette-emerald-rgb), 0.1), transparent);
+                                transform: skewX(-25deg);
+                                transition: left 0.75s ease;
+                                pointer-events: none;
+                            }
+
+                            .cardIconWrapper {
+                                width: 42px;
+                                height: 42px;
+                                border-radius: 10px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                flex-shrink: 0;
+                                background: rgba(var(--palette-emerald-rgb), 0.1);
+                                border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+                                color: var(--brand-primary);
+                                transition: all 0.25s ease;
+
+                                @include respond-to('tab') {
+                                    width: 34px;
+                                    height: 34px;
+                                    border-radius: 8px;
+                                }
+
+                                svg {
+                                    color: var(--brand-primary);
+                                    stroke: currentColor;
+                                    transition: all 0.25s ease;
+
+                                    @include respond-to('tab') {
+                                        width: 18px;
+                                        height: 18px;
+                                    }
+                                }
+                            }
+
+                            .cardTextContent {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 2px;
+                                flex: 1;
+                                min-width: 0;
+
+                                @include respond-to('tab') {
+                                    gap: 1px;
+                                }
+
+                                .cardMainTitle {
+                                    font-size: 14px;
+                                    font-weight: 700;
+                                    color: var(--text-on-dark);
+                                    line-height: 1.25;
+                                    letter-spacing: 0.15px;
+                                    transition: all 0.2s ease;
+
+                                    @include respond-to('tab') {
+                                        font-size: 12px;
+                                        line-height: 1.2;
+                                    }
+                                }
+
+                                .cardSubTitle {
+                                    font-size: 11px;
+                                    color: rgba(var(--palette-white-rgb), 0.65);
+                                    line-height: 1.35;
+                                    transition: color 0.2s ease;
+
+                                    @include respond-to('tab') {
+                                        font-size: 10px;
+                                        line-height: 1.25;
+                                    }
+                                }
+                            }
+
+                            .cardArrow {
+                                width: 28px;
+                                height: 28px;
+                                border-radius: 6px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                background: rgba(var(--palette-emerald-rgb), 0.06);
+                                border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+                                color: rgba(var(--palette-emerald-rgb), 0.7);
+                                flex-shrink: 0;
+                                transition: all 0.2s ease;
+
+                                @include respond-to('tab') {
+                                    width: 22px;
+                                    height: 22px;
+
+                                    svg {
+                                        width: 12px;
+                                        height: 12px;
+                                    }
+                                }
+                            }
+
+                            :global(html.dark) &:hover {
+                                background: linear-gradient(145deg, rgba(24, 26, 36, 0.95) 0%, rgba(14, 15, 22, 0.98) 100%);
+                                border-color: rgba(var(--palette-emerald-rgb), 0.7);
+                                box-shadow: 0 8px 30px rgba(var(--palette-black-rgb), 0.6), 0 0 24px rgba(var(--palette-emerald-rgb), 0.18), inset 0 1px 1px rgba(var(--palette-emerald-rgb), 0.2);
+                                transform: translateY(-2.5px);
+
+                                &::after {
+                                    left: 200%;
+                                }
+
+                                .cardIconWrapper {
+                                    background: linear-gradient(145deg, rgba(var(--palette-emerald-rgb), 0.25) 0%, rgba(var(--palette-emerald-rgb), 0.15) 100%);
+                                    border-color: var(--brand-primary);
+                                    box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.4), inset 0 1px 2px rgba(var(--palette-white-rgb), 0.3);
+                                    color: var(--palette-emerald-mint);
+                                    transform: scale(1.06);
+
+                                    svg {
+                                        color: var(--palette-emerald-mint);
+                                        filter: drop-shadow(0 0 8px rgba(var(--palette-emerald-rgb), 0.8));
+                                        transform: scale(1.05);
+                                    }
+                                }
+
+                                .cardMainTitle {
+                                    color: var(--palette-emerald-mint);
+                                    text-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.3);
+                                }
+
+                                .cardSubTitle {
+                                    color: rgba(var(--palette-white-rgb), 0.85);
+                                }
+
+                                .cardArrow {
+                                    background: rgba(var(--palette-emerald-rgb), 0.2);
+                                    border-color: var(--brand-primary);
+                                    color: var(--palette-emerald-mint);
+                                    box-shadow: 0 0 10px rgba(var(--palette-emerald-rgb), 0.3);
+                                    transform: translateX(3px);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .messageRow {
+            .pairBadge {
+                background: rgba(var(--palette-emerald-rgb), 0.15);
+                color: var(--brand-primary);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+            }
+
+            .assistantMessage {
+                background: var(--palette-black);
+                color: var(--palette-slate-100);
+                box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.5);
+                border-radius: 14px 14px 14px 2px;
+                padding: 12px 18px;
+
+                p,
+                li {
+                    color: var(--palette-slate-100);
+                }
+            }
+        }
+
+        .userRow {
+            max-width: 90%;
+            width: auto;
+
+            .userMessage {
+                background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(var(--palette-emerald-rgb), 0.08) 100%);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.38);
+                color: var(--text-on-dark);
+                box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.5), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.15);
+                width: max-content;
+                max-width: 100%;
+                white-space: pre-wrap;
+                word-break: normal;
+                overflow-wrap: break-word;
+            }
+        }
+
+        .blogViewContainer {
+            .blogTitle {
+                color: var(--text-on-dark);
+            }
+
+            .blogTypeBadge {
+                background: rgba(var(--palette-emerald-rgb), 0.15);
+                color: var(--brand-primary);
+            }
+
+            .blogContent {
+                color: #f3f4f6;
+
+                p,
+                li {
+                    color: #f3f4f6;
+                }
+
+                .blogLoadingState {
+                    .spinner {
+                        border-color: rgba(var(--palette-emerald-rgb), 0.1);
+                        border-top-color: var(--brand-primary);
+                    }
+
+                    p {
+                        color: rgba(var(--palette-white-rgb), 0.5);
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Back link above the analysis-type card row (Fundamental & Macro card)
+.aiAssistant .analysisChoiceBackBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: center;
+    margin: 0 auto 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+    background: rgba(var(--palette-emerald-rgb), 0.08);
+    color: #00b7ff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+        background: rgba(var(--palette-emerald-rgb), 0.16);
+        border-color: rgba(var(--palette-emerald-rgb), 0.5);
+    }
+
+    .analysisChoiceBackTitle {
+        color: rgba(var(--palette-white-rgb), 0.75);
+        font-weight: 500;
+        padding-left: 8px;
+        border-left: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+    }
+}
+
+:global(html.light) .aiAssistant .analysisChoiceBackBtn,
+:global(html[data-theme="light"]) .aiAssistant .analysisChoiceBackBtn {
+    color: #0284c7;
+    background: var(--palette-emerald-100);
+
+    .analysisChoiceBackTitle {
+        color: var(--palette-slate-600);
+    }
+}

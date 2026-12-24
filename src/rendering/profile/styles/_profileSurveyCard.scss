@@ -1,0 +1,411 @@
+/* ============================================================
+   ONBOARDING SURVEY & STRATEGY PROFILE CARD
+   ============================================================ */
+.onboardingSurveyCard {
+    container-type: inline-size;
+    background:
+        radial-gradient(ellipse 40% 70% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 80%),
+        radial-gradient(ellipse 40% 70% at 0% 100%, rgba(0, 211, 242, 0.1) 0%, transparent 75%),
+        #0a111a;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+    border-radius: 8px;
+    padding: 22px 24px;
+    box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.6), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.05);
+
+    .surveyCardHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
+        padding-bottom: 16px;
+        margin-bottom: 18px;
+
+        @include respond-to('sm') {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .surveyHeaderLeft {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .surveyIconPulse {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .surveyHeaderTexts {
+                .surveyTitleBadgeRow {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    flex-wrap: wrap;
+
+                    h3 {
+                        color: var(--text-on-dark);
+                        font-size: 16px;
+                        font-weight: 700;
+                        font-family: var(--font-roboto-sans);
+                        margin: 0;
+                    }
+
+                    .calibratedBadge {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        background: rgba(var(--palette-emerald-rgb), 0.15);
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+                        color: var(--brand-primary);
+                        font-size: 10.5px;
+                        font-weight: 700;
+                        letter-spacing: 0.5px;
+                        padding: 2px 8px;
+                        border-radius: 6px;
+
+                        .greenBeacon {
+                            width: 6px;
+                            height: 6px;
+                            border-radius: 50%;
+                            background: var(--brand-primary);
+                            box-shadow: 0 0 8px var(--brand-primary);
+                        }
+                    }
+                }
+
+                p {
+                    color: rgba(var(--palette-white-rgb), 0.55);
+                    font-size: 13px;
+                    margin: 2px 0 0;
+                }
+            }
+        }
+
+        .recalibrateBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+            color: var(--brand-primary);
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: var(--font-roboto-sans);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+
+            &:hover {
+                background: var(--brand-primary);
+                color: var(--button-primary-text);
+                border-color: var(--brand-primary);
+                box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.35);
+            }
+        }
+    }
+
+    /* Empty state banner */
+    .emptySurveyBanner {
+        background: rgba(13, 14, 19, 0.6);
+        border: 1px dashed rgba(var(--palette-emerald-rgb), 0.35);
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        @include respond-to('sm') {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .emptyIconWrap {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(var(--palette-emerald-rgb), 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .emptyTexts {
+            flex: 1;
+
+            h4 {
+                color: var(--text-on-dark);
+                font-size: 15px;
+                font-weight: 700;
+                margin: 0 0 4px;
+            }
+
+            p {
+                color: rgba(var(--palette-white-rgb), 0.6);
+                font-size: 13px;
+                margin: 0;
+            }
+        }
+
+        .startSurveyCta {
+            background: var(--brand-primary);
+            color: var(--button-primary-text);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+
+            &:hover {
+                box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.5);
+                transform: translateY(-1px);
+            }
+        }
+    }
+
+    /* 4-block Grid Deck */
+    .surveyGridDeck {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+
+        @container (max-width: 580px) {
+            grid-template-columns: 1fr;
+        }
+
+        @media (max-width: 1250px) {
+            grid-template-columns: 1fr;
+        }
+
+        @include respond-to('sm') {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .surveyBlockItem {
+        background: rgba(13, 14, 19, 0.55);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.05);
+        border-radius: 12px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+
+        &:hover {
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+        }
+
+        .blockHead {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+
+            .blockLabel {
+                font-size: 11px;
+                color: rgba(var(--palette-white-rgb), 0.5);
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                flex: 1 1 auto;
+                min-width: 110px;
+                line-height: 1.4;
+            }
+
+            .expBadgePill {
+                background: rgba(var(--palette-emerald-rgb), 0.15);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                color: var(--brand-primary);
+                font-size: 10px;
+                font-weight: 700;
+                padding: 2px 7px;
+                border-radius: 4px;
+                letter-spacing: 0.5px;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+
+            .countBadge {
+                font-size: 11px;
+                color: rgba(var(--palette-white-rgb), 0.65);
+                font-weight: 600;
+                white-space: nowrap;
+                flex-shrink: 0;
+                background: rgba(var(--palette-white-rgb), 0.05);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+                padding: 2px 7px;
+                border-radius: 4px;
+                line-height: 1.2;
+            }
+        }
+
+        .blockMainVal {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            h4 {
+                color: var(--text-on-dark);
+                font-size: 15px;
+                font-weight: 700;
+                font-family: var(--font-roboto-sans);
+                margin: 0;
+            }
+
+            .blockSubDesc {
+                color: rgba(var(--palette-white-rgb), 0.6);
+                font-size: 12px;
+                line-height: 1.45;
+                margin: 0;
+            }
+        }
+
+        .blockFooterTag {
+            margin-top: auto;
+            padding-top: 6px;
+
+            span {
+                display: inline-block;
+                background: rgba(var(--palette-emerald-rgb), 0.08);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                color: var(--palette-emerald-300);
+                font-size: 10.5px;
+                font-weight: 600;
+                padding: 2px 8px;
+                border-radius: 4px;
+            }
+        }
+
+        .pillsCluster {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            .emptyTextMuted {
+                color: rgba(var(--palette-white-rgb), 0.4);
+                font-size: 12px;
+                font-style: italic;
+            }
+        }
+
+        /* Pill 1: Trading Style */
+        .surveyPillTag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(var(--palette-white-rgb), 0.04);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+
+            &:hover {
+                border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                background: rgba(var(--palette-emerald-rgb), 0.06);
+            }
+
+            .pillDot {
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: var(--brand-primary);
+            }
+
+            .pillLabel {
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--text-on-dark);
+            }
+
+            .pillTimeframe {
+                font-size: 10px;
+                color: rgba(var(--palette-white-rgb), 0.45);
+                letter-spacing: 0.3px;
+            }
+        }
+
+        /* Pill 2: AI Objectives */
+        .goalPillTag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(var(--palette-white-rgb), 0.04);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+
+            &:hover {
+                border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                background: rgba(var(--palette-emerald-rgb), 0.06);
+            }
+
+            .goalTagBadge {
+                font-size: 9px;
+                font-weight: 700;
+                background: rgba(var(--palette-emerald-rgb), 0.18);
+                color: var(--brand-primary);
+                padding: 1px 5px;
+                border-radius: 3px;
+                letter-spacing: 0.3px;
+            }
+
+            .goalText {
+                font-size: 12px;
+                font-weight: 500;
+                color: rgba(var(--palette-white-rgb), 0.9);
+            }
+        }
+
+        /* Pill 3: Market / Asset */
+        .assetPillTag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--palette-white-rgb), 0.04);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+
+            &:hover {
+                border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                background: rgba(var(--palette-emerald-rgb), 0.06);
+            }
+
+            .assetFlag {
+                font-size: 13px;
+                flex-shrink: 0;
+            }
+
+            .assetName {
+                font-size: 12.5px;
+                font-weight: 600;
+                color: var(--text-on-dark);
+                unicode-bidi: isolate;
+                letter-spacing: 0.3px;
+            }
+
+            .assetCategory {
+                font-size: 10.5px;
+                color: rgba(var(--palette-white-rgb), 0.5);
+                margin-inline-start: 4px;
+                unicode-bidi: isolate;
+            }
+        }
+    }
+}

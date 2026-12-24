@@ -1,0 +1,225 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../scss/font/font.scss' as *;
+
+.page {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 20px;
+    background: transparent;
+
+    @include respond-to('sm') {
+        padding: 10px 16px;
+    }
+
+    // Dynamic Ambient Atmosphere Glows
+    .ambientGlowTop {
+        position: absolute;
+        top: -120px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 700px;
+        height: 380px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-rgb), 0.08) 45%, transparent 70%);
+        filter: blur(75px);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .ambientGlowBottom {
+        position: absolute;
+        bottom: -150px;
+        right: 15%;
+        width: 500px;
+        height: 350px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 40%, transparent 70%);
+        filter: blur(80px);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .gridOverlay {
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(to right, rgba(var(--palette-emerald-rgb), 0.025) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(var(--palette-emerald-rgb), 0.025) 1px, transparent 1px);
+        background-size: 40px 40px;
+        mask-image: radial-gradient(ellipse at 50% 50%, var(--palette-black) 40%, transparent 80%);
+        -webkit-mask-image: radial-gradient(ellipse at 50% 50%, var(--palette-black) 40%, transparent 80%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .authContainer {
+        position: relative;
+        z-index: 4;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .authCard {
+        background: linear-gradient(180deg, rgba(16, 14, 10, 0.92) 0%, rgba(8, 7, 5, 0.98) 100%);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+        border-radius: 24px;
+        padding: 40px 36px;
+        box-shadow:
+            0 25px 60px rgba(var(--palette-black-rgb), 0.85),
+            0 0 35px rgba(var(--palette-emerald-rgb), 0.08),
+            inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.25);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        position: relative;
+        text-align: center;
+
+        @include respond-to('sm') {
+            padding: 30px 20px;
+            border-radius: 20px;
+        }
+
+        // Redesigned Top Logo
+        .logoWrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 26px;
+
+            .logoLink {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 4px 10px;
+                border-radius: 12px;
+                transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), filter 0.25s ease;
+
+                &:hover {
+                    transform: scale(1.04);
+                    filter: drop-shadow(0 0 16px rgba(var(--palette-emerald-rgb), 0.4));
+                }
+
+                .logoImg {
+                    max-width: 190px;
+                    width: 100%;
+                    height: auto;
+                    display: block;
+
+                    @include respond-to('sm') {
+                        max-width: 160px;
+                    }
+                }
+            }
+        }
+
+        .checkmark {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(var(--palette-emerald-500-rgb), 0.15);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
+            color: var(--palette-emerald-500);
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 25px rgba(var(--palette-emerald-500-rgb), 0.2);
+        }
+
+        .errorIcon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: var(--palette-red-500);
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.2);
+        }
+
+        .text {
+            padding: 0 0 10px 0;
+
+            h2 {
+                @include heading-gold-gradient;
+                font-size: 32px;
+                margin: 0 0 10px 0;
+                font-weight: 400;
+                line-height: normal;
+                font-family: var(--font-roboto-sans);
+                letter-spacing: 0.5px;
+
+                @include respond-to('sm') {
+                    font-size: 26px;
+                }
+            }
+
+            p {
+                color: rgba(var(--palette-white-rgb), 0.75);
+                font-size: 15px;
+                font-weight: 400;
+                line-height: 1.55;
+                font-family: var(--font-roboto-sans);
+                margin: 0 auto 24px;
+                max-width: 360px;
+
+                @include respond-to('sm') {
+                    font-size: 14px;
+                }
+            }
+        }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 32px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
+            color: #040300;
+            font-family: var(--font-roboto-sans);
+            font-size: 15px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(var(--palette-emerald-rgb), 0.25);
+            transition: all 0.25s ease;
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 25px rgba(var(--palette-emerald-rgb), 0.4);
+                background: linear-gradient(135deg, var(--palette-emerald-mint) 0%, var(--brand-primary) 100%);
+            }
+        }
+    }
+}
+
+/* Specific Light Mode Rules for Verify Email */
+:global(html.light) .authCard,
+:global(html[data-theme='light']) .authCard,
+:global([data-theme='light']) .authCard {
+    background: var(--bg-surface-light);
+    border: none;
+    box-shadow: 0 20px 50px -10px rgba(var(--palette-black-rgb), 0.08);
+
+    .text h2 {
+        color: var(--brand-primary);
+        background: none;
+        -webkit-background-clip: unset;
+        -webkit-text-fill-color: initial;
+    }
+
+    .text p {
+        color: var(--palette-slate-600);
+    }
+}

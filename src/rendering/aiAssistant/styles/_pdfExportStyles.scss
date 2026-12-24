@@ -1,0 +1,359 @@
+// ============================================================================
+// PDF Export Styles (Guarantees Pristine White Background & High Contrast)
+// ============================================================================
+
+.pdfExporting,
+.isDark .pdfExporting,
+.dark .pdfExporting,
+.aiAssistant .pdfExporting {
+    background: var(--bg-surface-light);
+    background-color: var(--bg-surface-light);
+    color: var(--text-on-light);
+    padding: 24px;
+    border: none;
+
+    // Strict fixed width matching A4 aspect ratio to prevent clipping and responsive shifts
+    width: 780px;
+    min-width: 780px;
+    max-width: 780px;
+    box-sizing: border-box;
+
+    display: block;
+    margin: 0 auto;
+    font-family: var(--font-roboto-sans);
+
+    *,
+    *::before,
+    *::after {
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .mdH2, .mdH3 {
+        color: var(--text-on-light);
+        margin-top: 18px;
+        margin-bottom: 8px;
+        font-weight: 700;
+        line-height: 1.3;
+        page-break-after: avoid;
+        break-after: avoid;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        background: transparent;
+    }
+
+    h1 { font-size: 20px; color: var(--palette-emerald-700); border-bottom: 2px solid var(--palette-emerald-700); padding-bottom: 6px; }
+    h2 { font-size: 16px; color: var(--text-on-light); border-bottom: 1px solid var(--palette-slate-200); padding-bottom: 4px; }
+    h3 { font-size: 14px; color: var(--text-on-light); }
+
+    p, li, span, div, label, .mdPara {
+        color: var(--palette-slate-800);
+        font-size: 13px;
+        line-height: 1.6;
+        background: transparent;
+    }
+
+    strong, b {
+        color: var(--text-on-light);
+        font-weight: 700;
+        background: transparent;
+    }
+
+    em, i {
+        color: var(--palette-slate-600);
+    }
+
+    .inlineReportContainer,
+    .reportPanel,
+    .reportPanelBody,
+    .reportContent,
+    .deepAnalysisCardWrapper,
+    .analysisCenterCard,
+    .executiveSummaryCard,
+    .visionOverviewCard,
+    .chatMarkdown,
+    .reportMarkdown {
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
+        color: var(--text-on-light);
+        border: none;
+        box-shadow: none;
+    }
+
+    .analysisCenterCard {
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    .analysisCenterHeader {
+        background: var(--palette-slate-50);
+        border-bottom: 1px solid var(--palette-slate-200);
+        padding: 8px 12px;
+        margin-bottom: 14px;
+        border-radius: 6px 6px 0 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .analysisCenterTitle {
+            color: var(--text-on-light);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .analysisCenterIcon {
+            background: rgba(3, 105, 161, 0.1);
+            color: var(--palette-emerald-700);
+        }
+    }
+
+    .chatMarkdown,
+    .reportMarkdown {
+        background: transparent;
+        color: var(--palette-slate-800);
+
+        p, li, span, div {
+            color: var(--palette-slate-800);
+            background: transparent;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-on-light);
+            background: transparent;
+        }
+
+        strong, b {
+            color: var(--text-on-light);
+        }
+    }
+
+    .inlineWidgetCard,
+    .reportWidget,
+    .reportRadar,
+    .reportGauge,
+    .pdfPageBreakBefore,
+    .pdfGraphBreak,
+    :global(.pdfPageBreakBefore),
+    :global(.pdfGraphBreak) {
+        page-break-before: always;
+        break-before: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        page-break-after: auto;
+        break-after: auto;
+        background: var(--palette-slate-50);
+        background-color: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
+        border-radius: 8px;
+        padding: 16px;
+        margin: 24px 0;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow: visible;
+
+        :global(.apexcharts-canvas),
+        :global(.apexcharts-svg),
+        :global(svg),
+        :global(canvas) {
+            max-width: 100%;
+            overflow: visible;
+            box-sizing: border-box;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        :global(.apexcharts-canvas) {
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        :global(.apexcharts-canvas > svg) {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        :global(.apexcharts-text) {
+            fill: var(--palette-slate-700);
+        }
+        :global(.apexcharts-gridline) {
+            stroke: var(--palette-slate-200);
+        }
+    }
+
+    .inlineWidgetTitle {
+        color: var(--palette-emerald-700);
+        font-weight: 700;
+        font-size: 14px;
+        background: transparent;
+    }
+
+    .srToggleBtn,
+    .chartToolbar,
+    .inlineDownloadRow,
+    .downloadReportRow,
+    .downloadFullReportBtn,
+    :global(.apexcharts-toolbar),
+    .typewriterCursor {
+        display: none;
+    }
+
+    // High contrast crisp table styling
+    .mdTableWrapper, table {
+        border: 1px solid var(--palette-slate-300);
+        border-collapse: collapse;
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 14px 0;
+        page-break-inside: auto;
+        break-inside: auto;
+
+        thead {
+            display: table-header-group;
+        }
+
+        th {
+            background: var(--palette-slate-100);
+            background-color: var(--palette-slate-100);
+            color: var(--text-on-light);
+            border: 1px solid var(--palette-slate-300);
+            font-weight: 700;
+            font-size: 12px;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        td {
+            color: var(--palette-slate-800);
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
+            border: 1px solid var(--palette-slate-200);
+            font-size: 12px;
+            padding: 7px 10px;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        tr:nth-child(even) td {
+            background: var(--palette-slate-50);
+            background-color: var(--palette-slate-50);
+        }
+    }
+
+    // Block layouts for PDF generation
+    .inlineReportContainer,
+    .reportPanel,
+    .reportPanelBody,
+    .reportContent,
+    .deepAnalysisCardWrapper,
+    .analysisCenterCard {
+        display: block;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .reportContent > * {
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+
+    .chartContainer,
+    .chartCanvas,
+    canvas,
+    img,
+    svg {
+        max-width: 100%;
+        box-sizing: border-box;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    figure {
+        background: var(--palette-slate-50);
+        background-color: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
+        border-radius: 8px;
+        padding: 12px;
+        margin: 16px 0;
+        box-sizing: border-box;
+        page-break-inside: avoid;
+        break-inside: avoid;
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        figcaption {
+            color: var(--palette-slate-500);
+            font-size: 11.5px;
+            text-align: center;
+            margin-top: 8px;
+        }
+    }
+
+    .mdTableWrapper,
+    pre {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .reportMarkdown,
+    .chatMarkdown,
+    p,
+    li,
+    ul,
+    ol,
+    blockquote {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    blockquote {
+        border-left: 3px solid var(--palette-emerald-700);
+        background: var(--palette-slate-100);
+        background-color: var(--palette-slate-100);
+        padding: 8px 12px;
+        margin: 12px 0;
+        color: var(--palette-slate-700);
+    }
+
+    .reportPage {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    // Atomic PDF sections – each one is rendered independently by the exporter
+    .pdfSection {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        overflow: visible;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+// The pdfSection class must also exist outside pdfExporting for the CSS module hash
+.pdfSection {
+    // No-op at runtime; only used so styles.pdfSection resolves to a valid class name
+}

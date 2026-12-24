@@ -1,0 +1,112 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import {
+    getStoredUserId,
+    getStoredUser,
+    clearAuthSession,
+    fetchUserOnboardingStatus,
+    setOnboardingCompletedInSession,
+    clearOnboardingInSession
+} from '@/lib/authSession';
+import { toast } from '@/components/toast';
+import { tr } from '@/lib/i18n';
+
+function hasActiveSession() {
+    if (typeof window === 'undefined') return false;
+    const hasCookie = document.cookie.split(';').some((c) => c.trim().startsWith('auth_token='));
+    const user = getStoredUser();
+    const uid = getStoredUserId() || user?.id || '';
+    const token = localStorage.getItem('token') || localStorage.getItem('access_token');
+    return Boolean(hasCookie || uid || user?.email || token);
+}
+
+export default function AuthGuard({ children }) {
+    const router = useRouter();
+    const [authorized, setAuthorized] = useState(false);
+    const loginRedirectStarted = useRef(false);
+
+    useEffect(() => {
+        let active = true;
+        const redirectToLogin = (includeReturnPath = true) => {
+            if (loginRedirectStarted.current) return;
+            loginRedirectStarted.current = true;
+            setAuthorized(false);
+            const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
+            router.replace('/login' + (includeReturnPath && currentPath && currentPath !== '/' ? `?redirect=${encodeURIComponent(currentPath)}` : ''));
+        };
+
+        if (!hasActiveSession()) {
+            redirectToLogin();
+            return;
+        }
+
+        setAuthorized(true);
+
+        const handleUnauthorized = () => redirectToLogin();
+        window.addEventListener('auth:unauthorized', handleUnauthorized);
+
+        const checkUserStatus = async () => {
+            const user = getStoredUser();
+            const uid = getStoredUserId() || user?.id || '';
+            const email = user?.email || '';
+
+            if (uid || email) {
+                try {
+                    const status = await fetchUserOnboardingStatus(uid, email);
+                    if (!active || loginRedirectStarted.current) return;
+
+                    // User inactive
+                    if (status.exists && !status.is_active) {
+                        clearAuthSession();
+                        toast.error(tr('authGuard.accountInactive', 'Your account is inactive. Please contact admin.'));
+                        redirectToLogin(false);
+                        return;
+                    }
+
+                    if (status.exists) {
+                        const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
+
+                        if (status.onboarding_completed) {
+                            setOnboardingCompletedInSession();
+                            if (currentPath === '/onboarding' || currentPath === '/steper') {
+                                router.replace('/dashboard');
+                                return;
+                            }
+                        } else {
+                            clearOnboardingInSession();
+                            if (currentPath !== '/onboarding' && currentPath !== '/steper') {
+                                router.replace('/onboarding');
+                                return;
+                            }
+                        }
+
+                        // Sync verified status
+                        if (user && status.user) {
+                            user.phone_number = status.user.phone_number || user.phone_number || '';
+                            user.is_phone_verified = Boolean(status.user.is_phone_verified);
+                            user.onboarding_completed = status.onboarding_completed;
+                            localStorage.setItem('user', JSON.stringify(user));
+                            window.dispatchEvent(new CustomEvent('user:updated'));
+                        }
+                    }
+                } catch (e) {
+                    console.error('AuthGuard status check error:', e);
+                }
+            }
+        };
+
+        checkUserStatus();
+
+        return () => {
+            active = false;
+            window.removeEventListener('auth:unauthorized', handleUnauthorized);
+        };
+    }, [router]);
+
+    if (!authorized) {
+        return null;
+    }
+
+    return children;
+}

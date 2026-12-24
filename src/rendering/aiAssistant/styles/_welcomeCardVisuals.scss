@@ -1,0 +1,681 @@
+/* Whole-page ambient smoke / atmospheric glow */
+.aiAssistant {
+    position: relative;
+    overflow: hidden;
+    height: calc(100dvh - 96px);
+    max-height: calc(100dvh - 96px);
+
+    @include respond-to('md') {
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: auto;
+        min-height: calc(100dvh - 96px);
+        max-height: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    &.isDark,
+    &:not(.isLight) {
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -60px;
+            pointer-events: none;
+            z-index: 0;
+            background: 
+                radial-gradient(circle 520px at 96% 92%, rgba(var(--palette-emerald-500-rgb), 0.22) 0%, rgba(13, 148, 136, 0.1) 40%, transparent 75%),
+                radial-gradient(circle 650px at 50% 28%, rgba(var(--palette-emerald-500-rgb), 0.14) 0%, rgba(99, 102, 241, 0.06) 50%, transparent 72%),
+                radial-gradient(circle 700px at 6% 48%, rgba(99, 102, 241, 0.1) 0%, rgba(124, 58, 237, 0.05) 45%, transparent 70%),
+                radial-gradient(circle 480px at 82% 18%, rgba(6, 182, 212, 0.09) 0%, transparent 68%);
+            filter: blur(55px);
+            opacity: 0.9;
+            animation: atmosphericSmoke 20s ease-in-out infinite alternate;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            right: -40px;
+            width: 520px;
+            height: 520px;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 100% 100%, rgba(var(--palette-emerald-500-rgb), 0.26) 0%, rgba(13, 148, 136, 0.14) 35%, transparent 70%);
+            filter: blur(65px);
+            opacity: 0.95;
+        }
+    }
+
+    /* Visible sleek scrollbar for chatBody ONLY during active conversation (not welcome) */
+    .chatCard .chatBody:not(.chatBodyWelcome) {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(var(--palette-emerald-rgb), 0.45) transparent;
+        -ms-overflow-style: auto;
+
+        &::-webkit-scrollbar {
+            display: block;
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: rgba(var(--palette-emerald-rgb), 0.35);
+            border-radius: 9999px;
+
+            &:hover {
+                background: rgba(var(--palette-emerald-rgb), 0.7);
+            }
+        }
+    }
+
+    /* On Welcome Screen: strictly hide scrollbar */
+    .chatCard .chatBody.chatBodyWelcome,
+    .chatBody.chatBodyWelcome {
+        overflow: hidden;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+    }
+
+    /* When chart is open on mobile: allow welcome screen to expand and scroll down to chart */
+    &.chartOpen .chatCard .chatBody.chatBodyWelcome,
+    &.chartOpen .chatBody.chatBodyWelcome {
+        @include respond-to('md') {
+            overflow: visible;
+            overflow-y: visible;
+            height: auto;
+            max-height: none;
+        }
+    }
+}
+
+@keyframes atmosphericSmoke {
+    0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.06) translate(-18px, 12px);
+        opacity: 0.95;
+    }
+    100% {
+        transform: scale(0.97) translate(18px, -12px);
+        opacity: 0.82;
+    }
+}
+
+/* Learn About button */
+.learnAboutBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 10px auto 0;
+    padding: 8px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.14);
+    background: rgba(var(--palette-white-rgb), 0.07);
+    color: var(--palette-slate-300);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.22s ease;
+
+    svg {
+        color: var(--palette-slate-400);
+        flex-shrink: 0;
+        transition: color 0.2s ease;
+    }
+
+    &:hover {
+        background: rgba(var(--palette-white-rgb), 0.12);
+        border-color: rgba(var(--palette-emerald-500-rgb), 0.45);
+        color: var(--text-on-dark);
+
+        svg { color: var(--palette-emerald-500); }
+    }
+}
+
+/* 3D Orb sizing (width & height 250px) */
+.welcomeGlobeWrapper {
+    .welcomeGlobeGlow {
+        width: 280px;
+        height: 280px;
+        filter: blur(40px);
+    }
+
+    .welcomeGlobeImage {
+        width: 250px;
+        height: 250px;
+    }
+}
+
+/* Horizontal Welcome Action Cards Grid */
+.welcomeActionCards.cardsHorizontalGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+
+    .welcomeActionCard.cardHorizontal {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: clamp(10px, 1.3vh, 14px) 14px;
+        border-radius: 16px;
+        background: linear-gradient(165deg, rgba(16, 23, 31, 0.88) 0%, rgba(9, 14, 20, 0.94) 100%);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 10px 28px rgba(var(--palette-black-rgb), 0.42), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.06);
+        min-height: clamp(104px, 13vh, 128px);
+        text-align: left;
+        transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
+
+        &:first-child {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.38) 0%, rgba(var(--palette-emerald-rgb), 0.28) 55%, rgba(9, 14, 20, 0.92) 100%);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .cardBgIcon {
+            position: absolute;
+            right: -14px;
+            bottom: -18px;
+            pointer-events: none;
+            z-index: 0;
+            color: var(--palette-emerald-500);
+            opacity: 0.14;
+            line-height: 1;
+            transform: rotate(-8deg);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+            svg {
+                display: block;
+                stroke: currentColor;
+            }
+        }
+
+        &:hover {
+            transform: translateY(-3px);
+            border-color: rgba(var(--palette-emerald-rgb), 0.45);
+            box-shadow: 0 14px 36px rgba(var(--palette-black-rgb), 0.52), 0 0 24px rgba(var(--palette-emerald-rgb), 0.16);
+
+            .cardBgIcon {
+                opacity: 0.24;
+                transform: scale(1.08) rotate(-4deg) translateY(-4px);
+            }
+
+            .cardArrow {
+                background: var(--brand-primary);
+                border-color: var(--brand-primary);
+                color: var(--palette-black);
+                transform: translateX(3px);
+            }
+        }
+
+        /* Card 1: Deep Technical Analysis Aurora Glow */
+        &.deepCard,
+        .aiAssistant .chatBody .welcomeContainer &.deepCard {
+            background: radial-gradient(ellipse 130% 90% at 50% -15%, rgba(124, 58, 237, 0.5) 0%, rgba(79, 70, 229, 0.35) 40%, rgba(var(--palette-emerald-500-rgb), 0.32) 75%, rgba(11, 17, 25, 0.9) 100%), #0D131B;
+            border: 1px solid rgba(139, 92, 246, 0.38);
+            box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.45), 0 0 25px rgba(124, 58, 237, 0.2);
+
+            &:hover {
+                border-color: rgba(167, 139, 250, 0.65);
+                box-shadow: 0 14px 38px rgba(var(--palette-black-rgb), 0.55), 0 0 32px rgba(139, 92, 246, 0.32);
+            }
+        }
+
+        .cardTopRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: clamp(6px, 1vh, 10px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cardIconWrapper {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            min-height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid rgba(var(--palette-white-rgb), 0.25);
+            background: radial-gradient(circle at 35% 35%, var(--palette-emerald-300) 0%, var(--palette-emerald-600) 100%);
+            box-shadow: 0 0 18px rgba(var(--palette-emerald-500-rgb), 0.65), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.5);
+            color: var(--text-on-dark);
+            transition: all 0.25s ease;
+
+            svg {
+                width: 18px;
+                height: 18px;
+                stroke: var(--text-on-dark);
+                color: var(--text-on-dark);
+            }
+
+            &.iconBadgeGreen {
+                background: radial-gradient(circle at 35% 35%, var(--palette-emerald-300) 0%, var(--palette-emerald-600) 100%);
+                box-shadow: 0 0 18px rgba(var(--palette-emerald-500-rgb), 0.65), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.5);
+            }
+
+            &.iconBadgeTeal {
+                background: radial-gradient(circle at 35% 35%, #22D3EE 0%, #0891B2 100%);
+                box-shadow: 0 0 18px rgba(6, 182, 212, 0.65), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.5);
+            }
+
+            &.iconBadgePurple {
+                background: radial-gradient(circle at 35% 35%, #A78BFA 0%, #6366F1 100%);
+                box-shadow: 0 0 18px rgba(139, 92, 246, 0.65), inset 0 1px 1px rgba(var(--palette-white-rgb), 0.5);
+            }
+        }
+
+        .cardAuroraArt {
+            position: absolute;
+            top: 0;
+            right: 0;
+            pointer-events: none;
+            z-index: 0;
+            line-height: 1;
+        }
+
+        .cardBottomRow {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            width: 100%;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cardTextContent {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+
+            .cardMainTitle {
+                font-size: 13.5px;
+                font-weight: 700;
+                color: var(--text-on-dark);
+                line-height: 1.3;
+                white-space: normal;
+                overflow: visible;
+                text-overflow: clip;
+                word-break: normal;
+                overflow-wrap: break-word;
+            }
+
+            .cardSubTitle {
+                font-size: 11.5px;
+                color: var(--palette-slate-400);
+                line-height: 1.35;
+                white-space: normal;
+                overflow: visible;
+                text-overflow: clip;
+                word-break: normal;
+                overflow-wrap: break-word;
+            }
+        }
+
+        .cardArrow {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            min-height: 28px;
+            border-radius: 8px;
+            background: rgba(var(--palette-emerald-500-rgb), 0.14);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
+            color: var(--palette-emerald-500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+
+            svg {
+                width: 14px;
+                height: 14px;
+                stroke: currentColor;
+            }
+        }
+    }
+}
+
+/* Light Theme Overrides */
+:global(html.light) .welcomeActionCards.cardsHorizontalGrid,
+:global(html[data-theme='light']) .welcomeActionCards.cardsHorizontalGrid,
+:global([data-theme='light']) .welcomeActionCards.cardsHorizontalGrid {
+    .welcomeActionCard.cardHorizontal {
+        background: linear-gradient(165deg, #F0F9FF 0%, var(--palette-emerald-50) 50%, #F8FAFC 100%);
+        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.2);
+        box-shadow: 0 4px 18px rgba(var(--palette-emerald-500-rgb), 0.08), 0 1px 4px rgba(var(--palette-slate-900-rgb), 0.06);
+
+        &:hover {
+            border-color: var(--palette-emerald-500);
+            box-shadow: 0 8px 24px rgba(var(--palette-emerald-500-rgb), 0.18), 0 2px 8px rgba(var(--palette-slate-900-rgb), 0.08);
+        }
+
+        &.deepCard {
+            background: radial-gradient(ellipse 130% 90% at 30% -10%, rgba(139, 92, 246, 0.42) 0%, rgba(99, 102, 241, 0.3) 38%, rgba(var(--palette-emerald-500-rgb), 0.36) 72%, rgba(236, 253, 245, 0.98) 100%), linear-gradient(135deg, #DDD6FE 0%, #81d9ff 100%);
+            border: 1.5px solid rgba(139, 92, 246, 0.4);
+            box-shadow: 0 6px 22px rgba(124, 58, 237, 0.18), 0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.15);
+
+            &:hover {
+                border-color: rgba(124, 58, 237, 0.6);
+                box-shadow: 0 10px 28px rgba(124, 58, 237, 0.25), 0 0 20px rgba(var(--palette-emerald-500-rgb), 0.22);
+            }
+        }
+
+        .cardTextContent {
+            .cardMainTitle {
+                color: var(--text-on-light);
+            }
+            .cardSubTitle {
+                color: var(--palette-slate-500);
+            }
+        }
+
+        .cardArrow {
+            background: rgba(var(--palette-emerald-500-rgb), 0.12);
+            border-color: rgba(var(--palette-emerald-500-rgb), 0.35);
+            color: var(--palette-emerald-600);
+        }
+    }
+}
+
+/* Light theme Learn About button */
+:global(html.light) .learnAboutBtn,
+:global(html[data-theme='light']) .learnAboutBtn,
+:global([data-theme='light']) .learnAboutBtn {
+    background: rgba(var(--palette-slate-900-rgb), 0.06);
+    border-color: rgba(var(--palette-slate-900-rgb), 0.14);
+    color: var(--palette-slate-700);
+
+    svg { color: var(--palette-slate-500); }
+
+    &:hover {
+        background: rgba(var(--palette-emerald-500-rgb), 0.08);
+        border-color: rgba(var(--palette-emerald-500-rgb), 0.4);
+        color: var(--text-on-light);
+
+        svg { color: var(--palette-emerald-500); }
+    }
+}
+
+/* ==========================================================================
+   Responsive Overrides: Mobile, Tablet & Foldable Devices (e.g. Apple Fold)
+   ========================================================================== */
+
+/* 1. Foldable Unfolded, Tablet & Mobile (<= 880px) */
+@media (max-width: 880px) {
+    .welcomeContainer {
+        padding: 56px 12px 14px;
+        max-width: 100%;
+    }
+
+    .welcomeGlobeWrapper {
+        margin: 0 auto 8px;
+        .welcomeGlobeGlow { width: 150px; height: 150px; filter: blur(24px); }
+        .welcomeGlobeImage { width: 130px; height: 130px; }
+    }
+
+    .welcomeTitle {
+        font-size: clamp(18px, 5.2vw, 25px);
+        line-height: 1.25;
+        letter-spacing: -0.4px;
+        margin: 0 0 6px;
+        padding: 0 10px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+
+        .typewriterText {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            white-space: nowrap;
+        }
+    }
+
+    .welcomeSubtitle {
+        font-size: 12.5px;
+        line-height: 1.4;
+        max-width: 90%;
+        margin: 0 auto 12px;
+        padding: 0 8px;
+        text-align: center;
+    }
+
+    .welcomeInputWrapper {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 8px;
+        box-sizing: border-box;
+        margin: 6px auto 14px;
+    }
+
+    .welcomeActionCards.cardsHorizontalGrid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        max-width: 540px;
+        width: 100%;
+        padding: 0 8px;
+        box-sizing: border-box;
+
+        .welcomeActionCard.cardHorizontal {
+            min-height: auto;
+            padding: 12px 14px;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            border-radius: 14px;
+
+            .cardBgIcon { display: none; }
+            .cardTopRow { margin-bottom: 0; width: auto; flex-shrink: 0; }
+            .cardIconWrapper {
+                width: 38px; height: 38px; min-width: 38px; min-height: 38px;
+                svg { width: 18px; height: 18px; }
+            }
+            .cardAuroraArt { display: none; }
+            .cardBottomRow {
+                flex: 1; width: auto; align-items: center;
+                justify-content: space-between; gap: 8px;
+            }
+            .cardTextContent {
+                flex: 1; min-width: 0; gap: 2px;
+                .cardMainTitle { font-size: 13.5px; line-height: 1.25; white-space: normal; overflow-wrap: break-word; }
+                .cardSubTitle { font-size: 11px; line-height: 1.3; white-space: normal; overflow-wrap: break-word; }
+            }
+            .cardArrow {
+                width: 26px; height: 26px; min-width: 26px; min-height: 26px; border-radius: 6px;
+                svg { width: 13px; height: 13px; }
+            }
+        }
+    }
+}
+
+/* 2. Standard Mobile Screens (<= 480px) */
+@media (max-width: 480px) {
+    .welcomeContainer { padding: 52px 8px 10px; }
+    .welcomeGlobeWrapper {
+        margin: 0 auto 4px;
+        .welcomeGlobeGlow { width: 120px; height: 120px; filter: blur(18px); }
+        .welcomeGlobeImage { width: 105px; height: 105px; }
+    }
+    .welcomeTitle { font-size: clamp(17px, 5.2vw, 21px); line-height: 1.2; }
+    .welcomeSubtitle { font-size: 11px; margin-bottom: 10px; }
+
+    .welcomeActionCards.cardsHorizontalGrid {
+        gap: 8px; padding: 0 4px;
+        .welcomeActionCard.cardHorizontal {
+            padding: 10px 12px; gap: 10px;
+            .cardIconWrapper {
+                width: 34px; height: 34px; min-width: 34px; min-height: 34px;
+                svg { width: 16px; height: 16px; }
+            }
+            .cardTextContent {
+                .cardMainTitle { font-size: 13px; }
+                .cardSubTitle { font-size: 10.5px; }
+            }
+            .cardArrow {
+                width: 24px; height: 24px; min-width: 24px; min-height: 24px;
+                svg { width: 12px; height: 12px; }
+            }
+        }
+    }
+}
+
+/* 3. Ultra-Narrow Foldable Cover Screens (e.g. Galaxy Z Fold cover, Apple Fold folded: <= 350px) */
+@media (max-width: 350px) {
+    .welcomeContainer { padding: 4px 6px 8px; }
+    .welcomeGlobeWrapper {
+        margin: 0 auto 3px;
+        .welcomeGlobeGlow { width: 95px; height: 95px; filter: blur(14px); }
+        .welcomeGlobeImage { width: 85px; height: 85px; }
+    }
+    .welcomeTitle { font-size: clamp(15px, 4.8vw, 17px); line-height: 1.18; padding: 0 4px; }
+    .welcomeSubtitle { font-size: 10.5px; line-height: 1.3; margin-bottom: 8px; padding: 0 4px; }
+    .welcomeInputWrapper { padding: 0 2px; margin: 4px auto 8px; }
+
+    .welcomeActionCards.cardsHorizontalGrid {
+        gap: 6px; padding: 0;
+        .welcomeActionCard.cardHorizontal {
+            padding: 8px 10px; gap: 8px; border-radius: 12px;
+            .cardIconWrapper {
+                width: 30px; height: 30px; min-width: 30px; min-height: 30px;
+                svg { width: 14px; height: 14px; }
+            }
+            .cardTextContent {
+                .cardMainTitle { font-size: 12px; line-height: 1.2; overflow-wrap: anywhere; }
+                .cardSubTitle { font-size: 9.5px; line-height: 1.25; overflow-wrap: anywhere; }
+            }
+            .cardArrow {
+                width: 22px; height: 22px; min-width: 22px; min-height: 22px;
+                svg { width: 11px; height: 11px; }
+            }
+        }
+    }
+}
+
+/* 4. Foldable Flex Mode / Tent Mode / Short Landscape (max-height: 600px) */
+@media (max-height: 600px) {
+    .welcomeContainer { padding: 4px 10px 8px; }
+    .welcomeGlobeWrapper {
+        margin: 0 auto 2px;
+        .welcomeGlobeGlow { width: 80px; height: 80px; filter: blur(12px); }
+        .welcomeGlobeImage { width: 70px; height: 70px; }
+    }
+    .welcomeTitle { font-size: 16px; line-height: 1.15; margin: 0 0 2px; }
+    .welcomeSubtitle { font-size: 10.5px; line-height: 1.25; margin-bottom: 6px; }
+    .welcomeInputWrapper { margin: 4px auto 6px; }
+    .welcomeActionCards.cardsHorizontalGrid {
+        gap: 6px;
+        .welcomeActionCard.cardHorizontal { padding: 8px 10px; min-height: auto; }
+    }
+}
+
+/* 5. Short Laptop / Desktop Screens (e.g. 1366x768, 1280x800, 1440x900: max-height: 820px) */
+@media (max-height: 820px) and (min-width: 881px) {
+    .welcomeGlobeWrapper {
+        margin: 0 auto 4px;
+        .welcomeGlobeGlow { width: 160px; height: 160px; filter: blur(20px); }
+        .welcomeGlobeImage { width: 140px; height: 140px; }
+    }
+    .welcomeTitle {
+        font-size: 26px;
+        margin: 0 0 4px;
+    }
+    .welcomeSubtitle {
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+    .welcomeInputWrapper {
+        margin: 4px auto 10px;
+    }
+    .welcomeActionCards.cardsHorizontalGrid {
+        .welcomeActionCard.cardHorizontal {
+            min-height: 120px;
+            padding: 12px 14px;
+        }
+    }
+}
+
+/* Starter Questions above input field */
+.starterQuestionsRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto 10px;
+    width: 100%;
+    max-width: 680px;
+    z-index: 5;
+    position: relative;
+}
+
+.starterQuestionChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: rgba(18, 24, 21, 0.7);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    color: var(--palette-slate-200);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 6px rgba(var(--palette-black-rgb), 0.25);
+
+    &:hover {
+        background: rgba(var(--palette-emerald-rgb), 0.16);
+        border-color: var(--brand-primary);
+        color: var(--text-on-dark);
+        transform: translateY(-1.5px);
+        box-shadow: 0 4px 14px rgba(var(--palette-emerald-rgb), 0.3);
+    }
+}
+
+/* Active Highlight on Action Cards when toggled */
+.welcomeActionCardActive {
+    border-color: var(--brand-primary);
+    background: linear-gradient(145deg, rgba(var(--palette-emerald-rgb), 0.15) 0%, rgba(10, 17, 26, 0.95) 100%);
+    box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.35), inset 0 0 10px rgba(var(--palette-emerald-rgb), 0.1);
+}
+

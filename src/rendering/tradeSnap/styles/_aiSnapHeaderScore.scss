@@ -1,0 +1,479 @@
+// AI Snap Ultra-Premium Trading Dashboard Styles with Complete Light & Dark Theme Support
+
+.dashboardWrapper {
+    // Theme Variables - Default / Dark Mode
+    --card-bg: radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 75%),
+               radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+               radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 75%),
+               #0a111a;
+    --card-border: rgba(var(--palette-emerald-rgb), 0.18);
+    --card-shadow: 0 10px 28px rgba(var(--palette-black-rgb), 0.5), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.04);
+    --box-bg: rgba(var(--palette-emerald-rgb), 0.06);
+    --box-border: transparent;
+    --title-color: var(--palette-white);
+    --text-primary: var(--palette-white);
+    --text-muted: rgba(var(--palette-white-rgb), 0.65);
+    --text-faint: rgba(var(--palette-white-rgb), 0.45);
+    --wrapper-bg: #060706;
+    --wrapper-border: rgba(var(--palette-emerald-rgb), 0.2);
+    --pill-bg: rgba(var(--palette-emerald-rgb), 0.12);
+    --pill-border: rgba(var(--palette-emerald-rgb), 0.25);
+    --pill-color: var(--brand-primary);
+    --stat-card-bg: rgba(var(--palette-emerald-rgb), 0.06);
+    --code-bg: rgba(var(--palette-emerald-rgb), 0.06);
+    --code-color: rgba(var(--palette-white-rgb), 0.7);
+    --bull-hero-bg: radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
+                    radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
+                    #0a111a;
+    --bear-hero-bg: radial-gradient(ellipse 35% 85% at 0% 50%, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.06) 50%, transparent 75%),
+                    radial-gradient(ellipse 35% 85% at 100% 50%, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.06) 50%, transparent 75%),
+                    #0a111a;
+    --neutral-hero-bg: #0a111a;
+    --tp-card-bg: rgba(var(--palette-black-rgb), 0.35);
+    --tp-card-border: rgba(var(--palette-emerald-rgb), 0.18);
+
+    :global(html[data-theme='light']) &,
+    :global([data-theme='light']) &,
+    :global(html.light) &,
+    :global(.light) &,
+    :global(.pdfExportLight) &,
+    :global(.pdfExportContainer) & {
+        // Theme Variables - LIGHT MODE
+        --card-bg: var(--palette-white);
+        --card-border: rgba(var(--palette-slate-900-rgb), 0.08);
+        --card-shadow: 0 4px 20px -2px rgba(var(--palette-black-rgb), 0.05);
+        --box-bg: var(--palette-slate-100);
+        --box-border: transparent;
+        --title-color: var(--palette-slate-900);
+        --text-primary: var(--palette-slate-900);
+        --text-muted: var(--palette-slate-600);
+        --text-faint: var(--palette-slate-500);
+        --wrapper-bg: var(--palette-white);
+        --wrapper-border: rgba(var(--palette-slate-900-rgb), 0.08);
+        --pill-bg: rgba(var(--palette-emerald-rgb), 0.12);
+        --pill-border: rgba(var(--palette-emerald-rgb), 0.25);
+        --pill-color: var(--palette-emerald-700);
+        --stat-card-bg: var(--palette-slate-100);
+        --code-bg: var(--palette-slate-100);
+        --code-color: var(--palette-slate-800);
+        --bull-hero-bg: var(--palette-white);
+        --bear-hero-bg: var(--palette-white);
+        --neutral-hero-bg: var(--palette-white);
+        --tp-card-bg: var(--palette-white);
+        --tp-card-border: rgba(var(--palette-emerald-500-rgb), 0.25);
+    }
+
+    :global(.pdfExportLight) &,
+    :global(.pdfExportContainer) & {
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
+        padding: 0;
+        box-sizing: border-box;
+
+        .downloadPdfBtn {
+            display: none;
+        }
+    }
+
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: transparent;
+    color: var(--text-primary);
+    padding: 0;
+    border-radius: 0;
+    border: none;
+    box-sizing: border-box;
+    container-type: inline-size;
+    container-name: dashboard;
+    overflow-x: hidden;
+
+    @media (max-width: 768px) {
+        padding: 0;
+        gap: 14px;
+    }
+}
+
+// Top Split Layout (Section D Summary + Section A Technical Score Gauge)
+.topSplitRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    align-items: stretch;
+
+    @media (max-width: 680px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@container dashboard (max-width: 580px) {
+    .topSplitRow {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+// Section D: Summary Header Grid
+.summaryHeaderGrid {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.symbolBadgeWrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    .symbolTitle {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin: 0;
+        color: var(--title-color);
+    }
+
+    .timeframePill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: var(--pill-bg);
+        border: 1px solid var(--pill-border);
+        color: var(--pill-color);
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .validChartBadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: 6px;
+
+        &.validGreen {
+            background: rgba(var(--palette-emerald-500-rgb), 0.15);
+            color: var(--palette-emerald-500);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
+        }
+
+        &.validRed {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--palette-red-500);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+    }
+
+    .downloadPdfBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--brand-primary);
+        color: #060706;
+        border: 1px solid var(--brand-primary);
+        padding: 4px 11px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        margin-left: auto;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+
+        &:hover:not(:disabled) {
+            background: #1da9e8;
+            box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.35);
+            transform: translateY(-1px);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        svg {
+            stroke-width: 2.2;
+        }
+
+        @media (max-width: 600px) {
+            margin-left: 0;
+            width: 100%;
+            justify-content: center;
+        }
+    }
+}
+
+.priceHeroBlock {
+    background: var(--box-bg);
+    border: 1px solid var(--box-border);
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .priceHeroLabel {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text-muted);
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+    }
+
+    .priceHeroValueRow {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+
+        .priceHeroMainVal {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--palette-emerald-500);
+            letter-spacing: -0.5px;
+        }
+
+        .liveStatusTag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--palette-emerald-500);
+            background: rgba(var(--palette-emerald-500-rgb), 0.12);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
+            padding: 2px 8px;
+
+            .livePulseDot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--palette-emerald-500);
+                box-shadow: 0 0 8px var(--palette-emerald-500);
+            }
+        }
+    }
+}
+
+.summaryMetricsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.metricBox {
+    background: var(--box-bg);
+    border: 1px solid var(--box-border);
+    padding: 10px 14px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .metricLabel {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text-muted);
+        letter-spacing: 0.5px;
+    }
+
+    .metricVal {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .changeBadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 13px;
+        font-weight: 700;
+
+        &.changeGreen {
+            color: var(--color-bullish);
+        }
+
+        &.changeRed {
+            color: var(--palette-red-500);
+        }
+    }
+}
+
+// Section A: Technical Score Speedometer Gauge
+.scoreGaugeCard {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.cardHeaderSmall {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    width: 100%;
+    margin-bottom: 8px;
+
+    .headerIcon {
+        color: var(--pill-color);
+    }
+}
+
+.gaugeContainer {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 4px;
+    box-sizing: border-box;
+}
+
+.gaugeSvg {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    max-height: 155px;
+    overflow: visible;
+
+    .gaugeNeedleGroup {
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        transform-origin: 0 0;
+    }
+
+    .gaugeNeedleLine {
+        stroke: var(--gauge-needle, var(--text-on-dark));
+    }
+
+    .gaugeNeedleTip {
+        fill: var(--gauge-needle, var(--text-on-dark));
+    }
+
+    .gaugePivotDot {
+        fill: var(--gauge-needle, var(--text-on-dark));
+    }
+
+    :global(html[data-theme='light']) &,
+    :global([data-theme='light']) &,
+    :global(html.light) &,
+    :global(.light) &,
+    :global(.pdfExportLight) &,
+    :global(.pdfExportContainer) & {
+        .gaugeNeedleLine {
+            stroke: var(--text-on-light);
+            filter: drop-shadow(0 0 2px rgba(var(--palette-slate-900-rgb), 0.3));
+        }
+
+        .gaugeNeedleTip {
+            fill: var(--text-on-light);
+        }
+
+        .gaugePivotDot {
+            fill: var(--text-on-light);
+        }
+    }
+}
+
+.gaugeCenterText {
+    position: relative;
+    margin-top: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+
+    .verdictBigTitle {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.2px;
+        margin: 0;
+        text-transform: capitalize;
+    }
+
+    .scoreDetailRow {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+        margin-top: 3px;
+
+        .bigScoreVal {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--title-color);
+        }
+
+        .scoreDenom {
+            font-size: 11px;
+            color: var(--text-faint);
+            font-weight: 600;
+        }
+
+        .confidenceMiniTag {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-left: 6px;
+
+            strong {
+                color: var(--pill-color);
+            }
+        }
+    }
+}
+
+.formulaFooter {
+    font-size: 10px;
+    color: var(--text-faint);
+    margin-top: 8px;
+    text-align: center;
+
+    code {
+        background: var(--code-bg);
+        padding: 2px 6px;
+        color: var(--code-color);
+    }
+}

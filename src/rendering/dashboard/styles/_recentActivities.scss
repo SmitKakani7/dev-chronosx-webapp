@@ -1,0 +1,204 @@
+/* ============================================================
+   4. LIVE WATCHLIST GRID
+   ============================================================ */
+.watchlistSection {
+    background: var(--bg-page-dark);
+    border: 1px solid $border;
+    border-radius: 18px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 4px 24px rgba(var(--palette-black-rgb), 0.5);
+
+    .sectionHeaderRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        .sectionTitleBlock {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .headerIconCircle {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            h2 {
+                color: var(--text-on-dark);
+                font-size: 18px;
+                font-weight: 600;
+                font-family: var(--font-roboto-sans);
+                margin: 0 0 2px;
+            }
+
+            p {
+                color: rgba(var(--palette-white-rgb), 0.55);
+                font-size: 13px;
+                font-weight: 300;
+                margin: 0;
+            }
+        }
+
+        .timeframeToggleGroup {
+            display: flex;
+            align-items: center;
+            background: #0a111a;
+            border: 1px solid $borderSubtle;
+            border-radius: 8px;
+            padding: 3px;
+
+            .tfBtn {
+                background: transparent;
+                border: none;
+                color: rgba(var(--palette-white-rgb), 0.6);
+                font-size: 12px;
+                font-weight: 600;
+                padding: 4px 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: all 0.15s ease;
+
+                &.tfActive {
+                    background: rgba(var(--palette-emerald-rgb), 0.2);
+                    color: var(--brand-primary);
+                    font-weight: 700;
+                }
+            }
+        }
+    }
+
+    .watchlistCardsGrid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+
+        @include respond-to('lg') {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        @include respond-to('sm') {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    .watchCard {
+        background: #0a111a;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+        border-radius: 12px;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            border-color: rgba(var(--palette-emerald-rgb), 0.6);
+            background: rgba(var(--palette-emerald-rgb), 0.05);
+            transform: translateY(-2px);
+        }
+
+        .watchCardTop {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+
+            .watchSymbol {
+                color: var(--text-on-dark);
+                font-size: 14px;
+                font-weight: 700;
+                font-family: var(--font-roboto-sans);
+                display: block;
+            }
+
+            .watchName {
+                color: rgba(var(--palette-white-rgb), 0.45);
+                font-size: 10px;
+                display: block;
+            }
+
+            .watchSignalBadge {
+                font-size: 9.5px;
+                font-weight: 700;
+                padding: 2px 5px;
+                border-radius: 4px;
+
+                &.sigBuy {
+                    background: rgba(var(--palette-emerald-500-rgb), 0.15);
+                    color: var(--palette-emerald-300);
+                }
+
+                &.sigSell {
+                    background: rgba(239, 68, 68, 0.15);
+                    color: var(--palette-red-400);
+                }
+
+                &.sigNeutral {
+                    background: rgba(var(--palette-emerald-rgb), 0.15);
+                    color: var(--brand-primary);
+                }
+            }
+        }
+
+        .watchPriceRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            .watchPrice {
+                color: var(--text-on-dark);
+                font-size: 14px;
+                font-weight: 700;
+            }
+
+            .watchChange {
+                font-size: 11px;
+                font-weight: 700;
+
+                &.up {
+                    color: $success;
+                }
+
+                &.down {
+                    color: $danger;
+                }
+            }
+        }
+
+        .watchSparkline {
+            width: 100%;
+            height: 28px;
+        }
+
+        .watchCardBottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid rgba(var(--palette-white-rgb), 0.06);
+            padding-top: 6px;
+            font-size: 10px;
+
+            .rangeInfo {
+                color: rgba(var(--palette-white-rgb), 0.45);
+                display: flex;
+                gap: 6px;
+            }
+
+            .openStrategyText {
+                color: var(--brand-primary);
+                font-weight: 600;
+            }
+        }
+    }
+}

@@ -1,0 +1,276 @@
+.tableWrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--arena-line);
+  background: var(--arena-card-bg);
+  box-shadow: var(--arena-shadow);
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: start;
+
+  th, td {
+    padding: 10px 14px;
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  th {
+    background: var(--arena-header-bg);
+    color: var(--arena-muted);
+    font-size: 11px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--arena-line);
+  }
+
+  td {
+    border-top: 1px solid var(--arena-line-subtle);
+    color: var(--arena-secondary);
+    font-size: 13px;
+    transition: background 140ms ease;
+  }
+
+  tbody tr:first-child td { border-top: 0; }
+
+  tbody tr:nth-child(even) td {
+    background: rgba(148, 163, 184, 0.025);
+  }
+
+  tbody tr:hover td {
+    background: rgba(0, 183, 255, 0.065);
+  }
+
+  tbody tr[data-tone='negative'] td:first-child {
+    box-shadow: inset 3px 0 0 var(--arena-danger);
+  }
+
+  tbody tr[data-mine] td {
+    background: rgba(0, 183, 255, 0.11);
+    color: var(--arena-ink);
+    font-weight: 700;
+    border-top-color: rgba(107, 197, 224, 0.28);
+  }
+
+  th:last-child,
+  td:last-child {
+    text-align: end;
+  }
+}
+
+.table[data-leaderboard] {
+  th:last-child,
+  td:last-child {
+    text-align: start;
+  }
+}
+
+.standingsControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tournamentSelect {
+  min-width: 210px;
+  max-width: 100%;
+  min-height: 36px;
+  padding-inline: 10px;
+  border: 1px solid var(--arena-line);
+  border-radius: 8px;
+  background: var(--arena-inset);
+  color: var(--arena-ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--arena-inset);
+  color: var(--arena-muted);
+  border: 1px solid var(--arena-line);
+  border-radius: 8px;
+  padding-inline: 10px;
+
+  input {
+    width: 100%;
+    min-width: 150px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: var(--arena-ink);
+    font-size: 13px;
+  }
+
+  input::placeholder { color: var(--arena-muted); }
+}
+
+.desktopTrader { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.mobileTrader { display: none; }
+.pagination { display: flex; justify-content: flex-end; align-items: center; gap: 8px; color: var(--arena-muted); font-size: 12.5px; }
+
+.podium {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  text-align: center;
+
+  article {
+    justify-items: center;
+    gap: 7px;
+  }
+
+  [data-first] {
+    border-color: color-mix(in srgb, var(--arena-gold) 52%, var(--arena-line));
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 0%, color-mix(in srgb, var(--arena-gold) 18%, transparent), transparent 65%),
+      var(--arena-card-bg);
+    min-height: 192px;
+  }
+}
+
+.podiumPrize { font-size: 20px; font-weight: 750; color: var(--arena-ink); }
+.balanceCard > strong { font-size: clamp(26px, 3.6vw, 34px); font-weight: 750; letter-spacing: -0.03em; color: var(--arena-ink); }
+.transactionDetail { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+.transactionDetail small { width: 100%; color: var(--arena-muted); overflow-wrap: anywhere; }
+.inlineLink { color: var(--arena-accent-soft); text-decoration: none; font-weight: 600; &:hover { text-decoration: underline; } }
+
+.dialog {
+  background: var(--arena-card-bg);
+  border: 1px solid var(--arena-line-strong);
+  border-radius: 16px;
+  padding: 20px;
+  width: min(500px, calc(100% - 28px));
+  margin: auto;
+  max-height: calc(100dvh - 30px);
+  overflow: auto;
+  font-size: 13.5px;
+  position: fixed;
+  inset: 0;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 32px rgba(0, 183, 255, 0.1), var(--arena-specular);
+
+  &::backdrop {
+    background: rgba(2, 6, 14, 0.78);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.dialogHeader { margin-bottom: 12px; }
+
+.form {
+  display: grid;
+  gap: 12px;
+
+  label { display: grid; gap: 5px; font-weight: 600; color: var(--arena-secondary); }
+
+  input:not([type='checkbox']),
+  select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    border: 1px solid var(--arena-line);
+    border-radius: 9px;
+    padding: 7px 11px;
+    color: var(--arena-ink);
+    background: var(--arena-inset);
+  }
+
+  .checkbox {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border: 1px solid var(--arena-line-subtle);
+    background: var(--arena-inset);
+    cursor: pointer;
+    color: var(--arena-ink);
+  }
+
+  input[type='checkbox'] { width: 17px; height: 17px; accent-color: var(--arena-accent); }
+}
+
+.actions,
+.fieldGroup { display: flex; gap: 8px; }
+.fieldGroup { margin-top: 4px; }
+.actions { justify-content: flex-end; flex-wrap: wrap; margin-top: 4px; }
+.spinner { width: 15px; height: 15px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: arenaRotate 750ms linear infinite; }
+
+@keyframes arenaRotate { to { transform: rotate(360deg); } }
+@keyframes arenaShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner, .skeleton { animation: none; }
+  .tournamentCard, .statCard, .meterTrack span { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .arena { padding-bottom: 18px; }
+  .mobileWalletOnly { display: inline-flex; }
+  .masthead, .sectionHeading { flex-wrap: wrap; }
+  .masthead { padding: 12px 14px; gap: 10px; }
+  .sectionHeading { gap: 9px; }
+  .modules { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; }
+  .modules a { flex-direction: column; font-size: clamp(10px, 2.8vw, 11.5px); gap: 3px; padding: 7px 3px; white-space: normal; text-align: center; min-height: 48px; }
+  .navCount { display: none; }
+  .standingsControls { width: 100%; }
+  .standingsControls > * { flex: 1 1 160px; }
+  .stack { gap: 14px; }
+  .cardGrid { gap: 10px; }
+  .panel, .tournamentCard, .detailHero, .balanceCard, .empty, .blocked, .joinBar { padding: 14px; }
+  .countdown { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .statCard { padding: 11px 12px; gap: 8px; }
+  .split, .credentials { grid-template-columns: minmax(0, 1fr); }
+  .primary, .secondary, .cardLink, .dangerOutline, .tableBtn, .tableBtnPrimary { min-height: 42px; }
+  .joinBar {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    flex-wrap: wrap;
+    border-color: var(--arena-line-strong);
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .joinBar > button, .joinBar > a { flex: 1 0 auto; }
+  .podium { gap: 6px; }
+  .podium article { padding-inline: 8px; }
+  .table:not([data-leaderboard]) {
+    display: block;
+
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody, tr { display: grid; }
+    tr { gap: 7px; padding: 12px 14px; }
+    tr + tr { border-top: 1px solid var(--arena-line-subtle); }
+    td { display: grid; grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr); align-items: center; gap: 8px; border: 0; padding: 0; text-align: start; }
+    td::before { content: attr(data-label); color: var(--arena-muted); font-size: 11.5px; font-weight: 600; }
+    td:last-child { text-align: start; }
+    td > a { width: fit-content; }
+  }
+  .table[data-leaderboard] {
+    th, td { padding: 9px 8px; }
+    .desktopColumn, .desktopTrader { display: none; }
+    .mobileTrader {
+      display: grid;
+      justify-items: start;
+      gap: 4px;
+
+      button { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0; border: 0; background: transparent; color: var(--arena-accent-soft); text-align: start; font-weight: 650; }
+      dl { padding-block: 4px; display: grid; gap: 4px; }
+      dt { font-size: 11px; color: var(--arena-muted); }
+    }
+  }
+  .dialog {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}

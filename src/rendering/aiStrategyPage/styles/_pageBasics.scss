@@ -1,0 +1,145 @@
+/* ========================================================================= */
+/* BASE PAGE WRAPPER & AMBIENT GLOWS */
+/* ========================================================================= */
+.pageWrapper {
+    @include page-layout;
+
+    position: relative;
+    background-color: var(--bg-page-dark);
+    color: var(--text-on-dark);
+    overflow: hidden;
+    min-height: 100vh;
+    font-family:var(--font-roboto-sans);
+
+    :global(html.light) & {
+        background-color: var(--palette-slate-50);
+        color: var(--text-on-light);
+    }
+}
+
+.ambientTopGlow {
+    position: absolute;
+    top: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 950px;
+    height: 620px;
+    background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.15) 0%, rgba(var(--palette-emerald-rgb), 0.05) 50%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(80px);
+}
+
+.ambientCenterGlow {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1000px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(100px);
+}
+
+.ambientBottomGlow {
+    position: absolute;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.12) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(90px);
+}
+
+.gridOverlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(var(--palette-white-rgb), 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(var(--palette-white-rgb), 0.02) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sectionDivider {
+    display: none;
+}
+
+.goldGradient {
+    color: var(--brand-primary);
+    background: none;
+    -webkit-text-fill-color: initial;
+    display: inline-block;
+}
+
+/* ========================================================================= */
+/* SECTION HEADERS (CENTER ALIGNED) */
+/* ========================================================================= */
+.sectionHeaderCenter {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 55px auto;
+    position: relative;
+    z-index: 2;
+
+    @include respond-to('sm') {
+        margin-bottom: 35px;
+    }
+}
+
+.sectionBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: rgba(var(--palette-emerald-rgb), 0.08);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    margin-bottom: 16px;
+
+    span {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--brand-primary);
+    }
+}
+
+.sectionTitle {
+    font-family: var(--font-roboto-sans);
+    font-size: 40px;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    color: var(--text-on-dark);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+
+    @include respond-to('md') {
+        font-size: 32px;
+    }
+
+    @include respond-to('sm') {
+        font-size: 26px;
+    }
+}
+
+.sectionSubtitle {
+    font-family: var(--font-roboto-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(var(--palette-white-rgb), 0.68);
+    font-weight: 300;
+    margin: 0 auto;
+
+    @include respond-to('sm') {
+        font-size: 14px;
+    }
+}

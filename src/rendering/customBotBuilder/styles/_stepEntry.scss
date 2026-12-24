@@ -1,0 +1,315 @@
+/* Step Entry Rules */
+.triggerSwitchRow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 6px;
+}
+
+.triggerLabel {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(var(--palette-white-rgb), 0.85);
+
+    :global(html.light) & {
+        color: var(--text-on-light);
+    }
+}
+
+.triggerButtonGroup {
+    display: inline-flex;
+    background: #081016;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+    border-radius: 12px;
+    padding: 3px;
+    gap: 3px;
+
+    :global(html.light) & {
+        background: var(--palette-slate-100);
+        border-color: var(--palette-slate-200);
+    }
+}
+
+.triggerBtn {
+    background: transparent;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(var(--palette-white-rgb), 0.6);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    :global(html.light) & {
+        color: var(--palette-slate-500);
+    }
+}
+
+.triggerBtnActive {
+    background: var(--brand-primary);
+    color: var(--button-primary-text);
+    font-weight: 700;
+    box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.35);
+}
+
+.conditionsList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.conditionCard {
+    background: #081016;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 6px 24px rgba(var(--palette-black-rgb), 0.45);
+
+    :global(html.light) & {
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-emerald-rgb), 0.35);
+        box-shadow: 0 4px 18px rgba(var(--palette-black-rgb), 0.05);
+    }
+}
+
+.conditionCardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
+    margin-bottom: 18px;
+
+    :global(html.light) & {
+        border-bottom-color: var(--palette-slate-200);
+    }
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.dragHandle {
+    color: rgba(var(--palette-white-rgb), 0.35);
+    font-size: 16px;
+    cursor: grab;
+    user-select: none;
+}
+
+.condIndex {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    color: var(--brand-primary);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.condHeaderTitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-on-dark);
+
+    :global(html.light) & {
+        color: var(--text-on-light);
+    }
+}
+
+.condHeaderCondition {
+    font-size: 12.5px;
+    color: var(--palette-slate-400);
+}
+
+.deleteCondBtn {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: var(--palette-red-400);
+    border-radius: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: rgba(239, 68, 68, 0.25);
+        color: var(--text-on-dark);
+    }
+}
+
+.paramGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(var(--palette-white-rgb), 0.05);
+
+    :global(html.light) & {
+        border-top-color: var(--palette-slate-100);
+    }
+}
+
+.paramItem {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.paramLabel {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--palette-slate-400);
+}
+
+.paramInput {
+    background: #0f1926;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.12);
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: var(--text-on-dark);
+    font-size: 13.5px;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+
+    &.inputError {
+        border-color: var(--palette-red-500);
+        background: rgba(239, 68, 68, 0.06);
+        box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.3);
+    }
+
+    :global(html.light) & {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-300);
+        border-radius: 12px;
+        color: var(--text-on-light);
+
+        &:focus {
+            border-color: var(--brand-primary);
+        }
+
+        &.inputError {
+            border-color: var(--palette-red-500);
+            background: #FEF2F2;
+        }
+    }
+}
+
+.conditionErrorMsg {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--palette-red-400);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    padding: 6px 12px;
+    border-radius: 8px;
+
+    svg {
+        flex-shrink: 0;
+        color: var(--palette-red-500);
+    }
+
+    :global(html.light) & {
+        background: #FEF2F2;
+        border-color: #FCA5A5;
+        color: var(--palette-red-600);
+    }
+}
+
+.addConditionBtn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(var(--palette-emerald-rgb), 0.06);
+    border: 1px dashed rgba(var(--palette-emerald-rgb), 0.4);
+    color: var(--brand-primary);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: rgba(var(--palette-emerald-rgb), 0.14);
+        border-color: var(--brand-primary);
+        box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.2);
+    }
+}
+
+.plusIcon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.emptyConditionsCard {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: #081016;
+    border: 1px dashed rgba(var(--palette-white-rgb), 0.15);
+    border-radius: 16px;
+    margin-bottom: 8px;
+
+    :global(html.light) & {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-300);
+    }
+}
+
+.emptyIconWrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(var(--palette-emerald-rgb), 0.1);
+    color: var(--brand-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.emptyTextWrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    h5 {
+        margin: 0;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--text-on-dark);
+
+        :global(html.light) & {
+            color: var(--text-on-light);
+        }
+    }
+
+    p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--palette-slate-400);
+        line-height: 1.4;
+
+        :global(html.light) & {
+            color: var(--palette-slate-500);
+        }
+    }
+}

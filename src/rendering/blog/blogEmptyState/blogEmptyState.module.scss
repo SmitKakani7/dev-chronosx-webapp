@@ -1,0 +1,106 @@
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../../scss/tokens/tokens.scss' as *;
+
+.listingPanel,
+.sidebarPanel {
+    --panel-accent: var(--palette-emerald-mint);
+    --panel-line: rgba(var(--palette-emerald-rgb), .2);
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.125rem, 2.4vw, 1.5rem);
+    border: 1px solid var(--panel-line);
+    border-radius: $radius-lg;
+    background: radial-gradient(ellipse at top left, rgba(var(--palette-emerald-rgb), .1), transparent 70%),
+        var(--palette-surface);
+}
+
+.listingPanel {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    max-inline-size: 48rem;
+    margin-inline: auto;
+
+    @include respond-to('sm') {
+        align-items: start;
+    }
+}
+
+.sidebarPanel {
+    justify-items: start;
+}
+
+.icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--panel-line);
+    border-radius: $radius-md;
+    background: var(--palette-surface-elevated);
+    color: var(--panel-accent);
+
+    svg {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+    }
+}
+
+.title {
+    margin: 0 0 .3rem;
+    color: var(--text-on-dark);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.content p {
+    margin: 0;
+    color: var(--palette-slate-300);
+    font-size: .9375rem;
+    line-height: 1.6;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-block-size: 2.75rem;
+    padding: .55rem .875rem;
+    border: 1px solid var(--panel-line);
+    border-radius: $radius-sm;
+    color: var(--panel-accent);
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    &:hover {
+        background: rgba(var(--palette-emerald-rgb), .1);
+        border-color: var(--panel-accent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+    }
+
+    .listingPanel & {
+        grid-column: 3;
+
+        @include respond-to('sm') {
+            grid-column: 1 / -1;
+        }
+    }
+
+    .sidebarPanel & {
+        inline-size: 100%;
+    }
+}
+
+.arrow {
+    font-size: 1.125rem;
+
+    :global([dir='rtl']) & {
+        transform: scaleX(-1);
+    }
+}

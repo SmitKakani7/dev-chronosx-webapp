@@ -1,0 +1,387 @@
+.visionAnalysisContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.visionWarningCard {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 0;
+    background: rgba(14, 165, 233, 0.08);
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    border-left: 3px solid #0284c7;
+    color: #0284c7;
+    font-size: 13px;
+    font-weight: 500;
+
+    :global(html.dark) & {
+        background: rgba(14, 165, 233, 0.12);
+        color: var(--palette-blue-400);
+    }
+}
+
+.visionSummaryCard {
+    padding: 14px 16px;
+    border-radius: 0;
+    background: var(--palette-slate-50);
+    border: 1px solid var(--palette-slate-200);
+    border-left: 3px solid var(--brand-primary);
+
+    :global(html.dark) & {
+        background: #0f1926;
+        border-color: rgba(var(--palette-white-rgb), 0.1);
+        border-left-color: var(--brand-primary);
+    }
+}
+
+.visionOverviewCard {
+    padding: 12px 16px;
+    border-radius: 0;
+    background: var(--palette-slate-50);
+    border: 1px solid var(--palette-slate-200);
+    border-left: 3px solid var(--palette-slate-500);
+
+    :global(html.dark) & {
+        background: #0f1926;
+        border-color: rgba(var(--palette-white-rgb), 0.1);
+        border-left-color: var(--palette-slate-400);
+    }
+}
+
+.visionOverviewText {
+    margin: 0;
+    color: var(--palette-slate-700);
+    font-size: 13px;
+    line-height: 1.6;
+
+    :global(html.dark) & {
+        color: var(--palette-slate-300);
+    }
+}
+
+.visionAccordionList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.visionAccordionCard {
+    border-radius: 0;
+    background: var(--bg-surface-light);
+    border: 1px solid var(--palette-slate-200);
+    overflow: hidden;
+    transition: all 0.18s ease;
+    box-shadow: 0 1px 2px rgba(var(--palette-black-rgb), 0.03);
+
+    &.visionAccordionOpen {
+        border-color: var(--brand-primary);
+        border-left: 3px solid var(--brand-primary);
+    }
+
+    :global(html.dark) & {
+        background: #0f1926;
+        border-color: rgba(var(--palette-white-rgb), 0.08);
+        box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.4);
+
+        &.visionAccordionOpen {
+            border-color: var(--brand-primary);
+            border-left: 3px solid var(--brand-primary);
+        }
+    }
+}
+
+.visionAccordionHeader {
+    width: 100%;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease;
+
+    &:hover {
+        background: var(--palette-slate-50);
+    }
+
+    :global(html.dark) & {
+        &:hover {
+            background: rgba(var(--palette-white-rgb), 0.03);
+        }
+    }
+}
+
+.visionHeaderLeft {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.visionSectionIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-primary);
+    flex-shrink: 0;
+
+    :global(html.dark) & {
+        color: var(--brand-primary);
+    }
+}
+
+.visionSectionTitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-on-light);
+    letter-spacing: -0.01em;
+
+    :global(html.dark) & {
+        color: var(--palette-slate-50);
+    }
+}
+
+.visionTrendBadges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 6px;
+}
+
+.visionTrendType {
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-radius: 0;
+    background: rgba(var(--palette-emerald-rgb), 0.08);
+    color: var(--brand-primary);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+
+    &.badgeBullish {
+        background: rgba(var(--palette-emerald-500-rgb), 0.1);
+        color: var(--palette-emerald-600);
+        border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+    }
+
+    &.badgeBearish {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--palette-red-600);
+        border-color: rgba(239, 68, 68, 0.3);
+    }
+}
+
+.visionTrendStrength {
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 0;
+    background: var(--palette-slate-100);
+    color: var(--palette-slate-600);
+    border: 1px solid var(--palette-slate-200);
+
+    :global(html.dark) & {
+        background: #1e222d;
+        color: var(--palette-slate-400);
+        border-color: rgba(var(--palette-white-rgb), 0.1);
+    }
+}
+
+.visionChevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--palette-slate-400);
+    transition: transform 0.2s ease, color 0.15s ease;
+
+    &.visionChevronOpen {
+        transform: rotate(180deg);
+        color: var(--brand-primary);
+    }
+
+    :global(html.dark) & {
+        &.visionChevronOpen {
+            color: var(--brand-primary);
+        }
+    }
+}
+
+.visionAccordionCollapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+
+    &.visionAccordionCollapseOpen {
+        grid-template-rows: 1fr;
+
+        .visionAccordionBody {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+.visionAccordionCollapseInner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.visionAccordionBody {
+    padding: 14px 16px 18px;
+    border-top: 1px solid var(--palette-slate-100);
+    font-size: 13px;
+    line-height: 1.6;
+    color: #16130e;
+    background: #fafbff;
+    border-radius: 0;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.22s ease 0.06s, transform 0.22s ease 0.06s;
+
+    :global(html.dark) & {
+        background: #0d0f15;
+        border-top-color: rgba(var(--palette-white-rgb), 0.06);
+        color: var(--palette-slate-200);
+    }
+}
+
+.visionSectionDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.visionDescText {
+    margin: 0;
+    color: var(--palette-slate-700);
+    font-size: 13px;
+    line-height: 1.55;
+
+    :global(html.dark) & {
+        color: var(--palette-slate-300);
+    }
+}
+
+.visionSummaryText {
+    margin: 0;
+    color: var(--palette-slate-700);
+    font-size: 13px;
+    font-style: italic;
+
+    :global(html.dark) & {
+        color: var(--palette-slate-400);
+    }
+}
+
+.visionObservationText {
+    margin: 0;
+    color: #0369a1;
+    font-size: 13px;
+    line-height: 1.5;
+
+    strong {
+        color: #0c4a6e;
+    }
+
+    :global(html.dark) & {
+        color: var(--brand-primary);
+
+        strong {
+            color: #7dd3fc;
+        }
+    }
+}
+
+/* Badges (0 Border Radius) */
+.visionBadgesRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.visionBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+    border: 1px solid transparent;
+}
+
+.badgeGreen {
+    background: rgba(var(--palette-emerald-500-rgb), 0.1);
+    color: var(--palette-emerald-600);
+    border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+
+    :global(html.dark) & {
+        background: rgba(var(--palette-emerald-500-rgb), 0.18);
+        color: var(--palette-emerald-300);
+        border-color: rgba(var(--palette-emerald-500-rgb), 0.4);
+    }
+}
+
+.badgeRed {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--palette-red-600);
+    border-color: rgba(239, 68, 68, 0.3);
+
+    :global(html.dark) & {
+        background: rgba(239, 68, 68, 0.18);
+        color: var(--palette-red-400);
+        border-color: rgba(239, 68, 68, 0.4);
+    }
+}
+
+.badgeAmber {
+    background: rgba(14, 165, 233, 0.1);
+    color: #0284c7;
+    border-color: rgba(14, 165, 233, 0.3);
+
+    :global(html.dark) & {
+        background: rgba(14, 165, 233, 0.18);
+        color: var(--palette-blue-400);
+        border-color: rgba(14, 165, 233, 0.4);
+    }
+}
+
+.badgeBlue {
+    background: rgba(var(--palette-emerald-rgb), 0.08);
+    color: var(--brand-primary);
+    border-color: rgba(var(--palette-emerald-rgb), 0.25);
+
+    :global(html.dark) & {
+        background: rgba(var(--palette-emerald-rgb), 0.18);
+        color: var(--brand-primary);
+        border-color: rgba(var(--palette-emerald-rgb), 0.4);
+    }
+}
+
+.badgeSlate {
+    background: var(--palette-slate-100);
+    color: var(--palette-slate-600);
+    border-color: var(--palette-slate-200);
+    text-transform: none;
+    font-weight: 600;
+
+    :global(html.dark) & {
+        background: #1e222d;
+        color: var(--palette-slate-400);
+        border-color: rgba(var(--palette-white-rgb), 0.1);
+    }
+}
+

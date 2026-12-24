@@ -1,0 +1,754 @@
+$primary: var(--brand-primary);
+$primaryDark: var(--palette-emerald-500);
+$bgDark: var(--palette-page-dark);
+$cardDark: #040709;
+$border: rgba(var(--palette-emerald-rgb), 0.35);
+$borderSubtle: rgba(var(--palette-emerald-rgb), 0.18);
+$text: var(--palette-white);
+$textMuted: rgba(var(--palette-white-rgb), 0.65);
+$amber: var(--palette-amber-500);
+$danger: var(--palette-red-400);
+
+/* Light Mode Overrides */
+:global(html.light) .affiliatePage,
+:global(html[data-theme='light']) .affiliatePage,
+:global([data-theme='light']) .affiliatePage {
+    .kpiGrid .kpiCard {
+        background: #edf4fa;
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.05);
+
+        .kpiTop .kpiLabel {
+            color: var(--palette-slate-600);
+        }
+        .kpiValue {
+            color: var(--text-on-light);
+
+            .unitText {
+                color: var(--palette-slate-500);
+            }
+        }
+        .kpiSub {
+            color: var(--palette-slate-500);
+        }
+
+        &.highlightCard {
+            background: linear-gradient(180deg, rgba(var(--palette-emerald-rgb), 0.12) 0%, var(--bg-surface-light) 100%);
+        }
+    }
+    .tabNavContainer .tabNavRow {
+        background: var(--palette-slate-100);
+        border-color: rgba(var(--palette-emerald-rgb), 0.25);
+
+        .tabItem {
+            color: var(--palette-slate-600);
+
+            .countBadge {
+                background: rgba(var(--palette-slate-900-rgb), 0.08);
+                color: var(--text-on-light);
+                border-color: rgba(var(--palette-slate-900-rgb), 0.15);
+            }
+
+            &:hover {
+                color: var(--palette-emerald-500);
+                background: rgba(var(--palette-white-rgb), 0.6);
+            }
+
+            &.tabActive {
+                background: var(--bg-surface-light);
+                color: var(--palette-emerald-700);
+                font-weight: 700;
+                border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.05);
+
+                .countBadge {
+                    background: var(--palette-emerald-500);
+                    color: var(--text-on-dark);
+                    border-color: var(--palette-emerald-500);
+                }
+            }
+        }
+    }
+    .overviewGrid .tierBoxCard,
+    .overviewGrid .shareBoxCard,
+    .marketingKitGrid .marketingPitchCard {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 4px 24px rgba(var(--palette-slate-900-rgb), 0.06);
+
+        h3,
+        h4 {
+            color: var(--text-on-light);
+        }
+
+        p {
+            color: var(--palette-slate-600);
+        }
+        .tierHeader {
+            .rateInfoLeft {
+                .rateLabel {
+                    color: var(--palette-slate-500);
+                }
+                .rateBigValue {
+                    color: var(--palette-emerald-700);
+                }
+            }
+            .nextSlabNotice {
+                background: rgba(var(--palette-emerald-500-rgb), 0.1);
+                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
+                color: var(--palette-emerald-700);
+            }
+        }
+        .eligibilityBanner {
+            background: #FFFBEB;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+
+            .eligibilityTop {
+                color: var(--text-on-light);
+
+                .eligibilityHeldBadge {
+                    background: rgba(245, 158, 11, 0.2);
+                    color: #B45309;
+                }
+            }
+            .progressBarTrack {
+                background: var(--palette-slate-200);
+            }
+            .eligibilityNote {
+                color: var(--palette-slate-600);
+            }
+        }
+        .slabSection {
+            .slabSectionHeader {
+                span {
+                    color: var(--text-on-light);
+                }
+            }
+            .slabTableWrap {
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
+
+                .slabTable {
+                    th {
+                        color: var(--palette-slate-500);
+                        border-bottom: 1px solid var(--palette-slate-200);
+                    }
+
+                    td {
+                        color: var(--text-on-light);
+                        border-bottom: 1px solid var(--palette-slate-100);
+                    }
+                    .activeSlabRow {
+                        background: rgba(var(--palette-emerald-rgb), 0.08);
+                    }
+                    .currentSlabBadge {
+                        background: var(--palette-emerald-500);
+                        color: var(--text-on-dark);
+                    }
+                    .inactiveSlabText {
+                        color: var(--palette-slate-500);
+                    }
+                }
+            }
+        }
+    }
+    .overviewGrid .faqCard {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 4px 24px rgba(var(--palette-slate-900-rgb), 0.06);
+
+        h4 {
+            color: var(--text-on-light);
+        }
+        .faqGrid {
+            .faqItem {
+                strong {
+                    color: var(--text-on-light);
+                }
+
+                p {
+                    color: var(--palette-slate-600);
+                }
+            }
+        }
+    }
+
+    /* Social Share Buttons & Referral Code in Light Mode */
+    .overviewGrid .shareBoxCard {
+        .codeRow {
+            .codeGroup {
+                .codeLabel {
+                    color: var(--palette-slate-600);
+                }
+                .codeBadge {
+                    background: rgba(var(--palette-emerald-rgb), 0.1);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                    color: var(--palette-emerald-700);
+                }
+                .miniCopyBtn {
+                    color: var(--palette-slate-500);
+
+                    &:hover {
+                        color: var(--palette-emerald-500);
+                    }
+                }
+            }
+            .qrBtn {
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-300);
+                color: var(--palette-slate-700);
+
+                svg {
+                    stroke: var(--palette-slate-700);
+                }
+
+                &:hover {
+                    background: rgba(var(--palette-emerald-rgb), 0.08);
+                    border-color: var(--palette-emerald-500);
+                    color: var(--palette-emerald-700);
+
+                    svg {
+                        stroke: var(--palette-emerald-700);
+                    }
+                }
+            }
+        }
+        .linkBox {
+            background: var(--palette-slate-50);
+            border-color: rgba(var(--palette-emerald-rgb), 0.3);
+
+            .linkInput {
+                color: var(--text-on-light);
+            }
+        }
+        .socialShareSection {
+            border-top: 1px solid var(--palette-slate-200);
+        }
+        .socialTitle {
+            color: var(--palette-slate-600);
+        }
+        .socialButtonsRow {
+            .socialBtnX {
+                background: var(--bg-surface-light);
+                border: 1px solid var(--palette-slate-300);
+                color: var(--text-on-light);
+                box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
+
+                svg {
+                    fill: var(--text-on-light);
+                }
+
+                &:hover {
+                    background: var(--palette-slate-900);
+                    border-color: var(--palette-slate-900);
+                    color: var(--text-on-dark);
+
+                    svg {
+                        fill: var(--text-on-dark);
+                    }
+                }
+            }
+            .socialBtnTg {
+                background: rgba(36, 161, 222, 0.08);
+                border-color: rgba(36, 161, 222, 0.35);
+                color: #0284C7;
+
+                &:hover {
+                    background: #0284C7;
+                    color: var(--text-on-dark);
+                    border-color: #0284C7;
+                }
+            }
+            .socialBtnWa {
+                background: rgba(37, 211, 102, 0.08);
+                border-color: rgba(37, 211, 102, 0.35);
+                color: #16A34A;
+
+                &:hover {
+                    background: #16A34A;
+                    color: var(--text-on-dark);
+                    border-color: #16A34A;
+                }
+            }
+            .socialBtnIn {
+                background: rgba(10, 102, 194, 0.08);
+                border-color: rgba(10, 102, 194, 0.35);
+                color: #0A66C2;
+
+                &:hover {
+                    background: #0A66C2;
+                    color: var(--text-on-dark);
+                    border-color: #0A66C2;
+                }
+            }
+        }
+    }
+
+    /* Tables in Light Mode */
+    .tableWrapperCard {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 4px 24px rgba(var(--palette-slate-900-rgb), 0.06);
+
+        .tableToolbar {
+            .tableTitleGroup {
+                h3 {
+                    color: var(--text-on-light);
+                }
+
+                p {
+                    color: var(--palette-slate-600);
+                }
+            }
+            .searchBar {
+                input {
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-300);
+                    color: var(--text-on-light);
+                    box-shadow: none;
+
+                    &::placeholder {
+                        color: var(--palette-slate-400);
+                    }
+
+                    &:focus {
+                        background: var(--bg-surface-light);
+                        border-color: var(--palette-emerald-500);
+                        box-shadow: 0 0 0 3px rgba(var(--palette-emerald-500-rgb), 0.15);
+                    }
+                }
+            }
+            .secondaryWithdrawBtn {
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                color: var(--palette-emerald-700);
+
+                &:hover {
+                    background: var(--palette-emerald-500);
+                    color: var(--text-on-dark);
+                }
+            }
+        }
+        .customTable {
+            th {
+                background: var(--palette-slate-50);
+                color: var(--palette-slate-700);
+                font-weight: 700;
+                border-bottom: 1px solid var(--palette-slate-200);
+            }
+
+            td {
+                color: var(--palette-slate-800);
+                border-bottom: 1px solid var(--palette-slate-100);
+
+                .dateCol {
+                    color: var(--palette-slate-700);
+                }
+                .timeSub {
+                    color: var(--palette-slate-500);
+                }
+                .traderCol {
+                    color: var(--text-on-light);
+
+                    strong {
+                        color: var(--text-on-light);
+                    }
+                }
+                .tierPill {
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                    color: var(--palette-emerald-700);
+                }
+                .commissionVal {
+                    color: var(--palette-emerald-700);
+                }
+                .withdrawAmountVal {
+                    color: var(--text-on-light);
+                    font-weight: 700;
+                }
+                .monoId {
+                    color: var(--palette-slate-600);
+                }
+                .assetBadge {
+                    background: var(--palette-slate-100);
+                    border: 1px solid var(--palette-slate-300);
+                    color: var(--text-on-light);
+                }
+                .networkSub {
+                    color: var(--palette-slate-500);
+                }
+                .addressBox {
+                    color: var(--palette-slate-700);
+
+                    .miniCopyIconBtn {
+                        color: var(--palette-slate-500);
+
+                        &:hover {
+                            color: var(--palette-emerald-500);
+                        }
+                    }
+                }
+                .txLink {
+                    color: var(--palette-emerald-700);
+
+                    &:hover {
+                        color: var(--palette-emerald-800);
+                    }
+                }
+                .pendingTxText {
+                    color: var(--palette-amber-600);
+                }
+                .statusBadge {
+                    &.statusCredited,
+                    &.statusApproved {
+                        background: rgba(var(--palette-emerald-rgb), 0.12);
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                        color: var(--palette-emerald-700);
+                    }
+
+                    &.statusPending {
+                        background: rgba(245, 158, 11, 0.12);
+                        border: 1px solid rgba(245, 158, 11, 0.35);
+                        color: #B45309;
+                    }
+
+                    &.statusRejected {
+                        background: rgba(248, 113, 113, 0.12);
+                        border: 1px solid rgba(248, 113, 113, 0.35);
+                        color: var(--palette-red-600);
+                    }
+                }
+
+                &.emptyTableRow {
+                    color: var(--palette-slate-600);
+                    font-size: 13.5px;
+                    font-weight: 500;
+                    font-style: italic;
+                    background: transparent;
+                }
+            }
+            .emptyTableRow,
+            td.emptyTableRow {
+                color: var(--palette-slate-600);
+                font-size: 13.5px;
+                font-weight: 500;
+                font-style: italic;
+                background: transparent;
+            }
+        }
+    }
+    .marketingKitGrid .marketingPitchCard {
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
+
+        .pitchText,
+        .pitchBody {
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-200);
+            color: var(--palette-slate-700);
+        }
+        .copyPitchBtn,
+        .copyTemplateBtn {
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            color: var(--palette-emerald-500);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+
+            &:hover {
+                background: var(--palette-emerald-500);
+                color: var(--text-on-dark);
+            }
+        }
+        .pitchFooter {
+            border-color: var(--palette-slate-100);
+
+            .channelTag {
+                background: rgba(var(--palette-emerald-rgb), 0.1);
+                color: var(--palette-emerald-500);
+                border-color: rgba(var(--palette-emerald-rgb), 0.25);
+            }
+            .pitchLength {
+                background: var(--palette-slate-100);
+                color: var(--palette-slate-500);
+                border-color: var(--palette-slate-200);
+            }
+        }
+    }
+
+    /* Withdrawal Modal in Light Mode */
+    .modalOverlay {
+        background: rgba(var(--palette-slate-900-rgb), 0.6);
+        backdrop-filter: blur(8px);
+
+        .modalCard,
+        .qrModalCard {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            box-shadow: 0 25px 50px -12px rgba(var(--palette-black-rgb), 0.18);
+
+            .modalHeader {
+                border-bottom: 1px solid var(--palette-slate-100);
+
+                h3 {
+                    color: var(--text-on-light);
+                }
+                .modalTitleGroup {
+                    h3 {
+                        color: var(--text-on-light);
+                    }
+
+                    p {
+                        color: var(--palette-slate-500);
+                    }
+                }
+                .modalCloseBtn {
+                    background: var(--palette-slate-100);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--palette-slate-500);
+
+                    &:hover {
+                        background: var(--palette-slate-200);
+                        color: var(--text-on-light);
+                    }
+                }
+            }
+            .modalForm {
+                .modalBalanceBox {
+                    background: rgba(var(--palette-emerald-rgb), 0.08);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+
+                    .balanceLabel {
+                        color: var(--palette-slate-600);
+                    }
+                    .balanceAmount {
+                        color: var(--palette-emerald-600);
+                    }
+                }
+                .zeroBalanceAlert {
+                    background: #FEF3C7;
+                    border-color: #FCD34D;
+                    color: #92400E;
+
+                    svg {
+                        color: var(--palette-amber-600);
+                    }
+                }
+                .formGroup {
+                    label {
+                        color: var(--palette-slate-800);
+                    }
+                    .amountLabelRow .minLimitText {
+                        color: var(--palette-amber-600);
+                    }
+                    .assetSelector {
+                        .assetOption {
+                            background: var(--palette-slate-50);
+                            border: 1px solid var(--palette-slate-200);
+                            color: var(--palette-slate-800);
+
+                            .coinCircle {
+                                background: rgba(var(--palette-emerald-rgb), 0.12);
+                                color: var(--palette-emerald-600);
+                            }
+
+                            &:hover {
+                                background: var(--palette-slate-100);
+                                border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                            }
+
+                            &.assetActive {
+                                background: rgba(var(--palette-emerald-rgb), 0.12);
+                                border-color: var(--brand-primary);
+                                color: var(--palette-emerald-600);
+
+                                .coinCircle {
+                                    background: var(--brand-primary);
+                                    color: #040300;
+                                }
+                            }
+                        }
+                    }
+                    .networkGrid {
+                        .netBtn {
+                            background: var(--palette-slate-50);
+                            border: 1px solid var(--palette-slate-200);
+
+                            .netName {
+                                color: var(--palette-slate-800);
+                            }
+                            .netSpeed {
+                                color: var(--palette-slate-500);
+                            }
+
+                            &:hover {
+                                background: var(--palette-slate-100);
+                                border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                            }
+
+                            &.netActive {
+                                background: rgba(var(--palette-emerald-rgb), 0.12);
+                                border-color: var(--brand-primary);
+
+                                .netName {
+                                    color: var(--palette-emerald-600);
+                                }
+                                .netSpeed {
+                                    color: var(--palette-emerald-700);
+                                }
+                            }
+                        }
+                    }
+                    .inputWithAction {
+                        input {
+                            background: var(--bg-surface-light);
+                            border: 1px solid var(--palette-slate-300);
+                            color: var(--text-on-light);
+
+                            &::placeholder {
+                                color: var(--palette-slate-400);
+                            }
+
+                            &:focus {
+                                border-color: var(--brand-primary);
+                                box-shadow: 0 0 0 3px rgba(var(--palette-emerald-rgb), 0.15);
+                            }
+                        }
+                        .inlinePasteBtn,
+                        .inlineMaxBtn {
+                            background: rgba(var(--palette-emerald-rgb), 0.12);
+                            border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+                            color: var(--palette-emerald-600);
+
+                            &:hover {
+                                background: var(--brand-primary);
+                                color: #040300;
+                            }
+                        }
+                    }
+                }
+                .feeBreakdown {
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
+
+                    .feeRow {
+                        color: var(--palette-slate-500);
+
+                        .feeFree {
+                            color: var(--palette-emerald-600);
+                        }
+
+                        &.totalRow {
+                            border-top-color: var(--palette-slate-200);
+                            color: var(--text-on-light);
+
+                            strong {
+                                color: var(--palette-emerald-600);
+                            }
+                        }
+                    }
+                }
+            }
+            .qrCodeBox {
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
+            }
+            .qrDetails .qrDetailRow {
+                color: var(--palette-slate-500);
+
+                strong {
+                    color: var(--text-on-light);
+                }
+            }
+        }
+        .qrModalCard {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            box-shadow: 0 20px 50px rgba(var(--palette-slate-900-rgb), 0.15);
+
+            .modalHeader {
+                border-bottom: 1px solid var(--palette-slate-100);
+
+                .qrModalIcon {
+                    background: rgba(var(--palette-emerald-600-rgb), 0.1);
+                    border-color: rgba(var(--palette-emerald-600-rgb), 0.28);
+                    color: var(--palette-emerald-600);
+                }
+
+                h3 {
+                    color: var(--text-on-light);
+                }
+                .modalCloseBtn {
+                    background: var(--palette-slate-100);
+                    border: 1px solid var(--palette-slate-200);
+                    color: var(--palette-slate-500);
+
+                    &:hover {
+                        background: var(--palette-slate-200);
+                        color: var(--text-on-light);
+                    }
+                }
+            }
+            .qrBox {
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                box-shadow: inset 0 2px 6px rgba(var(--palette-slate-900-rgb), 0.03), 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.04);
+                padding: 18px;
+                border-radius: 16px;
+
+                .qrFrame {
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
+                    box-shadow: 0 4px 14px rgba(var(--palette-slate-900-rgb), 0.06);
+                }
+
+                .qrImage {
+                    background: var(--bg-surface-light);
+                    border-radius: 8px;
+                }
+                .qrCodeText {
+                    background: rgba(var(--palette-emerald-rgb), 0.1);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                    color: var(--palette-slate-700);
+                    padding: 6px 14px;
+                    border-radius: 9999px;
+                    font-weight: 500;
+                    font-family: var(--font-roboto-sans);
+                    font-size: 13px;
+                    letter-spacing: 0.4px;
+
+                    .qrCodeValue {
+                        color: var(--palette-emerald-700);
+                    }
+                }
+            }
+            .modalSubmitBtn {
+                background: linear-gradient(135deg, var(--palette-emerald-500) 0%, var(--palette-emerald-600) 100%);
+                border: 1px solid var(--palette-emerald-600);
+                color: var(--palette-white);
+                box-shadow:
+                    inset 0 1px 0 rgba(var(--palette-white-rgb), 0.28),
+                    0 4px 16px rgba(var(--palette-emerald-500-rgb), 0.32);
+                border-radius: 9999px;
+                font-weight: 600;
+
+                .btnCodeValue {
+                    font-family: var(--font-roboto-sans);
+                    font-weight: 700;
+                    letter-spacing: 0.4px;
+                }
+
+                &:hover:not(:disabled) {
+                    background: linear-gradient(135deg, var(--palette-emerald-600) 0%, var(--palette-emerald-700) 100%);
+                    border-color: var(--palette-emerald-700);
+                    box-shadow: 0 6px 22px rgba(var(--palette-emerald-500-rgb), 0.45);
+                }
+            }
+        }
+    }
+    .skeletonPulse {
+        background: linear-gradient(90deg,
+                rgba(var(--palette-slate-900-rgb), 0.06) 0%,
+                rgba(var(--palette-emerald-rgb), 0.18) 50%,
+                rgba(var(--palette-slate-900-rgb), 0.06) 100%);
+        background-size: 200% 100%;
+    }
+}

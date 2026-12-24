@@ -1,0 +1,195 @@
+.howitWorks {
+  padding: 120px 0 130px;
+  background: radial-gradient(ellipse at 50% 0%, #050b12 0%, #030608 60%, #020305 100%);
+  position: relative;
+  overflow: hidden;
+
+  @include respond-to("tab") {
+    padding: 70px 0;
+  }
+
+  @include respond-to("sm") {
+    padding: 60px 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.25) 50%, transparent 100%);
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  :global(.container) {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ─── Side-by-side row ─── */
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 70px;
+    align-items: center;
+
+    @include respond-to("lg") {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+
+    @include respond-to("sm") {
+      gap: 36px;
+    }
+  }
+
+  /* ══════════════════════════════ LEFT ══════════════════════════════ */
+  .left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    .badge {
+      font-family: var(--font-roboto-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      color: rgba(var(--palette-white-rgb), 0.55);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .title {
+      font-family: var(--font-roboto-sans);
+      font-size: 46px;
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--text-on-dark);
+      margin: 0 0 22px;
+
+      span {
+        color: var(--brand-primary);
+        background: none;
+        -webkit-text-fill-color: initial;
+        font-weight: 600;
+      }
+
+      @include respond-to("tab") {
+        font-size: 36px;
+      }
+
+      @include respond-to("sm") {
+        font-size: 26px;
+        line-height: 1.22;
+      }
+    }
+
+    .desc {
+      font-family: var(--font-roboto-sans);
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: rgba(var(--palette-white-rgb), 0.72);
+      margin: 0 0 14px;
+      max-width: 440px;
+    }
+
+    .sub {
+      @include font-normal;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgba(var(--palette-white-rgb), 0.55);
+      margin: 0 0 34px;
+      max-width: 440px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(255deg, #3d95c0 0%, #355eb1 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      font-family: var(--font-roboto-sans);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 13px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      margin-bottom: 36px;
+      box-shadow: 0 6px 24px rgba(53, 94, 177, 0.32);
+      transition: all 0.3s ease;
+
+      span {
+        transition: transform 0.25s ease;
+      }
+
+      &:hover {
+        background: linear-gradient(255deg, #48a4d1 0%, #3f6bc4 100%);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(61, 149, 192, 0.45);
+
+        span:last-child {
+          transform: translateX(4px);
+        }
+      }
+    }
+
+    /* Step progress dots */
+    .dots {
+      display: flex;
+      gap: 8px;
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(var(--palette-white-rgb), 0.2);
+        transition: all 0.4s ease;
+
+        &.dotActive {
+          width: 22px;
+          border-radius: 3px;
+          background: var(--brand-primary);
+        }
+      }
+    }
+  }
+}
+
+/* ─── Keyframes ─── */
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes laserSweep {
+  0% {
+    left: 8%;
+  }
+
+  100% {
+    left: 88%;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

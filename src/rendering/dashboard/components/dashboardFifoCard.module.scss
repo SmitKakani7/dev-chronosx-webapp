@@ -1,0 +1,516 @@
+.accountDropdown {
+    position: relative;
+}
+
+.accountTrigger {
+    height: 32px;
+    min-width: 132px;
+    max-width: 200px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(107, 197, 224, 0.28);
+    background: rgba(10, 22, 36, 0.78);
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.08);
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled),
+    &.accountTriggerOpen {
+        border-color: rgba(129, 217, 255, 0.52);
+        background: rgba(0, 183, 255, 0.12);
+        box-shadow: 0 0 14px rgba(0, 183, 255, 0.18);
+    }
+
+    &:disabled {
+        opacity: 0.58;
+        cursor: not-allowed;
+    }
+}
+
+.accountTriggerLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chevronIcon {
+    color: #81d9ff;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.chevronRotated {
+    transform: rotate(180deg);
+}
+
+.accountMenu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 190px;
+    max-width: 260px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 6px;
+    border-radius: 12px;
+    background: #081016;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    box-shadow: 0 12px 30px rgba(var(--palette-black-rgb), 0.85), 0 0 16px rgba(var(--palette-emerald-rgb), 0.12);
+    backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 40;
+}
+
+.accountOption {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(var(--palette-white-rgb), 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+
+    &:hover {
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border-color: rgba(var(--palette-emerald-rgb), 0.25);
+        color: var(--brand-primary);
+    }
+
+    &.accountOptionActive {
+        background: rgba(var(--palette-emerald-rgb), 0.16);
+        border-color: rgba(var(--palette-emerald-rgb), 0.4);
+        color: var(--brand-primary);
+    }
+}
+
+.optionTextWrap {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 1px;
+}
+
+.optionTitle {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.optionMeta {
+    font-size: 10.5px;
+    color: rgba(var(--palette-white-rgb), 0.55);
+    white-space: nowrap;
+}
+
+.optionCheck {
+    color: var(--brand-primary);
+    flex-shrink: 0;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.stageBadge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    color: #fbbf24;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.12);
+}
+
+.stageLinked {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.42);
+    color: #34d399;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.16);
+}
+
+.stageNotLinked {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.38);
+    color: #fbbf24;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.12);
+}
+
+.footerActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.stepBtn {
+    flex: 1 1 auto;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--brand-primary);
+    color: var(--button-primary-text);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    &:hover:not(:disabled) {
+        opacity: 0.92;
+        transform: translateY(-1px);
+    }
+
+    &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+}
+
+.viewBrokerBtn {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.14);
+    background: rgba(var(--palette-white-rgb), 0.06);
+    color: rgba(var(--palette-white-rgb), 0.85);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    &:hover {
+        border-color: rgba(var(--palette-emerald-rgb), 0.45);
+        color: var(--brand-primary);
+    }
+}
+
+.errorText {
+    font-size: 11.5px;
+    line-height: 1.35;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #fca5a5;
+}
+
+:global(html.light) {
+    .accountTrigger {
+        background: var(--bg-surface-light);
+        color: var(--text-on-light);
+        border-color: rgba(var(--palette-emerald-rgb), 0.32);
+
+        &:hover,
+        &.accountTriggerOpen {
+            background: rgba(var(--palette-emerald-rgb), 0.1);
+            border-color: var(--palette-emerald-500);
+        }
+    }
+
+    .accountMenu {
+        background: #ffffff;
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+
+    .accountOption {
+        color: var(--text-on-light);
+
+        &:hover,
+        &.accountOptionActive {
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            color: var(--palette-emerald-700);
+        }
+    }
+
+    .optionMeta {
+        color: var(--palette-slate-500);
+    }
+
+    .errorText {
+        color: #b91c1c;
+    }
+
+    .unlockCard {
+        background: rgba(255, 255, 255, 0.72);
+        border-color: rgba(var(--palette-emerald-rgb), 0.35);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .unlockTitle,
+    .unlockSectionLabel {
+        color: var(--text-on-light);
+    }
+
+    .unlockSubtitle,
+    .unlockList,
+    .unlockRewardDesc {
+        color: var(--palette-slate-600);
+    }
+
+    .unlockRewardBox {
+        background: rgba(var(--palette-emerald-rgb), 0.08);
+        border-color: rgba(var(--palette-emerald-rgb), 0.25);
+    }
+}
+
+.statsBlurContainer {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.blurredStats {
+    filter: blur(4px);
+    opacity: 0.72;
+    pointer-events: none;
+    user-select: none;
+    transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.unlockOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background: rgba(6, 9, 13, 0.25);
+    cursor: pointer;
+    border-radius: 14px;
+    transition: background 0.2s ease;
+
+    &:hover .unlockCard {
+        border-color: rgba(var(--palette-white-rgb), 0.22);
+        box-shadow: 0 16px 36px rgba(var(--palette-black-rgb), 0.65);
+        transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--brand-primary);
+        outline-offset: 2px;
+    }
+}
+
+.unlockCard {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    background:
+        radial-gradient(ellipse 80% 60% at 100% 0%, rgba(0, 183, 255, 0.12) 0%, transparent 65%),
+        rgba(7, 15, 25, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(107, 197, 224, 0.32);
+    border-radius: 14px;
+    padding: 15px 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.62),
+        0 0 22px rgba(0, 183, 255, 0.1),
+        inset 0 1px 0 rgba(186, 230, 253, 0.14);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    overflow-y: auto;
+}
+
+.unlockHeader {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.unlockIconBadge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(217, 119, 6, 0.1) 100%);
+    border: 1px solid rgba(251, 191, 36, 0.38);
+    color: #fbbf24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.18);
+}
+
+.unlockTitleGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.unlockTitle {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    font-family: var(--font-roboto-sans);
+    line-height: 1.25;
+}
+
+.unlockSubtitle {
+    margin: 0;
+    font-size: 11.5px;
+    color: #a9bfd4;
+    line-height: 1.45;
+}
+
+.unlockSection {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.unlockSectionLabel {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #81d9ff;
+    font-family: var(--font-roboto-sans);
+    letter-spacing: 0.2px;
+}
+
+.unlockList {
+    margin: 0;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11.5px;
+    color: #d6e4f2;
+    line-height: 1.42;
+
+    li::marker {
+        color: #00b7ff;
+    }
+}
+
+.unlockRewardBox {
+    background: linear-gradient(135deg, rgba(0, 183, 255, 0.08) 0%, rgba(15, 32, 59, 0.48) 100%);
+    border: 1px solid rgba(107, 197, 224, 0.22);
+    border-radius: 11px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.08);
+}
+
+.syncDepositBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.14);
+    background: var(--button-cta-bg);
+    color: var(--button-cta-text);
+    font-size: 12px;
+    font-weight: 700;
+    font-family: var(--font-roboto-sans);
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(53, 94, 177, 0.28);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+        background: var(--button-cta-hover-bg);
+        border-color: rgba(var(--palette-white-rgb), 0.24);
+        box-shadow: 0 4px 16px rgba(61, 149, 192, 0.42);
+        transform: translateY(-1px);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+.spinIcon {
+    animation: fifoSpin 1s linear infinite;
+}
+
+@keyframes fifoSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.unlockRewardDesc {
+    margin: 0;
+    font-size: 11px;
+    color: rgba(var(--palette-white-rgb), 0.78);
+    line-height: 1.38;
+}
+
+.unlockCtaBtn {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 9999px;
+    border: 1px solid rgba(186, 230, 253, 0.3);
+    background: var(--button-cta-bg);
+    color: var(--button-cta-text);
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: var(--font-roboto-sans);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(53, 94, 177, 0.42), 0 0 16px rgba(0, 183, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &:hover {
+        background: var(--button-cta-hover-bg);
+        border-color: rgba(186, 230, 253, 0.55);
+        box-shadow: 0 10px 26px rgba(53, 94, 177, 0.52), 0 0 26px rgba(0, 211, 242, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+        transform: translateY(-1.5px);
+
+        .unlockCtaArrow {
+            transform: translateX(3px);
+        }
+    }
+}
+
+.unlockCtaArrow {
+    transition: transform 0.2s ease;
+}

@@ -1,0 +1,253 @@
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeletonPulse {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--palette-emerald-rgb), 0.04) 0%,
+    rgba(var(--palette-emerald-rgb), 0.12) 50%,
+    rgba(var(--palette-emerald-rgb), 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite ease-in-out;
+  border-radius: 6px;
+}
+
+/* 1. Card Skeleton */
+.cardSkeleton {
+  background: #081016;
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.45);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 380px;
+}
+
+.bannerHeader {
+  height: 88px;
+  background: #081016;
+  position: relative;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.04);
+  display: flex;
+  align-items: center;
+}
+
+.logoCircle {
+  width: 110px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.cardBody {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.titleLine {
+  width: 55%;
+  height: 20px;
+}
+
+.subtitleLine {
+  width: 35%;
+  height: 13px;
+}
+
+.descLine1 {
+  width: 100%;
+  height: 12px;
+  margin-top: 4px;
+}
+
+.descLine2 {
+  width: 75%;
+  height: 12px;
+}
+
+.highlightsGrid {
+  padding: 0 16px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.highlightItem {
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(var(--palette-emerald-rgb), 0.04);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.12);
+}
+
+.cardFooter {
+  padding: 14px 16px;
+  border-top: 1px solid rgba(var(--palette-emerald-rgb), 0.1);
+  display: flex;
+  gap: 8px;
+}
+
+.btnSkeleton {
+  flex: 1;
+  height: 38px;
+  border-radius: 9999px;
+  background: rgba(var(--palette-emerald-rgb), 0.08);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+}
+
+/* 2. Detail Skeleton */
+.detailSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.detailBanner {
+  background: #040709;
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+  border-radius: 20px;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detailLogo {
+  width: 140px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+.detailTitle {
+  width: 260px;
+  height: 32px;
+}
+
+.detailSub {
+  width: 180px;
+  height: 16px;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detailCardSection {
+  background: #081016;
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sectionTitle {
+  width: 180px;
+  height: 22px;
+  margin-bottom: 6px;
+}
+
+.paragraphLine {
+  width: 100%;
+  height: 14px;
+}
+
+.featureBox {
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(var(--palette-emerald-rgb), 0.04);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.12);
+}
+
+/* ============================================================
+   LIGHT THEME OVERRIDES FOR SKELETON
+   ============================================================ */
+:global(html.light) {
+  .skeletonPulse {
+    background: linear-gradient(
+      90deg,
+      var(--palette-slate-200) 0%,
+      var(--palette-slate-100) 50%,
+      var(--palette-slate-200) 100%
+    );
+    background-size: 200% 100%;
+  }
+
+  .cardSkeleton {
+    background: 
+      radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+      radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+      radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+      #edf4fa;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+    box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+  }
+
+  .bannerHeader {
+    background: linear-gradient(135deg, var(--palette-slate-50) 0%, var(--palette-slate-100) 100%);
+    border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+    .logoCircle {
+      background: var(--bg-surface-light);
+      border: 1px solid rgba(var(--palette-slate-900-rgb), 0.09);
+      box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.04);
+    }
+  }
+
+  .highlightItem {
+    background: var(--palette-slate-50);
+    border-color: rgba(var(--palette-slate-900-rgb), 0.08);
+  }
+
+  .cardFooter {
+    border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+  }
+
+  .btnSkeleton {
+    background: var(--palette-slate-100);
+    border-color: var(--palette-slate-200);
+  }
+
+  .detailBanner {
+    background: linear-gradient(135deg, var(--palette-slate-50) 0%, #EDF4FA 100%);
+    border-color: rgba(var(--palette-emerald-rgb), 0.25);
+    box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.05);
+
+    .detailLogo {
+      background: var(--bg-surface-light);
+      border: 1px solid rgba(var(--palette-slate-900-rgb), 0.09);
+    }
+  }
+
+  .detailCardSection {
+    background: var(--bg-surface-light);
+    border-color: var(--palette-slate-200);
+    box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.04);
+  }
+
+  .featureBox {
+    background: var(--palette-slate-50);
+    border-color: var(--palette-slate-200);
+  }
+}
+

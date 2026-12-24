@@ -1,0 +1,565 @@
+.aiAssistant {
+    @include respond-to('md') {
+        height: auto;
+        min-height: 100%;
+        max-height: none;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+    }
+
+    .splitLayoutGrid {
+        display: grid;
+        grid-template-columns: minmax(280px, 35%) 10px minmax(0, 1fr);
+        gap: 0;
+        height: 100%;
+        max-height: 100%;
+        min-height: 0;
+        position: relative;
+        overflow: hidden;
+        transition: grid-template-columns 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &.chartClosed {
+            grid-template-columns: 1fr;
+            height: 100%;
+            max-height: 100%;
+            min-height: 0;
+
+            @include respond-to('lg') {
+                height: 100%;
+                min-height: 0;
+                max-height: 100%;
+            }
+
+            .resizerSplitter,
+            .chartSingleBody {
+                display: none;
+            }
+
+            .chatSingleBody {
+                width: 100%;
+                max-width: 100%;
+                height: 100%;
+                min-height: 0;
+            }
+        }
+
+        &:not(.chartClosed) {
+            .chatSingleBody {
+                .chatCard .chatBody,
+                .bottomChatInputWrap {
+                    max-width: 100%;
+                    margin-left: 0;
+                    margin-right: 0;
+                }
+            }
+        }
+
+        @include respond-to('md') {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-sizing: border-box;
+
+            &.chartClosed {
+                display: flex;
+                flex-direction: column;
+                height: auto;
+                min-height: 100%;
+                max-height: none;
+                overflow: visible;
+                padding-bottom: 16px;
+
+                .chatSingleBody {
+                    width: 100%;
+                    max-width: 100%;
+                    height: auto;
+                    max-height: none;
+                    min-height: 0;
+                    flex: 1 1 auto;
+                    display: flex;
+                    flex-direction: column;
+                    overflow: visible;
+                }
+            }
+
+            &.chartOpen,
+            &:not(.chartClosed) {
+                height: auto;
+                min-height: 100%;
+                max-height: none;
+                overflow: visible;
+                padding-bottom: 30px;
+
+                .chatSingleBody {
+                    width: 100%;
+                    max-width: 100%;
+                    height: auto;
+                    min-height: auto;
+                    max-height: none;
+                    overflow: visible;
+                    flex: none;
+                    overscroll-behavior: auto;
+                    touch-action: pan-y;
+
+                    .chatCard {
+                        height: auto;
+                        min-height: auto;
+                        max-height: none;
+                        overflow: visible;
+                        flex: none;
+                        overscroll-behavior: auto;
+                        touch-action: pan-y;
+
+                        .chatBody {
+                            height: auto;
+                            min-height: auto;
+                            max-height: none;
+                            overflow: visible;
+                            overflow-y: visible;
+                            flex: none;
+                            overscroll-behavior: auto;
+                            touch-action: pan-y;
+
+                            &.chatBodyWelcome {
+                                overflow: visible;
+                                overflow-y: visible;
+                                height: auto;
+                                max-height: none;
+                            }
+
+                            .welcomeContainer {
+                                min-height: auto;
+                                transform: none;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .resizerSplitter {
+                display: none;
+            }
+
+            .chartSingleBody {
+                display: flex;
+                width: 100%;
+                max-width: 100%;
+                height: 520px;
+                min-height: 520px;
+                max-height: 520px;
+                flex: none;
+                border-radius: 12px;
+                overflow: hidden;
+            }
+        }
+    }
+
+    .isDraggingGrid {
+        user-select: none;
+        cursor: col-resize;
+        transition: none;
+
+        * {
+            user-select: none;
+            pointer-events: none;
+            transition: none;
+        }
+
+        .resizerSplitter {
+            pointer-events: auto;
+        }
+    }
+
+    .resizerSplitter {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 12px;
+        height: 100%;
+        cursor: col-resize;
+        user-select: none;
+        z-index: 20;
+        position: relative;
+        margin: 0 -1px;
+
+        .resizerLine {
+            width: 3px;
+            height: 48px;
+            background: rgba(148, 163, 184, 0.25);
+            border-radius: 4px;
+            transition: height 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        &:hover,
+        &.resizerActive {
+            .resizerLine {
+                width: 3px;
+                height: 80%;
+                background: var(--brand-primary);
+                box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.6);
+            }
+        }
+    }
+
+    .chartSidePanel,
+    .chartSingleBody {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        border-radius: 14px;
+
+        @include respond-to('lg') {
+            height: 100%;
+            min-height: 400px;
+            width: 100%;
+        }
+
+        @include respond-to('md') {
+            height: 520px;
+            min-height: 520px;
+            flex-shrink: 0;
+            width: 100%;
+            touch-action: pan-y;
+        }
+
+        @include respond-to('sm') {
+            height: 480px;
+            min-height: 480px;
+            border-radius: 10px;
+        }
+    }
+
+    .chartPaneContainer {
+        container-type: inline-size;
+        container-name: chartpane;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        background: var(--bg-page-dark);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+        border-radius: 14px;
+        overflow: visible;
+        touch-action: pan-y;
+        font-family: var(--font-roboto-sans);
+        box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.2);
+
+        &.lightThemePane {
+            background: var(--bg-surface-light);
+            border-color: #e0e3eb;
+
+            .chartHeaderControls {
+                background: rgba(var(--palette-white-rgb), 0.82);
+                border-bottom: 1px solid rgba(var(--palette-black-rgb), 0.08);
+            }
+
+            .headerIconButton {
+                background: #f0f3fa;
+                border-color: #e0e3eb;
+                color: #434651;
+
+                &:hover {
+                    background: #e0e3eb;
+                    color: #131722;
+                }
+            }
+
+            .headerTitleBtn {
+                color: #131722;
+
+                &:hover {
+                    background: #f0f3fa;
+                    color: #131722;
+                }
+            }
+
+            .headerChartTitle {
+                color: #131722;
+            }
+
+            .insideChartControlPill {
+                background: rgba(var(--palette-white-rgb), 0.95);
+                border-color: #d1d4dc;
+                box-shadow: 0 4px 16px rgba(var(--palette-black-rgb), 0.12);
+            }
+
+            .pillSymbolBtn,
+            .pillTimeframeBtn,
+            .pillChartTypeBtn {
+                color: #131722;
+
+                &:hover {
+                    background: #f0f3fa;
+                    color: #131722;
+                }
+            }
+
+            .pillIconBtn {
+                color: #434651;
+
+                &:hover {
+                    background: #f0f3fa;
+                    color: #131722;
+                }
+            }
+
+            .pillDivider {
+                background: #e0e3eb;
+            }
+
+            .tickerSearchDropdownMenu,
+            .dropdownMenuFloating {
+                background: var(--bg-surface-light);
+                border-color: #e0e3eb;
+                box-shadow: 0 12px 32px rgba(var(--palette-slate-900-rgb), 0.12);
+            }
+
+            .tickerSearchInput {
+                background: var(--palette-slate-50);
+                border-color: var(--palette-slate-300);
+                color: var(--text-on-light);
+
+                &::placeholder {
+                    color: var(--palette-slate-400);
+                }
+
+                &:focus {
+                    border-color: var(--brand-primary);
+                }
+            }
+
+            .categoryTabBtn {
+                color: var(--palette-slate-500);
+
+                &:hover {
+                    color: var(--text-on-light);
+                    background: var(--palette-slate-100);
+                }
+
+                &.activeTab {
+                    background: var(--brand-primary);
+                    color: var(--text-on-dark);
+                }
+            }
+
+            .tickerMenuItem,
+            .dropdownMenuItem {
+                color: var(--palette-slate-700);
+
+                &:hover {
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    color: var(--palette-emerald-600);
+                }
+
+                &.activeTickerItem,
+                &.activeItem {
+                    background: rgba(var(--palette-emerald-rgb), 0.18);
+                    color: var(--palette-emerald-600);
+                }
+            }
+
+            .tickerSymbolTitle {
+                color: var(--text-on-light);
+            }
+
+            .iconControlBtn {
+                background: var(--bg-surface-light);
+                border-color: #e0e3eb;
+                color: #131722;
+
+                &:hover {
+                    background: #f0f3fa;
+                }
+            }
+        }
+    }
+
+    .chartCanvasArea {
+        position: relative;
+        flex: 1 1 100%;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .chartHeaderControls {
+        position: relative;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+        height: 38px;
+        min-height: 38px;
+        max-height: 38px;
+        box-sizing: border-box;
+        background: rgba(8, 9, 12, 0.75);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.08);
+        border-radius: 14px 14px 0 0;
+        gap: 8px;
+        flex-wrap: nowrap;
+        z-index: 100;
+        overflow: visible;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        @include respond-to('sm') {
+            padding: 0 8px;
+            gap: 6px;
+        }
+    }
+
+    .leftControlsGroup,
+    .rightControlsGroup {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: nowrap;
+    }
+
+    .headerIconButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 0;
+        background: rgba(var(--palette-white-rgb), 0.05);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.4);
+        color: #e8eaee;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &.trendUpBtn {
+            color: var(--color-bullish);
+            background: rgba(var(--color-bullish-rgb), 0.1);
+            border-color: rgba(var(--color-bullish-rgb), 0.25);
+
+            &:hover {
+                background: rgba(var(--color-bullish-rgb), 0.2);
+                border-color: var(--color-bullish);
+                color: var(--palette-semantic-green-bright);
+            }
+        }
+
+        &.trendDownBtn {
+            color: var(--palette-red-500);
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.25);
+
+            &:hover {
+                background: rgba(239, 68, 68, 0.2);
+                border-color: var(--palette-red-500);
+                color: var(--palette-red-400);
+            }
+        }
+    }
+
+    .headerLivePriceBadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-roboto-sans);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        background: transparent;
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+
+        &.badgeUp {
+            color: var(--color-bullish);
+            background: transparent;
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
+
+            .livePriceText { color: var(--color-bullish); }
+            .liveDirectionTag { color: var(--color-bullish); font-size: 11px; }
+            .livePctTag { color: var(--color-bullish); }
+
+            svg {
+                color: var(--color-bullish);
+                stroke: var(--color-bullish);
+            }
+        }
+
+        &.badgeDown {
+            color: var(--palette-red-500);
+            background: transparent;
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
+
+            .livePriceText { color: var(--palette-red-500); }
+            .liveDirectionTag { color: var(--palette-red-500); font-size: 11px; }
+            .livePctTag { color: var(--palette-red-500); }
+
+            svg {
+                color: var(--palette-red-500);
+                stroke: var(--palette-red-500);
+            }
+        }
+    }
+
+    .headerChartTitle {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--palette-slate-200);
+        letter-spacing: 0.3px;
+    }
+
+    .chartFeedBadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 7px;
+        margin-left: 6px;
+        border-radius: 4px;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+        color: var(--brand-primary);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        cursor: help;
+
+        .chartFeedDot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--brand-primary);
+            box-shadow: 0 0 5px var(--brand-primary);
+            animation: pulseFeedDot 1.8s infinite ease-in-out;
+        }
+
+        [data-theme='light'] &,
+        :global(html.light) &,
+        :global([data-theme='light']) & {
+            background: var(--palette-emerald-50);
+            border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+            color: var(--palette-emerald-600);
+        }
+    }
+}

@@ -1,0 +1,30 @@
+.links {
+  display: grid;
+  gap: 10px;
+  padding-block: 20px;
+  border-block: 1px solid var(--border-subtle);
+  margin-block: 20px;
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+  }
+
+  a {
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: .92rem;
+    font-weight: 400;
+
+    &:hover, &:focus-visible { color: var(--brand-primary); }
+  }
+
+  p {
+    color: var(--text-muted);
+    font-size: .88rem;
+    line-height: 1.6;
+  }
+}

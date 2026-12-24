@@ -1,0 +1,352 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+$primary: var(--brand-primary);
+$primaryDark: var(--palette-emerald-500);
+$bgDark: var(--palette-page-dark);
+$cardDark: #040709;
+$border: rgba(var(--palette-emerald-rgb), 0.35);
+$borderSubtle: rgba(var(--palette-emerald-rgb), 0.18);
+$text: var(--palette-white);
+$textMuted: rgba(var(--palette-white-rgb), 0.65);
+$success: var(--palette-emerald-300);
+
+.brokerCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.03) 50%, transparent 80%),
+        radial-gradient(ellipse 60% 60% at 0% 100%, rgba(0, 211, 242, 0.06) 0%, transparent 70%),
+        #081016;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.45), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.05);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+
+    @include respond-to(sm) {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 35px rgba(var(--palette-black-rgb), 0.7), 0 0 20px rgba(var(--palette-emerald-rgb), 0.15);
+        border-color: rgba(var(--palette-emerald-rgb), 0.7);
+    }
+
+    .bannerHeader {
+        margin-bottom: 10px;
+    }
+
+    .cardBody {
+        flex: 1;
+        margin-bottom: 8px;
+
+        .cardTitle {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-on-dark);
+            margin: 0 0 2px 0;
+            line-height: 1.2;
+            font-family: var(--font-roboto-sans);
+        }
+
+        .subtitleTag {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--brand-primary);
+            margin: 0 0 4px 0;
+            display: inline-block;
+        }
+
+        .cardDescription {
+            font-size: 11.5px;
+            line-height: 1.4;
+            color: rgba(var(--palette-white-rgb), 0.65);
+            margin: 0;
+            min-height: 34px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    }
+
+    .highlightsGrid {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 14px;
+
+        .highlightItem {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: rgba(var(--palette-emerald-rgb), 0.04);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.12);
+            border-radius: 10px;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: rgba(var(--palette-emerald-rgb), 0.08);
+                border-color: rgba(var(--palette-emerald-rgb), 0.25);
+            }
+
+            .iconBox {
+                width: 26px;
+                height: 26px;
+                border-radius: 6px;
+                background: rgba(0, 183, 255, 0.12);
+                border: 1px solid rgba(0, 183, 255, 0.32);
+                color: #81D9FF;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+
+                svg {
+                    width: 14px;
+                    height: 14px;
+                    stroke: #81D9FF;
+                }
+            }
+
+            .highlightText {
+                display: flex;
+                flex-direction: column;
+                gap: 1px;
+                min-width: 0;
+                flex: 1;
+
+                .hlTitle {
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--text-on-dark);
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+                .hlSub {
+                    font-size: 10.5px;
+                    color: rgba(var(--palette-white-rgb), 0.5);
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+            }
+        }
+    }
+
+    .cardFooter {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+
+        .visitSiteBtn {
+            flex: 1;
+            min-width: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: rgba(0, 183, 255, 0.12);
+            border: 1px solid rgba(0, 183, 255, 0.45);
+            border-radius: 9999px;
+            padding: 8px 10px;
+            color: #81D9FF;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+
+            svg {
+                flex-shrink: 0;
+                width: 13px;
+                height: 13px;
+            }
+
+            &:hover {
+                background: rgba(var(--palette-emerald-rgb), 0.18);
+                border-color: var(--brand-primary);
+                color: var(--text-on-dark);
+            }
+        }
+
+        .viewDetailsBtn {
+            flex: 1.1;
+            min-width: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: var(--button-cta-bg);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 40px;
+            padding: 8px 10px;
+            color: var(--button-cta-text);
+            font-size: 11.5px;
+            font-weight: 700;
+            font-family: var(--font-roboto-sans);
+            text-decoration: none;
+            white-space: nowrap;
+            box-shadow: 0 4px 16px rgba(53, 94, 177, 0.3);
+            transition: all 0.2s ease;
+
+            svg {
+                flex-shrink: 0;
+                width: 13px;
+                height: 13px;
+            }
+
+            &:hover {
+                background: var(--button-cta-hover-bg);
+                border-color: rgba(255, 255, 255, 0.22);
+                color: var(--button-cta-text);
+                transform: translateY(-1px);
+                box-shadow: 0 6px 22px rgba(61, 149, 192, 0.42);
+            }
+        }
+    }
+
+    /* Specific Light Mode Rules for Broker Card */
+    :global(html.light) &,
+    :global(html[data-theme='light']) &,
+    :global([data-theme='light']) &,
+    &.isLightCard {
+        background: 
+            radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            #edf4fa;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+        box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+
+        &:hover {
+            box-shadow: 0 12px 32px rgba(var(--palette-emerald-rgb), 0.18), 0 4px 20px rgba(var(--palette-black-rgb), 0.08);
+            border-color: rgba(var(--palette-emerald-rgb), 0.35);
+        }
+
+        .cardBody {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+
+            .cardTitle {
+                color: var(--text-on-light);
+                background: transparent;
+                border: none;
+            }
+
+            .subtitleTag {
+                color: var(--palette-emerald-600);
+                background: rgba(var(--palette-emerald-rgb), 0.1);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+                border-radius: 4px;
+                padding: 2px 8px;
+                font-size: 11px;
+                font-weight: 600;
+                display: inline-block;
+                margin-bottom: 6px;
+                line-height: 1.3;
+                box-shadow: none;
+            }
+
+            .cardDescription {
+                color: var(--palette-slate-600);
+                background: transparent;
+                border: none;
+                box-shadow: none;
+            }
+        }
+
+        .highlightsGrid {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+
+            .highlightItem {
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
+                box-shadow: none;
+
+                &:hover {
+                    background: var(--palette-slate-100);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.3);
+                }
+
+                .iconBox {
+                    background: rgba(var(--palette-emerald-rgb), 0.14);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                    box-shadow: none;
+
+                    svg {
+                        stroke: var(--palette-emerald-600);
+                    }
+                }
+
+                .highlightText {
+                    background: transparent;
+                    border: none;
+                    box-shadow: none;
+
+                    .hlTitle {
+                        color: var(--palette-slate-800);
+                        background: transparent;
+                        border: none;
+                    }
+
+                    .hlSub {
+                        color: var(--palette-slate-500);
+                        background: transparent;
+                        border: none;
+                    }
+                }
+            }
+        }
+
+        .cardFooter {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+            padding-top: 10px;
+
+            .visitSiteBtn {
+                background: var(--palette-slate-50);
+                color: var(--palette-slate-700);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+                box-shadow: none;
+
+                svg {
+                    stroke: var(--palette-slate-700);
+                }
+
+                &:hover {
+                    background: var(--palette-slate-100);
+                    color: var(--text-on-light);
+                    border-color: rgba(var(--palette-slate-900-rgb), 0.25);
+                }
+            }
+
+            .viewDetailsBtn {
+                background: var(--brand-primary);
+                border-color: var(--brand-primary);
+                color: var(--button-primary-text);
+                box-shadow: 0 4px 14px rgba(var(--palette-emerald-rgb), 0.3);
+
+                &:hover {
+                    background: var(--button-primary-hover);
+                    border-color: var(--button-primary-hover);
+                    box-shadow: 0 6px 18px rgba(var(--palette-emerald-rgb), 0.45);
+                }
+            }
+        }
+    }
+}

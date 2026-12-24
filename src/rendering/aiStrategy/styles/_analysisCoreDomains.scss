@@ -1,0 +1,492 @@
+.analysisPanel {
+
+    .unifiedDomainCard,
+    .aiIntelligenceShowcaseCard {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 24px 0;
+        margin-bottom: 0;
+        box-shadow: none;
+        border-bottom: 1px solid var(--analysis-section-divider, var(--color-border));
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        .domainHeaderRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--color-border-subtle);
+
+            .domainTitleGroup {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                .domainIconWrap {
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 8px;
+                    background: rgba(var(--palette-emerald-500-rgb), 0.1);
+                    border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--brand-primary);
+                    flex-shrink: 0;
+                }
+
+                .domainMainTitle {
+                    margin: 0;
+                    color: var(--text-on-dark);
+                    font-size: 14px;
+                    font-weight: 700;
+                    letter-spacing: 0.5px;
+                    font-family: var(--font-roboto-sans);
+                }
+
+                .domainSubtitle {
+                    font-size: 11px;
+                    color: var(--text-secondary);
+                    display: block;
+                    margin-top: 2px;
+                }
+            }
+
+            .domainSentimentBadge {
+                font-size: 11px;
+                font-weight: 700;
+                padding: 3px 12px;
+                border-radius: 6px;
+                border: 1px solid;
+                letter-spacing: 0.5px;
+            }
+        }
+
+        .domainContentGrid {
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            gap: 28px;
+            align-items: start;
+            margin-top: 14px;
+
+            @media (max-width: 992px) {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .domainSpeedometerCol {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 8px 0;
+        }
+
+        .domainDetailsCol {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .domainContentGridSingle {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        /* Unified 3-Column in ONE ROW Architecture with light divider lines */
+        .threeColumnUnifiedRow {
+            display: grid;
+            grid-template-columns: minmax(260px, 1.05fr) minmax(290px, 1.25fr) minmax(260px, 1.15fr);
+            gap: 24px;
+            align-items: stretch;
+            width: 100%;
+            margin-top: 14px;
+
+            >div:nth-child(1),
+            >div:nth-child(2) {
+                border-right: 1px solid var(--color-border-subtle);
+                padding-right: 24px;
+            }
+
+            @media (max-width: 1380px) {
+                grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.2fr) minmax(240px, 1.1fr);
+                gap: 16px;
+
+                >div:nth-child(1),
+                >div:nth-child(2) {
+                    padding-right: 16px;
+                }
+            }
+
+            @media (max-width: 1140px) {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+
+                >div:nth-child(1) {
+                    border-right: 1px solid var(--color-border-subtle);
+                    padding-right: 20px;
+                }
+
+                >div:nth-child(2) {
+                    border-right: none;
+                    padding-right: 0;
+                }
+
+                >div:nth-child(3) {
+                    grid-column: 1 / -1;
+                    border-top: 1px solid var(--color-border-subtle);
+                    padding-top: 18px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                grid-template-columns: 1fr;
+                gap: 20px;
+
+                >div:nth-child(1),
+                >div:nth-child(2) {
+                    border-right: none;
+                    padding-right: 0;
+                    border-bottom: 1px solid var(--color-border-subtle);
+                    padding-bottom: 20px;
+                }
+
+                >div:nth-child(3) {
+                    border-top: none;
+                    padding-top: 0;
+                }
+            }
+        }
+
+        /* Column 1: Momentum Sliders Column (All 3 boxes stacked vertically in 1 column) */
+        .momentumSlidersColumn {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+
+            .visualSliderBlock {
+                background: var(--analysis-card-surface, var(--bg-subtle));
+                box-shadow: var(--analysis-card-highlight, none);
+                border: 1px solid var(--color-border-subtle);
+                border-radius: 8px;
+                padding: 10px 12px;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+
+                .sliderHeaderRow {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+
+                    .sliderName {
+                        font-size: 12px;
+                        font-weight: 700;
+                        color: var(--text-on-dark);
+                    }
+
+                    .sliderValueText {
+                        font-size: 12px;
+                        font-weight: 700;
+                        color: var(--text-on-dark);
+                        font-family: var(--font-roboto-sans);
+                    }
+
+                    .macdActionTag {
+                        font-size: 11px;
+                        font-weight: 700;
+                    }
+                }
+
+                .rsiTrack {
+                    position: relative;
+                    height: 5px;
+                    border-radius: 3px;
+                    background: linear-gradient(90deg, var(--palette-blue-400) 0%, var(--palette-blue-400) 30%, #EAB308 50%, var(--palette-red-500) 70%, var(--palette-red-500) 100%);
+                    margin: 4px 0;
+
+                    .rsiNeedlePin {
+                        position: absolute;
+                        top: -3px;
+                        width: 11px;
+                        height: 11px;
+                        border-radius: 50%;
+                        background: var(--bg-surface-light);
+                        box-shadow: 0 0 6px rgba(var(--palette-black-rgb), 0.6);
+                        transform: translateX(-50%);
+                    }
+                }
+
+                .rsiThresholds {
+                    position: relative;
+                    height: 12px;
+
+                    span {
+                        position: absolute;
+                        font-size: 9.5px;
+                        color: var(--palette-slate-400);
+                        transform: translateX(-50%);
+                        font-family: var(--font-roboto-sans);
+                    }
+                }
+
+                .macdTrack {
+                    position: relative;
+                    height: 5px;
+                    background: var(--color-border-medium);
+                    border-radius: 3px;
+                    margin: 4px 0;
+
+                    .macdZeroLine {
+                        position: absolute;
+                        left: 50%;
+                        top: -2px;
+                        bottom: -2px;
+                        width: 1.5px;
+                        background: rgba(var(--palette-white-rgb), 0.4);
+                    }
+
+                    .macdBarFill {
+                        position: absolute;
+                        height: 100%;
+                        border-radius: 2px;
+                    }
+                }
+
+                .macdDetailsRow {
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 10px;
+                    color: var(--palette-slate-400);
+                    font-family: var(--font-roboto-sans);
+                }
+
+                .stochRow {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-size: 11px;
+
+                    .stochLabel {
+                        width: 60px;
+                        color: var(--palette-slate-400);
+                        font-size: 10.5px;
+                    }
+
+                    .stochBarTrack {
+                        flex: 1;
+                        height: 4px;
+                        background: var(--color-border-medium);
+                        border-radius: 2px;
+                        overflow: hidden;
+
+                        .stochBarFill {
+                            height: 100%;
+                            background: var(--brand-primary);
+                            border-radius: 2px;
+                        }
+                    }
+
+                    .stochValue {
+                        width: 24px;
+                        text-align: right;
+                        font-family: var(--font-roboto-sans);
+                        font-size: 11px;
+                        color: var(--text-on-dark);
+                        font-weight: 700;
+                    }
+                }
+            }
+        }
+
+        /* Column 1: Structure Confluence Score Card Column */
+        .structureScoreCardColumn {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            .structureScoreCard {
+                background: var(--analysis-card-surface, var(--bg-subtle));
+                box-shadow: var(--analysis-card-highlight, none);
+                border: 1px solid var(--color-border-subtle);
+                border-radius: 10px;
+                padding: 16px 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+
+                .structScoreCardTop {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+
+                    .structCardHeading {
+                        font-size: 13px;
+                        font-weight: 700;
+                        color: var(--text-on-dark);
+                    }
+
+                    .structCardFraction {
+                        font-size: 14px;
+                        font-weight: 700;
+                        color: var(--text-on-dark);
+                        font-family: var(--font-roboto-sans);
+                    }
+                }
+
+                .structProgressTrack {
+                    width: 100%;
+                    height: 7px;
+                    background: var(--color-border-medium);
+                    border-radius: 4px;
+                    overflow: hidden;
+
+                    .structProgressFill {
+                        height: 100%;
+                        border-radius: 4px;
+                        transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+                    }
+                }
+
+                .structScoreCardBottom {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+
+                    .structSentimentTag {
+                        font-size: 10.5px;
+                        font-weight: 800;
+                        letter-spacing: 0.5px;
+                        color: var(--palette-blue-400);
+                    }
+
+                    .structPctText {
+                        font-size: 12px;
+                        font-weight: 700;
+                        color: var(--text-on-dark);
+                        font-family: var(--font-roboto-sans);
+                    }
+                }
+            }
+        }
+
+        /* Side-by-Side Indicators & Evidence Row (One Row, No Cards, No Borders) */
+        .sideBySideDetailsRow {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 36px;
+            align-items: start;
+            width: 100%;
+            margin-top: 6px;
+
+            @media (max-width: 1024px) {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        .seamlessListColumn {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .seamlessEvidenceColumn {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            padding-top: 0;
+
+            .evidenceHeaderTag {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 6px 12px;
+                border-radius: 6px;
+                margin-bottom: 4px;
+                width: 100%;
+                box-sizing: border-box;
+                background: var(--analysis-heading-surface, var(--bg-subtle));
+
+                .evidenceTitleWrap {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                }
+
+                .evidenceTagDot {
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 50%;
+                    background: var(--brand-primary);
+                    box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.8);
+                    flex-shrink: 0;
+                }
+
+                .evidenceTitleText {
+                    font-size: 13px;
+                    font-weight: 800;
+                    letter-spacing: 0.8px;
+                    color: var(--text-on-dark);
+                    font-family: var(--font-roboto-sans);
+                    text-transform: uppercase;
+                }
+
+                .evidenceVerifiedBadge {
+                    font-size: 10px;
+                    font-weight: 700;
+                    color: var(--brand-primary);
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                    padding: 2px 7px;
+                    border-radius: 4px;
+                    letter-spacing: 0.5px;
+                    text-transform: uppercase;
+                    font-family: var(--font-roboto-sans);
+                }
+            }
+
+            .domainEvidenceList {
+                list-style: none;
+                list-style-type: none;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+
+                li,
+                .domainEvidenceItem {
+                    list-style: none;
+                    list-style-type: none;
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 8px;
+                    font-size: 13px;
+                    line-height: 1.55;
+                    color: var(--text-secondary);
+                    font-family: var(--font-roboto-sans);
+
+                    &::marker {
+                        display: none;
+                        content: "";
+                    }
+
+                    svg {
+                        flex-shrink: 0;
+                        margin-top: 3px;
+                    }
+                }
+            }
+        }
+
+        /* Clean Borderless Indicators Table List (No card background, no outer borders) */
+    }
+}

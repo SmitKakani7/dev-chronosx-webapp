@@ -1,0 +1,79 @@
+// Lunar Wolf Brand Typography Mixins (Roboto)
+@mixin font-normal {
+    font-family: var(--font-roboto-sans);
+    font-weight: 400;
+}
+
+@mixin font-medium {
+    font-family: var(--font-roboto-sans);
+    font-weight: 500;
+}
+
+@mixin font-semibold {
+    font-family: var(--font-roboto-sans);
+    font-weight: 600;
+}
+
+@mixin font-bold {
+    font-family: var(--font-roboto-sans);
+    font-weight: 700;
+}
+
+@mixin text-gradient {
+    color: var(--palette-emerald-mint);
+    background: none;
+    -webkit-text-fill-color: initial;
+}
+
+@mixin heading-white-gradient {
+    color: var(--text-on-dark);
+}
+
+@mixin heading-gold-gradient {
+    color: var(--palette-emerald-mint);
+    background: var(--palette-emerald-mint);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline;
+}
+
+@mixin common-title-heading {
+    font-family: var(--font-roboto-sans);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--text-on-dark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+
+    span {
+        color: var(--palette-emerald-mint);
+        background: var(--palette-emerald-mint);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: inline;
+        font-weight: 600;
+    }
+
+    :global(html.light) &,
+    :global(html[data-theme='light']) &,
+    :global([data-theme='light']) &,
+    :global(.light) & {
+        color: var(--text-on-light);
+        font-weight: 400;
+
+        span {
+            color: var(--palette-emerald-600);
+            background: var(--palette-emerald-600);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline;
+            font-weight: 600;
+        }
+    }
+}

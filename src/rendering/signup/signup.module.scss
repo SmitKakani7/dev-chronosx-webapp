@@ -1,0 +1,6 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../scss/authBackdrop' as backdrop;
+
+@import './styles/signupBase';
+@import './styles/signupLight';

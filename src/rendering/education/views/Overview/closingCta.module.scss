@@ -1,0 +1,24 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../styles/stage' as *;
+
+// Full-width close that meets the footer, so it cancels the shell's bottom padding.
+// Doubled so it wins over the shared section's own width.
+.cta.cta {
+  --page-section-space: var(--edu-section-gap);
+  @include full-bleed;
+  width: auto;
+  margin-top: var(--edu-section-gap);
+  margin-bottom: -104px;
+
+  // The page's one title style, in place of the shared section's own.
+  h2 {
+    font-size: var(--edu-title-size);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-transform: none;
+  }
+
+  @include respond-to("tab") {
+    margin-bottom: -72px;
+  }
+}

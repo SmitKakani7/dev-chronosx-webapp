@@ -1,0 +1,363 @@
+/* Middle Column: Main Content Column */
+.mainContentColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.profileTabWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    padding-right: 0;
+}
+
+/* Unified Personal Details & Profile Info Card */
+.personalDetailsCard,
+.heroProfileCard {
+    background:
+        radial-gradient(ellipse 40% 70% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 50%, transparent 80%),
+        radial-gradient(ellipse 40% 70% at 0% 100%, rgba(0, 211, 242, 0.12) 0%, transparent 75%),
+        #0a111a;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+    border-radius: 8px;
+    padding: 22px 24px;
+    box-shadow: 0 12px 32px rgba(var(--palette-black-rgb), 0.6), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.05);
+    position: relative;
+    overflow: hidden;
+
+    .detailsCardHeader,
+    .heroCardHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+
+        .heroCardHeaderLeft {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .cardHeaderIcon {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .cardHeaderTexts {
+                h3 {
+                    color: var(--text-on-dark);
+                    font-size: 16px;
+                    font-weight: 700;
+                    font-family: var(--font-roboto-sans);
+                    margin: 0 0 2px;
+
+                    [data-theme='light'] &,
+                    :global(html.light) & {
+                        color: var(--text-on-light);
+                    }
+                }
+
+                p {
+                    color: rgba(var(--palette-white-rgb), 0.55);
+                    font-size: 13px;
+                    margin: 0;
+
+                    [data-theme='light'] &,
+                    :global(html.light) & {
+                        color: var(--palette-slate-500);
+                    }
+                }
+            }
+        }
+
+        .editProfileBtn {
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+            color: var(--brand-primary);
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: var(--font-roboto-sans);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+
+            &:hover {
+                background: var(--brand-primary);
+                color: var(--button-primary-text);
+                border-color: var(--brand-primary);
+                box-shadow: 0 0 12px rgba(var(--palette-emerald-rgb), 0.3);
+            }
+
+            [data-theme='light'] &,
+            :global(html.light) & {
+                background: var(--palette-slate-50);
+                border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                color: var(--palette-emerald-700);
+
+                &:hover {
+                    background: var(--brand-primary);
+                    color: var(--button-primary-text);
+                }
+            }
+        }
+    }
+
+    /* Hero User Meta */
+    .heroCardBody {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding-bottom: 18px;
+
+        @include respond-to('sm') {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    .avatarWrapper {
+        position: relative;
+        flex-shrink: 0;
+
+        .avatarCircle {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            border: 2px solid var(--brand-primary);
+            background: #0a111a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.25);
+
+            .avatarInitialsText {
+                font-size: 26px;
+                font-weight: 700;
+                color: var(--brand-primary);
+                font-family: var(--font-roboto-sans);
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                user-select: none;
+            }
+
+            [data-theme='light'] &,
+            :global(html.light) & {
+                background: var(--palette-slate-50);
+                border-color: var(--brand-primary);
+                box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.2);
+
+                .avatarInitialsText {
+                    color: var(--palette-emerald-700);
+                }
+            }
+        }
+    }
+
+    .userMetaDetails {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+
+        .userNameRow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+
+            h2 {
+                color: var(--text-on-dark);
+                font-size: 20px;
+                font-weight: 700;
+                font-family: var(--font-roboto-sans);
+                margin: 0;
+
+                [data-theme='light'] &,
+                :global(html.light) & {
+                    color: var(--text-on-light);
+                }
+            }
+        }
+
+        .userEmailRow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+
+            .emailText {
+                color: rgba(var(--palette-white-rgb), 0.7);
+                font-size: 14px;
+
+                [data-theme='light'] &,
+                :global(html.light) & {
+                    color: var(--palette-slate-600);
+                }
+            }
+
+            .verifiedPill {
+                background: rgba(var(--palette-emerald-500-rgb), 0.15);
+                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
+                color: var(--palette-emerald-300);
+                font-size: 11px;
+                font-weight: 700;
+                padding: 2px 7px;
+                border-radius: 5px;
+
+                [data-theme='light'] &,
+                :global(html.light) & {
+                    background: #DCFCE7;
+                    border-color: #86EFAC;
+                    color: #15803D;
+                }
+            }
+        }
+
+        .metaBadgesRow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 2px;
+
+            .uidBadge {
+                color: rgba(var(--palette-white-rgb), 0.55);
+                font-size: 12px;
+                font-family: var(--font-roboto-sans);
+                background: rgba(var(--palette-white-rgb), 0.05);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+                padding: 2px 8px;
+                border-radius: 6px;
+                letter-spacing: 0.3px;
+
+                [data-theme='light'] &,
+                :global(html.light) & {
+                    color: var(--palette-slate-600);
+                    background: var(--palette-slate-200);
+                    border-color: var(--palette-slate-300);
+                }
+            }
+
+            .joinedBadge {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                color: rgba(var(--palette-white-rgb), 0.5);
+                font-size: 12px;
+
+                [data-theme='light'] &,
+                :global(html.light) & {
+                    color: var(--palette-slate-500);
+
+                    svg {
+                        stroke: var(--palette-slate-500);
+                    }
+                    span {
+                        color: var(--palette-slate-500);
+                    }
+                }
+            }
+        }
+    }
+
+    .cardDivider {
+        height: 1px;
+        background: rgba(var(--palette-emerald-rgb), 0.12);
+        margin-bottom: 18px;
+    }
+
+    /* Grid for View Mode */
+    .detailsViewGrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+
+        @include respond-to('sm') {
+            grid-template-columns: 1fr;
+        }
+
+        .detailFieldItem {
+            background: rgba(13, 14, 19, 0.55);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.05);
+            border-radius: 10px;
+            padding: 13px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: border-color 0.2s ease;
+
+            &:hover {
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            }
+
+            .fieldLabel {
+                font-size: 11px;
+                color: rgba(var(--palette-white-rgb), 0.5);
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .fieldValue {
+                color: var(--text-on-dark);
+                font-size: 14px;
+                font-weight: 600;
+                font-family: var(--font-roboto-sans);
+                word-break: break-word;
+            }
+        }
+    }
+
+    /* Form for Edit Mode */
+    .editDetailsForm {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .formInputsGrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+
+            @include respond-to('sm') {
+                grid-template-columns: 1fr;
+            }
+
+            .inputCol {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+
+        .formActionFooter {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 8px;
+        }
+    }
+}

@@ -1,0 +1,676 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+@keyframes kingFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes orbitPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.75));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 15px rgba(103, 232, 249, 1));
+  }
+}
+
+@keyframes cometDash {
+  from {
+    stroke-dashoffset: 364;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cometDashReverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 350;
+  }
+}
+
+@keyframes auraBreath {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkleFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.3);
+    opacity: 1;
+  }
+}
+
+@keyframes candleBreath {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes waveFlowLoop {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.45;
+  }
+}
+
+@keyframes spinRing {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ctaBeamSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.section {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-page-dark, #040912);
+  padding: 88px 0 96px;
+
+  @include respond-to("md") {
+    padding: 68px 0 76px;
+  }
+
+  @include respond-to("sm") {
+    padding: 52px 0 60px;
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--palette-slate-50);
+  }
+}
+
+.diagonalBeam {
+  position: absolute;
+  top: -120px;
+  right: -8%;
+  width: 620px;
+  height: 760px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(14, 165, 233, 0.04) 48%, transparent 72%);
+  transform: rotate(-22deg);
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 0;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    opacity: 0.35;
+  }
+}
+
+.candlestickBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.58;
+  z-index: 0;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    opacity: 0.16;
+  }
+}
+
+.candleBar {
+  animation: candleBreath 3.2s ease-in-out infinite;
+}
+
+.waveFlow {
+  stroke-dasharray: 45 55;
+  animation: waveFlowLoop 4.5s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.7));
+}
+
+.ambientGlow {
+  pointer-events: none;
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(980px, 92vw);
+  height: 460px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 183, 255, 0.22) 0%,
+    rgba(15, 32, 59, 0.22) 48%,
+    transparent 74%
+  );
+  z-index: 0;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(2, 132, 199, 0.12) 0%,
+      transparent 75%
+    );
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.headerWrap {
+  position: relative;
+}
+
+.titleEnergyAura {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 80vw);
+  height: 54px;
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.28) 0%, transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+/* ── 3-Column Showcase (2 Left Cards | Center Chess King | 2 Right Cards) ── */
+.showcaseGrid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 340px minmax(280px, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin-top: 44px;
+
+  @include respond-to("lg") {
+    grid-template-columns: minmax(250px, 1fr) 260px minmax(250px, 1fr);
+    gap: 20px;
+  }
+
+  @include respond-to("md") {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+}
+
+.cardCol {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @include respond-to("md") {
+    gap: 14px;
+  }
+}
+
+.featureCard {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 20px;
+  border-radius: 18px;
+  text-align: left;
+  cursor: pointer;
+  background: linear-gradient(155deg, rgba(11, 24, 42, 0.88) 0%, rgba(6, 13, 24, 0.94) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.48),
+    0 0 22px rgba(34, 211, 238, 0.1),
+    inset 0 1px 0 rgba(165, 243, 252, 0.18);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 14%;
+    right: 14%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.72), transparent);
+    opacity: 0.45;
+    transition: opacity 0.28s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(103, 232, 249, 0.78);
+    box-shadow:
+      0 20px 46px rgba(0, 0, 0, 0.58),
+      0 0 34px rgba(34, 211, 238, 0.26);
+
+    &::before {
+      opacity: 1;
+    }
+
+    .cardShimmer {
+      transform: translateX(220%);
+    }
+
+    .arrowRing {
+      border-color: #67e8f9;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
+    }
+
+    .arrowGlyph {
+      transform: translateX(3px);
+      color: #ffffff;
+    }
+
+    .iconGlyph {
+      transform: scale(1.08);
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.85));
+    }
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--bg-surface-light);
+    border-color: rgba(2, 132, 199, 0.24);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+
+    &:hover {
+      border-color: rgba(2, 132, 199, 0.52);
+      box-shadow: 0 14px 32px rgba(2, 132, 199, 0.12);
+    }
+  }
+}
+
+.cardShimmer {
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(103, 232, 249, 0.1) 50%, transparent 100%);
+  transform: translateX(0);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.iconColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-width: 54px;
+}
+
+.iconGlyph {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  color: #38bdf8;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
+  transition: transform 0.25s ease, filter 0.25s ease;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-emerald-700);
+    filter: none;
+  }
+}
+
+.langMicroPill {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #a5f3fc;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-emerald-700);
+    background: rgba(var(--palette-emerald-rgb), 0.1);
+    border-color: rgba(var(--palette-emerald-rgb), 0.28);
+  }
+}
+
+.cardBody {
+  flex: 1;
+  min-width: 0;
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text-on-dark);
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--text-on-light);
+    }
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(var(--palette-white-rgb), 0.72);
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--palette-slate-600);
+    }
+  }
+}
+
+.arrowOrbit {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.arrowRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(56, 189, 248, 0.45);
+  animation: spinRing 10s linear infinite;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+  }
+}
+
+.arrowGlyph {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  color: #67e8f9;
+  transition: transform 0.25s ease, color 0.25s ease;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-emerald-700);
+  }
+}
+
+/* ── Center Holographic Chess King Stage ── */
+.centerStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 350px;
+
+  @include respond-to("md") {
+    order: -1;
+    height: 280px;
+  }
+}
+
+.centerAura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.3) 0%, rgba(14, 165, 233, 0.14) 46%, transparent 72%);
+  filter: blur(22px);
+  animation: auraBreath 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.holoVerticalRays {
+  position: absolute;
+  bottom: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 220px;
+  background: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.18) 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent);
+  pointer-events: none;
+}
+
+.sparkleDot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a5f3fc;
+  box-shadow: 0 0 10px #22d3ee;
+  animation: sparkleFloat 3s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.chessHeroSvg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 345px;
+  height: 100%;
+  overflow: visible;
+}
+
+.kingFloatGroup {
+  animation: kingFloat 4.2s ease-in-out infinite;
+}
+
+.kingOrbitRing {
+  animation: orbitPulse 2.8s ease-in-out infinite;
+}
+
+.orbitComet {
+  animation: cometDash 3s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(103, 232, 249, 0.95));
+}
+
+.orbitCometReverse {
+  animation: cometDashReverse 3.6s linear infinite;
+  filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.9));
+}
+
+.baseRingPulse {
+  animation: orbitPulse 3.4s ease-in-out infinite;
+}
+
+.nodePulse {
+  animation: sparkleFloat 2.6s ease-in-out infinite;
+}
+
+/* ── Bottom Centered Pill CTA Bar ── */
+.bottomCtaBar {
+  position: relative;
+  overflow: hidden;
+  max-width: 720px;
+  margin: 44px auto 0;
+  padding: 14px 16px 14px 22px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(155deg, rgba(11, 24, 42, 0.9) 0%, rgba(6, 13, 24, 0.96) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(34, 211, 238, 0.14);
+
+  @include respond-to("sm") {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 22px;
+    padding: 18px;
+    gap: 16px;
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--bg-surface-light);
+    border-color: rgba(2, 132, 199, 0.24);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+  }
+}
+
+.ctaWaveLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(56, 189, 248, 0.12) 50%, transparent 100%);
+  animation: ctaBeamSweep 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ctaBarLeft {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.trophyBox {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #67e8f9;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.2) 0%, rgba(8, 47, 73, 0.6) 100%);
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.28);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    color: var(--palette-emerald-700);
+    background: rgba(var(--palette-emerald-rgb), 0.1);
+    border-color: rgba(var(--palette-emerald-rgb), 0.24);
+    box-shadow: none;
+  }
+}
+
+.ctaBarCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(56, 189, 248, 0.22);
+
+  strong {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-on-dark);
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--text-on-light);
+    }
+  }
+
+  span {
+    font-size: 12.5px;
+    color: rgba(var(--palette-white-rgb), 0.65);
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--palette-slate-600);
+    }
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    border-left-color: rgba(15, 23, 42, 0.12);
+  }
+}
+
+.ctaPillBtn {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(165, 243, 252, 0.4);
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+  color: #031525;
+  font-family: var(--font-roboto-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 36px rgba(103, 232, 249, 0.78);
+
+    .ctaArrow {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.ctaArrow {
+  transition: transform 0.25s ease;
+}

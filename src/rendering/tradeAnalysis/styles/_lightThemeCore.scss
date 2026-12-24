@@ -1,0 +1,700 @@
+/* ============================================================
+   TRADE ANALYSIS COMPREHENSIVE LIGHT THEME SPECIFICATION
+   ============================================================ */
+
+/* 1. MAIN CONTAINER & IN-PAGE COMPONENTS */
+:global(html.light) .container,
+:global([data-theme='light']) .container {
+    background: var(--palette-slate-50);
+    color: var(--text-on-light);
+
+    .headerBar {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 4px 18px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        .headerLeft {
+            .headerBadge {
+                background: rgba(var(--palette-emerald-rgb), 0.1);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                color: var(--palette-emerald-700);
+            }
+
+            h1 {
+                background: none;
+                -webkit-background-clip: initial;
+                -webkit-text-fill-color: initial;
+                color: var(--text-on-light);
+            }
+
+            p {
+                color: var(--palette-slate-500);
+            }
+        }
+
+        .historyBtn {
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border: none;
+            color: var(--palette-emerald-700);
+            box-shadow: none;
+
+            &:hover {
+                background: rgba(var(--palette-emerald-rgb), 0.22);
+                color: var(--palette-emerald-800);
+                border: none;
+            }
+        }
+    }
+
+    /* 2. UPLOAD SECTION & STEPPER */
+    .stepperCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 4px 18px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        .stepItem {
+            .stepCircle {
+                .stepNum {
+                    color: var(--palette-slate-400);
+                }
+            }
+
+            .stepMeta {
+                .stepTitle {
+                    color: var(--palette-slate-700);
+                }
+
+                .stepSub {
+                    color: var(--palette-slate-500);
+                }
+            }
+
+            &.stepActive {
+                .stepCircle {
+                    .stepNum {
+                        color: var(--palette-emerald-700);
+                    }
+
+                    .pulseHalo {
+                        border-color: rgba(var(--palette-emerald-rgb), 0.5);
+                    }
+                }
+
+                .stepMeta {
+                    .stepTitle {
+                        color: var(--text-on-light);
+                    }
+
+                    .stepSub {
+                        color: var(--palette-emerald-700);
+                    }
+                }
+            }
+        }
+
+        .stepConnector {
+            .connectorLine {
+                background: linear-gradient(90deg, rgba(var(--palette-slate-900-rgb), 0.06) 0%, rgba(var(--palette-emerald-rgb), 0.35) 50%, rgba(var(--palette-slate-900-rgb), 0.06) 100%);
+            }
+
+            .connectorDot {
+                background: var(--brand-primary);
+                box-shadow: 0 0 6px rgba(var(--palette-emerald-rgb), 0.6);
+            }
+        }
+    }
+
+    .uploadCard {
+        background:
+            radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            #edf4fa;
+        border: 2px dashed rgba(var(--palette-emerald-rgb), 0.45);
+        box-shadow: 0 8px 24px rgba(var(--palette-slate-900-rgb), 0.04), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.8);
+
+        &:hover,
+        &.activeDrag {
+            background:
+                radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+                radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                #f7f6f6;
+            border-color: var(--brand-primary);
+            box-shadow: 0 12px 32px rgba(var(--palette-emerald-rgb), 0.15);
+        }
+
+        .iconPedestal {
+            .pedestalGlow {
+                background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.2) 0%, transparent 70%);
+            }
+
+            .pedestalIcon {
+                background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.15) 0%, rgba(var(--palette-emerald-500-rgb), 0.05) 100%);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                color: var(--palette-emerald-700);
+                box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.15);
+            }
+        }
+
+        .uploadHeadingGroup {
+            h2 {
+                color: var(--text-on-light);
+            }
+
+            p {
+                color: var(--palette-slate-600);
+            }
+        }
+
+        .chooseFileBtn {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--palette-emerald-500) 100%);
+            color: var(--text-on-dark);
+            box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.35);
+        }
+
+        .dragDropText {
+            color: var(--palette-slate-500);
+        }
+
+        .securityNotice {
+            background: var(--palette-slate-100);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+            color: var(--palette-slate-600);
+        }
+    }
+
+    .extractionCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 8px 24px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        .matrixHeader {
+            .matrixBadge {
+                background: rgba(var(--palette-emerald-rgb), 0.1);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                color: var(--palette-emerald-700);
+            }
+
+            h4 {
+                color: var(--text-on-light);
+            }
+
+            p {
+                color: var(--palette-slate-500);
+            }
+        }
+
+        .checklistGrid {
+            .checkItem {
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
+                color: var(--palette-slate-800);
+
+                .checkIconBox {
+                    background: rgba(var(--palette-emerald-rgb), 0.14);
+                    color: var(--palette-emerald-700);
+                }
+            }
+        }
+    }
+
+    .whatYouGetBox {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        .sectionHeadingRow {
+            h3 {
+                color: var(--text-on-light);
+            }
+
+            p {
+                color: var(--palette-slate-500);
+            }
+        }
+
+        .featureGrid {
+            .featureCard {
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
+
+                &:hover {
+                    background: var(--palette-slate-100);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                    box-shadow: 0 8px 24px rgba(var(--palette-slate-900-rgb), 0.06);
+                }
+
+                .featIconBox {
+                    background: rgba(var(--palette-emerald-rgb), 0.1);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                    color: var(--palette-emerald-700);
+                }
+
+                .featText {
+                    h5 {
+                        color: var(--text-on-light);
+                    }
+
+                    p {
+                        color: var(--palette-slate-600);
+                    }
+                }
+            }
+        }
+    }
+
+    /* 3. REPORT SUCCESS BANNER */
+    .reportSuccessBannerCard {
+        background: radial-gradient(ellipse 60% 80% at 20% 50%, rgba(var(--palette-emerald-rgb), 0.08) 0%, var(--bg-surface-light) 70%), var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+        box-shadow: 0 10px 30px rgba(var(--palette-slate-900-rgb), 0.05);
+
+        .bannerContentLeft {
+            .fileMetaDetails {
+                span.fileName {
+                    color: var(--text-on-light);
+                }
+
+                span.fileSub {
+                    color: var(--palette-slate-500);
+                }
+            }
+
+            .completePillBadge {
+                background: rgba(var(--palette-emerald-500-rgb), 0.14);
+                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
+                color: var(--palette-emerald-700);
+
+                span {
+                    color: var(--palette-emerald-700);
+                    font-weight: 700;
+                }
+
+                svg {
+                    color: var(--palette-emerald-700);
+                    stroke: var(--palette-emerald-700);
+                }
+            }
+
+            .checkTitleGroup {
+                .checkCircle {
+                    background: rgba(var(--palette-emerald-rgb), 0.14);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                    color: var(--palette-emerald-700);
+                }
+
+                h3 {
+                    color: var(--palette-emerald-700);
+                }
+            }
+
+            p.bannerSubtext {
+                color: var(--palette-slate-600);
+            }
+
+            .viewTradesBtn {
+                background: var(--brand-primary);
+                color: var(--text-on-dark);
+                box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.35);
+            }
+
+            .reuploadBtn {
+                background: var(--palette-slate-100);
+                border: 1px solid var(--palette-slate-200);
+                color: var(--palette-slate-700);
+
+                &:hover {
+                    background: var(--palette-slate-200);
+                    color: var(--text-on-light);
+                }
+            }
+
+            .downloadReportBtn {
+                background: #DCFCE7;
+                border: 1px solid #86EFAC;
+                color: var(--palette-emerald-700);
+                box-shadow: 0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.12);
+
+                &:hover:not(:disabled) {
+                    background: var(--brand-primary);
+                    color: var(--text-on-dark);
+                    border-color: var(--brand-primary);
+                    box-shadow: 0 4px 14px rgba(var(--palette-emerald-rgb), 0.28);
+                }
+            }
+        }
+
+        .bannerGraphicRight .brainImg {
+            filter: var(--tool-artwork-tone) drop-shadow(0 8px 24px rgba(var(--palette-emerald-rgb), 0.25));
+        }
+    }
+
+    /* 4. RESULTS VIEW & DATA TABLES */
+    .statementHeaderBar {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        .statementTitleRow .titleLeft {
+            h2 {
+                color: var(--text-on-light);
+
+                span.platformName {
+                    color: var(--palette-emerald-700);
+                }
+            }
+
+            .metaPills span {
+                color: var(--palette-slate-500);
+
+                strong {
+                    color: var(--text-on-light);
+                }
+            }
+        }
+
+        .topMetricsRow {
+            border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+            .topMetricItem {
+                span.metricLabel {
+                    color: var(--palette-slate-500);
+                }
+
+                .valBadgeRow {
+                    span.metricVal {
+                        color: var(--text-on-light);
+
+                        &.green {
+                            color: var(--color-bullish);
+                        }
+
+                        &.red {
+                            color: var(--palette-red-600);
+                        }
+                    }
+
+                    .pillBadge.green {
+                        background: rgba(var(--color-bullish-rgb), 0.14);
+                        color: var(--color-bullish);
+                    }
+                }
+            }
+        }
+    }
+
+    .dataTableCard,
+    .buySellTableCard,
+    .threeLayerBox {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        .tableSectionHeader h3,
+        .sectionTitle h3 {
+            color: var(--text-on-light);
+        }
+
+        .copyBtn {
+            background: var(--palette-slate-100);
+            border: 1px solid var(--palette-slate-200);
+            color: var(--palette-emerald-700);
+
+            &:hover {
+                background: var(--palette-slate-200);
+            }
+        }
+
+        .tableScrollWrapper {
+            &::-webkit-scrollbar-track {
+                background: rgba(var(--palette-black-rgb), 0.02);
+            }
+            &::-webkit-scrollbar-thumb {
+                background: rgba(var(--palette-black-rgb), 0.15);
+
+                &:hover {
+                    background: rgba(var(--palette-black-rgb), 0.25);
+                }
+            }
+
+            table thead {
+                background: var(--bg-surface-light);
+
+                tr th {
+                    background: var(--bg-surface-light);
+                }
+            }
+        }
+
+        table {
+            thead tr {
+                border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+                th {
+                    color: var(--palette-slate-500);
+                }
+            }
+
+            tbody tr {
+                border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.05);
+
+                &:hover {
+                    background: var(--palette-slate-50);
+                }
+
+                td {
+                    color: var(--palette-slate-700);
+
+                    &:first-child {
+                        color: var(--text-on-light);
+                    }
+
+                    &:last-child {
+                        color: var(--text-on-light);
+                    }
+
+                    &.greenText {
+                        color: var(--color-bullish);
+                    }
+
+                    &.redText {
+                        color: var(--palette-red-600);
+                    }
+                }
+            }
+        }
+    }
+
+    .buySellTableScroll {
+        &::-webkit-scrollbar-track {
+            background: var(--palette-slate-100);
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: rgba(var(--palette-emerald-600-rgb), 0.25);
+
+            &:hover {
+                background: rgba(var(--palette-emerald-600-rgb), 0.45);
+            }
+        }
+    }
+
+    .buySellMobileCards {
+        .buySellMobileCard {
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-200);
+
+            .mobileCardHeader {
+                .mobileWinRate {
+                    color: var(--text-on-light);
+                }
+            }
+
+            .mobileCardGrid {
+                background: var(--bg-surface-light);
+                border: 1px solid var(--palette-slate-200);
+
+                .mobileCardMetric {
+                    .metricLabel {
+                        color: var(--palette-slate-500);
+                    }
+
+                    .metricVal {
+                        color: var(--text-on-light);
+
+                        &.profitCell {
+                            color: var(--color-bullish);
+                        }
+
+                        &.lossCell {
+                            color: var(--palette-red-600);
+                        }
+                    }
+                }
+            }
+
+            .mobileAnalyzeBtn {
+                background: var(--palette-emerald-50);
+                border-color: rgba(var(--palette-emerald-600-rgb), 0.25);
+                color: var(--palette-emerald-600);
+
+                &:hover {
+                    background: var(--palette-emerald-light);
+                    color: var(--palette-emerald-700);
+                }
+            }
+        }
+    }
+
+    .threeLayerBox .calloutStack .calloutCard {
+        &.fact {
+            background: #FEF2F2;
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            color: var(--palette-red-800);
+
+            strong.prefix {
+                color: var(--palette-red-600);
+            }
+        }
+
+        &.peak {
+            background: #F0F9FF;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #075985;
+
+            strong.prefix {
+                color: #0284C7;
+            }
+        }
+
+        &.recommendation {
+            background: var(--palette-emerald-100);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
+            color: #166534;
+
+            strong.prefix {
+                color: var(--palette-emerald-600);
+            }
+        }
+    }
+
+    .strengthsImprovementsGrid {
+        .columnBox {
+            background: var(--palette-slate-50);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
+
+            .colHeader h4 {
+                color: var(--text-on-light);
+            }
+
+            .itemsStack {
+                .itemCard.good {
+                    background: var(--palette-emerald-100);
+                    border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);
+                    color: #166534;
+                }
+
+                .itemCard.bad {
+                    background: #FEF2F2;
+                    border: 1px solid rgba(239, 68, 68, 0.25);
+                    color: var(--palette-red-800);
+                }
+            }
+        }
+    }
+
+    .resultsTabRow {
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 1px 3px rgba(var(--palette-slate-900-rgb), 0.04);
+        width: 100%;
+        max-width: 100%;
+        overflow: visible;
+
+        .tabBtn {
+            color: var(--palette-slate-500);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            white-space: nowrap;
+            flex: 0 0 auto;
+
+            @include respond-to('sm') {
+                padding: 7px 13px;
+                font-size: 12px;
+                border-radius: 7px;
+            }
+
+            &:hover {
+                color: var(--text-on-light);
+                background: var(--palette-slate-100);
+            }
+
+            &.active {
+                background: var(--bg-surface-light);
+                color: var(--palette-emerald-700);
+                font-weight: 700;
+                box-shadow: 0 1px 3px rgba(var(--palette-slate-900-rgb), 0.08);
+            }
+        }
+    }
+
+    /* Narrative Markdown Report in Tab */
+    .markdownReportWrapper {
+        color: var(--palette-slate-700);
+
+        .reportH3 {
+            color: var(--palette-emerald-700);
+            border-left-color: var(--palette-emerald-700);
+        }
+
+        .reportH4 {
+            color: var(--text-on-light);
+        }
+
+        .reportP {
+            color: var(--palette-slate-700);
+
+            strong {
+                color: var(--text-on-light);
+            }
+        }
+
+        .reportUl .reportLi {
+            color: var(--palette-slate-700);
+
+            strong {
+                color: var(--palette-emerald-700);
+            }
+        }
+
+        .tableWrapper {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+            .reportTable {
+                thead {
+                    background: var(--palette-slate-50);
+                    border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+                    th {
+                        color: var(--palette-emerald-700);
+                    }
+                }
+
+                tbody tr {
+                    border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.05);
+
+                    &:hover {
+                        background: var(--palette-slate-50);
+                    }
+
+                    td {
+                        color: var(--palette-slate-700);
+
+                        &:first-child {
+                            color: var(--text-on-light);
+                        }
+
+                        &:last-child {
+                            color: var(--text-on-light);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .reportTranslatingSkeleton {
+        .translatingLoaderHeader {
+            color: var(--palette-emerald-700);
+        }
+
+        .skeletonLine {
+            background: linear-gradient(90deg, rgba(var(--palette-black-rgb), 0.04) 25%, rgba(var(--palette-black-rgb), 0.1) 50%, rgba(var(--palette-black-rgb), 0.04) 75%);
+            background-size: 200% 100%;
+        }
+    }
+}

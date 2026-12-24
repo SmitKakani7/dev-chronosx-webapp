@@ -1,0 +1,197 @@
+/* ============================================================
+   TELEGRAM CONNECT MODAL — LIGHT THEME SPECIFIC OVERRIDES
+   Institutional Light Palette with crisp contrast and blue accents
+   ============================================================ */
+
+.telegramModalOverlay {
+    &.themeLight,
+    :global(html.light) &,
+    :global(body.light) &,
+    :global([data-theme='light']) & {
+        background: rgba(var(--palette-slate-900-rgb), 0.45);
+    }
+}
+
+.telegramModal {
+    &.themeLight,
+    :global(html.light) &,
+    :global(body.light) &,
+    :global([data-theme='light']) & {
+        background:
+            radial-gradient(ellipse 60% 50% at 50% 0%, rgba(42, 171, 238, 0.08) 0%, transparent 70%),
+            var(--palette-white);
+        border: 1px solid rgba(42, 171, 238, 0.22);
+        box-shadow: 0 24px 80px rgba(var(--palette-slate-900-rgb), 0.16), 0 0 0 1px rgba(var(--palette-black-rgb), 0.04) inset;
+
+        .modalTitleGroup {
+            h3 { color: var(--text-on-light); }
+            p  { color: var(--palette-slate-500); }
+        }
+
+        .modalCloseBtn {
+            background: var(--palette-slate-100);
+            border-color: var(--palette-slate-200);
+            color: var(--palette-slate-500);
+            &:hover {
+                background: var(--palette-slate-200);
+                color: var(--text-on-light);
+            }
+        }
+
+        .modalDivider {
+            background: linear-gradient(90deg, transparent, rgba(42, 171, 238, 0.25), transparent);
+        }
+
+        .symbolBadgeRow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .pendingSymbolBadge {
+            background: #F0F9FF;
+            border-color: rgba(42, 171, 238, 0.3);
+            color: #0284C7;
+            margin: 0 auto;
+            span.symbolLabel {
+                color: var(--palette-slate-500);
+            }
+        }
+
+        .methodToggle {
+            background: var(--palette-slate-100);
+            border-color: var(--palette-slate-200);
+        }
+
+        .methodBtn {
+            color: var(--palette-slate-500);
+            &:hover {
+                color: var(--text-on-light);
+                background: rgba(var(--palette-white-rgb), 0.7);
+            }
+            &.activeMethod {
+                background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
+                color: var(--text-on-dark);
+                box-shadow: 0 2px 8px rgba(42, 171, 238, 0.3);
+            }
+        }
+
+        .qrCodeWrapper {
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-200);
+        }
+
+        .qrContainer {
+            background: var(--bg-surface-light);
+            box-shadow: 0 6px 20px rgba(var(--palette-slate-900-rgb), 0.08), 0 0 12px rgba(42, 171, 238, 0.12);
+        }
+
+        .qrCenterLogoWrap {
+            background: #111A22;
+            border-color: rgba(42, 171, 238, 0.45);
+            box-shadow: 0 4px 14px rgba(var(--palette-slate-900-rgb), 0.25);
+        }
+
+        .qrCenterLogo {
+            filter: drop-shadow(0 0 4px rgba(0, 211, 242, 0.5));
+        }
+
+        .qrHintText {
+            color: var(--palette-slate-500);
+            strong {
+                color: #0284C7;
+            }
+        }
+
+        .stepNum {
+            background: #E0F2FE;
+            border-color: rgba(42, 171, 238, 0.35);
+            color: #0284C7;
+        }
+
+        .stepText {
+            color: var(--palette-slate-600);
+            strong { color: var(--text-on-light); }
+        }
+
+        .otpSection .otpLabel {
+            color: var(--palette-slate-500);
+        }
+
+        .otpCode {
+            background: var(--palette-slate-100);
+            border-color: var(--palette-slate-300);
+            .otpDigits {
+                color: var(--text-on-light);
+            }
+        }
+
+        .otpCopyBtn {
+            background: var(--palette-slate-200);
+            border-color: var(--palette-slate-300);
+            color: var(--palette-slate-700);
+            &:hover {
+                background: var(--palette-slate-300);
+                color: var(--text-on-light);
+            }
+            &.copied {
+                color: var(--palette-emerald-600);
+                border-color: rgba(var(--palette-emerald-600-rgb), 0.4);
+                background: var(--palette-emerald-50);
+            }
+        }
+
+        .expiresRow {
+            color: var(--palette-slate-500);
+            strong {
+                color: var(--palette-slate-700);
+            }
+        }
+
+        .pollingRow {
+            color: var(--palette-slate-500);
+            .pollingDot {
+                background: #0284C7;
+            }
+        }
+
+        .channelCtaStrip {
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-200);
+            .channelCtaText {
+                color: var(--palette-slate-500);
+                strong {
+                    color: var(--palette-slate-700);
+                }
+            }
+            .channelCtaLink {
+                background: #E0F2FE;
+                border-color: rgba(42, 171, 238, 0.3);
+                color: #0284C7;
+                &:hover {
+                    background: rgba(42, 171, 238, 0.2);
+                }
+            }
+        }
+
+        .connectedState {
+            h4 { color: var(--text-on-light); }
+            p  { color: var(--palette-slate-500); }
+            .disconnectLink {
+                color: var(--palette-slate-400);
+                &:hover { color: var(--palette-red-600); }
+            }
+        }
+
+        .modalErrorMsg {
+            background: #FEF2F2;
+            border-color: #FCA5A5;
+            color: var(--palette-red-600);
+        }
+
+        .modalLoadingWrap {
+            p { color: var(--palette-slate-500); }
+        }
+    }
+}

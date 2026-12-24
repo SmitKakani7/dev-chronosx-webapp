@@ -1,0 +1,224 @@
+@keyframes ringPulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+}
+
+@keyframes shineGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes laserScan {
+    0% {
+        left: 5%;
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 85%;
+        opacity: 0.8;
+    }
+}
+
+@keyframes mobileHaloBreathing {
+    0% {
+        transform: translateX(-50%) scale(0.85);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateX(-50%) scale(1.15);
+        opacity: 1;
+    }
+}
+
+@keyframes mobileLaserScan {
+    0% {
+        top: 5%;
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.85;
+    }
+
+    85% {
+        opacity: 0.85;
+    }
+
+    100% {
+        top: 90%;
+        opacity: 0;
+    }
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: translateY(-16px) scale(1.3);
+        opacity: 0.95;
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.3;
+    }
+}
+
+@keyframes greenShimmer {
+    0% {
+        background-position: 0% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+@keyframes orbGlowBreathe {
+    0% {
+        transform: translate(-50%, -50%) scale(0.92);
+        opacity: 0.65;
+        filter: blur(48px);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.08);
+        opacity: 0.95;
+        filter: blur(62px);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(0.92);
+        opacity: 0.65;
+        filter: blur(48px);
+    }
+}
+
+@keyframes liveDotBlink {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 8px var(--brand-primary);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(0.75);
+        box-shadow: 0 0 2px var(--brand-primary);
+    }
+}
+
+@keyframes rayBeamFlow {
+    0% {
+        stroke-dashoffset: 36;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes targetDotPulse {
+    0% {
+        r: 3.5;
+        opacity: 0.6;
+        fill: #00b7ff;
+    }
+    100% {
+        r: 5.5;
+        opacity: 1;
+        fill: #00d3f2;
+    }
+}
+
+
+
+@keyframes sideDotFloatPulse {
+    0% {
+        transform: translateY(0px) scale(0.85);
+        opacity: 0.35;
+        box-shadow: 0 0 6px rgba(var(--palette-emerald-rgb), 0.4);
+    }
+    50% {
+        transform: translateY(-14px) scale(1.25);
+        opacity: 0.95;
+        box-shadow: 0 0 14px rgba(107, 197, 224, 0.95), 0 0 24px rgba(var(--palette-emerald-rgb), 0.5);
+    }
+    100% {
+        transform: translateY(0px) scale(0.85);
+        opacity: 0.35;
+        box-shadow: 0 0 6px rgba(var(--palette-emerald-rgb), 0.4);
+    }
+}
+
+@keyframes slopeBeamFlow {
+    0% {
+        stroke-dasharray: 60 600;
+        stroke-dashoffset: 660;
+        opacity: 0.1;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        stroke-dasharray: 120 600;
+        stroke-dashoffset: -660;
+        opacity: 0;
+    }
+}
+
+@keyframes cardShineSweep {
+    0% {
+        left: -150%;
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.85;
+    }
+    38% {
+        left: 180%;
+        opacity: 0;
+    }
+    100% {
+        left: 180%;
+        opacity: 0;
+    }
+}
+
+@keyframes cardBorderGleam {
+    0%, 100% {
+        border-color: rgba(var(--palette-emerald-rgb), 0.18);
+    }
+    50% {
+        border-color: rgba(var(--palette-emerald-rgb), 0.45);
+        box-shadow: 0 12px 34px rgba(var(--palette-emerald-rgb), 0.12), 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.18);
+    }
+}

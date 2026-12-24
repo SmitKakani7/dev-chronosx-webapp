@@ -1,0 +1,652 @@
+/* ============================================================
+   MARKET OVERVIEW COLUMN & COMPONENT
+   ============================================================ */
+.radarSectionRow {
+    width: 100%;
+}
+
+.marketOverviewColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    align-self: stretch;
+
+    /* 1. Header with Title & Category Filter Pills (Outside card background) */
+    .overviewHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        min-height: 33px;
+
+        .overviewTitleWrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .overviewIconPulse {
+                width: 30px;
+                height: 30px;
+                border-radius: 9px;
+                background: linear-gradient(135deg, rgba(0, 183, 255, 0.18) 0%, rgba(25, 66, 75, 0.36) 100%);
+                border: 1px solid rgba(107, 197, 224, 0.36);
+                color: #81d9ff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                box-shadow: 0 0 14px rgba(0, 183, 255, 0.18), inset 0 1px 0 rgba(186, 230, 253, 0.2);
+            }
+
+            .overviewTitleText {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                h3 {
+                    color: var(--text-on-dark);
+                    font-size: 16px;
+                    font-weight: 600;
+                    margin: 0;
+                    font-family: var(--font-roboto-sans);
+
+                    @include respond-to('sm') {
+                        font-size: 15px;
+                    }
+                }
+
+                .liveStreamBadge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 9.5px;
+                    font-weight: 700;
+                    color: #34d399;
+                    background: rgba(16, 185, 129, 0.12);
+                    border: 1px solid rgba(52, 211, 153, 0.36);
+                    border-radius: 999px;
+                    padding: 2.5px 9px;
+                    letter-spacing: 0.55px;
+                    box-shadow: 0 0 12px rgba(16, 185, 129, 0.14);
+                }
+            }
+        }
+
+        .overviewTabsRow {
+            display: flex;
+            align-items: center;
+            background: #0a111a;
+            border: 1px solid $borderSubtle;
+            border-radius: 8px;
+            padding: 3px;
+            gap: 2px;
+
+            @include respond-to('sm') {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .overviewTabBtn {
+                background: transparent;
+                border: none;
+                color: rgba(var(--palette-white-rgb), 0.6);
+                font-size: 11px;
+                font-weight: 600;
+                padding: 4px 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: all 0.15s ease;
+                white-space: nowrap;
+
+                @include respond-to('sm') {
+                    flex: 1;
+                    text-align: center;
+                    padding: 4px 8px;
+                    font-size: 10.5px;
+                }
+
+                &:hover {
+                    color: var(--text-on-dark);
+                    background: rgba(var(--palette-white-rgb), 0.06);
+                }
+
+                &.overviewTabActive {
+                    background: rgba(var(--palette-emerald-rgb), 0.2);
+                    color: var(--brand-primary);
+                    font-weight: 700;
+                }
+            }
+        }
+    }
+
+    /* 2. Table Card Container (Radial background only around table) */
+    .marketOverviewCard {
+        position: relative;
+        background:
+            radial-gradient(ellipse 65% 75% at 100% 0%, rgba(0, 183, 255, 0.12) 0%, rgba(25, 66, 75, 0.14) 48%, transparent 78%),
+            linear-gradient(160deg, #0c1824 0%, #071019 56%, #050a10 100%);
+        border: 1px solid rgba(107, 197, 224, 0.22);
+        border-radius: 16px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow:
+            0 14px 32px rgba(0, 0, 0, 0.52),
+            0 0 18px rgba(0, 183, 255, 0.07),
+            inset 0 1px 0 rgba(186, 230, 253, 0.1);
+        animation: dashFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        flex: 1;
+        box-sizing: border-box;
+
+        &:hover {
+            border-color: rgba(129, 217, 255, 0.42);
+            box-shadow:
+                0 16px 36px rgba(0, 0, 0, 0.6),
+                0 0 24px rgba(0, 183, 255, 0.14),
+                inset 0 1px 0 rgba(186, 230, 253, 0.16);
+        }
+
+        /* Column Table Header (aligned with TradingView widget 6-pair rows) */
+        .overviewTableHeader {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px 10px 16px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #93b0cb;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            border-bottom: 1px solid rgba(107, 197, 224, 0.14);
+            background: linear-gradient(90deg, rgba(25, 66, 75, 0.3) 0%, rgba(15, 32, 59, 0.36) 100%);
+            user-select: none;
+            box-sizing: border-box;
+            width: 100%;
+
+            .headerColInstrument {
+                flex: 1.35;
+                text-align: left;
+            }
+
+            .headerColPrice {
+                flex: 1;
+                text-align: right;
+                padding-right: 24px;
+            }
+
+            .headerColChange {
+                flex: 0.9;
+                text-align: right;
+            }
+        }
+
+        /* Compact bottom live-feed status footer so card feels complete */
+        .overviewCardFooter {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 16px;
+            font-size: 11px;
+            color: #93b0cb;
+            border-top: 1px solid rgba(107, 197, 224, 0.12);
+            background: rgba(5, 11, 18, 0.55);
+
+            .overviewFooterStatus {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                font-weight: 600;
+                color: #b4c6d8;
+            }
+
+            .overviewFooterMeta {
+                color: #7d96ae;
+                font-size: 10.5px;
+                letter-spacing: 0.25px;
+            }
+        }
+
+        /* 3. Table Layout */
+        .overviewTableWrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+
+            .overviewTableHeader {
+                display: flex;
+                align-items: center;
+                padding: 6px 8px 8px 8px;
+                font-size: 10px;
+                font-weight: 700;
+                color: var(--palette-slate-500);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.05);
+                user-select: none;
+            }
+
+            .overviewTableBody {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 2px;
+                flex: 1;
+                max-height: 295px;
+                overflow-y: auto;
+                overflow-x: hidden;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+
+                /* Hide all scrollbar buttons, black track and arrows */
+                &::-webkit-scrollbar {
+                    display: none;
+                    width: 0;
+                    height: 0;
+                }
+
+                &::-webkit-scrollbar-button {
+                    display: none;
+                    width: 0;
+                    height: 0;
+                }
+
+                &::-webkit-scrollbar-track,
+                &::-webkit-scrollbar-track-piece {
+                    display: none;
+                    background: transparent;
+                }
+
+                &::-webkit-scrollbar-thumb {
+                    display: none;
+                }
+            }
+
+            .colInstrument {
+                flex: 1.35;
+                min-width: 0;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                overflow: hidden;
+
+                @include respond-to('sm') {
+                    flex: 1.2;
+                    gap: 6px;
+                }
+            }
+
+            .colPrice {
+                flex: 0.95;
+                min-width: 0;
+                text-align: right;
+                font-family: var(--font-roboto-sans);
+                font-variant-numeric: tabular-nums;
+                font-feature-settings: "tnum";
+                font-size: 13px;
+                font-weight: 700;
+                color: var(--text-on-dark);
+                padding-right: 12px;
+                transition: color 0.3s ease;
+                white-space: nowrap;
+
+                @include respond-to('sm') {
+                    padding-right: 4px;
+                    font-size: 11.5px;
+                }
+
+                &.priceUp {
+                    color: var(--color-bullish);
+                    text-shadow: 0 0 8px rgba(var(--color-bullish-rgb), 0.5);
+                }
+
+                &.priceDown {
+                    color: var(--palette-rose-500);
+                    text-shadow: 0 0 8px rgba(244, 63, 94, 0.5);
+                }
+            }
+
+            .colTrend {
+                flex: 0.85;
+                min-width: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                .overviewSparklineSvg {
+                    display: block;
+                    overflow: visible;
+                }
+
+                @include respond-to('tab') {
+                    display: none;
+                }
+            }
+
+            .colChange {
+                flex: 0.8;
+                min-width: 0;
+                display: flex;
+                justify-content: flex-end;
+                white-space: nowrap;
+            }
+
+            .overviewRow {
+                display: flex;
+                align-items: center;
+                padding: 8px 8px;
+                border-radius: 7px;
+                transition: all 0.18s ease;
+                text-decoration: none;
+                border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.03);
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                &:hover {
+                    background: rgba(var(--palette-white-rgb), 0.04);
+                    transform: translateX(2px);
+                }
+
+                &.flashUp {
+                    background: rgba(var(--color-bullish-rgb), 0.08);
+                }
+
+                &.flashDown {
+                    background: rgba(244, 63, 94, 0.08);
+                }
+
+                .flagPairContainer {
+                    display: flex;
+                    align-items: center;
+                    position: relative;
+                    width: 26px;
+                    height: 20px;
+                    flex-shrink: 0;
+
+                    .flagDisc {
+                        width: 17px;
+                        height: 17px;
+                        border-radius: 50%;
+                        overflow: hidden;
+                        box-shadow: 0 1px 4px rgba(var(--palette-black-rgb), 0.4);
+                        border: 1px solid rgba(var(--palette-white-rgb), 0.15);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 1;
+
+                        svg {
+                            display: block;
+                            width: 17px;
+                            height: 17px;
+                        }
+
+                        &.flagDiscOverlap {
+                            margin-left: -7px;
+                            z-index: 2;
+                        }
+                    }
+                }
+
+                .assetBadgeGold,
+                .assetBadgeSilver,
+                .assetBadgeOil,
+                .assetBadgeBtc,
+                .assetBadgeEth,
+                .assetBadgeSol,
+                .assetBadgeBnb,
+                .assetBadgeIndex {
+                    width: 24px;
+                    height: 24px;
+                    border-radius: 6px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                    background: rgba(var(--palette-white-rgb), 0.04);
+                    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+                    box-shadow: 0 1px 4px rgba(var(--palette-black-rgb), 0.3);
+
+                    svg {
+                        width: 14px;
+                        height: 14px;
+                    }
+                }
+
+                .assetBadgeGold {
+                    background: rgba(245, 158, 11, 0.12);
+                    border-color: rgba(245, 158, 11, 0.3);
+                }
+
+                .assetBadgeSilver {
+                    background: rgba(148, 163, 184, 0.12);
+                    border-color: rgba(148, 163, 184, 0.3);
+                }
+
+                .assetBadgeOil {
+                    background: rgba(234, 88, 12, 0.12);
+                    border-color: rgba(234, 88, 12, 0.3);
+                }
+
+                .assetBadgeBtc {
+                    background: rgba(247, 147, 26, 0.12);
+                    border-color: rgba(247, 147, 26, 0.3);
+                }
+
+                .assetBadgeEth {
+                    background: rgba(98, 126, 234, 0.12);
+                    border-color: rgba(98, 126, 234, 0.3);
+                }
+
+                .assetBadgeSol {
+                    background: rgba(20, 241, 149, 0.12);
+                    border-color: rgba(20, 241, 149, 0.3);
+                }
+
+                .assetBadgeBnb {
+                    background: rgba(243, 186, 47, 0.12);
+                    border-color: rgba(243, 186, 47, 0.3);
+                }
+
+                .assetBadgeIndex {
+                    background: rgba(56, 189, 248, 0.12);
+                    border-color: rgba(56, 189, 248, 0.3);
+                }
+
+                .instrumentMeta {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1px;
+                    min-width: 0;
+
+                    .instrumentPair {
+                        color: var(--text-on-dark);
+                        font-size: 12.5px;
+                        font-weight: 700;
+                        letter-spacing: 0.1px;
+                    }
+
+                    .instrumentDisplay {
+                        color: var(--palette-slate-400);
+                        font-size: 10.5px;
+                        font-weight: 500;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                }
+
+                .changePill {
+                    font-family: var(--font-roboto-sans);
+                    font-variant-numeric: tabular-nums;
+                    font-feature-settings: "tnum";
+                    font-size: 10.5px;
+                    font-weight: 700;
+                    padding: 2px 7px;
+                    border-radius: 4px;
+                    display: inline-flex;
+                    align-items: center;
+                    letter-spacing: 0.1px;
+
+                    &.pillPositive {
+                        color: var(--color-bullish);
+                        background: rgba(var(--color-bullish-rgb), 0.12);
+                        border: 1px solid rgba(var(--color-bullish-rgb), 0.25);
+                    }
+
+                    &.pillNegative {
+                        color: var(--palette-rose-500);
+                        background: rgba(244, 63, 94, 0.12);
+                        border: 1px solid rgba(244, 63, 94, 0.25);
+                    }
+                }
+            }
+        }
+
+        /* 4. Footer Link */
+        .overviewFooter {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-top: 8px;
+            margin-top: 4px;
+            border-top: 1px solid rgba(var(--palette-white-rgb), 0.05);
+
+            .viewAllMarketsLink {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                color: var(--brand-primary);
+                font-size: 11.5px;
+                font-weight: 700;
+                text-decoration: none;
+                transition: all 0.2s ease;
+
+                svg {
+                    transition: transform 0.2s ease;
+                }
+
+                &:hover {
+                    color: #00d3f2;
+                    text-decoration: underline;
+
+                    svg {
+                        transform: translateX(3px);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Light Theme Overrides */
+:global(html.light) .marketOverviewColumn,
+:global([data-theme='light']) .marketOverviewColumn,
+[data-theme='light'] .marketOverviewColumn {
+    .overviewHeader {
+        .overviewTitleWrap {
+            .overviewIconPulse {
+                background: rgba(var(--palette-emerald-rgb), 0.14);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                border-radius: 8px;
+            }
+
+            .overviewTitleText {
+                h3 {
+                    color: var(--text-on-light);
+                    font-size: 16px;
+                    font-weight: 700;
+                    font-family: var(--font-roboto-sans);
+                }
+            }
+        }
+
+        .overviewTabsRow {
+            background: var(--palette-slate-100);
+            border: 1px solid var(--palette-slate-200);
+
+            .overviewTabBtn {
+                color: var(--palette-slate-500);
+
+                &:hover {
+                    color: var(--text-on-light);
+                    background: var(--palette-slate-200);
+                }
+
+                &.overviewTabActive {
+                    color: var(--palette-emerald-600);
+                    background: var(--palette-emerald-50);
+                    border: 1px solid #81d9ff;
+                }
+            }
+        }
+    }
+
+    .marketOverviewCard {
+        background: 
+            radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            #edf4fa;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+        box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+
+        .overviewTableWrapper {
+            .overviewTableHeader {
+                color: var(--palette-slate-400);
+                border-bottom-color: rgba(var(--palette-slate-900-rgb), 0.06);
+            }
+
+            .colPrice {
+                color: var(--text-on-light);
+            }
+
+            .overviewRow {
+                border-bottom-color: rgba(var(--palette-slate-900-rgb), 0.04);
+
+                &:hover {
+                    background: var(--palette-slate-50);
+                }
+
+                .instrumentMeta {
+                    .instrumentPair {
+                        color: var(--text-on-light);
+                    }
+                    .instrumentDisplay {
+                        color: var(--palette-slate-500);
+                    }
+                }
+            }
+        }
+
+        .overviewFooter {
+            border-top-color: rgba(var(--palette-slate-900-rgb), 0.06);
+
+            .viewAllMarketsLink {
+                color: var(--palette-emerald-600);
+
+                &:hover {
+                    color: var(--palette-emerald-700);
+                }
+            }
+        }
+    }
+}
+

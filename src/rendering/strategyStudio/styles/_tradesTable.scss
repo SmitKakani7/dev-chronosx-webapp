@@ -1,0 +1,260 @@
+.tableCard {
+    position: relative;
+    z-index: 2;
+    background: rgba(10, 17, 26, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.4);
+    width: 100%;
+    min-height: 280px;
+    flex-shrink: 0;
+    margin-bottom: 24px;
+    transform: translateZ(0);
+    will-change: transform;
+
+    [data-theme='light'] & {
+        background: rgba(var(--palette-white-rgb), 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(var(--palette-black-rgb), 0.08);
+        box-shadow: 0 2px 10px rgba(var(--palette-black-rgb), 0.04);
+    }
+}
+
+.tableHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: rgba(10, 17, 26, 0.95);
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
+
+    h3 {
+        font-size: 13px;
+        font-weight: 700;
+        margin: 0;
+        color: var(--text-on-dark);
+
+        [data-theme='light'] & {
+            color: var(--text-on-light);
+        }
+    }
+
+    [data-theme='light'] & {
+        background: var(--palette-slate-50);
+        border-bottom-color: rgba(var(--palette-black-rgb), 0.06);
+    }
+}
+
+.filterPills {
+    display: flex;
+    gap: 6px;
+}
+
+.filterBtn {
+    background: rgba(var(--palette-white-rgb), 0.05);
+    border: none;
+    color: var(--palette-slate-400);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 12px;
+    height: 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &.active {
+        background: rgba(var(--palette-emerald-rgb), 0.22);
+        color: var(--brand-primary);
+        font-weight: 700;
+    }
+
+    [data-theme='light'] & {
+        background: var(--palette-slate-100);
+        color: var(--palette-slate-700);
+        font-weight: 600;
+
+        &.active {
+            background: var(--palette-emerald-50);
+            color: var(--palette-emerald-600);
+            font-weight: 700;
+        }
+    }
+}
+
+.tableWrapper {
+    max-height: 480px;
+    min-height: 220px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--palette-emerald-rgb), 0.35) transparent;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+        background: rgba(var(--palette-emerald-rgb), 0.35);
+        border-radius: 9999px;
+        &:hover {
+            background: rgba(var(--palette-emerald-rgb), 0.6);
+        }
+    }
+
+    [data-theme='light'] & {
+        scrollbar-color: rgba(var(--palette-emerald-600-rgb), 0.35) transparent;
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        &::-webkit-scrollbar-thumb {
+            background: rgba(var(--palette-emerald-600-rgb), 0.35);
+            &:hover {
+                background: rgba(var(--palette-emerald-600-rgb), 0.6);
+            }
+        }
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        text-align: left;
+
+        th {
+            background: rgb(8, 16, 22);
+            color: var(--palette-slate-400);
+            padding: 10px 14px;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+
+            [data-theme='light'] & {
+                background: var(--palette-slate-50);
+                color: var(--palette-slate-700);
+                font-weight: 700;
+            }
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.04);
+
+            [data-theme='light'] & {
+                border-bottom-color: var(--palette-slate-100);
+                color: var(--text-on-light);
+                font-weight: 500;
+            }
+        }
+
+        tr:hover td {
+            background: rgba(var(--palette-emerald-rgb), 0.04);
+        }
+
+        [data-theme='light'] & {
+            td {
+                background: var(--bg-surface-light);
+            }
+
+            tr:nth-child(even) td {
+                background: #FAFBFC;
+            }
+
+            tr:hover td {
+                background: var(--palette-emerald-100);
+            }
+        }
+    }
+}
+
+.badgeBuy {
+    background: rgba(var(--color-bullish-rgb), 0.18);
+    color: var(--color-bullish);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: none;
+}
+
+.badgeSell {
+    background: rgba(244, 63, 94, 0.18);
+    color: var(--palette-rose-500);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: none;
+}
+
+.badgeTrigger {
+    background: rgba(var(--palette-white-rgb), 0.08);
+    color: var(--palette-slate-200);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: none;
+
+    &.target {
+        background: rgba(var(--color-bullish-rgb), 0.22);
+        color: var(--color-bullish);
+    }
+    &.stoploss {
+        background: rgba(244, 63, 94, 0.22);
+        color: var(--palette-rose-500);
+    }
+
+    [data-theme='light'] & {
+        background: var(--palette-slate-100);
+        color: var(--palette-slate-600);
+    }
+}
+
+.emptyTradesCell {
+    text-align: center;
+    color: var(--palette-slate-400);
+    padding: 32px;
+
+    [data-theme='light'] & {
+        color: var(--palette-slate-500);
+    }
+}
+
+.emptyTradesContent {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+.indexCell {
+    color: var(--palette-slate-400);
+
+    [data-theme='light'] & {
+        color: var(--palette-slate-500);
+    }
+}
+
+.pnlWin {
+    color: var(--color-bullish);
+    font-weight: 700;
+}
+
+.pnlLoss {
+    color: var(--palette-rose-500);
+    font-weight: 700;
+}
+
+.balanceCell {
+    font-weight: 600;
+}

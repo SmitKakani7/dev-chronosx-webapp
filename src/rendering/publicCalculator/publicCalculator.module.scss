@@ -1,0 +1,190 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+.publicCalculatorWrapper {
+    padding: 130px 24px 80px;
+    min-height: 85vh;
+    background: var(--bg-page-dark);
+    color: var(--text-on-dark);
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    :global(html.light) & {
+        background: var(--palette-slate-50);
+        color: var(--text-on-light);
+    }
+
+    @include respond-to('lg') {
+        padding: 120px 20px 70px;
+    }
+
+    @include respond-to('md') {
+        padding: 110px 16px 60px;
+    }
+
+    @include respond-to('tab') {
+        padding: 100px 14px 50px;
+    }
+
+    @include respond-to('sm') {
+        padding: 90px 10px 40px;
+    }
+
+    // Ambient gold glow backdrops
+    &::before {
+        content: '';
+        position: absolute;
+        top: 60px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 800px;
+        height: 380px;
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(var(--palette-black-rgb), 0) 70%);
+        pointer-events: none;
+        z-index: 0;
+
+        @include respond-to('sm') {
+            width: 320px;
+            height: 240px;
+            top: 40px;
+        }
+    }
+
+    .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .heroCtaBanner {
+        margin-top: 48px;
+        padding: 28px 32px;
+        background: radial-gradient(120% 120% at 50% 0%, #0a111a 0%, #040709 100%);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.5);
+        box-sizing: border-box;
+
+        @include respond-to('tab') {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px 20px;
+            gap: 16px;
+            margin-top: 36px;
+        }
+
+        @include respond-to('sm') {
+            padding: 20px 16px;
+            border-radius: 14px;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .ctaContent {
+            flex: 1;
+            min-width: 0;
+
+            h3 {
+                font-size: 20px;
+                color: var(--text-on-dark);
+                font-weight: 700;
+                margin: 0 0 6px;
+                font-family: var(--font-roboto-sans);
+                word-break: break-word;
+
+                @include respond-to('tab') {
+                    font-size: 18px;
+                }
+
+                @include respond-to('sm') {
+                    font-size: 17px;
+                    line-height: 1.35;
+                }
+            }
+
+            p {
+                margin: 0;
+                font-size: 14px;
+                color: rgba(var(--palette-white-rgb), 0.65);
+                line-height: 1.5;
+
+                @include respond-to('sm') {
+                    font-size: 13px;
+                    line-height: 1.45;
+                }
+            }
+        }
+
+        .ctaBtn {
+            padding: 12px 28px;
+            background: var(--brand-primary);
+            color: var(--button-primary-text);
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 9999px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.3);
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+
+            @include respond-to('tab') {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 11px 20px;
+                font-size: 14px;
+                border-radius: 9999px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 13px;
+                padding: 10px 16px;
+                border-radius: 9999px;
+            }
+
+            &:hover {
+                background: var(--button-primary-hover);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 24px rgba(var(--palette-emerald-rgb), 0.45);
+
+                @include respond-to('sm') {
+                    transform: none;
+                }
+            }
+        }
+    }
+
+    :global(html.light) & {
+        background: var(--palette-slate-50);
+        color: var(--text-on-light);
+
+        .heroCtaBanner {
+            background: var(--bg-surface-light);
+            border-color: rgba(var(--palette-emerald-rgb), 0.3);
+            box-shadow: 0 10px 30px rgba(var(--palette-slate-900-rgb), 0.08);
+
+            .ctaContent {
+                h3 {
+                    color: var(--text-on-light);
+                }
+
+                p {
+                    color: var(--palette-slate-600);
+                }
+            }
+        }
+    }
+}

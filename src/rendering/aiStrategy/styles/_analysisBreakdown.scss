@@ -1,0 +1,584 @@
+.analysisPanel {
+
+    /* Evidence accordion styles */
+    .evidenceOutlinedGroup {
+        background: #080705;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 6px;
+
+        .evidenceGroupClickableHeader {
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+
+            .evidenceTitleGroup {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                .groupTypeTitle {
+                    color: var(--text-on-dark);
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+
+                .groupTypeAction {
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+            }
+
+            .subChevron {
+                color: rgba(var(--palette-white-rgb), 0.5);
+            }
+        }
+
+        .evidenceCollapsedBulletArea {
+            padding: 8px 10px;
+            border-top: 1px solid rgba(var(--palette-white-rgb), 0.05);
+
+            .evidenceOutlineBulletList {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+
+                .evidenceBulletItem {
+                    display: flex;
+                    align-items: flex-start;
+                    font-size: 12px;
+                    line-height: 1.4;
+                    color: rgba(var(--palette-white-rgb), 0.8);
+                }
+            }
+        }
+    }
+
+    /* Trend Analysis styles */
+    .trendRowHeader {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #080705;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+        border-radius: 8px;
+        padding: 10px 12px;
+
+        .trendBoxIcon {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &.bullish {
+                background: rgba(var(--palette-emerald-500-rgb), 0.15);
+                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
+                color: var(--palette-emerald-300);
+            }
+
+            &.bearish {
+                background: rgba(239, 68, 68, 0.15);
+                border: 1px solid rgba(239, 68, 68, 0.35);
+                color: var(--palette-red-400);
+            }
+        }
+
+        .trendHeaderText {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+
+            h4 {
+                color: var(--text-on-dark);
+                font-size: 15px;
+                font-weight: 700;
+                font-family: var(--font-roboto-sans);
+                margin: 0;
+            }
+
+            span {
+                color: rgba(var(--palette-white-rgb), 0.55);
+                font-size: 12px;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .indicatorMetricGrid {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        .metricGridItem {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #080705;
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+            border-radius: 8px;
+            padding: 8px 12px;
+
+            .indicatorLabelBox {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: rgba(var(--palette-white-rgb), 0.85);
+                font-size: 12px;
+                font-weight: 600;
+
+                .dotDot {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+
+                    &.ema20 {
+                        background: var(--palette-blue-400);
+                    }
+
+                    &.ema50 {
+                        background: var(--palette-blue-500);
+                    }
+
+                    &.supertrend {
+                        background: var(--palette-emerald-500);
+                    }
+                }
+            }
+
+            .indicatorValueAction {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+
+                .positionTxt {
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+            }
+        }
+    }
+
+    .trendConfidenceContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        background: #081016;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+        border-radius: 8px;
+        padding: 10px 12px;
+
+        .confidenceTexts {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: rgba(var(--palette-white-rgb), 0.6);
+
+            strong {
+                color: var(--text-on-dark);
+                font-weight: 700;
+            }
+        }
+
+        .confidenceTrack {
+            height: 6px;
+            background: rgba(var(--palette-white-rgb), 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+
+            .confidenceFill {
+                height: 100%;
+                border-radius: 3px;
+                transition: width 0.4s ease;
+            }
+        }
+    }
+
+    /* Momentum styles */
+    .momentumSliderContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: #081016;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+        border-radius: 8px;
+        padding: 10px 12px;
+
+        .sliderLabelRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+
+            .sliderName {
+                color: rgba(var(--palette-white-rgb), 0.85);
+                font-weight: 600;
+            }
+
+            .sliderValTxt {
+                color: var(--text-on-dark);
+                font-weight: 700;
+            }
+        }
+
+        .gradientTrackBg {
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--palette-emerald-500) 0%, var(--palette-blue-400) 50%, var(--palette-red-500) 100%);
+            position: relative;
+            margin: 4px 0 10px;
+
+            .sliderPinPointer {
+                position: absolute;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+                .pinDot {
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 50%;
+                    background: var(--bg-surface-light);
+                    border: 2px solid var(--brand-primary);
+                    box-shadow: 0 0 6px rgba(var(--palette-black-rgb), 0.8);
+                }
+            }
+
+            .axisMarker {
+                position: absolute;
+                top: 10px;
+                transform: translateX(-50%);
+                font-size: 9.5px;
+                color: rgba(var(--palette-white-rgb), 0.4);
+                font-weight: 600;
+            }
+        }
+
+        .sliderStatusLabel {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--brand-primary);
+            text-align: right;
+        }
+    }
+
+    .macdMetricsContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: #080705;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+        border-radius: 8px;
+        padding: 10px 12px;
+
+        .macdHeaderRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+
+            .macdTitle {
+                color: rgba(var(--palette-white-rgb), 0.85);
+                font-weight: 600;
+            }
+
+            .macdLabelValue {
+                font-weight: 700;
+                font-size: 12px;
+            }
+        }
+
+        .macdHistogramTrack {
+            height: 8px;
+            background: rgba(var(--palette-white-rgb), 0.08);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+
+            .centerLine {
+                position: absolute;
+                left: 50%;
+                top: 0;
+                bottom: 0;
+                width: 1px;
+                background: rgba(var(--palette-white-rgb), 0.4);
+            }
+
+            .histogramFillBar {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                border-radius: 2px;
+                transition: width 0.3s ease;
+            }
+        }
+
+        .macdSubDetailsRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 10.5px;
+            color: rgba(var(--palette-white-rgb), 0.55);
+            font-weight: 600;
+        }
+    }
+
+    .stochasticSubProgressList {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        background: #080705;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+        border-radius: 8px;
+        padding: 10px 12px;
+
+        .stochProgressRow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+
+            .stochLabel {
+                min-width: 65px;
+                color: rgba(var(--palette-white-rgb), 0.7);
+                font-weight: 600;
+            }
+
+            .stochTrackBg {
+                flex: 1;
+                height: 6px;
+                background: rgba(var(--palette-white-rgb), 0.08);
+                border-radius: 3px;
+                overflow: hidden;
+
+                .stochFillBar {
+                    height: 100%;
+                    border-radius: 3px;
+                    transition: width 0.3s ease;
+                }
+            }
+
+            .stochValText {
+                min-width: 26px;
+                text-align: right;
+                color: var(--text-on-dark);
+                font-weight: 700;
+            }
+        }
+    }
+
+    /* Volume Analysis styles */
+    .relativeVolumeContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: #080705;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+        border-radius: 8px;
+        padding: 10px 12px;
+
+        .volHeaderRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: rgba(var(--palette-white-rgb), 0.7);
+
+            strong {
+                color: var(--text-on-dark);
+                font-weight: 700;
+            }
+        }
+
+        .relativeVolumeTrack {
+            height: 6px;
+            background: rgba(var(--palette-white-rgb), 0.08);
+            border-radius: 3px;
+            position: relative;
+            margin: 4px 0 10px;
+
+            .relativeVolPointer {
+                position: absolute;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background: var(--brand-primary);
+                border: 2px solid var(--palette-white);
+                box-shadow: 0 0 6px rgba(var(--palette-black-rgb), 0.8);
+            }
+
+            .volMarker {
+                position: absolute;
+                top: 10px;
+                transform: translateX(-50%);
+                font-size: 9.5px;
+                color: rgba(var(--palette-white-rgb), 0.4);
+                font-weight: 600;
+            }
+        }
+    }
+
+    .volumeCompareGrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+
+        .volCompareCard {
+            background: #080705;
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+
+            .volCompareLabel {
+                font-size: 10.5px;
+                color: rgba(var(--palette-white-rgb), 0.5);
+                font-weight: 600;
+            }
+
+            .volCompareValue {
+                color: var(--text-on-dark);
+                font-size: 13px;
+                font-weight: 700;
+            }
+        }
+    }
+
+    .volumePressureContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: #080705;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+        border-radius: 8px;
+        padding: 10px 12px;
+
+        .pressureHeaderRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: rgba(var(--palette-white-rgb), 0.7);
+
+            strong {
+                font-weight: 700;
+            }
+        }
+
+        .segmentedPressureBar {
+            height: 14px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+
+            .buySegment {
+                background: var(--palette-emerald-500);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 9.5px;
+                font-weight: 800;
+                color: var(--text-on-dark);
+            }
+
+            .sellSegment {
+                background: var(--palette-red-500);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 9.5px;
+                font-weight: 800;
+                color: var(--text-on-dark);
+            }
+        }
+
+        .pressureLabelsRow {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10.5px;
+            font-weight: 700;
+
+            .buyText {
+                color: var(--palette-emerald-300);
+            }
+
+            .sellText {
+                color: var(--palette-red-400);
+            }
+        }
+    }
+
+    /* AI Summary card styles */
+    .purpleAiSummaryCard {
+        background: #080705;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        border-radius: 8px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        .purpleAiHeader {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--brand-primary);
+
+            h5 {
+                margin: 0;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+            }
+        }
+
+        .purpleAiHeadline,
+        .greenAiHeadline {
+            color: var(--text-on-dark);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.45;
+            margin: 0;
+            font-family: var(--font-roboto-sans);
+        }
+
+        .purpleAiBulletsList {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            .aiBulletSection {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+
+                .sectionLabel {
+                    font-size: 10.5px;
+                    font-weight: 700;
+                    letter-spacing: 0.5px;
+                }
+
+                p {
+                    margin: 0;
+                    font-size: 12px;
+                    line-height: 1.5;
+                    color: rgba(var(--palette-white-rgb), 0.8);
+                }
+            }
+        }
+    }
+}

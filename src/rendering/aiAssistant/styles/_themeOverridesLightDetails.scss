@@ -1,0 +1,638 @@
+/* ==========================================================================
+   Comprehensive Light Theme Overrides for AI Assistant (Copilot & Chart) - Details
+   ========================================================================== */
+:global(html.light) .aiAssistant,
+:global(html[data-theme="light"]) .aiAssistant,
+.aiAssistant.isLight {
+    .visionSwingLabel {
+        color: var(--palette-slate-500);
+    }
+
+    .visionPatternText {
+        color: var(--palette-emerald-600);
+    }
+
+    .visionLevelCardGreen,
+    .visionZoneCardGreen,
+    .visionActionCardGreen {
+        background: var(--palette-emerald-100);
+        border-color: rgba(var(--palette-emerald-500-rgb), 0.35);
+    }
+
+    .visionLevelCardRed,
+    .visionZoneCardRed,
+    .visionActionCardRed {
+        background: #fef2f2;
+        border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .visionLevelInfo,
+    .visionZoneText {
+        color: var(--palette-slate-800);
+
+        strong {
+            color: var(--text-on-light);
+        }
+    }
+
+    .visionActionTitleGreen {
+        color: var(--palette-emerald-600);
+    }
+
+    .visionActionTitleRed {
+        color: var(--palette-red-600);
+    }
+
+    .visionActionSub {
+        color: var(--palette-slate-500);
+    }
+
+    .visionCountBadge {
+        background: var(--palette-slate-100);
+        color: var(--palette-slate-600);
+        border-color: var(--palette-slate-300);
+    }
+
+    .visionFieldKey,
+    .visionBlockHeading {
+        color: var(--palette-emerald-600);
+    }
+
+    .visionFieldBlock {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
+    }
+
+    .visionList li {
+        color: var(--palette-slate-800);
+    }
+
+    /* Chat Input Bar & Chips */
+    .chipsRow {
+        .chip {
+            background: var(--palette-slate-100);
+            color: var(--palette-emerald-600);
+            border: 1px solid var(--palette-slate-200);
+
+            &:hover {
+                background: var(--palette-emerald-500);
+                color: var(--text-on-dark);
+                border-color: var(--palette-emerald-500);
+            }
+        }
+    }
+
+    .inputArea {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-300);
+        box-shadow: 0 4px 12px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        &:focus-within {
+            border-color: var(--palette-slate-400);
+            box-shadow: 0 4px 14px rgba(var(--palette-slate-900-rgb), 0.06);
+        }
+
+        .textarea,
+        textarea {
+            color: var(--text-on-light);
+            outline: none;
+            box-shadow: none;
+            border: none;
+
+            &:focus {
+                outline: none;
+                box-shadow: none;
+                border: none;
+            }
+
+            &::placeholder {
+                color: var(--palette-slate-400);
+            }
+
+            &::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: rgba(148, 163, 184, 0.45);
+                border-radius: 4px;
+            }
+
+            &::-webkit-scrollbar-thumb:hover {
+                background: rgba(100, 116, 139, 0.7);
+            }
+        }
+
+        .actionBtn {
+            color: var(--palette-slate-500);
+
+            &:hover {
+                background: var(--palette-slate-100);
+                color: var(--text-on-light);
+            }
+        }
+
+        .voiceBtn {
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-200);
+            color: var(--palette-slate-500);
+
+            svg {
+                stroke: var(--palette-slate-500);
+            }
+
+            &:hover {
+                background: var(--palette-emerald-100);
+                border-color: rgba(var(--palette-emerald-500-rgb), 0.4);
+                color: var(--palette-emerald-700);
+
+                svg {
+                    stroke: var(--palette-emerald-700);
+                }
+            }
+
+            &.voiceBtnActive {
+                background: #FEF2F2;
+                border-color: var(--palette-red-500);
+                color: var(--palette-red-600);
+                box-shadow: 0 0 16px rgba(239, 68, 68, 0.25);
+
+                svg {
+                    stroke: var(--palette-red-600);
+                }
+            }
+        }
+
+        .sendBtn {
+            background: var(--palette-emerald-500);
+            color: var(--text-on-dark);
+
+            &:hover {
+                background: var(--palette-emerald-600);
+            }
+        }
+
+        .leftInputControls {
+            .attachDropdownContainer {
+                .attachPlusBtn {
+                    background: transparent;
+                    color: var(--palette-slate-500);
+
+                    &:hover,
+                    &.attachPlusActive {
+                        color: var(--palette-emerald-500);
+                        background: transparent;
+                    }
+                }
+
+                .attachFloatingMenu,
+                .attachDropdownMenu {
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
+                    border-radius: 10px;
+                    box-shadow: 0 12px 36px -4px rgba(var(--palette-slate-900-rgb), 0.12), 0 4px 12px rgba(var(--palette-slate-900-rgb), 0.06);
+
+                    .attachMenuItem {
+                        background: transparent;
+                        color: var(--palette-slate-800);
+
+                        svg {
+                            color: var(--palette-emerald-500);
+                        }
+
+                        &:hover {
+                            background: var(--palette-emerald-100);
+                            color: var(--palette-emerald-600);
+
+                            svg {
+                                color: var(--palette-emerald-600);
+                            }
+                        }
+
+                        &.attachMenuItemActive {
+                            background: var(--palette-emerald-50);
+                            color: var(--palette-emerald-600);
+                        }
+                    }
+                }
+            }
+
+            .dropdownContainer {
+                .dropdownTrigger {
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-300);
+                    border-radius: 8px;
+                    height: 32px;
+                    padding: 0 10px;
+                    color: var(--text-on-light);
+                    box-shadow: 0 1px 3px rgba(var(--palette-slate-900-rgb), 0.05);
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    cursor: pointer;
+                    transition: all 0.15s ease;
+
+                    span {
+                        color: var(--text-on-light);
+                        font-weight: 600;
+                        font-size: 12.5px;
+                    }
+
+                    .chevron {
+                        color: var(--palette-slate-500);
+                        display: flex;
+                        align-items: center;
+
+                        svg {
+                            color: var(--palette-slate-500);
+                            width: 12px;
+                            height: 12px;
+                        }
+                    }
+
+                    &:hover {
+                        background: var(--palette-slate-50);
+                        border-color: var(--palette-emerald-500);
+                        color: var(--palette-emerald-600);
+
+                        span {
+                            color: var(--palette-emerald-600);
+                        }
+
+                        .chevron {
+                            color: var(--palette-emerald-600);
+
+                            svg {
+                                color: var(--palette-emerald-600);
+                            }
+                        }
+                    }
+                }
+
+                .dropdownMenu {
+                    background: var(--bg-surface-light);
+                    border: 1px solid var(--palette-slate-200);
+                    border-radius: 10px;
+                    box-shadow: 0 14px 40px rgba(var(--palette-slate-900-rgb), 0.12);
+
+                    .dropdownHeader {
+                        background: var(--palette-slate-50);
+                        color: var(--palette-slate-500);
+                        border-bottom: 1px solid var(--palette-slate-100);
+                    }
+
+                    .dropdownList {
+                        .dropdownItem {
+                            color: var(--palette-slate-700);
+                            font-weight: 500;
+
+                            &:hover {
+                                background: var(--palette-emerald-100);
+                                color: var(--palette-emerald-600);
+                            }
+
+                            &.activePair {
+                                background: var(--palette-emerald-50);
+                                color: var(--palette-emerald-600);
+                                font-weight: 700;
+                            }
+
+                            .checkmark {
+                                color: var(--palette-emerald-600);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .compactAttachmentCard {
+            background: var(--palette-slate-50);
+            border-color: var(--palette-slate-300);
+        }
+    }
+
+    /* Right Panel: Chart Pane & Header Controls */
+    .chartPaneContainer {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.04);
+    }
+
+    .chartHeaderControls {
+        background: var(--bg-surface-light);
+        border-bottom: 1px solid var(--palette-slate-200);
+        color: var(--text-on-light);
+    }
+
+    .symbolSelectorBtn {
+        background: var(--bg-surface-light);
+        color: var(--text-on-light);
+        border: 1px solid var(--palette-slate-300);
+
+        &:hover {
+            background: var(--palette-slate-100);
+            border-color: var(--palette-slate-400);
+        }
+    }
+
+    .timeframeBar {
+        background: var(--palette-slate-100);
+        border: 1px solid var(--palette-slate-200);
+
+        .tfBtn {
+            color: var(--palette-slate-500);
+
+            &:hover {
+                color: var(--text-on-light);
+                background: var(--palette-slate-200);
+            }
+
+            &.activeTf {
+                background: var(--palette-emerald-500);
+                color: var(--text-on-dark);
+            }
+        }
+    }
+
+    .chartTypeSelect,
+    .timeframeSelect {
+        background: var(--bg-surface-light);
+        color: var(--text-on-light);
+        border: 1px solid var(--palette-slate-300);
+
+        option {
+            background: var(--bg-surface-light);
+            color: var(--text-on-light);
+        }
+    }
+
+    .iconControlBtn,
+    .headerIconButton {
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
+        color: var(--palette-slate-600);
+
+        &:hover,
+        &.activeControl {
+            background: var(--palette-slate-200);
+            color: var(--text-on-light);
+        }
+    }
+
+    .dropdownMenuFloating,
+    .tickerSearchDropdownMenu {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-300);
+        box-shadow: 0 12px 32px rgba(var(--palette-slate-900-rgb), 0.15);
+
+        .categoryHeader {
+            color: var(--palette-slate-400);
+        }
+
+        .categorySection:not(:last-child) {
+            border-bottom-color: var(--palette-slate-100);
+        }
+
+        .dropdownMenuItem {
+            color: var(--palette-slate-700);
+
+            &:hover {
+                background: var(--palette-emerald-100);
+                color: var(--palette-emerald-600);
+            }
+
+            &.activeItem {
+                background: var(--palette-emerald-50);
+                color: var(--palette-emerald-600);
+            }
+        }
+    }
+
+    .insideChartControlPill {
+        background: rgba(var(--palette-white-rgb), 0.96);
+        border: 1px solid var(--palette-slate-300);
+        box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.1);
+
+        .pillSymbolBtn,
+        .pillTimeframeBtn,
+        .pillChartTypeBtn,
+        .pillIconBtn {
+            color: var(--text-on-light);
+
+            &:hover {
+                background: var(--palette-slate-100);
+            }
+        }
+
+        .pillDivider {
+            background: var(--palette-slate-200);
+        }
+    }
+
+    /* Modals & Dialogs in Light Mode */
+    .indicatorsModalCard,
+    .settingsModalCard,
+    .imagePreviewCard {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-300);
+        box-shadow: 0 20px 50px rgba(var(--palette-slate-900-rgb), 0.16);
+        color: var(--text-on-light);
+
+        h3, h4 {
+            color: var(--text-on-light);
+        }
+
+        .settingsHeader,
+        .settingsFooter {
+            border-color: var(--palette-slate-200);
+        }
+
+        .closeBtn {
+            color: var(--palette-slate-500);
+
+            &:hover {
+                color: var(--text-on-light);
+            }
+        }
+
+        .settingRow {
+            color: var(--palette-slate-700);
+        }
+
+        .toggleBtn {
+            background: var(--palette-slate-100);
+            border-color: var(--palette-slate-300);
+            color: var(--palette-slate-600);
+
+            &.activeToggle {
+                background: var(--palette-emerald-500);
+                color: var(--text-on-dark);
+                border-color: var(--palette-emerald-500);
+            }
+        }
+
+        .resetBtn,
+        .modalCancelBtn {
+            background: var(--bg-surface-light);
+            border: 1px solid var(--palette-slate-300);
+            color: var(--palette-slate-600);
+
+            &:hover {
+                background: var(--palette-slate-100);
+                color: var(--text-on-light);
+            }
+        }
+
+        .doneBtn {
+            background: var(--palette-emerald-500);
+            color: var(--text-on-dark);
+
+            &:hover {
+                background: var(--palette-emerald-600);
+            }
+        }
+    }
+
+    .historyModalContent {
+        background: var(--bg-surface-light);
+
+        .allMessage {
+            background: var(--bg-surface-light);
+
+            .noHistory {
+                color: var(--palette-slate-400);
+            }
+
+            .messageBox {
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
+
+                p {
+                    color: var(--text-on-light);
+                }
+
+                .icon {
+                    color: var(--palette-slate-400);
+
+                    &:hover {
+                        color: var(--palette-red-500);
+                        background: #fee2e2;
+                    }
+                }
+
+                &:hover {
+                    background: var(--palette-emerald-100);
+                    border-color: var(--palette-emerald-500);
+                }
+
+                &.selectedBox {
+                    background: var(--palette-emerald-50);
+                    border-color: var(--palette-emerald-500);
+                }
+            }
+        }
+    }
+
+    .modalText {
+        color: var(--palette-slate-600);
+    }
+}
+
+/* Standalone Global Light Theme Overrides for AI Assistant Modals & Portals */
+:global(html.light),
+:global([data-theme="light"]),
+:global(.light),
+:global(body.light-theme) {
+    .historyModalContent {
+        background: var(--bg-surface-light);
+
+        .allMessage {
+            background: var(--bg-surface-light);
+            border-top: 1px solid var(--palette-slate-200);
+
+            &::-webkit-scrollbar-track {
+                background: var(--palette-slate-100);
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: var(--palette-slate-300);
+
+                &:hover {
+                    background: var(--palette-slate-400);
+                }
+            }
+
+            .noHistory {
+                color: var(--palette-slate-400);
+            }
+
+            .messageBox {
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
+                box-shadow: 0 1px 3px rgba(var(--palette-slate-900-rgb), 0.04);
+
+                p {
+                    color: var(--text-on-light);
+                }
+
+                .icon {
+                    color: var(--palette-slate-400);
+
+                    &:hover {
+                        color: var(--palette-red-500);
+                        background: #fee2e2;
+                    }
+                }
+
+                &:hover {
+                    background: var(--palette-emerald-100);
+                    border-color: var(--palette-emerald-500);
+                    transform: translateY(-1px);
+                    box-shadow: 0 4px 12px rgba(var(--palette-emerald-500-rgb), 0.12);
+                }
+
+                &.selectedBox {
+                    background: var(--palette-emerald-50);
+                    border-color: var(--palette-emerald-500);
+
+                    p {
+                        color: var(--palette-emerald-700);
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+    }
+
+    .modalText {
+        color: var(--palette-slate-600);
+    }
+
+    .modalCancelBtn {
+        background: var(--palette-slate-100);
+        border: 1px solid var(--palette-slate-300);
+        color: var(--palette-slate-600);
+
+        &:hover {
+            background: var(--palette-slate-200);
+            color: var(--text-on-light);
+        }
+    }
+
+    .modalDeleteBtn {
+        background: var(--palette-red-500);
+        color: var(--text-on-dark);
+
+        &:hover {
+            background: var(--palette-red-600);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+    }
+}

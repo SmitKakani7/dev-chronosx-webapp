@@ -1,0 +1,589 @@
+/* UNANALYZED STATE VIEW (FULL WIDTH) */
+.fullWidthUploadSection {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+/* 1. NEXT-GEN 4-STEP PIPELINE STEPPER */
+.stepperCard {
+    background: $cardObsidian;
+    border: 1px solid $cardBlackBorder;
+    border-radius: 16px;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.35);
+
+    @media (max-width: 960px) {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        padding: 16px;
+
+        .stepConnector {
+            display: none;
+        }
+    }
+
+    @media (max-width: 580px) {
+        grid-template-columns: 1fr;
+    }
+
+    .stepItem {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+
+        .stepCircle {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            flex-shrink: 0;
+
+            .stepNum {
+                font-size: 28px;
+                font-weight: 800;
+                color: $textDim;
+                // font-family: 'JetBrains Mono', monospace;
+            }
+        }
+
+        .stepMeta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+
+            .stepTitle {
+                font-size: 13px;
+                font-weight: 700;
+                color: rgba(var(--palette-white-rgb), 0.85);
+            }
+
+            .stepSub {
+                font-size: 11px;
+                color: $textDim;
+            }
+        }
+
+        &.stepActive {
+            .stepCircle {
+
+
+                .stepNum {
+                    color: var(--brand-primary);
+                }
+
+                .pulseHalo {
+                    position: absolute;
+                    inset: -3px;
+                    border-radius: 12px;
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+                    animation: pulseHaloAnim 2s infinite;
+                }
+            }
+
+            .stepMeta {
+                .stepTitle {
+                    color: $textWhite;
+                }
+
+                .stepSub {
+                    color: rgba(var(--palette-emerald-rgb), 0.8);
+                }
+            }
+        }
+    }
+
+    .stepConnector {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 0 10px;
+
+        .connectorLine {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(var(--palette-white-rgb), 0.05) 0%, rgba(var(--palette-emerald-rgb), 0.25) 50%, rgba(var(--palette-white-rgb), 0.05) 100%);
+        }
+
+        .connectorDot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(var(--palette-emerald-rgb), 0.5);
+            box-shadow: 0 0 6px rgba(var(--palette-emerald-rgb), 0.8);
+        }
+    }
+}
+
+/* 2. TOP UPLOAD ROW (2 BOXES IN ONE ROW) */
+.topUploadRow {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+
+    @media (max-width: 1040px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CENTRAL HIGH-TECH OBSIDIAN DROPZONE (BOX 1) */
+.uploadCard {
+    background:
+        radial-gradient(ellipse 25% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
+        radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.12) 0%, rgba(107, 197, 224, 0.05) 50%, transparent 70%),
+        radial-gradient(ellipse 25% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.06) 50%, transparent 75%),
+        #0a111a;
+    border: 1px dashed rgba(var(--palette-emerald-rgb), 0.4);
+    border-radius: 20px;
+    padding: 38px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 22px;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 12px 36px rgba(var(--palette-black-rgb), 0.55), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.06);
+    overflow: hidden;
+
+    &:hover,
+    &.activeDrag {
+        border-color: var(--brand-primary);
+        background:
+            radial-gradient(ellipse 30% 90% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.28) 0%, rgba(var(--palette-emerald-500-rgb), 0.1) 50%, transparent 75%),
+            radial-gradient(ellipse 55% 65% at 50% 30%, rgba(0, 211, 242, 0.18) 0%, rgba(107, 197, 224, 0.08) 50%, transparent 70%),
+            radial-gradient(ellipse 30% 90% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.28) 0%, rgba(var(--palette-emerald-500-rgb), 0.1) 50%, transparent 75%),
+            #0a111a;
+        box-shadow: 0 0 40px rgba(var(--palette-emerald-rgb), 0.22), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.1);
+        transform: translateY(-2px);
+
+        .cornerBracket {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 8px rgba(var(--palette-emerald-rgb), 0.4);
+        }
+
+        .iconPedestal .pedestalIcon {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 0 28px rgba(var(--palette-emerald-rgb), 0.4);
+        }
+    }
+
+
+    /* Floating Holographic Icon Pedestal */
+    .iconPedestal {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .pedestalGlow {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.28) 0%, transparent 70%);
+            filter: blur(14px);
+        }
+
+        .pedestalIcon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.16) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 100%);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand-primary);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 20px rgba(var(--palette-emerald-rgb), 0.2);
+            transition: all 0.25s ease;
+
+            svg {
+                width: 26px;
+                height: 26px;
+            }
+        }
+    }
+
+    .uploadHeadingGroup {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-width: 600px;
+
+        h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: $textWhite;
+            margin: 0;
+            letter-spacing: -0.3px;
+        }
+
+        p {
+            font-size: 14px;
+            color: $textMuted;
+            margin: 0;
+            line-height: 1.5;
+        }
+    }
+
+    .uploadButtonRow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        .chooseFileBtn {
+            background: linear-gradient(135deg, var(--palette-emerald-mint) 0%, var(--brand-primary) 50%, var(--palette-emerald-500) 100%);
+            border: none;
+            color: var(--button-primary-text);
+            padding: 13px 32px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(var(--palette-emerald-rgb), 0.35);
+            transition: all 0.2s ease;
+
+            svg {
+                width: 17px;
+                height: 17px;
+            }
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 28px rgba(var(--palette-emerald-rgb), 0.55);
+            }
+        }
+
+        .sampleDemoBtn {
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
+            color: var(--brand-primary);
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(8px);
+            transition: all 0.2s ease;
+
+            svg {
+                width: 16px;
+                height: 16px;
+                stroke: currentColor;
+            }
+
+            &:hover:not(:disabled) {
+                background: rgba(var(--palette-emerald-rgb), 0.22);
+                border-color: var(--brand-primary);
+                color: var(--text-on-dark);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.25);
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+    .sampleDownloadRow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: $textDim;
+
+        .sampleDivider {
+            color: rgba(var(--palette-white-rgb), 0.2);
+        }
+
+        .downloadSampleLink {
+            color: var(--brand-primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: rgba(var(--palette-emerald-rgb), 0.08);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+            transition: all 0.2s ease;
+
+            svg {
+                width: 13px;
+                height: 13px;
+                stroke: currentColor;
+            }
+
+            &:hover {
+                background: rgba(var(--palette-emerald-rgb), 0.18);
+                color: var(--palette-emerald-300);
+                border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                text-decoration: none;
+            }
+        }
+    }
+
+    .dragDropText {
+        font-size: 12px;
+        color: $textDim;
+        font-family: var(--font-roboto-sans);
+    }
+
+    .securityNotice {
+        font-size: 12px;
+        color: $textMuted;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 9999px;
+        background: rgba(var(--palette-white-rgb), 0.02);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.05);
+
+        svg {
+            color: var(--brand-primary);
+            flex-shrink: 0;
+        }
+    }
+
+    .hiddenInput {
+        display: none;
+    }
+}
+
+/* 3. NEURAL DATA EXTRACTION ENGINE CARD (BOX 2) */
+.extractionCard {
+    background: $cardObsidian;
+    border: 1px solid $cardBlackBorder;
+    border-radius: 20px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 12px 36px rgba(var(--palette-black-rgb), 0.55), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.06);
+    height: 100%;
+
+
+
+    .matrixHeader {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        .matrixBadge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(var(--palette-emerald-rgb), 0.1);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand-primary);
+            flex-shrink: 0;
+
+            svg {
+                width: 22px;
+                height: 22px;
+            }
+        }
+
+        h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 0;
+            color: $textWhite;
+        }
+
+        p {
+            font-size: 12px;
+            color: $textMuted;
+            margin: 0;
+        }
+    }
+
+    .checklistGrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+
+        @media (max-width: 540px) {
+            grid-template-columns: 1fr;
+        }
+
+        .checkItem {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 18px;
+            border-radius: 10px;
+            background: rgba(var(--palette-white-rgb), 0.025);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.05);
+            font-size: 14px;
+            color: rgba(var(--palette-white-rgb), 0.85);
+
+            .checkIconBox {
+                width: 20px;
+                height: 20px;
+                border-radius: 6px;
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--brand-primary);
+                flex-shrink: 0;
+
+                svg {
+                    width: 11px;
+                    height: 11px;
+                }
+            }
+        }
+    }
+
+}
+
+/* 4. WHAT THE AI AUDIT DELIVERS BENTO GRID */
+.whatYouGetBox {
+    background: $cardObsidian;
+    border: 1px solid $cardBlackBorder;
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.35);
+
+    .sectionHeadingRow {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        h3 {
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0;
+            color: $textWhite;
+            letter-spacing: -0.2px;
+        }
+
+        p {
+            font-size: 13px;
+            color: $textMuted;
+            margin: 0;
+        }
+    }
+
+    .featureGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+
+        .featureCard {
+            background: rgba(var(--palette-white-rgb), 0.03);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.06);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: all 0.22s ease;
+
+            &:hover {
+                background: rgba(var(--palette-white-rgb), 0.05);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.4), 0 0 16px rgba(var(--palette-emerald-rgb), 0.1);
+                transform: translateY(-2px);
+            }
+
+            .featIconBox {
+                width: 42px;
+                height: 42px;
+                border-radius: 10px;
+                background: rgba(var(--palette-emerald-rgb), 0.1);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--brand-primary);
+                flex-shrink: 0;
+
+                svg {
+                    width: 20px;
+                    height: 20px;
+                }
+            }
+
+            .featText {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+
+                h5 {
+                    font-size: 14px;
+                    font-weight: 700;
+                    margin: 0;
+                    color: $textWhite;
+                }
+
+                p {
+                    font-size: 12px;
+                    color: $textMuted;
+                    margin: 0;
+                    line-height: 1.5;
+                }
+            }
+        }
+    }
+}
+
+@keyframes pulseHaloAnim {
+    0% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.2;
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+}

@@ -1,0 +1,497 @@
+/* ============================================================
+   TRADE ANALYSIS LIGHT THEME (CARDS, MODALS, OVERLAYS)
+   ============================================================ */
+
+:global(html.light) .container,
+:global([data-theme='light']) .container {
+    /* 5. AI ENTRY QUALITY ANALYSIS */
+    .entryAnalysisCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        .entryCardHeader .entryHeaderLeft {
+            .entryIconBadge {
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                color: var(--palette-emerald-700);
+                svg {
+                    stroke: var(--palette-emerald-700);
+                }
+            }
+            .titleWithBadge h3 {
+                color: var(--text-on-light);
+            }
+            .entrySub {
+                color: var(--palette-slate-500);
+            }
+        }
+
+        .entryKpiGrid .entryKpiCard {
+            background: var(--palette-slate-50);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
+
+            &:hover {
+                background: var(--palette-slate-100);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            }
+
+            .kpiTop {
+                .kpiIconWrap {
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    color: var(--palette-emerald-700);
+                    svg {
+                        stroke: var(--palette-emerald-700);
+                    }
+                }
+                .kpiLabel {
+                    color: var(--palette-slate-500);
+                }
+            }
+
+            .kpiValue {
+                color: var(--text-on-light);
+                &.greenText { color: var(--color-bullish); }
+                &.amberText { color: #0284C7; }
+                &.redText { color: var(--palette-red-600); }
+            }
+
+            .kpiValueHighlight {
+                color: var(--palette-emerald-700);
+            }
+
+            .kpiSub {
+                color: var(--palette-slate-500);
+            }
+        }
+
+        .entryContextRow {
+            .setupConditionBox,
+            .volatilityBox {
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
+
+                .boxTag {
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                    color: var(--palette-emerald-700);
+                }
+
+                h4 {
+                    color: var(--text-on-light);
+                }
+
+                p,
+                .volatilityText {
+                    color: var(--palette-slate-600);
+                }
+
+                .newsTagRow {
+                    background: var(--palette-slate-100);
+                    border: 1px solid var(--palette-slate-200);
+
+                    .newsLabel {
+                        color: var(--palette-emerald-700);
+                    }
+                    .newsEvents {
+                        color: var(--palette-slate-800);
+                    }
+                }
+            }
+        }
+
+        .entryStrengthsRisksGrid {
+            .entryColBox {
+                background: var(--palette-emerald-100);
+                border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);
+
+                &.riskColBox {
+                    background: #F0F9FF;
+                    border: 1px solid rgba(56, 189, 248, 0.25);
+                }
+
+                .entryColHeader h4 {
+                    color: var(--text-on-light);
+                }
+
+                .entryItemsList {
+                    .strengthItem {
+                        color: #166534;
+                    }
+                    .riskItem {
+                        color: #075985;
+                    }
+                }
+            }
+        }
+    }
+
+    .tableAnalyzeBtn {
+        background: var(--palette-slate-100);
+        border: 1px solid var(--palette-slate-200);
+        color: var(--palette-emerald-700);
+
+        &:hover {
+            background: var(--brand-primary);
+            color: var(--text-on-dark);
+        }
+    }
+
+    .rowAnalyzeBtn {
+        background: var(--palette-slate-100);
+        border: 1px solid var(--palette-slate-200);
+        color: var(--text-on-light);
+
+        svg {
+            color: var(--palette-emerald-700);
+        }
+
+        &:hover:not(:disabled) {
+            background: rgba(var(--palette-emerald-rgb), 0.14);
+            border-color: rgba(var(--palette-emerald-rgb), 0.4);
+            color: var(--palette-emerald-700);
+        }
+    }
+
+    /* 6. SIDEBAR STATS COLUMN */
+    .sidebarColumn {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        .overviewCard {
+            .cardHeaderRow h3 {
+                color: var(--text-on-light);
+            }
+
+            .overviewGrid .overviewStatItem {
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.06);
+
+                &:hover {
+                    background: var(--palette-slate-100);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                }
+
+                span.statLabel {
+                    color: var(--palette-slate-500);
+                }
+                span.statVal {
+                    color: var(--text-on-light);
+                    &.green { color: var(--color-bullish); }
+                    &.red { color: var(--palette-red-600); }
+                    &.gold { color: var(--palette-emerald-700); }
+                }
+            }
+        }
+
+        .basicStatsCard {
+            border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+            .tableSectionHeader h3 {
+                color: var(--text-on-light);
+            }
+
+            table {
+                thead tr th {
+                    color: var(--palette-slate-500);
+                    border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+                }
+                tbody tr {
+                    border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.05);
+                    &:hover {
+                        background: var(--palette-slate-50);
+                    }
+                    td {
+                        color: var(--palette-slate-700);
+                        &:first-child {
+                            color: var(--text-on-light);
+                        }
+                        &:last-child {
+                            color: var(--text-on-light);
+                        }
+                        &.greenText { color: var(--color-bullish); }
+                        &.redText { color: var(--palette-red-600); }
+                    }
+                }
+            }
+        }
+    }
+
+    .reportTakeawayBox {
+        background: var(--palette-emerald-100);
+        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.3);
+
+        strong {
+            color: var(--palette-emerald-700);
+        }
+        p {
+            color: #166534;
+        }
+    }
+}
+
+/* 7. LOADING OVERLAY (PORTAL & MODAL) */
+:global(html.light) .loadingOverlayBackdrop,
+:global([data-theme='light']) .loadingOverlayBackdrop {
+    background: rgba(var(--palette-slate-900-rgb), 0.45);
+}
+
+:global(html.light) .loadingOverlayCard,
+:global([data-theme='light']) .loadingOverlayCard {
+    background: var(--bg-surface-light);
+    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+    box-shadow: 0 25px 60px -10px rgba(var(--palette-slate-900-rgb), 0.2), 0 0 35px rgba(var(--palette-emerald-rgb), 0.12);
+
+    .loadingHeaderArea {
+        h3 {
+            color: var(--text-on-light);
+        }
+        p {
+            color: var(--palette-slate-500);
+        }
+    }
+
+    .activeFilePill {
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
+
+        .fileName {
+            color: var(--text-on-light);
+        }
+        .fileSize {
+            color: var(--palette-emerald-700);
+        }
+    }
+
+    .progressBarWrapper {
+        .progressBarTrack {
+            background: var(--palette-slate-200);
+        }
+        .progressPercentText {
+            color: var(--palette-emerald-700);
+        }
+    }
+
+    .stagesList {
+        background: var(--palette-slate-50);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+        .stageRow {
+            .stageContent {
+                .stageTitle {
+                    color: var(--text-on-light);
+                }
+                .stageSub {
+                    color: var(--palette-slate-500);
+                }
+            }
+            .stageIndicator .stagePendingDot {
+                background: var(--palette-slate-300);
+            }
+        }
+    }
+
+    .loadingSecurityNotice {
+        color: var(--palette-slate-500);
+    }
+}
+
+/* 8. AUDIT & HISTORY MODALS */
+:global(html.light) .modalBackdrop,
+:global([data-theme='light']) .modalBackdrop {
+    background: rgba(var(--palette-slate-900-rgb), 0.5);
+}
+
+:global(html.light) .tradeAuditModalContainer,
+:global([data-theme='light']) .tradeAuditModalContainer,
+:global(html.light) .historyModalContainer,
+:global([data-theme='light']) .historyModalContainer {
+    background: var(--bg-surface-light);
+    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+    box-shadow: 0 24px 64px rgba(var(--palette-slate-900-rgb), 0.18);
+
+    .modalHeader {
+        border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+        .modalHeaderTitleGroup {
+            .sparkleIconBox {
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                color: var(--palette-emerald-700);
+            }
+            h3 {
+                color: var(--text-on-light);
+            }
+            .modalSub {
+                color: var(--palette-slate-500);
+            }
+        }
+
+        h3 {
+            color: var(--text-on-light);
+        }
+
+        .closeBtn {
+            background: var(--palette-slate-100);
+            border: 1px solid var(--palette-slate-200);
+            color: var(--palette-slate-500);
+
+            &:hover {
+                background: var(--palette-slate-200);
+                color: var(--text-on-light);
+            }
+        }
+    }
+
+    .tradeModalBody {
+        .tradeDetailsBanner {
+            background: var(--palette-slate-50);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+            .detailItem {
+                .detailLabel {
+                    color: var(--palette-slate-500);
+                }
+                .detailValue,
+                .detailValueBold {
+                    color: var(--text-on-light);
+                }
+                .detailValueGreen {
+                    color: var(--color-bullish);
+                }
+                .detailValueRed {
+                    color: var(--palette-red-600);
+                }
+            }
+        }
+
+        .modalTabRow {
+            border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+            .modalTabBtn {
+                color: var(--palette-slate-500);
+
+                &:hover {
+                    color: var(--text-on-light);
+                    background: var(--palette-slate-100);
+                }
+
+                &.active {
+                    color: var(--palette-emerald-700);
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                }
+            }
+        }
+
+        .auditResultContent {
+            .auditScoreCard {
+                background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.1) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 100%);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+
+                .scoreCircle {
+                    background: var(--bg-surface-light);
+                    border-color: var(--brand-primary);
+
+                    .scoreNum {
+                        color: var(--palette-emerald-700);
+                    }
+                    .scoreMax {
+                        color: var(--palette-slate-500);
+                    }
+                }
+
+                .scoreText {
+                    .scoreTitleRow h4 {
+                        color: var(--text-on-light);
+                    }
+                    .scoreTitleRow .auditApiBadge {
+                        color: var(--palette-emerald-700);
+                        background: rgba(var(--palette-emerald-500-rgb), 0.12);
+                        border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+                    }
+                    p {
+                        color: var(--palette-slate-700);
+                    }
+                }
+            }
+
+            .subScoresMatrixGrid .subScoreCard {
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+                .subScoreLabel {
+                    color: var(--palette-slate-500);
+                }
+                .subScoreValueBox {
+                    .scoreGreen { color: var(--color-bullish); }
+                    .scoreAmber { color: #0284C7; }
+                    .scoreRed { color: var(--palette-red-600); }
+                    .subScoreDenom { color: var(--palette-slate-400); }
+                }
+            }
+
+            .macroContextCard,
+            .mistakesBox,
+            .recommendationsBox,
+            .suggestionsBox,
+            .diagnosticDetailsBox {
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+                .boxTitleRow h4 {
+                    color: var(--text-on-light);
+                }
+
+                .macroAssessmentText {
+                    color: var(--palette-slate-700);
+                }
+
+                .regimeRow {
+                    .regimeTag,
+                    .sentimentTag {
+                        background: var(--bg-surface-light);
+                        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+                        color: var(--palette-slate-700);
+                    }
+                }
+
+                .economicEventsStack .eventRowItem {
+                    background: var(--bg-surface-light);
+                    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+                    .eventName {
+                        color: var(--text-on-light);
+                    }
+                }
+
+                .auditList {
+                    .auditItemBad {
+                        color: var(--palette-red-800);
+                        span { color: var(--palette-red-600); }
+                    }
+                    .auditItemGood {
+                        color: #166534;
+                        span { color: var(--palette-emerald-600); }
+                    }
+                    .auditItemSuggestion {
+                        color: var(--palette-slate-800);
+                    }
+                }
+
+                .diagnosticGrid .diagCard {
+                    background: var(--bg-surface-light);
+                    border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+                    h5 {
+                        color: var(--palette-emerald-700);
+                    }
+                    p {
+                        color: var(--palette-slate-700);
+                    }
+                }
+            }
+        }
+    }
+}

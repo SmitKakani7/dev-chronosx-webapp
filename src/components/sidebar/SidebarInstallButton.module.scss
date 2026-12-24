@@ -1,0 +1,56 @@
+@use '../../scss/main.scss' as *;
+
+.installWrapper,
+.installWrapperCollapsed {
+  margin: 6px 0 10px;
+}
+
+.installWrapper {
+  width: 100%;
+  padding: 0 12px;
+}
+
+.installWrapperCollapsed {
+  display: flex;
+  justify-content: center;
+  padding: 0 10px;
+}
+
+.installBtn {
+  @include outlined-action-button;
+  width: 100%;
+  padding-block: 5px;
+}
+
+.collapsedBtn {
+  position: relative;
+  width: 38px;
+  padding: 0;
+
+  &:hover .tooltip,
+  &:focus-visible .tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+.tooltip {
+  position: absolute;
+  inset-inline-start: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 5px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+  z-index: 100;
+}

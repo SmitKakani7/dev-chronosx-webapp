@@ -1,0 +1,576 @@
+.healthGaugeRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
+
+    @media (max-width: 500px) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ── Speedometer (thin-spoke style) ───────────────────────────────── */
+.speedometerWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.speedometerSvg {
+    width: 180px;
+    height: 126px;
+    display: block;
+    overflow: visible;
+}
+
+/* keep legacy names so nothing else breaks */
+.scoreCircle { display: none; }
+.scoreNumber  { font-size: 24px; font-weight: 800; line-height: 1; }
+.scoreLabel   { font-size: 10px; color: var(--palette-slate-500); font-weight: 600; }
+
+/* ── Speedometer standalone Card ──────────────────────────────────── */
+.speedometerCard {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.bigSpeedometerWrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 0 4px;
+}
+
+.bigSpeedometerSvg {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+/* ── Score Factor Breakdown ────────────────────────────────────────── */
+.scoreBreakdownBlock {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.scoreBreakdownTitle {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--palette-slate-500);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+}
+
+.gaugeMeta {
+    flex: 1;
+}
+
+.metaTitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--palette-slate-50);
+    margin-bottom: 4px;
+}
+
+.metaDesc {
+    font-size: 12px;
+    color: var(--palette-slate-400);
+    line-height: 1.45;
+}
+
+.lastUpdated {
+    font-size: 11px;
+    color: var(--palette-slate-500);
+    margin-top: 6px;
+}
+
+/* Metrics Grid */
+.metricsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+
+    @media (max-width: 440px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.metricItem {
+    background: #081016;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.05);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px) scale(1.02);
+        border-color: rgba(var(--palette-emerald-rgb), 0.3);
+        background: rgba(var(--palette-emerald-rgb), 0.03);
+    }
+}
+
+.metricLabel {
+    font-size: 11px;
+    color: var(--palette-slate-400);
+    font-weight: 500;
+}
+
+.metricValue {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--palette-slate-100);
+}
+
+.highlightValue {
+    color: var(--brand-primary);
+}
+
+.goodValue {
+    color: var(--brand-primary);
+}
+
+.dangerValue {
+    color: var(--palette-red-400);
+}
+
+/* Position Sizing Card */
+.lotHeroRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.lotLabel {
+    font-size: 11px;
+    color: var(--palette-slate-400);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.lotValue {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--brand-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-top: 2px;
+}
+
+.lotUnit {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--palette-slate-400);
+}
+
+.rrPill {
+    background: rgba(var(--palette-emerald-rgb), 0.1);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+    border-radius: 12px;
+    padding: 8px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.rrLabel {
+    font-size: 10px;
+    color: var(--palette-slate-400);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.rrValue {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--brand-primary);
+}
+
+.rrStatus {
+    font-size: 11px;
+    color: var(--palette-slate-400);
+}
+
+/* ATR Card */
+.atrRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
+}
+
+.atrLabel {
+    font-size: 11px;
+    color: var(--palette-slate-400);
+    font-weight: 600;
+}
+
+.atrValue {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--brand-primary);
+    line-height: 1.1;
+    margin-top: 2px;
+}
+
+.atrUnit {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--palette-slate-400);
+}
+
+.slBandBox {
+    text-align: right;
+}
+
+.bandLabel {
+    display: block;
+    font-size: 11px;
+    color: var(--palette-slate-400);
+    margin-bottom: 2px;
+}
+
+.bandRange {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--palette-slate-100);
+}
+
+.bandRatio {
+    display: block;
+    font-size: 11px;
+    color: var(--palette-slate-500);
+}
+
+.atrMessageBox {
+    background: #081016;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.06);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.atrMessagePrimary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--palette-slate-100);
+}
+
+.atrMessageSub {
+    font-size: 12px;
+    color: var(--palette-slate-400);
+    padding-left: 24px;
+}
+
+.slCurrentRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--palette-slate-400);
+
+    strong {
+        color: var(--palette-slate-50);
+        font-size: 13px;
+    }
+}
+
+/* AI Pre-Trade Advisor */
+.fullWidthCard {
+    grid-column: 1 / -1;
+}
+
+.aiSummaryBox {
+    background: rgba(var(--palette-emerald-rgb), 0.06);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.aiSparkleIcon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.aiSummaryText {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--palette-slate-100);
+    font-weight: 500;
+}
+
+.checksGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+
+    @media (max-width: 1024px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.checkCard {
+    background: #081016;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.06);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: rgba(var(--palette-white-rgb), 0.12);
+    }
+}
+
+.checkHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.checkTitleRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkName {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--palette-slate-100);
+}
+
+.checkStatusBadge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.checkNote {
+    font-size: 12px;
+    color: var(--palette-slate-400);
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* Light Theme Overrides */
+:global(html.light),
+:global([data-theme='light']) {
+    .speedometerSvg text {
+        fill: var(--text-on-light);
+    }
+
+    .scoreBreakdownTitle {
+        color: var(--palette-slate-400);
+    }
+
+    .scoreBarLabel {
+        color: var(--text-on-light);
+    }
+
+    .scoreBarValue {
+        color: var(--palette-slate-500);
+    }
+
+    .scoreBarTrack {
+        background: rgba(var(--palette-black-rgb), 0.08);
+    }
+
+    .bigLegendName {
+        color: var(--text-on-light);
+    }
+
+    .bigLegendPts {
+        color: var(--palette-slate-600);
+    }
+
+    .legendPctBadge {
+        background: rgba(var(--palette-black-rgb), 0.05);
+    }
+
+    .ringTrack {
+        stroke: rgba(var(--palette-black-rgb), 0.06);
+    }
+
+        .legendName {
+            color: var(--text-on-light);
+        }
+
+        .legendPts {
+            color: var(--palette-slate-500);
+        }
+
+        .scoreCircle {
+            background: var(--palette-slate-50);
+            box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.1);
+        }
+
+        .metaTitle {
+            color: var(--text-on-light);
+        }
+
+        .metaSub {
+            color: var(--palette-slate-500);
+        }
+
+        .scoreLabel {
+            color: var(--palette-slate-500);
+    }
+
+    .healthStatBox,
+    .sizingGrid .sizingStatBox,
+    .atrBox,
+    .checkItem {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
+    }
+
+    .metricItem {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
+
+        &:hover {
+            background: var(--palette-slate-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.4);
+        }
+    }
+
+    .metricLabel {
+        color: var(--palette-slate-500);
+    }
+
+    .metricValue {
+        color: var(--text-on-light);
+    }
+
+    .highlightValue,
+    .goodValue {
+        color: var(--palette-emerald-600);
+    }
+
+    .dangerValue {
+        color: var(--palette-red-600);
+    }
+
+    .lotHeroRow {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
+    }
+
+    .lotLabel {
+        color: var(--palette-slate-500);
+    }
+
+    .lotValue {
+        color: var(--palette-emerald-600);
+    }
+
+    .lotUnit {
+        color: var(--palette-slate-500);
+    }
+
+    .rrPill {
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
+    }
+
+    .rrLabel {
+        color: var(--palette-slate-500);
+    }
+
+    .rrValue {
+        color: var(--text-on-light);
+    }
+
+    .rrStatus {
+        color: var(--palette-emerald-600);
+    }
+
+    .checkCard {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
+    }
+
+    .checkName {
+        color: var(--text-on-light);
+    }
+
+    .checkNote {
+        color: var(--palette-slate-600);
+    }
+
+    .aiSummaryBox {
+        background: var(--palette-emerald-100);
+        border-color: rgba(var(--palette-emerald-500-rgb), 0.25);
+    }
+
+    .aiSummaryText {
+        color: #166534;
+    }
+
+    .statBoxLabel,
+    .atrBoxLabel {
+        color: var(--palette-slate-500);
+    }
+
+    .statBoxVal,
+    .atrBoxVal,
+    .checkName {
+        color: var(--text-on-light);
+    }
+
+    .checkNote {
+        color: var(--palette-slate-500);
+    }
+
+    .summaryBox {
+        background: var(--palette-slate-50);
+        border-color: var(--palette-slate-200);
+
+        p {
+            color: var(--palette-slate-700);
+        }
+    }
+}

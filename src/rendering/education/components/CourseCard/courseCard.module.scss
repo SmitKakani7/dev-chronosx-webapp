@@ -1,0 +1,180 @@
+@use '../../styles/glass' as *;
+
+$ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+// The photo runs on behind a pane of clear glass that rests on its lower edge.
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #060b12;
+  transition: box-shadow 0.4s ease, transform 0.6s $ease;
+
+  &:hover {
+    box-shadow: var(--edu-shadow);
+    transform: translateY(-6px);
+
+    .media {
+      transform: scale(1.045);
+    }
+
+    .cta svg {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    .media,
+    .cta svg {
+      transform: none !important;
+      transition: none;
+    }
+  }
+}
+
+.media {
+  position: relative;
+  z-index: -1;
+  flex: 1 0 auto;
+  aspect-ratio: 8 / 5;
+  transform-origin: 50% 40%;
+  transition: transform 0.9s $ease;
+
+  img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Flipped, so it meets the photo's lower edge without a seam and dims further down.
+  .reflection {
+    // Overlaps by a pixel to hide the join, and is stretched to reach the foot of tall cards.
+    top: calc(100% - 1px);
+    height: 170%;
+    object-fit: fill;
+    transform: scaleY(-1);
+    mask-image: linear-gradient(to top, #000, rgba(0, 0, 0, 0.5) 55%, rgba(0, 0, 0, 0.4) 85%, transparent);
+  }
+}
+
+// Sits on the artwork, which is dark in both themes.
+.level {
+  position: absolute;
+  top: 16px;
+  inset-inline-start: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(6, 12, 20, 0.78);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.26), inset -1px -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.body {
+  // Clear glass over a photo: light text in both themes.
+  --text-primary: #ffffff;
+  --text-secondary: rgba(240, 247, 253, 0.92);
+  --text-muted: rgba(232, 242, 250, 0.86);
+  --edu-accent: #c4edff;
+  --edu-action: #45cbff;
+  --edu-line: rgba(255, 255, 255, 0.16);
+  --edu-track: rgba(255, 255, 255, 0.22);
+
+  display: flex;
+  flex-direction: column;
+  margin: -24px 10px 10px;
+  padding: 20px 20px 4px;
+  border-radius: 14px;
+  background: linear-gradient(rgba(7, 15, 26, 0.68), rgba(7, 15, 26, 0.58) 45%, rgba(7, 15, 26, 0.4));
+  // LiquidGlass replaces this where the browser can refract.
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+
+  @supports not (backdrop-filter: blur(1px)) {
+    background: rgba(7, 15, 26, 0.86);
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+}
+
+.category {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--edu-accent);
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+
+  // Makes the whole pane clickable while keeping one clear link name.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+.desc {
+  margin: 8px 0 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 14px;
+}
+
+.cta {
+  @include focus-ring;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  border-top: 1px solid var(--edu-line);
+  font-family: var(--font-inter);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+
+  svg {
+    color: var(--edu-accent);
+    transition: transform 0.4s $ease;
+  }
+
+  &:hover {
+    color: var(--edu-accent);
+  }
+}

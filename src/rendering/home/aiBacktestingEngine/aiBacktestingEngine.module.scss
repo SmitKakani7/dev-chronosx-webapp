@@ -1,0 +1,416 @@
+.backtestingSection {
+  position: relative;
+  padding: 80px 0 96px;
+  overflow: hidden;
+
+  :global(.container) {
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (max-width: 960px) {
+    padding: 64px 0 72px;
+  }
+}
+
+.engineStage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) auto minmax(260px, 340px);
+  justify-content: space-between;
+  align-items: center;
+  gap: 64px;
+  margin-top: 48px;
+  min-height: 440px;
+
+  @media (max-width: 1120px) {
+    gap: 40px;
+  }
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+    gap: 28px;
+    min-height: auto;
+    margin-top: 36px;
+  }
+}
+
+.stageRadialGlow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 520px;
+  height: 380px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(var(--palette-emerald-rgb), 0.22) 0%,
+    rgba(0, 211, 242, 0.1) 44%,
+    transparent 72%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.circuitSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+
+  @media (max-width: 960px) {
+    display: none;
+  }
+}
+
+.streamPulse {
+  stroke-dasharray: 24 76;
+  stroke-dashoffset: 100;
+  animation: streamFlow 2.8s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(0, 211, 242, 0.95));
+}
+
+@keyframes streamFlow {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.2;
+  }
+}
+
+@keyframes spinClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinCounter {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes curveDraw {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.35;
+  }
+  55% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0.35;
+  }
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes enginePulse {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.nodeDot {
+  fill: #34d399;
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.9));
+  animation: dotPulse 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cardColumn {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+
+  @media (max-width: 960px) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.infoCard {
+  position: relative;
+  padding: 26px 28px;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 85% 95% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.24) 0%, transparent 70%),
+    radial-gradient(ellipse 75% 75% at 0% 100%, rgba(0, 211, 242, 0.14) 0%, transparent 70%),
+    linear-gradient(160deg, rgba(24, 34, 30, 0.9) 0%, rgba(11, 16, 14, 0.94) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.58);
+  box-shadow:
+    0 14px 36px rgba(var(--palette-black-rgb), 0.52),
+    0 0 32px rgba(var(--palette-emerald-rgb), 0.24),
+    0 0 60px rgba(var(--palette-emerald-rgb), 0.12),
+    inset 0 1px 0 rgba(182, 255, 234, 0.28);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: rgba(var(--palette-emerald-rgb), 0.8);
+    box-shadow:
+      0 18px 44px rgba(var(--palette-black-rgb), 0.6),
+      0 0 42px rgba(var(--palette-emerald-rgb), 0.34),
+      inset 0 1px 0 rgba(182, 255, 234, 0.38);
+  }
+}
+
+.cardTitle {
+  margin: 0 0 8px;
+  font-size: 18.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-on-dark);
+  letter-spacing: -0.01em;
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(var(--palette-white-rgb), 0.68);
+}
+
+/* ── Center Orbital Simulation Core ── */
+.centerWrapper {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 268px;
+  height: 268px;
+  margin: 0 auto;
+
+  @media (max-width: 960px) {
+    order: -1;
+    width: 220px;
+    height: 220px;
+    margin-bottom: 8px;
+  }
+}
+
+.enginePulseRing {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--palette-emerald-rgb), 0.35) 0%,
+    rgba(0, 211, 242, 0.18) 46%,
+    transparent 72%
+  );
+  animation: enginePulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.orbitRingOuter {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(129, 217, 255, 0.42);
+  animation: spinClockwise 22s linear infinite;
+  pointer-events: none;
+}
+
+.orbitNode {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #81d9ff;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.95);
+
+  &:nth-child(1) { top: -4px; left: 50%; transform: translateX(-50%); }
+  &:nth-child(2) { bottom: -4px; left: 50%; transform: translateX(-50%); background: #34d399; }
+  &:nth-child(3) { left: -4px; top: 50%; transform: translateY(-50%); }
+  &:nth-child(4) { right: -4px; top: 50%; transform: translateY(-50%); background: #34d399; }
+}
+
+.orbitRingInner {
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(56, 189, 248, 0.72);
+  border-right-color: rgba(52, 211, 153, 0.48);
+  border-bottom-color: rgba(56, 189, 248, 0.25);
+  animation: spinCounter 14s linear infinite;
+  pointer-events: none;
+}
+
+.engineCore {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(var(--palette-white-rgb), 0.24) 0%, rgba(0, 211, 242, 0.2) 32%, transparent 62%),
+    linear-gradient(155deg, rgba(16, 48, 66, 0.96) 0%, #0b182a 100%);
+  border: 1.5px solid rgba(182, 255, 234, 0.56);
+  box-shadow:
+    0 0 42px rgba(0, 183, 255, 0.34),
+    inset 0 0 28px rgba(0, 211, 242, 0.26),
+    inset 0 2px 4px rgba(var(--palette-white-rgb), 0.38);
+
+  @media (max-width: 960px) {
+    width: 164px;
+    height: 164px;
+  }
+}
+
+.radarSweep {
+  position: absolute;
+  inset: -20%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0.22) 0deg,
+    rgba(56, 189, 248, 0) 68deg,
+    transparent 360deg
+  );
+  animation: spinClockwise 6s linear infinite;
+  pointer-events: none;
+}
+
+.coreChartSvg {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 12%;
+  width: 88%;
+  height: auto;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.animatedCurve {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: curveDraw 4.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
+}
+
+.engineLabel {
+  position: relative;
+  z-index: 2;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-on-dark);
+  text-shadow: 0 2px 16px rgba(0, 183, 255, 0.55);
+  letter-spacing: -0.02em;
+
+  @media (max-width: 960px) {
+    font-size: 21px;
+  }
+}
+
+:global([data-theme="light"]) {
+  .stageRadialGlow {
+    background: radial-gradient(
+      circle,
+      rgba(var(--palette-emerald-500-rgb), 0.16) 0%,
+      rgba(0, 201, 144, 0.08) 45%,
+      transparent 72%
+    );
+  }
+
+  .infoCard {
+    background:
+      radial-gradient(ellipse 80% 90% at 100% 0%, rgba(var(--palette-emerald-500-rgb), 0.1) 0%, transparent 70%),
+      linear-gradient(160deg, rgba(var(--palette-white-rgb), 0.96) 0%, rgba(242, 253, 248, 0.96) 100%);
+    border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.32);
+    box-shadow:
+      0 12px 30px rgba(var(--palette-slate-900-rgb), 0.07),
+      0 0 18px rgba(var(--palette-emerald-500-rgb), 0.08),
+      inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+
+    &:hover {
+      border-color: rgba(var(--palette-emerald-500-rgb), 0.65);
+      box-shadow:
+        0 16px 36px rgba(var(--palette-slate-900-rgb), 0.1),
+        0 0 22px rgba(var(--palette-emerald-500-rgb), 0.16);
+    }
+  }
+
+  .cardTitle {
+    color: var(--text-on-light);
+  }
+
+  .cardDesc {
+    color: var(--palette-slate-600);
+  }
+
+  .orbitRingOuter {
+    border-color: rgba(var(--palette-emerald-500-rgb), 0.35);
+  }
+
+  .streamAura {
+    stroke: rgba(var(--palette-emerald-500-rgb), 0.14);
+  }
+
+  .streamBase {
+    stroke: rgba(var(--palette-emerald-500-rgb), 0.35);
+  }
+}

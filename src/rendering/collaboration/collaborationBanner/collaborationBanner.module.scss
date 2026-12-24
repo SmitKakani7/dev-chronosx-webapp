@@ -1,0 +1,369 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../styles/sectionBase' as base;
+
+.collaborationBanner {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 140px 0 104px 0;
+  overflow: hidden;
+  position: relative;
+  font-family: var(--font-roboto-sans);
+  background: var(--bg-page-dark, #050a12);
+
+  > :global(.container-sm5) {
+    width: 100%;
+    @include base.content-layer;
+    z-index: 2;
+  }
+
+  @include respond-to("md") {
+    padding: 120px 0 80px 0;
+  }
+
+  @include respond-to("sm") {
+    padding: 104px 0 64px 0;
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: var(--palette-slate-50);
+  }
+}
+
+/* ── Layered Project Background Combination ── */
+.backdropStage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heroBaseLayer {
+  position: absolute;
+  inset: -4%;
+  background-image: url('/assets/images/herobanner.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 50% 42%;
+  opacity: 0.42;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background-image: url('/assets/images/herobannerlight.png');
+    opacity: 0.48;
+  }
+}
+
+.ambientGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(129, 217, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 217, 255, 0.045) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 48%, #000 20%, transparent 90%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 48%, #000 20%, transparent 90%);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background-image:
+      linear-gradient(to right, rgba(2, 132, 199, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(2, 132, 199, 0.055) 1px, transparent 1px);
+  }
+}
+
+.globeLayer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%);
+  width: min(920px, 88vw);
+  height: auto;
+  opacity: 0.14;
+  filter: drop-shadow(0 0 28px rgba(0, 183, 255, 0.25));
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    opacity: 0.08;
+  }
+}
+
+.moonLayer {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(240px, 24vw, 360px);
+  height: auto;
+  opacity: 0.34;
+  mix-blend-mode: screen;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    opacity: 0.14;
+    mix-blend-mode: multiply;
+  }
+}
+
+.wolfLeftLayer {
+  position: absolute;
+  left: -2%;
+  bottom: -2%;
+  width: clamp(300px, 32vw, 520px);
+  height: auto;
+  opacity: 0.68;
+  mix-blend-mode: screen;
+  filter: brightness(1.22) contrast(1.08) drop-shadow(0 14px 38px rgba(56, 189, 248, 0.35));
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 55%, transparent 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 55%, transparent 100%);
+
+  @include respond-to("md") {
+    opacity: 0.38;
+    width: 320px;
+  }
+
+  @include respond-to("sm") {
+    display: none;
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    opacity: 0.24;
+    filter: none;
+    mix-blend-mode: multiply;
+  }
+}
+
+.wolfRightLayer {
+  position: absolute;
+  right: -2%;
+  bottom: -2%;
+  width: clamp(300px, 32vw, 520px);
+  height: auto;
+  opacity: 0.68;
+  mix-blend-mode: screen;
+  filter: brightness(1.22) contrast(1.08) drop-shadow(0 14px 38px rgba(56, 189, 248, 0.35));
+  -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 1) 55%, transparent 100%);
+  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 1) 55%, transparent 100%);
+
+  @include respond-to("md") {
+    opacity: 0.38;
+    width: 320px;
+  }
+
+  @include respond-to("sm") {
+    display: none;
+  }
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    opacity: 0.24;
+    filter: none;
+    mix-blend-mode: multiply;
+  }
+}
+
+.crestLayer {
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 440px;
+  height: auto;
+  opacity: 0.08;
+}
+
+.smokeLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  mix-blend-mode: screen;
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    display: none;
+  }
+}
+
+.orbTopLeft {
+  position: absolute;
+  top: -120px;
+  left: -80px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 183, 255, 0.2) 0%, transparent 68%);
+  filter: blur(40px);
+}
+
+.orbBottomRight {
+  position: absolute;
+  bottom: -140px;
+  right: -80px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(53, 94, 177, 0.28) 0%, rgba(20, 216, 144, 0.08) 45%, transparent 72%);
+  filter: blur(45px);
+}
+
+.centerScrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 46% 58% at 50% 50%, rgba(5, 11, 20, 0.62) 0%, rgba(5, 11, 20, 0.24) 65%, transparent 100%);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: radial-gradient(ellipse 52% 60% at 50% 50%, rgba(248, 250, 252, 0.78) 0%, rgba(248, 250, 252, 0.3) 70%, transparent 100%);
+  }
+}
+
+/* ── Hero Content ── */
+.heroContent {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.centerButton {
+  display: flex;
+  justify-content: center;
+  padding: 0 0 18px 0;
+
+  .badge {
+    @include base.eyebrow;
+    margin: 0;
+    background: rgba(0, 183, 255, 0.12);
+    border: 1px solid rgba(129, 217, 255, 0.34);
+    box-shadow: 0 0 24px rgba(0, 183, 255, 0.18);
+    backdrop-filter: blur(10px);
+
+    @include respond-to("sm") {
+      font-size: 11.5px;
+    }
+
+    img {
+      display: block;
+    }
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--palette-emerald-700);
+      background: rgba(var(--palette-emerald-rgb), 0.1);
+      border-color: rgba(var(--palette-emerald-rgb), 0.3);
+      box-shadow: none;
+    }
+  }
+}
+
+.collaborationBanner {
+  h1 {
+    color: #fff;
+    font-size: clamp(30px, 4vw, 56px);
+    font-weight: 300;
+    text-align: center;
+    line-height: 1.16;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    font-family: var(--font-roboto-sans);
+    margin: 0;
+    text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+
+    span {
+      display: inline-block;
+      white-space: nowrap;
+      font-style: normal;
+      font-weight: 600;
+      background: linear-gradient(95deg, #ffffff 0%, #81d9ff 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--text-on-light);
+      text-shadow: none;
+
+      span {
+        background: linear-gradient(95deg, var(--palette-emerald-700) 0%, #0284c7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+    }
+  }
+
+  h2 {
+    color: rgba(var(--palette-white-rgb), 0.86);
+    font-size: clamp(17px, 1.8vw, 21px);
+    font-weight: 300;
+    line-height: 1.5;
+    margin: 16px 0 24px 0;
+    text-align: center;
+    font-family: var(--font-roboto-sans);
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--palette-slate-700);
+    }
+  }
+
+  p {
+    color: rgba(var(--palette-white-rgb), 0.74);
+    text-align: center;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.65;
+    max-width: 740px;
+    margin: 0 auto;
+
+    @include respond-to("sm") {
+      font-size: 14.5px;
+    }
+
+    :global(html.light) &,
+    :global([data-theme="light"]) & {
+      color: var(--palette-slate-600);
+    }
+  }
+}
+
+.twobutton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px 0 0 0;
+
+  @include base.pill-buttons;
+
+  .primaryCta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(255deg, #3d95c0 0%, #355eb1 100%);
+    color: #ffffff;
+    border-color: rgba(129, 217, 255, 0.35);
+    box-shadow: 0 10px 28px rgba(53, 94, 177, 0.42);
+  }
+
+  @include respond-to("sm") {
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 0 0 0;
+
+    button {
+      width: 100%;
+    }
+  }
+}

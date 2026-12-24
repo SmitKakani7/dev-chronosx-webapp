@@ -1,0 +1,205 @@
+@use '../../../scss/main.scss' as *;
+
+.modalBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(var(--palette-black-rgb), 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modalCard {
+    background: #081016;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+    border-radius: 22px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 30px 70px rgba(var(--palette-black-rgb), 0.7), 0 0 50px rgba(var(--palette-emerald-rgb), 0.15);
+    position: relative;
+    overflow: hidden;
+    color: var(--palette-slate-100);
+    text-align: center;
+    padding: 36px 28px;
+}
+
+.ambientGlow {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.25) 0%, rgba(var(--palette-emerald-rgb), 0) 70%);
+    pointer-events: none;
+}
+
+.celebrationIconBox {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(var(--palette-emerald-rgb), 0.2) 0%, rgba(var(--palette-emerald-500-rgb), 0.1) 100%);
+    border: 2px solid var(--brand-primary);
+    color: var(--brand-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px auto;
+    box-shadow: 0 0 25px rgba(var(--palette-emerald-rgb), 0.35);
+}
+
+.title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text-on-dark);
+    margin: 0 0 8px 0;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 0.84rem;
+    color: rgba(var(--palette-white-rgb), 0.6);
+    line-height: 1.5;
+    margin: 0 0 24px 0;
+}
+
+.activatedPlanBox {
+    background: rgba(var(--palette-white-rgb), 0.035);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 24px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.82rem;
+        color: rgba(var(--palette-white-rgb), 0.6);
+
+        .value {
+            font-weight: 700;
+            color: var(--palette-slate-50);
+        }
+
+        .highlightValue {
+            font-weight: 800;
+            color: var(--brand-primary);
+        }
+    }
+
+    .divider {
+        height: 1px;
+        background: rgba(var(--palette-white-rgb), 0.07);
+        margin: 2px 0;
+    }
+}
+
+.actionStack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .primaryBtn {
+        background: var(--button-cta-bg);
+        color: var(--button-cta-text);
+        font-weight: 800;
+        font-size: 0.88rem;
+        padding: 12px 20px;
+        border-radius: 10px;
+        border: 1px solid rgba(var(--palette-white-rgb), 0.12);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 4px 18px rgba(53, 94, 177, 0.32);
+        transition: all 0.2s;
+
+        &:hover {
+            background: var(--button-cta-hover-bg);
+            border-color: rgba(var(--palette-white-rgb), 0.22);
+            box-shadow: 0 6px 24px rgba(61, 149, 192, 0.45);
+            transform: translateY(-1px);
+        }
+    }
+
+    .secondaryBtn {
+        background: rgba(var(--palette-white-rgb), 0.05);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.12);
+        color: var(--palette-slate-300);
+        font-weight: 600;
+        font-size: 0.84rem;
+        padding: 10px 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.2s;
+
+        &:hover {
+            background: rgba(var(--palette-white-rgb), 0.09);
+            color: var(--text-on-dark);
+        }
+    }
+}
+
+:global(html.light) .modalCard,
+:global(html[data-theme='light']) .modalCard,
+:global([data-theme='light']) .modalCard {
+    background: var(--bg-surface-light);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+    box-shadow: 0 25px 60px rgba(var(--palette-slate-900-rgb), 0.12), 0 0 35px rgba(var(--palette-emerald-rgb), 0.1);
+    color: var(--text-on-light);
+
+    .title {
+        color: var(--text-on-light);
+    }
+
+    .subtitle {
+        color: var(--palette-slate-600);
+    }
+
+    .activatedPlanBox {
+        background: var(--palette-slate-50);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+
+        .row {
+            color: var(--palette-slate-500);
+
+            .value {
+                color: var(--text-on-light);
+            }
+
+            .highlightValue {
+                color: var(--palette-emerald-700);
+            }
+        }
+
+        .divider {
+            background: var(--palette-slate-200);
+        }
+    }
+
+    .actionStack {
+        .secondaryBtn {
+            background: var(--palette-slate-100);
+            border-color: var(--palette-slate-200);
+            color: var(--palette-slate-600);
+
+            &:hover {
+                background: var(--palette-slate-200);
+                color: var(--text-on-light);
+            }
+        }
+    }
+}

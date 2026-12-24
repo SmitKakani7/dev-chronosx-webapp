@@ -1,0 +1,63 @@
+// Page wrapper for the Lunar Wolf pages ported into CX (Our EA, Collaboration).
+// Recreates the Lunar Wolf site's base styles so the sections look identical,
+// and keeps them dark even when CX's light theme is active.
+.ourEaPage {
+    // Lunar Wolf is dark-only: pin CX theme tokens used by global h/p rules.
+    --text-primary: #fff;
+    color-scheme: dark;
+    background: #040709;
+    color: #fff;
+    font-family: var(--font-roboto-sans);
+
+    // Match Lunar Wolf Inter display headings & Roboto body/links.
+    :is(h1, h2, h3, h4, h5, h6) {
+        font-family: var(--font-roboto-sans);
+    }
+
+    button,
+    a {
+        font-family: var(--font-roboto-sans);
+    }
+
+    // Keep white SVG artwork white when CX light theme recolours SVGs globally.
+    :global(html.light) & {
+        svg :is(path, line, circle)[stroke="white"] {
+            stroke: #fff;
+        }
+
+        // CX's light-theme fill rule is very specific (several :not()s), so this override needs !important.
+        svg path[fill="white"] {
+            fill: #fff !important;
+        }
+    }
+
+    :global(.container) {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    :global(.container-lg) {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    :global(.container-xs) {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    :global(.container-sm4) {
+        max-width: 647px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    :global(.container-sm5) {
+        max-width: 998px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+}

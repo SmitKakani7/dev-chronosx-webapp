@@ -1,0 +1,415 @@
+// Section C: Actionable Buy/Sell Trade Signal Setup Card
+.tradeSetupCard {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @media (max-width: 768px) {
+        padding: 14px;
+        gap: 12px;
+        border-radius: 12px;
+    }
+
+    @media (max-width: 568px) {
+        padding: 12px;
+        gap: 10px;
+    }
+}
+
+.tradeSetupHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    @media (max-width: 568px) {
+        padding-bottom: 10px;
+        gap: 8px;
+    }
+}
+
+.actionBadgeWrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.actionMainBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    border-radius: 8px;
+
+    &.actionBuy {
+        background: rgba(var(--palette-emerald-500-rgb), 0.2);
+        color: var(--palette-emerald-500);
+        border: 1px solid var(--palette-emerald-500);
+        box-shadow: 0 0 16px rgba(var(--palette-emerald-500-rgb), 0.25);
+    }
+
+    &.actionSell {
+        background: var(--color-status-bearish-subtle);
+        color: var(--color-status-bearish);
+        border: 1px solid var(--color-status-bearish-border);
+        box-shadow: 0 0 16px rgba(239, 68, 68, 0.25);
+    }
+
+    &.actionNeutral {
+        background: var(--color-status-neutral-subtle);
+        color: var(--color-status-neutral);
+        border: 1px solid var(--color-status-neutral-border);
+    }
+}
+
+.signalTypeTag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--box-bg);
+    padding: 4px 10px;
+    border: 1px solid var(--box-border);
+}
+
+.rrBadge {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    .rrLabel {
+        font-size: 10px;
+        color: var(--text-faint);
+        font-weight: 700;
+    }
+
+    .rrValue {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--pill-color);
+    }
+}
+
+.setupGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.setupBox {
+    background: var(--box-bg);
+    border: 1px solid var(--box-border);
+    padding: 14px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &.slBox {
+        border-color: rgba(239, 68, 68, 0.3);
+        background: rgba(239, 68, 68, 0.05);
+    }
+}
+
+.boxTitleRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+
+    .slTextTitle {
+        color: var(--palette-red-500);
+    }
+}
+
+.copyBtn {
+    background: transparent;
+    border: none;
+    color: var(--text-faint);
+    cursor: pointer;
+    position: relative;
+
+    &:hover {
+        color: var(--pill-color);
+    }
+}
+
+.copiedPopup {
+    position: absolute;
+    top: -22px;
+    right: 0;
+    background: var(--palette-emerald-500);
+    color: var(--text-on-dark);
+    font-size: 9px;
+    padding: 2px 4px;
+}
+
+.boxPrimaryValue {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--title-color);
+}
+
+.boxSubInfo {
+    font-size: 11px;
+    color: var(--text-faint);
+}
+
+.slPrimaryValue {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--palette-red-500);
+}
+
+.slReasonInfo {
+    font-size: 11px;
+    color: var(--palette-red-400);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tpSection {
+    background: var(--box-bg);
+    border: 1px solid var(--box-border);
+    padding: 14px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tpSectionHeader {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--palette-emerald-500);
+
+    .tpHintBadge {
+        color: var(--text-faint);
+        font-weight: 500;
+    }
+}
+
+.tpGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tpPillCard {
+    background: var(--tp-card-bg, rgba(var(--palette-black-rgb), 0.35));
+    border: 1px solid var(--tp-card-border, rgba(var(--palette-emerald-rgb), 0.18));
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: rgba(var(--palette-emerald-rgb), 0.35);
+    }
+
+    .tpPillTop {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 10px;
+        color: var(--text-muted);
+
+        .tpIcon {
+            color: var(--palette-emerald-500);
+        }
+    }
+
+    .tpPillVal {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--palette-emerald-500);
+        margin-top: 4px;
+    }
+}
+
+.rationaleBox {
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    padding: 14px;
+    border-radius: 10px;
+
+    .rationaleTitle {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--pill-color);
+        margin-bottom: 6px;
+    }
+
+    .rationaleText {
+        font-size: 13px;
+        color: var(--text-primary);
+        line-height: 1.6;
+        margin: 0;
+        text-align: justify;
+        text-justify: inter-word;
+        word-break: normal;
+        overflow-wrap: break-word;
+    }
+}
+
+/* Light Mode Overrides for Trade Setup Card */
+:global(html.light),
+:global(html[data-theme='light']),
+:global([data-theme='light']),
+:global(.light),
+:global(.pdfExportLight) {
+    .tradeSetupCard,
+    .tradeSignalSetupCard {
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+
+        .tradeSetupHeader {
+            border-bottom-color: rgba(var(--palette-slate-900-rgb), 0.08);
+        }
+
+        .rrBadge {
+            .rrLabel {
+                color: var(--palette-slate-500);
+            }
+            .rrValue {
+                color: var(--text-on-light);
+            }
+        }
+
+        .cardHeaderRow h3 {
+            color: var(--text-on-light);
+        }
+
+        .setupBox {
+            background: var(--palette-slate-50);
+            border-color: rgba(var(--palette-slate-900-rgb), 0.08);
+
+            .boxTitleRow {
+                color: var(--palette-slate-500);
+            }
+
+            .boxPrimaryValue {
+                color: var(--text-on-light);
+            }
+
+            .boxSubInfo {
+                color: var(--palette-slate-500);
+            }
+
+            &.slBox {
+                background: rgba(239, 68, 68, 0.05);
+                border-color: rgba(239, 68, 68, 0.2);
+
+                .slPrimaryValue {
+                    color: var(--palette-red-600);
+                }
+
+                .slReasonInfo {
+                    color: var(--palette-red-600);
+                }
+            }
+        }
+
+        .entryBox {
+            background: var(--palette-slate-50);
+            border-color: rgba(var(--palette-slate-900-rgb), 0.1);
+
+            .boxLabel {
+                color: var(--palette-slate-500);
+            }
+
+            .boxPrimaryValue {
+                color: var(--text-on-light);
+            }
+
+            .boxSubInfo {
+                color: var(--palette-slate-500);
+            }
+        }
+
+        .slBox {
+            background: rgba(239, 68, 68, 0.05);
+            border-color: rgba(239, 68, 68, 0.2);
+
+            .slLabel {
+                color: var(--palette-red-600);
+            }
+
+            .slPrimaryValue {
+                color: var(--palette-red-600);
+            }
+        }
+
+        .tpSection {
+            background: var(--palette-slate-50);
+            border-color: rgba(var(--palette-slate-900-rgb), 0.1);
+
+            .tpSectionHeader {
+                color: var(--palette-emerald-700);
+
+                .tpHintBadge {
+                    color: var(--palette-slate-500);
+                }
+            }
+        }
+
+        .tpPillCard {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);
+            box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
+
+            .tpPillTop {
+                color: var(--palette-slate-600);
+
+                span {
+                    color: var(--palette-slate-600);
+                    font-weight: 600;
+                }
+
+                .tpIcon {
+                    color: var(--palette-emerald-500);
+                }
+            }
+
+            .tpPillVal {
+                color: var(--text-on-light);
+                font-weight: 800;
+            }
+        }
+
+        .rationaleBox {
+            background: var(--palette-emerald-100);
+            border-color: rgba(var(--palette-emerald-500-rgb), 0.25);
+
+            .rationaleTitle {
+                color: var(--palette-emerald-700);
+            }
+
+            .rationaleText {
+                color: var(--palette-slate-800);
+            }
+        }
+    }
+}

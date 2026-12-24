@@ -1,0 +1,718 @@
+.sidebar {
+
+    /* Tooltips */
+    .tooltip {
+        position: absolute;
+        left: calc(100% + 12px);
+        top: 50%;
+        transform: translateY(-50%);
+        background: #040709;
+        color: var(--brand-primary);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        pointer-events: none;
+        box-shadow: 0 4px 14px rgba(var(--palette-black-rgb), 0.5);
+        z-index: 1050;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.15s ease, transform 0.15s ease;
+
+        :global([dir="rtl"]) & {
+            left: auto;
+            right: calc(100% + 12px);
+
+            &::before {
+                right: auto;
+                left: 100%;
+                border-color: transparent transparent transparent #040709;
+            }
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: transparent #040709 transparent transparent;
+        }
+    }
+
+    .menu:hover>.tooltip,
+    .compactUpgradeBtn:hover>.tooltip,
+    .userProfileCard:hover>.tooltip,
+    .logoMark:hover>.tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(-50%) translateX(4px);
+
+        :global([dir="rtl"]) & {
+            transform: translateY(-50%) translateX(-4px);
+        }
+    }
+
+    .collapsedMenuGroup {
+        position: relative;
+
+        &:hover {
+            .flyoutMenu {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0) translateX(4px);
+
+                :global([dir="rtl"]) & {
+                    transform: translateY(0) translateX(-4px);
+                }
+            }
+        }
+    }
+
+    .flyoutMenu {
+        position: absolute;
+        left: calc(100% + 10px);
+        top: -6px;
+        background: #040709;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.4);
+        border-radius: 10px;
+        padding: 6px;
+        box-shadow: 0 10px 25px rgba(var(--palette-black-rgb), 0.8), 0 0 15px rgba(var(--palette-emerald-rgb), 0.15);
+        min-width: 170px;
+        z-index: 1050;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.15s ease, transform 0.15s ease;
+        transform: translateX(-4px);
+
+        .collapsedMenuGroup:hover & {
+            pointer-events: auto;
+        }
+
+        /* Subtle bridge so cursor can transition into flyout */
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -12px;
+            width: 14px;
+            background: transparent;
+        }
+
+        .flyoutTitle {
+            padding: 5px 8px 3px;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: rgba(var(--palette-white-rgb), 0.5);
+            font-family: var(--font-roboto-sans);
+            background: transparent;
+            border: none;
+        }
+
+        .flyoutItem {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 8px;
+            border-radius: 6px;
+            color: rgba(var(--palette-white-rgb), 0.8);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            font-family: var(--font-roboto-sans);
+            border: none;
+
+            svg {
+                width: 15px;
+                height: 15px;
+                flex-shrink: 0;
+            }
+
+            &:hover {
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                color: var(--brand-primary);
+
+                svg {
+                    color: var(--brand-primary);
+                }
+            }
+
+            &[data-active='true'] {
+                background: rgba(var(--palette-emerald-rgb), 0.2);
+                color: var(--palette-emerald-mint);
+                font-weight: 600;
+
+                svg {
+                    color: var(--brand-primary);
+                }
+            }
+        }
+    }
+}
+
+/* Confirm Logout Modal */
+.confirmOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(var(--palette-black-rgb), 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+
+    .confirmBox {
+        background: #040709;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
+        border-radius: 16px;
+        padding: 24px 22px;
+        max-width: 360px;
+        width: 100%;
+        box-shadow: 0 14px 40px rgba(var(--palette-black-rgb), 0.8), 0 0 20px rgba(var(--palette-emerald-rgb), 0.2);
+
+        h3 {
+            color: var(--text-on-dark);
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 6px 0;
+            font-family: var(--font-roboto-sans);
+        }
+
+        p {
+            color: rgba(var(--palette-white-rgb), 0.7);
+            font-size: 14px;
+            margin: 0 0 18px 0;
+            line-height: 1.45;
+            font-family: var(--font-roboto-sans);
+        }
+
+        .confirmActions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+
+            .cancelBtn {
+                padding: 9px 16px;
+                border-radius: 8px;
+                background: rgba(var(--palette-white-rgb), 0.08);
+                border: 1px solid rgba(var(--palette-white-rgb), 0.15);
+                color: var(--text-on-dark);
+                font-size: 13px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: rgba(var(--palette-white-rgb), 0.15);
+                }
+            }
+
+            .confirmLogoutBtn {
+                padding: 9px 18px;
+                border-radius: 8px;
+                background: #e53e3e;
+                border: none;
+                color: var(--text-on-dark);
+                font-size: 13px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: #c53030;
+                }
+            }
+        }
+    }
+}
+
+@keyframes fadeInSubmenu {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   COMPLETE & REFINED LIGHT MODE RULES FOR SIDEBAR
+   ============================================================ */
+:global(html.light) .sidebar,
+:global(html[data-theme='light']) .sidebar,
+:global([data-theme='light']) .sidebar,
+:global(.light) .sidebar {
+    background: var(--bg-surface-light);
+    border: none;
+    border-right: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+    .logoHeader {
+        background: var(--bg-surface-light);
+        border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        border-right: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        border-left: none;
+        border-top: none;
+    }
+
+    .quickJumpWrapper {
+        border-right: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+    }
+
+    .toggleBtn {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.16);
+        color: var(--palette-emerald-700);
+        box-shadow: 0 2px 10px rgba(var(--palette-slate-900-rgb), 0.12);
+
+        svg {
+            color: var(--palette-emerald-700);
+            stroke: var(--palette-emerald-700);
+        }
+
+        &:hover {
+            background: var(--palette-slate-100);
+            color: var(--palette-emerald-700);
+            border-color: rgba(var(--palette-emerald-rgb), 0.6);
+            box-shadow: 0 0 14px rgba(var(--palette-emerald-rgb), 0.25);
+
+            svg {
+                color: var(--palette-emerald-700);
+                stroke: var(--palette-emerald-700);
+            }
+        }
+    }
+
+    .tooltip {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+        color: var(--text-on-light);
+        box-shadow: 0 6px 18px rgba(var(--palette-slate-900-rgb), 0.1);
+
+        &::before {
+            border-color: transparent var(--palette-white) transparent transparent;
+        }
+    }
+
+    .flyoutMenu {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+        box-shadow: 0 10px 30px rgba(var(--palette-slate-900-rgb), 0.12);
+
+        .flyoutTitle {
+            color: var(--palette-slate-500);
+            background: transparent;
+            border: none;
+        }
+
+        .flyoutItem {
+            color: var(--palette-slate-700);
+            background: transparent;
+            border: none;
+
+            svg {
+                color: var(--palette-slate-500);
+            }
+
+            &:hover {
+                background: var(--palette-slate-100);
+                color: var(--palette-emerald-700);
+
+                svg {
+                    color: var(--palette-emerald-700);
+                }
+            }
+
+            &[data-active='true'] {
+                background: #e7e7e7;
+                color: var(--palette-emerald-700);
+                border: none;
+                box-shadow: none;
+
+                &:hover {
+                    background: #CED4D2;
+                    border: none;
+                    box-shadow: none;
+                }
+
+                svg {
+                    color: var(--palette-emerald-700);
+                    filter: none;
+                }
+            }
+        }
+    }
+
+    .sidebarmenu {
+        background: transparent;
+        border-right: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        border-left: none;
+        border-top: none;
+        border-bottom: none;
+
+        .menuGroup {
+            background: transparent;
+            border: none;
+        }
+
+        .menu {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--palette-slate-600);
+
+            .icon {
+                color: var(--palette-slate-500);
+                background: transparent;
+                border: none;
+                box-shadow: none;
+            }
+
+            span {
+                color: var(--palette-slate-600);
+                background: transparent;
+                border: none;
+                box-shadow: none;
+            }
+
+            .chevron {
+                color: var(--palette-slate-400);
+                background: transparent;
+                border: none;
+                box-shadow: none;
+            }
+
+            &:hover {
+                background: var(--palette-slate-100);
+                border: none;
+                outline: none;
+                box-shadow: none;
+
+                .icon {
+                    color: var(--palette-emerald-700);
+                }
+
+                span {
+                    color: var(--text-on-light);
+                }
+
+                .chevron {
+                    color: var(--palette-emerald-700);
+                }
+            }
+
+            &.active,
+            &[data-active='true'] {
+                background: #e7e7e7;
+                border: none;
+                outline: none;
+                box-shadow: none;
+
+                &:hover {
+                    background: #CED4D2;
+                    border: none;
+                    box-shadow: none;
+                }
+
+                .icon {
+                    color: var(--palette-emerald-700);
+                    filter: none;
+                }
+
+                span {
+                    color: var(--palette-emerald-700);
+                    font-weight: 600;
+                }
+
+                .chevron {
+                    color: var(--palette-emerald-700);
+                }
+
+                &::after {
+                    background: var(--palette-emerald-500);
+                    box-shadow: 0 0 6px rgba(var(--palette-emerald-500-rgb), 0.4);
+                }
+            }
+        }
+
+        .subItemsList {
+            border-left-color: rgba(var(--palette-emerald-rgb), 0.3);
+            background: transparent;
+            border-right: none;
+
+            .subMenuLink {
+                color: var(--palette-slate-500);
+                background: transparent;
+                border: none;
+                outline: none;
+
+                .subMenuIcon {
+                    color: var(--palette-slate-500);
+                    background: transparent;
+                    border: none;
+                }
+
+                span {
+                    color: var(--palette-slate-500);
+                    background: transparent;
+                    border: none;
+                }
+
+                &:hover {
+                    background: var(--palette-slate-100);
+                    border: none;
+                    outline: none;
+                    box-shadow: none;
+
+                    .subMenuIcon {
+                        color: var(--palette-emerald-700);
+                    }
+
+                    span {
+                        color: var(--text-on-light);
+                    }
+                }
+
+                &[data-active='true'] {
+                    background: #e7e7e7;
+                    color: var(--palette-emerald-700);
+                    border: none;
+                    outline: none;
+                    box-shadow: none;
+
+                    &:hover {
+                        background: #CED4D2;
+                        border: none;
+                        box-shadow: none;
+                    }
+
+                    .subMenuIcon {
+                        color: var(--palette-emerald-700);
+                        filter: none;
+                    }
+
+                    span {
+                        color: var(--palette-emerald-700);
+                        font-weight: 600;
+                    }
+
+                    &::after {
+                        background: var(--palette-emerald-500);
+                        box-shadow: 0 0 6px rgba(var(--palette-emerald-500-rgb), 0.4);
+                    }
+                }
+            }
+        }
+    }
+
+    .bottomSection {
+        border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        border-right: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        border-left: none;
+        border-bottom: none;
+        background: transparent;
+
+        .upgradeCard {
+            background: var(--palette-slate-50);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+            box-shadow: none;
+
+            &:hover {
+                background: var(--palette-slate-100);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                box-shadow: 0 4px 14px rgba(var(--palette-emerald-rgb), 0.1);
+            }
+
+            .upgradeIcon {
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                color: var(--palette-emerald-700);
+            }
+
+            .upgradeText {
+                background: transparent;
+                border: none;
+                box-shadow: none;
+
+                .upgradeSub {
+                    color: var(--palette-slate-500);
+                    background: transparent;
+                    border: none;
+                }
+
+                .upgradeMain {
+                    color: var(--palette-emerald-700);
+                    background: transparent;
+                    border: none;
+                }
+            }
+        }
+
+        .compactUpgradeBox {
+            background: transparent;
+            border: none;
+
+            .compactUpgradeBtn {
+                background: var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+                &:hover {
+                    background: var(--palette-slate-100);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                }
+            }
+        }
+
+        .profileWrapper {
+            background: transparent;
+            border: none;
+        }
+
+        .userProfileCard {
+            background: var(--palette-slate-50);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+            box-shadow: none;
+
+            &:hover {
+                background: var(--palette-slate-100);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+            }
+
+            .avatarBox {
+                background: rgba(var(--palette-emerald-rgb), 0.15);
+                border: none;
+
+                .avatarInitials {
+                    color: var(--palette-emerald-700);
+                    background: transparent;
+                }
+            }
+
+            .userInfo {
+                background: transparent;
+                border: none;
+                box-shadow: none;
+
+                .userName {
+                    color: var(--text-on-light);
+                    background: transparent;
+                    border: none;
+                }
+
+                .userSubtitle {
+                    color: var(--palette-slate-500);
+                    background: transparent;
+                    border: none;
+                }
+            }
+
+            .chevronBox {
+                color: var(--palette-emerald-700);
+                background: transparent;
+                border: none;
+                box-shadow: none;
+            }
+        }
+
+        .profileMenuDropdown {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+            box-shadow: 0 10px 30px rgba(var(--palette-slate-900-rgb), 0.12);
+
+            .dropdownHeader {
+                background: transparent;
+                border: none;
+
+                .dropdownName {
+                    color: var(--text-on-light);
+                    background: transparent;
+                }
+
+                .dropdownEmail {
+                    color: var(--palette-slate-500);
+                    background: transparent;
+                }
+            }
+
+            .dropdownDivider {
+                background: rgba(var(--palette-slate-900-rgb), 0.07);
+                border: none;
+            }
+
+            .dropdownItem {
+                color: var(--palette-slate-700);
+                background: transparent;
+                border: none;
+
+                svg {
+                    stroke: var(--palette-slate-500);
+                }
+
+                &:hover {
+                    background: var(--palette-slate-100);
+                    color: var(--palette-emerald-700);
+
+                    svg {
+                        stroke: var(--palette-emerald-700);
+                    }
+                }
+
+                &.logoutOption {
+                    color: var(--palette-red-600);
+
+                    svg {
+                        stroke: var(--palette-red-600);
+                    }
+
+                    &:hover {
+                        background: #FEE2E2;
+                        color: #B91C1C;
+
+                        svg {
+                            stroke: #B91C1C;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+:global(html.light) .confirmOverlay .confirmBox,
+:global([data-theme='light']) .confirmOverlay .confirmBox {
+    background: var(--bg-surface-light);
+    border-color: rgba(var(--palette-slate-900-rgb), 0.1);
+    box-shadow: 0 20px 50px -10px rgba(var(--palette-black-rgb), 0.1);
+
+    h3 {
+        color: var(--text-on-light);
+    }
+
+    p {
+        color: var(--palette-slate-600);
+    }
+
+    .confirmActions .cancelBtn {
+        background: var(--palette-slate-100);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.15);
+        color: var(--text-on-light);
+
+        &:hover {
+            background: var(--palette-slate-200);
+        }
+    }
+}

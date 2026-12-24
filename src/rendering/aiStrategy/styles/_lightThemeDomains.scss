@@ -1,0 +1,598 @@
+/* ============================================================
+   LIGHT THEME: UNIFIED DOMAINS, OSCILLATOR TRACKS & EMPTY LINES
+   ============================================================ */
+:global(html.light) .aiStrategyWrapper,
+:global(html[data-theme='light']) .aiStrategyWrapper,
+:global([data-theme='light']) .aiStrategyWrapper {
+    .analysisPanel {
+        /* Unified Domain Cards & Section Dividers */
+        .unifiedDomainCard,
+        .aiIntelligenceShowcaseCard {
+            border-bottom-color: var(--palette-slate-200);
+
+            .domainHeaderRow {
+                border-bottom-color: var(--palette-slate-200);
+
+                .domainTitleGroup {
+                    .domainMainTitle {
+                        color: var(--text-on-light);
+                    }
+                    .domainSubtitle {
+                        color: var(--palette-slate-500);
+                    }
+                }
+            }
+
+            .aiHeadlineBanner {
+                background: var(--palette-emerald-100);
+                border-color: #81d9ff;
+                border-left-color: var(--palette-emerald-600);
+
+                h4 {
+                    color: var(--palette-emerald-800);
+                }
+            }
+
+            .aiInsightsGrid {
+                .aiInsightCard {
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
+                    box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.04);
+
+                    .aiInsightHeader {
+                        .insightCategoryTitle {
+                            color: var(--palette-slate-600);
+                        }
+                    }
+
+                    .insightParagraph {
+                        color: var(--palette-slate-800);
+                    }
+                }
+            }
+
+            /* Unified 3-Column Architecture Dividers */
+            .threeColumnUnifiedRow {
+                >div:nth-child(1),
+                >div:nth-child(2) {
+                    border-right-color: var(--palette-slate-200);
+                }
+
+                @media (max-width: 1140px) {
+                    >div:nth-child(3) {
+                        border-top-color: var(--palette-slate-200);
+                    }
+                }
+
+                @media (max-width: 768px) {
+                    >div:nth-child(1),
+                    >div:nth-child(2) {
+                        border-bottom-color: var(--palette-slate-200);
+                    }
+                }
+            }
+
+            /* Visual Slider Block (Oscillators Column) */
+            .visualSliderBlock {
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
+
+                .sliderHeaderRow {
+                    .sliderName {
+                        color: var(--text-on-light);
+                    }
+                    .sliderValueText {
+                        color: var(--text-on-light);
+                    }
+                }
+
+                /* MACD Track - Empty Line / Baseline */
+                .macdTrack {
+                    background: var(--palette-slate-300);
+                    height: 6px;
+                    border-radius: 3px;
+
+                    .macdZeroLine {
+                        background: var(--palette-slate-500);
+                        width: 2px;
+                    }
+
+                    .macdBarFill {
+                        border-radius: 2px;
+                    }
+                }
+
+                .macdDetailsRow {
+                    color: var(--palette-slate-600);
+                    font-weight: 600;
+                }
+
+                /* Stochastic Tracks - Empty Line / Baseline */
+                .stochRow {
+                    .stochLabel {
+                        color: var(--palette-slate-600);
+                        font-weight: 600;
+                    }
+
+                    .stochBarTrack {
+                        background: var(--palette-slate-300);
+                        height: 5px;
+                        border-radius: 3px;
+
+                        .stochBarFill {
+                            border-radius: 3px;
+                        }
+                    }
+
+                    .stochValue {
+                        color: var(--text-on-light);
+                        font-weight: 700;
+                    }
+                }
+
+                /* RSI Track Needle in Light Mode */
+                .rsiTrack {
+                    height: 6px;
+                    border-radius: 3px;
+
+                    .rsiNeedlePin {
+                        background: var(--bg-surface-light);
+                        border: 2px solid var(--palette-slate-900);
+                        box-shadow: 0 1px 4px rgba(var(--palette-black-rgb), 0.3);
+                    }
+                }
+
+                .rsiThresholds {
+                    span {
+                        color: var(--palette-slate-500);
+                        font-weight: 600;
+                    }
+                }
+            }
+
+            /* Structure Confluence Score Card Progress Track */
+            .structureScoreCardColumn {
+                .structureScoreCard {
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
+
+                    .structScoreCardTop {
+                        .structCardHeading {
+                            color: var(--text-on-light);
+                        }
+                        .structCardFraction {
+                            color: var(--text-on-light);
+
+                            span {
+                                color: var(--palette-slate-500);
+                            }
+                        }
+                    }
+
+                    .structProgressTrack {
+                        background: var(--palette-slate-300);
+                        height: 7px;
+                    }
+
+                    .structScoreCardBottom {
+                        .structPctText {
+                            color: var(--text-on-light);
+                        }
+                    }
+                }
+            }
+
+            /* Clean Indicators Table in Light Mode */
+            .cleanIndicatorsListTable {
+                .indicatorTableRow {
+                    border-bottom-color: var(--palette-slate-100);
+
+                    .rowName {
+                        color: var(--palette-slate-600);
+                    }
+                    .rowValue {
+                        color: var(--text-on-light);
+                    }
+                }
+            }
+
+            /* Evidence Column in Light Mode */
+            .seamlessEvidenceColumn {
+                .evidenceHeaderTag {
+                    .evidenceTitleText {
+                        color: var(--text-on-light);
+                    }
+                }
+
+                .domainEvidenceList {
+                    li,
+                    .domainEvidenceItem {
+                        color: var(--palette-slate-700);
+                    }
+                }
+            }
+        }
+
+        /* Technical Score & Speedometer Showcase (Light Mode) */
+        .sectionHeaderRow {
+            border-bottom-color: var(--palette-slate-200);
+
+            .headerTitleGroup {
+                .headerMainTitle {
+                    color: var(--text-on-light);
+                }
+            }
+
+            .headerConfidencePill {
+                background: var(--palette-slate-100);
+                border-color: var(--palette-slate-200);
+
+                .confLabel {
+                    color: var(--palette-slate-500);
+                }
+            }
+        }
+
+        .technicalScoreShowcaseCard {
+            border-bottom-color: var(--palette-slate-200);
+
+            .pillarSummaryRow {
+                background: var(--palette-slate-50);
+                border-color: var(--palette-slate-200);
+
+                &:hover {
+                    background: var(--palette-slate-100);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.4);
+                }
+
+                .pillarMeta {
+                    .pillarIconWrap {
+                        background: var(--palette-emerald-50);
+                    }
+
+                    .pillarName {
+                        color: var(--text-on-light);
+                    }
+                }
+
+                .pillarTrackWrap {
+                    .pillarTrack {
+                        background: var(--palette-slate-200);
+                    }
+                }
+
+                .pillarScoreWrap {
+                    .pillarScoreText {
+                        color: var(--text-on-light);
+                        font-weight: 700;
+
+                        .pillarMaxScore {
+                            color: var(--palette-slate-500);
+                            font-weight: 600;
+                        }
+                    }
+
+                    .pillarSentimentBadge {
+                        &.trendBadge {
+                            color: var(--palette-emerald-700);
+                            border-color: rgba(var(--palette-emerald-600-rgb), 0.35);
+                            background: var(--palette-emerald-50);
+                        }
+
+                        &.momentumBadge {
+                            color: var(--palette-purple-600);
+                            border-color: rgba(124, 58, 237, 0.35);
+                            background: #F5F3FF;
+                        }
+
+                        &.structureBadge {
+                            color: #0284C7;
+                            border-color: rgba(2, 132, 199, 0.35);
+                            background: #F0F9FF;
+                        }
+                    }
+                }
+            }
+
+            .confluenceFormulaLine {
+                background: var(--palette-slate-100);
+                border-color: var(--palette-slate-200);
+
+                .formulaTitle {
+                    color: var(--palette-slate-500);
+                }
+
+                .formulaEquation {
+                    color: var(--text-on-light);
+                }
+            }
+        }
+
+        .speedometerContainer {
+            .speedometerScoreDisplay {
+                .speedometerScoreVal {
+                    color: var(--text-on-light);
+
+                    .scoreMax {
+                        color: var(--palette-slate-500);
+                    }
+                }
+            }
+
+            .speedometerConfidenceRow {
+                .confLabel {
+                    color: var(--palette-slate-500);
+                }
+
+                .confValue {
+                    color: var(--text-on-light);
+                }
+            }
+        }
+
+        /* Indicators Breakdown Grid (Light Mode) */
+        .indicatorsBreakdownGrid {
+            .breakdownDetailCard {
+                background: var(--bg-surface-light);
+                border: 1px solid var(--palette-slate-200);
+                box-shadow: 0 2px 12px rgba(var(--palette-slate-900-rgb), 0.04);
+
+                .cardHeaderRow {
+                    border-bottom-color: var(--palette-slate-200);
+
+                    .headerTitleGroup {
+                        .headerMainTitle {
+                            color: var(--text-on-light);
+                        }
+                    }
+                }
+
+                .trendRowHeader {
+                    .trendHeaderText {
+                        h4 {
+                            color: var(--text-on-light);
+                        }
+
+                        span {
+                            color: var(--palette-slate-500);
+                        }
+                    }
+                }
+
+                .metricGridItem {
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
+
+                    .indicatorLabelBox {
+                        color: var(--text-on-light);
+                    }
+                }
+
+                .trendConfidenceContainer {
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
+
+                    .confidenceTexts {
+                        color: var(--palette-slate-500);
+
+                        strong {
+                            color: var(--text-on-light);
+                        }
+                    }
+
+                    .confidenceTrack {
+                        background: var(--palette-slate-200);
+                    }
+                }
+
+                .momentumSliderContainer {
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
+
+                    .sliderLabelRow {
+                        .sliderName {
+                            color: var(--text-on-light);
+                        }
+
+                        .sliderValTxt {
+                            color: var(--text-on-light);
+                        }
+                    }
+
+                    .gradientTrackBg {
+                        .axisMarker {
+                            color: var(--palette-slate-500);
+                        }
+                    }
+                }
+
+                .macdMetricsContainer {
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
+
+                    .macdHeaderRow {
+                        .macdTitle {
+                            color: var(--text-on-light);
+                        }
+                    }
+
+                    .macdHistogramTrack {
+                        background: var(--palette-slate-200);
+
+                        .centerLine {
+                            background: var(--palette-slate-400);
+                        }
+                    }
+
+                    .macdSubDetailsRow {
+                        color: var(--palette-slate-500);
+                    }
+                }
+
+                .stochasticSubProgressList {
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
+
+                    .stochProgressRow {
+                        .stochLabel {
+                            color: var(--palette-slate-600);
+                        }
+
+                        .stochTrackBg {
+                            background: var(--palette-slate-200);
+                        }
+
+                        .stochValText {
+                            color: var(--text-on-light);
+                        }
+                    }
+                }
+
+                .relativeVolumeContainer {
+                    background: var(--palette-slate-50);
+                    border: 1px solid var(--palette-slate-200);
+
+                    .volHeaderRow {
+                        color: var(--palette-slate-600);
+
+                        strong {
+                            color: var(--text-on-light);
+                        }
+                    }
+
+                    .relativeVolumeTrack {
+                        background: var(--palette-slate-200);
+
+                        .volMarker {
+                            color: var(--palette-slate-500);
+                        }
+                    }
+                }
+
+                .volumeCompareGrid {
+                    .volCompareCard {
+                        background: var(--palette-slate-50);
+                        border: 1px solid var(--palette-slate-200);
+
+                        .volCompareLabel {
+                            color: var(--palette-slate-500);
+                        }
+
+                        .volCompareValue {
+                            color: var(--text-on-light);
+                        }
+                    }
+                }
+            }
+        }
+
+        /* Evidence Showcase Card (Light Mode) */
+        .evidenceShowcaseCard {
+            background: var(--bg-surface-light);
+            border: 1px solid var(--palette-slate-200);
+            box-shadow: 0 2px 12px rgba(var(--palette-slate-900-rgb), 0.04);
+
+            .evidenceSubCard {
+                background: var(--palette-slate-50);
+                border: 1px solid var(--palette-slate-200);
+
+                .evidenceCardHeader {
+                    .evidenceTypeGroup {
+                        color: var(--text-on-light);
+
+                        .evidenceTypeTitle {
+                            color: var(--text-on-light);
+                        }
+                    }
+                }
+
+                .evidenceList {
+                    .evidenceListItem {
+                        color: var(--palette-slate-700);
+                    }
+                }
+            }
+        }
+
+        /* Confluence Pillars Overview (Light Mode) */
+        .pillarsOverviewCol {
+            .pillarSummaryRow {
+                background: var(--palette-slate-50);
+                border-color: var(--palette-slate-200);
+
+                .pillarMeta {
+                    .pillarName {
+                        color: var(--text-on-light);
+                    }
+                }
+
+                .pillarScoreWrap {
+                    .pillarScoreText {
+                        color: var(--text-on-light);
+                        font-weight: 700;
+
+                        .pillarMaxScore {
+                            color: var(--palette-slate-500);
+                            font-weight: 600;
+                        }
+                    }
+
+                    .pillarSentimentBadge {
+                        &.trendBadge {
+                            color: var(--palette-emerald-700);
+                            border-color: rgba(var(--palette-emerald-600-rgb), 0.35);
+                            background: var(--palette-emerald-50);
+                        }
+
+                        &.momentumBadge {
+                            color: var(--palette-purple-600);
+                            border-color: rgba(124, 58, 237, 0.35);
+                            background: #F5F3FF;
+                        }
+
+                        &.structureBadge {
+                            color: #0284C7;
+                            border-color: rgba(2, 132, 199, 0.35);
+                            background: #F0F9FF;
+                        }
+                    }
+                }
+            }
+
+            .confluenceFormulaLine {
+                border-top-color: var(--palette-slate-200);
+
+                .formulaTitle {
+                    color: var(--palette-slate-500);
+                }
+
+                .formulaEquation {
+                    color: var(--text-on-light);
+                }
+            }
+        }
+
+        /* Generic Track Fallbacks (All progress tracks & baselines) */
+        .macdTrack {
+            background: var(--palette-slate-300);
+
+            .macdZeroLine {
+                background: var(--palette-slate-500);
+            }
+        }
+
+        .stochBarTrack {
+            background: var(--palette-slate-300);
+        }
+
+        .structProgressTrack {
+            background: var(--palette-slate-300);
+        }
+
+        .pillarTrackWrap {
+            .pillarTrack {
+                background: var(--palette-slate-300);
+            }
+        }
+    }
+}

@@ -1,0 +1,647 @@
+/* ============================================================
+   LIGHT MODE STYLING OVERRIDES FOR AI TRADE
+   ============================================================ */
+:global(html.light) .pageWrapper,
+:global(html.light) .aiTradeWrapper,
+:global(html.light) .mainWrapper {
+    background: var(--palette-slate-50);
+    color: var(--text-on-light);
+
+    .sectionDivider {
+        display: block;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.35) 50%, transparent 100%);
+        margin: 40px 0;
+    }
+
+    /* Section Headings */
+    .sectionTitle {
+        color: var(--text-on-light);
+        font-weight: 400;
+    }
+
+    .sectionSubtitle {
+        color: var(--palette-slate-600);
+        font-weight: 400;
+    }
+
+    .sectionBadge {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+        color: var(--palette-emerald-700);
+        box-shadow: 0 2px 10px rgba(var(--palette-emerald-rgb), 0.08);
+
+        span {
+            background: transparent;
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
+            color: var(--palette-emerald-700);
+            font-weight: 600;
+        }
+    }
+
+    /* 1. Hero Section */
+    .heroMainTitle {
+        color: var(--text-on-light);
+        font-weight: 400;
+    }
+
+    .heroSubtitle {
+        color: var(--palette-slate-600);
+        font-weight: 400;
+    }
+
+    .heroSecondaryBtn {
+        background: var(--button-secondary-bg);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.15);
+        color: var(--text-on-light);
+        box-shadow: var(--button-secondary-shadow);
+
+        &:hover {
+            background: var(--button-secondary-hover-bg);
+            border-color: var(--brand-primary);
+            color: var(--palette-emerald-700);
+        }
+    }
+
+    /* 2. Top Feature Highlights */
+    .highlightCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 6px 20px rgba(var(--palette-slate-900-rgb), 0.05);
+
+        &:hover {
+            border-color: var(--brand-primary);
+            box-shadow: 0 10px 30px rgba(var(--palette-emerald-rgb), 0.12);
+        }
+
+        .highlightIconBox {
+            background: var(--palette-emerald-100);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
+        }
+
+        .highlightContent {
+            background: transparent;
+
+            h4 {
+                color: var(--text-on-light);
+                background: transparent;
+            }
+
+            p {
+                color: var(--palette-slate-500);
+                background: transparent;
+            }
+        }
+    }
+
+    /* 3. 3-Step Process Cards */
+    .stepCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.25);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.05);
+
+        &:hover {
+            border-color: var(--palette-emerald-600);
+            box-shadow: 0 8px 28px rgba(var(--palette-emerald-600-rgb), 0.15);
+        }
+
+        .stepNumBadge {
+            background: var(--palette-emerald-50);
+            border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.35);
+            color: var(--palette-emerald-600);
+            font-weight: 900;
+            box-shadow: 0 2px 8px rgba(var(--palette-emerald-600-rgb), 0.1);
+        }
+
+        .stepTag {
+            background: rgba(var(--palette-emerald-600-rgb), 0.1);
+            border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.35);
+            color: var(--palette-emerald-600);
+            font-weight: 800;
+            font-size: 10px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            display: inline-flex;
+            box-shadow: none;
+            outline: none;
+            text-decoration: none;
+        }
+
+        .stepIconWrap {
+            background: var(--palette-emerald-50);
+            border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.35);
+            color: var(--palette-emerald-600);
+            box-shadow: 0 2px 8px rgba(var(--palette-emerald-600-rgb), 0.08);
+        }
+
+        .stepTitle {
+            color: var(--text-on-light);
+            font-weight: 800;
+            font-family: var(--font-roboto-sans);
+        }
+
+        .stepDesc {
+            color: var(--palette-slate-600);
+            font-weight: 500;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+    }
+
+    /* 4. Live Vision AI Scanner Demo Cockpit */
+    .scannerCockpit {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 15px 45px rgba(var(--palette-slate-900-rgb), 0.08);
+
+        .cockpitNavHeader {
+            background: var(--palette-slate-50);
+            border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+            .brandTitle {
+                color: var(--text-on-light);
+                font-weight: 700;
+            }
+
+            .tabBtn {
+                background: var(--button-secondary-bg);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+                color: var(--palette-slate-600);
+
+                &:hover {
+                    color: var(--palette-emerald-700);
+                    border-color: var(--brand-primary);
+                }
+
+                &.tabBtnActive {
+                    background: var(--color-active-bg);
+                    color: var(--brand-primary);
+                    border-color: var(--brand-primary);
+                    font-weight: 700;
+                    box-shadow: none;
+                }
+            }
+
+            .telemetryStatus {
+                color: var(--palette-emerald-700);
+            }
+        }
+
+        .chartVisualCol {
+            background: #FAFAFA;
+            border-right: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+            @include respond-to('md') {
+                border-right: none;
+                border-bottom: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+            }
+        }
+
+        .chartFrame {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+            box-shadow: 0 6px 25px rgba(var(--palette-slate-900-rgb), 0.05);
+        }
+
+        .candlestickStage {
+            background: var(--bg-surface-light);
+
+            .chartSvg {
+                line[stroke="rgba(var(--palette-white-rgb),0.06)"] {
+                    stroke: rgba(var(--palette-slate-900-rgb), 0.08);
+                }
+
+                rect[fill="rgba(var(--palette-emerald-rgb), 0.05)"] {
+                    fill: rgba(var(--palette-emerald-rgb), 0.08);
+                    stroke: rgba(var(--palette-emerald-rgb), 0.55);
+                }
+
+                text[fill="var(--brand-primary)"] {
+                    fill: var(--palette-emerald-700);
+                    font-weight: 800;
+                }
+
+                line[stroke="var(--palette-emerald-500)"] {
+                    stroke: var(--palette-emerald-600);
+                }
+
+                rect[fill="var(--palette-emerald-500)"] {
+                    fill: var(--palette-emerald-600);
+                }
+
+                text[fill="var(--palette-emerald-500)"] {
+                    fill: var(--palette-emerald-700);
+                    font-weight: 800;
+                }
+
+                line[stroke="var(--palette-red-500)"] {
+                    stroke: var(--palette-red-600);
+                }
+
+                rect[fill="var(--palette-red-500)"] {
+                    fill: var(--palette-red-600);
+                }
+
+                text[fill="var(--palette-red-500)"] {
+                    fill: var(--palette-red-600);
+                    font-weight: 800;
+                }
+            }
+        }
+
+        .scanningOverlay {
+            background: rgba(var(--palette-white-rgb), 0.95);
+
+            .scanAnimationBox {
+                h4 {
+                    color: var(--text-on-light);
+                }
+
+                p {
+                    color: var(--palette-slate-600);
+                }
+
+                .scanProgressBar {
+                    background: var(--palette-slate-200);
+                }
+            }
+        }
+
+        .visionCallout {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.38);
+            color: var(--palette-emerald-700);
+            box-shadow: 0 4px 14px rgba(var(--palette-slate-900-rgb), 0.08);
+
+            .calloutDot {
+                background: var(--palette-emerald-500);
+            }
+        }
+
+        .uploadTriggerBar {
+            background: var(--palette-slate-50);
+            border-top: 1px solid var(--palette-slate-100);
+        }
+
+        .uploadDropBtn {
+            background: var(--button-secondary-bg);
+            border: 1.5px dashed rgba(var(--palette-emerald-rgb), 0.45);
+            color: var(--palette-emerald-700);
+            box-shadow: 0 2px 6px rgba(var(--palette-slate-900-rgb), 0.03);
+
+            &:hover {
+                background: var(--color-hover-bg);
+                border-color: var(--brand-primary);
+            }
+        }
+
+        .resultCardCol {
+            background: var(--bg-surface-light);
+        }
+
+        .resultHeaderRow {
+            border-bottom: 1px solid var(--palette-slate-100);
+
+            .resultHeaderTag {
+                color: var(--palette-emerald-700);
+            }
+
+            .resultPairTitle {
+                color: var(--text-on-light);
+            }
+
+            .tfBadge {
+                background: var(--palette-slate-100);
+                color: var(--palette-slate-700);
+                border: 1px solid var(--palette-slate-200);
+            }
+
+            .resultIconBox {
+                background: var(--palette-emerald-100);
+                border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                color: var(--palette-emerald-700);
+            }
+
+            .copyBtn {
+                background: var(--button-secondary-bg);
+                border: 1px solid var(--palette-slate-200);
+                color: var(--palette-slate-600);
+
+                &:hover {
+                    background: var(--color-hover-bg);
+                    color: var(--brand-primary);
+                    border-color: var(--brand-primary);
+                }
+            }
+        }
+
+        .decisionBanner {
+            background: var(--palette-slate-100);
+            border: 1px solid var(--palette-slate-200);
+
+            .decisionLabel {
+                color: var(--palette-slate-600);
+                font-weight: 700;
+            }
+
+            .decisionBuy {
+                color: var(--palette-emerald-700);
+                font-weight: 800;
+            }
+
+            .decisionSell {
+                color: var(--palette-red-600);
+                font-weight: 800;
+            }
+
+            .convLabel {
+                color: var(--palette-slate-600);
+                font-weight: 700;
+            }
+
+            .convVal {
+                color: var(--palette-emerald-700);
+                font-weight: 900;
+            }
+        }
+
+        .executionBox {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+            box-shadow: 0 4px 15px rgba(var(--palette-emerald-rgb), 0.05);
+
+            .execHeader {
+                .targetIconBox {
+                    background: var(--palette-emerald-100);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                    color: var(--palette-emerald-700);
+                }
+
+                h5 {
+                    color: var(--palette-emerald-700);
+                    font-weight: 800;
+                }
+            }
+
+            .execRow {
+                border-bottom: 1px dashed var(--palette-slate-200);
+
+                .execKey {
+                    color: var(--text-on-light);
+                    font-weight: 600;
+                }
+
+                .execValHighlight {
+                    color: var(--palette-emerald-700);
+                    font-weight: 800;
+                }
+
+                .execValSl {
+                    color: var(--palette-red-600);
+                    font-weight: 800;
+                }
+
+                .execValTp {
+                    color: var(--palette-emerald-700);
+                    font-weight: 800;
+                }
+
+                .execValRrr {
+                    background: rgba(var(--palette-emerald-rgb), 0.14);
+                    color: var(--palette-emerald-700);
+                    font-weight: 800;
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                }
+            }
+        }
+
+        .rationaleBox {
+            background: var(--palette-slate-50);
+            border: 1px solid var(--palette-slate-200);
+
+            .rationaleHeader {
+                .lightbulbIconBox {
+                    background: var(--palette-emerald-100);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                    color: var(--palette-emerald-700);
+                }
+
+                h5 {
+                    color: var(--palette-emerald-700);
+                    font-weight: 800;
+                }
+            }
+
+            .rationaleText {
+                color: var(--palette-slate-700);
+                line-height: 1.6;
+            }
+        }
+
+        .deskActionRow {
+            .openLiveDeskBtn {
+                font-weight: 700;
+            }
+        }
+    }
+
+    /* 5. Key Capabilities Grid */
+    .featureCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        .cardGlowHover {
+            background: radial-gradient(circle at 50% 0%, rgba(var(--palette-emerald-rgb), 0.08) 0%, transparent 70%);
+        }
+
+        .featureIconWrap {
+            background: var(--palette-emerald-100);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            color: var(--palette-emerald-700);
+        }
+
+        .featureNum {
+            color: rgba(3, 105, 161, 0.45);
+        }
+
+        .featureBadgePill {
+            background: var(--palette-slate-100);
+            border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+            color: var(--palette-slate-600);
+        }
+
+        .featureCardTitle,
+        .featureTitle {
+            color: var(--text-on-light);
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .featureCardDesc,
+        .featureDesc {
+            color: var(--palette-slate-600);
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .featureCardStat,
+        .statBox {
+            background: transparent;
+            border: none;
+            border-top: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+            box-shadow: none;
+
+            .statLabel {
+                color: var(--palette-slate-500);
+                background: transparent;
+                border: none;
+            }
+
+            .statVal,
+            .statValue {
+                color: var(--palette-emerald-700);
+                font-weight: 800;
+                background: transparent;
+                border: none;
+            }
+        }
+    }
+
+    /* 6. Comparison Table */
+    .tableCard {
+        background: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 8px 30px rgba(var(--palette-slate-900-rgb), 0.05);
+
+        thead {
+            background: var(--palette-slate-100);
+        }
+
+        th {
+            background: var(--palette-slate-100);
+            color: var(--palette-slate-700);
+            font-weight: 700;
+        }
+
+        .thFeature {
+            color: var(--text-on-light);
+        }
+
+        .thManual {
+            color: var(--palette-slate-700);
+        }
+
+        thead th.thAiTrade,
+        .thAiTrade {
+            background: var(--palette-emerald-50);
+            color: var(--palette-emerald-700);
+        }
+
+        tr {
+            border-bottom: 1px solid var(--palette-slate-100);
+
+            &:hover {
+                background: var(--palette-slate-50);
+            }
+        }
+
+        .rowHighlight {
+            background: rgba(var(--palette-emerald-rgb), 0.04);
+        }
+
+        td {
+            color: var(--palette-slate-800);
+            border-bottom-color: var(--palette-slate-100);
+        }
+
+        .tdFeature {
+            color: var(--text-on-light);
+            font-weight: 700;
+        }
+
+        .tdManual {
+            color: var(--palette-slate-700);
+        }
+
+        .manualText {
+            color: var(--palette-slate-700);
+            font-weight: 600;
+        }
+
+        .genericText {
+            color: var(--palette-slate-700);
+            font-weight: 600;
+        }
+
+        .chronosText {
+            color: var(--palette-emerald-700);
+            font-weight: 700;
+        }
+
+        .statusIconWarn {
+            background: rgba(2, 132, 199, 0.12);
+            border-color: rgba(2, 132, 199, 0.35);
+            color: #0284C7;
+        }
+
+        .statusIconCross {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.35);
+            color: var(--palette-red-600);
+        }
+
+        .statusIconCheck {
+            background: rgba(var(--palette-emerald-500-rgb), 0.15);
+            border-color: rgba(var(--palette-emerald-500-rgb), 0.4);
+            color: var(--palette-emerald-600);
+        }
+
+        .tdAiTrade {
+            background: rgba(var(--palette-emerald-rgb), 0.05);
+            border-left: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+            border-right: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+            color: var(--palette-emerald-700);
+            font-weight: 700;
+        }
+    }
+
+    /* 7. FAQs */
+    .faqItem,
+    .faqItemOpen {
+        background: var(--bg-surface-light);
+        background-color: var(--bg-surface-light);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+        box-shadow: 0 4px 15px rgba(var(--palette-slate-900-rgb), 0.03);
+
+        .faqQuestionBtn {
+            color: var(--text-on-light);
+            background: transparent;
+        }
+
+        .qText {
+            color: var(--text-on-light);
+        }
+
+        .faqAnswerWrapper {
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
+        }
+
+        .faqAnswerContent {
+            border-top: 1px solid var(--palette-slate-100);
+            background: var(--bg-surface-light);
+            background-color: var(--bg-surface-light);
+
+            p {
+                color: var(--palette-slate-600);
+            }
+        }
+    }
+}

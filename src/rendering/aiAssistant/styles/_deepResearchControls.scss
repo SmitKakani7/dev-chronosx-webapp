@@ -1,0 +1,316 @@
+.chatInputBarWrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.aiAssistant {
+    .chatInputBarWrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .drControlsRoot {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 10px;
+        width: 100%;
+    }
+
+    .modeSwitcherWrap {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 9999px;
+        padding: 3px;
+        width: fit-content;
+        gap: 2px;
+        transition: all 0.2s ease;
+
+        :global(html.light) &,
+        [data-theme='light'] & {
+            background: #f1f5f9;
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+    }
+
+    .modeSwitchBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        border: none;
+        background: transparent;
+        color: #94a3b8;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        white-space: nowrap;
+
+        &:hover:not(:disabled) {
+            color: #ffffff;
+        }
+
+        :global(html.light) &:hover:not(:disabled),
+        [data-theme='light'] &:hover:not(:disabled) {
+            color: #0f172a;
+        }
+
+        &.modeSwitchActive {
+            background: rgba(0, 183, 255, 0.16);
+            color: #00b7ff;
+            box-shadow: 0 1px 4px rgba(0, 183, 255, 0.12);
+
+            :global(html.light) &,
+            [data-theme='light'] & {
+                background: #ffffff;
+                color: #0284c7;
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            }
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    .proPillBadge {
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: linear-gradient(135deg, #00b7ff 0%, #0284c7 100%);
+        color: #ffffff;
+        line-height: 1.2;
+    }
+
+    .engineBar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 4px 6px;
+        background: rgba(0, 183, 255, 0.04);
+        border: 1px solid rgba(0, 183, 255, 0.12);
+        border-radius: 8px;
+        margin-top: 2px;
+
+        :global(html.light) &,
+        [data-theme='light'] & {
+            background: #f0f9ff;
+            border-color: rgba(0, 178, 255, 0.2);
+        }
+    }
+
+    .enginePills {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .enginePill {
+        border: 1px solid transparent;
+        background: transparent;
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+
+        &:hover:not(:disabled) {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        :global(html.light) &:hover:not(:disabled),
+        [data-theme='light'] &:hover:not(:disabled) {
+            color: #0f172a;
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        &.enginePillActive {
+            background: #00b7ff;
+            color: #040709;
+            font-weight: 700;
+
+            :global(html.light) &,
+            [data-theme='light'] & {
+                background: #0284c7;
+                color: #ffffff;
+            }
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    .engineHintCaption {
+        font-size: 11px;
+        color: #64748b;
+        font-style: italic;
+        padding-right: 6px;
+
+        :global(html.light) &,
+        [data-theme='light'] & {
+            color: #64748b;
+        }
+    }
+
+    .responseBadgesRow {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+    }
+
+    .streamingStatusPill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0;
+        font-size: 12px;
+        font-weight: 500;
+        background: transparent;
+        color: #00b7ff;
+        border: none;
+
+        :global(html.light) &,
+        [data-theme='light'] & {
+            background: transparent;
+            color: #0284c7;
+            border: none;
+        }
+
+        .stageLoadingDots {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+
+            span {
+                width: 5px;
+                height: 5px;
+                background-color: #00b7ff;
+                border-radius: 50%;
+                display: inline-block;
+                animation: dotPulse 1.4s infinite ease-in-out both;
+
+                &:nth-child(1) {
+                    animation-delay: -0.32s;
+                }
+
+                &:nth-child(2) {
+                    animation-delay: -0.16s;
+                }
+
+                :global(html.light) &,
+                [data-theme='light'] & {
+                    background-color: #0284c7;
+                }
+            }
+        }
+    }
+
+    .stagePulseDot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #00b7ff;
+        box-shadow: 0 0 6px #00b7ff;
+        animation: pulseFeedDot 1.5s infinite ease-in-out;
+    }
+
+    .drBadgePill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        background: rgba(0, 183, 255, 0.15);
+        color: #00b7ff;
+        border: 1px solid rgba(0, 183, 255, 0.25);
+
+        :global(html.light) &,
+        [data-theme='light'] & {
+            background: #f0f9ff;
+            color: #0284c7;
+            border-color: rgba(0, 178, 255, 0.25);
+        }
+    }
+
+    .drBadgeIcon {
+        font-size: 12px;
+    }
+
+    .intentBadgePill {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 10.5px;
+        font-weight: 600;
+        text-transform: capitalize;
+        background: rgba(255, 255, 255, 0.06);
+        color: #94a3b8;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        :global(html.light) &,
+        [data-theme='light'] & {
+            background: #f1f5f9;
+            color: #475569;
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+    }
+
+    .freshnessBadgePill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-size: 10.5px;
+        color: #00b7ff;
+        background: rgba(0, 178, 255, 0.08);
+
+        :global(html.light) &,
+        [data-theme='light'] & {
+            background: #f0f9ff;
+            color: #0284c7;
+        }
+    }
+
+    .conflictBadgePill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-size: 10.5px;
+        color: #f59e0b;
+        background: rgba(245, 158, 11, 0.1);
+        border: 1px solid rgba(245, 158, 11, 0.25);
+
+        :global(html.light) &,
+        [data-theme='light'] & {
+            background: #fffbeb;
+            color: #d97706;
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+    }
+}

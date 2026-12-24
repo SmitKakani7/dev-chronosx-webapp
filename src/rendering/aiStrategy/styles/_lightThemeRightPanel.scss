@@ -1,0 +1,329 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+:global(html.light) .aiStrategyWrapper,
+:global(html[data-theme='light']) .aiStrategyWrapper,
+:global([data-theme='light']) .aiStrategyWrapper {
+/* 3. Right Analysis Panel & Technical Score */
+        .premiumAccordion,
+        .premiumAccordionCard {
+            background: var(--bg-surface-light);
+            border: 1px solid var(--palette-slate-200);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(var(--palette-slate-900-rgb), 0.04);
+            margin-bottom: 10px;
+            overflow: hidden;
+
+            .premiumAccordionHeader {
+                background: var(--palette-slate-50);
+                border-bottom: 1px solid var(--palette-slate-200);
+
+                span {
+                    color: var(--text-on-light);
+                    font-weight: 700;
+                }
+
+                svg {
+                    color: var(--palette-emerald-600);
+                }
+
+                &:hover {
+                    background: var(--palette-slate-100);
+                }
+            }
+
+            .premiumAccordionBody {
+                background: var(--bg-surface-light);
+                color: var(--text-on-light);
+            }
+        }
+
+        .scoreTopRow {
+            border-bottom: 1px solid var(--palette-slate-200);
+
+            .scoreTextGroup {
+                .largeScoreText {
+                    color: var(--palette-emerald-600);
+
+                    .scoreDivider {
+                        color: var(--palette-slate-400);
+                    }
+                }
+
+                .scoreTextLabel {
+                    color: var(--palette-emerald-600);
+                }
+            }
+
+            .confidenceGroup {
+                .confLabel {
+                    color: var(--palette-slate-500);
+                }
+
+                .confValue {
+                    color: var(--text-on-light);
+                }
+            }
+        }
+
+        .progressBarRow {
+            &:hover {
+                background: var(--palette-slate-50);
+            }
+
+            .progressBarLabelGroup {
+                color: var(--palette-slate-700);
+
+                svg {
+                    color: var(--palette-emerald-600);
+                }
+            }
+
+            .progressOuterTrack {
+                background: var(--palette-slate-200);
+            }
+
+            .progressValueGroup {
+                .progressScoreText {
+                    color: var(--text-on-light);
+                }
+
+                .subChevron {
+                    color: var(--palette-slate-500);
+                }
+            }
+        }
+
+        .progressSubDetailsCollapse {
+            background: var(--palette-slate-50);
+            border: 1px solid var(--palette-slate-200);
+
+            .subDetailTableGrid {
+                .subDetailMetricRow {
+                    border-bottom: 1px solid var(--palette-slate-100);
+
+                    .metricName {
+                        color: var(--palette-slate-500);
+                    }
+
+                    .metricVal {
+                        color: var(--text-on-light);
+                    }
+                }
+            }
+
+            .subDetailSimpleRows {
+                .simpleRowItem {
+                    color: var(--palette-slate-500);
+
+                    strong {
+                        color: var(--text-on-light);
+                    }
+                }
+            }
+        }
+
+        .evidenceOutlinedGroup {
+            background: var(--palette-slate-50);
+            border: 1px solid var(--palette-slate-200);
+
+            .evidenceGroupClickableHeader {
+                .evidenceTitleGroup {
+                    .groupTypeTitle {
+                        color: var(--text-on-light);
+                    }
+                }
+
+                .subChevron {
+                    color: var(--palette-slate-500);
+                }
+            }
+
+            .evidenceCollapsedBulletArea {
+                border-top: 1px solid var(--palette-slate-100);
+
+                .evidenceBulletItem {
+                    color: var(--palette-slate-700);
+                }
+            }
+        }
+
+        .trendRowHeader {
+            background: var(--palette-slate-50);
+            border: 1px solid var(--palette-slate-200);
+
+            .trendHeaderText {
+                h4 {
+                    color: var(--text-on-light);
+                }
+
+                p {
+                    color: var(--palette-slate-500);
+                }
+            }
+        }
+
+        .confluenceSummaryCard,
+        .levelsSummaryTable,
+        .strategyExecutionCard,
+        .strategyOrderCard {
+            background: var(--palette-slate-50);
+            border: 1px solid var(--palette-slate-200);
+            color: var(--text-on-light);
+
+            h4, h5, strong {
+                color: var(--text-on-light);
+            }
+
+            p, span {
+                color: var(--palette-slate-700);
+            }
+        }
+
+        .confluenceGridItem,
+        .executionMetricBox {
+            background: var(--bg-surface-light);
+            border: 1px solid var(--palette-slate-200);
+            color: var(--text-on-light);
+        }
+
+        .momentumSliderContainer,
+        .macdMetricsContainer,
+        .stochasticSubProgressList,
+        .relativeVolumeContainer,
+        .volumePressureContainer,
+        .levelsSummaryGrid,
+        .pivotPointsTable,
+        .fibonacciTable,
+        .aiSummaryCard {
+            background: var(--palette-slate-50);
+            border: 1px solid var(--palette-slate-200);
+            color: var(--text-on-light);
+
+            .sliderName,
+            .macdTitle,
+            .stochLabel,
+            .volHeaderRow,
+            .pressureHeaderRow {
+                color: var(--palette-slate-700);
+            }
+
+            .sliderValTxt,
+            .stochValText,
+            .volCompareValue,
+            strong {
+                color: var(--text-on-light);
+            }
+
+            .macdSubDetailsRow,
+            .axisMarker,
+            .volMarker {
+                color: var(--palette-slate-500);
+            }
+
+            .gradientTrackBg,
+            .macdHistogramTrack,
+            .stochTrackBg,
+            .relativeVolumeTrack {
+                background: var(--palette-slate-200);
+            }
+        }
+
+        .volCompareCard {
+            background: var(--palette-slate-50);
+            border: 1px solid var(--palette-slate-200);
+
+            .volCompareLabel {
+                color: var(--palette-slate-500);
+            }
+
+            .volCompareValue {
+                color: var(--text-on-light);
+            }
+        }
+
+        .metricBox,
+        .levelsCard,
+        .trendConfidenceContainer,
+        .confluenceBox,
+        .strategyReasoning,
+        .volMetricBox,
+        .indicatorRow,
+        .quickPosBox {
+            background: var(--palette-slate-50);
+            border-color: rgba(var(--palette-emerald-rgb), 0.2);
+            color: var(--text-on-light);
+
+            .sectionTitle,
+            .confKicker,
+            .reasoningLabel {
+                color: var(--palette-emerald-700);
+            }
+
+            p {
+                color: var(--palette-slate-700);
+            }
+
+            strong {
+                color: var(--text-on-light);
+            }
+
+            .indicatorName,
+            .sliderName,
+            .metricName {
+                color: var(--palette-slate-600);
+            }
+
+            .sliderValTxt,
+            .metricValTxt,
+            .confidenceTexts strong {
+                color: var(--text-on-light);
+            }
+
+            .confidenceTrack {
+                background: var(--palette-slate-200);
+            }
+        }
+
+        .accordionHeader {
+            background: var(--palette-slate-100);
+            border-color: rgba(var(--palette-emerald-rgb), 0.2);
+            color: var(--text-on-light);
+
+            .accTitle {
+                color: var(--text-on-light);
+            }
+
+            .accChevron {
+                color: var(--palette-slate-500);
+            }
+        }
+
+        .accordionBody {
+            background: var(--bg-surface-light);
+        }
+
+        .actionBtnGreen {
+            background: var(--brand-primary);
+            border: 1px solid var(--brand-primary);
+            color: var(--button-primary-text);
+            border-radius: 9999px;
+            box-shadow: 0 4px 14px rgba(var(--palette-emerald-rgb), 0.25);
+
+            &:hover {
+                background: var(--button-primary-hover);
+                border-color: var(--button-primary-hover);
+            }
+        }
+
+        .actionBtnOutline {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            border-radius: 9999px;
+            color: var(--palette-emerald-700);
+
+            &:hover {
+                background: rgba(var(--palette-emerald-rgb), 0.08);
+            }
+        }
+    }

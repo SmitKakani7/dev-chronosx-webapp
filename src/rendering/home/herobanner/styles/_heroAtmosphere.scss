@@ -1,0 +1,536 @@
+.herobanner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100vh;
+    padding: 140px 0 70px 0;
+    overflow: hidden;
+    background-color: #040709;
+    display: flex;
+    align-items: center;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+            linear-gradient(180deg, rgba(4, 7, 9, 0.84) 0%, rgba(15, 32, 59, 0.28) 28%, transparent 50%),
+            url('/assets/images/herobanner.png');
+        background-repeat: no-repeat;
+        background-position: center bottom;
+        background-size: cover;
+    }
+
+
+
+    :global(html.light) & {
+        background-color: var(--palette-slate-50);
+
+        &::before {
+            background-image:
+                linear-gradient(180deg, rgba(244, 248, 251, 0.78) 0%, rgba(244, 248, 251, 0.2) 25%, transparent 45%),
+                url('/assets/images/herobannerlight.png');
+        }
+
+        .gridOverlay {
+            background-image:
+                linear-gradient(to right, rgba(var(--palette-slate-900-rgb), 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(var(--palette-slate-900-rgb), 0.08) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at 50% 35%, var(--palette-black) 70%, transparent 95%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 35%, var(--palette-black) 70%, transparent 95%);
+            opacity: 0.001;
+        }
+
+        .greenSpotlightGrid {
+            opacity: 0;
+            display: none;
+        }
+
+        .ambientGlowTop,
+        .ambientGlowCenter,
+        .ambientGlowLeft,
+        .ambientGlowRight,
+        .ambientGlowBottom {
+            opacity: 0.08;
+            filter: blur(120px);
+        }
+
+        .topBadgeRow {
+            .badge {
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.45);
+                box-shadow: 0 4px 18px rgba(var(--palette-emerald-rgb), 0.12);
+
+                &:hover {
+                    background: var(--palette-emerald-100);
+                    border-color: var(--brand-primary);
+                    box-shadow: 0 6px 22px rgba(var(--palette-emerald-rgb), 0.2);
+                }
+
+                .badgeText {
+                    color: var(--palette-emerald-600);
+                    font-weight: 700;
+                    background: transparent;
+                    background-color: transparent;
+                    border: none;
+                    box-shadow: none;
+                    padding: 0;
+                }
+            }
+        }
+
+        .heroTitle {
+            color: var(--text-on-light);
+            text-shadow: none;
+
+            .titleLine1 {
+                color: var(--text-on-light);
+                text-shadow: none;
+            }
+
+            .titleLine2 {
+                color: var(--text-on-light);
+                text-shadow: none;
+
+                .gradientText {
+                    color: var(--palette-emerald-600);
+                    background: var(--palette-emerald-600);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    display: inline;
+                }
+            }
+
+            .candleIconBox {
+                background: transparent;
+                background-color: transparent;
+                border: none;
+                box-shadow: none;
+            }
+
+            .titleCandleIcon {
+                background: transparent;
+                background-color: transparent;
+                filter: none;
+            }
+
+            .greenGradient {
+                color: var(--text-on-light);
+                -webkit-text-fill-color: var(--text-on-light);
+                background: none;
+                filter: none;
+            }
+        }
+
+        .heroDesc {
+            color: var(--palette-slate-600);
+        }
+
+        .heroTickerCard {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+            box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.06);
+
+            &:hover {
+                background: var(--palette-slate-50);
+                border-color: var(--brand-primary);
+                box-shadow: 0 8px 24px rgba(var(--palette-emerald-rgb), 0.18);
+            }
+
+            .tickerLogoCircle {
+                background: var(--palette-slate-100);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.12);
+            }
+
+            .tickerCardTop {
+                .tickerCardName {
+                    color: var(--text-on-light);
+                }
+
+                .tickerCardSymbol {
+                    color: var(--palette-slate-500);
+                }
+
+                .tickerSignalPill {
+                    background: rgba(var(--palette-emerald-500-rgb), 0.12);
+                    color: var(--palette-emerald-700);
+                    border: 1px solid rgba(var(--palette-emerald-600-rgb), 0.3);
+                }
+            }
+
+            .tickerCardBottom {
+                .tickerPrice {
+                    color: var(--text-on-light);
+                }
+            }
+        }
+
+        .socialProofBar {
+            background: var(--bg-surface-light);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+            box-shadow: 0 6px 25px rgba(var(--palette-slate-900-rgb), 0.06);
+
+            .proofText {
+                .starCluster .scoreText {
+                    color: var(--text-on-light);
+                }
+
+                .verifiedSub {
+                    color: var(--palette-slate-500);
+                }
+            }
+
+            .proofDivider {
+                background: rgba(var(--palette-slate-900-rgb), 0.12);
+            }
+
+            .proofSpeed {
+                .speedHeader .speedLabel {
+                    color: var(--text-on-light);
+                }
+
+                .speedSub {
+                    color: var(--palette-emerald-700);
+                }
+            }
+        }
+    }
+
+    @include respond-to("xl") {
+        padding: 160px 0 70px 0;
+
+    }
+
+    @include respond-to("tab") {
+        padding: 110px 0 60px 0;
+        height: auto;
+    }
+
+    @include respond-to("sm") {
+        padding: 120px 0 40px 0;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 1200px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(var(--palette-emerald-rgb), 0.35) 50%, transparent 100%);
+        z-index: 5;
+        pointer-events: none;
+    }
+
+    // Scroll background wrapper for Framer Motion animation
+    .scrollBgWrapper {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    // Dynamic Ambient Atmosphere Glows - Optimized for performance
+    // Reduced blur radii significantly (from 85-100px to 40-50px) for better GPU performance
+    .ambientGlowTop,
+    .ambientGlowCenter,
+    .ambientGlowLeft,
+    .ambientGlowRight,
+    .ambientGlowBottom {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at 50% 30%, rgba(var(--palette-emerald-rgb), 0.35) 0%, rgba(var(--palette-emerald-rgb), 0.12) 50%, transparent 80%);
+        filter: blur(45px); /* Reduced from 85-100px */
+        pointer-events: none;
+        z-index: 1;
+        will-change: opacity;
+        transition: opacity 0.5s ease;
+
+        // Respect reduced motion
+        @media (prefers-reduced-motion: reduce) {
+            filter: blur(30px);
+            opacity: 0.3;
+            transition: none;
+        }
+    }
+
+    .ambientGlowTop {
+        top: -140px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 1500px;
+        height: 600px;
+    }
+
+    .ambientGlowCenter {
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        max-width: 1600px;
+        height: 800px;
+        background: radial-gradient(ellipse, rgba(var(--palette-emerald-rgb), 0.25) 0%, rgba(var(--palette-emerald-rgb), 0.1) 55%, transparent 85%);
+    }
+
+    .ambientGlowLeft {
+        top: 22%;
+        left: -140px;
+        width: 820px;
+        height: 820px;
+        background: radial-gradient(circle, rgba(25, 66, 75, 0.65) 0%, rgba(15, 32, 59, 0.36) 52%, transparent 76%);
+    }
+
+    .ambientGlowRight {
+        top: 22%;
+        right: -140px;
+        width: 820px;
+        height: 820px;
+        background: radial-gradient(circle, rgba(25, 66, 75, 0.65) 0%, rgba(15, 32, 59, 0.36) 52%, transparent 76%);
+    }
+
+    // Flanking Lunar Wolf Edge Visuals (symmetrical cyber-armored wolves)
+    .heroWolfLeft,
+    .heroWolfRight {
+        position: absolute;
+        bottom: 16px;
+        width: clamp(250px, 27vw, 455px);
+        z-index: 2;
+        pointer-events: none;
+        user-select: none;
+        will-change: transform, opacity;
+        opacity: 0.78;
+        filter: brightness(0.92) contrast(1.06) drop-shadow(0 0 36px rgba(0, 183, 255, 0.22));
+        -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 48%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.45) 78%, transparent 98%);
+        mask-image: radial-gradient(ellipse 88% 88% at 50% 48%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.45) 78%, transparent 98%);
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        @include respond-to("tab") {
+            bottom: 24px;
+            width: clamp(190px, 28vw, 290px);
+            opacity: 0.44;
+        }
+
+        @include respond-to("sm") {
+            bottom: 24px;
+            width: 175px;
+            opacity: 0.2;
+        }
+    }
+
+    .heroWolfLeft {
+        left: -24px;
+
+        img {
+            transform: scaleX(-1);
+        }
+
+        @include respond-to("sm") {
+            left: -34px;
+        }
+    }
+
+    .heroWolfRight {
+        right: -24px;
+
+        @include respond-to("sm") {
+            right: -34px;
+        }
+    }
+
+    .ambientGlowBottom {
+        bottom: -220px;
+        right: 15%;
+        width: 900px;
+        height: 550px;
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.18) 0%, rgba(var(--palette-emerald-rgb), 0.06) 45%, transparent 75%);
+    }
+
+    // Light mode - balanced atmospheric blurs and subtle wolf silhouettes
+    :global(html.light) & {
+        .ambientGlowTop,
+        .ambientGlowCenter,
+        .ambientGlowLeft,
+        .ambientGlowRight,
+        .ambientGlowBottom {
+            filter: blur(35px);
+            opacity: 0.16;
+        }
+
+        .heroWolfLeft,
+        .heroWolfRight {
+            opacity: 0.26;
+            filter: drop-shadow(0 6px 24px rgba(2, 132, 199, 0.22));
+        }
+    }
+
+    // Interactive Cursor Spotlight Glow (GPU Composited with CSS custom variables)
+    .interactiveSpotlight {
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        left: var(--mouse-x, 50%);
+        top: var(--mouse-y, 35%);
+        opacity: var(--mouse-opacity, 0);
+        transform: translate3d(-50%, -50%, 0);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(var(--palette-emerald-rgb), 0.24) 0%, rgba(var(--palette-emerald-rgb), 0.05) 50%, transparent 75%);
+        filter: blur(25px); /* Reduced from 35px */
+        pointer-events: none;
+        z-index: 2;
+        transition: opacity 0.25s ease;
+        will-change: left, top, opacity;
+
+        @include respond-to("sm") {
+            display: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            filter: blur(15px);
+            opacity: 0;
+            display: none;
+        }
+    }
+
+    // Base Grid Overlay (Subtle cyber grid complementing background)
+    .gridOverlay {
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(to right, rgba(var(--palette-white-rgb), 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(var(--palette-white-rgb), 0.04) 1px, transparent 1px);
+        background-size: 64px 64px;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.08;
+        transform: translateZ(0);
+    }
+
+    // Localized Green Spotlight Grid (Hardware accelerated via CSS custom coordinates)
+    .greenSpotlightGrid {
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(to right, rgba(var(--palette-emerald-rgb), 0.35) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(var(--palette-emerald-rgb), 0.35) 1px, transparent 1px);
+        background-size: 64px 64px;
+        pointer-events: none;
+        z-index: 2;
+        opacity: var(--mouse-opacity, 0);
+        -webkit-mask-image: radial-gradient(circle 260px at var(--mouse-x, 50%) var(--mouse-y, 35%), var(--palette-black) 0%, transparent 100%);
+        mask-image: radial-gradient(circle 260px at var(--mouse-x, 50%) var(--mouse-y, 35%), var(--palette-black) 0%, transparent 100%);
+        transition: opacity 0.25s ease;
+        will-change: opacity;
+        transform: translateZ(0);
+    }
+
+    // Side Animation Dots on Left and Right Sides
+    .sideDotsWrapper {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 3;
+        overflow: hidden;
+        transform: translateZ(0);
+        will-change: transform;
+
+        @media (prefers-reduced-motion: reduce) {
+            display: none;
+        }
+    }
+
+    .sideDotsLeft,
+    .sideDotsRight {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 32%;
+        pointer-events: none;
+    }
+
+    .sideDotsLeft {
+        left: 0;
+    }
+
+    .sideDotsRight {
+        right: 0;
+    }
+
+    .ambientPulseDot {
+        position: absolute;
+        border-radius: 50%;
+        background: var(--palette-emerald-bright);
+        box-shadow: 0 0 10px var(--brand-primary);
+        pointer-events: none;
+        animation-name: sideDotFloatPulse;
+        animation-iteration-count: infinite;
+        animation-timing-function: ease-in-out;
+        transform: translateZ(0);
+        will-change: transform, opacity;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+            opacity: 0.3;
+        }
+    }
+
+    // Animated Slope Laser Beams along Perspective Candlestick Stairs
+    .slopeLasersWrapper {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 3;
+        overflow: hidden;
+        transform: translateZ(0);
+        will-change: transform;
+
+        @media (prefers-reduced-motion: reduce) {
+            display: none;
+        }
+    }
+
+    .slopeLasersSvg {
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        display: block;
+    }
+
+    .slopeTrackLine {
+        opacity: 0.45;
+    }
+
+    .slopeActiveBeam {
+        animation-name: slopeBeamFlow;
+        animation-iteration-count: infinite;
+        animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+            opacity: 0.2;
+        }
+    }
+
+    :global(.container) {
+        position: relative;
+        z-index: 4;
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+
+        @include respond-to("sm") {
+            padding: 0 16px;
+        }
+    }
+}

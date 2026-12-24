@@ -1,0 +1,334 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+/* ══════════════════════════════════════════════════════════════
+   INTERACTIVE OPTION SELECTOR BOX DOCKED ABOVE INPUT
+   ══════════════════════════════════════════════════════════════ */
+
+.interactiveOptionBox {
+    width: 90%;
+    background: rgba(10, 17, 26, 0.98);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin: auto;
+    box-sizing: border-box;
+    box-shadow: 0 12px 36px rgba(var(--palette-black-rgb), 0.6), 0 0 20px rgba(var(--palette-emerald-rgb), 0.1);
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: popupFadeIn 0.2s ease;
+    outline: none;
+
+    &:focus,
+    &:focus-visible,
+    &:focus-within {
+        outline: none;
+    }
+
+    [data-theme='light'] & {
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-emerald-600-rgb), 0.25);
+        box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.08);
+    }
+}
+
+.optionBoxHeaderRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    user-select: none;
+}
+
+.stepCounterBadge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--palette-slate-500);
+    letter-spacing: 0.5px;
+    user-select: none;
+
+    [data-theme='light'] & {
+        color: var(--palette-slate-400);
+    }
+}
+
+.optionBoxHintsRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10.5px;
+    color: var(--palette-slate-500);
+    font-weight: 500;
+    user-select: none;
+
+    .hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+
+        kbd {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            background: rgba(var(--palette-white-rgb), 0.08);
+            border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+            border-radius: 4px;
+            font-size: 9.5px;
+            color: var(--palette-slate-400);
+            font-family:var(--font-roboto-sans);
+            box-sizing: border-box;
+
+            svg {
+                display: block;
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    [data-theme='light'] & {
+        color: var(--palette-slate-600);
+
+        .hint kbd {
+            background: var(--palette-slate-200);
+            border-color: rgba(var(--palette-black-rgb), 0.12);
+            color: var(--palette-slate-700);
+        }
+    }
+}
+
+.optionBoxQuestion {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-on-dark);
+    line-height: 1.4;
+    user-select: none;
+
+    [data-theme='light'] & {
+        color: var(--text-on-light);
+    }
+}
+
+.optionBoxDescription {
+    font-size: 11.5px;
+    color: var(--palette-slate-400);
+    line-height: 1.45;
+    margin-top: -4px;
+    margin-bottom: 2px;
+    user-select: none;
+
+    [data-theme='light'] & {
+        color: var(--palette-slate-500);
+    }
+}
+
+.optionChoicesList {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.optionChoiceItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s ease;
+    color: var(--palette-slate-200);
+    font-family:var(--font-roboto-sans);
+    width: 100%;
+    outline: none;
+
+    &:focus,
+    &:focus-visible {
+        outline: none;
+    }
+
+    &:hover:not(.selectedOption) {
+        background: rgba(var(--palette-white-rgb), 0.03);
+        color: var(--text-on-dark);
+    }
+
+    &.selectedOption {
+        background: rgba(16, 46, 68, 0.92);
+        color: var(--text-on-dark);
+
+        .choiceTitle {
+            color: var(--brand-primary);
+        }
+    }
+
+    [data-theme='light'] & {
+        color: var(--palette-slate-700);
+
+        &:hover:not(.selectedOption) {
+            background: rgba(var(--palette-black-rgb), 0.03);
+            color: var(--text-on-light);
+        }
+
+        &.selectedOption {
+            background: var(--palette-emerald-50);
+            border-color: #81d9ff;
+            color: var(--palette-emerald-800);
+
+            .choiceTitle {
+                color: var(--palette-emerald-600);
+            }
+        }
+    }
+}
+
+.selectedArrowPrefix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+
+    &.placeholderArrow {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &.visibleArrow {
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+.choiceTextContainer {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.choiceTitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-on-dark);
+    white-space: nowrap;
+
+    [data-theme='light'] & {
+        color: var(--text-on-light);
+    }
+}
+
+.choiceDesc {
+    font-size: 11.5px;
+    color: var(--palette-slate-400);
+    font-weight: 400;
+}
+
+/* Inline answer typing bar */
+.optionInlineInputWrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 25, 38, 0.85);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+    border-radius: 8px;
+    padding: 4px 8px 4px 12px;
+    margin-top: 4px;
+
+    input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--text-on-dark);
+        font-size: 12.5px;
+        font-family:var(--font-roboto-sans);
+
+        &::placeholder {
+            color: var(--palette-slate-500);
+        }
+    }
+
+    [data-theme='light'] & {
+        background: var(--palette-slate-50);
+        border-color: rgba(var(--palette-black-rgb), 0.08);
+
+        input {
+            color: var(--text-on-light);
+
+            &::placeholder {
+                color: var(--palette-slate-400);
+            }
+        }
+    }
+}
+
+.inlineSendBtn {
+    background: transparent;
+    border: none;
+    color: var(--brand-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+
+    &:hover:not(:disabled) {
+        transform: scale(1.1);
+        color: var(--text-on-dark);
+    }
+
+    &:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+}
+
+/* Bottom Persistent Input Bar (with breadcrumbs) */
+.bottomChatInputBar {
+    padding: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+    margin-top: auto;
+
+    [data-theme='light'] & {
+        background: transparent;
+    }
+}
+
+.chatBreadcrumbRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--palette-slate-400);
+    padding-left: 2px;
+}
+
+.breadcrumbTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(var(--palette-emerald-rgb), 0.1);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    color: var(--brand-primary);
+    font-weight: 600;
+}

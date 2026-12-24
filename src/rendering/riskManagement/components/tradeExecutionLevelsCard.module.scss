@@ -1,0 +1,136 @@
+.chartContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.ladderWrap {
+    width: 100%;
+    background: #081016;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.05);
+    border-radius: 12px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.ladderSvg {
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    display: block;
+    overflow: visible;
+}
+
+.executionFooter {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.footerItem {
+    background: #081016;
+    border: 1px solid rgba(var(--palette-white-rgb), 0.05);
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fLabel {
+    font-size: 11px;
+    color: var(--palette-slate-400);
+    font-weight: 500;
+}
+
+.fValue {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--palette-slate-100);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fValueHighlight {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--brand-primary);
+}
+
+.unit {
+    font-size: 11px;
+    color: var(--palette-slate-500);
+    font-weight: 600;
+}
+
+.statusPill {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    color: var(--brand-primary);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+}
+
+.entryLine {
+    stroke: var(--text-on-dark);
+}
+
+.entryDot {
+    fill: var(--text-on-dark);
+}
+
+.entryText {
+    fill: var(--palette-slate-100);
+}
+
+/* Light Mode Overrides */
+:global(html.light),
+:global([data-theme='light']) {
+    .ladderWrap {
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
+    }
+
+    .footerItem {
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
+    }
+
+    .fLabel {
+        color: var(--palette-slate-500);
+    }
+
+    .fValue {
+        color: var(--text-on-light);
+    }
+
+    .unit {
+        color: var(--palette-slate-500);
+    }
+
+    .entryLine {
+        stroke: var(--text-on-light);
+    }
+
+    .entryDot {
+        fill: var(--text-on-light);
+    }
+
+    .entryText {
+        fill: var(--text-on-light);
+    }
+
+    .statusPill {
+        background: #dcfce7;
+        color: #15803d;
+        border-color: #bbf7d0;
+    }
+}

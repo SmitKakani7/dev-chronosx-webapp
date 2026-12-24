@@ -1,0 +1,462 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../styles/sectionBase' as base;
+
+.ecosystemSection {
+  @include base.section-shell(112px 0);
+  background-color: #03070e;
+  border-top: 1px solid rgba(129, 217, 255, 0.12);
+  scroll-margin-top: 80px;
+
+  &::after {
+    @include base.glow-blob(right, top);
+  }
+
+  &::before {
+    @include base.glow-blob(left, bottom);
+  }
+
+  :global(.container-lg) {
+    @include base.content-layer;
+  }
+
+  .title {
+    text-align: center;
+    @include base.section-title(center);
+    margin-bottom: 12px;
+
+    .eyebrow {
+      @include base.eyebrow;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin-bottom: 22px;
+    }
+
+    p {
+      max-width: 720px;
+      margin: 0 auto 12px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(var(--palette-white-rgb), 0.74);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      @include respond-to("sm") {
+        font-size: 14.5px;
+      }
+    }
+  }
+
+  // ── Tabs ────────────────────────────────────────────────────────────────
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 52px 0 32px 0;
+
+    @include respond-to("md") {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 40px 0 24px 0;
+    }
+
+    @include respond-to("sm") {
+      grid-template-columns: 1fr;
+      margin: 32px 0 20px 0;
+      gap: 10px;
+    }
+
+    .tab {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      min-height: 58px;
+      border-radius: 14px;
+      border: 1px solid rgba(129, 217, 255, 0.14);
+      background: rgba(11, 20, 34, 0.65);
+      color: rgba(var(--palette-white-rgb), 0.74);
+      font-family: var(--font-roboto-sans);
+      font-size: 15.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 16%;
+        right: 16%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #81d9ff, transparent);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      @include respond-to("sm") {
+        padding: 14px 16px;
+        gap: 10px;
+        font-size: 14.5px;
+      }
+
+      .tabNumber {
+        color: rgba(129, 217, 255, 0.5);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .tabIcon {
+        display: flex;
+        color: #81d9ff;
+      }
+
+      &:hover {
+        color: #fff;
+        transform: translateY(-2px);
+        border-color: rgba(129, 217, 255, 0.4);
+        background: rgba(14, 27, 46, 0.85);
+      }
+
+      &:focus-visible {
+        outline: none;
+        border-color: #81d9ff;
+      }
+
+      &.active {
+        color: #fff;
+        border-color: rgba(129, 217, 255, 0.48);
+        background: linear-gradient(155deg, rgba(16, 36, 58, 0.94) 0%, rgba(8, 16, 28, 0.98) 100%);
+        box-shadow: 0 12px 30px rgba(0, 183, 255, 0.16), inset 0 1px 0 rgba(129, 217, 255, 0.24);
+
+        &::before {
+          opacity: 1;
+        }
+
+        .tabNumber {
+          color: #81d9ff;
+        }
+      }
+    }
+  }
+
+  // ── Spacious Multi-Section Panel ────────────────────────────────────────
+  .panel {
+    position: relative;
+    overflow: hidden;
+    padding: 44px 46px;
+    border-radius: 22px;
+    border: 1px solid rgba(129, 217, 255, 0.18);
+    background:
+      radial-gradient(circle at 14% 0%, rgba(0, 183, 255, 0.12) 0%, transparent 48%),
+      linear-gradient(160deg, rgba(11, 22, 38, 0.92) 0%, rgba(6, 12, 21, 0.97) 100%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(129, 217, 255, 0.14);
+
+    @include respond-to("md") {
+      padding: 32px 26px;
+    }
+
+    @include respond-to("sm") {
+      padding: 24px 18px;
+      border-radius: 18px;
+    }
+
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  // ── 1. Overview Sub-Section ─────────────────────────────────────────────
+  .introSection {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(129, 217, 255, 0.14);
+
+    @include respond-to("md") {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      padding-bottom: 28px;
+    }
+  }
+
+  .introMain {
+    max-width: 720px;
+
+    .panelHead {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 18px 0;
+
+      .iconBadge {
+        @include base.icon-badge;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        border: 1px solid rgba(129, 217, 255, 0.3);
+        background: rgba(0, 183, 255, 0.12);
+        color: #81d9ff;
+      }
+
+      .number {
+        font-size: 30px;
+        font-weight: 700;
+        font-style: italic;
+        line-height: 1;
+        color: rgba(129, 217, 255, 0.28);
+      }
+    }
+
+    h3 {
+      color: #fff;
+      font-size: clamp(24px, 2.4vw, 32px);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+    }
+
+    h4 {
+      color: #81d9ff;
+      font-size: 16.5px;
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.4;
+      margin: 0 0 18px 0;
+    }
+  }
+
+  .introParagraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    p {
+      color: rgba(var(--palette-white-rgb), 0.76);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.7;
+      margin: 0;
+    }
+  }
+
+  .ctaWrap {
+    flex-shrink: 0;
+    @include base.pill-buttons;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      padding: 14px 28px;
+      white-space: nowrap;
+
+      @include respond-to("sm") {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+
+  // ── 2. Separate Stacked Sub-Sections (No Narrow Cramped Boxes) ──────────
+  .subSectionsStack {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    padding-top: 34px;
+
+    @include respond-to("sm") {
+      gap: 26px;
+      padding-top: 26px;
+    }
+  }
+
+  .subSection {
+    padding-bottom: 34px;
+    border-bottom: 1px solid rgba(129, 217, 255, 0.1);
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    @include respond-to("sm") {
+      padding-bottom: 26px;
+    }
+  }
+
+  .subSectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+
+    h5 {
+      color: #81d9ff;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1.3;
+      text-transform: uppercase;
+      margin: 0;
+    }
+  }
+
+  .subSectionCount {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: rgba(129, 217, 255, 0.55);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(0, 183, 255, 0.08);
+    border: 1px solid rgba(129, 217, 255, 0.18);
+  }
+
+  .itemsGrid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 28px;
+
+    @include respond-to("md") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 22px;
+    }
+
+    @include respond-to("sm") {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: rgba(var(--palette-white-rgb), 0.84);
+      font-size: 14.5px;
+      font-weight: 300;
+      line-height: 1.55;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(129, 217, 255, 0.08);
+      transition: border-color 0.22s ease, background 0.22s ease;
+
+      &:hover {
+        background: rgba(0, 183, 255, 0.06);
+        border-color: rgba(129, 217, 255, 0.24);
+      }
+
+      .check {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+        border-radius: 50%;
+        color: #81d9ff;
+        border: 1px solid rgba(129, 217, 255, 0.35);
+        background: rgba(0, 183, 255, 0.1);
+      }
+    }
+  }
+
+  // ── 3. Steps Sub-Section ────────────────────────────────────────────────
+  .steps {
+    margin: 34px 0 0 0;
+    padding: 34px 0 0 0;
+    border-top: 1px solid rgba(129, 217, 255, 0.14);
+  }
+
+  .stepsRow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 17px;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(28, 94, 122, 0) 0%, #38bdf8 50%, rgba(28, 94, 122, 0) 100%);
+    }
+
+    @include respond-to("md") {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 24px;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    @include respond-to("sm") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stepItem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+
+      .stepNumber {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1.5px solid #81d9ff;
+        background: #08121f;
+        color: #fff;
+        font-size: 12.5px;
+        font-weight: 700;
+        margin: 0 0 12px 0;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 0 14px rgba(0, 183, 255, 0.25);
+      }
+
+      strong {
+        color: #fff;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.35;
+        margin: 0 0 6px 0;
+      }
+
+      p {
+        color: rgba(var(--palette-white-rgb), 0.65);
+        font-size: 12.5px;
+        line-height: 1.5;
+        margin: 0;
+      }
+    }
+  }
+}

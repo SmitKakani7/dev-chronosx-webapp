@@ -1,0 +1,773 @@
+/* ============================================================
+   COMPLETE & THOROUGH LIGHT MODE OVERRIDES FOR DASHBOARD
+   ============================================================ */
+:global(html.light) .modernDashboard,
+:global([data-theme='light']) .modernDashboard {
+    color: var(--text-on-light);
+
+    /* Barometer */
+    .marketBarometer {
+        background:
+            radial-gradient(ellipse 40% 90% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.08) 0%, transparent 70%),
+            radial-gradient(ellipse 40% 90% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.08) 0%, transparent 70%),
+            var(--palette-white);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+        box-shadow: 0 4px 20px -2px rgba(var(--palette-emerald-rgb), 0.08);
+
+        .baroLabel {
+            color: var(--palette-slate-500);
+        }
+
+        .macroEventBadge {
+            background: rgba(239, 68, 68, 0.08);
+            border-color: rgba(239, 68, 68, 0.25);
+            color: var(--text-on-light);
+        }
+    }
+
+    /* 1. Hologram Hero Terminal in Light Mode */
+    .hologramHero {
+        background:
+            radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            #edf4fa;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+        box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+
+        .heroBackdropWrap {
+            display: none;
+        }
+
+        .heroHeadline {
+            color: var(--text-on-light);
+
+            .nameGradient {
+                color: var(--palette-emerald-600);
+                background: var(--palette-emerald-600);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                display: inline;
+            }
+        }
+
+        .heroSubtext {
+            color: var(--palette-slate-600);
+        }
+
+    }
+
+    /* Hero Chart Section in Light Mode */
+    .heroChartSection {
+        background:
+            radial-gradient(ellipse 60% 60% at 50% 0%, rgba(var(--palette-emerald-rgb), 0.08) 0%, transparent 70%),
+            var(--palette-slate-50);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+        box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.06);
+
+        .chartTitleGroup {
+            .titleTextCol {
+                .chartTitle {
+                    color: var(--text-on-light);
+                    font-size: 16px;
+                    font-weight: 700;
+                    font-family: var(--font-roboto-sans);
+                }
+
+                .chartSubtitle {
+                    color: var(--palette-slate-500);
+                }
+            }
+        }
+
+        .headerRightGroup {
+            .chartSubBadge {
+                background: rgba(var(--palette-emerald-rgb), 0.12);
+                border-color: rgba(var(--palette-emerald-rgb), 0.3);
+                color: var(--palette-emerald-700);
+            }
+
+            .timeframeFilterGroup {
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.1);
+                border-radius: 50px;
+
+                .tfBtn {
+                    color: var(--palette-slate-500);
+                    border-radius: 50px;
+
+                    &:hover {
+                        color: var(--text-on-light);
+                    }
+
+                    &.activeTf {
+                        background: var(--brand-primary);
+                        color: var(--button-primary-text);
+                    }
+                }
+            }
+        }
+
+        .splineCanvasWrap {
+            .floatingChartTooltip {
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                box-shadow: 0 4px 16px rgba(var(--palette-slate-900-rgb), 0.12);
+
+                .tooltipDay {
+                    color: var(--palette-slate-500);
+                }
+
+                .tooltipVal {
+                    color: var(--palette-emerald-700);
+                }
+            }
+
+            .splineSvg line {
+                stroke: rgba(var(--palette-slate-900-rgb), 0.08);
+            }
+
+            .chartPointsOverlay {
+                .dataPointMarker {
+                    .pointHalo {
+                        background: rgba(var(--palette-emerald-500-rgb), 0.22);
+                    }
+
+                    .pointDot {
+                        background: var(--palette-emerald-500);
+                        border: 2px solid var(--palette-white);
+                        box-shadow: 0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.45);
+                    }
+
+                    &:hover,
+                    &.activeMarker {
+                        .pointHalo {
+                            background: rgba(var(--palette-emerald-600-rgb), 0.3);
+                        }
+
+                        .pointDot {
+                            background: var(--palette-emerald-600);
+                            border-color: var(--palette-white);
+                            box-shadow: 0 0 12px rgba(var(--palette-emerald-600-rgb), 0.6);
+                        }
+                    }
+
+                    &.todayMarker .pointDot {
+                        background: var(--palette-emerald-600);
+                        box-shadow: 0 0 10px rgba(var(--palette-emerald-600-rgb), 0.5);
+                    }
+                }
+            }
+
+            .chartTimeLabels {
+                .dayLabelItem {
+                    .dayName {
+                        color: var(--palette-slate-500);
+                    }
+
+                    .dayVal {
+                        color: var(--text-on-light);
+                    }
+
+                    &.todayLabel {
+                        .dayName {
+                            color: var(--palette-emerald-700);
+                        }
+
+                        .dayVal {
+                            color: var(--palette-emerald-700);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* 2. Daily Stats Side Card in Light Mode */
+    .dailyStatsSideCard {
+        background:
+            radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            #edf4fa;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+        box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+
+        .dailyStatsHeader {
+            .headerTitleWrap {
+                color: var(--text-on-light);
+                font-size: 16px;
+                font-weight: 700;
+                font-family: var(--font-roboto-sans);
+
+                .infoBtn {
+                    background: var(--palette-slate-100);
+                    color: var(--palette-slate-500);
+
+                    &:hover {
+                        background: var(--palette-slate-200);
+                        color: var(--text-on-light);
+                    }
+                }
+            }
+
+            .shareBtn {
+                background: var(--palette-slate-100);
+                color: var(--palette-slate-500);
+
+                &:hover {
+                    background: var(--palette-slate-200);
+                    color: var(--text-on-light);
+                }
+            }
+        }
+
+        .dailyStatsRows {
+            .statPillRow {
+                background:
+                    radial-gradient(ellipse 60% 80% at 0% 0%, rgba(var(--palette-emerald-rgb), 0.08) 0%, transparent 70%),
+                    var(--palette-slate-50);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
+                box-shadow: 0 2px 8px rgba(var(--palette-emerald-rgb), 0.04);
+
+                &:hover {
+                    background:
+                        radial-gradient(ellipse 60% 80% at 0% 0%, rgba(var(--palette-emerald-rgb), 0.14) 0%, transparent 70%),
+                        var(--palette-slate-100);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.45);
+                    box-shadow: 0 6px 20px rgba(var(--palette-emerald-rgb), 0.12);
+
+                    .rowCtaLink {
+                        color: var(--palette-emerald-700);
+                    }
+                }
+
+                .rowTopHeader {
+                    .rowTitleWrap {
+                        .rowTitle {
+                            color: var(--text-on-light);
+                        }
+
+                        .rowDesc {
+                            color: var(--palette-slate-500);
+                        }
+                    }
+
+                    .rowIconWrap.greenIcon {
+                        background: rgba(var(--palette-emerald-rgb), 0.14);
+                        border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                        color: var(--palette-emerald-700);
+                        border-radius: 9px;
+                        box-shadow: none;
+                    }
+                }
+
+                .bigNumWrap {
+                    .statBigNum {
+                        color: var(--text-on-light);
+                        text-shadow: none;
+                    }
+                }
+
+                .rowCtaLink {
+                    color: var(--palette-emerald-700);
+                }
+            }
+        }
+    }
+
+    /* Featured Brokers Section in Light Mode */
+    .featuredBrokersSection {
+        .featuredBrokersHeader {
+            .featuredBrokersTitle {
+                color: var(--text-on-light);
+            }
+        }
+
+        :global([data-component="broker-card"]),
+        :global(.brokerCard) {
+            background: #faf9f9;
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+            box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+        }
+
+        .hubCard {
+            background:
+                radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+                radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                #edf4fa;
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+            box-shadow: 0 6px 24px rgba(var(--palette-emerald-rgb), 0.08), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+
+            &:hover {
+                box-shadow: 0 12px 30px rgba(var(--palette-emerald-rgb), 0.16), 0 4px 18px rgba(var(--palette-black-rgb), 0.07);
+                border-color: rgba(var(--palette-emerald-rgb), 0.45);
+
+                .bannerCtaArrow {
+                    background: var(--palette-emerald-600);
+                    color: var(--palette-white);
+                }
+            }
+
+            .bannerIconBadge {
+                background: rgba(var(--palette-emerald-rgb), 0.14);
+                border-color: rgba(var(--palette-emerald-rgb), 0.3);
+                color: var(--palette-emerald-600);
+            }
+
+            .bannerLogoBadge {
+                background: var(--bg-surface-light);
+                border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+
+                &.bannerLogoLight {
+                    background: var(--bg-surface-light);
+                }
+            }
+
+            .bannerCardTitle {
+                color: var(--text-on-light);
+            }
+
+            .bannerSubtitle {
+                color: var(--palette-emerald-600);
+            }
+
+            .bannerTag {
+                color: var(--palette-slate-600);
+                background: rgba(var(--palette-slate-900-rgb), 0.05);
+                border-color: rgba(var(--palette-slate-900-rgb), 0.1);
+            }
+
+            .bannerDescription {
+                color: var(--palette-slate-600);
+            }
+
+            .bannerFooter {
+                border-top-color: rgba(var(--palette-slate-900-rgb), 0.08);
+            }
+
+            .brokerVisitBtn {
+                background: var(--palette-slate-50);
+                color: var(--palette-slate-700);
+                border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+
+                &:hover {
+                    background: var(--palette-slate-100);
+                    color: var(--text-on-light);
+                    border-color: rgba(var(--palette-slate-900-rgb), 0.25);
+                }
+            }
+
+            .brokerDetailsBtn {
+                background: var(--brand-primary);
+                border-color: var(--brand-primary);
+                color: var(--button-primary-text);
+                box-shadow: 0 4px 14px rgba(var(--palette-emerald-rgb), 0.3);
+
+                &:hover {
+                    background: var(--button-primary-hover);
+                    border-color: var(--button-primary-hover);
+                    box-shadow: 0 6px 18px rgba(var(--palette-emerald-rgb), 0.45);
+                }
+            }
+
+            .bannerCtaText {
+                color: var(--palette-emerald-700);
+            }
+
+            .bannerCtaArrow {
+                background: rgba(var(--palette-emerald-rgb), 0.14);
+                color: var(--palette-emerald-700);
+            }
+        }
+    }
+
+    /* 3. Recent Activity & Feed Column in Light Mode */
+    .feedColumn {
+        .feedHeader {
+            .feedTitleWrap h3 {
+                color: var(--text-on-light);
+                font-size: 16px;
+                font-weight: 700;
+                font-family: var(--font-roboto-sans);
+            }
+
+            .filterPills {
+                background: var(--palette-slate-100);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+
+                .filterTab {
+                    color: var(--palette-slate-500);
+
+                    &.filterTabActive {
+                        background: var(--brand-primary);
+                        color: var(--button-primary-text);
+                    }
+                }
+            }
+        }
+
+        .feedCardContainer {
+            .activityRowItem {
+                background:
+                    radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                    radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+                    radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                    #edf4fa;
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+                box-shadow: none;
+
+                &:hover {
+                    background:
+                        radial-gradient(ellipse 60% 80% at 0% 0%, rgba(var(--palette-emerald-rgb), 0.14) 0%, transparent 70%),
+                        var(--palette-slate-50);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.45);
+                    box-shadow: none;
+
+                    .actAction {
+                        color: var(--palette-emerald-700);
+                    }
+
+                    .actIndexBadge {
+                        background: rgba(var(--palette-emerald-rgb), 0.22);
+                    }
+                }
+
+                .actIndexBadge {
+                    background: rgba(var(--palette-emerald-rgb), 0.14);
+                    border: none;
+                    color: var(--palette-emerald-700);
+                    font-weight: 700;
+                    font-size: 14px;
+                }
+
+                .skeletonBar {
+                    background: linear-gradient(90deg,
+                            var(--palette-slate-200) 25%,
+                            rgba(var(--palette-emerald-rgb), 0.2) 50%,
+                            var(--palette-slate-200) 75%);
+                    background-size: 200% 100%;
+                }
+
+                .actContent {
+                    .actHeaderRow {
+                        .actMainTitle {
+                            color: var(--text-on-light);
+                            font-size: 14px;
+                            font-weight: 700;
+                            font-family: var(--font-roboto-sans);
+                        }
+
+                        .actTypeTag {
+                            background: rgba(var(--palette-emerald-rgb), 0.1);
+                            border-color: rgba(var(--palette-emerald-rgb), 0.25);
+                            color: var(--palette-emerald-700);
+                        }
+
+                        .actSignalTag {
+                            &.signalSell {
+                                background: rgba(239, 68, 68, 0.12);
+                                border-color: rgba(239, 68, 68, 0.3);
+                                color: var(--palette-red-600);
+                            }
+
+                            &.signalBuy {
+                                background: rgba(var(--palette-emerald-500-rgb), 0.12);
+                                border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+                                color: var(--palette-emerald-700);
+                            }
+                        }
+
+                        .actTime {
+                            color: var(--palette-slate-500);
+                        }
+                    }
+
+                    .actDescription {
+                        color: var(--palette-slate-600);
+                    }
+                }
+
+                .actAction {
+                    color: var(--palette-emerald-700);
+                    background: rgba(var(--palette-emerald-rgb), 0.08);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.2);
+                }
+            }
+
+            .emptyFeed {
+                background: var(--bg-surface-light);
+                border: 1px solid rgba(var(--palette-slate-900-rgb), 0.09);
+                color: var(--palette-slate-500);
+
+                p {
+                    color: var(--palette-slate-600);
+                }
+
+                .firstScanBtn {
+                    background: rgba(var(--palette-emerald-rgb), 0.12);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.3);
+                    color: var(--palette-emerald-700);
+                }
+            }
+
+            .loadingBox {
+                color: var(--palette-slate-500);
+            }
+        }
+    }
+
+    /* 4. Quick Actions Hub in Light Mode */
+    .quickHubColumn {
+        .hubHeader {
+            .hubHeaderLeft {
+                .hubHeaderIcon {
+                    background: rgba(var(--palette-emerald-rgb), 0.14);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                    border-radius: 9px;
+                }
+
+                h3 {
+                    color: var(--text-on-light);
+                    font-size: 16px;
+                    font-weight: 700;
+                    font-family: var(--font-roboto-sans);
+                }
+            }
+        }
+
+        .modernToolCard {
+            background:
+                radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+                radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                #edf4fa;
+            border: none;
+            box-shadow: none;
+
+            &:hover {
+                background:
+                    radial-gradient(ellipse 60% 70% at 0% 0%, rgba(var(--palette-emerald-rgb), 0.24) 0%, transparent 70%),
+                    radial-gradient(ellipse 60% 70% at 100% 100%, rgba(var(--palette-emerald-rgb), 0.2) 0%, transparent 70%),
+                    #E0F2FE;
+                border-color: rgba(var(--palette-emerald-rgb), 0.5);
+                box-shadow: 0 8px 24px rgba(var(--palette-emerald-rgb), 0.16);
+
+                .toolCardTop .toolIconBadge {
+                    background: rgba(var(--palette-emerald-rgb), 0.25);
+                    border-color: var(--palette-emerald-500);
+                    color: var(--palette-emerald-700);
+                }
+
+                .toolCardFooter {
+                    .toolCtaText {
+                        color: var(--palette-emerald-700);
+                    }
+
+                    .toolCtaArrow {
+                        background: var(--palette-emerald-500);
+                        color: var(--text-on-dark);
+                    }
+                }
+            }
+
+            .toolCardTop,
+            .toolCardBody,
+            .toolCardFooter {
+                background: transparent;
+                background-color: transparent;
+            }
+
+            .toolCardTop {
+                .toolIconBadge {
+                    background: rgba(var(--palette-emerald-rgb), 0.14);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.28);
+                    color: var(--palette-emerald-700);
+                    border-radius: 9px;
+                }
+
+                .toolBadgeTag {
+                    background: rgba(var(--palette-emerald-rgb), 0.1);
+                    border-color: rgba(var(--palette-emerald-rgb), 0.25);
+                    color: var(--palette-emerald-700);
+                }
+            }
+
+            .toolCardBody {
+                .toolTitle {
+                    color: var(--text-on-light);
+                    font-size: 14px;
+                    font-weight: 700;
+                    font-family: var(--font-roboto-sans);
+                    background: transparent;
+                    background-color: transparent;
+                }
+
+                .toolDescription {
+                    color: var(--palette-slate-600);
+                    background: transparent;
+                    background-color: transparent;
+                }
+            }
+
+            .toolCardFooter {
+                border-top-color: rgba(var(--palette-emerald-rgb), 0.15);
+
+                .toolCtaText {
+                    color: var(--palette-emerald-700);
+                    background: transparent;
+                    background-color: transparent;
+                }
+
+                .toolCtaArrow {
+                    background: rgba(var(--palette-emerald-rgb), 0.14);
+                    color: var(--palette-emerald-700);
+                }
+            }
+        }
+    }
+
+    /* 5. Market Overview in Light Mode */
+    .marketOverviewColumn {
+        .overviewHeader {
+            .overviewTitleWrap {
+                .overviewIconPulse {
+                    background: rgba(var(--palette-emerald-rgb), 0.14);
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+                    border-radius: 8px;
+                }
+
+                .overviewTitleText {
+                    h3 {
+                        color: var(--text-on-light);
+                        font-size: 16px;
+                        font-weight: 700;
+                        font-family: var(--font-roboto-sans);
+                    }
+                }
+            }
+
+            .overviewTabsRow {
+                background: var(--palette-slate-100);
+                border: 1px solid var(--palette-slate-200);
+
+                .overviewTabBtn {
+                    color: var(--palette-slate-500);
+
+                    &:hover {
+                        color: var(--text-on-light);
+                        background: var(--palette-slate-200);
+                    }
+
+                    &.overviewTabActive {
+                        color: var(--palette-emerald-600);
+                        background: var(--palette-emerald-50);
+                        border: 1px solid #81d9ff;
+                    }
+                }
+            }
+        }
+
+        .marketOverviewCard {
+            background:
+                radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+                radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                #edf4fa;
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+            box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+
+            .overviewTableHeader {
+                color: var(--palette-slate-500);
+                border-bottom: 1px solid rgba(var(--palette-black-rgb), 0.08);
+                background: rgba(var(--palette-black-rgb), 0.025);
+            }
+
+            .overviewTableWrapper {
+                .overviewTableBody {
+                    scrollbar-width: none;
+                    -ms-overflow-style: none;
+
+                    &::-webkit-scrollbar {
+                        display: none;
+                        width: 0;
+                        height: 0;
+                    }
+
+                    &::-webkit-scrollbar-button {
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+
+    /* 6. Matrix & Other Legacy Cards in Light Mode */
+    .glassStatCard {
+        background:
+            radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            #edf4fa;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+        box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+
+        .statNum {
+            color: var(--text-on-light);
+        }
+
+        .statTitle {
+            color: var(--text-on-light);
+        }
+
+        .statDesc {
+            color: var(--palette-slate-500);
+        }
+
+        .cardActionLink {
+            color: var(--palette-emerald-700);
+            border-top-color: rgba(var(--palette-slate-900-rgb), 0.08);
+        }
+    }
+
+    .watchlistSection {
+        background:
+            radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+            radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+            #edf4fa;
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+        box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+
+        .sectionTitleBlock {
+            h2 {
+                color: var(--text-on-light);
+            }
+
+            p {
+                color: var(--palette-slate-500);
+            }
+        }
+
+        .watchCard {
+            background:
+                radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+                radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                #edf4fa;
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+            box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+
+            .watchSymbol,
+            .watchPrice {
+                color: var(--text-on-light);
+            }
+
+            .watchName,
+            .rangeInfo {
+                color: var(--palette-slate-500);
+            }
+        }
+    }
+}

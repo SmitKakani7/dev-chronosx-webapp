@@ -1,0 +1,616 @@
+.cockpitSection {
+  position: relative;
+  width: 100%;
+  padding: 90px 0 100px 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #040709 0%, var(--palette-page-darker) 50%, #030303 100%);
+
+  > :global(.container) {
+    position: relative;
+    z-index: 2;
+  }
+
+  --cockpit-symbol-color: var(--palette-white);
+  --cockpit-ticker-color: var(--palette-white);
+  --cockpit-headline-color: var(--palette-white);
+  --cockpit-orderflow-color: var(--palette-emerald-mint);
+  --cockpit-hud-val-color: var(--palette-slate-200);
+  --cockpit-detail-color: var(--palette-slate-400);
+  --cockpit-active-ticker-color: var(--palette-emerald-mint);
+
+  :global(html.light) &,
+  :global(html[data-theme='light']) &,
+  :global([data-theme='light']) &,
+  :global(.light) & {
+    background: var(--bg-surface-light);
+    --cockpit-symbol-color: var(--palette-slate-900);
+    --cockpit-ticker-color: var(--palette-slate-900);
+    --cockpit-headline-color: var(--palette-slate-900);
+    --cockpit-orderflow-color: var(--palette-emerald-700);
+    --cockpit-hud-val-color: var(--palette-slate-900);
+    --cockpit-detail-color: var(--palette-slate-500);
+    --cockpit-active-ticker-color: var(--palette-emerald-700);
+
+    .sectionHeader {
+      h2 {
+        color: var(--text-on-light);
+
+        span {
+          color: var(--palette-emerald-600);
+        }
+      }
+
+      p {
+        color: var(--palette-slate-600);
+      }
+    }
+  }
+
+  &.heroMode {
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+
+    &::after {
+      display: none;
+    }
+
+    .ambientBackdropGlow {
+      display: none;
+    }
+  }
+
+  .heroContainer {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    z-index: 5;
+  }
+
+  @include respond-to("tab") {
+    padding: 60px 0 70px 0;
+  }
+
+  @include respond-to("sm") {
+    padding: 45px 0 50px 0;
+  }
+
+
+
+  :global(.container) {
+    position: relative;
+    z-index: 5;
+    max-width: 1380px;
+  }
+
+  .ambientBackdropGlow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1100px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-rgb), 0.04) 45%, transparent 75%);
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 1;
+
+    @include respond-to("md") {
+      width: 80%;
+      height: 400px;
+    }
+  }
+
+  /* Section Header */
+  .sectionHeader {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 36px;
+    gap: 14px;
+    position: relative;
+    z-index: 6;
+
+    .badgeWrapper {
+      display: inline-block;
+    }
+
+    h2 {
+      font-family: var(--font-roboto-sans);
+      color: var(--text-on-dark);
+      font-size: 42px;
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin: 0;
+
+      @include respond-to("md") {
+        font-size: 32px;
+        letter-spacing: 0.01em;
+      }
+
+      @include respond-to("sm") {
+        font-size: 26px;
+      }
+
+      span {
+        color: var(--brand-primary);
+        background: none;
+        -webkit-text-fill-color: initial;
+        font-weight: 600;
+      }
+    }
+
+    p {
+      color: rgba(var(--palette-white-rgb), 0.72);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 680px;
+      margin: 0;
+      font-family: var(--font-roboto-sans);
+      font-weight: 300;
+
+      @include respond-to("sm") {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .perspectiveWrapper {
+    perspective: 2000px;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+  }
+
+  /* ============================================================
+     ONE MASTER UNIFIED CONTAINER BOX - OBSIDIAN GREEN GLASS
+     ============================================================ */
+  .masterTerminalBox {
+    background: radial-gradient(circle at 50% 0%, rgba(var(--palette-emerald-rgb), 0.07) 0%, transparent 65%), #080B12;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.22);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 32px 90px rgba(var(--palette-black-rgb), 0.95), 0 0 45px rgba(var(--palette-emerald-rgb), 0.08), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    will-change: transform;
+
+    :global(html.light) &,
+    :global(html[data-theme='light']) &,
+    :global([data-theme='light']) &,
+    :global(.light) & {
+      background: var(--bg-surface-light);
+      border-color: rgba(var(--palette-emerald-rgb), 0.35);
+      box-shadow: 0 20px 60px rgba(var(--palette-slate-900-rgb), 0.08), 0 0 25px rgba(var(--palette-emerald-rgb), 0.06);
+
+      /* Part 1 (Left Chart) & Part 2 (Right Cockpit) Cards */
+      .partOneChart,
+      .partTwoCockpit {
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
+        box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+      }
+
+      /* Chart Header & Badges */
+      .partHeader {
+        background: var(--palette-slate-50);
+        border-bottom: 1px solid var(--palette-slate-200);
+      }
+
+      .goldAssetPill {
+        background: var(--palette-emerald-50);
+        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
+
+        .goldIconLetter {
+          background: var(--palette-emerald-600);
+          color: var(--text-on-dark);
+        }
+
+        .dropdownSymbol {
+          color: var(--palette-emerald-800);
+          font-weight: 800;
+        }
+      }
+
+      .strategyBadge {
+        background: var(--palette-emerald-50);
+        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
+        color: var(--palette-emerald-700);
+        font-weight: 800;
+
+        .beaconDot,
+        .pulseDot {
+          background: var(--palette-emerald-600);
+          box-shadow: 0 0 6px rgba(var(--palette-emerald-600-rgb), 0.6);
+        }
+      }
+
+      .lightweightChartWrapper,
+      .svgChartContainer {
+        background: var(--bg-surface-light);
+      }
+
+      .chartOhlcHud {
+        background: rgba(var(--palette-white-rgb), 0.9);
+        border-color: var(--palette-slate-200);
+
+        .hudItem span {
+          color: var(--text-on-light);
+        }
+
+        .hudLabel {
+          color: var(--palette-slate-500);
+        }
+      }
+
+      /* Part 2: Top Breadcrumbs & Watchlist */
+      .cockpitTopBreadcrumb {
+        .breadcrumbTitle {
+          .arrowLeft {
+            color: var(--palette-slate-400);
+          }
+
+          .parentName {
+            color: var(--palette-slate-500);
+            font-weight: 700;
+          }
+
+          .slash {
+            color: var(--palette-slate-300);
+          }
+
+          .activeAssetTicker {
+            color: var(--palette-emerald-700);
+            font-weight: 800;
+          }
+        }
+
+        .watchlistTag {
+          background: var(--palette-emerald-50);
+          border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
+          padding: 4px 10px;
+          border-radius: 6px;
+          color: var(--palette-emerald-700);
+          font-weight: 800;
+
+          .starIcon,
+          .starSvg {
+            color: var(--palette-emerald-600);
+          }
+        }
+      }
+
+      /* Asset Header & Live Status */
+      .identityLeft {
+        .logoGold {
+          background: var(--palette-emerald-50);
+          border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
+          box-shadow: 0 2px 8px rgba(var(--palette-emerald-500-rgb), 0.12);
+          color: var(--palette-emerald-600);
+
+          svg {
+            color: var(--palette-emerald-600);
+            stroke: var(--palette-emerald-600);
+          }
+        }
+
+        .assetTickerText {
+          color: var(--text-on-light);
+          font-weight: 800;
+        }
+
+        .liveStatusPill {
+          background: var(--palette-emerald-50);
+          border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
+          color: var(--palette-emerald-700);
+          font-weight: 800;
+
+          .liveGreenBeacon {
+            background: var(--palette-emerald-600);
+            box-shadow: 0 0 6px rgba(var(--palette-emerald-600-rgb), 0.5);
+          }
+        }
+
+        .assetSubDetails {
+          color: var(--palette-slate-500);
+          font-weight: 500;
+        }
+      }
+
+      /* Live Big Price Number */
+      .mainPriceNumber {
+        color: var(--text-on-light);
+        font-weight: 800;
+      }
+
+      .priceChangeAndClock {
+        .changePercentTag {
+          background: var(--palette-emerald-50);
+          border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
+          color: var(--palette-emerald-700);
+          font-weight: 800;
+
+          &.changeNegative {
+            background: #FEF2F2;
+            border-color: #FECACA;
+            color: var(--palette-red-600);
+          }
+        }
+
+        .liveClockET {
+          color: var(--palette-slate-500);
+        }
+      }
+
+      /* Sub-Tabs */
+      .tabLink {
+        background: var(--palette-slate-100);
+        border: 1px solid var(--palette-slate-200);
+
+        span {
+          color: var(--palette-slate-700);
+          font-weight: 600;
+        }
+
+        svg {
+          color: var(--palette-slate-500);
+        }
+
+        &:hover {
+          background: var(--palette-slate-200);
+          border-color: rgba(var(--palette-emerald-500-rgb), 0.4);
+
+          span {
+            color: var(--palette-emerald-700);
+          }
+
+          svg {
+            color: var(--palette-emerald-700);
+          }
+        }
+
+        &.tabLinkActive {
+          background: var(--palette-emerald-50);
+          border-color: rgba(var(--palette-emerald-500-rgb), 0.45);
+
+          span {
+            color: var(--palette-emerald-700);
+            font-weight: 800;
+          }
+
+          svg {
+            color: var(--palette-emerald-700);
+          }
+        }
+      }
+
+      /* The Two Intel Cards (AI Score & Universe Rank) */
+      .intelCard {
+        background: var(--palette-slate-50);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 4px 18px rgba(var(--palette-slate-900-rgb), 0.04);
+
+        &.cardActiveScore,
+        &.cardActiveRank {
+          background: var(--bg-surface-light);
+          border-color: rgba(var(--palette-emerald-500-rgb), 0.45);
+          box-shadow: 0 8px 26px rgba(var(--palette-emerald-500-rgb), 0.12);
+        }
+
+        .cardTitle {
+          color: var(--text-on-light);
+          font-weight: 800;
+        }
+
+        .cardSub {
+          color: var(--palette-slate-500);
+          font-weight: 500;
+        }
+
+        .radarIconBox {
+          background: var(--palette-emerald-50);
+          border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
+          color: var(--palette-emerald-600);
+
+          svg {
+            color: var(--palette-emerald-600);
+          }
+        }
+
+        .trophyIconBox {
+          background: var(--palette-emerald-50);
+          border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
+          color: var(--palette-emerald-600);
+
+          svg {
+            color: var(--palette-emerald-600);
+          }
+        }
+
+        .deltaPillGreen {
+          background: var(--palette-emerald-50);
+          border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
+          color: var(--palette-emerald-700);
+          font-weight: 800;
+        }
+
+        /* AI Score Card Internals */
+        .scoreDigits {
+          color: var(--text-on-light);
+          font-weight: 800;
+        }
+
+        .scoreCurrentBadge {
+          background: var(--palette-emerald-50);
+          border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
+          color: var(--palette-emerald-700);
+          font-weight: 800;
+        }
+
+        .verdictText {
+          color: var(--palette-emerald-600);
+          font-weight: 800;
+        }
+
+        .confidenceBadge {
+          color: var(--palette-slate-500);
+          font-weight: 700;
+        }
+
+        .sliderRangeHeader {
+          span {
+            color: var(--palette-slate-500);
+            font-weight: 600;
+          }
+        }
+
+        .sliderTrack {
+          background: var(--palette-slate-200);
+        }
+
+        /* Universe Rank Internals */
+        .rankGoldDigit {
+          color: var(--palette-emerald-700);
+          font-weight: 800;
+        }
+
+        .rankOutOf {
+          color: var(--palette-slate-500);
+          font-weight: 700;
+        }
+
+        .topPerformerBadge {
+          background: var(--palette-emerald-50);
+          border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.4);
+          color: var(--palette-emerald-700);
+          font-weight: 800;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+
+          svg {
+            color: var(--palette-emerald-600);
+            fill: var(--palette-emerald-600);
+          }
+        }
+      }
+
+      /* Light Grey Styling for Bottom 3-Column Meta Matrix Cards */
+      .metaCol {
+        background: var(--palette-slate-100);
+        border: 1px solid var(--palette-slate-200);
+        box-shadow: 0 2px 8px rgba(var(--palette-slate-900-rgb), 0.04), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+
+        &:hover {
+          background: var(--palette-slate-200);
+          border-color: rgba(var(--palette-emerald-500-rgb), 0.45);
+        }
+
+        .metaLabel {
+          color: var(--palette-slate-500);
+          font-weight: 800;
+        }
+
+        .metaVal {
+          color: var(--text-on-light);
+          font-weight: 800;
+        }
+
+        .metaSub {
+          color: var(--palette-slate-500);
+        }
+
+        .metaBadgeGold,
+        .metaBadgeGreen,
+        .metaBadgeLive {
+          background: var(--palette-emerald-50);
+          color: var(--palette-emerald-700);
+          border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
+          font-weight: 800;
+        }
+
+        .signalBadgeGreen {
+          color: var(--palette-emerald-700);
+          font-weight: 800;
+
+          .signalDot {
+            background: var(--palette-emerald-600);
+            box-shadow: 0 0 6px rgba(var(--palette-emerald-600-rgb), 0.5);
+          }
+        }
+      }
+
+      /* Live WebSocket Footer Bar in Light Mode */
+      .cockpitFooterBar {
+        border-top: 1px solid var(--palette-slate-200);
+        color: var(--palette-slate-500);
+
+        .footerLeft {
+          span {
+            color: var(--palette-slate-600);
+            font-weight: 700;
+          }
+
+          .liveGreenDotSmall {
+            background: var(--palette-emerald-600);
+            box-shadow: 0 0 6px rgba(var(--palette-emerald-600-rgb), 0.5);
+          }
+        }
+
+        .footerRight {
+          background: var(--palette-emerald-50);
+          border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.35);
+          padding: 3px 8px;
+          border-radius: 6px;
+
+          span {
+            color: var(--palette-emerald-700);
+            font-weight: 800;
+            font-family: var(--font-roboto-sans);
+          }
+        }
+      }
+    }
+
+    @include respond-to("sm") {
+      padding: 14px 12px;
+      border-radius: 16px;
+      gap: 14px;
+    }
+  }
+
+  /* 2-Part Grid Layout */
+  .twoPartLayout {
+    display: grid;
+    grid-template-columns: 1.16fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+
+    @include respond-to("lg") {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @include respond-to("sm") {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+}

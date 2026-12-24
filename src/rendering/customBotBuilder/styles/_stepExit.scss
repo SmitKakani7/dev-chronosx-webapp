@@ -1,0 +1,171 @@
+/* Step Exit Rules */
+.exitCard {
+    background: #081016;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: none;
+
+    :global(html.light) &,
+    :global(html[data-theme='light']) &,
+    :global([data-theme='light']) & {
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
+        box-shadow: none;
+    }
+}
+
+.takeProfitCard {
+    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+}
+
+.stopLossCard {
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.exitCardHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.exitCardTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-on-dark);
+    margin: 0;
+
+    :global(html.light) & {
+        color: var(--text-on-light);
+    }
+}
+
+.exitIconBoxGreen {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(var(--palette-emerald-rgb), 0.15);
+    color: var(--brand-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exitIconBoxRed {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--palette-red-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exitIconBoxCyan {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(0, 211, 242, 0.15);
+    color: #00d3f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exitHelperText {
+    font-size: 12px;
+    color: var(--palette-slate-400);
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+.trailingCard {
+    background: #081016;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: none;
+
+    :global(html.light) &,
+    :global(html[data-theme='light']) &,
+    :global([data-theme='light']) & {
+        background: var(--bg-surface-light);
+        border-color: var(--palette-slate-200);
+        box-shadow: none;
+    }
+}
+
+.trailingHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.trailingLeft {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.switchWrapper {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+
+    input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+}
+
+.switchSlider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(var(--palette-white-rgb), 0.15);
+    transition: 0.3s;
+    border-radius: 24px;
+
+    &:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.3s;
+        border-radius: 50%;
+    }
+
+    :global(html.light) & {
+        background-color: var(--palette-slate-300);
+    }
+}
+
+.switchWrapper input:checked + .switchSlider {
+    background-color: var(--brand-primary);
+}
+
+.switchWrapper input:checked + .switchSlider:before {
+    transform: translateX(20px);
+}
+
+.trailingBody {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(var(--palette-white-rgb), 0.08);
+
+    :global(html.light) & {
+        border-top-color: var(--palette-slate-100);
+    }
+}

@@ -1,0 +1,73 @@
+// ==========================================
+// Lunar Wolf Design Tokens (SCSS Bridge)
+// ==========================================
+
+// --- Brand & Primary Colors (Ice Cyan / Sky Ocean) ---
+$color-brand-primary: var(--brand-primary);
+$color-brand-hover: var(--palette-emerald-500);
+$color-brand-active: var(--palette-emerald-600);
+$color-brand-dark: var(--palette-emerald-900);
+$color-brand-light: var(--palette-emerald-light);
+$color-brand-subtle: rgba(var(--palette-emerald-rgb), 0.12);
+$color-brand-border: rgba(51, 172, 224, 0.28);
+$color-brand-glow: 0 0 20px rgba(var(--palette-cyan-glow-rgb), 0.3);
+
+// --- Semantic Accent Colors ---
+$color-accent-blue: var(--palette-blue-500);
+$color-accent-purple: var(--palette-purple-500);
+$color-accent-amber: var(--palette-amber-500);
+$color-accent-danger: var(--palette-red-500);
+$color-accent-danger-dark: var(--palette-red-800);
+$color-accent-success: var(--palette-semantic-green);
+
+// --- Dark Theme Surfaces & Backgrounds (Lunar Wolf Obsidian + Navy) ---
+$bg-dark-base: var(--palette-page-dark);
+$bg-dark-surface: var(--palette-surface);
+$bg-dark-card: #0f1926;
+$bg-dark-card-hover: #14263b;
+$bg-dark-glass: rgba(15, 23, 29, 0.72);
+$border-dark-subtle: rgba(var(--palette-white-rgb), 0.09);
+$border-dark-medium: rgba(var(--palette-white-rgb), 0.20);
+
+// --- Dark Theme Text ---
+$text-dark-primary: var(--palette-white);
+$text-dark-secondary: #d1d5dc;
+$text-dark-muted: var(--palette-slate-400);
+$text-dark-disabled: var(--palette-slate-500);
+
+// --- Light Theme Surfaces & Backgrounds ---
+$bg-light-base: var(--palette-slate-50);
+$bg-light-surface: var(--palette-white);
+$bg-light-card: var(--palette-white);
+$bg-light-card-hover: var(--palette-slate-100);
+$bg-light-glass: rgba(var(--palette-white-rgb), 0.88);
+$border-light-subtle: var(--palette-slate-200);
+$border-light-medium: var(--palette-slate-300);
+
+// --- Light Theme Text ---
+$text-light-primary: var(--palette-slate-900);
+$text-light-secondary: var(--palette-slate-700);
+$text-light-muted: var(--palette-slate-500);
+$text-light-disabled: var(--palette-slate-400);
+
+// --- Radii & Transitions ---
+$radius-xs: 4px;
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-xl: 24px;
+$radius-full: 9999px;
+
+$transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-smooth: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+
+// --- Z-Index Scale ---
+$z-dropdown: 1000;
+$z-sticky: 1020;
+$z-fixed: 1030;
+$z-modal-backdrop: 1040;
+$z-modal: 1050;
+$z-popover: 1060;
+$z-tooltip: 1070;
+$z-toast: 1080;

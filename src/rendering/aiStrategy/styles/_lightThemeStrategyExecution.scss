@@ -1,0 +1,342 @@
+/* ============================================================
+   LIGHT THEME: STRATEGY EXECUTION GRID & PAIR CARDS
+   ============================================================ */
+:global(html.light) .aiStrategyWrapper,
+:global(html[data-theme='light']) .aiStrategyWrapper,
+:global([data-theme='light']) .aiStrategyWrapper {
+    .strategyAccordion {
+        .strategyControlBar {
+            .controlTitleGroup {
+                h3 {
+                    color: var(--text-on-light);
+                }
+            }
+
+            .wsStatusIndicator {
+                &.disconnected {
+                    color: var(--palette-slate-500);
+                    background: var(--palette-slate-100);
+                    border-color: var(--palette-slate-300);
+                }
+            }
+        }
+
+        .pairsGrid {
+            .pairCard {
+                background:
+                    radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                    radial-gradient(ellipse 50% 60% at 50% 30%, rgba(0, 211, 242, 0.08) 0%, rgba(107, 197, 224, 0.03) 50%, transparent 70%),
+                    radial-gradient(ellipse 35% 85% at 100% 50%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.04) 50%, transparent 75%),
+                    #edf4fa;
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+                box-shadow: 0 8px 30px rgba(var(--palette-emerald-rgb), 0.09), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+
+                &:hover {
+                    border-color: rgba(var(--palette-emerald-rgb), 0.35);
+                    box-shadow: 0 12px 36px rgba(var(--palette-emerald-rgb), 0.15), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+                    transform: translateY(-2px);
+                }
+
+                &.activeBuy {
+                    background:
+                        radial-gradient(ellipse 35% 85% at 0% 50%, rgba(var(--color-bullish-rgb), 0.12) 0%, rgba(var(--color-bullish-rgb), 0.04) 50%, transparent 75%),
+                        #ffffff;
+                    border-color: rgba(var(--color-bullish-rgb), 0.25);
+                    border-left: 4px solid var(--color-bullish);
+
+                    &:hover {
+                        border-color: rgba(var(--color-bullish-rgb), 0.42);
+                        border-left-color: var(--color-bullish);
+                        box-shadow: 0 12px 36px rgba(var(--color-bullish-rgb), 0.18), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+                    }
+                }
+
+                &.activeSell {
+                    background:
+                        radial-gradient(ellipse 35% 85% at 0% 50%, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.03) 50%, transparent 75%),
+                        #ffffff;
+                    border-color: rgba(239, 68, 68, 0.25);
+                    border-left: 4px solid var(--palette-red-500);
+
+                    &:hover {
+                        border-color: rgba(239, 68, 68, 0.35);
+                        border-left-color: var(--palette-red-600);
+                        box-shadow: 0 12px 36px rgba(239, 68, 68, 0.18), inset 0 1px 0 rgba(var(--palette-white-rgb), 0.9);
+                    }
+                }
+
+                .pairCardHead {
+                    .cardHeaderLeft {
+                        .assetIconWrapper {
+                            background: transparent;
+                            border: none;
+                        }
+
+                        .cardPairTitle {
+                            .pairMainName {
+                                color: var(--text-on-light);
+                            }
+
+                            .pairTicker {
+                                color: var(--palette-slate-700);
+                            }
+
+                            .marketSeparator {
+                                color: var(--palette-slate-300);
+                            }
+
+                            .marketPill {
+                                background: var(--palette-slate-100);
+                                color: var(--palette-slate-600);
+                            }
+                        }
+                    }
+
+                    .cardHeaderRight {
+                        .priceMetaBlock {
+                            .pricePrimary {
+                                color: var(--text-on-light);
+                            }
+
+                            .changeMeta {
+                                &.changePositive {
+                                    color: var(--color-bullish);
+                                }
+
+                                &.changeNegative {
+                                    color: var(--palette-red-600);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .cardBodyRow {
+                    .leftMetaColumn {
+                        .metaItemRow {
+                            .metaItemLabel {
+                                color: var(--palette-slate-600);
+                            }
+
+                            .directionBadgePill {
+                                &.buyPill {
+                                    background: rgba(var(--color-bullish-rgb), 0.12);
+                                    color: var(--color-bullish);
+                                    border: none;
+                                }
+
+                                &.sellPill {
+                                    background: #FEE2E2;
+                                    color: var(--palette-red-600);
+                                    border: none;
+                                }
+                            }
+
+                            .strategyPill {
+                                background: #e0f2fe;
+                                color: #0284c7;
+                                border: none;
+                                font-weight: 600;
+                            }
+
+                            .timeTagValue {
+                                color: var(--text-on-light);
+                            }
+
+                            .volumeBadgePill {
+                                background: var(--palette-emerald-light);
+                                color: var(--palette-emerald-600);
+                                border: none;
+                                font-weight: 700;
+                            }
+                        }
+
+                        .riskRewardCardBox {
+                            background: transparent;
+                            border: none;
+                            padding: 6px 0 0;
+
+                            .boxHeaderRow {
+                                .boxHeaderLeft {
+                                    .rrShieldIcon {
+                                        color: var(--color-bullish);
+                                    }
+
+                                    .boxTitle {
+                                        color: var(--text-on-light);
+                                    }
+                                }
+
+                                .rrRatioValue {
+                                    color: var(--color-bullish);
+                                }
+                            }
+
+                            .rrBarContainer {
+                                background: var(--palette-slate-200);
+
+                                .rrRiskBar {
+                                    background: var(--palette-red-500);
+                                }
+
+                                .rrRewardBar {
+                                    background: var(--color-bullish);
+                                }
+                            }
+
+                            .rrLabelsRow {
+                                .rrRiskLabel {
+                                    color: var(--palette-red-600);
+                                }
+
+                                .rrRewardLabel {
+                                    color: var(--color-bullish);
+                                }
+                            }
+                        }
+                    }
+
+                    .rightDetailsColumn {
+                        .levelsCardBox {
+                            background: #F0F9FF;
+                            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.2);
+
+                            .boxHeaderRow {
+                                .tradeLevelsHeaderIcon {
+                                    color: var(--palette-emerald-600);
+                                }
+
+                                .boxTitle {
+                                    color: var(--text-on-light);
+                                }
+                            }
+
+                            .boxDivider {
+                                background: rgba(var(--palette-emerald-500-rgb), 0.18);
+                            }
+
+                            .levelsColsRow {
+                                .levelCol {
+                                    .levelColTitle {
+                                        color: var(--palette-slate-500);
+                                    }
+
+                                    .levelColPrice {
+                                        color: var(--text-on-light);
+                                    }
+                                }
+
+                                .levelColDivider {
+                                    background: rgba(var(--palette-emerald-500-rgb), 0.2);
+                                }
+                            }
+                        }
+
+                        .marketContextCardBox {
+                            background: #F0F9FF;
+                            border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.2);
+
+                            .boxHeaderRow {
+                                .contextHeaderIcon {
+                                    color: var(--palette-emerald-600);
+                                }
+
+                                .boxTitle {
+                                    color: var(--text-on-light);
+                                }
+                            }
+
+                            .boxDivider {
+                                background: rgba(var(--palette-emerald-500-rgb), 0.18);
+                            }
+
+                            .contextBadgesRow {
+                                .contextCategoryBadge {
+                                    background: #EEF2F6;
+                                    border-color: var(--palette-slate-200);
+                                    color: var(--palette-slate-600);
+                                }
+
+                                .contextTrendBadge {
+                                    &.uptrendBadge {
+                                        background: var(--palette-emerald-light);
+                                        border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+                                        color: var(--palette-emerald-600);
+                                    }
+
+                                    &.downtrendBadge {
+                                        background: #FEE2E2;
+                                        border-color: rgba(239, 68, 68, 0.3);
+                                        color: var(--palette-red-600);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .pairCardFooter {
+                    border-top-color: var(--palette-slate-100);
+
+                    .tagsContainerRow {
+
+                        .footerTagIcon,
+                        .tagsHeadingLabel {
+                            color: var(--palette-slate-500);
+                        }
+
+                        .tagsPillsGroup {
+                            .tagPillBadge {
+                                color: #0284c7;
+                                background: #e0f2fe;
+                                border: none;
+
+                                &:hover {
+                                    background: #BAE6FD;
+                                    color: #0369a1;
+                                }
+                            }
+                        }
+                    }
+
+                    .cardFooterActions {
+                        .viewTradeDetailBtn {
+                            color: var(--text-on-dark);
+                            background: var(--palette-emerald-600);
+                            border: 1px solid var(--palette-emerald-600);
+                            border-radius: 8px;
+                            font-weight: 700;
+
+                            &:hover {
+                                background: var(--palette-emerald-700);
+                                border-color: var(--palette-emerald-700);
+                                box-shadow: 0 4px 14px rgba(var(--palette-emerald-600-rgb), 0.3);
+                            }
+                        }
+                    }
+                }
+            }
+
+            .emptySetupsState {
+                background: var(--bg-surface-light);
+                border: 1px dashed var(--palette-slate-300);
+                box-shadow: 0 4px 20px rgba(var(--palette-slate-900-rgb), 0.04);
+                color: var(--palette-slate-500);
+
+                .emptyIconWrapper {
+                    background: rgba(var(--palette-emerald-500-rgb), 0.1);
+                    border-color: rgba(var(--palette-emerald-500-rgb), 0.3);
+                    color: var(--palette-emerald-600);
+                }
+
+                h4 {
+                    color: var(--text-on-light);
+                }
+
+                p {
+                    color: var(--palette-slate-500);
+                }
+            }
+        }
+    }
+}

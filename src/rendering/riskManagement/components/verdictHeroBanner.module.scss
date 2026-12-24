@@ -1,0 +1,370 @@
+/* Dashboard Card Signature Gradient — Border None, 14px Radius */
+.heroCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.12) 0%, rgba(var(--palette-emerald-500-rgb), 0.03) 50%, transparent 80%),
+        #0a111a;
+    border: none;
+    border-radius: 20px;
+    padding: 22px 28px;
+    box-shadow: none;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    @media (max-width: 640px) {
+        padding: 16px;
+    }
+}
+
+.heroLayout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+
+    @media (max-width: 900px) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+}
+
+.verdictInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.iconAndTitle {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    @media (max-width: 640px) {
+        gap: 12px;
+    }
+}
+
+.iconBadge {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(var(--palette-emerald-rgb), 0.18);
+    color: var(--brand-primary);
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+}
+
+.badgeRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.confidenceBadge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(var(--palette-white-rgb), 0.08);
+    color: var(--palette-slate-300);
+}
+
+.latencyBadge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--palette-slate-400);
+}
+
+.title {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--text-on-dark);
+    margin: 0 0 4px;
+
+    @media (max-width: 640px) {
+        font-size: 16px;
+    }
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--palette-slate-400);
+    margin: 0;
+}
+
+.reasonsList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+}
+
+.reasonItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--palette-slate-200);
+}
+
+.bulletDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+/* ── AI Pre-Trade Advisory Block ── */
+.portfolioResilienceBlock {
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.advisoryHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.advisoryIconBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: var(--bg-surface-light);
+    border-radius: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(var(--palette-black-rgb), 0.3);
+}
+
+.advisoryTitle {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--palette-emerald-500);
+    text-transform: uppercase;
+}
+
+.resilienceDesc {
+    font-size: 13.5px;
+    color: var(--palette-slate-300);
+    line-height: 1.7;
+    margin-top: 2px;
+}
+
+.summaryPill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0 3px;
+    vertical-align: middle;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+}
+
+.pillBlue {
+    background: rgba(30, 58, 138, 0.45);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+}
+
+.pillGreen {
+    background: rgba(6, 78, 59, 0.55);
+    color: var(--palette-emerald-300);
+    border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.45);
+}
+
+.pillPurple {
+    background: rgba(88, 28, 135, 0.45);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.45);
+}
+
+.pillOrange {
+    background: #f97316;
+    color: var(--text-on-dark);
+    font-weight: 800;
+    border: 1px solid #ea580c;
+    padding: 1px 6px;
+}
+
+.lastUpdated {
+    font-size: 11px;
+    color: var(--palette-slate-500);
+    margin-top: 2px;
+}
+
+/* ── Speedometer in Banner Corner (Enlarged) ── */
+.cornerSpeedometer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding-left: 12px;
+
+    @media (max-width: 900px) {
+        padding-left: 0;
+    }
+}
+
+.speedometerContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.speedometerHovered {
+        transform: scale(1.06);
+    }
+}
+
+.bannerSpeedometerSvg {
+    width: 270px;
+    height: auto;
+    display: block;
+    overflow: visible;
+
+    @media (max-width: 1080px) {
+        width: 230px;
+    }
+
+    @media (max-width: 640px) {
+        width: 190px;
+    }
+}
+
+.speedoBottomLabel {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--palette-slate-400);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin-top: 4px;
+    min-height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.speedoHoverReadout {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    animation: speedoFade 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes speedoFade {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Light Theme Overrides */
+:global(html.light) .heroCard,
+:global([data-theme='light']) .heroCard {
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(var(--palette-emerald-rgb), 0.08) 0%, rgba(var(--palette-emerald-500-rgb), 0.02) 50%, transparent 80%),
+        var(--palette-white);
+    border: none;
+    box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.05);
+
+    .title {
+        color: var(--text-on-light);
+    }
+
+    .subtitle,
+    .resilienceDesc {
+        color: var(--palette-slate-500);
+    }
+
+    .resilienceTitle {
+        color: var(--text-on-light);
+    }
+
+    .reasonItem {
+        color: var(--palette-slate-800);
+    }
+
+    .unlitSpoke {
+        stroke: rgba(var(--palette-black-rgb), 0.08);
+    }
+
+    .advisoryHeader {
+        .advisoryTitle {
+            color: var(--palette-emerald-600);
+        }
+    }
+
+    .advisoryIconBox {
+        background: var(--palette-emerald-100);
+        border: 1px solid rgba(var(--palette-emerald-500-rgb), 0.25);
+    }
+
+    .resilienceDesc {
+        color: var(--palette-slate-700);
+    }
+
+    .pillBlue {
+        background: #e0f2fe;
+        color: #0284c7;
+        border: 1px solid #bae6fd;
+    }
+
+    .pillGreen {
+        background: #dcfce7;
+        color: #15803d;
+        border: 1px solid #bbf7d0;
+    }
+
+    .pillPurple {
+        background: #f3e8ff;
+        color: #7e22ce;
+        border: 1px solid #e9d5ff;
+    }
+
+    .pillOrange {
+        background: #ea580c;
+        color: var(--text-on-dark);
+        border: 1px solid #c2410c;
+    }
+
+    .confidenceBadge {
+        background: var(--palette-slate-100);
+        color: var(--palette-slate-600);
+    }
+
+    .latencyBadge {
+        color: var(--palette-slate-500);
+    }
+
+    .speedoBottomLabel {
+        color: var(--palette-slate-500);
+    }
+}

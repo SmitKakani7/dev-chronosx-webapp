@@ -1,0 +1,766 @@
+.chipsRow {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    flex-shrink: 0;
+
+    @include respond-to('md') {
+        padding-bottom: 8px;
+    }
+
+    &::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(var(--palette-emerald-rgb), 0.2);
+        border-radius: 2px;
+    }
+
+    .chip {
+        white-space: nowrap;
+        background: rgba(var(--palette-emerald-rgb), 0.08);
+        border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
+        border-radius: 6px;
+        padding: 8px 14px;
+        color: var(--brand-primary);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: var(--brand-primary);
+            color: var(--button-primary-text);
+            border-color: var(--brand-primary);
+            transform: translateY(-1px);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+.inputArea {
+    background: #040709;
+    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 4px 20px rgba(var(--palette-black-rgb), 0.5), inset 0 1px 0 rgba(var(--palette-emerald-rgb), 0.05);
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus-within {
+        border-color: rgba(var(--palette-emerald-rgb), 0.5);
+        box-shadow: 0 4px 24px rgba(var(--palette-black-rgb), 0.6), 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.25);
+    }
+
+    .compactAttachmentWrapper {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 2px;
+        align-self: flex-start;
+    }
+
+    .compactAttachmentCard {
+        position: relative;
+        width: 68px;
+        height: 68px;
+        border-radius: 8px;
+        background: var(--palette-black);
+        border: 1.5px solid rgba(148, 163, 184, 0.3);
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+        box-shadow: 0 4px 12px rgba(var(--palette-black-rgb), 0.3);
+
+        &:hover {
+            transform: scale(1.03);
+            border-color: var(--brand-primary);
+
+            .previewHoverOverlay {
+                opacity: 1;
+            }
+        }
+    }
+
+    .compactAttachmentImg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .previewHoverOverlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(var(--palette-page-dark-rgb), 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-on-dark);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .compactCloseBtn {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #16130e;
+        border: 1.5px solid rgba(var(--palette-white-rgb), 0.25);
+        color: var(--palette-slate-400);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(var(--palette-black-rgb), 0.5);
+        transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+        &:hover {
+            background: var(--palette-red-500);
+            color: var(--text-on-dark);
+            border-color: var(--palette-red-500);
+            transform: scale(1.1);
+        }
+    }
+
+    @include respond-to('md') {
+        padding: 10px 14px;
+    }
+
+    @include respond-to('sm') {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .textarea {
+        width: 100%;
+        border: none;
+        outline: none;
+        resize: none;
+        min-height: 44px;
+        max-height: 115px;
+        font-size: 14px;
+        line-height: 1.5;
+        font-weight: 450;
+        color: var(--text-on-dark);
+        background: transparent;
+        padding: 0;
+        overflow-y: auto;
+        box-sizing: border-box;
+
+        &::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: rgba(var(--palette-emerald-rgb), 0.35);
+            border-radius: 4px;
+        }
+
+        &::-webkit-scrollbar-thumb:hover {
+            background: rgba(var(--palette-emerald-rgb), 0.65);
+        }
+
+        &::placeholder {
+            color: var(--palette-slate-500);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+    }
+
+    .inputFooter {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        position: relative;
+        width: 100%;
+        box-sizing: border-box;
+
+        .leftInputControls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-width: 0;
+            flex: 1 1 auto;
+
+            .attachDropdownContainer {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+
+                .attachPlusBtn {
+                    background: transparent;
+                    border: none;
+                    border-radius: 6px;
+                    width: 28px;
+                    height: 28px;
+                    box-sizing: border-box;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    color: var(--palette-slate-400);
+                    transition: color 0.2s ease, background 0.2s ease;
+                    padding: 0;
+
+                    .plusIconWrapper {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    }
+
+                    &:hover:not(:disabled) {
+                        background: rgba(var(--palette-emerald-rgb), 0.1);
+                        color: var(--brand-primary);
+                    }
+
+                    &:disabled {
+                        opacity: 0.35;
+                        cursor: not-allowed;
+                        pointer-events: none;
+                    }
+
+                    &.attachPlusActive {
+                        background: rgba(var(--palette-emerald-rgb), 0.15);
+                        color: var(--brand-primary);
+                        box-shadow: none;
+
+                        .plusIconWrapper {
+                            transform: rotate(45deg);
+                        }
+                    }
+                }
+
+                .attachFloatingMenu,
+                .attachDropdownMenu {
+                    position: absolute;
+                    bottom: calc(100% + 10px);
+                    left: 0;
+                    background: #040709;
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                    border-radius: 10px;
+                    box-shadow: 0 12px 32px -4px rgba(var(--palette-black-rgb), 0.8), 0 4px 12px rgba(var(--palette-black-rgb), 0.5);
+                    padding: 6px;
+                    min-width: 220px;
+                    max-width: calc(100vw - 32px);
+                    white-space: nowrap;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+                    z-index: 1000;
+                    animation: attachMenuPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+                    :global([dir="rtl"]) &,
+                    :global(html[dir="rtl"]) & {
+                        left: auto;
+                        right: 0;
+                    }
+
+                    .attachMenuItem {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        padding: 9px 12px;
+                        border: none;
+                        background: transparent;
+                        color: var(--palette-slate-200);
+                        font-size: 13px;
+                        font-weight: 500;
+                        border-radius: 6px;
+                        cursor: pointer;
+                        transition: all 0.15s ease;
+                        text-align: left;
+                        width: 100%;
+                        white-space: nowrap;
+
+                        :global([dir="rtl"]) &,
+                        :global(html[dir="rtl"]) & {
+                            text-align: right;
+                        }
+
+                        svg {
+                            color: var(--brand-primary);
+                            flex-shrink: 0;
+                        }
+
+                        &:hover {
+                            background: rgba(var(--palette-emerald-rgb), 0.12);
+                            color: var(--brand-primary);
+
+                            svg {
+                                color: var(--brand-primary);
+                            }
+                        }
+
+                        &.attachMenuItemActive {
+                            background: rgba(var(--palette-emerald-rgb), 0.16);
+                            color: var(--brand-primary);
+                            font-weight: 600;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Custom Dropdown Styling
+        .dropdownContainer {
+            position: relative;
+            display: inline-block;
+
+            .dropdownTrigger {
+                background: rgba(var(--palette-emerald-rgb), 0.08);
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                border-radius: 6px;
+                height: 28px;
+                box-sizing: border-box;
+                padding: 0 8px;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                cursor: pointer;
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--palette-slate-200);
+                white-space: nowrap;
+                transition: all 0.2s ease;
+
+                span {
+                    color: var(--palette-slate-200);
+                }
+
+                .chevron {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--palette-slate-400);
+                    transition: transform 0.2s ease;
+
+                    svg {
+                        width: 12px;
+                        height: 12px;
+                        color: var(--palette-slate-400);
+                    }
+
+                    &.rotated {
+                        transform: rotate(180deg);
+                    }
+                }
+
+                &:hover {
+                    border-color: var(--brand-primary);
+                    background: rgba(var(--palette-emerald-rgb), 0.16);
+                    color: var(--brand-primary);
+
+                    span {
+                        color: var(--brand-primary);
+                    }
+
+                    .chevron {
+                        color: var(--brand-primary);
+
+                        svg {
+                            color: var(--brand-primary);
+                        }
+                    }
+                }
+            }
+
+            .dropdownMenu {
+                position: absolute;
+                bottom: 125%;
+                left: 0;
+                background: #040709;
+                border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
+                border-radius: 10px;
+                box-shadow: 0 14px 40px rgba(var(--palette-black-rgb), 0.8);
+                width: 170px;
+                max-height: 300px;
+                overflow-y: auto;
+                overflow-x: hidden;
+                z-index: 50;
+                display: flex;
+                flex-direction: column;
+                animation: slideUp 0.15s ease-out;
+
+                :global([dir="rtl"]) &,
+                :global(html[dir="rtl"]) & {
+                    left: auto;
+                    right: 0;
+                }
+
+                &::-webkit-scrollbar {
+                    width: 4px;
+                }
+
+                &::-webkit-scrollbar-thumb {
+                    background: rgba(var(--palette-emerald-rgb), 0.3);
+                    border-radius: 4px;
+                }
+
+                .dropdownHeader {
+                    padding: 8px 12px;
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: var(--palette-slate-400);
+                    text-transform: uppercase;
+                    border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.15);
+                    background: var(--bg-page-dark);
+                    position: sticky;
+                    top: 0;
+                    z-index: 1;
+                }
+
+                .dropdownList {
+                    display: flex;
+                    flex-direction: column;
+                    padding: 4px 0;
+
+                    .dropdownItem {
+                        padding: 8px 12px;
+                        font-size: 13px;
+                        color: var(--palette-slate-300);
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        transition: all 0.15s ease;
+
+                        &:hover {
+                            background: rgba(var(--palette-emerald-rgb), 0.12);
+                            color: var(--brand-primary);
+                        }
+
+                        &.activePair {
+                            background: rgba(var(--palette-emerald-rgb), 0.2);
+                            color: var(--brand-primary);
+                            font-weight: 700;
+                        }
+
+                        .checkmark {
+                            color: var(--brand-primary);
+                            font-size: 12px;
+                            flex: 1;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Toggle Container (Blog generator full content vs outline)
+        .toggleContainer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .toggleLabel {
+                font-size: 13px;
+                font-weight: 600;
+                color: rgba(var(--palette-white-rgb), 0.7);
+            }
+
+            .switch {
+                position: relative;
+                display: inline-block;
+                width: 38px;
+                height: 20px;
+
+                input {
+                    opacity: 0;
+                    width: 0;
+                    height: 0;
+
+                    &:checked+.slider {
+                        background-color: var(--brand-primary);
+                    }
+
+                    &:checked+.slider:before {
+                        transform: translateX(18px);
+                    }
+                }
+
+                .slider {
+                    position: absolute;
+                    cursor: pointer;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background-color: rgba(var(--palette-white-rgb), 0.15);
+                    transition: 0.2s;
+                    border-radius: 10px;
+
+                    &:before {
+                        position: absolute;
+                        content: "";
+                        height: 14px;
+                        width: 14px;
+                        left: 3px;
+                        bottom: 3px;
+                        background-color: white;
+                        transition: 0.2s;
+                        border-radius: 50%;
+                    }
+                }
+            }
+        }
+
+        .rightInputControls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            margin-left: auto;
+
+            .charCounter {
+                font-size: 11px;
+                color: rgba(var(--palette-white-rgb), 0.4);
+                letter-spacing: 0.3px;
+                user-select: none;
+                margin-right: 4px;
+
+                [data-theme='light'] &,
+                :global(html.light) & {
+                    color: var(--palette-slate-400);
+                }
+
+                &.nearLimit {
+                    color: var(--palette-amber-500);
+                }
+
+                &.atLimit {
+                    color: var(--palette-red-500);
+                }
+            }
+        }
+
+        .voiceBtn {
+            background: transparent;
+            border: none;
+            color: var(--text-on-dark);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+            svg {
+                stroke: var(--text-on-dark);
+                color: var(--text-on-dark);
+                width: 19px;
+                height: 19px;
+                transition: stroke 0.2s ease, transform 0.2s ease;
+            }
+
+            &:hover:not(:disabled) {
+                background: rgba(var(--palette-white-rgb), 0.08);
+                border: none;
+                color: var(--text-on-dark);
+
+                svg {
+                    stroke: var(--text-on-dark);
+                    transform: scale(1.1);
+                }
+            }
+
+            &:disabled {
+                opacity: 0.35;
+                cursor: not-allowed;
+                pointer-events: none;
+            }
+
+            &.voiceBtnActive {
+                background: rgba(239, 68, 68, 0.18);
+                border-color: var(--palette-red-500);
+                color: var(--palette-red-500);
+                box-shadow: 0 0 16px rgba(239, 68, 68, 0.4);
+
+                svg {
+                    stroke: var(--palette-red-500);
+                }
+            }
+
+            .voicePulseRing {
+                position: absolute;
+                inset: -3px;
+                border-radius: 9px;
+                border: 2px solid rgba(239, 68, 68, 0.6);
+                animation: voicePulseAnim 1.4s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+                pointer-events: none;
+            }
+
+            .voiceListeningWaves {
+                display: flex;
+                align-items: center;
+                gap: 2px;
+                height: 12px;
+
+                .waveBar {
+                    width: 2px;
+                    background: var(--palette-red-500);
+                    border-radius: 2px;
+                    animation: voiceWaveBounce 0.9s ease-in-out infinite alternate;
+
+                    &:nth-child(1) {
+                        height: 5px;
+                        animation-delay: 0s;
+                    }
+                    &:nth-child(2) {
+                        height: 12px;
+                        animation-delay: 0.15s;
+                    }
+                    &:nth-child(3) {
+                        height: 8px;
+                        animation-delay: 0.3s;
+                    }
+                    &:nth-child(4) {
+                        height: 6px;
+                        animation-delay: 0.45s;
+                    }
+                }
+            }
+        }
+
+        .sendBtn {
+            background: var(--brand-primary);
+            border: none;
+            color: var(--button-primary-text);
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(var(--palette-emerald-rgb), 0.3);
+
+            svg {
+                width: 15px;
+                height: 15px;
+                transform: rotate(45deg);
+                stroke: var(--button-primary-text);
+            }
+
+            &:hover:not(:disabled) {
+                background: var(--palette-emerald-500);
+                color: var(--text-on-dark);
+                transform: scale(1.06);
+                box-shadow: 0 4px 16px rgba(var(--palette-emerald-rgb), 0.5);
+
+                svg {
+                    stroke: var(--text-on-dark);
+                }
+            }
+
+            &:active:not(:disabled) {
+                transform: scale(0.95);
+            }
+
+            &:disabled {
+                background: rgba(var(--palette-emerald-rgb), 0.2);
+                color: rgba(var(--palette-white-rgb), 0.3);
+                opacity: 0.5;
+                cursor: not-allowed;
+                box-shadow: none;
+
+                svg {
+                    stroke: rgba(var(--palette-white-rgb), 0.4);
+                }
+            }
+        }
+    }
+}
+
+@keyframes voicePulseAnim {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+@keyframes voiceWaveBounce {
+    0% {
+        transform: scaleY(0.4);
+    }
+    100% {
+        transform: scaleY(1.3);
+    }
+}
+
+/* ── Responsive input footer ──────────────────────────────────────────────
+   The input bar sizes itself from its own width (it lives in a resizable chat pane),
+   so it reacts to the pane, not the viewport. On narrow widths everything stays on one
+   line: the mode tag and Think toggle collapse to icons (name kept in the tooltip),
+   the credit badge drops "/ Usage", and the character counter hides. */
+.inputArea {
+    container-type: inline-size;
+    container-name: chatInputArea;
+}
+
+@container chatInputArea (max-width: 640px) {
+    .inputArea .inputFooter {
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .inputArea .inputFooter .leftInputControls {
+        flex-wrap: nowrap;
+        gap: 5px;
+    }
+
+    .inputArea .activeModeTab {
+        padding: 0 4px 0 6px;
+        gap: 4px;
+    }
+
+    .inputArea .activeModeLabel,
+    .inputArea .thinkToggleLabel,
+    .inputArea .creditCostSuffix,
+    .inputArea .charCounter {
+        display: none;
+    }
+
+    .inputArea .thinkToggleBtn {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+
+@container chatInputArea (max-width: 420px) {
+    .inputArea .creditCostBadge {
+        display: none;
+    }
+}

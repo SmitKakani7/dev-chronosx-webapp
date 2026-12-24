@@ -1,0 +1,275 @@
+/* ============================================================
+   LUNAR WOLF GLOBAL UTILITIES & FORM NORMALIZE
+   ============================================================ */
+
+/* Light Mode Base Form Controls */
+html.light input:not([type="checkbox"]):not([type="radio"]):not([class*="input"]):not([class*="Input"]),
+html.light select,
+html.light textarea {
+  background-color: var(--bg-surface-light);
+  color: var(--text-on-light);
+  border-color: rgba(var(--palette-slate-900-rgb), 0.15);
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: var(--palette-slate-400);
+}
+
+html.light select option {
+  background-color: var(--bg-surface-light);
+  color: var(--text-on-light);
+}
+
+/* Light Mode Input Wrapper Neutral Light Grey Style */
+html.light [class*="inputWrapper"],
+html[data-theme='light'] [class*="inputWrapper"] {
+  background-color: var(--palette-slate-100);
+  border-radius: 10px;
+}
+
+html.light [class*="inputWrapper"] input,
+html[data-theme='light'] [class*="inputWrapper"] input {
+  background: transparent;
+  background-color: transparent;
+  color: var(--text-on-light);
+}
+
+/* Lunar Wolf desktop cursor. Component-specific cursor rules take precedence. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  * {
+    cursor: url("/assets/images/cursor.png"), auto;
+  }
+}
+
+/* ============================================================
+   APEXCHARTS TOOLBAR & DOWNLOAD DROPDOWN MENU
+   Third-party library override: ApexCharts injects inline positioning
+   ============================================================ */
+.apexcharts-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.apexcharts-toolbar button,
+.apexcharts-toolbar > [class*="-icon"],
+.apexcharts-toolbar > div:not(.apexcharts-menu) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: var(--palette-slate-400);
+  transition: all 0.15s ease;
+}
+
+.apexcharts-toolbar button:hover,
+.apexcharts-toolbar > [class*="-icon"]:hover,
+.apexcharts-toolbar > div:not(.apexcharts-menu):hover {
+  background: rgba(var(--palette-emerald-rgb), 0.16);
+  color: var(--brand-primary);
+}
+
+.apexcharts-toolbar button.apexcharts-selected,
+.apexcharts-toolbar > [class*="-icon"].apexcharts-selected,
+.apexcharts-toolbar > div:not(.apexcharts-menu).apexcharts-selected {
+  background: rgba(var(--palette-emerald-rgb), 0.25);
+  color: var(--brand-primary);
+}
+
+.apexcharts-toolbar svg,
+.apexcharts-toolbar svg * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.apexcharts-toolbar svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+  pointer-events: none;
+}
+
+/* Light Theme: Toolbar Icons */
+html.light .apexcharts-toolbar button,
+html.light .apexcharts-toolbar > [class*="-icon"],
+html.light .apexcharts-toolbar > div:not(.apexcharts-menu),
+html[data-theme="light"] .apexcharts-toolbar button,
+html[data-theme="light"] .apexcharts-toolbar > [class*="-icon"],
+html[data-theme="light"] .apexcharts-toolbar > div:not(.apexcharts-menu),
+.light .apexcharts-toolbar button,
+.light .apexcharts-toolbar > [class*="-icon"],
+.light .apexcharts-toolbar > div:not(.apexcharts-menu) {
+  color: var(--palette-slate-600);
+}
+
+html.light .apexcharts-toolbar button:hover,
+html.light .apexcharts-toolbar > [class*="-icon"]:hover,
+html.light .apexcharts-toolbar > div:not(.apexcharts-menu):hover,
+html[data-theme="light"] .apexcharts-toolbar button:hover,
+html[data-theme="light"] .apexcharts-toolbar > [class*="-icon"]:hover,
+html[data-theme="light"] .apexcharts-toolbar > div:not(.apexcharts-menu):hover,
+.light .apexcharts-toolbar button:hover,
+.light .apexcharts-toolbar > [class*="-icon"]:hover,
+.light .apexcharts-toolbar > div:not(.apexcharts-menu):hover {
+  background: rgba(var(--palette-emerald-600-rgb), 0.12);
+  color: var(--palette-emerald-600);
+}
+
+html.light .apexcharts-toolbar button.apexcharts-selected,
+html.light .apexcharts-toolbar > [class*="-icon"].apexcharts-selected,
+html.light .apexcharts-toolbar > div:not(.apexcharts-menu).apexcharts-selected,
+html[data-theme="light"] .apexcharts-toolbar button.apexcharts-selected,
+html[data-theme="light"] .apexcharts-toolbar > [class*="-icon"].apexcharts-selected,
+html[data-theme="light"] .apexcharts-toolbar > div:not(.apexcharts-menu).apexcharts-selected,
+.light .apexcharts-toolbar button.apexcharts-selected,
+.light .apexcharts-toolbar > [class*="-icon"].apexcharts-selected,
+.light .apexcharts-toolbar > div:not(.apexcharts-menu).apexcharts-selected {
+  background: rgba(var(--palette-emerald-600-rgb), 0.2);
+  color: var(--palette-emerald-600);
+}
+
+/* ApexCharts Dropdown Menu Vertical Stacking */
+.apexcharts-toolbar .apexcharts-menu,
+.apexcharts-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: auto;
+  bottom: auto;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: 140px;
+  height: auto;
+  max-height: none;
+  background: var(--color-surface-elevated);
+  border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+  border-radius: 8px;
+  padding: 6px 0;
+  margin: 0;
+  box-shadow: 0 10px 30px rgba(var(--palette-black-rgb), 0.7), 0 0 16px rgba(var(--palette-emerald-rgb), 0.15);
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+.apexcharts-toolbar .apexcharts-menu.apexcharts-menu-open,
+.apexcharts-menu.apexcharts-menu-open {
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item,
+.apexcharts-menu .apexcharts-menu-item,
+.apexcharts-menu-item {
+  display: block;
+  width: 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--text-on-dark);
+  font-size: 12px;
+  font-weight: 600;
+  font-family:var(--font-roboto-sans);
+  padding: 8px 16px;
+  line-height: 1.4;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item:hover,
+.apexcharts-menu .apexcharts-menu-item:hover,
+.apexcharts-menu-item:hover {
+  background: rgba(var(--palette-emerald-rgb), 0.18);
+  color: var(--brand-primary);
+}
+
+/* Light Theme: ApexCharts Menu */
+html.light .apexcharts-toolbar .apexcharts-menu,
+html.light .apexcharts-menu,
+html[data-theme="light"] .apexcharts-toolbar .apexcharts-menu,
+html[data-theme="light"] .apexcharts-menu,
+.light .apexcharts-toolbar .apexcharts-menu,
+.light .apexcharts-menu {
+  background: var(--bg-surface-light);
+  border: 1px solid rgba(var(--palette-black-rgb), 0.15);
+  box-shadow: 0 10px 25px rgba(var(--palette-black-rgb), 0.12);
+}
+
+html.light .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item,
+html.light .apexcharts-menu-item,
+html[data-theme="light"] .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item,
+html[data-theme="light"] .apexcharts-menu-item,
+.light .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item,
+.light .apexcharts-menu-item {
+  color: var(--text-on-light);
+}
+
+html.light .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item:hover,
+html.light .apexcharts-menu-item:hover,
+html[data-theme="light"] .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item:hover,
+html[data-theme="light"] .apexcharts-menu-item:hover,
+.light .apexcharts-toolbar .apexcharts-menu .apexcharts-menu-item:hover,
+.light .apexcharts-menu-item:hover {
+  background: var(--palette-emerald-50);
+  color: var(--palette-emerald-600);
+}
+
+/* ============================================================
+   LUNAR WOLF SIGNATURE GRADIENT TEXT UTILITIES
+   Emerald-to-cyan gradient matching White Label Hero
+   ============================================================ */
+.header-gradient-text,
+.gradient-text,
+.text-gradient,
+.title-gradient,
+.gradientText {
+  color: var(--brand-primary);
+  background: var(--brand-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline;
+}
+
+html.light .header-gradient-text,
+html.light .gradient-text,
+html.light .text-gradient,
+html.light .title-gradient,
+html.light .gradientText,
+[data-theme='light'] .header-gradient-text,
+[data-theme='light'] .gradient-text,
+[data-theme='light'] .text-gradient,
+[data-theme='light'] .title-gradient,
+[data-theme='light'] .gradientText {
+  color: var(--palette-emerald-600);
+  background: var(--palette-emerald-600);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

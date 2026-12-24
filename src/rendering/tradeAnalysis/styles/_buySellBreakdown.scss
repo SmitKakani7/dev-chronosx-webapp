@@ -1,0 +1,237 @@
+/* ── BUY VS SELL BREAKDOWN COMPONENT RESPONSIVE STYLING ── */
+
+.buySellTableCard {
+    background: $cardObsidian;
+    border: 1px solid $cardBlackBorder;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+
+    @include respond-to('sm') {
+        padding: 16px 14px;
+        border-radius: 12px;
+        gap: 12px;
+    }
+
+    .tableSectionHeader {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        h3 {
+            font-size: 16px;
+            font-weight: 800;
+            margin: 0;
+            color: $textWhite;
+        }
+    }
+}
+
+.buySellTableScroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0;
+    padding-bottom: 4px;
+
+    @media (max-width: 640px) {
+        display: none;
+    }
+
+    &::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(var(--palette-white-rgb), 0.04);
+        border-radius: 9999px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(var(--palette-emerald-rgb), 0.3);
+        border-radius: 9999px;
+
+        &:hover {
+            background: rgba(var(--palette-emerald-rgb), 0.5);
+        }
+    }
+
+    table {
+        width: 100%;
+        min-width: 620px;
+        border-collapse: collapse;
+        font-size: 12px;
+
+        thead {
+            tr {
+                border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.1);
+
+                th {
+                    padding: 10px 12px;
+                    color: $textDim;
+                    font-size: 11px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    text-align: right;
+                    white-space: nowrap;
+
+                    &:first-child {
+                        text-align: left;
+                    }
+
+                    &:last-child {
+                        text-align: center;
+                    }
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.05);
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                td {
+                    padding: 11px 12px;
+                    text-align: right;
+                    color: $textWhite;
+                    white-space: nowrap;
+
+                    &:first-child {
+                        text-align: left;
+                        font-weight: 700;
+                    }
+
+                    &:last-child {
+                        text-align: center;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Mobile Responsive Cards View for BUY vs SELL (<= 640px) */
+.buySellMobileCards {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+
+    @media (max-width: 640px) {
+        display: flex;
+    }
+
+    .buySellMobileCard {
+        background: rgba(var(--palette-white-rgb), 0.025);
+        border: 1px solid rgba(var(--palette-white-rgb), 0.08);
+        border-radius: 12px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        .mobileCardHeader {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            .typeBadge {
+                font-size: 12px;
+                font-weight: 800;
+                padding: 4px 10px;
+                border-radius: 6px;
+                letter-spacing: 0.5px;
+
+                &.buyBadge {
+                    background: rgba(var(--palette-emerald-rgb), 0.15);
+                    color: $successGreen;
+                    border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
+                }
+
+                &.sellBadge {
+                    background: rgba(239, 68, 68, 0.15);
+                    color: $dangerRed;
+                    border: 1px solid rgba(239, 68, 68, 0.35);
+                }
+            }
+
+            .mobileWinRate {
+                font-size: 12px;
+                font-weight: 700;
+                color: $textWhite;
+            }
+        }
+
+        .mobileCardGrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: rgba(var(--palette-black-rgb), 0.25);
+            padding: 10px 12px;
+            border-radius: 8px;
+
+            .mobileCardMetric {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+
+                .metricLabel {
+                    font-size: 10.5px;
+                    color: $textDim;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                }
+
+                .metricVal {
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: $textWhite;
+
+                    &.profitCell {
+                        color: $successGreen;
+                    }
+
+                    &.lossCell {
+                        color: $dangerRed;
+                    }
+                }
+            }
+        }
+
+        .mobileAnalyzeBtn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 9px 14px;
+            background: rgba(var(--palette-emerald-rgb), 0.12);
+            border: 1px solid rgba(var(--palette-emerald-rgb), 0.3);
+            border-radius: 8px;
+            color: $successGreen;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: rgba(var(--palette-emerald-rgb), 0.22);
+                border-color: rgba(var(--palette-emerald-rgb), 0.5);
+                color: var(--text-on-dark);
+            }
+
+            svg {
+                width: 14px;
+                height: 14px;
+            }
+        }
+    }
+}

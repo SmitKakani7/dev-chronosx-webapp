@@ -1,0 +1,344 @@
+// Section H: Multi-Indicator & Pivot Breakdown
+.indicatorPivotSection {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.tabNavRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+}
+
+.tabNavBtn {
+    padding: 6px 16px;
+    background: rgba(var(--palette-white-rgb), 0.05);
+    border: 1px solid rgba(var(--palette-white-rgb), 0.1);
+    color: var(--text-muted, var(--palette-slate-400));
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 9999px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover {
+        color: var(--title-color, var(--palette-slate-50));
+        background: rgba(var(--palette-white-rgb), 0.1);
+    }
+
+    &.tabNavActive {
+        background: #00b2ff;
+        color: var(--text-on-dark);
+        border: 1px solid #00b2ff;
+        border-radius: 9999px;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(0, 176, 116, 0.28);
+    }
+}
+
+.tabContentCard {
+    background: var(--box-bg);
+    border: 1px solid var(--box-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tableWrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.breakdownTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+
+    th {
+        text-align: left;
+        padding: 10px 14px;
+        background: rgba(var(--palette-white-rgb), 0.03);
+        color: var(--text-muted);
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid var(--box-border);
+    }
+
+    td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--box-border);
+        color: var(--text-primary);
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    .tableNameCell {
+        font-weight: 600;
+        color: var(--title-color);
+    }
+
+    .tableValCell {
+        font-family: var(--font-roboto-sans);
+        font-size: 13.5px;
+        font-weight: 600;
+        letter-spacing: 0;
+        color: var(--palette-emerald-500);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .pivotMainHeader {
+        color: var(--palette-blue-400);
+        font-weight: 600;
+    }
+
+    .supportCell {
+        color: var(--palette-emerald-500);
+        font-family: var(--font-roboto-sans);
+        font-size: 13.5px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .resistanceCell {
+        color: var(--palette-red-500);
+        font-family: var(--font-roboto-sans);
+        font-size: 13.5px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .pivotMainCell {
+        color: var(--palette-blue-400);
+        font-weight: 600;
+        font-size: 13.5px;
+        font-family: var(--font-roboto-sans);
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.actionTableBadge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.pdfFullBreakdown {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 12px;
+
+    .tabContentCard {
+        background: var(--bg-surface-light);
+        border: 1px solid var(--palette-slate-200);
+    }
+
+    .breakdownTable {
+        page-break-inside: auto;
+        break-inside: auto;
+        border-collapse: collapse;
+
+        tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+            break-inside: avoid-page;
+        }
+
+        th {
+            background: var(--palette-slate-50);
+            color: var(--text-on-light);
+            border-bottom: 1px solid var(--palette-slate-200);
+        }
+
+        td {
+            background: var(--bg-surface-light) ;
+            color: var(--palette-slate-800) ;
+            border-bottom: 1px solid var(--palette-slate-200) ;
+            page-break-inside: avoid ;
+            break-inside: avoid ;
+        }
+
+        .tableNameCell {
+            color: var(--text-on-light);
+        }
+
+        .tableValCell {
+            color: var(--palette-emerald-700);
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        .supportCell {
+            color: var(--palette-emerald-600);
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        .resistanceCell {
+            color: var(--palette-red-600);
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        .pivotMainCell {
+            color: #0284C7;
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+    }
+}
+
+.pdfBreakdownBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    break-inside: avoid-page;
+    margin-bottom: 20px;
+}
+
+.pdfSubHeading {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--palette-emerald-700);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    margin-bottom: 10px;
+
+    :global(html.dark) &,
+    :global([data-theme='dark']) & {
+        color: var(--brand-primary);
+    }
+}
+
+// Ensure in PDF export that the tabs are hidden and all 4 tables are displayed in full
+:global(.pdfExportLight) .tabNavRow,
+:global(.pdfExportLight) .indicatorPivotSection > .tabContentCard,
+:global(.pdfExportContainer) .tabNavRow,
+:global(.pdfExportContainer) .indicatorPivotSection > .tabContentCard {
+    display: none;
+}
+
+:global(.pdfExportLight) .pdfFullBreakdown,
+:global(.pdfExportContainer) .pdfFullBreakdown {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+}
+
+:global(.pdfExportLight) .pdfBreakdownBlock,
+:global(.pdfExportContainer) .pdfBreakdownBlock {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    break-inside: avoid-page;
+}
+
+/* ============================================================
+   LIGHT MODE BREAKDOWN TABLES OVERRIDES
+   ============================================================ */
+:global(html.light),
+:global(html[data-theme='light']),
+:global([data-theme='light']),
+:global(.light),
+:global(.pdfExportLight),
+:global(.pdfExportContainer) {
+    .indicatorPivotSection {
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+        box-shadow: 0 1px 4px rgba(var(--palette-black-rgb), 0.04);
+
+        h3,
+        .sectionHeaderRow h3 {
+            color: var(--text-on-light);
+        }
+    }
+
+    .tabNavRow {
+        border-bottom: none;
+    }
+
+    .tabNavBtn {
+        background: var(--palette-slate-100);
+        border: 1px solid rgba(var(--palette-slate-900-rgb), 0.08);
+        color: var(--palette-slate-600);
+        border-radius: 9999px;
+
+        &:hover {
+            background: var(--palette-slate-200);
+            color: var(--text-on-light);
+        }
+
+        &.tabNavActive {
+            background: #00b2ff;
+            color: var(--text-on-dark);
+            border: 1px solid #00b2ff;
+            border-radius: 9999px;
+            box-shadow: 0 2px 8px rgba(0, 176, 116, 0.28);
+        }
+    }
+
+    .tabContentCard {
+        background: var(--bg-surface-light);
+        border-color: rgba(var(--palette-slate-900-rgb), 0.12);
+    }
+
+    .breakdownTable {
+        th {
+            background: var(--palette-slate-50);
+            color: var(--text-on-light);
+            border-bottom: 1px solid var(--palette-slate-200);
+        }
+
+        td {
+            background: var(--bg-surface-light);
+            color: var(--palette-slate-800);
+            border-bottom: 1px solid var(--palette-slate-200);
+        }
+
+        .tableNameCell {
+            color: var(--text-on-light);
+        }
+
+        .tableValCell {
+            color: var(--palette-emerald-700);
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        .supportCell {
+            color: var(--palette-emerald-600);
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        .resistanceCell {
+            color: var(--palette-red-600);
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        .pivotMainCell {
+            color: #0284C7;
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+    }
+}
