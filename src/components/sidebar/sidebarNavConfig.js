@@ -1,5 +1,7 @@
 import {
   DashboardGridIcon,
+  TrophyIcon,
+  WalletIcon,
   AiTradeSparkIcon,
   AiChatBotIcon,
   AiStrategyIcon,
@@ -79,6 +81,17 @@ export const getNavSections = (t, { canManageClasses = false } = {}) => [
             : []),
         ]
       },
+      {
+        label: t('nav.lunarArena', 'Lunar Arena'),
+        href: "/lunar-arena",
+        icon: TrophyIcon,
+        subItems: [
+          { label: t('nav.tournaments', 'Tournaments'), href: "/lunar-arena", icon: TrophyIcon, exactMatch: true },
+          { label: t('nav.myTournaments', 'My tournaments'), href: "/lunar-arena/my-tournaments", icon: AffiliateIcon },
+          { label: t('nav.leaderboard', 'Leaderboard'), href: "/lunar-arena/leaderboard", icon: AiTradeAnalysisIcon },
+          { label: t('nav.wallet', 'Wallet'), href: "/lunar-arena/wallet", icon: WalletIcon },
+        ]
+      },
     ]
   },
   {
@@ -125,10 +138,11 @@ export function getLocalizedHref(href, lang) {
 }
 
 /** Match current route to nav item (handles trailing slashes, locale prefixes, and nested paths). */
-export function isNavItemActive(pathname, href, search = '') {
+export function isNavItemActive(pathname, href, search = '', exactMatch = false) {
   if (!pathname || !href) return false;
   const current = stripLocalePrefix(pathname);
   const target = stripLocalePrefix(href);
+  if (exactMatch) return current === target;
   if (current === target || (target !== '/' && current.startsWith(`${target}/`))) return true;
 
   // Handle /backtest and /backtesting route matching to AI Trading Bot or AI Trading Signal

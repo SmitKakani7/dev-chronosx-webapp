@@ -57,7 +57,7 @@
   box-shadow: 0 12px 36px rgba(var(--palette-black-rgb), 0.5);
 
   [data-theme="light"] & {
-    background: #c8f7f13a;
+    background: var(--palette-slate-50);
     box-shadow: 0 8px 24px rgba(var(--palette-black-rgb), 0.05);
   }
 }

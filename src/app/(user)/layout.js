@@ -111,6 +111,7 @@ const ROUTE_TAB_MAP = {
     '/customer-support': 'Customer Support',
     '/technical-support': 'Customer Support',
     '/support': 'Customer Support',
+    '/lunar-arena': 'Lunar Arena',
 };
 
 const layout = ({ children }) => {

@@ -12,19 +12,21 @@ $danger: var(--palette-red-400);
 .modernDashboard {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 24px;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
     overflow-x: hidden;
+    padding-bottom: 24px;
 
     @include respond-to('lg') {
-        gap: 12px;
+        gap: 18px;
+        padding-bottom: 20px;
     }
 
     @include respond-to('sm') {
-        gap: 12px;
-        padding-bottom: 16px;
+        gap: 16px;
+        padding-bottom: 18px;
     }
 }
 

@@ -268,8 +268,8 @@ export default function StrategyBacktestCard({
                     padding: '14px 16px',
                     borderRadius: '12px',
                     background: isLight
-                        ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.06) 100%)'
-                        : 'linear-gradient(135deg, rgba(0, 183, 255, 0.16) 0%, rgba(16, 185, 129, 0.06) 100%)',
+                        ? 'linear-gradient(135deg, rgba(2, 132, 199, 0.1) 0%, rgba(0, 183, 255, 0.05) 100%)'
+                        : 'linear-gradient(135deg, rgba(0, 183, 255, 0.16) 0%, rgba(15, 25, 38, 0.85) 100%)',
                     border: '1px solid rgba(0, 183, 255, 0.45)',
                     boxShadow: '0 4px 18px rgba(0, 183, 255, 0.12)',
                     display: 'flex',
@@ -279,10 +279,10 @@ export default function StrategyBacktestCard({
                 }}
             >
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <div style={{ fontSize: '13.5px', fontWeight: 700, color: isLight ? '#065f46' : '#ecfdf5' }}>
+                    <div style={{ fontSize: '13.5px', fontWeight: 700, color: isLight ? '#0f172a' : '#ffffff' }}>
                         {t('strategyStudio.exportMqlTitle', 'Export MQL5 Expert Advisor (.mq5)')}
                     </div>
-                    <div style={{ fontSize: '12px', lineHeight: 1.45, color: isLight ? '#047857' : '#81D9FF' }}>
+                    <div style={{ fontSize: '12px', lineHeight: 1.45, color: isLight ? '#0369a1' : '#81D9FF' }}>
                         {mqlDownloadCredits != null
                             ? t('strategyStudio.mqlCreditNote', 'Note: Downloading this MQL5 code will deduct {{n}} credits from your available balance.', { n: mqlDownloadCredits })
                             : t('strategyStudio.mqlCreditNoteGeneric', 'Note: Downloading this MQL5 code will deduct credits from your available balance.')}

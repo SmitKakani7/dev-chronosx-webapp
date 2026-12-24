@@ -93,22 +93,21 @@ export default function FirebasePhoneModal({
         const uid = getStoredUserId();
         const storedUser = getStoredUser() || {};
 
-        let savedInSupabase = false;
+        let savedInBackend = false;
         if (uid) {
-            const res = await fetch('/api/v1/user/phone', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
+            try {
+                await userApi.savePhone({
                     userId: uid,
                     phone_number: cleanPhone,
                     is_phone_verified: Boolean(isVerified),
-                }),
-            });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) {
-                throw new Error(data?.error || t('auth.phoneSaveError', 'Failed to save phone number. Please try again.'));
+                });
+                savedInBackend = true;
+            } catch (err) {
+                if (err?.status === 409) {
+                    throw new Error(err?.message || t('auth.phoneAlreadyRegistered', 'This phone number is already registered to another account.'));
+                }
+                throw new Error(err?.message || t('auth.phoneSaveError', 'Failed to save phone number. Please try again.'));
             }
-            savedInSupabase = true;
         }
 
         try {
@@ -121,7 +120,7 @@ export default function FirebasePhoneModal({
             }
             await profileApi.updateProfile(profilePayload);
         } catch (profileErr) {
-            if (!savedInSupabase) {
+            if (!savedInBackend) {
                 throw profileErr;
             }
             console.warn('Backend profile phone sync warning:', profileErr);

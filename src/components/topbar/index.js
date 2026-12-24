@@ -30,6 +30,9 @@ import { getUnreadCount } from '@/services/notificationService';
 import { fetchVisibleTabNames, getVisibleTabNamesSync, checkPermissionInSet } from '@/lib/useTabPermission';
 import { CreditCardIcon } from '@/icons/creditIcon';
 import { CrownIcon } from '@/icons/sidebarIcons';
+import { isNavItemActive } from '@/components/sidebar/sidebarNavConfig';
+import { ARENA } from '@/rendering/lunarArena/arenaData';
+import { WalletChip } from '@/rendering/lunarArena/arenaUi';
 
 const ROUTE_TITLE_MAP = {
   '/dashboard': 'nav.dashboard|Dashboard',
@@ -540,6 +543,7 @@ const Topbar = ({ onMenuClick }) => {
 
           {/* Light / Dark Theme Toggle */}
           {/* <ThemeToggle /> */}
+          {isNavItemActive(pathname, ARENA) && <WalletChip />}
 
           {/* Credits Badge with 2-Option Dropdown */}
           <div className={styles.creditsWrapper} ref={creditsMenuRef}>

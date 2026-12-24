@@ -22,6 +22,7 @@ export default function DashboardToolsGrid() {
             title: t('dashboard.toolStrategyStudio', 'AI Bot Builder'),
             desc: t('dashboard.strategyStudioDesc', 'Conversational strategy builder & algorithmic backtester'),
             badge: 'QUANT LAB',
+            accentClass: styles.accentAmber,
             cta: t('dashboard.launchStudio', 'Launch Builder'),
             href: '/ai-bot-builder',
             icon: (
@@ -35,6 +36,7 @@ export default function DashboardToolsGrid() {
             title: t('dashboard.toolLiveScanner', 'Signal Terminal'),
             desc: t('dashboard.terminalDesc', 'Live institutional setups & order flow triggers'),
             badge: 'LIVE TERMINAL',
+            accentClass: styles.accentEmerald,
             cta: t('dashboard.openTerminal', 'Open Terminal'),
             href: '/signal-terminal',
             icon: (
@@ -49,6 +51,7 @@ export default function DashboardToolsGrid() {
             title: t('nav.strategySignal', 'Strategy Signal'),
             desc: t('dashboard.strategySignalDesc', 'Automated algorithmic playbooks & execution signals'),
             badge: 'PLAYBOOKS',
+            accentClass: styles.accentViolet,
             cta: t('dashboard.viewSignals', 'View Signals'),
             href: '/strategy-signal',
             icon: (
@@ -64,6 +67,7 @@ export default function DashboardToolsGrid() {
             title: t('dashboard.toolTradeAudit', 'AI Past Trade Analyzer'),
             desc: t('dashboard.advisorDesc', 'Statistical win-rate, R:R & performance audit'),
             badge: 'TRADE AUDIT',
+            accentClass: styles.accentSky,
             cta: t('dashboard.auditStatements', 'Audit Statements'),
             href: '/trade-advisor',
             icon: (
@@ -79,6 +83,7 @@ export default function DashboardToolsGrid() {
             title: t('nav.forexCalculator', 'Forex Calculator'),
             desc: t('dashboard.calculatorsDesc', 'Lot sizing, position risk & margin calculator'),
             badge: 'RISK DESK',
+            accentClass: styles.accentSlate,
             cta: t('dashboard.openCalculators', 'Open Calculators'),
             href: '/calculator',
             icon: (
@@ -98,6 +103,7 @@ export default function DashboardToolsGrid() {
             title: t('dashboard.toolEconomicCalendar', 'Economic Calendar'),
             desc: t('dashboard.calendarDesc', 'High-impact macroeconomic data releases'),
             badge: 'MACRO NEWS',
+            accentClass: styles.accentRose,
             cta: t('dashboard.viewCalendar', 'View Calendar'),
             href: '/calendar',
             icon: (
@@ -152,7 +158,7 @@ export default function DashboardToolsGrid() {
             <div className={styles.hubHeader}>
                 <div className={styles.hubHeaderLeft}>
                     <div className={styles.hubHeaderIcon}>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2.2">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                         </svg>
                     </div>
@@ -165,7 +171,7 @@ export default function DashboardToolsGrid() {
                     <Link key={tool.id} href={tool.href} className={styles.modernToolCard}>
                         {/* Top: Icon + Badge */}
                         <div className={styles.toolCardTop}>
-                            <div className={styles.toolIconBadge}>
+                            <div className={`${styles.toolIconBadge} ${tool.accentClass || ''}`}>
                                 {tool.icon}
                             </div>
                             <span className={styles.toolBadgeTag}>{tool.badge}</span>

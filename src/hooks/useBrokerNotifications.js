@@ -11,10 +11,10 @@ function buildNotificationsWsUrl(token) {
     try {
         const parsed = new URL(rawBase);
         const wsProtocol = parsed.protocol === 'https:' ? 'wss:' : 'ws:';
-        return `${wsProtocol}//${parsed.host}/api/v1/ws/notifications?token=${encodeURIComponent(token)}`;
+        return `${wsProtocol}//${parsed.host}/api/v1/notifications?token=${encodeURIComponent(token)}`;
     } catch (_) {
         const wsBase = rawBase.replace(/^https:\/\//i, 'wss://').replace(/^http:\/\//i, 'ws://');
-        return `${wsBase}/api/v1/ws/notifications?token=${encodeURIComponent(token)}`;
+        return `${wsBase}/api/v1/notifications?token=${encodeURIComponent(token)}`;
     }
 }
 

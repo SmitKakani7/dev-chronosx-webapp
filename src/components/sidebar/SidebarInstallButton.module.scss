@@ -1,70 +1,36 @@
+@use '../../scss/main.scss' as *;
+
+.installWrapper,
+.installWrapperCollapsed {
+  margin: 6px 0 10px;
+}
+
 .installWrapper {
-  padding: 0 12px;
-  margin: 6px 0 10px 0;
   width: 100%;
+  padding: 0 12px;
 }
 
 .installWrapperCollapsed {
+  display: flex;
+  justify-content: center;
   padding: 0 10px;
-  margin: 6px 0 10px 0;
-  display: flex;
-  justify-content: center;
-}
-
-.installBtn,
-.collapsedBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--button-cta-bg);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 10px;
-  color: var(--button-cta-text);
-  box-shadow: var(--button-primary-shadow);
-  cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-
-  &:hover {
-    background: var(--button-cta-hover-bg);
-    border-color: var(--color-border-medium);
-    box-shadow: var(--button-primary-hover-shadow);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-border-focus);
-    outline-offset: 2px;
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
 }
 
 .installBtn {
+  @include outlined-action-button;
   width: 100%;
-  gap: 8px;
-  padding: 9px 12px;
-  font-family: var(--font-roboto-sans);
-}
-
-.downloadIcon {
-  flex-shrink: 0;
-}
-
-.btnText {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: -0.1px;
+  padding-block: 5px;
 }
 
 .collapsedBtn {
-  width: 40px;
-  height: 40px;
   position: relative;
+  width: 38px;
+  padding: 0;
 
-  &:is(:hover, :focus-visible) .tooltip {
-    opacity: 1;
+  &:hover .tooltip,
+  &:focus-visible .tooltip {
     visibility: visible;
+    opacity: 1;
   }
 }
 
@@ -73,11 +39,12 @@
   inset-inline-start: calc(100% + 12px);
   top: 50%;
   transform: translateY(-50%);
-  background: var(--color-surface-elevated);
+  padding: 5px 10px;
   border: 1px solid var(--color-border);
   border-radius: 6px;
-  padding: 5px 10px;
-  color: var(--text-primary);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-primary);
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
@@ -86,5 +53,4 @@
   transition: opacity 0.2s ease, visibility 0.2s ease;
   pointer-events: none;
   z-index: 100;
-  box-shadow: var(--shadow-card);
 }

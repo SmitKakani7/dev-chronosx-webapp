@@ -46,6 +46,7 @@ export default function DashboardFeaturedBrokers() {
                     'Practical courses on market structure, risk management, backtesting, and AI chart analysis.'
                 ),
                 ctaLabel: t('dashboard.exploreEducation', 'Explore Education'),
+                variantClass: styles.hubVariantEducation,
                 icon: <EducationIcon width={19} height={19} />,
             },
             {
@@ -59,6 +60,7 @@ export default function DashboardFeaturedBrokers() {
                     'Connect with active forex, gold, and quantitative traders sharing strategy playbooks and setups.'
                 ),
                 ctaLabel: t('dashboard.openCommunity', 'Open Community'),
+                variantClass: styles.hubVariantCommunity,
                 icon: <CommunityIcon width={19} height={19} />,
             },
         ];
@@ -77,7 +79,7 @@ export default function DashboardFeaturedBrokers() {
             <div className={styles.featuredBrokersHeader}>
                 <div className={styles.featuredBrokersHeaderLeft}>
                     <div className={styles.featuredBrokersIcon}>
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#00B7FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M3 21h18M3 10h18M12 3l9 4.5H3L12 3z" />
                             <path d="M6 10v7M10 10v7M14 10v7M18 10v7" />
                         </svg>
@@ -144,6 +146,7 @@ export default function DashboardFeaturedBrokers() {
                                 description={card.description}
                                 ctaLabel={card.ctaLabel}
                                 icon={card.icon}
+                                variantClass={card.variantClass}
                             />
                         ))}
                     </>

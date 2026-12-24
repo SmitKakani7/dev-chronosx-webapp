@@ -90,6 +90,34 @@ export const userApi = {
         });
         return unwrapApiResponse(res);
     },
+
+    savePhone: async ({ userId, phone_number, is_phone_verified = false }) => {
+        const res = await request('/users/phone', {
+            method: 'POST',
+            headers: getAuthHeaders(),
+            body: JSON.stringify({
+                userId,
+                phone_number,
+                is_phone_verified: Boolean(is_phone_verified),
+            }),
+        });
+        return unwrapApiResponse(res);
+    },
+};
+
+/** Public predefined strategies endpoint. */
+export const strategiesApi = {
+    getPredefined: async ({ symbol = '', timeframe = '' } = {}) => {
+        const params = new URLSearchParams();
+        if (symbol) params.set('symbol', symbol);
+        if (timeframe) params.set('timeframe', timeframe);
+        const qs = params.toString();
+        const res = await request(`/strategies/predefined${qs ? `?${qs}` : ''}`, {
+            skipAuth: true,
+            skipAuthRedirect: true,
+        });
+        return unwrapApiResponse(res);
+    },
 };
 
 /** Credits balance, history, tool costs, and subscription plans endpoints. */

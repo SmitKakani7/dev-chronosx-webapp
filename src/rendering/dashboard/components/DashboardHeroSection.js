@@ -16,14 +16,58 @@ export default function DashboardHeroSection({
     const { t } = useLanguage();
 
     return (
-        <section className={styles.hologramHero}>
+        <section className={`${styles.hologramHero} ${styles.lunarEdgeAccent}`}>
+            {/* Seamless Atmospheric Lunar Wolf Backdrop (No image box seams) */}
+            <div className={styles.heroWolfAtmosphere} aria-hidden="true">
+                <div className={styles.heroMoonNebula} />
+                <div className={styles.heroWolfMoonStage}>
+                    <div className={styles.heroHowlRipple} />
+                    <div className={styles.heroHowlRippleSecondary} />
+                    <svg
+                        className={styles.heroMoonVectorRings}
+                        viewBox="0 0 200 200"
+                        fill="none"
+                        aria-hidden="true"
+                    >
+                        <defs>
+                            <linearGradient id="lwEclipseArc" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stopColor="#81d9ff" stopOpacity="0" />
+                                <stop offset="45%" stopColor="#bae6fd" stopOpacity="0.95" />
+                                <stop offset="78%" stopColor="#00b7ff" stopOpacity="0.55" />
+                                <stop offset="100%" stopColor="#355eb1" stopOpacity="0" />
+                            </linearGradient>
+                        </defs>
+                        {/* Outer counter-rotating dotted celestial ring */}
+                        <g className={styles.orbitRingOuterGroup}>
+                            <circle cx="100" cy="100" r="88" stroke="rgba(129, 217, 255, 0.24)" strokeWidth="1" strokeDasharray="3 7" />
+                            <circle className={styles.orbitStarOne} cx="42" cy="34" r="2.6" fill="#e0f2fe" />
+                            <circle className={styles.orbitStarTwo} cx="168" cy="154" r="2" fill="#7dd3fc" />
+                            <circle className={styles.orbitStarThree} cx="184" cy="86" r="1.8" fill="#5eead4" />
+                        </g>
+                        {/* Inner smooth rotating moonlight crescent arc */}
+                        <g className={styles.orbitRingInnerGroup}>
+                            <circle
+                                cx="100"
+                                cy="100"
+                                r="72"
+                                stroke="url(#lwEclipseArc)"
+                                strokeWidth="2.4"
+                                strokeLinecap="round"
+                                strokeDasharray="175 280"
+                            />
+                        </g>
+                    </svg>
+                    <div className={styles.heroMoonGlow} />
+                    <img src="/assets/images/wolf-moon.webp" alt="" className={styles.heroMoonImg} />
+                    <img src="/assets/images/wolf-howling.png" alt="" className={styles.heroWolfSilhouette} />
+                </div>
+            </div>
+
             <div className={styles.heroGrid}>
                 {/* Left: Greeting & Fast Action Triggers */}
                 <div className={styles.heroLeftCol}>
-           
-
                     <h1 className={styles.heroHeadline}>
-                        {greeting}, <span className={styles.nameGradient}>{name || t('dashboard.traderFallback', 'Trader')}!</span> 
+                        {greeting}, <span className={styles.nameGradient}>{name || t('dashboard.traderFallback', 'Trader')}!</span>
                     </h1>
 
                     <p className={styles.heroSubtext}>
@@ -81,25 +125,33 @@ export default function DashboardHeroSection({
                             <svg viewBox="0 0 1000 170" preserveAspectRatio="none" className={styles.splineSvg}>
                                 <defs>
                                     <linearGradient id="creditAreaGlow" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stopColor="#00B7FF" stopOpacity="0.32" />
-                                        <stop offset="60%" stopColor="#00B7FF" stopOpacity="0.05" />
-                                        <stop offset="100%" stopColor="#00B7FF" stopOpacity="0" />
+                                        <stop offset="0%" stopColor="#00b7ff" stopOpacity="0.28" />
+                                        <stop offset="52%" stopColor="#19424b" stopOpacity="0.14" />
+                                        <stop offset="100%" stopColor="#040709" stopOpacity="0" />
                                     </linearGradient>
                                     <linearGradient id="creditLineStroke" x1="0" y1="0" x2="1" y2="0">
-                                        <stop offset="0%" stopColor="#00D3F2" />
-                                        <stop offset="50%" stopColor="#00B7FF" />
-                                        <stop offset="100%" stopColor="#81D9FF" />
+                                        <stop offset="0%" stopColor="#355eb1" />
+                                        <stop offset="42%" stopColor="#00b7ff" />
+                                        <stop offset="78%" stopColor="#81d9ff" />
+                                        <stop offset="100%" stopColor="#10b981" />
                                     </linearGradient>
+                                    <filter id="wolfChartGlow" x="-5%" y="-20%" width="110%" height="140%">
+                                        <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                        <feMerge>
+                                            <feMergeNode in="blur" />
+                                            <feMergeNode in="SourceGraphic" />
+                                        </feMerge>
+                                    </filter>
                                 </defs>
 
                                 {/* Subtle Horizontal Gridlines */}
-                                <line x1="0" y1="35" x2="1000" y2="35" stroke="rgba(255, 255, 255, 0.05)" strokeDasharray="5 5" />
-                                <line x1="0" y1="85" x2="1000" y2="85" stroke="rgba(255, 255, 255, 0.05)" strokeDasharray="5 5" />
-                                <line x1="0" y1="135" x2="1000" y2="135" stroke="rgba(255, 255, 255, 0.05)" strokeDasharray="5 5" />
+                                <line x1="0" y1="35" x2="1000" y2="35" stroke="rgba(129, 217, 255, 0.08)" strokeDasharray="5 5" />
+                                <line x1="0" y1="85" x2="1000" y2="85" stroke="rgba(129, 217, 255, 0.08)" strokeDasharray="5 5" />
+                                <line x1="0" y1="135" x2="1000" y2="135" stroke="rgba(129, 217, 255, 0.08)" strokeDasharray="5 5" />
 
-                                {/* Smooth Bezier Spline Area Fill & Stroke */}
+                                {/* Smooth Bezier Spline Area Fill & Luminous Stroke */}
                                 <path d={dailyCreditChartData.pathArea} fill="url(#creditAreaGlow)" />
-                                <path d={dailyCreditChartData.pathLine} fill="none" stroke="url(#creditLineStroke)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+                                <path d={dailyCreditChartData.pathLine} fill="none" stroke="url(#creditLineStroke)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" filter="url(#wolfChartGlow)" />
                             </svg>
 
                             {/* Crisp HTML Data Point Markers (100% Round & Distortion-Free) */}

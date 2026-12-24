@@ -3,12 +3,40 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { toTradingViewSymbol } from './tradingViewSymbols';
 
+const PING_INTERVAL_MS = 25000;
+const RECONNECT_BASE_MS = 1000;
+const RECONNECT_MAX_MS = 10000;
+const STOP_IDLE_DELAY_MS = 250;
+
 /**
  * Normalizes symbols for quote lookup.
  */
 function cleanSymbolKey(sym) {
     if (!sym) return 'XAUUSD';
     return String(sym).toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+/**
+ * Builds the backend TradingView WebSocket URL from NEXT_PUBLIC_WS_URL.
+ * Automatically upgrades ws:// / http:// to wss:// on HTTPS pages.
+ */
+export function getTradingViewWsUrl() {
+    const rawBase = (process.env.NEXT_PUBLIC_WS_URL || '').replace(/\/+$/, '');
+    if (!rawBase) {
+        return '';
+    }
+
+    let base = rawBase.replace(/\/live$/i, '').replace(/\/strategy$/i, '').replace(/\/tradingview$/i, '');
+    const isHttpsPage = typeof window !== 'undefined' && window.location.protocol === 'https:';
+    const isTunnelHost = /ngrok(-free)?\.(dev|app|io)|devtunnels\.ms/i.test(base);
+
+    if (isHttpsPage || isTunnelHost) {
+        base = base.replace(/^ws:\/\//i, 'wss://').replace(/^http:\/\//i, 'wss://');
+    } else {
+        base = base.replace(/^https:\/\//i, 'wss://').replace(/^http:\/\//i, 'ws://');
+    }
+
+    return `${base}/tradingview`;
 }
 
 /**
@@ -33,42 +61,19 @@ function resolveQuote(quotes, symbol) {
     return null;
 }
 
-/**
- * Fetch all standard watchlist pair quotes directly from our internal proxy route
- * connected to TradingView institutional scanner with sub-second cache.
- */
-export async function fetchTradingViewWatchlistQuotes() {
-    try {
-        const res = await fetch('/api/tradingview/price', { cache: 'no-store' });
-        if (res.ok) {
-            const json = await res.json();
-            if (json?.success && json?.quotes) {
-                return json.quotes;
-            }
-        }
-    } catch (_) {}
-    return null;
-}
-
-export async function fetchTradingViewQuote(symbol = 'OANDA:XAUUSD') {
-    try {
-        const quotes = await fetchTradingViewWatchlistQuotes();
-        if (quotes) {
-            return resolveQuote(quotes, symbol);
-        }
-    } catch (_) {}
-    return null;
-}
-
 // ============================================================================
-// SINGLETON REAL-TIME PRICE ENGINE (Unified across Landing, Dashboard, Assistant, Signals)
+// SINGLETON REAL-TIME BACKEND WEBSOCKET PRICE ENGINE
+// (Shared across Landing, Dashboard, Assistant, Signals)
 // ============================================================================
 
 const listeners = new Set();
 let sharedQuotes = {};
 let isEngineRunning = false;
-let pollingTimer = null;
-let isFetching = false;
+let wsInstance = null;
+let pingTimer = null;
+let reconnectTimer = null;
+let stopIdleTimer = null;
+let reconnectAttempt = 0;
 
 function notifyListeners() {
     const snapshot = { ...sharedQuotes };
@@ -79,58 +84,207 @@ function notifyListeners() {
     });
 }
 
-async function doServerPoll() {
-    if (isFetching) return;
-    if (typeof document !== 'undefined' && document.hidden) return;
+function storeQuoteUnderAllKeys(quote) {
+    if (!quote || !quote.price) return false;
+    const plain = quote.tvSymbol && quote.tvSymbol.includes(':')
+        ? quote.tvSymbol.split(':')[1]
+        : cleanSymbolKey(quote.symbol);
 
-    isFetching = true;
+    const current = sharedQuotes[plain] || sharedQuotes[quote.symbol];
+    const hasChanged = !current || current.price !== quote.price || current.changePercent !== quote.changePercent;
+
+    if (quote.symbol) sharedQuotes[quote.symbol] = { ...quote };
+    if (quote.tvSymbol) sharedQuotes[quote.tvSymbol] = { ...quote };
+    if (plain) sharedQuotes[plain] = { ...quote };
+
+    return hasChanged;
+}
+
+function replaceQuotesSnapshot(quotes) {
+    if (!quotes || typeof quotes !== 'object') return false;
+    sharedQuotes = { ...quotes };
+    return Object.keys(sharedQuotes).length > 0;
+}
+
+function clearPingTimer() {
+    if (pingTimer) {
+        clearInterval(pingTimer);
+        pingTimer = null;
+    }
+}
+
+function clearReconnectTimer() {
+    if (reconnectTimer) {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+    }
+}
+
+function clearStopIdleTimer() {
+    if (stopIdleTimer) {
+        clearTimeout(stopIdleTimer);
+        stopIdleTimer = null;
+    }
+}
+
+function safeCloseWs(ws) {
+    if (!ws) return;
     try {
-        const fresh = await fetchTradingViewWatchlistQuotes();
-        if (fresh && Object.keys(fresh).length > 0) {
-            let hasChanged = false;
-            Object.keys(fresh).forEach((key) => {
-                const q = fresh[key];
-                if (q && q.price) {
-                    const current = sharedQuotes[key];
-                    if (!current || current.price !== q.price || current.changePercent !== q.changePercent) {
-                        hasChanged = true;
-                    }
-                    sharedQuotes[key] = { ...q };
-                }
-            });
-            if (hasChanged) {
-                notifyListeners();
-            }
+        if (ws.readyState === WebSocket.OPEN) {
+            ws.close();
+        } else if (ws.readyState === WebSocket.CONNECTING) {
+            ws.onopen = () => {
+                try { ws.close(); } catch (_) {}
+            };
+            ws.onmessage = null;
+            ws.onerror = null;
+            ws.onclose = null;
         }
+    } catch (_) {}
+}
+
+function scheduleReconnect() {
+    if (!isEngineRunning || reconnectTimer || typeof window === 'undefined') return;
+    const delay = Math.min(RECONNECT_MAX_MS, RECONNECT_BASE_MS * Math.pow(2, reconnectAttempt));
+    reconnectAttempt += 1;
+    reconnectTimer = setTimeout(() => {
+        reconnectTimer = null;
+        if (isEngineRunning) {
+            connectWebSocket();
+        }
+    }, delay);
+}
+
+function connectWebSocket() {
+    if (!isEngineRunning || typeof window === 'undefined') return;
+    if (wsInstance && (wsInstance.readyState === WebSocket.CONNECTING || wsInstance.readyState === WebSocket.OPEN)) {
+        return;
+    }
+
+    const wsUrl = getTradingViewWsUrl();
+    if (!wsUrl) {
+        console.warn('[TradingViewWS] NEXT_PUBLIC_WS_URL is not configured.');
+        return;
+    }
+
+    try {
+        const ws = new WebSocket(wsUrl);
+        wsInstance = ws;
+
+        ws.onopen = () => {
+            if (wsInstance !== ws) return;
+            reconnectAttempt = 0;
+            clearReconnectTimer();
+
+            // Client heartbeat ping every 25s
+            clearPingTimer();
+            pingTimer = setInterval(() => {
+                if (wsInstance === ws && ws.readyState === WebSocket.OPEN) {
+                    try {
+                        ws.send(JSON.stringify({ action: 'ping' }));
+                    } catch (_) {}
+                }
+            }, PING_INTERVAL_MS);
+        };
+
+        ws.onmessage = (event) => {
+            if (wsInstance !== ws) return;
+            try {
+                const msg = JSON.parse(event.data);
+                if (!msg) return;
+
+                if (msg.type === 'snapshot' && msg.quotes) {
+                    if (replaceQuotesSnapshot(msg.quotes)) {
+                        notifyListeners();
+                    }
+                    return;
+                }
+
+                if (msg.type === 'tick' && msg.quote) {
+                    if (storeQuoteUnderAllKeys(msg.quote)) {
+                        notifyListeners();
+                    }
+                    return;
+                }
+
+                if (msg.type === 'pong') {
+                    return;
+                }
+
+                if (msg.type === 'error') {
+                    console.warn('[TradingViewWS]', msg.message || 'Upstream TradingView feed temporarily unavailable');
+                }
+            } catch (_) {
+                // Ignore malformed frames
+            }
+        };
+
+        ws.onerror = () => {
+            if (wsInstance !== ws) return;
+            try { ws.close(); } catch (_) {}
+        };
+
+        ws.onclose = () => {
+            if (wsInstance !== ws) return;
+            clearPingTimer();
+            wsInstance = null;
+            if (isEngineRunning) {
+                scheduleReconnect();
+            }
+        };
     } catch (_) {
-    } finally {
-        isFetching = false;
+        clearPingTimer();
+        wsInstance = null;
+        scheduleReconnect();
+    }
+}
+
+function handleVisibilityChange() {
+    if (typeof document === 'undefined' || !isEngineRunning) return;
+    if (!document.hidden) {
+        if (!wsInstance || wsInstance.readyState !== WebSocket.OPEN) {
+            clearReconnectTimer();
+            reconnectAttempt = 0;
+            connectWebSocket();
+        } else {
+            try {
+                wsInstance.send(JSON.stringify({ action: 'snapshot' }));
+            } catch (_) {}
+        }
     }
 }
 
 function startEngine() {
+    clearStopIdleTimer();
     if (isEngineRunning || typeof window === 'undefined') return;
     isEngineRunning = true;
 
-    // Initial immediate poll
-    doServerPoll();
-
-    // Authoritative TradingView high-frequency sync loop (400ms interval)
-    pollingTimer = setInterval(doServerPoll, 400);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    connectWebSocket();
 }
 
 function stopEngine() {
+    clearStopIdleTimer();
     if (!isEngineRunning) return;
     isEngineRunning = false;
+    clearPingTimer();
+    clearReconnectTimer();
+    reconnectAttempt = 0;
 
-    if (pollingTimer) {
-        clearInterval(pollingTimer);
-        pollingTimer = null;
+    if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+    }
+
+    if (wsInstance) {
+        const ws = wsInstance;
+        wsInstance = null;
+        safeCloseWs(ws);
     }
 }
 
 function subscribeQuotes(callback) {
     if (typeof callback !== 'function') return () => {};
+    clearStopIdleTimer();
     listeners.add(callback);
 
     if (listeners.size === 1) {
@@ -146,7 +300,14 @@ function subscribeQuotes(callback) {
     return () => {
         listeners.delete(callback);
         if (listeners.size === 0) {
-            stopEngine();
+            clearStopIdleTimer();
+            // Defer close briefly so React StrictMode remounts / quick route transitions reuse the socket
+            stopIdleTimer = setTimeout(() => {
+                stopIdleTimer = null;
+                if (listeners.size === 0) {
+                    stopEngine();
+                }
+            }, STOP_IDLE_DELAY_MS);
         }
     };
 }
@@ -157,8 +318,7 @@ function subscribeQuotes(callback) {
 
 /**
  * Real-Time TradingView Live Price Hook
- * Synchronizes external UI prices to the exact active quote on the TradingView chart.
- * Connected to the global singleton so ALL places show the exact same price at the exact same millisecond.
+ * Connected directly to the backend TradingView WebSocket (${NEXT_PUBLIC_WS_URL}/tradingview).
  */
 export function useTradingViewLivePrice(symbol = 'OANDA:XAUUSD', { fallbackPrice = null } = {}) {
     const [quote, setQuote] = useState(() => resolveQuote(sharedQuotes, symbol) || null);
@@ -218,8 +378,7 @@ export function useTradingViewLivePrice(symbol = 'OANDA:XAUUSD', { fallbackPrice
 }
 
 /**
- * Watchlist live price hook directly connected to TradingView singleton engine.
- * Provides real-time synchronization across all pages with zero lag.
+ * Watchlist live price hook directly connected to the backend TradingView WebSocket singleton.
  */
 export function useTradingViewWatchlistQuotes() {
     const [quotes, setQuotes] = useState(sharedQuotes);
@@ -236,7 +395,11 @@ export function useTradingViewWatchlistQuotes() {
     }, []);
 
     const refreshQuotes = useCallback(() => {
-        doServerPoll();
+        if (wsInstance && wsInstance.readyState === WebSocket.OPEN) {
+            try {
+                wsInstance.send(JSON.stringify({ action: 'snapshot' }));
+            } catch (_) {}
+        }
     }, []);
 
     return { quotes, loading, refreshQuotes };

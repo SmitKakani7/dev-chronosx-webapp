@@ -58,16 +58,11 @@ export async function fetchChartCandlesOnce(symbol, timeframe = '15m', strategyI
     const fetchPromise = (async () => {
         const candidateEndpoints = [];
 
-        // 1. Configured Backend URL from ENV
+        // Configured Backend URL from ENV (includes DB/MT5 fallback on BE)
         const envBackend = (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '');
         const ts = Date.now();
         if (envBackend) {
             candidateEndpoints.push(`${envBackend}/api/v1/chart/candles?symbol=${cleanSymbol}&timeframe=${timeframe}&strategy_id=${strategyId}&_t=${ts}`);
-        }
-
-        // 2. Internal Next.js API route (Proxies to Backend / Supabase)
-        if (typeof window !== 'undefined') {
-            candidateEndpoints.push(`/api/v1/chart/candles?symbol=${cleanSymbol}&timeframe=${timeframe}&strategy_id=${strategyId}&_t=${ts}`);
         }
 
         // Try candidates sequentially

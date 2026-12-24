@@ -137,6 +137,10 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
     '/subscription-plans': 'Subscription Plans', '/broker': 'Associated Brokers', '/brokers': 'Associated Brokers',
     '/affiliate': 'Affiliate', '/dashboard/affiliate': 'Affiliate', '/communities': 'Community', '/profile': 'Profile', '/settings': 'Profile',
     '/customer-support': 'Customer Support', '/technical-support': 'Customer Support', '/support': 'Customer Support',
+    '/lunar-arena': 'Lunar Arena',
+    '/lunar-arena/leaderboard': 'Lunar Arena',
+    '/lunar-arena/my-tournaments': 'Lunar Arena',
+    '/lunar-arena/wallet': 'Lunar Arena',
   };
 
   const { status: classAdminStatus } = useAdminAccess();

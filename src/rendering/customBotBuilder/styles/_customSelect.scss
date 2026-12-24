@@ -23,7 +23,7 @@
 
     &:hover:not(:disabled) {
         border-color: rgba(var(--palette-emerald-rgb), 0.4);
-        background: #171C19;
+        background: #14263b;
     }
 
     &:focus {
@@ -52,7 +52,7 @@
 .selectOpen {
     border-color: var(--brand-primary);
     box-shadow: 0 0 0 1px rgba(var(--palette-emerald-rgb), 0.4), 0 0 16px rgba(var(--palette-emerald-rgb), 0.2);
-    background: #171C19;
+    background: #14263b;
 
     :global(html.light) & {
         background: var(--bg-surface-light);
@@ -132,7 +132,7 @@
     left: 0;
     right: 0;
     z-index: 120;
-    background: #111613;
+    background: #0a111a;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.35);
     border-radius: 12px;
     box-shadow: 0 16px 36px rgba(var(--palette-black-rgb), 0.75), 0 0 20px rgba(var(--palette-emerald-rgb), 0.1);

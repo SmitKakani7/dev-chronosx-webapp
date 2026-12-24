@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
     getStoredUserId,
@@ -24,25 +24,26 @@ function hasActiveSession() {
 export default function AuthGuard({ children }) {
     const router = useRouter();
     const [authorized, setAuthorized] = useState(false);
+    const loginRedirectStarted = useRef(false);
 
     useEffect(() => {
-        const redirectToLogin = () => {
+        let active = true;
+        const redirectToLogin = (includeReturnPath = true) => {
+            if (loginRedirectStarted.current) return;
+            loginRedirectStarted.current = true;
+            setAuthorized(false);
             const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
-            router.replace('/login' + (currentPath && currentPath !== '/' ? `?redirect=${encodeURIComponent(currentPath)}` : ''));
+            router.replace('/login' + (includeReturnPath && currentPath && currentPath !== '/' ? `?redirect=${encodeURIComponent(currentPath)}` : ''));
         };
 
         if (!hasActiveSession()) {
-            setAuthorized(false);
             redirectToLogin();
             return;
         }
 
         setAuthorized(true);
 
-        const handleUnauthorized = () => {
-            setAuthorized(false);
-            redirectToLogin();
-        };
+        const handleUnauthorized = () => redirectToLogin();
         window.addEventListener('auth:unauthorized', handleUnauthorized);
 
         const checkUserStatus = async () => {
@@ -53,12 +54,13 @@ export default function AuthGuard({ children }) {
             if (uid || email) {
                 try {
                     const status = await fetchUserOnboardingStatus(uid, email);
+                    if (!active || loginRedirectStarted.current) return;
 
                     // User inactive
                     if (status.exists && !status.is_active) {
                         clearAuthSession();
                         toast.error(tr('authGuard.accountInactive', 'Your account is inactive. Please contact admin.'));
-                        router.replace('/login');
+                        redirectToLogin(false);
                         return;
                     }
 
@@ -96,7 +98,10 @@ export default function AuthGuard({ children }) {
 
         checkUserStatus();
 
-        return () => window.removeEventListener('auth:unauthorized', handleUnauthorized);
+        return () => {
+            active = false;
+            window.removeEventListener('auth:unauthorized', handleUnauthorized);
+        };
     }, [router]);
 
     if (!authorized) {

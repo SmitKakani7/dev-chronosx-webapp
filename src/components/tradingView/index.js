@@ -9,7 +9,6 @@ export {
 } from './tradingViewSymbols';
 export {
     useTradingViewLivePrice,
-    fetchTradingViewQuote,
     useTradingViewWatchlistQuotes,
-    fetchTradingViewWatchlistQuotes
+    getTradingViewWsUrl
 } from './useTradingViewLivePrice';

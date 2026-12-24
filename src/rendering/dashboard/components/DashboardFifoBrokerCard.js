@@ -262,12 +262,12 @@ export default function DashboardFifoBrokerCard() {
     };
 
     return (
-        <div className={styles.dailyStatsSideCard}>
+        <div className={`${styles.dailyStatsSideCard} ${styles.lunarEdgeAccent}`}>
             {/* Header */}
             <div className={styles.dailyStatsHeader}>
                 <div className={styles.headerTitleWrap}>
                     <span>{FIFO_BROKER_NAME}</span>
-                    <span className={fifoStyles.stageBadge}>
+                    <span className={`${fifoStyles.stageBadge} ${isLinked ? fifoStyles.stageLinked : fifoStyles.stageNotLinked}`}>
                         {isLinked
                             ? t('dashboard.fifo.stageLinked', 'Linked')
                             : t('dashboard.fifo.stageNotLinked', 'Not Linked')}

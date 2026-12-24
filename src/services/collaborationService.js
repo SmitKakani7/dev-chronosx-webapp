@@ -1,4 +1,5 @@
-// Sends a collaboration enquiry through the existing contact API (/api/v1/contact).
+// Sends a collaboration enquiry through the backend contact API (POST /api/v1/contact).
+import { publicApi } from '@/lib/api';
 
 const buildMessage = ({ collaborationType, platform, company, description }) => {
     const lines = [
@@ -13,29 +14,17 @@ const buildMessage = ({ collaborationType, platform, company, description }) => 
 };
 
 export async function submitCollaborationEnquiry(form) {
-    const response = await fetch('/api/v1/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+    try {
+        return await publicApi.submitContact({
             name: form.name.trim(),
             email: form.email.trim().toLowerCase(),
             country: form.country.trim(),
             phone: form.phone.trim(),
             message: buildMessage(form),
-        }),
-    });
-
-    let result = null;
-    try {
-        result = await response.json();
-    } catch {
-        result = null;
+        });
+    } catch (err) {
+        throw new Error(err?.message || 'Unable to submit your request right now. Please try again.');
     }
-
-    if (!response.ok || !result?.success) {
-        throw new Error(result?.error || 'Unable to submit your request right now. Please try again.');
-    }
-    return result;
 }
 
 export function validateCollaborationEnquiry(form) {

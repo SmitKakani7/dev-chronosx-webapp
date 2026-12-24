@@ -1,0 +1,548 @@
+/* ============================================================
+   LUNAR WOLF THEME ATMOSPHERE, KEYFRAMES & SIGNATURE EFFECTS
+   Shared across dashboard cards for cohesive brand storytelling
+   ============================================================ */
+
+/* Entrance reveal with gentle upward settle */
+@keyframes dashFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.992);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Smooth calm moonlight ambient glow */
+@keyframes moonGlowBreath {
+    0%, 100% {
+        opacity: 0.65;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Slow celestial crescent rim orbit around the moon */
+@keyframes moonRimOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Subtle howling sonic-aura ripple expanding outward from the moon */
+@keyframes howlRippleWave {
+    0% {
+        transform: scale(0.92);
+        opacity: 0.65;
+    }
+    70% {
+        transform: scale(1.48);
+        opacity: 0.12;
+    }
+    100% {
+        transform: scale(1.58);
+        opacity: 0;
+    }
+}
+
+/* Clean GPU-composited calm glow pulse for the howling wolf (no filter box bug!) */
+@keyframes wolfEmblemGlow {
+    0%, 100% {
+        opacity: 0.92;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+}
+
+/* Animated moonlight gradient shimmer for hero greeting name */
+@keyframes moonlightShimmer {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Expanding radar ring on the live "Today" chart dot */
+@keyframes todayRadarRing {
+    0% {
+        transform: scale(0.75);
+        opacity: 0.85;
+    }
+    70% {
+        transform: scale(2.15);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(2.15);
+        opacity: 0;
+    }
+}
+
+/* Soft live status beacon pulse */
+@keyframes dotPulseSoft {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(0, 211, 242, 0.8);
+    }
+    50% {
+        opacity: 0.55;
+        transform: scale(0.9);
+        box-shadow: 0 0 4px rgba(0, 211, 242, 0.35);
+    }
+}
+
+/* Animated orbital glow line traveling along top card edge */
+@keyframes lunarEdgeBeam {
+    0% {
+        background-position: -120% 0;
+    }
+    100% {
+        background-position: 220% 0;
+    }
+}
+
+/* Atmospheric hero visual elements (Moon + Mist + Howling Lunar Wolf) */
+.heroWolfAtmosphere {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+
+    :global(html.light) &,
+    :global([data-theme='light']) & {
+        opacity: 0.14;
+        mix-blend-mode: multiply;
+    }
+}
+
+/* Seamless nebula glow filling upper-right hero area with zero image borders */
+.heroMoonNebula {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 36% 78% at 88% 24%, rgba(129, 217, 255, 0.2) 0%, rgba(0, 183, 255, 0.1) 34%, rgba(25, 66, 75, 0.08) 58%, transparent 78%),
+        radial-gradient(ellipse 24% 48% at 78% 12%, rgba(53, 94, 177, 0.14) 0%, transparent 72%);
+    pointer-events: none;
+    animation: moonGlowBreath 6s ease-in-out infinite;
+}
+
+/* Prominent Seamless Moon + Howling Wolf Emblem Stage (zero container box/border) */
+.heroWolfMoonStage {
+    position: absolute;
+    top: 4px;
+    right: 44px;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+
+    @include respond-to('md') {
+        width: 102px;
+        height: 102px;
+        top: 6px;
+        right: 22px;
+    }
+
+    @include respond-to('sm') {
+        width: 82px;
+        height: 82px;
+        top: 6px;
+        right: 12px;
+        opacity: 0.78;
+    }
+}
+
+/* Dual soft expanding howl-aura ripple rings */
+.heroHowlRipple,
+.heroHowlRippleSecondary {
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 1px solid rgba(129, 217, 255, 0.34);
+    pointer-events: none;
+    animation: howlRippleWave 4.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.heroHowlRippleSecondary {
+    border-color: rgba(56, 189, 248, 0.24);
+    animation-delay: 2.3s;
+}
+
+/* Pure vector orbital constellation + crescent eclipse rings (no mask-composite seams) */
+.heroMoonVectorRings {
+    position: absolute;
+    inset: -24px;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
+    pointer-events: none;
+    overflow: visible;
+
+    .orbitRingOuterGroup {
+        transform-origin: 100px 100px;
+        animation: moonRimOrbit 38s linear infinite reverse;
+    }
+
+    .orbitRingInnerGroup {
+        transform-origin: 100px 100px;
+        animation: moonRimOrbit 12s linear infinite;
+    }
+
+    .orbitStarOne {
+        animation: starTwinkle 2.6s ease-in-out infinite;
+    }
+
+    .orbitStarTwo {
+        animation: starTwinkle 3.2s ease-in-out 0.9s infinite;
+    }
+
+    .orbitStarThree {
+        animation: starTwinkle 2.9s ease-in-out 1.6s infinite;
+    }
+}
+
+/* Soft circular inner glow behind moon (no box-shadow clipping) */
+.heroMoonGlow {
+    position: absolute;
+    inset: -22px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(186, 230, 253, 0.36) 0%, rgba(0, 183, 255, 0.18) 42%, transparent 72%);
+    animation: moonGlowBreath 5.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Full moon seamlessly rounded into dark background (zero filter / mask box) */
+.heroMoonImg {
+    position: absolute;
+    inset: 4px;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0.65;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+/* Howling Lunar Wolf — NO filter / NO mask-image so Chromium paints ZERO rectangular box */
+.heroWolfSilhouette {
+    position: relative;
+    z-index: 3;
+    height: 92%;
+    width: auto;
+    max-width: 92%;
+    object-fit: contain;
+    margin-top: 6%;
+    margin-left: 3%;
+    opacity: 0.95;
+    animation: wolfEmblemGlow 5.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Signature subtle wolf-crest eyebrow badge above greeting */
+.wolfPackBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(0, 183, 255, 0.16) 0%, rgba(25, 66, 75, 0.38) 100%);
+    border: 1px solid rgba(107, 197, 224, 0.36);
+    box-shadow: 0 2px 14px rgba(0, 183, 255, 0.14), inset 0 1px 0 rgba(186, 230, 253, 0.18);
+    color: #bae6fd;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+
+    .wolfPackDot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #00d3f2;
+        animation: dotPulseSoft 2s ease-in-out infinite;
+    }
+
+    svg {
+        color: #81d9ff;
+        flex-shrink: 0;
+    }
+
+    :global(html.light) &,
+    :global([data-theme='light']) & {
+        background: linear-gradient(90deg, rgba(2, 132, 199, 0.12) 0%, rgba(25, 66, 75, 0.08) 100%);
+        border-color: rgba(2, 132, 199, 0.3);
+        color: #0369a1;
+        box-shadow: none;
+
+        .wolfPackDot {
+            background: #0284c7;
+        }
+    }
+}
+
+/* Animated top hairline beam for signature cards */
+.lunarEdgeAccent {
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(0, 183, 255, 0.55) 28%,
+            rgba(186, 230, 253, 0.85) 50%,
+            rgba(53, 94, 177, 0.55) 72%,
+            transparent 100%
+        );
+        background-size: 200% 100%;
+        opacity: 0.55;
+        pointer-events: none;
+        animation: lunarEdgeBeam 7s linear infinite;
+    }
+}
+
+/* Refined Lunar Aura corner illumination + soft moonlight rim on hover
+   (Replaces the harsh diagonal white stripe with an institutional glow) */
+@mixin lunarCardSheen {
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(ellipse 75% 65% at 92% 0%, rgba(0, 183, 255, 0.2) 0%, rgba(129, 217, 255, 0.08) 38%, transparent 72%),
+            radial-gradient(ellipse 55% 45% at 8% 100%, rgba(53, 94, 177, 0.14) 0%, transparent 70%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 0;
+    }
+
+    > :not([data-decor='true']) {
+        position: relative;
+        z-index: 1;
+    }
+
+    &:hover::after {
+        opacity: 1;
+    }
+}
+
+/* Faint breathing cybernetic wolf watermark for secondary dashboard panels */
+@keyframes wolfWatermarkBreath {
+    0%, 100% {
+        opacity: 0.075;
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        opacity: 0.125;
+        transform: translateY(-3px) scale(1.02);
+    }
+}
+
+.wolfPanelWatermark {
+    position: absolute;
+    right: -12px;
+    bottom: -14px;
+    width: 195px;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    opacity: 0.085;
+    filter: drop-shadow(0 0 24px rgba(0, 183, 255, 0.25)) saturate(0.85);
+    mask-image: radial-gradient(ellipse 85% 85% at 65% 65%, rgba(0, 0, 0, 0.95) 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 65% 65%, rgba(0, 0, 0, 0.95) 0%, transparent 78%);
+    animation: wolfWatermarkBreath 8s ease-in-out infinite;
+
+    @include respond-to('sm') {
+        width: 135px;
+        opacity: 0.06;
+    }
+
+    :global(html.light) &,
+    :global([data-theme='light']) & {
+        opacity: 0.05;
+        filter: grayscale(0.4);
+    }
+}
+
+/* Smooth telemetry scan pulse along live terminal dividers */
+@keyframes telemetryScan {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    25% {
+        opacity: 0.9;
+    }
+    75% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateX(260%);
+        opacity: 0;
+    }
+}
+
+/* Soft ambient starlight twinkle for cosmic Lunar Wolf atmosphere */
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.85);
+    }
+    50% {
+        opacity: 0.85;
+        transform: scale(1.25);
+    }
+}
+
+/* Gentle floating drift for geometric constellation accents */
+@keyframes orbitFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(-4px, -5px, 0) rotate(8deg);
+    }
+}
+
+/* Sleek staggered top-edge traveling energy beam for Trading Ecosystem cards */
+@keyframes hubBeamTravel {
+    0% {
+        transform: translateX(-120%);
+        opacity: 0;
+    }
+    18% {
+        opacity: 1;
+    }
+    55% {
+        opacity: 1;
+    }
+    75%, 100% {
+        transform: translateX(260%);
+        opacity: 0;
+    }
+}
+
+.hubEdgeBeam {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 44%;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(0, 183, 255, 0.25) 25%,
+            #bae6fd 52%,
+            #00b7ff 72%,
+            transparent 100%
+        );
+        box-shadow: 0 0 10px rgba(0, 183, 255, 0.75);
+        animation: hubBeamTravel 5.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+}
+
+/* Thin live scan line for Market Overview & Feed dividers */
+.telemetryScanBar {
+    position: relative;
+    height: 1px;
+    width: 100%;
+    overflow: hidden;
+    background: rgba(107, 197, 224, 0.14);
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 38%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent 0%, rgba(0, 183, 255, 0.85) 50%, rgba(16, 185, 129, 0.7) 80%, transparent 100%);
+        animation: telemetryScan 4.5s ease-in-out infinite;
+    }
+}
+
+/* Emerald radar beacon for live streaming headers */
+.liveBeaconDot {
+    position: relative;
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+    flex-shrink: 0;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        border-radius: 50%;
+        background: rgba(16, 185, 129, 0.45);
+        animation: todayRadarRing 2.1s ease-out infinite;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heroMoonNebula,
+    .heroHowlRipple,
+    .heroHowlRippleSecondary,
+    .heroMoonVectorRings .orbitRingOuterGroup,
+    .heroMoonVectorRings .orbitRingInnerGroup,
+    .heroMoonVectorRings .orbitStarOne,
+    .heroMoonVectorRings .orbitStarTwo,
+    .heroMoonVectorRings .orbitStarThree,
+    .heroMoonGlow,
+    .heroWolfSilhouette,
+    .wolfPackDot,
+    .wolfPanelWatermark,
+    .liveBeaconDot::after,
+    .telemetryScanBar::after,
+    .hubEdgeBeam::after,
+    .lunarEdgeAccent::before {
+        animation: none !important;
+    }
+}

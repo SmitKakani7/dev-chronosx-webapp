@@ -22,7 +22,7 @@
 }
 
 .templateSelect {
-    background: rgba(16, 24, 20, 0.8);
+    background: rgba(15, 25, 38, 0.8);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
     color: var(--brand-primary);
     font-size: 12px;
@@ -127,7 +127,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 10px 14px;
-    background: rgba(8, 14, 11, 0.25);
+    background: rgba(8, 16, 22, 0.82);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid rgba(var(--palette-emerald-rgb), 0.12);
@@ -180,7 +180,7 @@
         align-items: center;
 
         input {
-            background: rgba(14, 26, 20, 0.5);
+            background: rgba(15, 25, 38, 0.5);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
@@ -197,7 +197,7 @@
             font-family:var(--font-roboto-sans);
 
             &:focus {
-                background: rgba(18, 34, 26, 0.75);
+                background: rgba(20, 38, 59, 0.75);
                 border-color: rgba(var(--palette-emerald-rgb), 0.6);
                 box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.3);
             }
@@ -235,7 +235,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    background: rgba(14, 26, 20, 0.92);
+    background: rgba(15, 25, 38, 0.92);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.18);
     color: var(--text-on-dark);
     font-size: 12px;
@@ -251,7 +251,7 @@
     &:hover, &.open {
         border-color: rgba(var(--palette-emerald-rgb), 0.6);
         box-shadow: 0 0 16px rgba(var(--palette-emerald-rgb), 0.3);
-        background: rgba(18, 34, 26, 0.75);
+        background: rgba(20, 38, 59, 0.75);
     }
 
     [data-theme='light'] & {
@@ -367,7 +367,7 @@
     border-radius: 6px;
     font-size: 12px;
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.25);
-    background: rgba(14, 26, 20, 0.6);
+    background: rgba(15, 25, 38, 0.6);
     color: var(--text-on-dark);
     outline: none;
 

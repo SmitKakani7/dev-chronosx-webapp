@@ -42,6 +42,7 @@ export default function DashboardHubCard({
     broker = null,
     externalUrl = '',
     externalLabel = '',
+    variantClass = '',
 }) {
     const router = useRouter();
     const [failedLogo, setFailedLogo] = useState(null);
@@ -52,6 +53,7 @@ export default function DashboardHubCard({
 
     const cardContent = (
         <>
+            <span className={styles.hubEdgeBeam} data-decor="true" aria-hidden="true" />
             <div className={styles.bannerTopRow}>
                 <div className={styles.bannerIdentity}>
                     {isBrokerCard ? (
@@ -130,7 +132,7 @@ export default function DashboardHubCard({
             <div
                 role="link"
                 tabIndex={0}
-                className={styles.hubCard}
+                className={`${styles.hubCard} ${variantClass}`}
                 data-component="dashboard-banner-card"
                 onClick={() => router.push(href)}
                 onKeyDown={(e) => {
@@ -146,7 +148,7 @@ export default function DashboardHubCard({
     }
 
     return (
-        <Link href={href} className={styles.hubCard} data-component="dashboard-banner-card">
+        <Link href={href} className={`${styles.hubCard} ${variantClass}`} data-component="dashboard-banner-card">
             {cardContent}
         </Link>
     );

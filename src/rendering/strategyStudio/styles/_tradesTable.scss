@@ -1,7 +1,7 @@
 .tableCard {
     position: relative;
     z-index: 2;
-    background: rgba(10, 20, 16, 0.65);
+    background: rgba(10, 17, 26, 0.65);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(var(--palette-emerald-rgb), 0.2);
@@ -29,7 +29,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 14px 18px;
-    background: rgba(10, 18, 14, 0.95);
+    background: rgba(10, 17, 26, 0.95);
     border-bottom: 1px solid rgba(var(--palette-white-rgb), 0.06);
 
     h3 {
@@ -130,7 +130,7 @@
         text-align: left;
 
         th {
-            background: rgba(8, 14, 11);
+            background: rgb(8, 16, 22);
             color: var(--palette-slate-400);
             padding: 10px 14px;
             font-weight: 600;

@@ -13,6 +13,7 @@ import {
     creditsApi,
     brokersApi,
     indicatorsApi,
+    strategiesApi,
 } from '@/lib/platformApi';
 import { getOrCreateDeviceId } from '@/lib/deviceId';
 import { getUtmParameters } from '@/lib/utm';
@@ -28,6 +29,7 @@ export {
     creditsApi,
     brokersApi,
     indicatorsApi,
+    strategiesApi,
 };
 
 const DEFAULT_ROLE_ID = '44b71348-74d5-42ef-831a-be7c2da4882e';
@@ -196,29 +198,19 @@ export const authApi = {
         });
     },
 
-    verifyPhoneFirebase: async (id_token, userId = '') => {
+    verifyPhoneFirebase: async (id_token, userId = '', phone_number = undefined) => {
         const headers = {
             'Content-Type': 'application/json',
             ...getAuthHeaders(),
             ...(userId ? { 'X-User-Id': userId } : {}),
         };
-        const body = JSON.stringify({ id_token, user_id: userId });
-
-        try {
-            const res = await fetch('/api/v1/auth/verify-phone-firebase', {
-                method: 'POST',
-                headers,
-                body,
-            });
-            if (res.ok) {
-                return await res.json();
-            }
-        } catch (_) {}
+        const payload = { id_token, user_id: userId };
+        if (phone_number) payload.phone_number = phone_number;
 
         return request('/auth/verify-phone-firebase', {
             method: 'POST',
             headers,
-            body,
+            body: JSON.stringify(payload),
         });
     },
 };
@@ -434,19 +426,11 @@ export const profileApi = {
                 finalEmail = finalEmail || storedUser.email || '';
             } catch (_) {}
         }
-        const res = await fetch('/api/v1/user/change-password', {
+        return request('/users/change-password', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                ...getAuthHeaders(),
-            },
+            headers: getAuthHeaders(),
             body: JSON.stringify({ userId: finalUserId, email: finalEmail, currentPassword, newPassword }),
         });
-        const data = await res.json().catch(() => null);
-        if (!res.ok) {
-            throw new Error(data?.error || data?.message || 'Failed to update password');
-        }
-        return data;
     },
 };
 
