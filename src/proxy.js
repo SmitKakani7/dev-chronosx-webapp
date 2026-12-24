@@ -144,13 +144,35 @@ export async function proxy(request) {
   const token = request.cookies.get("auth_token")?.value;
   const isLoggedIn = Boolean(token);
 
-  // --- 1. Dynamic Maintenance Mode Check (Highest Priority) ---
-  const maintenanceStatus = await getMaintenanceStatus();
+  // Detect Next.js App Router client-side RSC navigations & prefetches.
+  // Note: Next.js strips internal FLIGHT_HEADERS (rsc, next-router-prefetch) and `_rsc`
+  // before invoking proxy(), so we detect client fetches using standard headers.
+  const acceptHeader = (request.headers.get("accept") || "").toLowerCase();
+  const secFetchDest = (request.headers.get("sec-fetch-dest") || "").toLowerCase();
+  const secFetchMode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  const purposeHeader = (
+    request.headers.get("purpose") ||
+    request.headers.get("sec-purpose") ||
+    ""
+  ).toLowerCase();
+
+  const isRscPrefetch = purposeHeader.includes("prefetch");
+  const isDocumentNavigation =
+    secFetchDest === "document" ||
+    secFetchMode === "navigate" ||
+    acceptHeader.includes("text/html");
+  const isRscRequest =
+    isRscPrefetch ||
+    acceptHeader.includes("text/x-component") ||
+    (secFetchDest === "empty" && !isDocumentNavigation);
+
+  // --- 1. Dynamic Maintenance Mode Check (Highest Priority, stale-while-revalidate cached) ---
   const isMaintenanceEnv =
     process.env.MAINTENANCE_MODE === "true" ||
     process.env.NEXT_PUBLIC_MAINTENANCE_MODE === "true";
   const forceMaintenanceCookie = request.cookies.get("chronosx_maintenance")?.value === "true";
   const forceMaintenanceQuery = searchParams.get("force_maintenance") === "true";
+  const maintenanceStatus = await getMaintenanceStatus();
   const isMaintenanceActive =
     maintenanceStatus.isActive ||
     isMaintenanceEnv ||
@@ -204,7 +226,9 @@ export async function proxy(request) {
   const pathSegments = pathname.split("/").filter(Boolean);
   const firstSegment = pathSegments[0]?.toLowerCase();
   const matchedLocale = LANGUAGE_ALIASES[firstSegment];
-  const cookieLang = request.cookies.get("app_language")?.value || request.cookies.get("NEXT_LOCALE")?.value;
+  const rawAppLangCookie = request.cookies.get("app_language")?.value;
+  const rawNextLocaleCookie = request.cookies.get("NEXT_LOCALE")?.value;
+  const cookieLang = rawAppLangCookie || rawNextLocaleCookie;
   const preferredLang = (cookieLang && LANGUAGE_ALIASES[cookieLang.toLowerCase()]) || null;
 
   let normalizedPathname = pathname;
@@ -213,7 +237,7 @@ export async function proxy(request) {
     normalizedPathname = remainingSegments.length > 0 ? "/" + remainingSegments.join("/") : "/";
   }
 
-  // If user has a non-en saved language preference in cookies, but hit a default /en/... route on refresh, bounce to preferred language
+  // If user has a non-en saved language preference in cookies, but hit a default /en/... route, bounce to preferred language (existing behavior)
   if (matchedLocale === "en" && preferredLang && preferredLang !== "en" && !pathname.startsWith("/api/")) {
     const localizedPath = normalizedPathname === "/" ? `/${preferredLang}` : `/${preferredLang}${normalizedPathname}`;
     const redirectUrl = new URL(localizedPath, request.url);
@@ -221,8 +245,11 @@ export async function proxy(request) {
     return NextResponse.redirect(redirectUrl);
   }
 
-  // If no locale prefix is present on a non-API route, redirect to include the active language (e.g. /ar/..., /es/...)
-  if (!matchedLocale && !pathname.startsWith("/api/")) {
+  // If no locale prefix is present on a non-API route:
+  // - For full document GET requests, redirect to include the active language prefix (SEO & URL consistency).
+  // - For client-side RSC/prefetch requests, DO NOT issue a cross-path 307 redirect (which causes slow double round-trips
+  //   and forces Next.js App Router to fall back to a full page reload); handle them directly below with x-lunarwolf-lang.
+  if (!matchedLocale && !pathname.startsWith("/api/") && !isRscRequest) {
     const targetLang = preferredLang || "en";
     const localizedPath = pathname === "/" ? `/${targetLang}` : `/${targetLang}${pathname}`;
     const redirectUrl = new URL(localizedPath, request.url);
@@ -230,47 +257,54 @@ export async function proxy(request) {
     return NextResponse.redirect(redirectUrl);
   }
 
-  const prefixLang = matchedLocale ? `/${matchedLocale}` : (preferredLang ? `/${preferredLang}` : "/en");
+  const activeLocale = matchedLocale || preferredLang || "en";
+  const prefixLang = `/${activeLocale}`;
+
+  const redirectWithSearch = (targetPath) => {
+    const redirectUrl = new URL(targetPath, request.url);
+    redirectUrl.search = request.nextUrl.search;
+    return NextResponse.redirect(redirectUrl);
+  };
 
   // --- 3. Route Aliases & Standardizations ---
   if (normalizedPathname === "/broker") {
-    return NextResponse.redirect(new URL(`${prefixLang}/brokers`, request.url));
+    return redirectWithSearch(`${prefixLang}/brokers`);
   }
   if (normalizedPathname.startsWith("/broker/")) {
-    return NextResponse.redirect(new URL(`${prefixLang}${normalizedPathname.replace("/broker/", "/brokers/")}`, request.url));
+    return redirectWithSearch(`${prefixLang}${normalizedPathname.replace("/broker/", "/brokers/")}`);
   }
   if (normalizedPathname === "/ourea") {
-    return NextResponse.redirect(new URL(`${prefixLang}/our-ea`, request.url));
+    return redirectWithSearch(`${prefixLang}/our-ea`);
   }
   if (normalizedPathname === "/tools") {
-    return NextResponse.redirect(new URL(`${prefixLang}/calculator`, request.url));
+    return redirectWithSearch(`${prefixLang}/calculator`);
   }
   if (normalizedPathname === "/strategy-hub/strategy") {
-    return NextResponse.redirect(new URL(`${prefixLang}/strategy-signal`, request.url));
+    return redirectWithSearch(`${prefixLang}/strategy-signal`);
   }
   if (normalizedPathname === "/strategy-hub/live") {
-    return NextResponse.redirect(new URL(`${prefixLang}/signal-terminal`, request.url));
+    return redirectWithSearch(`${prefixLang}/signal-terminal`);
   }
   if (normalizedPathname === "/strategy-hub" || normalizedPathname.startsWith("/strategy-hub/")) {
-    return NextResponse.redirect(new URL(`${prefixLang}${normalizedPathname.replace("/strategy-hub", "/strategy-core")}`, request.url));
+    return redirectWithSearch(`${prefixLang}${normalizedPathname.replace("/strategy-hub", "/strategy-core")}`);
   }
   if (normalizedPathname === "/ai-strategy-hub" || normalizedPathname.startsWith("/ai-strategy-hub/")) {
-    return NextResponse.redirect(new URL(`${prefixLang}${normalizedPathname.replace("/ai-strategy-hub", "/ai-trading-signal")}`, request.url));
+    return redirectWithSearch(`${prefixLang}${normalizedPathname.replace("/ai-strategy-hub", "/ai-trading-signal")}`);
   }
   if (normalizedPathname === "/ai-strategy-core" || normalizedPathname.startsWith("/ai-strategy-core/")) {
-    return NextResponse.redirect(new URL(`${prefixLang}${normalizedPathname.replace("/ai-strategy-core", "/ai-trading-signal")}`, request.url));
+    return redirectWithSearch(`${prefixLang}${normalizedPathname.replace("/ai-strategy-core", "/ai-trading-signal")}`);
   }
   if (normalizedPathname === "/live-scanner" || normalizedPathname.startsWith("/live-scanner/")) {
-    return NextResponse.redirect(new URL(`${prefixLang}${normalizedPathname.replace("/live-scanner", "/signal-terminal")}`, request.url));
+    return redirectWithSearch(`${prefixLang}${normalizedPathname.replace("/live-scanner", "/signal-terminal")}`);
   }
   if (normalizedPathname === "/live-market-scanner" || normalizedPathname.startsWith("/live-market-scanner/")) {
-    return NextResponse.redirect(new URL(`${prefixLang}${normalizedPathname.replace("/live-market-scanner", "/signal-terminal")}`, request.url));
+    return redirectWithSearch(`${prefixLang}${normalizedPathname.replace("/live-market-scanner", "/signal-terminal")}`);
   }
   if (normalizedPathname === "/trade-audit" || normalizedPathname.startsWith("/trade-audit/")) {
-    return NextResponse.redirect(new URL(`${prefixLang}${normalizedPathname.replace("/trade-audit", "/trade-advisor")}`, request.url));
+    return redirectWithSearch(`${prefixLang}${normalizedPathname.replace("/trade-audit", "/trade-advisor")}`);
   }
   if (normalizedPathname === "/ai-trade-audit" || normalizedPathname.startsWith("/ai-trade-audit/")) {
-    return NextResponse.redirect(new URL(`${prefixLang}${normalizedPathname.replace("/ai-trade-audit", "/ai-trade-advisor")}`, request.url));
+    return redirectWithSearch(`${prefixLang}${normalizedPathname.replace("/ai-trade-audit", "/ai-trade-advisor")}`);
   }
   if (
     normalizedPathname === "/predefine-strategy" ||
@@ -280,7 +314,7 @@ export async function proxy(request) {
     normalizedPathname.startsWith("/predefined-strategy/") ||
     normalizedPathname.startsWith("/predefine-strategies/")
   ) {
-    return NextResponse.redirect(new URL(`${prefixLang}/predefined-strategies`, request.url));
+    return redirectWithSearch(`${prefixLang}/predefined-strategies`);
   }
 
   // --- 4. Protected Route & Auth Redirections ---
@@ -295,16 +329,38 @@ export async function proxy(request) {
   }
 
   if (isAuthRoute && isLoggedIn) {
-    let redirectTarget = request.nextUrl.searchParams.get("redirect") || `${prefixLang}/dashboard`;
-    if (
-      redirectTarget === "/onboarding" ||
-      redirectTarget === "/steper" ||
-      redirectTarget.startsWith("/onboarding") ||
-      redirectTarget.startsWith("/steper")
-    ) {
-      redirectTarget = `${prefixLang}/dashboard`;
+    const defaultDashboardUrl = new URL(`${prefixLang}/dashboard`, request.url);
+    const rawRedirect = request.nextUrl.searchParams.get("redirect");
+    let finalRedirectUrl = defaultDashboardUrl;
+
+    if (rawRedirect) {
+      try {
+        const parsedTarget = new URL(rawRedirect, request.url);
+        const isSameOrigin = parsedTarget.origin === request.nextUrl.origin;
+        const isRelativePath = rawRedirect.startsWith("/");
+
+        if (isSameOrigin && isRelativePath) {
+          const targetSegs = parsedTarget.pathname.split("/").filter(Boolean);
+          const targetLocale = LANGUAGE_ALIASES[targetSegs[0]?.toLowerCase()];
+          const targetClean = targetLocale
+            ? (targetSegs.length > 1 ? "/" + targetSegs.slice(1).join("/") : "/")
+            : parsedTarget.pathname;
+          const isOnboardingPath =
+            targetClean === "/onboarding" ||
+            targetClean === "/steper" ||
+            targetClean.startsWith("/onboarding/") ||
+            targetClean.startsWith("/steper/");
+
+          if (!isOnboardingPath) {
+            finalRedirectUrl = parsedTarget;
+          }
+        }
+      } catch {
+        finalRedirectUrl = defaultDashboardUrl;
+      }
     }
-    return NextResponse.redirect(new URL(redirectTarget, request.url));
+
+    return NextResponse.redirect(finalRedirectUrl);
   }
 
   // --- 5. Rewrite Localized Path to Canonical Next.js Page ---
@@ -320,10 +376,25 @@ export async function proxy(request) {
         headers: requestHeaders,
       },
     });
-    response.cookies.set("app_language", matchedLocale, { path: "/", maxAge: 31536000, sameSite: "lax" });
-    response.cookies.set("NEXT_LOCALE", matchedLocale, { path: "/", maxAge: 31536000, sameSite: "lax" });
+    if (rawAppLangCookie !== matchedLocale) {
+      response.cookies.set("app_language", matchedLocale, { path: "/", maxAge: 31536000, sameSite: "lax" });
+    }
+    if (rawNextLocaleCookie !== matchedLocale) {
+      response.cookies.set("NEXT_LOCALE", matchedLocale, { path: "/", maxAge: 31536000, sameSite: "lax" });
+    }
     response.headers.set("x-lunarwolf-lang", matchedLocale);
     return response;
+  }
+
+  // Unlocalized RSC navigation request: pass through with active locale header (no 307 reload)
+  if (!matchedLocale && !pathname.startsWith("/api/") && isRscRequest) {
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-lunarwolf-lang", activeLocale);
+    const targetResponse = showArenaOverview
+      ? NextResponse.rewrite(new URL("/lunar-arena-overview", request.url), { request: { headers: requestHeaders } })
+      : NextResponse.next({ request: { headers: requestHeaders } });
+    targetResponse.headers.set("x-lunarwolf-lang", activeLocale);
+    return targetResponse;
   }
 
   return NextResponse.next();

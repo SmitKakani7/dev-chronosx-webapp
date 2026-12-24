@@ -121,8 +121,17 @@ export default function AutoDeployRefresher() {
         window.addEventListener('unhandledrejection', handleUnhandledRejection);
 
         // 5. Service Worker controllerchange listener
+        // Track controller state dynamically so the first-time SW claim does not
+        // trigger a mid-navigation reload, while later genuine replacements still do.
         const serviceWorker = navigator.serviceWorker;
-        const handleControllerChange = () => performHardReload('Service worker updated');
+        let hasController = Boolean(serviceWorker?.controller);
+        const handleControllerChange = () => {
+            if (!hasController) {
+                hasController = true;
+                return;
+            }
+            performHardReload('Service worker updated');
+        };
         serviceWorker?.addEventListener('controllerchange', handleControllerChange);
 
         return () => {

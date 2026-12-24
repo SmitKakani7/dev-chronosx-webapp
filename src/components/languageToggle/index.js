@@ -228,7 +228,8 @@ export default function LanguageToggle({ className = '', variant = 'default' }) 
       const isFirstSegLocale = ['en', 'ar', 'ary', 'es', 'ru', 'zh', 'vi', 'id', 'fil', 'th', 'ms', 'km', 'arabic', 'spanish', 'russian', 'chinese', 'vietnamese', 'indonesian', 'filipino', 'thai', 'malay', 'khmer', 'darija'].includes(firstSeg);
       const cleanSegments = isFirstSegLocale ? segments.slice(1) : segments;
       const newPath = cleanSegments.length > 0 ? `/${lang}/${cleanSegments.join('/')}` : `/${lang}`;
-      router.push(newPath);
+      const suffix = typeof window !== 'undefined' ? `${window.location.search}${window.location.hash}` : '';
+      router.replace(`${newPath}${suffix}`);
     } catch (e) {
       console.warn('Could not navigate to localized path:', e);
     }
