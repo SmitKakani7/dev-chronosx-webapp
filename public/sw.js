@@ -85,12 +85,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML Page Navigation -> Network first, fallback to cache
+  // HTML Page Navigation -> Network first, fallback to cache (never cache redirects)
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.status === 200) {
+          if (response && response.status === 200 && !response.redirected && response.type === 'basic') {
             const responseClone = response.clone();
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(request, responseClone);

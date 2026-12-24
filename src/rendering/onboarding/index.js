@@ -16,6 +16,7 @@ import {
 import { userApi } from '@/lib/api';
 import PointerGlow from '@/components/pointerGlow';
 import { useLanguage } from '@/context/LanguageContext';
+import { getLocalizedHref } from '@/components/sidebar/sidebarNavConfig';
 
 // SVG Icons for Header & Footer
 const SkipIcon = () => (
@@ -34,7 +35,7 @@ const ShieldCheckIcon = () => (
 
 export default function Onboarding() {
     const router = useRouter();
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [currentStep, setCurrentStep] = useState(1);
     const [checkingStatus, setCheckingStatus] = useState(true);
 
@@ -48,7 +49,7 @@ export default function Onboarding() {
 
             // If already completed in local session, redirect to dashboard immediately
             if (localFlag === 'true' || storedUser?.onboarding_completed === true) {
-                window.location.replace('/dashboard');
+                router.replace(getLocalizedHref('/dashboard', language));
                 return;
             }
 
@@ -58,7 +59,7 @@ export default function Onboarding() {
 
                     if (status.exists && status.onboarding_completed) {
                         setOnboardingCompletedInSession();
-                        window.location.replace('/dashboard');
+                        router.replace(getLocalizedHref('/dashboard', language));
                         return;
                     }
                 } catch (e) {
@@ -71,7 +72,7 @@ export default function Onboarding() {
         };
 
         checkAlreadyCompleted();
-    }, [router]);
+    }, [router, language]);
 
     // Persisted form state across steps (NO default selections)
     const [experience, setExperience] = useState('');
@@ -147,7 +148,7 @@ export default function Onboarding() {
             setCurrentStep((prev) => prev + 1);
         } else {
             await saveOnboardingPreferences(true);
-            window.location.replace('/dashboard');
+            router.replace(getLocalizedHref('/dashboard', language));
         }
     };
 
@@ -155,13 +156,13 @@ export default function Onboarding() {
         if (currentStep > 1) {
             setCurrentStep((prev) => prev - 1);
         } else {
-            router.push('/login');
+            router.push(getLocalizedHref('/login', language));
         }
     };
 
     const handleSkip = async () => {
         await saveOnboardingPreferences(false);
-        window.location.replace('/dashboard');
+        router.replace(getLocalizedHref('/dashboard', language));
     };
 
     if (checkingStatus) {

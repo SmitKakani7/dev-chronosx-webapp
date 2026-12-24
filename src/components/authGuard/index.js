@@ -11,6 +11,8 @@ import {
 } from '@/lib/authSession';
 import { toast } from '@/components/toast';
 import { tr } from '@/lib/i18n';
+import { useLanguage } from '@/context/LanguageContext';
+import { stripLocalePrefix, getLocalizedHref } from '@/components/sidebar/sidebarNavConfig';
 
 function hasActiveSession() {
     if (typeof window === 'undefined') return false;
@@ -23,6 +25,7 @@ function hasActiveSession() {
 
 export default function AuthGuard({ children }) {
     const router = useRouter();
+    const { language } = useLanguage();
     const [authorized, setAuthorized] = useState(false);
     const loginRedirectStarted = useRef(false);
 
@@ -33,7 +36,8 @@ export default function AuthGuard({ children }) {
             loginRedirectStarted.current = true;
             setAuthorized(false);
             const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
-            router.replace('/login' + (includeReturnPath && currentPath && currentPath !== '/' ? `?redirect=${encodeURIComponent(currentPath)}` : ''));
+            const loginPath = getLocalizedHref('/login', language);
+            router.replace(loginPath + (includeReturnPath && currentPath && stripLocalePrefix(currentPath) !== '/' ? `?redirect=${encodeURIComponent(currentPath)}` : ''));
         };
 
         if (!hasActiveSession()) {
@@ -65,18 +69,19 @@ export default function AuthGuard({ children }) {
                     }
 
                     if (status.exists) {
-                        const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
+                        const rawPath = typeof window !== 'undefined' ? window.location.pathname : '';
+                        const currentPath = stripLocalePrefix(rawPath);
 
                         if (status.onboarding_completed) {
                             setOnboardingCompletedInSession();
                             if (currentPath === '/onboarding' || currentPath === '/steper') {
-                                router.replace('/dashboard');
+                                router.replace(getLocalizedHref('/dashboard', language));
                                 return;
                             }
                         } else {
                             clearOnboardingInSession();
                             if (currentPath !== '/onboarding' && currentPath !== '/steper') {
-                                router.replace('/onboarding');
+                                router.replace(getLocalizedHref('/onboarding', language));
                                 return;
                             }
                         }
@@ -102,7 +107,7 @@ export default function AuthGuard({ children }) {
             active = false;
             window.removeEventListener('auth:unauthorized', handleUnauthorized);
         };
-    }, [router]);
+    }, [router, language]);
 
     if (!authorized) {
         return null;

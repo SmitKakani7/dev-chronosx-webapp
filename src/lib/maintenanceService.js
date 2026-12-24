@@ -1,17 +1,10 @@
 let cachedStatus = null;
 let lastFetchTime = 0;
-const CACHE_TTL_MS = 10000; // 10 seconds cache to prevent connection thrashing
+let inFlightPromise = null;
+const CACHE_TTL_MS = 30000; // 30 seconds cache to prevent connection thrashing
+const FETCH_TIMEOUT_MS = 1500;
 
-/**
- * Checks if the platform is currently under maintenance.
- * Reads maintenance status from the backend API (`GET /api/v1/system/maintenance`).
- */
-export async function getMaintenanceStatus(force = false) {
-  const now = Date.now();
-  if (!force && cachedStatus && now - lastFetchTime < CACHE_TTL_MS) {
-    return cachedStatus;
-  }
-
+async function fetchMaintenanceFromBackend() {
   const isEnvActive =
     process.env.MAINTENANCE_MODE === 'true' ||
     process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true';
@@ -22,7 +15,7 @@ export async function getMaintenanceStatus(force = false) {
     const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/+$/, '');
     if (backendUrl) {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2500);
+      const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
       try {
         const res = await fetch(`${backendUrl}/api/v1/system/maintenance`, {
           cache: 'no-store',
@@ -32,7 +25,13 @@ export async function getMaintenanceStatus(force = false) {
             'ngrok-skip-browser-warning': 'true',
           },
         });
-        if (res.ok) {
+        if (!res.ok) {
+          // Preserve previous known state on upstream HTTP failure (e.g. 500/502/503)
+          if (cachedStatus) {
+            lastFetchTime = Date.now();
+            return cachedStatus;
+          }
+        } else {
           const json = await res.json().catch(() => null);
           const payload = json?.data ?? json;
           if (payload && typeof payload.is_maintenance === 'boolean') {
@@ -47,18 +46,52 @@ export async function getMaintenanceStatus(force = false) {
     }
   } catch (err) {
     console.warn('[MaintenanceService] Error checking backend maintenance status:', err?.message || err);
+    // Preserve previous known state if available on transient failure
+    if (cachedStatus) {
+      lastFetchTime = Date.now();
+      return cachedStatus;
+    }
   }
 
-  const isActive = isEnvActive || isBackendMaintenance;
-
-  cachedStatus = {
-    isActive,
+  const now = Date.now();
+  const status = {
+    isActive: isEnvActive || isBackendMaintenance,
     isEnvActive,
     isBackendMaintenance,
-    timestamp: now
+    timestamp: now,
   };
 
+  cachedStatus = status;
   lastFetchTime = now;
-  return cachedStatus;
+  return status;
+}
+
+/**
+ * Checks if the platform is currently under maintenance.
+ * Uses stale-while-revalidate caching so page navigation is never blocked
+ * by slow or unreachable backend checks.
+ */
+export async function getMaintenanceStatus(force = false) {
+  const now = Date.now();
+
+  if (!force && cachedStatus) {
+    if (now - lastFetchTime >= CACHE_TTL_MS && !inFlightPromise) {
+      // Refresh in background without blocking the incoming navigation request
+      inFlightPromise = fetchMaintenanceFromBackend().finally(() => {
+        inFlightPromise = null;
+      });
+    }
+    return cachedStatus;
+  }
+
+  if (inFlightPromise) {
+    return inFlightPromise;
+  }
+
+  inFlightPromise = fetchMaintenanceFromBackend().finally(() => {
+    inFlightPromise = null;
+  });
+
+  return inFlightPromise;
 }
 

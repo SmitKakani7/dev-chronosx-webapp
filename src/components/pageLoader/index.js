@@ -8,8 +8,9 @@ import styles from './pageLoader.module.scss';
 const Logo = '/assets/logo/loader-logo.png';
 
 const CENTER_DURATION_MS = 2000;
-const MOVE_DURATION_MS = 1500;
-const MAX_PENDING_NAV_MS = 3500;
+const NAV_CENTER_DURATION_MS = 350;
+const MOVE_DURATION_MS = 650;
+const MAX_PENDING_NAV_MS = 8000;
 
 // Normalized wolf emblem bounding ratios inside /assets/logo/logo.png & darklogo.png (588x148)
 const WORDMARK_ICON_CENTER_X_RATIO = 64 / 588;
@@ -219,6 +220,9 @@ export default function PageLoader() {
     const safetyTimerRef = useRef(null);
     const navStartTimeRef = useRef(0);
     const awaitingPathChangeRef = useRef(false);
+    const pendingTargetRef = useRef(null);
+    const lastCompletedNavRef = useRef({ target: null, at: 0 });
+    const isInitialLoadRef = useRef(true);
     const prevPathnameRef = useRef(pathname);
     const currentPathRef = useRef(pathname);
 
@@ -257,10 +261,12 @@ export default function PageLoader() {
         }, Math.max(0, delayBeforeMoveMs));
     };
 
-    const startCenterPhase = ({ awaitPathChange }) => {
+    const startCenterPhase = ({ awaitPathChange, targetPath = null, isInitial = false }) => {
         clearSequenceTimers();
         navStartTimeRef.current = Date.now();
         awaitingPathChangeRef.current = awaitPathChange;
+        pendingTargetRef.current = targetPath;
+        isInitialLoadRef.current = isInitial;
         document.body.style.overflow = 'hidden';
 
         if (phaseRef.current !== 'center') {
@@ -274,17 +280,19 @@ export default function PageLoader() {
             safetyTimerRef.current = setTimeout(() => {
                 safetyTimerRef.current = null;
                 if (awaitingPathChangeRef.current) {
+                    const timedOutTarget = pendingTargetRef.current;
                     awaitingPathChangeRef.current = false;
+                    lastCompletedNavRef.current = { target: timedOutTarget, at: Date.now() };
                     const elapsed = Date.now() - navStartTimeRef.current;
-                    scheduleMoveAndDone(CENTER_DURATION_MS - elapsed);
+                    scheduleMoveAndDone(NAV_CENTER_DURATION_MS - elapsed);
                 }
             }, MAX_PENDING_NAV_MS);
         } else {
-            scheduleMoveAndDone(CENTER_DURATION_MS);
+            scheduleMoveAndDone(isInitial ? CENTER_DURATION_MS : NAV_CENTER_DURATION_MS);
         }
     };
 
-    // Initial Lunar Wolf splash entrance sequence (0 -> 2s center, 2s -> 3.5s move to logo, 3.5s done)
+    // Initial Lunar Wolf splash entrance sequence
     useEffect(() => {
         const handleResize = () => {
             const mobile = window.innerWidth <= 767;
@@ -297,7 +305,7 @@ export default function PageLoader() {
         handleResize();
         window.addEventListener('resize', handleResize);
 
-        startCenterPhase({ awaitPathChange: false });
+        startCenterPhase({ awaitPathChange: false, isInitial: true });
 
         return () => {
             clearSequenceTimers();
@@ -319,13 +327,39 @@ export default function PageLoader() {
             safetyTimerRef.current = null;
         }
 
+        // Ignore locale-prefix-only URL syncs (e.g. /intelligence -> /en/intelligence)
+        // so the loader never fires a second time after a soft navigation completes.
+        if (isSameRouteTarget(previousPath, pathname)) {
+            if (awaitingPathChangeRef.current || phaseRef.current === 'center') {
+                awaitingPathChangeRef.current = false;
+                pendingTargetRef.current = null;
+                const elapsed = Date.now() - navStartTimeRef.current;
+                const minCenter = isInitialLoadRef.current ? CENTER_DURATION_MS : NAV_CENTER_DURATION_MS;
+                scheduleMoveAndDone(minCenter - elapsed);
+            }
+            return;
+        }
+
         if (awaitingPathChangeRef.current || phaseRef.current === 'center') {
             awaitingPathChangeRef.current = false;
+            pendingTargetRef.current = null;
             const elapsed = Date.now() - navStartTimeRef.current;
-            scheduleMoveAndDone(CENTER_DURATION_MS - elapsed);
+            const minCenter = isInitialLoadRef.current ? CENTER_DURATION_MS : NAV_CENTER_DURATION_MS;
+            scheduleMoveAndDone(minCenter - elapsed);
+        } else if (phaseRef.current === 'move') {
+            // Loader is already finishing for this navigation — never restart it.
+            return;
+        } else if (
+            lastCompletedNavRef.current.target &&
+            isSameRouteTarget(lastCompletedNavRef.current.target, pathname) &&
+            Date.now() - lastCompletedNavRef.current.at < 10000
+        ) {
+            // Safety timer already finished the loader for this exact clicked route.
+            lastCompletedNavRef.current = { target: null, at: 0 };
+            return;
         } else if (!shouldSkipLoader(previousPath, pathname)) {
             // Route changed programmatically (router.push) or via browser history outside User Panel
-            startCenterPhase({ awaitPathChange: false });
+            startCenterPhase({ awaitPathChange: false, isInitial: false });
         }
     }, [pathname]);
 
@@ -368,16 +402,20 @@ export default function PageLoader() {
                 return;
             }
             if (!isSameRouteTarget(currentPath, targetUrl.pathname)) {
-                startCenterPhase({ awaitPathChange: true });
+                if (awaitingPathChangeRef.current && pendingTargetRef.current && isSameRouteTarget(pendingTargetRef.current, targetUrl.pathname)) {
+                    return;
+                }
+                startCenterPhase({ awaitPathChange: true, targetPath: targetUrl.pathname, isInitial: false });
             }
         };
 
         const handleStartLoading = (e) => {
             const currentPath = currentPathRef.current || window.location.pathname;
-            if (shouldSkipLoader(currentPath, e?.detail?.targetPath)) {
+            const targetPath = e?.detail?.targetPath || null;
+            if (shouldSkipLoader(currentPath, targetPath)) {
                 return;
             }
-            startCenterPhase({ awaitPathChange: true });
+            startCenterPhase({ awaitPathChange: true, targetPath, isInitial: false });
         };
 
         const handleStopLoading = () => {
@@ -387,8 +425,10 @@ export default function PageLoader() {
             }
             if (awaitingPathChangeRef.current || phaseRef.current === 'center') {
                 awaitingPathChangeRef.current = false;
+                pendingTargetRef.current = null;
                 const elapsed = Date.now() - navStartTimeRef.current;
-                scheduleMoveAndDone(CENTER_DURATION_MS - elapsed);
+                const minCenter = isInitialLoadRef.current ? CENTER_DURATION_MS : NAV_CENTER_DURATION_MS;
+                scheduleMoveAndDone(minCenter - elapsed);
             }
         };
 

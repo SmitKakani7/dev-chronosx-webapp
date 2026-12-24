@@ -1,6 +1,7 @@
   'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
+import { usePathname } from 'next/navigation';
 import { getTranslation, loadLocaleData, SUPPORTED_LOCALES, RTL_LOCALES, translations, normalizeLocale } from '@/locales';
 
 const LanguageContext = createContext({
@@ -15,6 +16,7 @@ const LanguageContext = createContext({
 });
 
 export const LanguageProvider = ({ children, initialLanguage = 'en' }) => {
+  const pathname = usePathname();
   const [language, setLanguageState] = useState(() => {
     // 1. If server passed a valid initialLanguage, use it immediately
     if (initialLanguage && SUPPORTED_LOCALES.includes(initialLanguage)) {
@@ -132,6 +134,31 @@ export const LanguageProvider = ({ children, initialLanguage = 'en' }) => {
       console.warn('Could not initialize language context:', e);
     }
   }, [initialLanguage]);
+
+  // Keep the default/active language prefix in the URL bar after soft client-side navigations
+  // without triggering a slow 307 redirect or full page reload.
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.history?.replaceState || !language) return;
+    const currentPath = window.location.pathname;
+    if (
+      !currentPath ||
+      currentPath.startsWith('/api/') ||
+      currentPath.startsWith('/_next/') ||
+      currentPath === '/maintenance'
+    ) {
+      return;
+    }
+
+    const pathSegments = currentPath.split('/').filter(Boolean);
+    const firstSeg = pathSegments[0]?.toLowerCase();
+    const existingLang = firstSeg ? normalizeLocale(firstSeg) : null;
+
+    if (!existingLang) {
+      const newPath = pathSegments.length > 0 ? `/${language}/${pathSegments.join('/')}` : `/${language}`;
+      const targetFull = `${newPath}${window.location.search}${window.location.hash}`;
+      window.history.replaceState({ ...window.history.state, lang: language }, '', targetFull);
+    }
+  }, [pathname, language]);
 
   const setLanguage = useCallback((lang, updateUrl = true) => {
     const canonical = normalizeLocale(lang);
