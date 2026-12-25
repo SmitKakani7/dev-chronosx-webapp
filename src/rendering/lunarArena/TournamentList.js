@@ -1,33 +1,77 @@
 'use client';
 
-import { useState } from 'react';
-import { ARENA, MAX_UNBLOCKS, money, roundMoney, statusOf, totalPrizes, tournamentPath, tournaments } from './arenaData';
-import { useArenaPreview } from './arenaPreview';
-import { ArenaLink, Countdown, DataTable, EmptyState, FilterBar, Icon, Money, StatCards, StatusBadge, useArenaClock } from './arenaUi';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { tournamentApi } from '@/services/tournamentApi';
+import { useServerCountdown } from '@/hooks/useServerCountdown';
+import { useTournamentNotifications } from '@/hooks/useTournamentNotifications';
+import {
+  ARENA_MY_TOURNAMENTS,
+  extractList,
+  formatFee,
+  formatMoney,
+  getPrizesTotal,
+  getServerOffsetMs,
+  getTournamentCountdownPhase,
+  isBlockedStatus,
+  LIVE_POLL_MS,
+  normalizeStatus,
+  tournamentPath,
+} from '@/lib/tournamentHelpers';
+import {
+  ArenaLink,
+  Countdown,
+  EmptyState,
+  ErrorState,
+  FilterBar,
+  Icon,
+  Money,
+  ReconnectingBanner,
+  StatusBadge,
+} from './arenaUi';
 import styles from './lunarArena.module.scss';
 
-const groups = [
-  { id: 'upcoming', title: 'Upcoming', states: ['open', 'starting'], empty: 'No upcoming tournaments. Check back soon.' },
-  { id: 'live', title: 'Live', states: ['live'], empty: 'No tournament is live right now.' },
-  { id: 'completed', title: 'Completed', states: ['completed', 'settling', 'cancelled'], empty: 'No completed tournaments yet.' },
+const GROUPS = [
+  { id: 'upcoming', title: 'Upcoming', states: ['OPEN'], empty: 'No upcoming tournaments. Check back soon.' },
+  { id: 'live', title: 'Live', states: ['LIVE'], empty: 'No tournament is live right now.' },
+  { id: 'completed', title: 'Completed', states: ['COMPLETED', 'SETTLING', 'CANCELLED'], empty: 'No completed tournaments yet.' },
 ];
 
-function TournamentCard({ tournament, status, entry, now, origin }) {
-  const { id, title, fee, demo, days, joined, start, end, capacity } = tournament;
-  const hasEntry = entry && entry.status !== 'failed';
-  const isBlocked = hasEntry && ['blocked', 'blocking', 'unblocking'].includes(entry.status);
-  const isFull = status === 'open' && Boolean(capacity && joined >= capacity);
+function TournamentCard({ tournament, onRefetch }) {
+  const status = normalizeStatus(tournament.status);
+  const myEntry = tournament.my_entry || null;
+  const entryStatus = normalizeStatus(myEntry?.status);
+  const hasEntry = Boolean(myEntry && !['CANCELLED', 'FAILED'].includes(entryStatus));
+  const isBlocked = hasEntry && isBlockedStatus(entryStatus);
+  const isFull =
+    status === 'OPEN' &&
+    Boolean(tournament.max_entries) &&
+    Number(tournament.entries_count) >= Number(tournament.max_entries);
+  const isLive = status === 'LIVE';
+  const isRunning = status === 'OPEN' || isLive;
+  const countdownPhase = getTournamentCountdownPhase(
+    tournament,
+    getServerOffsetMs(tournament.server_time)
+  );
+  const { remainingMs, isZero } = useServerCountdown({
+    serverTime: tournament.server_time,
+    targetTime: countdownPhase?.targetTime || null,
+    enabled: Boolean(isRunning && countdownPhase?.targetTime),
+    onZeroRefetch: onRefetch,
+  });
+
   const entryBadge = !hasEntry
     ? null
     : isBlocked
-      ? 'blocked'
-      : entry.status === 'refunded'
-        ? 'refunded'
-        : entry.status === 'finished'
-          ? 'finished'
-          : 'joined';
-  const running = ['open', 'starting', 'live'].includes(status);
-  const live = status === 'live';
+      ? 'BLOCKED'
+      : entryStatus === 'DISQUALIFIED'
+        ? 'DISQUALIFIED'
+        : entryStatus === 'PROVISIONING'
+          ? 'PROVISIONING'
+          : status === 'COMPLETED'
+            ? 'FINISHED'
+            : 'JOINED';
+
+  const winnerName = tournament.winner?.trader || tournament.winner_name || null;
 
   return (
     <article
@@ -37,49 +81,61 @@ function TournamentCard({ tournament, status, entry, now, origin }) {
     >
       <div className={styles.cardTop}>
         <div className={styles.inline}>
-          <StatusBadge status={status} />
+          <StatusBadge
+            status={status}
+            entryOpen={tournament.entry_open}
+            labelOverride={countdownPhase?.phase === 'reg_open' ? 'Entries opening soon' : undefined}
+          />
           {isFull && <span className={styles.badge} data-tone="warning">Full</span>}
           {entryBadge && <StatusBadge status={entryBadge} />}
         </div>
         <span className={styles.iconBox}><Icon name="trophy" /></span>
       </div>
-      <h3>{title}</h3>
+      <h3>{tournament.title}</h3>
       <p className={styles.prize}>
-        <Money value={totalPrizes(tournament)} />
+        <Money value={getPrizesTotal(tournament)} />
         <span>total prizes</span>
       </p>
       <dl className={styles.cardStats}>
-        <div><dt>Entry fee</dt><dd>{money(fee)}</dd></div>
-        <div><dt>Demo balance</dt><dd>{money(demo)}</dd></div>
-        <div><dt>Trading days</dt><dd>{days}</dd></div>
+        <div><dt>Entry fee</dt><dd>{formatFee(tournament.entry_fee)}</dd></div>
+        <div><dt>Demo balance</dt><dd>{formatMoney(tournament.demo_balance)}</dd></div>
+        <div><dt>Trading days</dt><dd>{tournament.trading_days ?? '—'}</dd></div>
       </dl>
-      {status === 'completed' ? (
+      {status === 'COMPLETED' ? (
         <div className={styles.completedMeta}>
-          Winner <strong>Ra***l K.</strong>{entry?.rank ? ` · Your rank #${entry.rank}` : ''}
+          {winnerName ? <>Winner <strong>{winnerName}</strong></> : 'Final standings available'}
+          {myEntry?.rank ? ` · Your rank #${myEntry.rank}` : ''}
         </div>
       ) : (
         <div className={styles.cardMeta}>
           <span className={styles.inline}>
             <Icon name="users" />
-            {joined + Number(hasEntry && entry.local === true)} joined
+            {tournament.entries_count ?? 0} joined
           </span>
-          {running && (
+          {countdownPhase && (
             <span className={styles.inline}>
               <Icon name="clock" />
               <Countdown
-                label={live ? 'Ends in' : 'Starts in'}
-                duration={(live ? end : start) - (now && origin ? now - origin : 0)}
+                label={countdownPhase.label}
+                duration={remainingMs}
+                isZero={isZero}
+                zeroLabel={countdownPhase.zeroLabel}
+                marketClosed={isLive && tournament.market_open === false}
                 compact
               />
             </span>
           )}
         </div>
       )}
-      <ArenaLink className={styles.cardLink} data-joined={hasEntry && status !== 'cancelled' ? 'true' : undefined} href={tournamentPath(id)}>
+      <ArenaLink
+        className={styles.cardLink}
+        data-joined={hasEntry && status !== 'CANCELLED' ? 'true' : undefined}
+        href={tournamentPath(tournament.id)}
+      >
         <span>
-          {status === 'completed'
+          {status === 'COMPLETED'
             ? 'View results'
-            : hasEntry && status !== 'cancelled'
+            : hasEntry && status !== 'CANCELLED'
               ? 'Open my tournament'
               : 'View tournament'}
         </span>
@@ -91,19 +147,63 @@ function TournamentCard({ tournament, status, entry, now, origin }) {
 
 export function TournamentList() {
   const [filter, setFilter] = useState('upcoming');
-  const { origin, entries } = useArenaPreview();
-  const now = useArenaClock();
+  const [tournaments, setTournaments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [reconnecting, setReconnecting] = useState(false);
+  const loadedRef = useRef(false);
 
-  const withStatus = tournaments.map((tournament) => ({ tournament, status: statusOf(tournament, now, origin) }));
-  const group = groups.find(({ id }) => id === filter);
-  const events = withStatus.filter(({ status }) => group.states.includes(status));
-  const counts = Object.fromEntries(
-    groups.map(({ id, states }) => [id, withStatus.filter(({ status }) => states.includes(status)).length])
-  );
-  const blockedLive = withStatus.filter(({ tournament, status }) => {
-    const entry = entries[tournament.id];
-    return status === 'live' && entry && ['blocked', 'blocking', 'unblocking'].includes(entry.status);
+  const loadTournaments = useCallback(async ({ silent = false } = {}) => {
+    if (!silent && !loadedRef.current) setLoading(true);
+    try {
+      const data = await tournamentApi.listTournaments();
+      setTournaments(extractList(data, ['items', 'tournaments', 'results']));
+      loadedRef.current = true;
+      setError('');
+      setReconnecting(false);
+    } catch (err) {
+      const msg = err?.data?.message || err?.message || "We couldn't load tournaments.";
+      if (loadedRef.current) setReconnecting(true);
+      else setError(msg);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadTournaments();
+    const timer = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      loadTournaments({ silent: true });
+    }, LIVE_POLL_MS);
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') loadTournaments({ silent: true });
+    };
+    const onRefresh = () => loadTournaments({ silent: true });
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('arena:entries:refresh', onRefresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('arena:entries:refresh', onRefresh);
+    };
+  }, [loadTournaments]);
+
+  useTournamentNotifications({
+    onListRefresh: () => loadTournaments({ silent: true }),
   });
+
+  const group = GROUPS.find(({ id }) => id === filter);
+  const visibleTournaments = tournaments.filter((t) => group.states.includes(normalizeStatus(t.status)));
+  const counts = Object.fromEntries(
+    GROUPS.map(({ id, states }) => [
+      id,
+      tournaments.filter((t) => states.includes(normalizeStatus(t.status))).length,
+    ])
+  );
+  const blockedLive = tournaments.filter(
+    (t) => normalizeStatus(t.status) === 'LIVE' && t.my_entry && isBlockedStatus(t.my_entry.status)
+  );
 
   return (
     <section className={styles.stack} aria-labelledby="tournaments-title">
@@ -114,24 +214,30 @@ export function TournamentList() {
         </div>
         <FilterBar
           label="Tournament status"
-          options={groups.map(({ id, title }) => [id, title, counts[id]])}
+          options={GROUPS.map(({ id, title }) => [id, title, loadedRef.current ? counts[id] : undefined])}
           value={filter}
           onChange={setFilter}
         />
       </div>
+
+      {reconnecting && <ReconnectingBanner />}
 
       {blockedLive.length > 0 && (
         <div className={styles.alertBanner} role="status">
           <div className={styles.inline}>
             <Icon name="alert" />
             <span>
-              <strong>{blockedLive.length === 1 ? blockedLive[0].tournament.title + ' account is blocked' : `${blockedLive.length} tournament accounts are blocked`}.</strong>{' '}
+              <strong>
+                {blockedLive.length === 1
+                  ? `${blockedLive[0].title} account is blocked`
+                  : `${blockedLive.length} tournament accounts are blocked`}.
+              </strong>{' '}
               Review your account status to decide whether to unblock.
             </span>
           </div>
           <ArenaLink
             className={styles.secondary}
-            href={blockedLive.length === 1 ? tournamentPath(blockedLive[0].tournament.id) : ARENA + '/my-tournaments'}
+            href={blockedLive.length === 1 ? tournamentPath(blockedLive[0].id) : ARENA_MY_TOURNAMENTS}
           >
             {blockedLive.length === 1 ? 'Open tournament' : 'View my tournaments'}
             <Icon name="arrow" />
@@ -139,16 +245,19 @@ export function TournamentList() {
         </div>
       )}
 
-      {events.length ? (
+      {loading ? (
+        <div className={styles.cardGrid} aria-label="Loading tournaments">
+          {[0, 1, 2].map((key) => <div key={key} className={styles.skeleton} />)}
+        </div>
+      ) : error ? (
+        <ErrorState message={error} onRetry={() => loadTournaments()} />
+      ) : visibleTournaments.length ? (
         <div className={styles.cardGrid}>
-          {events.map(({ tournament, status }) => (
+          {visibleTournaments.map((tournament) => (
             <TournamentCard
               key={tournament.id}
               tournament={tournament}
-              status={status}
-              entry={entries[tournament.id]}
-              now={now}
-              origin={origin}
+              onRefetch={() => loadTournaments({ silent: true })}
             />
           ))}
         </div>
@@ -159,122 +268,4 @@ export function TournamentList() {
   );
 }
 
-const entryFilters = [
-  ['all', 'All'],
-  ['live', 'Live'],
-  ['completed', 'Completed'],
-  ['blocked', 'Action needed'],
-];
-
-const entryColumns = [
-  { key: 'title', label: 'Tournament' },
-  { key: 'status', label: 'Status' },
-  { key: 'account', label: 'My account' },
-  { key: 'pnl', label: 'Profit / loss' },
-  { key: 'rank', label: 'Rank' },
-  { key: 'prize', label: 'Prize' },
-  { key: 'action', label: '' },
-];
-
-export function MyTournaments() {
-  const { entries, origin } = useArenaPreview();
-  const now = useArenaClock();
-  const [filter, setFilter] = useState('all');
-
-  const joined = tournaments.flatMap((tournament) => {
-    const entry = entries[tournament.id];
-    if (!entry || entry.status === 'failed') return [];
-    const status = statusOf(tournament, now, origin);
-    const accountStatus = ['blocked', 'blocking', 'unblocking'].includes(entry.status) ? 'blocked' : entry.status;
-    return [{ tournament, entry, status, accountStatus }];
-  });
-
-  const liveCount = joined.filter(({ status }) => status === 'live').length;
-  const blockedCount = joined.filter(({ status, accountStatus }) => status === 'live' && accountStatus === 'blocked').length;
-  const totalWon = joined.reduce((sum, { entry }) => sum + (entry.prize || 0), 0);
-
-  const filterCounts = {
-    all: joined.length,
-    live: liveCount,
-    completed: joined.filter(({ status }) => ['completed', 'settling', 'cancelled'].includes(status)).length,
-    blocked: blockedCount,
-  };
-
-  const filtered = joined.filter(({ status, accountStatus }) => {
-    if (filter === 'live') return status === 'live';
-    if (filter === 'completed') return ['completed', 'settling', 'cancelled'].includes(status);
-    if (filter === 'blocked') return status === 'live' && accountStatus === 'blocked';
-    return true;
-  });
-
-  const rows = filtered.map(({ tournament, entry, status, accountStatus }) => {
-    const { id, title, demo } = tournament;
-    const canUnblock = status === 'live' && entry.status === 'blocked' && entry.unblocks < MAX_UNBLOCKS;
-    const actionLabel = canUnblock ? 'Review' : status === 'completed' ? 'Results' : 'Open';
-    return {
-      key: id,
-      tone: accountStatus === 'blocked' ? 'negative' : undefined,
-      cells: {
-        title: <strong>{title}</strong>,
-        status: <StatusBadge status={status} />,
-        account: <StatusBadge status={accountStatus} />,
-        pnl: entry.equity !== undefined ? <Money value={roundMoney(entry.equity - demo)} signed /> : '—',
-        rank: entry.rank ? '#' + entry.rank : '—',
-        prize: entry.prize ? <Money value={entry.prize} /> : '—',
-        action: (
-          <ArenaLink
-            className={canUnblock ? styles.tableBtnPrimary : styles.tableBtn}
-            href={tournamentPath(id)}
-            aria-label={`${actionLabel} ${title}`}
-          >
-            {actionLabel}
-          </ArenaLink>
-        ),
-      },
-    };
-  });
-
-  return (
-    <section className={styles.stack} aria-labelledby="my-tournaments-title">
-      <div className={styles.sectionHeading}>
-        <div>
-          <h2 id="my-tournaments-title">My tournaments</h2>
-          <p>Jump straight back into your active accounts, blocked alerts, and final results.</p>
-        </div>
-        <ArenaLink className={styles.secondary} href={ARENA}>
-          Browse tournaments
-          <Icon name="arrow" />
-        </ArenaLink>
-      </div>
-
-      {joined.length > 0 && (
-        <>
-          <StatCards items={[
-            ['Joined', joined.length, 'users'],
-            ['Live now', liveCount, 'activity', 'positive'],
-            ['Blocked', blockedCount > 0 ? <span data-tone="negative">{blockedCount}</span> : 0, 'lock', blockedCount > 0 ? 'negative' : undefined],
-            ['Prizes won', <Money value={totalWon} />, 'trophy', 'gold'],
-          ]} />
-          <FilterBar
-            label="Filter my tournaments"
-            options={entryFilters.map(([id, label]) => [id, label, filterCounts[id]])}
-            value={filter}
-            onChange={setFilter}
-          />
-        </>
-      )}
-
-      {joined.length === 0 ? (
-        <EmptyState title="You haven't joined a tournament yet.">
-          <ArenaLink href={ARENA} className={styles.primary}>Browse tournaments</ArenaLink>
-        </EmptyState>
-      ) : rows.length > 0 ? (
-        <DataTable columns={entryColumns} rows={rows} label="My tournaments" />
-      ) : (
-        <EmptyState title="No tournaments match this filter.">
-          <button type="button" className={styles.secondary} onClick={() => setFilter('all')}>Show all tournaments</button>
-        </EmptyState>
-      )}
-    </section>
-  );
-}
+export { default as MyTournaments } from './MyTournaments';
