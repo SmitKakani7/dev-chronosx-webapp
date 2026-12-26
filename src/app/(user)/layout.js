@@ -7,6 +7,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { ToolStateProvider } from '@/context/toolState';
 import { SubscriptionProvider } from '@/context/SubscriptionContext';
+import { CommunityGateProvider } from '@/context/CommunityGateContext';
 import { extractAvailableCredits, CREDITS_UPDATED_EVENT, OPEN_CREDITS_MODAL_EVENT, LOW_CREDITS_THRESHOLD, notifyCreditsUpdated, refreshCreditsFromServer } from '@/lib/credits';
 import { captureUtmParameters } from '@/lib/utm';
 import { getStoredUserId, setPhoneSavedInSession } from '@/lib/authSession';
@@ -441,24 +442,26 @@ const layout = ({ children }) => {
             <FeatureVisitTracker />
             <SubscriptionProvider>
                 <ToolStateProvider>
-                    <div className={`user-layout ${effectiveCollapsed ? 'collapsed' : ''}`}>
-                        <div className={`sidebar-wrapper ${effectiveCollapsed ? 'collapsed' : ''} ${isSidebarOpen ? 'open' : ''}`}>
-                            <Sidebar
-                                onClose={() => setIsSidebarOpen(false)}
-                                isCollapsed={effectiveCollapsed}
-                                onToggleCollapse={toggleCollapse}
-                            />
-                        </div>
-                        {isSidebarOpen && (
-                            <div className='sidebar-overlay' onClick={() => setIsSidebarOpen(false)} />
-                        )}
-                        <div className='children-wrapper'>
-                            <Topbar onMenuClick={handleMenuClick} />
-                            <div className='children-spacing'>
-                                {children}
+                    <CommunityGateProvider>
+                        <div className={`user-layout ${effectiveCollapsed ? 'collapsed' : ''}`}>
+                            <div className={`sidebar-wrapper ${effectiveCollapsed ? 'collapsed' : ''} ${isSidebarOpen ? 'open' : ''}`}>
+                                <Sidebar
+                                    onClose={() => setIsSidebarOpen(false)}
+                                    isCollapsed={effectiveCollapsed}
+                                    onToggleCollapse={toggleCollapse}
+                                />
+                            </div>
+                            {isSidebarOpen && (
+                                <div className='sidebar-overlay' onClick={() => setIsSidebarOpen(false)} />
+                            )}
+                            <div className='children-wrapper'>
+                                <Topbar onMenuClick={handleMenuClick} />
+                                <div className='children-spacing'>
+                                    {children}
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </CommunityGateProvider>
 
                     {showCreditsModal && (
                         <NeweraCreditsModal

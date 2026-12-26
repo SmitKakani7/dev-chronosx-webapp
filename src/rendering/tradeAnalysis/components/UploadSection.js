@@ -24,9 +24,17 @@ export default function UploadSection({
     handleDrop,
     handleFilesSelected,
     handleLoadSampleDemo,
+    onSelectFilesClick,
     loading
 }) {
     const { t } = useLanguage();
+    const triggerFileSelect = () => {
+        if (onSelectFilesClick) {
+            onSelectFilesClick();
+        } else {
+            fileInputRef.current?.click();
+        }
+    };
 
     return (
         <div className={styles.fullWidthUploadSection}>
@@ -97,7 +105,7 @@ export default function UploadSection({
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
                     onDrop={handleDrop}
-                    onClick={() => fileInputRef.current?.click()}
+                    onClick={triggerFileSelect}
                 >
                     <input
                         ref={fileInputRef}
@@ -126,7 +134,7 @@ export default function UploadSection({
                         <button
                             type="button"
                             className={styles.chooseFileBtn}
-                            onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}
+                            onClick={(e) => { e.stopPropagation(); triggerFileSelect(); }}
                             disabled={loading}
                         >
                             <UploadIcon />

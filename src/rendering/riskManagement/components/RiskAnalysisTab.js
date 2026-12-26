@@ -22,10 +22,12 @@ import { riskService } from '@/services/riskService';
 import { toast } from '@/components/toast';
 import { useLanguage } from '@/context/LanguageContext';
 import { localizeServerText } from '@/lib/i18n';
+import { useCommunityGateContext, INTELLIGENCE_CHANNEL_SLUG } from '@/context/CommunityGateContext';
 
 export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isHistoryActive, historyRefreshKey }) {
     const { theme } = useTheme();
     const { t } = useLanguage();
+    const { requireCommunityAccess } = useCommunityGateContext();
     const isDark = theme !== 'light';
 
     const [instruments, setInstruments] = useState([]);
@@ -138,7 +140,7 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
     }, [selectedSymbol]);
 
     // Handle Deep AI Audit Submission
-    const handleAnalyze = async (payload) => {
+    const runAnalyze = async (payload) => {
         setAnalyzing(true);
         try {
             const res = await riskService.analyzeRisk(payload);
@@ -155,6 +157,13 @@ export default function RiskAnalysisTab({ onAuditCompleted, onToggleHistory, isH
         } finally {
             setAnalyzing(false);
         }
+    };
+
+    const handleAnalyze = (payload) => {
+        return requireCommunityAccess(
+            () => runAnalyze(payload),
+            { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'AI Risk Management' }
+        );
     };
 
     // Handle selecting past audit from the side history drawer

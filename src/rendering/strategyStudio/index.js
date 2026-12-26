@@ -17,9 +17,11 @@ import useStrategyCopilot from './hooks/useStrategyCopilot';
 import { strategyStudioApi } from './utils/strategyApi';
 import { parseRoundTrips } from './utils/backtestEngine';
 import { saveStudioSession, loadStudioSession, clearStudioSession } from './utils/sessionPersistence';
+import { useCommunityGateContext, INTELLIGENCE_CHANNEL_SLUG } from '@/context/CommunityGateContext';
 
 export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
     const pathname = usePathname();
+    const { requireCommunityAccess } = useCommunityGateContext();
     const isAiBot = Boolean(
         propIsAiBot ??
         (pathname && (pathname.includes('/ai-bot-builder') || pathname.includes('/bot-builder') || pathname.includes('/strategy-studio')))
@@ -304,7 +306,7 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
     }, [isBacktestPanelOpen, activeBacktestMsgId, capital, quantity, symbol, interval, fromDate, toDate]);
 
     // Full High-Fidelity Backtest Simulation via /interactive-run
-    const handleExecuteBacktest = useCallback(async (customParams = null) => {
+    const runExecuteBacktest = useCallback(async (customParams = null) => {
         setIsEditingForm(false);
         setIsBacktestPanelOpen(true);
         setSimulationLoading(true);
@@ -590,6 +592,18 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
         }
     }, [sessionId, runBacktest, resp, symbol, interval, capital, quantity, fromDate, toDate, isAiBot]);
 
+    const runExecuteBacktestRef = useRef(runExecuteBacktest);
+    useEffect(() => {
+        runExecuteBacktestRef.current = runExecuteBacktest;
+    }, [runExecuteBacktest]);
+
+    const handleExecuteBacktest = useCallback((customParams = null) => {
+        return requireCommunityAccess(
+            () => runExecuteBacktestRef.current(customParams),
+            { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'AI Bot Builder' }
+        );
+    }, [requireCommunityAccess]);
+
     return (
         <div
             className={styles.studio}
@@ -634,10 +648,12 @@ export default function StrategyStudio({ isAiBot: propIsAiBot } = {}) {
                         activeBacktestMsgId={activeBacktestMsgId}
                         onSaveDraft={saveDraft}
                         onSendMessage={(text, extra) => {
-                            if (isBacktestPanelOpen) {
-                                setIsBacktestPanelOpen(false);
-                            }
-                            return sendMessage(text, extra);
+                            return requireCommunityAccess(() => {
+                                if (isBacktestPanelOpen) {
+                                    setIsBacktestPanelOpen(false);
+                                }
+                                return sendMessage(text, extra);
+                            }, { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'AI Bot Builder' });
                         }}
                         onRetryMessage={retryMessage}
                         onRunBacktest={handleExecuteBacktest}

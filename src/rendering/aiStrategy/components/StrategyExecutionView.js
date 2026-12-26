@@ -11,6 +11,7 @@ import { useTelegramSignal } from '../hooks/useTelegramSignal';
 import NotifyMeButton from './NotifyMeButton';
 import TelegramConnectModal from './TelegramConnectModal';
 import { useTabPermission } from '@/lib/useTabPermission';
+import { useCommunityGateContext, INTELLIGENCE_CHANNEL_SLUG } from '@/context/CommunityGateContext';
 
 // Helper to guarantee a dollar symbol prefix on all price levels
 const ensureDollarPrice = (val, shortPair = '') => {
@@ -47,6 +48,7 @@ const parseRiskReward = (rrString) => {
 export default function StrategyExecutionView({ selectedStrategyId, strategies = [] }) {
     const router = useRouter();
     const { t } = useLanguage();
+    const { requireCommunityAccess } = useCommunityGateContext();
     const { setupsList, wsStatus, loading, initialLoaded } = useStrategyStream();
 
     // Telegram Notify Me (dynamically controlled by Admin Panel permissions via dashboard_tabs)
@@ -66,13 +68,15 @@ export default function StrategyExecutionView({ selectedStrategyId, strategies =
     const finalSetups = setupsList;
 
     const handleViewDetail = (item) => {
-        if (typeof window !== 'undefined') {
-            const sym = item.meta?.short || item.symbol || 'EUR/USD';
-            sessionStorage.setItem('selectedStrategySymbol', sym);
-            if (item.pair_id) sessionStorage.setItem('selectedStrategyPairId', item.pair_id);
-            if (item.strategy_id) sessionStorage.setItem('selectedStrategyId', item.strategy_id);
-        }
-        router.push('/signal-terminal');
+        return requireCommunityAccess(() => {
+            if (typeof window !== 'undefined') {
+                const sym = item.meta?.short || item.symbol || 'EUR/USD';
+                sessionStorage.setItem('selectedStrategySymbol', sym);
+                if (item.pair_id) sessionStorage.setItem('selectedStrategyPairId', item.pair_id);
+                if (item.strategy_id) sessionStorage.setItem('selectedStrategyId', item.strategy_id);
+            }
+            router.push('/signal-terminal');
+        }, { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'AI Trading Signal' });
     };
 
     return (

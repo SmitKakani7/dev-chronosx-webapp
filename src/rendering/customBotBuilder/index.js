@@ -20,6 +20,7 @@ import { getToolCreditCost } from '@/lib/toolCredits';
 import { validateEntryCondition, INDICATOR_DEFINITIONS } from './constants';
 import { fetchIndicatorsFromSupabase } from '@/lib/indicatorsData';
 import { botBuilderApi, normalizeSymbol, normalizeTimeframe, resolveCanonicalEntryConditions, sanitizeAndSyncUserStrategy } from '@/lib/botBuilderApi';
+import { useCommunityGateContext, INTELLIGENCE_CHANNEL_SLUG } from '@/context/CommunityGateContext';
 
 const INITIAL_FORM_DATA = {
     botName: '',
@@ -123,6 +124,7 @@ function validateStep(step, data, t) {
 
 export default function CustomBotBuilderView() {
     const { t } = useLanguage();
+    const { requireCommunityAccess } = useCommunityGateContext();
     const router = useRouter();
 
     const [currentStep, setCurrentStep] = useState(1);
@@ -221,7 +223,7 @@ export default function CustomBotBuilderView() {
     /**
      * Executes real historical backtest simulation via backend API
      */
-    const handleRunBacktest = async () => {
+    const executeRunBacktest = async () => {
         for (let s = 1; s <= 4; s++) {
             const { isValid, errors: validationErrors } = validateStep(s, formData, t);
             if (!isValid) {
@@ -280,6 +282,13 @@ export default function CustomBotBuilderView() {
         }
     };
 
+    const handleRunBacktest = () => {
+        return requireCommunityAccess(
+            () => executeRunBacktest(),
+            { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'Custom Bot Builder' }
+        );
+    };
+
     /**
      * Direct Navigation to Full Backtest Engine with loaded strategy ID
      */
@@ -311,7 +320,7 @@ export default function CustomBotBuilderView() {
     /**
      * Deploys and saves strategy to backend API & user_strategies table
      */
-    const handleDeployBot = async () => {
+    const executeDeployBot = async () => {
         for (let s = 1; s <= 4; s++) {
             const { isValid, errors: validationErrors } = validateStep(s, formData, t);
             if (!isValid) {
@@ -413,6 +422,13 @@ export default function CustomBotBuilderView() {
         } finally {
             setIsDeploying(false);
         }
+    };
+
+    const handleDeployBot = () => {
+        return requireCommunityAccess(
+            () => executeDeployBot(),
+            { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'Custom Bot Builder' }
+        );
     };
 
     return (

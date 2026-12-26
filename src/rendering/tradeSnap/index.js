@@ -20,6 +20,7 @@ import TradeSnapModals from './components/TradeSnapModals';
 import TradeSnapGuidePanel from './components/TradeSnapGuidePanel';
 import useTradeSnapHistory from './hooks/useTradeSnapHistory';
 import { useTradeSnapStore } from '@/context/toolState';
+import { useCommunityGateContext, INTELLIGENCE_CHANNEL_SLUG } from '@/context/CommunityGateContext';
 
 function getUserId() {
     return getStoredUserId();
@@ -27,6 +28,7 @@ function getUserId() {
 
 export default function TradeSnap() {
     const { t } = useLanguage();
+    const { requireCommunityAccess } = useCommunityGateContext();
     const [error, setError] = useState(null);
     const autoCaptureOptions = [
         { value: '', label: t('tradeSnap.index.autoOff', 'Off') },
@@ -272,7 +274,7 @@ export default function TradeSnap() {
         return true;
     }, [pushAnalysis, t]);
 
-    const analyzeImage = useCallback(async () => {
+    const runAnalyzeImage = useCallback(async () => {
         if (!capturedImage) {
             setError(t('tradeSnap.pleaseAddGraphScreenshot', 'Please add a graph screenshot to analyze'));
             return;
@@ -343,6 +345,22 @@ export default function TradeSnap() {
             setIsAnalyzing(false);
         }
     }, [capturedImage, applyAnalyzeResult, setShowSnapshot, setIsAnalyzing, setShowAnalysis, t]);
+
+    const runAnalyzeImageRef = useRef(runAnalyzeImage);
+    useEffect(() => {
+        runAnalyzeImageRef.current = runAnalyzeImage;
+    }, [runAnalyzeImage]);
+
+    const analyzeImage = useCallback(() => {
+        if (!capturedImage) {
+            setError(t('tradeSnap.pleaseAddGraphScreenshot', 'Please add a graph screenshot to analyze'));
+            return;
+        }
+        return requireCommunityAccess(
+            () => runAnalyzeImageRef.current(),
+            { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'AI Chart Scanner' }
+        );
+    }, [capturedImage, requireCommunityAccess, t]);
 
     const handleScreenshot = async () => {
         await captureScreenshot();

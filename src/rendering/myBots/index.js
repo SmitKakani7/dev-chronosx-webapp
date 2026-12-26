@@ -23,12 +23,14 @@ import MyBotsEmptyState from './components/MyBotsEmptyState';
 import { fetchVisibleTabNames, getVisibleTabNamesSync, checkPermissionInSet } from '@/lib/useTabPermission';
 import { mapStrategyToBot } from './utils/botHelpers';
 import { resolveCanonicalEntryConditions, sanitizeAndSyncUserStrategy } from '@/lib/botBuilderApi';
+import { useCommunityGateContext, INTELLIGENCE_CHANNEL_SLUG } from '@/context/CommunityGateContext';
 
 let inFlightBotsFetch = null;
 
 export default function MyBots() {
     const router = useRouter();
     const { t, language } = useLanguage();
+    const { requireCommunityAccess } = useCommunityGateContext();
     const [bots, setBots] = useState([]);
     const [loading, setLoading] = useState(true);
     const [filterCreationType, setFilterCreationType] = useState('all');
@@ -233,51 +235,55 @@ export default function MyBots() {
     };
 
     const handleSimulateEdit = (bot) => {
-        try {
-            if (bot?.rawStrategy) {
-                sessionStorage.setItem('active_selected_strategy', JSON.stringify(bot.rawStrategy));
-            }
-        } catch (_) { }
-        handleNavigate('/ai-bot-builder');
+        return requireCommunityAccess(() => {
+            try {
+                if (bot?.rawStrategy) {
+                    sessionStorage.setItem('active_selected_strategy', JSON.stringify(bot.rawStrategy));
+                }
+            } catch (_) { }
+            handleNavigate('/ai-bot-builder');
+        }, { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'My Bots' });
     };
 
     const handleRunBacktestBot = (bot) => {
-        const stratId = bot?.strategyId || bot?.id || bot?.rawStrategy?.strategy_id || bot?.rawStrategy?.id || 'user_bot';
-        const stratSymbol = bot?.symbol || (Array.isArray(bot?.rawStrategy?.stock_name) ? bot.rawStrategy.stock_name[0] : bot?.rawStrategy?.stock_name) || 'BTCUSD';
-        const stratInterval = bot?.timeframe || bot?.rawStrategy?.interval || bot?.rawStrategy?.timeframe || '15min';
-        const stratCapital = bot?.capital || bot?.rawStrategy?.inital_capital || bot?.rawStrategy?.initial_capital || 10000;
-        const stratQuantity = bot?.lots || bot?.quantity || bot?.rawStrategy?.quantity || 0.01;
-        const stratFromDate = bot?.rawStrategy?.from_date || '';
-        const stratToDate = bot?.rawStrategy?.to_date || '';
-        const rawStrat = bot?.rawStrategy || bot;
-        const resolvedConds = resolveCanonicalEntryConditions(rawStrat);
+        return requireCommunityAccess(() => {
+            const stratId = bot?.strategyId || bot?.id || bot?.rawStrategy?.strategy_id || bot?.rawStrategy?.id || 'user_bot';
+            const stratSymbol = bot?.symbol || (Array.isArray(bot?.rawStrategy?.stock_name) ? bot.rawStrategy.stock_name[0] : bot?.rawStrategy?.stock_name) || 'BTCUSD';
+            const stratInterval = bot?.timeframe || bot?.rawStrategy?.interval || bot?.rawStrategy?.timeframe || '15min';
+            const stratCapital = bot?.capital || bot?.rawStrategy?.inital_capital || bot?.rawStrategy?.initial_capital || 10000;
+            const stratQuantity = bot?.lots || bot?.quantity || bot?.rawStrategy?.quantity || 0.01;
+            const stratFromDate = bot?.rawStrategy?.from_date || '';
+            const stratToDate = bot?.rawStrategy?.to_date || '';
+            const rawStrat = bot?.rawStrategy || bot;
+            const resolvedConds = resolveCanonicalEntryConditions(rawStrat);
 
-        if (stratId && stratId !== 'user_bot') {
-            sanitizeAndSyncUserStrategy(stratId, rawStrat).catch(() => null);
-        }
-
-        try {
-            if (typeof window !== 'undefined') {
-                sessionStorage.setItem('pending_backtest_run', JSON.stringify({
-                    strategy_id: stratId,
-                    name: bot?.name || 'Custom Bot Strategy',
-                    source: 'user_strategies',
-                    symbol: stratSymbol,
-                    interval: stratInterval,
-                    capital: stratCapital,
-                    quantity: stratQuantity,
-                    from_date: stratFromDate,
-                    to_date: stratToDate,
-                    is_aibot: bot?.creationType === 'ai',
-                    creation_type: bot?.creationType || 'manual',
-                    raw_strategy: rawStrat,
-                    entry_conditions: resolvedConds
-                }));
-                window.dispatchEvent(new CustomEvent('page:loading:start'));
+            if (stratId && stratId !== 'user_bot') {
+                sanitizeAndSyncUserStrategy(stratId, rawStrat).catch(() => null);
             }
-        } catch (_) { }
 
-        router.push(`/backtest?strategy_id=${encodeURIComponent(stratId)}&name=${encodeURIComponent(bot?.name || '')}&source=user_strategies`);
+            try {
+                if (typeof window !== 'undefined') {
+                    sessionStorage.setItem('pending_backtest_run', JSON.stringify({
+                        strategy_id: stratId,
+                        name: bot?.name || 'Custom Bot Strategy',
+                        source: 'user_strategies',
+                        symbol: stratSymbol,
+                        interval: stratInterval,
+                        capital: stratCapital,
+                        quantity: stratQuantity,
+                        from_date: stratFromDate,
+                        to_date: stratToDate,
+                        is_aibot: bot?.creationType === 'ai',
+                        creation_type: bot?.creationType || 'manual',
+                        raw_strategy: rawStrat,
+                        entry_conditions: resolvedConds
+                    }));
+                    window.dispatchEvent(new CustomEvent('page:loading:start'));
+                }
+            } catch (_) { }
+
+            router.push(`/backtest?strategy_id=${encodeURIComponent(stratId)}&name=${encodeURIComponent(bot?.name || '')}&source=user_strategies`);
+        }, { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'My Bots' });
     };
 
     const filteredBots = bots.filter((b) => {
