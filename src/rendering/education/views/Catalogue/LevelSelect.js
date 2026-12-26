@@ -5,16 +5,20 @@ import EduIcon from '../../components/EduIcon';
 import { LEVEL_LABELS } from '../../constants';
 import styles from './levelSelect.module.scss';
 
+<<<<<<< Updated upstream
 const OPTIONS = [['', 'Any level'], ...Object.entries(LEVEL_LABELS)];
+=======
+const LEVEL_OPTIONS = [['', 'All levels'], ...Object.entries(LEVEL_LABELS)];
+>>>>>>> Stashed changes
 
-/** Level filter. Focus stays on the button; the arrow keys move through the open list. */
-export default function LevelSelect({ value, onChange }) {
+/** Level filter, or any other list passed as `options`. Focus stays on the button; the arrow keys move through the open list. */
+export default function LevelSelect({ value, onChange, options = LEVEL_OPTIONS, label = 'level' }) {
   const id = useId();
   const root = useRef(null);
   const button = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState(0);
-  const selected = Math.max(0, OPTIONS.findIndex(([key]) => key === value));
+  const selected = Math.max(0, options.findIndex(([key]) => key === value));
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -31,7 +35,7 @@ export default function LevelSelect({ value, onChange }) {
   };
 
   const choose = (index) => {
-    onChange(OPTIONS[index][0]);
+    onChange(options[index][0]);
     setIsOpen(false);
     button.current?.focus();
   };
@@ -51,7 +55,7 @@ export default function LevelSelect({ value, onChange }) {
       return;
     }
     event.preventDefault();
-    const last = OPTIONS.length - 1;
+    const last = options.length - 1;
     if (key === 'Escape') setIsOpen(false);
     else if (key === 'Enter' || key === ' ') choose(active);
     else if (key === 'Home') setActive(0);
@@ -66,7 +70,7 @@ export default function LevelSelect({ value, onChange }) {
         type="button"
         role="combobox"
         className={styles.trigger}
-        aria-label="Filter by level"
+        aria-label={`Filter by ${label}`}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={`${id}-list`}
@@ -74,12 +78,12 @@ export default function LevelSelect({ value, onChange }) {
         onClick={() => (isOpen ? setIsOpen(false) : open())}
         onKeyDown={handleKeyDown}
       >
-        {OPTIONS[selected][1]}
+        {options[selected][1]}
         <EduIcon name="chevron" size={16} />
       </button>
 
-      <ul id={`${id}-list`} role="listbox" aria-label="Level" className={styles.list} hidden={!isOpen}>
-        {OPTIONS.map(([key, label], index) => (
+      <ul id={`${id}-list`} role="listbox" aria-label={label} className={styles.list} hidden={!isOpen}>
+        {options.map(([key, label], index) => (
           <li
             key={key}
             id={`${id}-${index}`}

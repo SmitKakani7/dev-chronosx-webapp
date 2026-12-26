@@ -9,6 +9,7 @@ import Hero from './Hero';
 import FeaturedCourses from './FeaturedCourses';
 import SubjectShowcase from './SubjectShowcase';
 import LessonShowcase from './LessonShowcase';
+import RecordedClasses from './RecordedClasses';
 import ExamPrep from './ExamPrep';
 import Testimonials from './Testimonials';
 import ClosingCta from './ClosingCta';
@@ -46,7 +47,12 @@ export default function Overview() {
       )}
       {data?.total > 0 && <FeaturedCourses courses={data.featured} total={data.total} byId={byId} />}
       {preview && <LessonShowcase course={preview.course} lesson={preview.lesson} />}
+<<<<<<< Updated upstream
       <ExamPrep enrollments={items} />
+=======
+      <RecordedClasses />
+      <ExamPrep courses={courses} categories={categories} progress={progress} />
+>>>>>>> Stashed changes
       <Testimonials />
       <ClosingCta startHref={startHref} />
     </>

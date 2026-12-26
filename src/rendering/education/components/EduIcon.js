@@ -16,6 +16,9 @@ const PATHS = {
   nodes: <><rect x="3.5" y="4" width="7" height="5.5" rx="1.5" /><rect x="13.5" y="14.5" width="7" height="5.5" rx="1.5" /><path d="M10.5 6.75H15a2 2 0 0 1 2 2v5.75" /></>,
   spread: <><path d="M3.5 9c4 0 5-4 9-4s4 3 8 3" /><path d="M3.5 15c4 0 5 4 9 4s4-3 8-3" /><path d="M12.5 8.5v7" /></>,
   scan: <><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5" /><path d="M7.5 14l3-3.5 2.5 2 3.5-4" /></>,
+  lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" /></>,
+  download: <path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14" />,
+  wallet: <><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3" /><rect x="4" y="8" width="16" height="11" rx="2" /><path d="M16 13.5h.01" /></>,
 };
 
 export default function EduIcon({ name, size = 18, className }) {

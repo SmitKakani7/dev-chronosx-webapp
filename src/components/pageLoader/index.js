@@ -184,6 +184,16 @@ function isUserPanelNavigation(fromPath, toPath) {
     return false;
 }
 
+function isEducationPath(path) {
+    const { route } = splitLocalePath(path);
+    return route === '/education' || route.startsWith('/education/');
+}
+
+// Moving between lessons and courses should be instant, so the splash only plays on entering or leaving education.
+function shouldSkipLoader(fromPath, toPath) {
+    return isUserPanelNavigation(fromPath, toPath) || (isEducationPath(fromPath) && isEducationPath(toPath));
+}
+
 function isSameRouteTarget(currentPath, targetPath) {
     const cur = splitLocalePath(currentPath);
     const tgt = splitLocalePath(targetPath);
@@ -313,7 +323,7 @@ export default function PageLoader() {
             awaitingPathChangeRef.current = false;
             const elapsed = Date.now() - navStartTimeRef.current;
             scheduleMoveAndDone(CENTER_DURATION_MS - elapsed);
-        } else if (!isUserPanelNavigation(previousPath, pathname)) {
+        } else if (!shouldSkipLoader(previousPath, pathname)) {
             // Route changed programmatically (router.push) or via browser history outside User Panel
             startCenterPhase({ awaitPathChange: false });
         }
@@ -354,7 +364,7 @@ export default function PageLoader() {
             if (targetUrl.origin !== window.location.origin) return;
 
             const currentPath = currentPathRef.current || window.location.pathname;
-            if (isUserPanelNavigation(currentPath, targetUrl.pathname)) {
+            if (shouldSkipLoader(currentPath, targetUrl.pathname)) {
                 return;
             }
             if (!isSameRouteTarget(currentPath, targetUrl.pathname)) {
@@ -364,7 +374,7 @@ export default function PageLoader() {
 
         const handleStartLoading = (e) => {
             const currentPath = currentPathRef.current || window.location.pathname;
-            if (isUserPanelNavigation(currentPath, e?.detail?.targetPath)) {
+            if (shouldSkipLoader(currentPath, e?.detail?.targetPath)) {
                 return;
             }
             startCenterPhase({ awaitPathChange: true });

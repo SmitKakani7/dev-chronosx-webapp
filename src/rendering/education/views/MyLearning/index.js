@@ -100,7 +100,15 @@ export default function MyLearning() {
     <>
       <Breadcrumbs current="My learning" />
       <h1 className={ui.h1}>My <strong>learning</strong></h1>
+<<<<<<< Updated upstream
       <p className={ui.lead}>Your courses and progress.</p>
+=======
+      <p className={ui.lead}>Your courses and progress, saved in this browser.</p>
+      <Link href="/education/my-classes" className={ui.textLink}>
+        My recorded classes
+        <EduIcon name="arrow" size={17} className={ui.arrow} />
+      </Link>
+>>>>>>> Stashed changes
 
       <div className={styles.content}>
         {isLoading && <div className={ui.skeleton} role="status" aria-busy="true" aria-label="Loading your courses" />}

@@ -8,8 +8,17 @@ export default async function sitemap() {
     const educationPaths = [
         '/education',
         '/education/courses',
+<<<<<<< Updated upstream
         ...categories.map((category) => `/education/categories/${encodeURIComponent(category.slug)}`),
         ...courses.map((course) => `/education/courses/${encodeURIComponent(course.slug)}`),
+=======
+        '/education/classes',
+        ...categories.map((category) => `/education/categories/${category.slug}`),
+        ...courses.flatMap((course) => [
+            `/education/courses/${course.slug}`,
+            ...course.lessonSlugs.map((lesson) => `/education/courses/${course.slug}/lessons/${lesson}`),
+        ]),
+>>>>>>> Stashed changes
     ];
 
     return [

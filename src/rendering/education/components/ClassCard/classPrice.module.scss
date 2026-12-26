@@ -1,0 +1,20 @@
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  font-variant-numeric: tabular-nums;
+
+  del {
+    font-size: 0.82em;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

@@ -1,0 +1,16 @@
+.preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  background: #000;
+}
+
+.description {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+}

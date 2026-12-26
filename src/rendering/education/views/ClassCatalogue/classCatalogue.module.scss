@@ -1,0 +1,17 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+
+// The shared chip is made for links; these are buttons.
+.chip {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.filters {
+  flex-wrap: wrap;
+
+  @include respond-to("sm") {
+    > label {
+      flex: 1 1 100%;
+    }
+  }
+}

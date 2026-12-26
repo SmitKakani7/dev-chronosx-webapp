@@ -1,0 +1,104 @@
+@use '../../styles/glass' as *;
+
+// Wider than a text lesson, so the video gets the room.
+.reader > * {
+  max-width: 960px;
+}
+
+.meta {
+  margin-top: 12px;
+}
+
+.player {
+  position: relative;
+  margin-top: 22px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #000;
+
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.playerError {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 20px;
+  text-align: center;
+  color: #ffffff;
+  background: rgba(4, 8, 14, 0.9);
+
+  p {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  button {
+    color: #ffffff;
+  }
+}
+
+.description {
+  margin-top: 26px;
+  margin-bottom: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+}
+
+.locked {
+  @include glass-inset(16px);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: clamp(28px, 5vw, 56px) 20px;
+  text-align: center;
+}
+
+.lockIcon {
+  color: var(--edu-accent);
+}
+
+.lockedAction {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 320px);
+  margin-top: 10px;
+}
+
+.files {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    @include focus-ring;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 6px 0;
+    font-size: 15.5px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    color: var(--edu-accent);
+  }
+
+  small {
+    flex-shrink: 0;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+}
