@@ -47,12 +47,8 @@ export default function Overview() {
       )}
       {data?.total > 0 && <FeaturedCourses courses={data.featured} total={data.total} byId={byId} />}
       {preview && <LessonShowcase course={preview.course} lesson={preview.lesson} />}
-<<<<<<< Updated upstream
-      <ExamPrep enrollments={items} />
-=======
       <RecordedClasses />
-      <ExamPrep courses={courses} categories={categories} progress={progress} />
->>>>>>> Stashed changes
+      <ExamPrep enrollments={items} />
       <Testimonials />
       <ClosingCta startHref={startHref} />
     </>

@@ -4,16 +4,12 @@ import { getCourse } from '@/services/educationService';
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const course = await getCourse(slug);
-<<<<<<< Updated upstream
-  return course ? { title: course.title, description: course.short_description } : { title: 'Course' };
-=======
-  if (!course) return {};
+  if (!course) return { title: 'Course' };
   return {
     title: course.title,
-    description: course.shortDescription,
-    alternates: { canonical: `/education/courses/${course.slug}` },
+    description: course.short_description,
+    alternates: { canonical: `/education/courses/${encodeURIComponent(course.slug)}` },
   };
->>>>>>> Stashed changes
 }
 
 export default async function CoursePage({ params }) {

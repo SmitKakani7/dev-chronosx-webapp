@@ -3,7 +3,7 @@ import Link from 'next/link';
 import classNames from 'classnames';
 import EduIcon from '../EduIcon';
 import { formatDuration, getLessonHref, getLessons, isLessonDone } from '@/utils/recordedClasses';
-import styles from '../Curriculum/curriculum.module.scss';
+import styles from './curriculum.module.scss';
 
 /** Sections and lessons of a recorded class. `compact` is the player page sidebar version. */
 export default function ClassCurriculum({ item, currentLesson, compact = false }) {

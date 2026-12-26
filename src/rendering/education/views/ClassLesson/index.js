@@ -17,7 +17,7 @@ import {
 } from '@/utils/recordedClasses';
 import ClassPlayer from './ClassPlayer';
 import ui from '../../styles/ui.module.scss';
-import lessonStyles from '../Lesson/lesson.module.scss';
+import lessonStyles from './lesson.module.scss';
 import styles from './classLesson.module.scss';
 
 function LockedLesson({ item, lessonId, message, reloadClass, isLoggedIn }) {
