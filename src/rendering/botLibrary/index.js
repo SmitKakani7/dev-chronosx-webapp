@@ -8,6 +8,7 @@ import CommonSectionHeader from '@/components/CommonSectionHeader';
 import { BotLibraryIcon } from '@/icons/sidebarIcons';
 import { useLanguage } from '@/context/LanguageContext';
 import { toast } from '@/components/toast';
+import { useCommunityGateContext, INTELLIGENCE_CHANNEL_SLUG } from '@/context/CommunityGateContext';
 
 const BOT_TEMPLATES = [
     {
@@ -121,43 +122,48 @@ const CATEGORIES = [
 export default function BotLibraryView() {
     const router = useRouter();
     const { t } = useLanguage();
+    const { requireCommunityAccess } = useCommunityGateContext();
 
     const [selectedCategory, setSelectedCategory] = useState('All');
     const [searchQuery, setSearchQuery] = useState('');
 
     const handleCloneBot = (template) => {
-        const cloned = {
-            id: 'bot_' + Date.now(),
-            name: `${template.name} (Copy)`,
-            symbol: template.symbol,
-            timeframe: template.timeframe,
-            type: 'Cloned Template',
-            status: 'paused',
-            winRate: template.winRate,
-            profitFactor: template.profitFactor,
-            totalPnl: '+$0.00',
-            createdAt: new Date().toISOString()
-        };
+        return requireCommunityAccess(() => {
+            const cloned = {
+                id: 'bot_' + Date.now(),
+                name: `${template.name} (Copy)`,
+                symbol: template.symbol,
+                timeframe: template.timeframe,
+                type: 'Cloned Template',
+                status: 'paused',
+                winRate: template.winRate,
+                profitFactor: template.profitFactor,
+                totalPnl: '+$0.00',
+                createdAt: new Date().toISOString()
+            };
 
-        try {
-            const current = JSON.parse(getStoredValue(localStorage, 'lunarwolf_user_bots') || '[]');
-            current.unshift(cloned);
-            localStorage.setItem('lunarwolf_user_bots', JSON.stringify(current));
-            toast.success(t('botLibrary.index.cloned', '"{{name}}" cloned to My Bots!', { name: t(template.nameCopy.key, template.nameCopy.fallback) }));
-            if (typeof window !== 'undefined') {
-                window.dispatchEvent(new CustomEvent('page:loading:start'));
+            try {
+                const current = JSON.parse(getStoredValue(localStorage, 'lunarwolf_user_bots') || '[]');
+                current.unshift(cloned);
+                localStorage.setItem('lunarwolf_user_bots', JSON.stringify(current));
+                toast.success(t('botLibrary.index.cloned', '"{{name}}" cloned to My Bots!', { name: t(template.nameCopy.key, template.nameCopy.fallback) }));
+                if (typeof window !== 'undefined') {
+                    window.dispatchEvent(new CustomEvent('page:loading:start'));
+                }
+                router.push('/my-bots');
+            } catch (e) {
+                console.error('Clone error:', e);
             }
-            router.push('/my-bots');
-        } catch (e) {
-            console.error('Clone error:', e);
-        }
+        }, { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'Bot Library' });
     };
 
     const handleBacktest = (template) => {
-        if (typeof window !== 'undefined') {
-            window.dispatchEvent(new CustomEvent('page:loading:start'));
-        }
-        router.push('/ai-bot-builder');
+        return requireCommunityAccess(() => {
+            if (typeof window !== 'undefined') {
+                window.dispatchEvent(new CustomEvent('page:loading:start'));
+            }
+            router.push('/ai-bot-builder');
+        }, { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'Bot Library' });
     };
 
     const filteredTemplates = BOT_TEMPLATES.filter((tpl) => {

@@ -22,9 +22,12 @@ import AnalysisLoadingOverlay from './components/AnalysisLoadingOverlay';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTradeAnalysisStore } from '@/context/toolState';
 import { useTradeAnalysisExport } from './hooks/useTradeAnalysisExport';
+import { useCommunityGateContext, INTELLIGENCE_CHANNEL_SLUG } from '@/context/CommunityGateContext';
+import { isSampleStatementFile } from './utils/sampleReportData';
 
 export default function TradeAnalysis() {
     const { t } = useLanguage();
+    const { requireCommunityAccess } = useCommunityGateContext();
     const fileInputRef = useRef(null);
     const { exportToPdf, isExporting } = useTradeAnalysisExport();
     const {
@@ -46,15 +49,44 @@ export default function TradeAnalysis() {
         searchQuery,
         filterSide,
         setFilterSide,
-        handleFilesSelected,
+        handleFilesSelected: rawHandleFilesSelected,
         handleAnalyzeIndividualTrade: rawHandleAnalyzeIndividualTrade,
-        handleLoadSampleDemo,
+        handleLoadSampleDemo: rawHandleLoadSampleDemo,
         resetAnalysis
     } = useTradeAnalysisStore();
 
+    const handleSelectFilesClick = () => {
+        return requireCommunityAccess(
+            () => fileInputRef.current?.click(),
+            { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'AI Past Trade Analyzer' }
+        );
+    };
+
+    const handleLoadSampleDemo = (...args) => {
+        return requireCommunityAccess(
+            () => rawHandleLoadSampleDemo(...args),
+            { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'AI Past Trade Analyzer' }
+        );
+    };
+
+    const handleFilesSelected = (selectedList) => {
+        const fileArr = selectedList ? Array.from(selectedList) : [];
+        if (fileArr.length === 0) return;
+        const firstFile = fileArr[0];
+        if (firstFile && isSampleStatementFile(firstFile.name)) {
+            return rawHandleFilesSelected(fileArr);
+        }
+        return requireCommunityAccess(
+            () => rawHandleFilesSelected(fileArr),
+            { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'AI Past Trade Analyzer' }
+        );
+    };
+
     const handleAnalyzeIndividualTrade = (...args) => {
-        trackFeatureVisit('ai_past_trade_analyzer', 'use');
-        return rawHandleAnalyzeIndividualTrade(...args);
+        return requireCommunityAccess(() => {
+            trackFeatureVisit('ai_past_trade_analyzer', 'use');
+            return rawHandleAnalyzeIndividualTrade(...args);
+        }, { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'AI Past Trade Analyzer' });
     };
 
     // Coordinate modal scroll with Lenis and document body without breaking sticky sidebar
@@ -369,6 +401,7 @@ export default function TradeAnalysis() {
                             handleDrop={handleDrop}
                             handleFilesSelected={handleFilesSelected}
                             handleLoadSampleDemo={handleLoadSampleDemo}
+                            onSelectFilesClick={handleSelectFilesClick}
                             loading={loading}
                         />
                     </motion.div>

@@ -159,6 +159,7 @@ const PROTECTED_PREFIXES = [
     '/credit-history',
     '/broker',
     '/brokers',
+    '/lunar-arena',
     '/profile',
     '/settings',
     '/onboarding',
@@ -192,6 +193,10 @@ const VALID_APP_ROUTES = new Set([
     '/credit-history',
     '/broker',
     '/brokers',
+    '/lunar-arena',
+    '/lunar-arena/my-tournaments',
+    '/lunar-arena/leaderboard',
+    '/lunar-arena/wallet',
     '/profile',
     '/settings',
     '/subscription-plans',
@@ -213,6 +218,7 @@ export function isValidAppRoute(rawPath) {
         return true;
     }
     const clean = stripLocalePrefix(trimmed.split('?')[0]).replace(/\/$/, '') || '/';
+    if (clean.toLowerCase().startsWith('/lunar-arena/tournaments/')) return true;
     return VALID_APP_ROUTES.has(clean.toLowerCase());
 }
 
@@ -228,7 +234,7 @@ export function validateNotificationRedirect(rawUrl) {
     const [pathname, search] = trimmed.split('?');
     const clean = stripLocalePrefix(pathname).replace(/\/$/, '') || '/';
 
-    if (VALID_APP_ROUTES.has(clean.toLowerCase())) {
+    if (VALID_APP_ROUTES.has(clean.toLowerCase()) || clean.toLowerCase().startsWith('/lunar-arena/tournaments/')) {
         return search ? `${clean}?${search}` : clean;
     }
 
@@ -300,6 +306,20 @@ export function getNotificationRedirectUrl(notification) {
     if (cat === 'trade_advisor' || cat === 'trade_audit') return '/trade-advisor';
     if (cat === 'market_assistant') return '/market-assistant';
     if (cat === 'broker' || cat === 'brokers' || cat === 'associated_brokers' || cat === 'broker_account_linked' || cat === 'broker_request_rejected') return '/brokers';
+    if (
+        cat === 'prize_credited' ||
+        cat === 'withdrawal_approved' ||
+        cat === 'withdrawal_rejected'
+    ) return '/lunar-arena/wallet';
+    if (cat === 'tournament' || cat === 'tournaments' || cat === 'lunar_arena') {
+        const evt = String(notification.event_type || '').toLowerCase().trim();
+        if (evt === 'prize_credited' || evt === 'withdrawal_approved' || evt === 'withdrawal_rejected') {
+            return '/lunar-arena/wallet';
+        }
+        const tId = data?.tournament_id || data?.tournamentId;
+        if (tId) return `/lunar-arena/tournaments/${encodeURIComponent(String(tId))}`;
+        return '/lunar-arena';
+    }
     if (cat === 'account_system' || cat === 'credit_added') return '/credit-history';
     if (cat === 'plans' || cat === 'subscription_plans') return '/subscription-plans';
     if (cat === 'affiliate' || cat === 'affiliate_program') return '/affiliate';

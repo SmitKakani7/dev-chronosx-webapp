@@ -1,38 +1,86 @@
 'use client';
 
+import { useCallback, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { stripLocalePrefix } from '@/components/sidebar/sidebarNavConfig';
-import { ARENA, ARENA_WALLET, statusOf, tournaments } from './arenaData';
-import { useArenaPreview } from './arenaPreview';
-import { ArenaLink, Icon, WalletChip, useArenaClock } from './arenaUi';
+import { tournamentApi } from '@/services/tournamentApi';
+import { useArenaWallet } from '@/hooks/useArenaWallet';
+import { useTournamentNotifications } from '@/hooks/useTournamentNotifications';
+import {
+  ARENA,
+  ARENA_LEADERBOARD,
+  ARENA_MY_TOURNAMENTS,
+  ARENA_WALLET,
+  extractList,
+  isBlockedStatus,
+  normalizeStatus,
+} from '@/lib/tournamentHelpers';
+import { ArenaLink, Icon, WalletChip } from './arenaUi';
 import styles from './lunarArena.module.scss';
 
 export default function ArenaLayout({ children }) {
   const path = stripLocalePrefix(usePathname());
-  const active = path.startsWith(ARENA + '/tournaments/') ? ARENA : path;
-  const { entries, origin } = useArenaPreview();
-  const now = useArenaClock();
+  const active = path.startsWith(`${ARENA}/tournaments/`) ? ARENA : path;
+  const { refetch: refetchWallet } = useArenaWallet();
+  const [counts, setCounts] = useState({ live: null, joined: null, blocked: 0 });
 
-  const liveCount = tournaments.filter((t) => statusOf(t, now, origin) === 'live').length;
-  const joinedEntries = tournaments.filter((t) => {
-    const entry = entries[t.id];
-    return entry && entry.status !== 'failed';
+  const loadCounts = useCallback(async () => {
+    if (typeof window === 'undefined' || !localStorage.getItem('access_token')) return;
+    try {
+      const [tournamentsRes, entriesRes] = await Promise.allSettled([
+        tournamentApi.listTournaments(),
+        tournamentApi.getMyEntries(),
+      ]);
+
+      let live = null;
+      if (tournamentsRes.status === 'fulfilled') {
+        const list = extractList(tournamentsRes.value, ['items', 'tournaments', 'results']);
+        live = list.filter((t) => normalizeStatus(t.status) === 'LIVE').length;
+      }
+
+      let joined = null;
+      let blocked = 0;
+      if (entriesRes.status === 'fulfilled') {
+        const entries = extractList(entriesRes.value, ['items', 'entries', 'results']);
+        const activeEntries = entries.filter(
+          (e) => !['CANCELLED', 'FAILED'].includes(normalizeStatus(e.status))
+        );
+        joined = activeEntries.length;
+        blocked = activeEntries.filter((e) => {
+          const tStatus = normalizeStatus(e.tournament_status || e.tournament?.status);
+          const isLive = !tStatus || tStatus === 'LIVE';
+          return isLive && isBlockedStatus(e.status);
+        }).length;
+      }
+
+      setCounts({ live, joined, blocked });
+    } catch {
+      /* Badge counts are non-critical */
+    }
+  }, []);
+
+  useEffect(() => {
+    loadCounts();
+    const handleRefresh = () => loadCounts();
+    window.addEventListener('arena:entries:refresh', handleRefresh);
+    return () => window.removeEventListener('arena:entries:refresh', handleRefresh);
+  }, [loadCounts]);
+
+  useTournamentNotifications({
+    onWalletRefresh: refetchWallet,
+    onListRefresh: loadCounts,
   });
-  const blockedCount = joinedEntries.filter((t) => {
-    const status = statusOf(t, now, origin);
-    return status === 'live' && ['blocked', 'blocking', 'unblocking'].includes(entries[t.id]?.status);
-  }).length;
 
   const modules = [
-    { href: ARENA, label: 'Tournaments', icon: 'trophy', count: liveCount > 0 ? liveCount : null },
+    { href: ARENA, label: 'Tournaments', icon: 'trophy', count: counts.live > 0 ? counts.live : null },
     {
-      href: ARENA + '/my-tournaments',
+      href: ARENA_MY_TOURNAMENTS,
       label: 'My tournaments',
       icon: 'users',
-      count: joinedEntries.length > 0 ? joinedEntries.length : null,
-      tone: blockedCount > 0 ? 'negative' : undefined,
+      count: counts.joined > 0 ? counts.joined : null,
+      tone: counts.blocked > 0 ? 'negative' : undefined,
     },
-    { href: ARENA + '/leaderboard', label: 'Leaderboard', icon: 'leaderboard' },
+    { href: ARENA_LEADERBOARD, label: 'Leaderboard', icon: 'leaderboard' },
     { href: ARENA_WALLET, label: 'Wallet', icon: 'wallet' },
   ];
 
@@ -47,7 +95,6 @@ export default function ArenaLayout({ children }) {
           </div>
         </div>
         <div className={styles.mastheadActions}>
-          <span className={styles.preview}>Demo preview</span>
           <span className={styles.mobileWalletOnly}><WalletChip /></span>
         </div>
       </header>
@@ -57,7 +104,11 @@ export default function ArenaLayout({ children }) {
             <Icon name={icon} />
             <span>{label}</span>
             {count !== null && count !== undefined && (
-              <span className={styles.navCount} data-tone={tone} aria-label={tone === 'negative' ? `${blockedCount} blocked` : undefined}>
+              <span
+                className={styles.navCount}
+                data-tone={tone}
+                aria-label={tone === 'negative' ? `${counts.blocked} blocked` : undefined}
+              >
                 {count}
               </span>
             )}

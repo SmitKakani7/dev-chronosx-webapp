@@ -15,6 +15,7 @@ import { useAiAssistantStore } from '@/context/toolState';
 import { extractChatId, isMarketOverviewOrNoPair } from '@/context/toolState/useAiAssistantStore';
 import { getHistoryItemTime } from '@/utils/chatParser';
 import { useChartAttachmentPrep } from './hooks/useChartAttachmentPrep';
+import { useCommunityGateContext, INTELLIGENCE_CHANNEL_SLUG } from '@/context/CommunityGateContext';
 
 const Logo = '/assets/logo/smallLogo.png';
 
@@ -87,10 +88,18 @@ const AiAssistant = ({ initialTab, initialOpenId, initialPrompt, initialPair } =
         hideResearchActivity,
     } = useAiAssistantStore();
 
-    const handleSendChatMessage = (...args) => {
-        trackFeatureVisit('ai_market_assistant', 'use');
-        return rawHandleSendChatMessage(...args);
-    };
+    const { requireCommunityAccess } = useCommunityGateContext();
+    const rawSendRef = useRef(rawHandleSendChatMessage);
+    useEffect(() => {
+        rawSendRef.current = rawHandleSendChatMessage;
+    }, [rawHandleSendChatMessage]);
+
+    const handleSendChatMessage = useCallback((...args) => {
+        return requireCommunityAccess(() => {
+            trackFeatureVisit('ai_market_assistant', 'use');
+            return rawSendRef.current(...args);
+        }, { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'AI Market Assistant' });
+    }, [requireCommunityAccess]);
 
     const [showChart, setShowChart] = useState(true);
     const [chartTimeframe, setChartTimeframe] = useState('15m');

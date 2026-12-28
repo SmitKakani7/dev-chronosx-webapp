@@ -1,67 +1,210 @@
 'use client';
 
-import { useState } from 'react';
-import { ARENA, ARENA_WALLET, BLOCK_PERCENT, MAX_UNBLOCKS, UNBLOCK_FEE, HOUR, blockLevel, money, scheduleDate, statusOf, totalPrizes } from './arenaData';
-import { useArenaPreview } from './arenaPreview';
-import { ArenaLink, Countdown, Icon, StatCards, StatusBadge, useArenaClock } from './arenaUi';
-import { AccountCard, BlockedCard, CredentialsBox, CredentialsToggle } from './TournamentAccount';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { tournamentApi } from '@/services/tournamentApi';
+import { useArenaWallet } from '@/hooks/useArenaWallet';
+import { useServerCountdown } from '@/hooks/useServerCountdown';
+import { useTournamentNotifications } from '@/hooks/useTournamentNotifications';
+import {
+  ARENA,
+  ARENA_MY_TOURNAMENTS,
+  ARENA_WALLET,
+  CREDENTIALS_UNLOCK_BEFORE_START_MS,
+  formatFee,
+  formatLocalDate,
+  formatMoney,
+  getPrizesTotal,
+  getServerOffsetMs,
+  getTournamentCountdownPhase,
+  hasNumber,
+  isBlockedStatus,
+  isBlockRuleEnabled,
+  isFreeFee,
+  LIVE_POLL_MS,
+  normalizePrizeAmount,
+  normalizeStatus,
+  placementLabel,
+  previewBlockLevel,
+  PROVISIONING_POLL_DELAYS_MS,
+} from '@/lib/tournamentHelpers';
+import {
+  ArenaLink,
+  Countdown,
+  ErrorState,
+  Icon,
+  ReconnectingBanner,
+  StatCards,
+  StatusBadge,
+} from './arenaUi';
+import { AccountCard, BlockedCard, CredentialsBox, CredentialsToggle, LockedCredentialsBox } from './TournamentAccount';
+import EntryTradesPanel from './EntryTradesPanel';
+import DirectPaymentBanner from './DirectPaymentBanner';
 import { FinalResults, Leaderboard } from './Standings';
 import EntryDialog from './EntryDialog';
 import styles from './lunarArena.module.scss';
 
-const placements = ['1st', '2nd', '3rd', '4th', '5th'];
+function PreStartSection({
+  tournament,
+  entry,
+  showLogin,
+  remainingMs,
+  isRegUpcoming,
+  credentialsUnlocked,
+  credentialsVersion,
+  provisioningSlow,
+  provisioningPaused,
+  onCheckStatus,
+  onToggleLogin,
+  onJoin,
+}) {
+  const entryStatus = normalizeStatus(entry?.status);
+  const isFull =
+    Boolean(tournament.max_entries) &&
+    Number(tournament.entries_count) >= Number(tournament.max_entries);
+  const canJoin = Boolean(tournament.entry_open) && !entry;
+  const isActive = entryStatus === 'ACTIVE';
+  const isProvisioning = entryStatus === 'PROVISIONING';
+  const isFailed = entryStatus === 'FAILED';
+  const isDisqualified = entryStatus === 'DISQUALIFIED';
+  const prizes = Array.isArray(tournament.prizes) ? tournament.prizes : [];
+  const blockEnabled = isBlockRuleEnabled(tournament);
+  const blockThreshold = blockEnabled
+    ? previewBlockLevel(tournament.demo_balance, tournament.block_percent)
+    : null;
 
-function PreStart({ tournament, entry, status, origin, showLogin, onLogin, onJoin }) {
-  const full = tournament.capacity && tournament.joined >= tournament.capacity;
-  const canJoin = status === 'open' && !full;
-  const closes = origin && origin + tournament.start - HOUR / 2;
-  const joined = entry?.status === 'active';
+  const entryStatusText = isRegUpcoming
+    ? `Entries open ${formatLocalDate(tournament.reg_start_at)}`
+    : tournament.entry_open === false
+      ? 'Entries are closed'
+      : `Entries close ${formatLocalDate(tournament.reg_end_at)}`;
 
   return (
     <>
-      <div className={styles.joinBar}>
-        <div>
-          <p>{status === 'starting' ? 'Entries are closed' : 'Entries close ' + scheduleDate(closes)}</p>
-          {entry?.status === 'failed' && (
-            <p data-tone="negative" role="status">We couldn’t create your account. Your fee was refunded.</p>
-          )}
-          {joined && <p data-tone="positive" role="status">You’re in</p>}
-        </div>
-        {joined ? (
-          <CredentialsToggle visible={showLogin} onToggle={onLogin} />
-        ) : (
-          <button className={styles.primary} type="button" disabled={!canJoin || entry?.status === 'provisioning'} onClick={onJoin}>
-            {entry?.status === 'provisioning' ? (
-              <><span className={styles.spinner} />Creating your demo account…</>
-            ) : canJoin ? (
-              entry?.status === 'failed' ? 'Try again' : 'Join for ' + money(tournament.fee)
-            ) : full ? 'Tournament full' : 'Entries closed'}
-          </button>
-        )}
-      </div>
-
       <StatCards items={[
-        ['Total prizes', money(totalPrizes(tournament)), 'trophy', 'gold'],
-        ['Demo balance', money(tournament.demo), 'wallet'],
-        ['Entry fee', money(tournament.fee), 'activity'],
-        ['Joined', tournament.joined + Number(joined && entry.local === true), 'users', 'positive'],
+        ['Total prizes', formatMoney(getPrizesTotal(tournament)), 'trophy', 'gold'],
+        ['Demo balance', formatMoney(tournament.demo_balance), 'wallet'],
+        ['Entry fee', formatFee(tournament.entry_fee), 'activity'],
+        ['Joined', tournament.entries_count ?? 0, 'users', 'positive'],
       ]} />
 
-      {joined && showLogin && <CredentialsBox live={false} />}
+      {isActive && entry?.id ? (
+        credentialsUnlocked ? (
+          showLogin ? (
+            <CredentialsBox
+              entryId={entry.id}
+              live={false}
+              credentialsVersion={credentialsVersion}
+              statusText={`${entryStatusText} · Trading opens at the start.`}
+              headerActions={(
+                <>
+                  <span className={styles.badge} data-tone="positive">
+                    <span className={styles.dot} />
+                    You’re in
+                  </span>
+                  <CredentialsToggle visible={showLogin} onToggle={onToggleLogin} />
+                </>
+              )}
+            />
+          ) : (
+            <section className={styles.panel} aria-labelledby="active-entry-creds-title">
+              <div className={styles.sectionHeading}>
+                <div>
+                  <h3 id="active-entry-creds-title">Your MT5 demo account</h3>
+                  <p>{entryStatusText} · Trading opens at the start.</p>
+                </div>
+                <div className={styles.inline}>
+                  <span className={styles.badge} data-tone="positive">
+                    <span className={styles.dot} />
+                    You’re in
+                  </span>
+                  <CredentialsToggle visible={showLogin} onToggle={onToggleLogin} />
+                </div>
+              </div>
+              {entry?.trading_locked && (
+                <p data-tone="warning" role="status">
+                  Trading is paused on your account while it is under review.
+                </p>
+              )}
+            </section>
+          )
+        ) : (
+          <LockedCredentialsBox
+            statusText={entryStatusText}
+            unlockInMs={Math.max(0, (remainingMs || 0) - CREDENTIALS_UNLOCK_BEFORE_START_MS)}
+            unlockAtIso={
+              tournament.start_at && Number.isFinite(Date.parse(tournament.start_at))
+                ? new Date(Date.parse(tournament.start_at) - CREDENTIALS_UNLOCK_BEFORE_START_MS).toISOString()
+                : null
+            }
+          />
+        )
+      ) : (
+        <div className={styles.joinBar}>
+          <div>
+            <p>{entryStatusText}</p>
+            {isFailed && (
+              <p data-tone="negative" role="status">
+                The tournament ended before your demo account could be created.
+              </p>
+            )}
+            {isProvisioning && provisioningPaused && (
+              <p data-tone="warning" role="status">
+                Account setup is taking longer than expected. We paused auto-checks — click Check status or check back shortly.
+              </p>
+            )}
+            {isProvisioning && provisioningSlow && !provisioningPaused && (
+              <p data-tone="warning" role="status">
+                Taking longer than usual. Your account will be created automatically once the broker responds.
+              </p>
+            )}
+            {entry?.trading_locked && (
+              <p data-tone="warning" role="status">
+                Trading is paused on your account while it is under review.
+              </p>
+            )}
+            {isDisqualified && (
+              <p data-tone="negative" role="status">Your entry has been disqualified.</p>
+            )}
+          </div>
+          {isProvisioning ? (
+            provisioningPaused ? (
+              <button className={styles.secondary} type="button" onClick={onCheckStatus}>
+                <Icon name="refresh" />Check status
+              </button>
+            ) : (
+              <button className={styles.primary} type="button" disabled>
+                <span className={styles.spinner} />Creating your demo account…
+              </button>
+            )
+          ) : isDisqualified || isFailed ? null : (
+            <button className={styles.primary} type="button" disabled={!canJoin} onClick={onJoin}>
+              {canJoin
+                ? isFreeFee(tournament.entry_fee)
+                  ? 'Join for free'
+                  : `Join for ${formatMoney(tournament.entry_fee)}`
+                : isRegUpcoming
+                  ? 'Entries opening soon'
+                  : isFull ? 'Tournament full' : 'Entries closed'}
+            </button>
+          )}
+        </div>
+      )}
 
       <div className={styles.split}>
         <section className={styles.panel}>
           <h3>Prizes</h3>
           <dl className={styles.summary}>
-            {tournament.prizes.map((prize, index) => (
+            {prizes.map((item, index) => (
               <div key={index}>
                 <dt>
                   <span className={styles.prizeRank}>
-                    <span className={styles.rankChip} data-rank={index + 1 <= 3 ? index + 1 : undefined}>{index + 1}</span>
-                    {placements[index] ?? `${index + 1}th`} place
+                    <span className={styles.rankChip} data-rank={index + 1 <= 3 ? index + 1 : undefined}>
+                      {index + 1}
+                    </span>
+                    {placementLabel(index + 1)} place
                   </span>
                 </dt>
-                <dd>{money(prize)}</dd>
+                <dd>{formatMoney(normalizePrizeAmount(item))}</dd>
               </div>
             ))}
           </dl>
@@ -70,11 +213,32 @@ function PreStart({ tournament, entry, status, origin, showLogin, onLogin, onJoi
         <section className={styles.panel}>
           <h3>Rules</h3>
           <ul className={styles.rules}>
-            <li>Final rankings are based on profit from the original {money(tournament.demo)} demo balance.</li>
-            <li>Blocked at {money(blockLevel(tournament.demo))} equity ({BLOCK_PERCENT}% loss) — open trades are closed.</li>
-            <li>Pay {money(UNBLOCK_FEE)} to continue with your remaining balance, up to {MAX_UNBLOCKS} times.</li>
-            <li>Unblocking adds no balance. Your ranking still counts from {money(tournament.demo)}.</li>
-            <li>Accounts still blocked at the end are ineligible for prizes.</li>
+            <li>
+              Final rankings are based on profit from the {formatMoney(tournament.demo_balance)} demo balance
+              {tournament.leverage ? ` (1:${tournament.leverage} leverage)` : ''}.
+            </li>
+            {blockEnabled ? (
+              <>
+                {blockThreshold !== null && hasNumber(tournament.block_percent) && (
+                  <li>Blocked at {formatMoney(blockThreshold)} equity ({tournament.block_percent}% loss) — open trades are closed.</li>
+                )}
+                {Number(tournament.max_unblocks) > 0 ? (
+                  <>
+                    <li>
+                      {isFreeFee(tournament.unblock_fee)
+                        ? `Get a new demo account with ${formatMoney(tournament.demo_balance)} for free, up to ${tournament.max_unblocks} times.`
+                        : `Pay ${formatMoney(tournament.unblock_fee)} to get a new demo account with ${formatMoney(tournament.demo_balance)}, up to ${tournament.max_unblocks} times.`}
+                    </li>
+                    <li>After an unblock, only the new account counts and your MT5 login changes.</li>
+                  </>
+                ) : (
+                  <li>Blocked accounts cannot be unblocked in this tournament.</li>
+                )}
+                <li>Accounts still blocked at the end can’t win a prize.</li>
+              </>
+            ) : (
+              <li>No block rule: your account stays open until the end.</li>
+            )}
           </ul>
         </section>
       </div>
@@ -82,20 +246,200 @@ function PreStart({ tournament, entry, status, origin, showLogin, onLogin, onJoi
   );
 }
 
-export default function TournamentDetail({ tournament }) {
-  const { balance, origin, entries } = useArenaPreview();
-  const now = useArenaClock();
+export default function TournamentDetail({ tournamentId }) {
+  const { available, loaded: walletLoaded, refetch: refetchWallet } = useArenaWallet();
+  const [tournament, setTournament] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [reconnecting, setReconnecting] = useState(false);
   const [dialog, setDialog] = useState(null);
   const [showLogin, setShowLogin] = useState(false);
-  const { id, title, start, end, days, marketClosed } = tournament;
-  const status = statusOf(tournament, now, origin);
-  const entry = entries[id];
-  const before = ['open', 'starting'].includes(status);
-  const live = status === 'live';
-  const active = entry?.status === 'active';
-  const blocked = ['blocked', 'blocking', 'unblocking'].includes(entry?.status);
-  const quoteAge = (entry?.initialQuoteAge ?? 12) + (now && origin ? Math.max(0, Math.floor((now - origin) / 1000)) : 0);
-  const toggleLogin = () => setShowLogin((visible) => !visible);
+  const [showTrades, setShowTrades] = useState(false);
+  const [reopenedMessage, setReopenedMessage] = useState('');
+  const [leaderboardTick, setLeaderboardTick] = useState(0);
+  const [pollAttempts, setPollAttempts] = useState(0);
+  const [pollPaused, setPollPaused] = useState(false);
+  const loadedRef = useRef(false);
+  const inFlightRef = useRef(false);
+  const lastFetchedAtRef = useRef(0);
+  const autoShownCredsRef = useRef(false);
+
+  const loadDetail = useCallback(async ({ silent = false, force = false } = {}) => {
+    if (silent && inFlightRef.current) return;
+    if (silent && !force && Date.now() - lastFetchedAtRef.current < 2000) return;
+    inFlightRef.current = true;
+    if (!silent && !loadedRef.current) setLoading(true);
+    try {
+      const data = await tournamentApi.getTournament(tournamentId);
+      lastFetchedAtRef.current = Date.now();
+      setTournament(data);
+      loadedRef.current = true;
+      setError('');
+      setReconnecting(false);
+    } catch (err) {
+      const msg = err?.data?.message || err?.message || "We couldn't load this tournament.";
+      if (loadedRef.current) setReconnecting(true);
+      else setError(msg);
+    } finally {
+      inFlightRef.current = false;
+      setLoading(false);
+    }
+  }, [tournamentId]);
+
+  useEffect(() => {
+    loadedRef.current = false;
+    autoShownCredsRef.current = false;
+    setTournament(null);
+    loadDetail();
+  }, [loadDetail]);
+
+  const status = normalizeStatus(tournament?.status);
+  const entry = tournament?.my_entry || null;
+  const entryStatus = normalizeStatus(entry?.status);
+  const isOpen = status === 'OPEN';
+  const isLive = status === 'LIVE';
+  const isSettling = status === 'SETTLING';
+  const isCompleted = status === 'COMPLETED';
+  const isCancelled = status === 'CANCELLED';
+  const isProvisioning = entryStatus === 'PROVISIONING';
+  const isUnblockPending = Boolean(entry?.unblock_pending);
+  const isActiveEntry = entryStatus === 'ACTIVE';
+  const blockEnabled = isBlockRuleEnabled(tournament);
+  const isBlockedEntry = blockEnabled && isBlockedStatus(entryStatus);
+  const isDisqualified = entryStatus === 'DISQUALIFIED';
+  const isFailed = entryStatus === 'FAILED';
+  const credentialsVersion = entry?.unblocks_used ?? 0;
+
+  const initialServerOffsetMs = getServerOffsetMs(tournament?.server_time);
+  const countdownPhase = getTournamentCountdownPhase(tournament, initialServerOffsetMs);
+  const { remainingMs, isZero, serverOffsetMs } = useServerCountdown({
+    serverTime: tournament?.server_time,
+    targetTime: countdownPhase?.targetTime || null,
+    enabled: Boolean(countdownPhase?.targetTime),
+    onZeroRefetch: () => loadDetail({ silent: true }),
+  });
+
+  // Dedicated countdown to start_at so the 5-min MT5 credentials unlock stays accurate
+  // even while the hero timer counts down to reg_start_at / reg_end_at.
+  const { remainingMs: startRemainingMs } = useServerCountdown({
+    serverTime: tournament?.server_time,
+    targetTime: isOpen ? tournament?.start_at : null,
+    enabled: Boolean(tournament && isOpen && tournament.start_at),
+  });
+
+  // Unlock MT5 credentials only when LIVE or within 5 minutes of start_at (server-time adjusted).
+  const credentialsUnlocked = Boolean(
+    isLive ||
+    (isOpen &&
+      tournament?.start_at &&
+      Number.isFinite(startRemainingMs) &&
+      startRemainingMs <= CREDENTIALS_UNLOCK_BEFORE_START_MS)
+  );
+
+  useEffect(() => {
+    if (!credentialsUnlocked) {
+      autoShownCredsRef.current = false;
+      if (showLogin) setShowLogin(false);
+      return;
+    }
+    if (isActiveEntry && entry?.id && !autoShownCredsRef.current) {
+      autoShownCredsRef.current = true;
+      setShowLogin(true);
+    }
+  }, [credentialsUnlocked, isActiveEntry, entry?.id, showLogin]);
+
+  // Gentle bounded polling while PROVISIONING or unblock_pending:
+  // 5s -> 10s -> 15s (3 calls max), then pause and wait for WS or manual Check status.
+  const needsProvisionPoll = isProvisioning || isUnblockPending;
+
+  useEffect(() => {
+    if (!needsProvisionPoll) {
+      setPollAttempts(0);
+      setPollPaused(false);
+      return undefined;
+    }
+    if (pollPaused) return undefined;
+
+    if (pollAttempts >= PROVISIONING_POLL_DELAYS_MS.length) {
+      setPollPaused(true);
+      return undefined;
+    }
+
+    const delay = PROVISIONING_POLL_DELAYS_MS[pollAttempts];
+    const timer = window.setTimeout(async () => {
+      if (typeof document === 'undefined' || document.visibilityState !== 'hidden') {
+        await loadDetail({ silent: true, force: true });
+      }
+      setPollAttempts((n) => n + 1);
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [needsProvisionPoll, pollAttempts, pollPaused, loadDetail]);
+
+  const handleManualCheckStatus = useCallback(() => {
+    setPollPaused(false);
+    setPollAttempts(0);
+    loadDetail({ silent: true, force: true });
+  }, [loadDetail]);
+
+  // Poll every 15s while LIVE or SETTLING (stops when COMPLETED/CANCELLED; pauses when tab is hidden)
+  useEffect(() => {
+    if (!isLive && !isSettling) return undefined;
+    const timer = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      loadDetail({ silent: true });
+    }, LIVE_POLL_MS);
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') loadDetail({ silent: true });
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [isLive, isSettling, loadDetail]);
+
+  useTournamentNotifications({
+    tournamentId,
+    onDetailRefresh: () => loadDetail({ silent: true }),
+    onLeaderboardRefresh: () => setLeaderboardTick((n) => n + 1),
+    onWalletRefresh: refetchWallet,
+  });
+
+  async function handleDialogSuccess(result, kind) {
+    if (kind === 'unblock') {
+      if (result?.unblock_pending) {
+        setReopenedMessage('Payment received. Your new demo account will be ready shortly.');
+      } else {
+        setReopenedMessage('Your new account is ready. Fetch your updated MT5 login below.');
+      }
+      setShowLogin(true);
+    }
+    await Promise.allSettled([loadDetail({ silent: true, force: true }), refetchWallet()]);
+    setLeaderboardTick((n) => n + 1);
+  }
+
+  if (loading) {
+    return (
+      <section className={styles.stack} aria-label="Loading tournament">
+        <div className={styles.skeleton} />
+        <div className={styles.skeleton} />
+      </section>
+    );
+  }
+
+  if (error || !tournament) {
+    return (
+      <section className={styles.stack}>
+        <div className={styles.breadcrumbs}>
+          <ArenaLink className={styles.backLink} href={ARENA}><Icon name="back" />Tournaments</ArenaLink>
+        </div>
+        <ErrorState message={error || 'Tournament not found.'} onRetry={() => loadDetail()} />
+      </section>
+    );
+  }
+
+  const canViewTrades = Boolean(entry?.id && !isProvisioning && !isFailed && entryStatus !== 'CANCELLED' && (isLive || isCompleted || isSettling));
 
   return (
     <section className={styles.stack} aria-labelledby="tournament-title">
@@ -105,92 +449,239 @@ export default function TournamentDetail({ tournament }) {
           Tournaments
         </ArenaLink>
         <div className={styles.inline}>
-          <ArenaLink className={styles.backLink} href={ARENA + '/my-tournaments'}>My tournaments</ArenaLink>
+          <ArenaLink className={styles.backLink} href={ARENA_MY_TOURNAMENTS}>My tournaments</ArenaLink>
           <ArenaLink className={styles.backLink} href={ARENA_WALLET}>Wallet</ArenaLink>
         </div>
       </div>
+
+      <DirectPaymentBanner
+        onResolved={() => {
+          loadDetail({ silent: true, force: true });
+          refetchWallet();
+          setLeaderboardTick((n) => n + 1);
+        }}
+        onRetry={() => {
+          if (isBlockedEntry) setDialog('unblock');
+          else if (isOpen && tournament.entry_open && !entry) setDialog('join');
+        }}
+      />
+
+      {reconnecting && <ReconnectingBanner />}
 
       <div className={styles.detailHero}>
         <div className={styles.heroTop}>
           <div className={styles.stack} style={{ gap: '10px' }}>
             <div className={styles.inline}>
-              <StatusBadge status={status} />
-              {live && marketClosed && <span className={styles.preview}>Market closed</span>}
-              {entry && entry.status !== 'failed' && (
+              <StatusBadge
+                status={status}
+                entryOpen={tournament.entry_open}
+                labelOverride={countdownPhase?.phase === 'reg_open' ? 'Entries opening soon' : undefined}
+              />
+              {entry && !['CANCELLED', 'FAILED'].includes(entryStatus) && (
                 <StatusBadge
                   status={
-                    blocked
-                      ? 'blocked'
-                      : entry.status === 'refunded'
-                        ? 'refunded'
-                        : entry.status === 'finished'
-                          ? 'finished'
-                          : 'joined'
+                    isBlockedEntry
+                      ? entryStatus
+                      : isDisqualified
+                        ? 'DISQUALIFIED'
+                        : isProvisioning
+                          ? 'PROVISIONING'
+                          : isCompleted
+                            ? 'FINISHED'
+                            : 'JOINED'
                   }
                 />
               )}
+              {entry?.trading_locked && <StatusBadge status="TRADING_LOCKED" />}
             </div>
-            <h2 id="tournament-title">{title}</h2>
-            {(before || live) && (
+            <h2 id="tournament-title">{tournament.title}</h2>
+            {tournament.description && <p>{tournament.description}</p>}
+            {(isOpen || isLive) && (
               <p className={styles.heroSchedule}>
                 <Icon name="calendar" />
-                <span>{scheduleDate(origin && origin + start)} → {scheduleDate(origin && origin + end)} · {days} trading days</span>
+                <span>
+                  {formatLocalDate(tournament.start_at)} → {formatLocalDate(tournament.end_at)} ·{' '}
+                  {tournament.trading_days} trading days
+                </span>
               </p>
             )}
           </div>
-          {(before || live) && (
+          {countdownPhase && (
             <Countdown
-              label={live ? 'Ends in' : 'Starts in'}
-              duration={(live ? end : start) - (now && origin ? now - origin : 0)}
+              label={countdownPhase.label}
+              duration={remainingMs}
+              isZero={isZero}
+              zeroLabel={countdownPhase.zeroLabel}
+              marketClosed={isLive && tournament.market_open === false}
             />
           )}
         </div>
       </div>
 
-      {before && (
-        <PreStart
+      {isDisqualified && (
+        <div className={styles.notice} data-tone="negative" role="status">
+          Your entry in this tournament has been disqualified.
+        </div>
+      )}
+
+      {isFailed && !isOpen && (
+        <div className={styles.notice} data-tone="negative" role="status">
+          The tournament ended before your demo account could be created.
+        </div>
+      )}
+
+      {isOpen && (
+        <PreStartSection
           tournament={tournament}
           entry={entry}
-          status={status}
-          origin={origin}
           showLogin={showLogin}
-          onLogin={toggleLogin}
+          remainingMs={startRemainingMs}
+          isRegUpcoming={countdownPhase?.phase === 'reg_open'}
+          credentialsUnlocked={credentialsUnlocked}
+          credentialsVersion={credentialsVersion}
+          provisioningSlow={pollAttempts >= 2}
+          provisioningPaused={pollPaused}
+          onCheckStatus={handleManualCheckStatus}
+          onToggleLogin={() => setShowLogin((v) => !v)}
           onJoin={() => setDialog('join')}
         />
       )}
 
-      {live && (
+      {isLive && (
         <>
-          {active && (
+          {!entry && (
+            <div className={styles.notice} data-tone="info" role="status">
+              Entries are closed. Watch the live standings below.
+            </div>
+          )}
+          {isProvisioning && (
+            <div className={styles.notice} data-tone={pollPaused ? 'warning' : 'info'} role="status">
+              <div className={styles.sectionHeading}>
+                <span className={styles.inline}>
+                  {!pollPaused && <span className={styles.spinner} />}
+                  {pollPaused
+                    ? 'Account setup is taking longer than expected. We paused auto-checks.'
+                    : 'Creating your demo account…'}
+                </span>
+                {pollPaused && (
+                  <button type="button" className={styles.secondary} onClick={handleManualCheckStatus}>
+                    <Icon name="refresh" />Check status
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+          {isActiveEntry && (
             <AccountCard
               entry={entry}
               tournament={tournament}
-              quoteAge={quoteAge}
+              serverOffsetMs={serverOffsetMs}
               showLogin={showLogin}
-              onLogin={toggleLogin}
+              onLogin={() => setShowLogin((v) => !v)}
+              reopenedMessage={reopenedMessage}
             />
           )}
-          {active && showLogin && <CredentialsBox live />}
-          {blocked && <BlockedCard entry={entry} onUnblock={() => setDialog('unblock')} />}
-          <Leaderboard tournament={tournament} entry={entry} />
+          {isActiveEntry && showLogin && entry?.id && (
+            <CredentialsBox
+              entryId={entry.id}
+              live
+              credentialsVersion={credentialsVersion}
+            />
+          )}
+          {isBlockedEntry && (
+            <BlockedCard
+              entry={entry}
+              tournament={tournament}
+              onUnblock={() => setDialog('unblock')}
+            />
+          )}
+          {canViewTrades && (
+            <div className={styles.stack}>
+              <div className={styles.inline}>
+                <button
+                  type="button"
+                  className={styles.secondary}
+                  aria-expanded={showTrades}
+                  onClick={() => setShowTrades((v) => !v)}
+                >
+                  {showTrades ? 'Hide my trades' : 'View my trades'}
+                </button>
+              </div>
+              {showTrades && <EntryTradesPanel entryId={entry.id} refreshTick={leaderboardTick} />}
+            </div>
+          )}
+          <Leaderboard
+            tournament={tournament}
+            entry={entry}
+            refreshTick={leaderboardTick}
+          />
         </>
       )}
 
-      {status === 'completed' && <FinalResults tournament={tournament} entry={entry} />}
-
-      {status === 'settling' && (
-        <div className={styles.notice} data-tone="warning" role="status">
-          Calculating final results. This can take a few minutes.
-        </div>
+      {isSettling && (
+        <>
+          <div className={styles.notice} data-tone="warning" role="status">
+            <span className={styles.inline}>
+              <span className={styles.spinner} />
+              {tournament.awaiting_distribution
+                ? 'Tournament has ended. Final results are under review and prizes will be distributed shortly.'
+                : 'Calculating final results… This can take a few minutes.'}
+            </span>
+          </div>
+          {canViewTrades && (
+            <div className={styles.stack}>
+              <div className={styles.inline}>
+                <button
+                  type="button"
+                  className={styles.secondary}
+                  aria-expanded={showTrades}
+                  onClick={() => setShowTrades((v) => !v)}
+                >
+                  {showTrades ? 'Hide my trades' : 'View my trades'}
+                </button>
+              </div>
+              {showTrades && <EntryTradesPanel entryId={entry.id} refreshTick={leaderboardTick} />}
+            </div>
+          )}
+        </>
       )}
 
-      {status === 'cancelled' && (
+      {isCompleted && (
+        <>
+          <FinalResults
+            tournament={tournament}
+            entry={entry}
+            refreshTick={leaderboardTick}
+          />
+          {canViewTrades && (
+            <div className={styles.stack}>
+              <div className={styles.inline}>
+                <button
+                  type="button"
+                  className={styles.secondary}
+                  aria-expanded={showTrades}
+                  onClick={() => setShowTrades((v) => !v)}
+                >
+                  {showTrades ? 'Hide my trades' : 'View my trades'}
+                </button>
+              </div>
+              {showTrades && <EntryTradesPanel entryId={entry.id} refreshTick={leaderboardTick} />}
+            </div>
+          )}
+        </>
+      )}
+
+      {isCancelled && (
         <div className={styles.panel}>
           <h3>Tournament cancelled</h3>
-          {tournament.reason && <p>{tournament.reason}</p>}
+          {tournament.cancel_reason && <p>{tournament.cancel_reason}</p>}
           {entry && <p data-tone="positive">Your fees were refunded to your wallet.</p>}
           <div className={styles.inline}>
-            {entry && <ArenaLink className={styles.secondary} href={ARENA_WALLET}>Open wallet<Icon name="arrow" /></ArenaLink>}
+            {entry && (
+              <ArenaLink className={styles.secondary} href={ARENA_WALLET}>
+                Open wallet<Icon name="arrow" />
+              </ArenaLink>
+            )}
             <ArenaLink className={styles.primary} href={ARENA}>Browse tournaments</ArenaLink>
           </div>
         </div>
@@ -201,8 +692,11 @@ export default function TournamentDetail({ tournament }) {
           kind={dialog}
           tournament={tournament}
           entry={entry}
-          balance={balance}
+          balance={available}
+          walletLoaded={walletLoaded}
           onClose={() => setDialog(null)}
+          onSuccess={handleDialogSuccess}
+          onRefetch={() => loadDetail({ silent: true })}
         />
       )}
     </section>

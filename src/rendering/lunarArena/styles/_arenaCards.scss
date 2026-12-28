@@ -231,6 +231,114 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
+
+  &[data-urgency='positive'] {
+    > div {
+      border-color: color-mix(in srgb, var(--arena-success) 42%, transparent);
+      background: color-mix(in srgb, var(--arena-success) 10%, var(--arena-inset));
+    }
+    strong { color: var(--arena-success); }
+  }
+
+  &[data-urgency='warning'] {
+    > div {
+      border-color: color-mix(in srgb, var(--arena-warning) 44%, transparent);
+      background: color-mix(in srgb, var(--arena-warning) 11%, var(--arena-inset));
+    }
+    strong { color: var(--arena-warning); }
+  }
+
+  &[data-urgency='negative'] {
+    > div {
+      border-color: color-mix(in srgb, var(--arena-danger) 48%, transparent);
+      background: color-mix(in srgb, var(--arena-danger) 12%, var(--arena-inset));
+    }
+    strong { color: var(--arena-danger); }
+  }
+}
+
+.countdownWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  @media (max-width: 760px) {
+    align-items: stretch;
+  }
+}
+
+.countdownZeroLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--arena-danger);
+}
+
+.countdownPulseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--arena-danger);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--arena-danger) 55%, transparent);
+  animation: countdownPulse 1.3s ease-out infinite;
+}
+
+.countdownZero {
+  > div {
+    border-color: color-mix(in srgb, var(--arena-danger) 42%, transparent);
+    background: color-mix(in srgb, var(--arena-danger) 10%, var(--arena-inset));
+    animation: countdownGlow 1.5s ease-in-out infinite;
+  }
+
+  strong {
+    opacity: 0.72;
+  }
+}
+
+.countdownProgress {
+  width: 100%;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--arena-danger) 18%, var(--arena-inset));
+
+  span {
+    display: block;
+    width: 42%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, var(--arena-danger), var(--arena-accent-soft));
+    animation: countdownSlide 1.25s ease-in-out infinite;
+  }
+}
+
+@keyframes countdownPulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--arena-danger) 60%, transparent); }
+  70% { box-shadow: 0 0 0 7px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes countdownGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+@keyframes countdownSlide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(250%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdownPulseDot,
+  .countdownZero > div,
+  .countdownProgress span {
+    animation: none;
+  }
 }
 
 .joinBar {

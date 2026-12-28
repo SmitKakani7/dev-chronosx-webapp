@@ -31,7 +31,7 @@ import { fetchVisibleTabNames, getVisibleTabNamesSync, checkPermissionInSet } fr
 import { CreditCardIcon } from '@/icons/creditIcon';
 import { CrownIcon } from '@/icons/sidebarIcons';
 import { isNavItemActive } from '@/components/sidebar/sidebarNavConfig';
-import { ARENA } from '@/rendering/lunarArena/arenaData';
+import { ARENA } from '@/lib/tournamentHelpers';
 import { WalletChip } from '@/rendering/lunarArena/arenaUi';
 
 const ROUTE_TITLE_MAP = {
@@ -410,10 +410,10 @@ const Topbar = ({ onMenuClick }) => {
       try {
         const parsed = new URL(rawBase);
         const wsProto = parsed.protocol === 'https:' ? 'wss:' : 'ws:';
-        return `${wsProto}//${parsed.host}/api/v1/notifications?token=${encodeURIComponent(token)}`;
+        return `${wsProto}//${parsed.host}/ws/v1/notifications?token=${encodeURIComponent(token)}`;
       } catch (_) {
         const wsBase = rawBase.replace(/^https:\/\//i, 'wss://').replace(/^http:\/\//i, 'ws://');
-        return `${wsBase}/api/v1/notifications?token=${encodeURIComponent(token)}`;
+        return `${wsBase}/ws/v1/notifications?token=${encodeURIComponent(token)}`;
       }
     };
 

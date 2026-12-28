@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import styles from './strategyCard.module.scss';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { useCommunityGateContext, INTELLIGENCE_CHANNEL_SLUG } from '@/context/CommunityGateContext';
 
 const TrophyIcon = () => (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -91,6 +92,7 @@ export default function PredefinedStrategyCard({
  strategy, isLight: isLightProp, onCopy }) {
     const router = useRouter();
     const { t } = useLanguage();
+    const { requireCommunityAccess } = useCommunityGateContext();
     const { theme } = useTheme();
     const isLight = isLightProp !== undefined ? isLightProp : theme === 'light';
     const [copied, setCopied] = useState(false);
@@ -216,33 +218,35 @@ export default function PredefinedStrategyCard({
     };
 
     const handleRunBacktest = () => {
-        const stratId = strategy.strategy_id || strategy.id || strategy._id || raw?.strategy_id || raw?.id || 'predefined';
-        const stratSymbol = symbol || 'XAUUSD';
-        const stratInterval = strategy.timeframe || raw?.interval || strategy.interval || '15min';
-        const stratCapital = initialCapital || 10000;
-        const stratQuantity = targetLot || strategy.lots || raw?.quantity || 0.01;
-        const stratFromDate = strategy.from_date || bConfig?.from_date || raw?.from_date || '';
-        const stratToDate = strategy.to_date || bConfig?.to_date || raw?.to_date || '';
+        return requireCommunityAccess(() => {
+            const stratId = strategy.strategy_id || strategy.id || strategy._id || raw?.strategy_id || raw?.id || 'predefined';
+            const stratSymbol = symbol || 'XAUUSD';
+            const stratInterval = strategy.timeframe || raw?.interval || strategy.interval || '15min';
+            const stratCapital = initialCapital || 10000;
+            const stratQuantity = targetLot || strategy.lots || raw?.quantity || 0.01;
+            const stratFromDate = strategy.from_date || bConfig?.from_date || raw?.from_date || '';
+            const stratToDate = strategy.to_date || bConfig?.to_date || raw?.to_date || '';
 
-        try {
-            if (typeof window !== 'undefined') {
-                sessionStorage.setItem('pending_backtest_run', JSON.stringify({
-                    strategy_id: stratId,
-                    name: strategyName,
-                    source: 'trading_strategies',
-                    symbol: stratSymbol,
-                    interval: stratInterval,
-                    capital: stratCapital,
-                    quantity: stratQuantity,
-                    from_date: stratFromDate,
-                    to_date: stratToDate,
-                    raw_strategy: strategy
-                }));
-                window.dispatchEvent(new CustomEvent('page:loading:start'));
-            }
-        } catch (_) {}
+            try {
+                if (typeof window !== 'undefined') {
+                    sessionStorage.setItem('pending_backtest_run', JSON.stringify({
+                        strategy_id: stratId,
+                        name: strategyName,
+                        source: 'trading_strategies',
+                        symbol: stratSymbol,
+                        interval: stratInterval,
+                        capital: stratCapital,
+                        quantity: stratQuantity,
+                        from_date: stratFromDate,
+                        to_date: stratToDate,
+                        raw_strategy: strategy
+                    }));
+                    window.dispatchEvent(new CustomEvent('page:loading:start'));
+                }
+            } catch (_) {}
 
-        router.push(`/backtest?strategy_id=${encodeURIComponent(stratId)}&name=${encodeURIComponent(strategyName)}&source=trading_strategies`);
+            router.push(`/backtest?strategy_id=${encodeURIComponent(stratId)}&name=${encodeURIComponent(strategyName)}&source=trading_strategies`);
+        }, { requiredSlug: INTELLIGENCE_CHANNEL_SLUG, featureName: 'Predefined Strategies' });
     };
 
     return (
