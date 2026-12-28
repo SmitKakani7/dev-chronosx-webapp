@@ -9,7 +9,8 @@ import FeaturedCourses from './FeaturedCourses';
 import SubjectShowcase from './SubjectShowcase';
 import LessonShowcase from './LessonShowcase';
 import RecordedClasses from './RecordedClasses';
-import CertificateSection from '../CourseDetail/CertificateSection';
+// Certificate section is hidden for now; uncomment this import and the block below to show it again.
+// import CertificateSection from '../CourseDetail/CertificateSection';
 import ExamPrep from './ExamPrep';
 import Testimonials from './Testimonials';
 import ClosingCta from './ClosingCta';
@@ -52,9 +53,9 @@ export default function Overview() {
       {data?.total > 0 && <FeaturedCourses courses={data.featured} byId={byId} />}
       {preview && <LessonShowcase course={preview.course} lesson={preview.lesson} />}
       <RecordedClasses />
-      <div className={ui.section}>
+      {/* <div className={ui.section}>
         <CertificateSection isOpen headingId="overview-certificate" />
-      </div>
+      </div> */}
       <ExamPrep enrollments={items} />
       <Testimonials />
       <ClosingCta startHref={startHref} />
