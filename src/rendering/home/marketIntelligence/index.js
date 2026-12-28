@@ -410,9 +410,9 @@ export default function MarketIntelligence() {
         {/* Section Header */}
         <SectionHeader
           badge={t('homeSections.marketIntelligence.badge', 'LUNAR WOLF INTELLIGENCE ENGINE')}
-          title1={t('homeSections.marketIntelligence.title1', 'Decode the Market.')}
-          title2={t('homeSections.marketIntelligence.title2', 'Identify the Opportunity.')}
-          description={t('homeSections.marketIntelligence.description', 'Lunar Wolf combines multi-timeframe market analysis, institutional order-flow intelligence, and advanced signal filtering to help traders identify high-probability market opportunities with greater precision.')}
+          title1={t('homeSections.marketIntelligence.title1', 'Less Market Noise and')}
+          title2={t('homeSections.marketIntelligence.title2', 'Clearer Trading Setups')}
+          description={t('homeSections.marketIntelligence.description', 'Markets move in different ways across timeframes. Lunar Wolf brings multiple timeframe analysis, order flow insights, and intelligent signal filtering together to help you understand market conditions and focus on potential trading opportunities.')}
         />
 
         {/* 3-Column Interactive Moving Cards with Hover Flip */}
@@ -455,9 +455,9 @@ export default function MarketIntelligence() {
                   <span className={styles.flipHint}>{t('homeSections.marketIntelligence.hoverPreview', 'Hover to preview')}</span>
                 </div>
 
-                <h3 className={styles.backTitle}>{t('homeSections.marketIntelligence.card1BackTitle', 'Intelligent Trend Alignment')}</h3>
+                <h3 className={styles.backTitle}>{t('homeSections.marketIntelligence.card1BackTitle', 'Multi-Timeframe Analysis')}</h3>
                 <p className={styles.backDesc}>
-                  {t('homeSections.marketIntelligence.card1BackDesc', 'Analyze market direction across multiple timeframes to identify trend consistency, structural shifts, and potential reversal zones before considering an entry.')}
+                  {t('homeSections.marketIntelligence.card1BackDesc', 'View multiple timeframes together to understand the overall market direction, spot trends, and identify trading opportunities with better context.')}
                 </p>
 
                 <div className={styles.specList}>
@@ -524,9 +524,9 @@ export default function MarketIntelligence() {
                   <span className={styles.flipHint}>{t('homeSections.marketIntelligence.hoverPreview', 'Hover to preview')}</span>
                 </div>
 
-                <h3 className={styles.backTitle}>{t('homeSections.marketIntelligence.card2BackTitle', 'Smart Money & Liquidity Mapping')}</h3>
+                <h3 className={styles.backTitle}>{t('homeSections.marketIntelligence.card2BackTitle', 'Order Flow Insights')}</h3>
                 <p className={styles.backDesc}>
-                  {t('homeSections.marketIntelligence.card2BackDesc', 'Understand how price interacts with liquidity zones, fair value gaps, and institutional order-flow areas to identify potential trading opportunities.')}
+                  {t('homeSections.marketIntelligence.card2BackDesc', 'Understand buying and selling pressure to see how market participants are influencing price movements and where potential opportunities may develop.')}
                 </p>
 
                 <div className={styles.specList}>
@@ -591,9 +591,9 @@ export default function MarketIntelligence() {
                   <span className={styles.flipHint}>{t('homeSections.marketIntelligence.hoverPreview', 'Hover to preview')}</span>
                 </div>
 
-                <h3 className={styles.backTitle}>{t('homeSections.marketIntelligence.card3BackTitle', 'Precision Signal Confirmation')}</h3>
+                <h3 className={styles.backTitle}>{t('homeSections.marketIntelligence.card3BackTitle', 'Smart Signal Filtering')}</h3>
                 <p className={styles.backDesc}>
-                  {t('homeSections.marketIntelligence.card3BackDesc', 'Filter market noise with intelligent indicator analysis and momentum confirmation to identify potential buy and sell opportunities.')}
+                  {t('homeSections.marketIntelligence.card3BackDesc', 'Filter out weaker trading signals and focus on setups that meet your selected conditions, helping you avoid unnecessary market noise.')}
                 </p>
 
                 <div className={styles.specList}>

@@ -473,9 +473,9 @@ export default function AiAnalyst() {
             <SectionHeader
               align="left"
               badge={t('homeSections.aiAnalyst.badge', 'LUNAR WOLF · AI MARKET ASSISTANT')}
-              title1={t('homeSections.aiAnalyst.title1', 'AI on Top of Verified Data.')}
-              title2={t('homeSections.aiAnalyst.title2', 'Not Instead of It.')}
-              description={t('homeSections.aiAnalyst.description', 'Raw signals and setups originate from real-time market data and quantitative algorithms. Lunar Wolf translates complex charts into plain English—explaining exactly why a setup triggered, filtering market scans, and validating your risk parameters in milliseconds.')}
+              title1={t('homeSections.aiAnalyst.title1', 'Real Market Data')}
+              title2={t('homeSections.aiAnalyst.title2', 'Meets Smarter AI Analysis')}
+              description={t('homeSections.aiAnalyst.description', 'Lunar Wolf uses live market data and trading algorithms to help you understand market movements and trading opportunities. Ask questions in simple language, understand why a setup appears, review market signals, and check potential risks before making a trading decision.')}
             />
 
             {/* Feature List Points */}

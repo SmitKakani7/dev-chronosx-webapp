@@ -87,9 +87,9 @@ export default function AiCockpit({ isHero = false, showHeader = true }) {
         {!isHero && showHeader && (
           <SectionHeader
             badge={t('homeSections.aiCockpit.badge', 'AI INTELLIGENCE COCKPIT')}
-            title1={t('homeSections.aiCockpit.title1', 'Real-Time Live Terminal.')}
-            title2={t('homeSections.aiCockpit.title2', 'Predictive Cockpit.')}
-            description={t('homeSections.aiCockpit.description', 'Institutional-grade real-time market engine. Stream live gold tick candles, track composite AI conviction scores, and monitor volume flows in one unified terminal.')}
+            title1={t('homeSections.aiCockpit.title1', 'Explore the Live Trading Market &')}
+            title2={t('homeSections.aiCockpit.title2', 'Analyze the Whole Trading Scenario')}
+            description={t('homeSections.aiCockpit.description', 'Get real-time market analysis updates, Stream live gold tick candles, track whole AI conviction scores, and also monitor volume flows in one face terminal.')}
           />
         )}
 

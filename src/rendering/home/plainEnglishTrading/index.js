@@ -245,7 +245,7 @@ export default function PlainEnglishTrading() {
       title: t('homeSections.plainEnglishTrading.feature1Title', 'AI Strategy Creation'),
       desc: t(
         'homeSections.plainEnglishTrading.feature1Desc',
-        'Describe your trading idea in natural language and let AI convert it into structured trading rules.'
+        'Describe your trading idea in plain language and let AI turn it into clear trading rules.'
       ),
     },
     {
@@ -254,7 +254,7 @@ export default function PlainEnglishTrading() {
       title: t('homeSections.plainEnglishTrading.feature3Title', 'Historical Backtesting'),
       desc: t(
         'homeSections.plainEnglishTrading.feature3Desc',
-        'Test your trading bots across historical FX pairs, Gold and multiple timeframes.'
+        'Test bots on historical FX pairs, Gold, and different timeframes to see how they perform.'
       ),
     },
   ];
@@ -266,7 +266,7 @@ export default function PlainEnglishTrading() {
       title: t('homeSections.plainEnglishTrading.feature2Title', 'Visual Bot Customization'),
       desc: t(
         'homeSections.plainEnglishTrading.feature2Desc',
-        'Customize indicators, entry conditions, stop-loss, take-profit and execution rules without coding.'
+        'Adjust indicators, entry conditions, stop-loss, take-profit, and execution rules without writing code.'
       ),
     },
     {
@@ -275,7 +275,7 @@ export default function PlainEnglishTrading() {
       title: t('homeSections.plainEnglishTrading.feature4Title', 'Smart Risk Validation'),
       desc: t(
         'homeSections.plainEnglishTrading.feature4Desc',
-        'Validate lot sizes, position limits, indicator ranges and risk parameters before every run.'
+        'Review lot sizes, position limits, indicator ranges, and risk settings before each run.'
       ),
     },
   ];
@@ -349,11 +349,11 @@ export default function PlainEnglishTrading() {
         <div className={styles.headerWrap}>
           <SectionHeader
             badge={t('homeSections.plainEnglishTrading.badge', 'INTELLIGENT AI TRADING BOT BUILDER')}
-            title1={t('homeSections.plainEnglishTrading.title1', 'Build Smarter Bots.')}
-            title2={t('homeSections.plainEnglishTrading.title2', 'Trade Your Strategy.')}
+            title1={t('homeSections.plainEnglishTrading.title1', 'Build your Smarter Bots Also')}
+            title2={t('homeSections.plainEnglishTrading.title2', 'Analyze Trading Strategy')}
             description={t(
               'homeSections.plainEnglishTrading.description',
-              'Turn your trading ideas into automated strategies without writing a single line of code. Describe your strategy in your preferred language, customize trading rules visually, and validate bot performance with historical backtesting before deployment.'
+              'Turn your trading ideas into automated strategies without coding. Explain your strategy in simple words, adjust rules visually, and check your bot on historical data before using it.'
             )}
           />
           <div className={styles.titleEnergyAura} aria-hidden="true" />
@@ -396,8 +396,8 @@ export default function PlainEnglishTrading() {
               </svg>
             </span>
             <div className={styles.ctaBarCopy}>
-              <strong>{t('homeSections.plainEnglishTrading.title1', 'Build Smarter Bots.')}</strong>
-              <span>{t('homeSections.plainEnglishTrading.title2', 'Trade Your Strategy.')}</span>
+              <strong>{t('homeSections.plainEnglishTrading.ctaTitle1', 'Build Better Bots.')}</strong>
+              <span>{t('homeSections.plainEnglishTrading.ctaTitle2', 'Trade Your Own Strategy.')}</span>
             </div>
           </div>
 

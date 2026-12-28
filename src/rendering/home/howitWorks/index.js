@@ -65,9 +65,9 @@ export default function HowitWorks() {
             <SectionHeader
               align="left"
               badge={t('homeSections.howItWorks.badge', 'BROKER INTEGRATION')}
-              title1={t('homeSections.howItWorks.title1', 'Trade Your Edge.')}
-              title2={t('homeSections.howItWorks.title2', 'Earn Credits. Never Pay for AI.')}
-              description={t('homeSections.howItWorks.description', 'Every trade you execute automatically refills your LW credits—giving you unlimited access to institutional market scans, signals, and strategy playbooks for free.')}
+              title1={t('homeSections.howItWorks.title1', 'Explore Planning trading Workflows')}
+              title2={t('homeSections.howItWorks.title2', 'also Earn More AI Credits')}
+              description={t('homeSections.howItWorks.description', "Eligible trades through a supported broker top up your LW credits, which you can use for scans, signals and playbooks. Terms apply, and there’s no need to trade just to earn credits.")}
             />
 
             <Link href="/signup" className={styles.cta}>

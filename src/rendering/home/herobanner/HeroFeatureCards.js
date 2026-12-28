@@ -32,7 +32,7 @@ export default React.memo(function HeroFeatureCards() {
             <span className={styles.cardMiniBadge}>{t('homeSections.hero.cards.visionBadge', 'VISION')}</span>
           </div>
           <p className={styles.cardDesc}>
-            {t('homeSections.hero.cards.analysisDesc', 'Multi-timeframe technical pattern detection and neural OCR chart vision.')}
+            {t('homeSections.hero.cards.analysisDesc', 'Detect chart patterns across timeframes with neural OCR.')}
           </p>
         </div>
       </div>
@@ -56,7 +56,7 @@ export default React.memo(function HeroFeatureCards() {
             <span className={styles.cardMiniBadge}>{t('homeSections.hero.cards.platformBadge', 'PLATFORM')}</span>
           </div>
           <p className={styles.cardDesc}>
-            {t('homeSections.hero.cards.strategyDesc', 'Execute live market intelligence, algorithmic playbooks, and quant signals.')}
+            {t('homeSections.hero.cards.strategyDesc', 'Explore live trading setups with detailed playbooks and key metrics.')}
           </p>
         </div>
       </div>
@@ -80,7 +80,7 @@ export default React.memo(function HeroFeatureCards() {
             <span className={styles.cardMiniBadge}>{t('homeSections.hero.cards.advisorBadge', 'ADVISOR')}</span>
           </div>
           <p className={styles.cardDesc}>
-            {t('homeSections.hero.cards.riskDesc', 'Review historical trading data to evaluate performance, win rates, and max drawdowns.')}
+            {t('homeSections.hero.cards.riskDesc', 'Analyze your win rates, drawdowns, and trading habits using past trade data.')}
           </p>
         </div>
       </div>

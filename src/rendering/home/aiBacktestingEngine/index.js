@@ -11,7 +11,7 @@ const getLeftCards = (t) => [
     title: t('aiBacktestingEngine.index.strategyAnalysisTitle', '01. Historical Strategy Testing'),
     description: t(
       'aiBacktestingEngine.index.strategyAnalysisDesc',
-      'Run your trading strategies across historical market data to understand how they would have performed under different market conditions.'
+      'Test your trading strategies using historical market data. See how your rules perform across different market conditions before applying them to live trades.'
     ),
   },
   {
@@ -19,7 +19,7 @@ const getLeftCards = (t) => [
     title: t('aiBacktestingEngine.index.smartOptimizationTitle', '03. Strategy Optimization'),
     description: t(
       'aiBacktestingEngine.index.smartOptimizationDesc',
-      'Fine-tune entry conditions, stop-loss levels, take-profit targets, and trading parameters to improve strategy efficiency.'
+      'Adjust entry rules, stop-loss levels, take-profit targets, and trading parameters to find settings that align with your trading strategy.'
     ),
   },
 ];
@@ -30,7 +30,7 @@ const getRightCards = (t) => [
     title: t('aiBacktestingEngine.index.performanceInsightsTitle', '02. Performance Analytics'),
     description: t(
       'aiBacktestingEngine.index.performanceInsightsDesc',
-      'Get deeper insights into win rate, profit factor, drawdown, risk-to-reward ratio, and overall strategy performance.'
+      "Understand your strategy's performance with detailed metrics, including win rate, profit factor, maximum drawdown, risk-to-reward ratio, and total returns."
     ),
   },
   {
@@ -38,7 +38,7 @@ const getRightCards = (t) => [
     title: t('aiBacktestingEngine.index.riskDetectionTitle', '04. Advanced Risk Analysis'),
     description: t(
       'aiBacktestingEngine.index.riskDetectionDesc',
-      'Identify potential drawdowns, excessive exposure, losing streaks, and risk vulnerabilities before executing your strategy in live markets.'
+      "Identify potential drawdowns, losing streaks, market exposure, and risk weaknesses to better understand your strategy's limitations before live execution."
     ),
   },
 ];
@@ -60,11 +60,11 @@ export default function AiBacktestingEngine() {
         <SectionHeader
           align="center"
           badge={t('aiBacktestingEngine.index.badge', 'FOUR KEY FEATURES')}
-          title1={t('aiBacktestingEngine.index.title1', 'Test Your Strategy.')}
-          title2={t('aiBacktestingEngine.index.title2', 'Trust Your Data.')}
+          title1={t('aiBacktestingEngine.index.title1', 'Test Your Trading Strategy &')}
+          title2={t('aiBacktestingEngine.index.title2', 'Master Backtesting Basics.')}
           description={t(
             'aiBacktestingEngine.index.description',
-            'Evaluate your trading strategies against historical market conditions before putting real capital at risk. Analyze performance, identify weaknesses, optimize parameters, and make smarter trading decisions with Lunar Wolf Backtesting.'
+            "Don't risk real capital on an untested strategy. Use Lunar Wolf Backtesting to test trading ideas against historical market data, measure performance, optimize trading rules, and identify potential risks before entering live markets."
           )}
         />
 

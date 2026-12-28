@@ -241,12 +241,16 @@
 }
 
 .cardCol {
-  display: flex;
-  flex-direction: column;
+  // Both columns stretch to the row height and split it evenly, so all 4 cards match
+  display: grid;
+  grid-auto-rows: 1fr;
+  align-self: stretch;
   gap: 24px;
+  padding: 30px 0;
 
   @include respond-to("md") {
     gap: 14px;
+    padding: 0;
   }
 }
 

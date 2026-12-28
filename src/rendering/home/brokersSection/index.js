@@ -70,10 +70,10 @@ export default function BrokersSection({ limit = 3 }) {
                 >
                     <SectionHeader
                         align="center"
-                        badge={t('homeSections.brokers.badge', 'BROKER ECOSYSTEM')}
-                        title1={t('homeSections.brokers.title1', 'Trade Seamlessly With')}
-                        title2={t('homeSections.brokers.title2', 'Regulated Global Brokers.')}
-                        description={t('homeSections.brokers.desc', 'Connect your existing brokerage accounts with zero-latency API bridging. Enjoy institutional liquidity, raw spreads from 0.0 pips, and segregated fund security.')}
+                        badge={t('homeSections.brokers.badge', 'SUPPORTED BROKERS')}
+                        title1={t('homeSections.brokers.title1', 'Connect Your Brokers also')}
+                        title2={t('homeSections.brokers.title2', 'Simplifies Your Trading')}
+                        description={t('homeSections.brokers.desc', 'Connect your existing brokerage account with Lunar Wolf and manage your trading workflow from one platform. Explore supported brokers, access their trading services, and keep your trading activities connected.')}
                     />
                 </motion.div>
 
