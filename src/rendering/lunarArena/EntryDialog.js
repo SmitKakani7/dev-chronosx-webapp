@@ -2,14 +2,17 @@
 
 import { useRef, useState } from 'react';
 import { toast } from '@/components/toast';
-import { tournamentApi } from '@/services/tournamentApi';
+import { tournamentApi, walletApi } from '@/services/tournamentApi';
+import { subscriptionApi } from '@/lib/subscriptionApi';
 import { setArenaWalletAvailable } from '@/hooks/useArenaWallet';
 import { dispatchArenaEntriesRefresh, dispatchArenaWalletRefresh } from '@/hooks/useTournamentNotifications';
 import {
   ARENA_WALLET,
+  DEPOSIT_CHAINS,
   formatFee,
   formatMoney,
   hasNumber,
+  isBlockRuleEnabled,
   isFreeFee,
   previewBlockLevel,
   resolveTournamentError,
@@ -28,6 +31,7 @@ export default function EntryDialog({
   onRefetch,
 }) {
   const [accepted, setAccepted] = useState(false);
+  const [chain, setChain] = useState(DEPOSIT_CHAINS[0].value);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [forceAddFunds, setForceAddFunds] = useState(false);
@@ -40,7 +44,11 @@ export default function EntryDialog({
   const visibleBalance = busy ? startingBalance : (hasNumber(balance) ? Number(balance) : 0);
   const shortfall = fee - visibleBalance;
   const canPay = isFree || (!forceAddFunds && (!walletLoaded || shortfall <= 0));
-  const blockThreshold = previewBlockLevel(tournament.demo_balance, tournament.block_percent);
+  const needsCryptoPay = !isFree && !canPay;
+  const blockEnabled = isBlockRuleEnabled(tournament);
+  const blockThreshold = blockEnabled
+    ? previewBlockLevel(tournament.demo_balance, tournament.block_percent)
+    : null;
   const unblocksLeftNow = hasNumber(entry?.unblocks_left)
     ? Number(entry.unblocks_left)
     : Math.max(0, Number(tournament.max_unblocks ?? 0) - Number(entry?.unblocks_used ?? 0));
@@ -48,12 +56,34 @@ export default function EntryDialog({
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (lockRef.current || busy || !canPay || (isJoin && !accepted)) return;
+    if (lockRef.current || busy || (isJoin && !accepted)) return;
 
     lockRef.current = true;
     setBusy(true);
     setError('');
     try {
+      // 5.7 Direct crypto payment when wallet balance is insufficient (no amount sent)
+      if (needsCryptoPay) {
+        const payment = await walletApi.createDirectFeeDeposit({
+          purpose: isJoin ? 'tournament_entry' : 'tournament_unblock',
+          tournament_id: isJoin ? tournament.id : undefined,
+          entry_id: !isJoin ? entry.id : undefined,
+          currency: 'USDT',
+          chain,
+        });
+        const checkoutUrl = subscriptionApi.extractCheckoutUrl(payment);
+        if (checkoutUrl && typeof window !== 'undefined') {
+          toast.success('Redirecting to secure payment...');
+          onClose();
+          window.location.href = checkoutUrl;
+          return;
+        }
+        setError('Unable to open the payment page. Please try again or add funds to your wallet.');
+        setBusy(false);
+        lockRef.current = false;
+        return;
+      }
+
       const result = isJoin
         ? await tournamentApi.enterTournament(tournament.id)
         : await tournamentApi.unblockEntry(entry.id);
@@ -128,16 +158,21 @@ export default function EntryDialog({
               You get a demo account with {formatMoney(tournament.demo_balance)}
               {tournament.leverage ? ` (1:${tournament.leverage} leverage)` : ''}.
             </p>
-            <p>
-              If your equity falls to {formatMoney(blockThreshold)} ({tournament.block_percent}% loss),
-              your account is blocked and open trades are closed.{' '}
-              {Number(tournament.max_unblocks) > 0
-                ? isFreeFee(tournament.unblock_fee)
-                  ? `You can get a new demo account with the full ${formatMoney(tournament.demo_balance)} balance for free, up to ${tournament.max_unblocks} times.`
-                  : `You can pay ${formatMoney(tournament.unblock_fee)} to get a new demo account with the full ${formatMoney(tournament.demo_balance)} balance, up to ${tournament.max_unblocks} times.`
-                : 'Blocked accounts cannot be unblocked in this tournament.'}{' '}
-              Accounts still blocked at the end can’t win a prize.
-            </p>
+            {blockEnabled ? (
+              <p>
+                {blockThreshold !== null && hasNumber(tournament.block_percent)
+                  ? `If your equity falls to ${formatMoney(blockThreshold)} (${tournament.block_percent}% loss), your account is blocked and open trades are closed. `
+                  : ''}
+                {Number(tournament.max_unblocks) > 0
+                  ? isFreeFee(tournament.unblock_fee)
+                    ? `You can get a new demo account with the full ${formatMoney(tournament.demo_balance)} balance for free, up to ${tournament.max_unblocks} times.`
+                    : `You can pay ${formatMoney(tournament.unblock_fee)} to get a new demo account with the full ${formatMoney(tournament.demo_balance)} balance, up to ${tournament.max_unblocks} times.`
+                  : 'Blocked accounts cannot be unblocked in this tournament.'}{' '}
+                Accounts still blocked at the end can’t win a prize.
+              </p>
+            ) : (
+              <p>No block rule: your account stays open until the end.</p>
+            )}
             <label className={styles.checkbox}>
               <input
                 type="checkbox"
@@ -166,10 +201,26 @@ export default function EntryDialog({
           </p>
         )}
 
-        {walletLoaded && !canPay && !error && (
-          <p className={styles.notice} data-tone="warning">
-            You need {formatMoney(Math.max(0, shortfall), true)} more.
-          </p>
+        {needsCryptoPay && (
+          <>
+            {walletLoaded && !error && (
+              <p className={styles.notice} data-tone="warning">
+                You need {formatMoney(Math.max(0, shortfall), true)} more. Pay directly with crypto or add funds to your wallet.
+              </p>
+            )}
+            <label>
+              Pay with crypto (USDT network)
+              <select
+                value={chain}
+                onChange={(event) => setChain(event.target.value)}
+                disabled={busy}
+              >
+                {DEPOSIT_CHAINS.map((option) => (
+                  <option key={option.value} value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            </label>
+          </>
         )}
         {error && <p className={styles.notice} data-tone="negative" role="alert">{error}</p>}
 
@@ -177,24 +228,25 @@ export default function EntryDialog({
           <button className={styles.secondary} type="button" disabled={busy} onClick={onClose}>
             Cancel
           </button>
-          {canPay ? (
-            <button
-              className={styles.primary}
-              type="submit"
-              disabled={busy || (isJoin && !accepted)}
-              aria-busy={busy}
-            >
-              {busy ? (
-                <><span className={styles.spinner} />{isJoin ? 'Joining…' : 'Creating account…'}</>
-              ) : isFree ? (
-                isJoin ? 'Join for free' : 'Get new account'
-              ) : (
-                `Pay ${formatMoney(fee)}`
-              )}
-            </button>
-          ) : (
-            <ArenaLink className={styles.primary} href={ARENA_WALLET}>Add funds</ArenaLink>
+          {needsCryptoPay && (
+            <ArenaLink className={styles.secondary} href={ARENA_WALLET}>Add funds</ArenaLink>
           )}
+          <button
+            className={styles.primary}
+            type="submit"
+            disabled={busy || (isJoin && !accepted)}
+            aria-busy={busy}
+          >
+            {busy ? (
+              <><span className={styles.spinner} />{needsCryptoPay ? 'Redirecting…' : isJoin ? 'Joining…' : 'Creating account…'}</>
+            ) : needsCryptoPay ? (
+              `Pay ${formatMoney(fee)} with crypto`
+            ) : isFree ? (
+              isJoin ? 'Join for free' : 'Get new account'
+            ) : (
+              `Pay ${formatMoney(fee)}`
+            )}
+          </button>
         </div>
       </form>
     </Dialog>

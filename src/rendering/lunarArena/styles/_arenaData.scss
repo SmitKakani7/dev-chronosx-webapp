@@ -97,16 +97,34 @@
   color: var(--arena-muted);
   border: 1px solid var(--arena-line);
   border-radius: 8px;
-  padding-inline: 10px;
+  padding-inline: 11px;
+  transition: border-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:focus-within {
+    border-color: var(--arena-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--arena-accent) 22%, transparent);
+    color: var(--arena-accent-soft);
+  }
 
   input {
     width: 100%;
     min-width: 150px;
-    height: 34px;
+    height: 36px;
     border: none;
+    outline: none;
     background: transparent;
     color: var(--arena-ink);
     font-size: 13px;
+
+    &:focus,
+    &:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
   }
 
   input::placeholder { color: var(--arena-muted); }
@@ -202,6 +220,25 @@
 .fieldGroup { margin-top: 4px; }
 .actions { justify-content: flex-end; flex-wrap: wrap; margin-top: 4px; }
 .spinner { width: 15px; height: 15px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: arenaRotate 750ms linear infinite; }
+
+.pnlValue {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 5px;
+  font-variant-numeric: tabular-nums;
+
+  @media (max-width: 760px) {
+    flex-direction: column;
+    gap: 1px;
+  }
+}
+
+.pnlPct {
+  font-size: 0.9em;
+  opacity: 0.88;
+  white-space: nowrap;
+}
 
 .credentialsHeader {
   display: flex;

@@ -35,6 +35,13 @@ export const WALLET_TX_TYPES = [
   'WITHDRAWAL_REFUND',
 ];
 
+export const DEPOSIT_PURPOSES = [
+  { value: '', label: 'All payments' },
+  { value: 'wallet', label: 'Wallet deposits' },
+  { value: 'tournament_entry', label: 'Entry fees' },
+  { value: 'tournament_unblock', label: 'Unblock fees' },
+];
+
 const currencyFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
@@ -63,6 +70,11 @@ export function isFreeFee(value) {
   return hasNumber(value) && Number(value) <= 0;
 }
 
+/** Whether the tournament enforces a block rule (defaults true on older API responses). */
+export function isBlockRuleEnabled(tournament) {
+  return tournament?.block_enabled !== false;
+}
+
 export function formatFee(value, exact = false) {
   if (!hasNumber(value)) return '—';
   return Number(value) <= 0 ? 'Free' : formatMoney(value, exact);
@@ -73,6 +85,14 @@ export function formatSignedMoney(value) {
   const num = Number(value);
   if (num > 0) return `+${exactCurrencyFormatter.format(num)}`;
   return exactCurrencyFormatter.format(num);
+}
+
+/** Format API-provided pnl_percent verbatim with sign and two decimals (never recompute). */
+export function formatSignedPercent(value) {
+  if (!hasNumber(value)) return null;
+  const num = Number(value);
+  if (num === 0) return '0.00%';
+  return `${num > 0 ? '+' : ''}${num.toFixed(2)}%`;
 }
 
 /** Format a UTC ISO string in the user's local time. */
@@ -211,12 +231,16 @@ export const STATUS_META = {
   FINISHED: ['Finished', 'neutral'],
   TRADING_LOCKED: ['On hold', 'warning'],
 
-  // Wallet statuses
+  // Wallet & payment statuses
   PENDING: ['Pending', 'warning'],
+  CREATED: ['Confirming your payment', 'info'],
+  WAITING_PAYMENT: ['Waiting for payment', 'info'],
   CONFIRMING: ['Confirming your payment', 'info'],
   PROCESSING: ['Processing', 'info'],
   APPROVED: ['Approved', 'positive'],
-  PAID: ['Approved', 'positive'],
+  PAID: ['Paid', 'positive'],
+  UNBLOCKED: ['Unblocked', 'positive'],
+  KEPT_IN_WALLET: ['Kept in wallet', 'warning'],
   REJECTED: ['Rejected', 'negative'],
   EXPIRED: ['Expired', 'neutral'],
   BUY: ['Buy', 'positive'],

@@ -12,7 +12,9 @@ import {
   getPrizesTotal,
   getServerOffsetMs,
   getTournamentCountdownPhase,
+  hasNumber,
   isBlockedStatus,
+  isBlockRuleEnabled,
   LIVE_POLL_MS,
   normalizeStatus,
   tournamentPath,
@@ -25,6 +27,7 @@ import {
   FilterBar,
   Icon,
   Money,
+  PnlValue,
   ReconnectingBanner,
   StatusBadge,
 } from './arenaUi';
@@ -41,7 +44,7 @@ function TournamentCard({ tournament, onRefetch }) {
   const myEntry = tournament.my_entry || null;
   const entryStatus = normalizeStatus(myEntry?.status);
   const hasEntry = Boolean(myEntry && !['CANCELLED', 'FAILED'].includes(entryStatus));
-  const isBlocked = hasEntry && isBlockedStatus(entryStatus);
+  const isBlocked = hasEntry && isBlockRuleEnabled(tournament) && isBlockedStatus(entryStatus);
   const isFull =
     status === 'OPEN' &&
     Boolean(tournament.max_entries) &&
@@ -86,6 +89,9 @@ function TournamentCard({ tournament, onRefetch }) {
             entryOpen={tournament.entry_open}
             labelOverride={countdownPhase?.phase === 'reg_open' ? 'Entries opening soon' : undefined}
           />
+          {!isBlockRuleEnabled(tournament) && (
+            <span className={styles.badge} data-tone="info">No block rule</span>
+          )}
           {isFull && <span className={styles.badge} data-tone="warning">Full</span>}
           {entryBadge && <StatusBadge status={entryBadge} />}
         </div>
@@ -103,7 +109,14 @@ function TournamentCard({ tournament, onRefetch }) {
       </dl>
       {status === 'COMPLETED' ? (
         <div className={styles.completedMeta}>
-          {winnerName ? <>Winner <strong>{winnerName}</strong></> : 'Final standings available'}
+          {winnerName ? (
+            <>
+              Winner <strong>{winnerName}</strong>
+              {hasNumber(tournament.winner?.pnl) && (
+                <> · <PnlValue pnl={tournament.winner.pnl} pnlPercent={tournament.winner.pnl_percent} /></>
+              )}
+            </>
+          ) : 'Final standings available'}
           {myEntry?.rank ? ` · Your rank #${myEntry.rank}` : ''}
         </div>
       ) : (
@@ -202,7 +215,11 @@ export function TournamentList() {
     ])
   );
   const blockedLive = tournaments.filter(
-    (t) => normalizeStatus(t.status) === 'LIVE' && t.my_entry && isBlockedStatus(t.my_entry.status)
+    (t) =>
+      normalizeStatus(t.status) === 'LIVE' &&
+      isBlockRuleEnabled(t) &&
+      t.my_entry &&
+      isBlockedStatus(t.my_entry.status)
   );
 
   return (

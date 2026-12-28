@@ -27,6 +27,7 @@ const WALLET_ONLY_EVENTS = new Set([
   'prize_credited',
   'withdrawal_approved',
   'withdrawal_rejected',
+  'payment_kept_in_wallet',
 ]);
 
 const ALL_TOURNAMENT_EVENTS = new Set([

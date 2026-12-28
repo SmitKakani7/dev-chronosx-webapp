@@ -16,7 +16,9 @@ import {
   getPrizesTotal,
   getServerOffsetMs,
   getTournamentCountdownPhase,
+  hasNumber,
   isBlockedStatus,
+  isBlockRuleEnabled,
   isFreeFee,
   LIVE_POLL_MS,
   normalizePrizeAmount,
@@ -36,6 +38,7 @@ import {
 } from './arenaUi';
 import { AccountCard, BlockedCard, CredentialsBox, CredentialsToggle, LockedCredentialsBox } from './TournamentAccount';
 import EntryTradesPanel from './EntryTradesPanel';
+import DirectPaymentBanner from './DirectPaymentBanner';
 import { FinalResults, Leaderboard } from './Standings';
 import EntryDialog from './EntryDialog';
 import styles from './lunarArena.module.scss';
@@ -64,7 +67,10 @@ function PreStartSection({
   const isFailed = entryStatus === 'FAILED';
   const isDisqualified = entryStatus === 'DISQUALIFIED';
   const prizes = Array.isArray(tournament.prizes) ? tournament.prizes : [];
-  const blockThreshold = previewBlockLevel(tournament.demo_balance, tournament.block_percent);
+  const blockEnabled = isBlockRuleEnabled(tournament);
+  const blockThreshold = blockEnabled
+    ? previewBlockLevel(tournament.demo_balance, tournament.block_percent)
+    : null;
 
   const entryStatusText = isRegUpcoming
     ? `Entries open ${formatLocalDate(tournament.reg_start_at)}`
@@ -211,20 +217,28 @@ function PreStartSection({
               Final rankings are based on profit from the {formatMoney(tournament.demo_balance)} demo balance
               {tournament.leverage ? ` (1:${tournament.leverage} leverage)` : ''}.
             </li>
-            <li>Blocked at {formatMoney(blockThreshold)} equity ({tournament.block_percent}% loss) — open trades are closed.</li>
-            {Number(tournament.max_unblocks) > 0 ? (
+            {blockEnabled ? (
               <>
-                <li>
-                  {isFreeFee(tournament.unblock_fee)
-                    ? `Get a new demo account with ${formatMoney(tournament.demo_balance)} for free, up to ${tournament.max_unblocks} times.`
-                    : `Pay ${formatMoney(tournament.unblock_fee)} to get a new demo account with ${formatMoney(tournament.demo_balance)}, up to ${tournament.max_unblocks} times.`}
-                </li>
-                <li>After an unblock, only the new account counts and your MT5 login changes.</li>
+                {blockThreshold !== null && hasNumber(tournament.block_percent) && (
+                  <li>Blocked at {formatMoney(blockThreshold)} equity ({tournament.block_percent}% loss) — open trades are closed.</li>
+                )}
+                {Number(tournament.max_unblocks) > 0 ? (
+                  <>
+                    <li>
+                      {isFreeFee(tournament.unblock_fee)
+                        ? `Get a new demo account with ${formatMoney(tournament.demo_balance)} for free, up to ${tournament.max_unblocks} times.`
+                        : `Pay ${formatMoney(tournament.unblock_fee)} to get a new demo account with ${formatMoney(tournament.demo_balance)}, up to ${tournament.max_unblocks} times.`}
+                    </li>
+                    <li>After an unblock, only the new account counts and your MT5 login changes.</li>
+                  </>
+                ) : (
+                  <li>Blocked accounts cannot be unblocked in this tournament.</li>
+                )}
+                <li>Accounts still blocked at the end can’t win a prize.</li>
               </>
             ) : (
-              <li>Blocked accounts cannot be unblocked in this tournament.</li>
+              <li>No block rule: your account stays open until the end.</li>
             )}
-            <li>Accounts still blocked at the end can’t win a prize.</li>
           </ul>
         </section>
       </div>
@@ -290,7 +304,8 @@ export default function TournamentDetail({ tournamentId }) {
   const isProvisioning = entryStatus === 'PROVISIONING';
   const isUnblockPending = Boolean(entry?.unblock_pending);
   const isActiveEntry = entryStatus === 'ACTIVE';
-  const isBlockedEntry = isBlockedStatus(entryStatus);
+  const blockEnabled = isBlockRuleEnabled(tournament);
+  const isBlockedEntry = blockEnabled && isBlockedStatus(entryStatus);
   const isDisqualified = entryStatus === 'DISQUALIFIED';
   const isFailed = entryStatus === 'FAILED';
   const credentialsVersion = entry?.unblocks_used ?? 0;
@@ -367,9 +382,9 @@ export default function TournamentDetail({ tournamentId }) {
     loadDetail({ silent: true, force: true });
   }, [loadDetail]);
 
-  // Poll every 15s while LIVE (server reads equity every 15s; pause when tab is hidden)
+  // Poll every 15s while LIVE or SETTLING (stops when COMPLETED/CANCELLED; pauses when tab is hidden)
   useEffect(() => {
-    if (!isLive) return undefined;
+    if (!isLive && !isSettling) return undefined;
     const timer = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
       loadDetail({ silent: true });
@@ -382,7 +397,7 @@ export default function TournamentDetail({ tournamentId }) {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [isLive, loadDetail]);
+  }, [isLive, isSettling, loadDetail]);
 
   useTournamentNotifications({
     tournamentId,
@@ -438,6 +453,18 @@ export default function TournamentDetail({ tournamentId }) {
           <ArenaLink className={styles.backLink} href={ARENA_WALLET}>Wallet</ArenaLink>
         </div>
       </div>
+
+      <DirectPaymentBanner
+        onResolved={() => {
+          loadDetail({ silent: true, force: true });
+          refetchWallet();
+          setLeaderboardTick((n) => n + 1);
+        }}
+        onRetry={() => {
+          if (isBlockedEntry) setDialog('unblock');
+          else if (isOpen && tournament.entry_open && !entry) setDialog('join');
+        }}
+      />
 
       {reconnecting && <ReconnectingBanner />}
 
@@ -592,12 +619,31 @@ export default function TournamentDetail({ tournamentId }) {
       )}
 
       {isSettling && (
-        <div className={styles.notice} data-tone="warning" role="status">
-          <span className={styles.inline}>
-            <span className={styles.spinner} />
-            Calculating final results… This can take a few minutes.
-          </span>
-        </div>
+        <>
+          <div className={styles.notice} data-tone="warning" role="status">
+            <span className={styles.inline}>
+              <span className={styles.spinner} />
+              {tournament.awaiting_distribution
+                ? 'Tournament has ended. Final results are under review and prizes will be distributed shortly.'
+                : 'Calculating final results… This can take a few minutes.'}
+            </span>
+          </div>
+          {canViewTrades && (
+            <div className={styles.stack}>
+              <div className={styles.inline}>
+                <button
+                  type="button"
+                  className={styles.secondary}
+                  aria-expanded={showTrades}
+                  onClick={() => setShowTrades((v) => !v)}
+                >
+                  {showTrades ? 'Hide my trades' : 'View my trades'}
+                </button>
+              </div>
+              {showTrades && <EntryTradesPanel entryId={entry.id} refreshTick={leaderboardTick} />}
+            </div>
+          )}
+        </>
       )}
 
       {isCompleted && (

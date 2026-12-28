@@ -10,6 +10,7 @@ import {
   ARENA_WALLET,
   formatMoney,
   formatSignedMoney,
+  formatSignedPercent,
   getStatusMeta,
   hasNumber,
   normalizeStatus,
@@ -80,6 +81,20 @@ export function Money({ value, signed = false, exact = false }) {
   return (
     <span data-tone={tone}>
       {signed ? formatSignedMoney(numeric) : formatMoney(numeric, exact)}
+    </span>
+  );
+}
+
+/** Display API pnl alongside API pnl_percent in the same colour; never computes in the browser. */
+export function PnlValue({ pnl, pnlPercent }) {
+  if (!hasNumber(pnl)) return <span>—</span>;
+  const numeric = Number(pnl);
+  const tone = numeric !== 0 ? (numeric > 0 ? 'positive' : 'negative') : undefined;
+  const pct = formatSignedPercent(pnlPercent);
+  return (
+    <span className={styles.pnlValue} data-tone={tone}>
+      <span>{formatSignedMoney(numeric)}</span>
+      {pct && <span className={styles.pnlPct}>({pct})</span>}
     </span>
   );
 }

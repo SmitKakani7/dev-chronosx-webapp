@@ -18,6 +18,7 @@ import {
   FilterBar,
   Icon,
   Money,
+  PnlValue,
   ReconnectingBanner,
   StatCards,
   StatusBadge,
@@ -138,7 +139,7 @@ export default function MyTournaments() {
             {item.tradingLocked && <StatusBadge status="TRADING_LOCKED" />}
           </div>
         ),
-        pnl: entry.pnl !== null && entry.pnl !== undefined ? <Money value={entry.pnl} signed /> : '—',
+        pnl: entry.pnl !== null && entry.pnl !== undefined ? <PnlValue pnl={entry.pnl} pnlPercent={entry.pnl_percent} /> : '—',
         rank: entry.rank ? `#${entry.rank}` : '—',
         prize: prize ? <Money value={prize} /> : '—',
         action: (

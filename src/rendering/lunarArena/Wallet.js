@@ -8,10 +8,12 @@ import { useArenaWallet } from '@/hooks/useArenaWallet';
 import { useTournamentNotifications } from '@/hooks/useTournamentNotifications';
 import {
   DEPOSIT_POLL_MS,
+  DEPOSIT_PURPOSES,
   extractList,
   formatLocalDate,
   isCompletedDepositStatus,
   isTerminalDepositStatus,
+  normalizeStatus,
   WALLET_TX_TYPES,
 } from '@/lib/tournamentHelpers';
 import {
@@ -76,6 +78,7 @@ export default function Wallet() {
 
   const [tab, setTab] = useState('transactions');
   const [txType, setTxType] = useState('');
+  const [depositPurpose, setDepositPurpose] = useState('');
   const [dialog, setDialog] = useState(null);
   const [transactions, setTransactions] = useState([]);
   const [deposits, setDeposits] = useState([]);
@@ -94,13 +97,13 @@ export default function Wallet() {
     awaitingRef.current = awaitingPaymentConfirm;
   }, [awaitingPaymentConfirm]);
 
-  const fetchAllWalletData = useCallback(async ({ silent = false, typeFilter = txType } = {}) => {
+  const fetchAllWalletData = useCallback(async ({ silent = false, typeFilter = txType, purposeFilter = depositPurpose } = {}) => {
     if (!silent && !hasLoadedOnceRef.current) setLoading(true);
     try {
       const [, txRes, depRes, wdRes] = await Promise.allSettled([
         refetchWallet(),
         walletApi.getTransactions({ type: typeFilter || undefined, page: 1, limit: 50 }),
-        walletApi.getDeposits({ page: 1, limit: 50 }),
+        walletApi.getDeposits({ purpose: purposeFilter || undefined, page: 1, limit: 50 }),
         walletApi.getWithdrawals({ page: 1, limit: 50 }),
       ]);
 
@@ -113,7 +116,7 @@ export default function Wallet() {
         setDeposits(list);
         const targetOrderId = returningOrderIdRef.current;
         const targetDeposit = targetOrderId
-          ? list.find((d) => String(d.order_id || d.id) === String(targetOrderId))
+          ? list.find((d) => String(d.order_id) === String(targetOrderId) || String(d.id) === String(targetOrderId))
           : null;
         const hasPendingDeposit = list.some((d) => !isTerminalDepositStatus(d.status));
         if (awaitingRef.current) {
@@ -151,24 +154,46 @@ export default function Wallet() {
     } finally {
       setLoading(false);
     }
-  }, [refetchWallet, txType]);
+  }, [refetchWallet, txType, depositPurpose]);
 
-  // Handle Cregis gateway return params (matches Subscription Plans payment flow)
+  // Handle Cregis gateway return params via GET /deposit/{id}/status (5.8)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const statusParam = params.get('payment_status');
+    const depositId = params.get('deposit_id');
     const orderId = params.get('order_id') || params.get('orderId');
     const reasonParam = params.get('reason') || params.get('error');
-    if (!statusParam) return;
+    const depositRef = depositId || orderId;
+    if (!statusParam && !depositRef) return;
 
-    if (statusParam === 'success') {
-      returningOrderIdRef.current = orderId || null;
+    if (statusParam === 'success' || (depositRef && statusParam !== 'failed')) {
+      returningOrderIdRef.current = depositRef || null;
       setAwaitingPaymentConfirm(true);
       setPaymentFailure('');
       setTab('deposits');
-      if (orderId) {
+      if (orderId && statusParam) {
         subscriptionApi.verifyPaymentReturn(orderId, 'success');
+      }
+      if (depositRef) {
+        walletApi
+          .getDepositStatus(depositRef)
+          .then((statusData) => {
+            const st = normalizeStatus(statusData?.status);
+            if (st === 'PAID') {
+              setAwaitingPaymentConfirm(false);
+              returningOrderIdRef.current = null;
+              toast.success('Deposit confirmed! Your wallet balance has been updated.');
+              fetchAllWalletData({ silent: true });
+            } else if (st === 'FAILED' || st === 'EXPIRED') {
+              setAwaitingPaymentConfirm(false);
+              returningOrderIdRef.current = null;
+              setPaymentFailure(statusData?.result_message || 'Payment was not completed. Your wallet balance is unchanged.');
+            }
+          })
+          .catch(() => {
+            /* Fall back to /wallet/deposits polling */
+          });
       }
       toast.info('Confirming your payment…');
     } else if (statusParam === 'failed') {
@@ -187,17 +212,15 @@ export default function Wallet() {
     }
 
     const cleanUrl = new URL(window.location.href);
-    cleanUrl.searchParams.delete('payment_status');
-    cleanUrl.searchParams.delete('order_id');
-    cleanUrl.searchParams.delete('orderId');
-    cleanUrl.searchParams.delete('reason');
-    cleanUrl.searchParams.delete('error');
+    ['payment_status', 'deposit_id', 'order_id', 'orderId', 'reason', 'error', 'purpose'].forEach((key) =>
+      cleanUrl.searchParams.delete(key)
+    );
     window.history.replaceState({}, '', cleanUrl.toString());
-  }, []);
+  }, [fetchAllWalletData]);
 
   useEffect(() => {
-    fetchAllWalletData({ typeFilter: txType });
-  }, [fetchAllWalletData, txType]);
+    fetchAllWalletData({ typeFilter: txType, purposeFilter: depositPurpose });
+  }, [fetchAllWalletData, txType, depositPurpose]);
 
   const hasActiveDeposit = awaitingPaymentConfirm || deposits.some((d) => !isTerminalDepositStatus(d.status));
 
@@ -213,7 +236,7 @@ export default function Wallet() {
     pollTimerRef.current = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
       walletApi
-        .getDeposits({ page: 1, limit: 50 })
+        .getDeposits({ purpose: depositPurpose || undefined, page: 1, limit: 50 })
         .then((res) => {
           const list = extractList(res, ['items']);
           setDeposits(list);
@@ -233,7 +256,7 @@ export default function Wallet() {
         pollTimerRef.current = null;
       }
     };
-  }, [hasActiveDeposit, fetchAllWalletData]);
+  }, [hasActiveDeposit, depositPurpose, fetchAllWalletData]);
 
   useTournamentNotifications({
     onWalletRefresh: () => fetchAllWalletData({ silent: true }),
@@ -266,10 +289,18 @@ export default function Wallet() {
       network: (
         <div className={styles.transactionDetail}>
           <span>{`${record.currency || 'USDT'} · ${record.chain || '—'}`}</span>
+          {record.purpose && record.purpose !== 'wallet' && (
+            <small>{formatTxType(record.purpose)}</small>
+          )}
           {record.tx_hash && <small>TX: {record.tx_hash}</small>}
         </div>
       ),
-      status: <StatusBadge status={isTerminalDepositStatus(record.status) ? record.status : 'CONFIRMING'} />,
+      status: (
+        <div className={styles.transactionDetail}>
+          <StatusBadge status={isTerminalDepositStatus(record.status) ? record.status : (record.status || 'CONFIRMING')} />
+          {record.result && <StatusBadge status={record.result} />}
+        </div>
+      ),
       amount: <Money value={record.amount} exact />,
     },
   }));
@@ -381,6 +412,18 @@ export default function Wallet() {
             <option value="">All types</option>
             {WALLET_TX_TYPES.map((type) => (
               <option key={type} value={type}>{formatTxType(type)}</option>
+            ))}
+          </select>
+        )}
+        {tab === 'deposits' && (
+          <select
+            className={styles.tournamentSelect}
+            aria-label="Filter deposit purpose"
+            value={depositPurpose}
+            onChange={(event) => setDepositPurpose(event.target.value)}
+          >
+            {DEPOSIT_PURPOSES.map(({ value, label }) => (
+              <option key={value || 'all'} value={value}>{label}</option>
             ))}
           </select>
         )}

@@ -6,13 +6,14 @@ import {
   formatLocalDate,
   formatMoney,
   hasNumber,
+  isBlockRuleEnabled,
   isFreeFee,
   normalizeStatus,
   resolveTournamentError,
   secondsSince,
   STALE_EQUITY_SECONDS,
 } from '@/lib/tournamentHelpers';
-import { Icon, Money, StatCards, StatusBadge } from './arenaUi';
+import { Icon, Money, PnlValue, StatCards, StatusBadge } from './arenaUi';
 import styles from './lunarArena.module.scss';
 
 export function CredentialsBox({ entryId, live, credentialsVersion = 0, statusText, headerActions }) {
@@ -310,9 +311,19 @@ export function AccountCard({ entry, tournament, serverOffsetMs = 0, showLogin, 
 
   const quoteAge = secondsSince(entry?.equity_at, serverOffsetMs);
   const pnl = hasNumber(entry?.pnl) ? Number(entry.pnl) : null;
+  const blockEnabled = isBlockRuleEnabled(tournament);
   const rankDisplay = entry?.rank
     ? `#${entry.rank}${tournament.entries_count ? ` of ${tournament.entries_count}` : ''}`
     : '—';
+
+  const accountStats = [
+    ['Equity', <Money value={entry.equity} exact />, 'wallet'],
+    ['Profit / loss', <PnlValue pnl={entry.pnl} pnlPercent={entry.pnl_percent} />, 'activity', pnl > 0 ? 'positive' : pnl < 0 ? 'negative' : undefined],
+    ['Rank', rankDisplay, 'leaderboard', 'gold'],
+    ...(blockEnabled
+      ? [['Unblocks used', `${entry.unblocks_used ?? 0} of ${tournament.max_unblocks ?? 0}`, 'lock', (entry.unblocks_used ?? 0) > 0 ? 'warning' : undefined]]
+      : []),
+  ];
 
   return (
     <section className={styles.panel}>
@@ -334,18 +345,15 @@ export function AccountCard({ entry, tournament, serverOffsetMs = 0, showLogin, 
         <p role="status" className={styles.notice} data-tone="positive">{reopenedMessage}</p>
       )}
 
-      <StatCards items={[
-        ['Equity', <Money value={entry.equity} exact />, 'wallet'],
-        ['Profit / loss', <Money value={pnl} signed />, 'activity', pnl > 0 ? 'positive' : pnl < 0 ? 'negative' : undefined],
-        ['Rank', rankDisplay, 'leaderboard', 'gold'],
-        ['Unblocks used', `${entry.unblocks_used ?? 0} of ${tournament.max_unblocks ?? 0}`, 'lock', (entry.unblocks_used ?? 0) > 0 ? 'warning' : undefined],
-      ]} />
+      <StatCards items={accountStats} />
 
-      <BlockLevelBar
-        equity={entry.equity}
-        blockLevel={entry.block_level}
-        baseline={tournament.demo_balance}
-      />
+      {blockEnabled && (
+        <BlockLevelBar
+          equity={entry.equity}
+          blockLevel={entry.block_level}
+          baseline={tournament.demo_balance}
+        />
+      )}
 
       <div className={styles.sectionHeading}>
         {quoteAge === null ? (

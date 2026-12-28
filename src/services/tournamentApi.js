@@ -79,7 +79,7 @@ export const walletApi = {
   /** 5.2 GET /api/v1/wallet/transactions?type=&page=&limit= */
   getTransactions: (params = {}) => apiGet('/wallet/transactions', params),
 
-  /** 5.3 GET /api/v1/wallet/deposits?page=&limit= */
+  /** 5.3 GET /api/v1/wallet/deposits?purpose=&page=&limit= */
   getDeposits: (params = {}) => apiGet('/wallet/deposits', params),
 
   /**
@@ -93,6 +93,21 @@ export const walletApi = {
       chain,
       purpose: 'wallet',
     }),
+
+  /**
+   * 5.7 POST /api/v1/deposit/create for direct entry or unblock fee payment.
+   * Do NOT send amount — backend derives the exact fee from the tournament.
+   */
+  createDirectFeeDeposit: ({ purpose, tournament_id, entry_id, currency = 'USDT', chain = 'TRON' }) => {
+    const body = { purpose, currency, chain };
+    if (purpose === 'tournament_entry') body.tournament_id = tournament_id;
+    if (purpose === 'tournament_unblock') body.entry_id = entry_id;
+    return apiPost('/deposit/create', body);
+  },
+
+  /** 5.8 GET /api/v1/deposit/{deposit_id}/status (accepts deposit_id or order_id) */
+  getDepositStatus: (depositOrOrderId) =>
+    apiGet(`/deposit/${encodeURIComponent(depositOrOrderId)}/status`),
 
   /** 5.5 POST /api/v1/affiliate/withdraw with source: "tournament" */
   createWithdrawal: ({ amount, crypto_currency = 'USDT', network, wallet_address }) =>

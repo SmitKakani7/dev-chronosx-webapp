@@ -26,6 +26,7 @@ import {
   ErrorState,
   Icon,
   Money,
+  PnlValue,
   ReconnectingBanner,
   StatusBadge,
 } from './arenaUi';
@@ -51,11 +52,10 @@ export function Leaderboard({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [reconnecting, setReconnecting] = useState(false);
+  const tournamentId = tournament?.id;
   const loadedRef = useRef(false);
   const prevTournamentIdRef = useRef(tournamentId);
   const prevRefreshTickRef = useRef(refreshTick);
-
-  const tournamentId = tournament?.id;
   const status = normalizeStatus(tournament?.status);
   const isLive = status === 'LIVE' && !final;
 
@@ -131,12 +131,12 @@ export function Leaderboard({
   if (!hasMyRowOnPage && !debouncedSearch && visible.length > 0) {
     const fallbackOwn =
       myRow ||
-      (entry?.rank && hasNumber(entry?.equity)
+      (entry?.rank
         ? {
             rank: entry.rank,
             trader: 'You',
-            equity: entry.equity,
             pnl: entry.pnl,
+            pnl_percent: entry.pnl_percent,
             status: entry.status,
             prize: entry.prize ?? null,
             is_me: true,
@@ -146,11 +146,10 @@ export function Leaderboard({
   }
 
   const pageCount = Math.max(1, Math.ceil(total / LEADERBOARD_PAGE_SIZE));
-  const prizeLabel = final ? 'Prize' : 'Current prize';
+  const prizeLabel = 'Win prize';
   const columns = [
     { key: 'rank', label: 'Rank' },
     { key: 'trader', label: 'Trader' },
-    { key: 'equity', label: 'Equity', desktop: true },
     { key: 'pnl', label: 'Profit / loss' },
     { key: 'prize', label: prizeLabel, desktop: true },
   ];
@@ -160,7 +159,6 @@ export function Leaderboard({
     const isExpanded = expanded === rowKey;
     const rowStatus = normalizeStatus(row.status);
     const isBadged = isBlockedStatus(rowStatus) || rowStatus === 'DISQUALIFIED';
-    const equityValue = <Money value={row.equity} exact />;
     const prizeValue = hasNumber(row.prize) && Number(row.prize) > 0 ? <Money value={row.prize} /> : '—';
     const accountBadge = isBadged
       ? <StatusBadge status={rowStatus === 'BLOCKING' ? 'BLOCKED' : rowStatus} />
@@ -195,15 +193,13 @@ export function Leaderboard({
               {accountBadge}
               {isExpanded && (
                 <dl>
-                  <div><dt>Equity</dt><dd>{equityValue}</dd></div>
                   <div><dt>{prizeLabel}</dt><dd>{prizeValue}</dd></div>
                 </dl>
               )}
             </div>
           </>
         ),
-        equity: equityValue,
-        pnl: <Money value={row.pnl} signed />,
+        pnl: <PnlValue pnl={row.pnl} pnlPercent={row.pnl_percent} />,
         prize: prizeValue,
       },
     };
@@ -404,7 +400,7 @@ function ResultPodium({ leaders }) {
             <span className={styles.rankChip} data-rank={row.rank <= 3 ? row.rank : undefined}>{row.rank}</span>
             <span className={styles.overline}>{placementLabel(row.rank)} place</span>
             <strong>{row.trader}</strong>
-            <Money value={row.pnl} signed />
+            <PnlValue pnl={row.pnl} pnlPercent={row.pnl_percent} />
             <span className={styles.podiumPrize}>
               {hasNumber(row.prize) && Number(row.prize) > 0 ? <Money value={row.prize} /> : '—'}
             </span>
@@ -433,7 +429,7 @@ export function FinalResults({ tournament, entry, refreshTick = 0 }) {
               <h3>Your result</h3>
               <p>
                 You finished <strong>#{entry.rank}{tournament.entries_count ? ` of ${tournament.entries_count}` : ''}</strong>
-                {hasNumber(entry.pnl) ? <> with <Money value={entry.pnl} signed />.</> : '.'}
+                {hasNumber(entry.pnl) ? <> with <PnlValue pnl={entry.pnl} pnlPercent={entry.pnl_percent} />.</> : '.'}
                 {prizeAmount > 0 ? (
                   <> Prize <strong><Money value={prizeAmount} /></strong> added to wallet.</>
                 ) : null}
