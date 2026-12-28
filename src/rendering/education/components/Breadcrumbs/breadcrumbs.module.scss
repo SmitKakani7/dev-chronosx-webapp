@@ -12,6 +12,10 @@
     color: var(--text-muted);
   }
 
+  li {
+    white-space: nowrap;
+  }
+
   li + li::before {
     content: '/';
     margin: 0 9px;

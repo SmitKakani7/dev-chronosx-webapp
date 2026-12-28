@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { getLocalizedHref } from '@/components/sidebar/sidebarNavConfig';
 import { useLanguage } from '@/context/LanguageContext';
 import { studentClassesApi } from '@/services/recordedClasses/studentApi';
+import { ROUTES } from '../constants';
 import { useApiData } from './useApiData';
 import { useClassRoutes } from './useClassRoutes';
 import { useEnroll } from './useEnroll';
@@ -15,8 +16,13 @@ export function useClassDetail(slug) {
     const router = useRouter();
     const routes = useClassRoutes();
     const { data: cls, error, loading, reload, refresh } = useApiData(slug, () => studentClassesApi.get(slug));
-    const payment = usePaymentReturn(refresh);
-    const enroll = useEnroll(refresh);
+    // Once the class is theirs, take the student to My classes in the dashboard with it highlighted.
+    const goToMyClasses = useCallback((item) => {
+        router.push(getLocalizedHref(ROUTES.myClassesWith(item?.slug || slug), language));
+    }, [router, slug, language]);
+    const payment = usePaymentReturn(refresh, goToMyClasses);
+    const onEnrolled = useCallback(async () => goToMyClasses(await refresh()), [refresh, goToMyClasses]);
+    const enroll = useEnroll(onEnrolled);
     const [previewLesson, setPreviewLesson] = useState(null);
     const [isPromptOpen, setIsPromptOpen] = useState(false);
 

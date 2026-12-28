@@ -38,7 +38,7 @@ export const ChevronRightIcon = () => (
   </svg>
 );
 
-export const getNavSections = (t, { canManageClasses = false } = {}) => [
+export const getNavSections = (t) => [
   {
     title: t('sidebar.workspace', 'WORKSPACE'),
     items: [
@@ -76,9 +76,6 @@ export const getNavSections = (t, { canManageClasses = false } = {}) => [
         subItems: [
           { label: t('nav.browseClasses', 'Browse Classes'), href: "/recorded-classes", icon: BotLibraryIcon },
           { label: t('nav.myClasses', 'My Classes'), href: "/my-recorded-classes", icon: EducationIcon },
-          ...(canManageClasses
-            ? [{ label: t('nav.manageClasses', 'Manage Classes'), href: "/admin/recorded-classes", icon: ToolsIcon }]
-            : []),
         ]
       },
       {

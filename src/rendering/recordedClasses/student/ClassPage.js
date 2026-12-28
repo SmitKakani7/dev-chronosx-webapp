@@ -7,6 +7,7 @@ import { useClassRoutes } from '../hooks/useClassRoutes';
 import IntroVideo from '../shared/IntroVideo';
 import { Badge, ErrorState, LoadingRegion, RcButton, RcLink, Skeleton, StateMessage } from '../shared/ui';
 import { capitalize, formatAccess, formatDate, formatLessonCount, formatLevel, formatTotalDuration } from '../utils/format';
+import { cleanOptional } from '../utils/displayText';
 import { ClassPrice, ClassThumbnail } from './ClassCard';
 import ClassDialogs from './ClassDialogs';
 import CurriculumList from './CurriculumList';
@@ -71,7 +72,7 @@ export default function ClassPage({ slug }) {
     }
 
     const details = [
-        [t('recordedClasses.class.instructor', 'Instructor'), cls.instructor_name],
+        [t('recordedClasses.class.instructor', 'Instructor'), cleanOptional(cls.instructor_name)],
         [t('recordedClasses.filters.level', 'Level'), formatLevel(cls.level)],
         [t('recordedClasses.filters.language', 'Language'), capitalize(cls.language)],
         [t('recordedClasses.class.lessons', 'Lessons'), cls.total_lessons_count],

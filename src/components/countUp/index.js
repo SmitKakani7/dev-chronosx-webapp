@@ -11,6 +11,7 @@ export default function CountUp({
     decimals = 0,
     prefix = '',
     suffix = '',
+    format,
 }) {
     const [count, setCount] = useState(from);
     const ref = useRef(null);
@@ -51,10 +52,13 @@ export default function CountUp({
         };
     }, [isInView, from, to, duration]);
 
-    const formattedNumber = count.toLocaleString('en-US', {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals,
-    });
+    // `format` (optional) turns the current number into text, e.g. 1000 → "1K".
+    const formattedNumber = format
+        ? format(count)
+        : count.toLocaleString('en-US', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+        });
 
     return (
         <span ref={ref} className={styles.countUpWrapper}>

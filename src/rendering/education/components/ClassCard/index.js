@@ -1,4 +1,5 @@
 import React from 'react';
+import { cleanOptional } from '@/rendering/recordedClasses/utils/displayText';
 import Link from 'next/link';
 import EduIcon from '../EduIcon';
 import LiquidGlass from '../LiquidGlass';
@@ -34,7 +35,7 @@ export default function ClassCard({ item }) {
         </h3>
         <p className={styles.desc}>{item.short_description}</p>
         <div className={ui.meta}>
-          {item.instructor_name && <span>By {item.instructor_name}</span>}
+          {cleanOptional(item.instructor_name) && <span>By {item.instructor_name}</span>}
           {total > 0 && <span><EduIcon name="lessons" size={15} />{total} {total === 1 ? 'lesson' : 'lessons'}</span>}
           {item.language && <span>{item.language}</span>}
         </div>

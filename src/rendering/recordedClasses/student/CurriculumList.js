@@ -4,10 +4,11 @@ import classNames from 'classnames';
 import { useLanguage } from '@/context/LanguageContext';
 import { CheckIcon, ChevronDownIcon, LockIcon, PlayIcon } from '../shared/icons';
 import { ProgressBar } from '../shared/ui';
+import { cleanOptional, lessonTitle, sectionTitle } from '../utils/displayText';
 import { formatDuration, formatLessonCount } from '../utils/format';
 import styles from '../styles/student.module.scss';
 
-function LessonRow({ lesson, isCurrent, showPreview, onSelect }) {
+function LessonRow({ lesson, sections, isCurrent, showPreview, onSelect }) {
     const { t } = useLanguage();
     const { progress } = lesson;
     const isDone = Boolean(progress?.is_completed);
@@ -28,7 +29,7 @@ function LessonRow({ lesson, isCurrent, showPreview, onSelect }) {
                     <Icon size={14} />
                 </span>
                 <span className={styles.lessonText}>
-                    <span>{lesson.title}</span>
+                    <span>{lessonTitle(lesson, sections)}</span>
                     {progress && !isDone && progress.watch_percentage > 0 && (
                         <ProgressBar isThin value={progress.watch_percentage} label={t('recordedClasses.lesson.watched', 'Watched')} />
                     )}
@@ -49,8 +50,9 @@ export default function CurriculumList({ sections, currentLessonId, showPreview 
 
     return (
         <div className={styles.curriculum}>
-            {sections.map((section) => {
+            {sections.map((section, sectionIndex) => {
                 const isOpen = toggled[section.id] ?? section.id === currentSection?.id;
+                const description = cleanOptional(section.description);
                 return (
                     <section key={section.id} className={styles.curriculumSection}>
                         <button
@@ -60,19 +62,20 @@ export default function CurriculumList({ sections, currentLessonId, showPreview 
                             onClick={() => setToggled((prev) => ({ ...prev, [section.id]: !isOpen }))}
                         >
                             <span>
-                                <strong>{section.title}</strong>
+                                <strong>{sectionTitle(section, sectionIndex)}</strong>
                                 <small>{formatLessonCount(section.lessons?.length)}</small>
                             </span>
                             <ChevronDownIcon className={isOpen ? styles.chevronOpen : undefined} />
                         </button>
                         {isOpen && (
                             <>
-                                {section.description && <p className={styles.sectionText}>{section.description}</p>}
+                                {description && <p className={styles.sectionText}>{description}</p>}
                                 <ul>
                                     {(section.lessons || []).map((lesson) => (
                                         <LessonRow
                                             key={lesson.id}
                                             lesson={lesson}
+                                            sections={sections}
                                             isCurrent={lesson.id === currentLessonId}
                                             showPreview={showPreview}
                                             onSelect={onSelect}

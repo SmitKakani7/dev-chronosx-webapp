@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from 'react';
+import { cleanOptional, lessonTitle, sectionTitle } from '@/rendering/recordedClasses/utils/displayText';
 import Link from 'next/link';
 import { toast } from '@/components/toast';
 import Breadcrumbs from '../../components/Breadcrumbs';
@@ -146,10 +147,10 @@ export default function ClassLesson({ slug, lessonId }) {
       <article className={lessonStyles.article}>
         <Breadcrumbs
           items={[{ label: 'Recorded classes', href: CLASSES_PATH }, { label: item.title, href: classHref }]}
-          current={lesson.title}
+          current={lessonTitle(lesson, item.sections)}
         />
         <div className={`${lessonStyles.reader} ${styles.reader}`}>
-          <h1 className={ui.titleSmall}>{lesson.title}</h1>
+          <h1 className={ui.titleSmall}>{lessonTitle(lesson, item.sections)}</h1>
           <div className={`${ui.meta} ${styles.meta}`}>
             <span>Lesson {index + 1} of {lessons.length}</span>
             <span><EduIcon name="clock" size={15} />{formatDuration(lesson.duration_seconds)}</span>
@@ -162,7 +163,7 @@ export default function ClassLesson({ slug, lessonId }) {
             onProgress={saveProgress}
             restarts={restarts}
           />
-          {lesson.description && <p className={styles.description}>{lesson.description}</p>}
+          {cleanOptional(lesson.description) && <p className={styles.description}>{lesson.description}</p>}
           {isActive && (
             <div className={lessonStyles.finish}>
               <button

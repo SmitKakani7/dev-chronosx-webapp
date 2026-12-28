@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { getDashboardReturnPath, goToLogin, hasSession } from '@/services/recordedClasses/client';
+import { useBuyIntent } from '../hooks/useBuyIntent';
 import { useClassRoutes } from '../hooks/useClassRoutes';
 import Modal from '../shared/Modal';
 import { RcButton } from '../shared/ui';
@@ -17,6 +18,9 @@ export function EnrollAction({ cls, enroll, shouldConfirm = true }) {
     const routes = useClassRoutes();
     const [isConfirmOpen, setIsConfirmOpen] = useState(false);
     const status = cls.enrollment_status;
+    const canBuy = status !== 'active' && status !== 'revoked' && !(enroll.unavailableMessage && !cls.is_free);
+    // Back from login after pressing Buy: show the purchase popup straight away.
+    useBuyIntent(shouldConfirm && canBuy, () => setIsConfirmOpen(true));
 
     if (status === 'revoked') {
         return (

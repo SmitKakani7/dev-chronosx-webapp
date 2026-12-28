@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import { cleanOptional } from '@/rendering/recordedClasses/utils/displayText';
 import IntroVideo from '@/rendering/recordedClasses/shared/IntroVideo';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import ClassCurriculum from '../../components/ClassCurriculum';
@@ -44,7 +45,7 @@ export default function ClassDetail({ slug }) {
         <h1 className={ui.title}>{item.title}</h1>
         <p className={ui.lead}>{item.short_description}</p>
         <div className={`${ui.meta} ${styles.meta}`}>
-          {item.instructor_name && <span>By {item.instructor_name}</span>}
+          {cleanOptional(item.instructor_name) && <span>By {item.instructor_name}</span>}
           {CLASS_LEVEL_LABELS[item.level] && (
             <span><EduIcon name="level" size={16} />{CLASS_LEVEL_LABELS[item.level]}</span>
           )}

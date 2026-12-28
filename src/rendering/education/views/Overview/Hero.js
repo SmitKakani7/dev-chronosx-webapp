@@ -3,6 +3,7 @@ import React, { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import classNames from 'classnames';
+import CountUp from '@/components/countUp';
 import EduIcon from '../../components/EduIcon';
 import LiquidGlass from '../../components/LiquidGlass';
 import useScrollTimeline from '../../useScrollTimeline';
@@ -70,7 +71,7 @@ export default function Hero({ facts, isLoading, startHref }) {
                 <dd>
                   {isLoading && !fact.isStatic
                     ? <span className={styles.factSkeleton} aria-hidden="true">0</span>
-                    : fact.value ?? 0}
+                    : <CountUp to={fact.value ?? 0} suffix={fact.suffix} format={fact.format} duration={1.8} />}
                 </dd>
               </div>
             ))}

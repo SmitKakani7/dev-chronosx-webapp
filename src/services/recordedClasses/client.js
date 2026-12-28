@@ -48,14 +48,19 @@ export function goToLogin(target) {
 /**
  * After logging in to buy, land on the same class (or lesson) inside the dashboard,
  * keeping any language prefix. Any other page comes back to itself.
+ * `?buy=1` asks that page to open the purchase popup again (see useBuyIntent).
  */
+export const BUY_INTENT_PARAM = 'buy';
+
 export function getDashboardReturnPath() {
     if (typeof window === 'undefined') return '';
     const { pathname, search } = window.location;
     const dashboardPath = pathname
         .replace(/\/education\/courses\/([^/]+)\/lessons\/([^/]+)\/?$/, '/recorded-classes/$1/learn/$2')
         .replace(/\/education\/courses\/([^/]+)\/?$/, '/recorded-classes/$1');
-    return dashboardPath === pathname ? `${pathname}${search}` : dashboardPath;
+    const params = new URLSearchParams(dashboardPath === pathname ? search : '');
+    params.set(BUY_INTENT_PARAM, '1');
+    return `${dashboardPath}?${params.toString()}`;
 }
 
 function cleanMessage(message) {

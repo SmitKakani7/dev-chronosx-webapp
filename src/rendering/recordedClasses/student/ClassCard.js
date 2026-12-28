@@ -5,6 +5,7 @@ import { ROUTES } from '../constants';
 import { VideoIcon } from '../shared/icons';
 import { Badge, RcLink, Skeleton } from '../shared/ui';
 import { formatLessonCount, formatLevel, formatPrice, formatTotalDuration, getFinalPrice } from '../utils/format';
+import { cleanOptional } from '../utils/displayText';
 import styles from '../styles/student.module.scss';
 
 export function ClassThumbnail({ url, alt }) {
@@ -49,7 +50,7 @@ export default function ClassCard({ cls }) {
                     </span>
                     <h3>{cls.title}</h3>
                     <span className={styles.cardText}>{cls.short_description}</span>
-                    <span className={styles.cardMeta}>{t('recordedClasses.byInstructor', 'By {{name}}', { name: cls.instructor_name })}</span>
+                    {cleanOptional(cls.instructor_name) && <span className={styles.cardMeta}>{t('recordedClasses.byInstructor', 'By {{name}}', { name: cls.instructor_name })}</span>}
                     <span className={styles.cardFooter}>
                         <ClassPrice cls={cls} />
                         <span className={styles.cardMeta}>

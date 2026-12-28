@@ -15,7 +15,6 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import { getBidiProps } from '@/lib/bidi';
 import { fetchVisibleTabNames, getVisibleTabNamesSync, checkPermissionInSet } from '@/lib/useTabPermission';
-import { useAdminAccess } from '@/rendering/recordedClasses/hooks/useAdminAccess';
 import QuickJump from '@/components/QuickJump';
 import SidebarSubscriptionWidget from './SidebarSubscriptionWidget';
 import SidebarInstallButton from './SidebarInstallButton';
@@ -143,8 +142,7 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
     '/lunar-arena/wallet': 'Lunar Arena',
   };
 
-  const { status: classAdminStatus } = useAdminAccess();
-  const rawSections = getNavSections(t, { canManageClasses: classAdminStatus === 'allowed' });
+  const rawSections = getNavSections(t);
   const navSections = useMemo(() => {
     if (tabsLoading || !visibleTabNames) return [];
 

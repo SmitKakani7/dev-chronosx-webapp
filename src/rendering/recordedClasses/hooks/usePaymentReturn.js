@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { hasSession } from '@/services/recordedClasses/client';
 import { PAYMENT_POLL_LIMIT_MS, PAYMENT_POLL_MS } from '../constants';
@@ -9,13 +9,16 @@ import { PAYMENT_POLL_LIMIT_MS, PAYMENT_POLL_MS } from '../constants';
  * Payment is only trusted once the server reports the enrollment as active.
  *
  * @param {() => Promise<object|null>} refreshClass Reloads the class page data.
+ * @param {(cls: object) => void} [onConfirmed] Called once the enrollment is active.
  * @returns state: null | 'login' | 'confirming' | 'confirmed' | 'delayed' | 'failed'
  */
-export function usePaymentReturn(refreshClass) {
+export function usePaymentReturn(refreshClass, onConfirmed) {
     const searchParams = useSearchParams();
     const paymentStatus = searchParams.get('payment_status');
     const [orderId] = useState(() => searchParams.get('order_id') || '');
     const [state, setState] = useState(null);
+    const onConfirmedRef = useRef(onConfirmed);
+    useEffect(() => { onConfirmedRef.current = onConfirmed; });
 
     const clearQuery = useCallback(() => {
         const params = new URLSearchParams(window.location.search);
@@ -47,6 +50,7 @@ export function usePaymentReturn(refreshClass) {
             if (cls?.enrollment_status === 'active') {
                 setState('confirmed');
                 clearQuery();
+                onConfirmedRef.current?.(cls);
             } else if (Date.now() - startedAt >= PAYMENT_POLL_LIMIT_MS) {
                 setState('delayed');
             } else {

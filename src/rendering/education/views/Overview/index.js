@@ -14,6 +14,9 @@ import Testimonials from './Testimonials';
 import ClosingCta from './ClosingCta';
 import ui from '../../styles/ui.module.scss';
 
+/** 1000 → "1K", below that the plain whole number, for the counting hero facts. */
+const formatCompact = (value) => (value >= 1000 ? `${Math.floor(value / 1000)}K` : String(Math.round(value)));
+
 /** Where "start" leads: the course in progress, or the course list. */
 function getStartHref(items) {
   const states = items.map((item) => getEnrollmentState(item.class, item)).filter(({ isActive, isCompleted }) => isActive && !isCompleted);
@@ -27,7 +30,8 @@ export default function Overview() {
   const facts = [
     { label: 'Courses', value: data?.total },
     { label: 'Free courses', value: data?.freeTotal },
-    { label: 'Learners', value: '1K+', isStatic: true },
+    // Counts 0 → 999 and settles on "1K+".
+    { label: 'Learners', value: 1000, suffix: '+', format: formatCompact, isStatic: true },
   ];
 
   return (
@@ -44,7 +48,7 @@ export default function Overview() {
           <EmptyState title="No courses yet" text="New courses will appear here once they are published." />
         </div>
       )}
-      {data?.total > 0 && <FeaturedCourses courses={data.featured} total={data.total} byId={byId} />}
+      {data?.total > 0 && <FeaturedCourses courses={data.featured} byId={byId} />}
       {preview && <LessonShowcase course={preview.course} lesson={preview.lesson} />}
       <RecordedClasses />
       <ExamPrep enrollments={items} />

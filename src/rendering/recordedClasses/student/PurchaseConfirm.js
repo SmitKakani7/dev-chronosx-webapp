@@ -4,6 +4,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import Modal from '../shared/Modal';
 import { RcButton } from '../shared/ui';
 import { formatAccess, formatLessonCount, formatLevel, formatPrice, formatTotalDuration, getFinalPrice } from '../utils/format';
+import { cleanOptional } from '../utils/displayText';
 import { ClassPrice, ClassThumbnail } from './ClassCard';
 import styles from '../styles/student.module.scss';
 
@@ -20,7 +21,7 @@ export default function PurchaseConfirm({ cls, enroll, label, onClose }) {
         cls.total_lessons_count > 0 && [t('recordedClasses.class.lessons', 'Lessons'), formatLessonCount(cls.total_lessons_count)],
         cls.total_duration_seconds > 0 && [t('recordedClasses.class.length', 'Length'), formatTotalDuration(cls.total_duration_seconds)],
         cls.level && [t('recordedClasses.filters.level', 'Level'), formatLevel(cls.level)],
-        cls.instructor_name && [t('recordedClasses.class.instructor', 'Instructor'), cls.instructor_name],
+        cleanOptional(cls.instructor_name) && [t('recordedClasses.class.instructor', 'Instructor'), cls.instructor_name],
     ].filter(Boolean);
 
     return (

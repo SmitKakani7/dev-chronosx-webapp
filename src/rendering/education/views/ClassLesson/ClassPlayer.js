@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from 'react';
+import { lessonTitle } from '@/rendering/recordedClasses/utils/displayText';
 import { useLessonTracking } from '@/hooks/useLessonTracking';
 import { getLessonPlayback } from '@/services/recordedClassService';
 import { getErrorText, isHlsUrl, toNumber } from '@/utils/recordedClasses';
@@ -104,7 +105,7 @@ export default function ClassPlayer({ classId, lesson, playback, isTracked, onPr
         playsInline
         preload="metadata"
         controlsList="nodownload"
-        aria-label={lesson.title}
+        aria-label={lessonTitle(lesson)}
         onLoadedMetadata={handleLoaded}
         onPlay={handlePlay}
         onError={handleFailure}

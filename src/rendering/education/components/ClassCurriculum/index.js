@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import classNames from 'classnames';
 import EduIcon from '../EduIcon';
+import { cleanOptional, lessonTitle, sectionTitle } from '@/rendering/recordedClasses/utils/displayText';
 import { formatDuration, getLessonHref, getLessons, isLessonDone } from '@/utils/recordedClasses';
 import styles from './curriculum.module.scss';
 
@@ -11,9 +12,9 @@ export default function ClassCurriculum({ item, currentLesson, compact = false }
 
   return (
     <div className={classNames(styles.wrap, compact && styles.compact)}>
-      {(item.sections || []).filter((section) => section.lessons?.length).map((section) => (
+      {(item.sections || []).filter((section) => section.lessons?.length).map((section, sectionIndex) => (
         <div key={section.id} className={styles.section}>
-          <h3>{section.title}</h3>
+          <h3>{sectionTitle(section, sectionIndex)}</h3>
           <ul>
             {section.lessons.map((lesson) => {
               const isDone = isLessonDone(lesson);
@@ -31,7 +32,7 @@ export default function ClassCurriculum({ item, currentLesson, compact = false }
                       {!lesson.is_locked && (isDone ? <EduIcon name="check" size={15} /> : order.indexOf(lesson.id) + 1)}
                     </span>
                     <span className={styles.text}>
-                      <strong>{lesson.title}</strong>
+                      <strong>{lessonTitle(lesson, item.sections)}</strong>
                       {!compact && files > 0 && <span>{files} {files === 1 ? 'file' : 'files'} to download</span>}
                       {isDone && <span className={styles.srOnly}>Completed</span>}
                       {lesson.is_locked && <span className={styles.srOnly}>Locked</span>}

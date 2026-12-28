@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from 'react';
+import { lessonTitle } from '@/rendering/recordedClasses/utils/displayText';
 import { useEnroll } from '@/rendering/recordedClasses/hooks/useEnroll';
 import PreviewModal from '@/rendering/recordedClasses/student/PreviewModal';
 import { formatDuration } from '@/rendering/recordedClasses/utils/format';
@@ -21,10 +22,10 @@ export default function LessonPlayer({ course, lesson }) {
         <span>{course.title}</span>
         <span>{formatDuration(lesson.duration_seconds)}</span>
       </div>
-      <button type="button" className={styles.poster} onClick={() => setIsOpen(true)} aria-label={`Watch the free preview: ${lesson.title}`}>
+      <button type="button" className={styles.poster} onClick={() => setIsOpen(true)} aria-label={`Watch the free preview: ${lessonTitle(lesson, course.sections)}`}>
         <CourseImage course={course} style={undefined} />
         <span className={styles.play}><PlayIcon /></span>
-        <strong>{lesson.title}</strong>
+        <strong>{lessonTitle(lesson, course.sections)}</strong>
       </button>
       {isOpen && <PreviewModal cls={course} lesson={lesson} enroll={enroll} onClose={() => setIsOpen(false)} />}
     </div>

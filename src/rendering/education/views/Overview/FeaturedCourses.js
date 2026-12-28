@@ -8,7 +8,7 @@ import ui from '../../styles/ui.module.scss';
 import styles from './subjectShowcase.module.scss';
 
 /** Published courses from the API. `byId` holds the visitor's own enrollments. */
-export default function FeaturedCourses({ courses, total, byId }) {
+export default function FeaturedCourses({ courses, byId }) {
   const wall = useRef(null);
 
   useScrollTimeline(wall, ({ gsap, ScrollTrigger }) => {
@@ -26,7 +26,7 @@ export default function FeaturedCourses({ courses, total, byId }) {
       <div className={`${ui.head} ${ui.headRow}`}>
         <h2 id="edu-featured" className={ui.display}>Featured <strong>courses</strong></h2>
         <Link href="/education/courses" className={ui.textLink}>
-          View all {total} {total === 1 ? 'course' : 'courses'}
+          View all courses
           <EduIcon name="arrow" size={18} className={ui.arrow} />
         </Link>
       </div>

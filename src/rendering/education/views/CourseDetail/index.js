@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import { cleanOptional } from '@/rendering/recordedClasses/utils/displayText';
 import Link from 'next/link';
 import { useApiData } from '@/rendering/recordedClasses/hooks/useApiData';
 import { useClassDetail } from '@/rendering/recordedClasses/hooks/useClassDetail';
@@ -89,6 +90,13 @@ export default function CourseDetail({ slug }) {
     <>
       <PaymentNotice payment={payment} cls={course} enroll={enroll} />
       <div className={styles.layout}>
+        {course.thumbnail_url && (
+          <div
+            className={styles.backdrop}
+            style={{ backgroundImage: `url(${JSON.stringify(course.thumbnail_url)})` }}
+            aria-hidden="true"
+          />
+        )}
         <header className={styles.header}>
           <Breadcrumbs
             items={category.name
@@ -102,7 +110,7 @@ export default function CourseDetail({ slug }) {
             <span><EduIcon name="level" size={16} />{LEVEL_LABELS[course.level] || course.level}</span>
             <span><EduIcon name="lessons" size={16} />{formatLessonCount(course.total_lessons_count)}</span>
             <span><EduIcon name="clock" size={16} />{formatTotalDuration(course.total_duration_seconds)}</span>
-            {course.instructor_name && <span>By {course.instructor_name}</span>}
+            {cleanOptional(course.instructor_name) && <span>By {course.instructor_name}</span>}
             {course.language && <span>{capitalize(course.language)}</span>}
           </div>
         </header>

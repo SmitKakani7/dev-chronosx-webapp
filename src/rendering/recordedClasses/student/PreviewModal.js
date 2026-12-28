@@ -3,6 +3,7 @@ import React, { useRef } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useLessonPlayback } from '../hooks/useLessonPlayback';
 import Modal from '../shared/Modal';
+import { lessonTitle } from '../utils/displayText';
 import { EnrollAction } from './EnrollAction';
 import VideoStage from './VideoStage';
 import styles from '../styles/student.module.scss';
@@ -16,11 +17,11 @@ export default function PreviewModal({ cls, lesson, enroll, onClose }) {
     return (
         <Modal
             isWide
-            title={t('recordedClasses.preview.title', 'Preview: {{title}}', { title: lesson.title })}
+            title={t('recordedClasses.preview.title', 'Preview: {{title}}', { title: lessonTitle(lesson, cls.sections) })}
             onClose={onClose}
             footer={<div className={styles.previewFooter}><EnrollAction cls={cls} enroll={enroll} /></div>}
         >
-            <VideoStage videoRef={videoRef} playback={playback} title={lesson.title} />
+            <VideoStage videoRef={videoRef} playback={playback} title={lessonTitle(lesson, cls.sections)} />
         </Modal>
     );
 }

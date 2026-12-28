@@ -1,3 +1,5 @@
 .countUpWrapper {
     display: inline-block;
+    // Equal-width digits, so the number does not shake while it counts.
+    font-variant-numeric: tabular-nums;
 }

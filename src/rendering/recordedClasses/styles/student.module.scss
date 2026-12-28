@@ -356,6 +356,36 @@
 }
 
 .payment_confirmed { background: var(--color-success-subtle); }
+
+/* The class just bought, on My classes */
+.cardNew {
+    position: relative;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+    animation: cardNewPulse 1.6s ease-out 2;
+}
+
+.newBadge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@keyframes cardNewPulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 55%, transparent); }
+    100% { box-shadow: 0 0 0 14px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cardNew { animation: none; }
+}
 .payment_delayed { background: var(--color-warning-subtle); }
 .payment_failed { background: var(--color-danger-subtle); }
 

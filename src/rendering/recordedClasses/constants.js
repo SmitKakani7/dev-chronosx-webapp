@@ -26,9 +26,13 @@ export const MAX_RESOURCES = 5;
 export const MAX_ACCESS_DAYS = 36500;
 export const RESERVED_SLUGS = ['categories', 'payment'];
 
+export const ENROLLED_PARAM = 'enrolled';
+
 export const ROUTES = {
     catalog: '/recorded-classes',
     myClasses: '/my-recorded-classes',
+    /** My classes with a just-bought class highlighted at the top. */
+    myClassesWith: (slug) => `/my-recorded-classes?${ENROLLED_PARAM}=${encodeURIComponent(slug)}`,
     classPage: (slug) => `/recorded-classes/${encodeURIComponent(slug)}`,
     lesson: (slug, lessonId) => `/recorded-classes/${encodeURIComponent(slug)}/learn/${lessonId}`,
     admin: '/admin/recorded-classes',

@@ -1,25 +1,65 @@
 'use client';
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import classNames from 'classnames';
+import { useSearchParams } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { studentClassesApi } from '@/services/recordedClasses/studentApi';
-import { PAGE_SIZE, ROUTES } from '../constants';
+import { ENROLLED_PARAM, PAGE_SIZE, ROUTES } from '../constants';
 import { useApiData } from '../hooks/useApiData';
+import { removeQueryParam } from '../hooks/useBuyIntent';
 import { useEnroll } from '../hooks/useEnroll';
 import { useQueryFilters } from '../hooks/useQueryFilters';
-import { VideoIcon } from '../shared/icons';
+import { CloseIcon, VideoIcon } from '../shared/icons';
 import { Badge, ErrorState, LoadingRegion, PageHeader, Pagination, ProgressBar, RcButton, RcLink, StateMessage } from '../shared/ui';
 import { formatDate, formatPercent, formatPrice, formatStatus, getFinalPrice } from '../utils/format';
 import { ClassCardSkeleton, ClassThumbnail } from './ClassCard';
+import { cleanOptional } from '../utils/displayText';
+import sharedStyles from '../styles/shared.module.scss';
 import styles from '../styles/student.module.scss';
 
-function MyClassCard({ item, enroll }) {
+const getContinueHref = ({ class: cls, progress }) =>
+    progress?.last_lesson_id ? ROUTES.lesson(cls.slug, progress.last_lesson_id) : ROUTES.classPage(cls.slug);
+
+/** Welcome banner after a purchase, with a direct way into the class. */
+function EnrolledNotice({ item }) {
+    const { t } = useLanguage();
+    const [isOpen, setIsOpen] = useState(true);
+    if (!isOpen) return null;
+
+    const close = () => {
+        removeQueryParam(ENROLLED_PARAM);
+        setIsOpen(false);
+    };
+
+    return (
+        <div className={classNames(styles.payment, styles.payment_confirmed)} role="status">
+            <div>
+                <strong>{t('recordedClasses.my.addedTitle', '“{{title}}” is now in your classes', { title: item.class.title })}</strong>
+                <p>{t('recordedClasses.my.addedText', 'You have full access. Start whenever you are ready.')}</p>
+            </div>
+            <RcButton href={getContinueHref(item)}>{t('recordedClasses.enroll.start', 'Start learning')}</RcButton>
+            <button type="button" className={sharedStyles.iconButton} onClick={close} aria-label={t('common.close', 'Close')}>
+                <CloseIcon />
+            </button>
+        </div>
+    );
+}
+
+function MyClassCard({ item, enroll, isNew }) {
     const { t } = useLanguage();
     const { class: cls, progress } = item;
     const isExpired = item.enrollment_status === 'expired';
-    const continueHref = progress?.last_lesson_id ? ROUTES.lesson(cls.slug, progress.last_lesson_id) : ROUTES.classPage(cls.slug);
+    const continueHref = getContinueHref(item);
+    const cardRef = useRef(null);
+
+    // Bring the class just bought into view.
+    useEffect(() => {
+        if (isNew) cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, [isNew]);
 
     return (
-        <article className={styles.card}>
+        <article ref={cardRef} className={classNames(styles.card, isNew && styles.cardNew)}>
+            {isNew && <span className={styles.newBadge}>{t('recordedClasses.my.newBadge', 'Just added')}</span>}
             <RcLink href={ROUTES.classPage(cls.slug)} className={styles.cardLink}>
                 <span className={styles.thumb}>
                     <ClassThumbnail url={cls.thumbnail_url} alt="" />
@@ -27,7 +67,7 @@ function MyClassCard({ item, enroll }) {
                 </span>
                 <span className={styles.cardBody}>
                     <h3>{cls.title}</h3>
-                    <span className={styles.cardMeta}>{t('recordedClasses.byInstructor', 'By {{name}}', { name: cls.instructor_name })}</span>
+                    {cleanOptional(cls.instructor_name) && <span className={styles.cardMeta}>{t('recordedClasses.byInstructor', 'By {{name}}', { name: cls.instructor_name })}</span>}
                 </span>
             </RcLink>
             <div className={styles.cardProgress}>
@@ -76,6 +116,10 @@ export default function MyClasses() {
         () => studentClassesApi.mine({ page: filters.page, limit: PAGE_SIZE })
     );
     const enroll = useEnroll(refresh);
+    // Set after a purchase (?enrolled=<slug>): that class is shown first and highlighted.
+    const newSlug = useSearchParams().get(ENROLLED_PARAM) || '';
+    const newItem = newSlug ? data?.find((item) => item.class.slug === newSlug || String(item.class.id) === newSlug) : null;
+    const items = newItem ? [newItem, ...data.filter((item) => item !== newItem)] : data;
 
     return (
         <div className={styles.page}>
@@ -85,6 +129,7 @@ export default function MyClasses() {
             >
                 <RcButton variant="secondary" href={ROUTES.catalog}>{t('recordedClasses.browse', 'Browse classes')}</RcButton>
             </PageHeader>
+            {newItem && <EnrolledNotice item={newItem} />}
             {loading && (
                 <LoadingRegion className={styles.grid}>
                     {Array.from({ length: 3 }, (_, index) => <ClassCardSkeleton key={index} />)}
@@ -102,7 +147,7 @@ export default function MyClasses() {
             )}
             {data?.length > 0 && (
                 <div className={styles.grid}>
-                    {data.map((item) => <MyClassCard key={item.class.id} item={item} enroll={enroll} />)}
+                    {items.map((item) => <MyClassCard key={item.class.id} item={item} enroll={enroll} isNew={item === newItem} />)}
                 </div>
             )}
             <Pagination meta={meta} onPage={(page) => setFilters({ page })} />

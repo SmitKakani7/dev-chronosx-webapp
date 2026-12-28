@@ -13,6 +13,7 @@ import { RcButton, StateMessage } from '../shared/ui';
 import { flattenLessons, getNextLesson } from '../utils/curriculum';
 import { formatDuration, formatFileSize } from '../utils/format';
 import { EnrollAction } from './EnrollAction';
+import { cleanOptional, lessonTitle } from '../utils/displayText';
 import { useLearn } from './LearnShell';
 import VideoStage from './VideoStage';
 import styles from '../styles/player.module.scss';
@@ -20,6 +21,7 @@ import styles from '../styles/player.module.scss';
 const SPEEDS = ['0.75', '1', '1.25', '1.5', '1.75', '2'];
 
 function NextLessonCountdown({ lesson, onNext, onCancel }) {
+    const { cls } = useLearn();
     const { t } = useLanguage();
     const [seconds, setSeconds] = useState(NEXT_LESSON_COUNTDOWN_SECONDS);
     const onNextRef = useRef(onNext);
@@ -38,7 +40,7 @@ function NextLessonCountdown({ lesson, onNext, onCancel }) {
         <div className={styles.overlay}>
             <div className={styles.nextCard}>
                 <p>{t('recordedClasses.player.nextIn', 'Next lesson in {{seconds}}', { seconds: Math.max(0, seconds) })}</p>
-                <strong>{lesson.title}</strong>
+                <strong>{lessonTitle(lesson, cls.sections)}</strong>
                 <div>
                     <RcButton onClick={onNext}>{t('recordedClasses.player.playNow', 'Play now')}</RcButton>
                     <RcButton variant="secondary" onClick={onCancel}>{t('common.cancel', 'Cancel')}</RcButton>
@@ -130,7 +132,7 @@ function ActiveLesson({ lesson }) {
             <VideoStage
                 videoRef={videoRef}
                 playback={playback}
-                title={lesson.title}
+                title={lessonTitle(lesson, cls.sections)}
                 enrollAction={isEnrolled
                     ? <RcButton variant="secondary" href={routes.classPage(cls.slug)}>{t('recordedClasses.player.backToClass', 'Back to class')}</RcButton>
                     : <EnrollAction cls={cls} enroll={enroll} />}
@@ -147,7 +149,7 @@ function ActiveLesson({ lesson }) {
 
             <div className={styles.lessonHeader}>
                 <div>
-                    <h1>{lesson.title}</h1>
+                    <h1>{lessonTitle(lesson, cls.sections)}</h1>
                     <p>{formatDuration(lesson.duration_seconds)}</p>
                 </div>
                 <div className={styles.lessonActions}>
@@ -170,7 +172,7 @@ function ActiveLesson({ lesson }) {
                     )}
                 </div>
             </div>
-            {lesson.description && <p className={styles.lessonDescription}>{lesson.description}</p>}
+            {cleanOptional(lesson.description) && <p className={styles.lessonDescription}>{lesson.description}</p>}
             <ResourceList playback={playback} />
         </>
     );

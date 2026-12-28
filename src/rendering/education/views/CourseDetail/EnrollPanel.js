@@ -36,9 +36,16 @@ export default function EnrollPanel({ course, enroll }) {
               percent={Math.round(getLocalCompletion(course.sections))}
               label={`${course.title} progress`}
             />
+            <p className={ui.muted}><AccessInfo cls={course} /></p>
           </>
-        ) : <ClassPrice cls={course} />}
-        <p className={ui.muted}><AccessInfo cls={course} /></p>
+        ) : (
+          <div className={styles.priceRow}>
+            {course.is_free ? (
+              <span className={styles.freeTag}><ClassPrice cls={course} /></span>
+            ) : <ClassPrice cls={course} />}
+            <p className={ui.muted}><AccessInfo cls={course} /></p>
+          </div>
+        )}
         <EnrollAction cls={course} enroll={enroll} />
       </div>
     </aside>
