@@ -66,18 +66,18 @@ export function getFeaturePoints(t) {
   return [
     {
       num: '01',
-      title: t('homeSections.aiAnalyst.point1Title', 'Grounded in Live Platform Telemetry.'),
-      desc: t('homeSections.aiAnalyst.point1Desc', 'Lunar Wolf inspects real-time tick data, scanner rankings, and your active charts. It reasons directly from live market reality—not generic internet guesses.'),
+      title: t('homeSections.aiAnalyst.point1Title', 'Insights Based on Live Market Data'),
+      desc: t('homeSections.aiAnalyst.point1Desc', 'Get AI-powered insights from live market data, scanner results, and active charts. Understand what is happening in the market instead of relying on general or outdated information.'),
     },
     {
       num: '02',
-      title: t('homeSections.aiAnalyst.point2Title', 'Algorithms Are the Source of Truth.'),
-      desc: t('homeSections.aiAnalyst.point2Desc', 'The AI interprets the underlying mathematical models and breakout triggers verbatim. It never hallucinates nonexistent trades or forces bad entries.'),
+      title: t('homeSections.aiAnalyst.point2Title', 'Trading Decisions Backed by Algorithms'),
+      desc: t('homeSections.aiAnalyst.point2Desc', "Understand the signals, chart patterns, and breakout conditions identified by the platform's trading algorithms. Get clear explanations of why a setup appears and what market conditions support it."),
     },
     {
       num: '03',
-      title: t('homeSections.aiAnalyst.point3Title', 'Zero False Confidence.'),
-      desc: t('homeSections.aiAnalyst.point3Desc', 'When market conditions are murky or conviction is low, the AI warns you to stay in cash and shows the exact underlying data rather than guessing.'),
+      title: t('homeSections.aiAnalyst.point3Title', 'Clear Answers Without Guesswork'),
+      desc: t('homeSections.aiAnalyst.point3Desc', 'Not every market condition offers a good trading opportunity. When signals are weak or market conditions are unclear, Lunar Wolf helps you understand the risks and avoid decisions based on guesswork.'),
     },
   ];
 }

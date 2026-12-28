@@ -12,27 +12,27 @@ export default function TeamUp() {
   const pillars = [
     {
       icon: '/assets/icons/hex-chart.svg?v=2',
-      title: t('homeSections.teamUp.pillar1Title', '01. Deep Liquidity Connectivity'),
+      title: t('homeSections.teamUp.pillar1Title', 'Access to Deep Market Liquidity'),
       stat: t('homeSections.teamUp.pillar1Stat', '01'),
-      desc: t('homeSections.teamUp.pillar1Desc', 'Access institutional liquidity networks designed to support competitive pricing, efficient order execution, and seamless market connectivity.')
+      desc: t('homeSections.teamUp.pillar1Desc', 'Connect with supported liquidity networks designed to provide access to competitive market pricing and efficient trade execution.')
     },
     {
       icon: '/assets/icons/hex-shield.svg?v=2',
-      title: t('homeSections.teamUp.pillar2Title', '02. Trusted Broker Ecosystem'),
+      title: t('homeSections.teamUp.pillar2Title', 'Connect With Trusted Brokers'),
       stat: t('homeSections.teamUp.pillar2Stat', '02'),
-      desc: t('homeSections.teamUp.pillar2Desc', 'Connect with established brokerage partners through integrated trading infrastructure and broker-supported account environments.')
+      desc: t('homeSections.teamUp.pillar2Desc', 'Explore supported brokerage partners and connect your trading account through available broker integrations.')
     },
     {
       icon: '/assets/icons/hex-speed.svg?v=2',
-      title: t('homeSections.teamUp.pillar3Title', '03. Intelligent Execution Technology'),
+      title: t('homeSections.teamUp.pillar3Title', 'Smarter Trade Execution Technology'),
       stat: t('homeSections.teamUp.pillar3Stat', '03'),
-      desc: t('homeSections.teamUp.pillar3Desc', 'Leverage optimized order routing and advanced execution systems designed to minimize unnecessary delays and improve execution efficiency.')
+      desc: t('homeSections.teamUp.pillar3Desc', 'Use advanced trading technology and optimized execution systems designed to support efficient order processing and reduce unnecessary delays.')
     },
     {
       icon: '/assets/icons/hex-users.svg?v=2',
-      title: t('homeSections.teamUp.pillar4Title', '04. Enterprise-Grade Infrastructure'),
+      title: t('homeSections.teamUp.pillar4Title', 'Reliable Trading Infrastructure'),
       stat: t('homeSections.teamUp.pillar4Stat', '04'),
-      desc: t('homeSections.teamUp.pillar4Desc', 'Experience robust trading infrastructure with continuous system monitoring, scalable architecture, and reliable platform operations.')
+      desc: t('homeSections.teamUp.pillar4Desc', 'Trade with a platform built around system monitoring, scalable technology, and reliable operations to support your trading activities.')
     }
   ];
 
@@ -54,9 +54,9 @@ export default function TeamUp() {
             <SectionHeader
               align="left"
               badge={t('homeSections.teamUp.badge', 'INSTITUTIONAL-GRADE TRADING INFRASTRUCTURE')}
-              title1={t('homeSections.teamUp.title1', 'Trade with Institutional Power.')}
-              title2={t('homeSections.teamUp.title2', 'Execute with Precision.')}
-              description={t('homeSections.teamUp.description', 'Lunar Wolf connects advanced trading technology with professional market infrastructure, combining deep liquidity access, intelligent execution systems, and broker connectivity to deliver a seamless trading environment.')}
+              title1={t('homeSections.teamUp.title1', 'Professional Trading Tools and')}
+              title2={t('homeSections.teamUp.title2', 'Reliable Market Access')}
+              description={t('homeSections.teamUp.description', 'Lunar Wolf brings trading technology, broker connectivity, and market infrastructure together in one platform. Access trading tools, explore supported brokers, and manage your trading activities with a smooth and connected experience.')}
             />
           </motion.div>
 
@@ -99,8 +99,8 @@ export default function TeamUp() {
             >
               <div className={styles.bannerInfo}>
                 <span className={styles.verifiedTag}>{t('homeSections.teamUp.vaultTag', 'CAPITAL SECURITY')}</span>
-                <h4>{t('homeSections.teamUp.vaultTitle', 'Your Capital. Your Control. Your Broker.')}</h4>
-                <p>{t('homeSections.teamUp.vaultBody', 'Lunar Wolf operates as a technology and analytics platform. Trading funds remain with your selected broker, while Lunar Wolf provides the tools and infrastructure to support your trading activities.')}</p>
+                <h4>{t('homeSections.teamUp.vaultTitle', 'Your Funds Stay With Your Broker')}</h4>
+                <p>{t('homeSections.teamUp.vaultBody', 'Lunar Wolf is a trading technology and market analysis platform, not a broker. Your trading funds remain in your selected brokerage account, while Lunar Wolf provides the tools and technology to help you analyze markets and manage your trading activities.')}</p>
               </div>
               <div className={styles.shieldVisual}>
                 <svg width="100" height="90" viewBox="0 0 100 90" fill="none" className={styles.shieldSvg} aria-hidden="true">

@@ -118,20 +118,20 @@ export default function Herobanner() {
           {/* 2. Centered Headline with Candlesticks Icon Inline */}
           <h1 className={styles.heroTitle}>
             <span className={styles.titleLine1}>
-              {t('homeSections.hero.titleLine1', 'TRADE SMARTER')}
+              {t('homeSections.hero.titleLine1', 'READ THE MARKET')}
             </span>
             <span className={styles.titleLine2}>
               <span className={styles.gradientText}>{t('homeSections.hero.titleLine2', 'WITH AI THAT')}</span>
               <span className={styles.candleIconBox}>
                 <CandlesticksIcon className={styles.titleCandleIcon} width={38} height={38} />
               </span>
-              <span className={styles.gradientText}>{t('homeSections.hero.titleLine3', 'NEVER SLEEPS')}</span>
+              <span className={styles.gradientText}>{t('homeSections.hero.titleLine3', 'STAYS AWAKE')}</span>
             </span>
           </h1>
 
           {/* Centered Subheadline (Primary LCP Element) */}
           <p className={styles.heroDesc}>
-            {t('homeSections.hero.description', 'Get real-time AI trading signals, market insights, and trade recommendations across Forex, Crypto, Stocks, and Commodities.')}
+            {t('homeSections.hero.description', 'Get live AI trading signals, market insights, and trade recommendations across Forex, crypto, stocks, and commodities.')}
           </p>
 
           {/* Centered Actions Group (Button + Cyber Bracket Trust Badge) */}
@@ -163,8 +163,8 @@ export default function Herobanner() {
               </div>
 
               <div className={styles.trustText}>
-                <span className={styles.trustHighlight}>{t('homeSections.hero.trustCount', 'Trusted by over +35k')}</span>
-                <span className={styles.trustSub}>{t('homeSections.hero.trustSub', 'people in the world')}</span>
+                <span className={styles.trustHighlight}>{t('homeSections.hero.trustCount', 'Used by 35k+')}</span>
+                <span className={styles.trustSub}>{t('homeSections.hero.trustSub', 'people worldwide')}</span>
               </div>
             </div>
           </div>

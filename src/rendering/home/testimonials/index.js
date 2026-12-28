@@ -62,10 +62,10 @@ export default function Testimonials() {
       <div className='container'>
         <SectionHeader
           badge={t('homeSections.testimonials.badge', 'TESTIMONIALS')}
-          title1={t('homeSections.testimonials.title1', 'What')}
-          title2={t('homeSections.testimonials.title2', 'traders say.')}
+          title1={t('homeSections.testimonials.title1', 'What Traders Say')}
+          title2={t('homeSections.testimonials.title2', 'About Lunar Wolf')}
           breakLine={false}
-          description={t('homeSections.testimonials.description', 'Real reviews from active traders using Lunar Wolf.')}
+          description={t('homeSections.testimonials.description', "Hear from traders who use Lunar Wolf's AI-powered tools to analyze markets, find trading opportunities, and make more informed decisions.")}
         />
       </div>
       {/* Standard Width Marquee with Foggy Edge Layers */}

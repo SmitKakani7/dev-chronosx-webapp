@@ -89,9 +89,9 @@ export default function MetricsSection() {
         {/* Section Header */}
         <SectionHeader
           badge={t('homeSections.metrics.badge', 'PLATFORM METRICS')}
-          title1={t('homeSections.metrics.title1', 'Numbers That Prove')}
-          title2={t('homeSections.metrics.title2', 'the Edge.')}
-          description={t('homeSections.metrics.description', 'High-frequency neural pattern recognition operating across global markets with ultra-low latency.')}
+          title1={t('homeSections.metrics.title1', 'Fast AI Analysis for')}
+          title2={t('homeSections.metrics.title2', 'More Reliable Trading')}
+          description={t('homeSections.metrics.description', 'Various markets move fast, and the Lunar Wolf platform is built to keep up with every move.')}
         />
 
         {/* Centered Brick Wall Grid with Localized Green Laser Border Spotlight & Staggered Entry Motions */}
@@ -148,7 +148,7 @@ export default function MetricsSection() {
                   <span className={styles.suffixGreen}>+</span>
                 </div>
                 <div className={styles.tileLabel}>{t('homeSections.metrics.tile1Label', 'Market Pairs Scanned')}</div>
-                <div className={styles.tileDesc}>{t('homeSections.metrics.tile1Desc', 'Live Forex, Indices & Metals telemetry')}</div>
+                <div className={styles.tileDesc}>{t('homeSections.metrics.tile1Desc', 'Live Forex, indices and metals')}</div>
               </div>
             </motion.div>
 
@@ -163,14 +163,14 @@ export default function MetricsSection() {
                   <span className={styles.suffixGreen}>ms</span>
                 </div>
                 <div className={styles.tileLabel}>{t('homeSections.metrics.tile2Label', 'AI Processing Speed')}</div>
-                <div className={styles.tileDesc}>{t('homeSections.metrics.tile2Desc', 'Sub-second neural pattern analysis')}</div>
+                <div className={styles.tileDesc}>{t('homeSections.metrics.tile2Desc', 'Pattern checks in a fraction of a second')}</div>
               </div>
             </motion.div>
 
             <motion.div variants={emptyTileVariants} className={`${styles.wallTile} ${styles.emptyTile}`} aria-hidden="true" />
           </div>
 
-          {/* ROW 2: Leading Empty Box -> 6 Timeframes Multi-TF Confluence -> Trailing Empty Box */}
+          {/* ROW 2: Leading Empty Box -> 6 Timeframes -> Trailing Empty Box */}
           <div className={`${styles.wallRow} ${styles.row2}`}>
             <motion.div variants={emptyTileVariants} className={`${styles.wallTile} ${styles.emptyTile}`} aria-hidden="true" />
 
@@ -181,10 +181,9 @@ export default function MetricsSection() {
               <div className={styles.tileBody}>
                 <div className={styles.bigNumber}>
                   <CountUp to={6} duration={2.0} />
-                  <span className={styles.suffixGreen}> {t('homeSections.metrics.timeframesSuffix', 'Timeframes')}</span>
                 </div>
-                <div className={styles.tileLabel}>{t('homeSections.metrics.tile3Label', 'Timeframes Multi-TF Confluence')}</div>
-                <div className={styles.tileDesc}>{t('homeSections.metrics.tile3Desc', 'From 1-minute scalping to daily swings')}</div>
+                <div className={styles.tileLabel}>{t('homeSections.metrics.tile3Label', 'Timeframes')}</div>
+                <div className={styles.tileDesc}>{t('homeSections.metrics.tile3Desc', 'From 1-minute scalps to daily swings')}</div>
               </div>
             </motion.div>
 
@@ -205,7 +204,7 @@ export default function MetricsSection() {
                   <span className={styles.suffixGreen}>%</span>
                 </div>
                 <div className={styles.tileLabel}>{t('homeSections.metrics.tile4Label', 'Platform Availability')}</div>
-                <div className={styles.tileDesc}>{t('homeSections.metrics.tile4Desc', '24/7 continuous market telemetry')}</div>
+                <div className={styles.tileDesc}>{t('homeSections.metrics.tile4Desc', 'Monitoring around the clock')}</div>
               </div>
             </motion.div>
 

@@ -15,24 +15,24 @@ export default function BreakoutDetection() {
   const stepsData = [
     {
       step: '01',
-      title: t('homeSections.breakoutDetection.step1Title', 'Track the Key Level.'),
-      desc: t('homeSections.breakoutDetection.step1Desc', 'Lunar Wolf continuously maps key multi-day resistance and liquidity pools. Real-time telemetry detects when price approaches major decision zones.'),
+      title: t('homeSections.breakoutDetection.step1Title', 'Identify Key Market Levels'),
+      desc: t('homeSections.breakoutDetection.step1Desc', 'Lunar Wolf tracks important support and resistance levels, along with key price zones. Get real-time insights when the market approaches a level that could lead to a potential breakout.'),
       ticker: t('homeSections.breakoutDetection.ticker1', 'XAU/USD · Bullish Momentum'),
       status: t('homeSections.breakoutDetection.statusApproaching', 'APPROACHING RESISTANCE'),
       stage: 1
     },
     {
       step: '02',
-      title: t('homeSections.breakoutDetection.step2Title', 'Institutional Volume Break.'),
-      desc: t('homeSections.breakoutDetection.step2Desc', 'When price breaks resistance backed by an institutional volume surge, the AI confirms order-flow strength and elevates the conviction score to High Bullish.'),
+      title: t('homeSections.breakoutDetection.step2Title', 'Confirm Breakouts With Volume'),
+      desc: t('homeSections.breakoutDetection.step2Desc', 'A price breakout needs more than a move above resistance. Lunar Wolf checks trading volume and market activity to help confirm breakout strength and identify potential trading opportunities.'),
       ticker: t('homeSections.breakoutDetection.ticker2', 'XAU/USD · Breakout Confirmed'),
       status: t('homeSections.breakoutDetection.statusConfirmed', 'BREAKOUT CONFIRMED · HIGH CONVICTION'),
       stage: 2
     },
     {
       step: '03',
-      title: t('homeSections.breakoutDetection.step3Title', 'Instant Signal Dispatch.'),
-      desc: t('homeSections.breakoutDetection.step3Desc', 'A verified signal trigger hits your terminal and phone the exact millisecond the candle closes. By the time the rest of the market notices the news, you’re already in position.'),
+      title: t('homeSections.breakoutDetection.step3Title', 'Get Real-Time Trading Alerts'),
+      desc: t('homeSections.breakoutDetection.step3Desc', 'Receive trading signal notifications when your selected market conditions are met. Review important trade details and act on opportunities based on your strategy.'),
       ticker: t('homeSections.breakoutDetection.ticker3', 'XAU/USD · Signal Active'),
       status: t('homeSections.breakoutDetection.statusActive', 'BREAKOUT CONFIRMED · HIGH CONVICTION'),
       stage: 3
@@ -107,9 +107,9 @@ export default function BreakoutDetection() {
               <SectionHeader
                 align="left"
                 badge={t('homeSections.breakoutDetection.badge', 'REAL-TIME BREAKOUT DETECTION')}
-                title1={t('homeSections.breakoutDetection.title1', 'Catch the Move the')}
-                title2={t('homeSections.breakoutDetection.title2', 'Second it Happens.')}
-                description={t('homeSections.breakoutDetection.description', 'Follow an institutional setup from early approach to volume validation and instant signal dispatch in real time.')}
+                title1={t('homeSections.breakoutDetection.title1', 'Spot Market Breakouts and')}
+                title2={t('homeSections.breakoutDetection.title2', 'Catch Trading Opportunities Faster')}
+                description={t('homeSections.breakoutDetection.description', 'Lunar Wolf monitors key price levels, tracks trading volume, and identifies potential breakout opportunities in real time. Get AI-powered signal alerts when market conditions match your trading strategy, so you can review opportunities without constantly watching charts.')}
               />
 
               {/* Pinned Interactive Chart Card */}

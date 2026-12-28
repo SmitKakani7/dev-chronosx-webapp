@@ -26,9 +26,9 @@ export default function GlobalNetworkMap() {
       <div className="container">
         <SectionHeader
           badge={t('homeSections.globalNetworkMap.badge', 'GLOBAL INFRASTRUCTURE')}
-          title1={t('homeSections.globalNetworkMap.title1', 'Ultra Low-Latency')}
-          title2={t('homeSections.globalNetworkMap.title2', 'AI Execution Mesh')}
-          description={t('homeSections.globalNetworkMap.description', 'Connected directly to tier-1 liquidity providers and major financial exchanges worldwide for institutional-grade signal speed.')}
+          title1={t('homeSections.globalNetworkMap.title1', 'Fast AI Technology With')}
+          title2={t('homeSections.globalNetworkMap.title2', 'Global Market Connectivity')}
+          description={t('homeSections.globalNetworkMap.description', 'Connect to supported liquidity providers and financial markets through advanced trading infrastructure designed for faster market data processing and efficient signal delivery.')}
         />
 
         <div className={styles.mapCard}>
