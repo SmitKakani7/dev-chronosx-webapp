@@ -1,7 +1,6 @@
 "use client";
 import React from 'react';
 import { CourseGridSkeleton, EmptyState, LoadError } from '../../components/Status';
-import { CATEGORIES } from '../../data/categories';
 import { useMyCourses } from '../../hooks/useMyCourses';
 import { useOverviewData } from '../../hooks/useOverviewData';
 import { getEnrollmentState } from '../../utils/enrollment';
@@ -28,7 +27,7 @@ export default function Overview() {
   const facts = [
     { label: 'Courses', value: data?.total },
     { label: 'Free courses', value: data?.freeTotal },
-    { label: 'Subjects', value: CATEGORIES.length },
+    { label: 'Learners', value: '1K+', isStatic: true },
   ];
 
   return (

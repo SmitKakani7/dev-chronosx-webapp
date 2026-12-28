@@ -32,13 +32,30 @@ export function hasSession() {
     return Boolean(getToken());
 }
 
-/** Send the visitor to login and bring them back to this exact URL (query included). */
-export function goToLogin() {
+/**
+ * Send the visitor to login and bring them back to `target` (a path), or to this exact URL (query included).
+ * Also used directly as a click handler, so anything but a string is ignored.
+ */
+export function goToLogin(target) {
     if (typeof window === 'undefined') return;
     const { pathname, search } = window.location;
+    const returnTo = typeof target === 'string' && target.startsWith('/') ? target : `${pathname}${search}`;
     // A stale auth cookie would make the proxy bounce /login straight back here.
     clearAuthSession();
-    window.location.assign(`/login?redirect=${encodeURIComponent(`${pathname}${search}`)}`);
+    window.location.assign(`/login?redirect=${encodeURIComponent(returnTo)}`);
+}
+
+/**
+ * After logging in to buy, land on the same class (or lesson) inside the dashboard,
+ * keeping any language prefix. Any other page comes back to itself.
+ */
+export function getDashboardReturnPath() {
+    if (typeof window === 'undefined') return '';
+    const { pathname, search } = window.location;
+    const dashboardPath = pathname
+        .replace(/\/education\/courses\/([^/]+)\/lessons\/([^/]+)\/?$/, '/recorded-classes/$1/learn/$2')
+        .replace(/\/education\/courses\/([^/]+)\/?$/, '/recorded-classes/$1');
+    return dashboardPath === pathname ? `${pathname}${search}` : dashboardPath;
 }
 
 function cleanMessage(message) {

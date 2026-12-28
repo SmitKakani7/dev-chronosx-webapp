@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import IntroVideo from '@/rendering/recordedClasses/shared/IntroVideo';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import ClassCurriculum from '../../components/ClassCurriculum';
 import ClassPurchase from '../../components/ClassPurchase';
@@ -55,7 +56,7 @@ export default function ClassDetail({ slug }) {
 
       <aside className={styles.enroll} aria-label="Enrollment">
         {item.preview_video_url
-          ? <video className={own.preview} src={item.preview_video_url} poster={image || undefined} controls playsInline preload="none" />
+          ? <IntroVideo className={own.preview} src={item.preview_video_url} poster={image} label="Class trailer" />
           : image && <img src={image} alt="" width="800" height="500" />}
         <div className={styles.enrollBody}>
           <ClassPurchase item={item} reloadClass={reload} isLoggedIn={isLoggedIn} />

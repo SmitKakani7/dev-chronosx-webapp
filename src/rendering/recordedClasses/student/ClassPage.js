@@ -4,6 +4,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { ROUTES } from '../constants';
 import { useClassDetail } from '../hooks/useClassDetail';
 import { useClassRoutes } from '../hooks/useClassRoutes';
+import IntroVideo from '../shared/IntroVideo';
 import { Badge, ErrorState, LoadingRegion, RcButton, RcLink, Skeleton, StateMessage } from '../shared/ui';
 import { capitalize, formatAccess, formatDate, formatLessonCount, formatLevel, formatTotalDuration } from '../utils/format';
 import { ClassPrice, ClassThumbnail } from './ClassCard';
@@ -84,7 +85,7 @@ export default function ClassPage({ slug }) {
                 <div className={styles.classMain}>
                     <div className={styles.heroMedia}>
                         {cls.preview_video_url
-                            ? <video src={cls.preview_video_url} poster={cls.thumbnail_url || undefined} controls playsInline preload="metadata" aria-label={t('recordedClasses.class.trailer', 'Class trailer')} />
+                            ? <IntroVideo src={cls.preview_video_url} poster={cls.thumbnail_url} label={t('recordedClasses.class.trailer', 'Class trailer')} />
                             : <ClassThumbnail url={cls.thumbnail_url} alt={cls.title} />}
                     </div>
                     <div className={styles.classIntro}>

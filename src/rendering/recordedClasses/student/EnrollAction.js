@@ -1,18 +1,21 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { getDashboardReturnPath, goToLogin, hasSession } from '@/services/recordedClasses/client';
 import { useClassRoutes } from '../hooks/useClassRoutes';
 import Modal from '../shared/Modal';
 import { RcButton } from '../shared/ui';
 import { formatAccess, formatPrice, getFinalPrice } from '../utils/format';
 import { getResumeLesson, hasStarted } from '../utils/curriculum';
 import { ClassPrice } from './ClassCard';
+import PurchaseConfirm from './PurchaseConfirm';
 import styles from '../styles/student.module.scss';
 
 /** The one main action of a class, chosen by enrollment status and price. */
-export function EnrollAction({ cls, enroll }) {
+export function EnrollAction({ cls, enroll, shouldConfirm = true }) {
     const { t } = useLanguage();
     const routes = useClassRoutes();
+    const [isConfirmOpen, setIsConfirmOpen] = useState(false);
     const status = cls.enrollment_status;
 
     if (status === 'revoked') {
@@ -45,8 +48,20 @@ export function EnrollAction({ cls, enroll }) {
             ? t('recordedClasses.enroll.renew', 'Renew access ({{price}})', { price })
             : t('recordedClasses.enroll.buy', 'Buy now ({{price}})', { price }));
 
+    // Logged-out visitors go to login first; everyone else sees the final summary before paying.
+    const onClick = () => {
+        if (!hasSession()) goToLogin(getDashboardReturnPath());
+        else if (shouldConfirm) setIsConfirmOpen(true);
+        else enroll.enroll(cls.id);
+    };
+
     return (
-        <RcButton size="large" isLoading={Boolean(enroll.enrollingId)} onClick={() => enroll.enroll(cls.id)}>{label}</RcButton>
+        <>
+            <RcButton size="large" isLoading={Boolean(enroll.enrollingId)} onClick={onClick}>{label}</RcButton>
+            {isConfirmOpen && (
+                <PurchaseConfirm cls={cls} enroll={enroll} label={label} onClose={() => setIsConfirmOpen(false)} />
+            )}
+        </>
     );
 }
 
@@ -59,7 +74,8 @@ export function EnrollPrompt({ cls, enroll, onClose }) {
                 <p>{t('recordedClasses.enroll.lockedText', 'Get access to “{{title}}” to watch every lesson.', { title: cls.title })}</p>
                 <ClassPrice cls={cls} />
                 <p className={styles.cardMeta}>{formatAccess(cls.access_duration_days)}</p>
-                <EnrollAction cls={cls} enroll={enroll} />
+                {/* This dialog already shows the price, so skip the second confirmation. */}
+                <EnrollAction cls={cls} enroll={enroll} shouldConfirm={false} />
             </div>
         </Modal>
     );

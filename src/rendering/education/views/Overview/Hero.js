@@ -67,7 +67,11 @@ export default function Hero({ facts, isLoading, startHref }) {
             {facts.map((fact) => (
               <div key={fact.label}>
                 <dt>{fact.label}</dt>
-                <dd>{fact.value ?? '–'}</dd>
+                <dd>
+                  {isLoading && !fact.isStatic
+                    ? <span className={styles.factSkeleton} aria-hidden="true">0</span>
+                    : fact.value ?? 0}
+                </dd>
               </div>
             ))}
           </LiquidGlass>

@@ -6,6 +6,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { fetchBrokers } from '@/lib/brokersData';
 import { getLocalizedHref } from '@/components/sidebar/sidebarNavConfig';
 import { EducationIcon, CommunityIcon } from '@/icons/sidebarIcons';
+import { ROUTES } from '@/rendering/recordedClasses/constants';
 import DashboardHubCard from './DashboardHubCard';
 import styles from '../dashboard.module.scss';
 
@@ -37,7 +38,7 @@ export default function DashboardFeaturedBrokers() {
         return [
             {
                 key: 'education',
-                href: getLocalizedHref('/education', language),
+                href: getLocalizedHref(ROUTES.catalog, language),
                 badge: t('dashboard.educationBannerLabel', 'ACADEMY'),
                 title: t('nav.education', 'Education'),
                 subtitle: t('dashboard.educationSubtitle', 'Trading Academy & Guides'),

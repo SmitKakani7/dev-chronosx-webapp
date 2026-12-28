@@ -2,7 +2,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { toast } from '@/components/toast';
 import { useLanguage } from '@/context/LanguageContext';
-import { goToLogin, hasSession } from '@/services/recordedClasses/client';
+import { getDashboardReturnPath, goToLogin, hasSession } from '@/services/recordedClasses/client';
 import { studentClassesApi } from '@/services/recordedClasses/studentApi';
 
 function isSafeCheckoutUrl(value) {
@@ -26,7 +26,7 @@ export function useEnroll(onEnrolled) {
     const enroll = useCallback(async (classId) => {
         if (busyRef.current) return;
         if (!hasSession()) {
-            goToLogin();
+            goToLogin(getDashboardReturnPath());
             return;
         }
         busyRef.current = true;
