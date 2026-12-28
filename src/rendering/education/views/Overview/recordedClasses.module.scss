@@ -1,51 +1,190 @@
 @use '../../../../scss/breakpoints/breakpoints.scss' as *;
 @use '../../styles/glass' as *;
 
-// The way in to the recorded classes: copy on the left, a moving player preview on the right.
+// The way in to the recorded classes: big type on a slow aurora background, features below.
 .card {
-  @include glass(22px);
+  @include glass(24px);
   position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  align-items: center;
-  gap: clamp(28px, 4vw, 56px);
-  padding: clamp(28px, 4vw, 52px);
+  gap: clamp(36px, 5vw, 56px);
+  padding: clamp(44px, 7vw, 96px) clamp(22px, 5vw, 64px) clamp(28px, 4vw, 44px);
   overflow: hidden;
-
-  @include respond-to("tab") {
-    grid-template-columns: 1fr;
-  }
+  text-align: center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--edu-action) 14%, transparent), transparent 60%),
+    var(--edu-glass);
 }
 
-// Soft light behind the player.
-.glow {
+// ---- Background --------------------------------------------------------------
+
+.backdrop {
   position: absolute;
-  inset: -40% -20% auto 40%;
-  height: 140%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--edu-action) 26%, transparent), transparent);
-  filter: blur(20px);
+  z-index: -1;
+  inset: 0;
   pointer-events: none;
 }
 
-.copy,
-.preview {
+// Keeps the copy readable over the lit wall.
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(58% 46% at 50% 36%, rgba(4, 9, 20, 0.6), transparent 78%);
+
+  :global(html.light) &,
+  :global([data-theme="light"]) & {
+    background: radial-gradient(58% 46% at 50% 36%, rgba(255, 255, 255, 0.65), transparent 78%);
+  }
+}
+
+// A wall of class thumbnails: faint at rest, lit around the pointer.
+// --spot-* come from useSpotlight; with no pointer the radius is 0 and only the faint wall shows.
+.wallMask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(circle var(--spot-r, 0px) at var(--spot-x, 50%) var(--spot-y, 50%), #000 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0.1) 100%);
+  mask-image: radial-gradient(circle var(--spot-r, 0px) at var(--spot-x, 50%) var(--spot-y, 50%), #000 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0.1) 100%);
+}
+
+.wall {
+  position: absolute;
+  inset: -22% -14%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-content: center;
+  gap: 18px;
+  transform:
+    rotate(-8deg)
+    translate(calc(var(--spot-px, 0) * -28px), calc(var(--spot-py, 0) * -20px));
+
+  @include respond-to("md") {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tile {
   position: relative;
-  min-width: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+
+  // Play button.
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 34px;
+    height: 34px;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='white'/%3E%3C/svg%3E") center / 16px no-repeat,
+      rgba(6, 12, 28, 0.55);
+  }
+
+  // Watch progress.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: var(--progress, 40%);
+    height: 3px;
+    background: linear-gradient(90deg, var(--edu-action), #7c5cff);
+  }
+}
+
+// Coloured light under the pointer.
+.spotGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle calc(var(--spot-r, 0px) * 1.15) at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(70, 150, 255, 0.3),
+    rgba(124, 92, 255, 0.12) 45%,
+    transparent 75%
+  );
+  mix-blend-mode: screen;
+}
+
+.auroraA,
+.auroraB,
+.auroraC {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.auroraA {
+  top: -30%;
+  left: -10%;
+  width: 55%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--edu-action) 70%, transparent), transparent);
+  animation: driftA 18s ease-in-out infinite alternate;
+}
+
+.auroraB {
+  top: -20%;
+  right: -12%;
+  width: 50%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgba(124, 92, 255, 0.55), transparent);
+  animation: driftB 22s ease-in-out infinite alternate;
+}
+
+.auroraC {
+  bottom: -45%;
+  left: 25%;
+  width: 50%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgba(34, 211, 238, 0.35), transparent);
+  animation: driftA 26s ease-in-out infinite alternate-reverse;
+}
+
+// Fine grid that fades out towards the edges.
+.grid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(color-mix(in srgb, var(--text-primary) 7%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, color-mix(in srgb, var(--text-primary) 7%, transparent) 1px, transparent 1px) 0 0 / 48px 48px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 35%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(70% 60% at 50% 35%, #000 20%, transparent 75%);
+}
+
+// ---- Copy --------------------------------------------------------------------
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 16px;
-  padding: 6px 12px;
+  margin-bottom: 22px;
+  padding: 7px 14px;
   border: 1px solid var(--edu-line);
   border-radius: 999px;
   background: var(--edu-inset);
+  backdrop-filter: blur(8px);
   color: var(--edu-accent);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -58,302 +197,111 @@
   animation: pulse 1.8s ease-out infinite;
 }
 
-.lead {
-  max-width: 46ch;
-  margin: 14px 0 0;
-  color: var(--text-secondary);
-  font-size: var(--edu-lead-size);
-  line-height: 1.6;
+.title {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-roboto-sans);
+  font-size: clamp(44px, 8vw, 96px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
+
+.gradient {
+  font-weight: 700;
+  background: linear-gradient(100deg, var(--edu-accent) 0%, #7c5cff 45%, #22d3ee 90%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 8s ease-in-out infinite alternate;
+}
+
+.lead {
+  max-width: 52ch;
+  margin: 22px 0 0;
+  color: var(--text-secondary);
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.actions {
+  justify-content: center;
+  margin-top: 34px;
+}
+
+// ---- Features ----------------------------------------------------------------
 
 .features {
   display: grid;
-  gap: 14px;
-  margin: 26px 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
   padding: 0;
+  border-top: 1px solid var(--edu-line);
   list-style: none;
+
+  @include respond-to("md") {
+    grid-template-columns: 1fr;
+  }
 
   li {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 28px 20px 4px;
+
+    & + li {
+      border-left: 1px solid var(--edu-line);
+
+      @include respond-to("md") {
+        border-top: 1px solid var(--edu-line);
+        border-left: 0;
+      }
+    }
   }
 
   strong {
-    display: block;
+    margin-top: 8px;
     color: var(--text-primary);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
   }
 
   strong + span {
-    display: block;
-    margin-top: 2px;
+    max-width: 30ch;
     color: var(--text-secondary);
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.55;
   }
 }
 
 .featureIcon {
   display: grid;
-  flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--edu-line);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--edu-action) 14%, transparent);
+  border-radius: 14px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--edu-action) 24%, transparent), color-mix(in srgb, #7c5cff 16%, transparent));
   color: var(--edu-accent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--edu-action) 20%, transparent);
 }
 
-// Player preview. The screen stays dark in both themes, like a real video.
-.preview {
-  display: grid;
-  gap: 14px;
-  transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
-  transition: transform 0.5s ease;
+// ---- Motion ------------------------------------------------------------------
 
-  .card:hover & {
-    transform: none;
-  }
-
-  @include respond-to("tab") {
-    transform: none;
-  }
+@keyframes driftA {
+  to { transform: translate(12%, 10%) scale(1.15); }
 }
 
-.screen {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 100% 25%,
-    radial-gradient(120% 100% at 30% 0%, #12355c 0%, #0a1626 55%, #05090f 100%);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+@keyframes driftB {
+  to { transform: translate(-14%, 12%) scale(0.9); }
 }
 
-.chart {
-  position: absolute;
-  inset: 14% 8% 26%;
-  display: flex;
-  align-items: flex-end;
-  gap: 4%;
-}
-
-.candleUp,
-.candleDown {
-  position: relative;
-  flex: 1;
-  border-radius: 3px;
-  transform-origin: bottom;
-  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-
-  // Wick.
-  &::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: -14%;
-    bottom: -8%;
-    width: 1.5px;
-    background: currentColor;
-    opacity: 0.5;
-    transform: translateX(-50%);
-    z-index: -1;
-  }
-}
-
-.candleUp {
-  color: #2fd18b;
-  background: linear-gradient(#2fd18b, rgba(47, 209, 139, 0.35));
-}
-
-.candleDown {
-  color: #ff5c6c;
-  background: linear-gradient(#ff5c6c, rgba(255, 92, 108, 0.35));
-}
-
-.play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 62px;
-  height: 62px;
-  padding-left: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-  backdrop-filter: blur(8px);
-  transform: translate(-50%, -50%);
-  transition: transform 0.3s ease, background 0.3s ease;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    border: 2px solid rgba(255, 255, 255, 0.5);
-    animation: ring 2.2s ease-out infinite;
-  }
-
-  .card:hover & {
-    background: var(--brand-primary, #0096ff);
-    transform: translate(-50%, -50%) scale(1.08);
-  }
-}
-
-.resume {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
-  font-size: 11.5px;
-  font-weight: 600;
-  backdrop-filter: blur(6px);
-}
-
-.controls {
-  position: absolute;
-  inset: auto 12px 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.time {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-.track {
-  position: relative;
-  flex: 1;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.progress {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 52%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #45cbff, #0096ff);
-  animation: play 6s linear infinite alternate;
-
-  &::after {
-    content: "";
-    position: absolute;
-    right: -5px;
-    top: 50%;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 10px rgba(69, 203, 255, 0.8);
-    transform: translateY(-50%);
-  }
-}
-
-.lessons {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 14px;
-    border: 1px solid var(--edu-line);
-    border-radius: 12px;
-    background: var(--edu-inset);
-    color: var(--text-secondary);
-    font-size: 13.5px;
-  }
-}
-
-.lessonMark {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--edu-line);
-  border-radius: 50%;
-  font-size: 11.5px;
-  font-weight: 600;
-
-  svg {
-    width: 14px;
-    height: 14px;
-  }
-}
-
-.lessonTitle {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.done .lessonMark {
-  border-color: transparent;
-  background: color-mix(in srgb, #2fd18b 20%, transparent);
-  color: #2fd18b;
-}
-
-.playing {
-  border-color: color-mix(in srgb, var(--edu-action) 55%, transparent) !important;
-  background: color-mix(in srgb, var(--edu-action) 12%, transparent) !important;
-  color: var(--text-primary) !important;
-
-  .lessonMark {
-    border-color: transparent;
-    background: var(--edu-action);
-    color: #fff;
-  }
-}
-
-.next {
-  opacity: 0.7;
-}
-
-// Equaliser beside the lesson that is playing.
-.bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 14px;
-
-  i {
-    width: 3px;
-    height: 100%;
-    border-radius: 2px;
-    background: var(--edu-accent);
-    transform-origin: bottom;
-    animation: eq 0.9s ease-in-out infinite;
-
-    &:nth-child(2) { animation-delay: 0.2s; }
-    &:nth-child(3) { animation-delay: 0.4s; }
-  }
-}
-
-@keyframes rise {
-  from { transform: scaleY(0); opacity: 0; }
+@keyframes shimmer {
+  to { background-position: 100% 0; }
 }
 
 @keyframes pulse {
@@ -361,31 +309,16 @@
   100% { box-shadow: 0 0 0 0 rgba(255, 77, 94, 0); }
 }
 
-@keyframes ring {
-  from { transform: scale(1); opacity: 0.8; }
-  to { transform: scale(1.6); opacity: 0; }
-}
-
-@keyframes play {
-  from { width: 38%; }
-  to { width: 66%; }
-}
-
-@keyframes eq {
-  0%, 100% { transform: scaleY(0.35); }
-  50% { transform: scaleY(1); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .preview,
-  .liveDot,
-  .candleUp,
-  .candleDown,
-  .play,
-  .play::before,
-  .progress,
-  .bars i {
-    animation: none !important;
-    transition: none !important;
+  .auroraA,
+  .auroraB,
+  .auroraC,
+  .gradient,
+  .liveDot {
+    animation: none;
+  }
+
+  .wall {
+    transform: rotate(-8deg);
   }
 }
