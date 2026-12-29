@@ -62,8 +62,8 @@ export function WithdrawModal({
                         <form onSubmit={handleWithdrawSubmit} className={styles.modalForm}>
                             {/* Balance Notice */}
                             <div className={styles.modalBalanceBox}>
-                                <span className={styles.balanceLabel}>{t('affiliate.withdrawableBalance', 'Withdrawable Balance')}</span>
-                                <span className={styles.balanceAmount}>${withdrawableBal.toFixed(2)} USDT</span>
+                                <span className={styles.balanceLabel}>{t('affiliate.walletBalance', 'Wallet Balance')}</span>
+                                <span className={styles.balanceAmount}>{withdrawableBal.toFixed(2)} USDT</span>
                             </div>
 
                             {/* Minimum Balance / Insufficient Alert Notice */}

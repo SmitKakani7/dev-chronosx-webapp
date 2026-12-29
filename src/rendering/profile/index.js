@@ -3,9 +3,11 @@
 import { getStoredValue } from '@/lib/lunarWolfStorage';
 import CommonSectionHeader from '@/components/CommonSectionHeader';
 import React, { useEffect, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import styles from './profile.module.scss';
 import CreditHistory from '@/rendering/creditHistory';
+import Wallet from '@/rendering/lunarArena/Wallet';
+import arenaStyles from '@/rendering/lunarArena/lunarArena.module.scss';
 import { fetchVisibleTabNames, getVisibleTabNamesSync, checkPermissionInSet } from '@/lib/useTabPermission';
 import { toast } from '@/components/toast';
 import { isValidPhoneNumber } from 'react-phone-number-input';
@@ -53,6 +55,7 @@ function parseLogins(rawLogins) {
 }
 
 export default function Profile() {
+    const pathname = usePathname();
     const router = useRouter();
     const searchParams = useSearchParams();
     const tabParam = searchParams?.get('tab');
@@ -119,8 +122,18 @@ export default function Profile() {
         return () => window.removeEventListener('tab_permissions:updated', onTabPerms);
     }, []);
 
+    const handleTabChange = (nextTab) => {
+        setActiveTab(nextTab);
+        if (tabParam && tabParam !== nextTab) {
+            const params = new URLSearchParams(searchParams?.toString() || '');
+            params.delete('tab');
+            const query = params.toString();
+            router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+        }
+    };
+
     useEffect(() => {
-        if (tabParam && ['profile', 'security', 'activity_log', 'credit_history', 'payment_history', 'preferences', 'notifications'].includes(tabParam)) {
+        if (tabParam && ['profile', 'security', 'activity_log', 'wallet', 'credit_history', 'payment_history', 'preferences', 'notifications'].includes(tabParam)) {
             if (tabParam === 'notifications' && visibleTabNames && !checkPermissionInSet(visibleTabNames, 'notifications')) {
                 setActiveTab('profile');
             } else {
@@ -447,6 +460,15 @@ export default function Profile() {
             )
         },
         {
+            id: 'wallet',
+            title: t('nav.wallet', 'Wallet'),
+            icon: (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M20 7H5a2 2 0 0 1 0-4h12v4M3 5v13a2 2 0 0 0 2 2h15V7m0 4h-5v5h5m-3-2.5h.01" />
+                </svg>
+            )
+        },
+        {
             id: 'credit_history',
             title: t('creditHistory.title', 'Credit History'),
             icon: (
@@ -513,7 +535,7 @@ export default function Profile() {
                 <ProfileSidebarNav
                     subMenuItems={subMenuItems}
                     activeTab={activeTab}
-                    setActiveTab={setActiveTab}
+                    setActiveTab={handleTabChange}
                 />
 
                 {/* 2. Middle Column: Main Profile Area */}
@@ -553,6 +575,14 @@ export default function Profile() {
                         />
                     )}
 
+                    {activeTab === 'wallet' && (
+                        <div className={styles.tabContentPanel}>
+                            <div className={`${arenaStyles.arena} ${arenaStyles.arenaEmbedded}`}>
+                                <Wallet embedded />
+                            </div>
+                        </div>
+                    )}
+
                     {activeTab === 'credit_history' && (
                         <div className={styles.tabContentPanel}>
                             <CreditHistory embedded={true} />
@@ -587,7 +617,7 @@ export default function Profile() {
                     canViewPlans={canViewPlans}
                     router={router}
                     setShowPasswordModal={setShowPasswordModal}
-                    setActiveTab={setActiveTab}
+                    setActiveTab={handleTabChange}
                     setShowLogoutConfirm={setShowLogoutConfirm}
                     isPhoneVerified={isPhoneVerified}
                     onVerifyPhoneClick={() => setShowOtpModal(true)}

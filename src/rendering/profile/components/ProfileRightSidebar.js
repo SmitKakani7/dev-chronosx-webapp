@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import { useArenaWallet } from '@/hooks/useArenaWallet';
+import { formatMoney, hasNumber } from '@/lib/tournamentHelpers';
 
 import styles from '../profile.module.scss';
 
@@ -16,6 +18,8 @@ export default function ProfileRightSidebar({
     onVerifyPhoneClick,
     t
 }) {
+    const { available, currency, loaded: walletLoaded } = useArenaWallet();
+
     return (
         <div className={styles.rightSidebar}>
             {/* Card 1: Account Summary */}
@@ -48,6 +52,25 @@ export default function ProfileRightSidebar({
                         <div className={styles.creditsNumbers}>
                             <h3 className={styles.creditsAmount}>
                                 {credits} <span>{t('topbar.credits', 'credits')}</span>
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Live Wallet Balance Box */}
+                <div className={styles.creditsCardBox} style={{ marginTop: '10px' }}>
+                    <div className={styles.creditsHead}>
+                        <span className={styles.creditsLabel}>{t('affiliate.walletBalance', 'Wallet Balance')}</span>
+                        <button type="button" onClick={() => setActiveTab('wallet')} className={styles.viewPlansBtn}>
+                            {t('affiliate.openWallet', 'Open wallet')} →
+                        </button>
+                    </div>
+
+                    <div className={styles.creditsValueRow}>
+                        <div className={styles.creditsNumbers}>
+                            <h3 className={styles.creditsAmount}>
+                                {walletLoaded && hasNumber(available) ? formatMoney(available, true) : '—'}{' '}
+                                <span>{currency || 'USDT'}</span>
                             </h3>
                         </div>
                     </div>

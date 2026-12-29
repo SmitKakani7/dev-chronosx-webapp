@@ -6,11 +6,13 @@ import { useTournamentNotifications } from '@/hooks/useTournamentNotifications';
 import {
   ARENA,
   ARENA_WALLET,
+  arePlacementsPending,
   extractList,
   formatLocalDate,
   formatMoney,
   getPrizesTotal,
   hasNumber,
+  isAdminSelectedMode,
   isBlockedStatus,
   isFinalTournamentStatus,
   LEADERBOARD_PAGE_SIZE,
@@ -134,6 +136,8 @@ export function Leaderboard({
       (entry?.rank
         ? {
             rank: entry.rank,
+            prize_position: entry.prize_position ?? null,
+            placement_source: entry.placement_source ?? null,
             trader: 'You',
             pnl: entry.pnl,
             pnl_percent: entry.pnl_percent,
@@ -145,39 +149,73 @@ export function Leaderboard({
     if (fallbackOwn) visible.push({ ...fallbackOwn, is_me: true });
   }
 
+  const adminSelected = isAdminSelectedMode(tournament);
+  const placementsPending = arePlacementsPending(tournament);
+  const showFinalPlaceMode = final && adminSelected;
   const pageCount = Math.max(1, Math.ceil(total / LEADERBOARD_PAGE_SIZE));
   const prizeLabel = 'Win prize';
-  const columns = [
-    { key: 'rank', label: 'Rank' },
-    { key: 'trader', label: 'Trader' },
-    { key: 'pnl', label: 'Profit / loss' },
-    { key: 'prize', label: prizeLabel, desktop: true },
-  ];
+  const columns = showFinalPlaceMode
+    ? [
+        { key: 'place', label: 'Place' },
+        { key: 'trader', label: 'Trader' },
+        { key: 'rankByProfit', label: 'Rank by profit', desktop: true },
+        { key: 'pnl', label: 'Profit / loss' },
+        { key: 'prize', label: prizeLabel, desktop: true },
+      ]
+    : [
+        { key: 'rank', label: 'Rank' },
+        { key: 'trader', label: 'Trader' },
+        { key: 'pnl', label: 'Profit / loss' },
+        ...(placementsPending ? [] : [{ key: 'prize', label: prizeLabel, desktop: true }]),
+      ];
 
   const rows = visible.map((row) => {
-    const rowKey = `${tournamentId}:${row.rank}:${row.trader}`;
+    const rowKey = `${tournamentId}:${row.prize_position ?? 'np'}:${row.rank ?? 'nr'}:${row.trader}`;
     const isExpanded = expanded === rowKey;
     const rowStatus = normalizeStatus(row.status);
     const isBadged = isBlockedStatus(rowStatus) || rowStatus === 'DISQUALIFIED';
+    const isOrganiserSelected = showFinalPlaceMode && row.placement_source === 'ADMIN_SELECTED';
     const prizeValue = hasNumber(row.prize) && Number(row.prize) > 0 ? <Money value={row.prize} /> : '—';
     const accountBadge = isBadged
       ? <StatusBadge status={rowStatus === 'BLOCKING' ? 'BLOCKED' : rowStatus} />
       : null;
+    const sourceBadge = isOrganiserSelected
+      ? <span className={styles.badge} data-tone="info">Organiser’s selection</span>
+      : null;
+
+    const placeCell = hasNumber(row.prize_position) ? (
+      <span
+        className={styles.rankChip}
+        data-rank={Number(row.prize_position) <= 3 ? Number(row.prize_position) : undefined}
+      >
+        #{row.prize_position}
+      </span>
+    ) : (
+      '—'
+    );
+
+    const rankCell = (
+      <span
+        className={styles.rankChip}
+        data-rank={!placementsPending && row.rank <= 3 ? row.rank : undefined}
+      >
+        {hasNumber(row.rank) ? `#${row.rank}` : '—'}
+      </span>
+    );
 
     return {
       key: rowKey,
       mine: Boolean(row.is_me),
       cells: {
-        rank: (
-          <span className={styles.rankChip} data-rank={row.rank <= 3 ? row.rank : undefined}>
-            #{row.rank}
-          </span>
-        ),
+        place: placeCell,
+        rank: rankCell,
+        rankByProfit: hasNumber(row.rank) ? `#${row.rank}` : '—',
         trader: (
           <>
             <div className={styles.desktopTrader}>
               {row.trader}
               {row.is_me && <span className={styles.badge} data-tone="info">You</span>}
+              {sourceBadge}
               {accountBadge}
             </div>
             <div className={styles.mobileTrader}>
@@ -190,17 +228,23 @@ export function Leaderboard({
                 {row.is_me && <span className={styles.badge} data-tone="info">You</span>}
                 <span aria-hidden="true">{isExpanded ? '−' : '+'}</span>
               </button>
+              {sourceBadge}
               {accountBadge}
               {isExpanded && (
                 <dl>
-                  <div><dt>{prizeLabel}</dt><dd>{prizeValue}</dd></div>
+                  {showFinalPlaceMode && (
+                    <div><dt>Rank by profit</dt><dd>{hasNumber(row.rank) ? `#${row.rank}` : '—'}</dd></div>
+                  )}
+                  {!placementsPending && (
+                    <div><dt>{prizeLabel}</dt><dd>{prizeValue}</dd></div>
+                  )}
                 </dl>
               )}
             </div>
           </>
         ),
         pnl: <PnlValue pnl={row.pnl} pnlPercent={row.pnl_percent} />,
-        prize: prizeValue,
+        ...(placementsPending ? {} : { prize: prizeValue }),
       },
     };
   });
@@ -386,20 +430,27 @@ export function ArenaLeaderboard() {
   );
 }
 
-function ResultPodium({ leaders }) {
-  if (!leaders || leaders.length === 0) return null;
-  const order = leaders.length >= 3 ? [1, 0, 2] : leaders.map((_, i) => i);
+function ResultPodium({ leaders, adminSelected = false }) {
+  const placed = adminSelected
+    ? leaders.filter((row) => hasNumber(row.prize_position))
+    : leaders;
+  if (!placed || placed.length === 0) return null;
+  const order = placed.length >= 3 ? [1, 0, 2] : placed.map((_, i) => i);
 
   return (
     <div className={styles.podium}>
       {order.map((index) => {
-        const row = leaders[index];
+        const row = placed[index];
         if (!row) return null;
+        const position = adminSelected ? Number(row.prize_position) : Number(row.rank);
         return (
-          <article className={styles.panel} key={`${row.rank}-${row.trader}`} data-first={index === 0 || undefined}>
-            <span className={styles.rankChip} data-rank={row.rank <= 3 ? row.rank : undefined}>{row.rank}</span>
-            <span className={styles.overline}>{placementLabel(row.rank)} place</span>
+          <article className={styles.panel} key={`${position}-${row.trader}`} data-first={index === 0 || undefined}>
+            <span className={styles.rankChip} data-rank={position <= 3 ? position : undefined}>{position}</span>
+            <span className={styles.overline}>{placementLabel(position)} place</span>
             <strong>{row.trader}</strong>
+            {adminSelected && row.placement_source === 'ADMIN_SELECTED' && (
+              <span className={styles.badge} data-tone="info">Organiser’s selection</span>
+            )}
             <PnlValue pnl={row.pnl} pnlPercent={row.pnl_percent} />
             <span className={styles.podiumPrize}>
               {hasNumber(row.prize) && Number(row.prize) > 0 ? <Money value={row.prize} /> : '—'}
@@ -417,19 +468,32 @@ export function FinalResults({ tournament, entry, refreshTick = 0 }) {
     setTopThree(rows);
   }, []);
 
+  const adminSelected = isAdminSelectedMode(tournament);
+  const finalPlace = adminSelected ? entry?.prize_position : entry?.rank;
+  const hasFinalPlace = hasNumber(finalPlace);
+  const showResultCard = adminSelected ? Boolean(entry) : Boolean(entry?.rank);
   const prizeAmount = hasNumber(entry?.prize) && Number(entry.prize) > 0 ? Number(entry.prize) : 0;
 
   return (
     <>
-      <ResultPodium leaders={topThree} />
-      {entry?.rank && (
+      <ResultPodium leaders={topThree} adminSelected={adminSelected} />
+      {showResultCard && (
         <section className={styles.panel}>
           <div className={styles.sectionHeading}>
             <div>
               <h3>Your result</h3>
               <p>
-                You finished <strong>#{entry.rank}{tournament.entries_count ? ` of ${tournament.entries_count}` : ''}</strong>
-                {hasNumber(entry.pnl) ? <> with <PnlValue pnl={entry.pnl} pnlPercent={entry.pnl_percent} />.</> : '.'}
+                {hasFinalPlace ? (
+                  <>
+                    You finished <strong>#{finalPlace}{tournament.entries_count ? ` of ${tournament.entries_count}` : ''}</strong>
+                    {adminSelected && hasNumber(entry?.rank) && Number(entry.rank) !== Number(finalPlace)
+                      ? <> (rank by profit #{entry.rank})</>
+                      : null}
+                  </>
+                ) : (
+                  <>No final place</>
+                )}
+                {hasNumber(entry?.pnl) ? <> with <PnlValue pnl={entry.pnl} pnlPercent={entry.pnl_percent} />.</> : '.'}
                 {prizeAmount > 0 ? (
                   <> Prize <strong><Money value={prizeAmount} /></strong> added to wallet.</>
                 ) : null}

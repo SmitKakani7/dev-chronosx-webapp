@@ -34,6 +34,15 @@ import { isNavItemActive } from '@/components/sidebar/sidebarNavConfig';
 import { ARENA } from '@/lib/tournamentHelpers';
 import { WalletChip } from '@/rendering/lunarArena/arenaUi';
 
+const WALLET_CHIP_ROUTES = [
+  ARENA,
+  '/dashboard',
+  '/recorded-classes',
+  '/my-recorded-classes',
+  '/education',
+  '/profile',
+];
+
 const ROUTE_TITLE_MAP = {
   '/dashboard': 'nav.dashboard|Dashboard',
   '/chart-scanner': 'nav.chartScanner|AI Chart Scanner',
@@ -543,7 +552,7 @@ const Topbar = ({ onMenuClick }) => {
 
           {/* Light / Dark Theme Toggle */}
           {/* <ThemeToggle /> */}
-          {isNavItemActive(pathname, ARENA) && <WalletChip />}
+          {WALLET_CHIP_ROUTES.some((route) => isNavItemActive(pathname, route)) && <WalletChip />}
 
           {/* Credits Badge with 2-Option Dropdown */}
           <div className={styles.creditsWrapper} ref={creditsMenuRef}>

@@ -5,7 +5,9 @@ import { tournamentApi } from '@/services/tournamentApi';
 import { useTournamentNotifications } from '@/hooks/useTournamentNotifications';
 import {
   ARENA,
+  arePlacementsPending,
   extractList,
+  isAdminSelectedMode,
   isBlockedStatus,
   normalizeStatus,
   tournamentPath,
@@ -88,6 +90,7 @@ export default function MyTournaments() {
     const prize = entry.prize ?? entry.prize_amount ?? null;
     return {
       entry,
+      tournament,
       tournamentId,
       title,
       tournamentStatus,
@@ -121,11 +124,16 @@ export default function MyTournaments() {
   });
 
   const rows = filtered.map((item) => {
-    const { entry, tournamentId, title, tournamentStatus, entryStatus, blocked, prize, canUnblock } = item;
+    const { entry, tournament, tournamentId, title, tournamentStatus, entryStatus, blocked, prize, canUnblock } = item;
     const needsReview = tournamentStatus === 'LIVE' && blocked && canUnblock;
     const actionLabel = needsReview ? 'Review' : tournamentStatus === 'COMPLETED' ? 'Results' : 'Open';
     const accountBadgeStatus =
       tournamentStatus === 'COMPLETED' && entryStatus === 'ACTIVE' ? 'FINISHED' : entryStatus;
+
+    const isSelectedCompleted =
+      tournamentStatus === 'COMPLETED' && isAdminSelectedMode(tournament);
+    const displayPlace = isSelectedCompleted ? entry.prize_position : entry.rank;
+    const placementsPending = arePlacementsPending(tournament);
 
     return {
       key: entry.id || tournamentId,
@@ -137,11 +145,14 @@ export default function MyTournaments() {
           <div className={styles.inline}>
             <StatusBadge status={accountBadgeStatus} />
             {item.tradingLocked && <StatusBadge status="TRADING_LOCKED" />}
+            {isSelectedCompleted && entry.placement_source === 'ADMIN_SELECTED' && (
+              <span className={styles.badge} data-tone="info">Organiser’s selection</span>
+            )}
           </div>
         ),
         pnl: entry.pnl !== null && entry.pnl !== undefined ? <PnlValue pnl={entry.pnl} pnlPercent={entry.pnl_percent} /> : '—',
-        rank: entry.rank ? `#${entry.rank}` : '—',
-        prize: prize ? <Money value={prize} /> : '—',
+        rank: displayPlace ? `#${displayPlace}` : '—',
+        prize: placementsPending ? '—' : prize ? <Money value={prize} /> : '—',
         action: (
           <ArenaLink
             className={needsReview ? styles.tableBtnPrimary : styles.tableBtn}

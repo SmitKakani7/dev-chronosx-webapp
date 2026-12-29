@@ -309,12 +309,20 @@ export function getNotificationRedirectUrl(notification) {
     if (
         cat === 'prize_credited' ||
         cat === 'withdrawal_approved' ||
-        cat === 'withdrawal_rejected'
-    ) return '/lunar-arena/wallet';
+        cat === 'withdrawal_rejected' ||
+        cat === 'affiliate_commission_credited' ||
+        cat === 'commission_received' ||
+        cat === 'commission_released'
+    ) return '/profile?tab=wallet';
     if (cat === 'tournament' || cat === 'tournaments' || cat === 'lunar_arena') {
         const evt = String(notification.event_type || '').toLowerCase().trim();
-        if (evt === 'prize_credited' || evt === 'withdrawal_approved' || evt === 'withdrawal_rejected') {
-            return '/lunar-arena/wallet';
+        if (
+            evt === 'prize_credited' ||
+            evt === 'withdrawal_approved' ||
+            evt === 'withdrawal_rejected' ||
+            evt === 'affiliate_commission_credited'
+        ) {
+            return '/profile?tab=wallet';
         }
         const tId = data?.tournament_id || data?.tournamentId;
         if (tId) return `/lunar-arena/tournaments/${encodeURIComponent(String(tId))}`;

@@ -87,22 +87,39 @@ export function WithdrawalsTab({
                                                 (item.status || '').toUpperCase() === 'PENDING' ? styles.statusPending :
                                                 styles.statusRejected
                                             }`}>
-                                                {item.status || 'PENDING'}
+                                                {(item.status || '').toUpperCase() === 'APPROVED'
+                                                    ? t('affiliate.statusPaidLabel', 'Paid')
+                                                    : (item.status || 'PENDING')}
                                             </span>
+                                            {(item.status || '').toUpperCase() === 'REJECTED' && (
+                                                <div style={{ fontSize: '11px', marginTop: '4px', opacity: 0.85 }}>
+                                                    {item.rejection_reason ? <div>{item.rejection_reason}</div> : null}
+                                                    <div>{t('affiliate.moneyBackInWallet', 'The money is back in your wallet')}</div>
+                                                </div>
+                                            )}
                                         </td>
                                         <td>
                                             {item.tx_hash ? (
-                                                <a
-                                                    href={`https://tronscan.org/#/transaction/${item.tx_hash}`}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className={styles.txLink}
-                                                >
-                                                    <span>{item.tx_hash.slice(0, 10)}...</span>
-                                                    <ExternalLinkIcon />
-                                                </a>
+                                                <div className={styles.addressBox}>
+                                                    <a
+                                                        href={`https://tronscan.org/#/transaction/${item.tx_hash}`}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className={styles.txLink}
+                                                    >
+                                                        <span>{item.tx_hash.slice(0, 10)}...</span>
+                                                        <ExternalLinkIcon />
+                                                    </a>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleCopyText?.(item.tx_hash, 'Transaction hash copied!')}
+                                                        className={styles.miniCopyIconBtn}
+                                                    >
+                                                        <CopyIcon />
+                                                    </button>
+                                                </div>
                                             ) : (
-                                                <span className={styles.pendingTxText}>{t('affiliate.processingSettlement', 'Processing settlement...')}</span>
+                                                <span className={styles.pendingTxText}>{t('affiliate.waitingForAdmin', 'Waiting for an admin')}</span>
                                             )}
                                         </td>
                                     </tr>

@@ -14,9 +14,11 @@ import {
   formatLocalDate,
   formatMoney,
   getPrizesTotal,
+  getReservedPlacesRule,
   getServerOffsetMs,
   getTournamentCountdownPhase,
   hasNumber,
+  hasReservedPositions,
   isBlockedStatus,
   isBlockRuleEnabled,
   isFreeFee,
@@ -86,6 +88,12 @@ function PreStartSection({
         ['Entry fee', formatFee(tournament.entry_fee), 'activity'],
         ['Joined', tournament.entries_count ?? 0, 'users', 'positive'],
       ]} />
+
+      {!entry && hasReservedPositions(tournament) && (
+        <div className={styles.notice} data-tone="info" role="note">
+          {getReservedPlacesRule(tournament.reserved_positions)}
+        </div>
+      )}
 
       {isActive && entry?.id ? (
         credentialsUnlocked ? (
@@ -213,6 +221,9 @@ function PreStartSection({
         <section className={styles.panel}>
           <h3>Rules</h3>
           <ul className={styles.rules}>
+            {hasReservedPositions(tournament) && (
+              <li>{getReservedPlacesRule(tournament.reserved_positions)}</li>
+            )}
             <li>
               Final rankings are based on profit from the {formatMoney(tournament.demo_balance)} demo balance
               {tournament.leverage ? ` (1:${tournament.leverage} leverage)` : ''}.

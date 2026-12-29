@@ -1,7 +1,6 @@
 import {
   DashboardGridIcon,
   TrophyIcon,
-  WalletIcon,
   AiTradeSparkIcon,
   AiChatBotIcon,
   AiStrategyIcon,
@@ -86,7 +85,6 @@ export const getNavSections = (t) => [
           { label: t('nav.tournaments', 'Tournaments'), href: "/lunar-arena", icon: TrophyIcon, exactMatch: true },
           { label: t('nav.myTournaments', 'My tournaments'), href: "/lunar-arena/my-tournaments", icon: AffiliateIcon },
           { label: t('nav.leaderboard', 'Leaderboard'), href: "/lunar-arena/leaderboard", icon: AiTradeAnalysisIcon },
-          { label: t('nav.wallet', 'Wallet'), href: "/lunar-arena/wallet", icon: WalletIcon },
         ]
       },
     ]
@@ -129,9 +127,12 @@ export function stripLocalePrefix(path) {
 
 export function getLocalizedHref(href, lang) {
   if (!href || href.startsWith('http')) return href;
+  const qIdx = href.indexOf('?');
+  const query = qIdx >= 0 ? href.slice(qIdx) : '';
   const clean = stripLocalePrefix(href);
   const currentLang = lang || 'en';
-  return clean === '/' ? `/${currentLang}` : `/${currentLang}${clean}`;
+  const path = clean === '/' ? `/${currentLang}` : `/${currentLang}${clean}`;
+  return `${path}${query}`;
 }
 
 /** Match current route to nav item (handles trailing slashes, locale prefixes, and nested paths). */

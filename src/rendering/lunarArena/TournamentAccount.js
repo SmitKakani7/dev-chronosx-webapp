@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { tournamentApi } from '@/services/tournamentApi';
 import {
+  arePlacementsPending,
   formatLocalDate,
   formatMoney,
   hasNumber,
@@ -312,6 +313,7 @@ export function AccountCard({ entry, tournament, serverOffsetMs = 0, showLogin, 
   const quoteAge = secondsSince(entry?.equity_at, serverOffsetMs);
   const pnl = hasNumber(entry?.pnl) ? Number(entry.pnl) : null;
   const blockEnabled = isBlockRuleEnabled(tournament);
+  const placementsPending = arePlacementsPending(tournament);
   const rankDisplay = entry?.rank
     ? `#${entry.rank}${tournament.entries_count ? ` of ${tournament.entries_count}` : ''}`
     : '—';
@@ -346,6 +348,12 @@ export function AccountCard({ entry, tournament, serverOffsetMs = 0, showLogin, 
       )}
 
       <StatCards items={accountStats} />
+
+      {placementsPending && (
+        <p className={styles.notice} data-tone="info" role="status">
+          Prize: decided when the tournament ends.
+        </p>
+      )}
 
       {blockEnabled && (
         <BlockLevelBar

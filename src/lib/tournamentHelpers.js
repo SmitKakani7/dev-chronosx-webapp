@@ -1,7 +1,7 @@
 export const ARENA = '/lunar-arena';
 export const ARENA_MY_TOURNAMENTS = `${ARENA}/my-tournaments`;
 export const ARENA_LEADERBOARD = `${ARENA}/leaderboard`;
-export const ARENA_WALLET = `${ARENA}/wallet`;
+export const ARENA_WALLET = '/profile?tab=wallet';
 export const tournamentPath = (id) => `${ARENA}/tournaments/${encodeURIComponent(id)}`;
 
 export const LIVE_POLL_MS = 15_000;
@@ -27,13 +27,46 @@ export const WITHDRAW_NETWORKS = ['TRC20', 'ERC20', 'BEP20', 'SOLANA'];
 
 export const WALLET_TX_TYPES = [
   'DEPOSIT',
-  'ENTRY_FEE',
-  'UNBLOCK_FEE',
   'PRIZE',
   'REFUND',
-  'WITHDRAWAL',
   'WITHDRAWAL_REFUND',
+  'AFFILIATE_COMMISSION',
+  'ENTRY_FEE',
+  'UNBLOCK_FEE',
+  'CLASS_PURCHASE',
+  'WITHDRAWAL',
 ];
+
+export const WALLET_TX_LABELS = {
+  DEPOSIT: 'Deposit',
+  PRIZE: 'Tournament prize',
+  REFUND: 'Refund',
+  WITHDRAWAL_REFUND: 'Withdrawal returned',
+  AFFILIATE_COMMISSION: 'Affiliate commission',
+  ENTRY_FEE: 'Tournament entry',
+  UNBLOCK_FEE: 'Unblock fee',
+  CLASS_PURCHASE: 'Class purchase',
+  WITHDRAWAL: 'Withdrawal',
+};
+
+export function formatWalletTxLabel(type) {
+  const key = String(type || '').toUpperCase().trim();
+  if (WALLET_TX_LABELS[key]) return WALLET_TX_LABELS[key];
+  if (!type) return 'Transaction';
+  return String(type)
+    .toLowerCase()
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+export function formatWalletTxDescription(type, description) {
+  if (!description) return '';
+  const text = String(description).trim();
+  if (String(type || '').toUpperCase().trim() === 'AFFILIATE_COMMISSION') {
+    return text.replace(/^Affiliate commission:\s*/i, '');
+  }
+  return text;
+}
 
 export const DEPOSIT_PURPOSES = [
   { value: '', label: 'All payments' },
@@ -73,6 +106,29 @@ export function isFreeFee(value) {
 /** Whether the tournament enforces a block rule (defaults true on older API responses). */
 export function isBlockRuleEnabled(tournament) {
   return tournament?.block_enabled !== false;
+}
+
+/** Whether prizes/places use organiser-selected top N mode (defaults false on older APIs). */
+export function isAdminSelectedMode(tournament) {
+  return tournament?.prize_selection_mode === 'ADMIN_SELECTED_TOP_N';
+}
+
+/** True when ADMIN_SELECTED_TOP_N has at least 1 reserved place to disclose before joining. */
+export function hasReservedPositions(tournament) {
+  return (
+    isAdminSelectedMode(tournament) &&
+    hasNumber(tournament?.reserved_positions) &&
+    Number(tournament.reserved_positions) > 0
+  );
+}
+
+/** True while final places and prizes are hidden until an ADMIN_SELECTED_TOP_N tournament completes. */
+export function arePlacementsPending(tournament) {
+  return isAdminSelectedMode(tournament) && Boolean(tournament?.placements_pending);
+}
+
+export function getReservedPlacesRule(reservedPositions) {
+  return `The first ${reservedPositions} final places of this tournament are reserved for participants selected by the organiser, each for a set place. All other places follow the ranking by profit. Prizes are paid by final place.`;
 }
 
 export function formatFee(value, exact = false) {

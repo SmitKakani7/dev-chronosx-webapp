@@ -1,11 +1,15 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import Link from 'next/link';
 import CommonSectionHeader from '@/components/CommonSectionHeader';
+import { getLocalizedHref } from '@/components/sidebar/sidebarNavConfig';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import { getStoredUser, getStoredUserId } from '@/lib/authSession';
 import { affiliateService, validateWalletAddress } from '@/services/affiliateService';
+import { walletApi } from '@/services/tournamentApi';
+import { ARENA_WALLET, extractList } from '@/lib/tournamentHelpers';
 import { toast } from '@/components/toast';
 import styles from './affiliate.module.scss';
 import {
@@ -19,6 +23,7 @@ import {
 } from './components/AffiliateIcons';
 import { WithdrawModal, QrModal } from './components/WithdrawModal';
 import { CommissionLedgerTab } from './components/CommissionLedgerTab';
+import { AffiliateEarningsTab } from './components/AffiliateEarningsTab';
 import { WithdrawalsTab } from './components/WithdrawalsTab';
 import { ReferralsTab } from './components/ReferralsTab';
 import { OverviewTab } from './components/OverviewTab';
@@ -27,7 +32,7 @@ import Loader from '@/components/loader';
 import { localizeServerText, useServerText, formatNumber } from '@/lib/i18n';
 
 export default function AffiliatePage() {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const { theme } = useTheme();
     const user = getStoredUser();
     const userId = getStoredUserId();
@@ -45,6 +50,8 @@ export default function AffiliatePage() {
     const [stats, setStats] = useState(null);
 
     const [commissionHistory, setCommissionHistory] = useState([]);
+    const [walletEarnings, setWalletEarnings] = useState([]);
+    const [earningsLoading, setEarningsLoading] = useState(false);
     const [withdrawalsList, setWithdrawalsList] = useState([]);
     const [referralsData, setReferralsData] = useState({
         total_referrals: 0,
@@ -135,12 +142,25 @@ export default function AffiliatePage() {
         }
     }, []);
 
+    const refreshEarnings = useCallback(async () => {
+        try {
+            setEarningsLoading(true);
+            const res = await walletApi.getTransactions({ type: 'AFFILIATE_COMMISSION', page: 1, limit: 50 });
+            setWalletEarnings(extractList(res, ['items']));
+        } catch (e) {
+            console.warn('Error refreshing wallet earnings:', e);
+        } finally {
+            setEarningsLoading(false);
+        }
+    }, []);
+
     const refreshAll = useCallback(() => {
         refreshDashboard();
         refreshLedger();
+        refreshEarnings();
         refreshWithdrawals();
         loadReferrals(1);
-    }, [refreshDashboard, refreshLedger, refreshWithdrawals, loadReferrals]);
+    }, [refreshDashboard, refreshLedger, refreshEarnings, refreshWithdrawals, loadReferrals]);
 
     // Connect Real-Time WebSocket for Affiliate Notifications
     useAffiliateWebSocket({
@@ -182,9 +202,10 @@ export default function AffiliatePage() {
         async function loadAffiliateData() {
             try {
                 setLoading(true);
-                const [dashRes, commRes, withRes, refRes] = await Promise.all([
+                const [dashRes, commRes, earnRes, withRes, refRes] = await Promise.all([
                     affiliateService.getDashboard().catch(() => null),
                     affiliateService.getCommissionHistory({ page: 1, limit: 20 }).catch(() => null),
+                    walletApi.getTransactions({ type: 'AFFILIATE_COMMISSION', page: 1, limit: 50 }).catch(() => null),
                     affiliateService.getWithdrawalHistory({ page: 1, limit: 20 }).catch(() => null),
                     affiliateService.getReferralsList({ page: 1, limit: 20 }).catch(() => null),
                 ]);
@@ -198,6 +219,9 @@ export default function AffiliatePage() {
                     }
                     if (commRes?.data) {
                         setCommissionHistory(commRes.data);
+                    }
+                    if (earnRes) {
+                        setWalletEarnings(extractList(earnRes, ['items']));
                     }
                     if (withRes?.data) {
                         setWithdrawalsList(withRes.data);
@@ -352,7 +376,6 @@ export default function AffiliatePage() {
     const activeRate = stats?.commission_eligible ? Number(stats?.active_commission_rate || 0) : 0;
     const totalSignups = Number(stats?.total_referrals ?? stats?.referral_count ?? 0);
     const qualifiedPaying = Number(stats?.qualified_referrals ?? stats?.active_traders ?? 0);
-    const pendingWithdrawalVal = Number(stats?.pending_withdrawal ?? stats?.pending_lock_balance ?? 0);
 
     if (loading) {
         return (
@@ -427,50 +450,26 @@ export default function AffiliatePage() {
 
                     <div className={`${styles.kpiCard} ${styles.highlightCard}`}>
                         <div className={styles.kpiTop}>
-                            <span className={styles.kpiLabel}>{t('affiliate.withdrawableBalance', 'Withdrawable Balance')}</span>
-                            {loading ? (
-                                <span className={styles.skeletonPulse} style={{ width: '65px', height: '18px', borderRadius: '99px' }} />
-                            ) : (
-                                <span className={styles.readyBadge}>{t('affiliate.readyPayout', 'Ready Payout')}</span>
-                            )}
+                            <span className={styles.kpiLabel}>{t('affiliate.walletBalance', 'Wallet Balance')}</span>
+                            <Link
+                                href={getLocalizedHref(ARENA_WALLET, language)}
+                                className={styles.readyBadge}
+                            >
+                                {t('affiliate.openWallet', 'Open wallet')}
+                            </Link>
                         </div>
                         <div className={styles.kpiValueEmerald}>
                             {loading ? (
                                 <div className={styles.skeletonPulse} style={{ width: '110px', height: '28px' }} />
                             ) : (
-                                `$${safeCurrency(stats.withdrawable_balance)}`
+                                `${safeCurrency(stats.withdrawable_balance)} USDT`
                             )}
                         </div>
                         <span className={styles.kpiSub}>
                             {loading ? (
                                 <span className={styles.skeletonPulse} style={{ width: '150px', height: '12px', marginTop: '2px' }} />
                             ) : (
-                                t('affiliate.availableInstant', 'Available for instant crypto withdrawal')
-                            )}
-                        </span>
-                    </div>
-
-                    <div className={styles.kpiCard}>
-                        <div className={styles.kpiTop}>
-                            <span className={styles.kpiLabel}>{t('affiliate.pendingLock', 'Pending Withdrawal')}</span>
-                            {loading ? (
-                                <span className={styles.skeletonPulse} style={{ width: '55px', height: '18px', borderRadius: '99px' }} />
-                            ) : (
-                                <span className={styles.pendingBadge}>{t('affiliate.rolling48h', 'Locked')}</span>
-                            )}
-                        </div>
-                        <div className={styles.kpiValueAmber}>
-                            {loading ? (
-                                <div className={styles.skeletonPulse} style={{ width: '90px', height: '26px' }} />
-                            ) : (
-                                `$${safeCurrency(pendingWithdrawalVal)}`
-                            )}
-                        </div>
-                        <span className={styles.kpiSub}>
-                            {loading ? (
-                                <span className={styles.skeletonPulse} style={{ width: '135px', height: '12px', marginTop: '2px' }} />
-                            ) : (
-                                t('affiliate.securityWindow', 'Open withdrawal requests')
+                                t('affiliate.paidIntoWallet', 'Your commission is paid into your wallet.')
                             )}
                         </span>
                     </div>
@@ -510,27 +509,6 @@ export default function AffiliatePage() {
                             )}
                         </span>
                     </div>
-
-                    <div className={styles.kpiCard}>
-                        <div className={styles.kpiTop}>
-                            <span className={styles.kpiLabel}>{t('affiliate.totalWithdrawn', 'Total Withdrawn')}</span>
-                            <WalletCryptoIcon />
-                        </div>
-                        <div className={styles.kpiValue}>
-                            {loading ? (
-                                <div className={styles.skeletonPulse} style={{ width: '95px', height: '26px' }} />
-                            ) : (
-                                `$${safeCurrency(stats.total_withdrawn)}`
-                            )}
-                        </div>
-                        <span className={styles.kpiSub}>
-                            {loading ? (
-                                <span className={styles.skeletonPulse} style={{ width: '145px', height: '12px', marginTop: '2px' }} />
-                            ) : (
-                                t('affiliate.processedOnChain', 'Processed on-chain to your wallets')
-                            )}
-                        </span>
-                    </div>
                 </div>
             </CommonSectionHeader>
 
@@ -547,10 +525,21 @@ export default function AffiliatePage() {
                     </button>
                     <button
                         type="button"
+                        className={`${styles.tabItem} ${activeTab === 'earnings' ? styles.tabActive : ''}`}
+                        onClick={() => {
+                            setActiveTab('earnings');
+                            refreshEarnings();
+                        }}
+                    >
+                        <span>{t('affiliate.tabEarnings', 'Earnings')}</span>
+                        {walletEarnings.length > 0 && <span className={styles.countBadge}>{walletEarnings.length}</span>}
+                    </button>
+                    <button
+                        type="button"
                         className={`${styles.tabItem} ${activeTab === 'ledger' ? styles.tabActive : ''}`}
                         onClick={() => setActiveTab('ledger')}
                     >
-                        <span>{t('affiliate.tabLedger', 'Commission Ledger')}</span>
+                        <span>{t('affiliate.tabPlanCommissions', 'Plan commissions')}</span>
                         {commissionHistory.length > 0 && <span className={styles.countBadge}>{commissionHistory.length}</span>}
                     </button>
                     <button
@@ -598,6 +587,16 @@ export default function AffiliatePage() {
                 />
             )}
 
+            {/* Tab: All Affiliate Earnings (wallet transactions) */}
+            {activeTab === 'earnings' && (
+                <AffiliateEarningsTab
+                    styles={styles}
+                    t={t}
+                    earnings={walletEarnings}
+                    loading={loading || earningsLoading}
+                />
+            )}
+
             {/* Tab 2: Commission Ledger Table */}
             {activeTab === 'ledger' && (
                 <CommissionLedgerTab
@@ -618,6 +617,12 @@ export default function AffiliatePage() {
                     t={t}
                     withdrawalsList={withdrawalsList}
                     setShowWithdrawModal={setShowWithdrawModal}
+                    handleCopyText={(text, msg) => {
+                        if (typeof navigator !== 'undefined' && text) {
+                            navigator.clipboard.writeText(String(text));
+                            toast.success(msg || 'Copied!');
+                        }
+                    }}
                     loading={loading}
                 />
             )}

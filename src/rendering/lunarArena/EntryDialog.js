@@ -11,7 +11,9 @@ import {
   DEPOSIT_CHAINS,
   formatFee,
   formatMoney,
+  getReservedPlacesRule,
   hasNumber,
+  hasReservedPositions,
   isBlockRuleEnabled,
   isFreeFee,
   previewBlockLevel,
@@ -172,6 +174,11 @@ export default function EntryDialog({
               </p>
             ) : (
               <p>No block rule: your account stays open until the end.</p>
+            )}
+            {hasReservedPositions(tournament) && (
+              <p className={styles.notice} data-tone="info">
+                {getReservedPlacesRule(tournament.reserved_positions)}
+              </p>
             )}
             <label className={styles.checkbox}>
               <input

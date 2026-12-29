@@ -155,6 +155,71 @@
 
 .podiumPrize { font-size: 20px; font-weight: 750; color: var(--arena-ink); }
 .balanceCard > strong { font-size: clamp(26px, 3.6vw, 34px); font-weight: 750; letter-spacing: -0.03em; color: var(--arena-ink); }
+
+.arenaEmbedded {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-block: 0;
+}
+
+.walletEmbeddedHeader {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--arena-line);
+
+  h2 {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+}
+
+.balanceCardRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.balanceCardInfo {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.balanceValueRow {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  strong {
+    font-size: clamp(26px, 3.2vw, 34px);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--arena-ink);
+  }
+}
+
+.walletUnit {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--arena-muted);
+  letter-spacing: 0.02em;
+}
+
+.balanceCardActions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .transactionDetail { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
 .transactionDetail small { width: 100%; color: var(--arena-muted); overflow-wrap: anywhere; }
 .inlineLink { color: var(--arena-accent-soft); text-decoration: none; font-weight: 600; &:hover { text-decoration: underline; } }
@@ -433,7 +498,7 @@
   .masthead, .sectionHeading { flex-wrap: wrap; }
   .masthead { padding: 12px 14px; gap: 10px; }
   .sectionHeading { gap: 9px; }
-  .modules { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; }
+  .modules { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; }
   .modules a { flex-direction: column; font-size: clamp(10px, 2.8vw, 11.5px); gap: 3px; padding: 7px 3px; white-space: normal; text-align: center; min-height: 48px; }
   .navCount { display: none; }
   .standingsControls { width: 100%; }

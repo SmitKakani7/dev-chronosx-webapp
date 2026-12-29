@@ -109,20 +109,18 @@ export const walletApi = {
   getDepositStatus: (depositOrOrderId) =>
     apiGet(`/deposit/${encodeURIComponent(depositOrOrderId)}/status`),
 
-  /** 5.5 POST /api/v1/affiliate/withdraw with source: "tournament" */
+  /** 3.3 POST /api/v1/affiliate/withdraw (always withdraws from wallet; no source field) */
   createWithdrawal: ({ amount, crypto_currency = 'USDT', network, wallet_address }) =>
     apiPost('/affiliate/withdraw', {
       amount: Number(amount),
       crypto_currency,
       network,
       wallet_address,
-      source: 'tournament',
     }),
 
-  /** 5.6 GET /api/v1/affiliate/withdrawals?source=tournament&page=&limit= */
+  /** 3.4 GET /api/v1/affiliate/withdrawals?page=&limit= (no source filter) */
   getWithdrawals: (params = {}) =>
     apiGet('/affiliate/withdrawals', {
-      source: 'tournament',
       page: params.page ?? 1,
       limit: params.limit ?? 20,
     }),

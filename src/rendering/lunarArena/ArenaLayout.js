@@ -10,7 +10,6 @@ import {
   ARENA,
   ARENA_LEADERBOARD,
   ARENA_MY_TOURNAMENTS,
-  ARENA_WALLET,
   extractList,
   isBlockedStatus,
   normalizeStatus,
@@ -81,7 +80,6 @@ export default function ArenaLayout({ children }) {
       tone: counts.blocked > 0 ? 'negative' : undefined,
     },
     { href: ARENA_LEADERBOARD, label: 'Leaderboard', icon: 'leaderboard' },
-    { href: ARENA_WALLET, label: 'Wallet', icon: 'wallet' },
   ];
 
   return (

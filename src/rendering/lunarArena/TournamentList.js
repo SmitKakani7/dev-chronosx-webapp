@@ -10,9 +10,11 @@ import {
   formatFee,
   formatMoney,
   getPrizesTotal,
+  getReservedPlacesRule,
   getServerOffsetMs,
   getTournamentCountdownPhase,
   hasNumber,
+  hasReservedPositions,
   isBlockedStatus,
   isBlockRuleEnabled,
   LIVE_POLL_MS,
@@ -107,6 +109,11 @@ function TournamentCard({ tournament, onRefetch }) {
         <div><dt>Demo balance</dt><dd>{formatMoney(tournament.demo_balance)}</dd></div>
         <div><dt>Trading days</dt><dd>{tournament.trading_days ?? '—'}</dd></div>
       </dl>
+      {!hasEntry && hasReservedPositions(tournament) && (
+        <p className={styles.notice} data-tone="info" style={{ fontSize: '12px' }}>
+          {getReservedPlacesRule(tournament.reserved_positions)}
+        </p>
+      )}
       {status === 'COMPLETED' ? (
         <div className={styles.completedMeta}>
           {winnerName ? (

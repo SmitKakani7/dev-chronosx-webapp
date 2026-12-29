@@ -11,6 +11,10 @@ import {
   DEPOSIT_PURPOSES,
   extractList,
   formatLocalDate,
+  formatSignedMoney,
+  formatWalletTxDescription,
+  formatWalletTxLabel,
+  hasNumber,
   isCompletedDepositStatus,
   isTerminalDepositStatus,
   normalizeStatus,
@@ -59,14 +63,10 @@ const WITHDRAW_COLUMNS = [
 ];
 
 function formatTxType(type) {
-  if (!type) return 'Transaction';
-  return String(type)
-    .toLowerCase()
-    .replace(/_/g, ' ')
-    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+  return formatWalletTxLabel(type);
 }
 
-export default function Wallet() {
+export default function Wallet({ embedded = false } = {}) {
   const {
     available,
     pending_withdrawal: pendingWithdrawal,
@@ -267,20 +267,37 @@ export default function Wallet() {
     setDialog(null);
   }
 
-  const txRows = transactions.map((record, idx) => ({
-    key: record.id || `tx-${idx}`,
-    cells: {
-      date: formatLocalDate(record.created_at),
-      type: <strong>{formatTxType(record.type)}</strong>,
-      detail: (
-        <div className={styles.transactionDetail}>
-          <span>{record.description || record.reference_id || '—'}</span>
-        </div>
-      ),
-      amount: <Money value={record.amount} signed />,
-      balance: record.balance_after !== undefined ? <Money value={record.balance_after} exact /> : '—',
-    },
-  }));
+  const copyTxHash = async (hash) => {
+    try {
+      await navigator.clipboard.writeText(String(hash));
+      toast.success('Transaction hash copied');
+    } catch {
+      toast.error('Clipboard unavailable');
+    }
+  };
+
+  const txRows = transactions.map((record, idx) => {
+    const desc = formatWalletTxDescription(record.type, record.description);
+    const amountNum = hasNumber(record.amount) ? Number(record.amount) : null;
+    return {
+      key: record.id || `tx-${idx}`,
+      cells: {
+        date: formatLocalDate(record.created_at),
+        type: <strong>{formatTxType(record.type)}</strong>,
+        detail: (
+          <div className={styles.transactionDetail}>
+            {desc ? <span>{desc}</span> : null}
+          </div>
+        ),
+        amount: (
+          <span data-tone={amountNum !== null && amountNum > 0 ? 'positive' : undefined}>
+            {formatSignedMoney(amountNum)}
+          </span>
+        ),
+        balance: record.balance_after !== undefined ? <Money value={record.balance_after} exact /> : '—',
+      },
+    };
+  });
 
   const depositRows = deposits.map((record, idx) => ({
     key: record.id || record.order_id || `dep-${idx}`,
@@ -305,22 +322,49 @@ export default function Wallet() {
     },
   }));
 
-  const withdrawalRows = withdrawals.map((record, idx) => ({
-    key: record.id || `wd-${idx}`,
-    cells: {
-      date: formatLocalDate(record.created_at),
-      network: `${record.crypto_currency || 'USDT'} · ${record.network || '—'}`,
-      address: (
-        <div className={styles.transactionDetail}>
-          <span style={{ wordBreak: 'break-all' }}>{record.wallet_address || '—'}</span>
-          {record.tx_hash && <small>TX: {record.tx_hash}</small>}
-          {record.rejection_reason && <small data-tone="negative">{record.rejection_reason}</small>}
-        </div>
-      ),
-      status: <StatusBadge status={record.status || 'PENDING'} />,
-      amount: <Money value={record.amount} exact />,
-    },
-  }));
+  const withdrawalRows = withdrawals.map((record, idx) => {
+    const st = normalizeStatus(record.status || 'PENDING');
+    const isApproved = st === 'APPROVED' || st === 'COMPLETED' || st === 'PAID';
+    const isRejected = st === 'REJECTED';
+    return {
+      key: record.id || `wd-${idx}`,
+      cells: {
+        date: formatLocalDate(record.created_at),
+        network: `${record.crypto_currency || 'USDT'} · ${record.network || '—'}`,
+        address: (
+          <div className={styles.transactionDetail}>
+            <span style={{ wordBreak: 'break-all' }}>{record.wallet_address || '—'}</span>
+            {st === 'PENDING' && <small>Waiting for an admin</small>}
+            {isApproved && record.tx_hash && (
+              <div className={styles.inline}>
+                <small style={{ wordBreak: 'break-all' }}>TX: {record.tx_hash}</small>
+                <button
+                  type="button"
+                  className={styles.tableBtn}
+                  onClick={() => copyTxHash(record.tx_hash)}
+                >
+                  Copy
+                </button>
+              </div>
+            )}
+            {isRejected && (
+              <>
+                {record.rejection_reason && <small data-tone="negative">{record.rejection_reason}</small>}
+                <small>The money is back in your wallet</small>
+              </>
+            )}
+          </div>
+        ),
+        status: (
+          <StatusBadge
+            status={record.status || 'PENDING'}
+            labelOverride={isApproved ? 'Paid' : undefined}
+          />
+        ),
+        amount: <Money value={record.amount} exact />,
+      },
+    };
+  });
 
   const counts = {
     transactions: transactions.length,
@@ -328,41 +372,94 @@ export default function Wallet() {
     withdrawals: withdrawals.length,
   };
 
+  const isBelowMinWithdrawal = walletLoaded && Number(available) < Number(minWithdrawal);
+  const isEmptyWallet = walletLoaded && Number(available) <= 0 && Number(pendingWithdrawal) <= 0;
+
+  const hasPendingWithdrawal = Number(pendingWithdrawal) > 0;
+
   return (
     <section className={styles.stack} aria-labelledby="wallet-title">
-      <div>
+      <div className={embedded ? styles.walletEmbeddedHeader : undefined}>
         <h2 id="wallet-title">Wallet</h2>
-        <p>For tournament fees and prizes ({currency}). AI credits and affiliate commission are separate.</p>
+        <p>Deposits, prizes and affiliate commission ({currency}). Use it for tournaments and classes, or withdraw it.</p>
       </div>
 
-      <div className={styles.split}>
+      <div className={hasPendingWithdrawal ? styles.split : styles.stack}>
         <section className={styles.balanceCard}>
-          <div className={styles.sectionHeading}>
-            <h3>Available</h3>
-            <span className={styles.iconBox}><Icon name="wallet" /></span>
-          </div>
-          <strong>{walletLoaded ? <Money value={available} exact /> : '—'}</strong>
-          <div className={styles.inline}>
-            <button className={styles.primary} type="button" onClick={() => setDialog('deposit')}>Deposit</button>
-            <button
-              className={styles.secondary}
-              type="button"
-              onClick={() => setDialog('withdraw')}
-              disabled={!walletLoaded || !(Number(available) > 0)}
-            >
-              Withdraw
-            </button>
-          </div>
+          {hasPendingWithdrawal ? (
+            <>
+              <div className={styles.sectionHeading}>
+                <h3>Available</h3>
+                <span className={styles.iconBox}><Icon name="wallet" /></span>
+              </div>
+              <div className={styles.balanceValueRow}>
+                <strong>{walletLoaded ? <Money value={available} exact /> : '—'}</strong>
+                {walletLoaded && currency && <span className={styles.walletUnit}>{currency}</span>}
+              </div>
+              {isEmptyWallet && (
+                <p>Your wallet is empty. Deposit, win a prize or earn commission.</p>
+              )}
+              <div className={styles.inline}>
+                <button className={styles.primary} type="button" onClick={() => setDialog('deposit')}>Deposit</button>
+                <button
+                  className={styles.secondary}
+                  type="button"
+                  onClick={() => setDialog('withdraw')}
+                  disabled={!walletLoaded || isBelowMinWithdrawal}
+                >
+                  Withdraw
+                </button>
+              </div>
+              {isBelowMinWithdrawal && (
+                <p style={{ fontSize: '12px' }}>Minimum withdrawal {minWithdrawal} {currency}</p>
+              )}
+            </>
+          ) : (
+            <div className={styles.balanceCardRow}>
+              <div className={styles.balanceCardInfo}>
+                <div className={styles.inline}>
+                  <span className={styles.iconBox}><Icon name="wallet" /></span>
+                  <h3>Available</h3>
+                </div>
+                <div className={styles.balanceValueRow}>
+                  <strong>{walletLoaded ? <Money value={available} exact /> : '—'}</strong>
+                  {walletLoaded && currency && <span className={styles.walletUnit}>{currency}</span>}
+                </div>
+                {isEmptyWallet && (
+                  <p>Your wallet is empty. Deposit, win a prize or earn commission.</p>
+                )}
+                {isBelowMinWithdrawal && (
+                  <p style={{ fontSize: '12px' }}>Minimum withdrawal {minWithdrawal} {currency}</p>
+                )}
+              </div>
+              <div className={styles.balanceCardActions}>
+                <button className={styles.primary} type="button" onClick={() => setDialog('deposit')}>Deposit</button>
+                <button
+                  className={styles.secondary}
+                  type="button"
+                  onClick={() => setDialog('withdraw')}
+                  disabled={!walletLoaded || isBelowMinWithdrawal}
+                >
+                  Withdraw
+                </button>
+              </div>
+            </div>
+          )}
         </section>
 
-        <section className={styles.balanceCard}>
-          <div className={styles.sectionHeading}>
-            <h3>Pending withdrawal</h3>
-            <span className={styles.iconBox}><Icon name="clock" /></span>
-          </div>
-          <strong>{walletLoaded ? <Money value={pendingWithdrawal} exact /> : '—'}</strong>
-          <p>{pendingWithdrawal > 0 ? 'Pending admin approval.' : 'No withdrawals pending right now.'}</p>
-        </section>
+        {hasPendingWithdrawal && (
+          <section className={styles.balanceCard}>
+            <div className={styles.sectionHeading}>
+              <h3>Pending withdrawal</h3>
+              <span className={styles.iconBox}><Icon name="clock" /></span>
+            </div>
+            <div className={styles.balanceValueRow}>
+              <strong>{walletLoaded ? <Money value={pendingWithdrawal} exact /> : '—'}</strong>
+              {walletLoaded && currency && <span className={styles.walletUnit}>{currency}</span>}
+            </div>
+            <p>Waiting for withdrawal</p>
+          </section>
+        )}
       </div>
 
       {paymentFailure && (
@@ -437,7 +534,7 @@ export default function Wallet() {
         txRows.length ? (
           <DataTable columns={TX_COLUMNS} rows={txRows} label="Wallet transactions" />
         ) : (
-          <EmptyState title="No wallet transactions yet." />
+          <EmptyState title="No entries yet." />
         )
       ) : tab === 'deposits' ? (
         depositRows.length ? (
