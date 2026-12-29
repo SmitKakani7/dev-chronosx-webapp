@@ -80,7 +80,7 @@ export default function AboutUs() {
   const pillars = [
     {
       num: '01',
-      href: '/our-ea',
+      href: '/ea-marketplace',
       title: t('aboutUs.pillars.p1Title', '01. Automated EA Solutions'),
       tagline: t('aboutUs.pillars.p1Tagline', 'Automation. Precision. Structured Execution.'),
       desc: t('aboutUs.pillars.p1Desc', 'Discover automated trading solutions designed to execute predefined strategies through supported trading platforms. Our Expert Advisors focus on systematic execution, strategy logic, and structured risk management.'),

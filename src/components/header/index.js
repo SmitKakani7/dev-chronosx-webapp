@@ -337,10 +337,10 @@ export default function Header() {
 
     const automateEaDropdownItems = useMemo(() => [
         {
-            label: t('header.automateEa.ourEa.title', 'Our EA'),
-            desc: t('header.automateEa.ourEa.desc', 'Flagship EUR/USD automated Expert Advisor with adaptive market logic and disciplined risk architecture.'),
-            href: '/our-ea',
-            badge: t('header.automateEa.ourEa.badge', 'FLAGSHIP'),
+            label: t('header.automateEa.ourEa.title', 'EA Marketplace'),
+            desc: t('header.automateEa.ourEa.desc', 'Explore automated Expert Advisors with transparent plans, setup tutorials, and disciplined risk architecture.'),
+            href: '/ea-marketplace',
+            badge: t('header.automateEa.ourEa.badge', 'MARKETPLACE'),
             icon: (
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="4" y="4" width="16" height="16" rx="3" />

@@ -275,8 +275,11 @@ export async function proxy(request) {
   if (normalizedPathname.startsWith("/broker/")) {
     return redirectWithSearch(`${prefixLang}${normalizedPathname.replace("/broker/", "/brokers/")}`);
   }
-  if (normalizedPathname === "/ourea") {
-    return redirectWithSearch(`${prefixLang}/our-ea`);
+  if (normalizedPathname === "/ourea" || normalizedPathname === "/our-ea") {
+    return redirectWithSearch(`${prefixLang}/ea-marketplace`);
+  }
+  if (normalizedPathname.startsWith("/our-ea/")) {
+    return redirectWithSearch(`${prefixLang}${normalizedPathname.replace("/our-ea/", "/ea-marketplace/")}`);
   }
   if (normalizedPathname === "/tools") {
     return redirectWithSearch(`${prefixLang}/calculator`);

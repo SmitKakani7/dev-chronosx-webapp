@@ -107,7 +107,7 @@ export default function Footer({ children }) {
           <div className={styles.navCol}>
             <h4>{t('header.automateEaTab', 'Automate EA')}</h4>
             <ul>
-              <li><Link href="/our-ea">{t('header.automateEa.ourEa.title', 'Our EA')}</Link></li>
+              <li><Link href="/ea-marketplace">{t('header.automateEa.ourEa.title', 'EA Marketplace')}</Link></li>
               <li><Link href="/collaboration">{t('header.automateEa.collaboration.title', 'Collaboration')}</Link></li>
             </ul>
           </div>

@@ -1,0 +1,289 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+/* ─── Confirmation Modal ─── */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: var(--color-overlay);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.confirmDialog {
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 26px 24px;
+    background: var(--bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-elevated), 0 0 36px rgba(var(--palette-emerald-rgb), 0.14);
+    color: var(--color-text-primary);
+    font-family: var(--font-roboto-sans);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+}
+
+.confirmIconCircle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary-subtle);
+    border: 1px solid var(--color-primary-border);
+    color: var(--brand-primary);
+    margin-bottom: 2px;
+}
+
+.confirmTitle {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.confirmDesc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.58;
+    color: var(--color-text-secondary);
+
+    strong {
+        color: var(--color-text-primary);
+        font-weight: 600;
+    }
+}
+
+.confirmEmailBox {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--color-card-solid);
+    border: 1px solid var(--color-border-subtle);
+    font-size: 13px;
+
+    span {
+        color: var(--color-text-muted);
+        white-space: nowrap;
+    }
+
+    strong {
+        color: var(--brand-accent-text);
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.inlineAlert {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    border: 1px solid rgba(var(--palette-red-500-rgb), 0.35);
+    background: var(--color-danger-subtle);
+    color: var(--color-danger);
+}
+
+.inlineAlertWarn {
+    border-color: rgba(245, 158, 11, 0.38);
+    background: var(--color-warning-subtle);
+    color: var(--color-warning);
+}
+
+.confirmActions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.cancelBtn {
+    width: 100%;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border-subtle);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-family: var(--font-roboto-sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+        border-color: var(--color-border-medium);
+        color: var(--color-text-primary);
+    }
+}
+
+.submitBtn {
+    width: 100%;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: var(--button-cta-bg);
+    color: var(--button-cta-text);
+    font-family: var(--font-roboto-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, opacity 0.18s ease;
+
+    &:hover:not(:disabled) {
+        background: var(--button-cta-hover-bg);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+/* ─── My Requests Read-Only Table ─── */
+.tableCard {
+    background: var(--bg-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.tableHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--color-border-subtle);
+    flex-wrap: wrap;
+
+    h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--color-text-primary);
+    }
+
+    span {
+        font-size: 12.5px;
+        color: var(--color-text-muted);
+    }
+}
+
+.tableScroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.requestsTable {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 780px;
+    font-size: 13.5px;
+
+    th,
+    td {
+        padding: 14px 18px;
+        text-align: left;
+        border-bottom: 1px solid var(--color-border-subtle);
+        white-space: nowrap;
+    }
+
+    th {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--color-text-muted);
+        background: var(--color-card-solid);
+    }
+
+    tbody tr {
+        transition: background 0.15s ease;
+
+        &:hover {
+            background: var(--color-hover-bg);
+        }
+
+        &:last-child td {
+            border-bottom: none;
+        }
+    }
+}
+
+.requestNumberBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: var(--color-primary-subtle);
+    border: 1px solid var(--color-primary-border);
+    color: var(--brand-accent-text);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.strategyLinkCell {
+    color: var(--color-text-primary);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+        color: var(--brand-primary);
+    }
+}
+
+.statusBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.status_pending {
+    background: var(--color-warning-subtle);
+    border-color: rgba(245, 158, 11, 0.38);
+    color: var(--color-warning);
+}
+
+.status_review {
+    background: var(--color-info-subtle);
+    border-color: rgba(56, 189, 248, 0.4);
+    color: var(--color-info);
+}
+
+.status_approved {
+    background: var(--color-success-subtle);
+    border-color: rgba(16, 185, 129, 0.4);
+    color: var(--color-success);
+}
+
+.status_rejected {
+    background: var(--color-danger-subtle);
+    border-color: rgba(var(--palette-red-500-rgb), 0.38);
+    color: var(--color-danger);
+}

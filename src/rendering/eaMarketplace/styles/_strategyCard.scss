@@ -1,0 +1,338 @@
+$ease-edu: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+/* ─── Full-Width 3-Column Strategy Grid ─── */
+.strategyGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+
+    @media (max-width: 1120px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 660px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Education-grade Rim-Lit Card with Pointer Spotlight & Smooth Hover Physics ─── */
+.strategyCard {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--color-card-solid);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.1),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.03),
+        var(--shadow-card);
+    transition: transform 0.55s $ease-edu, border-color 0.35s ease, box-shadow 0.45s ease;
+    min-width: 0;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            var(--spot-r, 0px) circle at var(--spot-x, 50%) var(--spot-y, 50%),
+            rgba(var(--palette-emerald-rgb), 0.14),
+            transparent 66%
+        );
+        pointer-events: none;
+        z-index: 2;
+        transition: opacity 0.25s ease;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            118deg,
+            transparent 30%,
+            rgba(var(--palette-emerald-rgb), 0.11) 50%,
+            transparent 70%
+        );
+        transform: translateX(-115%);
+        transition: transform 0.85s $ease-edu;
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    &:hover {
+        transform: translateY(-6px);
+        border-color: var(--color-primary-border);
+        box-shadow:
+            inset 1px 1px 0 rgba(255, 255, 255, 0.16),
+            var(--shadow-card-accent);
+
+        &::after {
+            transform: translateX(115%);
+        }
+
+        .cardMediaLink img {
+            transform: scale(1.045);
+        }
+
+        .detailsLinkBtn svg {
+            transform: translateX(3px);
+        }
+
+        .requestBtn:not(:disabled) svg {
+            transform: translate(2px, -2px);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        .cardMediaLink img,
+        .detailsLinkBtn svg,
+        .requestBtn svg,
+        &::after {
+            transform: none !important;
+            transition: none !important;
+        }
+    }
+}
+
+.cardMediaLink {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    background: #060b12;
+    overflow: hidden;
+    text-decoration: none;
+    flex-shrink: 0;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 48%;
+        background: linear-gradient(180deg, transparent 0%, rgba(4, 7, 9, 0.74) 100%);
+        pointer-events: none;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transform-origin: 50% 42%;
+        transition: transform 0.9s $ease-edu;
+    }
+}
+
+.cardBadgesBottom {
+    position: absolute;
+    inset: auto 12px 12px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.categoryPill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(4, 7, 9, 0.88);
+    border: 1px solid rgba(0, 183, 255, 0.44);
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    color: #e0f2fe;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.executionPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 9999px;
+    background: rgba(4, 7, 9, 0.88);
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    color: #6ee7b7;
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.executionDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+}
+
+.cardBody {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 18px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.cardTitleGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cardTitleLink {
+    text-decoration: none;
+    color: inherit;
+
+    h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--color-text-primary);
+        transition: color 0.2s ease;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    &:hover h3 {
+        color: var(--brand-primary);
+    }
+}
+
+.cardSubtitle {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 41.8px;
+}
+
+/* Shared utility badges reused on StrategyDetail */
+.mrpStrike {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+}
+
+.requestedBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    background: var(--color-success-subtle);
+    border: 1px solid rgba(16, 185, 129, 0.38);
+    color: var(--color-success);
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ─── Refined Card Footer Actions (Compact & Cohesive Lunar Wolf Cyan Glass) ─── */
+.cardFooterActions {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.detailsLinkBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 2px;
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+
+    svg {
+        transition: transform 0.3s $ease-edu;
+    }
+
+    &:hover {
+        color: var(--color-text-primary);
+    }
+}
+
+.requestBtn {
+    height: 36px;
+    padding: 0 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 9px;
+    border: 1px solid var(--color-primary-border);
+    background: var(--color-primary-subtle);
+    color: var(--brand-accent-text);
+    font-family: var(--font-roboto-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: transform 0.22s $ease-edu, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+
+    svg {
+        transition: transform 0.3s $ease-edu;
+    }
+
+    &:hover:not(:disabled) {
+        background: var(--button-cta-bg);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: var(--button-cta-text);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(var(--palette-cta-blue-rgb), 0.34);
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.85;
+        background: var(--color-disabled-bg);
+        border-color: var(--color-border-subtle);
+        color: var(--color-text-muted);
+        box-shadow: none;
+    }
+
+    &.requestBtnDone:disabled {
+        background: var(--color-success-subtle);
+        border-color: rgba(16, 185, 129, 0.38);
+        color: var(--color-success);
+    }
+}
