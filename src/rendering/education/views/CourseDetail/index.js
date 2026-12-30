@@ -16,7 +16,7 @@ import { EmptyState, LoadError, SkeletonBar } from '../../components/Status';
 import { LEVEL_LABELS } from '../../constants';
 import { useMyCourses } from '../../hooks/useMyCourses';
 import { toCategories } from '../../utils/subjects';
-import CertificateSection from './CertificateSection';
+// import CertificateSection from './CertificateSection';
 import EnrollPanel from './EnrollPanel';
 import ui from '../../styles/ui.module.scss';
 import styles from './courseDetail.module.scss';
@@ -136,7 +136,7 @@ export default function CourseDetail({ slug }) {
             </div>
           </section>
 
-          <CertificateSection courseTitle={course.title} />
+          {/* <CertificateSection courseTitle={course.title} /> */}
 
           <p className={ui.muted}>
             This course is for education only and is not financial advice. Trading leveraged products can lose you
