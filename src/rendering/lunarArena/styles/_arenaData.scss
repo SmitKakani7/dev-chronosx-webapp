@@ -555,3 +555,107 @@
     padding-bottom: max(18px, env(safe-area-inset-bottom));
   }
 }
+
+.tradesToggleCard {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--arena-accent) 34%, var(--arena-line));
+  background:
+    radial-gradient(ellipse 55% 120% at 0% 50%, color-mix(in srgb, var(--arena-accent) 12%, transparent), transparent 68%),
+    var(--arena-card-bg);
+  box-shadow: var(--arena-shadow-sm);
+  color: var(--arena-ink);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+
+  &:hover {
+    border-color: var(--arena-line-strong);
+    box-shadow: var(--arena-glow);
+    transform: translateY(-1px);
+  }
+
+  &.tradesToggleOpen {
+    border-color: var(--arena-line-strong);
+
+    .tradesToggleChevron {
+      transform: rotate(180deg);
+    }
+  }
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+}
+
+.tradesToggleLeft {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.tradesToggleIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--arena-accent-soft);
+  background: color-mix(in srgb, var(--arena-accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--arena-accent) 32%, transparent);
+
+  svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.tradesToggleText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  strong {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--arena-ink);
+  }
+
+  span {
+    font-size: 12.5px;
+    color: var(--arena-muted);
+    line-height: 1.4;
+  }
+}
+
+.tradesToggleAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--arena-primary-bg);
+  color: var(--arena-primary-text);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--arena-accent) 26%, transparent);
+}
+
+.tradesToggleChevron {
+  transition: transform 200ms ease;
+  flex-shrink: 0;
+}

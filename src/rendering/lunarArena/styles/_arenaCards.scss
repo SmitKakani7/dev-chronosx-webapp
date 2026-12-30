@@ -604,3 +604,200 @@
 }
 
 .cardGrid > .skeleton { min-height: 210px; }
+
+@keyframes settlingSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes settlingSpinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes settlingProgress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+@keyframes settlingPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.settlingCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  padding: 40px 24px 34px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--arena-warning) 30%, var(--arena-line));
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 0%, color-mix(in srgb, var(--arena-warning) 13%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, color-mix(in srgb, var(--arena-info) 8%, transparent), transparent 70%),
+    var(--arena-card-bg);
+  box-shadow: var(--arena-shadow);
+  overflow: hidden;
+
+  @media (max-width: 600px) {
+    padding: 32px 16px 26px;
+    gap: 14px;
+  }
+}
+
+.settlingVisual {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+}
+
+.settlingRingOuter,
+.settlingRingInner {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.settlingRingOuter {
+  inset: 0;
+  border: 2px solid color-mix(in srgb, var(--arena-warning) 18%, transparent);
+  border-top-color: var(--arena-warning);
+  border-right-color: color-mix(in srgb, var(--arena-warning) 55%, transparent);
+  animation: settlingSpin 1.35s linear infinite;
+}
+
+.settlingRingInner {
+  inset: 9px;
+  border: 1.5px solid color-mix(in srgb, var(--arena-info) 16%, transparent);
+  border-bottom-color: var(--arena-info);
+  animation: settlingSpinReverse 2.1s linear infinite;
+}
+
+.settlingIconCore {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--arena-warning);
+  background: color-mix(in srgb, var(--arena-warning) 12%, var(--arena-surface-solid));
+  border: 1px solid color-mix(in srgb, var(--arena-warning) 35%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--arena-warning) 20%, transparent);
+
+  svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+.settlingText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 460px;
+
+  h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--arena-ink);
+  }
+
+  p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--arena-muted);
+  }
+}
+
+.settlingProgressTrack {
+  width: 100%;
+  max-width: 320px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--arena-ink) 9%, transparent);
+  overflow: hidden;
+}
+
+.settlingProgressBar {
+  display: block;
+  width: 36%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent 0%, var(--arena-warning) 45%, var(--arena-info) 100%);
+  animation: settlingProgress 1.8s ease-in-out infinite;
+}
+
+.settlingSteps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.settlingStepDone,
+.settlingStepActive,
+.settlingStepIdle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.settlingStepDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.settlingStepDone {
+  color: var(--arena-success);
+
+  .settlingStepDot {
+    background: var(--arena-success);
+  }
+}
+
+.settlingStepActive {
+  color: var(--arena-warning);
+
+  .settlingStepDot {
+    background: var(--arena-warning);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--arena-warning) 65%, transparent);
+    animation: settlingPulse 1.4s ease-in-out infinite;
+  }
+}
+
+.settlingStepIdle {
+  color: var(--arena-muted);
+  opacity: 0.65;
+
+  .settlingStepDot {
+    background: var(--arena-muted);
+  }
+}
+
+.settlingStepDivider {
+  width: 22px;
+  height: 1px;
+  background: var(--arena-line);
+
+  @media (max-width: 480px) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settlingRingOuter,
+  .settlingRingInner,
+  .settlingProgressBar,
+  .settlingStepActive .settlingStepDot {
+    animation: none;
+  }
+}

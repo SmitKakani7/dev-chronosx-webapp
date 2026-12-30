@@ -258,6 +258,47 @@ function PreStartSection({
   );
 }
 
+function MyTradesSection({ entryId, showTrades, onToggle, refreshTick }) {
+  return (
+    <div className={styles.stack}>
+      <button
+        type="button"
+        className={`${styles.tradesToggleCard} ${showTrades ? styles.tradesToggleOpen : ''}`}
+        aria-expanded={showTrades}
+        onClick={onToggle}
+      >
+        <div className={styles.tradesToggleLeft}>
+          <span className={styles.tradesToggleIcon} aria-hidden="true">
+            <Icon name="activity" />
+          </span>
+          <div className={styles.tradesToggleText}>
+            <strong>My Executed Trades</strong>
+            <span>Inspect your entry/exit prices, lot sizes, and trade-by-trade P&amp;L.</span>
+          </div>
+        </div>
+        <span className={styles.tradesToggleAction}>
+          <span>{showTrades ? 'Hide my trades' : 'View my trades'}</span>
+          <svg
+            className={styles.tradesToggleChevron}
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </span>
+      </button>
+      {showTrades && <EntryTradesPanel entryId={entryId} refreshTick={refreshTick} />}
+    </div>
+  );
+}
+
 export default function TournamentDetail({ tournamentId }) {
   const { available, loaded: walletLoaded, refetch: refetchWallet } = useArenaWallet();
   const { requireCommunityAccess } = useCommunityGateContext();
@@ -614,19 +655,12 @@ export default function TournamentDetail({ tournamentId }) {
             />
           )}
           {canViewTrades && (
-            <div className={styles.stack}>
-              <div className={styles.inline}>
-                <button
-                  type="button"
-                  className={styles.secondary}
-                  aria-expanded={showTrades}
-                  onClick={() => setShowTrades((v) => !v)}
-                >
-                  {showTrades ? 'Hide my trades' : 'View my trades'}
-                </button>
-              </div>
-              {showTrades && <EntryTradesPanel entryId={entry.id} refreshTick={leaderboardTick} />}
-            </div>
+            <MyTradesSection
+              entryId={entry.id}
+              showTrades={showTrades}
+              onToggle={() => setShowTrades((v) => !v)}
+              refreshTick={leaderboardTick}
+            />
           )}
           <Leaderboard
             tournament={tournament}
@@ -638,28 +672,56 @@ export default function TournamentDetail({ tournamentId }) {
 
       {isSettling && (
         <>
-          <div className={styles.notice} data-tone="warning" role="status">
-            <span className={styles.inline}>
-              <span className={styles.spinner} />
-              {tournament.awaiting_distribution
-                ? 'Tournament has ended. Final results are under review and prizes will be distributed shortly.'
-                : 'Calculating final results… This can take a few minutes.'}
-            </span>
+          <div className={styles.settlingCard} role="status" aria-live="polite">
+            <div className={styles.settlingVisual} aria-hidden="true">
+              <span className={styles.settlingRingOuter} />
+              <span className={styles.settlingRingInner} />
+              <span className={styles.settlingIconCore}>
+                <Icon name="trophy" />
+              </span>
+            </div>
+
+            <div className={styles.settlingText}>
+              <h3>
+                {tournament.awaiting_distribution
+                  ? 'Final Results Under Review'
+                  : 'Calculating Final Results'}
+              </h3>
+              <p>
+                {tournament.awaiting_distribution
+                  ? 'Tournament has ended. Final rankings are being verified and prizes will be distributed shortly.'
+                  : 'We are syncing final MT5 balances and ranking all traders. This usually takes a few minutes.'}
+              </p>
+            </div>
+
+            <div className={styles.settlingProgressTrack} aria-hidden="true">
+              <span className={styles.settlingProgressBar} />
+            </div>
+
+            <div className={styles.settlingSteps}>
+              <span className={styles.settlingStepDone}>
+                <span className={styles.settlingStepDot} />
+                Trades closed
+              </span>
+              <span className={styles.settlingStepDivider} aria-hidden="true" />
+              <span className={tournament.awaiting_distribution ? styles.settlingStepDone : styles.settlingStepActive}>
+                <span className={styles.settlingStepDot} />
+                Calculating ranks
+              </span>
+              <span className={styles.settlingStepDivider} aria-hidden="true" />
+              <span className={tournament.awaiting_distribution ? styles.settlingStepActive : styles.settlingStepIdle}>
+                <span className={styles.settlingStepDot} />
+                Prize payout
+              </span>
+            </div>
           </div>
           {canViewTrades && (
-            <div className={styles.stack}>
-              <div className={styles.inline}>
-                <button
-                  type="button"
-                  className={styles.secondary}
-                  aria-expanded={showTrades}
-                  onClick={() => setShowTrades((v) => !v)}
-                >
-                  {showTrades ? 'Hide my trades' : 'View my trades'}
-                </button>
-              </div>
-              {showTrades && <EntryTradesPanel entryId={entry.id} refreshTick={leaderboardTick} />}
-            </div>
+            <MyTradesSection
+              entryId={entry.id}
+              showTrades={showTrades}
+              onToggle={() => setShowTrades((v) => !v)}
+              refreshTick={leaderboardTick}
+            />
           )}
         </>
       )}
@@ -672,19 +734,12 @@ export default function TournamentDetail({ tournamentId }) {
             refreshTick={leaderboardTick}
           />
           {canViewTrades && (
-            <div className={styles.stack}>
-              <div className={styles.inline}>
-                <button
-                  type="button"
-                  className={styles.secondary}
-                  aria-expanded={showTrades}
-                  onClick={() => setShowTrades((v) => !v)}
-                >
-                  {showTrades ? 'Hide my trades' : 'View my trades'}
-                </button>
-              </div>
-              {showTrades && <EntryTradesPanel entryId={entry.id} refreshTick={leaderboardTick} />}
-            </div>
+            <MyTradesSection
+              entryId={entry.id}
+              showTrades={showTrades}
+              onToggle={() => setShowTrades((v) => !v)}
+              refreshTick={leaderboardTick}
+            />
           )}
         </>
       )}
