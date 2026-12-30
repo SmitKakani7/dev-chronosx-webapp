@@ -158,7 +158,6 @@ export function Leaderboard({
     ? [
         { key: 'place', label: 'Place' },
         { key: 'trader', label: 'Trader' },
-        { key: 'rankByProfit', label: 'Rank by profit', desktop: true },
         { key: 'pnl', label: 'Profit / loss' },
         { key: 'prize', label: prizeLabel, desktop: true },
       ]
@@ -173,14 +172,11 @@ export function Leaderboard({
     const rowKey = `${tournamentId}:${row.prize_position ?? 'np'}:${row.rank ?? 'nr'}:${row.trader}`;
     const isExpanded = expanded === rowKey;
     const rowStatus = normalizeStatus(row.status);
-    const isBadged = isBlockedStatus(rowStatus) || rowStatus === 'DISQUALIFIED';
-    const isOrganiserSelected = showFinalPlaceMode && row.placement_source === 'ADMIN_SELECTED';
+    const isBlocked = isBlockedStatus(rowStatus);
+    const isBadged = (isBlocked && Boolean(row.is_me)) || rowStatus === 'DISQUALIFIED';
     const prizeValue = hasNumber(row.prize) && Number(row.prize) > 0 ? <Money value={row.prize} /> : '—';
     const accountBadge = isBadged
       ? <StatusBadge status={rowStatus === 'BLOCKING' ? 'BLOCKED' : rowStatus} />
-      : null;
-    const sourceBadge = isOrganiserSelected
-      ? <span className={styles.badge} data-tone="info">Organiser’s selection</span>
       : null;
 
     const placeCell = hasNumber(row.prize_position) ? (
@@ -209,13 +205,11 @@ export function Leaderboard({
       cells: {
         place: placeCell,
         rank: rankCell,
-        rankByProfit: hasNumber(row.rank) ? `#${row.rank}` : '—',
         trader: (
           <>
             <div className={styles.desktopTrader}>
               {row.trader}
               {row.is_me && <span className={styles.badge} data-tone="info">You</span>}
-              {sourceBadge}
               {accountBadge}
             </div>
             <div className={styles.mobileTrader}>
@@ -228,13 +222,9 @@ export function Leaderboard({
                 {row.is_me && <span className={styles.badge} data-tone="info">You</span>}
                 <span aria-hidden="true">{isExpanded ? '−' : '+'}</span>
               </button>
-              {sourceBadge}
               {accountBadge}
               {isExpanded && (
                 <dl>
-                  {showFinalPlaceMode && (
-                    <div><dt>Rank by profit</dt><dd>{hasNumber(row.rank) ? `#${row.rank}` : '—'}</dd></div>
-                  )}
                   {!placementsPending && (
                     <div><dt>{prizeLabel}</dt><dd>{prizeValue}</dd></div>
                   )}
@@ -448,9 +438,6 @@ function ResultPodium({ leaders, adminSelected = false }) {
             <span className={styles.rankChip} data-rank={position <= 3 ? position : undefined}>{position}</span>
             <span className={styles.overline}>{placementLabel(position)} place</span>
             <strong>{row.trader}</strong>
-            {adminSelected && row.placement_source === 'ADMIN_SELECTED' && (
-              <span className={styles.badge} data-tone="info">Organiser’s selection</span>
-            )}
             <PnlValue pnl={row.pnl} pnlPercent={row.pnl_percent} />
             <span className={styles.podiumPrize}>
               {hasNumber(row.prize) && Number(row.prize) > 0 ? <Money value={row.prize} /> : '—'}

@@ -145,9 +145,6 @@ export default function MyTournaments() {
           <div className={styles.inline}>
             <StatusBadge status={accountBadgeStatus} />
             {item.tradingLocked && <StatusBadge status="TRADING_LOCKED" />}
-            {isSelectedCompleted && entry.placement_source === 'ADMIN_SELECTED' && (
-              <span className={styles.badge} data-tone="info">Organiser’s selection</span>
-            )}
           </div>
         ),
         pnl: entry.pnl !== null && entry.pnl !== undefined ? <PnlValue pnl={entry.pnl} pnlPercent={entry.pnl_percent} /> : '—',

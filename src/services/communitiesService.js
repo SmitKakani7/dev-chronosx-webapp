@@ -167,8 +167,19 @@ export function filterRequiredChannels(status, requiredSlugs) {
 }
 
 /**
+ * Return true if any required channel has `joined === null` (verification inconclusive / failed).
+ */
+export function hasUnverifiedChannels(status, requiredSlugs) {
+  const requiredChannels = filterRequiredChannels(status, requiredSlugs);
+  return requiredChannels.some((c) => c?.joined === null);
+}
+
+/**
  * Single source of truth for whether the user meets the Telegram community requirement.
- * Supports a single slug, multiple slugs, or all backend channels when omitted.
+ * Strict 3-state handling:
+ * - `joined === true`  -> allowed
+ * - `joined === false` -> blocked (show Join popup)
+ * - `joined === null`  -> blocked (show Retry verification)
  */
 export function hasChannelAccess(status, requiredSlugs) {
   if (!status || !status.is_telegram_linked) return false;
@@ -178,12 +189,14 @@ export function hasChannelAccess(status, requiredSlugs) {
   if (slugs.length > 0) {
     const joinedSet = new Set(Array.isArray(status.joined_channels) ? status.joined_channels : []);
     return slugs.every((slug) => {
-      if (joinedSet.has(slug)) return true;
       const target = requiredChannels.find((c) => c?.slug === slug);
-      return Boolean(target?.joined);
+      if (target) {
+        return target.joined === true;
+      }
+      return joinedSet.has(slug);
     });
   }
 
   if (requiredChannels.length === 0) return false;
-  return requiredChannels.every((c) => Boolean(c?.joined));
+  return requiredChannels.every((c) => c?.joined === true);
 }

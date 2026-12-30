@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
-import { filterRequiredChannels } from '@/services/communitiesService';
+import { filterRequiredChannels, hasUnverifiedChannels } from '@/services/communitiesService';
 import Loader from '@/components/loader';
 import styles from './communityJoinModal.module.scss';
 
@@ -76,23 +76,27 @@ function AlertIcon() {
 }
 
 function StatusBadge({ joined, isNotConfigured, t }) {
+    const isJoined = joined === true;
+    const isUnverified = joined === null;
     return (
         <span
             className={`${styles.statusBadge} ${
-                joined
+                isJoined
                     ? styles.badgeJoined
-                    : isNotConfigured
+                    : isNotConfigured || isUnverified
                         ? styles.badgePending
                         : styles.badgeNotJoined
             }`}
         >
-            {joined ? (
+            {isJoined ? (
                 <>
                     <CheckIcon />
                     {t('communityGate.joined', 'Joined')}
                 </>
             ) : isNotConfigured ? (
                 t('communityGate.configuring', 'Configuring')
+            ) : isUnverified ? (
+                t('communityGate.unverified', 'Unverified')
             ) : (
                 t('communityGate.notJoined', 'Not Joined')
             )}
@@ -167,9 +171,11 @@ export default function CommunityJoinModal({
 
     const visibleChannels = filterRequiredChannels(status, requiredSlug);
     const singleChannel = visibleChannels.length === 1 ? visibleChannels[0] : null;
-    const singleJoined = Boolean(singleChannel?.joined);
+    const singleJoined = singleChannel?.joined === true;
+    const singleUnverified = singleChannel?.joined === null;
     const singleNotConfigured = singleChannel?.member_status === 'channel_id_not_configured';
 
+    const hasUnverified = hasUnverifiedChannels(status, requiredSlug);
     const hasNotConfigured = visibleChannels.some(
         (c) => c?.member_status === 'channel_id_not_configured'
     );
@@ -194,19 +200,26 @@ export default function CommunityJoinModal({
 
     const title = !status && loading
         ? t('communityGate.checkingTitle', 'Checking Community Access')
-        : singleChannel
-            ? t('communityGate.joinSingleTitle', 'Join Our Telegram Channel')
-            : t('communityGate.joinTitle', 'Join Telegram Community');
+        : hasUnverified && !hasNotConfigured
+            ? t('communityGate.retryTitle', 'Verification Needed')
+            : singleChannel
+                ? t('communityGate.joinSingleTitle', 'Join Our Telegram Channel')
+                : t('communityGate.joinTitle', 'Join Telegram Community');
 
-    const subtitle = singleChannel
+    const subtitle = hasUnverified && !hasNotConfigured
         ? t(
-            'communityGate.joinSingleSubtitle',
-            `Join ${singleChannel.channel_name} to unlock ${featureLabel}.`
+            'communityGate.retrySubtitle',
+            `We could not confirm your Telegram membership for ${featureLabel}. Please retry verification.`
         )
-        : t(
-            'communityGate.joinSubtitle',
-            `Join the required channels to unlock ${featureLabel}.`
-        );
+        : singleChannel
+            ? t(
+                'communityGate.joinSingleSubtitle',
+                `Join ${singleChannel.channel_name} to unlock ${featureLabel}.`
+            )
+            : t(
+                'communityGate.joinSubtitle',
+                `Join the required channels to unlock ${featureLabel}.`
+            );
 
     const modalContent = (
         <div
@@ -282,7 +295,7 @@ export default function CommunityJoinModal({
                                             {singleChannel.channel_name}
                                         </span>
                                         <StatusBadge
-                                            joined={singleJoined}
+                                            joined={singleChannel.joined}
                                             isNotConfigured={singleNotConfigured}
                                             t={t}
                                         />
@@ -298,7 +311,8 @@ export default function CommunityJoinModal({
                         ) : visibleChannels.length > 0 ? (
                             <div className={styles.channelList}>
                                 {visibleChannels.map((ch) => {
-                                    const joined = Boolean(ch?.joined);
+                                    const joined = ch?.joined === true;
+                                    const isUnverified = ch?.joined === null;
                                     const isNotConfigured =
                                         ch?.member_status === 'channel_id_not_configured';
                                     return (
@@ -313,12 +327,12 @@ export default function CommunityJoinModal({
                                                     {ch.channel_name}
                                                 </span>
                                                 <StatusBadge
-                                                    joined={joined}
+                                                    joined={ch?.joined}
                                                     isNotConfigured={isNotConfigured}
                                                     t={t}
                                                 />
                                             </div>
-                                            {!joined && ch.invite_url && !isNotConfigured && (
+                                            {ch?.joined === false && ch.invite_url && !isNotConfigured && (
                                                 <button
                                                     type="button"
                                                     className={styles.joinBtn}
@@ -326,6 +340,17 @@ export default function CommunityJoinModal({
                                                 >
                                                     <span>{t('communityGate.joinBtn', 'Join')}</span>
                                                     <ExternalLinkIcon size={13} />
+                                                </button>
+                                            )}
+                                            {isUnverified && !isNotConfigured && (
+                                                <button
+                                                    type="button"
+                                                    className={styles.joinBtn}
+                                                    onClick={handleRetry}
+                                                    disabled={verifying}
+                                                >
+                                                    <RefreshIcon spinning={verifying} />
+                                                    <span>{t('communityGate.retryBtn', 'Retry')}</span>
                                                 </button>
                                             )}
                                         </div>
@@ -356,7 +381,7 @@ export default function CommunityJoinModal({
                             </div>
                         )}
 
-                        {hasChannelError && !hasNotConfigured && (
+                        {(hasChannelError || hasUnverified) && !hasNotConfigured && (
                             <div className={styles.warningBanner}>
                                 <AlertIcon />
                                 <span>
@@ -375,8 +400,27 @@ export default function CommunityJoinModal({
                             </div>
                         )}
 
+                        {hasUnverified && !hasNotConfigured && (
+                            <div className={styles.actions}>
+                                <button
+                                    type="button"
+                                    className={styles.primaryBtn}
+                                    onClick={handleRetry}
+                                    disabled={verifying}
+                                >
+                                    <RefreshIcon spinning={verifying} />
+                                    <span>
+                                        {verifying
+                                            ? t('communityGate.retrying', 'Retrying…')
+                                            : t('communityGate.retry', 'Retry Verification')}
+                                    </span>
+                                </button>
+                            </div>
+                        )}
+
                         {singleChannel &&
                             !singleJoined &&
+                            !singleUnverified &&
                             singleChannel.invite_url &&
                             !singleNotConfigured && (
                                 <div className={styles.actions}>
@@ -397,7 +441,7 @@ export default function CommunityJoinModal({
                                 </div>
                             )}
 
-                        {!hasNotConfigured && visibleChannels.length > 0 && (
+                        {!hasNotConfigured && !hasUnverified && visibleChannels.length > 0 && (
                             <div className={styles.pollingRow}>
                                 {verifying && <span className={styles.pollingDot} />}
                                 <span>
