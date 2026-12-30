@@ -6,6 +6,9 @@ import {
     clearCommunityStatusCache,
     hasChannelAccess,
 } from '@/services/communitiesService';
+import { fetchVisibleTabNames, checkPermissionInSet } from '@/lib/useTabPermission';
+
+export const COMMUNITY_JOIN_POPUP_TAB_NAME = 'Community Join PopUp';
 
 /**
  * Reusable gate hook that checks Telegram community membership status
@@ -154,6 +157,19 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
             needsLiveRecheckRef.current = false;
 
             try {
+                // Only enforce the Telegram popup when "Community Join PopUp" is enabled in dashboard-tabs API
+                const visibleTabs = await fetchVisibleTabNames();
+                if (!isMountedRef.current) return false;
+                if (!visibleTabs || !checkPermissionInSet(visibleTabs, COMMUNITY_JOIN_POPUP_TAB_NAME)) {
+                    inFlightRef.current = false;
+                    setCheckingAccess(false);
+                    setIsOpen(false);
+                    if (typeof onAllowed === 'function') {
+                        onAllowed();
+                    }
+                    return true;
+                }
+
                 const nextStatus = await fetchCommunitiesStatus(shouldRefreshLive);
                 if (!isMountedRef.current) return false;
                 setStatus(nextStatus);
@@ -231,16 +247,29 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
             void refreshStatus(true);
         };
 
+        const onTabPermissionsUpdated = (event) => {
+            if (!isOpenRef.current) return;
+            const visibleTabs = event?.detail;
+            if (visibleTabs && !checkPermissionInSet(visibleTabs, COMMUNITY_JOIN_POPUP_TAB_NAME)) {
+                setIsOpen(false);
+                awaitingExternalReturnRef.current = false;
+                needsLiveRecheckRef.current = false;
+                runPendingAction();
+            }
+        };
+
         window.addEventListener('blur', onBlur);
         window.addEventListener('focus', onReturnToTab);
+        window.addEventListener('tab_permissions:updated', onTabPermissionsUpdated);
         document.addEventListener('visibilitychange', onVisibilityChange);
 
         return () => {
             window.removeEventListener('blur', onBlur);
             window.removeEventListener('focus', onReturnToTab);
+            window.removeEventListener('tab_permissions:updated', onTabPermissionsUpdated);
             document.removeEventListener('visibilitychange', onVisibilityChange);
         };
-    }, [refreshStatus]);
+    }, [refreshStatus, runPendingAction]);
 
     return {
         isOpen,
