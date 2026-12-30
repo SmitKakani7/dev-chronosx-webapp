@@ -43,6 +43,7 @@ import EntryTradesPanel from './EntryTradesPanel';
 import DirectPaymentBanner from './DirectPaymentBanner';
 import { FinalResults, Leaderboard } from './Standings';
 import EntryDialog from './EntryDialog';
+import { useCommunityGateContext, ARENA_CHANNEL_SLUG } from '@/context/CommunityGateContext';
 import styles from './lunarArena.module.scss';
 
 function PreStartSection({
@@ -259,6 +260,7 @@ function PreStartSection({
 
 export default function TournamentDetail({ tournamentId }) {
   const { available, loaded: walletLoaded, refetch: refetchWallet } = useArenaWallet();
+  const { requireCommunityAccess } = useCommunityGateContext();
   const [tournament, setTournament] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -554,7 +556,12 @@ export default function TournamentDetail({ tournamentId }) {
           provisioningPaused={pollPaused}
           onCheckStatus={handleManualCheckStatus}
           onToggleLogin={() => setShowLogin((v) => !v)}
-          onJoin={() => setDialog('join')}
+          onJoin={() =>
+            requireCommunityAccess(
+              () => setDialog('join'),
+              { requiredSlug: ARENA_CHANNEL_SLUG, featureName: 'Lunar Arena' }
+            )
+          }
         />
       )}
 

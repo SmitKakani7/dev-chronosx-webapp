@@ -20,6 +20,7 @@ import {
   resolveTournamentError,
 } from '@/lib/tournamentHelpers';
 import { ArenaLink, Dialog, Summary } from './arenaUi';
+import { useCommunityGateContext, ARENA_CHANNEL_SLUG } from '@/context/CommunityGateContext';
 import styles from './lunarArena.module.scss';
 
 export default function EntryDialog({
@@ -32,6 +33,7 @@ export default function EntryDialog({
   onSuccess,
   onRefetch,
 }) {
+  const { requireCommunityAccess } = useCommunityGateContext();
   const [accepted, setAccepted] = useState(false);
   const [chain, setChain] = useState(DEPOSIT_CHAINS[0].value);
   const [busy, setBusy] = useState(false);
@@ -59,6 +61,17 @@ export default function EntryDialog({
   async function handleSubmit(event) {
     event.preventDefault();
     if (lockRef.current || busy || (isJoin && !accepted)) return;
+
+    if (isJoin) {
+      const allowed = await requireCommunityAccess(undefined, {
+        requiredSlug: ARENA_CHANNEL_SLUG,
+        featureName: 'Lunar Arena',
+      });
+      if (!allowed) {
+        onClose();
+        return;
+      }
+    }
 
     lockRef.current = true;
     setBusy(true);

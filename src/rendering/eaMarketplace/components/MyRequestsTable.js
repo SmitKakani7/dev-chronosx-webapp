@@ -33,7 +33,7 @@ function getStatusMeta(status) {
  * My Requests table calling GET /api/v1/marketplace/strategies?only_my_requests=true.
  * Displays both new email-only requests (with workflow status) and legacy plan snapshots.
  */
-export default function MyRequestsTable({ refreshKey = 0 }) {
+export default function MyRequestsTable({ refreshKey = 0, basePath = '/ea-marketplace' }) {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [authChecked, setAuthChecked] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -101,7 +101,7 @@ export default function MyRequestsTable({ refreshKey = 0 }) {
                 <h3>Sign in to view your requests</h3>
                 <p>Log in to your Lunar Wolf account to review your submitted EA strategy requests and statuses.</p>
                 <Link
-                    href="/login?redirect=%2Fea-marketplace%3Ftab%3Dmy-requests"
+                    href={`/login?redirect=${encodeURIComponent(`${basePath}?tab=my-requests`)}`}
                     className={listStyles.primaryActionBtn}
                 >
                     Log In
@@ -191,7 +191,7 @@ export default function MyRequestsTable({ refreshKey = 0 }) {
                                         <td>
                                             {req.strategy_slug ? (
                                                 <Link
-                                                    href={`/ea-marketplace/${encodeURIComponent(req.strategy_slug)}`}
+                                                    href={`${basePath}/${encodeURIComponent(req.strategy_slug)}`}
                                                     className={tableStyles.strategyLinkCell}
                                                 >
                                                     {req.strategy_name_snapshot}

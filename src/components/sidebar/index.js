@@ -140,6 +140,9 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
     '/lunar-arena/leaderboard': 'Lunar Arena',
     '/lunar-arena/my-tournaments': 'Lunar Arena',
     '/lunar-arena/wallet': 'Lunar Arena',
+    '/recorded-classes': 'Education',
+    '/my-recorded-classes': 'Education',
+    '/marketplace': 'EA Marketplace',
   };
 
   const rawSections = getNavSections(t);
@@ -150,10 +153,10 @@ const Sidebar = ({ onClose, isCollapsed = false, onToggleCollapse }) => {
       const lowerLabel = (tabLabel || '').toLowerCase().trim();
       const mapped = (ROUTE_TAB_MAP[routeHref] || '').toLowerCase().trim();
 
-      // Affiliate, Community, Education (Edufins external link), Settings/Profile & Customer Support are always accessible
+      // Affiliate, Community, Settings/Profile & Customer Support are always accessible
       if (lowerLabel.includes('affiliate') || mapped.includes('affiliate')) return true;
       if (lowerLabel === 'community' || mapped === 'community' || routeHref === '/communities') return true;
-      if (lowerLabel.includes('education') || lowerLabel.includes('edufins') || routeHref?.includes('edufins')) return true;
+      if (lowerLabel.includes('edufins') || routeHref?.includes('edufins')) return true;
       if (lowerLabel === 'profile' || lowerLabel === 'settings' || mapped === 'profile') return true;
       if (lowerLabel.includes('customer support') || lowerLabel.includes('technical support') || mapped.includes('customer support') || mapped.includes('technical support') || routeHref === '/customer-support' || routeHref === '/technical-support' || routeHref === '/support') return true;
 

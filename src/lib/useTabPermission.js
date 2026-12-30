@@ -179,6 +179,14 @@ export function checkPermissionInSet(set, tabName) {
     return set.has('lunar arena') || set.has('lunar_arena');
   }
 
+  if (target === 'education' || target === 'recorded classes' || target === 'recorded_classes') {
+    return set.has('education') || set.has('recorded classes') || set.has('recorded_classes');
+  }
+
+  if (target === 'ea marketplace' || target === 'ea_marketplace' || target === 'marketplace') {
+    return set.has('ea marketplace') || set.has('ea_marketplace') || set.has('marketplace');
+  }
+
   return set.has(target);
 }
 

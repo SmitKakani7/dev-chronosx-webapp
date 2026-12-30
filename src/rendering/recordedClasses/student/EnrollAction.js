@@ -1,6 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { ACADEMY_CHANNEL_SLUG, useCommunityGateContext } from '@/context/CommunityGateContext';
 import { getDashboardReturnPath, goToLogin, hasSession } from '@/services/recordedClasses/client';
 import { useBuyIntent } from '../hooks/useBuyIntent';
 import { useClassRoutes } from '../hooks/useClassRoutes';
@@ -16,11 +17,17 @@ import styles from '../styles/student.module.scss';
 export function EnrollAction({ cls, enroll, shouldConfirm = true }) {
     const { t } = useLanguage();
     const routes = useClassRoutes();
+    const { requireCommunityAccess, checkingAccess } = useCommunityGateContext();
     const [isConfirmOpen, setIsConfirmOpen] = useState(false);
     const status = cls.enrollment_status;
     const canBuy = status !== 'active' && status !== 'revoked' && !(enroll.unavailableMessage && !cls.is_free);
-    // Back from login after pressing Buy: show the purchase popup straight away.
-    useBuyIntent(shouldConfirm && canBuy, () => setIsConfirmOpen(true));
+    // Back from login after pressing Buy: gate by Lunar Wolf Academy before showing the purchase popup.
+    useBuyIntent(shouldConfirm && canBuy, () => {
+        void requireCommunityAccess(() => setIsConfirmOpen(true), {
+            requiredSlug: ACADEMY_CHANNEL_SLUG,
+            featureName: 'Lunar Wolf Academy',
+        });
+    });
 
     if (status === 'revoked') {
         return (
@@ -52,16 +59,25 @@ export function EnrollAction({ cls, enroll, shouldConfirm = true }) {
             ? t('recordedClasses.enroll.renew', 'Renew access ({{price}})', { price })
             : t('recordedClasses.enroll.buy', 'Buy now ({{price}})', { price }));
 
-    // Logged-out visitors go to login first; everyone else sees the final summary before paying.
-    const onClick = () => {
-        if (!hasSession()) goToLogin(getDashboardReturnPath());
-        else if (shouldConfirm) setIsConfirmOpen(true);
-        else enroll.enroll(cls.id);
+    // Logged-out visitors go to login first; logged-in users must join Lunar Wolf Academy before enrolling/buying.
+    const onClick = async () => {
+        if (!hasSession()) {
+            goToLogin(getDashboardReturnPath());
+            return;
+        }
+        const proceed = () => {
+            if (shouldConfirm) setIsConfirmOpen(true);
+            else enroll.enroll(cls.id);
+        };
+        await requireCommunityAccess(proceed, {
+            requiredSlug: ACADEMY_CHANNEL_SLUG,
+            featureName: 'Lunar Wolf Academy',
+        });
     };
 
     return (
         <>
-            <RcButton size="large" isLoading={Boolean(enroll.enrollingId)} onClick={onClick}>{label}</RcButton>
+            <RcButton size="large" isLoading={Boolean(enroll.enrollingId) || checkingAccess} onClick={onClick}>{label}</RcButton>
             {isConfirmOpen && (
                 <PurchaseConfirm cls={cls} enroll={enroll} label={label} onClose={() => setIsConfirmOpen(false)} />
             )}

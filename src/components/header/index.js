@@ -24,6 +24,8 @@ export default function Header() {
     const router = useRouter();
     const pathname = usePathname();
     const hasPlansPermission = useTabPermission('Subscription Plans');
+    const hasEaMarketplacePermission = useTabPermission('EA Marketplace');
+    const hasEducationPermission = useTabPermission('Education');
     const [scrolled, setScrolled] = useState(false);
     const [hidden, setHidden] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -336,7 +338,7 @@ export default function Header() {
     ], [t]);
 
     const automateEaDropdownItems = useMemo(() => [
-        {
+        ...(hasEaMarketplacePermission ? [{
             label: t('header.automateEa.ourEa.title', 'EA Marketplace'),
             desc: t('header.automateEa.ourEa.desc', 'Explore automated Expert Advisors with transparent plans, setup tutorials, and disciplined risk architecture.'),
             href: '/ea-marketplace',
@@ -355,7 +357,7 @@ export default function Header() {
                     <line x1="1" y1="15" x2="4" y2="15" />
                 </svg>
             )
-        },
+        }] : []),
         {
             label: t('header.automateEa.collaboration.title', 'Collaboration'),
             desc: t('header.automateEa.collaboration.desc', 'Partner with Lunar Wolf for algorithmic EA rentals, IB networks, and institutional collaborations.'),
@@ -370,7 +372,7 @@ export default function Header() {
                 </svg>
             )
         }
-    ], [t]);
+    ], [t, hasEaMarketplacePermission]);
 
     const navItems = useMemo(() => {
         const items = [
@@ -394,7 +396,7 @@ export default function Header() {
                 dropdownItems: companyDropdownItems
             },
             { label: t('header.communityTab', 'Community'), href: '/community' },
-            { label: t('header.educationTab', 'Education'), href: '/education' },
+            ...(hasEducationPermission ? [{ label: t('header.educationTab', 'Education'), href: '/education' }] : []),
             /*
             {
                 label: t('header.productsTab', 'Products'),
@@ -433,7 +435,7 @@ export default function Header() {
         */
 
         return items;
-    }, [t, automateEaDropdownItems, companyDropdownItems]);
+    }, [t, automateEaDropdownItems, companyDropdownItems, hasEducationPermission]);
 
     const isLinkActive = (item) => {
         if (!pathname) return false;

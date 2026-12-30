@@ -17,8 +17,10 @@ import {
  * API call behavior (no polling loops):
  * 1. Calls `GET /api/v1/communities/status?refresh=false` ONCE when a gated action is triggered.
  * 2. Opens `CommunityJoinModal` if not yet joined (0 background calls while idle).
- * 3. Whenever the user leaves this tab/window and returns while the modal is open,
- *    triggers a SINGLE `GET /api/v1/communities/status?refresh=true`.
+ * 3. While modal is open, returning from any other tab/window triggers a SINGLE `?refresh=true`.
+ * 4. While modal is closed, leaving the tab/window invalidates the client cache and marks the
+ *    next gated action to run a live `?refresh=true` check (so leaving the channel in another
+ *    tab is caught immediately without reloading).
  */
 export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defaultFeatureName } = {}) {
     const [isOpen, setIsOpen] = useState(false);
@@ -33,10 +35,16 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
     const pendingActionRef = useRef(null);
     const inFlightRef = useRef(false);
     const awaitingExternalReturnRef = useRef(false);
+    const needsLiveRecheckRef = useRef(false);
+    const isOpenRef = useRef(false);
     const lastReturnCheckRef = useRef(0);
     const statusRef = useRef(null);
     const activeSlugRef = useRef(defaultSlug);
     const isMountedRef = useRef(true);
+
+    useEffect(() => {
+        isOpenRef.current = isOpen;
+    }, [isOpen]);
 
     useEffect(() => {
         isMountedRef.current = true;
@@ -95,6 +103,7 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
                 if (hasChannelAccess(nextStatus, activeSlugRef.current)) {
                     setIsOpen(false);
                     awaitingExternalReturnRef.current = false;
+                    needsLiveRecheckRef.current = false;
                     runPendingAction();
                     return true;
                 }
@@ -141,8 +150,11 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
             setError(null);
             awaitingExternalReturnRef.current = false;
 
+            const shouldRefreshLive = needsLiveRecheckRef.current;
+            needsLiveRecheckRef.current = false;
+
             try {
-                const nextStatus = await fetchCommunitiesStatus(false);
+                const nextStatus = await fetchCommunitiesStatus(shouldRefreshLive);
                 if (!isMountedRef.current) return false;
                 setStatus(nextStatus);
 
@@ -182,18 +194,28 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
         [defaultSlug, defaultFeatureName]
     );
 
-    // One-shot verify whenever the user returns from any other tab/window while modal is open
+    // Track leaving/returning to this tab:
+    // - Modal open: auto-verify ONCE via ?refresh=true on return from any other tab/window.
+    // - Modal closed: clear client cache & force ?refresh=true on the next gated tool action
+    //   so leaving the channel in another tab is caught immediately without a page reload.
     useEffect(() => {
-        if (!isOpen) return;
-
-        const onLeaveTab = () => {
-            awaitingExternalReturnRef.current = true;
+        const markTabLeft = ({ fromBlur = false } = {}) => {
+            if (fromBlur && typeof document !== 'undefined' && document.activeElement?.tagName === 'IFRAME') {
+                return;
+            }
+            needsLiveRecheckRef.current = true;
+            clearCommunityStatusCache();
+            if (isOpenRef.current) {
+                awaitingExternalReturnRef.current = true;
+            }
         };
+
+        const onBlur = () => markTabLeft({ fromBlur: true });
 
         const onVisibilityChange = () => {
             if (typeof document === 'undefined') return;
             if (document.visibilityState === 'hidden') {
-                awaitingExternalReturnRef.current = true;
+                markTabLeft({ fromBlur: false });
                 return;
             }
             onReturnToTab();
@@ -201,7 +223,7 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
 
         const onReturnToTab = () => {
             if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
-            if (!awaitingExternalReturnRef.current) return;
+            if (!isOpenRef.current || !awaitingExternalReturnRef.current) return;
             const now = Date.now();
             if (now - lastReturnCheckRef.current < 800) return;
             awaitingExternalReturnRef.current = false;
@@ -209,16 +231,16 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
             void refreshStatus(true);
         };
 
-        window.addEventListener('blur', onLeaveTab);
+        window.addEventListener('blur', onBlur);
         window.addEventListener('focus', onReturnToTab);
         document.addEventListener('visibilitychange', onVisibilityChange);
 
         return () => {
-            window.removeEventListener('blur', onLeaveTab);
+            window.removeEventListener('blur', onBlur);
             window.removeEventListener('focus', onReturnToTab);
             document.removeEventListener('visibilitychange', onVisibilityChange);
         };
-    }, [isOpen, refreshStatus]);
+    }, [refreshStatus]);
 
     return {
         isOpen,

@@ -19,6 +19,87 @@ $ease-edu: cubic-bezier(0.2, 0.7, 0.1, 1);
     @include respond-to('sm') {
         padding: 112px 0 72px;
     }
+
+    &.workspacePage {
+        min-height: auto;
+        background: transparent;
+        padding: 2px 0 40px;
+    }
+}
+
+/* ─── Workspace Masthead & Tabs (matches Lunar Arena alignment inside (user) shell) ─── */
+.workspaceInner {
+    max-width: 1480px;
+    padding: 0;
+}
+
+.workspaceMasthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(107, 197, 224, 0.2);
+    background:
+        radial-gradient(ellipse 52% 110% at 92% 0%, rgba(0, 183, 255, 0.14), rgba(25, 66, 75, 0.14) 48%, transparent 74%),
+        radial-gradient(ellipse 40% 90% at 4% 115%, rgba(53, 94, 177, 0.14), transparent 70%),
+        linear-gradient(160deg, #0c1824 0%, #071019 56%, #050a10 100%);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(186, 230, 253, 0.12);
+
+    :global(html.light) & {
+        border-color: rgba(15, 32, 59, 0.14);
+        background: linear-gradient(160deg, #ffffff 0%, #f4f8fc 100%);
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+}
+
+.workspaceMastheadBrand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+
+    h1 {
+        margin: 0;
+        font-size: clamp(19px, 2vw, 23px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+        color: var(--color-text-primary);
+    }
+
+    p {
+        margin: 2px 0 0;
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: var(--color-text-muted);
+    }
+}
+
+.workspaceIconBox {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--color-primary-subtle);
+    border: 1px solid var(--color-primary-border);
+    color: var(--brand-primary);
+}
+
+.workspaceNavRow {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.workspaceTabs {
+    padding: 4px;
+    border-radius: 12px;
 }
 
 /* ─── Ambient Lunar Wolf Backdrop (Grid + Aurora + Education-style Light Streaks) ─── */

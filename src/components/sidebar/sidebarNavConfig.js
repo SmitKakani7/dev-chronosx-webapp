@@ -1,6 +1,7 @@
 import {
   DashboardGridIcon,
   TrophyIcon,
+  MarketplaceIcon,
   AiTradeSparkIcon,
   AiChatBotIcon,
   AiStrategyIcon,
@@ -71,7 +72,6 @@ export const getNavSections = (t) => [
         label: t('nav.education', 'Education'),
         href: "/recorded-classes",
         icon: EducationIcon,
-        alwaysVisible: true,
         subItems: [
           { label: t('nav.browseClasses', 'Browse Classes'), href: "/recorded-classes", icon: BotLibraryIcon },
           { label: t('nav.myClasses', 'My Classes'), href: "/my-recorded-classes", icon: EducationIcon },
@@ -86,6 +86,11 @@ export const getNavSections = (t) => [
           { label: t('nav.myTournaments', 'My tournaments'), href: "/lunar-arena/my-tournaments", icon: AffiliateIcon },
           { label: t('nav.leaderboard', 'Leaderboard'), href: "/lunar-arena/leaderboard", icon: AiTradeAnalysisIcon },
         ]
+      },
+      {
+        label: t('nav.eaMarketplace', 'EA Marketplace'),
+        href: "/marketplace",
+        icon: MarketplaceIcon,
       },
     ]
   },

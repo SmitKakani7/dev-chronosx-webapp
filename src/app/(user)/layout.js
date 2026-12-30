@@ -113,6 +113,9 @@ const ROUTE_TAB_MAP = {
     '/technical-support': 'Customer Support',
     '/support': 'Customer Support',
     '/lunar-arena': 'Lunar Arena',
+    '/recorded-classes': 'Education',
+    '/my-recorded-classes': 'Education',
+    '/marketplace': 'EA Marketplace',
 };
 
 const layout = ({ children }) => {

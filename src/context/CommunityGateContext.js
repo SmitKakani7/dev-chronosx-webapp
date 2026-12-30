@@ -5,6 +5,9 @@ import { useCommunityGate } from '@/hooks/useCommunityGate';
 import CommunityJoinModal from '@/components/communityJoinModal';
 
 export const INTELLIGENCE_CHANNEL_SLUG = 'intelligence';
+export const ARENA_CHANNEL_SLUG = 'arena';
+export const ACADEMY_CHANNEL_SLUG = 'academy';
+export const EA_STRATEGIES_CHANNEL_SLUG = 'ea_strategies';
 
 const CommunityGateContext = createContext({
     requireCommunityAccess: async (onAllowed) => {

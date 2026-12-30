@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
+import { EA_STRATEGIES_CHANNEL_SLUG, useCommunityGateContext } from '@/context/CommunityGateContext';
 import FilterSidebar from './components/FilterSidebar';
 import MarketplaceStreaks from './components/MarketplaceStreaks';
 import StrategyCard from './components/StrategyCard';
@@ -24,9 +25,11 @@ import styles from './styles/eaMarketplace.module.scss';
 
 const PAGE_LIMIT = 12;
 
-export default function EaMarketplace() {
+export default function EaMarketplace({ isWorkspace = false }) {
     const router = useRouter();
     const searchParams = useSearchParams();
+    const { requireCommunityAccess } = useCommunityGateContext();
+    const basePath = isWorkspace ? '/marketplace' : '/ea-marketplace';
     const initialTab = searchParams?.get('tab') === 'my-requests' ? 'my-requests' : 'browse';
 
     const [activeTab, setActiveTab] = useState(initialTab);
@@ -201,15 +204,23 @@ export default function EaMarketplace() {
 
     const handleRequest = (strategy, plan) => {
         if (!isMarketplaceUserLoggedIn()) {
-            const returnUrl = `/ea-marketplace/${encodeURIComponent(strategy.slug || strategy.id)}`;
+            const returnUrl = `${basePath}/${encodeURIComponent(strategy.slug || strategy.id)}`;
             router.push(`/login?redirect=${encodeURIComponent(returnUrl)}`);
             return;
         }
-        setModalState({
-            isOpen: true,
-            strategy,
-            plan: plan || null,
-        });
+        void requireCommunityAccess(
+            () => {
+                setModalState({
+                    isOpen: true,
+                    strategy,
+                    plan: plan || null,
+                });
+            },
+            {
+                requiredSlug: EA_STRATEGIES_CHANNEL_SLUG,
+                featureName: 'Lunar EA Strategies',
+            }
+        );
     };
 
     const markPlanRequestedLocally = useCallback((strategyId, planId) => {
@@ -238,87 +249,117 @@ export default function EaMarketplace() {
 
     const totalPages = Math.max(1, Math.ceil(total / PAGE_LIMIT));
 
+    const viewTabsMarkup = (
+        <div className={`${styles.viewTabs} ${isWorkspace ? styles.workspaceTabs : ''}`} role="tablist" aria-label="Marketplace view">
+            <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'browse'}
+                className={`${styles.viewTab} ${activeTab === 'browse' ? styles.viewTabActive : ''}`}
+                onClick={() => setActiveTab('browse')}
+            >
+                {activeTab === 'browse' && (
+                    <motion.span
+                        layoutId={isWorkspace ? 'eaWorkspaceViewTab' : 'eaMainViewTab'}
+                        className={styles.viewTabIndicator}
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                )}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="14" width="7" height="7" rx="1" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                </svg>
+                All Strategies
+            </button>
+            <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'my-requests'}
+                className={`${styles.viewTab} ${activeTab === 'my-requests' ? styles.viewTabActive : ''}`}
+                onClick={() => setActiveTab('my-requests')}
+            >
+                {activeTab === 'my-requests' && (
+                    <motion.span
+                        layoutId={isWorkspace ? 'eaWorkspaceViewTab' : 'eaMainViewTab'}
+                        className={styles.viewTabIndicator}
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                )}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                </svg>
+                My Requests
+            </button>
+        </div>
+    );
+
     return (
-        <section className={styles.marketplacePage}>
-            {/* Subtle Ambient Grid, Streaks & Drifting Lunar Wolf Glow */}
-            <div className={styles.ambientBackdrop} aria-hidden="true">
-                <div className={styles.ambientGrid} />
-                <MarketplaceStreaks />
-                <div className={styles.ambientOrbPrimary} />
-                <div className={styles.ambientOrbSecondary} />
-            </div>
+        <section className={`${styles.marketplacePage} ${isWorkspace ? styles.workspacePage : ''}`}>
+            {!isWorkspace && (
+                <div className={styles.ambientBackdrop} aria-hidden="true">
+                    <div className={styles.ambientGrid} />
+                    <MarketplaceStreaks />
+                    <div className={styles.ambientOrbPrimary} />
+                    <div className={styles.ambientOrbSecondary} />
+                </div>
+            )}
 
-            <div className={styles.inner}>
-                {/* Clean Centered Header */}
-                <motion.header
-                    className={styles.pageHeader}
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                >
-                    <div className={styles.headerEyebrow}>
-                        <span className={styles.eyebrowPulse} aria-hidden="true" />
-                        Automated Trading Desk
-                    </div>
+            <div className={`${styles.inner} ${isWorkspace ? styles.workspaceInner : ''}`}>
+                {isWorkspace ? (
+                    <>
+                        {/* Workspace Masthead (matches Lunar Arena layout) */}
+                        <header className={styles.workspaceMasthead}>
+                            <div className={styles.workspaceMastheadBrand}>
+                                <span className={styles.workspaceIconBox} aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M3 9l1.5-5h15L21 9" />
+                                        <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
+                                        <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" />
+                                        <path d="M9 21v-5h6v5" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h1>EA Marketplace</h1>
+                                    <p>Browse automated Expert Advisors, review setup tutorials, and track your strategy requests.</p>
+                                </div>
+                            </div>
+                        </header>
 
-                    <div className={styles.headerCopy}>
-                        <h1>
-                            EA <span>Marketplace</span>
-                        </h1>
-                        <p>
-                            Browse automated Expert Advisors engineered with transparent plan pricing,
-                            structured risk management, and multilingual setup tutorials.
-                        </p>
-                    </div>
+                        <div className={styles.workspaceNavRow}>
+                            {viewTabsMarkup}
+                        </div>
+                    </>
+                ) : (
+                    <motion.header
+                        className={styles.pageHeader}
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                        <div className={styles.headerEyebrow}>
+                            <span className={styles.eyebrowPulse} aria-hidden="true" />
+                            Automated Trading Desk
+                        </div>
 
-                    <div className={styles.viewTabs} role="tablist" aria-label="Marketplace view">
-                        <button
-                            type="button"
-                            role="tab"
-                            aria-selected={activeTab === 'browse'}
-                            className={`${styles.viewTab} ${activeTab === 'browse' ? styles.viewTabActive : ''}`}
-                            onClick={() => setActiveTab('browse')}
-                        >
-                            {activeTab === 'browse' && (
-                                <motion.span
-                                    layoutId="eaMainViewTab"
-                                    className={styles.viewTabIndicator}
-                                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                                />
-                            )}
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <rect x="3" y="3" width="7" height="7" rx="1" />
-                                <rect x="14" y="3" width="7" height="7" rx="1" />
-                                <rect x="14" y="14" width="7" height="7" rx="1" />
-                                <rect x="3" y="14" width="7" height="7" rx="1" />
-                            </svg>
-                            All Strategies
-                        </button>
-                        <button
-                            type="button"
-                            role="tab"
-                            aria-selected={activeTab === 'my-requests'}
-                            className={`${styles.viewTab} ${activeTab === 'my-requests' ? styles.viewTabActive : ''}`}
-                            onClick={() => setActiveTab('my-requests')}
-                        >
-                            {activeTab === 'my-requests' && (
-                                <motion.span
-                                    layoutId="eaMainViewTab"
-                                    className={styles.viewTabIndicator}
-                                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                                />
-                            )}
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                <polyline points="14 2 14 8 20 8" />
-                            </svg>
-                            My Requests
-                        </button>
-                    </div>
-                </motion.header>
+                        <div className={styles.headerCopy}>
+                            <h1>
+                                EA <span>Marketplace</span>
+                            </h1>
+                            <p>
+                                Browse automated Expert Advisors engineered with transparent plan pricing,
+                                structured risk management, and multilingual setup tutorials.
+                            </p>
+                        </div>
+
+                        {viewTabsMarkup}
+                    </motion.header>
+                )}
 
                 {activeTab === 'my-requests' ? (
-                    <MyRequestsTable refreshKey={myRequestsRefreshKey} />
+                    <MyRequestsTable refreshKey={myRequestsRefreshKey} basePath={basePath} />
                 ) : (
                     <>
                         {/* Single-Row Clean Toolbar + Collapsible Filters Drawer */}
@@ -412,6 +453,7 @@ export default function EaMarketplace() {
                                             >
                                                 <StrategyCard
                                                     strategy={strategy}
+                                                    basePath={basePath}
                                                     onRequest={handleRequest}
                                                 />
                                             </motion.div>

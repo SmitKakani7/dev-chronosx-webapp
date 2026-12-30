@@ -5,6 +5,7 @@ import { getMaintenanceStatus } from "@/lib/maintenanceService";
 const PROTECTED_PREFIXES = [
   "/dashboard",
   "/lunar-arena",
+  "/marketplace",
   "/risk-management",
   "/chart-scanner",
   "/trade-advisor",

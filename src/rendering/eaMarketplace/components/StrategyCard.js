@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSpotlight } from '@/rendering/education/views/Overview/useSpotlight';
+import RequestButton from './RequestButton';
 import {
     STRATEGY_FALLBACK_IMAGE,
     getActiveSortedPlans,
@@ -14,14 +15,14 @@ import styles from '../styles/eaMarketplace.module.scss';
  * Cover media + Category/Execution badges -> Title & short description -> Request Now / View.
  * Plans are selected inside the Request Modal or on the Strategy Detail page.
  */
-export default function StrategyCard({ strategy, onRequest }) {
+export default function StrategyCard({ strategy, basePath = '/ea-marketplace', onRequest }) {
     const [imgError, setImgError] = useState(false);
     const cardRef = useSpotlight();
 
     const plans = useMemo(() => getActiveSortedPlans(strategy), [strategy]);
     const firstAvailablePlan = plans.find((p) => !p.is_requested) || null;
     const isRequested = Boolean(strategy?.is_requested) || plans.some((p) => p.is_requested);
-    const detailHref = `/ea-marketplace/${encodeURIComponent(strategy.slug || strategy.id)}`;
+    const detailHref = `${basePath}/${encodeURIComponent(strategy.slug || strategy.id)}`;
     const imageSrc = !imgError && strategy.image_url ? strategy.image_url : STRATEGY_FALLBACK_IMAGE;
 
     return (
@@ -66,29 +67,10 @@ export default function StrategyCard({ strategy, onRequest }) {
                         </svg>
                     </Link>
 
-                    <button
-                        type="button"
-                        className={`${styles.requestBtn} ${isRequested ? styles.requestBtnDone : ''}`}
-                        disabled={isRequested}
+                    <RequestButton
+                        isRequested={isRequested}
                         onClick={() => onRequest?.(strategy, firstAvailablePlan || plans[0] || null)}
-                    >
-                        {isRequested ? (
-                            <>
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12" />
-                                </svg>
-                                Requested
-                            </>
-                        ) : (
-                            <>
-                                Request Now
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                    <line x1="7" y1="17" x2="17" y2="7" />
-                                    <polyline points="7 7 17 7 17 17" />
-                                </svg>
-                            </>
-                        )}
-                    </button>
+                    />
                 </div>
             </div>
         </article>

@@ -4,8 +4,10 @@ import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
+import { EA_STRATEGIES_CHANNEL_SLUG, useCommunityGateContext } from '@/context/CommunityGateContext';
 import { useSpotlight } from '@/rendering/education/views/Overview/useSpotlight';
 import MarketplaceStreaks from './components/MarketplaceStreaks';
+import RequestButton from './components/RequestButton';
 import TutorialVideoSelector from './components/TutorialVideoSelector';
 import RequestModal from './components/RequestModal';
 import {
@@ -71,8 +73,10 @@ function DetailPlanCard({ plan }) {
  * Wide, open editorial Strategy Detail page (no heavy boxes, no empty side voids).
  * Flow: Back -> Title & Badges -> Cover Image -> Description -> Tutorial -> Plans.
  */
-export default function StrategyDetail({ slug }) {
+export default function StrategyDetail({ slug, isWorkspace = false }) {
     const router = useRouter();
+    const { requireCommunityAccess } = useCommunityGateContext();
+    const basePath = isWorkspace ? '/marketplace' : '/ea-marketplace';
 
     const [strategy, setStrategy] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -150,42 +154,19 @@ export default function StrategyDetail({ slug }) {
     const handleStrategyRequest = () => {
         if (isStrategyRequested) return;
         if (!isMarketplaceUserLoggedIn()) {
-            const returnUrl = `/ea-marketplace/${encodeURIComponent(slug)}`;
+            const returnUrl = `${basePath}/${encodeURIComponent(slug)}`;
             router.push(`/login?redirect=${encodeURIComponent(returnUrl)}`);
             return;
         }
-        setModalOpen(true);
+        void requireCommunityAccess(() => setModalOpen(true), {
+            requiredSlug: EA_STRATEGIES_CHANNEL_SLUG,
+            featureName: 'Lunar EA Strategies',
+        });
     };
-
-    const renderRequestButton = (extraClass = '') => (
-        <button
-            type="button"
-            className={`${styles.actionRequestBtn} ${isStrategyRequested ? styles.actionRequestDone : ''} ${extraClass}`}
-            disabled={isStrategyRequested}
-            onClick={handleStrategyRequest}
-        >
-            {isStrategyRequested ? (
-                <>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                    Requested
-                </>
-            ) : (
-                <>
-                    Request Now
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <line x1="7" y1="17" x2="17" y2="7" />
-                        <polyline points="7 7 17 7 17 17" />
-                    </svg>
-                </>
-            )}
-        </button>
-    );
 
     const topBar = (
         <div className={styles.topBar}>
-            <Link href="/ea-marketplace" className={styles.backLink}>
+            <Link href={basePath} className={styles.backLink}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <line x1="19" y1="12" x2="5" y2="12" />
                     <polyline points="12 19 5 12 12 5" />
@@ -193,23 +174,32 @@ export default function StrategyDetail({ slug }) {
                 Back
             </Link>
 
-            {strategy ? renderRequestButton() : null}
+            {strategy ? (
+                <RequestButton
+                    variant="pill"
+                    isRequested={isStrategyRequested}
+                    onClick={handleStrategyRequest}
+                />
+            ) : null}
         </div>
     );
 
-    const ambientBg = (
+    const ambientBg = !isWorkspace ? (
         <div className={styles.detailAmbient} aria-hidden="true">
             <div className={styles.detailAmbientGrid} />
             <MarketplaceStreaks />
             <div className={styles.detailAmbientOrb} />
         </div>
-    );
+    ) : null;
+
+    const pageClassName = `${styles.detailPage} ${isWorkspace ? styles.workspaceDetailPage : ''}`;
+    const innerClassName = `${styles.inner} ${isWorkspace ? styles.workspaceDetailInner : ''}`;
 
     if (loading) {
         return (
-            <section className={styles.detailPage}>
+            <section className={pageClassName}>
                 {ambientBg}
-                <div className={styles.inner}>
+                <div className={innerClassName}>
                     {topBar}
                     <div className={listStyles.skeletonBlock} style={{ height: '42px', width: '48%', marginBottom: '22px' }} />
                     <div className={listStyles.skeletonBlock} style={{ aspectRatio: '16 / 9', maxHeight: '540px', width: '100%', borderRadius: '22px', marginBottom: '36px' }} />
@@ -221,9 +211,9 @@ export default function StrategyDetail({ slug }) {
 
     if (notFound) {
         return (
-            <section className={styles.detailPage}>
+            <section className={pageClassName}>
                 {ambientBg}
-                <div className={styles.inner}>
+                <div className={innerClassName}>
                     {topBar}
                     <div className={listStyles.stateCard}>
                         <div className={listStyles.stateIcon}>
@@ -235,7 +225,7 @@ export default function StrategyDetail({ slug }) {
                         </div>
                         <h3>Strategy not found</h3>
                         <p>This strategy may have been removed or is no longer available in the marketplace.</p>
-                        <Link href="/ea-marketplace" className={listStyles.primaryActionBtn}>
+                        <Link href={basePath} className={listStyles.primaryActionBtn}>
                             Browse All Strategies
                         </Link>
                     </div>
@@ -246,9 +236,9 @@ export default function StrategyDetail({ slug }) {
 
     if (error || !strategy) {
         return (
-            <section className={styles.detailPage}>
+            <section className={pageClassName}>
                 {ambientBg}
-                <div className={styles.inner}>
+                <div className={innerClassName}>
                     {topBar}
                     <div className={listStyles.stateCard}>
                         <h3>Could not load strategy</h3>
@@ -263,9 +253,9 @@ export default function StrategyDetail({ slug }) {
     }
 
     return (
-        <section className={styles.detailPage}>
+        <section className={pageClassName}>
             {ambientBg}
-            <div className={styles.inner}>
+            <div className={innerClassName}>
                 {topBar}
 
                 {/* 1. Title, Description & Unified Meta Bar */}
@@ -365,7 +355,11 @@ export default function StrategyDetail({ slug }) {
                     >
                         <div className={styles.sectionHeaderRow}>
                             <h2 className={styles.sectionHeading}>Plans</h2>
-                            {renderRequestButton()}
+                            <RequestButton
+                                variant="pill"
+                                isRequested={isStrategyRequested}
+                                onClick={handleStrategyRequest}
+                            />
                         </div>
 
                         <div className={styles.plansGrid}>
