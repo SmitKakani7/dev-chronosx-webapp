@@ -354,6 +354,8 @@ export function clearAuthSession() {
     if (typeof sessionStorage !== 'undefined') {
         sessionStorage.removeItem('skipPhoneVerification');
         sessionStorage.removeItem('dashboardPhoneModalShown');
+        sessionStorage.removeItem('telegram_link_return_route');
+        sessionStorage.removeItem('telegram_link_post_check');
     }
     
     const cookieNames = ['auth_token', 'has_phone', 'has_completed_onboarding', 'sb-access-token', 'sb-refresh-token'];

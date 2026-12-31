@@ -4,7 +4,10 @@ import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
-import { filterRequiredChannels, hasUnverifiedChannels } from '@/services/communitiesService';
+import {
+    filterRequiredChannels,
+    hasMissingRequiredChannels,
+} from '@/services/communitiesService';
 import Loader from '@/components/loader';
 import styles from './communityJoinModal.module.scss';
 
@@ -75,15 +78,17 @@ function AlertIcon() {
     );
 }
 
-function StatusBadge({ joined, isNotConfigured, t }) {
+function StatusBadge({ joined, isLinked, t }) {
     const isJoined = joined === true;
-    const isUnverified = joined === null;
+    const isNotLinked = isLinked === false;
+    const isPending = !isNotLinked && typeof joined !== 'boolean';
+
     return (
         <span
             className={`${styles.statusBadge} ${
                 isJoined
                     ? styles.badgeJoined
-                    : isNotConfigured || isUnverified
+                    : isPending
                         ? styles.badgePending
                         : styles.badgeNotJoined
             }`}
@@ -93,10 +98,10 @@ function StatusBadge({ joined, isNotConfigured, t }) {
                     <CheckIcon />
                     {t('communityGate.joined', 'Joined')}
                 </>
-            ) : isNotConfigured ? (
-                t('communityGate.configuring', 'Configuring')
-            ) : isUnverified ? (
-                t('communityGate.unverified', 'Unverified')
+            ) : isNotLinked ? (
+                t('communityGate.notLinked', 'Not Linked')
+            ) : isPending ? (
+                t('communityGate.pending', 'Pending')
             ) : (
                 t('communityGate.notJoined', 'Not Joined')
             )}
@@ -114,6 +119,7 @@ export default function CommunityJoinModal({
     requiredSlug,
     featureName,
     onVerify,
+    onLinkTelegram,
     onExternalAction,
 }) {
     const { t } = useLanguage();
@@ -169,19 +175,13 @@ export default function CommunityJoinModal({
 
     if (!mounted || !isOpen) return null;
 
+    const isUnlinked = status?.telegram_linked === false;
     const visibleChannels = filterRequiredChannels(status, requiredSlug);
     const singleChannel = visibleChannels.length === 1 ? visibleChannels[0] : null;
     const singleJoined = singleChannel?.joined === true;
-    const singleUnverified = singleChannel?.joined === null;
-    const singleNotConfigured = singleChannel?.member_status === 'channel_id_not_configured';
-
-    const hasUnverified = hasUnverifiedChannels(status, requiredSlug);
-    const hasNotConfigured = visibleChannels.some(
-        (c) => c?.member_status === 'channel_id_not_configured'
-    );
-    const hasChannelError = visibleChannels.some(
-        (c) => c?.member_status === 'error' || c?.member_status === 'unavailable'
-    );
+    const missingRequired = status ? hasMissingRequiredChannels(status, requiredSlug) : false;
+    const hasPendingJoinState = visibleChannels.some((c) => typeof c?.joined !== 'boolean');
+    const needsRetry = Boolean(status) && !isUnlinked && (missingRequired || hasPendingJoinState);
 
     const featureLabel = featureName || t('communityGate.defaultFeature', 'this feature');
 
@@ -193,33 +193,45 @@ export default function CommunityJoinModal({
         window.open(url, '_blank', 'noopener,noreferrer');
     };
 
-    const handleRetry = () => {
+    const handleRefreshStatus = () => {
         if (verifying || !onVerify) return;
         onVerify(true);
     };
 
+    const handleLinkClick = () => {
+        if (!onLinkTelegram || verifying) return;
+        onLinkTelegram();
+    };
+
     const title = !status && loading
         ? t('communityGate.checkingTitle', 'Checking Community Access')
-        : hasUnverified && !hasNotConfigured
-            ? t('communityGate.retryTitle', 'Verification Needed')
-            : singleChannel
-                ? t('communityGate.joinSingleTitle', 'Join Our Telegram Channel')
-                : t('communityGate.joinTitle', 'Join Telegram Community');
+        : isUnlinked
+            ? t('communityGate.linkTitle', 'Link Your Telegram')
+            : needsRetry
+                ? t('communityGate.retryTitle', 'Verification Needed')
+                : singleChannel
+                    ? t('communityGate.joinSingleTitle', 'Join Our Telegram Channel')
+                    : t('communityGate.joinTitle', 'Join Telegram Community');
 
-    const subtitle = hasUnverified && !hasNotConfigured
+    const subtitle = isUnlinked
         ? t(
-            'communityGate.retrySubtitle',
-            `We could not confirm your Telegram membership for ${featureLabel}. Please retry verification.`
+            'communityGate.linkSubtitle',
+            `Connect your Telegram account to verify membership and unlock ${featureLabel}.`
         )
-        : singleChannel
+        : needsRetry
             ? t(
-                'communityGate.joinSingleSubtitle',
-                `Join ${singleChannel.channel_name} to unlock ${featureLabel}.`
+                'communityGate.retrySubtitle',
+                `We could not confirm your Telegram membership for ${featureLabel}. Please refresh status to retry.`
             )
-            : t(
-                'communityGate.joinSubtitle',
-                `Join the required channels to unlock ${featureLabel}.`
-            );
+            : singleChannel
+                ? t(
+                    'communityGate.joinSingleSubtitle',
+                    `Join ${singleChannel.channel_name} to unlock ${featureLabel}.`
+                )
+                : t(
+                    'communityGate.joinSubtitle',
+                    `Join the required channels to unlock ${featureLabel}.`
+                );
 
     const modalContent = (
         <div
@@ -267,14 +279,14 @@ export default function CommunityJoinModal({
                         <button
                             type="button"
                             className={styles.primaryBtn}
-                            onClick={handleRetry}
+                            onClick={handleRefreshStatus}
                             disabled={verifying}
                         >
                             <RefreshIcon spinning={verifying} />
                             <span>
                                 {verifying
                                     ? t('communityGate.retrying', 'Retrying…')
-                                    : t('communityGate.retry', 'Retry Verification')}
+                                    : t('communityGate.retry', 'Retry')}
                             </span>
                         </button>
                     </div>
@@ -296,7 +308,7 @@ export default function CommunityJoinModal({
                                         </span>
                                         <StatusBadge
                                             joined={singleChannel.joined}
-                                            isNotConfigured={singleNotConfigured}
+                                            isLinked={!isUnlinked}
                                             t={t}
                                         />
                                     </div>
@@ -312,9 +324,7 @@ export default function CommunityJoinModal({
                             <div className={styles.channelList}>
                                 {visibleChannels.map((ch) => {
                                     const joined = ch?.joined === true;
-                                    const isUnverified = ch?.joined === null;
-                                    const isNotConfigured =
-                                        ch?.member_status === 'channel_id_not_configured';
+                                    const inviteUrl = ch?.invite_url || null;
                                     return (
                                         <div
                                             key={ch.slug || ch.channel_name}
@@ -328,29 +338,19 @@ export default function CommunityJoinModal({
                                                 </span>
                                                 <StatusBadge
                                                     joined={ch?.joined}
-                                                    isNotConfigured={isNotConfigured}
+                                                    isLinked={!isUnlinked}
                                                     t={t}
                                                 />
                                             </div>
-                                            {ch?.joined === false && ch.invite_url && !isNotConfigured && (
+                                            {!isUnlinked && ch?.joined === false && (
                                                 <button
                                                     type="button"
                                                     className={styles.joinBtn}
-                                                    onClick={() => openExternal(ch.invite_url)}
+                                                    onClick={() => openExternal(inviteUrl)}
+                                                    disabled={!inviteUrl}
                                                 >
-                                                    <span>{t('communityGate.joinBtn', 'Join')}</span>
+                                                    <span>{t('communityGate.joinChannelBtn', 'Join Channel')}</span>
                                                     <ExternalLinkIcon size={13} />
-                                                </button>
-                                            )}
-                                            {isUnverified && !isNotConfigured && (
-                                                <button
-                                                    type="button"
-                                                    className={styles.joinBtn}
-                                                    onClick={handleRetry}
-                                                    disabled={verifying}
-                                                >
-                                                    <RefreshIcon spinning={verifying} />
-                                                    <span>{t('communityGate.retryBtn', 'Retry')}</span>
                                                 </button>
                                             )}
                                         </div>
@@ -369,30 +369,6 @@ export default function CommunityJoinModal({
                             </div>
                         )}
 
-                        {hasNotConfigured && (
-                            <div className={styles.infoBanner}>
-                                <AlertIcon />
-                                <span>
-                                    {t(
-                                        'communityGate.notConfiguredMsg',
-                                        'Channel verification is being configured by admin.'
-                                    )}
-                                </span>
-                            </div>
-                        )}
-
-                        {(hasChannelError || hasUnverified) && !hasNotConfigured && (
-                            <div className={styles.warningBanner}>
-                                <AlertIcon />
-                                <span>
-                                    {t(
-                                        'communityGate.channelErrorMsg',
-                                        'Could not verify with Telegram right now. Please retry in a moment.'
-                                    )}
-                                </span>
-                            </div>
-                        )}
-
                         {error && (
                             <div className={styles.errorBanner}>
                                 <AlertIcon />
@@ -400,48 +376,53 @@ export default function CommunityJoinModal({
                             </div>
                         )}
 
-                        {hasUnverified && !hasNotConfigured && (
+                        {isUnlinked ? (
                             <div className={styles.actions}>
                                 <button
                                     type="button"
                                     className={styles.primaryBtn}
-                                    onClick={handleRetry}
+                                    onClick={handleLinkClick}
+                                    disabled={verifying}
+                                >
+                                    <TelegramIcon size={18} />
+                                    <span>{t('communityGate.linkTelegramCta', 'Link Telegram')}</span>
+                                </button>
+                            </div>
+                        ) : (
+                            <div className={styles.actions}>
+                                {singleChannel && !singleJoined && !needsRetry && (
+                                    <button
+                                        type="button"
+                                        className={styles.primaryBtn}
+                                        onClick={() => openExternal(singleChannel.invite_url)}
+                                        disabled={!singleChannel.invite_url}
+                                    >
+                                        <TelegramIcon size={18} />
+                                        <span>
+                                            {t('communityGate.joinChannelCta', 'Join Channel')}
+                                        </span>
+                                        <ExternalLinkIcon />
+                                    </button>
+                                )}
+                                <button
+                                    type="button"
+                                    className={needsRetry ? styles.primaryBtn : styles.secondaryBtn}
+                                    onClick={handleRefreshStatus}
                                     disabled={verifying}
                                 >
                                     <RefreshIcon spinning={verifying} />
                                     <span>
                                         {verifying
-                                            ? t('communityGate.retrying', 'Retrying…')
-                                            : t('communityGate.retry', 'Retry Verification')}
+                                            ? t('communityGate.refreshing', 'Refreshing…')
+                                            : needsRetry
+                                                ? t('communityGate.retry', 'Retry')
+                                                : t('communityGate.refreshStatus', 'Refresh status')}
                                     </span>
                                 </button>
                             </div>
                         )}
 
-                        {singleChannel &&
-                            !singleJoined &&
-                            !singleUnverified &&
-                            singleChannel.invite_url &&
-                            !singleNotConfigured && (
-                                <div className={styles.actions}>
-                                    <button
-                                        type="button"
-                                        className={styles.primaryBtn}
-                                        onClick={() => openExternal(singleChannel.invite_url)}
-                                    >
-                                        <TelegramIcon size={18} />
-                                        <span>
-                                            {t(
-                                                'communityGate.joinChannelCta',
-                                                `Join ${singleChannel.channel_name}`
-                                            )}
-                                        </span>
-                                        <ExternalLinkIcon />
-                                    </button>
-                                </div>
-                            )}
-
-                        {!hasNotConfigured && !hasUnverified && visibleChannels.length > 0 && (
+                        {!isUnlinked && !needsRetry && visibleChannels.length > 0 && (
                             <div className={styles.pollingRow}>
                                 {verifying && <span className={styles.pollingDot} />}
                                 <span>
@@ -453,19 +434,6 @@ export default function CommunityJoinModal({
                                         )}
                                 </span>
                             </div>
-                        )}
-
-                        {!status?.is_telegram_linked && status?.connect_deep_link && (
-                            <button
-                                type="button"
-                                className={styles.verifyLinkBtn}
-                                onClick={() => openExternal(status.connect_deep_link)}
-                            >
-                                {t(
-                                    'communityGate.linkBotFallback',
-                                    'Telegram not linked? Connect bot to verify membership'
-                                )}
-                            </button>
                         )}
                     </div>
                 )}

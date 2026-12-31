@@ -38,6 +38,19 @@ const nextConfig = {
     // 75 is the default; 90 is for large hero photos, where 75 looks soft.
     qualities: [75, 90],
   },
+  async headers() {
+    return [
+      {
+        source: '/telegram/link',
+        headers: [
+          {
+            key: 'Cross-Origin-Opener-Policy',
+            value: 'same-origin-allow-popups',
+          },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || 'https://thirsty-spoiler-cartel.ngrok-free.dev').replace(/\/+$/, '');
     return [

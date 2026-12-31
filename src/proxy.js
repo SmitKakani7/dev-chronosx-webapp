@@ -35,6 +35,7 @@ const PROTECTED_PREFIXES = [
   "/brokers",
   "/affiliate",
   "/communities",
+  "/telegram/link",
   "/support",
   "/technical-support",
   "/profile",
@@ -240,6 +241,32 @@ export async function proxy(request) {
     normalizedPathname = remainingSegments.length > 0 ? "/" + remainingSegments.join("/") : "/";
   }
 
+  const activeLocale = matchedLocale || preferredLang || "en";
+  const prefixLang = `/${activeLocale}`;
+
+  // Keep `/telegram/link` exact (no locale prefix or trailing-slash redirect) while
+  // still enforcing normal website authentication and allowing Telegram popup replies.
+  const normalizedNoSlash =
+    normalizedPathname.length > 1 ? normalizedPathname.replace(/\/+$/, "") : normalizedPathname;
+  if (normalizedNoSlash === "/telegram/link") {
+    if (pathname !== "/telegram/link") {
+      const exactUrl = new URL("/telegram/link", request.url);
+      exactUrl.search = request.nextUrl.search;
+      return NextResponse.redirect(exactUrl);
+    }
+    if (!isLoggedIn) {
+      const loginUrl = new URL(`${prefixLang}/login`, request.url);
+      loginUrl.searchParams.set("redirect", "/telegram/link");
+      return NextResponse.redirect(loginUrl);
+    }
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-lunarwolf-lang", activeLocale);
+    const response = NextResponse.next({ request: { headers: requestHeaders } });
+    response.headers.set("x-lunarwolf-lang", activeLocale);
+    response.headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+    return response;
+  }
+
   // If user has a non-en saved language preference in cookies, but hit a default /en/... route, bounce to preferred language (existing behavior)
   if (matchedLocale === "en" && preferredLang && preferredLang !== "en" && !pathname.startsWith("/api/")) {
     const localizedPath = normalizedPathname === "/" ? `/${preferredLang}` : `/${preferredLang}${normalizedPathname}`;
@@ -259,9 +286,6 @@ export async function proxy(request) {
     redirectUrl.search = request.nextUrl.search;
     return NextResponse.redirect(redirectUrl);
   }
-
-  const activeLocale = matchedLocale || preferredLang || "en";
-  const prefixLang = `/${activeLocale}`;
 
   const redirectWithSearch = (targetPath) => {
     const redirectUrl = new URL(targetPath, request.url);
