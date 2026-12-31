@@ -246,7 +246,7 @@ function PreStartSection({
                 ) : (
                   <li>Blocked accounts cannot be unblocked in this tournament.</li>
                 )}
-                <li>Accounts still blocked at the end can’t win a prize.</li>
+                <li>Blocked accounts stay on the leaderboard and still count for the prizes.</li>
               </>
             ) : (
               <li>No block rule: your account stays open until the end.</li>
@@ -316,7 +316,7 @@ export default function TournamentDetail({ tournamentId }) {
   const loadedRef = useRef(false);
   const inFlightRef = useRef(false);
   const lastFetchedAtRef = useRef(0);
-  const autoShownCredsRef = useRef(false);
+  const autoShownCredsKeyRef = useRef('');
 
   const loadDetail = useCallback(async ({ silent = false, force = false } = {}) => {
     if (silent && inFlightRef.current) return;
@@ -342,7 +342,7 @@ export default function TournamentDetail({ tournamentId }) {
 
   useEffect(() => {
     loadedRef.current = false;
-    autoShownCredsRef.current = false;
+    autoShownCredsKeyRef.current = '';
     setTournament(null);
     loadDetail();
   }, [loadDetail]);
@@ -375,7 +375,7 @@ export default function TournamentDetail({ tournamentId }) {
 
   // Dedicated countdown to start_at so the 5-min MT5 credentials unlock stays accurate
   // even while the hero timer counts down to reg_start_at / reg_end_at.
-  const { remainingMs: startRemainingMs } = useServerCountdown({
+  const { remainingMs: startRemainingMs, remainingMsOrNull: startRemainingMsOrNull } = useServerCountdown({
     serverTime: tournament?.server_time,
     targetTime: isOpen ? tournament?.start_at : null,
     enabled: Boolean(tournament && isOpen && tournament.start_at),
@@ -385,22 +385,22 @@ export default function TournamentDetail({ tournamentId }) {
   const credentialsUnlocked = Boolean(
     isLive ||
     (isOpen &&
-      tournament?.start_at &&
-      Number.isFinite(startRemainingMs) &&
-      startRemainingMs <= CREDENTIALS_UNLOCK_BEFORE_START_MS)
+      startRemainingMsOrNull !== null &&
+      startRemainingMsOrNull <= CREDENTIALS_UNLOCK_BEFORE_START_MS)
   );
+  const credentialsAutoKey = entry?.id ? `${entry.id}:${credentialsVersion}` : '';
 
   useEffect(() => {
     if (!credentialsUnlocked) {
-      autoShownCredsRef.current = false;
+      autoShownCredsKeyRef.current = '';
       if (showLogin) setShowLogin(false);
       return;
     }
-    if (isActiveEntry && entry?.id && !autoShownCredsRef.current) {
-      autoShownCredsRef.current = true;
+    if (isActiveEntry && credentialsAutoKey && autoShownCredsKeyRef.current !== credentialsAutoKey) {
+      autoShownCredsKeyRef.current = credentialsAutoKey;
       setShowLogin(true);
     }
-  }, [credentialsUnlocked, isActiveEntry, entry?.id, showLogin]);
+  }, [credentialsUnlocked, isActiveEntry, credentialsAutoKey, showLogin]);
 
   // Gentle bounded polling while PROVISIONING or unblock_pending:
   // 5s -> 10s -> 15s (3 calls max), then pause and wait for WS or manual Check status.

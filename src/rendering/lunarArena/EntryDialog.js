@@ -169,25 +169,31 @@ export default function EntryDialog({
         <Summary rows={rows} />
         {isJoin ? (
           <>
-            <p>
-              You get a demo account with {formatMoney(tournament.demo_balance)}
-              {tournament.leverage ? ` (1:${tournament.leverage} leverage)` : ''}.
-            </p>
-            {blockEnabled ? (
-              <p>
-                {blockThreshold !== null && hasNumber(tournament.block_percent)
-                  ? `If your equity falls to ${formatMoney(blockThreshold)} (${tournament.block_percent}% loss), your account is blocked and open trades are closed. `
-                  : ''}
-                {Number(tournament.max_unblocks) > 0
-                  ? isFreeFee(tournament.unblock_fee)
-                    ? `You can get a new demo account with the full ${formatMoney(tournament.demo_balance)} balance for free, up to ${tournament.max_unblocks} times.`
-                    : `You can pay ${formatMoney(tournament.unblock_fee)} to get a new demo account with the full ${formatMoney(tournament.demo_balance)} balance, up to ${tournament.max_unblocks} times.`
-                  : 'Blocked accounts cannot be unblocked in this tournament.'}{' '}
-                Accounts still blocked at the end can’t win a prize.
-              </p>
-            ) : (
-              <p>No block rule: your account stays open until the end.</p>
-            )}
+            <ul className={styles.dialogRules}>
+              <li>
+                You get a demo account with <strong>{formatMoney(tournament.demo_balance)}</strong>
+                {tournament.leverage ? <> (<strong>1:{tournament.leverage}</strong> leverage)</> : ''}.
+              </li>
+              {blockEnabled ? (
+                <>
+                  {blockThreshold !== null && hasNumber(tournament.block_percent) && (
+                    <li>
+                      If your equity falls to <strong>{formatMoney(blockThreshold)}</strong> ({tournament.block_percent}% loss), your account is blocked and open trades are closed.
+                    </li>
+                  )}
+                  <li>
+                    {Number(tournament.max_unblocks) > 0
+                      ? isFreeFee(tournament.unblock_fee)
+                        ? <>You can get a new demo account with the full <strong>{formatMoney(tournament.demo_balance)}</strong> balance for free, up to {tournament.max_unblocks} times.</>
+                        : <>You can pay <strong>{formatMoney(tournament.unblock_fee)}</strong> to get a new demo account with the full <strong>{formatMoney(tournament.demo_balance)}</strong> balance, up to {tournament.max_unblocks} times.</>
+                      : 'Blocked accounts cannot be unblocked in this tournament.'}
+                  </li>
+                  <li>Blocked accounts stay on the leaderboard and still count for the prizes.</li>
+                </>
+              ) : (
+                <li>No block rule: your account stays open until the end.</li>
+              )}
+            </ul>
             {hasReservedPositions(tournament) && (
               <p className={styles.notice} data-tone="info">
                 {getReservedPlacesRule(tournament.reserved_positions)}

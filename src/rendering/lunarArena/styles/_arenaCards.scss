@@ -585,15 +585,6 @@
   background: color-mix(in srgb, var(--arena-success) 10%, var(--arena-surface-solid));
 }
 
-.empty {
-  min-height: 170px;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 10px;
-  text-align: center;
-}
-
 .skeleton {
   min-height: 80px;
   border-radius: 14px;

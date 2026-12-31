@@ -13,7 +13,6 @@ import {
   getPrizesTotal,
   hasNumber,
   isAdminSelectedMode,
-  isBlockedStatus,
   isFinalTournamentStatus,
   LEADERBOARD_PAGE_SIZE,
   LIVE_POLL_MS,
@@ -127,68 +126,47 @@ export function Leaderboard({
     };
   }, [isLive, status, fetchBoard]);
 
+  // Identify logged-in user's row by comparing leaderboard rank with my_entry's prize_position (or rank).
+  const myLeaderboardRank = hasNumber(entry?.prize_position)
+    ? Number(entry.prize_position)
+    : hasNumber(entry?.rank)
+      ? Number(entry.rank)
+      : null;
+  const isRowMine = (row) =>
+    myLeaderboardRank !== null && hasNumber(row?.rank) && Number(row.rank) === myLeaderboardRank;
+
   // Pin own row at bottom if not on current page and not searching
   const visible = [...items];
-  const hasMyRowOnPage = visible.some((r) => Boolean(r.is_me));
-  if (!hasMyRowOnPage && !debouncedSearch && visible.length > 0) {
+  const hasMyRowOnPage = myLeaderboardRank !== null && visible.some(isRowMine);
+  if (!hasMyRowOnPage && !debouncedSearch && visible.length > 0 && myLeaderboardRank !== null) {
     const fallbackOwn =
       myRow ||
-      (entry?.rank
+      (entry
         ? {
-            rank: entry.rank,
-            prize_position: entry.prize_position ?? null,
-            placement_source: entry.placement_source ?? null,
-            trader: 'You',
+            rank: myLeaderboardRank,
+            trader: entry.trader || 'You',
             pnl: entry.pnl,
-            pnl_percent: entry.pnl_percent,
-            status: entry.status,
             prize: entry.prize ?? null,
-            is_me: true,
           }
         : null);
-    if (fallbackOwn) visible.push({ ...fallbackOwn, is_me: true });
+    if (fallbackOwn) visible.push({ ...fallbackOwn, rank: fallbackOwn.rank ?? myLeaderboardRank });
   }
 
-  const adminSelected = isAdminSelectedMode(tournament);
   const placementsPending = arePlacementsPending(tournament);
-  const showFinalPlaceMode = final && adminSelected;
   const pageCount = Math.max(1, Math.ceil(total / LEADERBOARD_PAGE_SIZE));
   const prizeLabel = 'Win prize';
-  const columns = showFinalPlaceMode
-    ? [
-        { key: 'place', label: 'Place' },
-        { key: 'trader', label: 'Trader' },
-        { key: 'pnl', label: 'Profit / loss' },
-        { key: 'prize', label: prizeLabel, desktop: true },
-      ]
-    : [
-        { key: 'rank', label: 'Rank' },
-        { key: 'trader', label: 'Trader' },
-        { key: 'pnl', label: 'Profit / loss' },
-        ...(placementsPending ? [] : [{ key: 'prize', label: prizeLabel, desktop: true }]),
-      ];
+  const columns = [
+    { key: 'rank', label: 'Rank' },
+    { key: 'trader', label: 'Trader' },
+    { key: 'pnl', label: 'Profit / loss' },
+    ...(placementsPending ? [] : [{ key: 'prize', label: prizeLabel, desktop: true }]),
+  ];
 
   const rows = visible.map((row) => {
-    const rowKey = `${tournamentId}:${row.prize_position ?? 'np'}:${row.rank ?? 'nr'}:${row.trader}`;
+    const rowKey = `${tournamentId}:${row.rank ?? 'nr'}:${row.trader}`;
     const isExpanded = expanded === rowKey;
-    const rowStatus = normalizeStatus(row.status);
-    const isBlocked = isBlockedStatus(rowStatus);
-    const isBadged = (isBlocked && Boolean(row.is_me)) || rowStatus === 'DISQUALIFIED';
+    const isMine = isRowMine(row);
     const prizeValue = hasNumber(row.prize) && Number(row.prize) > 0 ? <Money value={row.prize} /> : '—';
-    const accountBadge = isBadged
-      ? <StatusBadge status={rowStatus === 'BLOCKING' ? 'BLOCKED' : rowStatus} />
-      : null;
-
-    const placeCell = hasNumber(row.prize_position) ? (
-      <span
-        className={styles.rankChip}
-        data-rank={Number(row.prize_position) <= 3 ? Number(row.prize_position) : undefined}
-      >
-        #{row.prize_position}
-      </span>
-    ) : (
-      '—'
-    );
 
     const rankCell = (
       <span
@@ -201,16 +179,14 @@ export function Leaderboard({
 
     return {
       key: rowKey,
-      mine: Boolean(row.is_me),
+      mine: isMine,
       cells: {
-        place: placeCell,
         rank: rankCell,
         trader: (
           <>
             <div className={styles.desktopTrader}>
               {row.trader}
-              {row.is_me && <span className={styles.badge} data-tone="info">You</span>}
-              {accountBadge}
+              {isMine && row.trader !== 'You' && <span className={styles.badge} data-tone="info">You</span>}
             </div>
             <div className={styles.mobileTrader}>
               <button
@@ -219,10 +195,9 @@ export function Leaderboard({
                 onClick={() => setExpanded(isExpanded ? null : rowKey)}
               >
                 {row.trader}
-                {row.is_me && <span className={styles.badge} data-tone="info">You</span>}
+                {isMine && row.trader !== 'You' && <span className={styles.badge} data-tone="info">You</span>}
                 <span aria-hidden="true">{isExpanded ? '−' : '+'}</span>
               </button>
-              {accountBadge}
               {isExpanded && (
                 <dl>
                   {!placementsPending && (
@@ -233,7 +208,7 @@ export function Leaderboard({
             </div>
           </>
         ),
-        pnl: <PnlValue pnl={row.pnl} pnlPercent={row.pnl_percent} />,
+        pnl: <PnlValue pnl={row.pnl} />,
         ...(placementsPending ? {} : { prize: prizeValue }),
       },
     };
@@ -420,25 +395,22 @@ export function ArenaLeaderboard() {
   );
 }
 
-function ResultPodium({ leaders, adminSelected = false }) {
-  const placed = adminSelected
-    ? leaders.filter((row) => hasNumber(row.prize_position))
-    : leaders;
-  if (!placed || placed.length === 0) return null;
-  const order = placed.length >= 3 ? [1, 0, 2] : placed.map((_, i) => i);
+function ResultPodium({ leaders }) {
+  if (!leaders || leaders.length === 0) return null;
+  const order = leaders.length >= 3 ? [1, 0, 2] : leaders.map((_, i) => i);
 
   return (
     <div className={styles.podium}>
       {order.map((index) => {
-        const row = placed[index];
+        const row = leaders[index];
         if (!row) return null;
-        const position = adminSelected ? Number(row.prize_position) : Number(row.rank);
+        const position = hasNumber(row.rank) ? Number(row.rank) : index + 1;
         return (
           <article className={styles.panel} key={`${position}-${row.trader}`} data-first={index === 0 || undefined}>
             <span className={styles.rankChip} data-rank={position <= 3 ? position : undefined}>{position}</span>
             <span className={styles.overline}>{placementLabel(position)} place</span>
             <strong>{row.trader}</strong>
-            <PnlValue pnl={row.pnl} pnlPercent={row.pnl_percent} />
+            <PnlValue pnl={row.pnl} />
             <span className={styles.podiumPrize}>
               {hasNumber(row.prize) && Number(row.prize) > 0 ? <Money value={row.prize} /> : '—'}
             </span>
@@ -463,7 +435,7 @@ export function FinalResults({ tournament, entry, refreshTick = 0 }) {
 
   return (
     <>
-      <ResultPodium leaders={topThree} adminSelected={adminSelected} />
+      <ResultPodium leaders={topThree} />
       {showResultCard && (
         <section className={styles.panel}>
           <div className={styles.sectionHeading}>

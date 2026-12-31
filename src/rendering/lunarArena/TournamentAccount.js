@@ -426,7 +426,7 @@ export function BlockedCard({ entry, tournament, onUnblock }) {
         </p>
       ) : (
         <>
-          <p>Open trades were closed and trading is off.</p>
+          <p>Your account is blocked. Your result stays on the leaderboard and still counts for the prizes. Open trades were closed and trading is off.</p>
           {canUnblock ? (
             <div className={styles.sectionHeading}>
               <p>

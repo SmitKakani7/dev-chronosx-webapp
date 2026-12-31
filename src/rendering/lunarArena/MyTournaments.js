@@ -7,7 +7,7 @@ import {
   ARENA,
   arePlacementsPending,
   extractList,
-  isAdminSelectedMode,
+  hasNumber,
   isBlockedStatus,
   normalizeStatus,
   tournamentPath,
@@ -97,7 +97,7 @@ export default function MyTournaments() {
       entryStatus,
       blocked,
       tradingLocked: Boolean(entry.trading_locked),
-      prize: Number(prize) > 0 ? Number(prize) : null,
+      prize: hasNumber(prize) ? Number(prize) : 0,
       canUnblock: Boolean(entry.can_unblock) && !entry.trading_locked && !entry.unblock_pending,
     };
   });
@@ -130,10 +130,8 @@ export default function MyTournaments() {
     const accountBadgeStatus =
       tournamentStatus === 'COMPLETED' && entryStatus === 'ACTIVE' ? 'FINISHED' : entryStatus;
 
-    const isSelectedCompleted =
-      tournamentStatus === 'COMPLETED' && isAdminSelectedMode(tournament);
-    const displayPlace = isSelectedCompleted ? entry.prize_position : entry.rank;
-    const placementsPending = arePlacementsPending(tournament);
+    const placementsPending = arePlacementsPending(tournament) || arePlacementsPending(entry);
+    const displayRank = hasNumber(entry.prize_position) ? entry.prize_position : entry.rank;
 
     return {
       key: entry.id || tournamentId,
@@ -148,8 +146,8 @@ export default function MyTournaments() {
           </div>
         ),
         pnl: entry.pnl !== null && entry.pnl !== undefined ? <PnlValue pnl={entry.pnl} pnlPercent={entry.pnl_percent} /> : '—',
-        rank: displayPlace ? `#${displayPlace}` : '—',
-        prize: placementsPending ? '—' : prize ? <Money value={prize} /> : '—',
+        rank: hasNumber(displayRank) ? `#${displayRank}` : '—',
+        prize: placementsPending ? '—' : <Money value={prize} />,
         action: (
           <ArenaLink
             className={needsReview ? styles.tableBtnPrimary : styles.tableBtn}

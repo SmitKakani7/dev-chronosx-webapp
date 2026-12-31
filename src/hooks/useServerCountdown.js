@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { getServerOffsetMs, ZERO_COUNTDOWN_POLL_MS } from '@/lib/tournamentHelpers';
 
 /**
  * Server-time-adjusted countdown hook.
- * Computes offset = server_time - browser_time on each fetch so device clock drift is ignored.
+ * Computes offset = server_time - browser_time synchronously when serverTime updates
+ * so device clock drift never causes a stale first-render remainingMs.
  * At zero, polls onZeroRefetch every 3s until targetTime or enabled changes.
  */
 export function useServerCountdown({
@@ -15,20 +16,18 @@ export function useServerCountdown({
   onZeroRefetch,
   refetchIntervalMs = ZERO_COUNTDOWN_POLL_MS,
 }) {
-  const [offsetMs, setOffsetMs] = useState(() => getServerOffsetMs(serverTime));
   const [nowMs, setNowMs] = useState(() => Date.now());
   const onZeroRef = useRef(onZeroRefetch);
   const zeroTriggeredForRef = useRef(null);
 
+  const offsetMs = useMemo(
+    () => (serverTime ? getServerOffsetMs(serverTime) : 0),
+    [serverTime]
+  );
+
   useEffect(() => {
     onZeroRef.current = onZeroRefetch;
   }, [onZeroRefetch]);
-
-  useEffect(() => {
-    if (!serverTime) return;
-    setOffsetMs(getServerOffsetMs(serverTime));
-    setNowMs(Date.now());
-  }, [serverTime]);
 
   useEffect(() => {
     if (!enabled || !targetTime) return undefined;
@@ -39,7 +38,7 @@ export function useServerCountdown({
 
   const targetMs = targetTime ? Date.parse(targetTime) : NaN;
   const validTarget = enabled && Number.isFinite(targetMs);
-  const remainingMs = validTarget ? Math.max(0, targetMs - (nowMs + offsetMs)) : 0;
+  const remainingMs = validTarget ? Math.max(0, targetMs - (nowMs + offsetMs)) : null;
   const isZero = validTarget && remainingMs <= 0;
 
   useEffect(() => {
@@ -61,5 +60,5 @@ export function useServerCountdown({
     return () => window.clearInterval(timer);
   }, [isZero, targetTime, refetchIntervalMs]);
 
-  return { remainingMs, isZero, serverOffsetMs: offsetMs };
+  return { remainingMs: remainingMs ?? 0, remainingMsOrNull: remainingMs, isZero, serverOffsetMs: offsetMs };
 }

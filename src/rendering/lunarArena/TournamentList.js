@@ -36,9 +36,30 @@ import {
 import styles from './lunarArena.module.scss';
 
 const GROUPS = [
-  { id: 'upcoming', title: 'Upcoming', states: ['OPEN'], empty: 'No upcoming tournaments. Check back soon.' },
-  { id: 'live', title: 'Live', states: ['LIVE'], empty: 'No tournament is live right now.' },
-  { id: 'completed', title: 'Completed', states: ['COMPLETED', 'SETTLING', 'CANCELLED'], empty: 'No completed tournaments yet.' },
+  {
+    id: 'upcoming',
+    title: 'Upcoming',
+    states: ['OPEN'],
+    icon: 'calendar',
+    empty: 'No upcoming tournaments right now',
+    emptyDesc: 'New competitions will appear here as soon as registration opens.',
+  },
+  {
+    id: 'live',
+    title: 'Live',
+    states: ['LIVE'],
+    icon: 'activity',
+    empty: 'No tournament is live right now',
+    emptyDesc: 'Check upcoming tournaments to join the next round or review completed results.',
+  },
+  {
+    id: 'completed',
+    title: 'Completed',
+    states: ['COMPLETED', 'SETTLING', 'CANCELLED'],
+    icon: 'trophy',
+    empty: 'No completed tournaments yet',
+    emptyDesc: 'Finished tournaments and final leaderboards will be listed here.',
+  },
 ];
 
 function TournamentCard({ tournament, onRefetch }) {
@@ -172,12 +193,21 @@ export function TournamentList() {
   const [error, setError] = useState('');
   const [reconnecting, setReconnecting] = useState(false);
   const loadedRef = useRef(false);
+  const autoSelectedRef = useRef(false);
 
   const loadTournaments = useCallback(async ({ silent = false } = {}) => {
     if (!silent && !loadedRef.current) setLoading(true);
     try {
       const data = await tournamentApi.listTournaments();
-      setTournaments(extractList(data, ['items', 'tournaments', 'results']));
+      const items = extractList(data, ['items', 'tournaments', 'results']);
+      setTournaments(items);
+      if (!autoSelectedRef.current) {
+        autoSelectedRef.current = true;
+        const firstNonEmpty = GROUPS.find((g) =>
+          items.some((t) => g.states.includes(normalizeStatus(t.status)))
+        );
+        if (firstNonEmpty) setFilter(firstNonEmpty.id);
+      }
       loadedRef.current = true;
       setError('');
       setReconnecting(false);
@@ -286,7 +316,11 @@ export function TournamentList() {
           ))}
         </div>
       ) : (
-        <EmptyState title={group.empty} />
+        <EmptyState
+          title={group.empty}
+          description={group.emptyDesc}
+          icon={group.icon}
+        />
       )}
     </section>
   );

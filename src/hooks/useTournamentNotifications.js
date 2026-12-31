@@ -21,6 +21,11 @@ const DETAIL_AND_LEADERBOARD_EVENTS = new Set([
   'tournament_ended_early',
   'tournament_completed',
   'tournament_cancelled',
+  'entry_disqualified',
+]);
+
+const LIST_ONLY_EVENTS = new Set([
+  'new_tournament',
 ]);
 
 const WALLET_ONLY_EVENTS = new Set([
@@ -35,6 +40,7 @@ const ALL_TOURNAMENT_EVENTS = new Set([
   ...DETAIL_AND_WALLET_EVENTS,
   ...DETAIL_ONLY_EVENTS,
   ...DETAIL_AND_LEADERBOARD_EVENTS,
+  ...LIST_ONLY_EVENTS,
   ...WALLET_ONLY_EVENTS,
 ]);
 
@@ -134,6 +140,11 @@ export function useTournamentNotifications({
           dispatchArenaWalletRefresh();
         }
         dispatchArenaEntriesRefresh();
+        return;
+      }
+
+      if (LIST_ONLY_EVENTS.has(eventType)) {
+        refreshList?.();
         return;
       }
 

@@ -212,12 +212,13 @@ export function FilterBar({ options, value, onChange, label }) {
   );
 }
 
-export function EmptyState({ title, children }) {
+export function EmptyState({ title, description, icon = 'trophy', children }) {
   return (
     <div className={styles.empty}>
-      <span className={styles.iconBox}><Icon name="trophy" /></span>
-      <p>{title}</p>
-      {children}
+      <span className={styles.emptyIcon} aria-hidden="true"><Icon name={icon} /></span>
+      <h3 className={styles.emptyTitle}>{title}</h3>
+      {description && <p className={styles.emptyDesc}>{description}</p>}
+      {children && <div className={styles.emptyActions}>{children}</div>}
     </div>
   );
 }

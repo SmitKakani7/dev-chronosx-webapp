@@ -124,7 +124,7 @@ export async function fetchCommunitiesStatus(refresh = false) {
 
   const raw = json?.data ?? json ?? {};
   const normalized = {
-    is_telegram_linked: Boolean(raw.is_telegram_linked),
+    is_telegram_linked: typeof raw.is_telegram_linked === 'boolean' ? raw.is_telegram_linked : null,
     telegram_chat_id: raw.telegram_chat_id ?? null,
     connect_deep_link: raw.connect_deep_link ?? null,
     channels: Array.isArray(raw.channels) ? raw.channels : [],
@@ -182,7 +182,7 @@ export function hasUnverifiedChannels(status, requiredSlugs) {
  * - `joined === null`  -> blocked (show Retry verification)
  */
 export function hasChannelAccess(status, requiredSlugs) {
-  if (!status || !status.is_telegram_linked) return false;
+  if (!status || status.is_telegram_linked === false) return false;
   const requiredChannels = filterRequiredChannels(status, requiredSlugs);
   const slugs = normalizeRequiredSlugs(requiredSlugs);
 

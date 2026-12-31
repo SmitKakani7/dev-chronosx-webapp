@@ -128,7 +128,11 @@ export function arePlacementsPending(tournament) {
 }
 
 export function getReservedPlacesRule(reservedPositions) {
-  return `The first ${reservedPositions} final places of this tournament are reserved for participants selected by the organiser, each for a set place. All other places follow the ranking by profit. Prizes are paid by final place.`;
+  const count = Number(reservedPositions);
+  if (count === 1) {
+    return 'The 1st final place of this tournament is reserved for a participant selected by the organiser. All other places follow the ranking by profit. Prizes are paid by final place.';
+  }
+  return `The first ${count} final places of this tournament are reserved for participants selected by the organiser, each for a set place. All other places follow the ranking by profit. Prizes are paid by final place.`;
 }
 
 export function formatFee(value, exact = false) {
