@@ -10,6 +10,8 @@ import {
     clearOnboardingInSession
 } from '@/lib/authSession';
 import { fetchCommunitiesStatus } from '@/services/communitiesService';
+import { fetchVisibleTabNames, checkPermissionInSet } from '@/lib/useTabPermission';
+import { COMMUNITY_JOIN_POPUP_TAB_NAME } from '@/hooks/useCommunityGate';
 import {
     saveTelegramLinkReturnRoute,
     consumeTelegramPostLinkCheck,
@@ -101,7 +103,7 @@ export default function AuthGuard({ children }) {
                             window.dispatchEvent(new CustomEvent('user:updated'));
                         }
 
-                        // Enforce mandatory Telegram account linking for all onboarded users.
+                        // Enforce mandatory Telegram account linking only when "Community Join PopUp" is enabled.
                         if (
                             status.onboarding_completed &&
                             currentPath !== '/onboarding' &&
@@ -109,6 +111,15 @@ export default function AuthGuard({ children }) {
                             !telegramRedirectStarted.current
                         ) {
                             try {
+                                const visibleTabs = await fetchVisibleTabNames();
+                                if (!active || loginRedirectStarted.current) return;
+                                const isTgRequired = Boolean(
+                                    visibleTabs && checkPermissionInSet(visibleTabs, COMMUNITY_JOIN_POPUP_TAB_NAME)
+                                );
+                                if (!isTgRequired) {
+                                    return;
+                                }
+
                                 const forceCheck = consumeTelegramPostLinkCheck();
                                 const tgStatus = await fetchCommunitiesStatus({
                                     requestLoginChallenge: false,

@@ -17,6 +17,8 @@ import {
 } from '@/lib/authSession';
 import { userApi } from '@/lib/api';
 import { fetchCommunitiesStatus, clearCommunityStatusCache } from '@/services/communitiesService';
+import { fetchVisibleTabNames, checkPermissionInSet } from '@/lib/useTabPermission';
+import { COMMUNITY_JOIN_POPUP_TAB_NAME } from '@/hooks/useCommunityGate';
 import {
     getTelegramLinkReturnRoute,
     clearTelegramLinkReturnRoute,
@@ -26,7 +28,7 @@ import PointerGlow from '@/components/pointerGlow';
 import { useLanguage } from '@/context/LanguageContext';
 import { getLocalizedHref } from '@/components/sidebar/sidebarNavConfig';
 
-const TOTAL_STEPS = 5;
+const BASE_STEPS = 4;
 const TELEGRAM_STEP = 5;
 
 const SkipIcon = () => (
@@ -56,12 +58,14 @@ export default function Onboarding() {
     const [markets, setMarkets] = useState([]);
     const [skippedSurvey, setSkippedSurvey] = useState(false);
     const [showSkipTelegramModal, setShowSkipTelegramModal] = useState(false);
+    const [telegramRequired, setTelegramRequired] = useState(false);
     const [telegramLinked, setTelegramLinked] = useState(false);
     const [finishing, setFinishing] = useState(false);
 
     const existingCompletedRef = useRef(false);
     const finishingRef = useRef(false);
     const skippedSurveyRef = useRef(false);
+    const totalSteps = telegramRequired ? TELEGRAM_STEP : BASE_STEPS;
 
     useEffect(() => {
         skippedSurveyRef.current = skippedSurvey;
@@ -138,7 +142,7 @@ export default function Onboarding() {
         router.replace(getLocalizedHref('/login', language));
     }, [router, language]);
 
-    // Mount check: enforce BOTH onboarding completion AND mandatory Telegram linking.
+    // Mount check: read "Community Join PopUp" permission and enforce Telegram linking only when enabled.
     useEffect(() => {
         let active = true;
 
@@ -149,6 +153,17 @@ export default function Onboarding() {
             const localFlag = typeof window !== 'undefined' ? localStorage.getItem('has_completed_onboarding') : null;
             const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
             const requestedTelegramStep = searchParams?.get('step') === 'telegram';
+
+            let isTgRequired = false;
+            try {
+                const visibleTabs = await fetchVisibleTabNames();
+                if (!active) return;
+                isTgRequired = Boolean(visibleTabs && checkPermissionInSet(visibleTabs, COMMUNITY_JOIN_POPUP_TAB_NAME));
+            } catch {
+                isTgRequired = false;
+            }
+            if (!active) return;
+            setTelegramRequired(isTgRequired);
 
             let onboardingDone = localFlag === 'true' || storedUser?.onboarding_completed === true;
             if (!onboardingDone && (uid || email)) {
@@ -165,6 +180,12 @@ export default function Onboarding() {
             }
 
             if (onboardingDone) {
+                if (!isTgRequired) {
+                    clearTelegramLinkReturnRoute();
+                    router.replace(getLocalizedHref('/dashboard', language));
+                    return;
+                }
+
                 existingCompletedRef.current = true;
                 try {
                     const tgStatus = await fetchCommunitiesStatus({
@@ -189,7 +210,7 @@ export default function Onboarding() {
                 return;
             }
 
-            if (requestedTelegramStep) {
+            if (isTgRequired && requestedTelegramStep) {
                 setCurrentStep(TELEGRAM_STEP);
             }
 
@@ -202,6 +223,30 @@ export default function Onboarding() {
         return () => {
             active = false;
         };
+    }, [router, language]);
+
+    // React to live admin permission updates for "Community Join PopUp".
+    useEffect(() => {
+        const onTabPermissionsUpdated = (event) => {
+            const visibleTabs = event?.detail;
+            if (!visibleTabs) return;
+            const enabled = Boolean(checkPermissionInSet(visibleTabs, COMMUNITY_JOIN_POPUP_TAB_NAME));
+            setTelegramRequired(enabled);
+
+            if (!enabled) {
+                setShowSkipTelegramModal(false);
+                if (existingCompletedRef.current) {
+                    const target = getTelegramLinkReturnRoute(getLocalizedHref('/dashboard', language));
+                    clearTelegramLinkReturnRoute();
+                    router.replace(target);
+                } else {
+                    setCurrentStep((prev) => (prev > BASE_STEPS ? BASE_STEPS : prev));
+                }
+            }
+        };
+
+        window.addEventListener('tab_permissions:updated', onTabPermissionsUpdated);
+        return () => window.removeEventListener('tab_permissions:updated', onTabPermissionsUpdated);
     }, [router, language]);
 
     const isCurrentStepValid = React.useMemo(() => {
@@ -237,11 +282,17 @@ export default function Onboarding() {
         );
     };
 
-    const handleNext = () => {
+    const handleNext = async () => {
         if (!isCurrentStepValid) return;
-        if (currentStep < TELEGRAM_STEP) {
+        if (currentStep < BASE_STEPS) {
             setCurrentStep((prev) => prev + 1);
+            return;
         }
+        if (currentStep === BASE_STEPS && telegramRequired) {
+            setCurrentStep(TELEGRAM_STEP);
+            return;
+        }
+        await finalizeAndRedirect();
     };
 
     const handleBack = () => {
@@ -260,12 +311,16 @@ export default function Onboarding() {
         }
     };
 
-    const handleSkip = () => {
-        // Stay on the current step (avoid misleading checkmarks on skipped steps)
-        // and open the mandatory Telegram verification modal directly.
+    const handleSkip = async () => {
         skippedSurveyRef.current = true;
         setSkippedSurvey(true);
-        setShowSkipTelegramModal(true);
+        if (telegramRequired) {
+            // Stay on the current step (avoid misleading checkmarks on skipped steps)
+            // and open the mandatory Telegram verification modal directly.
+            setShowSkipTelegramModal(true);
+            return;
+        }
+        await finalizeAndRedirect();
     };
 
     const handleCloseSkipModal = () => {
@@ -296,7 +351,7 @@ export default function Onboarding() {
         );
     }
 
-    const isTelegramStep = currentStep === TELEGRAM_STEP;
+    const isTelegramStep = telegramRequired && currentStep === TELEGRAM_STEP;
     const isStandaloneTelegram = existingCompletedRef.current && isTelegramStep;
     const showSkipButton = !isTelegramStep && !existingCompletedRef.current;
     const showBackButton = currentStep > 1 && !existingCompletedRef.current;
@@ -321,7 +376,7 @@ export default function Onboarding() {
 
                 {!isStandaloneTelegram ? (
                     <div className={styles.stepperContainer}>
-                        {Array.from({ length: TOTAL_STEPS }, (_, idx) => {
+                        {Array.from({ length: totalSteps }, (_, idx) => {
                             const stepNum = idx + 1;
                             const isCompleted = currentStep > stepNum || (stepNum === TELEGRAM_STEP && telegramLinked);
                             const isActive = currentStep === stepNum;
@@ -344,7 +399,7 @@ export default function Onboarding() {
                                         onClick={() => handleStepDotClick(stepNum)}
                                         role="button"
                                         tabIndex={stepNum < currentStep && !existingCompletedRef.current ? 0 : -1}
-                                        aria-label={t('onboarding.stepCount', 'Step {{current}} of {{total}}', { current: stepNum, total: TOTAL_STEPS })}
+                                        aria-label={t('onboarding.stepCount', 'Step {{current}} of {{total}}', { current: stepNum, total: totalSteps })}
                                     >
                                         {isCompleted && !isActive ? (
                                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
@@ -364,7 +419,7 @@ export default function Onboarding() {
 
                 {!isStandaloneTelegram ? (
                     <div className={styles.stepCount}>
-                        <span>{t('onboarding.stepCount', 'Step {{current}} of {{total}}', { current: currentStep, total: TOTAL_STEPS })}</span>
+                        <span>{t('onboarding.stepCount', 'Step {{current}} of {{total}}', { current: currentStep, total: totalSteps })}</span>
                     </div>
                 ) : (
                     <div style={{ minWidth: '108px' }} aria-hidden="true" />
@@ -397,7 +452,7 @@ export default function Onboarding() {
                         onToggleOption={toggleMarket}
                     />
                 )}
-                {currentStep === TELEGRAM_STEP && (
+                {isTelegramStep && (
                     <StepTelegram
                         stepNumber={TELEGRAM_STEP}
                         variant={isStandaloneTelegram ? 'standalone' : 'step'}
@@ -408,7 +463,7 @@ export default function Onboarding() {
                 )}
             </div>
 
-            {showSkipTelegramModal && (
+            {telegramRequired && showSkipTelegramModal && (
                 <StepTelegram
                     variant="modal"
                     finishing={finishing}
@@ -443,12 +498,16 @@ export default function Onboarding() {
                 {!isTelegramStep && (
                     <button
                         type="button"
-                        className={classNames(styles.nextBtn, !isCurrentStepValid && styles.disabledBtn)}
+                        className={classNames(styles.nextBtn, (!isCurrentStepValid || finishing) && styles.disabledBtn)}
                         onClick={handleNext}
-                        disabled={!isCurrentStepValid}
-                        aria-disabled={!isCurrentStepValid}
+                        disabled={!isCurrentStepValid || finishing}
+                        aria-disabled={!isCurrentStepValid || finishing}
                     >
-                        <span>{t('onboarding.next', 'Next')}</span>
+                        <span>
+                            {currentStep === BASE_STEPS && !telegramRequired
+                                ? t('onboarding.getStarted', 'Get Started')
+                                : t('onboarding.next', 'Next')}
+                        </span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                             <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="#0A0807" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
