@@ -15,7 +15,7 @@ import {
 import { fetchVisibleTabNames, checkPermissionInSet } from '@/lib/useTabPermission';
 
 export const COMMUNITY_JOIN_POPUP_TAB_NAME = 'Community Join PopUp';
-const TELEGRAM_LINK_ROUTE = '/telegram/link';
+const ONBOARDING_TELEGRAM_ROUTE = '/onboarding?step=telegram';
 
 /**
  * Reusable gate hook for Telegram community membership checks on protected pages.
@@ -24,11 +24,12 @@ const TELEGRAM_LINK_ROUTE = '/telegram/link';
  * (e.g. ['intelligence', 'ea_strategies']), or omitted (all backend channels).
  *
  * Flow:
- * 1. Protected pages call plain `GET /api/v1/communities/status` only (no popup SDK here).
- * 2. If `telegram_linked === false`, clicking **Link Telegram** saves the current same-origin
- *    path+query scoped to the signed-in user in `sessionStorage` and navigates to `/telegram/link`.
- * 3. Returning from `/telegram/link` invalidates the client cache so the next check fetches live.
- * 4. While modal is open for a linked user, returning from Telegram refreshes status once.
+ * 1. Telegram account linking is enforced during onboarding and by AuthGuard.
+ * 2. Protected tool gates call plain `GET /api/v1/communities/status` and show ONLY
+ *    the **Join Channel** modal (`CommunityJoinModal`).
+ * 3. Defensive fallback: if a user somehow becomes unlinked mid-session, redirect them
+ *    to `/onboarding?step=telegram` with their current route saved instead of showing a Link popup.
+ * 4. While modal is open, returning from Telegram refreshes status once.
  *    While modal is closed, leaving the tab clears cache so the next gated action re-checks.
  */
 export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defaultFeatureName } = {}) {
@@ -57,7 +58,7 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
 
   useEffect(() => {
     isMountedRef.current = true;
-    // If returning from `/telegram/link`, force the next status check to hit the backend live.
+    // If returning from onboarding Telegram linking, force the next status check to hit the backend live.
     if (consumeTelegramPostLinkCheck()) {
       clearCommunityStatusCache();
       needsLiveRecheckRef.current = true;
@@ -103,14 +104,10 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
     awaitingExternalReturnRef.current = true;
   }, []);
 
-  /**
-   * Save the current page path + query scoped to the signed-in user and navigate to
-   * the single fixed `/telegram/link` page where the Telegram Login popup opens.
-   */
-  const startTelegramLink = useCallback(() => {
+  const redirectToOnboardingTelegram = useCallback(() => {
     if (typeof window === 'undefined') return;
     saveTelegramLinkReturnRoute(`${window.location.pathname}${window.location.search}`);
-    window.location.assign(TELEGRAM_LINK_ROUTE);
+    window.location.assign(ONBOARDING_TELEGRAM_ROUTE);
   }, []);
 
   /**
@@ -140,6 +137,11 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
         if (!isMountedRef.current) return false;
 
         if (getCurrentAccessToken() !== tokenAtStart) {
+          return false;
+        }
+
+        if (nextStatus?.telegram_linked === false) {
+          redirectToOnboardingTelegram();
           return false;
         }
 
@@ -174,7 +176,7 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
         }
       }
     },
-    [runPendingAction, resetGateState]
+    [runPendingAction, resetGateState, redirectToOnboardingTelegram]
   );
 
   /**
@@ -227,6 +229,13 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
           return false;
         }
 
+        if (nextStatus?.telegram_linked === false) {
+          inFlightRef.current = false;
+          setCheckingAccess(false);
+          redirectToOnboardingTelegram();
+          return false;
+        }
+
         setStatus(nextStatus);
 
         if (hasChannelAccess(nextStatus, targetSlug)) {
@@ -263,7 +272,7 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
         }
       }
     },
-    [defaultSlug, defaultFeatureName, resetGateState]
+    [defaultSlug, defaultFeatureName, resetGateState, redirectToOnboardingTelegram]
   );
 
   // Clear membership state and saved return route on logout or cross-tab auth changes.
@@ -370,7 +379,6 @@ export function useCommunityGate({ requiredSlug: defaultSlug, featureName: defau
     featureName: activeFeatureName,
     requireCommunityAccess,
     refreshStatus,
-    startTelegramLink,
     markAwaitingReturn,
     closeGate,
   };

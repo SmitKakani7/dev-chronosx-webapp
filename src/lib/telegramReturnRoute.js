@@ -18,7 +18,7 @@ const KNOWN_LOCALES = new Set([
   'km', 'khmer', 'cambodian',
 ]);
 
-// Known signed-in app route prefixes (matches proxy.js PROTECTED_PREFIXES minus /telegram/link).
+// Known signed-in app route prefixes (matches proxy.js PROTECTED_PREFIXES minus onboarding/auth routes).
 const KNOWN_APP_PREFIXES = [
   '/dashboard',
   '/lunar-arena',
@@ -59,7 +59,8 @@ const KNOWN_APP_PREFIXES = [
 ];
 
 const BLOCKED_RETURN_PREFIXES = [
-  '/telegram/link',
+  '/onboarding',
+  '/steper',
   '/login',
   '/signup',
   '/forgot-password',
@@ -115,7 +116,7 @@ function stripOptionalLocalePrefix(pathname) {
 
 /**
  * Validate that a candidate return location is a same-origin, known signed-in app route
- * and cannot create a return loop back to `/telegram/link` or auth screens.
+ * and cannot create a return loop back to onboarding or auth screens.
  */
 export function validateSameOriginReturnRoute(candidate, fallback = '/dashboard') {
   if (typeof window === 'undefined') return fallback;
@@ -169,7 +170,7 @@ export function saveTelegramLinkReturnRoute(route) {
 }
 
 /**
- * Read the saved return location without deleting it (so refreshes on `/telegram/link` preserve it).
+ * Read the saved return location without deleting it (so refreshes during linking preserve it).
  * If the signed-in user changed, clears the stale entry and returns the fallback.
  */
 export function getTelegramLinkReturnRoute(fallback = '/dashboard') {
@@ -198,7 +199,7 @@ export function clearTelegramLinkReturnRoute() {
   } catch { /* ignore */ }
 }
 
-/** Mark that the next page check after returning from `/telegram/link` should bypass cache. */
+/** Mark that the next page check after returning from Telegram linking should bypass cache. */
 export function markTelegramPostLinkCheck() {
   if (typeof window === 'undefined' || typeof sessionStorage === 'undefined') return;
   try {

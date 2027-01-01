@@ -39,16 +39,17 @@ const nextConfig = {
     qualities: [75, 90],
   },
   async headers() {
-    return [
+    const coopHeaders = [
       {
-        source: '/telegram/link',
-        headers: [
-          {
-            key: 'Cross-Origin-Opener-Policy',
-            value: 'same-origin-allow-popups',
-          },
-        ],
+        key: 'Cross-Origin-Opener-Policy',
+        value: 'same-origin-allow-popups',
       },
+    ];
+    return [
+      { source: '/onboarding', headers: coopHeaders },
+      { source: '/:lang/onboarding', headers: coopHeaders },
+      { source: '/steper', headers: coopHeaders },
+      { source: '/:lang/steper', headers: coopHeaders },
     ];
   },
   async rewrites() {

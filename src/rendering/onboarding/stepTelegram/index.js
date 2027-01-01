@@ -1,11 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Loader from '@/components/loader';
-import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
-import { tryRefreshToken } from '@/lib/apiClient';
 import {
   clearCommunityStatusCache,
   fetchCommunitiesStatus,
@@ -18,21 +14,25 @@ import {
   loadTelegramLoginSdk,
   openTelegramLoginPopup,
 } from '@/lib/telegramLoginSdk';
-import {
-  clearTelegramLinkReturnRoute,
-  clearTelegramLinkStorage,
-  getTelegramLinkReturnRoute,
-  markTelegramPostLinkCheck,
-} from '@/lib/telegramReturnRoute';
-import styles from './link.module.scss';
+import { markTelegramPostLinkCheck } from '@/lib/telegramReturnRoute';
+import styles from './stepTelegram.module.scss';
 
-function TelegramIcon({ size = 26 }) {
+function TelegramIcon({ size = 28 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M22.26 2.27a1.6 1.6 0 0 0-1.63-.22L2.1 9.55a1.6 1.6 0 0 0 .1 3.01l4.08 1.35 1.56 4.9a1 1 0 0 0 1.7.4l2.46-2.46 4.35 3.25a1.6 1.6 0 0 0 2.49-1.02l2.9-15.2a1.6 1.6 0 0 0-.58-1.51ZM10.2 15.2l-.9 2.66-.97-3.02 8.44-7.3-6.57 7.66Z"
         fill="currentColor"
       />
+    </svg>
+  );
+}
+
+function CheckCircleIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="8.5 12.5 11 15 15.5 9.5" />
     </svg>
   );
 }
@@ -50,8 +50,8 @@ function AlertIcon() {
 function RefreshIcon({ spinning = false }) {
   return (
     <svg
-      width="14"
-      height="14"
+      width="15"
+      height="15"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -67,13 +67,28 @@ function RefreshIcon({ spinning = false }) {
   );
 }
 
-export default function TelegramLinkPage() {
-  const router = useRouter();
+/**
+ * Mandatory Telegram account-linking UI embedded inside Onboarding.
+ * Runs the official Telegram Login SDK popup (`Telegram.Login.auth`) in place.
+ *
+ * Variants:
+ * - `'step'` (default): normal Step 5 inside the onboarding stepper.
+ * - `'modal'`: overlay popup opened when a user clicks **Skip for now**.
+ * - `'standalone'`: clean centered card for already-onboarded unlinked users (no stepper).
+ */
+export default function StepTelegram({
+  stepNumber = 5,
+  variant = 'step',
+  finishing = false,
+  onLinked,
+  onUnauthorized,
+  onClose,
+}) {
   const { t } = useLanguage();
+  const isModal = variant === 'modal';
+  const isStandalone = variant === 'standalone';
 
-  const [isLightMode, setIsLightMode] = useState(false);
-  const [returnPath, setReturnPath] = useState('/dashboard');
-  const [phase, setPhase] = useState('loading'); // 'loading' | 'ready' | 'linking' | 'redirecting' | 'error'
+  const [phase, setPhase] = useState('loading'); // 'loading' | 'ready' | 'linking' | 'linked' | 'error'
   const [challenge, setChallenge] = useState(null);
   const [challengeValid, setChallengeValid] = useState(false);
   const [refreshingChallenge, setRefreshingChallenge] = useState(false);
@@ -86,13 +101,7 @@ export default function TelegramLinkPage() {
   const linkingRef = useRef(false);
   const expiryTimerRef = useRef(null);
   const autoRefreshedNonceRef = useRef(null);
-  const returnPathRef = useRef('/dashboard');
-
-  let themeFromCtx = 'dark';
-  try {
-    const themeCtx = useTheme();
-    themeFromCtx = themeCtx?.theme || 'dark';
-  } catch { /* ignore */ }
+  const linkedNotifiedRef = useRef(false);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -105,48 +114,18 @@ export default function TelegramLinkPage() {
     };
   }, []);
 
-  useEffect(() => {
-    returnPathRef.current = returnPath;
-  }, [returnPath]);
-
-  useEffect(() => {
-    const checkTheme = () => {
-      if (typeof document === 'undefined') return;
-      const root = document.documentElement;
-      setIsLightMode(
-        root.classList.contains('light') ||
-        root.getAttribute('data-theme') === 'light' ||
-        themeFromCtx === 'light'
-      );
-    };
-    checkTheme();
-    const observer = new MutationObserver(checkTheme);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class', 'data-theme'],
-    });
-    return () => observer.disconnect();
-  }, [themeFromCtx]);
-
-  const redirectToLogin = useCallback(() => {
+  const notifyLinked = useCallback(() => {
+    if (linkedNotifiedRef.current) return;
+    linkedNotifiedRef.current = true;
     clearCommunityStatusCache();
-    clearTelegramLinkStorage();
-    router.replace('/login?redirect=/telegram/link');
-  }, [router]);
-
-  const finishAndReturn = useCallback(
-    (targetOverride) => {
-      const target = targetOverride || returnPathRef.current || '/dashboard';
-      clearTelegramLinkReturnRoute();
-      clearCommunityStatusCache();
-      markTelegramPostLinkCheck();
-      if (isMountedRef.current) {
-        setPhase('redirecting');
-      }
-      router.replace(target);
-    },
-    [router]
-  );
+    markTelegramPostLinkCheck();
+    if (isMountedRef.current) {
+      setPhase('linked');
+    }
+    if (typeof onLinked === 'function') {
+      onLinked();
+    }
+  }, [onLinked]);
 
   const ensureSdk = useCallback(async () => {
     if (typeof window === 'undefined') return false;
@@ -163,7 +142,8 @@ export default function TelegramLinkPage() {
       setSdkReady(false);
       setSdkLoading(false);
       setSdkError(
-        err?.message || t('telegramLink.sdkLoadFailed', 'Failed to load Telegram Login. Please retry.')
+        err?.message ||
+          t('onboarding.telegram.sdkLoadFailed', 'Failed to load Telegram Login. Please retry.')
       );
       return false;
     }
@@ -173,7 +153,7 @@ export default function TelegramLinkPage() {
     async ({ silent = false } = {}) => {
       const tokenAtStart = getCurrentAccessToken();
       if (!tokenAtStart) {
-        redirectToLogin();
+        if (typeof onUnauthorized === 'function') onUnauthorized();
         return null;
       }
 
@@ -192,13 +172,12 @@ export default function TelegramLinkPage() {
         if (!isMountedRef.current) return null;
 
         if (getCurrentAccessToken() !== tokenAtStart) {
-          clearTelegramLinkReturnRoute();
           clearCommunityStatusCache();
           return null;
         }
 
         if (nextStatus?.telegram_linked === true) {
-          finishAndReturn();
+          notifyLinked();
           return nextStatus;
         }
 
@@ -210,7 +189,7 @@ export default function TelegramLinkPage() {
         if (!valid) {
           setError(
             t(
-              'telegramLink.challengeUnavailable',
+              'onboarding.telegram.challengeUnavailable',
               'Could not prepare a Telegram verification challenge. Please refresh and try again.'
             )
           );
@@ -219,13 +198,16 @@ export default function TelegramLinkPage() {
       } catch (err) {
         if (!isMountedRef.current) return null;
         if (err?.status === 401) {
-          redirectToLogin();
+          if (typeof onUnauthorized === 'function') onUnauthorized();
           return null;
         }
         setChallengeValid(false);
         setError(
           err?.message ||
-            t('telegramLink.statusError', 'Could not prepare Telegram verification right now. Please retry.')
+            t(
+              'onboarding.telegram.statusError',
+              'Could not prepare Telegram verification right now. Please retry.'
+            )
         );
         setPhase(silent ? 'ready' : 'error');
         return null;
@@ -235,51 +217,23 @@ export default function TelegramLinkPage() {
         }
       }
     },
-    [finishAndReturn, redirectToLogin, t]
+    [notifyLinked, onUnauthorized, t]
   );
 
-  // Initial auth restore + return route validation + status/challenge fetch.
+  // Preload official Telegram Login SDK and fetch initial challenge when Step 5 mounts.
   useEffect(() => {
-    let active = true;
+    void ensureSdk();
+    void loadChallenge({ silent: false });
+  }, [ensureSdk, loadChallenge]);
 
-    const init = async () => {
-      let token = getCurrentAccessToken();
-      if (!token) {
-        try {
-          token = await tryRefreshToken();
-        } catch {
-          token = null;
-        }
-      }
-      if (!active || !isMountedRef.current) return;
-
-      if (!token) {
-        redirectToLogin();
-        return;
-      }
-
-      const savedRoute = getTelegramLinkReturnRoute('/dashboard');
-      setReturnPath(savedRoute);
-      returnPathRef.current = savedRoute;
-
-      void ensureSdk();
-      await loadChallenge({ silent: false });
-    };
-
-    void init();
-    return () => {
-      active = false;
-    };
-  }, [ensureSdk, loadChallenge, redirectToLogin]);
-
-  // Auto-refresh challenge once when it expires while this page is open.
+  // Auto-refresh challenge once when it expires while Step 5 is open.
   useEffect(() => {
     if (expiryTimerRef.current) {
       clearTimeout(expiryTimerRef.current);
       expiryTimerRef.current = null;
     }
 
-    if (!challenge || !isTelegramChallengeValid(challenge)) {
+    if (phase === 'linked' || !challenge || !isTelegramChallengeValid(challenge)) {
       setChallengeValid(false);
       return;
     }
@@ -303,40 +257,41 @@ export default function TelegramLinkPage() {
         expiryTimerRef.current = null;
       }
     };
-  }, [challenge, loadChallenge]);
+  }, [challenge, phase, loadChallenge]);
 
-  // Clear saved return location on logout or cross-tab account switch.
+  // Handle cross-tab logout or account switch cleanly.
   useEffect(() => {
-    const onLogout = () => {
-      clearCommunityStatusCache();
-      clearTelegramLinkStorage();
-      if (!linkingRef.current) {
-        router.replace('/login?redirect=/telegram/link');
-      }
-    };
-
     const onStorage = (event) => {
-      if (event.key !== 'access_token') return;
+      if (event.key !== 'access_token' || linkingRef.current) return;
       clearCommunityStatusCache();
-      clearTelegramLinkReturnRoute();
-      if (!linkingRef.current) {
-        if (!event.newValue) {
-          redirectToLogin();
-        } else {
-          setReturnPath('/dashboard');
-          returnPathRef.current = '/dashboard';
-          void loadChallenge({ silent: false });
-        }
+      if (!event.newValue) {
+        if (typeof onUnauthorized === 'function') onUnauthorized();
+      } else {
+        void loadChallenge({ silent: false });
       }
     };
 
-    window.addEventListener('auth:logout', onLogout);
     window.addEventListener('storage', onStorage);
-    return () => {
-      window.removeEventListener('auth:logout', onLogout);
-      window.removeEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [loadChallenge, onUnauthorized]);
+
+  // Modal accessibility: close on Escape and lock body scroll while open.
+  useEffect(() => {
+    if (!isModal || typeof window === 'undefined') return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && !linkingRef.current && typeof onClose === 'function') {
+        onClose();
+      }
     };
-  }, [loadChallenge, redirectToLogin, router]);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isModal, onClose]);
 
   const handleContinueWithTelegram = useCallback(() => {
     if (linkingRef.current || refreshingChallenge) return;
@@ -354,7 +309,7 @@ export default function TelegramLinkPage() {
 
     const tokenAtStart = getCurrentAccessToken();
     if (!tokenAtStart) {
-      redirectToLogin();
+      if (typeof onUnauthorized === 'function') onUnauthorized();
       return;
     }
 
@@ -366,23 +321,20 @@ export default function TelegramLinkPage() {
       openTelegramLoginPopup(challenge, async (result) => {
         if (!isMountedRef.current) return;
 
-        // Discard popup result if the website account changed or logged out during linking.
+        // Guard against website account switch or logout while the popup was open.
         const currentToken = getCurrentAccessToken();
         if (currentToken !== tokenAtStart) {
           linkingRef.current = false;
           clearCommunityStatusCache();
-          clearTelegramLinkReturnRoute();
           if (!currentToken) {
-            redirectToLogin();
+            if (typeof onUnauthorized === 'function') onUnauthorized();
             return;
           }
-          setReturnPath('/dashboard');
-          returnPathRef.current = '/dashboard';
           await loadChallenge({ silent: true });
           if (isMountedRef.current) {
             setError(
               t(
-                'telegramLink.accountChanged',
+                'onboarding.telegram.accountChanged',
                 'Your signed-in account changed during verification. Please try linking again.'
               )
             );
@@ -390,14 +342,17 @@ export default function TelegramLinkPage() {
           return;
         }
 
-        // User cancelled or closed the popup — keep Continue with Telegram available.
+        // User cancelled or closed the popup -> keep button available.
         if (!result || !result.id_token) {
           linkingRef.current = false;
           setPhase('ready');
           const errStr = typeof result?.error === 'string' ? result.error : '';
           if (errStr && !/cancel|closed|abort|dismiss/i.test(errStr)) {
             setError(
-              t('telegramLink.popupFailed', 'Telegram verification was not completed. Please try again.')
+              t(
+                'onboarding.telegram.popupFailed',
+                'Telegram verification was not completed. Please try again.'
+              )
             );
           }
           return;
@@ -411,20 +366,17 @@ export default function TelegramLinkPage() {
 
           if (getCurrentAccessToken() !== tokenAtStart) {
             clearCommunityStatusCache();
-            clearTelegramLinkReturnRoute();
             if (!getCurrentAccessToken()) {
-              redirectToLogin();
+              if (typeof onUnauthorized === 'function') onUnauthorized();
               return;
             }
-            setReturnPath('/dashboard');
-            returnPathRef.current = '/dashboard';
             await loadChallenge({ silent: true });
             return;
           }
 
           if (linkRes?.telegram_linked === true) {
             linkingRef.current = false;
-            finishAndReturn();
+            notifyLinked();
             return;
           }
 
@@ -435,20 +387,23 @@ export default function TelegramLinkPage() {
           if (!isMountedRef.current) return;
           if (refreshed?.telegram_linked === true) {
             linkingRef.current = false;
-            finishAndReturn();
+            notifyLinked();
             return;
           }
 
           setPhase('ready');
           setError(
-            t('telegramLink.incomplete', 'Telegram linking could not be confirmed. Please try again.')
+            t(
+              'onboarding.telegram.incomplete',
+              'Telegram linking could not be confirmed. Please try again.'
+            )
           );
         } catch (err) {
           if (!isMountedRef.current) return;
 
           if (err?.status === 401) {
             linkingRef.current = false;
-            redirectToLogin();
+            if (typeof onUnauthorized === 'function') onUnauthorized();
             return;
           }
 
@@ -461,7 +416,7 @@ export default function TelegramLinkPage() {
               setError(
                 err?.message ||
                   t(
-                    'telegramLink.invalidChallenge',
+                    'onboarding.telegram.invalidChallenge',
                     'Your verification challenge expired or was invalid. Please try again.'
                   )
               );
@@ -478,17 +433,17 @@ export default function TelegramLinkPage() {
               if (!isMountedRef.current) return;
               if (refreshed?.telegram_linked === true) {
                 linkingRef.current = false;
-                finishAndReturn();
+                notifyLinked();
                 return;
               }
-            } catch { /* show conflict below */ }
+            } catch { /* fall through to conflict message */ }
 
             if (isMountedRef.current) {
               setPhase('ready');
               setError(
                 err?.message ||
                   t(
-                    'telegramLink.alreadyLinked',
+                    'onboarding.telegram.alreadyLinked',
                     'This Telegram account is already linked to another Lunar Wolf account.'
                   )
               );
@@ -499,7 +454,10 @@ export default function TelegramLinkPage() {
           setPhase('ready');
           setError(
             err?.message ||
-              t('telegramLink.linkFailed', 'Could not link your Telegram account right now. Please try again.')
+              t(
+                'onboarding.telegram.linkFailed',
+                'Could not link your Telegram account right now. Please try again.'
+              )
           );
         } finally {
           linkingRef.current = false;
@@ -509,79 +467,113 @@ export default function TelegramLinkPage() {
       linkingRef.current = false;
       setPhase('ready');
       setChallengeValid(false);
-      setError(err?.message || t('telegramLink.openFailed', 'Could not open Telegram Login. Please try again.'));
+      setError(
+        err?.message ||
+          t('onboarding.telegram.openFailed', 'Could not open Telegram Login. Please try again.')
+      );
       void loadChallenge({ silent: true });
     }
-  }, [challenge, ensureSdk, finishAndReturn, loadChallenge, redirectToLogin, refreshingChallenge, sdkReady, t]);
+  }, [challenge, ensureSdk, loadChallenge, notifyLinked, onUnauthorized, refreshingChallenge, sdkReady, t]);
 
-  const handleBack = () => {
-    const target = returnPathRef.current || '/dashboard';
-    clearTelegramLinkReturnRoute();
-    router.replace(target);
-  };
-
+  const isLinked = phase === 'linked';
   const canContinue = Boolean(
     phase === 'ready' && sdkReady && challengeValid && !refreshingChallenge && !sdkError
   );
 
   const buttonLabel =
     phase === 'linking'
-      ? t('telegramLink.connecting', 'Connecting Telegram…')
+      ? t('onboarding.telegram.connecting', 'Connecting Telegram…')
       : sdkLoading
-        ? t('telegramLink.loadingSdk', 'Loading Telegram…')
+        ? t('onboarding.telegram.loadingSdk', 'Loading Telegram…')
         : refreshingChallenge || !challengeValid
-          ? t('telegramLink.preparingChallenge', 'Preparing Verification…')
-          : t('telegramLink.continueCta', 'Continue with Telegram');
+          ? t('onboarding.telegram.preparingChallenge', 'Preparing Verification…')
+          : t('onboarding.telegram.continueCta', 'Continue with Telegram');
 
-  return (
-    <main className={`${styles.page} ${isLightMode ? styles.light : ''}`}>
-      <div className={styles.card} role="region" aria-labelledby="telegram-link-title">
-        <div className={styles.logoHalo}>
-          <div className={styles.logoWrap}>
-            <TelegramIcon size={28} />
+  const badgeText = isModal
+    ? t('onboarding.telegram.skipBadge', 'QUESTIONS SKIPPED · ONE STEP LEFT')
+    : isStandalone
+      ? t('onboarding.telegram.standaloneBadge', 'REQUIRED VERIFICATION')
+      : t('onboarding.telegram.badge', `TELEGRAM VERIFICATION · STEP 0${stepNumber}`);
+
+  const subtitleText = isLinked
+    ? t(
+        'onboarding.telegram.linkedSubtitle',
+        'Your Telegram account is verified. Entering your workspace…'
+      )
+    : isModal
+      ? t(
+          'onboarding.telegram.skipSubtitle',
+          'You skipped the optional questions. Link your Telegram account to enter the dashboard.'
+        )
+      : t(
+          'onboarding.telegram.subtitle',
+          'Verify your Telegram account once to check channel membership across Lunar Wolf.'
+        );
+
+  const cardBody = (
+    <div className={isModal ? styles.modalCard : styles.card}>
+      {isModal && (
+        <div className={styles.modalHeader}>
+          <div className={styles.tagBadge}>
+            <span className={styles.tagDot} />
+            <span>{badgeText}</span>
           </div>
+          <h2 id="skip-telegram-title" className={styles.modalTitle}>
+            {isLinked
+              ? t('onboarding.telegram.linkedHeadingShort', 'Telegram Connected')
+              : t('onboarding.telegram.skipTitle', 'Link Your Telegram')}
+          </h2>
+          <p className={styles.modalSubtitle}>{subtitleText}</p>
         </div>
+      )}
 
-        <h1 id="telegram-link-title" className={styles.title}>
-          {phase === 'redirecting'
-            ? t('telegramLink.linkedTitle', 'Telegram Linked')
-            : t('telegramLink.title', 'Link Your Telegram')}
-        </h1>
-
-        <p className={styles.subtitle}>
-          {phase === 'redirecting'
-            ? t('telegramLink.redirecting', 'Your Telegram account is linked. Returning you to Lunar Wolf…')
-            : t(
-              'telegramLink.subtitle',
-              'Verify your Telegram account once to check channel membership across Lunar Wolf.'
-            )}
-        </p>
-
-        {phase === 'loading' || phase === 'redirecting' ? (
-          <div className={styles.loadingState}>
-            <Loader size="md" />
-            <span>
-              {phase === 'redirecting'
-                ? t('telegramLink.returning', 'Returning…')
-                : t('telegramLink.preparing', 'Preparing Telegram verification…')}
-            </span>
+      {phase === 'loading' ? (
+        <div className={styles.statusBox}>
+          <div className={styles.spinner} />
+          <p className={styles.statusText}>
+            {t('onboarding.telegram.preparing', 'Preparing Telegram verification…')}
+          </p>
+        </div>
+      ) : isLinked ? (
+        <div className={styles.statusBox}>
+          <div className={styles.successIcon}>
+            <CheckCircleIcon />
           </div>
-        ) : (
-          <div className={styles.body}>
-            {sdkError && (
-              <div className={styles.errorBanner}>
-                <AlertIcon />
-                <span>{sdkError}</span>
-              </div>
-            )}
+          <h3 className={styles.cardTitle}>
+            {t('onboarding.telegram.connectedHeading', 'Telegram Linked Successfully')}
+          </h3>
+          <p className={styles.cardDesc}>
+            {finishing
+              ? t('onboarding.telegram.finishing', 'Finishing your setup and redirecting…')
+              : t(
+                  'onboarding.telegram.connectedDesc',
+                  'You are all set. Redirecting you to your dashboard…'
+                )}
+          </p>
+        </div>
+      ) : (
+        <>
+          <div className={styles.iconHalo}>
+            <div className={styles.telegramIconWrap}>
+              <TelegramIcon size={28} />
+            </div>
+          </div>
 
-            {error && (
-              <div className={styles.errorBanner}>
-                <AlertIcon />
-                <span>{error}</span>
-              </div>
-            )}
+          {sdkError && (
+            <div className={styles.errorBanner} role="alert">
+              <AlertIcon />
+              <span>{sdkError}</span>
+            </div>
+          )}
 
+          {error && (
+            <div className={styles.errorBanner} role="alert">
+              <AlertIcon />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <div className={styles.actions}>
             <button
               type="button"
               className={styles.primaryBtn}
@@ -600,7 +592,7 @@ export default function TelegramLinkPage() {
                 disabled={sdkLoading}
               >
                 <RefreshIcon spinning={sdkLoading} />
-                <span>{t('telegramLink.retrySdk', 'Retry loading Telegram')}</span>
+                <span>{t('onboarding.telegram.retrySdk', 'Retry loading Telegram')}</span>
               </button>
             )}
 
@@ -608,24 +600,84 @@ export default function TelegramLinkPage() {
               <button
                 type="button"
                 className={styles.secondaryBtn}
-                onClick={() => loadChallenge({ silent: false })}
+                onClick={() => void loadChallenge({ silent: false })}
                 disabled={refreshingChallenge}
               >
                 <RefreshIcon spinning={refreshingChallenge} />
                 <span>
                   {refreshingChallenge
-                    ? t('telegramLink.refreshing', 'Refreshing…')
-                    : t('telegramLink.refreshChallenge', 'Refresh challenge')}
+                    ? t('onboarding.telegram.refreshing', 'Refreshing…')
+                    : t('onboarding.telegram.refreshChallenge', 'Refresh challenge')}
                 </span>
               </button>
             )}
-
-            <button type="button" className={styles.backBtn} onClick={handleBack}>
-              {t('telegramLink.back', 'Back to Lunar Wolf')}
-            </button>
           </div>
-        )}
+
+          <p className={styles.requiredNote}>
+            {t(
+              'onboarding.telegram.requiredNote',
+              'Required for all accounts before entering the dashboard.'
+            )}
+          </p>
+
+          {isModal && typeof onClose === 'function' && phase !== 'linking' && (
+            <button type="button" className={styles.dismissLink} onClick={onClose}>
+              {t('onboarding.telegram.backToQuestions', 'Back to questions')}
+            </button>
+          )}
+        </>
+      )}
+    </div>
+  );
+
+  if (isModal) {
+    return (
+      <div
+        className={styles.modalOverlay}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="skip-telegram-title"
+        onClick={() => {
+          if (!linkingRef.current && typeof onClose === 'function') {
+            onClose();
+          }
+        }}
+      >
+        <div className={styles.modalShell} onClick={(e) => e.stopPropagation()}>
+          {cardBody}
+        </div>
       </div>
-    </main>
+    );
+  }
+
+  return (
+    <div className={styles.stepContainer}>
+      <div className={styles.headerSection}>
+        <div className={styles.tagBadge}>
+          <span className={styles.tagDot} />
+          <span>{badgeText}</span>
+        </div>
+        <h1 className={styles.mainTitle}>
+          {isLinked ? (
+            <>
+              {t('onboarding.telegram.linkedTitle', 'Telegram')}{' '}
+              <span className={styles.accentText}>
+                {t('onboarding.telegram.linkedTitleAccent', 'connected')}
+              </span>
+            </>
+          ) : (
+            <>
+              {t('onboarding.telegram.title', 'Link your')}{' '}
+              <span className={styles.accentText}>
+                {t('onboarding.telegram.titleAccent', 'Telegram')}
+              </span>
+            </>
+          )}
+        </h1>
+        <p className={styles.subtitle}>{subtitleText}</p>
+      </div>
+
+      {cardBody}
+    </div>
   );
 }

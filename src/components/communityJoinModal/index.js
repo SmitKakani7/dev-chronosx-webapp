@@ -78,10 +78,9 @@ function AlertIcon() {
     );
 }
 
-function StatusBadge({ joined, isLinked, t }) {
+function StatusBadge({ joined, t }) {
     const isJoined = joined === true;
-    const isNotLinked = isLinked === false;
-    const isPending = !isNotLinked && typeof joined !== 'boolean';
+    const isPending = typeof joined !== 'boolean';
 
     return (
         <span
@@ -98,8 +97,6 @@ function StatusBadge({ joined, isLinked, t }) {
                     <CheckIcon />
                     {t('communityGate.joined', 'Joined')}
                 </>
-            ) : isNotLinked ? (
-                t('communityGate.notLinked', 'Not Linked')
             ) : isPending ? (
                 t('communityGate.pending', 'Pending')
             ) : (
@@ -119,7 +116,6 @@ export default function CommunityJoinModal({
     requiredSlug,
     featureName,
     onVerify,
-    onLinkTelegram,
     onExternalAction,
 }) {
     const { t } = useLanguage();
@@ -175,13 +171,17 @@ export default function CommunityJoinModal({
 
     if (!mounted || !isOpen) return null;
 
-    const isUnlinked = status?.telegram_linked === false;
     const visibleChannels = filterRequiredChannels(status, requiredSlug);
     const singleChannel = visibleChannels.length === 1 ? visibleChannels[0] : null;
     const singleJoined = singleChannel?.joined === true;
+    const getSafeQrSrc = (value) =>
+        typeof value === 'string' && /^(data:image\/(png|jpeg|jpg|webp|svg\+xml);base64,|https:\/\/)/i.test(value.trim())
+            ? value.trim()
+            : null;
+    const singleQrSrc = singleChannel ? getSafeQrSrc(singleChannel.qr_code) : null;
     const missingRequired = status ? hasMissingRequiredChannels(status, requiredSlug) : false;
     const hasPendingJoinState = visibleChannels.some((c) => typeof c?.joined !== 'boolean');
-    const needsRetry = Boolean(status) && !isUnlinked && (missingRequired || hasPendingJoinState);
+    const needsRetry = Boolean(status) && (missingRequired || hasPendingJoinState);
 
     const featureLabel = featureName || t('communityGate.defaultFeature', 'this feature');
 
@@ -198,40 +198,28 @@ export default function CommunityJoinModal({
         onVerify(true);
     };
 
-    const handleLinkClick = () => {
-        if (!onLinkTelegram || verifying) return;
-        onLinkTelegram();
-    };
-
     const title = !status && loading
         ? t('communityGate.checkingTitle', 'Checking Community Access')
-        : isUnlinked
-            ? t('communityGate.linkTitle', 'Link Your Telegram')
-            : needsRetry
-                ? t('communityGate.retryTitle', 'Verification Needed')
-                : singleChannel
-                    ? t('communityGate.joinSingleTitle', 'Join Our Telegram Channel')
-                    : t('communityGate.joinTitle', 'Join Telegram Community');
-
-    const subtitle = isUnlinked
-        ? t(
-            'communityGate.linkSubtitle',
-            `Connect your Telegram account to verify membership and unlock ${featureLabel}.`
-        )
         : needsRetry
-            ? t(
-                'communityGate.retrySubtitle',
-                `We could not confirm your Telegram membership for ${featureLabel}. Please refresh status to retry.`
-            )
+            ? t('communityGate.retryTitle', 'Verification Needed')
             : singleChannel
-                ? t(
-                    'communityGate.joinSingleSubtitle',
-                    `Join ${singleChannel.channel_name} to unlock ${featureLabel}.`
-                )
-                : t(
-                    'communityGate.joinSubtitle',
-                    `Join the required channels to unlock ${featureLabel}.`
-                );
+                ? t('communityGate.joinSingleTitle', 'Join Our Telegram Channel')
+                : t('communityGate.joinTitle', 'Join Telegram Community');
+
+    const subtitle = needsRetry
+        ? t(
+            'communityGate.retrySubtitle',
+            `We could not confirm your Telegram membership for ${featureLabel}. Please refresh status to retry.`
+        )
+        : singleChannel
+            ? t(
+                'communityGate.joinSingleSubtitle',
+                `Join ${singleChannel.channel_name} to unlock ${featureLabel}.`
+            )
+            : t(
+                'communityGate.joinSubtitle',
+                `Join the required channels to unlock ${featureLabel}.`
+            );
 
     const modalContent = (
         <div
@@ -258,7 +246,7 @@ export default function CommunityJoinModal({
                 <div className={styles.heroHeader}>
                     <div className={styles.logoHalo}>
                         <div className={styles.logoWrap}>
-                            <TelegramIcon size={26} />
+                            <TelegramIcon size={22} />
                         </div>
                     </div>
                     <h3 id="community-gate-title" className={styles.title}>{title}</h3>
@@ -292,6 +280,21 @@ export default function CommunityJoinModal({
                     </div>
                 ) : (
                     <div className={styles.stepBody}>
+                        {singleChannel && !singleJoined && !needsRetry && singleQrSrc && (
+                            <div className={styles.qrSection}>
+                                <div className={styles.qrFrame}>
+                                    <img
+                                        src={singleQrSrc}
+                                        alt={t('communityGate.qrAlt', `QR code to join ${singleChannel.channel_name}`)}
+                                        className={styles.qrImage}
+                                    />
+                                </div>
+                                <span className={styles.qrCaption}>
+                                    {t('communityGate.qrCaption', 'Scan with your phone to join on Telegram')}
+                                </span>
+                            </div>
+                        )}
+
                         {singleChannel ? (
                             <div
                                 className={`${styles.channelHeroCard} ${
@@ -308,7 +311,6 @@ export default function CommunityJoinModal({
                                         </span>
                                         <StatusBadge
                                             joined={singleChannel.joined}
-                                            isLinked={!isUnlinked}
                                             t={t}
                                         />
                                     </div>
@@ -338,11 +340,10 @@ export default function CommunityJoinModal({
                                                 </span>
                                                 <StatusBadge
                                                     joined={ch?.joined}
-                                                    isLinked={!isUnlinked}
                                                     t={t}
                                                 />
                                             </div>
-                                            {!isUnlinked && ch?.joined === false && (
+                                            {ch?.joined === false && (
                                                 <button
                                                     type="button"
                                                     className={styles.joinBtn}
@@ -376,19 +377,7 @@ export default function CommunityJoinModal({
                             </div>
                         )}
 
-                        {isUnlinked ? (
-                            <div className={styles.actions}>
-                                <button
-                                    type="button"
-                                    className={styles.primaryBtn}
-                                    onClick={handleLinkClick}
-                                    disabled={verifying}
-                                >
-                                    <TelegramIcon size={18} />
-                                    <span>{t('communityGate.linkTelegramCta', 'Link Telegram')}</span>
-                                </button>
-                            </div>
-                        ) : (
+                        {(singleChannel && !singleJoined && !needsRetry) || needsRetry ? (
                             <div className={styles.actions}>
                                 {singleChannel && !singleJoined && !needsRetry && (
                                     <button
@@ -404,25 +393,25 @@ export default function CommunityJoinModal({
                                         <ExternalLinkIcon />
                                     </button>
                                 )}
-                                <button
-                                    type="button"
-                                    className={needsRetry ? styles.primaryBtn : styles.secondaryBtn}
-                                    onClick={handleRefreshStatus}
-                                    disabled={verifying}
-                                >
-                                    <RefreshIcon spinning={verifying} />
-                                    <span>
-                                        {verifying
-                                            ? t('communityGate.refreshing', 'Refreshing…')
-                                            : needsRetry
-                                                ? t('communityGate.retry', 'Retry')
-                                                : t('communityGate.refreshStatus', 'Refresh status')}
-                                    </span>
-                                </button>
+                                {needsRetry && (
+                                    <button
+                                        type="button"
+                                        className={styles.primaryBtn}
+                                        onClick={handleRefreshStatus}
+                                        disabled={verifying}
+                                    >
+                                        <RefreshIcon spinning={verifying} />
+                                        <span>
+                                            {verifying
+                                                ? t('communityGate.refreshing', 'Refreshing…')
+                                                : t('communityGate.retry', 'Retry')}
+                                        </span>
+                                    </button>
+                                )}
                             </div>
-                        )}
+                        ) : null}
 
-                        {!isUnlinked && !needsRetry && visibleChannels.length > 0 && (
+                        {!needsRetry && visibleChannels.length > 0 && (
                             <div className={styles.pollingRow}>
                                 {verifying && <span className={styles.pollingDot} />}
                                 <span>

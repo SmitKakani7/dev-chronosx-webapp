@@ -1,24 +1,34 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import classNames from 'classnames';
 import Step from './step';
 import StepOne from './stepOne';
 import StepTwo from './stepTwo';
 import Stepthree from './stepthree';
+import StepTelegram from './stepTelegram';
 import styles from './onboarding.module.scss';
 import {
     getStoredUserId,
     getStoredUser,
+    clearAuthSession,
     fetchUserOnboardingStatus,
     setOnboardingCompletedInSession
 } from '@/lib/authSession';
 import { userApi } from '@/lib/api';
+import { fetchCommunitiesStatus, clearCommunityStatusCache } from '@/services/communitiesService';
+import {
+    getTelegramLinkReturnRoute,
+    clearTelegramLinkReturnRoute,
+    clearTelegramLinkStorage,
+} from '@/lib/telegramReturnRoute';
 import PointerGlow from '@/components/pointerGlow';
 import { useLanguage } from '@/context/LanguageContext';
 import { getLocalizedHref } from '@/components/sidebar/sidebarNavConfig';
 
-// SVG Icons for Header & Footer
+const TOTAL_STEPS = 5;
+const TELEGRAM_STEP = 5;
+
 const SkipIcon = () => (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M5 4L13 12L5 20V4Z" fill="#00B7FF" />
@@ -39,46 +49,160 @@ export default function Onboarding() {
     const [currentStep, setCurrentStep] = useState(1);
     const [checkingStatus, setCheckingStatus] = useState(true);
 
-    // If user has already completed onboarding, immediately bounce them to /dashboard
+    // Persisted form state across steps (NO default selections)
+    const [experience, setExperience] = useState('');
+    const [tradingStyles, setTradingStyles] = useState([]);
+    const [helpGoals, setHelpGoals] = useState([]);
+    const [markets, setMarkets] = useState([]);
+    const [skippedSurvey, setSkippedSurvey] = useState(false);
+    const [showSkipTelegramModal, setShowSkipTelegramModal] = useState(false);
+    const [telegramLinked, setTelegramLinked] = useState(false);
+    const [finishing, setFinishing] = useState(false);
+
+    const existingCompletedRef = useRef(false);
+    const finishingRef = useRef(false);
+    const skippedSurveyRef = useRef(false);
+
     useEffect(() => {
-        const checkAlreadyCompleted = async () => {
+        skippedSurveyRef.current = skippedSurvey;
+    }, [skippedSurvey]);
+
+    const saveOnboardingPreferences = useCallback(async (payload, completed = true) => {
+        const onboardingData = {
+            experience: payload.experience,
+            tradingStyles: payload.tradingStyles,
+            helpGoals: payload.helpGoals,
+            markets: payload.markets,
+            completed,
+            completedAt: new Date().toISOString(),
+        };
+
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('lunarwolf_onboarding', JSON.stringify(onboardingData));
+            setOnboardingCompletedInSession();
+        }
+
+        try {
+            await userApi.saveOnboarding({
+                experience_level: payload.experience,
+                trading_styles: payload.tradingStyles,
+                help_goals: payload.helpGoals,
+                preferred_markets: payload.markets,
+                onboarding_completed: true,
+            });
+        } catch (err) {
+            console.warn('Could not save onboarding preferences to backend:', err);
+        }
+    }, []);
+
+    const finalizeAndRedirect = useCallback(async () => {
+        if (finishingRef.current) return;
+        finishingRef.current = true;
+        setTelegramLinked(true);
+        setFinishing(true);
+
+        const defaultDashboard = getLocalizedHref('/dashboard', language);
+        const targetRoute = existingCompletedRef.current
+            ? getTelegramLinkReturnRoute(defaultDashboard)
+            : defaultDashboard;
+
+        try {
+            if (existingCompletedRef.current) {
+                setOnboardingCompletedInSession();
+            } else {
+                const didSkip = skippedSurveyRef.current;
+                await saveOnboardingPreferences(
+                    didSkip
+                        ? { experience: '', tradingStyles: [], helpGoals: [], markets: [] }
+                        : { experience, tradingStyles, helpGoals, markets },
+                    !didSkip
+                );
+            }
+            clearTelegramLinkReturnRoute();
+            router.replace(targetRoute);
+        } finally {
+            finishingRef.current = false;
+        }
+    }, [experience, tradingStyles, helpGoals, markets, saveOnboardingPreferences, router, language]);
+
+    const handleUnauthorized = useCallback(() => {
+        clearCommunityStatusCache();
+        clearTelegramLinkStorage();
+        router.replace(getLocalizedHref('/login', language));
+    }, [router, language]);
+
+    const handleSignOut = useCallback(() => {
+        clearCommunityStatusCache();
+        clearTelegramLinkStorage();
+        clearAuthSession();
+        router.replace(getLocalizedHref('/login', language));
+    }, [router, language]);
+
+    // Mount check: enforce BOTH onboarding completion AND mandatory Telegram linking.
+    useEffect(() => {
+        let active = true;
+
+        const init = async () => {
             const storedUser = getStoredUser();
             const uid = getStoredUserId() || storedUser?.id || '';
             const email = storedUser?.email ? String(storedUser.email).trim().toLowerCase() : '';
             const localFlag = typeof window !== 'undefined' ? localStorage.getItem('has_completed_onboarding') : null;
+            const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+            const requestedTelegramStep = searchParams?.get('step') === 'telegram';
 
-            // If already completed in local session, redirect to dashboard immediately
-            if (localFlag === 'true' || storedUser?.onboarding_completed === true) {
-                router.replace(getLocalizedHref('/dashboard', language));
-                return;
-            }
-
-            if (uid || email) {
+            let onboardingDone = localFlag === 'true' || storedUser?.onboarding_completed === true;
+            if (!onboardingDone && (uid || email)) {
                 try {
                     const status = await fetchUserOnboardingStatus(uid, email);
-
+                    if (!active) return;
                     if (status.exists && status.onboarding_completed) {
                         setOnboardingCompletedInSession();
-                        router.replace(getLocalizedHref('/dashboard', language));
-                        return;
+                        onboardingDone = true;
                     }
                 } catch (e) {
                     console.warn('Onboarding mount check error:', e);
                 }
             }
 
-            // User has NOT completed onboarding: allow questionnaire to render
-            setCheckingStatus(false);
+            if (onboardingDone) {
+                existingCompletedRef.current = true;
+                try {
+                    const tgStatus = await fetchCommunitiesStatus({
+                        requestLoginChallenge: false,
+                        forceRefresh: false,
+                    });
+                    if (!active) return;
+                    if (tgStatus?.telegram_linked === true) {
+                        const target = getTelegramLinkReturnRoute(getLocalizedHref('/dashboard', language));
+                        clearTelegramLinkReturnRoute();
+                        router.replace(target);
+                        return;
+                    }
+                } catch {
+                    // Stay on Step 5 so user can retry or complete Telegram verification.
+                }
+
+                if (!active) return;
+                setSkippedSurvey(true);
+                setCurrentStep(TELEGRAM_STEP);
+                setCheckingStatus(false);
+                return;
+            }
+
+            if (requestedTelegramStep) {
+                setCurrentStep(TELEGRAM_STEP);
+            }
+
+            if (active) {
+                setCheckingStatus(false);
+            }
         };
 
-        checkAlreadyCompleted();
+        void init();
+        return () => {
+            active = false;
+        };
     }, [router, language]);
-
-    // Persisted form state across steps (NO default selections)
-    const [experience, setExperience] = useState('');
-    const [tradingStyles, setTradingStyles] = useState([]);
-    const [helpGoals, setHelpGoals] = useState([]);
-    const [markets, setMarkets] = useState([]);
 
     const isCurrentStepValid = React.useMemo(() => {
         switch (currentStep) {
@@ -113,46 +237,22 @@ export default function Onboarding() {
         );
     };
 
-    const saveOnboardingPreferences = async (completed = true) => {
-        const onboardingData = {
-            experience,
-            tradingStyles,
-            helpGoals,
-            markets,
-            completed,
-            completedAt: new Date().toISOString(),
-        };
-
-        if (typeof window !== 'undefined') {
-            localStorage.setItem('lunarwolf_onboarding', JSON.stringify(onboardingData));
-            setOnboardingCompletedInSession();
-        }
-
-        try {
-            await userApi.saveOnboarding({
-                experience_level: experience,
-                trading_styles: tradingStyles,
-                help_goals: helpGoals,
-                preferred_markets: markets,
-                onboarding_completed: true,
-            });
-        } catch (err) {
-            console.warn('Could not save onboarding preferences to backend:', err);
-        }
-    };
-
-    const handleNext = async () => {
+    const handleNext = () => {
         if (!isCurrentStepValid) return;
-
-        if (currentStep < 4) {
+        if (currentStep < TELEGRAM_STEP) {
             setCurrentStep((prev) => prev + 1);
-        } else {
-            await saveOnboardingPreferences(true);
-            router.replace(getLocalizedHref('/dashboard', language));
         }
     };
 
     const handleBack = () => {
+        if (currentStep === TELEGRAM_STEP && existingCompletedRef.current) {
+            return;
+        }
+        if (currentStep === TELEGRAM_STEP && skippedSurvey) {
+            setSkippedSurvey(false);
+            setCurrentStep(1);
+            return;
+        }
         if (currentStep > 1) {
             setCurrentStep((prev) => prev - 1);
         } else {
@@ -160,9 +260,25 @@ export default function Onboarding() {
         }
     };
 
-    const handleSkip = async () => {
-        await saveOnboardingPreferences(false);
-        router.replace(getLocalizedHref('/dashboard', language));
+    const handleSkip = () => {
+        // Stay on the current step (avoid misleading checkmarks on skipped steps)
+        // and open the mandatory Telegram verification modal directly.
+        skippedSurveyRef.current = true;
+        setSkippedSurvey(true);
+        setShowSkipTelegramModal(true);
+    };
+
+    const handleCloseSkipModal = () => {
+        setShowSkipTelegramModal(false);
+        skippedSurveyRef.current = false;
+        setSkippedSurvey(false);
+    };
+
+    const handleStepDotClick = (stepNum) => {
+        if (existingCompletedRef.current) return;
+        if (stepNum < currentStep) {
+            setCurrentStep(stepNum);
+        }
     };
 
     if (checkingStatus) {
@@ -180,109 +296,79 @@ export default function Onboarding() {
         );
     }
 
+    const isTelegramStep = currentStep === TELEGRAM_STEP;
+    const isStandaloneTelegram = existingCompletedRef.current && isTelegramStep;
+    const showSkipButton = !isTelegramStep && !existingCompletedRef.current;
+    const showBackButton = currentStep > 1 && !existingCompletedRef.current;
+    const showSignOutButton = isStandaloneTelegram && !telegramLinked;
+
     return (
         <div className={styles.onboardingPage}>
-            {/* Interactive Mouse Move Emerald Glow Follower */}
             <PointerGlow color="rgba(0, 183, 255, 0.35)" size={260} />
-
-            {/* Background Glow Overlays */}
             <div className={styles.ambientGlowTop} aria-hidden="true" />
             <div className={styles.ambientGlowBottom} aria-hidden="true" />
 
             {/* Common Fixed Top Header */}
             <div className={styles.topHeader}>
-                <button type="button" className={styles.skipBtn} onClick={handleSkip}>
-                    <SkipIcon />
-                    <span>{t('onboarding.skip', 'Skip for now')}</span>
-                </button>
+                {showSkipButton ? (
+                    <button type="button" className={styles.skipBtn} onClick={handleSkip}>
+                        <SkipIcon />
+                        <span>{t('onboarding.skip', 'Skip for now')}</span>
+                    </button>
+                ) : (
+                    <div style={{ minWidth: '108px' }} aria-hidden="true" />
+                )}
 
-                <div className={styles.stepperContainer}>
-                    {/* Step 1 */}
-                    <div
-                        className={classNames(
-                            styles.stepCircle,
-                            currentStep > 1 && styles.completed,
-                            currentStep === 1 && styles.active
-                        )}
-                        onClick={() => setCurrentStep(1)}
-                        role="button"
-                        tabIndex={0}
-                    >
-                        {currentStep > 1 ? (
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                                <path d="M20 6L9 17L4 12" stroke="#000000" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                        ) : currentStep === 1 ? (
-                            <div className={styles.activeCore} />
-                        ) : null}
+                {!isStandaloneTelegram ? (
+                    <div className={styles.stepperContainer}>
+                        {Array.from({ length: TOTAL_STEPS }, (_, idx) => {
+                            const stepNum = idx + 1;
+                            const isCompleted = currentStep > stepNum || (stepNum === TELEGRAM_STEP && telegramLinked);
+                            const isActive = currentStep === stepNum;
+                            return (
+                                <React.Fragment key={stepNum}>
+                                    {idx > 0 && (
+                                        <div
+                                            className={classNames(
+                                                styles.stepLine,
+                                                currentStep >= stepNum && styles.activeLine
+                                            )}
+                                        />
+                                    )}
+                                    <div
+                                        className={classNames(
+                                            styles.stepCircle,
+                                            isCompleted && styles.completed,
+                                            isActive && styles.active
+                                        )}
+                                        onClick={() => handleStepDotClick(stepNum)}
+                                        role="button"
+                                        tabIndex={stepNum < currentStep && !existingCompletedRef.current ? 0 : -1}
+                                        aria-label={t('onboarding.stepCount', 'Step {{current}} of {{total}}', { current: stepNum, total: TOTAL_STEPS })}
+                                    >
+                                        {isCompleted && !isActive ? (
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                                                <path d="M20 6L9 17L4 12" stroke="#000000" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+                                            </svg>
+                                        ) : isActive ? (
+                                            <div className={styles.activeCore} />
+                                        ) : null}
+                                    </div>
+                                </React.Fragment>
+                            );
+                        })}
                     </div>
+                ) : (
+                    <div aria-hidden="true" />
+                )}
 
-                    {/* Line 1 -> 2 */}
-                    <div className={classNames(styles.stepLine, currentStep >= 2 && styles.activeLine)} />
-
-                    {/* Step 2 */}
-                    <div
-                        className={classNames(
-                            styles.stepCircle,
-                            currentStep > 2 && styles.completed,
-                            currentStep === 2 && styles.active
-                        )}
-                        onClick={() => setCurrentStep(2)}
-                        role="button"
-                        tabIndex={0}
-                    >
-                        {currentStep > 2 ? (
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                                <path d="M20 6L9 17L4 12" stroke="#000000" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                        ) : currentStep === 2 ? (
-                            <div className={styles.activeCore} />
-                        ) : null}
+                {!isStandaloneTelegram ? (
+                    <div className={styles.stepCount}>
+                        <span>{t('onboarding.stepCount', 'Step {{current}} of {{total}}', { current: currentStep, total: TOTAL_STEPS })}</span>
                     </div>
-
-                    {/* Line 2 -> 3 */}
-                    <div className={classNames(styles.stepLine, currentStep >= 3 && styles.activeLine)} />
-
-                    {/* Step 3 */}
-                    <div
-                        className={classNames(
-                            styles.stepCircle,
-                            currentStep > 3 && styles.completed,
-                            currentStep === 3 && styles.active
-                        )}
-                        onClick={() => setCurrentStep(3)}
-                        role="button"
-                        tabIndex={0}
-                    >
-                        {currentStep > 3 ? (
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                                <path d="M20 6L9 17L4 12" stroke="#000000" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                        ) : currentStep === 3 ? (
-                            <div className={styles.activeCore} />
-                        ) : null}
-                    </div>
-
-                    {/* Line 3 -> 4 */}
-                    <div className={classNames(styles.stepLine, currentStep >= 4 && styles.activeLine)} />
-
-                    {/* Step 4 */}
-                    <div
-                        className={classNames(
-                            styles.stepCircle,
-                            currentStep === 4 && styles.active
-                        )}
-                        onClick={() => setCurrentStep(4)}
-                        role="button"
-                        tabIndex={0}
-                    >
-                        {currentStep === 4 && <div className={styles.activeCore} />}
-                    </div>
-                </div>
-
-                <div className={styles.stepCount}>
-                    <span>{t('onboarding.stepCount', 'Step {{current}} of {{total}}', { current: currentStep, total: 4 })}</span>
-                </div>
+                ) : (
+                    <div style={{ minWidth: '108px' }} aria-hidden="true" />
+                )}
             </div>
 
             {/* Dynamic Center Step Content */}
@@ -311,38 +397,63 @@ export default function Onboarding() {
                         onToggleOption={toggleMarket}
                     />
                 )}
+                {currentStep === TELEGRAM_STEP && (
+                    <StepTelegram
+                        stepNumber={TELEGRAM_STEP}
+                        variant={isStandaloneTelegram ? 'standalone' : 'step'}
+                        finishing={finishing}
+                        onLinked={() => void finalizeAndRedirect()}
+                        onUnauthorized={handleUnauthorized}
+                    />
+                )}
             </div>
+
+            {showSkipTelegramModal && (
+                <StepTelegram
+                    variant="modal"
+                    finishing={finishing}
+                    onLinked={() => void finalizeAndRedirect()}
+                    onUnauthorized={handleUnauthorized}
+                    onClose={handleCloseSkipModal}
+                />
+            )}
 
             {/* Common Fixed Bottom Footer */}
             <div className={styles.bottomFooter}>
                 <div className={styles.footerLeft}>
-                    {currentStep === 1 ? (
-                        <div className={styles.securityNotice}>
-                            <ShieldCheckIcon />
-                            <span>{t('onboarding.securityNotice', 'Your answers are private and secure')}</span>
-                        </div>
-                    ) : (
+                    {showBackButton ? (
                         <button type="button" className={styles.backBtn} onClick={handleBack}>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                                 <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                             <span>{t('onboarding.back', 'Back')}</span>
                         </button>
+                    ) : showSignOutButton ? (
+                        <button type="button" className={styles.backBtn} onClick={handleSignOut}>
+                            <span>{t('onboarding.signOut', 'Sign out')}</span>
+                        </button>
+                    ) : (
+                        <div className={styles.securityNotice}>
+                            <ShieldCheckIcon />
+                            <span>{t('onboarding.securityNotice', 'Your answers are private and secure')}</span>
+                        </div>
                     )}
                 </div>
 
-                <button
-                    type="button"
-                    className={classNames(styles.nextBtn, !isCurrentStepValid && styles.disabledBtn)}
-                    onClick={handleNext}
-                    disabled={!isCurrentStepValid}
-                    aria-disabled={!isCurrentStepValid}
-                >
-                    <span>{currentStep === 4 ? t('onboarding.getStarted', 'Get Started') : t('onboarding.next', 'Next')}</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="#0A0807" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                </button>
+                {!isTelegramStep && (
+                    <button
+                        type="button"
+                        className={classNames(styles.nextBtn, !isCurrentStepValid && styles.disabledBtn)}
+                        onClick={handleNext}
+                        disabled={!isCurrentStepValid}
+                        aria-disabled={!isCurrentStepValid}
+                    >
+                        <span>{t('onboarding.next', 'Next')}</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="#0A0807" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                    </button>
+                )}
             </div>
         </div>
     );

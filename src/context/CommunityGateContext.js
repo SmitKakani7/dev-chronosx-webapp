@@ -38,7 +38,6 @@ export function CommunityGateProvider({ children }) {
                 requiredSlug={gate.requiredSlug}
                 featureName={gate.featureName}
                 onVerify={gate.refreshStatus}
-                onLinkTelegram={gate.startTelegramLink}
                 onExternalAction={gate.markAwaitingReturn}
             />
         </CommunityGateContext.Provider>

@@ -9,6 +9,11 @@ import {
     setOnboardingCompletedInSession,
     clearOnboardingInSession
 } from '@/lib/authSession';
+import { fetchCommunitiesStatus } from '@/services/communitiesService';
+import {
+    saveTelegramLinkReturnRoute,
+    consumeTelegramPostLinkCheck,
+} from '@/lib/telegramReturnRoute';
 import { toast } from '@/components/toast';
 import { tr } from '@/lib/i18n';
 import { useLanguage } from '@/context/LanguageContext';
@@ -28,6 +33,7 @@ export default function AuthGuard({ children }) {
     const { language } = useLanguage();
     const [authorized, setAuthorized] = useState(false);
     const loginRedirectStarted = useRef(false);
+    const telegramRedirectStarted = useRef(false);
 
     useEffect(() => {
         let active = true;
@@ -93,6 +99,35 @@ export default function AuthGuard({ children }) {
                             user.onboarding_completed = status.onboarding_completed;
                             localStorage.setItem('user', JSON.stringify(user));
                             window.dispatchEvent(new CustomEvent('user:updated'));
+                        }
+
+                        // Enforce mandatory Telegram account linking for all onboarded users.
+                        if (
+                            status.onboarding_completed &&
+                            currentPath !== '/onboarding' &&
+                            currentPath !== '/steper' &&
+                            !telegramRedirectStarted.current
+                        ) {
+                            try {
+                                const forceCheck = consumeTelegramPostLinkCheck();
+                                const tgStatus = await fetchCommunitiesStatus({
+                                    requestLoginChallenge: false,
+                                    forceRefresh: forceCheck,
+                                });
+                                if (!active || loginRedirectStarted.current) return;
+                                if (tgStatus?.telegram_linked === false) {
+                                    telegramRedirectStarted.current = true;
+                                    const currentFullPath =
+                                        typeof window !== 'undefined'
+                                            ? `${window.location.pathname}${window.location.search}`
+                                            : '/dashboard';
+                                    saveTelegramLinkReturnRoute(currentFullPath);
+                                    router.replace(`${getLocalizedHref('/onboarding', language)}?step=telegram`);
+                                    return;
+                                }
+                            } catch (tgErr) {
+                                console.warn('AuthGuard Telegram status check error:', tgErr);
+                            }
                         }
                     }
                 } catch (e) {
